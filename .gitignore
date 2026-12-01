@@ -1,0 +1,16 @@
+# System files
+.DS_Store
+
+# Dependencies and Python caches
+node_modules/
+__pycache__/
+*.pyc
+
+# Blender backups
+*.blend1
+
+# Secrets and personal settings
+.env
+.env.*
+.claude/settings.local.json
+.claude/worktrees/

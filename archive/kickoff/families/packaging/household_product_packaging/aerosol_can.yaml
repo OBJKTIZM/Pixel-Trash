@@ -1,0 +1,17 @@
+family: aerosol_can
+name: Aerosol can
+group: Packaging
+category: Household product packaging
+size_class: handheld
+material: steel
+tri_budget: ""
+anatomy: cylinder body, domed shoulder, valve cup, nozzle
+proportions: ""
+geometry: ""
+texture_only: ""
+drop: ""
+must_haves: nozzle, domed shoulder
+params: ""
+states: intact, dented, crushed, rusted
+known_failures: ""
+models: []

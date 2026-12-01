@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel Trash Field Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning reference, quiet and scannable
+   IDEA a specimen drawer: each strategy is a card whose top is an empty viewport waiting for its example
+   PICTURE the card grid itself; each stage names the example it will hold
+   COLOUR white or asphalt ground, ink, hazard-yellow for learned
+   TYPE Archivo 800 wordmark + IBM Plex Sans text; nothing on a card is bold (picture, then title, then one line)
+   LAYOUT left panel (brand, search, plain group list, counts) beside a grouped grid of pictures with quiet captions;
+          on phones the panel sits above the grid and scrolls away */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121314);--ink:light-dark(#141414,#f1f1ee);--mute:light-dark(#5b5d60,#a4a6a8);--soft:light-dark(#2b2c2e,#d6d6d3);--faint:light-dark(#6a6c6f,#8a8c8f);--got:light-dark(#8a6d00,#ffd400);--card:light-dark(#ffffff,#1b1c1e);--line:light-dark(#dcdcd8,#2e3033);--blue:light-dark(#2449d8,#8aa6ff);--yel:#ffd400;--g1:light-dark(#f0f0ec,#1f2124);--g2:light-dark(#e6e6e1,#25272a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.fg-page{display:grid;grid-template-columns:224px minmax(0,1fr);align-items:start}
+.fg-side{position:sticky;top:0;height:100dvh;overflow-y:auto;scrollbar-width:thin;display:flex;flex-direction:column;gap:22px;padding:26px 20px 20px 24px;border-right:1px solid var(--line)}
+.fg-side .brand h1{font:800 20px/1.1 "Archivo",system-ui,sans-serif;letter-spacing:-.01em;margin:0}
+.fg-side .brand span{color:var(--faint);font-size:13px}
+#q{width:100%;font:16px "IBM Plex Sans",sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:6px 0;min-height:36px;appearance:none}
+#q::placeholder{color:var(--faint);opacity:1}
+#q:focus{outline:0;border-bottom-color:var(--ink)}
+.fg-groups{display:grid}
+.fg-groups button{display:flex;justify-content:space-between;align-items:baseline;gap:10px;width:100%;font:400 14px/1.35 "IBM Plex Sans",sans-serif;text-align:left;color:var(--mute);background:none;border:0;padding:6px 0;min-height:32px;cursor:pointer}
+.fg-groups i{font-style:normal;font-size:13px;color:var(--faint);font-variant-numeric:tabular-nums}
+.fg-groups button:hover,.fg-groups button[aria-pressed=true]{color:var(--ink)}
+.fg-groups button[aria-pressed=true] span{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.fg-side .stats{margin-top:auto;display:grid;color:var(--faint);font-size:13px;line-height:1.6}
+.fg-side .stats b{font-weight:400;color:var(--mute);font-variant-numeric:tabular-nums}
+.fg-groups button:focus-visible,.got:focus-visible,.card h3 a:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:4px}
+#list{padding:0 32px 40px;max-width:1640px}
+.grp{padding-top:28px}
+.grp+.grp{padding-top:44px}
+.grp>h2{font:500 15px/1.3 "IBM Plex Sans",sans-serif;color:var(--soft);margin:0 0 14px;display:flex;gap:8px;align-items:baseline}
+.grp>h2 small{font:400 13px "IBM Plex Sans",sans-serif;color:var(--faint)}
+.grp>.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,264px),1fr));gap:26px 16px}
+.card{position:relative}
+.stage{position:relative;aspect-ratio:16/10;background:var(--g1);border-radius:10px;overflow:hidden}
+.card.hit .stage{outline:3px solid var(--blue);outline-offset:2px}
+.ph{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:4px;padding:10px 14px;text-align:center}
+.ph svg{width:32px;height:32px;stroke:var(--blue);fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.ph b{font-size:13px;font-weight:400;color:var(--blue)}
+.ph span{font-size:13px;color:var(--faint);line-height:1.35;max-width:24ch}
+.got{position:absolute;right:-9px;bottom:10px;width:36px;height:36px;border:0;border-radius:50%;background:none;color:var(--faint);opacity:.6;cursor:pointer;display:grid;place-items:center;padding:0}
+.got svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.got:hover,.got:focus-visible{opacity:1;color:var(--ink)}
+.got[aria-pressed=true]{opacity:1;color:var(--got)}
+.card>.body{padding:8px 2px 0}
+.card>.body h3{font:400 14px/1.4 "IBM Plex Sans",sans-serif;color:var(--soft);margin:0;padding-right:28px}
+.card>.body h3 a{color:inherit;text-decoration:none}
+.card:hover>.body h3{color:var(--ink)}
+.card>.body p{margin:0;font-size:13px;line-height:1.4;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card>.body code{font:inherit;background:none;padding:0}
+/* Some examples' panels and pictures use these names and were built on these rules */
+.card h3{font:600 16px/1.3 "IBM Plex Sans",sans-serif;margin:0 0 2px}
+.card p{margin:0;font-size:14px;color:var(--mute);line-height:1.4}
+:where(dialog,.stage) .row{display:flex;align-items:center;gap:16px}
+:where(dialog,.stage) .stats{display:flex;gap:14px;color:var(--mute);font-size:14px;flex:1;flex-wrap:wrap}
+:where(dialog,.stage) .stats b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+:where(dialog,.stage) .stats span{white-space:nowrap}
+:where(dialog,.stage) .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,232px),1fr));gap:14px}
+:where(dialog,.stage) .top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(4vw,16px) 8px}
+:where(dialog,.stage) footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding:16px max(4vw,16px) 24px}
+@media(max-width:700px){:where(dialog,.stage) .row{flex-wrap:wrap;gap:8px 14px}:where(dialog,.stage) .stats{flex:1 1 auto}}
+.empty{color:var(--mute);padding:40px 0}
+.fg-page footer{color:var(--faint);font-size:13px;padding:0 32px 28px}
+@media(max-width:700px){.fg-page{grid-template-columns:minmax(0,1fr)}.fg-side{position:static;height:auto;gap:14px;padding:20px 16px 0;border:0}.fg-groups{grid-template-columns:1fr 1fr;column-gap:24px}.fg-groups button{min-height:40px;align-items:center}.fg-side .stats{display:flex;gap:14px;margin:0}#list{padding:0 16px 40px}.fg-page footer{padding:0 16px 28px}}
+</style>
+<link rel="stylesheet" href="lesson.css">
+<script type="importmap">{"imports":{"three":"./vendor/three-0.187.0/three.module.js","three/addons/":"./vendor/three-0.187.0/addons/"}}</script>
+</head>
+<body>
+<div class="fg-page">
+<aside class="fg-side">
+  <div class="brand"><h1>Pixel Trash</h1><span>Field guide</span></div>
+  <input id="q" type="search" placeholder="Search" aria-label="Search strategies">
+  <nav class="fg-groups" id="groups" aria-label="Groups"></nav>
+  <div class="stats"><span><b id="sN">0</b> strategies</span><span><b id="sB">0</b> built</span><span><b id="sL">0</b> got it</span></div>
+</aside>
+<div>
+<main id="list"></main>
+<footer>Realistic, game-ready low poly. Cards without an example yet say what they will hold. "Got it" marks stay in this browser.</footer>
+</div>
+</div>
+<script src="strategies.js"></script>
+<script src="examples.js"></script>
+<script>
+{
+window.EXAMPLES = window.EXAMPLES || {};
+/* Extension point for examples.
+   window.EXAMPLES["card-id"] = (stageEl) => { ...mount a viewer, image or spec into stageEl... };
+   Card ids are title slugs (each title links to #id). Cards with an entry count as built. */
+
+const KIND = {
+  model:   ["3D model", '<path d="M24 4 42 14v20L24 44 6 34V14z"/><path d="M6 14l18 10 18-10M24 24v20"/>'],
+  texture: ["Texture", '<rect x="6" y="6" width="36" height="36" rx="2"/><path d="M6 18h36M6 30h36M18 6v36M30 6v36"/>'],
+  render:  ["Render", '<rect x="4" y="10" width="40" height="28" rx="3"/><circle cx="24" cy="24" r="8"/><path d="M14 10l3-5h14l3 5"/>'],
+  spec:    ["Spec", '<path d="M18 8c-6 0-6 4-6 8s-2 6-6 8c4 2 6 4 6 8s0 8 6 8M30 8c6 0 6 4 6 8s2 6 6 8c-4 2-6 4-6 8s0 8-6 8"/>'],
+  diagram: ["Diagram", '<circle cx="10" cy="24" r="5"/><circle cx="38" cy="10" r="5"/><circle cx="38" cy="38" r="5"/><path d="M15 22l18-10M15 26l18 10"/>'],
+  page:    ["Page mock", '<rect x="5" y="7" width="38" height="34" rx="3"/><path d="M5 15h38M11 22h16M11 28h26M11 34h20"/>'],
+  data:    ["Data", '<path d="M6 42h36"/><rect x="10" y="24" width="6" height="18"/><rect x="21" y="12" width="6" height="30"/><rect x="32" y="30" width="6" height="12"/>'],
+  note:    ["Concept", ""]
+};
+const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+const G = window.STRATEGIES || [];
+
+const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const esc = t => t.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = t => esc(t).replace(/`([^`]+)`/g,"<code>$1</code>");
+
+const ALL = [];
+G.forEach(g => g.items.forEach(([t,d,k,x]) => ALL.push({id:slug(t), g:g.k, t, d, k, x})));
+
+let learned = {};
+try { learned = JSON.parse(localStorage.getItem("pt-learned") || "{}") || {}; } catch (e) { learned = {}; }
+const save = () => { try { localStorage.setItem("pt-learned", JSON.stringify(learned)); } catch (e) {} };
+
+let group = "all", query = "";
+const groups = document.getElementById("groups");
+const list = document.getElementById("list");
+const q = document.getElementById("q");
+
+groups.innerHTML = [["all","All",ALL.length]].concat(G.map(g => [g.k,g.n,g.items.length]))
+  .map(([k,n,c]) => `<button data-g="${k}" aria-pressed="${k==="all"}"><span>${esc(n)}</span><i>${c}</i></button>`).join("");
+
+function card(it){
+  const on = !!learned[it.id];
+  const got = `<button class="got" data-id="${it.id}" aria-pressed="${on}" aria-label="Got it: ${esc(it.t)}" title="Got it">${CHECK}</button>`;
+  const stage = it.k === "note"
+    ? `<div class="stage note"><div class="ph"><b>Concept</b><span>no example</span></div></div>`
+    : `<div class="stage" id="stage-${it.id}"><div class="ph"><svg viewBox="0 0 48 48" aria-hidden="true">${KIND[it.k][1]}</svg><b>${KIND[it.k][0]}</b><span>${fmt(it.x)}</span></div></div>`;
+  return `<article class="card${on ? " learned" : ""}" id="${it.id}">${stage}<div class="body"><h3><a href="#${it.id}">${esc(it.t)}</a></h3><p title="${esc(it.d.replace(/`/g,""))}">${fmt(it.d)}</p></div>${got}</article>`;
+}
+
+function render(){
+  const qq = query.trim().toLowerCase();
+  const html = G.filter(g => group === "all" || g.k === group).map(g => {
+    const items = ALL.filter(it => it.g === g.k && (!qq || (it.t+" "+it.d+" "+it.x).toLowerCase().includes(qq)));
+    if (!items.length) return "";
+    return `<section class="grp"><h2>${esc(g.n)} <small>${items.length}</small></h2><div class="grid">${items.map(card).join("")}</div></section>`;
+  }).join("");
+  list.innerHTML = html || `<p class="empty">No strategies match “${esc(query)}”.</p>`;
+  for (const id in window.EXAMPLES) {
+    const el = document.getElementById("stage-"+id);
+    if (el) { try { el.querySelector(".ph")?.remove(); window.EXAMPLES[id](el); } catch (e) { el.insertAdjacentText("beforeend","Example failed to load"); } }
+  }
+  stats();
+}
+
+function stats(){
+  document.getElementById("sN").textContent = ALL.length;
+  document.getElementById("sB").textContent = ALL.filter(it => window.EXAMPLES[it.id]).length;
+  document.getElementById("sL").textContent = ALL.filter(it => learned[it.id]).length;
+}
+
+groups.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  group = b.dataset.g;
+  groups.querySelectorAll("button").forEach(c => c.setAttribute("aria-pressed", c === b));
+  render();
+  scrollTo(0, 0);
+});
+q.addEventListener("input", () => { query = q.value; render(); });
+list.addEventListener("click", e => {
+  const open = e.target.closest(".body h3 a")?.closest(".card").querySelector(".pt-open");
+  if (open && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); open.click(); return; }
+  const b = e.target.closest(".got"); if (!b) return;
+  const id = b.dataset.id;
+  if (learned[id]) delete learned[id]; else learned[id] = true;
+  save();
+  const on = !!learned[id];
+  b.setAttribute("aria-pressed", on);
+  b.closest(".card").classList.toggle("learned", on);
+  stats();
+});
+
+function focusHash(){
+  const id = decodeURIComponent(location.hash.slice(1));
+  const it = ALL.find(x => x.id === id);
+  if (!it) return;
+  if (group !== "all" && group !== it.g) { group = "all"; groups.querySelectorAll("button").forEach(c => c.setAttribute("aria-pressed", c.dataset.g === "all")); }
+  if (query) { query = ""; q.value = ""; }
+  render();
+  const el = document.getElementById(id);
+  if (el) { el.scrollIntoView({block:"start"}); el.classList.add("hit"); setTimeout(() => el.classList.remove("hit"), 1800); }
+}
+window.addEventListener("hashchange", focusHash);
+
+render();
+focusHash();
+}
+</script>
+</body>
+</html>

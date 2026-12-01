@@ -1,0 +1,271 @@
+# Field Guide demos
+
+Every demo on the site, and every idea for one. The list started from 112 original concepts.
+
+<!-- counts: made by tools/build-docs.mjs -->
+| | Demos |
+|---|---|
+| Built | 98 |
+| Concept cards, no demo | 2 |
+| To build | 30 (30 idea, 0 ready, 0 building) |
+| **All** | **130** |
+
+| Group | Built | Concept | To build | All |
+|---|---|---|---|---|
+| Generation | 12 | 0 | 2 | 14 |
+| Style contract | 7 | 0 | 0 | 7 |
+| Texturing | 11 | 0 | 3 | 14 |
+| Shading and materials | 3 | 0 | 8 | 11 |
+| Geometry technique | 9 | 0 | 4 | 13 |
+| Performance | 6 | 0 | 4 | 10 |
+| Variants and weathering | 6 | 0 | 4 | 10 |
+| Game readiness | 9 | 0 | 2 | 11 |
+| QA and pipeline | 13 | 0 | 3 | 16 |
+| Rendering and exports | 6 | 0 | 0 | 6 |
+| Reference and sourcing | 4 | 0 | 0 | 4 |
+| Library and site | 7 | 1 | 0 | 8 |
+| Growth and markets | 5 | 1 | 0 | 6 |
+<!-- /counts -->
+
+## To build
+
+Edit this table by hand. The title and line become the card. This is an inventory of possible demos, not a schedule. Layout and the closest demo are Claude's notes until the owner agrees. The first 12 are from the original list, and their demo descriptions are Claude's too. The 18 from Normal map strength on are the owner's, added 2026-12-01.
+
+Status: **idea** (not agreed), **ready** (agreed, can be built), **building**.
+
+| Demo | Line | Group | What the demo could show | Layout | Closest demo, and what is new | Status |
+|---|---|---|---|---|---|---|
+| Factory-clean base textures | Labels and color stay clean; all dirt lives in a separate weathering layer. | Texturing | One item with dirt painted in and one with a clean base, both aged: the painted one gets dirty twice and can't be made new | Rows | Decals adds layers to a clean crate. New: why the base stays clean | idea |
+| Weathering masks in vertex colors | Red = edge wear, green = crevice dirt, blue = up-facing dust, baked automatically from the shape. | Variants and weathering | One item, its three masks, and the result, with a slider for each | Views | Curvature-based edge wear bakes one mask in a texture. New: three, stored in the mesh | idea |
+| Shared weathering library | 6 to 10 tiling materials (rust, mud, dust, water stains, sun fade, soot) reused by every asset. | Variants and weathering | The same tiles on five different items, with the texture memory shared and unshared | Views and maps | PBR material library covers clean materials. New: the dirt, reused | idea |
+| Environment-driven aging | Wetness, sun exposure and how buried an item is change how it ages. | Variants and weathering | One item with sliders for age, wetness, sun and burial | Views | Decay axis has one age value. New: the place changes the result | idea |
+| Four variation patterns | Singletons, families, label-driven and modular items multiply differently. | Generation | One item per pattern, and how many versions each makes | Rows | Families by construction sorts by how items are made. New: sorts by how they multiply | idea |
+| Archetypes × variation axes | Store rules, not rows: 5 can shapes × 2,000 labels × 6 crush states = 60,000 cans. | Generation | Shape, label and crush sliders, the running total, and a sample of cans drawn from it | Views | Generators as the product makes cans from seeds. New: counting a whole catalog | idea |
+| Instancing | One mesh drawn many times in a single GPU call. | Performance | One can drawn 10 to 10,000 times, separate and instanced, with draw calls and frame time | Views | Shared materials and Showcase scene each use it as one option. New: shown by itself | idea |
+| Alpha overdraw | Cutout planes have a hidden rendering cost; keep them where they pay off. | Performance | A heat map of how often each pixel is drawn, for stacked planes and for trimmed shapes | Views | Cutout planes shows what they save. New: what they cost | idea |
+| Texture resolution by size class | Match texture size to object size and viewing distance. | Performance | A cap, a can and a crate at several texture sizes, at their usual distance | Rows | Texel density standard keeps pixels per meter equal. New: when to choose differently. The two must not contradict each other | idea |
+| Why not auto-decimate | Purpose-built low poly beats an automatically reduced high-poly model at the same count. | Geometry technique | High poly, reduced by meshopt's simplifier (already in `site/vendor/`), and purpose-built, at one count | Views | LODs and billboards simplifies for distance. New: a fair test of the claim, which may not hold for every item | idea |
+| Clay review mode | Gray, material-free renders judge form without textures hiding weak shapes. | QA and pipeline | Strong and weak items, textured, then gray | Rows | Normal maps from high poly has a plain gray switch. New: a check across items | idea |
+| Review at player eye height | Judge assets from a game camera, not a close-up orbit. | QA and pipeline | The same items in an orbit view and from 1.6 m, with a distance slider | Views | Showcase scene can be walked through. New: judging one item both ways | idea |
+| Normal map strength | Overly strong normal maps look fake and plasticky. Subtle usually reads as more real. | Shading and materials | A strength slider on a dented can, from 0 to 3× | Views | Normal maps from high poly has no strength control. New: how much is too much | idea |
+| Weighted normals | Pointing normals toward the big flat faces makes low-poly bevels look smooth and solid with no extra geometry. | Geometry technique | A crate with standard vs weighted normals under a moving light | Views | **Overlap:** Single-chamfer bevels already has a weighted normals window. New: shown by itself, under a moving light | idea |
+| Triangulation direction | Every quad splits into two triangles, and which diagonal it splits on changes the shading on bent surfaces. | Geometry technique | A dented panel with a button that flips its diagonals | Views | No sliver triangles joins the same vertices two ways. New: diagonals only, no slivers | idea |
+| UV padding | Texture color must spread slightly past each UV island's edge, or seams show up at a distance as the texture shrinks. | Texturing | An atlas with and without padding, zooming out until seams appear | Views and maps | Trim sheets and atlases, Mipmap-safe detail. New: what happens at island edges | idea |
+| Macro variation | A large, faint variation layer breaks up visible repetition on big tiling surfaces like ground and walls. | Texturing | A gravel field with and without the variation layer, seen from above | Rows | Companion ground kit shows the repeating pattern as a fault. New: the fix | idea |
+| Parallax for depth | A height map fakes depth on flat surfaces like grates, vents and tread, with no geometry. | Shading and materials | A vent texture with parallax toggled as the camera moves | Views | Normal maps from high poly changes shading only. New: depth that shifts with the view | idea |
+| Specular shimmer | Thin, shiny details flicker at a distance. Rougher distant versions or filtered normals calm them. | Shading and materials | A chain-link fence shimmering vs fixed, the camera slowly pulling back | Rows | Mipmap-safe detail shows shimmer in label color. New: shimmer in highlights | idea |
+| Reads from every angle | Trash is seen from above, sideways and upside down, so check all views, not just the hero angle. | QA and pipeline | A six-view contact sheet of one item (front, back, sides, top, bottom) | Views | Hero angle finds the best view, Silhouette test scores outlines. New: checks every view | idea |
+| Visible normals | Shading follows the vertex normals. Seeing them makes smoothing problems obvious. | Geometry technique | A can with a toggle that draws each normal as a short line | Views | Hard and soft edges shows the shading. New: the normals themselves. Could be a switch there instead | idea |
+| Hinge pivots | Doors, lids and flaps need their pivot on the hinge, not the center, so they open correctly in-game. | Game readiness | A fridge door swinging from its center vs from its hinge | Views | Units and orientation sets one pivot per item. New: a pivot for each moving part | idea |
+| Morph targets for states | Crush, dent or squash as a blend shape on one mesh instead of separate models. | Variants and weathering | A slider crushing a can smoothly from intact to flat | Views | **Overlap:** Deformable variant also crushes a can with a slider, by formula. New: stored shapes blended on one mesh | idea |
+| Color space per map | Color textures are sRGB; normal, roughness and AO maps are linear. Mixing them up quietly breaks shading. | Shading and materials | A toggle that loads the normal map in the wrong color space | Views and maps | Engine import check has a color map read as linear among its mistakes. New: the normal, roughness and AO maps | idea |
+| Albedo value range | Real materials are never pure black or pure white. Keeping color values in a realistic range makes lighting look right. | Shading and materials | A checker that highlights out-of-range pixels on a texture in red | Views and maps | PBR material library lists values in use. New: a check for bad ones | idea |
+| Anisotropic filtering | Textures on surfaces seen at a low angle (ground, tabletops) blur without it. | Shading and materials | An asphalt plane at a low camera angle with filtering on and off | Rows | Mipmap-safe detail covers distance. New: low angles | idea |
+| Emissive details | Glowing parts (LEDs, neon, a TV screen) come from an emissive map, not extra lights. | Shading and materials | A neon sign switching between day and night | Views | Lighting rigs switches noon, dusk and night. New: parts that glow. An emissive map doesn't light what is around it, so the card should say so | idea |
+| Glass without sorting pain | Overlapping transparent objects draw in the wrong order. Mostly-opaque glass tricks avoid it. | Shading and materials | A pile of bottles showing sorting errors vs the fixed version | Rows | PBR material library has a glass material. New: what happens when glass overlaps | idea |
+| Shadows only where they count | Tiny litter doesn't need to cast real-time shadows. Contact shading is enough, and it saves a lot of rendering time. | Performance | A litter field with shadows toggled, FPS shown | Views | Grounding details shows contact shadows on one tire. New: the cost across a field. FPS stops at the screen's refresh rate, so show draw calls and frame time too | idea |
+| Lightmap UVs | A second, non-overlapping UV layout so static lighting can be baked onto the asset. | Game readiness | A crate showing both UV layouts side by side, with a baked lightmap applied | Views and maps | Baked ambient occlusion already uses a second UV set behind the scenes. New: showing it, with a full lightmap | idea |
+
+## Group changes
+
+How this list groups cards differently from the site, agreed on 2026-12-01 for this list only. The site still has its 11 groups. Edit by hand, and delete a row once `site/strategies.js` matches it. `build-docs` says when. Where a whole group is renamed, the card is **All**.
+
+| Card | Site group | Group here |
+|---|---|---|
+| **All** | Texturing and materials | Texturing |
+| PBR material library | Texturing and materials | Shading and materials |
+| Roughness carries the material | Texturing and materials | Shading and materials |
+| Standard tangent space | Texturing and materials | Shading and materials |
+| Count vertices, not triangles | Geometry technique | Performance |
+| Shared materials | Game readiness | Performance |
+| LODs and billboards | Game readiness | Performance |
+| Litter clusters | Variants and weathering | Performance |
+| GPU texture compression | Rendering and exports | Performance |
+| Compressed meshes | Rendering and exports | Performance |
+
+## When a demo is built
+
+1. Move its title, line, group and example to `site/strategies.js` (under the site's own group, until the site is regrouped), and its layout to `site/app/layouts.js` (Views needs no entry).
+2. Write `site/demos/<id>/demo.js`. See `building-examples.md`.
+3. Delete its row above, then run `node tools/build-docs.mjs` and `node tools/build-pages.mjs`. It moves to the list below. `build-docs` names any row left behind.
+4. Run `make-pictures` and `check` as usual.
+
+A new idea is a new row. Keep it out of `strategies.js` until the demo exists, or the gallery gets a card that leads nowhere.
+
+<!-- built: made by tools/build-docs.mjs -->
+
+## Built (98)
+
+Filled in from `site/strategies.js`, with the group changes above. Don't edit here. What each demo simplifies is in `demo-notes.md`.
+
+### Generation (12)
+
+| Demo | Line | Layout |
+|---|---|---|
+| [Generators, not one-offs](../site/demos/generators-not-one-offs/demo.js) | 30 to 50 parametric builders; the catalog is parameters plus variants. | Views |
+| [Families by construction](../site/demos/families-by-construction/demo.js) | Lathe, extrude, sheet and assembly cover most trash. | Rows |
+| [Spec as a recipe](../site/demos/spec-as-a-recipe/demo.js) | Specs read like `lathe(profile, 8) + crush(0.3)`. | View and spec |
+| [Spec inheritance](../site/demos/spec-inheritance/demo.js) | Child specs override only what differs. | View and spec |
+| [Shared parts library](../site/demos/shared-parts-library/demo.js) | Caps, nozzles, handles and tabs reused everywhere. | Rows |
+| [Identifying features](../site/demos/identifying-features/demo.js) | The 2 to 3 features that make it recognizable. | Rows |
+| [Seeded and deterministic](../site/demos/seeded-and-deterministic/demo.js) | Same seed, same model, every time. | Views |
+| [Spec is the source of truth](../site/demos/spec-is-the-source-of-truth/demo.js) | GLB is just an export; regenerate anytime. | View and spec |
+| [Golden set](../site/demos/golden-set/demo.js) | One approved exemplar per family. | Views |
+| [Allowed operations only](../site/demos/allowed-operations-only/demo.js) | Extrude, inset, bevel, lathe, mirror. No booleans. | Rows |
+| [Easiest families first](../site/demos/easiest-families-first/demo.js) | Lathe, then box, then sheet, then assembly. | Views |
+| [Spec evolution](../site/demos/spec-evolution/demo.js) | Mutate a spec, score the results, keep the best. | Views |
+
+### Style contract (7)
+
+| Demo | Line | Layout |
+|---|---|---|
+| [Triangle budgets by size](../site/demos/triangle-budgets-by-size/demo.js) | Tiny 50–150, small 150–500, medium 500–1,500. | Views |
+| [Units and orientation](../site/demos/units-and-orientation/demo.js) | 1 unit = 1 m, Y-up, pivot at bottom center. | Rows |
+| [Segment counts](../site/demos/segment-counts/demo.js) | 6 to 8 sides for small round things, 10 to 12 for medium. | Views |
+| [Material budget per item](../site/demos/material-budget-per-item/demo.js) | One texture set, two or three material zones. | Views |
+| [Hard and soft edges](../site/demos/hard-and-soft-edges/demo.js) | Split normals: round sides, crisp rims. | Views |
+| [Single-chamfer bevels](../site/demos/single-chamfer-bevels/demo.js) | One small bevel catches a highlight. | Views |
+| [Readable labels](../site/demos/readable-labels/demo.js) | Labels sized and contrasted to read at game distance. | Rows |
+
+### Texturing (11)
+
+| Demo | Line | Layout |
+|---|---|---|
+| [Texel density standard](../site/demos/texel-density-standard/demo.js) | Same texture resolution per meter on every asset. | Rows |
+| [Trim sheets and atlases](../site/demos/trim-sheets-and-atlases/demo.js) | Shared texture strips cover many items efficiently. | Views and maps |
+| [Normal maps from high poly](../site/demos/normal-maps-from-high-poly/demo.js) | Fine detail comes from the bake, not triangles. | Views and maps |
+| [Detail split rule](../site/demos/detail-split-rule/demo.js) | Outline in the mesh, bumps in normals, print in color. | Views |
+| [Decals](../site/demos/decals/demo.js) | Labels, grime and stains layered on base materials. | Views |
+| [Mipmap-safe detail](../site/demos/mipmap-safe-detail/demo.js) | Details stay readable as textures shrink. | Rows |
+| [Channel-packed textures](../site/demos/channel-packed-textures/demo.js) | AO, roughness and metal in one RGB map. | Views and maps |
+| [Curvature-based edge wear](../site/demos/curvature-based-edge-wear/demo.js) | Wear lands on rims and corners automatically. | Views and maps |
+| [Shared UV layout per family](../site/demos/shared-uv-layout-per-family/demo.js) | A new brand is just a new label texture. | Views and maps |
+| [Tint masks](../site/demos/tint-masks/demo.js) | One texture set, many colorways. | Views and maps |
+| [UV seams on hard edges](../site/demos/uv-seams-on-hard-edges/demo.js) | Clean bakes and no extra vertices. | Rows |
+
+### Shading and materials (3)
+
+| Demo | Line | Layout |
+|---|---|---|
+| [PBR material library](../site/demos/pbr-material-library/demo.js) | Standard metal, plastic, cardboard and glass setups. | Views |
+| [Roughness carries the material](../site/demos/roughness-carries-the-material/demo.js) | Roughness, more than color, sells what it's made of. | Rows |
+| [Standard tangent space](../site/demos/standard-tangent-space/demo.js) | MikkTSpace so normal maps match in every engine. | Rows |
+
+### Geometry technique (9)
+
+| Demo | Line | Layout |
+|---|---|---|
+| [Silhouette first](../site/demos/silhouette-first/demo.js) | Spend triangles on the outline, not flat faces. | Views |
+| [No sliver triangles](../site/demos/no-sliver-triangles/demo.js) | Long thin triangles shade badly and render slowly. | Views |
+| [Cutout planes](../site/demos/cutout-planes/demo.js) | Rings, wire and chain-link as alpha planes. | Views |
+| [Double-sided planes](../site/demos/double-sided-planes/demo.js) | Paper and bags render from both sides. | Views |
+| [No hidden faces](../site/demos/no-hidden-faces/demo.js) | Trash gets flipped, so bottoms are finished. | Views |
+| [Baked ambient occlusion](../site/demos/baked-ambient-occlusion/demo.js) | Contact shading baked into the texture. | Views |
+| [Wind mask](../site/demos/wind-mask/demo.js) | Vertex colors drive shader flutter on tarps and bags. | Views |
+| [Deformable variant](../site/demos/deformable-variant/demo.js) | Even topology for items that crush in-game. | Views |
+| [Grounding details](../site/demos/grounding-details/demo.js) | Contact shadow, slight sink, dirt ring. | Views |
+
+### Performance (6)
+
+| Demo | Line | Layout |
+|---|---|---|
+| [Count vertices, not triangles](../site/demos/count-vertices-not-triangles/demo.js) | Seams and hard edges split vertices; that's the real cost. | Views |
+| [Litter clusters](../site/demos/litter-clusters/demo.js) | Tiny items merged into scatter patches. | Rows |
+| [Shared materials](../site/demos/shared-materials/demo.js) | Fewer materials means fewer draw calls. | Views |
+| [LODs and billboards](../site/demos/lods-and-billboards/demo.js) | Lighter stand-ins at a distance. | Rows |
+| [GPU texture compression](../site/demos/gpu-texture-compression/demo.js) | KTX2 textures load faster and use less memory. | Views and maps |
+| [Compressed meshes](../site/demos/compressed-meshes/demo.js) | Meshopt or Draco for the web. | Views |
+
+### Variants and weathering (6)
+
+| Demo | Line | Layout |
+|---|---|---|
+| [Damage post-pass](../site/demos/damage-post-pass/demo.js) | Seeded crush, dent, tear and rust after the base model. | Views |
+| [Material-based damage](../site/demos/material-based-damage/demo.js) | Cardboard folds, metal crumples, glass shatters. | Views |
+| [Damage where it happens](../site/demos/damage-where-it-happens/demo.js) | Rims dent, bottoms rust, the sun side fades. | Views |
+| [Decay axis](../site/demos/decay-axis/demo.js) | An age value from new to ruined. | Rows |
+| [States and pieces](../site/demos/states-and-pieces/demo.js) | Open and closed versions, pre-broken pieces. | Views |
+| [Era as a parameter](../site/demos/era-as-a-parameter/demo.js) | Same generator, different decade. | Views |
+
+### Game readiness (9)
+
+| Demo | Line | Layout |
+|---|---|---|
+| [Collision proxies](../site/demos/collision-proxies/demo.js) | A simple collision shape with every model. | Views |
+| [Gameplay metadata](../site/demos/gameplay-metadata/demo.js) | Material, mass, flammable, breakable, sound. | Rows |
+| [Weight distribution](../site/demos/weight-distribution/demo.js) | Real center of mass for tipping and rolling. | Views |
+| [Rest poses](../site/demos/rest-poses/demo.js) | Stable lying orientations per item. | Views |
+| [Salvage graph](../site/demos/salvage-graph/demo.js) | What each item scraps into, ready for crafting. | Views |
+| [Containers](../site/demos/containers/demo.js) | Bins and boxes get an interior volume and opening. | Views |
+| [Pile generation](../site/demos/pile-generation/demo.js) | Physics-settled heaps saved as new assets. | Scene |
+| [Attach points](../site/demos/attach-points/demo.js) | Sockets: lid to bucket, bag to hook. | Views |
+| [Companion ground kit](../site/demos/companion-ground-kit/demo.js) | Matching dirt, gravel, asphalt and sand. | Views and maps |
+
+### QA and pipeline (13)
+
+| Demo | Line | Layout |
+|---|---|---|
+| [Automated gates](../site/demos/automated-gates/demo.js) | Budget, normals, pivot and size checked on build. | Picker |
+| [Silhouette test](../site/demos/silhouette-test/demo.js) | An unrecognizable silhouette fails. | Rows |
+| [Blind ID test](../site/demos/blind-id-test/demo.js) | Claude names the object without seeing the spec. | Steps |
+| [Photo match test](../site/demos/photo-match-test/demo.js) | Render beside its reference photo, same angle. | Views |
+| [Grayscale value check](../site/demos/grayscale-value-check/demo.js) | Items read by light and dark, not hue alone. | Rows |
+| [Lighting rigs](../site/demos/lighting-rigs/demo.js) | Check under noon, dusk and night. | Views |
+| [Lineup scene](../site/demos/lineup-scene/demo.js) | Everything in a row next to a human for scale. | Views and maps |
+| [Golden-set regression](../site/demos/golden-set-regression/demo.js) | Re-render and diff after generator changes. | Rows |
+| [Near-duplicate detection](../site/demos/near-duplicate-detection/demo.js) | Flag items that look too alike. | Picker |
+| [Coverage tracking](../site/demos/coverage-tracking/demo.js) | Kitchen 40/120, yard 12/90. | Views |
+| [Phone triage](../site/demos/phone-triage/demo.js) | Swipe to approve or reject batches. | Page |
+| [Cost tracking](../site/demos/cost-tracking/demo.js) | Tokens spent per asset and family. | Data |
+| [CI builds](../site/demos/ci-builds/demo.js) | Each commit rebuilds the library and site. | Steps |
+
+### Rendering and exports (6)
+
+| Demo | Line | Layout |
+|---|---|---|
+| [Turntable thumbnails](../site/demos/turntable-thumbnails/demo.js) | Fixed camera and lights for every asset. | Views |
+| [Hero angle](../site/demos/hero-angle/demo.js) | Each spec stores the angle it reads best from. | Views and maps |
+| [GLB master export](../site/demos/glb-master-export/demo.js) | GLB alongside spec JSON and thumbnail. | View and spec |
+| [Engine import check](../site/demos/engine-import-check/demo.js) | Auto-import into Godot, Unity, Unreal and Three.js. | Picker |
+| [2D sprite renders](../site/demos/2d-sprite-renders/demo.js) | Optional angle renders for 2D games. | Views and maps |
+| [Isometric presets](../site/demos/isometric-presets/demo.js) | Standard iso camera angles. | Rows |
+
+### Reference and sourcing (4)
+
+| Demo | Line | Layout |
+|---|---|---|
+| [Photo-to-spec](../site/demos/photo-to-spec/demo.js) | Photograph real trash; Claude writes the spec. | Page |
+| [Real-world dimensions](../site/demos/real-world-dimensions/demo.js) | True sizes and their sources in every spec. | Views |
+| [Field collection sets](../site/demos/field-collection-sets/demo.js) | Sets built from local reference photos. | Scene |
+| [Era-accurate details](../site/demos/era-accurate-details/demo.js) | Period-correct can tops and closures. | Views |
+
+### Library and site (7)
+
+| Demo | Line | Layout |
+|---|---|---|
+| [Invented brands](../site/demos/invented-brands/demo.js) | Parody brands; no real trademarks. | Views and maps |
+| [Catalog cards](../site/demos/catalog-cards/demo.js) | Era, where found, flavor text, rarity. | Page |
+| [Per-asset versions](../site/demos/per-asset-versions/demo.js) | A version and changelog for every asset. | View and spec |
+| [Themed sets](../site/demos/themed-sets/demo.js) | Gas station, motel room, beach cleanup. | Scene |
+| [Viewer, search and API](../site/demos/viewer-search-and-api/demo.js) | 3D viewer, search, downloads, JSON endpoint. | Page |
+| [One page per asset](../site/demos/one-page-per-asset/demo.js) | A description and alt text per asset, for search. | Page |
+| [Trash builder](../site/demos/trash-builder/demo.js) | Drag sliders on a generator, download the result. | Views |
+
+### Growth and markets (5)
+
+| Demo | Line | Layout |
+|---|---|---|
+| [Generators as the product](../site/demos/generators-as-the-product/demo.js) | Games make trash at load time from seeds. | View and spec |
+| [Synthetic AI training data](../site/demos/synthetic-ai-training-data/demo.js) | Labeled renders for litter-detection research. | Scene |
+| [Spec pull requests](../site/demos/spec-pull-requests/demo.js) | Community specs, built and rendered by CI. | Steps |
+| [Showcase scene](../site/demos/showcase-scene/demo.js) | A playable junkyard built from the library. | Scene |
+| [Trash of the day](../site/demos/trash-of-the-day/demo.js) | One asset posted daily. | Page |
+
+## Concept cards, no demo (2)
+
+| Card | Line | Group |
+|---|---|---|
+| CC0 from day one | Public domain is what gets asset libraries adopted. | Library and site |
+| Distribution beyond the site | itch.io, Godot Asset Library, Sketchfab. | Growth and markets |
+
+<!-- /built -->

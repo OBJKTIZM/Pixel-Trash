@@ -1,0 +1,17 @@
+family: glass_bottle
+name: Glass bottle
+group: Packaging
+category: Drink containers
+size_class: ""
+material: ""
+tri_budget: ""
+anatomy: ""
+proportions: ""
+geometry: ""
+texture_only: ""
+drop: ""
+must_haves: ""
+params: ""
+states: ""
+known_failures: ""
+models: []

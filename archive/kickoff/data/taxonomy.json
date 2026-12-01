@@ -1,0 +1,948 @@
+{
+  "version": "0.1",
+  "updated": "2026-11-30",
+  "library": "trash_and_objects",
+  "groups": [
+    {
+      "id": "packaging",
+      "name": "Packaging",
+      "estimate": {
+        "base_models": 400,
+        "items": 550000
+      },
+      "categories": [
+        {
+          "id": "drink_containers",
+          "name": "Drink containers",
+          "examples": [
+            "Cans",
+            "bottles",
+            "cups",
+            "juice boxes"
+          ]
+        },
+        {
+          "id": "food_packaging",
+          "name": "Food packaging",
+          "examples": [
+            "Wrappers",
+            "chip bags",
+            "pizza boxes",
+            "egg cartons"
+          ]
+        },
+        {
+          "id": "household_product_packaging",
+          "name": "Household product packaging",
+          "examples": [
+            "Detergent jugs",
+            "spray bottles",
+            "aerosol cans"
+          ]
+        },
+        {
+          "id": "shipping_and_bulk_packaging",
+          "name": "Shipping and bulk packaging",
+          "examples": [
+            "Cardboard boxes",
+            "pallets",
+            "styrofoam",
+            "bubble wrap"
+          ]
+        },
+        {
+          "id": "paper_and_print",
+          "name": "Paper and print",
+          "examples": [
+            "Newspapers",
+            "magazines",
+            "books",
+            "mail"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "appliances_and_electronics",
+      "name": "Appliances and electronics",
+      "estimate": {
+        "base_models": 350,
+        "items": 18000
+      },
+      "categories": [
+        {
+          "id": "large_appliances",
+          "name": "Large appliances",
+          "examples": [
+            "Fridges",
+            "stoves",
+            "washers",
+            "dryers"
+          ]
+        },
+        {
+          "id": "small_appliances",
+          "name": "Small appliances",
+          "examples": [
+            "Toasters",
+            "blenders",
+            "microwaves"
+          ]
+        },
+        {
+          "id": "heating_and_cooling",
+          "name": "Heating and cooling",
+          "examples": [
+            "Window ACs",
+            "fans",
+            "space heaters"
+          ]
+        },
+        {
+          "id": "tvs_and_screens",
+          "name": "TVs and screens",
+          "examples": [
+            "CRT consoles",
+            "portables",
+            "flatscreens"
+          ]
+        },
+        {
+          "id": "computers_and_phones",
+          "name": "Computers and phones",
+          "examples": [
+            "Desktops",
+            "monitors",
+            "keyboards",
+            "cell phones"
+          ]
+        },
+        {
+          "id": "audio_and_media",
+          "name": "Audio and media",
+          "examples": [
+            "Radios",
+            "speakers",
+            "VHS tapes",
+            "records"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "name": "Home",
+      "estimate": {
+        "base_models": 800,
+        "items": 70000
+      },
+      "categories": [
+        {
+          "id": "seating",
+          "name": "Seating",
+          "examples": [
+            "Couches",
+            "recliners",
+            "kitchen chairs"
+          ]
+        },
+        {
+          "id": "beds_and_mattresses",
+          "name": "Beds and mattresses",
+          "examples": [
+            "Mattresses",
+            "box springs",
+            "bed frames"
+          ]
+        },
+        {
+          "id": "tables_and_dressers",
+          "name": "Tables and dressers",
+          "examples": [
+            "Coffee tables",
+            "dressers",
+            "shelving"
+          ]
+        },
+        {
+          "id": "kitchenware_and_dishes",
+          "name": "Kitchenware and dishes",
+          "examples": [
+            "Pots",
+            "pans",
+            "plates",
+            "utensils"
+          ]
+        },
+        {
+          "id": "decor_and_celebration",
+          "name": "Decor and celebration",
+          "examples": [
+            "Frames",
+            "mirrors",
+            "clocks",
+            "holiday and party decorations"
+          ]
+        },
+        {
+          "id": "linens_and_soft_goods",
+          "name": "Linens and soft goods",
+          "examples": [
+            "Blankets",
+            "pillows",
+            "curtains",
+            "rugs"
+          ]
+        },
+        {
+          "id": "baby_and_kids_gear",
+          "name": "Baby and kids gear",
+          "examples": [
+            "Car seats",
+            "cribs",
+            "high chairs",
+            "playpens"
+          ]
+        },
+        {
+          "id": "cleaning_and_janitorial",
+          "name": "Cleaning and janitorial",
+          "examples": [
+            "Mops",
+            "brooms",
+            "vacuums",
+            "laundry baskets"
+          ]
+        },
+        {
+          "id": "hobby_and_craft",
+          "name": "Hobby and craft",
+          "examples": [
+            "Sewing machines",
+            "yarn",
+            "model kits",
+            "scrapbooks"
+          ]
+        },
+        {
+          "id": "collectibles_and_memorabilia",
+          "name": "Collectibles and memorabilia",
+          "examples": [
+            "Trophies",
+            "figurines",
+            "snow globes",
+            "bobbleheads"
+          ]
+        },
+        {
+          "id": "pantry_and_groceries",
+          "name": "Pantry and groceries",
+          "examples": [
+            "Canned goods",
+            "cereal boxes",
+            "water jugs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "personal",
+      "name": "Personal",
+      "estimate": {
+        "base_models": 400,
+        "items": 50000
+      },
+      "categories": [
+        {
+          "id": "clothing_and_shoes",
+          "name": "Clothing and shoes",
+          "examples": [
+            "Jackets",
+            "boots",
+            "sneakers",
+            "hats"
+          ]
+        },
+        {
+          "id": "luggage_and_bags",
+          "name": "Luggage and bags",
+          "examples": [
+            "Suitcases",
+            "backpacks",
+            "duffels",
+            "purses"
+          ]
+        },
+        {
+          "id": "bathroom_and_personal_care",
+          "name": "Bathroom and personal care",
+          "examples": [
+            "Toothbrushes",
+            "razors",
+            "hair dryers",
+            "makeup"
+          ]
+        },
+        {
+          "id": "personal_effects",
+          "name": "Personal effects",
+          "examples": [
+            "Keys",
+            "wallets",
+            "glasses",
+            "photos",
+            "jewelry"
+          ]
+        },
+        {
+          "id": "vice",
+          "name": "Vice",
+          "examples": [
+            "Cigarette butts",
+            "ashtrays",
+            "lighters",
+            "lottery tickets"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vehicles",
+      "name": "Vehicles",
+      "estimate": {
+        "base_models": 720,
+        "items": 45000
+      },
+      "categories": [
+        {
+          "id": "car_body_panels",
+          "name": "Car body panels",
+          "examples": [
+            "Doors",
+            "hoods",
+            "bumpers",
+            "fenders"
+          ]
+        },
+        {
+          "id": "wheels_and_tires",
+          "name": "Wheels and tires",
+          "examples": [
+            "Tires",
+            "rims",
+            "hubcaps"
+          ]
+        },
+        {
+          "id": "engine_and_mechanical",
+          "name": "Engine and mechanical",
+          "examples": [
+            "Engine blocks",
+            "radiators",
+            "alternators",
+            "batteries"
+          ]
+        },
+        {
+          "id": "car_interiors",
+          "name": "Car interiors",
+          "examples": [
+            "Seats",
+            "dashboards",
+            "steering wheels"
+          ]
+        },
+        {
+          "id": "bikes_and_small_wheeled",
+          "name": "Bikes and small wheeled",
+          "examples": [
+            "Bikes",
+            "shopping carts",
+            "strollers",
+            "wheelbarrows"
+          ]
+        },
+        {
+          "id": "automotive_consumables",
+          "name": "Automotive consumables",
+          "examples": [
+            "Oil jugs",
+            "antifreeze",
+            "filters",
+            "air fresheners"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "building_materials",
+      "name": "Building materials",
+      "estimate": {
+        "base_models": 300,
+        "items": 10000
+      },
+      "categories": [
+        {
+          "id": "lumber_and_wood",
+          "name": "Lumber and wood",
+          "examples": [
+            "Boards",
+            "plywood",
+            "railroad ties"
+          ]
+        },
+        {
+          "id": "metal_and_roofing",
+          "name": "Metal and roofing",
+          "examples": [
+            "Sheet metal",
+            "corrugated panels",
+            "shingles"
+          ]
+        },
+        {
+          "id": "masonry_and_concrete",
+          "name": "Masonry and concrete",
+          "examples": [
+            "Bricks",
+            "cinder blocks",
+            "concrete chunks"
+          ]
+        },
+        {
+          "id": "doors_windows_and_glass",
+          "name": "Doors, windows and glass",
+          "examples": [
+            "Interior doors",
+            "window frames",
+            "glass panes"
+          ]
+        },
+        {
+          "id": "fencing_and_gates",
+          "name": "Fencing and gates",
+          "examples": [
+            "Chain-link",
+            "picket fence",
+            "gates"
+          ]
+        },
+        {
+          "id": "fasteners_and_binding",
+          "name": "Fasteners and binding",
+          "examples": [
+            "Rope",
+            "chains",
+            "bungee cords",
+            "padlocks",
+            "duct tape"
+          ]
+        },
+        {
+          "id": "interior_finishes",
+          "name": "Interior finishes",
+          "examples": [
+            "Carpet rolls",
+            "linoleum",
+            "drywall",
+            "insulation",
+            "blinds"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home_systems_and_utilities",
+      "name": "Home systems and utilities",
+      "estimate": {
+        "base_models": 200,
+        "items": 6000
+      },
+      "categories": [
+        {
+          "id": "fixtures_and_plumbing",
+          "name": "Fixtures and plumbing",
+          "examples": [
+            "Toilets",
+            "bathtubs",
+            "sinks",
+            "water heaters"
+          ]
+        },
+        {
+          "id": "electrical_and_lighting",
+          "name": "Electrical and lighting",
+          "examples": [
+            "Lamps",
+            "light fixtures",
+            "extension cords",
+            "breaker boxes"
+          ]
+        },
+        {
+          "id": "utilities_and_antennas",
+          "name": "Utilities and antennas",
+          "examples": [
+            "Satellite dishes",
+            "TV antennas",
+            "meters",
+            "mailboxes"
+          ]
+        },
+        {
+          "id": "mobile_home_and_rv_parts",
+          "name": "Mobile home and RV parts",
+          "examples": [
+            "Skirting",
+            "wooden steps",
+            "hitches",
+            "awnings"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tools_and_industrial",
+      "name": "Tools and industrial",
+      "estimate": {
+        "base_models": 600,
+        "items": 30000
+      },
+      "categories": [
+        {
+          "id": "hand_tools",
+          "name": "Hand tools",
+          "examples": [
+            "Wrenches",
+            "hammers",
+            "shovels",
+            "saws"
+          ]
+        },
+        {
+          "id": "power_tools_and_machinery",
+          "name": "Power tools and machinery",
+          "examples": [
+            "Drills",
+            "circular saws",
+            "bench grinders"
+          ]
+        },
+        {
+          "id": "paint_and_chemicals",
+          "name": "Paint and chemicals",
+          "examples": [
+            "Paint cans",
+            "solvent jugs",
+            "spray paint"
+          ]
+        },
+        {
+          "id": "drums_barrels_and_tanks",
+          "name": "Drums, barrels and tanks",
+          "examples": [
+            "Oil drums",
+            "propane tanks",
+            "water tanks"
+          ]
+        },
+        {
+          "id": "crates_bins_and_buckets",
+          "name": "Crates, bins and buckets",
+          "examples": [
+            "Milk crates",
+            "totes",
+            "5-gallon buckets"
+          ]
+        },
+        {
+          "id": "scrap_and_salvage",
+          "name": "Scrap and salvage",
+          "examples": [
+            "Wire spools",
+            "copper bundles",
+            "rebar",
+            "scrap piles"
+          ]
+        },
+        {
+          "id": "construction_and_roadwork",
+          "name": "Construction and roadwork",
+          "examples": [
+            "Cones",
+            "barriers",
+            "sawhorses",
+            "portable cement mixers"
+          ]
+        },
+        {
+          "id": "industrial_components",
+          "name": "Industrial components",
+          "examples": [
+            "Motors",
+            "pumps",
+            "compressors",
+            "gears",
+            "valves"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yard",
+      "name": "Yard",
+      "estimate": {
+        "base_models": 300,
+        "items": 12000
+      },
+      "categories": [
+        {
+          "id": "lawn_ornaments",
+          "name": "Lawn ornaments",
+          "examples": [
+            "Flamingos",
+            "gnomes",
+            "birdbaths"
+          ]
+        },
+        {
+          "id": "patio_furniture_and_grills",
+          "name": "Patio furniture and grills",
+          "examples": [
+            "Lawn chairs",
+            "plastic tables",
+            "grills"
+          ]
+        },
+        {
+          "id": "garden_and_lawn_care",
+          "name": "Garden and lawn care",
+          "examples": [
+            "Hoses",
+            "planters",
+            "mowers",
+            "rakes"
+          ]
+        },
+        {
+          "id": "pools_and_play_equipment",
+          "name": "Pools and play equipment",
+          "examples": [
+            "Kiddie pools",
+            "swing sets",
+            "trampolines"
+          ]
+        },
+        {
+          "id": "sheds_and_small_structures",
+          "name": "Sheds and small structures",
+          "examples": [
+            "Doghouses",
+            "playhouses",
+            "small greenhouse frames"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rural_and_sporting",
+      "name": "Rural and sporting",
+      "estimate": {
+        "base_models": 350,
+        "items": 14000
+      },
+      "categories": [
+        {
+          "id": "pets_and_animals",
+          "name": "Pets and animals",
+          "examples": [
+            "Kennels",
+            "litter boxes",
+            "aquariums",
+            "chicken coops"
+          ]
+        },
+        {
+          "id": "camping",
+          "name": "Camping",
+          "examples": [
+            "Tents",
+            "sleeping bags",
+            "lanterns",
+            "camp stoves"
+          ]
+        },
+        {
+          "id": "hunting_and_fishing",
+          "name": "Hunting and fishing",
+          "examples": [
+            "Tackle boxes",
+            "rods",
+            "decoys",
+            "deer stands"
+          ]
+        },
+        {
+          "id": "farm_and_ranch",
+          "name": "Farm and ranch",
+          "examples": [
+            "Hay bales",
+            "troughs",
+            "feed sacks",
+            "tractor parts"
+          ]
+        },
+        {
+          "id": "marine_and_boating",
+          "name": "Marine and boating",
+          "examples": [
+            "Buoys",
+            "anchors",
+            "nets",
+            "life jackets",
+            "outboard motors"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "leisure",
+      "name": "Leisure",
+      "estimate": {
+        "base_models": 500,
+        "items": 40000
+      },
+      "categories": [
+        {
+          "id": "toys",
+          "name": "Toys",
+          "examples": [
+            "Dolls",
+            "balls",
+            "trikes",
+            "board games"
+          ]
+        },
+        {
+          "id": "sports_and_recreation",
+          "name": "Sports and recreation",
+          "examples": [
+            "Bats",
+            "helmets",
+            "skateboards",
+            "golf clubs"
+          ]
+        },
+        {
+          "id": "musical_instruments",
+          "name": "Musical instruments",
+          "examples": [
+            "Guitars",
+            "drum kits",
+            "keyboards",
+            "pianos"
+          ]
+        },
+        {
+          "id": "arcade_and_coin_op",
+          "name": "Arcade and coin-op",
+          "examples": [
+            "Pinball machines",
+            "arcade cabinets",
+            "jukeboxes"
+          ]
+        },
+        {
+          "id": "fitness_equipment",
+          "name": "Fitness equipment",
+          "examples": [
+            "Treadmills",
+            "weight benches",
+            "exercise bikes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "commercial_and_public",
+      "name": "Commercial and public",
+      "estimate": {
+        "base_models": 600,
+        "items": 60000
+      },
+      "categories": [
+        {
+          "id": "office_and_school",
+          "name": "Office and school",
+          "examples": [
+            "Filing cabinets",
+            "desks",
+            "office chairs",
+            "lockers"
+          ]
+        },
+        {
+          "id": "medical",
+          "name": "Medical",
+          "examples": [
+            "Wheelchairs",
+            "IV stands",
+            "pill bottles"
+          ]
+        },
+        {
+          "id": "signage_and_street_furniture",
+          "name": "Signage and street furniture",
+          "examples": [
+            "Street signs",
+            "license plates",
+            "benches"
+          ]
+        },
+        {
+          "id": "retail_and_commercial",
+          "name": "Retail and commercial",
+          "examples": [
+            "Mannequins",
+            "shopping displays",
+            "cash registers"
+          ]
+        },
+        {
+          "id": "restaurant_equipment",
+          "name": "Restaurant equipment",
+          "examples": [
+            "Fryers",
+            "steel counters",
+            "booth seats"
+          ]
+        },
+        {
+          "id": "memorial_and_religious",
+          "name": "Memorial and religious",
+          "examples": [
+            "Roadside crosses",
+            "candles",
+            "plastic flowers"
+          ]
+        },
+        {
+          "id": "telecom",
+          "name": "Telecom",
+          "examples": [
+            "Payphones",
+            "CB radios",
+            "cable spools",
+            "junction boxes"
+          ]
+        },
+        {
+          "id": "roadside_attractions_and_found_art",
+          "name": "Roadside attractions and found art",
+          "examples": [
+            "Small fiberglass statues",
+            "novelty signs",
+            "mosaics"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "survival_and_hazard",
+      "name": "Survival and hazard",
+      "estimate": {
+        "base_models": 300,
+        "items": 12000
+      },
+      "categories": [
+        {
+          "id": "military_and_survival",
+          "name": "Military and survival",
+          "examples": [
+            "Ammo crates",
+            "gas masks",
+            "helmets",
+            "sandbags"
+          ]
+        },
+        {
+          "id": "hazardous_waste",
+          "name": "Hazardous waste",
+          "examples": [
+            "Chemical drums",
+            "batteries",
+            "needles"
+          ]
+        },
+        {
+          "id": "organic",
+          "name": "Organic",
+          "examples": [
+            "Food scraps",
+            "bones",
+            "dead plants"
+          ]
+        },
+        {
+          "id": "energy",
+          "name": "Energy",
+          "examples": [
+            "Generators",
+            "solar panels",
+            "fuel cans"
+          ]
+        },
+        {
+          "id": "science_and_lab",
+          "name": "Science and lab",
+          "examples": [
+            "Beakers",
+            "lab benches",
+            "specimen jars"
+          ]
+        },
+        {
+          "id": "security",
+          "name": "Security",
+          "examples": [
+            "Safes",
+            "cameras",
+            "alarm boxes",
+            "padlocked gates"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ground_and_waste",
+      "name": "Ground and waste",
+      "estimate": {
+        "base_models": 250,
+        "items": 30000
+      },
+      "categories": [
+        {
+          "id": "micro_litter_and_ground_scatter",
+          "name": "Micro-litter and ground scatter",
+          "examples": [
+            "Bottle caps",
+            "pull-tabs",
+            "glass shards",
+            "screws",
+            "receipts"
+          ]
+        },
+        {
+          "id": "waste_containers",
+          "name": "Waste containers",
+          "examples": [
+            "Dumpsters",
+            "trash cans",
+            "recycling bins",
+            "trash bags"
+          ]
+        }
+      ]
+    }
+  ]
+}

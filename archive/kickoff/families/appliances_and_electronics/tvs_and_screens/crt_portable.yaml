@@ -1,0 +1,17 @@
+family: crt_portable
+name: CRT portable
+group: Appliances and electronics
+category: TVs and screens
+size_class: two-hand
+material: plastic, glass
+tri_budget: ""
+anatomy: small boxy body, screen bulge, carry handle, telescoping antenna
+proportions: ""
+geometry: ""
+texture_only: ""
+drop: ""
+must_haves: carry handle, small bulged screen
+params: ""
+states: ""
+known_failures: ""
+models: []

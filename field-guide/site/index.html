@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel Trash Field Guide</title>
+<meta name="description" content="How realistic, game-ready low-poly trash models are made, one small live demo at a time.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&display=optional" rel="stylesheet">
+<script>{ // known before the first paint, so nothing jumps
+let s = {}; try { s = JSON.parse(localStorage.getItem("pt-settings") || "{}") || {}; } catch {}
+const d = document.documentElement.dataset;
+d.rail = s.railGallery || "open"; if (s.theme && s.theme !== "auto") d.theme = s.theme;
+}</script>
+<link rel="stylesheet" href="app/shell.css">
+</head>
+<body class="page-gallery">
+<div class="app">
+  <aside id="rail" aria-label="Sections"></aside>
+  <main></main>
+</div>
+<script src="strategies.js"></script>
+<script type="module" src="app/gallery.js"></script>
+</body>
+</html>

@@ -1,0 +1,902 @@
+[
+  {
+    "id": "generators-not-one-offs",
+    "group": "gen",
+    "groupName": "Generation",
+    "title": "Generators, not one-offs",
+    "description": "30 to 50 parametric builders; the catalog is parameters plus variants.",
+    "kind": "model",
+    "example": "One can generator, three parameter sets"
+  },
+  {
+    "id": "families-by-construction",
+    "group": "gen",
+    "groupName": "Generation",
+    "title": "Families by construction",
+    "description": "Lathe, extrude, sheet and assembly cover most trash.",
+    "kind": "model",
+    "example": "One item per family"
+  },
+  {
+    "id": "spec-as-a-recipe",
+    "group": "gen",
+    "groupName": "Generation",
+    "title": "Spec as a recipe",
+    "description": "Specs read like `lathe(profile, 8) + crush(0.3)`.",
+    "kind": "spec",
+    "example": "Recipe text beside its model"
+  },
+  {
+    "id": "spec-inheritance",
+    "group": "gen",
+    "groupName": "Generation",
+    "title": "Spec inheritance",
+    "description": "Child specs override only what differs.",
+    "kind": "spec",
+    "example": "Soda can parent, energy drink child"
+  },
+  {
+    "id": "shared-parts-library",
+    "group": "gen",
+    "groupName": "Generation",
+    "title": "Shared parts library",
+    "description": "Caps, nozzles, handles and tabs reused everywhere.",
+    "kind": "model",
+    "example": "A labeled parts tray"
+  },
+  {
+    "id": "identifying-features",
+    "group": "gen",
+    "groupName": "Generation",
+    "title": "Identifying features",
+    "description": "The 2 to 3 features that make it recognizable.",
+    "kind": "render",
+    "example": "Spray can with key features called out"
+  },
+  {
+    "id": "seeded-and-deterministic",
+    "group": "gen",
+    "groupName": "Generation",
+    "title": "Seeded and deterministic",
+    "description": "Same seed, same model, every time.",
+    "kind": "model",
+    "example": "Seed slider with repeatable variants"
+  },
+  {
+    "id": "spec-is-the-source-of-truth",
+    "group": "gen",
+    "groupName": "Generation",
+    "title": "Spec is the source of truth",
+    "description": "GLB is just an export; regenerate anytime.",
+    "kind": "spec",
+    "example": "Edit a field, the model rebuilds"
+  },
+  {
+    "id": "golden-set",
+    "group": "gen",
+    "groupName": "Generation",
+    "title": "Golden set",
+    "description": "One approved exemplar per family.",
+    "kind": "render",
+    "example": "A shelf of exemplars"
+  },
+  {
+    "id": "allowed-operations-only",
+    "group": "gen",
+    "groupName": "Generation",
+    "title": "Allowed operations only",
+    "description": "Extrude, inset, bevel, lathe, mirror. No booleans.",
+    "kind": "model",
+    "example": "Boolean hole vs inset, wireframes"
+  },
+  {
+    "id": "easiest-families-first",
+    "group": "gen",
+    "groupName": "Generation",
+    "title": "Easiest families first",
+    "description": "Lathe, then box, then sheet, then assembly.",
+    "kind": "diagram",
+    "example": "Build-order ladder"
+  },
+  {
+    "id": "spec-evolution",
+    "group": "gen",
+    "groupName": "Generation",
+    "title": "Spec evolution",
+    "description": "Mutate a spec, score the results, keep the best.",
+    "kind": "render",
+    "example": "Six mutations with scores"
+  },
+  {
+    "id": "triangle-budgets-by-size",
+    "group": "style",
+    "groupName": "Style contract",
+    "title": "Triangle budgets by size",
+    "description": "Tiny 50–150, small 150–500, medium 500–1,500.",
+    "kind": "model",
+    "example": "Cap, bottle and crate at budget"
+  },
+  {
+    "id": "units-and-orientation",
+    "group": "style",
+    "groupName": "Style contract",
+    "title": "Units and orientation",
+    "description": "1 unit = 1 m, Y-up, pivot at bottom center.",
+    "kind": "model",
+    "example": "Can on a 1 m grid with pivot"
+  },
+  {
+    "id": "segment-counts",
+    "group": "style",
+    "groupName": "Style contract",
+    "title": "Segment counts",
+    "description": "6 to 8 sides for small round things, 10 to 12 for medium.",
+    "kind": "model",
+    "example": "One can at 5 to 24 segments"
+  },
+  {
+    "id": "material-budget-per-item",
+    "group": "style",
+    "groupName": "Style contract",
+    "title": "Material budget per item",
+    "description": "One texture set, two or three material zones.",
+    "kind": "render",
+    "example": "Lean vs over-split materials"
+  },
+  {
+    "id": "hard-and-soft-edges",
+    "group": "style",
+    "groupName": "Style contract",
+    "title": "Hard and soft edges",
+    "description": "Split normals: round sides, crisp rims.",
+    "kind": "model",
+    "example": "Smooth vs flat vs split normals"
+  },
+  {
+    "id": "single-chamfer-bevels",
+    "group": "style",
+    "groupName": "Style contract",
+    "title": "Single-chamfer bevels",
+    "description": "One small bevel catches a highlight.",
+    "kind": "model",
+    "example": "Crate with and without a bevel"
+  },
+  {
+    "id": "readable-labels",
+    "group": "style",
+    "groupName": "Style contract",
+    "title": "Readable labels",
+    "description": "Labels sized and contrasted to read at game distance.",
+    "kind": "render",
+    "example": "One label at 2, 10 and 30 m"
+  },
+  {
+    "id": "texel-density-standard",
+    "group": "tex",
+    "groupName": "Texturing and materials",
+    "title": "Texel density standard",
+    "description": "Same texture resolution per meter on every asset.",
+    "kind": "texture",
+    "example": "Checker map across three assets"
+  },
+  {
+    "id": "pbr-material-library",
+    "group": "tex",
+    "groupName": "Texturing and materials",
+    "title": "PBR material library",
+    "description": "Standard metal, plastic, cardboard and glass setups.",
+    "kind": "render",
+    "example": "Material spheres per type"
+  },
+  {
+    "id": "trim-sheets-and-atlases",
+    "group": "tex",
+    "groupName": "Texturing and materials",
+    "title": "Trim sheets and atlases",
+    "description": "Shared texture strips cover many items efficiently.",
+    "kind": "texture",
+    "example": "One trim sheet on five items"
+  },
+  {
+    "id": "normal-maps-from-high-poly",
+    "group": "tex",
+    "groupName": "Texturing and materials",
+    "title": "Normal maps from high poly",
+    "description": "Fine detail comes from the bake, not triangles.",
+    "kind": "model",
+    "example": "High poly, low poly, baked result"
+  },
+  {
+    "id": "detail-split-rule",
+    "group": "tex",
+    "groupName": "Texturing and materials",
+    "title": "Detail split rule",
+    "description": "Outline in the mesh, bumps in normals, print in color.",
+    "kind": "model",
+    "example": "Can color-coded by where detail lives"
+  },
+  {
+    "id": "decals",
+    "group": "tex",
+    "groupName": "Texturing and materials",
+    "title": "Decals",
+    "description": "Labels, grime and stains layered on base materials.",
+    "kind": "render",
+    "example": "Clean crate, then decals added"
+  },
+  {
+    "id": "mipmap-safe-detail",
+    "group": "tex",
+    "groupName": "Texturing and materials",
+    "title": "Mipmap-safe detail",
+    "description": "Details stay readable as textures shrink.",
+    "kind": "texture",
+    "example": "One label across mip levels"
+  },
+  {
+    "id": "channel-packed-textures",
+    "group": "tex",
+    "groupName": "Texturing and materials",
+    "title": "Channel-packed textures",
+    "description": "AO, roughness and metal in one RGB map.",
+    "kind": "texture",
+    "example": "Three maps and the packed result"
+  },
+  {
+    "id": "roughness-carries-the-material",
+    "group": "tex",
+    "groupName": "Texturing and materials",
+    "title": "Roughness carries the material",
+    "description": "Roughness, more than color, sells what it's made of.",
+    "kind": "render",
+    "example": "One object, only roughness changes"
+  },
+  {
+    "id": "curvature-based-edge-wear",
+    "group": "tex",
+    "groupName": "Texturing and materials",
+    "title": "Curvature-based edge wear",
+    "description": "Wear lands on rims and corners automatically.",
+    "kind": "texture",
+    "example": "Curvature map and resulting wear"
+  },
+  {
+    "id": "shared-uv-layout-per-family",
+    "group": "tex",
+    "groupName": "Texturing and materials",
+    "title": "Shared UV layout per family",
+    "description": "A new brand is just a new label texture.",
+    "kind": "model",
+    "example": "One can wearing five labels"
+  },
+  {
+    "id": "tint-masks",
+    "group": "tex",
+    "groupName": "Texturing and materials",
+    "title": "Tint masks",
+    "description": "One texture set, many colorways.",
+    "kind": "model",
+    "example": "A bucket in six colors"
+  },
+  {
+    "id": "uv-seams-on-hard-edges",
+    "group": "tex",
+    "groupName": "Texturing and materials",
+    "title": "UV seams on hard edges",
+    "description": "Clean bakes and no extra vertices.",
+    "kind": "model",
+    "example": "Aligned vs random seams"
+  },
+  {
+    "id": "standard-tangent-space",
+    "group": "tex",
+    "groupName": "Texturing and materials",
+    "title": "Standard tangent space",
+    "description": "MikkTSpace so normal maps match in every engine.",
+    "kind": "render",
+    "example": "Correct vs mismatched tangents"
+  },
+  {
+    "id": "silhouette-first",
+    "group": "geo",
+    "groupName": "Geometry technique",
+    "title": "Silhouette first",
+    "description": "Spend triangles on the outline, not flat faces.",
+    "kind": "model",
+    "example": "Detail on outline vs on faces"
+  },
+  {
+    "id": "count-vertices-not-triangles",
+    "group": "geo",
+    "groupName": "Geometry technique",
+    "title": "Count vertices, not triangles",
+    "description": "Seams and hard edges split vertices; that's the real cost.",
+    "kind": "model",
+    "example": "Same crate, two vertex counts"
+  },
+  {
+    "id": "no-sliver-triangles",
+    "group": "geo",
+    "groupName": "Geometry technique",
+    "title": "No sliver triangles",
+    "description": "Long thin triangles shade badly and render slowly.",
+    "kind": "model",
+    "example": "Slivers in red, then fixed"
+  },
+  {
+    "id": "cutout-planes",
+    "group": "geo",
+    "groupName": "Geometry technique",
+    "title": "Cutout planes",
+    "description": "Rings, wire and chain-link as alpha planes.",
+    "kind": "model",
+    "example": "Six-pack rings: plane vs mesh"
+  },
+  {
+    "id": "double-sided-planes",
+    "group": "geo",
+    "groupName": "Geometry technique",
+    "title": "Double-sided planes",
+    "description": "Paper and bags render from both sides.",
+    "kind": "model",
+    "example": "Newspaper seen from behind"
+  },
+  {
+    "id": "no-hidden-faces",
+    "group": "geo",
+    "groupName": "Geometry technique",
+    "title": "No hidden faces",
+    "description": "Trash gets flipped, so bottoms are finished.",
+    "kind": "model",
+    "example": "Flipped box with and without bottom"
+  },
+  {
+    "id": "baked-ambient-occlusion",
+    "group": "geo",
+    "groupName": "Geometry technique",
+    "title": "Baked ambient occlusion",
+    "description": "Contact shading baked into the texture.",
+    "kind": "model",
+    "example": "Crate pile with and without AO"
+  },
+  {
+    "id": "wind-mask",
+    "group": "geo",
+    "groupName": "Geometry technique",
+    "title": "Wind mask",
+    "description": "Vertex colors drive shader flutter on tarps and bags.",
+    "kind": "model",
+    "example": "Tarp flapping, mask shown"
+  },
+  {
+    "id": "deformable-variant",
+    "group": "geo",
+    "groupName": "Geometry technique",
+    "title": "Deformable variant",
+    "description": "Even topology for items that crush in-game.",
+    "kind": "model",
+    "example": "Sparse vs even can, crushed"
+  },
+  {
+    "id": "grounding-details",
+    "group": "geo",
+    "groupName": "Geometry technique",
+    "title": "Grounding details",
+    "description": "Contact shadow, slight sink, dirt ring.",
+    "kind": "render",
+    "example": "Floating vs grounded tire"
+  },
+  {
+    "id": "damage-post-pass",
+    "group": "var",
+    "groupName": "Variants and weathering",
+    "title": "Damage post-pass",
+    "description": "Seeded crush, dent, tear and rust after the base model.",
+    "kind": "model",
+    "example": "One can, five damage states"
+  },
+  {
+    "id": "material-based-damage",
+    "group": "var",
+    "groupName": "Variants and weathering",
+    "title": "Material-based damage",
+    "description": "Cardboard folds, metal crumples, glass shatters.",
+    "kind": "model",
+    "example": "One damage per material"
+  },
+  {
+    "id": "damage-where-it-happens",
+    "group": "var",
+    "groupName": "Variants and weathering",
+    "title": "Damage where it happens",
+    "description": "Rims dent, bottoms rust, the sun side fades.",
+    "kind": "render",
+    "example": "Bucket damage heat map"
+  },
+  {
+    "id": "decay-axis",
+    "group": "var",
+    "groupName": "Variants and weathering",
+    "title": "Decay axis",
+    "description": "An age value from new to ruined.",
+    "kind": "model",
+    "example": "Chip bag with an age slider"
+  },
+  {
+    "id": "states-and-pieces",
+    "group": "var",
+    "groupName": "Variants and weathering",
+    "title": "States and pieces",
+    "description": "Open and closed versions, pre-broken pieces.",
+    "kind": "model",
+    "example": "Bottle to shards"
+  },
+  {
+    "id": "era-as-a-parameter",
+    "group": "var",
+    "groupName": "Variants and weathering",
+    "title": "Era as a parameter",
+    "description": "Same generator, different decade.",
+    "kind": "model",
+    "example": "One can across four decades"
+  },
+  {
+    "id": "litter-clusters",
+    "group": "var",
+    "groupName": "Variants and weathering",
+    "title": "Litter clusters",
+    "description": "Tiny items merged into scatter patches.",
+    "kind": "model",
+    "example": "A litter patch as one mesh"
+  },
+  {
+    "id": "collision-proxies",
+    "group": "game",
+    "groupName": "Game readiness",
+    "title": "Collision proxies",
+    "description": "A simple collision shape with every model.",
+    "kind": "model",
+    "example": "Cart with its hull overlaid"
+  },
+  {
+    "id": "gameplay-metadata",
+    "group": "game",
+    "groupName": "Game readiness",
+    "title": "Gameplay metadata",
+    "description": "Material, mass, flammable, breakable, sound.",
+    "kind": "spec",
+    "example": "Microwave metadata block"
+  },
+  {
+    "id": "weight-distribution",
+    "group": "game",
+    "groupName": "Game readiness",
+    "title": "Weight distribution",
+    "description": "Real center of mass for tipping and rolling.",
+    "kind": "model",
+    "example": "Spray can tipping"
+  },
+  {
+    "id": "rest-poses",
+    "group": "game",
+    "groupName": "Game readiness",
+    "title": "Rest poses",
+    "description": "Stable lying orientations per item.",
+    "kind": "model",
+    "example": "Bottle in three rest poses"
+  },
+  {
+    "id": "salvage-graph",
+    "group": "game",
+    "groupName": "Game readiness",
+    "title": "Salvage graph",
+    "description": "What each item scraps into, ready for crafting.",
+    "kind": "diagram",
+    "example": "Microwave to metal, glass, wire"
+  },
+  {
+    "id": "containers",
+    "group": "game",
+    "groupName": "Game readiness",
+    "title": "Containers",
+    "description": "Bins and boxes get an interior volume and opening.",
+    "kind": "model",
+    "example": "Bin with items inside"
+  },
+  {
+    "id": "pile-generation",
+    "group": "game",
+    "groupName": "Game readiness",
+    "title": "Pile generation",
+    "description": "Physics-settled heaps saved as new assets.",
+    "kind": "model",
+    "example": "Forty items settle into a heap"
+  },
+  {
+    "id": "attach-points",
+    "group": "game",
+    "groupName": "Game readiness",
+    "title": "Attach points",
+    "description": "Sockets: lid to bucket, bag to hook.",
+    "kind": "model",
+    "example": "Lid snapping onto a bucket"
+  },
+  {
+    "id": "shared-materials",
+    "group": "game",
+    "groupName": "Game readiness",
+    "title": "Shared materials",
+    "description": "Fewer materials means fewer draw calls.",
+    "kind": "data",
+    "example": "Draw calls: shared vs unique"
+  },
+  {
+    "id": "lods-and-billboards",
+    "group": "game",
+    "groupName": "Game readiness",
+    "title": "LODs and billboards",
+    "description": "Lighter stand-ins at a distance.",
+    "kind": "model",
+    "example": "Tire LODs by camera distance"
+  },
+  {
+    "id": "companion-ground-kit",
+    "group": "game",
+    "groupName": "Game readiness",
+    "title": "Companion ground kit",
+    "description": "Matching dirt, gravel, asphalt and sand.",
+    "kind": "texture",
+    "example": "Four tiling ground materials"
+  },
+  {
+    "id": "automated-gates",
+    "group": "qa",
+    "groupName": "QA and pipeline",
+    "title": "Automated gates",
+    "description": "Budget, normals, pivot and size checked on build.",
+    "kind": "data",
+    "example": "Gate report for one asset"
+  },
+  {
+    "id": "silhouette-test",
+    "group": "qa",
+    "groupName": "QA and pipeline",
+    "title": "Silhouette test",
+    "description": "An unrecognizable silhouette fails.",
+    "kind": "render",
+    "example": "32 px silhouettes, pass and fail"
+  },
+  {
+    "id": "blind-id-test",
+    "group": "qa",
+    "groupName": "QA and pipeline",
+    "title": "Blind ID test",
+    "description": "Claude names the object without seeing the spec.",
+    "kind": "render",
+    "example": "Render, blind guess and score"
+  },
+  {
+    "id": "photo-match-test",
+    "group": "qa",
+    "groupName": "QA and pipeline",
+    "title": "Photo match test",
+    "description": "Render beside its reference photo, same angle.",
+    "kind": "render",
+    "example": "Spray can vs its photo"
+  },
+  {
+    "id": "grayscale-value-check",
+    "group": "qa",
+    "groupName": "QA and pipeline",
+    "title": "Grayscale value check",
+    "description": "Items read by light and dark, not hue alone.",
+    "kind": "render",
+    "example": "A set in color and in gray"
+  },
+  {
+    "id": "lighting-rigs",
+    "group": "qa",
+    "groupName": "QA and pipeline",
+    "title": "Lighting rigs",
+    "description": "Check under noon, dusk and night.",
+    "kind": "render",
+    "example": "One item, three rigs"
+  },
+  {
+    "id": "lineup-scene",
+    "group": "qa",
+    "groupName": "QA and pipeline",
+    "title": "Lineup scene",
+    "description": "Everything in a row next to a human for scale.",
+    "kind": "render",
+    "example": "Twenty items lined up"
+  },
+  {
+    "id": "golden-set-regression",
+    "group": "qa",
+    "groupName": "QA and pipeline",
+    "title": "Golden-set regression",
+    "description": "Re-render and diff after generator changes.",
+    "kind": "render",
+    "example": "Before/after diff"
+  },
+  {
+    "id": "near-duplicate-detection",
+    "group": "qa",
+    "groupName": "QA and pipeline",
+    "title": "Near-duplicate detection",
+    "description": "Flag items that look too alike.",
+    "kind": "data",
+    "example": "Two items and their similarity"
+  },
+  {
+    "id": "coverage-tracking",
+    "group": "qa",
+    "groupName": "QA and pipeline",
+    "title": "Coverage tracking",
+    "description": "Kitchen 40/120, yard 12/90.",
+    "kind": "data",
+    "example": "Coverage bars per category"
+  },
+  {
+    "id": "phone-triage",
+    "group": "qa",
+    "groupName": "QA and pipeline",
+    "title": "Phone triage",
+    "description": "Swipe to approve or reject batches.",
+    "kind": "page",
+    "example": "Swipe review mock"
+  },
+  {
+    "id": "cost-tracking",
+    "group": "qa",
+    "groupName": "QA and pipeline",
+    "title": "Cost tracking",
+    "description": "Tokens spent per asset and family.",
+    "kind": "data",
+    "example": "Cost per family"
+  },
+  {
+    "id": "ci-builds",
+    "group": "qa",
+    "groupName": "QA and pipeline",
+    "title": "CI builds",
+    "description": "Each commit rebuilds the library and site.",
+    "kind": "diagram",
+    "example": "Commit to publish flow"
+  },
+  {
+    "id": "turntable-thumbnails",
+    "group": "out",
+    "groupName": "Rendering and exports",
+    "title": "Turntable thumbnails",
+    "description": "Fixed camera and lights for every asset.",
+    "kind": "render",
+    "example": "A looping turntable"
+  },
+  {
+    "id": "hero-angle",
+    "group": "out",
+    "groupName": "Rendering and exports",
+    "title": "Hero angle",
+    "description": "Each spec stores the angle it reads best from.",
+    "kind": "render",
+    "example": "Default vs hero angle"
+  },
+  {
+    "id": "glb-master-export",
+    "group": "out",
+    "groupName": "Rendering and exports",
+    "title": "GLB master export",
+    "description": "GLB alongside spec JSON and thumbnail.",
+    "kind": "spec",
+    "example": "One asset's file set"
+  },
+  {
+    "id": "gpu-texture-compression",
+    "group": "out",
+    "groupName": "Rendering and exports",
+    "title": "GPU texture compression",
+    "description": "KTX2 textures load faster and use less memory.",
+    "kind": "data",
+    "example": "PNG vs KTX2 size and memory"
+  },
+  {
+    "id": "engine-import-check",
+    "group": "out",
+    "groupName": "Rendering and exports",
+    "title": "Engine import check",
+    "description": "Auto-import into Godot, Unity, Unreal and Three.js.",
+    "kind": "render",
+    "example": "One asset in four engines"
+  },
+  {
+    "id": "2d-sprite-renders",
+    "group": "out",
+    "groupName": "Rendering and exports",
+    "title": "2D sprite renders",
+    "description": "Optional angle renders for 2D games.",
+    "kind": "texture",
+    "example": "An 8-angle sheet"
+  },
+  {
+    "id": "isometric-presets",
+    "group": "out",
+    "groupName": "Rendering and exports",
+    "title": "Isometric presets",
+    "description": "Standard iso camera angles.",
+    "kind": "render",
+    "example": "An item at 2:1 iso"
+  },
+  {
+    "id": "compressed-meshes",
+    "group": "out",
+    "groupName": "Rendering and exports",
+    "title": "Compressed meshes",
+    "description": "Meshopt or Draco for the web.",
+    "kind": "data",
+    "example": "Raw vs meshopt vs Draco"
+  },
+  {
+    "id": "photo-to-spec",
+    "group": "ref",
+    "groupName": "Reference and sourcing",
+    "title": "Photo-to-spec",
+    "description": "Photograph real trash; Claude writes the spec.",
+    "kind": "page",
+    "example": "Photo in, spec out"
+  },
+  {
+    "id": "real-world-dimensions",
+    "group": "ref",
+    "groupName": "Reference and sourcing",
+    "title": "Real-world dimensions",
+    "description": "True sizes and their sources in every spec.",
+    "kind": "spec",
+    "example": "12 oz can with its source"
+  },
+  {
+    "id": "field-collection-sets",
+    "group": "ref",
+    "groupName": "Reference and sourcing",
+    "title": "Field collection sets",
+    "description": "Sets built from local reference photos.",
+    "kind": "render",
+    "example": "Beach junk lineup"
+  },
+  {
+    "id": "era-accurate-details",
+    "group": "ref",
+    "groupName": "Reference and sourcing",
+    "title": "Era-accurate details",
+    "description": "Period-correct can tops and closures.",
+    "kind": "model",
+    "example": "Can tops across eras"
+  },
+  {
+    "id": "cc0-from-day-one",
+    "group": "lib",
+    "groupName": "Library and site",
+    "title": "CC0 from day one",
+    "description": "Public domain is what gets asset libraries adopted.",
+    "kind": "note",
+    "example": null
+  },
+  {
+    "id": "invented-brands",
+    "group": "lib",
+    "groupName": "Library and site",
+    "title": "Invented brands",
+    "description": "Parody brands; no real trademarks.",
+    "kind": "texture",
+    "example": "Three parody labels"
+  },
+  {
+    "id": "catalog-cards",
+    "group": "lib",
+    "groupName": "Library and site",
+    "title": "Catalog cards",
+    "description": "Era, where found, flavor text, rarity.",
+    "kind": "page",
+    "example": "One catalog card"
+  },
+  {
+    "id": "per-asset-versions",
+    "group": "lib",
+    "groupName": "Library and site",
+    "title": "Per-asset versions",
+    "description": "A version and changelog for every asset.",
+    "kind": "spec",
+    "example": "One changelog"
+  },
+  {
+    "id": "themed-sets",
+    "group": "lib",
+    "groupName": "Library and site",
+    "title": "Themed sets",
+    "description": "Gas station, motel room, beach cleanup.",
+    "kind": "render",
+    "example": "A themed set cover"
+  },
+  {
+    "id": "viewer-search-and-api",
+    "group": "lib",
+    "groupName": "Library and site",
+    "title": "Viewer, search and API",
+    "description": "3D viewer, search, downloads, JSON endpoint.",
+    "kind": "page",
+    "example": "Item page mock"
+  },
+  {
+    "id": "one-page-per-asset",
+    "group": "lib",
+    "groupName": "Library and site",
+    "title": "One page per asset",
+    "description": "A description and alt text per asset, for search.",
+    "kind": "page",
+    "example": "Asset page mock"
+  },
+  {
+    "id": "trash-builder",
+    "group": "lib",
+    "groupName": "Library and site",
+    "title": "Trash builder",
+    "description": "Drag sliders on a generator, download the result.",
+    "kind": "page",
+    "example": "Sliders driving a can"
+  },
+  {
+    "id": "generators-as-the-product",
+    "group": "grow",
+    "groupName": "Growth and markets",
+    "title": "Generators as the product",
+    "description": "Games make trash at load time from seeds.",
+    "kind": "spec",
+    "example": "`pixeltrash.can({seed, era})`"
+  },
+  {
+    "id": "synthetic-ai-training-data",
+    "group": "grow",
+    "groupName": "Growth and markets",
+    "title": "Synthetic AI training data",
+    "description": "Labeled renders for litter-detection research.",
+    "kind": "render",
+    "example": "Render with labeled boxes"
+  },
+  {
+    "id": "distribution-beyond-the-site",
+    "group": "grow",
+    "groupName": "Growth and markets",
+    "title": "Distribution beyond the site",
+    "description": "itch.io, Godot Asset Library, Sketchfab.",
+    "kind": "note",
+    "example": null
+  },
+  {
+    "id": "spec-pull-requests",
+    "group": "grow",
+    "groupName": "Growth and markets",
+    "title": "Spec pull requests",
+    "description": "Community specs, built and rendered by CI.",
+    "kind": "diagram",
+    "example": "PR to rendered preview"
+  },
+  {
+    "id": "showcase-scene",
+    "group": "grow",
+    "groupName": "Growth and markets",
+    "title": "Showcase scene",
+    "description": "A playable junkyard built from the library.",
+    "kind": "page",
+    "example": "Showcase mock"
+  },
+  {
+    "id": "trash-of-the-day",
+    "group": "grow",
+    "groupName": "Growth and markets",
+    "title": "Trash of the day",
+    "description": "One asset posted daily.",
+    "kind": "page",
+    "example": "Daily post mock"
+  }
+]

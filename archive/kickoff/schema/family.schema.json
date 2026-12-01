@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kickoff/family.schema.json",
+  "title": "Family spec",
+  "description": "One family of low-poly trash objects. One YAML file per family at families/<group_id>/<category_id>/<family_id>.yaml. The generator skill reads this file directly.",
+  "type": "object",
+  "required": ["family", "name", "group", "category", "models"],
+  "properties": {
+    "family": { "type": "string", "pattern": "^[a-z0-9_]+$", "description": "Slug; must match the file name" },
+    "name": { "type": "string" },
+    "group": { "type": "string", "description": "Group name exactly as in data/taxonomy.json" },
+    "category": { "type": "string", "description": "Category name exactly as in data/taxonomy.json" },
+    "size_class": { "enum": ["", "pocket", "handheld", "two-hand", "furniture"] },
+    "material": { "type": "string", "description": "Drives the weathering layer" },
+    "tri_budget": { "type": ["integer", "string"], "description": "Within the size class range in docs/style-guide.md" },
+    "anatomy": { "type": "string", "description": "Parts and how they connect" },
+    "proportions": { "type": "string", "description": "Real dimensions as ranges, key ratios" },
+    "geometry": { "type": "string", "description": "Modeled: shapes that need polygons" },
+    "texture_only": { "type": "string", "description": "Painted only: detail carried by the texture" },
+    "drop": { "type": "string", "description": "Left out entirely" },
+    "must_haves": { "type": "string", "description": "3-5 features that make it read instantly; checked in review" },
+    "params": { "type": "string", "description": "What the generator can change" },
+    "states": { "type": "string", "description": "Damage states and what each does physically" },
+    "known_failures": { "type": "string", "description": "Notes from rejected reviews" },
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string" },
+          "dimensions": { "type": "string", "description": "W · D · H in cm" },
+          "params": { "type": "string", "description": "The family params filled in" },
+          "tri_budget": { "type": ["integer", "string"] },
+          "status": { "enum": ["", "idea", "spec", "generated", "reviewed"] },
+          "notes": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false,
+  "x-core-fields": ["size_class", "material", "tri_budget", "anatomy", "proportions", "geometry", "texture_only", "must_haves", "states"]
+}

@@ -1,0 +1,17 @@
+family: aluminum_can_12oz
+name: Aluminum can 12oz
+group: Packaging
+category: Drink containers
+size_class: handheld
+material: aluminum
+tri_budget: 150
+anatomy: cylinder body, necked top, lid with pull-tab, domed base
+proportions: ""
+geometry: ""
+texture_only: ""
+drop: ""
+must_haves: necked top, pull-tab readable
+params: ""
+states: ""
+known_failures: ""
+models: []

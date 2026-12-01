@@ -1,0 +1,26 @@
+family: crt_console
+name: CRT console
+group: Appliances and electronics
+category: TVs and screens
+size_class: furniture
+material: wood veneer, glass, plastic
+tri_budget: 1200
+anatomy: cabinet, screen (convex bulge), control panel, back housing (tapered)
+proportions: width 40–75cm, depth ≈ 0.9 × width, back tapers to 60%
+geometry: cabinet box, screen bulge (4–6 segs), 2–3 knobs, antenna rods
+texture_only: speaker grille, brand badge, buttons, wood grain
+drop: vents, screws, cables
+must_haves: bulged screen, deep back, knobs on the right
+params: size, era (60s wood / 80s plastic / 90s black), antenna on/off
+states: intact, cracked screen, smashed screen, gutted, burned
+known_failures: antenna too thick; knobs floating off the face
+models:
+  - name: 25in wood-grain, 1970s
+    dimensions: W 66 · D 58 · H 52 cm
+    params: 25in, 70s wood, antenna on
+    tri_budget: 1100
+    status: spec
+  - name: 19in plastic, 1980s
+    dimensions: W 50 · D 46 · H 42 cm
+    params: 19in, 80s plastic, antenna off
+    status: idea

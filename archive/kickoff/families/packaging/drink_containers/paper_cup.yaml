@@ -1,0 +1,27 @@
+family: paper_cup
+name: Paper cup
+group: Packaging
+category: Drink containers
+size_class: handheld
+material: paper
+tri_budget: 120
+anatomy: tapered body, rolled rim lip, optional sleeve band
+proportions: top Ø ≈ 0.8 × height, bottom Ø ≈ 0.67 × top
+geometry: tapered body (8 sides), rolled rim lip, optional sleeve band
+texture_only: seam line, label
+drop: lid (its own family)
+must_haves: taper reads at a glance, rim lip visible
+params: size (8 / 12 / 16oz), sleeve on/off, label
+states: intact, crushed, flattened, stained, torn
+known_failures: ""
+models:
+  - name: 8oz
+    dimensions: H 9 · top Ø 8 · bottom Ø 5.5 cm
+    params: 8oz, sleeve off
+    status: idea
+  - name: 12oz
+    dimensions: H 11 · top Ø 9 · bottom Ø 6 cm
+    params: 12oz, sleeve off
+    tri_budget: 120
+    status: spec
+  - name: 16oz

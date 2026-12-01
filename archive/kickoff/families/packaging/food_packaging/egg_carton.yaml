@@ -1,0 +1,17 @@
+family: egg_carton
+name: Egg carton
+group: Packaging
+category: Food packaging
+size_class: handheld
+material: molded pulp
+tri_budget: ""
+anatomy: 6-cup tray, hinged lid, center cones
+proportions: ""
+geometry: ""
+texture_only: ""
+drop: ""
+must_haves: egg cups, hinge, open lid
+params: ""
+states: ""
+known_failures: ""
+models: []

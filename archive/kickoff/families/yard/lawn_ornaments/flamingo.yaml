@@ -1,0 +1,17 @@
+family: flamingo
+name: Flamingo
+group: Yard
+category: Lawn ornaments
+size_class: two-hand
+material: plastic
+tri_budget: ""
+anatomy: body, S-neck, head, two wire legs
+proportions: ""
+geometry: ""
+texture_only: ""
+drop: ""
+must_haves: S-neck, wire legs
+params: ""
+states: ""
+known_failures: ""
+models: []

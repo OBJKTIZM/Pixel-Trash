@@ -1,0 +1,17 @@
+family: chip_bag
+name: Chip bag
+group: Packaging
+category: Food packaging
+size_class: handheld
+material: foil laminate
+tri_budget: ""
+anatomy: pillow bag, crimped top and bottom seals
+proportions: ""
+geometry: ""
+texture_only: label (fictional brand)
+drop: ""
+must_haves: crimped seals, crumpled body
+params: ""
+states: ""
+known_failures: ""
+models: []

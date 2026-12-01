@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seeded and deterministic – Pixel Trash Field Guide</title>
+<meta name="description" content="Same seed, same model, every time.">
+<meta property="og:title" content="Seeded and deterministic">
+<meta property="og:description" content="Same seed, same model, every time.">
+<meta property="og:image" content="../../pics/seeded-and-deterministic-dark.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&display=optional" rel="stylesheet">
+<script>{ // known before the first paint, so nothing jumps
+let s = {}; try { s = JSON.parse(localStorage.getItem("pt-settings") || "{}") || {}; } catch {}
+const d = document.documentElement.dataset;
+d.rail = "shut"; d.panel = s.panel || "open"; if (s.theme && s.theme !== "auto") d.theme = s.theme;
+}</script>
+<link rel="stylesheet" href="../../lesson.css">
+<link rel="stylesheet" href="../../app/shell.css">
+<link rel="stylesheet" href="../../app/layouts.css">
+<script type="importmap">{"imports":{"three":"../../vendor/three-0.187.0/three.module.js","three/addons/":"../../vendor/three-0.187.0/addons/","../../lesson.js":"../../app/compat-lesson.js","../../viewer.js":"../../app/viewer.js","../../examples/lib/pilotb-booth.js":"../../app/booth.js"}}</script>
+<link rel="modulepreload" href="../../vendor/three-0.187.0/three.module.js">
+</head>
+<body class="page-demo" data-id="seeded-and-deterministic" data-kind="demo">
+<div class="app">
+<aside id="rail" aria-label="Sections"></aside>
+<div class="frame">
+  <header class="head"><h1>Seeded and deterministic</h1><p id="intro"></p><span id="sample"></span></header>
+  <nav class="nav" aria-label="Demos">
+    <a id="prev" aria-label="Previous demo" title="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></a>
+    <a id="next" aria-label="Next demo" title="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></a>
+    <a id="close" aria-label="Close, back to the gallery" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+  </nav>
+  <main id="stage"></main>
+  <aside class="panel" aria-label="Tools">
+    <div class="copy"><h1>Seeded and deterministic</h1><p></p></div>
+    <div id="tools" class="pt-knobs"></div>
+    <dl id="numbers"></dl>
+    <div class="about"><p id="about"></p><p id="notes"></p></div>
+  </aside>
+</div>
+</div>
+<script src="../../strategies.js"></script>
+<script type="module">
+import { settings } from "../../app/settings.js";
+import { live, makeRail } from "../../app/rail.js";
+const here = live.find((x) => x.id === document.body.dataset.id);
+makeRail("demo", { current: () => here?.[settings.sort] });
+</script>
+<script type="module" src="../../app/shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,678 @@
+{
+  "version": "0.1",
+  "groups": [
+    {
+      "name": "Packaging",
+      "cats": [
+        {
+          "name": "Drink containers",
+          "ex": "Cans, bottles, cups, juice boxes",
+          "fams": [
+            {
+              "name": "Aluminum can 12oz",
+              "spec": {
+                "material": "aluminum",
+                "tri_budget": "150",
+                "anatomy": "cylinder body, necked top, lid with pull-tab, domed base",
+                "size_class": "handheld",
+                "must_haves": "necked top, pull-tab readable"
+              },
+              "models": [],
+              "core_filled": 5
+            },
+            {
+              "name": "Glass bottle",
+              "spec": {},
+              "models": [],
+              "core_filled": 0
+            },
+            {
+              "name": "Paper cup",
+              "spec": {
+                "texture_only": "seam line, label",
+                "material": "paper",
+                "tri_budget": "120",
+                "states": "intact, crushed, flattened, stained, torn",
+                "params": "size (8 / 12 / 16oz), sleeve on/off, label",
+                "geometry": "tapered body (8 sides), rolled rim lip, optional sleeve band",
+                "anatomy": "tapered body, rolled rim lip, optional sleeve band",
+                "size_class": "handheld",
+                "must_haves": "taper reads at a glance, rim lip visible",
+                "drop": "lid (its own family)",
+                "proportions": "top Ø ≈ 0.8 × height, bottom Ø ≈ 0.67 × top"
+              },
+              "models": [
+                {
+                  "name": "8oz",
+                  "spec": {
+                    "dimensions": "H 9 · top Ø 8 · bottom Ø 5.5 cm",
+                    "params": "8oz, sleeve off",
+                    "status": "idea"
+                  }
+                },
+                {
+                  "name": "12oz",
+                  "spec": {
+                    "dimensions": "H 11 · top Ø 9 · bottom Ø 6 cm",
+                    "params": "12oz, sleeve off",
+                    "tri_budget": "120",
+                    "status": "spec"
+                  }
+                },
+                {
+                  "name": "16oz",
+                  "spec": {}
+                }
+              ],
+              "core_filled": 9
+            },
+            {
+              "name": "Plastic bottle",
+              "spec": {},
+              "models": [],
+              "core_filled": 0
+            }
+          ]
+        },
+        {
+          "name": "Food packaging",
+          "ex": "Wrappers, chip bags, pizza boxes, egg cartons",
+          "fams": [
+            {
+              "name": "Chip bag",
+              "spec": {
+                "texture_only": "label (fictional brand)",
+                "material": "foil laminate",
+                "anatomy": "pillow bag, crimped top and bottom seals",
+                "size_class": "handheld",
+                "must_haves": "crimped seals, crumpled body"
+              },
+              "models": [],
+              "core_filled": 5
+            },
+            {
+              "name": "Egg carton",
+              "spec": {
+                "material": "molded pulp",
+                "anatomy": "6-cup tray, hinged lid, center cones",
+                "size_class": "handheld",
+                "must_haves": "egg cups, hinge, open lid"
+              },
+              "models": [],
+              "core_filled": 4
+            },
+            {
+              "name": "Pizza box",
+              "spec": {},
+              "models": [],
+              "core_filled": 0
+            }
+          ]
+        },
+        {
+          "name": "Household product packaging",
+          "ex": "Detergent jugs, spray bottles, aerosol cans",
+          "fams": [
+            {
+              "name": "Aerosol can",
+              "spec": {
+                "material": "steel",
+                "states": "intact, dented, crushed, rusted",
+                "anatomy": "cylinder body, domed shoulder, valve cup, nozzle",
+                "size_class": "handheld",
+                "must_haves": "nozzle, domed shoulder"
+              },
+              "models": [],
+              "core_filled": 5
+            }
+          ]
+        },
+        {
+          "name": "Shipping and bulk packaging",
+          "ex": "Cardboard boxes, pallets, styrofoam, bubble wrap",
+          "fams": []
+        },
+        {
+          "name": "Paper and print",
+          "ex": "Newspapers, magazines, books, mail",
+          "fams": []
+        }
+      ]
+    },
+    {
+      "name": "Appliances and electronics",
+      "cats": [
+        {
+          "name": "Large appliances",
+          "ex": "Fridges, stoves, washers, dryers",
+          "fams": []
+        },
+        {
+          "name": "Small appliances",
+          "ex": "Toasters, blenders, microwaves",
+          "fams": []
+        },
+        {
+          "name": "Heating and cooling",
+          "ex": "Window ACs, fans, space heaters",
+          "fams": []
+        },
+        {
+          "name": "TVs and screens",
+          "ex": "CRT consoles, portables, flatscreens",
+          "fams": [
+            {
+              "name": "CRT console",
+              "spec": {
+                "texture_only": "speaker grille, brand badge, buttons, wood grain",
+                "material": "wood veneer, glass, plastic",
+                "tri_budget": "1200",
+                "states": "intact, cracked screen, smashed screen, gutted, burned",
+                "params": "size, era (60s wood / 80s plastic / 90s black), antenna on/off",
+                "known_failures": "antenna too thick; knobs floating off the face",
+                "geometry": "cabinet box, screen bulge (4–6 segs), 2–3 knobs, antenna rods",
+                "anatomy": "cabinet, screen (convex bulge), control panel, back housing (tapered)",
+                "size_class": "furniture",
+                "must_haves": "bulged screen, deep back, knobs on the right",
+                "drop": "vents, screws, cables",
+                "proportions": "width 40–75cm, depth ≈ 0.9 × width, back tapers to 60%"
+              },
+              "models": [
+                {
+                  "name": "25in wood-grain, 1970s",
+                  "spec": {
+                    "dimensions": "W 66 · D 58 · H 52 cm",
+                    "params": "25in, 70s wood, antenna on",
+                    "tri_budget": "1100",
+                    "status": "spec"
+                  }
+                },
+                {
+                  "name": "19in plastic, 1980s",
+                  "spec": {
+                    "dimensions": "W 50 · D 46 · H 42 cm",
+                    "params": "19in, 80s plastic, antenna off",
+                    "status": "idea"
+                  }
+                }
+              ],
+              "core_filled": 9
+            },
+            {
+              "name": "CRT portable",
+              "spec": {
+                "material": "plastic, glass",
+                "anatomy": "small boxy body, screen bulge, carry handle, telescoping antenna",
+                "size_class": "two-hand",
+                "must_haves": "carry handle, small bulged screen"
+              },
+              "models": [],
+              "core_filled": 4
+            },
+            {
+              "name": "Flatscreen",
+              "spec": {},
+              "models": [],
+              "core_filled": 0
+            },
+            {
+              "name": "Rear-projection",
+              "spec": {},
+              "models": [],
+              "core_filled": 0
+            }
+          ]
+        },
+        {
+          "name": "Computers and phones",
+          "ex": "Desktops, monitors, keyboards, cell phones",
+          "fams": []
+        },
+        {
+          "name": "Audio and media",
+          "ex": "Radios, speakers, VHS tapes, records",
+          "fams": []
+        }
+      ]
+    },
+    {
+      "name": "Home",
+      "cats": [
+        {
+          "name": "Seating",
+          "ex": "Couches, recliners, kitchen chairs",
+          "fams": []
+        },
+        {
+          "name": "Beds and mattresses",
+          "ex": "Mattresses, box springs, bed frames",
+          "fams": []
+        },
+        {
+          "name": "Tables and dressers",
+          "ex": "Coffee tables, dressers, shelving",
+          "fams": []
+        },
+        {
+          "name": "Kitchenware and dishes",
+          "ex": "Pots, pans, plates, utensils",
+          "fams": []
+        },
+        {
+          "name": "Decor and celebration",
+          "ex": "Frames, mirrors, clocks, holiday and party decorations",
+          "fams": []
+        },
+        {
+          "name": "Linens and soft goods",
+          "ex": "Blankets, pillows, curtains, rugs",
+          "fams": []
+        },
+        {
+          "name": "Baby and kids gear",
+          "ex": "Car seats, cribs, high chairs, playpens",
+          "fams": []
+        },
+        {
+          "name": "Cleaning and janitorial",
+          "ex": "Mops, brooms, vacuums, laundry baskets",
+          "fams": []
+        },
+        {
+          "name": "Hobby and craft",
+          "ex": "Sewing machines, yarn, model kits, scrapbooks",
+          "fams": []
+        },
+        {
+          "name": "Collectibles and memorabilia",
+          "ex": "Trophies, figurines, snow globes, bobbleheads",
+          "fams": []
+        },
+        {
+          "name": "Pantry and groceries",
+          "ex": "Canned goods, cereal boxes, water jugs",
+          "fams": []
+        }
+      ]
+    },
+    {
+      "name": "Personal",
+      "cats": [
+        {
+          "name": "Clothing and shoes",
+          "ex": "Jackets, boots, sneakers, hats",
+          "fams": []
+        },
+        {
+          "name": "Luggage and bags",
+          "ex": "Suitcases, backpacks, duffels, purses",
+          "fams": []
+        },
+        {
+          "name": "Bathroom and personal care",
+          "ex": "Toothbrushes, razors, hair dryers, makeup",
+          "fams": []
+        },
+        {
+          "name": "Personal effects",
+          "ex": "Keys, wallets, glasses, photos, jewelry",
+          "fams": []
+        },
+        {
+          "name": "Vice",
+          "ex": "Cigarette butts, ashtrays, lighters, lottery tickets",
+          "fams": []
+        }
+      ]
+    },
+    {
+      "name": "Vehicles",
+      "cats": [
+        {
+          "name": "Car body panels",
+          "ex": "Doors, hoods, bumpers, fenders",
+          "fams": []
+        },
+        {
+          "name": "Wheels and tires",
+          "ex": "Tires, rims, hubcaps",
+          "fams": [
+            {
+              "name": "Car tire",
+              "spec": {},
+              "models": [],
+              "core_filled": 0
+            }
+          ]
+        },
+        {
+          "name": "Engine and mechanical",
+          "ex": "Engine blocks, radiators, alternators, batteries",
+          "fams": []
+        },
+        {
+          "name": "Car interiors",
+          "ex": "Seats, dashboards, steering wheels",
+          "fams": []
+        },
+        {
+          "name": "Bikes and small wheeled",
+          "ex": "Bikes, shopping carts, strollers, wheelbarrows",
+          "fams": []
+        },
+        {
+          "name": "Automotive consumables",
+          "ex": "Oil jugs, antifreeze, filters, air fresheners",
+          "fams": []
+        }
+      ]
+    },
+    {
+      "name": "Building materials",
+      "cats": [
+        {
+          "name": "Lumber and wood",
+          "ex": "Boards, plywood, railroad ties",
+          "fams": []
+        },
+        {
+          "name": "Metal and roofing",
+          "ex": "Sheet metal, corrugated panels, shingles",
+          "fams": []
+        },
+        {
+          "name": "Masonry and concrete",
+          "ex": "Bricks, cinder blocks, concrete chunks",
+          "fams": []
+        },
+        {
+          "name": "Doors, windows and glass",
+          "ex": "Interior doors, window frames, glass panes",
+          "fams": []
+        },
+        {
+          "name": "Fencing and gates",
+          "ex": "Chain-link, picket fence, gates",
+          "fams": []
+        },
+        {
+          "name": "Fasteners and binding",
+          "ex": "Rope, chains, bungee cords, padlocks, duct tape",
+          "fams": []
+        },
+        {
+          "name": "Interior finishes",
+          "ex": "Carpet rolls, linoleum, drywall, insulation, blinds",
+          "fams": []
+        }
+      ]
+    },
+    {
+      "name": "Home systems and utilities",
+      "cats": [
+        {
+          "name": "Fixtures and plumbing",
+          "ex": "Toilets, bathtubs, sinks, water heaters",
+          "fams": []
+        },
+        {
+          "name": "Electrical and lighting",
+          "ex": "Lamps, light fixtures, extension cords, breaker boxes",
+          "fams": []
+        },
+        {
+          "name": "Utilities and antennas",
+          "ex": "Satellite dishes, TV antennas, meters, mailboxes",
+          "fams": []
+        },
+        {
+          "name": "Mobile home and RV parts",
+          "ex": "Skirting, wooden steps, hitches, awnings",
+          "fams": []
+        }
+      ]
+    },
+    {
+      "name": "Tools and industrial",
+      "cats": [
+        {
+          "name": "Hand tools",
+          "ex": "Wrenches, hammers, shovels, saws",
+          "fams": []
+        },
+        {
+          "name": "Power tools and machinery",
+          "ex": "Drills, circular saws, bench grinders",
+          "fams": []
+        },
+        {
+          "name": "Paint and chemicals",
+          "ex": "Paint cans, solvent jugs, spray paint",
+          "fams": []
+        },
+        {
+          "name": "Drums, barrels and tanks",
+          "ex": "Oil drums, propane tanks, water tanks",
+          "fams": []
+        },
+        {
+          "name": "Crates, bins and buckets",
+          "ex": "Milk crates, totes, 5-gallon buckets",
+          "fams": []
+        },
+        {
+          "name": "Scrap and salvage",
+          "ex": "Wire spools, copper bundles, rebar, scrap piles",
+          "fams": []
+        },
+        {
+          "name": "Construction and roadwork",
+          "ex": "Cones, barriers, sawhorses, portable cement mixers",
+          "fams": []
+        },
+        {
+          "name": "Industrial components",
+          "ex": "Motors, pumps, compressors, gears, valves",
+          "fams": []
+        }
+      ]
+    },
+    {
+      "name": "Yard",
+      "cats": [
+        {
+          "name": "Lawn ornaments",
+          "ex": "Flamingos, gnomes, birdbaths",
+          "fams": [
+            {
+              "name": "Flamingo",
+              "spec": {
+                "material": "plastic",
+                "anatomy": "body, S-neck, head, two wire legs",
+                "size_class": "two-hand",
+                "must_haves": "S-neck, wire legs"
+              },
+              "models": [],
+              "core_filled": 4
+            }
+          ]
+        },
+        {
+          "name": "Patio furniture and grills",
+          "ex": "Lawn chairs, plastic tables, grills",
+          "fams": []
+        },
+        {
+          "name": "Garden and lawn care",
+          "ex": "Hoses, planters, mowers, rakes",
+          "fams": []
+        },
+        {
+          "name": "Pools and play equipment",
+          "ex": "Kiddie pools, swing sets, trampolines",
+          "fams": []
+        },
+        {
+          "name": "Sheds and small structures",
+          "ex": "Doghouses, playhouses, small greenhouse frames",
+          "fams": []
+        }
+      ]
+    },
+    {
+      "name": "Rural and sporting",
+      "cats": [
+        {
+          "name": "Pets and animals",
+          "ex": "Kennels, litter boxes, aquariums, chicken coops",
+          "fams": []
+        },
+        {
+          "name": "Camping",
+          "ex": "Tents, sleeping bags, lanterns, camp stoves",
+          "fams": []
+        },
+        {
+          "name": "Hunting and fishing",
+          "ex": "Tackle boxes, rods, decoys, deer stands",
+          "fams": []
+        },
+        {
+          "name": "Farm and ranch",
+          "ex": "Hay bales, troughs, feed sacks, tractor parts",
+          "fams": []
+        },
+        {
+          "name": "Marine and boating",
+          "ex": "Buoys, anchors, nets, life jackets, outboard motors",
+          "fams": []
+        }
+      ]
+    },
+    {
+      "name": "Leisure",
+      "cats": [
+        {
+          "name": "Toys",
+          "ex": "Dolls, balls, trikes, board games",
+          "fams": []
+        },
+        {
+          "name": "Sports and recreation",
+          "ex": "Bats, helmets, skateboards, golf clubs",
+          "fams": []
+        },
+        {
+          "name": "Musical instruments",
+          "ex": "Guitars, drum kits, keyboards, pianos",
+          "fams": []
+        },
+        {
+          "name": "Arcade and coin-op",
+          "ex": "Pinball machines, arcade cabinets, jukeboxes",
+          "fams": []
+        },
+        {
+          "name": "Fitness equipment",
+          "ex": "Treadmills, weight benches, exercise bikes",
+          "fams": []
+        }
+      ]
+    },
+    {
+      "name": "Commercial and public",
+      "cats": [
+        {
+          "name": "Office and school",
+          "ex": "Filing cabinets, desks, office chairs, lockers",
+          "fams": []
+        },
+        {
+          "name": "Medical",
+          "ex": "Wheelchairs, IV stands, pill bottles",
+          "fams": []
+        },
+        {
+          "name": "Signage and street furniture",
+          "ex": "Street signs, license plates, benches",
+          "fams": []
+        },
+        {
+          "name": "Retail and commercial",
+          "ex": "Mannequins, shopping displays, cash registers",
+          "fams": []
+        },
+        {
+          "name": "Restaurant equipment",
+          "ex": "Fryers, steel counters, booth seats",
+          "fams": []
+        },
+        {
+          "name": "Memorial and religious",
+          "ex": "Roadside crosses, candles, plastic flowers",
+          "fams": []
+        },
+        {
+          "name": "Telecom",
+          "ex": "Payphones, CB radios, cable spools, junction boxes",
+          "fams": []
+        },
+        {
+          "name": "Roadside attractions and found art",
+          "ex": "Small fiberglass statues, novelty signs, mosaics",
+          "fams": []
+        }
+      ]
+    },
+    {
+      "name": "Survival and hazard",
+      "cats": [
+        {
+          "name": "Military and survival",
+          "ex": "Ammo crates, gas masks, helmets, sandbags",
+          "fams": []
+        },
+        {
+          "name": "Hazardous waste",
+          "ex": "Chemical drums, batteries, needles",
+          "fams": []
+        },
+        {
+          "name": "Organic",
+          "ex": "Food scraps, bones, dead plants",
+          "fams": []
+        },
+        {
+          "name": "Energy",
+          "ex": "Generators, solar panels, fuel cans",
+          "fams": []
+        },
+        {
+          "name": "Science and lab",
+          "ex": "Beakers, lab benches, specimen jars",
+          "fams": []
+        },
+        {
+          "name": "Security",
+          "ex": "Safes, cameras, alarm boxes, padlocked gates",
+          "fams": []
+        }
+      ]
+    },
+    {
+      "name": "Ground and waste",
+      "cats": [
+        {
+          "name": "Micro-litter and ground scatter",
+          "ex": "Bottle caps, pull-tabs, glass shards, screws, receipts",
+          "fams": []
+        },
+        {
+          "name": "Waste containers",
+          "ex": "Dumpsters, trash cans, recycling bins, trash bags",
+          "fams": []
+        }
+      ]
+    }
+  ]
+}

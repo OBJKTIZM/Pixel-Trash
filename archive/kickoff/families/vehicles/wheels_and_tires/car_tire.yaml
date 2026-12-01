@@ -1,0 +1,17 @@
+family: car_tire
+name: Car tire
+group: Vehicles
+category: Wheels and tires
+size_class: ""
+material: ""
+tri_budget: ""
+anatomy: ""
+proportions: ""
+geometry: ""
+texture_only: ""
+drop: ""
+must_haves: ""
+params: ""
+states: ""
+known_failures: ""
+models: []
