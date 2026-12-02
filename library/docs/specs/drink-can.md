@@ -107,11 +107,32 @@ In millimeters. Height includes the rim.
 | Countersink | The groove just inside the rim, about 6 mm deep | See profile | proposed |
 | Center panel | The flat middle of the lid | Not given | open |
 | Opening | Tear-shaped panel, scored so it pushes in. Hinged on the side under the tab, so it stays attached | About 20 to 24 mm across, estimated from photos | open |
-| Tab | Flat lever with a finger hole at one end and a rivet near the middle. The other end, the nose, pushes the opening in | About 25 × 14 mm, estimated from photos | open |
-| Rivet | Holds the tab to the lid. A C-shaped slot in the tab goes round it | About 5 mm, estimated | open |
+| Tab | Flat lever with a finger hole at the lift end and a rivet near the middle. The other end, the nose, pushes the opening in | 25.0 long × 15.7 wide, about 1.6 to 1 (F). Shorter tabs exist, down to about 22 (F, G) | proposed |
+| Tab thickness | Sheet metal, slightly thicker than the lid | 0.22 to 0.31 (H). Too thin to model | proposed |
+| Tab height | The lift end sits more than 1.3 mm above the center panel and stays below the rim top, so a fingernail fits under it and cans still stack | Above 1.3, below the rim (I) | proposed |
+| Tab position | The lift end sits close to the rim | Less than 7.6 from the outer edge (pasted research, source not named) | open |
+| Finger hole | Rounded oval near the lift end, its edge pressed into a lip | About 11 × 7 (K) | proposed |
+| Rivet | A small post pressed up out of the lid, flattened over a hole in the tab | Hole in the tab about 3.3 across (J) | proposed, unchecked |
+| Coined ring round the rivet | A flat pressed circle on the lid, under the rivet | About 9 across (J) | proposed, unchecked |
+| Rivet tongue | The part of the tab that carries the rivet, cut free on three sides by a C-shaped slot. The slot's outline is an arch about 9 wide and 7 long (K) | See layout below | proposed |
+
+**Tab layout**, measured from the owner's photo of a loose tab (K), along its length from the lift end:
+
+| Stretch | Length | Note |
+|---|---|---|
+| Solid band at the lift end | About 2.6 | |
+| Finger hole | About 7 | Center about 6 from the lift end |
+| Bridge between the two holes | About 2 | |
+| Arch round the rivet tongue | About 7 | The rivet sits inside it, about 10 from the nose |
+| Solid nose, with a pressed V-shaped bead | About 6.4 | |
+| Side bands beside the holes | About 3.4 each | |
+
+The photo has no ruler, so it was scaled to source F's 25.0 × 15.7 mm. Its own shape is a little longer (1.65 to 1 against F's 1.59 to 1), so this tab is either a bit narrower or a bit longer than F's, or the photo is slightly off square. Each size above may be off by about half a millimeter. The tongue on this tab has torn away, which leaves the arch open and shows the jagged tear. The tab's outer edge is rolled under, so it reads thicker than the metal is.
 | Score line, beads, pressed words | Grooves and raised lines that only show as shading | Not modeled | proposed |
 
-No published standard for tab size turned up. One patent claims a tab no longer than 1.00 to 1.15 inches (25 to 29 mm), which fits the photo estimate. The opening has two common sizes: standard and wide (large open end). The tab and opening need one measured can. Status: open.
+Tab sizes come from patents, and Ball, Crown and Ardagh tabs differ a little. The 25 × 15.7 mm tab fits the estimate from the owner's photos (about 25 × 14). The opening has two common sizes: standard and wide (large open end). The opening still needs one real can measured, and the tab layout would be firmer with a ruler in the photo. Status: open.
+
+**What this means for the model** (proposed): the tab is one flat surface lifted about 1.3 mm above the lid panel, never above the rim. Its thickness and underside are left out, since they are hidden. At arm's length the finger hole is about 17 × 11 pixels, so it is cut into the mesh. The rivet (about 5 pixels), its coined ring, the C-shaped slot and the rolled edge stay in the normal map and color texture.
 
 **Source rule (proposed):** every number carries its source letter. A manufacturer's sheet beats a web page; a web page beats general knowledge. Values from one web page stay marked unchecked.
 
@@ -124,6 +145,13 @@ No published standard for tab size turned up. One patent claims a tab no longer 
 - C. Assem Z., "Carbonated Beverages Aluminum Cans Quick Overview", LinkedIn article, 2017. Names the parts of the can, lid and tab, and explains the size codes.
 - D. Ball, 202 CDL+ end drawing, END-246, 2014. Countersink 0.235 in, lid curl 2.337 in before seaming, metal 0.0082 in. The drawing is marked proprietary, so only these rounded facts are recorded.
 - E. Ardagh CDL 202 end spec, quoted in a search result, not read in full: countersink 6.35 mm, curl 59.31 mm.
+- F. Rexam/Ball patent application, [ecology tab can end tooling and method](https://trea.com/information/ecology-tab-can-end-tooling-and-method/patentapplication/2c621337-58ad-448a-950d-bd3fa5f871c0). Conventional tab about 0.985 × 0.620 in; reduced-length tabs 0.810 to 0.950 in.
+- G. Crown patent application, [US20170253371A1](https://patents.google.com/patent/US20170253371A1/en). Tab length 23.6 mm, near the minimum for normal opening.
+- H. Alcoa, [tab stock specifications](https://dtsheet.com/doc/1498360/specifications). 5182-H39 tab stock, 0.220 to 0.305 mm.
+- I. Canadian patent [2566777](https://brevets-patents.ic.gc.ca/opic-cipo/cpd/eng/patent/2566777/summary.html). Lift end more than 0.050 in above the center panel.
+- J. A stay-on tab patent quoted in a web search summary: coined area 0.358 in, tab rivet hole 0.130 in. The patent itself was not identified or read. Unchecked.
+- K. The owner's photo of a loose gold tab, 2026-12-02. Measured by pixel counts and scaled to F.
+- F to I come from research the owner pasted in. Their numbers are recorded as given; the patents were not reread here.
 - Not used: a size chart image from sizesvisualizer.com. Its labels contradict themselves ("500 mL = 160 mL", "440 oz").
 
 ## 6. Variants
@@ -174,7 +202,7 @@ Damage changes the shape. Aluminum crumples and tears; steel dents and holds its
 
 | Part | Result | Status |
 |---|---|---|
-| Stay tab | Fixed detail. It never comes off | proposed |
+| Stay tab | Fixed detail on the can. But people twist tabs off, and a loose tab is a find of its own, with a torn tongue | open |
 | Pull ring with its strip | Loose part, listed under the drink can. Found on the ground by itself | proposed |
 | Lid | Fixed detail, except on torn cans | proposed |
 
@@ -242,7 +270,7 @@ Proposed rules: brand name letters at least 25 mm tall; one strong main color so
 | Materials | 1 | proposed | Material budget per item |
 | Texture sheet | 512 × 512 | proposed | Readable labels, research |
 
-**How the 150 adds up:** 5 bands between 6 rings at 12 sides cost 5 × 2 × 12 = 120 triangles. The lid and base are flat 12-sided faces with no center point, 10 triangles each. The tab adds about 10 to 20: a flat outline of about 8 points with a finger hole of about 6. At arm's length the tab is about 40 pixels long and its finger hole about 15, so the hole reads; the 2 mm slot round the rivet is 3 pixels, so it stays in the normal map. From research LP-932, LP-933, LP-966.
+**How the 150 adds up:** 5 bands between 6 rings at 12 sides cost 5 × 2 × 12 = 120 triangles. The lid and base are flat 12-sided faces with no center point, 10 triangles each. The tab adds about 10 to 20: a flat outline of about 8 points with a finger hole of about 6. At arm's length the tab is about 40 pixels long and its finger hole about 17 across, so the hole reads; the 2 mm slot round the rivet is 3 pixels, so it stays in the normal map. From research LP-932, LP-933, LP-966.
 
 **Why 12 sides:** the research gives no single answer. The Segment counts demo suggests 6 to 8 sides for small round things. Kenney's measured food cans use 16 (LP-938). The owner's test can uses 20, at 80 triangles, by leaving the neck and rim out of the mesh. Twelve is the middle, and cans are often seen at arm's length, where the rim shows its corners first. Status: open until checked in the Segment counts demo at 0.6 m.
 
@@ -339,7 +367,7 @@ Proposed. For the owner to review and move into the map and words once agreed.
 
 1. **Segment counts at arm's length.** The demo shows 2, 5 and 10 m. Small objects are judged at arm's length (goal 3).
 2. **Readable labels on a can.** The demo uses an oil drum. A can at 0.6, 2 and 10 m would test the 25 mm rule above.
-3. **Measured can sizes.** Real-world dimensions says its numbers are unchecked. A can maker's spec sheet now covers the standard body (section 5). The tab and opening still need one can measured by hand.
+3. **Measured can sizes.** Real-world dimensions says its numbers are unchecked. A can maker's spec sheet now covers the standard body (section 5). Patents now give the tab's length, width and thickness, and the owner's photo gives its layout. The opening still needs one can measured by hand.
 4. **A full triangle count for a can by profile.** Showing 6, 8, 12 and 16 sides with the same 6 rings, with the count, would settle section 10.
 5. **"When damage needs geometry"** (planned). It would set the line between a painted dent and a modeled one.
 6. **Opened states.** States and pieces uses a bottle. Openings with a dark plug (planned) covers the mouth from afar but not a close-up.
