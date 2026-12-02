@@ -1,6 +1,6 @@
 /* A row of steps joined by arrows, for the b15 diagrams. On a phone the steps stack.
    makeFlow(steps, pick)   steps: [{ name, tag, mock }]. set(i, state, line) with state "wait" | "run" | "ok" | "no" | "skip" */
-import { make } from "../../lesson.js";
+import { make } from "../../app/compat-lesson.js";
 import { el } from "./b15-kit.js";
 
 export const FLOW = `.b15-flow{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:22px;counter-reset:s}

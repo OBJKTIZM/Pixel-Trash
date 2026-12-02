@@ -1,6 +1,6 @@
 # Dropped while converting
 
-What a converted demo no longer does, so the owner can ask for any of it back. The old versions are still in `site/examples/` and `site/old.html`.
+What a converted demo no longer does, so the owner can ask for any of it back. The owner kept everything dropped on 2026-12-02, and the old versions were removed. They are in git history before that date (`site/examples/<id>.js` and `site/old.html`).
 
 | Demo | Dropped or changed | Why |
 |---|---|---|

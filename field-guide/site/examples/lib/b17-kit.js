@@ -1,6 +1,6 @@
 /* Shared by the b17 cards: styles, small elements, measuring, shape builders and lights. */
 import * as THREE from "three";
-import { loadModel } from "../../viewer.js";
+import { loadModel } from "../../app/viewer.js";
 import { finish } from "./b04-kit.js";
 import { el, rng } from "./pilotb-booth.js";
 

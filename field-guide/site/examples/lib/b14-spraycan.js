@@ -2,7 +2,7 @@
    through the low poly model's own corners, so both are the same can at two levels of detail. The seams, shoulder,
    valve cup and nozzle are rebuilt with round edges at the low poly model's sizes. */
 import * as THREE from "three";
-import { loadModel } from "../../viewer.js";
+import { loadModel } from "../../app/viewer.js";
 import { Paint, lathe, merge, moved, plain } from "./b04-kit.js";
 import { noise, rng } from "./pilotb-booth.js";
 

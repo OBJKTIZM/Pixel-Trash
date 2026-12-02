@@ -13,7 +13,7 @@ Each card in `site/strategies.js` gets one live example. The card says what it s
 
 ## Two kinds of demo
 - **Converted** (the way forward): `site/demos/<id>/demo.js` declares what the demo has. The frame decides where it goes. A page uses `demo.js` as soon as it exists and `build-pages` has run.
-- **Old**: `site/examples/<id>.js`, with shared code in `site/examples/lib/`. Runs its old insides in the frame until it is converted. See `docs/build-plan.md`.
+- **Old**: none left. All 98 were converted and the old files removed on 2026-12-02. Shared code stays in `site/examples/lib/`.
 
 ## A converted demo
 `site/app/declared.js` lists everything a demo can declare, `site/app/tools.js` the four kinds of tool, and `site/app/viewer.js` what a window can have. Start from `site/demos/trash-builder/demo.js` (tools and numbers), `generators-not-one-offs` (a table) or `spec-is-the-source-of-truth` (a spec).

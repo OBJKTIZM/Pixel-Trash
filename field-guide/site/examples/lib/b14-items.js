@@ -6,7 +6,7 @@
      near         looser names: the right family, not the item itself
    loadItem(id)   a THREE.Group with its base at y = 0, centered. Loaded once and kept. Wrap it, don't change it. */
 import * as THREE from "three";
-import { loadModel } from "../../viewer.js";
+import { loadModel } from "../../app/viewer.js";
 import { buildSprayer } from "./b04-items.js";
 import { ITEMS as MADE } from "./b04-parts.js";
 

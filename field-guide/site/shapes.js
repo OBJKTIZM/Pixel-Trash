@@ -1,6 +1,6 @@
 /* Simple shapes rebuilt to the measurements of the test models, so examples can change one thing at a time. */
 import * as THREE from "three";
-import { loadTestModel } from "./viewer.js";
+import { loadTestModel } from "./app/viewer.js";
 
 function makeMesh(pos, nrm, uv, index, material) {
   const g = new THREE.BufferGeometry();

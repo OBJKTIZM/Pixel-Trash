@@ -2,7 +2,7 @@
    Every item is one mesh with one 512 px texture set. The four versions differ only in how materials and meshes are shared. */
 import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
-import { loadModel, loadTestModel } from "../../viewer.js";
+import { loadModel, loadTestModel } from "../../app/viewer.js";
 import { PRESETS, buildGeometry, paintLabel } from "./pilota-can.js";
 import { el, rng } from "./pilotb-booth.js";
 import { TAU, canvasTexture, hue } from "./b06-kit.js";

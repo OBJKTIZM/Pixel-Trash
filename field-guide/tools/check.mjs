@@ -129,15 +129,6 @@ async function demo(id) {
     await new Promise((r) => setTimeout(r, 200));
     return drew ? "ok" : "no";
   })()`);
-  // The frame's own class names must not reach into an old demo.
-  const clash = await c.ev(`(() => {
-    const body = document.querySelector("#stage.old > .pt-body"), hit = new Set();
-    if (!body) return [];
-    const walk = (rules) => { for (const r of rules) { if (r.cssRules?.length && !r.selectorText) walk(r.cssRules); for (const sel of (r.selectorText || "").split(/,(?![^(]*\\))/)) { const last = sel.trim().split(/[ >+~]+/).pop(); if (!/\\.[a-z]/i.test(last) || /^\\.pt-|#stage|\\.fill|\\.page-/.test(sel.trim())) continue; try { if (body.querySelector(sel)) hit.add(sel.trim()); } catch {} } } };
-    for (const sheet of document.styleSheets) if (/shell\\.css/.test(sheet.href || "")) walk(sheet.cssRules);
-    return [...hit];
-  })()`);
-  if (clash.length) problems.push(`the frame's styles reach into the demo: ${clash.slice(0, 4).join(", ")}`);
   out.zoom = zoom;
   if (zoom === "no") problems.push("zooming draws nothing");
   // Panels

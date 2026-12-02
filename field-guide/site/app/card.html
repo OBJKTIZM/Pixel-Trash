@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<!-- Draws one demo's card picture. Only tools/make-pictures.mjs opens this. -->
+<!-- Draws the card picture of a demo with views. Only tools/make-pictures.mjs opens this. -->
 <head>
 <meta charset="utf-8">
 <title>Card</title>
@@ -21,28 +21,19 @@ body{margin:0}
 .row{display:flex;align-items:center;gap:16px}
 #card h3{font:600 16px/1.3 "IBM Plex Sans",sans-serif;margin:0 0 2px}#card p{margin:0;font-size:14px;color:var(--mute);line-height:1.4}
 </style>
-<script type="importmap">{"imports":{"three":"../vendor/three-0.187.0/three.module.js","three/addons/":"../vendor/three-0.187.0/addons/","../lesson.js":"./compat-lesson.js","../viewer.js":"./viewer.js","../examples/lib/pilotb-booth.js":"./booth.js"}}</script>
+<script type="importmap">{"imports":{"three":"../vendor/three-0.187.0/three.module.js","three/addons/":"../vendor/three-0.187.0/addons/","../examples/lib/pilotb-booth.js":"./booth.js"}}</script>
 </head>
 <body>
 <div id="card" class="stage card"></div>
 <script type="module">
 globalThis.PT_PICTURES = true;
 document.documentElement.dataset.captions = "none";
-const id = new URLSearchParams(location.search).get("d"), kind = new URLSearchParams(location.search).get("kind"), box = document.getElementById("card");
+const id = new URLSearchParams(location.search).get("d"), box = document.getElementById("card");
 const make = (tag, props) => Object.assign(document.createElement(tag), props);
-if (kind === "old") {
-  const { caught } = await import("./compat-lesson.js");
-  await (await import(`../examples/${id}.js`)).mount(make("div"));
-  const picture = await caught.picture;
-  const open = make("div", { className: "pt-open" });
-  if (typeof picture === "string") { const img = make("img", { src: picture, alt: "" }); open.append(img); box.append(open); await img.decode(); }
-  else { const p = make("div", { className: "pt-picture" }); p.append(picture); open.append(p); box.append(open); await Promise.all([...box.querySelectorAll("img")].map((i) => i.decode().catch(() => {}))); }
-} else {
-  const demo = (await import(`../demos/${id}/demo.js`)).default, { startOf } = await import("./tools.js"), { createViewer } = await import("./viewer.js");
-  const views = make("div", { className: "views" });
-  box.append(views);
-  createViewer(views, await demo.views(startOf(demo.tools)), { ...demo.viewer, fill: true });
-}
+const demo = (await import(`../demos/${id}/demo.js`)).default, { startOf } = await import("./tools.js"), { createViewer } = await import("./viewer.js");
+const views = make("div", { className: "views" });
+box.append(views);
+createViewer(views, await demo.views(startOf(demo.tools)), { ...demo.viewer, fill: true });
 await document.fonts.ready;
 await new Promise((r) => setTimeout(r, 250));
 document.body.dataset.ready = "yes";

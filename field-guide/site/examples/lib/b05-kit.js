@@ -1,6 +1,6 @@
 /* Small pieces shared by the b05 cards: GLB files made in the page, real file sizes, and a few styled elements. */
 import { GLTFExporter } from "three/addons/exporters/GLTFExporter.js";
-import { make } from "../../lesson.js";
+import { make } from "../../app/compat-lesson.js";
 
 export function freeModel(object) {
   object.traverse((o) => {

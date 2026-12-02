@@ -1,9 +1,6 @@
-/* Demos not converted yet import this as ../lesson.js. It hands the demo to the frame, and its card picture to make-pictures. */
+/* make(): builds an element. Shared by the frame, the tools and the demos' shared code. Named after the first version's lesson.js, which it replaced. */
 export function make(tag, props = {}, ...children) {
   const el = Object.assign(document.createElement(tag), props);
   el.append(...children);
   return el;
 }
-export const caught = {};
-export function mountCard(stage, picture, lesson) { caught.lesson = lesson; caught.picture = picture; }
-export function openLesson(lesson) { caught.lesson = lesson; }

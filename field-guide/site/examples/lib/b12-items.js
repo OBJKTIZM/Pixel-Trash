@@ -5,7 +5,7 @@
      parts  lists of points, one list per convex part, for b12-physics
    Masses are sample values for empty packaging, in kg. */
 import * as THREE from "three";
-import { countMesh, loadModel } from "../../viewer.js";
+import { countMesh, loadModel } from "../../app/viewer.js";
 import { extremes } from "./b12-hull.js";
 import { release } from "./b12-kit.js";
 

@@ -23,11 +23,11 @@ The target is **realistic, game-ready low poly**: optimized and efficient, with 
 ## What's in this repo
 - `site/` — the **Field Guide**: a gallery and one page per strategy that has a demo (98 of 100). `site/ideas.html` lists the demos not built yet, on one page; its list `site/ideas.js` is made by `build-docs` from the "To build" table. Static, no framework. Needs the local server (`node tools/serve.mjs`).
   - `site/strategies.js` — the strategy list. **Single source of truth.**
-  - `site/app/` — everything shared: `shell.css` and `shell.js` (the frame), `rail.js` (section bar and search), `gallery.js`, `tools.js` (slider, choice, switch, action), `declared.js` (runs converted demos), `viewer.js`, `windows.js`, `zoom.js`, `engine.js`, `booth.js` (3D), `layouts/` and `layouts.css` (the nine layouts), `layouts.js` (which demo uses which), `settings.js` (choices that shape every page), `page.html` (the template for demo pages), `card.html` (draws card pictures), `compat-lesson.js`.
+  - `site/app/` — everything shared: `shell.css` and `shell.js` (the frame), `rail.js` (section bar and search), `gallery.js`, `tools.js` (slider, choice, switch, action), `declared.js` (runs converted demos), `viewer.js`, `windows.js`, `zoom.js`, `engine.js`, `booth.js` (3D), `layouts/` and `layouts.css` (the nine layouts), `layouts.js` (which demo uses which), `settings.js` (choices that shape every page), `page.html` (the template for demo pages), `card.html` (draws the card pictures of demos with views), `compat-lesson.js` (only `make()`).
   - `site/demos/<id>/` — one folder per demo: `index.html` is made by `tools/build-pages.mjs`; `demo.js` is the demo.
-  - `site/examples/` — the old versions of the demos (still used to draw card pictures), and shared code in `lib/` that demos use. An import map points their old imports at `site/app/`.
-  - `site/pics/` — card pictures, made by `tools/make-pictures.mjs`.
-  - `site/old.html`, `lesson.js`, `viewer.js`, `examples.js` — the first version, kept until the owner accepts the new one. `lesson.css` is still loaded by every page.
+  - `site/examples/lib/` — shared code that demos use. The old versions of the demos were removed on 2026-12-02.
+  - `site/pics/` — card pictures. Most were composed for the card and are kept as files; `tools/make-pictures.mjs` draws missing ones, redraws demos with views that changed, or redraws one by id (a crop of its page).
+  - `site/lesson.css` — still loaded by every page.
   - `site/vendor/three-0.187.0/` — pinned three.js, used offline.
 - `tools/` — `serve`, `build-docs`, `build-pages`, `make-pictures`, `check` (and `chrome`, `site`, which they share).
 - `docs/demos.md` — every demo, built and still to build. Edit the "To build" table by hand, then run `build-docs`: it fills in the rest and remakes `site/ideas.js`.
@@ -48,9 +48,9 @@ The target is **realistic, game-ready low poly**: optimized and efficient, with 
 - After changing demos: `make-pictures`, then `check`. After changing `page.html` or strategies: `build-pages`.
 
 ## Next session
-Phases 1 to 3 of `docs/build-plan.md` are built: all 98 demos are `site/demos/<id>/demo.js`, in nine layouts.
-1. The owner reviews the layouts and `docs/dropped.md`, and says what should come back. A layout fix costs one file.
-2. Phase 4 (cleanup, real devices, publishing) only on the owner's go-ahead. Old files stay until each layout is accepted. Card pictures are still drawn by the old modules in `site/examples/`, so that has to change before those are removed.
+Phases 1 to 4 of `docs/build-plan.md` are done: all 98 demos are `site/demos/<id>/demo.js`, in nine layouts the owner accepted on 2026-12-02, and the old files are removed. The site is on GitHub Pages; the custom domain is being switched.
+1. Still to check: a real phone, Safari and Firefox, keyboard and screen reader.
+2. A later design pass (phase 5 in the build plan) only when the owner asks.
 3. `docs/demo-notes.md`: what each demo simplifies, what is a mock-up, and what needs the owner.
 
 ## Owner

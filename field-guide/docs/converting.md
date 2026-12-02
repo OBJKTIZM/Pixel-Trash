@@ -1,6 +1,6 @@
 # Converting a demo
 
-Turns an old demo, `site/examples/<id>.js`, into a declaration, `site/demos/<id>/demo.js`, that says what it has and never where it goes. Read `building-examples.md` first, then the top comments of `site/app/declared.js`, `tools.js`, `windows.js`, `viewer.js` and the layout file, then the pilot for that layout (listed in `building-examples.md`). Compare the pilot's `demo.js` with its old file in `site/examples/`: that difference is the job.
+All demos were converted by 2026-12-02 and the old files removed; this records how it was done. It turned an old demo, `site/examples/<id>.js`, into a declaration, `site/demos/<id>/demo.js`, that says what it has and never where it goes. Read `building-examples.md` first, then the top comments of `site/app/declared.js`, `tools.js`, `windows.js`, `viewer.js` and the layout file, then the pilot for that layout (listed in `building-examples.md`). Compare the pilot's `demo.js` with its old file in `site/examples/`: that difference is the job.
 
 ## Rules
 1. **Same subject, same claims, same numbers.** Keep the old title exactly. Keep intro (two sentences at most) and turn `look` into `about` (see `building-examples.md`). Method and limits go in `notes`. Anything made up must stay labeled, in `sample`.
@@ -10,7 +10,7 @@ Turns an old demo, `site/examples/<id>.js`, into a declaration, `site/demos/<id>
    A window drawn in 2D (a chart, a texture) leaves its background clear, so the tile color shows, and takes its text and line colors from the page (`getComputedStyle(canvas).color`, or light-dark pairs), so it works in light and dark.
 5. **Tables and long facts**: up to about eight short lines in `numbers`, a bigger table in `table` (it sits behind a Numbers switch).
 6. **Nothing runs at rest.** No timers or loops unless something is moving, and stop when the page is hidden.
-7. Import shared code from `../../app/` (`engine.js` for loading models and renderers, `booth.js`, `windows.js`) and `../../examples/lib/`. Don't import from `../../examples/<id>.js`, `viewer.js` or `lesson.js` in `site/`.
+7. Import shared code from `../../app/` (`engine.js` for loading models and renderers, `booth.js`, `windows.js`) and `../../examples/lib/`. (The old `examples/<id>.js`, `viewer.js` and `lesson.js` in `site/` were removed on 2026-12-02.)
 8. Copy helper functions you need from the old file as they are. Don't rewrite geometry, paint, measuring or baking code.
 9. Write only `site/demos/<id>/demo.js` for your demos. Don't edit anything in `site/app/`, `site/examples/`, `tools/`, `docs/` or another demo. If a layout or tool can't do what a demo needs, do the closest thing it can, and say so in your report.
 10. No commits, downloads, web searches or other online services. Don't delete files.

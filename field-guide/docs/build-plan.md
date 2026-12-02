@@ -1,6 +1,6 @@
 # Build plan: the Field Guide as a platform
 
-Agreed on 2026-12-01. Phases 1 to 3 are built: all 98 demos are converted. Dropped features are listed in `dropped.md`.
+Agreed on 2026-12-01. Phases 1 to 3 are built: all 98 demos are converted. Dropped features are listed in `dropped.md`. On 2026-12-02 the owner accepted all nine layouts and kept everything dropped, and the old files were removed (phase 4).
 
 ## Goals
 - A layout change means editing one file, plus a few custom demos, even at 200 demos.
@@ -79,10 +79,17 @@ Agents do this in batches of 3 to 5 demos, at most 3 at a time, and I check scre
 - Delete the old version only after its layout is accepted.
 
 ### 4. Finish and publish
-- Remove the old frame, old kits and old checker parts.
-- Phones, real trackpads, Safari and Firefox, keyboard and screen reader.
+- Remove the old frame, old kits and old checker parts. **Done 2026-12-02**: the 98 old demo modules, `old.html`, the first version's `lesson.js`, `viewer.js` and `examples.js`, and the old-site checker are gone (still in git history). Card pictures drawn from the old modules are kept as files; `make-pictures` only draws missing ones or ones asked for.
+- Phones, real trackpads, Safari and Firefox, keyboard and screen reader. Phone and tablet sizes checked in headless Chrome on 2026-12-02; a real phone, other browsers and assistive tech are still to do.
 - Smaller downloads: one shared set of 3D code, compressed pictures, long-lived caching.
-- Choose a home and put it online. Publishing needs the owner's go-ahead.
+- Choose a home and put it online. **Done**: published on GitHub Pages; the custom domain is being switched.
+
+### 5. Design pass (later)
+The owner is happy with the site as it is. A later pass can refine the look. Notes so far:
+- On phones the tools sheet covers about a third of the screen and can sit over the 3D.
+- Card pictures are frozen files. Redrawing one by cropping its page gives a busier picture than the composed ones, so a card design that comes from the demo itself would help.
+- `site/examples/lib/` holds shared code that new demos use; moving it under `site/app/` would finish the rename.
+- `compat-lesson.js` now only holds `make()`, and `lesson.css` still styles some demos.
 
 ## Risks
 - **Losing features while simplifying.** Two of the three rebuilt demos lost some. Handled by the dropped list and by keeping old versions until accepted.

@@ -1,7 +1,7 @@
 /* Shared by the pilotb cards: one renderer that photographs many small scenes onto ordinary 2D canvases.
    Nothing runs between changes. Drawing happens only when schedule() is called. */
 import * as THREE from "three";
-import { makeRenderer } from "../../viewer.js";
+import { makeRenderer } from "../../app/viewer.js";
 
 // A studio with hard-edged lights, so reflections show how sharp or blurred a surface is.
 function makeStudio(renderer) {

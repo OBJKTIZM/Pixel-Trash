@@ -1,6 +1,6 @@
 /* Shared by the b15 cards: a photo studio for single models, styles and small elements. */
 import * as THREE from "three";
-import { loadModel } from "../../viewer.js";
+import { loadModel } from "../../app/viewer.js";
 import { contactPatch, disposeScene, el, sun } from "./pilotb-booth.js";
 
 export { el };

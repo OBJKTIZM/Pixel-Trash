@@ -1,7 +1,7 @@
 /* Tire LODs: simplified with meshoptimizer, measured, and baked into a billboard. */
 import * as THREE from "three";
 import { MeshoptSimplifier } from "three/addons/libs/meshopt_simplifier.module.js";
-import { loadModel } from "../../viewer.js";
+import { loadModel } from "../../app/viewer.js";
 
 export const TARGETS = [0.5, 0.22, 0.08];      // share of the triangles to keep
 export const VIEWS = 16, CELL = 128;           // billboard pictures around the tire, and their size in pixels

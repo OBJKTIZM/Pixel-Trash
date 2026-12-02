@@ -8,7 +8,7 @@
    The can comes from pilota-can.js. Everything else is built here. */
 import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
-import { loadModel, loadTestModel } from "../../viewer.js";
+import { loadModel, loadTestModel } from "../../app/viewer.js";
 import { PRESETS, buildCan } from "./pilota-can.js";
 import { rng } from "./pilotb-booth.js";
 

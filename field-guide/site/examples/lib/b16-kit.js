@@ -1,6 +1,6 @@
 /* Shared by the b16 rendering and export cards: props, camera framing, small scenes, styles and downloads. */
 import * as THREE from "three";
-import { loadModel } from "../../viewer.js";
+import { loadModel } from "../../app/viewer.js";
 import { backdrop, contactPatch, disposeScene, el, sun } from "./pilotb-booth.js";
 import { copyOf, itemOf, loadItem } from "./b14-items.js";
 

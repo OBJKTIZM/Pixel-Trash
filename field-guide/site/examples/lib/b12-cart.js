@@ -5,7 +5,7 @@
      proxies    each { parts: [points, ...], hulls: [hull, ...] }
    The model has three wheels: one is missing. Their centers give the floor it once stood on. */
 import * as THREE from "three";
-import { loadModel } from "../../viewer.js";
+import { loadModel } from "../../app/viewer.js";
 import { hullOf } from "./b12-hull.js";
 import { pointsOf } from "./b12-items.js";
 import { once } from "./b12-kit.js";
