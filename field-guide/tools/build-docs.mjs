@@ -61,6 +61,10 @@ for (const [id, name] of moved) if (!listGroups.includes(name)) {
   const from = flat.find((s) => s.id === id)?.groupName, at = listGroups.indexOf(renamed.get(from) ?? from);
   listGroups.splice(at + 1, 0, name);
 }
+// Then sorted by the hand-written Group order table, if there is one. Groups it leaves out go last.
+const order = (rowsOf("Group order") || []).map((r) => r[0]);
+const rank = (n) => (order.includes(n) ? order.indexOf(n) : order.length);
+listGroups.sort((a, b) => rank(a) - rank(b));
 const hasDemo = (s) => existsSync(join(root, `site/demos/${s.id}/demo.js`));
 const built = flat.filter(hasDemo), concepts = flat.filter((s) => !hasDemo(s) && s.kind === "note"), missing = flat.filter((s) => !hasDemo(s) && s.kind !== "note");
 const status = (name) => planned.filter((r) => r.at(-1) === name).length;
@@ -85,12 +89,14 @@ writeFileSync(demosFile, list);
 console.log(`docs/demos.md: ${built.length} built, ${concepts.length} concepts, ${planned.length} to build`);
 const names = planned.map((r) => slug(r[0]));
 for (const r of planned) {
-  if (r.length !== 7) console.log(`  Row "${r[0]}" has ${r.length} columns, expected 7`);
-  else if (!["idea", "ready", "building"].includes(r[6])) console.log(`  "${r[0]}" has an unknown status: ${r[6]}`);
+  if (r.length !== 8) console.log(`  Row "${r[0]}" has ${r.length} columns, expected 8`);
+  else if (!["idea", "ready", "building"].includes(r[7])) console.log(`  "${r[0]}" has an unknown status: ${r[7]}`);
   if (ids.has(slug(r[0]))) console.log(`  "${r[0]}" is in strategies.js now: delete its row under To build`);
   if (!listGroups.includes(r[2])) console.log(`  "${r[0]}" has an unknown group: ${r[2]}`);
   if (names.indexOf(slug(r[0])) !== names.lastIndexOf(slug(r[0]))) console.log(`  "${r[0]}" is listed twice`);
 }
+for (const n of listGroups) if (order.length && !order.includes(n)) console.log(`  Group order: ${n} isn't listed, so it goes last`);
+for (const n of order) if (!listGroups.includes(n)) console.log(`  Group order: no group called "${n}"`);
 for (const s of missing) console.log(`  "${s.title}" is on the site without a demo`);
 for (const [card, from, to] of changes) {
   const s = flat.find((x) => x.id === slug(card)), all = card === "**All**";
