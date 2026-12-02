@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Research Review — Pixel Trash</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #121310;
+      --bg-raised: #1a1b17;
+      --bg-hover: #22231e;
+      --line: #2e3028;
+      --text: #ece8df;
+      --muted: #9a968b;
+      --faint: #6a675e;
+      --accent: #c4a35a;
+      --accent-soft: rgba(196, 163, 90, 0.14);
+      --ok: #7d9b6a;
+      --radius: 10px;
+      --font-ui: "IBM Plex Sans", "Segoe UI", sans-serif;
+      --font-display: "Source Serif 4", Georgia, serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-ui);
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse 90% 50% at 10% -10%, #242218 0%, transparent 55%),
+        radial-gradient(ellipse 70% 40% at 100% 0%, #1c2220 0%, transparent 50%),
+        var(--bg);
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .wrap {
+      width: min(1080px, calc(100% - 2.5rem));
+      margin: 0 auto;
+      padding: 2.75rem 0 4.5rem;
+    }
+
+    header.hero {
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.75rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.35rem;
+      color: var(--text);
+    }
+    .brand span {
+      color: var(--accent);
+    }
+    .lede {
+      margin: 0;
+      max-width: 38rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    .meta {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.25rem;
+      color: var(--faint);
+      font-size: 0.88rem;
+    }
+    .meta strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    section {
+      margin-bottom: 2.75rem;
+    }
+    .section-head {
+      margin-bottom: 1.1rem;
+    }
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 600;
+      margin: 0 0 0.25rem;
+      letter-spacing: -0.01em;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .chart-block {
+      display: grid;
+      grid-template-columns: minmax(220px, 280px) 1fr;
+      gap: 1.75rem;
+      align-items: center;
+      background: var(--bg-raised);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+    }
+    @media (max-width: 760px) {
+      .chart-block { grid-template-columns: 1fr; justify-items: center; }
+    }
+
+    .pie-wrap {
+      position: relative;
+      width: min(100%, 260px);
+      aspect-ratio: 1;
+    }
+    .pie-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .pie-center {
+      position: absolute;
+      inset: 28%;
+      display: grid;
+      place-content: center;
+      text-align: center;
+      pointer-events: none;
+      border-radius: 50%;
+      background: var(--bg-raised);
+    }
+    .pie-center .n {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 600;
+      line-height: 1;
+    }
+    .pie-center .l {
+      margin-top: 0.2rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+
+    .legend {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 0.35rem 0.75rem;
+      max-height: 320px;
+      overflow: auto;
+      width: 100%;
+    }
+    .legend button {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font: inherit;
+      font-size: 0.86rem;
+      text-align: left;
+      padding: 0.4rem 0.5rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .legend button:hover,
+    .legend button.active {
+      background: var(--bg-hover);
+    }
+    .legend button.active {
+      outline: 1px solid var(--accent);
+      outline-offset: -1px;
+      background: var(--accent-soft);
+    }
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .legend .name {
+      flex: 1;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .legend .count {
+      color: var(--faint);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.8rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+      align-items: center;
+    }
+    .toolbar input[type="search"] {
+      flex: 1 1 220px;
+      min-width: 180px;
+      background: var(--bg-raised);
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 0.65rem 0.85rem;
+      font: inherit;
+      outline: none;
+    }
+    .toolbar input[type="search"]:focus {
+      border-color: var(--accent);
+    }
+    .toolbar input[type="search"]::placeholder { color: var(--faint); }
+    .toolbar select {
+      background: var(--bg-raised);
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 0.65rem 0.75rem;
+      font: inherit;
+      outline: none;
+    }
+    .toolbar select:focus { border-color: var(--accent); }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1px solid var(--line);
+      background: var(--bg-raised);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 0.45rem 0.8rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .chip.on {
+      border-color: var(--accent);
+      color: var(--text);
+      background: var(--accent-soft);
+    }
+    .result-count {
+      margin: 0 0 0.85rem;
+      color: var(--faint);
+      font-size: 0.88rem;
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    details.item {
+      background: var(--bg-raised);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    details.item[open] {
+      border-color: #3a3c33;
+    }
+    summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 0.95rem 1.1rem;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 0.75rem 1rem;
+      align-items: start;
+    }
+    summary::-webkit-details-marker { display: none; }
+    .id {
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 0.78rem;
+      color: var(--accent);
+      padding-top: 0.2rem;
+    }
+    .tip-line {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 500;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      justify-content: flex-end;
+    }
+    .badge {
+      font-size: 0.72rem;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.18rem 0.5rem;
+      white-space: nowrap;
+      max-width: 14rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .badge.demo {
+      color: var(--ok);
+      border-color: rgba(125, 155, 106, 0.35);
+    }
+
+    .body {
+      padding: 0 1.1rem 1.15rem;
+      border-top: 1px solid var(--line);
+      display: grid;
+      gap: 0.85rem;
+    }
+    .field h3 {
+      margin: 0.85rem 0 0.25rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+    .field p {
+      margin: 0;
+      color: var(--text);
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .tag {
+      font-size: 0.75rem;
+      color: var(--muted);
+      background: var(--bg);
+      border-radius: 4px;
+      padding: 0.15rem 0.45rem;
+    }
+    .empty {
+      padding: 2rem 1rem;
+      text-align: center;
+      color: var(--faint);
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+    }
+
+    footer.note {
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--line);
+      color: var(--faint);
+      font-size: 0.82rem;
+    }
+    footer.note code {
+      font-family: ui-monospace, Menlo, monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <h1 class="brand">Pixel Trash <span>Research</span></h1>
+      <p class="lede">Browse every research tip and see how they break down by category. Source of truth: <code style="color:var(--muted)">tips.csv</code>.</p>
+      <div class="meta" id="meta"></div>
+    </header>
+
+    <section aria-labelledby="cats-heading">
+      <div class="section-head">
+        <h2 id="cats-heading">Categories</h2>
+        <p>Click a slice label to filter the list. Click again to clear.</p>
+      </div>
+      <div class="chart-block">
+        <div class="pie-wrap">
+          <canvas id="pie" width="520" height="520" aria-label="Category pie chart"></canvas>
+          <div class="pie-center">
+            <div class="n" id="pie-total">—</div>
+            <div class="l">items</div>
+          </div>
+        </div>
+        <ul class="legend" id="legend"></ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="items-heading">
+      <div class="section-head">
+        <h2 id="items-heading">Items</h2>
+        <p>Expand a tip to read why it helps, how to apply it, and source notes.</p>
+      </div>
+      <div class="toolbar">
+        <input type="search" id="q" placeholder="Search tip, id, tags, source…" autocomplete="off" />
+        <select id="grouping" aria-label="Filter by grouping">
+          <option value="">All groupings</option>
+        </select>
+        <button type="button" class="chip" id="demo-only" aria-pressed="false">Demo-worthy only</button>
+      </div>
+      <p class="result-count" id="result-count"></p>
+      <div class="list" id="list"></div>
+    </section>
+
+    <footer class="note">
+      Refresh data after editing <code>tips.csv</code>:
+      <code>python3 build-review.py</code>
+      then reload this page.
+    </footer>
+  </div>
+
+  <script src="./review-data.js"></script>
+  <script>
+    const PALETTE = [
+      "#c4a35a", "#7d9b6a", "#6a8f9b", "#b88a6a", "#8b7aa8",
+      "#a67c52", "#5f8f7a", "#9b6a6a", "#7a8aa0", "#c9b27a",
+      "#6e7f5c", "#8a9e6e", "#b08d57", "#5c7a8a", "#9a7b5e",
+      "#72806a", "#a09070", "#6d7570", "#b59a6a", "#7b6e5c",
+      "#5a7068", "#8c7355", "#6a7078"
+    ];
+
+    const data = window.RESEARCH_DATA;
+    if (!data) {
+      document.body.innerHTML = "<p style='padding:2rem;font-family:sans-serif;color:#eee;background:#111'>Missing <code>review-data.js</code>. Run <code>python3 build-review.py</code>.</p>";
+      throw new Error("No RESEARCH_DATA");
+    }
+
+    const state = {
+      category: "",
+      q: "",
+      grouping: "",
+      demoOnly: false,
+    };
+
+    const catColor = new Map(
+      data.categories.map((c, i) => [c.name, PALETTE[i % PALETTE.length]])
+    );
+
+    const meta = document.getElementById("meta");
+    meta.innerHTML =
+      `<span><strong>${data.itemCount}</strong> tips</span>` +
+      `<span><strong>${data.categories.length}</strong> categories</span>` +
+      `<span>from <strong>${data.generatedFrom}</strong></span>`;
+
+    document.getElementById("pie-total").textContent = String(data.itemCount);
+
+    const groupingSelect = document.getElementById("grouping");
+    const groupings = [...new Set(data.items.map((i) => i.grouping).filter(Boolean))].sort();
+    for (const g of groupings) {
+      const opt = document.createElement("option");
+      opt.value = g;
+      opt.textContent = g;
+      groupingSelect.appendChild(opt);
+    }
+
+    function setCategory(name) {
+      state.category = state.category === name ? "" : name;
+      renderLegend();
+      drawPie();
+      renderList();
+    }
+
+    function renderLegend() {
+      const legend = document.getElementById("legend");
+      legend.innerHTML = "";
+      for (const cat of data.categories) {
+        const li = document.createElement("li");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        if (state.category === cat.name) btn.classList.add("active");
+        btn.innerHTML =
+          `<span class="swatch" style="background:${catColor.get(cat.name)}"></span>` +
+          `<span class="name" title="${escapeAttr(cat.name)}">${escapeHtml(cat.name)}</span>` +
+          `<span class="count">${cat.count}</span>`;
+        btn.addEventListener("click", () => setCategory(cat.name));
+        li.appendChild(btn);
+        legend.appendChild(li);
+      }
+    }
+
+    function drawPie() {
+      const canvas = document.getElementById("pie");
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+      const cx = w / 2;
+      const cy = h / 2;
+      const r = Math.min(w, h) * 0.48;
+      const inner = r * 0.56;
+      ctx.clearRect(0, 0, w, h);
+
+      const total = data.categories.reduce((s, c) => s + c.count, 0) || 1;
+      let angle = -Math.PI / 2;
+
+      for (const cat of data.categories) {
+        const slice = (cat.count / total) * Math.PI * 2;
+        const active = !state.category || state.category === cat.name;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, r, angle, angle + slice);
+        ctx.closePath();
+        ctx.fillStyle = catColor.get(cat.name);
+        ctx.globalAlpha = active ? 1 : 0.22;
+        ctx.fill();
+        angle += slice;
+      }
+      ctx.globalAlpha = 1;
+
+      // hole for center label
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.beginPath();
+      ctx.arc(cx, cy, inner, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalCompositeOperation = "source-over";
+
+      // subtle ring
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(255,255,255,0.04)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    // click on pie: hit-test slices
+    document.getElementById("pie").addEventListener("click", (e) => {
+      const canvas = e.currentTarget;
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      const x = (e.clientX - rect.left) * scaleX;
+      const y = (e.clientY - rect.top) * scaleY;
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      const dx = x - cx;
+      const dy = y - cy;
+      const dist = Math.hypot(dx, dy);
+      const r = Math.min(canvas.width, canvas.height) * 0.48;
+      const inner = r * 0.56;
+      if (dist < inner || dist > r) return;
+
+      let ang = Math.atan2(dy, dx);
+      ang = ang < -Math.PI / 2 ? ang + Math.PI * 2 : ang;
+      let start = -Math.PI / 2;
+      const total = data.categories.reduce((s, c) => s + c.count, 0) || 1;
+      for (const cat of data.categories) {
+        const slice = (cat.count / total) * Math.PI * 2;
+        if (ang >= start && ang < start + slice) {
+          setCategory(cat.name);
+          return;
+        }
+        start += slice;
+      }
+    });
+
+    function filteredItems() {
+      const q = state.q.trim().toLowerCase();
+      return data.items.filter((item) => {
+        if (state.category && item.category !== state.category) return false;
+        if (state.grouping && item.grouping !== state.grouping) return false;
+        if (state.demoOnly && !item.demoWorthy) return false;
+        if (!q) return true;
+        const hay = [
+          item.id,
+          item.category,
+          item.tip,
+          item.why,
+          item.how,
+          item.source,
+          item.demo,
+          item.grouping,
+          item.grouping2,
+          ...(item.tags || []),
+        ]
+          .join(" ")
+          .toLowerCase();
+        return hay.includes(q);
+      });
+    }
+
+    function renderList() {
+      const items = filteredItems();
+      const list = document.getElementById("list");
+      const countEl = document.getElementById("result-count");
+      countEl.textContent =
+        `Showing ${items.length} of ${data.itemCount}` +
+        (state.category ? ` · ${state.category}` : "") +
+        (state.grouping ? ` · ${state.grouping}` : "") +
+        (state.demoOnly ? " · demo-worthy" : "");
+
+      if (!items.length) {
+        list.innerHTML = `<div class="empty">No tips match these filters.</div>`;
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      for (const item of items) {
+        const el = document.createElement("details");
+        el.className = "item";
+        const badges = [
+          `<span class="badge" title="Category">${escapeHtml(item.category)}</span>`,
+        ];
+        if (item.grouping) {
+          badges.push(`<span class="badge" title="Grouping">${escapeHtml(item.grouping)}</span>`);
+        }
+        if (item.demoWorthy) {
+          badges.push(`<span class="badge demo">Demo-worthy</span>`);
+        }
+
+        const fields = [];
+        if (item.why) fields.push(field("Why it helps", item.why));
+        if (item.how) fields.push(field("How", item.how));
+        if (item.demo) fields.push(field("Demo idea", item.demo));
+        if (item.source) {
+          const src = item.url
+            ? `<a href="${escapeAttr(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.source)}</a>`
+            : escapeHtml(item.source);
+          fields.push(`<div class="field"><h3>Source</h3><p>${src}</p></div>`);
+        }
+        if (item.tags && item.tags.length) {
+          fields.push(
+            `<div class="field"><h3>Tags</h3><div class="tags">${item.tags
+              .map((t) => `<span class="tag">${escapeHtml(t)}</span>`)
+              .join("")}</div></div>`
+          );
+        }
+        if (item.grouping2) {
+          fields.push(field("Secondary grouping", item.grouping2));
+        }
+
+        el.innerHTML =
+          `<summary>` +
+          `<span class="id">${escapeHtml(item.id)}</span>` +
+          `<p class="tip-line">${escapeHtml(item.tip)}</p>` +
+          `<div class="badges">${badges.join("")}</div>` +
+          `</summary>` +
+          `<div class="body">${fields.join("")}</div>`;
+        frag.appendChild(el);
+      }
+      list.replaceChildren(frag);
+    }
+
+    function field(label, text) {
+      return `<div class="field"><h3>${escapeHtml(label)}</h3><p>${escapeHtml(text)}</p></div>`;
+    }
+
+    function escapeHtml(s) {
+      return String(s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+    function escapeAttr(s) {
+      return escapeHtml(s).replace(/'/g, "&#39;");
+    }
+
+    document.getElementById("q").addEventListener("input", (e) => {
+      state.q = e.target.value;
+      renderList();
+    });
+    groupingSelect.addEventListener("change", (e) => {
+      state.grouping = e.target.value;
+      renderList();
+    });
+    document.getElementById("demo-only").addEventListener("click", (e) => {
+      state.demoOnly = !state.demoOnly;
+      e.currentTarget.classList.toggle("on", state.demoOnly);
+      e.currentTarget.setAttribute("aria-pressed", String(state.demoOnly));
+      renderList();
+    });
+
+    renderLegend();
+    drawPie();
+    renderList();
+  </script>
+</body>
+</html>
