@@ -40,7 +40,12 @@ def main() -> None:
                 "demoWorthy": row.get("demo_worthy", "").strip().upper() == "Y",
                 "tags": [t.strip() for t in row.get("tags", "").split(",") if t.strip()],
                 "grouping": row.get("grouping", "").strip(),
-                "grouping2": row.get("grouping_secondary", "").strip(),
+                "grouping2": row.get("old_grouping", "").strip(),
+                "fit": row.get("fit", "").strip(),
+                "use": row.get("use", "").strip(),
+                "matches": row.get("matches", "").strip(),
+                "idea": row.get("idea", "").strip(),
+                "trash": row.get("trash", "").strip(),
             }
         )
 

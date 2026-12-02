@@ -28,8 +28,9 @@ That regenerates `review-data.js`. Reload the page.
 
 | File | Role |
 | --- | --- |
-| `tips.csv` | Source of truth (id, category, tip, …) |
-| `tips_by_grouping.xlsx` | Alternate grouping workbook (not used by the page) |
+| `tips.csv` | Source of truth (id, category, tip, …). Sorted into the Field Guide's groups, with `fit`, `use`, `matches`, `idea` and `trash` columns; the research's own groups are in `old_grouping` |
+| `curated.md` | The 21 demo ideas picked from the tips, with the tips behind each. They are in `../docs/demos.md` and on the site's Ideas page |
+| `tips_by_grouping.xlsx` | The research's original grouping workbook (not used by the page, not updated by the sorting) |
 | `build-review.py` | Builds `review-data.js` from the CSV |
 | `review-data.js` | Generated payload embedded by the page |
 | `review.html` | Review UI + category pie chart |

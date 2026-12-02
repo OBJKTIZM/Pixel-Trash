@@ -405,6 +405,7 @@
           <option value="">All groupings</option>
         </select>
         <button type="button" class="chip" id="demo-only" aria-pressed="false">Demo-worthy only</button>
+        <button type="button" class="chip" id="idea-only" aria-pressed="false">In the ideas list</button>
       </div>
       <p class="result-count" id="result-count"></p>
       <div class="list" id="list"></div>
@@ -438,6 +439,7 @@
       q: "",
       grouping: "",
       demoOnly: false,
+      ideaOnly: false,
     };
 
     const catColor = new Map(
@@ -453,7 +455,7 @@
     document.getElementById("pie-total").textContent = String(data.itemCount);
 
     const groupingSelect = document.getElementById("grouping");
-    const groupings = [...new Set(data.items.map((i) => i.grouping).filter(Boolean))].sort();
+    const groupings = [...new Set(data.items.map((i) => i.grouping).filter(Boolean))]; // tips.csv is sorted in the Field Guide group order
     for (const g of groupings) {
       const opt = document.createElement("option");
       opt.value = g;
@@ -566,6 +568,7 @@
         if (state.category && item.category !== state.category) return false;
         if (state.grouping && item.grouping !== state.grouping) return false;
         if (state.demoOnly && !item.demoWorthy) return false;
+        if (state.ideaOnly && !item.idea) return false;
         if (!q) return true;
         const hay = [
           item.id,
@@ -593,7 +596,8 @@
         `Showing ${items.length} of ${data.itemCount}` +
         (state.category ? ` · ${state.category}` : "") +
         (state.grouping ? ` · ${state.grouping}` : "") +
-        (state.demoOnly ? " · demo-worthy" : "");
+        (state.demoOnly ? " · demo-worthy" : "") +
+        (state.ideaOnly ? " · in the ideas list" : "");
 
       if (!items.length) {
         list.innerHTML = `<div class="empty">No tips match these filters.</div>`;
@@ -613,6 +617,9 @@
         if (item.demoWorthy) {
           badges.push(`<span class="badge demo">Demo-worthy</span>`);
         }
+        if (item.idea) {
+          badges.push(`<span class="badge demo" title="Field Guide idea">${escapeHtml(item.idea)}</span>`);
+        }
 
         const fields = [];
         if (item.why) fields.push(field("Why it helps", item.why));
@@ -631,8 +638,12 @@
               .join("")}</div></div>`
           );
         }
+        if (item.use) fields.push(field("Use", item.use + (item.fit ? ` (fit: ${item.fit})` : "")));
+        if (item.matches) fields.push(field("Matches demo", item.matches));
+        if (item.idea) fields.push(field("Field Guide idea", item.idea));
+        if (item.trash) fields.push(field("With trash", item.trash));
         if (item.grouping2) {
-          fields.push(field("Secondary grouping", item.grouping2));
+          fields.push(field("Grouping in the original research", item.grouping2));
         }
 
         el.innerHTML =
@@ -668,6 +679,12 @@
     });
     groupingSelect.addEventListener("change", (e) => {
       state.grouping = e.target.value;
+      renderList();
+    });
+    document.getElementById("idea-only").addEventListener("click", (e) => {
+      state.ideaOnly = !state.ideaOnly;
+      e.currentTarget.classList.toggle("on", state.ideaOnly);
+      e.currentTarget.setAttribute("aria-pressed", String(state.ideaOnly));
       renderList();
     });
     document.getElementById("demo-only").addEventListener("click", (e) => {

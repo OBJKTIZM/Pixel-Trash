@@ -13,6 +13,12 @@ window.IDEAS = [
   ["Straight UV islands","Straightened islands keep print lines straight and pack with less waste.","A label and a trim strip unwrapped curved vs straightened, with the print on top"],
   ["Photo textures need delighting","Shadows and highlights baked into a photo fight the game's own lighting.","A photo texture before and after delighting, under a light that moves around the item"],
   ["Bake cage problems","A cage that is too tight or too loose loses or skews detail when baking a normal map.","A bake with a cage slider, from missing detail to skewed detail to clean"],
+  ["Bake with parts pulled apart","Parts that sit close together bake shadows and detail onto each other. Move them apart before baking, then put them back.","A crate of bottles baked packed together vs pulled apart, with the smudges marked"],
+  ["Enough sides for a clean bake","A normal map can't fix a low poly that is too far from the high poly's curve. Too few sides leaves the bake wavy.","A can at 6, 12 and 24 sides with the same baked normal map, under a moving light"],
+  ["Normal map banding","Smooth curves in an 8-bit normal map show steps in the light. Baking at 16 bits, or adding slight noise, hides them.","A bottle shoulder with an 8-bit, 16-bit and dithered normal map, under a low light"],
+  ["Spend pixels where players look","Some faces deserve more texture than an even density gives them, like a label. Bottoms and insides can have less.","A cereal box and a soda can with even texel density vs more on the label and less underneath"],
+  ["Planks share one tiling texture","Planks can share one tiling wood texture. Shifting each plank's UVs stops the grain repeating.","A pallet with every plank on the same UVs vs each shifted and turned"],
+  ["Vertex colors, sharp or soft","Vertex colors blend between corners unless each face gets its own. Stripes stay crisp only when the edges are split.","A barrel with painted hazard stripes, blended vs split, and the memory next to a texture"],
  ]],
  ["Variants and weathering", [
   ["Weathering masks in vertex colors","Red = edge wear, green = crevice dirt, blue = up-facing dust, baked automatically from the shape.","One item, its three masks, and the result, with a slider for each"],
@@ -25,6 +31,9 @@ window.IDEAS = [
   ["Streaks follow gravity","Rain and rust run down from rivets, seams and edges.","A barrel with streaks running down vs dirt spread evenly, and the item tipped over"],
   ["When damage needs geometry","Painted dents work until the outline should change. Past that, the mesh has to change too.","A dent slider on a can, painted vs modeled, with the silhouette shown"],
   ["No two copies alike","Small random tint and wear shifts stop a pile of copies looking cloned.","50 copies of one can, identical vs shifted per copy"],
+  ["Grime from the cavity map","The baked cavity map can darken creases in the base color, so dirt sits where it gathers.","A crushed can with and without a cavity overlay, and the map"],
+  ["Chipped corners","Beveling and moving a single corner makes a convincing chip for a few triangles.","A cinder block and a crate corner, sharp vs chipped, with triangle counts"],
+  ["Nothing used is straight","Worn junk is never perfectly straight. Small tilts and bends make it look used.","A crate and a shelf with a wobble slider that bends edges and skews planks"],
  ]],
  ["Geometry technique", [
   ["Why not auto-decimate","Purpose-built low poly beats an automatically reduced high-poly model at the same count.","High poly, reduced by meshopt's simplifier (already in site/vendor/), and purpose-built, at one count"],
@@ -36,6 +45,9 @@ window.IDEAS = [
   ["Openings with a dark plug","A short dark tube inside a bottle neck reads as depth. The inside doesn't need modeling.","A bottle neck hollow, empty, and plugged, from a few angles"],
   ["Rings where it curves","Put profile rings where the outline bends, not evenly along it.","A bottle with even rings vs rings on the shoulder and neck, at the same count"],
   ["Cut edges show the material","Torn cardboard shows corrugation and broken plastic shows thickness.","A torn box and a broken crate with plain edges vs edges that show the material"],
+  ["Build in three passes","Big shapes first, then medium, then fine. Most of the budget goes to the big shapes.","A crate built up in three steps, with how the triangles split between them"],
+  ["Fewer sides where it narrows","A bottle neck doesn't need as many sides as its body. Drop sides where the radius gets small.","A bottle with even sides vs fewer on the neck, at game distance, with triangle counts"],
+  ["Snap to a grid","Fence panels, shelving and stacked crates line up when their sizes and pivots follow one grid.","Pieces snapping together on a 50 cm grid vs pieces that leave gaps"],
  ]],
  ["Performance", [
   ["Instancing","One mesh drawn many times in a single GPU call.","One can drawn 10 to 10,000 times, separate and instanced, with draw calls and frame time"],
@@ -48,6 +60,9 @@ window.IDEAS = [
   ["LOD popping","A hard switch between detail levels is easy to see. A short fade hides it.","A tire moving away, switching hard vs fading"],
   ["Off-screen culling","Items outside the view are skipped. Loose bounding boxes waste that.","A top-down view of the camera's view, with items drawn and skipped, and loose vs tight boxes"],
   ["Texture memory per scene","Every texture set adds up. Shared textures keep a whole scene small.","A memory bar filling as items are added, shared textures vs one set per item"],
+  ["Cull litter by size","Small litter can disappear sooner than large items. Players don't miss a bottle cap 40 m away.","A street of cans and wrappers with a cull distance by size, and draw calls"],
+  ["One picture for a far heap","A whole heap far away can be one baked picture that turns with the camera.","A heap of tires and crates as meshes vs one impostor, orbiting, with draw calls"],
+  ["Normal map or more triangles","A normal map isn't free. On some hardware a few more triangles cost less than a large normal map.","A crate with modeled bevels vs baked bevels, with triangles, texture memory and frame time"],
  ]],
  ["Shading and materials", [
   ["Normal map strength","Overly strong normal maps look fake and plasticky. Subtle usually reads as more real.","A strength slider on a dented can, from 0 to 3×"],
@@ -62,12 +77,15 @@ window.IDEAS = [
   ["Cutout edges at a distance","Cutout planes thin out and vanish as the texture shrinks. Keeping their coverage fixes it.","A chain-link fence pulling back, edges fading vs kept"],
   ["Reflections need surroundings","Metal and glass look flat and dead with nothing around them to reflect.","A spray can and a bottle with no environment, a plain one, and a junkyard one"],
   ["Wet trash","Wet surfaces get slightly darker and much shinier.","The same item dry and wet, with a wetness slider"],
+  ["Flipped green channel","Normal maps come in two conventions. Load the wrong one and dents become bumps.","A dented can with the green channel flipped and correct, lit from above"],
  ]],
  ["Style contract", [
   ["One color palette","Items share a muted color range so they look like one collection.","A set in a shared range with one oversaturated item, then fixed"],
   ["Even detail density","A cap shouldn't be more detailed per meter than a fridge.","Three items colored by triangles per meter, uneven vs even"],
   ["Exaggerate what matters","Tabs, caps and handles slightly oversized read better at game distance.","A can with true-size vs enlarged key features, at 2, 10 and 30 m"],
   ["Bevel size by scale","Bevel width follows the item's size, so a cap and a crate catch light alike.","A cap and a crate with one fixed bevel vs bevels scaled to size"],
+  ["Detail nobody sees","Fine detail that disappears at game distance costs triangles and texture for nothing.","An embossed can and a plain can at close-up and at game distance"],
+  ["How low can a barrel go","The same barrel from 68 to 380 triangles looks almost the same at game distance.","An oil drum at four budgets, close and at game distance, with the research's measured medians"],
  ]],
  ["Game readiness", [
   ["Hinge pivots","Doors, lids and flaps need their pivot on the hinge, not the center, so they open correctly in-game.","A fridge door swinging from its center vs from its hinge"],
@@ -75,10 +93,13 @@ window.IDEAS = [
  ]],
  ["Rendering and exports", [
   ["Tone mapping and exposure","How the camera squeezes light into the screen changes every color. Bright parts clip to white without it.","One scene under no tone mapping, two kinds of tone mapping, and an exposure slider"],
+  ["Lighting in layers","Sun, then sky fill, then bounce light. Each layer has a job.","A junk pile lit one layer at a time"],
+  ["Fog and grading for depth","Fog quiets far junk and a color grade ties the scene together, so near items read first.","A junk yard with fog and grading on and off"],
  ]],
  ["Generation", [
   ["Four variation patterns","Singletons, families, label-driven and modular items multiply differently.","One item per pattern, and how many versions each makes"],
   ["Archetypes × variation axes","Store rules, not rows: 5 can shapes × 2,000 labels × 6 crush states = 60,000 cans.","Shape, label and crush sliders, the running total, and a sample of cans drawn from it"],
+  ["Scattering litter","Pure random scatter clumps. Keeping a minimum distance, and checking the slope, looks like litter landed there.","Litter scattered randomly, with spacing, and with a slope limit"],
  ]],
  ["QA and pipeline", [
   ["Clay review mode","Gray, material-free renders judge form without textures hiding weak shapes.","Strong and weak items, textured, then gray"],

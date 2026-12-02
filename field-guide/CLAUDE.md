@@ -33,6 +33,7 @@ The target is **realistic, game-ready low poly**: optimized and efficient, with 
 - `docs/demos.md` — every demo, built and still to build. Edit the "To build" table by hand, then run `build-docs`: it fills in the rest and remakes `site/ideas.js`.
 - `docs/build-plan.md` — the plan and its phases. `docs/building-examples.md` — read before adding or changing a demo.
 - `data/strategies.json`, `docs/strategies.md` — generated from `site/strategies.js`. After editing strategies run `node tools/build-docs.mjs`.
+- `research/` — 1,021 researched tips in `tips.csv`, sorted into the Field Guide's groups, with a local review page. `research/curated.md` lists the ideas picked from them.
 - `docs/project-brief.md` — purpose, style, and background on the library idea.
 - `docs/test-assets.md` — the shared test-asset set and its measurements.
 - `docs/demo-notes.md` — status and limits of the examples.
