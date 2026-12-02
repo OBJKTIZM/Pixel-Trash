@@ -29,7 +29,7 @@ Every demo on the site, and every idea for one. The list started from 112 origin
 
 ## To build
 
-Edit this table by hand. The title and line become the card. This is an inventory of possible demos, not a schedule. Layout and the closest demo are Claude's notes until the owner agrees. Rows follow the group order below. **From** says where each idea came from: the original list (demo descriptions by Claude), the owner (added 2026-12-01), or Claude (added 2026-12-01: 12 from a check of which objects and stages had few demos, 22 for the groups with the most demo potential).
+Edit this table by hand, then run `node tools/build-docs.mjs`: the title, line and "What the demo could show" go on the site's Ideas page. The title and line become the card. This is an inventory of possible demos, not a schedule. Layout and the closest demo are Claude's notes until the owner agrees. Rows follow the group order below. **From** says where each idea came from: the original list (demo descriptions by Claude), the owner (added 2026-12-01), or Claude (added 2026-12-01: 12 from a check of which objects and stages had few demos, 22 for the groups with the most demo potential).
 
 Status: **idea** (not agreed), **ready** (agreed, can be built), **building**.
 

@@ -87,6 +87,12 @@ for (const [name, items] of [["On the site without a demo", missing], ["Concept 
 list = part(list, "built", out);
 writeFileSync(demosFile, list);
 console.log(`docs/demos.md: ${built.length} built, ${concepts.length} concepts, ${planned.length} to build`);
+
+// site/ideas.js: the "To build" rows for the Ideas page. Only what a visitor reads: the title, the line and what it could show.
+const plain = (t = "") => t.replace(/\*\*[^*]+:\*\*\s*/g, "").replace(/\*\*|`/g, "").trim();
+const ideas = listGroups.map((n) => [n, planned.filter((r) => r[2] === n).map((r) => [plain(r[0]), plain(r[1]), plain(r[3])])]).filter(([, rows]) => rows.length);
+writeFileSync(join(root, "site/ideas.js"), `// Made from the "To build" table in docs/demos.md by tools/build-docs.mjs. Don't edit here.\n// [group, [[title, line, what the demo could show], ...]]\nwindow.IDEAS = [\n${ideas.map(([n, rows]) => ` [${JSON.stringify(n)}, [\n${rows.map((r) => `  ${JSON.stringify(r)},`).join("\n")}\n ]],`).join("\n")}\n];\n`);
+console.log(`site/ideas.js: ${planned.length} ideas`);
 const names = planned.map((r) => slug(r[0]));
 for (const r of planned) {
   if (r.length !== 8) console.log(`  Row "${r[0]}" has ${r.length} columns, expected 8`);

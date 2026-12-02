@@ -18,7 +18,7 @@ A public, free library of ~1,000 realistic, game-ready, low-poly trash and junk-
 
 ## Open questions (library)
 - Target: one specific engine (Godot / Three.js / Unity / Unreal) or engine-agnostic?
-- License: CC0 (proposed, not yet decided).
+- License: CC0, decided 2026-12-01. The owner's Trailer Park Simulator models in `assets/extra/` are not CC0.
 - Texture approach per size class: unique bakes vs trim sheets vs tiling materials + decals.
 - Final name and domain.
 

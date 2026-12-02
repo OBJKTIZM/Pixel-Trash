@@ -21,7 +21,7 @@ The target is **realistic, game-ready low poly**: optimized and efficient, with 
 - Out of scope: the dataset of specs, the catalog and the final library models. Those belong to the library project.
 
 ## What's in this repo
-- `site/` — the **Field Guide**: a gallery and one page per strategy that has a demo (98 of 100). Static, no framework. Needs the local server (`node tools/serve.mjs`).
+- `site/` — the **Field Guide**: a gallery and one page per strategy that has a demo (98 of 100). `site/ideas.html` lists the demos not built yet, on one page; its list `site/ideas.js` is made by `build-docs` from the "To build" table. Static, no framework. Needs the local server (`node tools/serve.mjs`).
   - `site/strategies.js` — the strategy list. **Single source of truth.**
   - `site/app/` — everything shared: `shell.css` and `shell.js` (the frame), `rail.js` (section bar and search), `gallery.js`, `tools.js` (slider, choice, switch, action), `declared.js` (runs converted demos), `viewer.js`, `windows.js`, `zoom.js`, `engine.js`, `booth.js` (3D), `layouts/` and `layouts.css` (the nine layouts), `layouts.js` (which demo uses which), `settings.js` (choices that shape every page), `page.html` (the template for demo pages), `card.html` (draws card pictures), `compat-lesson.js`.
   - `site/demos/<id>/` — one folder per demo: `index.html` is made by `tools/build-pages.mjs`; `demo.js` is the demo.
@@ -30,7 +30,7 @@ The target is **realistic, game-ready low poly**: optimized and efficient, with 
   - `site/old.html`, `lesson.js`, `viewer.js`, `examples.js` — the first version, kept until the owner accepts the new one. `lesson.css` is still loaded by every page.
   - `site/vendor/three-0.187.0/` — pinned three.js, used offline.
 - `tools/` — `serve`, `build-docs`, `build-pages`, `make-pictures`, `check` (and `chrome`, `site`, which they share).
-- `docs/demos.md` — every demo, built and still to build. Edit the "To build" table by hand; `build-docs` fills in the rest.
+- `docs/demos.md` — every demo, built and still to build. Edit the "To build" table by hand, then run `build-docs`: it fills in the rest and remakes `site/ideas.js`.
 - `docs/build-plan.md` — the plan and its phases. `docs/building-examples.md` — read before adding or changing a demo.
 - `data/strategies.json`, `docs/strategies.md` — generated from `site/strategies.js`. After editing strategies run `node tools/build-docs.mjs`.
 - `docs/project-brief.md` — purpose, style, and background on the library idea.

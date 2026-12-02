@@ -4,7 +4,7 @@ export const CONFIG = {
   captions: "below",     // "below", "over" the picture, or "none"
 };
 /* What a visitor can change. Kept in their browser. */
-const DEFAULTS = { sort: "group", railGallery: "open", panel: "open", theme: "auto" };
+const DEFAULTS = { railGallery: "open", panel: "open", theme: "auto" };
 const read = (k) => { try { return JSON.parse(localStorage.getItem(k) || "{}") || {}; } catch { return {}; } };
 const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private window */ } };
 export const settings = { ...DEFAULTS, ...Object.fromEntries(Object.entries(read("pt-settings")).filter(([k]) => k in DEFAULTS)) };

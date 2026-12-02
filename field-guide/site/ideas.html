@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ideas – Pixel Trash Field Guide</title>
+<meta name="description" content="Demos the Field Guide doesn't have yet: what each would explain and what it could show.">
+<link rel="icon" href="logo/pixel-trash-bag-yellow.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo/pixel-trash-bag-yellow-180.png">
+<link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<script>{ // known before the first paint, so nothing jumps
+let s = {}; try { s = JSON.parse(localStorage.getItem("pt-settings") || "{}") || {}; } catch {}
+const d = document.documentElement.dataset;
+d.rail = s.railGallery || "open"; if (s.theme && s.theme !== "auto") d.theme = s.theme;
+}</script>
+<link rel="stylesheet" href="app/shell.css">
+</head>
+<body class="page-gallery page-ideas">
+<div class="app">
+  <aside id="rail" aria-label="Sections"></aside>
+  <main></main>
+</div>
+<script src="strategies.js"></script>
+<script src="ideas.js"></script>
+<script type="module" src="app/ideas.js"></script>
+</body>
+</html>

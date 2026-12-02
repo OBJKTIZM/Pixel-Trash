@@ -80,7 +80,7 @@ async function gallery() {
     const i = document.querySelector(".find input"); i.value = "can"; i.dispatchEvent(new Event("input")); await wait();
     if (!document.querySelector(".found a")) out.push("search finds nothing");
     document.querySelector(".find").close();
-    for (const what of ["theme", "theme", "sort", "sort"]) { document.querySelector(\`[data-do=\${what}]\`).click(); await wait(); }
+    for (const what of ["theme", "theme"]) { document.querySelector(\`[data-do=\${what}]\`).click(); await wait(); }
     return out;
   })()`);
   problems.push(...s, ...new Set(c.errors));
