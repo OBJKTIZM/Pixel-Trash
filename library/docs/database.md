@@ -68,7 +68,7 @@ These are for search and description only. Detailed simulation data stays parked
 ## Open questions
 
 - Which tags are required on every object?
-- **Where do tags belong: object, variant, damage or look?** Size and era look like variant facts, and the rest are unsettled. Idea to test: record a fact at the highest level where it is always true, and let lower levels override it.
+- **Where do tags belong?** Agreed 2026-12-02: record a fact at the highest level where it is always true, and let lower levels override it. On the drink can, era, size and "rusts" turned out to be variant facts.
 - Should look be a tag, as damage is?
 - Do similar objects (drink can, food can, paint can) need something shared above them, or is a shared recipe enough?
 - Can a collection contain other collections?

@@ -1,6 +1,6 @@
 # Catalog: groups and categories
 
-Working draft, 2026-12-01. Everything here is proposed and can change. Words are defined in [words.md](../../docs/words.md).
+Working draft, 2026-12-01, regrouped 2026-12-02. Everything here is proposed and can change. Words are defined in [words.md](../../docs/words.md).
 
 ## What these groups are for
 
@@ -12,142 +12,175 @@ They sort by what an object is. Place, waste stream and how it is made are tags,
 
 ## Groups
 
-Numbers in brackets show which of the 83 early categories feed each new one. A category can feed more than one. "New" means no early category or example covered it clearly.
+Each category is a short name, then what it holds. Numbers in brackets show which of the 83 early categories feed it. A category can feed more than one. "New" means no early category or example covered it clearly.
 
 ### 1. Packaging
-- Drink containers [1]
-- Food packaging [2, 22]
-- Disposable tableware: plates, forks, straws, trays (new)
-- Household product packaging [3]
-- Bags and wraps: shopping bags, film, foil (new)
-- Shipping and bulk packaging [4]
+- Drinks: cans, bottles, cups and cartons [1]
+- Food: food packaging [2, 22]
+- Tableware: disposable plates, forks, straws and trays (new)
+- Products: household product packaging [3]
+- Bags & wraps: shopping bags, film and foil (new)
+- Shipping: shipping and bulk packaging [4]
 
-### 2. Paper and office
-- Books, magazines and newspapers [5]
-- Mail, receipts and tickets [5, 27, 82]
-- Office and school supplies [68]
+### 2. Paper
+- Books: books, magazines and newspapers [5]
+- Mail: mail, receipts and tickets [5, 27, 82]
+- Office: office and school supplies [68]
 
-### 3. Food and organic
-- Food scraps [78]
-- Plants and yard waste [78]
-- Bones and remains [78]
+### 3. Organic
+- Scraps: food scraps [78]
+- Yard waste: plants and yard waste [78]
+- Bones: bones and remains [78]
 
 ### 4. Furniture
 - Seating [12, 54, 68, 72]
-- Beds and mattresses [13]
-- Tables and desks [14, 54, 68, 72]
-- Cabinets, shelves and lockers [14, 68]
-- Shop displays and mannequins [71]
+- Beds: beds and mattresses [13]
+- Tables: tables and desks [14, 54, 68, 72]
+- Storage: cabinets, shelves and lockers [14, 68]
+- Displays: shop displays and mannequins [71]
 
 ### 5. Appliances
-- Large appliances [6]
-- Small appliances [7]
-- Heating and cooling [8]
-- Cleaning appliances [19]
-- Commercial kitchen equipment [72]
-- Grills and outdoor cooking [54]
+- Large: large appliances [6]
+- Small: small appliances [7]
+- Climate: heating and cooling [8]
+- Cleaners: vacuums, irons and other cleaning appliances [19]
+- Restaurant: commercial kitchen equipment [72]
+- Grills: grills and outdoor cooking [54]
 
 ### 6. Electronics
-- TVs and screens [9]
-- Computers and office machines [10, 71]
-- Phones and telecom [10, 74]
-- Audio and media [11]
-- Arcade and coin-op [66]
-- Cables, chargers and small batteries [77]
-- Security devices [81]
+- Screens: TVs, monitors and projectors [9]
+- Computers: computers and office machines [10, 71]
+- Phones: phones and telecom [10, 74]
+- Audio: audio and media [11]
+- Arcade: arcade and coin-op machines [66]
+- Cables: cables, chargers and small batteries [77]
+- Security: security devices [81]
 
-### 7. Household goods
-- Kitchenware and dishes [15]
-- Linens, rugs and soft goods [17]
+### 7. Household
+- Kitchenware: kitchenware and dishes [15]
+- Linens: linens, rugs and soft goods [17]
 - Lamps [42]
-- Decor and celebration [16]
-- Outdoor ornaments and found art [53, 75]
-- Collectibles [21]
-- Cleaning and laundry [19]
-- Baby and kids gear [18]
-- Pet gear [58]
+- Decor: decor and celebration [16]
+- Garden decor: outdoor ornaments and found art [53, 75]
+- Cleaning: cleaning tools and laundry [19]
+- Baby: baby and kids gear [18]
+- Pets: pet gear [58]
 
-### 8. Clothing and personal
-- Clothing and shoes [23]
-- Luggage and bags [24]
-- Bathroom and personal care [25]
-- Personal effects [26]
-- Smoking and vice [27]
-- Medical and mobility [69, 77]
-- Protective and military gear [76]
+### 8. Clothing
+- Garments: shirts, trousers, dresses and coats [23]
+- Shoes [23]
+- Headwear: hats, caps and other headwear (new)
+- Accessories: socks, gloves, belts, scarves and ties (new)
+- Luggage: luggage and bags [24]
+- Workwear: hard hats, hi-vis, goggles and other work protection [76]
 
-### 9. Play and hobby
-- Toys and games [63]
-- Pools and play equipment [56]
+### 9. Personal
+- Bathroom: bathroom and personal care [25]
+- Belongings: personal effects [26]
+- Vices: smoking, drinking and gambling [27]
+- Medical: medical and mobility [69, 77]
+
+### 10. Military
+- Protective gear: helmets, armor, gas masks and suits [76]
+- Ammo & supplies: ammo boxes, casings, rations and supply crates [76]
+- Field gear: canteens, radios, packs and tools carried in the field (new)
+- Fortifications: sandbags, wire, barriers and posts (new)
+
+### 11. Play
+- Toys: toys and games [63]
+- Playground: pools and play equipment [56]
 - Sports [64]
-- Fitness equipment [67]
-- Musical instruments [65]
-- Hobby and craft [20]
+- Fitness: fitness equipment [67]
+
+### 12. Hobby
+- Music: musical instruments [65]
+- Crafts: hobby and craft [20]
+- Collectibles [21]
 - Camping [59]
-- Hunting and fishing [60]
+- Hunting & fishing [60]
 
-### 10. Tools and machinery
+### 13. Tools
 - Hand tools [45]
-- Power tools and machines [46]
-- Garden and lawn care [55]
-- Industrial components [52]
-- Generators and energy [79]
-- Farm equipment [61]
-- Science and lab equipment [80]
+- Power tools: power tools and machines [46]
+- Garden: garden and lawn care [55]
+- Machine parts: industrial components [52]
+- Energy: generators, fuel and energy [79]
+- Farm: farm equipment [61]
+- Lab: science and lab equipment [80]
 
-### 11. Building materials
-- Lumber and wood [34]
-- Metal and roofing [35]
-- Masonry and concrete [36]
-- Doors, windows and glass [37]
-- Fencing and gates [38]
-- Fasteners and binding [39]
-- Interior finishes [40]
-- Small structures and mobile home parts [44, 57]
+### 14. Building
+- Wood: lumber and wood [34]
+- Metal: metal and roofing [35]
+- Masonry: masonry and concrete [36]
+- Doors & windows: doors, windows and glass [37]
+- Fences: fencing and gates [38]
+- Fasteners: fasteners, rope and binding [39]
+- Finishes: interior finishes [40]
+- Structures: small structures and mobile home parts [44, 57]
 
-### 12. Plumbing, electrical and utilities
-- Fixtures and plumbing [41]
-- Pipes and ducts (new)
-- Wiring and light fixtures [42]
-- Utilities and antennas [43]
+### 15. Utilities
+- Plumbing: fixtures and plumbing [41]
+- Pipes: pipes and ducts (new)
+- Electrical: wiring and light fixtures [42]
+- Outdoor: meters, antennas, hydrants and other outdoor utilities [43]
 
-### 13. Vehicles and wheels
-- Body panels [28]
-- Wheels and tires [29]
-- Engine and mechanical [30]
-- Interiors [31]
-- Bikes, carts and small wheeled [32]
-- Boat and marine parts [62]
+### 16. Vehicles
+- Body: body panels [28]
+- Wheels: wheels and tires [29]
+- Engine: engine and mechanical [30]
+- Cabin: vehicle interiors [31]
+- Bikes & carts: bikes, carts and small wheeled things [32]
+- Boats: boat and marine parts [62]
 
-### 14. Containers
-- Drums, barrels and tanks [48]
-- Crates, bins and buckets [49]
-- Paint, oil and chemical containers [33, 47, 77]
-- Trash cans and dumpsters [83]
+### 17. Containers
+- Drums: drums, barrels and tanks [48]
+- Crates: crates, bins and buckets [49]
+- Chemicals: paint, oil and chemical containers [33, 47, 77]
+- Trash cans: trash cans and dumpsters [83]
 
-### 15. Signs and public objects
-- Signs and plates [70]
+### 18. Public
+- Signs: signs and plates [70]
 - Street furniture [70]
-- Roadwork and construction [51]
-- Memorial and religious [73]
+- Roadwork: roadwork and construction [51]
+- Memorials: memorial and religious [73]
 
-### 16. Scrap and debris
-- Small litter [82]
-- Broken pieces [82]
-- Scrap metal and salvage [50]
-- Rubble and mixed debris (new)
-- Piles, bales and filled bags [83]
+### 19. Scrap
+- Litter: small litter [82]
+- Fragments: broken pieces [82]
+- Scrap metal: scrap metal and salvage [50]
+- Wreckage: twisted and torn pieces of machines and structures, and big parts with no group of their own, like aircraft (new)
+
+### 20. Debris
+- Rubble: rubble and mixed debris (new)
+- Burnt remains: things burned past knowing what they were (new)
+- Collapse: pieces of buildings, bigger than a building material (new)
+- Piles & bales: piles, bales and filled bags [83]
+
+## Naming rules
+
+1. **Short names.** One or two words. "&" only where one word would mislead.
+2. **Each name once.** No two groups or categories share a name, so search and YAML never need the group to tell them apart.
+3. **The longer meaning goes after the colon** here, not in the name.
 
 ## Sorting rules (proposed)
 
 1. **What it is wins over where it is.** An office chair and a lawn chair are both seating.
 2. **Damage and looks don't move an object.** A crushed can is still a drink container, and a full one is too.
-3. **Still recognizable, stays home.** A cracked TV is a TV. A shard nobody can identify is scrap and debris.
+3. **Still recognizable, stays home.** A cracked TV is a TV. A shard nobody can identify is scrap. A burned car is a car; a charred beam nobody can place is debris.
 4. **An object that came off something sits with it.** A car seat removed from a car is under Vehicles.
 5. **Close calls don't need a debate.** Pick one group; tags and search cover the rest.
+
+## When to split a group
+
+A group splits when each half would hold at least 4 categories and the halves are modeled or used differently in a game. A group with fewer than 4 categories is thin, but it can stay when the setting needs it.
+
+## Decisions
+
+- **Agreed 2026-12-02: 16 groups became 20.** Clothing and personal split into Clothing and Personal: cloth and small hard objects are modeled differently. Play and hobby split into Play and Hobby, and Collectibles moved from Household to Hobby. Scrap and debris split into Scrap and Debris, because wreckage and rubble are core to a post-apocalyptic setting. Military became its own group: it was one category before. Hard hats and hi-vis moved to Workwear under Clothing. All names were shortened.
 
 ## Open questions
 
 - Is a size limit needed? Dumpsters, pianos and swing sets strain the old one-or-two-people rule.
 - Are piles and filled bags objects, or collections made of other objects?
-- Is 16 groups the right number for planning and discussion?
+- Do weapons belong in the library? Military leaves them out for now; casings, magazines and ammo boxes are in.
+- Paper and Organic have only 3 categories. Keep them, or fold them into other groups?

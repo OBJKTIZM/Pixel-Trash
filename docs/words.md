@@ -1,6 +1,6 @@
 # Pixel Trash: words
 
-Agreed 2026-12-01. These can change, but use one word for one thing.
+Agreed 2026-12-01, variant widened 2026-12-02. These can change, but use one word for one thing.
 
 ## Sorting: where things belong
 
@@ -14,7 +14,7 @@ Agreed 2026-12-01. These can change, but use one word for one thing.
 
 | Word | Meaning | Example |
 |---|---|---|
-| **Variant** | Different size, type or era | 12 oz, tall, 1970s pull-tab |
+| **Variant** | Different size, type, era, or open and closed | 12 oz, tall, 1970s pull-tab, opened |
 | **Damage** | Its shape has changed | Whole, half crushed, flattened |
 | **Look** | Only the surface has changed | Rusty, faded, different label |
 
@@ -60,7 +60,7 @@ Packaging (group) → Drink containers (category) → Drink can (object)
 |---|---|
 | Kind, family, archetype, base model | Object |
 | Type | Variant |
-| Condition, state | Damage for shape, look for surface |
+| Condition, state | Damage for shape, look for surface, variant for open and closed |
 | Subcategory | Category |
 | Set, grouping | Collection for a purpose, group for the 16 |
 | Build method | Recipe |

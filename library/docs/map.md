@@ -29,7 +29,7 @@ How they connect:
 ### 1. Catalog
 - **Agreed direction:** a flat pool of objects with tags, searched, filtered and regrouped on the fly.
 - **Agreed direction:** groups are kept for discussing objects and building out the library.
-- **Proposed:** the details in [database.md](database.md), the 16 groups in [catalog.md](catalog.md), and the first list in [objects.md](objects.md).
+- **Proposed:** the details in [database.md](database.md), the 20 groups in [catalog.md](catalog.md), and the first list in [objects.md](objects.md).
 - **Open:** which tags are required, which level each tag belongs to, the groups themselves, what is in or out.
 
 ### 2. Collections
@@ -37,8 +37,25 @@ How they connect:
 - **Open:** quantities, and whether collections can contain other collections.
 
 ### 3. Specs
-- **Proposed:** identity, description, measurements, variants, damage, looks, recipe.
-- **Open:** how piles and filled bags are counted, and which fields are required.
+- **Proposed:** one page per object: identity, tags, must-haves, shape (recipe, anchor sizes, ranges), variants, damage, looks, budget, links. The first example is [specs/drink-can.md](specs/drink-can.md). Research and reasons go in a separate reference file, like [specs/drink-can-reference.md](specs/drink-can-reference.md).
+- **Proposed rules for every object** (written once here, so specs don't repeat them):
+  - Meters, Y up, pivot at the center of the base, front facing +Z.
+  - Outline in the mesh, small bumps in the normal map, print in the color texture. Tiny or hidden parts are left out.
+  - Small objects are judged at arm's length (0.6 m). At 10 m only the main color and outline read. A brand name needs letters about 25 mm tall to read at 2 m.
+  - Every outside face is finished, bottoms included. Insides are not modeled unless seen.
+  - Every damage keeps the whole object's texture layout, so any look works on any damage.
+  - Wear sits on a clean base, where its cause acts: knocks on edges, stains where water stands, fading on the sun side.
+  - Each spec stores a hero angle as two numbers: turn and tilt.
+  - Once models exist, a script checks: triangles within budget, one material unless glass, size within 1 mm, texture layout matches.
+- **Agreed (2026-12-02, from the drink can):**
+  - Every spec lists other names people search for ("also called").
+  - Every size names its source and where it is measured. Real sizes are anchors, rounded to 1 mm; the recipe works in ranges.
+  - Must-haves are set on the object, and a variant can override them.
+  - Variants are a short named list where real standard sizes exist. Objects without them use ranges in the recipe.
+  - Open and closed are variants.
+  - Designs that differ only between makers, like can lids, are a choice inside the recipe.
+- **Leaning:** labels are their own axis, apart from looks.
+- **Open:** how piles and filled bags are counted, which fields are required, and how many looks one object may have.
 
 ### 4. Shared lists
 - **Proposed:** materials, eras, sizes, damage, looks, places. Labels and fictional brands get their own database.

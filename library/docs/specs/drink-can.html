@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drink can spec</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* One-page visual of library/docs/specs/drink-can.md. The .md file is the source; this page only shows it.
+   Black on white, inverted at night, like library/browser. Drawings are to scale, in mm. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#0b0b0b,#f2f2f2);--mute:light-dark(#6b6b6b,#9a9a9a);--rule:light-dark(#e3e3e3,#262626);--soft:light-dark(#f2f2f2,#181818);--mid:light-dark(#bdbdbd,#4a4a4a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1080px;margin:0 auto;padding:40px 24px 80px}
+h1,h2{font-family:'Inter Tight',Inter,sans-serif;font-weight:700;margin:0;letter-spacing:-.01em}
+h1{font-size:44px;line-height:1.05}
+h2{font-size:20px;margin-bottom:4px}
+p{margin:0}
+.mute{color:var(--mute)}
+.small{font-size:13px}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12.5px}
+section{border-top:1px solid var(--rule);padding:36px 0}
+.lede{max-width:640px;margin-bottom:22px}
+svg{display:block;overflow:visible}
+svg text{fill:currentColor;font-family:Inter,system-ui,sans-serif}
+.ln{fill:none;stroke:currentColor;stroke-width:.5;vector-effect:non-scaling-stroke}
+.thick{stroke-width:1.5}
+.dash{stroke-dasharray:3 3}
+.faint{stroke:var(--mid)}
+.fill{fill:var(--soft)}
+.hole{fill:var(--bg)}
+.dark{fill:currentColor}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:start;padding-bottom:36px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin-top:26px;font-size:14px}
+.facts dt{color:var(--mute)}
+.facts dd{margin:0}
+.must{margin:26px 0 0;padding:0;list-style:none;counter-reset:m}
+.must li{counter-increment:m;display:grid;grid-template-columns:22px 1fr;gap:6px;margin-bottom:8px}
+.must li::before{content:counter(m);font-weight:600}
+.status{font-size:12px;color:var(--mute);margin-left:6px;white-space:nowrap}
+
+/* Grids */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.row{display:flex;flex-wrap:wrap;gap:22px 10px;align-items:flex-end}
+.item{display:flex;flex-direction:column;align-items:center;text-align:center}
+.item .cap{font-size:12.5px;margin-top:8px;line-height:1.35;max-width:132px}
+.item .cap b{font-weight:600;display:block}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td{padding:5px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+td:first-child{color:var(--mute);padding-right:16px;width:44%}
+.bar{position:relative;height:34px;border:1px solid var(--ink);margin:30px 0 26px}
+.bar .seg{position:absolute;top:0;bottom:0;border-right:1px solid var(--bg)}
+.bar .range{position:absolute;top:-10px;height:6px;border:1px solid var(--ink);border-bottom:0}
+.bar .lab{position:absolute;font-size:12px;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px}
+.sw{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px;border:1px solid var(--ink)}
+.dec{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.dec h3{font:600 14px Inter,sans-serif;margin:0 0 8px}
+.dec ul{margin:0;padding-left:18px;font-size:14px}
+.dec li{margin-bottom:4px}
+footer{border-top:1px solid var(--rule);padding-top:18px}
+
+@media (max-width:820px){
+  main{padding:28px 16px 60px}
+  h1{font-size:34px}
+  .hero,.two,.dec{grid-template-columns:1fr;gap:28px}
+}
+</style>
+</head>
+<body>
+<main>
+
+<div class="hero">
+  <svg id="profile" viewBox="-78 -16 178 176" aria-label="Side view of the standard can, to scale, with its profile sizes"></svg>
+  <div>
+    <h1>Drink can</h1>
+    <p class="mute" style="margin-top:8px">Spec 0.1, draft for review, 2026-12-02</p>
+    <p style="margin-top:18px">A sealed metal cylinder for one serving of soda or beer. It narrows to a rim, with a lid opened by a tab or ring, and a label printed all the way round. In a ruined world it is the most common litter there is.</p>
+    <dl class="facts">
+      <dt>Group</dt><dd>Packaging, drink containers</dd>
+      <dt>Also called</dt><dd>soda can, pop can, beer can, tin can, tallboy</dd>
+      <dt>Material</dt><dd>Aluminum; steel on the two oldest</dd>
+      <dt>Era</dt><dd>About 1935 to now</dd>
+      <dt>Found</dt><dd>Roadside, ditch, parking lot, campsite, kitchen, bar, beach, junkyard</dd>
+      <dt>Recipe</dt><dd>Spun profile: a line turned around an upright axis</dd>
+      <dt>Count</dt><dd>8 variants, each sealed or opened; 6 damage shapes plus whole</dd>
+    </dl>
+    <ol class="must">
+      <li><span>Tall plain cylinder, about 1.8 times as tall as wide, printed all round</span></li>
+      <li><span>A rim at the top with the lid set below it; the top narrows first on modern cans</span></li>
+      <li><span>The tab or ring on the lid, and its opening</span></li>
+    </ol>
+    <p class="small mute" style="margin-top:6px">The three must-haves. Set on the object; the 1950s flat top overrides 2 and 3.</p>
+  </div>
+</div>
+
+<section>
+  <h2>The lid and tab</h2>
+  <p class="lede mute">Seen from above. The tab sits at least 1.3 mm above the lid and never above the rim. Lid designs differ between makers; the recipe picks one of 2 or 3 per era.</p>
+  <div class="two">
+    <svg id="lid" viewBox="-44 -40 120 80" aria-label="Lid from above with tab and opening"></svg>
+    <div><svg id="tab" viewBox="-3 -19 40 38" style="max-width:340px" aria-label="Tab layout with lengths"></svg>
+    <p class="small mute" style="margin-top:14px">Lengths from the owner's photo of a loose tab, scaled to the patent size of 25.0 × 15.7. The finger hole is about 11 × 7, the rivet sits in an arch about 9 × 7, about 10 from the nose, and the nose has a V-shaped bead. Each may be off by half a millimeter.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Variants</h2>
+  <p class="lede mute">All to one scale. A named short list of cans that really existed, each sealed or opened. Sizes for the standard can come from a supplier sheet; the rest are unchecked web or Field Guide values.</p>
+  <div class="row" id="variants" style="align-items:flex-start"></div>
+</section>
+
+<section>
+  <h2>Damage</h2>
+  <p class="lede mute">Shape changes. Aluminum crumples and tears, steel dents. Every damage keeps the whole can's UV layout, so any label works on any damage. Rims and bottom edges take knocks, bottoms stain where water stands, the sun side fades.</p>
+  <div class="row" id="damage"></div>
+</section>
+
+<section>
+  <h2>What reads at a distance</h2>
+  <p class="lede mute">The standard can drawn at the height it covers on a 1080-line screen with a 60 degree view. Sizes are in page pixels, so a sharp screen draws them smaller.</p>
+  <div class="row" id="reads" style="gap:22px 36px"></div>
+</section>
+
+<section>
+  <h2>Budget</h2>
+  <p class="lede mute">About 150 triangles, one material, one 512 × 512 texture. Twelve sides is a working guess, between the Field Guide's 6 to 8 and measured packs' 16.</p>
+  <div class="bar" id="bar"></div>
+  <div class="legend" id="legend"></div>
+  <div class="two" style="margin-top:34px">
+    <svg id="sides" viewBox="-40 -40 180 80" aria-label="Twelve sides against a true circle"></svg>
+    <svg id="sheet" viewBox="0 0 120 116" style="max-width:380px" aria-label="Texture sheet layout"></svg>
+  </div>
+</section>
+
+<section>
+  <h2>Where detail lives</h2>
+  <div class="two" style="margin-top:14px">
+    <table>
+      <tr><td>Mesh</td><td>Body, neck, rim, sunken lid, foot, tab outline and finger hole</td></tr>
+      <tr><td>Normal map</td><td>Score line, rivet, tab slot, lid beads, small dents, the dome</td></tr>
+      <tr><td>Color texture</td><td>Label, pressed words, the dark mouth seen from afar</td></tr>
+      <tr><td>Left out</td><td>Inside wall, the drink, liner, real lid text, tab thickness</td></tr>
+    </table>
+    <table>
+      <tr><td>Looks</td><td>Wear on a clean base: new, used, weathered, ruined</td></tr>
+      <tr><td>Wear</td><td>Sun fade (reds first), dirt, water line, scratches, soot</td></tr>
+      <tr><td>By metal</td><td>Aluminum dulls and pits; steel rusts from seams and rims</td></tr>
+      <tr><td>Tints</td><td>Label background, lid and tab, each on its own</td></tr>
+      <tr><td>Labels</td><td>Invented brands only; own axis is leaning, not agreed</td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Decisions</h2>
+  <div class="dec" style="margin-top:14px">
+    <div><h3>Agreed</h3><ul>
+      <li>Also called, in every spec</li>
+      <li>Every size names its source and where it is measured</li>
+      <li>Real sizes are anchors, rounded to 1 mm; the recipe uses ranges</li>
+      <li>Must-haves on the object, variants can override</li>
+      <li>Variants are a named short list; ranges where no standard sizes exist</li>
+      <li>Sealed and opened are variants</li>
+      <li>Tags at the highest level where always true</li>
+      <li>Lid designs are a choice in the recipe</li>
+    </ul></div>
+    <div><h3>Open</h3><ul>
+      <li>Labels as their own axis (leaning yes)</li>
+      <li>How many looks one object may have</li>
+      <li>Side count and size class limits</li>
+      <li>Rim width after seaming</li>
+      <li>Dates of the old variants</li>
+      <li>Which era is "now" in the setting</li>
+      <li>Whether the four-part style applies</li>
+    </ul></div>
+    <div><h3>Parked</h3><ul>
+      <li>Simulation: about 14 g empty, rolling, crushing, floating</li>
+      <li>Far versions and LODs</li>
+      <li>Reused as: not added</li>
+    </ul></div>
+  </div>
+</section>
+
+<footer class="small mute">
+  <p>Shows <span class="mono">drink-can.md</span>, which stays the source, with drawings from <span class="mono">drink-can-reference.md</span>. Everything not listed as agreed is proposed. Sizes in mm.</p>
+</footer>
+
+</main>
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const f = (n) => +n.toFixed(2);
+function el(svg, tag, attrs, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  svg.appendChild(e);
+  return e;
+}
+const line = (s, x1, y1, x2, y2, cls = "ln") => el(s, "line", { x1, y1, x2, y2, class: cls });
+const text = (s, x, y, t, size = 3.4, anchor = "start", extra = {}) => el(s, "text", { x, y, "font-size": size, "text-anchor": anchor, ...extra }, t);
+function dimV(s, x, y1, y2, label, side = 1, size = 3.2) {
+  line(s, x, y1, x, y2); line(s, x - 1.2, y1, x + 1.2, y1); line(s, x - 1.2, y2, x + 1.2, y2);
+  text(s, x + 2 * side, (y1 + y2) / 2 + 1.1, label, size, side > 0 ? "start" : "end");
+}
+function dimH(s, y, x1, x2, label, below = true, size = 3.2) {
+  line(s, x1, y, x2, y); line(s, x1, y - 1.2, x1, y + 1.2); line(s, x2, y - 1.2, x2, y + 1.2);
+  text(s, (x1 + x2) / 2, below ? y + 4.4 : y - 1.8, label, size, "middle");
+}
+
+/* Hero profile: drawn by hand from the spec's profile table, so every point is a real size. */
+(function hero() {
+  const s = document.getElementById("profile");
+  const B = 128, Y = (y) => B - y;           // y in mm above the base
+  const R = 33.05, foot = 24.15, top = 122.2, neckStart = top - 18.3, plug = 26.2, rim = 29;
+  const right = `${foot} ${Y(0)} C 30 ${Y(0)} ${R} ${Y(4)} ${R} ${Y(8)} L ${R} ${Y(neckStart)} C ${R} ${Y(neckStart + 5.6)} ${plug} ${Y(neckStart + 8.6)} ${plug} ${Y(top - 4.2)} L ${rim} ${Y(top - 3.2)} L ${rim} ${Y(top)}`;
+  const left = `L ${-rim} ${Y(top)} L ${-rim} ${Y(top - 3.2)} L ${-plug} ${Y(top - 4.2)} C ${-plug} ${Y(neckStart + 8.6)} ${-R} ${Y(neckStart + 5.6)} ${-R} ${Y(neckStart)} L ${-R} ${Y(8)} C ${-R} ${Y(4)} -30 ${Y(0)} ${-foot} ${Y(0)} Z`;
+  el(s, "path", { d: `M ${right} ${left}`, class: "ln thick fill" });
+  // Hidden lines: sunken lid and dome.
+  el(s, "path", { d: `M -26.5 ${Y(top)} L -25 ${Y(top - 6)} L 25 ${Y(top - 6)} L 26.5 ${Y(top)}`, class: "ln dash" });
+  el(s, "path", { d: `M ${-foot} ${Y(0)} Q 0 ${Y(21.4)} ${foot} ${Y(0)}`, class: "ln dash" });
+  // Label band.
+  line(s, -R, Y(12), R, Y(12), "ln faint"); line(s, -R, Y(neckStart - 1), R, Y(neckStart - 1), "ln faint");
+  text(s, 0, Y(58), "label, 207 mm round", 3.4, "middle", { fill: "currentColor", opacity: .55 });
+  // Dimensions.
+  dimH(s, Y(0) + 8, -R, R, "66.1 body");
+  dimH(s, Y(0) + 16, -foot, foot, "48.3 foot");
+  dimH(s, Y(top) - 9, -plug, plug, "52.4 neck top", false);
+  dimV(s, 44, Y(top), Y(0), "122.2");
+  dimV(s, 37, Y(top), Y(neckStart), "18.3 neck");
+  text(s, 0, Y(5), "dome 10.7 deep", 3, "middle");
+  text(s, -36, Y(top - 5), "lid 6 below rim", 3, "end");
+  text(s, -36, Y(top + 0.5), "rim about 58", 3, "end");
+  line(s, -35, Y(top - 1.5), -29.5, Y(top - 1.5), "ln faint");
+  line(s, -35, Y(top - 6), -25.5, Y(top - 6), "ln faint");
+  // Must-have numbers.
+  [[-R - 10, Y(60), "1"], [-R - 6, Y(top - 14), "2"], [6, Y(top) - 3, "3"]].forEach(([x, y, n]) => text(s, x, y, n, 4.4, "middle", { "font-weight": 600 }));
+  text(s, -78, Y(-29), "Standard 12 oz, to scale. Dashed lines are hidden.", 3.2, "start", { opacity: .6 });
+})();
+
+/* Lid from above. Rivet at the center; sizes from the spec. */
+(function lid() {
+  const s = document.getElementById("lid");
+  const g = el(s, "g", { transform: "translate(0,0)" });
+  el(g, "circle", { cx: 0, cy: 0, r: 33.05, class: "ln faint dash" });
+  el(g, "circle", { cx: 0, cy: 0, r: 29, class: "ln thick fill" });
+  el(g, "circle", { cx: 0, cy: 0, r: 26.8, class: "ln" });
+  el(g, "circle", { cx: 0, cy: 0, r: 24.5, class: "ln faint" });
+  el(g, "circle", { cx: 0, cy: 0, r: 4.5, class: "ln faint dash" });
+  // Opening: teardrop below the tab's nose, about 22 wide and 19 long.
+  el(g, "path", { d: "M 0 3.2 C 8 3.2 12 10 11 16 C 10 22.4 -10 22.4 -11 16 C -12 10 -8 3.2 0 3.2 Z", class: "ln dash" });
+  // Tab: 25.0 long, 15.7 wide, lift end up, rivet 10 from the nose.
+  el(g, "path", { d: tabPath(0, -15), class: "ln thick hole" });
+  el(g, "ellipse", { cx: 0, cy: -9, rx: 5.5, ry: 3.5, class: "ln fill" });
+  el(g, "path", { d: "M -4.5 3.6 L -4.5 -0.4 C -4.5 -3.6 4.5 -3.6 4.5 -0.4 L 4.5 3.6", class: "ln" });
+  el(g, "circle", { cx: 0, cy: 0, r: 1.65, class: "ln fill" });
+  // Callouts on the right.
+  const call = (y1, x1, label) => { line(s, x1, y1, 36, y1, "ln faint"); text(s, 37.5, y1 + 1.1, label, 3.1); };
+  call(-27.9, 7.9, "rim, about 58 across");
+  call(-24, 22.6, "body edge beyond it, 66.1");
+  call(-9, 5.5, "finger hole, about 11 × 7");
+  call(0, 1.65, "rivet, hole about 3.3");
+  call(5.5, 4.5, "coined ring, about 9");
+  call(14, 11, "opening, about 22 × 19, dashed");
+  call(22.5, 9.7, "flat panel, about 49");
+})();
+function tabPath(cx, top) {
+  const w = 7.85, L = 25, rl = 6.2, rn = 6;
+  const t = top, b = top + L;
+  return `M ${cx - w} ${t + rl} Q ${cx - w} ${t} ${cx} ${t} Q ${cx + w} ${t} ${cx + w} ${t + rl} L ${cx + w} ${b - rn} Q ${cx + w} ${b} ${cx} ${b} Q ${cx - w} ${b} ${cx - w} ${b - rn} Z`;
+}
+
+/* Tab layout, lying on its side: lift end left, nose right. */
+(function tab() {
+  const s = document.getElementById("tab");
+  const k = el(s, "g", {});
+  const X = (u) => u;                         // along the tab, from the lift end
+  const w = 7.85;
+  el(k, "path", { d: `M 0 ${-w + 6.2} Q 0 ${-w} 6.2 ${-w} L 19 ${-w} Q 25 ${-w} 25 ${-w + 6} L 25 ${w - 6} Q 25 ${w} 19 ${w} L 6.2 ${w} Q 0 ${w} 0 ${w - 6.2} Z`, class: "ln thick fill" });
+  el(k, "ellipse", { cx: 6, cy: 0, rx: 3.5, ry: 5.5, class: "ln hole" });
+  el(k, "path", { d: "M 18.6 -4.5 L 14.6 -4.5 C 11.6 -4.5 11.6 4.5 14.6 4.5 L 18.6 4.5", class: "ln" });
+  el(k, "circle", { cx: 15, cy: 0, r: 1.65, class: "ln" });
+  el(k, "path", { d: "M 20.5 -3 L 22.5 0 L 20.5 3", class: "ln faint" });
+  const marks = [0, 2.6, 9.6, 11.6, 18.6, 25];
+  marks.forEach((m) => line(s, X(m), -w - 2, X(m), -w - 4, "ln faint"));
+  const parts = [["2.6", 1.3], ["7", 6.1], ["2", 10.6], ["7", 15.1], ["6.4", 21.8]];
+  parts.forEach(([t, at]) => text(s, at, -w - 5.4, t, 1.9, "middle"));
+  text(s, 0, -w - 9, "lift end", 1.9, "start", { opacity: .6 });
+  text(s, 25, -w - 9, "nose", 1.9, "end", { opacity: .6 });
+  dimH(s, w + 4, 0, 25, "25.0 long, 0.22 to 0.31 thick", true, 1.9);
+  dimV(s, 29, -w, w, "15.7", 1, 1.9);
+})();
+
+/* Variants, all at one scale (1.15 px per mm). */
+(function variants() {
+  const V = [
+    { name: "Standard 12 oz", d: 66.1, h: 122.2, lid: 52.4, neck: 18.3, era: "late 1990s to now" },
+    { name: "330 ml", d: 66, h: 115, lid: 52.4, neck: 18.3, era: "late 1990s to now" },
+    { name: "Sleek 12 oz", d: 57, h: 155, lid: 52.4, neck: 9, era: "2000s to now" },
+    { name: "Tall 16 oz", d: 66, h: 157, lid: 52.4, neck: 18.3, era: "1980s to now" },
+    { name: "Slim 250 ml", d: 53, h: 134, lid: 49, neck: 8, era: "1990s to now" },
+    { name: "Stay tab", d: 66, h: 122, lid: 58, neck: 11, era: "about 1975 to 2000" },
+    { name: "Pull ring", d: 66, h: 122, lid: 62, neck: 4, era: "about 1965 to late 1970s", steel: true },
+    { name: "Flat top", d: 66, h: 122, lid: 66, neck: 0, era: "about 1935 to early 1960s", steel: true },
+  ];
+  const host = document.getElementById("variants"), k = 1.15, H = 160;
+  V.forEach((v) => {
+    const w = v.d + 14, item = document.createElement("div");
+    item.className = "item";
+    const s = document.createElementNS(NS, "svg");
+    s.setAttribute("viewBox", `${-w / 2} ${-H} ${w} ${H + 1}`);
+    s.style.width = `${w * k}px`; s.style.height = `${(H + 1) * k}px`;
+    el(s, "path", { d: profilePath(v), class: "ln thick fill" });
+    if (v.steel) line(s, v.d * 0.18, -3, v.d * 0.18, -(v.h - 3), "ln faint");
+    item.appendChild(s);
+    item.insertAdjacentHTML("beforeend", `<div class="cap"><b>${v.name}</b>${v.d} × ${v.h}<br><span class="mute">${v.era}${v.steel ? ", steel" : ""}</span></div>`);
+    host.appendChild(item);
+  });
+})();
+// A simple, readable silhouette for any variant. Base at 0, up negative.
+function profilePath(v) {
+  const r = v.d / 2, h = v.h, lt = v.lid / 2, nh = v.neck, rimH = 3, rimR = Math.min(lt + 2.6, r + 0.8);
+  const R = [];
+  if (v.steel) R.push([rimR, 0], [rimR, -rimH], [r, -rimH]);
+  else R.push([r * 0.73, 0], ["C", r * 0.93, 0, r, -2.5, r, -8]);
+  const wallTop = h - rimH - nh;
+  R.push([r, -wallTop]);
+  if (nh > 0) R.push(["C", r, -(wallTop + nh * 0.42), lt, -(wallTop + nh * 0.5), lt, -(h - rimH)]);
+  R.push([rimR, -(h - rimH + 0.6)], [rimR, -h]);
+  const draw = (pts, sx) => pts.map((p) => (p[0] === "C" ? `C ${f(sx * p[1])} ${f(p[2])} ${f(sx * p[3])} ${f(p[4])} ${f(sx * p[5])} ${f(p[6])}` : `L ${f(sx * p[0])} ${f(p[1])}`)).join(" ");
+  // Left side: walk the right side backwards, mirrored, swapping curve controls.
+  const back = [];
+  for (let i = R.length - 1; i >= 0; i--) {
+    const p = R[i], prev = i > 0 ? R[i - 1] : null;
+    const endOf = (q) => (q[0] === "C" ? [q[5], q[6]] : q);
+    if (p[0] === "C") { const e = prev ? endOf(prev) : [p[5], p[6]]; back.push(["C", p[3], p[4], p[1], p[2], e[0], e[1]]); }
+    else if (prev) { const e = endOf(prev); back.push([e[0], e[1]]); }
+  }
+  const first = R[0];
+  return `M ${f(first[0])} ${f(first[1])} ${draw(R.slice(1), 1)} L ${f(-rimR)} ${-h} ${draw(back, -1)} Z`;
+}
+
+/* Damage silhouettes, small and schematic. */
+(function damage() {
+  const host = document.getElementById("damage");
+  const D = [
+    ["Whole", "M -16 0 L 16 0 L 16 -36 L 13 -40 L -13 -40 L -16 -36 Z"],
+    ["Dented", "M -16 0 L 16 0 L 16 -16 L 12 -20 L 16 -24 L 16 -36 L 13 -40 L -6 -40 L -9 -37 L -13 -40 L -16 -36 Z"],
+    ["Side crushed", "M -34 -2 L -30 -16 L -18 -13 L -8 -8 L 8 -8 L 18 -13 L 30 -16 L 34 -2 Z"],
+    ["End crushed", "M -17 0 L 17 0 L 20 -5 L 15 -10 L 20 -15 L 14 -20 L 12 -24 L -12 -24 L -15 -20 L -19 -15 L -15 -10 L -20 -5 Z"],
+    ["Flattened", "M -30 0 L -26 -5 L -20 -3 L -12 -6 L -4 -4 L 4 -7 L 12 -4 L 20 -6 L 27 -3 L 30 0 Z"],
+    ["Torn", "M -16 0 L 16 0 L 16 -20 L 11 -24 L 7 -19 L 2 -25 L -3 -20 L -8 -26 L -12 -21 L -16 -23 Z"],
+    ["Shot", "M -16 0 L 16 0 L 16 -36 L 13 -40 L -13 -40 L -16 -36 Z", [[-5, -22], [6, -14]]],
+  ];
+  D.forEach(([name, d, holes]) => {
+    const item = document.createElement("div"); item.className = "item";
+    const s = document.createElementNS(NS, "svg");
+    s.setAttribute("viewBox", "-38 -44 76 46"); s.style.width = "96px"; s.style.height = "58px";
+    el(s, "path", { d, class: "ln thick fill" });
+    (holes || []).forEach(([x, y]) => el(s, "circle", { cx: x, cy: y, r: 2, class: "dark" }));
+    item.appendChild(s);
+    item.insertAdjacentHTML("beforeend", `<div class="cap">${name}</div>`);
+    host.appendChild(item);
+  });
+})();
+
+/* What reads: the can at 190, 57 and 11 page pixels tall. */
+(function reads() {
+  const host = document.getElementById("reads");
+  const v = { d: 66.1, h: 122.2, lid: 52.4, neck: 18.3 };
+  [[190, "0.6 m, arm's length", "brand name, artwork, lid details"], [57, "2 m", "brand name if its letters are 25 mm or taller"], [11, "10 m", "only the main color and the outline"]].forEach(([px, dist, what]) => {
+    const item = document.createElement("div"); item.className = "item";
+    const s = document.createElementNS(NS, "svg");
+    s.setAttribute("viewBox", `-34 -122.6 68 123`);
+    s.style.height = `${px}px`; s.style.width = `${px * 68 / 123}px`;
+    el(s, "path", { d: profilePath(v), class: px > 20 ? "ln thick fill" : "dark" });
+    if (px > 20) el(s, "rect", { x: -33, y: -80, width: 66, height: 30, class: "dark", opacity: .85 });
+    item.appendChild(s);
+    item.insertAdjacentHTML("beforeend", `<div class="cap" style="max-width:170px"><b>${dist}</b>${px} px tall<br><span class="mute">${what}</span></div>`);
+    host.appendChild(item);
+  });
+})();
+
+/* Budget bar: 0 to 300 triangles, the proposed range 100 to 250 marked above. */
+(function budget() {
+  const bar = document.getElementById("bar"), max = 300, pc = (n) => `${(n / max) * 100}%`;
+  const segs = [[120, "Wall: 5 bands × 2 × 12 sides", 1], [20, "Lid and base: two flat 12-sided faces", .45], [10, "Tab", .2]];
+  let at = 0;
+  segs.forEach(([n, , o]) => {
+    const d = document.createElement("div"); d.className = "seg";
+    Object.assign(d.style, { left: pc(at), width: pc(n), background: `color-mix(in srgb, var(--ink) ${o * 100}%, var(--bg))` });
+    bar.appendChild(d); at += n;
+  });
+  const r = document.createElement("div"); r.className = "range";
+  Object.assign(r.style, { left: pc(100), width: pc(150) }); bar.appendChild(r);
+  const lab = (t, left, top) => { const d = document.createElement("div"); d.className = "lab"; d.textContent = t; Object.assign(d.style, { left, top }); bar.appendChild(d); };
+  lab("range 100 to 250", pc(100), "-30px");
+  lab("150", `calc(${pc(150)} + 6px)`, "8px");
+  lab("0", "0", "38px"); lab("300", "calc(100% - 22px)", "38px");
+  document.getElementById("legend").innerHTML = segs.map(([n, t, o]) => `<span><span class="sw" style="background:color-mix(in srgb, var(--ink) ${o * 100}%, var(--bg))"></span>${n} ${t}</span>`).join("");
+
+  // Twelve sides against a circle, and the six rings on a profile.
+  const s = document.getElementById("sides");
+  el(s, "circle", { cx: 0, cy: 0, r: 33.05, class: "ln faint dash" });
+  const poly = Array.from({ length: 12 }, (_, i) => { const a = (i / 12) * Math.PI * 2; return `${f(Math.cos(a) * 33.05)},${f(Math.sin(a) * 33.05)}`; }).join(" ");
+  el(s, "polygon", { points: poly, class: "ln thick fill" });
+  text(s, 0, 44, "12 sides from above", 3.4, "middle");
+  const g = el(s, "g", { transform: "translate(100,38) scale(.6)" });
+  el(g, "path", { d: profilePath({ d: 66.1, h: 122.2, lid: 52.4, neck: 18.3 }), class: "ln thick fill" });
+  [[0, "foot"], [8, "wall bottom"], [103.9, "wall top"], [118, "neck top"], [122.2, "rim top"], [116.2, "lid"]].forEach(([y, t], i) => {
+    line(g, -36, -y, 36, -y, "ln dash");
+    text(g, 40, -y + (i === 5 ? 7 : i === 4 ? -3 : 1.8), t, 6.5);
+  });
+  text(s, 100, 44, "6 rings along the profile", 3.4, "middle");
+
+  // Texture sheet.
+  const t = document.getElementById("sheet");
+  el(t, "rect", { x: 10, y: 4, width: 100, height: 100, class: "ln thick" });
+  el(t, "rect", { x: 10, y: 4, width: 100, height: 50, class: "ln fill" });
+  text(t, 60, 26, "Label: the wall unrolled", 4, "middle");
+  text(t, 60, 32, "207 × about 100 mm, close to 2 to 1", 3.2, "middle", { opacity: .7 });
+  el(t, "circle", { cx: 30, cy: 79, r: 15, class: "ln" }); text(t, 30, 80, "lid", 3.2, "middle");
+  el(t, "circle", { cx: 66, cy: 79, r: 15, class: "ln" }); text(t, 66, 80, "base", 3.2, "middle");
+  el(t, "rect", { x: 88, y: 66, width: 16, height: 26, rx: 5, class: "ln" }); text(t, 96, 80, "tab", 3.2, "middle");
+  text(t, 60, 112, "512 × 512 sheet, same layout for every can of one size", 3.4, "middle");
+})();
+</script>
+</body>
+</html>
