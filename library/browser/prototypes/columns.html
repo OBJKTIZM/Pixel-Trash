@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Columns — Pixel Trash library</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* Prototype 2: sliding columns. Group, category and object side by side; the arrow keys glide through. */
+html,body{height:100%}
+body{display:flex;flex-direction:column;overflow:hidden}
+.cols{flex:1;display:grid;grid-template-columns:230px 270px 270px minmax(320px,1fr);min-height:0;overflow-x:auto;scroll-snap-type:x mandatory}
+.col{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--rule);scroll-snap-align:start}
+.col:last-child{border-right:0}
+.ch{display:flex;justify-content:space-between;align-items:baseline;padding:14px 16px 10px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--rule)}
+.col.act .ch{color:var(--ink)}
+.list{list-style:none;margin:0;padding:6px 0 48px;overflow-y:auto;flex:1}
+.it{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 14px 0 16px;min-height:36px;font-size:15px;cursor:pointer;user-select:none}
+.it span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it small{color:var(--mute);font-size:12px;flex:none}
+.it:hover{background:var(--soft)}
+.it.sel{background:var(--soft);font-weight:600}
+.col.act .it.sel{background:var(--ink);color:var(--bg)}
+.col.act .it.sel small{color:var(--bg);opacity:.7}
+.it.g{font:500 16px var(--head)}
+.in{animation:in .22s cubic-bezier(.2,.7,.2,1)}
+@keyframes in{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+.pv{padding:clamp(20px,4vw,48px);overflow-y:auto}
+.pv .path{font-size:14px;color:var(--mute);margin:0 0 10px}
+.pv h1{font:700 clamp(36px,4.6vw,64px)/1 var(--head);letter-spacing:-.025em;margin:0;text-wrap:balance}
+.pv .lead{font-size:16px;color:var(--mute);margin:12px 0 0}
+.pv .open{display:inline-block;margin-top:22px;border:1px solid var(--ink);padding:10px 16px;text-decoration:none;font-size:14px;font-weight:500}
+.pv .open:hover{background:var(--ink);color:var(--bg)}
+.wall{margin-top:28px;font-size:clamp(18px,2vw,24px);line-height:1.35;color:var(--mute)}
+.wall button{border:0;background:none;padding:0;cursor:pointer;color:inherit;font:inherit}
+.wall button:hover{color:var(--ink)}
+.wall i{font-style:normal;color:var(--rule);margin:0 .25em}
+.keys{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);padding:10px 24px;border-top:1px solid var(--rule)}
+.jump{position:fixed;left:50%;bottom:56px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:6px 14px;font:600 20px var(--head);opacity:0;transition:opacity .2s;pointer-events:none}
+.jump.on{opacity:1}
+@media(max-width:820px){.cols{grid-template-columns:repeat(3,86vw) 92vw}}
+</style>
+</head>
+<body>
+<header class="top" id="top"></header>
+<div class="cols" id="cols">
+  <section class="col" data-c="0"><div class="ch"><span>Group</span><span id="n0"></span></div><ul class="list" id="l0"></ul></section>
+  <section class="col" data-c="1"><div class="ch"><span>Category</span><span id="n1"></span></div><ul class="list" id="l1"></ul></section>
+  <section class="col" data-c="2"><div class="ch"><span>Object</span><span id="n2"></span></div><ul class="list" id="l2"></ul></section>
+  <section class="col pv" id="pv" aria-live="polite"></section>
+</div>
+<div class="keys"><span><span class="k">↑</span> <span class="k">↓</span> move</span><span><span class="k">←</span> <span class="k">→</span> in and out</span><span><span class="k">enter</span> open spec</span><span>type letters to jump</span></div>
+<div class="jump" id="jump"></div>
+<script src="../data.js"></script>
+<script src="shared.js"></script>
+<script>
+{
+const {esc,groups,count,top,editor}=PT;
+top('columns.html');
+
+// sel[i] is the chosen row in column i; act is the column the keys move in.
+let sel=[0,-1,-1],act=0;
+const lists=[0,1,2].map(i=>document.getElementById('l'+i));
+const colEls=[...document.querySelectorAll('.col[data-c]')];
+const pv=document.getElementById('pv');
+
+const rowsOf=i=>i===0?groups:i===1?groups[sel[0]]?.cats||[]:i===2?(groups[sel[0]]?.cats[sel[1]]?.objs||[]):[];
+
+function fill(i,animate){
+  const rows=rowsOf(i);
+  document.getElementById('n'+i).textContent=rows.length||'';
+  lists[i].innerHTML=rows.map((x,k)=>`<li class="it${i===0?' g':''}${k===sel[i]?' sel':''}" data-c="${i}" data-k="${k}"><span>${esc(x.name)}</span><small>${i===0?count(x):i===1?x.objs.length:x.started?'<span class="dot" title="Spec started"></span>':''}</small></li>`).join('');
+  if(animate){lists[i].classList.remove('in');void lists[i].offsetWidth;lists[i].classList.add('in')}
+}
+function mark(i){
+  lists[i].querySelectorAll('.it').forEach(el=>el.classList.toggle('sel',+el.dataset.k===sel[i]));
+  lists[i].querySelector('.sel')?.scrollIntoView({block:'nearest'});
+}
+function preview(){
+  const G=groups[sel[0]],C=G?.cats[sel[1]],O=C?.objs[sel[2]];
+  if(O){
+    pv.innerHTML=`<p class="path">${esc(G.name)} / ${esc(C.name)}</p><h1>${esc(O.name)}</h1>
+    <p class="lead">${O.started?'Spec started.':'No spec yet.'} Object ${sel[2]+1} of ${C.objs.length} in ${esc(C.name)}.</p>
+    <a class="open" href="${editor(O)}">Open spec</a>
+    <div class="wall">${C.objs.map((o,k)=>`<button data-c="2" data-k="${k}" style="${o===O?'color:var(--ink)':''}">${esc(o.name)}</button>`).join('<i>/</i>')}</div>`;
+  }else if(C){
+    pv.innerHTML=`<p class="path">${esc(G.name)}</p><h1>${esc(C.name)}</h1><p class="lead">${C.objs.length} objects</p>
+    <div class="wall">${C.objs.map((o,k)=>`<button data-c="2" data-k="${k}">${esc(o.name)}</button>`).join('<i>/</i>')}</div>`;
+  }else if(G){
+    pv.innerHTML=`<p class="path">Library</p><h1>${esc(G.name)}</h1><p class="lead">${G.cats.length} categories · ${count(G)} objects</p>
+    <div class="wall">${G.cats.map((c,k)=>`<button data-c="1" data-k="${k}">${esc(c.name)}</button>`).join('<i>/</i>')}</div>`;
+  }
+  const path=[G,C,O].filter(Boolean).map(x=>x.id).join('/');
+  try{history.replaceState(null,'','#'+path)}catch(e){}
+}
+function setAct(i){
+  act=i;colEls.forEach((el,k)=>el.classList.toggle('act',k===act));
+  colEls[act].scrollIntoView({inline:'nearest',block:'nearest',behavior:'smooth'});
+}
+// Choose row k in column i; later columns refill.
+function choose(i,k){
+  const rows=rowsOf(i);if(!rows.length)return;
+  k=Math.max(0,Math.min(rows.length-1,k));
+  const changed=sel[i]!==k;sel[i]=k;mark(i);
+  if(changed)for(let j=i+1;j<3;j++){sel[j]=-1;fill(j,j===i+1)}
+  preview();
+}
+function deeper(){
+  if(act<2&&sel[act]>=0){const n=act+1;if(sel[n]<0)choose(n,0);setAct(n)}
+  else if(act===2&&sel[2]>=0)location.href=editor(rowsOf(2)[sel[2]]);
+}
+function back(){if(act>0){const was=act;setAct(act-1);sel[was]=-1;mark(was);preview()}}
+
+let buf='',bt;
+const jumpEl=document.getElementById('jump');
+function jump(ch){
+  buf+=ch.toLowerCase();clearTimeout(bt);bt=setTimeout(()=>{buf='';jumpEl.classList.remove('on')},800);
+  jumpEl.textContent=buf;jumpEl.classList.add('on');
+  const rows=rowsOf(act),k=rows.findIndex(x=>x.name.toLowerCase().startsWith(buf));
+  if(k>=0)choose(act,k);
+}
+document.addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  const k=e.key;
+  if(k==='ArrowDown'){e.preventDefault();choose(act,sel[act]+1)}
+  else if(k==='ArrowUp'){e.preventDefault();choose(act,sel[act]-1)}
+  else if(k==='ArrowRight'||k==='Enter'){e.preventDefault();deeper()}
+  else if(k==='ArrowLeft'||k==='Backspace'||k==='Escape'){e.preventDefault();back()}
+  else if(k==='Home'){e.preventDefault();choose(act,0)}
+  else if(k==='End'){e.preventDefault();choose(act,1e9)}
+  else if(k.length===1&&/\S/.test(k)){jump(k)}
+});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-c][data-k]');if(!t)return;
+  const i=+t.dataset.c,k=+t.dataset.k;
+  if(i===2&&sel[2]===k&&act===2&&t.classList.contains('it')){location.href=editor(rowsOf(2)[k]);return}
+  if(i>0&&sel[i-1]<0)return;
+  choose(i,k);setAct(i);
+});
+
+// Start from the link, if any: #group/category/object
+const ids=location.hash.slice(1).split('/').filter(Boolean);
+fill(0);
+if(ids[0]){const gi=groups.findIndex(g=>g.id===ids[0]);if(gi>=0){sel[0]=gi;mark(0);fill(1);
+  const ci=groups[gi].cats.findIndex(c=>c.id===ids[1]);if(ci>=0){sel[1]=ci;mark(1);fill(2);
+  const oi=groups[gi].cats[ci].objs.findIndex(o=>o.id===ids[2]);if(oi>=0){sel[2]=oi;mark(2)}}}}
+else fill(1);
+act=sel[2]>=0?2:sel[1]>=0?1:0;setAct(act);preview();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+/* Shared look for the navigation prototypes: neutral grays on white, or on near black at night. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0a0a);--ink:light-dark(#111,#f5f5f5);--mute:light-dark(#5e5e5e,#999);--faint:light-dark(#8a8a8a,#666);--rule:light-dark(#d6d6d6,#3a3a3a);--soft:light-dark(#f4f4f4,#171717);--pick:light-dark(#eaeaea,#262626);--head:'Inter Tight',Inter,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+button,input{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.top{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap;padding:12px 24px;border-bottom:1px solid var(--rule);font-size:14px}
+.top .brand{font:700 17px var(--head);text-decoration:none}
+.top nav{display:flex;gap:18px;margin-left:auto}
+.top nav a{color:var(--mute);text-decoration:none}
+.top nav a:hover{color:var(--ink)}
+.top nav a[aria-current]{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.k{font:12px 'JetBrains Mono',ui-monospace,monospace;border:1px solid var(--rule);padding:0 5px;color:var(--mute)}
+.dot{display:inline-block;width:6px;height:6px;background:var(--ink);vertical-align:middle;margin-left:6px}

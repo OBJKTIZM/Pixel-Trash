@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Big list — Pixel Trash library</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* Prototype: big words. The groups are a list of large words on the left that loops forever and glides
+   when you scroll, drag or flick it. The word on the line, high in the column, is the chosen group.
+   No divider lines: space, fades and fills separate the parts. Search sits over the gallery.
+   The list is always out, as wide as its longest word, beside the gallery. At rest it shows only the
+   chosen group; the rest of the list fades in while the mouse is over it, or while you drag or use the keys.
+   At rest, the chosen group's categories show under its word as links, with a line beside them that fills
+   as the gallery scrolls through the group. They come in as the rest of the list fades out.
+   The gallery runs on through the groups and loops, like the list: scroll past one group and the next one
+   follows, and the list moves on with it.
+   Searching sets the list aside. A large ✕ sits before the query; the left panel lists the matches by
+   name, best first, and follows the grid: the names of the pictures in view are darker, pointing at a name
+   or a picture lights both, and pointing at a name whose picture is out of sight brings it into view. The
+   results are one grid, best match first, with no counts.
+   Closing the search goes back to the list and gallery as you left them. */
+html,body{height:100%}
+body{display:flex;flex-direction:column;overflow:hidden}
+.find{display:flex;align-items:baseline;gap:16px;padding:22px var(--gut) 6px}
+/* The query grows to the size of the group words once you type */
+#q{flex:1;border:0;background:none;padding:0;font:600 clamp(28px,3.4vw,42px)/1.15 var(--head);letter-spacing:-.025em;outline:none;transition:font-size .25s var(--ease)}
+.find.has #q{font-size:var(--fs);font-weight:700;letter-spacing:-.04em}
+#q::placeholder{color:var(--faint)}
+.clear{border:0;background:none;padding:0 2px;cursor:pointer;font-size:20px;line-height:1;color:var(--mute)}
+.clear:hover{color:var(--ink)}
+/* The ✕ is drawn, so its lines stay thin at any size */
+.clear svg{display:block;width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.main.searching .clear svg{stroke-width:1.25}
+.main{position:relative;flex:1;display:flex;min-height:0;--gut:clamp(16px,2vw,28px);--ease:cubic-bezier(.2,.7,.2,1);--fs:clamp(34px,3.5vw,54px)}
+.right{flex:1;min-width:0;display:flex;flex-direction:column}
+
+
+/* The looping list of groups */
+.side{position:relative;flex:none;width:var(--rw,300px)}
+.reel{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;outline:none}
+.reel.drag{cursor:grabbing}
+/* The top and bottom fades are a mask set from the script, so they can close in on the chosen word */
+.w{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:10px;padding:0 12px 0 24px;font:700 var(--fs)/1 var(--head);letter-spacing:-.04em;white-space:nowrap;will-change:transform,opacity;color:var(--ink)}
+.w span{overflow:hidden;text-overflow:ellipsis;padding-bottom:.08em}
+/* While searching, each word carries how many matches it holds */
+.empty{position:absolute;left:24px;right:24px;top:30%;font-size:15px;color:var(--mute)}
+
+/* The right side: categories as an index over the gallery, or one object */
+.view{position:relative;flex:1;min-height:0;overflow-y:auto;outline:none;overscroll-behavior:contain}
+/* Browsing, the gallery runs on from group to group and loops, like the list. Space, not a line, separates
+   two groups. Once the next group fills most of the gallery, the list glides on one word. */
+.view{overflow-anchor:none}
+/* No scroll bar while browsing: the gallery holds every group and loops, so a bar could only show a sliver
+   that leaps when it loops. The line beside the links shows where you are in the group instead. */
+.view.browsing{scrollbar-width:none}
+.view.browsing::-webkit-scrollbar{display:none}
+.grp{padding-bottom:16vh}
+/* From one group's links to the next: they travel with the words, out the way the old word goes and in from
+   where the new one comes. The old links go first; the new ones are put in while nothing shows. */
+/* The chosen group's categories, as links under its word. --r runs from 0 to 1 with the curtain: the links
+   come in as the rest of the list goes out, and leave as it comes back. The line beside them (--lx) sits
+   under the stem of the word's first letter; the link text (--tx) is indented from it. */
+.side{--lx:calc(24px + var(--fs)*.07);--tx:calc(var(--lx) + 40px)}
+.subs{position:absolute;left:0;right:0;z-index:3;padding:0 12px 0 var(--tx);pointer-events:none;--r:0;transform:translateY(var(--dy,0px))}
+.ls{display:flex;flex-direction:column;align-items:flex-start}
+.subs.on{pointer-events:auto}
+.subs button{position:relative;border:0;background:none;padding:6px 0;text-align:left;cursor:pointer;font:500 18px/1.3 Inter,sans-serif;color:var(--mute);opacity:var(--r);transition:color .2s}
+.subs button:hover,.subs button.on{color:var(--ink)}
+.subs button small{margin-left:8px;font-size:12px;color:var(--faint)}
+/* Beside the links, a faint line that fills as the gallery scrolls through the group.
+   The script sets --t0/--t1 (the first and last link) and --py (how far the gallery has scrolled). */
+.trk,.mk{position:absolute;left:var(--lx);top:0;pointer-events:none;opacity:var(--r)}
+.trk{width:1px;background:var(--rule);transform:translateY(var(--t0));height:calc(var(--t1) - var(--t0))}
+.mk{width:2px;margin-left:-.5px;background:var(--ink);transform:translateY(var(--t0));height:calc(var(--py,var(--t0)) - var(--t0))}
+.subs.go .mk{transition:height .12s linear}
+.idx{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;gap:6px 22px;padding:16px var(--gut) 14px;background:var(--bg)}
+.idx::after{content:'';position:absolute;left:0;right:0;top:100%;height:18px;background:linear-gradient(var(--bg),transparent);pointer-events:none}
+.idx button{position:relative;border:0;background:none;padding:2px 0;cursor:pointer;font:500 15px Inter,sans-serif;color:var(--mute);transition:color .2s}
+.idx button:hover{color:var(--ink)}
+.idx button.on{color:var(--ink)}
+/* One underline that slides from category to category */
+.bar{position:absolute;left:0;top:0;width:0;height:2px;background:var(--ink);pointer-events:none;will-change:transform,width}
+.bar.go{transition:transform .4s cubic-bezier(.2,.7,.2,1),width .4s cubic-bezier(.2,.7,.2,1)}
+.sec{padding:30px var(--gut) 6px}
+.sec h2{display:flex;align-items:baseline;gap:10px;margin:0 0 14px;font:600 22px var(--head);letter-spacing:-.02em}
+.sec h2 small{font:400 12px Inter,sans-serif;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(184px,1fr));gap:14px}
+.tile{display:block;border:0;background:none;padding:0;text-align:left;cursor:pointer;color:var(--ink);font-size:14px;border-radius:12px}
+.pic{position:relative;display:block;aspect-ratio:1;background:var(--soft);border-radius:12px;overflow:hidden;transition:background-color .15s}
+.pic .dot{position:absolute;top:10px;right:10px;margin:0}
+/* The name sits inside the picture and shows on hover (or keyboard focus) */
+.cap{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:2px;padding:32px 14px 12px;background:linear-gradient(transparent,color-mix(in srgb,var(--bg) 75%,transparent));opacity:0;transform:translateY(6px);transition:opacity .2s,transform .25s cubic-bezier(.2,.7,.2,1)}
+.tile:hover .cap,.tile:focus-visible .cap{opacity:1;transform:none}
+.tile:hover .pic{background:var(--pick)}
+.results{padding:28px var(--gut) 64px}
+/* Searching: the left panel turns to the search, and the list waits underneath, as you left it */
+.sp{position:absolute;inset:0;z-index:4;display:none;flex-direction:column;padding:30px 16px 30px 24px;overflow-y:auto;scrollbar-width:none;background:var(--bg)}
+.sp::-webkit-scrollbar{display:none}
+.main.searching .sp{display:flex}
+.main.searching .reel,.main.searching .subs{visibility:hidden}
+/* The matches by name, best first, beside the grid. The names of the pictures in view are darker; pointing at
+   a name or a picture lights both. The pictures show their names only on hover, as when browsing. */
+/* A large ✕ before the query closes the search */
+.main.searching .clear{order:-1;align-self:center;padding:0;font:300 calc(var(--fs)*.9)/1 Inter,sans-serif;color:var(--faint)}
+.main.searching .clear:hover{color:var(--ink)}
+.spn{display:flex;flex-direction:column;align-items:flex-start}
+.spn button{border:0;background:none;padding:3px 0;cursor:pointer;text-align:left;font:600 21px/1.15 var(--head);letter-spacing:-.02em;color:var(--faint);transition:color .2s}
+.spn button.vis{color:var(--mute)}
+.spn button:hover,.spn button.hot,.spn button.cur{color:var(--ink)}
+.tile.hot .cap{opacity:1;transform:none}
+.tile.hot .pic{background:var(--pick)}
+.tile .sub{font-size:12px;color:var(--mute)}
+.tile mark{background:none;color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+.one{padding:clamp(20px,3vw,40px) var(--gut) 64px}
+.back{border:0;background:none;padding:0;cursor:pointer;font-size:14px;color:var(--mute);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}
+.back:hover{color:var(--ink);text-decoration-color:var(--ink)}
+.obj{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;margin-top:20px}
+.pic.big{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;font-size:13px;color:var(--faint)}
+.one h1{font:700 clamp(34px,4.4vw,60px)/1 var(--head);letter-spacing:-.03em;margin:0;text-wrap:balance}
+.lead{font-size:15px;color:var(--mute);margin:10px 0 0}
+.spec{display:inline-block;margin-top:20px;background:var(--ink);color:var(--bg);padding:10px 16px;text-decoration:none;font-size:14px;font-weight:500}
+.spec:hover{opacity:.85}
+.step{display:flex;align-items:center;gap:14px;margin-top:28px;font-size:13px;color:var(--mute)}
+.step button{border:0;background:var(--soft);padding:6px 10px;cursor:pointer;font-size:13px}
+.step button:hover{background:var(--pick)}
+.none{padding:clamp(20px,3vw,40px);font:600 clamp(24px,3vw,36px)/1.15 var(--head);letter-spacing:-.02em;margin:0;max-width:22ch}
+@media(max-width:1000px){.obj{grid-template-columns:1fr}}
+
+@media(prefers-reduced-motion:reduce){.bar.go{transition:none}}
+</style>
+</head>
+<body>
+<div class="main" id="main">
+  <div class="side">
+    <div class="reel" id="reel" tabindex="0" role="listbox" aria-label="Groups"></div>
+    <nav class="subs" id="subs" aria-label="Categories"><div class="ls" id="ls"></div><span class="trk"></span><span class="mk"></span></nav>
+    <div class="sp" id="sp">
+      <nav class="spn" id="spn" aria-label="Matches"></nav>
+    </div>
+  </div>
+  <div class="right">
+    <div class="find">
+      <input id="q" autocomplete="off" spellcheck="false" aria-label="Search the library">
+      <button class="clear" id="clear" aria-label="Clear the search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg></button>
+    </div>
+    <main class="view" id="view" tabindex="-1"></main>
+  </div>
+</div>
+<script src="../data.js"></script>
+<script src="shared.js"></script>
+<script>
+{
+const {esc,groups,objects,editor,search,mark}=PT;
+const q=document.getElementById('q'),reel=document.getElementById('reel'),view=document.getElementById('view');
+q.placeholder=`Search ${objects.length.toLocaleString()} objects`;
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+const main=document.getElementById('main'),subs=document.getElementById('subs'),ls=document.getElementById('ls');
+
+let R=null,hits=null;                 // search result, and a Map of matched object -> {s, via}
+let list=groups.slice();              // the groups in the list (only matching ones while searching)
+let G=null,C=null,O=null;             // chosen group, category in view, open object
+let follow=false;                     // the list is gliding to keep up with the gallery: ignore the groups it passes
+const flat=()=>!!R;   // searching leaves the browsing gallery for the results
+const byScore=(a,b)=>hits.get(b).s-hits.get(a).s;
+const objsOf=c=>hits?c.objs.filter(o=>hits.has(o)).sort(byScore):c.objs;
+const catsOf=g=>hits?g.cats.filter(c=>objsOf(c).length):g.cats;
+const name=o=>R?mark(o.name,R.ts):esc(o.name);
+const mod=(a,b)=>((a%b)+b)%b;
+
+// ---- The looping list. Positions are in pixels: row j sits at the line when cur = j*H.
+let H=64,LINE=0,cur=0,target=0,loop=true,active=-1,slots=[],last=0,snapT=0,dragging=false;
+let dyWas=0,wake=0,wakeTo=0,sleepT=0,RH=0,maskW=-1,rv=0,subsFor=null,swapping=false,dir=1;           // 0: only the chosen group shows; 1: the whole list shows
+const empty=document.createElement('p');empty.className='empty';
+function slot(){const el=document.createElement('div');el.className='w';el.setAttribute('role','option');el.innerHTML='<span></span>';el._i=-1;reel.appendChild(el);slots.push(el);return el}
+// The list is as wide as its longest group name, so the gallery sits right beside it.
+function fit(){
+  const probe=document.createElement('div');probe.className='w';probe.style.cssText='visibility:hidden;width:max-content;right:auto';
+  probe.innerHTML='<span></span>';reel.appendChild(probe);
+  let w=0;for(const g of groups){probe.firstChild.textContent=g.name;w=Math.max(w,probe.firstChild.getBoundingClientRect().width)}
+  probe.remove();
+  // The links under the word must fit on one line too: indent, longest category name, padding.
+  const link=document.createElement('button');link.style.cssText='position:absolute;visibility:hidden;white-space:nowrap';subs.appendChild(link);
+  let l=0;for(const g of groups)for(const c of g.cats){link.textContent=c.name;l=Math.max(l,link.getBoundingClientRect().width)}
+  link.remove();
+  const tx=parseFloat(getComputedStyle(subs).paddingLeft);
+  main.style.setProperty('--rw',Math.ceil(Math.max(24+w+20,tx+l+20))+'px');   // the wider of the word and the links
+}
+function layout(){
+  fit();
+  const p=slots[0]||slot();
+  H=Math.round(parseFloat(getComputedStyle(p).fontSize)*1.22);
+  RH=reel.clientHeight;LINE=Math.round(RH*.16);   // the line sits high, so the word never moves at rest
+  // Room under the word: clear of its descenders, and more than the space between the links, so they read as its list.
+  subs.style.top=(LINE+H+Math.round(parseFloat(getComputedStyle(p).fontSize)*.4))+'px';
+  const need=Math.ceil(reel.clientHeight/H)+3;while(slots.length<need)slot();
+  slots.forEach(s=>{s.style.height=H+'px';s._i=-1});maskW=-1;
+  loop=list.length*H>reel.clientHeight*.8;   // a short list (while searching) stops looping
+  clamp();
+}
+function clamp(){if(!loop&&list.length){target=Math.max(0,Math.min((list.length-1)*H,target));if(!dragging)cur=Math.max(-H,Math.min(list.length*H,cur))}}
+function snap(){target=Math.round(target/H)*H;clamp()}
+const rowAt=v=>loop?mod(Math.round(v/H),list.length):Math.max(0,Math.min(list.length-1,Math.round(v/H)));
+function draw(){
+  const n=list.length;
+  if(!n){slots.forEach(s=>s.style.visibility='hidden');if(!empty.isConnected)reel.appendChild(empty);empty.textContent='No groups match.';return}
+  empty.remove();
+  const first=Math.floor((cur-LINE)/H)-1;
+  slots.forEach((el,k)=>{
+    const j=first+k;
+    if(!loop&&(j<0||j>=n)){el.style.visibility='hidden';return}
+    const i=mod(j,n),g=list[i],y=LINE+j*H-cur,d=Math.abs(j*H-cur)/H;
+    el.style.visibility='';
+    if(el._i!==i){el._i=i;el.firstChild.textContent=g.name;el.dataset.i=i}
+    el.style.transform=`translate3d(0,${y.toFixed(2)}px,0)`;
+    // Awake, words fade gently with distance; at rest, only the word on the line stays. Blend between the two.
+    const open=Math.max(.14,1-d*.3),rest=Math.max(0,1-d*1.6);
+    el.style.opacity=(rest+(open-rest)*ease(wake)).toFixed(3);
+    const on=d<.5;if(el.classList.contains('on')!==on){el.classList.toggle('on',on);el.setAttribute('aria-selected',on)}
+  });
+  curtain();
+  const a=rowAt(cur);
+  if(a!==active){active=a;choose(list[a])}
+}
+// The curtain: a mask whose top and bottom edges close in on the chosen word at rest, and open out to
+// soft fades at the top and bottom of the column when the list wakes.
+const ease=x=>x*x*x*(x*(x*6-15)+10);            // smootherstep: no jolt at either end
+const mix=(a,b,t)=>a+(b-a)*t;
+function curtain(){
+  if(maskW===wake)return;maskW=wake;
+  const e=ease(wake),pad=H*.06,soft=mix(H*.45,RH*.2,e);
+  const t1=mix(LINE+pad,Math.min(RH*.24,LINE*.8),e),b1=mix(LINE+H-pad,Math.max(RH*.68,LINE+H*3),e);   // fully visible between these
+  const t0=Math.max(-1,t1-soft),b0=b1+mix(H*.45,RH*.3,e);        // fully hidden outside these
+  const m=`linear-gradient(180deg,transparent ${t0.toFixed(1)}px,#000 ${t1.toFixed(1)}px,#000 ${b1.toFixed(1)}px,transparent ${b0.toFixed(1)}px)`;
+  reel.style.webkitMaskImage=m;reel.style.maskImage=m;
+}
+function frame(t){
+  requestAnimationFrame(frame);   // first, so a mistake further down can never stop the list
+  const dt=Math.min(.05,(t-(last||t))/1000);last=t;
+  let dirty=false;
+  if(!dragging&&cur!==target){
+    cur+=(target-cur)*(still.matches?1:1-Math.exp(-dt*11));   // ease toward the target, frame-rate independent
+    if(Math.abs(target-cur)<.1)cur=target;
+    dirty=true;
+  }
+  if(wake!==wakeTo){
+    wake+=(wakeTo-wake)*(still.matches?1:1-Math.exp(-dt*(wakeTo?7:9)));  // opens briskly, closes a little quicker
+    if(Math.abs(wakeTo-wake)<.002)wake=wakeTo;
+    dirty=true;
+  }
+  if(dirty)draw();
+  // The links come in with the curtain: as the rest of the list fades out, once the word is nearly on the line.
+  // A new group's links are put in only once the old ones have gone. They travel with the words: out the way
+  // the old word goes, and in from where the new one comes, while it is still arriving.
+  if(target!==cur)dir=Math.sign(target-cur);
+  if(subsFor&&subsFor!==G)swapping=true;
+  if(G&&!flat()&&!O&&subsFor!==G&&rv<.03&&view.classList.contains('browsing'))build();
+  const ready=!flat()&&!O&&!!G&&wakeTo===0&&!dragging&&subsFor===G&&Math.abs(target-cur)<H*(swapping?.45:.08);
+  const want=ready?Math.max(0,Math.min(1,1-wake*1.4)):0;
+  if(rv!==want){rv+=(want-rv)*(still.matches?1:1-Math.exp(-dt*(want>rv?(swapping?16:10):24)));if(Math.abs(want-rv)<.004)rv=want;
+    subs.style.setProperty('--r',ease(rv).toFixed(3))}
+  if(swapping&&subsFor===G&&rv===1)swapping=false;
+  const dy=swapping?(subsFor===G?1:-1)*dir*(1-ease(rv))*H*.4:0;
+  if(dy!==dyWas){dyWas=dy;subs.style.setProperty('--dy',dy.toFixed(1)+'px')}
+  if(subs.classList.contains('on')!==rv>.5)subs.classList.toggle('on',rv>.5);
+  if(follow&&cur===target)follow=false;
+}
+// The row nearest the list's position that holds a group (the list loops, so a group is on many rows).
+function rowNear(g){
+  const i=list.indexOf(g),now=Math.round(target/H);let d=i-mod(now,list.length);
+  if(loop){if(d>list.length/2)d-=list.length;if(d<-list.length/2)d+=list.length}else d=i-now;
+  return now+d;
+}
+// Glide to a group by the shortest way round.
+function goTo(g,instant){
+  if(list.indexOf(g)<0)return;
+  target=rowNear(g)*H;if(instant){cur=target;draw()}
+}
+
+function wheel(e){
+  e.preventDefault();follow=false;wakeFor(900);  // scrolling opens the list again after a click closed it; it stays open while the mouse is over it
+  const d=e.deltaMode===1?e.deltaY*H/2:e.deltaMode===2?e.deltaY*reel.clientHeight:e.deltaY;
+  target+=d;clamp();clearTimeout(snapT);snapT=setTimeout(snap,130);
+}
+reel.addEventListener('wheel',wheel,{passive:false});
+// Waking the list: the mouse over it, a drag, or the keys (for a moment).
+const awake=v=>{clearTimeout(sleepT);wakeTo=v?1:0};
+const wakeFor=ms=>{awake(true);sleepT=setTimeout(()=>{if(!reel.matches(':hover')&&!dragging)awake(false)},ms)};
+let hoverT=0;
+reel.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch'){clearTimeout(hoverT);hoverT=setTimeout(()=>awake(true),wake>.5?0:140)}});
+reel.addEventListener('pointerleave',e=>{clearTimeout(hoverT);if(e.pointerType!=='touch'&&!dragging&&wakeTo)wakeFor(100)});
+subs.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)glideTo(b.dataset.k)});
+subs.addEventListener('wheel',wheel,{passive:false});   // the links sit over the list: scrolling on them turns it too
+let y0=0,c0=0,moved=0,trail=[];
+reel.addEventListener('pointerdown',e=>{
+  if(e.button)return;awake(true);follow=false;dragging=true;moved=0;y0=e.clientY;c0=cur;trail=[[e.timeStamp,e.clientY]];
+  reel.setPointerCapture(e.pointerId);reel.classList.add('drag');
+});
+reel.addEventListener('pointermove',e=>{
+  if(!dragging)return;
+  const dy=e.clientY-y0;moved=Math.max(moved,Math.abs(dy));
+  cur=target=c0-dy;
+  if(!loop){const lo=0,hi=(list.length-1)*H;if(cur<lo)cur=target=lo-(lo-cur)*.35;if(cur>hi)cur=target=hi+(cur-hi)*.35} // a little give at the ends
+  trail.push([e.timeStamp,e.clientY]);if(trail.length>6)trail.shift();
+  draw();
+});
+function release(e){
+  if(!dragging)return;dragging=false;reel.classList.remove('drag');
+  if(moved<5){ // a click: bring that word to the line
+    const y=e.clientY-reel.getBoundingClientRect().top;
+    target=Math.round((y-LINE+cur-H/2)/H)*H;clamp();reel.focus({preventScroll:true});
+    awake(false);return;  // the list closes in on the chosen word, as when the mouse leaves; it opens again on the next hover or scroll
+  }
+  const [t0,ya]=trail[0],[t1,yb]=trail[trail.length-1];
+  const v=e.timeStamp-t1>80?0:(yb-ya)/Math.max(8,t1-t0);  // px per ms, ignored if the finger rested
+  target=cur-v*340;snap();
+  if(!reel.matches(':hover')||e.pointerType==='touch')wakeFor(900);
+}
+reel.addEventListener('pointerup',release);
+reel.addEventListener('pointercancel',release);
+
+// ---- Choosing a group: the gallery follows once the list has nearly settled.
+let viewT=0;
+function choose(g){
+  if(flat())return;   // searching: the list waits underneath
+  if(follow)return;   // the gallery leads: the list is only catching up, so leave the gallery where it is
+  if(g!==G){G=g;if(O&&O.group!==g)O=null;C=null}
+  clearTimeout(viewT);viewT=setTimeout(renderView,70);
+}
+
+// ---- The right side
+const via=o=>{const v=hits?.get(o)?.via;return v?'also called '+v:''};
+const tile=(o,sub)=>`<button class="tile" data-id="${o.id}" aria-label="${esc(o.name)}"><span class="pic">${o.started?'<span class="dot" title="Spec started"></span>':''}<span class="cap"><span>${name(o)}</span>${sub?`<span class="sub">${esc(sub)}</span>`:''}</span></span></button>`;
+const matches=()=>R.os.map(x=>x.o);   // every match, best first
+function results(){
+  return `<div class="grid">${matches().map(o=>tile(o,o.group.name+' / '+o.cat.name+(via(o)?' · '+via(o):''))).join('')}</div>`;
+}
+// The left panel while searching
+function panel(){
+  spn.innerHTML=matches().map(o=>`<button data-o="${o.id}"${O===o?' class="cur"':''}>${esc(o.name)}</button>`).join('');
+  sp.scrollTop=0;
+}
+// Names: the names of the pictures in view are darker, and the list keeps them in sight as the grid scrolls.
+function names(){
+  if(!R||O)return;
+  const top=view.scrollTop,bot=top+view.clientHeight;let first=null;
+  view.querySelectorAll('.tile').forEach(t=>{
+    const m=t.offsetTop+t.offsetHeight/2,on=m>top&&m<bot,b=spn.querySelector(`[data-o="${t.dataset.id}"]`);
+    if(b){b.classList.toggle('vis',on);if(on&&!first)first=b}
+  });
+  if(first&&!sp.matches(':hover'))sp.scrollTop=Math.max(0,first.offsetTop-sp.clientHeight*.22);
+}
+// Pointing at a name or a picture lights both.
+function hot(id){
+  view.querySelectorAll('.tile.hot').forEach(t=>t.classList.remove('hot'));spn.querySelectorAll('.hot').forEach(b=>b.classList.remove('hot'));
+  if(!id||!R)return;
+  view.querySelector(`.tile[data-id="${id}"]`)?.classList.add('hot');spn.querySelector(`[data-o="${id}"]`)?.classList.add('hot');
+}
+let idxEl=null,secs=[],onK=null;
+function renderView(){
+  if(R&&!hits.size){panel();view.innerHTML=`<p class="none">Nothing called “${esc(q.value.trim())}” yet.</p><p class="lead" style="padding:0 40px">The object list is a first draft, so it may simply be missing.</p>`;idxEl=null;setHash();return}
+  if(!G){view.innerHTML='';return}
+  if(O)return objectView();
+  if(flat()){ // searching: the results in one grid, and the left panel turned to the search
+    view.innerHTML=`<div class="results">${results()}</div>`;panel();
+    idxEl=null;secs=[];lock=null;onK=null;view.classList.remove('browsing');ls.innerHTML='';subsFor=null;swapping=false;
+    setHash();
+    const t=last2&&view.querySelector(`[data-id="${last2.id}"]`);last2=null;
+    if(t)t.scrollIntoView({block:'center',behavior:'instant'});else view.scrollTo({top:0,behavior:'instant'});
+    names();
+    return;
+  }
+  // Browsing: every group, one after another, built once; choosing a group scrolls to it
+  if(!view.querySelector('.grp')){
+    view.innerHTML=(loop2()?block(list[list.length-1],1):'')+list.map(g=>block(g)).join('')+(loop2()?block(list[0],1):'');
+    view.classList.add('browsing');idxEl=null;
+  }
+  lock=null;curEl=grpEl(G);links();
+  const keep=C&&catsOf(G).includes(C)?C.id:null;
+  view.scrollTo({top:keep?secTop(keep):curEl.offsetTop,behavior:'instant'}); // also stops a glide still running from before
+  anchor=null;seenW=view.clientWidth;
+  spy();
+}
+// ---- The gallery runs on: one block per group, a section per category. A copy of the last group sits before
+// the first, and a copy of the first after the last, so it loops; when you stop in a copy, the gallery moves
+// to the real one, which looks the same. Nothing is added or taken away while you scroll.
+const loop2=()=>loop&&list.length>2;
+const block=(g,copy)=>`<div class="grp" data-g="${g.id}"${copy?' data-copy':''}>${catsOf(g).map(c=>`<section class="sec" data-k="${c.id}"><h2>${esc(c.name)}<small>${objsOf(c).length}</small></h2><div class="grid">${objsOf(c).map(o=>tile(o)).join('')}</div></section>`).join('')}</div>`;
+const grpEl=g=>view.querySelector(`.grp[data-g="${g.id}"]:not([data-copy])`);
+const grps=()=>[...view.querySelectorAll('.grp')];
+const gOf=el=>list.find(x=>x.id===el.dataset.g);
+let curEl=null;   // the block of the chosen group that is in view (it may be a copy)
+// The chosen group's links under its word
+function links(){secs=[...curEl.querySelectorAll('.sec')]}   // the links themselves change in the frame loop, once the old ones are hidden
+function build(){
+  ls.innerHTML=catsOf(G).map(c=>`<button data-k="${c.id}">${esc(c.name)}</button>`).join('');subsFor=G;onK=null;
+  subs.classList.remove('go');subs.style.removeProperty('--t0');subs.style.removeProperty('--py');
+  spy();
+}
+// The gallery has moved on to another group (or into the copy of one): the links follow.
+function setG(g,el){G=g;C=null;curEl=el;links()}
+const secTop=k=>{const s=secs.find(s=>s.dataset.k===k);return s?s.offsetTop-(idxEl?idxEl.offsetHeight:0):0};
+// The index follows the gallery: the section under the index is underlined. While searching, the list follows too.
+function spy(fromScroll){
+  if(R){names();return}
+  if(O||!view.classList.contains('browsing'))return;
+  if(view.clientWidth!==seenW)hold();   // the window changed size, maybe before its resize signal arrives
+  if(fromScroll&&!lock)follows();   // only a scroll of the gallery itself moves the list on
+  const y=view.scrollTop+24;
+  let s=secs[0];for(const x of secs)if(x.offsetTop<=y)s=x;
+  if(s&&performance.now()>=holdUntil)anchor={el:s,f:Math.max(0,Math.min(1,(view.scrollTop-s.offsetTop)/Math.max(1,s.offsetHeight)))};   // where we are, to keep through a resize
+  progress(s,y);
+  if(lock)return; // gliding to a clicked section: the underline is already there
+  const k=s?.dataset.k;
+  if(k!==onK)mark2(k,true);
+}
+let lock=null,lockT=0;
+function mark2(k,fromScroll){
+  onK=k;idxEl?.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+  if(!flat()){
+    C=G.cats.find(c=>c.id===k)||null;
+    subs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+    place();
+  }
+  setHash();
+  const b=idxEl?.querySelector('button.on'),bar=idxEl?.querySelector('.bar');if(!b||!bar)return;
+  const first=!bar.style.width;
+  bar.classList.toggle('go',!first);   // no slide on the first placing
+  bar.style.width=b.offsetWidth+'px';
+  bar.style.transform=`translate3d(${b.offsetLeft}px,${b.offsetTop+b.offsetHeight+1}px,0)`;
+}
+// The ends of the line beside the links.
+function place(){
+  const bs=[...subs.querySelectorAll('button')];if(!bs.length)return;
+  const v=(n,x)=>subs.style.setProperty(n,x+'px'),a=bs[0],z=bs[bs.length-1];
+  if(subs.style.getPropertyValue('--t0'))requestAnimationFrame(()=>subs.classList.add('go')); // no growing on the first placing
+  v('--t0',a.offsetTop+9);v('--t1',z.offsetTop+z.offsetHeight-9);
+}
+// How far the gallery has scrolled through the group, as a point on the line beside the links.
+function progress(s,y){
+  const bs=[...subs.querySelectorAll('button')],i=secs.indexOf(s);
+  if(!s||!bs[i]||!curEl||subsFor!==gOf(curEl))return;   // the links are for another group, for a moment, while the gallery catches up
+  const n=secs[i+1],mid=b=>b.offsetTop+b.offsetHeight/2;
+  const nx=curEl?.nextElementSibling,stop=n?n.offsetTop:nx?nx.offsetTop-view.clientHeight*.5:s.offsetTop+s.offsetHeight;  // the last one is done as the next group comes up
+  const f=Math.max(0,Math.min(1,(y-s.offsetTop)/Math.max(1,stop-s.offsetTop)));
+  const from=mid(bs[i]),to=bs[i+1]?mid(bs[i+1]):bs[i].offsetTop+bs[i].offsetHeight-6;
+  subs.style.setProperty('--py',(from+(to-from)*f)+'px');
+}
+// Glide the gallery to a section, with the underline going straight there.
+function glideTo(k){
+  mark2(k);lock=k;clearTimeout(lockT);lockT=setTimeout(()=>{lock=null;spy()},1200);
+  view.scrollTo({top:secTop(k),behavior:still.matches?'auto':'smooth'});
+}
+addEventListener('resize',()=>{holdUntil=performance.now()+400;if(onK)mark2(onK)});   // hold the place from the first moment of a resize
+view.addEventListener('scrollend',()=>{if(lock){lock=null;clearTimeout(lockT);spy()}});
+let spyF=0,settleT=0;view.addEventListener('scroll',()=>{if(!O&&!spyF)spyF=requestAnimationFrame(()=>{spyF=0;spy(true)});clearTimeout(settleT);settleT=setTimeout(settle,220)},{passive:true});
+
+const shown=()=>flat()?matches():catsOf(G).flatMap(objsOf);
+let last2=null; // the object just closed, to scroll back to it in the results
+function objectView(){
+  const l=shown(),i=l.indexOf(O),v=hits?.get(O)?.via;
+  view.innerHTML=`<div class="one"><button class="back" data-back>← ${esc(O.group.name)} / ${esc(O.cat.name)}</button>
+  <div class="obj"><div class="pic big">No picture yet</div>
+  <div><h1>${esc(O.name)}</h1>
+  <p class="lead">${O.also.length?`Also called ${O.also.map(x=>x===v?`<b>${esc(x)}</b>`:esc(x)).join(', ')}. `:''}${O.started?'Spec started.':'No spec yet.'}</p>
+  <a class="spec" href="${editor(O)}">Open spec</a>
+  <div class="step"><button data-step="-1" aria-label="Previous object">←</button><span>${i+1} of ${l.length}</span><button data-step="1" aria-label="Next object">→</button></div></div></div></div>`;
+  idxEl=null;view.scrollTo({top:0,behavior:'instant'});setHash();
+  spn.querySelectorAll('[data-o]').forEach(b=>b.classList.toggle('cur',b.dataset.o===O.id));   // the open one's name stays dark
+}
+function openObj(o){if(!o)return;if(o.group!==G){G=o.group;goTo(o.group,true)} // G first, so the list catching up leaves the object open
+O=o;C=o.cat;renderView();view.focus({preventScroll:true})}
+function back(){if(!flat())C=O?.cat||C;else last2=O;O=null;renderView()}
+function step(d){const l=shown(),i=l.indexOf(O);openObj(l[mod(i+d,l.length)])}
+
+function setHash(){
+  const path=(flat()?[O?.group.id,O?.cat.id,O?.id]:[G?.id,(O?O.cat:C)?.id,O?.id]).filter(Boolean).join('/');
+  const qs=q.value.trim()?'?q='+encodeURIComponent(q.value.trim()):'';
+  try{history.replaceState(null,'',location.pathname+qs+(path?'#'+path:''))}catch(e){}
+}
+
+// ---- The list follows the gallery from group to group, in one of two ways. The gallery decides the group;
+// the list only shows it.
+let anchor=null,holdUntil=0,seenW=0;
+// The tiles reflow with the width, so the same scroll position shows another place: go back to the same
+// place in the same section, and for a moment don't count the jump as a scroll.
+function hold(){
+  seenW=view.clientWidth;holdUntil=performance.now()+300;
+  if(anchor?.el.isConnected)view.scrollTop=anchor.el.offsetTop+anchor.f*anchor.el.offsetHeight;
+}
+function follows(){
+  const bs=grps();if(bs.length<2)return;
+  if(performance.now()<holdUntil)return;   // the page is reflowing after a resize: nothing has really been scrolled
+  if(dragging||(!follow&&Math.abs(target-cur)>.5))return;   // the list is being moved: it leads, and the gallery will follow it
+  // The group whose block is a third of the way down the gallery: once the next fills most of the view, it counts.
+  const y=view.scrollTop+view.clientHeight/3;
+  let i=0;for(let k=0;k<bs.length;k++)if(bs[k].offsetTop<=y)i=k;
+  const el=bs[i],g=gOf(el);
+  if(g!==G){follow=true;goTo(g)}
+  if(g!==G||el!==curEl)setG(g,el);
+}
+// When the scrolling stops in a copy at either end, the gallery moves to the real group, which looks the same,
+// so the loop goes on.
+function settle(){
+  if(flat()||O||lock||!view.classList.contains('browsing'))return;
+  if(curEl&&curEl.hasAttribute('data-copy')){
+    const real=grpEl(G);view.scrollTop+=real.offsetTop-curEl.offsetTop;curEl=real;secs=[...real.querySelectorAll('.sec')];
+    spy();
+  }
+}
+
+view.addEventListener('click',e=>{
+  const t=e.target.closest('.tile');if(t){openObj(PT.find(t.dataset.id));return}
+  const c=e.target.closest('.idx [data-k]');
+  if(c){
+    const k=c.dataset.k;
+    glideTo(k);return;
+  }
+  if(e.target.closest('[data-back]')){back();return}
+  const s=e.target.closest('[data-step]');if(s)step(+s.dataset.step);
+});
+
+// ---- Search
+function run(){
+  const was=!!R;
+  R=search(q.value);
+  // One letter matches nearly everything: keep only the names that start with it.
+  one=R&&R.ts.length===1&&R.ts[0].length===1;
+  if(one){const t=R.ts[0],st=x=>x.w[0]?.startsWith(t);R.os=R.os.filter(x=>st(x.o));R.gs=R.gs.filter(st);R.cs=R.cs.filter(st)}
+  // An object is a result when its own name (or another name for it) matches. Matching only its group or
+  // category's name ("app" in Appliances) would bring in the whole group.
+  if(R&&!one)R.os=R.os.filter(x=>R.ts.some(t=>[x.o.w,...x.o.wa].some(ws=>ws.some(w=>w.startsWith(t)||w===t.replace(/s$/,'')||(t.length>2&&w.includes(t))))));
+  hits=R?new Map(R.os.map(x=>[x.o,x])):null;
+  find.classList.toggle('has',!!q.value);clr.hidden=!q.value;main.classList.toggle('searching',!!R);
+  O=null;if(!G)G=groups[0];
+  view.innerHTML='';view.classList.remove('browsing');subsFor=null;swapping=false;   // the view is built again
+  clearTimeout(viewT);
+  if(R){renderView();if(!was)view.scrollTo({top:0,behavior:'instant'});return}
+  // Not searching: the list and gallery, as they were before the search
+  list=groups.slice();
+  const g=G||groups[0];G=g;active=-1;follow=false;
+  layout();
+  if(g){cur=target=rowNear(g)*H}
+  draw();renderView();
+  if(G&&view.classList.contains('browsing'))build();
+}
+q.addEventListener('input',run);
+const find=document.querySelector('.find'),clr=document.getElementById('clear');let one=false;
+const sp=document.getElementById('sp'),spn=document.getElementById('spn');
+sp.addEventListener('click',e=>{
+  const o=e.target.closest('[data-o]');if(o)openObj(PT.find(o.dataset.o));
+});
+clr.addEventListener('click',()=>{q.value='';run();q.focus()});
+view.addEventListener('pointerover',e=>{if(R&&!O)hot(e.target.closest('.tile')?.dataset.id)});
+// Pointing at a name whose picture is out of sight brings the picture into view, after a moment, so
+// sweeping down the list doesn't throw the grid about.
+let showT=0;
+sp.addEventListener('pointerover',e=>{
+  if(!R)return;const id=e.target.closest('[data-o]')?.dataset.o;hot(id);clearTimeout(showT);
+  if(!id||O)return;
+  showT=setTimeout(()=>{
+    const t=view.querySelector(`.tile[data-id="${id}"]`);if(!t)return;
+    const top=view.scrollTop,bot=top+view.clientHeight,y=t.offsetTop,h=t.offsetHeight;
+    if(y<top||y+h>bot)view.scrollTo({top:y+h/2-view.clientHeight/2,behavior:still.matches?'auto':'smooth'});
+  },120);
+});
+sp.addEventListener('pointerleave',()=>clearTimeout(showT));
+view.addEventListener('pointerleave',()=>hot(null));sp.addEventListener('pointerleave',()=>hot(null));
+q.addEventListener('keydown',e=>{
+  if(e.key==='Enter'){e.preventDefault();const b=R?.os[0]?.o;if(b){q.blur();openObj(b)}}
+  else if(e.key==='Escape'){e.preventDefault();if(q.value){q.value='';run()}else q.blur()}
+});
+
+// ---- Keys
+document.addEventListener('keydown',e=>{
+  if(document.activeElement===q||e.metaKey||e.ctrlKey||e.altKey)return;
+  const k=e.key;
+  if(k==='/'){e.preventDefault();q.focus();q.select();return}
+  if(O){
+    if(k==='ArrowRight'||k==='ArrowLeft'){e.preventDefault();step(k==='ArrowRight'?1:-1)}
+    else if(k==='Escape'||k==='Backspace'){e.preventDefault();back()}
+    else if(k==='Enter')location.href=editor(O);
+    return;
+  }
+  if(R&&/^(Arrow|Page)/.test(k))return;   // searching: the keys scroll the results; the list waits
+  const peek=()=>{follow=false;wakeFor(1200)};
+  if(k==='ArrowDown'||k==='ArrowUp'){e.preventDefault();peek();target=Math.round(target/H)*H+(k==='ArrowDown'?H:-H);clamp()}
+  else if(k==='PageDown'||k==='PageUp'){e.preventDefault();peek();target=Math.round(target/H)*H+(k==='PageDown'?5*H:-5*H);clamp()}
+  else if(k.length===1&&/\S/.test(k))q.focus();
+});
+// The words grow with the window, so any change to the window re-measures the list: its width, the row
+// height and the line. Keep the same group on the line, counted in rows from before the change.
+function relayout(){
+  const row=Math.round(target/H);
+  layout();
+  cur=target=(loop?row:Math.max(0,Math.min(list.length-1,row)))*H;
+  draw();
+  if(!flat()&&!O&&view.classList.contains('browsing')){hold();if(onK)mark2(onK)}
+}
+new ResizeObserver(relayout).observe(main);
+
+// ---- Start from the link, if any: ?q=words#group/category/object
+q.value=new URLSearchParams(location.search).get('q')||'';
+const ids=location.hash.slice(1).split('/').filter(Boolean);
+document.fonts.ready.then(()=>{
+  run();
+  const g=list.find(g=>g.id===ids[0]),c=g?.cats.find(c=>c.id===ids[1]),o=c?.objs.find(o=>o.id===ids[2]);
+  if(g){G=g;goTo(g,true);C=c||null;O=o&&(!hits||hits.has(o))?o:null;clearTimeout(viewT);renderView()}
+  q.focus({preventScroll:true});
+  requestAnimationFrame(frame);
+});
+}
+</script>
+</body>
+</html>

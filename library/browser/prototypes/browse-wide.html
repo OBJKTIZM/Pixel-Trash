@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Browse, wide columns — Pixel Trash library</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* Prototype: search over columns. Typing filters all three columns at once; clearing leaves you where you landed. */
+html,body{height:100%}
+body{display:flex;flex-direction:column;overflow:hidden}
+.find{position:relative;padding:20px 24px 16px;border-bottom:1px solid var(--ink)}
+#q{width:100%;border:0;background:none;padding:0 200px 0 0;font:600 clamp(30px,4vw,48px)/1.1 var(--head);letter-spacing:-.025em;outline:none}
+#q::placeholder{color:var(--faint)}
+.count{position:absolute;right:24px;bottom:22px;font-size:14px;color:var(--mute)}
+.cols{flex:1;display:grid;grid-template-columns:230px 270px 280px minmax(320px,1fr);min-height:0;overflow-x:auto;scroll-snap-type:x mandatory}
+.col{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--rule);scroll-snap-align:start;outline:none}
+.col:last-child{border-right:0}
+.ch{display:flex;justify-content:space-between;align-items:baseline;padding:12px 16px 8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--rule)}
+.col.act .ch{color:var(--ink)}
+.list{list-style:none;margin:0;padding:6px 0 48px;overflow-y:auto;flex:1}
+.it{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 14px 0 16px;min-height:36px;font-size:15px;cursor:pointer;user-select:none}
+.it span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it small{color:var(--mute);font-size:12px;flex:none}
+.it:hover{background:var(--soft)}
+.it.sel{background:var(--soft);font-weight:600}
+.col.act .it.sel{background:var(--ink);color:var(--bg)}
+.col.act .it.sel small{color:var(--bg);opacity:.7}
+.it.g{font:500 16px var(--head)}
+.it mark{background:none;color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+.in{animation:in .22s cubic-bezier(.2,.7,.2,1)}
+@keyframes in{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+.pv{padding:clamp(20px,4vw,44px);overflow-y:auto}
+.pv .path{font-size:14px;color:var(--mute);margin:0 0 10px}
+.pv h1{font:700 clamp(36px,4.6vw,64px)/1 var(--head);letter-spacing:-.025em;margin:0;text-wrap:balance}
+.pv .lead{font-size:16px;color:var(--mute);margin:12px 0 0}
+.pv .open{display:inline-block;margin-top:22px;border:1px solid var(--ink);padding:10px 16px;text-decoration:none;font-size:14px;font-weight:500}
+.pv .open:hover{background:var(--ink);color:var(--bg)}
+.wall{margin-top:28px;font-size:clamp(18px,2vw,24px);line-height:1.35;color:var(--faint)}
+.wall button{border:0;background:none;padding:0;cursor:pointer;color:inherit;font:inherit}
+.wall button.hit{color:var(--mute)}
+.wall button.me{color:var(--ink)}
+.wall button:hover{color:var(--ink)}
+.wall i{font-style:normal;color:var(--rule);margin:0 .25em}
+.none{font:600 clamp(24px,3vw,36px)/1.15 var(--head);letter-spacing:-.02em;margin:0;max-width:20ch}
+.keys{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);padding:10px 24px;border-top:1px solid var(--rule)}
+@media(max-width:820px){.cols{grid-template-columns:repeat(3,86vw) 92vw}}
+</style>
+</head>
+<body>
+<header class="top" id="top"></header>
+<div class="find">
+  <input id="q" autocomplete="off" spellcheck="false" aria-label="Search the library" aria-controls="cols">
+  <span class="count" id="info" aria-live="polite"></span>
+</div>
+<div class="cols" id="cols">
+  <section class="col" data-c="0" tabindex="-1"><div class="ch"><span>Group</span><span id="n0"></span></div><ul class="list" id="l0"></ul></section>
+  <section class="col" data-c="1" tabindex="-1"><div class="ch"><span>Category</span><span id="n1"></span></div><ul class="list" id="l1"></ul></section>
+  <section class="col" data-c="2" tabindex="-1"><div class="ch"><span>Object</span><span id="n2"></span></div><ul class="list" id="l2"></ul></section>
+  <section class="col pv" id="pv" aria-live="polite"></section>
+</div>
+<div class="keys" id="keys"></div>
+<script src="../data.js"></script>
+<script src="shared.js"></script>
+<script>
+{
+const {esc,groups,objects,count,top,editor,search,mark}=PT;
+top('browse.html');
+
+const q=document.getElementById('q'),info=document.getElementById('info'),keys=document.getElementById('keys');
+const lists=[0,1,2].map(i=>document.getElementById('l'+i));
+const colEls=[...document.querySelectorAll('.col[data-c]')];
+const pv=document.getElementById('pv');
+q.placeholder=`Search ${objects.length.toLocaleString()} objects`;
+
+// What is chosen is kept as items, not row numbers, because filtering moves rows around.
+let S={g:groups[0],c:null,o:null},act=0;
+let R=null,hits=null; // search result, and a Map of matched object -> {s, via}
+
+const objsOf=c=>!c?[]:hits?c.objs.filter(o=>hits.has(o)):c.objs;
+const catsOf=g=>!g?[]:hits?g.cats.filter(c=>objsOf(c).length):g.cats;
+const grps=()=>hits?groups.filter(g=>catsOf(g).length):groups;
+const nOf=g=>hits?catsOf(g).reduce((a,c)=>a+objsOf(c).length,0):count(g);
+const rowsOf=i=>i===0?grps():i===1?catsOf(S.g):objsOf(S.c);
+const keyOf=['g','c','o'];
+const flat=()=>grps().flatMap(g=>catsOf(g).flatMap(c=>objsOf(c)));
+
+let last=[null,null,null];
+function fill(){
+  const parents=[null,S.g,S.c];
+  [0,1,2].forEach(i=>{
+    const rows=rowsOf(i),cur=S[keyOf[i]];
+    document.getElementById('n'+i).textContent=rows.length||'';
+    lists[i].innerHTML=rows.map((x,k)=>{
+      const n=i===0?nOf(x):i===1?objsOf(x).length:'';
+      const name=R&&i===2?mark(x.name,R.ts):esc(x.name);
+      return `<li class="it${i===0?' g':''}${x===cur?' sel':''}" data-c="${i}" data-k="${k}"><span>${name}</span><small>${i===2?(x.started?'<span class="dot" title="Spec started"></span>':''):n}</small></li>`;
+    }).join('');
+    if(parents[i]!==last[i]){lists[i].classList.remove('in');void lists[i].offsetWidth;lists[i].classList.add('in')}
+    last[i]=parents[i];
+    lists[i].querySelector('.sel')?.scrollIntoView({block:'nearest'});
+  });
+  colEls.forEach((el,k)=>el.classList.toggle('act',k===act));
+  preview();meta();
+}
+function preview(){
+  const {g:G,c:C,o:O}=S;
+  if(R&&!hits.size){pv.innerHTML=`<p class="none">Nothing called “${esc(q.value.trim())}” yet.</p><p class="lead">The object list is a first draft, so it may simply be missing. Try another word.</p>`;return}
+  const wall=(xs,c,cls)=>xs.map((x,k)=>`<button data-c="${c}" data-id="${x.id}" class="${cls(x)}">${esc(x.name)}</button>`).join('<i>/</i>');
+  const tone=x=>(x===O?'me':!hits||hits.has(x)?'hit':'');
+  if(O){
+    const v=hits?.get(O)?.via;
+    pv.innerHTML=`<p class="path">${esc(G.name)} / ${esc(C.name)}</p><h1>${esc(O.name)}</h1>
+    <p class="lead">${O.also.length?`Also called ${O.also.map(x=>x===v?`<b>${esc(x)}</b>`:esc(x)).join(', ')}. `:''}${O.started?'Spec started.':'No spec yet.'}</p>
+    <a class="open" href="${editor(O)}">Open spec</a>
+    <div class="wall">${wall(C.objs,2,tone)}</div>`;
+  }else if(C){
+    pv.innerHTML=`<p class="path">${esc(G.name)}</p><h1>${esc(C.name)}</h1><p class="lead">${C.objs.length} objects${hits?` · ${objsOf(C).length} match`:''}</p>
+    <div class="wall">${wall(C.objs,2,tone)}</div>`;
+  }else if(G){
+    pv.innerHTML=`<p class="path">Library</p><h1>${esc(G.name)}</h1><p class="lead">${G.cats.length} categories · ${count(G)} objects</p>
+    <div class="wall">${wall(G.cats,1,x=>!hits||objsOf(x).length?'hit':'')}</div>`;
+  }else pv.innerHTML='';
+  const path=[G,C,O].filter(Boolean).map(x=>x.id).join('/');
+  const qs=q.value.trim()?'?q='+encodeURIComponent(q.value.trim()):'';
+  try{history.replaceState(null,'',location.pathname+qs+(path?'#'+path:''))}catch(e){}
+}
+function meta(){
+  // Only a result count, and only while searching. The placeholder already says how many objects there are.
+  const n=R?hits.size:0;
+  info.textContent=R?(n?`${n} object${n===1?'':'s'}`:'No matches'):'';
+  const typing=document.activeElement===q;
+  keys.innerHTML=typing
+    ?`<span><span class="k">↑</span> <span class="k">↓</span> next match</span><span><span class="k">enter</span> open spec</span><span><span class="k">tab</span> to the columns</span><span><span class="k">esc</span> clear</span>`
+    :`<span><span class="k">↑</span> <span class="k">↓</span> move</span><span><span class="k">←</span> <span class="k">→</span> in and out</span><span><span class="k">enter</span> open spec</span><span>type to search</span>`;
+}
+
+// Pick an object and line the columns up behind it.
+function land(o){if(!o)return;S={g:o.group,c:o.cat,o};act=2;fill()}
+function run(){
+  R=search(q.value);
+  hits=R?new Map(R.os.map(x=>[x.o,x])):null;
+  if(!R)fill(); // cleared: stay where the search landed, now with the whole library around it
+  else if(R.os.length)land(R.os[0].o);
+  else{S={g:null,c:null,o:null};act=0;fill()}
+}
+function step(d){
+  // While typing: walk the matches in library order, so the columns move down steadily.
+  const l=flat();if(!l.length)return;
+  const i=l.indexOf(S.o);land(l[i<0?0:Math.max(0,Math.min(l.length-1,i+d))]);
+}
+function choose(i,x){
+  if(!x)return;
+  if(i===0){if(S.g!==x)S={g:x,c:null,o:null}}
+  else if(i===1){if(S.c!==x)S={g:S.g,c:x,o:null}}
+  else S={...S,o:x};
+  act=i;fill();
+}
+function move(d){const rows=rowsOf(act);if(!rows.length)return;const i=rows.indexOf(S[keyOf[act]]);choose(act,rows[i<0?0:Math.max(0,Math.min(rows.length-1,i+d))])}
+function deeper(){
+  if(act===2&&S.o){location.href=editor(S.o);return}
+  if(!S[keyOf[act]])return;
+  const n=act+1,rows=rowsOf(n);if(!rows.length)return;
+  if(!S[keyOf[n]])choose(n,rows[0]);else{act=n;fill()}
+  colEls[act].scrollIntoView({inline:'nearest',block:'nearest',behavior:'smooth'});
+}
+function back(){if(act>0){S[keyOf[act]]=null;if(act===1)S.o=null;act--;fill();colEls[act].scrollIntoView({inline:'nearest',block:'nearest',behavior:'smooth'})}}
+
+q.addEventListener('input',run);
+q.addEventListener('focus',meta);q.addEventListener('blur',meta);
+q.addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'){e.preventDefault();R?step(1):move(1)}
+  else if(e.key==='ArrowUp'){e.preventDefault();R?step(-1):move(-1)}
+  else if(e.key==='Enter'){e.preventDefault();if(S.o)location.href=editor(S.o)}
+  else if(e.key==='Escape'){e.preventDefault();if(q.value){q.value='';run()}else q.blur()}
+  else if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();colEls[act].focus();meta()}
+});
+document.addEventListener('keydown',e=>{
+  if(document.activeElement===q||e.metaKey||e.ctrlKey||e.altKey)return;
+  const k=e.key;
+  if(k==='/'){e.preventDefault();q.focus();q.select()}
+  else if(k==='ArrowDown'){e.preventDefault();move(1)}
+  else if(k==='ArrowUp'){e.preventDefault();move(-1)}
+  else if(k==='ArrowRight'||k==='Enter'){e.preventDefault();deeper()}
+  else if(k==='ArrowLeft'||k==='Backspace'){e.preventDefault();back()}
+  else if(k==='Escape'){if(q.value){q.value='';run()}}
+  else if(k.length===1&&/\S/.test(k)){q.focus()} // typing anywhere goes to the search field
+});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-q]');if(t){q.value=t.dataset.q;run();q.focus();return}
+  const w=e.target.closest('[data-id]');
+  if(w){const i=+w.dataset.c,x=i===2?PT.find(w.dataset.id):S.g.cats.find(c=>c.id===w.dataset.id);
+    if(hits&&i===2&&!hits.has(x)){q.value='';run()}
+    choose(i,x);return}
+  const it=e.target.closest('.it');if(!it)return;
+  const i=+it.dataset.c,x=rowsOf(i)[+it.dataset.k];
+  if(i===2&&x===S.o&&act===2){location.href=editor(x);return}
+  choose(i,x);colEls[i].focus({preventScroll:true});meta();
+});
+
+// Start from the link, if any: ?q=words#group/category/object
+q.value=new URLSearchParams(location.search).get('q')||'';
+const ids=location.hash.slice(1).split('/').filter(Boolean);
+if(q.value)run();
+const G=groups.find(g=>g.id===ids[0]),C=G?.cats.find(c=>c.id===ids[1]),O=C?.objs.find(o=>o.id===ids[2]);
+if(G&&(!hits||catsOf(G).length)){S={g:G,c:C||null,o:O&&(!hits||hits.has(O))?O:null};act=S.o?2:S.c?1:0}
+fill();q.focus();meta();
+}
+</script>
+</body>
+</html>

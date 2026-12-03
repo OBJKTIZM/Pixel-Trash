@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Search — Pixel Trash library</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* Prototype 1: search is the front door. One big field; results and a preview update as you type. */
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(28px,6vh,72px) clamp(16px,4vw,48px) 96px}
+.field{position:relative;border-bottom:2px solid var(--ink)}
+#q{width:100%;border:0;background:none;padding:0 48px 10px 0;font:600 clamp(36px,5.4vw,64px)/1.1 var(--head);letter-spacing:-.025em;outline:none}
+#q::placeholder{color:var(--faint)}
+.field .k{position:absolute;right:0;bottom:16px}
+.meta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:12px 0 0}
+.try{display:flex;flex-wrap:wrap;gap:4px 16px}
+.try button,.groups button{border:0;background:none;padding:0;cursor:pointer;color:var(--mute);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}
+.try button:hover,.groups button:hover{color:var(--ink);text-decoration-color:var(--ink)}
+.groups{columns:3 220px;column-gap:40px;margin:56px 0 0;padding:0;list-style:none}
+.groups li{break-inside:avoid;display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);padding:10px 0;font-size:18px}
+.groups button{font:500 18px var(--head);color:var(--ink);text-decoration:none}
+.groups small{color:var(--mute);font-size:13px}
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:48px;margin-top:28px}
+.list{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:baseline;padding:10px 12px 10px 13px;border-left:3px solid transparent;cursor:pointer}
+.row:hover{background:var(--soft)}
+.row.on{background:var(--soft);border-left-color:var(--ink)}
+.row .n{font-size:18px}
+.row .n mark{background:none;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.row .p{font-size:13px;color:var(--mute);text-align:right}
+.row .a{grid-column:1/-1;font-size:13px;color:var(--mute)}
+.row.kind .n{font-family:var(--head);font-weight:600}
+.sect{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:22px 0 4px;padding-left:16px}
+.sect:first-child{margin-top:0}
+.more{font-size:14px;color:var(--mute);padding:12px 16px}
+.prev{position:sticky;top:24px;align-self:start;border-top:1px solid var(--ink);padding-top:18px}
+.prev h2{font:700 clamp(30px,3.4vw,44px)/1.05 var(--head);letter-spacing:-.02em;margin:0}
+.prev .path{font-size:14px;color:var(--mute);margin:8px 0 0}
+.prev .open{display:inline-block;margin-top:18px;border:1px solid var(--ink);padding:10px 16px;text-decoration:none;font-size:14px;font-weight:500}
+.prev .open:hover{background:var(--ink);color:var(--bg)}
+.prev h3{font-size:13px;font-weight:400;color:var(--mute);margin:30px 0 6px}
+.sib{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:15px}
+.sib button{border:0;background:none;padding:0;cursor:pointer;color:var(--mute)}
+.sib button:hover,.sib button.me{color:var(--ink)}
+.none{font-size:18px;color:var(--mute);margin-top:32px}
+.keys{font-size:13px;color:var(--mute);display:flex;gap:16px;flex-wrap:wrap}
+@media(max-width:820px){.res{grid-template-columns:1fr}.prev{position:static}}
+</style>
+</head>
+<body>
+<header class="top" id="top"></header>
+<main class="wrap">
+  <div class="field"><input id="q" autocomplete="off" spellcheck="false" aria-label="Search the library"><span class="k">/</span></div>
+  <div class="meta"><span id="info"></span><span class="keys"><span><span class="k">↑</span> <span class="k">↓</span> move</span><span><span class="k">enter</span> open spec</span><span><span class="k">esc</span> clear</span></span></div>
+  <div id="out"></div>
+</main>
+<script src="../data.js"></script>
+<script src="shared.js"></script>
+<script>
+{
+const {esc,groups,cats,objects,count,top,editor}=PT;
+top('search.html');
+
+const {search,mark}=PT;
+
+const q=document.getElementById('q'),out=document.getElementById('out'),info=document.getElementById('info');
+q.placeholder=`Search ${objects.length.toLocaleString()} objects`;
+let items=[],sel=0;
+const LIMIT=80;
+
+function home(){
+  info.innerHTML=`<span class="try">Try ${['soda can','tire','chair','tv','bucket','bone','sign'].map(t=>`<button data-q="${t}">${t}</button>`).join('')}</span>`;
+  out.innerHTML=`<ul class="groups">${groups.map(g=>`<li><button data-q="${esc(g.name)}">${esc(g.name)}</button><small>${count(g)}</small></li>`).join('')}</ul>`;
+  items=[];
+}
+function render(){
+  const r=search(q.value);
+  try{history.replaceState(null,'',q.value.trim()?'?q='+encodeURIComponent(q.value.trim()):location.pathname)}catch(e){}
+  if(!r)return home();
+  items=[];let h='';
+  const kinds=[...r.gs.map(g=>({k:'g',x:g})),...r.cs.map(c=>({k:'c',x:c}))];
+  if(kinds.length){
+    h+=`<div class="sect">Groups and categories</div>`;
+    kinds.forEach(it=>{const i=items.push(it)-1,x=it.x;
+      h+=`<li class="row kind" data-i="${i}"><span class="n">${mark(x.name,r.ts)}</span><span class="p">${it.k==='g'?`group · ${count(x)} objects`:`${esc(x.group.name)} · ${x.objs.length} objects`}</span></li>`});
+  }
+  if(r.os.length){
+    h+=`<div class="sect">Objects</div>`;
+    r.os.slice(0,LIMIT).forEach(({o,via})=>{const i=items.push({k:'o',x:o})-1;
+      h+=`<li class="row" data-i="${i}"><span class="n">${mark(o.name,r.ts)}${o.started?'<span class="dot" title="Spec started"></span>':''}</span><span class="p">${esc(o.group.name)} / ${esc(o.cat.name)}</span>${via?`<span class="a">also called ${esc(via)}</span>`:''}</li>`});
+  }
+  const more=r.os.length>LIMIT?`<div class="more">and ${r.os.length-LIMIT} more. Add a word to narrow it down.</div>`:'';
+  info.textContent=r.os.length+kinds.length?`${r.os.length} object${r.os.length===1?'':'s'}${kinds.length?` · ${kinds.length} group${kinds.length===1?'':'s'} or categor${kinds.length===1?'y':'ies'}`:''}`:'';
+  out.innerHTML=items.length?`<div class="res"><ul class="list" id="list">${h}</ul><aside class="prev" id="prev"></aside></div>${more}`:`<p class="none">Nothing called “${esc(q.value.trim())}” yet. The object list is a first draft, so it may be missing.</p>`;
+  sel=0;select(0,false);
+}
+function preview(it){
+  const x=it.x;
+  if(it.k==='o'){
+    return `<h2>${esc(x.name)}</h2><p class="path">${esc(x.group.name)} / ${esc(x.cat.name)}${x.also.length?` · also called ${x.also.map(esc).join(', ')}`:''}</p>
+    <a class="open" href="${editor(x)}">Open spec</a>
+    <h3>Also in ${esc(x.cat.name)}</h3><div class="sib">${x.cat.objs.map(o=>`<button data-go="${o.id}" class="${o===x?'me':''}">${esc(o.name)}</button>`).join('')}</div>`;
+  }
+  if(it.k==='c'){
+    return `<h2>${esc(x.name)}</h2><p class="path">Category in ${esc(x.group.name)} · ${x.objs.length} objects</p>
+    <h3>Objects</h3><div class="sib">${x.objs.map(o=>`<button data-go="${o.id}">${esc(o.name)}</button>`).join('')}</div>`;
+  }
+  return `<h2>${esc(x.name)}</h2><p class="path">Group · ${x.cats.length} categories · ${count(x)} objects</p>
+  <h3>Categories</h3><div class="sib">${x.cats.map(c=>`<button data-q="${esc(c.name)}">${esc(c.name)}</button>`).join('')}</div>`;
+}
+function select(i,scroll=true){
+  if(!items.length)return;
+  sel=Math.max(0,Math.min(items.length-1,i));
+  document.querySelectorAll('.row').forEach(r=>r.classList.toggle('on',+r.dataset.i===sel));
+  const p=document.getElementById('prev');if(p)p.innerHTML=preview(items[sel]);
+  if(scroll)document.querySelector(`.row[data-i="${sel}"]`)?.scrollIntoView({block:'nearest'});
+}
+function open(it){
+  if(it.k==='o')location.href=editor(it.x);
+  else{q.value=it.x.name;render();q.focus()}
+}
+
+q.addEventListener('input',render);
+q.addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'){e.preventDefault();select(sel+1)}
+  else if(e.key==='ArrowUp'){e.preventDefault();select(sel-1)}
+  else if(e.key==='Enter'&&items[sel]){e.preventDefault();open(items[sel])}
+  else if(e.key==='Escape'){q.value='';render()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus();q.select()}});
+document.addEventListener('mousemove',e=>{const r=e.target.closest('.row');if(r&&+r.dataset.i!==sel)select(+r.dataset.i,false)});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-q]');if(t){q.value=t.dataset.q;render();q.focus();return}
+  const r=e.target.closest('.row');if(r){open(items[+r.dataset.i]);return}
+  const go=e.target.closest('[data-go]');
+  if(go){const o=PT.find(go.dataset.go);const i=items.findIndex(it=>it.x===o);if(i>=0)select(i);else document.getElementById('prev').innerHTML=preview({k:'o',x:o})}
+});
+q.value=new URLSearchParams(location.search).get('q')||'';
+render();q.focus();
+}
+</script>
+</body>
+</html>

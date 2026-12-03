@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Browse — Pixel Trash library</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* Prototype: search over one outline and a gallery. Groups fold open in a single column on the left to show
+   their categories; the objects of the chosen category (or group, or search) are a gallery on the right.
+   Choosing an object opens it in the same right side. Browse / Close folds the outline away.
+   The earlier wide three-column version is browse-wide.html. */
+html,body{height:100%}
+body{display:flex;flex-direction:column;overflow:hidden}
+.find{display:flex;align-items:baseline;gap:20px;padding:16px 24px 12px;border-bottom:1px solid var(--rule)}
+#q{flex:1;border:0;background:none;padding:0;font:600 clamp(28px,3.4vw,42px)/1.1 var(--head);letter-spacing:-.025em;outline:none}
+#q::placeholder{color:var(--faint)}
+.count{font-size:13px;color:var(--mute);white-space:nowrap}
+.tog{border:0;background:none;padding:0;cursor:pointer;font-size:13px;color:var(--mute);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}
+.tog:hover{color:var(--ink);text-decoration-color:var(--ink)}
+
+/* One outline on the left: groups, and the open group's categories under it */
+.main{flex:1;display:flex;min-height:0}
+.side{flex:none;width:250px;overflow:hidden;border-right:1px solid var(--rule);transition:width .28s cubic-bezier(.2,.7,.2,1)}
+body:not(.side-open) .side{width:0;border-right-color:transparent}
+.tree{width:250px;height:100%;overflow-y:auto;outline:none;list-style:none;margin:0;padding:8px 0 24px}
+.row{display:flex;align-items:baseline;gap:8px;padding:6px 12px 6px 14px;font:400 14px/1.4 Inter,system-ui,sans-serif;cursor:pointer;user-select:none}
+.row span{flex:1}
+.row small{font-size:12px;color:var(--mute);flex:none;visibility:hidden}
+.row:hover small,.row.sel small{visibility:visible}
+.row:hover{background:var(--soft)}
+.row.g::before{content:'';flex:none;width:5px;height:5px;border:solid var(--faint);border-width:0 1.5px 1.5px 0;transform:translate(0,-2px) rotate(-45deg);transition:transform .15s;margin-right:3px}
+.row.g.ex::before{transform:translate(0,-3px) rotate(45deg)}
+/* Categories: indented past the group name, quieter, on a thin guide line that marks the chosen one */
+.row.c{position:relative;padding-left:42px;font-size:13px;color:var(--mute)}
+.row.c::after{content:'';position:absolute;left:17px;top:0;bottom:0;border-left:1px solid var(--rule)}
+.row.c:hover,.row.c.sel{color:var(--ink)}
+.row.c.sel{box-shadow:none}
+.row.c.sel::after{border-left:2px solid var(--faint);left:16px}
+.side.act .row.c.sel{box-shadow:none}
+.side.act .row.c.sel::after{border-left-color:var(--ink)}
+.row.c+.row.g{margin-top:6px}
+.row.in{font-weight:500}
+.row.sel{background:var(--soft);font-weight:500;box-shadow:inset 2px 0 0 var(--faint)}
+.side.act .row.sel{background:var(--pick);box-shadow:inset 2px 0 0 var(--ink)}
+
+/* The right side: a gallery, or one object */
+.view{flex:1;min-width:0;overflow-y:auto;outline:none;padding:clamp(20px,3vw,40px) clamp(16px,3vw,40px) 64px}
+.crumb{display:flex;gap:6px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:0 0 8px}
+.crumb button{border:0;background:none;padding:0;cursor:pointer;color:var(--mute);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px;font-size:14px}
+.crumb button:hover{color:var(--ink);text-decoration-color:var(--ink)}
+.view h1{font:700 clamp(34px,4.4vw,60px)/1 var(--head);letter-spacing:-.03em;margin:0;text-wrap:balance}
+.lead{font-size:15px;color:var(--mute);margin:10px 0 0}
+.bh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:36px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--rule);font:600 17px var(--head)}
+.bh button{border:0;background:none;padding:0;cursor:pointer;font:inherit;color:inherit;text-align:left}
+.bh button:hover{text-decoration:underline;text-underline-offset:4px}
+.bh small{font:400 12px Inter,sans-serif;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px 14px;margin-top:24px}
+.bh+.grid{margin-top:0}
+.tile{display:flex;flex-direction:column;gap:8px;border:0;background:none;padding:0;text-align:left;cursor:pointer;color:var(--ink);font-size:14px}
+.pic{position:relative;display:block;aspect-ratio:1;background:var(--soft);border:1px solid var(--rule)}
+.pic .dot{position:absolute;top:8px;right:8px;margin:0}
+.tile:hover .pic{border-color:var(--mute)}
+.tile.sel .pic{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.tile.sel{font-weight:600}
+.tile mark{background:none;color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+.obj{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;margin-top:20px}
+.pic.big{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;font-size:13px;color:var(--faint)}
+.open{display:inline-block;margin-top:20px;border:1px solid var(--ink);padding:10px 16px;text-decoration:none;font-size:14px;font-weight:500}
+.open:hover{background:var(--ink);color:var(--bg)}
+.step{display:flex;align-items:center;gap:14px;margin-top:28px;font-size:13px;color:var(--mute)}
+.step button{border:1px solid var(--rule);background:none;padding:6px 10px;cursor:pointer;font-size:13px}
+.step button:hover{border-color:var(--ink)}
+.none{font:600 clamp(24px,3vw,36px)/1.15 var(--head);letter-spacing:-.02em;margin:0;max-width:22ch}
+@media(max-width:1000px){.obj{grid-template-columns:1fr}}
+@media(max-width:760px){.side,.tree{width:100%}body.side-open .view{display:none}}
+</style>
+</head>
+<body class="side-open">
+<header class="top" id="top"></header>
+<div class="find">
+  <input id="q" autocomplete="off" spellcheck="false" aria-label="Search the library">
+  <span class="count" id="info" aria-live="polite"></span>
+  <button class="tog" id="tog" aria-controls="side"></button>
+</div>
+<div class="main">
+  <aside class="side" id="side" aria-label="Groups and categories">
+    <ul class="tree" id="tree" tabindex="-1"></ul>
+  </aside>
+  <main class="view" id="view" tabindex="-1" aria-live="polite"></main>
+</div>
+<script src="../data.js"></script>
+<script src="shared.js"></script>
+<script>
+{
+const {esc,groups,objects,count,top,editor,search,mark}=PT;
+top('browse.html');
+
+const q=document.getElementById('q'),info=document.getElementById('info'),tog=document.getElementById('tog');
+const side=document.getElementById('side'),tree=document.getElementById('tree'),view=document.getElementById('view');
+const narrow=matchMedia('(max-width:760px)');
+q.placeholder=`Search ${objects.length.toLocaleString()} objects`;
+
+let S={g:null,c:null,o:null}; // chosen group and category; o = highlighted object in the gallery
+let mode='gallery';           // 'gallery' or 'object' (one object open on the right)
+let act='list';               // keys move in: 'list' (the outline) or 'grid' (the gallery)
+let shut=false;               // the chosen group is folded, its categories hidden
+let R=null,hits=null;         // search result, and a Map of matched object -> {s, via}
+
+const objsOf=c=>hits?c.objs.filter(o=>hits.has(o)):c.objs;
+const catsOf=g=>hits?g.cats.filter(c=>objsOf(c).length):g.cats;
+const grps=()=>hits?groups.filter(g=>catsOf(g).length):groups;
+const nOf=g=>catsOf(g).reduce((a,c)=>a+objsOf(c).length,0);
+// The outline: every group, with the chosen one open. While searching, every matching group is open.
+const expanded=g=>hits?true:g===S.g&&!shut;
+const rows=()=>grps().flatMap(g=>[{g},...(expanded(g)?catsOf(g).map(c=>({g,c})):[])]);
+const here=()=>rows().findIndex(x=>S.c?x.c===S.c:!x.c&&x.g===S.g);
+// Gallery: one category, one whole group, or everything (every match while searching).
+function blocks(){
+  if(S.c)return [{c:S.c,objs:objsOf(S.c)}];
+  if(S.g)return catsOf(S.g).map(c=>({c,objs:objsOf(c)}));
+  return grps().flatMap(g=>catsOf(g).map(c=>({c,objs:objsOf(c)})));
+}
+const shown=()=>blocks().flatMap(b=>b.objs);
+const isOpen=()=>document.body.classList.contains('side-open');
+const setOpen=v=>{document.body.classList.toggle('side-open',v);side.inert=!v;tog.textContent=v?'Close':'Browse';tog.setAttribute('aria-expanded',v)};
+const name=o=>R?mark(o.name,R.ts):esc(o.name);
+
+function render(){
+  tree.innerHTML=rows().map(x=>x.c
+    ?`<li class="row c${x.c===S.c?' sel':''}" data-c="${x.c.id}"><span>${esc(x.c.name)}</span><small>${objsOf(x.c).length}</small></li>`
+    :`<li class="row g${expanded(x.g)?' ex':''}${x.g===S.g?(S.c?' in':' sel'):''}" data-g="${x.g.id}"><span>${esc(x.g.name)}</span><small>${nOf(x.g)}</small></li>`).join('');
+  side.classList.toggle('act',act==='list'&&mode==='gallery');
+  tree.querySelector('.sel')?.scrollIntoView({block:'nearest'});
+  info.textContent=R?(hits.size?`${hits.size} object${hits.size===1?'':'s'}`:'No matches'):'';
+  tog.textContent=isOpen()?'Close':'Browse';
+  mode==='object'&&S.o?objectView():galleryView();
+  const path=[S.g||(mode==='object'?S.o?.group:null),S.c||(mode==='object'?S.o?.cat:null),mode==='object'?S.o:null].filter(Boolean).map(x=>x.id).join('/');
+  const qs=q.value.trim()?'?q='+encodeURIComponent(q.value.trim()):'';
+  try{history.replaceState(null,'',location.pathname+qs+(path?'#'+path:''))}catch(e){}
+}
+const crumbs=parts=>`<p class="crumb">${parts.map(([t,v])=>`<button data-crumb="${v}">${esc(t)}</button><span>/</span>`).join('')}</p>`;
+function galleryView(){
+  const bs=blocks(),n=bs.reduce((a,b)=>a+b.objs.length,0);
+  if(R&&!hits.size){view.innerHTML=`<p class="none">Nothing called “${esc(q.value.trim())}” yet.</p><p class="lead">The object list is a first draft, so it may simply be missing.</p>`;return}
+  const title=S.c?S.c.name:S.g?S.g.name:R?`“${q.value.trim()}”`:'Library';
+  const cr=crumbs([['Library','root'],...(S.c?[[S.g.name,'g:'+S.g.id]]:[])]);
+  const tiles=objs=>`<div class="grid">${objs.map(o=>`<button class="tile${o===S.o&&act==='grid'?' sel':''}" data-id="${o.id}"><span class="pic">${o.started?'<span class="dot" title="Spec started"></span>':''}</span><span>${name(o)}</span></button>`).join('')}</div>`;
+  view.innerHTML=`${S.g?cr:''}<h1>${esc(title)}</h1><p class="lead">${n} object${n===1?'':'s'}${bs.length>1?` in ${bs.length} categories`:''}</p>`
+    +(bs.length>1?bs.map(b=>`<h2 class="bh"><button data-c="${b.c.id}">${esc(b.c.name)}</button><small>${b.objs.length}</small></h2>${tiles(b.objs)}`).join(''):tiles(bs[0]?.objs||[]));
+  view.querySelector('.tile.sel')?.scrollIntoView({block:'nearest'});
+}
+function objectView(){
+  const O=S.o,list=shown().includes(O)?shown():O.cat.objs,i=list.indexOf(O),v=hits?.get(O)?.via;
+  view.innerHTML=`${crumbs([['Library','root'],[O.group.name,'g:'+O.group.id],[O.cat.name,'c:'+O.cat.id]])}
+  <div class="obj"><div class="pic big">No picture yet</div>
+  <div><h1>${esc(O.name)}</h1>
+  <p class="lead">${O.also.length?`Also called ${O.also.map(x=>x===v?`<b>${esc(x)}</b>`:esc(x)).join(', ')}. `:''}${O.started?'Spec started.':'No spec yet.'}</p>
+  <a class="open" href="${editor(O)}">Open spec</a>
+  <div class="step"><button data-step="-1" aria-label="Previous object">←</button><span>${i+1} of ${list.length}</span><button data-step="1" aria-label="Next object">→</button></div></div></div>`;
+}
+
+// ---- Choosing
+function pickGroup(g){if(!g)return;S={g,c:null,o:S.o?.group===g?S.o:null};shut=false;mode='gallery';act='list';render()}
+function pickCat(c){if(!c)return;S={g:c.group,c,o:S.o?.cat===c?S.o:null};shut=false;mode='gallery';act='list';render();if(narrow.matches)setOpen(false)}
+const pick=x=>x&&(x.c?pickCat(x.c):pickGroup(x.g));
+function fold(v){shut=v;act='list';render()}
+function hl(o){if(!o)return;S.o=o;act='grid';mode='gallery';render()}
+function openObj(o){if(!o)return;S.o=o;mode='object';render();view.scrollTop=0;view.focus({preventScroll:true});if(narrow.matches)setOpen(false)}
+function backToGallery(){mode='gallery';act='grid';render()}
+function step(d){const o=S.o,list=shown().includes(o)?shown():o.cat.objs,i=list.indexOf(o);openObj(list[(i+d+list.length)%list.length])}
+const move=(list,cur,d)=>{const i=list.indexOf(cur);return list[i<0?0:Math.max(0,Math.min(list.length-1,i+d))]};
+const gridCols=()=>{const g=view.querySelector('.grid');return g?getComputedStyle(g).gridTemplateColumns.split(' ').length:1};
+
+function run(){
+  R=search(q.value);hits=R?new Map(R.os.map(x=>[x.o,x])):null;
+  if(R){S={g:null,c:null,o:R.os[0]?.o||null};mode='gallery';act='grid';setOpen(true)}
+  else if(S.o&&!S.g){S.g=S.o.group;S.c=S.o.cat} // cleared: stay where the search landed
+  render();
+}
+
+// ---- Keys
+q.addEventListener('input',run);
+q.addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const l=shown();if(l.length)hl(move(l,S.o,e.key==='ArrowDown'?1:-1))}
+  else if(e.key==='Enter'){e.preventDefault();if(S.o){q.blur();openObj(S.o)}}
+  else if(e.key==='Escape'){e.preventDefault();if(q.value){q.value='';run()}else q.blur()}
+  else if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();act='grid';if(!S.o)S.o=shown()[0]||null;render();view.focus({preventScroll:true})}
+});
+document.addEventListener('keydown',e=>{
+  if(document.activeElement===q||e.metaKey||e.ctrlKey||e.altKey)return;
+  const k=e.key;
+  if(k==='/'){e.preventDefault();q.focus();q.select();return}
+  if(mode==='object'){
+    if(k==='ArrowRight'||k==='ArrowLeft'){e.preventDefault();step(k==='ArrowRight'?1:-1)}
+    else if(k==='Escape'||k==='Backspace'){e.preventDefault();backToGallery()}
+    else if(k==='Enter')location.href=editor(S.o);
+    else if(k.length===1&&/\S/.test(k))q.focus();
+    return;
+  }
+  const arrows=['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'];
+  if(arrows.includes(k)||k==='Enter'||k==='Escape'||k==='Backspace')e.preventDefault();
+  if(act==='list'){
+    const r=rows(),i=here(),x=r[i];
+    if(k==='ArrowDown'||k==='ArrowUp'){const d=k==='ArrowDown'?1:-1;pick(i<0?r[0]:r[Math.max(0,Math.min(r.length-1,i+d))])}
+    else if(k==='ArrowRight'||k==='Enter'){
+      if(x&&!x.c&&!expanded(x.g))fold(false);                       // a folded group opens
+      else if(x&&!x.c&&k==='ArrowRight'&&catsOf(x.g).length)pickCat(catsOf(x.g)[0]); // an open group steps into its first category
+      else{const l=shown();if(l.length)hl(S.o&&l.includes(S.o)?S.o:l[0])} // a category goes to its gallery
+    }
+    else if(k==='ArrowLeft'||k==='Escape'||k==='Backspace'){if(x?.c)pickGroup(x.g);else if(x&&expanded(x.g)&&!hits)fold(true)}
+  }else{
+    const l=shown(),i=l.indexOf(S.o),cols=gridCols();
+    if(k==='ArrowRight')hl(move(l,S.o,1));
+    else if(k==='ArrowLeft'){if(i%cols===0){act='list';render()}else hl(move(l,S.o,-1))}
+    else if(k==='ArrowDown')hl(move(l,S.o,cols));
+    else if(k==='ArrowUp')hl(move(l,S.o,-cols));
+    else if(k==='Enter')openObj(S.o);
+    else if(k==='Escape'||k==='Backspace'){act='list';render()}
+  }
+  if(k.length===1&&/\S/.test(k))q.focus();
+});
+
+// ---- Clicks
+tog.addEventListener('click',()=>{setOpen(!isOpen());render()});
+tree.addEventListener('click',e=>{
+  const c=e.target.closest('[data-c]');if(c){pickCat(PT.cats.find(x=>x.id===c.dataset.c));return}
+  const r=e.target.closest('[data-g]');if(!r)return;const g=groups.find(g=>g.id===r.dataset.g);
+  if(g===S.g&&!S.c&&!hits)fold(!shut);else pickGroup(g); // clicking the chosen group again folds or opens it
+});
+view.addEventListener('click',e=>{
+  const t=e.target.closest('.tile');if(t){openObj(PT.find(t.dataset.id));return}
+  const c=e.target.closest('[data-c]');if(c){pickCat(PT.cats.find(x=>x.id===c.dataset.c));return}
+  const s=e.target.closest('[data-step]');if(s){step(+s.dataset.step);return}
+  const b=e.target.closest('[data-crumb]');if(!b)return;
+  const [t2,id]=b.dataset.crumb.split(':');
+  if(hits&&t2!=='root'){q.value='';R=hits=null}
+  if(t2==='root'){S={g:null,c:null,o:null};act='list'}
+  else if(t2==='g')pickGroup(groups.find(g=>g.id===id));
+  else pickCat(PT.cats.find(x=>x.id===id));
+  mode='gallery';setOpen(true);render();
+});
+
+// ---- Start from the link, if any: ?q=words#group/category/object
+setOpen(!narrow.matches||!location.hash);
+q.value=new URLSearchParams(location.search).get('q')||'';
+const ids=location.hash.slice(1).split('/').filter(Boolean);
+if(q.value)run();
+const G=groups.find(g=>g.id===ids[0]),C=G?.cats.find(c=>c.id===ids[1]),O=C?.objs.find(o=>o.id===ids[2]);
+if(O&&(!hits||hits.has(O))){if(!hits)S={g:G,c:C,o:O};else S.o=O;mode='object'}
+else if(G&&!hits){S={g:G,c:C||null,o:null};act='list'}
+render(); // with no link, the gallery starts on the whole library
+}
+</script>
+</body>
+</html>

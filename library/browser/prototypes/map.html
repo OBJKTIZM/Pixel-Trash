@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Map — Pixel Trash library</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* Prototype 4: a map you zoom into. Blocks are sized by object count; labels appear as there is room for them. */
+html,body{height:100%}
+body{display:flex;flex-direction:column;overflow:hidden}
+.crumbs{display:flex;gap:6px;flex-wrap:wrap;color:var(--mute)}
+.crumbs button{border:0;background:none;padding:0;cursor:pointer;color:var(--mute);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}
+.crumbs button:hover{color:var(--ink)}
+.crumbs b{font-weight:500;color:var(--ink)}
+.stage{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none}
+canvas{display:block;width:100%;height:100%;cursor:zoom-in}
+canvas.drag{cursor:grabbing}
+canvas.pick{cursor:pointer}
+.panel{position:absolute;right:20px;bottom:20px;width:min(380px,calc(100% - 40px));background:var(--bg);border:1px solid var(--ink);padding:20px 22px 18px}
+.panel[hidden]{display:none}
+.panel .path{font-size:13px;color:var(--mute);margin:0}
+.panel h2{font:700 34px/1.05 var(--head);letter-spacing:-.02em;margin:6px 0 0}
+.panel p{font-size:14px;color:var(--mute);margin:8px 0 0}
+.panel .row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}
+.panel a{border:1px solid var(--ink);padding:9px 14px;text-decoration:none;font-size:14px;font-weight:500}
+.panel a:hover{background:var(--ink);color:var(--bg)}
+.panel .x{border:0;background:none;color:var(--mute);cursor:pointer;font-size:13px}
+.hint{display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--mute);padding:10px 24px;border-top:1px solid var(--rule)}
+.hint button{margin-left:auto;border:1px solid var(--ink);background:none;padding:6px 12px;cursor:pointer;font-size:13px}
+.hint button:hover{background:var(--ink);color:var(--bg)}
+</style>
+</head>
+<body>
+<header class="top" id="top"></header>
+<div class="stage" id="stage">
+  <canvas id="cv" role="img" aria-label="Map of the library: groups, categories and objects as nested blocks sized by object count"></canvas>
+  <aside class="panel" id="panel" hidden aria-live="polite"></aside>
+</div>
+<div class="hint"><span>Click to zoom in</span><span>Scroll to zoom</span><span>Drag to move</span><span><span class="k">esc</span> zoom out</span><span><span class="k">←</span> <span class="k">→</span> next object</span><button id="rand">Random object</button></div>
+<script src="../data.js"></script>
+<script src="shared.js"></script>
+<script>
+{
+const {esc,groups,count,top,editor}=PT;
+top('map.html','<span class="crumbs" id="crumbs"></span>');
+
+const stage=document.getElementById('stage'),cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const panel=document.getElementById('panel'),crumbsEl=document.getElementById('crumbs');
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ramp=(v,a,b)=>clamp((v-a)/(b-a),0,1);
+const P=24; // margin around a block when zoomed to it, in screen px
+let SW=0,SH=0,dpr=1,W0=1,H0=1;
+let cam={cx:0,cy:0,k:1},hover=null,picked=null,anim=null;
+
+// ---- Colours follow the system theme
+const darkQ=matchMedia('(prefers-color-scheme: dark)');
+let C;
+const setColours=()=>{C=darkQ.matches?{bg:'#0b0b0b',ink:'#f2f2f2',mute:'#9a9a9a',rule:'#2c2c2c',soft:'#1a1a1a',cell:'#141414'}:{bg:'#ffffff',ink:'#0b0b0b',mute:'#6b6b6b',rule:'#dcdcdc',soft:'#f1f1f1',cell:'#f6f6f6'}};
+setColours();darkQ.addEventListener('change',()=>{setColours();draw()});
+
+// ---- Squarified treemap: returns one rect per value, in the given order
+function squarify(vals,r){
+  const idx=vals.map((v,i)=>i).sort((a,b)=>vals[b]-vals[a]);
+  const total=vals.reduce((a,b)=>a+b,0)||1,sc=r.w*r.h/total;
+  const out=new Array(vals.length);let {x,y,w,h}=r,i=0;
+  const worst=(row,side)=>{const s=row.reduce((a,b)=>a+b,0),mx=Math.max(...row),mn=Math.min(...row);return Math.max(side*side*mx/(s*s),s*s/(side*side*mn))};
+  while(i<idx.length){
+    const side=Math.min(w,h),row=[vals[idx[i]]*sc];let j=i+1;
+    while(j<idx.length&&worst([...row,vals[idx[j]]*sc],side)<=worst(row,side)){row.push(vals[idx[j]]*sc);j++}
+    const s=row.reduce((a,b)=>a+b,0);
+    if(w>=h){const cw=s/h;let yy=y;row.forEach((a,n)=>{const rh=a/cw;out[idx[i+n]]={x,y:yy,w:cw,h:rh};yy+=rh});x+=cw;w-=cw}
+    else{const rh=s/w;let xx=x;row.forEach((a,n)=>{const cw=a/rh;out[idx[i+n]]={x:xx,y,w:cw,h:rh};xx+=cw});y+=rh;h-=rh}
+    i=j;
+  }
+  return out;
+}
+const inset=(r,a)=>({x:r.x+a,y:r.y+a,w:Math.max(0,r.w-2*a),h:Math.max(0,r.h-2*a)});
+const fitK=r=>Math.min((SW-2*P)/r.w,(SH-2*P)/r.h);
+
+// ---- World layout, in px at the starting zoom. Header heights are set so labels fit at every zoom.
+function layout(){
+  W0=SW;H0=SH;
+  const gr=squarify(groups.map(count),inset({x:0,y:0,w:W0,h:H0},4));
+  groups.forEach((g,i)=>{
+    const r=inset(gr[i],3),hdr=clamp(r.w*.09,22,r.h*.25);
+    g.node={t:'g',ref:g,...r,hdr};
+    const kG=fitK(r),pad=5/kG;
+    const cr=squarify(g.cats.map(c=>c.objs.length),{x:r.x+pad,y:r.y+hdr,w:r.w-2*pad,h:r.h-hdr-pad});
+    g.cats.forEach((c,j)=>{
+      const r2=inset(cr[j],2/kG),hdrC=Math.min(r2.w*.1,r2.h*.22);
+      c.node={t:'c',ref:c,...r2,hdr:hdrC};
+      const kC=fitK(r2),pc=4/kC;
+      const or=squarify(c.objs.map(()=>1),{x:r2.x+pc,y:r2.y+hdrC,w:r2.w-2*pc,h:r2.h-hdrC-pc});
+      c.objs.forEach((o,m)=>{o.node={t:'o',ref:o,...inset(or[m],2/kC)}});
+      // One label size per category, from its typical block, so names in a category match.
+      c.cell=Math.sqrt(c.objs.reduce((a,o)=>a+o.node.w*o.node.h,0)/c.objs.length);
+    });
+  });
+}
+const rootNode=()=>({x:0,y:0,w:W0,h:H0});
+const camFor=n=>{if(!n)return{cx:W0/2,cy:H0/2,k:Math.min(SW/W0,SH/H0)};return{cx:n.x+n.w/2,cy:n.y+n.h/2,k:fitK(n)}};
+const scr=n=>({x:(n.x-cam.cx)*cam.k+SW/2,y:(n.y-cam.cy)*cam.k+SH/2,w:n.w*cam.k,h:n.h*cam.k});
+const off=s=>s.x>SW||s.y>SH||s.x+s.w<0||s.y+s.h<0;
+const toWorld=(mx,my)=>({x:(mx-SW/2)/cam.k+cam.cx,y:(my-SH/2)/cam.k+cam.cy});
+
+// ---- Drawing
+const FONT_H='"Inter Tight",Inter,system-ui,sans-serif',FONT='Inter,system-ui,sans-serif';
+function text(str,x,y,maxW,size,weight,color,family){
+  ctx.font=`${weight} ${size}px ${family||FONT}`;ctx.fillStyle=color;
+  if(ctx.measureText(str).width>maxW){while(str.length>1&&ctx.measureText(str+'…').width>maxW)str=str.slice(0,-1);str+='…'}
+  ctx.fillText(str,x,y);
+}
+function draw(){
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=C.bg;ctx.fillRect(0,0,SW,SH);
+  ctx.lineWidth=1;ctx.textBaseline='alphabetic';
+  for(const g of groups){
+    const gs=scr(g.node);if(off(gs))continue;
+    if(hover===g){ctx.fillStyle=C.soft;ctx.fillRect(gs.x,gs.y,gs.w,gs.h)}
+    for(const c of g.cats){
+      const cs=scr(c.node);if(off(cs))continue;
+      if(hover===c){ctx.fillStyle=C.soft;ctx.fillRect(cs.x,cs.y,cs.w,cs.h)}
+      const cell=c.cell*cam.k,sizeO=clamp(cell*.085,11,24),showO=ramp(cell,60,95);
+      if(showO>0)ctx.font=`400 ${sizeO}px ${FONT}`;
+      for(const o of c.objs){
+        const os=scr(o.node);if(off(os)||os.w<2)continue;
+        const sel=picked===o;
+        ctx.globalAlpha=sel?1:ramp(os.w,3,14);
+        ctx.fillStyle=sel?C.ink:C.cell;ctx.fillRect(os.x,os.y,os.w,os.h);ctx.globalAlpha=1;
+        if(hover===o&&!sel){ctx.strokeStyle=C.ink;ctx.strokeRect(os.x+.5,os.y+.5,os.w-1,os.h-1)}
+        if(o.started){const m=clamp(os.w*.07,2,8);ctx.fillStyle=sel?C.bg:C.ink;ctx.fillRect(os.x+os.w-m-Math.max(2,m*.8),os.y+Math.max(2,m*.8),m,m)}
+        if(showO>0&&os.h>sizeO*2){
+          // A name shows only when it (nearly) fits its block, so no half-cut names.
+          const room=os.w-sizeO*1.6;ctx.font=`400 ${sizeO}px ${FONT}`;
+          const fit=ramp(room/ctx.measureText(o.name).width,.97,1.05);
+          if(fit>0){ctx.globalAlpha=showO*fit;text(o.name,os.x+sizeO*.55,os.y+sizeO*1.3,room,sizeO,sel?600:400,sel?C.bg:C.ink);ctx.globalAlpha=1}
+        }
+      }
+      ctx.strokeStyle=hover===c?C.ink:C.rule;ctx.strokeRect(Math.round(cs.x)+.5,Math.round(cs.y)+.5,Math.round(cs.w)-1,Math.round(cs.h)-1);
+      const hc=c.node.hdr*cam.k,sizeC=Math.min(clamp(cs.w*.07,10,56),hc*.62);
+      if(sizeC>=10&&cs.w>40){
+        ctx.globalAlpha=ramp(hc,14,24);
+        text(c.name,cs.x+sizeC*.5,cs.y+hc*.5+sizeC*.36,cs.w-sizeC*2.6,sizeC,500,C.ink,FONT_H);
+        ctx.textAlign='right';text(String(c.objs.length),cs.x+cs.w-sizeC*.5,cs.y+hc*.5+sizeC*.36,sizeC*2,sizeC*.7,400,C.mute);ctx.textAlign='left';
+        ctx.globalAlpha=1;
+      }
+    }
+    ctx.strokeStyle=C.ink;ctx.strokeRect(Math.round(gs.x)+.5,Math.round(gs.y)+.5,Math.round(gs.w)-1,Math.round(gs.h)-1);
+    const hg=g.node.hdr*cam.k,sizeG=Math.min(clamp(gs.w*.06,13,76),hg*.62);
+    if(gs.w>50){
+      ctx.globalAlpha=ramp(gs.w,50,90);
+      text(g.name,gs.x+Math.max(8,sizeG*.4),gs.y+hg*.5+sizeG*.36,gs.w-sizeG*3,sizeG,700,C.ink,FONT_H);
+      ctx.textAlign='right';text(String(count(g)),gs.x+gs.w-Math.max(8,sizeG*.4),gs.y+hg*.5+sizeG*.36,sizeG*3,Math.max(11,sizeG*.55),400,C.mute);ctx.textAlign='left';
+      ctx.globalAlpha=1;
+    }
+  }
+}
+
+// ---- What is in view, and what a click would open
+const BIG=.5; // a block is "open" when it covers half the screen
+const big=n=>{const s=scr(n);return s.w*s.h>=BIG*SW*SH};
+const inside=(n,w)=>w.x>=n.x&&w.y>=n.y&&w.x<=n.x+n.w&&w.y<=n.y+n.h;
+function focus(){
+  const w=toWorld(SW/2,SH/2);
+  const g=groups.find(g=>inside(g.node,w)&&big(g.node));
+  const c=g&&g.cats.find(c=>inside(c.node,w)&&big(c.node));
+  return {g,c};
+}
+function pick(mx,my){
+  const w=toWorld(mx,my);
+  const g=groups.find(g=>inside(g.node,w));if(!g)return null;
+  if(!big(g.node))return g;
+  const c=g.cats.find(c=>inside(c.node,w));if(!c)return null;
+  if(!big(c.node))return c;
+  return c.objs.find(o=>inside(o.node,w))||null;
+}
+
+// ---- Camera moves
+function fly(to,done){
+  const from={...cam},t0=performance.now();
+  const dur=clamp(420+160*Math.abs(Math.log(to.k/from.k)),420,1100);
+  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  cancelAnimationFrame(anim);
+  const step=now=>{
+    const t=clamp((now-t0)/dur,0,1),e=ease(t);
+    cam={k:Math.exp(Math.log(from.k)+(Math.log(to.k)-Math.log(from.k))*e),cx:from.cx+(to.cx-from.cx)*e,cy:from.cy+(to.cy-from.cy)*e};
+    draw();
+    if(t<1)anim=requestAnimationFrame(step);else{anim=null;settled();done&&done()}
+  };
+  anim=requestAnimationFrame(step);
+}
+const zoomTo=n=>fly(camFor(n));
+function settled(){
+  const {g,c}=focus();
+  let h=`<button data-z="root">Library</button>`;
+  if(g)h+=`<span>/</span>${c?`<button data-z="g">${esc(g.name)}</button>`:`<b>${esc(g.name)}</b>`}`;
+  if(c)h+=`<span>/</span><b>${esc(c.name)}</b>`;
+  crumbsEl.innerHTML=h;
+  const path=[g,c,picked&&c&&picked.cat===c?picked:null].filter(Boolean).map(x=>x.id).join('/');
+  try{history.replaceState(null,'',path?'#'+path:location.pathname)}catch(e){}
+}
+function choose(o){
+  picked=o;
+  if(!o){panel.hidden=true;draw();settled();return}
+  panel.hidden=false;
+  const i=o.cat.objs.indexOf(o);
+  panel.innerHTML=`<p class="path">${esc(o.group.name)} / ${esc(o.cat.name)}</p><h2>${esc(o.name)}</h2>
+  <p>${o.started?'Spec started.':'No spec yet.'} ${i+1} of ${o.cat.objs.length} in this category.</p>
+  <div class="row"><a href="${editor(o)}">Open spec</a><button class="x" id="close">Close</button></div>`;
+  if(!big(o.cat.node))zoomTo(o.cat.node);else{draw();settled()}
+}
+
+// ---- Input
+let down=null;
+cv.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,cx:cam.cx,cy:cam.cy,moved:false};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{
+  const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+  if(down){
+    const dx=e.clientX-down.x,dy=e.clientY-down.y;
+    if(!down.moved&&Math.hypot(dx,dy)>4){down.moved=true;cv.classList.add('drag');cancelAnimationFrame(anim)}
+    if(down.moved){cam.cx=clamp(down.cx-dx/cam.k,0,W0);cam.cy=clamp(down.cy-dy/cam.k,0,H0);draw()}
+    return;
+  }
+  const h=pick(mx,my);
+  if(h!==hover){hover=h;cv.classList.toggle('pick',!!h&&h.node.t==='o');if(!anim)draw()}
+});
+cv.addEventListener('pointerup',e=>{
+  const r=cv.getBoundingClientRect(),was=down;down=null;cv.classList.remove('drag');
+  if(!was)return;
+  if(was.moved){settled();return}
+  const t=pick(e.clientX-r.left,e.clientY-r.top);
+  if(!t)return;
+  if(t.node.t==='o')choose(t);else zoomTo(t.node);
+});
+cv.addEventListener('pointerleave',()=>{if(hover){hover=null;draw()}});
+let wheelT;
+cv.addEventListener('wheel',e=>{
+  e.preventDefault();cancelAnimationFrame(anim);anim=null;
+  const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+  const w=toWorld(mx,my),f=Math.exp(-e.deltaY*(e.ctrlKey?.01:.0018));
+  const kmin=camFor(null).k*.9,kmax=Math.max(...PT.objects.map(o=>fitK(o.node)))*.6;
+  cam.k=clamp(cam.k*f,kmin,kmax);
+  cam.cx=clamp(w.x-(mx-SW/2)/cam.k,0,W0);cam.cy=clamp(w.y-(my-SH/2)/cam.k,0,H0);
+  draw();clearTimeout(wheelT);wheelT=setTimeout(settled,150);
+},{passive:false});
+function out(){
+  if(picked){choose(null);return}
+  const {g,c}=focus();
+  if(c)zoomTo(g.node);else if(g)zoomTo(null);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'||e.key==='Backspace'){e.preventDefault();out()}
+  else if((e.key==='ArrowRight'||e.key==='ArrowLeft')&&picked){
+    const l=picked.cat.objs,i=l.indexOf(picked);choose(l[(i+(e.key==='ArrowRight'?1:l.length-1))%l.length])}
+  else if(e.key==='r'&&!e.metaKey&&!e.ctrlKey)rand();
+});
+crumbsEl.addEventListener('click',e=>{
+  const b=e.target.closest('[data-z]');if(!b)return;
+  choose(null);const {g}=focus();zoomTo(b.dataset.z==='g'&&g?g.node:null);
+});
+panel.addEventListener('click',e=>{if(e.target.id==='close')choose(null)});
+function rand(){
+  const o=PT.objects[Math.floor(Math.random()*PT.objects.length)];
+  picked=null;panel.hidden=true;
+  // Pull back to the whole library, then dive to the object.
+  fly(camFor(null),()=>choose(o));
+}
+document.getElementById('rand').addEventListener('click',rand);
+
+// ---- Size and start
+function resize(){
+  const r=stage.getBoundingClientRect();dpr=window.devicePixelRatio||1;
+  const first=!SW;SW=r.width;SH=r.height;cv.width=Math.round(SW*dpr);cv.height=Math.round(SH*dpr);
+  const {g,c}=first?{}:focus();
+  layout();
+  cam=camFor(picked?picked.cat.node:c?c.node:g?g.node:null);
+  draw();
+}
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(resize,80)});
+// Start from the link, if any: #group/category/object
+const ids=location.hash.slice(1).split('/').filter(Boolean);
+resize();settled();
+if(document.fonts)document.fonts.ready.then(draw);
+const G=groups.find(g=>g.id===ids[0]),Cc=G?.cats.find(c=>c.id===ids[1]),O=Cc?.objs.find(o=>o.id===ids[2]);
+if(O)setTimeout(()=>choose(O),250);else if(Cc)setTimeout(()=>zoomTo(Cc.node),250);else if(G)setTimeout(()=>zoomTo(G.node),250);
+}
+</script>
+</body>
+</html>
