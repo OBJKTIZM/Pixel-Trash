@@ -39,7 +39,7 @@ Then run `git status`. "The docs" are `library/docs/` and `docs/words.md`. Uncom
 
 8. **Update the lists:** the spec rows in [library/README.md](../../README.md), and the examples named in map part 3. If the goals' Next step is now done, suggest a one-line edit to the owner; don't make it.
 
-9. **Report, then commit when asked.** Tell the owner what was written, what is unchecked, which lessons moved up and what is open. Commit only when the owner asks, and stage only the files this session changed.
+9. **Report, then commit when asked.** Tell the owner what was written, what is unchecked, which lessons moved up and what is open. Commit only when the owner asks, in one command that names only this session's files, as the root [CLAUDE.md](../../../CLAUDE.md) says: `git add <files> && git commit -m "..." -- <files>`. Never stage on its own first, since other sessions share the staging area.
 
 ## Revising a spec
 
