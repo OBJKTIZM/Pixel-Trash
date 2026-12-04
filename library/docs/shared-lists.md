@@ -73,11 +73,11 @@ Agreed 2026-12-04, from the refrigerator and shopping cart. The same steel ages 
 | Finish | Ages by |
 |---|---|
 | Painted | Paint chips and fades; rust starts at the chips and edges |
-| Plated | Chrome or zinc stays bright until it chips; rust starts there and at welds |
+| Plated | Chrome, zinc or tin stays bright until it chips; rust starts there and at welds |
 | Stainless | Dulls and spots; hardly rusts |
 | Enameled | Glassy and hard, hardly fades; chips at edges and knocks, and rust starts in the chips |
 
-Enameled was agreed 2026-12-04, from the range. Powder coat ages like paint, so it counts as painted (from the hand truck).
+Enameled was agreed 2026-12-04, from the range. Powder coat ages like paint, so it counts as painted (from the hand truck). So does steel printed all over, like a paint can or a bottle cap, and tin joins chrome and zinc as plating (agreed 2026-12-04, from the bottle cap, paint can and lawn chair).
 
 ## Shared details
 

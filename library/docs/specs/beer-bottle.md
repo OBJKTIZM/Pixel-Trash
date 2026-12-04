@@ -1,5 +1,5 @@
 ---
-format: 3
+format: 4
 name: Beer bottle
 status: draft 0.3, 2026-12-04
 reference: beer-bottle-reference.md
@@ -94,7 +94,7 @@ The labels are paper on their own faces, just proud of the glass, centered on th
 
 ## Goes together
 
-- A sealed bottle's model includes its cap, crimped over the lip. Height doesn't include the cap, so sealed and opened share one height. Off the bottle, the cap is its own object, the [bottle cap](../objects.md), which has no spec yet: its size and look come from that spec once written.
+- A sealed bottle's model includes its cap, crimped over the lip. Height doesn't include the cap, so sealed and opened share one height. The cap is its own object, the [bottle cap](bottle-cap.md): the sealed bottle takes its 26 mm variant, crimped, with its size and look.
 - An opened bottle has no cap. A cap lying nearby is placed by the scene, not the bottle.
 - Snapped breaks round the middle of the shoulder. The edge is jagged: points rise and fall on alternate sides, by up to a third of the shoulder's length. The broken-off neck is not in the model. The labels stay. Shattered leaves only the base; the pieces are glass shards, their own object.
 - Each named variant carries its own shoulder. The pick is for bottles the generator makes between them.

@@ -24,7 +24,7 @@ DOCS = HERE.parent / "docs"
 SPECS = DOCS / "specs"
 SHARED = DOCS / "shared-lists.md"
 
-FORMAT = 3
+FORMAT = 4
 VARIANT_LISTS = {"loose parts", "fixed details", "switches", "each variant"}   # a variant adds to the first three; its states replace the object's
 DERIVED = {"size class", "form", "broad material", "burnable", "rusts", "floats", "recyclable"}
 OBJECTS = DOCS / "objects.md"
@@ -242,6 +242,11 @@ def check(path, lists, groups):
         if s.ratio is not None:
             if s.of not in sizes:
                 problems.append(f"size '{name}' is a share of '{s.of}', which is not a size")
+            if s.range is not None:   # a share's range is in shares too: [1.0, 1.3]
+                if len(s.range) != 2 or not all(isinstance(x, (int, float)) for x in s.range):
+                    problems.append(f"size '{name}': a share's range is two numbers, like [1.0, 1.3]")
+                elif not s.range[0] <= s.ratio <= s.range[1]:
+                    problems.append(f"size '{name}': share {s.ratio:g} is outside {s.range[0]:g} to {s.range[1]:g}")
             continue
         if s.anchor is None:
             problems.append(f"size '{name}' has no anchor and no ratio")

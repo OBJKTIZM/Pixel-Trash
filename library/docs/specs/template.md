@@ -11,11 +11,12 @@ After editing a spec, run `python3 library/tools/check.py`.
 ## How to write the facts
 
 - **Words.** Values are plain words, in lower case. Materials, complexity and damage must match the [shared lists](../shared-lists.md); the check says when one doesn't.
-- **Sizes** are in mm. `anchor` is a real size rounded to 1 mm. `range` is where the generator may go, and its ends can name another size (`[48, body diameter]`). A size can be a share of another instead: `{ratio: 0.73, of: body diameter}`. Ranges must fit together at every corner: where one size can't reach its top while another is at its bottom, write one as a share of the other. *Proposed 2026-12-04, from the beer bottle probe.*
-- **Sizes that aren't the outline.** *Agreed 2026-12-04, from the filled trash bag.* The size class comes from the outline only. Mark a size that is longer than the outline but isn't part of it with `outline: false`, like a bag's flat length: `{anchor: 686, range: [430, 1470], outline: false}`. The check skips it and works out the class from the other sizes, ratios included. When the only real sizes are of something else, anchor those, mark them, and give the outline as ratios of them. Inside sizes close to the outside, like a box's, count as the outline. Known limit: a state can't change which sizes are the outline, like an empty sandbag lying flat.
+- **Sizes** are in mm. `anchor` is a real size rounded to 1 mm. `range` is where the generator may go, and its ends can name another size (`[48, body diameter]`). A size can be a share of another instead: `{ratio: 0.73, of: body diameter}`. A share can take a range, also in shares: `{ratio: 1.13, range: [1.0, 1.3], of: diameter}` (agreed 2026-12-04, from the beer bottle and paint can; format 4). Ranges must fit together at every corner: where one size can't reach its top while another is at its bottom, write one as a share of the other. *Proposed 2026-12-04, from the beer bottle probe.*
+- **Sizes that aren't the outline.** *Agreed 2026-12-04, from the filled trash bag.* The size class comes from the outline only. Mark a size that is longer than the outline but isn't part of it with `outline: false`, like a bag's flat length: `{anchor: 686, range: [430, 1470], outline: false}`. The check skips it and works out the class from the other sizes, ratios included. When the only real sizes are of something else, anchor those, mark them, and give the outline as ratios of them. Inside sizes close to the outside, like a box's, count as the outline. Known limit: a state can't change which sizes are the outline, like an empty sandbag lying flat, an unused bottle cap or a folded lawn chair. Mark the state's size `outline: false` and leave it, unless a state would move the object into another size class (agreed 2026-12-04, from the bottle cap, paint can and lawn chair).
 - **Irregular objects** describe their few hand-made shapes as a pick (like `lump`), one short phrase each, and explain each in the prose under Shape. *Agreed 2026-12-04, from the filled trash bag and the sandbag.*
 - **Rings** count the rings along the outside of a spun profile, from the foot's edge to the rim's top, edges included. *Proposed 2026-12-04, from the drink can probe.*
 - **Names.** A size and a pick never share a name, since a variant can set either (the hand truck's wheel size and wheel pick), and a variant never shares a name with a part (the drink can's stay tab). A size that measures a part names the part and the measure, like `wheel diameter`. A pick may share its part's name: `shelves: wire or glass` picks the shelves' design. *Proposed 2026-12-04, from the probe revisions of the drink can, beer bottle and cardboard box.*
+- **Sizes under 1 mm**, like a cap's 0.24 mm sheet, aren't anchors; say them in a part's phrase (agreed 2026-12-04, from the bottle cap, paint can and lawn chair).
 - **Eras** read like speech, in one of these forms: `1990s to now`, `about 1965 to late 1970s`, `early 1960s`. Words allowed: about, early, mid, late, now.
 - **Parts and details** are one phrase each: the name, then where it sits or what it joins, like `toe grille, across the bottom of the front`. Write them as a `-` list, one per line: inside `[...]` a comma splits a phrase in two (from the sandbag, 2026-12-04). Shared details take their names from the [shared lists](../shared-lists.md). An assembly also says under Shape how its main parts connect and which sizes drive the others. *Agreed 2026-12-04, from the refrigerator and shopping cart.*
 - **Switches** list only what else can be present or missing. Every loose part can already be missing, so it isn't listed again. *Agreed 2026-12-04, from the refrigerator and shopping cart.*
@@ -26,7 +27,7 @@ After editing a spec, run `python3 library/tools/check.py`.
   - A variant with parts or states is written as a block, one change per line, so commas in phrases stay inside them.
   - A variant can fix one of its object's picks to one choice: `shoulder: rounded`. *Proposed 2026-12-04, from the probe revisions of the drink can, beer bottle and cardboard box.*
   - Anything that decides what a variant gets goes in the block. A builder reads the block, so a fact only in the prose doesn't get built. *Proposed 2026-12-04, from the probe revisions of the drink can, beer bottle and cardboard box.*
-  - A variant needs at least one size, part, material or pick of its own; otherwise it's a pick of another variant. *Proposed 2026-12-04, from the probe revisions of the drink can, beer bottle and cardboard box.*
+  - A variant needs at least one size, part, material or pick of its own; otherwise it's a pick of another variant. The default variant, written `{}`, is the object itself and is exempt. *Proposed 2026-12-04, from the probe revisions of the drink can, beer bottle and cardboard box.*
   - Picks stay plain words: a pick that would change sizes is a variant. Sizes made by adding other sizes aren't written; the prose explains them. Leave out "variants" when there are no standard sizes, and the ranges do the work.
 - **Leave out derived tags**, like size class, form, burnable or rusts. The check works them out.
 - **Group and category** must match [objects.md](../objects.md). The check says when they don't.
@@ -36,7 +37,7 @@ After editing a spec, run `python3 library/tools/check.py`.
 
 ```markdown
 ---
-format: 3
+format: 4
 name: <Object name>
 status: draft 0.1, <date>
 reference: <object>-reference.md
@@ -76,7 +77,7 @@ damage: [<from the shared damage shapes>]
 tints: [<zones that take a color>]
 labels: <true or false>
 
-exceptions: {}               # anything that breaks a default: budget, material count, hero angle
+exceptions: {}               # anything that breaks a default, like triangles: [100, 400], a material count or a hero angle
 ---
 
 # <Object name>

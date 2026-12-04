@@ -1,5 +1,5 @@
 ---
-format: 3
+format: 4
 name: Sandbag
 status: draft 0.1, 2026-12-04
 reference: sandbag-reference.md

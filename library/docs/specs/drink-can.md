@@ -1,5 +1,5 @@
 ---
-format: 3
+format: 4
 name: Drink can
 status: draft 0.6, 2026-12-04
 reference: drink-can-reference.md

@@ -1,5 +1,5 @@
 ---
-format: 3
+format: 4
 name: Cardboard box
 status: draft 0.3, 2026-12-04
 reference: cardboard-box-reference.md
