@@ -1,7 +1,7 @@
 ---
-format: 4
+format: 5
 name: Paint can
-status: draft 0.1, 2026-12-04
+status: draft 0.2, 2026-12-04
 reference: paint-can-reference.md
 also called: [paint tin, gallon can, quart can, friction lid can, tin of paint]
 group: Containers
@@ -16,7 +16,7 @@ tags:
 
 shape:
   complexity: single shape
-  recipe: spun profile, with a plug lid in a ring on top
+  recipe: {name: spun profile, top: plug lid in a ring}
   rings: 6
   sizes:                     # mm. The anchor is real, rounded to 1 mm. Diameter is across the seams, the widest point of the can; height runs from the bottom seam to the top seam's top
     diameter:          {anchor: 168, range: [65, 175]}

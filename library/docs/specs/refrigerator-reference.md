@@ -30,6 +30,7 @@ Spec sheets list the outside of the appliance. Depth is the hardest: some makers
 | Usual ranges, US | 30 to 36 in wide, 67 to 70 in tall, 29 to 35 in deep (side by side) | Outside | proposed | I |
 | Freezer door | About 0.3 of the height | Front, door edge to door edge | unchecked, estimate from photos | None found |
 | Side-by-side freezer | About 0.42 of the width | Front | unchecked, estimate | None found |
+| Bottom freezer's freezer | About 0.4 of the height | Front, door edge to door edge | unchecked, estimate from photos, added in draft 0.2 | None found |
 | Door thickness | About 60 mm | Front face to the gasket | unchecked, estimate | None found |
 | Edge round | About 15 mm now, up to about 120 mm on 1950s tops | Radius of the body's edges | unchecked, estimate | None found |
 | Handle length | About 380 mm | Along the handle | unchecked, estimate | None found |
@@ -90,3 +91,25 @@ Proposal for the shared lists: large, up to 3 m: 500 to 3,000 triangles, 2048 te
 9. **Painted steel and stainless steel age differently.** The shared steel row rusts from edges and scratches, which fits painted steel. Stainless spots and dulls but hardly rusts. Moved to the shared lists, Finishes, proposed. Stainless is now a finish pick.
 10. **Some states are angles, not sizes.** How far the door swings open is in degrees, and sizes are in mm. The open state just says "swung wide" for now. Moved to map part 3, proposed, waiting for a third spec that needs it.
 11. **Depth is measured three ways.** With handles, without, or the cabinet alone. The spec takes overall depth as listed. This is only about this object.
+
+## Revision to format 5, 2026-12-04
+
+No probe has built a fridge yet. This revision brings the spec to format 5, from the recipe pages, with changes the owner approved on 2026-12-04. Draft 0.2.
+
+| Change | What the spec now says |
+|---|---|
+| Recipe line | `{name: panel box, joins: none}`, in the shared lists' words. The old free-text line and its "(new)" are gone |
+| Layout | A `front` line under `shape`: freezer door over main door over toe grille, each with its panel kind. Each variant whose front differs names its own `front`. The Shape prose keeps only why the fronts differ |
+| Toe grille | Its place is in the front line now, so it left the fixed details |
+| Ratios | The bottom freezer sets its own freezer door share, an estimate. The side by side's freezer share, once a size of the object used only by that variant, is now that variant's own freezer door share of the width. "A variant can't change a ratio" left Open: it was settled in format 3 |
+| Recipe defaults | Dropped what the panel box page now sets: how far the door opens, which door opens, that the freezer stays shut, the inside (the liner as a fixed detail, shelves on ribs), and outline and normal-map rules. The liner stays as a tint |
+| Doors hanging loose | Now damage: snapped, added to the damage list, with Goes together saying which door |
+| Early single door | Its freezer box inside is now a fixed detail of the variant, not only prose |
+
+**What the revision taught us** (proposed; the manager moves them):
+
+12. **Name each panel in the front line by the size that sizes it.** The French door's freezer is a drawer, but it is still the "freezer door" in the front line, so the recipe can find its share. Writing the kind in brackets after the name, `freezer door (drawer)`, keeps both. Goes to: the template's Layout rule, as an example.
+13. **A fixed panel placed by the front line leaves the fixed details.** The toe grille's place was in two lines once the front listed it as a row. Goes to: the template's Layout rule, next to "a part's own place stays in its phrase".
+14. **When a gap closes, look for its workaround.** The "freezer side" size existed only because a variant couldn't change a ratio. It became the side by side's own freezer door share. Goes to: the playbook, Revising a spec.
+15. **A tint zone needn't be a part.** The liner left the fixed details, since the recipe builds the inside, but it is still a tint. Goes to: the template, next to tints, if a second spec meets it.
+16. **Which door a damage takes is the spec's.** Snapped is a shared shape, but which door hangs depends on the object: the fridge's main door, the heaviest. Goes to: nowhere; Goes together already holds it.

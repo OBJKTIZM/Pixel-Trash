@@ -76,3 +76,15 @@ Each lesson was moved up by the manager session, proposed 2026-12-04, to the pla
 10. **Lying on its back is a pose, not damage.** A dumped hand truck usually lies on its back or side. Like the cart tipped on its side, that is for the scene builder. Went to map part 3.
 11. **The three waiting template gaps weren't hit.** No size is a sum, no variant changes a ratio, and no angle is needed. The handle's backward bend fits in a phrase. Not moved: they still wait.
 12. **How many variants to source.** The variants whose sizes came only from search summaries make up most of the unchecked list. Went to the [playbook](README.md), step 2.
+
+## Revision 0.2, 2026-12-04: format 5
+
+No probe report; the owner approved the changes on 2026-12-04. The recipe line now uses the fixed words, `{name: tube frame, panels: solid, rolls on: wheels}`, and the convertible changes one choice, `recipe: {rolls on: both}`. The paths moved from the Shape prose into a `layout` list: rails, handle, cross straps, nose plate and wheels. The convertible adds a `caster bar` line. The prose keeps why the straps bow, why the wheels sit level with the nose plate, and which sizes drive the others. Text the shared docs now hold was dropped: that the nose plate rests flat on the ground (the recipe's lowest-point rule, kept only as a place in its layout line), 6 sides on tubes and the class's sides on wheels, and that rails and axle are tubes in the mesh. The cross straps are now named flat bars, so the recipe's flat bar default applies; the aluminum pick's channel takes the recipe's channel default. No size differs from the tube frame page's defaults, so none is written.
+
+Two facts that lived only in the prose moved into the block. The appliance truck fixes the handle pick to a continuous loop. The convertible's caster bar now has a layout line saying it pivots on the rails, folds against their back when upright, and swings out to stand the casters on the ground when it lies back. Where on the rails it pivots is unchecked: no source showing it was opened (J was a search summary).
+
+## What the revision taught us
+
+13. **A layout line can depend on a pick.** The handle's path is one of three, by the handle pick, so its layout line names all three. It is the longest line in the block. Goes to the template's layout rule, proposed: a line whose path depends on a pick names each choice's path, so the pick itself stays plain words.
+14. **A variant can fix a pick, and should when the prose says "always".** The appliance truck's continuous loop was prose only. Goes nowhere new: the template already allows it.
+15. **A state that moves a part needs its motion in the block.** The convertible's two states were named, but what turns between them wasn't written anywhere a builder reads. Goes to the template's layout rule, with the lawn chair's lesson 9: a part that moves between states says in its layout line what it turns on and where it ends up in each state.

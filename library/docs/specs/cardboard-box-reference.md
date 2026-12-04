@@ -60,3 +60,5 @@ The Field Guide built 18 boxes from draft 0.1 and listed 15 guesses. Draft 0.2 a
 11. **An opening state needs an angle.** Flaps open is now `flaps open at 110 degrees`, measured from shut, past upright as a used box's flaps lean. 110 is a choice from the probe, not a measurement. Already proposed in map part 3.
 12. **Probe guesses that read well can be kept.** The front, the flap order, the tape run and the open angle came from the probe's guesses, which built and read at 2 m.
 
+
+Format 5, 2026-12-04: recipe line in fixed words.

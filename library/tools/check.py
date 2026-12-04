@@ -24,7 +24,7 @@ DOCS = HERE.parent / "docs"
 SPECS = DOCS / "specs"
 SHARED = DOCS / "shared-lists.md"
 
-FORMAT = 4
+FORMAT = 5
 VARIANT_LISTS = {"loose parts", "fixed details", "switches", "each variant"}   # a variant adds to the first three; its states replace the object's
 DERIVED = {"size class", "form", "broad material", "burnable", "rusts", "floats", "recyclable"}
 OBJECTS = DOCS / "objects.md"
@@ -54,11 +54,12 @@ class Size(Facts):
 
 class Shape(Facts):
     complexity: str
-    recipe: Optional[str] = None
+    recipe: Union[dict[str, Union[str, list[str]]], str] = {}   # {name: spun profile, top: crown finish}; a string is format 4
     rings: Optional[int] = None
     sizes: dict[str, Size] = {}
     loose_parts: list[str] = []
     fixed_details: list[str] = []
+    layout: dict[str, str] = {}   # line name: where the main pieces sit and join
 
 
 class Spec(Facts):
@@ -110,7 +111,37 @@ def shared_lists():
         if m:
             limit = float(m.group(2)) * (10 if m.group(3) == "cm" else 1000)
             classes.append((cells[0].lower(), m.group(1) == "Over", limit))
-    return materials, complexity, damage, classes
+    recipes = {}   # {recipe: {choice: set of words, or None for any words}}
+    for row in [l for l in section(text, "Recipes").splitlines() if l.startswith("|")][2:]:
+        cells = [c.strip() for c in row.split("|")[1:-1]]
+        words = None if cells[2].lower().startswith("any") else {w.strip().lower() for w in cells[2].split(",")}
+        recipes.setdefault(cells[0].lower(), {})[cells[1].lower()] = words
+    return materials, complexity, damage, classes, recipes
+
+
+def recipe_problems(recipe, recipes, where, partial=False):
+    """A recipe line, or a variant's change to it: the name and every choice in the shared lists' words."""
+    problems = []
+    name = recipe.get("name")
+    if not partial and name is None:
+        return [f"{where}: recipe needs a name, like {{name: spun profile, top: crown finish}}"]
+    if not isinstance(name, str) or name.lower() not in recipes:
+        return [f"{where}: recipe '{name}' is not in the shared lists"]
+    choices = recipes[name.lower()]
+    for choice, val in recipe.items():
+        if choice == "name":
+            continue
+        if choice.lower() not in choices:
+            problems.append(f"{where}: '{choice}' is not a choice of the {name} (choices: {', '.join(choices)})")
+            continue
+        words = choices[choice.lower()]
+        for w in (val if isinstance(val, list) else [val]):
+            if words is not None and str(w).lower() not in words:
+                problems.append(f"{where}: {choice} '{w}' should be one of: {', '.join(sorted(words))}")
+    if not partial:
+        for choice in set(choices) - {c.lower() for c in recipe}:
+            problems.append(f"{where}: the {name} needs a '{choice}' choice")
+    return problems
 
 
 def outline_longest(sizes, merged):
@@ -189,7 +220,7 @@ def read_block(path):
 
 
 def check(path, lists, groups):
-    materials, complexity, damage, classes = lists
+    materials, complexity, damage, classes, recipes = lists
     problems, notes = [], []
     raw = read_block(path)
     if raw is None:
@@ -223,6 +254,12 @@ def check(path, lists, groups):
     for d in spec.damage:
         if d.lower() not in damage:
             problems.append(f"damage '{d}' is not in the shared damage shapes")
+    if isinstance(spec.shape.recipe, str):
+        problems.append("shape: recipe is free text; format 5 writes {name: <recipe>, <choice>: <word>} in the shared lists' words")
+    elif spec.shape.recipe:
+        problems += recipe_problems(spec.shape.recipe, recipes, "shape")
+    else:
+        problems.append("shape: no recipe line, like {name: spun profile, top: crown finish}")
     for t in set(spec.tags.model_extra or {}) & DERIVED:
         problems.append(f"tag '{t}' is worked out by the check; leave it out")
 
@@ -281,6 +318,16 @@ def check(path, lists, groups):
         for key, val in v.items():
             if key in ("era", "material"):
                 continue
+            if key == "recipe":   # a variant changes a choice: {joins: [side by side, on legs]}
+                if not isinstance(val, dict):
+                    problems.append(f"variant '{vname}': recipe changes are written {{<choice>: <word>}}")
+                else:
+                    problems += recipe_problems({"name": spec.shape.recipe.get("name") if isinstance(spec.shape.recipe, dict) else None, **val}, recipes, f"variant '{vname}'", partial=True)
+                continue
+            if key == "layout":   # a variant changes or adds layout lines by name
+                if not (isinstance(val, dict) and all(isinstance(x, str) for x in val.values())):
+                    problems.append(f"variant '{vname}': layout changes are written {{<line name>: <phrase>}}")
+                continue
             if key in VARIANT_LISTS or key == "without":
                 if not (isinstance(val, list) and all(isinstance(x, str) for x in val)):
                     problems.append(f"variant '{vname}': '{key}' should be a list of phrases")
@@ -321,7 +368,7 @@ def check(path, lists, groups):
                     problems.append(f"variant '{vname}': pick '{key}' should be one of: {spec.picks[key]}")
                 continue
             if key not in sizes:
-                problems.append(f"variant '{vname}': '{key}' is not a size, pick, part list, state list, era or material "
+                problems.append(f"variant '{vname}': '{key}' is not a size, pick, part list, state list, layout, recipe, era or material "
                                 "(a size only this variant has is written {anchor: mm})")
                 continue
             if not isinstance(val, (int, float)):

@@ -1,7 +1,7 @@
 ---
-format: 4
+format: 5
 name: Cardboard box
-status: draft 0.3, 2026-12-04
+status: draft 0.4, 2026-12-04
 reference: cardboard-box-reference.md
 also called: [shipping box, moving box, carton, corrugated box, packing box, appliance box]
 group: Packaging
@@ -16,7 +16,7 @@ tags:
 
 shape:
   complexity: single shape
-  recipe: folded sheet, as a regular slotted box (FEFCO 0201)
+  recipe: {name: folded sheet, style: FEFCO 0201}
   sizes:                     # mm, inside the box, as the box trade measures. Outside is one board more on every wall; shut, the top and the bottom are each two layers of flaps, so four boards taller. The anchor is real, rounded to 1 mm
     length:             {anchor: 460, range: [150, 1000]}
     width:              {anchor: 457, range: [100, length]}

@@ -42,6 +42,9 @@ US makers list the outside in inches, height to the top of the backguard. The he
 | Oven door | About 0.55 of the cooktop height | Front, door edge to door edge | unchecked, estimate from photos | None found |
 | Drawer | About 0.17 of the cooktop height | Front | unchecked, estimate | None found |
 | Oven window | About 0.6 of the width | Front, glass edge to glass edge | unchecked, estimate | None found |
+| Oven window, wide 40 in with two ovens | About 0.3 of the width, so each fits its own door | Front, glass edge to glass edge | unchecked, estimate, added in draft 0.2 | None found |
+| Early range's front | Oven door over broiler door on the oven box, a drawer on the cooktop box | Front | unchecked, general knowledge, added in draft 0.2 | None checked |
+| Early range's box split | Equal halves, the recipe's default | Front | unchecked | None found |
 | Knob | About 45 mm | Across the knob | unchecked, estimate | None found |
 | Edge round | About 6 mm now, up to about 50 mm on 1950s cooktop corners | Radius of the body's edges | unchecked, estimate | None found |
 
@@ -100,3 +103,25 @@ Every variant is medium: even with its backguard, a range is under 1.5 m. So it 
 15. **Two playbook gaps.** No advice for sources that refuse to open, and no word on check problems from other sessions' unfinished specs. Moved to the playbook, proposed 2026-12-04.
 
 **In short:** the panel box carried the range's main body, its doors and the door open state. It couldn't carry a second box on top (the backguard), a body of two boxes on legs (the 1930s range), or a counted grid of details on the top. The template couldn't carry a pick that sets a size, a size made from others, or a size only one variant has. The shared lists lacked enamel, knobs, burners and door windows.
+
+## Revision to format 5, 2026-12-04
+
+No probe has built a range yet. This revision brings the spec to format 5, from the recipe pages, with changes the owner approved on 2026-12-04. Draft 0.2.
+
+| Change | What the spec now says |
+|---|---|
+| Recipe line | `{name: panel box, joins: raised slab}`. The European 60 cm changes it to `none`, the early range to `[side by side, on legs]` |
+| Layout | A `boxes` line (the body is as tall as the cooktop height) and a `front` line: oven door over drawer over a recessed toe kick, each with its panel kind. The control strip isn't named: the recipe's leftover strip at the top of the front carries the knobs. The wide 40 inch names two ovens and two drawers side by side; the early range names which box is where, which is taller, and each box's front |
+| Parts | The oven door, drawer and handle phrases lost the places the front line and recipe now give. The toe kick left the fixed details for the front line. The oven as a fixed detail went: the recipe builds the inside |
+| Picks fixed by variants | The European 60 cm and the early range fix the backguard to none and the knobs to along the front, since their joins have no raised slab. Before, only the prose said so |
+| Wide 40 inch window | Its own window share, about half the object's, so a window fits each of the two oven doors |
+| Out-of-date Open lines | "Leg height is 0" went: the early range adds leg height as its own size. "Cast iron isn't a material yet" went: it was agreed, so cast iron joins the materials, for gas grates |
+| Recipe defaults | Dropped what the panel box page now sets: the door falling flat, the inside, grates as see-through panels, and outline-only rules |
+
+**What the revision taught us** (proposed; the manager moves them):
+
+16. **A join change drags picks with it.** Without a raised slab there is no backguard, so a variant that drops the join must also fix the backguard pick to none, and the knobs to the front. A panel box page line, "no raised slab means no backguard", or a rule that a pick of none removes its join, would save writing both. Goes to: the panel box recipe page, step 2.
+17. **Two boxes need two fronts.** The early range's front line names each box's rows in turn ("on the oven box, ...; on the cooktop box, ..."). The recipe's step 4 speaks of one front. Goes to: the panel box recipe page, step 4: a front line per box, or one line naming each box.
+18. **A share of the whole width breaks when the front splits into columns.** The oven window is a share of the range's width, so two ovens side by side needed their own share. A door window's width as a share of its own door would hold for any column count. Goes to: the panel box recipe page, Measurements, next to the door window height.
+19. **The leftover strip replaces the control strip.** With every panel sized, the recipe's plain strip at the top of the front takes the knobs, so the spec no longer names a control strip. Confirms the recipe. Goes to: nowhere.
+20. **The box split has no source.** Museum listings give the outside of an early range, not how its two boxes split. The recipe's equal halves stand in. Goes to: the spec's Open; a probe or photo can test it.

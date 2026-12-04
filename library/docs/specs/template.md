@@ -18,11 +18,14 @@ After editing a spec, run `python3 library/tools/check.py`.
 - **Names.** A size and a pick never share a name, since a variant can set either (the hand truck's wheel size and wheel pick), and a variant never shares a name with a part (the drink can's stay tab). A size that measures a part names the part and the measure, like `wheel diameter`. A pick may share its part's name: `shelves: wire or glass` picks the shelves' design. *Proposed 2026-12-04, from the probe revisions of the drink can, beer bottle and cardboard box.*
 - **Sizes under 1 mm**, like a cap's 0.24 mm sheet, aren't anchors; say them in a part's phrase (agreed 2026-12-04, from the bottle cap, paint can and lawn chair).
 - **Eras** read like speech, in one of these forms: `1990s to now`, `about 1965 to late 1970s`, `early 1960s`. Words allowed: about, early, mid, late, now.
-- **Parts and details** are one phrase each: the name, then where it sits or what it joins, like `toe grille, across the bottom of the front`. Write them as a `-` list, one per line: inside `[...]` a comma splits a phrase in two (from the sandbag, 2026-12-04). Shared details take their names from the [shared lists](../shared-lists.md). An assembly also says under Shape how its main parts connect and which sizes drive the others. *Agreed 2026-12-04, from the refrigerator and shopping cart.*
+- **Parts and details** are one phrase each: the name, then where it sits or what it joins, like `toe grille, across the bottom of the front`. Write them as a `-` list, one per line: inside `[...]` a comma splits a phrase in two (from the sandbag, 2026-12-04). Shared details take their names from the [shared lists](../shared-lists.md). Which sizes drive the others is said under Shape. *Agreed 2026-12-04, from the refrigerator and shopping cart.*
+- **Recipe** names the recipe and its main choices in the fixed words of the [shared lists](../shared-lists.md#recipes): `{name: spun profile, top: crown finish}`. The check says when a word isn't there. *Agreed 2026-12-04, from the recipe pages (format 5).*
+- **Layout** says where the main pieces sit and how they join, one named line each, a phrase like a part's: a panel box's front, row by row from the top, with each panel's kind (`front: freezer side door over fresh food side door, hinged right`); a tube frame's paths, where each tube starts, bends and ends and what it joins (`handle: across the back at the top, joining both side rails`). A part's own place stays in its phrase, so layout holds only what no one part says. The recipe page says which lines it needs; a spun profile or soft lump needs none. *Agreed 2026-12-04, from the panel box and tube frame recipes (format 5).*
 - **Switches** list only what else can be present or missing. Every loose part can already be missing, so it isn't listed again. *Agreed 2026-12-04, from the refrigerator and shopping cart.*
 - **Materials** list every material any version can have, even one only a pick brings, like glass shelves. The prose says which pick brings it. *Agreed 2026-12-04, from the refrigerator and shopping cart.*
 - **Variants** write only what differs from the object. *Agreed 2026-12-04, from the range, hand truck and sandbag.* A variant can change anything on its object:
   - A size in mm replaces the anchor: `{height: 1850}`. A size written out changes a ratio, `{freezer door: {ratio: 0.4}}`, or adds a size only this variant has, `{leg height: {anchor: 502}}`. A size equal to the object's anchor is left out; the check flags it.
+  - A layout line or a recipe choice is changed by naming it: `layout: {front: ...}`, `recipe: {joins: [side by side, on legs]}`. A new layout line adds one.
   - `loose parts`, `fixed details` and `switches` add to the object's lists, and `without: [stay tab]` takes one away by its name. `each variant` replaces the object's states. (`without` from the drink can probe.)
   - A variant with parts or states is written as a block, one change per line, so commas in phrases stay inside them.
   - A variant can fix one of its object's picks to one choice: `shoulder: rounded`. *Proposed 2026-12-04, from the probe revisions of the drink can, beer bottle and cardboard box.*
@@ -37,7 +40,7 @@ After editing a spec, run `python3 library/tools/check.py`.
 
 ```markdown
 ---
-format: 4
+format: 5
 name: <Object name>
 status: draft 0.1, <date>
 reference: <object>-reference.md
@@ -54,12 +57,13 @@ tags:
 
 shape:
   complexity: <single shape, body with details, assembly or irregular>
-  recipe: <which recipe, and any choice it makes>
+  recipe: {name: <recipe>, <choice>: <word>}   # words from the shared lists
   rings: <how many along a spun profile; leave out for other recipes>
   sizes:                     # mm. The anchor is real, rounded to 1 mm. The range is where the generator may go. outline: false marks a longer size that isn't the outline
     <size name>: {anchor: <mm>, range: [<min>, <max>]}
   loose parts: []            # a - list, one per line: name, then what it joins
   fixed details: []          # a - list, one per line: name, then where it sits
+  layout: {}                 # panel box and tube frame: <line name>: <where the main pieces sit and join>
 
 variants:                    # each one writes only what differs from the object
   <variant name>: {<size name>: <mm>, era: <era>}

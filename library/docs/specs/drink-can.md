@@ -1,7 +1,7 @@
 ---
-format: 4
+format: 5
 name: Drink can
-status: draft 0.6, 2026-12-04
+status: draft 0.7, 2026-12-04
 reference: drink-can-reference.md
 also called: [soda can, pop can, beer can, tin can, tallboy]
 group: Packaging
@@ -16,7 +16,7 @@ tags:
 
 shape:
   complexity: single shape
-  recipe: spun profile, with a lid on top
+  recipe: {name: spun profile, top: lid below a rim}
   rings: 7
   sizes:                     # mm. The anchor is real, rounded to 1 mm. The range is where the generator may go
     body diameter:     {anchor: 66, range: [50, 70]}

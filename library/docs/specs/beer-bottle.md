@@ -1,7 +1,7 @@
 ---
-format: 4
+format: 5
 name: Beer bottle
-status: draft 0.4, 2026-12-04
+status: draft 0.5, 2026-12-04
 reference: beer-bottle-reference.md
 also called: [longneck, stubby, bomber, forty, brown bottle, beer]
 group: Packaging
@@ -16,7 +16,7 @@ tags:
 
 shape:
   complexity: single shape
-  recipe: spun profile, with a crown finish on top
+  recipe: {name: spun profile, top: crown finish}
   rings: 8                   # along the profile, where it curves
   sizes:                     # mm. The anchor is real, rounded to 1 mm. The range is where the generator may go
     body diameter:   {anchor: 61, range: [55, 96]}

@@ -1,7 +1,7 @@
 ---
-format: 4
+format: 5
 name: Lawn chair
-status: draft 0.1, 2026-12-04
+status: draft 0.2, 2026-12-04
 reference: lawn-chair-reference.md
 also called: [folding lawn chair, webbed lawn chair, web chair, aluminum lawn chair, folding web chair, patio chair, beach chair]
 group: Furniture
@@ -16,7 +16,7 @@ tags:
 
 shape:
   complexity: assembly
-  recipe: tube frame, two folding side frames of bent tube joined by cross tubes, with a see-through woven webbing panel on the seat and the back
+  recipe: {name: tube frame, panels: see-through, rolls on: nothing}
   sizes:                     # mm. Seat height to the front of the seat, open. Height and depth are outside sizes, open, height to the top of the back. Folded sizes are the chair folded flat
     seat height:      {anchor: 394, range: [230, 430]}
     seat width:       {anchor: 470, range: [420, 540]}
@@ -34,6 +34,13 @@ shape:
     - webbing, straps woven over and under, side by side across the seat frame and the back frame, wrapped round the tubes and screwed underneath
     - pivots, riveted where the legs, seat frame and back frame of each side meet
     - base braces, a U-shaped tube across the front legs and another across the back legs, resting on the ground
+  layout:
+    front legs: one each side, from the front base brace up to the front end of the arm rest
+    back legs: one each side, from the back base brace up and forward to the middle of the arm rest
+    seat frame: a U of tube, open at the back, its sides from the middle of the front legs back to the middle of the back legs, sloping down a little toward the back
+    back frame: an upside-down U, its feet at the back of the seat frame, rising and leaning back past the back end of the arm rests
+    pivots: arm rest to front leg, back leg and back frame; seat frame to front leg; seat frame, back frame and back leg together at the back of the seat
+    folding: each side folds in its own plane, so the width stays; the seat swings up against the back and the front legs close onto the back legs, into one flat bundle
 
 variants:                    # each one writes only what differs from the object
   classic:     {}
@@ -71,18 +78,11 @@ The light folding chair of aluminum tube and woven plastic straps, in every back
 
 An assembly on the tube frame recipe, the third after the [shopping cart](shopping-cart.md) and the [hand truck](hand-truck.md).
 
-**How the parts connect.**
-
-- **Side frames.** Each side is a front leg, a back leg and an arm rest, joined at pivots to the seat frame and the back frame. The front leg rises to carry the front of the arm rest; the back of the arm rest meets the back frame.
-- **Seat and back.** The seat frame is a U of tube, open at the back, its sides on the side frames. The back frame is an upside-down U, rising from the back of the seat and leaning back. The seat slopes down a little toward the back.
-- **Base braces.** A U-shaped tube joins the two front legs at the ground, and another the two back legs. The chair stands on these two braces, not on four feet.
-- **Webbing.** Straps run across and down the seat and the back, woven over and under, and offset on each neighbor so the checks alternate. They lie side by side, so their count follows the seat width and the webbing width; the wide variant gets one more strap down. Each end wraps round the tube and is screwed or clipped underneath.
+The paths and pivots are in the layout. The chair stands on its two base braces, not on four feet. The webbing straps lie side by side, so their count follows the seat width and the webbing width; the wide variant gets one more strap down. They are offset on each neighbor so the checks alternate.
 
 **Which sizes drive the others.** The seat height, seat width and seat depth set the seat frame. The back height and how far the back leans set the height, which is why the height is a share of the back height. The outside width is the seat width plus the two side frames, with the arm rests on top; it isn't written, as a sum. The legs spread a little past the seat at front and back, which is why the depth is a share of the seat depth.
 
-**Folded flat.** The side frames fold toward each other at the pivots, and the seat and back fold into one flat bundle as tall as the folded height and as thick as the folded thickness.
-
-The frame tubes take the thin-tube sides. The webbing is a see-through panel, one flat face on the seat and one on the back, with the straps and the gaps between them in the texture, as with wire mesh. The arm rests are flat.
+**Folded flat.** Folding keeps the width: the frames scissor shut front to back, as the layout says, and nothing moves sideways. The chair only gets narrower if it is taken apart, with the base braces pulled out of the legs so the two sides can lie together, as its first patent packed it for shipping. That isn't a state of a chair found in the open.
 
 ## Goes together
 
@@ -97,8 +97,8 @@ To add: a webbed lawn chair from the front showing the woven checks, one from th
 
 ## Exceptions
 
-None. The tubes take 6 sides by the shared lists.
+None.
 
 ## Open
 
-The height, depth and folded thickness are unchecked: the height and depth come from one vintage listing that doesn't say where it measured, and the thickness from a search summary. The low beach chair's height is unchecked, from another maker's low chair seen only in a search summary; how far its legs spread is not known. The tube is an estimate: no source gives it. Wood arms in the 1970s are unchecked. Vinyl tube chairs, with flat vinyl straps wrapped round the frame instead of woven webbing, aren't covered: vinyl has no row in the shared lists. Whether the folding chaise lounge and the web rocker are variants or objects of their own; neither is in the objects list.
+The height, depth and folded thickness are unchecked: the height and depth come from one vintage listing that doesn't say where it measured, and the thickness from a search summary. The low beach chair's height is unchecked, from another maker's low chair seen only in a search summary; how far its legs spread is not known. The tube is an estimate: no source gives it. The fold is unchecked: the patent gives the pivots and a search summary says the chair folds to a slim flat rectangle, but no source was read that shows the motion step by step. Wood arms in the 1970s are unchecked. Vinyl tube chairs, with flat vinyl straps wrapped round the frame instead of woven webbing, aren't covered: vinyl has no row in the shared lists. Whether the folding chaise lounge and the web rocker are variants or objects of their own; neither is in the objects list.

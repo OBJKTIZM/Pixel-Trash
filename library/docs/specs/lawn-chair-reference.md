@@ -71,3 +71,25 @@ Proposed 2026-12-04. The manager moves each lesson to the place named.
 5. **A folded state is taller than the open chair.** The folded height is marked `outline: false` so the class comes from the open chair, the template's known limit (a state can't change which sizes are the outline), met a second time after the empty sandbag. It didn't matter here, as both are medium. Goes to the template, the known limit: name the lawn chair as the second case. A fix waits until a state crosses a class line.
 6. **Vinyl has no row in the shared lists.** The vinyl tube chair is a pick of this object, but vinyl straps (flexible PVC) are neither hard plastic nor plastic film. Goes to [shared-lists.md](../shared-lists.md), Materials, as a proposal only if the owner wants the vinyl chair: vinyl, breaks by splitting and cracking, ages by fading, going sticky then brittle. Also turns up on car seats, records and shower curtains.
 7. **Counts can follow from sizes.** The strap count isn't a size, but it follows from the seat width and the webbing width, and the wide chair's extra strap proves it. Only about this object. Goes nowhere.
+
+## Revision 0.2, 2026-12-04: format 5
+
+No probe report; the owner approved the changes on 2026-12-04. The recipe line now uses the fixed words, `{name: tube frame, panels: see-through, rolls on: nothing}`. The paths moved from the Shape prose into a `layout` list: front legs, back legs, seat frame, back frame, the pivots, and a `folding` line. The prose keeps the reasons and which sizes drive the others. Text the shared docs now hold was dropped: 6 sides on tubes, the webbing as a see-through panel like wire mesh, and the arm rests as flat bars (the recipe's flat bar default). The chair now faces where you sit down, by map part 3; before, the long-side rule would have turned its side forward, since its depth is longer than its width. No size differs from the tube frame page's defaults, so none is written.
+
+### How the chair folds
+
+The 0.1 spec said the side frames "fold toward each other at the pivots". That reads as the chair getting narrower, and for a chair found folded it is wrong.
+
+- Arnold's patent (D, opened again 2026-12-04, about two thirds of the page read) gives the pivots of each side: the front leg's top on the arm rest's front end, the back leg's top on the arm rest's middle, the back frame on the arm rest's back end, the seat frame on the front leg's middle, and the seat frame's back, the back frame's foot and the back leg's middle at one pivot. Those pivots all turn across the chair, so each side folds in its own plane. The layout's pivot lines come from here.
+- The patent does bring the two sides together, but only once the base braces are pulled out of the legs: it packs the chair as a narrow bundle with the fabric wound round, for shipping in a box. That is taking the chair apart, not folding it.
+- Today's maker says the chair folds to a slim flat rectangle in one motion (J, search summary only). The 71 mm folded thickness (H) also only makes sense if the width stays.
+
+So: folding keeps the width. The seat swings up against the back and the front legs close onto the back legs, into one flat bundle as wide as the open chair. How each piece turns is the patent's pivots plus general knowledge, unchecked until a chair or a drawing of the motion is looked at.
+
+- J. Lawn Chair USA, lightweight folding lawn chairs: https://www.lawnchairusa.com/blogs/news/lightweight-folding-lawn-chairs-why-aluminum-is-still-the-easiest-chair-to-carry (search summary only; the site refuses automated fetches).
+
+## What the revision taught us
+
+8. **Check how a fold moves before writing it.** "Fold toward each other" was true of the patent's knock-down and wrong for the everyday fold. Only about this object. Goes nowhere.
+9. **A state's motion needs a layout line.** Angles still wait for a field, but a builder needs to know what turns where between open and folded flat; a `folding` line says it in words. Goes to the template's layout rule, with the hand truck's lesson 15, proposed: a part that moves between states says in a layout line what it turns on and where it ends up.
+10. **The facing rule fixed a wrong front.** The lawn chair would have faced its side forward under the long-side rule. Goes nowhere: map part 3 now says it.

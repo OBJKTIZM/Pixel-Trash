@@ -66,3 +66,21 @@ Each lesson was moved up by the manager session on 2026-12-04, to the place name
 8. **The caster is a shared part.** It is the same on every variant and on many other wheeled objects. Went to [shared-lists.md](../shared-lists.md), Shared details.
 9. **Rows of nested carts are the pile builder's work.** The spec only gives the nest step, so a builder knows how far apart to put them. Goes to map part 3, next to the pile rule, if more nesting objects turn up (chairs, buckets, cups).
 10. **No new damage shapes were needed.** Bent, crushed from the side, flattened, snapped and melted were all on the list. The check accepted a list of three materials and free-text exceptions without trouble.
+
+## Revision 0.2, 2026-12-04: format 5
+
+No probe report; the owner approved the changes on 2026-12-04. The recipe line now uses the fixed words, `{name: tube frame, panels: see-through, rolls on: casters}`. The paths moved from the Shape prose into a `layout` list in the block, one line each for the side tubes, base frame, handle, basket and basket edges, since a builder reads only the block. The prose keeps the reasons and which sizes drive the others. Text the shared docs now hold was dropped: the wire grid as a see-through texture, and 6 sides on thin tubes. The cart's front is its direction of travel, by map part 3; the spec said nothing that clashed. The bends, grip sleeve and caster shares come from the [tube frame](../recipes/tube-frame.md) page's defaults; the cart's own sizes don't differ from them, so none is written.
+
+| Size | Value | Where measured | Status | Source |
+|---|---|---|---|---|
+| Rim wire | About 8 mm, 7 to 10 | Diameter of the wire round the basket's top and down its corners | unchecked, estimate | None found |
+
+The rim wire is new. The 5 mm grid wire is under the thin-part limit at 2 m (about 6 mm), so it goes in the see-through texture. Without a thicker wire at its edges the basket would have no outline in the mesh. The tube frame recipe's report flagged the "thicker wire rim" as a size no spec gave. Its range stays above the limit.
+
+Which casters swivel moved from the prose into the caster's phrase, for the same reason as the layout: the front two swivel, the back two are fixed.
+
+## What the revision taught us
+
+11. **The layout list held every path in short lines.** Five lines replaced the "How the parts connect" list, and nothing that a part's phrase already said had to be written twice. Goes nowhere: the template's layout rule holds.
+12. **The thin-part limit can take a part out of the mesh that the outline needs.** The basket's edges were one wire with the grid; under the limit the whole basket would be texture only. A see-through panel needs an edge in the mesh, a tube or a thicker wire. Goes to the [tube frame](../recipes/tube-frame.md) page, step 5: a see-through panel's edges are a tube or a wire above the limit; a spec names that wire's size.
+13. **Anything a builder needs from the prose goes in the block.** Which casters swivel was prose only. Goes nowhere new: the template's variants rule already says it; this was a miss in writing.

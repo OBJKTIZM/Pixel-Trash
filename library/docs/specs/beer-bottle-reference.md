@@ -61,3 +61,5 @@ The probe built all four variants, sealed, opened and snapped. Six changes came 
 11. **Labels on glass are faces, not print.** The rule "print in the color texture" can't hold on see-through glass: the label needs its own faces in the opaque material. The shared lists' glass note implies it. Goes to map part 3, beside the print rule, as one clause.
 12. **Probe guesses became estimates, not facts.** The neck widths, finish height and label places follow the probe's guesses where they looked right, and are marked unchecked. The longneck's shoulder was the probe's guess too (rounded); the bomber's shoulder changed from 25 mm to a long one, since its old size didn't match its sloped shoulder.
 13. **A label can be a switch.** Many stubbies have no neck label, so the neck label is a switch, not a fixed detail. Agreed by the owner, 2026-12-04 (draft 0.3).
+
+Format 5, 2026-12-04: recipe line in fixed words.

@@ -439,3 +439,5 @@ Also from the new proposed rules: rings counted on the outside from the foot's e
 5. **Every diameter needs its measuring point named in the spec, not only the reference.** The probe read "neck top" as the rim's edge. Where a size is measured is now in the Shape prose; a short note in the size's own line might be better. Goes to: the template.
 6. **A rim that stands out adds a ring.** Rings are counted on the outside, and a seam that sticks out past the neck is one more. Fine for a can; worth knowing for bottles and jars. Goes to: shared lists, next to sides on round parts (as an example only).
 7. **Ratio 0 and ratio 1 do work.** "As wide as the body" and "doesn't rise" are clearer as `{ratio: 1}` and `{ratio: 0}` than as numbers that only fit the anchor. Goes to: the template's sizes rule, as an example.
+
+Format 5, 2026-12-04: recipe line in fixed words.

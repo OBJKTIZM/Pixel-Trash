@@ -63,3 +63,17 @@ Not in the spec, which takes ageing from the shared lists, but needed for the pr
 7. **A phrase with a comma splits in a `[...]` list.** `[tie cord, round the mouth]` reads as two items, and the check can't notice. The template's own example (`toe grille, across the bottom of the front`) would split the same way. Moved up to the template rules, proposed 2026-12-04: write parts, details and switches with a comma as a `-` list.
 8. **The sandbag wall section may not be an object.** Built from sandbags, it is a pile from objects, which the catalog's rule 5 gives to the pile builder. A wall would also need the pile builder to pick the laid and tamped lump. Left for the owner to decide, under catalog rule 5 ([catalog.md](../catalog.md)).
 9. **No new damage shapes were needed.** Torn, shot and melted were on the list. Sun shredding was kept as a look; if it opens holes that change the outline, it may want a damage shape later.
+
+## Revision, 2026-12-04: format 5
+
+Draft 0.2. No probe report; the owner approved four changes: the format 5 recipe line (`rests: lying`), the neck outside the filled sizes, lumps named by the moves on the [soft lump](../recipes/soft-lump.md) page, and dropping what that page now holds.
+
+**The neck.** Already outside the filled sizes here, so no number changed. The trash bag now measures its neck the same way.
+
+**Lumps.** Laid and tamped stays the first lump, in its own words: the filled sizes measure it, so it is no move. Loose and rounded became loosen, and slumped half full became slump. Set hard with cement keeps its words, because it differs from every move: it changes no size, only the surface, and the recipe page already names it as such a lump.
+
+**Dropped, now on the recipe page:** the soft, rounded edges (edge rounding), the ends squared (the tamp move, which the filled sizes already hold), the sand pooling at the closed end (the slump move), and the empty bag crumpled with its tie cord hanging loose (the empty state). The Open question on a lump changing the sizes is settled by the moves, so it left Open.
+
+10. **Loosen undoes tamp.** From a tamped first lump, the recipe's loosen move gives exactly what the spec called loose and rounded: thicker, shorter, the sand settled at the closed end. The moves work in both directions, so a spec can start from whichever lump is most common. Reference only.
+11. **The first lump's name can sound like a move.** "Laid and tamped" is the filled sizes, not the tamp move applied to them; a builder that reads "tamped" as a move would flatten the bag twice. The trash bag has the same question with no clash in the words (its lesson 9). Proposed for the soft lump page, step 3: the first lump is never a move, whatever its name says.
+12. **A lying, tied bag's outline is body plus neck too.** The tied neck lies on the ground beyond the end, so the hessian bag is about 671 mm long (503 plus 168), while the check reads 503. Medium either way. Same proposal as the trash bag's lesson 10.

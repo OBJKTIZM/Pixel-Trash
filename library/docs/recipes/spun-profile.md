@@ -37,7 +37,7 @@ The recipe reads only the spec's facts block, the [shared lists](../shared-lists
    - **Plug lid in a ring** (paint can): a lid nearly flush inside the top seam, its own loose part, off when opened.
    - **Closed top on an open shell** (bottle cap): the top is the shell's flat face, and the bottom stays open.
 
-   These four will become a fixed list of words for the spec's `recipe` line, in one template change once every recipe page is written.
+   The spec's `recipe` line names one as `top`, in the words of the [shared lists](../shared-lists.md#recipes) (agreed 2026-12-04, format 5).
 
    **Lid designs.** Lids differ between makers, so the design is a choice made here; the drink can's `lid design` pick names which. Each sets the opening's shape and the beads pressed into the lid, inside the spec's opening sizes, and changes no size. Their shapes are unchecked:
    - **Small oval opening:** a small rounded oval between the rivet and the rim, on the early stay tab.

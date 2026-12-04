@@ -72,3 +72,5 @@ Paint cans come two ways. Plain cans are bare tinplate (B), with a paper label. 
 7. **A damage can imply a state.** A crushed paint can has burst its lid off. Goes together carries it, so nothing moves up.
 8. **The default variant writes nothing.** `gallon: {}` is the object's own sizes, like the hand truck's standard 50 in. The template's rule that a variant needs something of its own reads as if this breaks it. For the template: say the default variant is exempt.
 9. **The template shows no example of a budget exception.** The spec writes `triangles: [100, 400]`; the check accepts any exception. For the template: one example line, so specs write it the same way.
+
+Format 5, 2026-12-04: recipe line in fixed words.

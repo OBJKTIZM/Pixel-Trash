@@ -1,7 +1,7 @@
 ---
-format: 4
+format: 5
 name: Bottle cap
-status: draft 0.1, 2026-12-04
+status: draft 0.2, 2026-12-04
 reference: bottle-cap-reference.md
 also called: [crown cap, crown cork, crown, beer cap, soda cap]
 group: Scrap
@@ -16,7 +16,7 @@ tags:
 
 shape:
   complexity: single shape
-  recipe: spun profile, a thin shell open at the bottom
+  recipe: {name: spun profile, top: closed top on an open shell}
   rings: 3                   # the skirt's edge, the skirt's top, the top's edge
   sizes:                     # mm. The anchor is real, rounded to 1 mm. The range is where the generator may go. outline: false marks a longer size that isn't the outline
     inside diameter:    {anchor: 27}

@@ -1,7 +1,7 @@
 ---
-format: 4
+format: 5
 name: Shopping cart
-status: draft 0.1, 2026-12-04
+status: draft 0.2, 2026-12-04
 reference: shopping-cart-reference.md
 also called: [grocery cart, shopping trolley, trolley, supermarket cart, buggy, carriage, wire cart]
 group: Vehicles
@@ -16,7 +16,7 @@ tags:
 
 shape:
   complexity: assembly
-  recipe: tube frame, bent tubes with see-through wire panels, on four shared casters
+  recipe: {name: tube frame, panels: see-through, rolls on: casters}
   sizes:                     # mm. Length, width and height are outside sizes, height to the top of the handle. Basket sizes are the maker's; where they are measured is unclear
     length:        {anchor: 1008, range: [800, 1100]}
     width:         {anchor: 579, range: [450, 620]}
@@ -28,13 +28,14 @@ shape:
     caster diameter: {anchor: 127, range: [100, 152]}
     tube:          {anchor: 25, range: [19, 32]}
     wire:          {anchor: 5, range: [4, 7]}
+    rim wire:      {anchor: 8, range: [7, 10]}
     wheelbase:     {ratio: 0.8, of: length}
     rim height:    {ratio: 0.9, of: height}
     rack height:   {ratio: 0.15, of: height}
     front taper:   {ratio: 0.75, of: basket width}
     nest step:     {ratio: 0.25, of: length}
   loose parts:
-    - caster, bolted under each corner of the base frame
+    - caster, bolted under each corner of the base frame, swiveling at the front and fixed at the back
     - child seat, a flap hinged on the back gate
     - handle grip, a plastic sleeve over the handle bar
     - coin lock, on the handle
@@ -43,6 +44,12 @@ shape:
     - swinging back gate, hinged along the top of the basket's back
     - bottom rack, between the side tubes just above the casters
     - corner bumpers, on the front corners of the base frame
+  layout:
+    side tubes: one each side, from an end of the handle down and forward to a front corner of the base frame, the basket resting on them
+    base frame: a loop of tube near the ground, narrower at the front, the side tubes ending on its front corners
+    handle: across the top ends of the side tubes, just above and behind the basket's rim
+    basket: wire panels on the floor, both sides and the front, the sides tapering toward the front
+    basket edges: the rim wire round the top of the basket and down each corner, the panels' edges just inside it
 
 variants:                    # each one writes only what differs from the object
   standard cart 6.3 cu ft: {}
@@ -79,19 +86,9 @@ The wire basket on four small wheels that every supermarket owns by the hundred.
 
 This is an assembly: a frame, a basket and small parts, each with its own sizes. The first spec of its kind.
 
-**How the parts connect.**
-
-- **Frame.** Two side tubes run from the handle down and forward to the front casters. A base frame, narrower at the front, joins them near the ground. The basket sits on the side tubes.
-- **Casters.** One under each corner of the base frame. The front two swivel, the back two are fixed. They are the same caster on every variant, and could be shared with other wheeled objects.
-- **Handle.** A bar across the top ends of the side tubes. The handle grip, when present, is a plastic sleeve over it.
-- **Basket.** Flat wire panels on four sides and the floor, with a thicker wire rim. The side panels taper toward the front.
-- **Back gate.** The back panel of the basket, hinged along its top edge. It swings forward into the basket when the next cart pushes in.
-- **Child seat.** A flap on the back gate that folds down to make a small seat with leg holes.
-- **Bottom rack.** A wire tray between the side tubes, just above the casters.
+The tubes' paths are in the layout. The back gate is the basket's back panel; it swings forward into the basket when the next cart pushes in. The child seat flap folds down off it to make a small seat with leg holes. The casters are the same on every variant, and the basket rim is a heavier wire than the grid so the basket's edges stay in the mesh.
 
 **Which sizes drive the others.** Length, width and height set the outline. The basket fits inside them, the casters sit at the ends of the wheelbase, and the rim and rack heights follow the overall height. The front taper is what lets carts nest, and the nest step is how much each extra cart adds to a row.
-
-The tubes are in the mesh. The wire grid is a see-through texture on flat panels, not modeled wire.
 
 ## Goes together
 
@@ -109,8 +106,8 @@ To add: a cart from the side showing the taper and back gate, a row of nested ca
 
 ## Exceptions
 
-None. The see-through wire grid and the 6 sides on thin tubes are now defaults for every object, in map part 3 and the shared lists.
+None.
 
 ## Open
 
-The basket sizes are unchecked: the maker doesn't say where they are measured. The tube, wire, wheelbase, rim height, rack height, front taper and nest step are estimates, unchecked. The compact and large sizes are unchecked: their spec sheets couldn't be read. Whether the molded plastic cart and the two-tier cart are variants or their own objects. Whether a cart tipped on its side is a pose for the scene builder. Whether a row of nested carts is the pile builder's work. Whether the caster should be its own object, shared with other wheeled things.
+The basket sizes are unchecked: the maker doesn't say where they are measured. The tube, wire, rim wire, wheelbase, rim height, rack height, front taper and nest step are estimates, unchecked. The compact and large sizes are unchecked: their spec sheets couldn't be read. Whether the molded plastic cart and the two-tier cart are variants or their own objects. Whether a cart tipped on its side is a pose for the scene builder. Whether a row of nested carts is the pile builder's work. Whether the caster should be its own object, shared with other wheeled things.

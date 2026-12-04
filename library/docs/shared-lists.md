@@ -43,8 +43,9 @@ Defaults by the longest side. A spec takes its class's defaults unless it lists 
 
 Defaults for every class:
 
-- One material and one texture set. Glass is the exception. A see-through cutout, like wire mesh, may need its own material too: open.
+- One material and one texture set. Glass is the exception, and so are see-through panels, like wire mesh or webbing: they take their own material, so the rest of the object isn't drawn see-through (agreed 2026-12-04, from the tube frame recipe).
 - Sides on round parts go by the part's own thickness. The table gives the main round parts; thin tubes and rods take 6 (agreed 2026-12-04, from the shopping cart). A spun profile keeps one side count from foot to top, so its rings join (proposed 2026-12-04, from the beer bottle probe).
+- A part thinner than about 3 mm for each meter of its class's judging distance, about 2 mm at arm's length or 6 mm at 2 m, is drawn in the texture, not the mesh: about three pixels on the shared camera (agreed 2026-12-04, from the tube frame recipe).
 - Damaged models may use up to twice the top of their class's triangle range. *Proposed 2026-12-04, from the cardboard box probe.*
 - The lower end of a triangle range is a guide, not a rule: a flat or simple object may come in under it. *Proposed 2026-12-04, from the cardboard box probe.*
 - Hero angle: turn 20, tilt 30. A spec stores its own only when another angle reads better. The turn goes toward +X.
@@ -65,6 +66,21 @@ How much an object can vary. A spec names its complexity, so nobody expects cont
 | Irregular | Crumpled bag, mattress, tarp | Very little | A few hand-described models |
 
 Details like knobs, handles and vents are described once and shared between objects: see Shared details below. An assembly is built from parts that are often objects themselves, like a bike wheel.
+
+## Recipes
+
+The fixed words for a spec's `recipe` line, `{name: <recipe>, <choice>: <word>}`. What each word means is on its [recipe page](recipes/spun-profile.md). *Agreed 2026-12-04, from the recipe pages (format 5).*
+
+| Recipe | Choice | Words |
+|---|---|---|
+| spun profile | top | lid below a rim, crown finish, plug lid in a ring, closed top on an open shell |
+| soft lump | rests | standing, lying |
+| panel box | joins | none, raised slab, side by side, on legs |
+| tube frame | panels | see-through, solid, both, none |
+| tube frame | rolls on | casters, wheels, both, nothing |
+| folded sheet | style | any: a box style code, like FEFCO 0201, until the recipe has a page |
+
+A choice takes one word, or a list of them where several hold at once, like an early range's `joins: [side by side, on legs]`. A variant can change a choice: `recipe: {joins: [raised slab]}`.
 
 ## Finishes
 
@@ -114,4 +130,4 @@ Names specs pick from, so the same damage has the same name everywhere. The mate
 
 Dented, chipped, crushed from the side, crushed end-on, flattened, sagged, bent, torn, cracked, shattered, snapped, shot, melted, deflated.
 
-Chipped (a lip or corner knocked off) came from the beer bottle, and sagged (bent by wet) from the cardboard box, both 2026-12-04. Deflated (a tire gone flat), from the hand truck, was agreed the same day.
+Chipped (a lip or corner knocked off) came from the beer bottle, and sagged (bent by wet) from the cardboard box, both 2026-12-04. Deflated (a tire gone flat), from the hand truck, was agreed the same day. A door hanging off one hinge is damage, snapped at the other hinge, not a state or a pose (agreed 2026-12-04, from the panel box recipe).
