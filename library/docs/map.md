@@ -44,6 +44,7 @@ Every agreed decision, one line each, with where it lives. To know what is agree
 | 2026-12-04 | Fixed recipe words and a `layout` list in the block (format 5); a bag's neck is outside its filled sizes; a bag's lumps are moves on the recipe page | [shared-lists.md](shared-lists.md#recipes), [specs/template.md](specs/template.md), part 5 below |
 | 2026-12-04 | Anything pushed, pulled or sat on faces the way it is used | Part 3 below |
 | 2026-12-04 | A part thinner than about 3 mm per meter of judging distance goes in the texture; see-through panels take their own material; a door hanging off one hinge is damage | [shared-lists.md](shared-lists.md) |
+| 2026-12-04 | No new specs for now: learn from the 12 and refine them, with the owner's feedback on models in the browser, logged in [feedback.md](feedback.md) | Zoom levels below |
 
 Add a line here whenever something is agreed, in the same edit that records it where it lives.
 
@@ -168,7 +169,7 @@ Research, [card-sort.md](card-sort.md), the archive and the Field Guide's probe 
 
 1. **Purpose and map:** done enough to work from
 2. **Catalog and collections:** the catalog is drafted; collections are not started
-3. **Specs:** routine since 2026-12-04, written in batches with the [spec playbook](specs/README.md). Part 3 names the examples so far
+3. **Specs:** routine since 2026-12-04, written in batches with the [spec playbook](specs/README.md). Part 3 names the examples so far. Paused 2026-12-04 at 12 specs: the owner looks at their models in the browser, and the feedback refines the specs, recipes and shared lists before more are written
 4. **Recipes** (here now, from 2026-12-04): each shared recipe written out, with steps, measurements and style rules, starting with the spun profile
 5. Individual objects, group by group
 

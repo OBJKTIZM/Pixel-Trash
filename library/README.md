@@ -11,6 +11,7 @@ One cohesive collection of post-apocalyptic trash and junk for games, where each
 | [objects.md](docs/objects.md) | The first object list, unreviewed |
 | [card-sort.md](docs/card-sort.md) | Field Guide cards sorted into the map |
 | [shared-lists.md](docs/shared-lists.md) | Values specs draw on: materials, size classes and their budgets, damage shapes. Proposed |
+| [feedback.md](docs/feedback.md) | The owner's notes on models in the browser, and where each one went: build, spec, recipe or shared |
 | [specs/README.md](docs/specs/README.md) | How to write a spec, step by step, for any session. Start here to add an object. `/write-spec <object>` runs it. Manager mode lets several spec sessions run at once |
 | [recipes/spun-profile.md](docs/recipes/spun-profile.md) | The first recipe page: how a round object is made from a spec. Its headings are the shape of every recipe page |
 | [recipes/soft-lump.md](docs/recipes/soft-lump.md), [panel-box.md](docs/recipes/panel-box.md), [tube-frame.md](docs/recipes/tube-frame.md) | The other recipe pages: bags and sacks, boxes with doors, and frames of tubes. Proposed, untested |
