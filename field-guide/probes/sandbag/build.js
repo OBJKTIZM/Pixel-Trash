@@ -34,7 +34,7 @@ const FOLDED_END = [[0.87, 0.96, 0, 0.8], [0.95, 0.93, 0, 0.5], [1, 0.9, 0, 0.14
 const rnd = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const lerp = (a, b, t) => a + (b - a) * t;
 
-export function build(spec, { variant, state = "filled", damage = null, picks = {}, lump = "laid and tamped", closure = "tied with its cord", spill = true }) {
+export function build(spec, { variant, state = "filled", damage = null, sizes: picks = {}, lump = "laid and tamped", closure = "tied with its cord", spill = true }) {
   const facts = spec.facts;
   const { sizes: s, material, switches } = resolve(facts, variant, picks);
   const named = [];   // nothing here needs a variant's name: the two differ by flat length and material only

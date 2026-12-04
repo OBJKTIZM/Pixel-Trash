@@ -30,7 +30,7 @@ const UV = {
   knot: [0.42, 0.01, 0.61, 0.2], string: [0.63, 0.01, 0.78, 0.2], broken: [0.8, 0.01, 0.99, 0.2],
 };
 
-export function build(spec, { variant, state = "tied", damage = null, picks = {}, lump = "full and round", closure = "flaps knotted", corner = false, film = "#1d1f23", string = "#b8291f", mouth = "#030303", dip = 0.58 }) {
+export function build(spec, { variant, state = "tied", damage = null, sizes: picks = {}, lump = "full and round", closure = "flaps knotted", corner = false, film = "#1d1f23", string = "#b8291f", mouth = "#030303", dip = 0.58 }) {
   const { sizes: s, material } = resolve(spec.facts, variant, picks);
   const named = [];   // nothing here asks a variant's name: black film and knotted flaps are allowed on all three (guesses 13 and 14)
   // guess 2: the fixed "knot" and the closure pick are read as one thing: the pick says what closes the neck, and an open bag has no knot

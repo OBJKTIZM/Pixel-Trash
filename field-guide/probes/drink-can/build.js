@@ -24,8 +24,8 @@ const UV = {
 };
 
 // Everything the facts say about one model, worked out once. Lengths here are in mm.
-function plan(spec, { variant, state, picks }) {
-  const r = resolve(spec.facts, variant, picks);
+function plan(spec, { variant, state, sizes }) {
+  const r = resolve(spec.facts, variant, sizes);
   const s = r.sizes;
   const named = [];
   const stayTab = r.fixed.includes("stay tab");
@@ -77,8 +77,8 @@ function lidPrint(p) {
 
 // ---------- Building ----------
 
-export function build(spec, { variant, state = "sealed", damage = null, picks = {} }) {
-  const p = plan(spec, { variant, state, picks });
+export function build(spec, { variant, state = "sealed", damage = null, sizes = {} }) {   // sizes replace the variant's, e.g. from a slider
+  const p = plan(spec, { variant, state, sizes });
   const { r, s, stayTab, pullRing, punched, opened } = p;
   const cls = spec.classes[variant]?.class ?? "small";
   const sides = spec.shared.classTable[cls].sides[0];
@@ -151,14 +151,14 @@ export function build(spec, { variant, state = "sealed", damage = null, picks = 
   for (const [name, g] of extraParts) group.add(Object.assign(new THREE.Mesh(g, mat), { name }));
 
   // The sizes this model should have: resolve's, less the ones that belong to something this model doesn't have.
-  const sizes = { ...s };
-  const drop = (...names) => names.forEach((n) => delete sizes[n]);
+  const want = { ...s };
+  const drop = (...names) => names.forEach((n) => delete want[n]);
   if (!stayTab) drop("tab length", "tab width");
   if (punched) drop("opening width", "opening length");
   if (pullRing && opened) drop("ring diameter", "ring hole");
   if (punched && !opened) drop("punched hole width", "punched hole length");
 
-  return { group, canvas, texSize, named: p.named, sides, material: r.material, sizes, frontUV: [0.5, (UV.label[1] + UV.label[3]) / 2], print, plan: p };
+  return { group, canvas, texSize, named: p.named, sides, material: r.material, sizes: want, frontUV: [0.5, (UV.label[1] + UV.label[3]) / 2], print, plan: p };
 }
 
 function mergeAll(geos) {
@@ -262,8 +262,8 @@ export function measure(model) {
 // ---------- Range test ----------
 
 // Checks one corner of the ranges for parts that can't fit together.
-export function fits(spec, picks) {
-  const p = plan(spec, { variant: null, state: "sealed", picks });
+export function fits(spec, sizes) {
+  const p = plan(spec, { variant: null, state: "sealed", sizes });
   const { s, R, rn, rimW, rise, bodyTop, lidR, lidY, dome } = p;
   const problems = [];
   if (bodyTop <= rise) problems.push("no straight body left between the foot and the neck");

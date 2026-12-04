@@ -32,6 +32,7 @@ const { renderer } = P.stage(document.getElementById("view"));
 const facts = spec.facts, variants = Object.keys(facts.variants || { only: {} });
 const statesOf = (v) => P.resolve(facts, v).states;   // a variant may replace its object's states
 const within = 1;   // mm, the map's rule
+const heroAngle = { ...spec.shared.hero, ...(facts.exceptions?.["hero angle"] || {}) };   // a spec may set its own, as an exception
 
 function budget(variant, damaged) {
   const c = spec.shared.classTable[spec.classes[variant].class];
@@ -71,6 +72,61 @@ function frontCheck(group, uv, frontMesh = "body") {
   return { pass: false, note: "the front point isn't on the front mesh" };
 }
 
+// Builds one model. `sizes` replace the variant's.
+const make = (o) => kit.build(spec, { ...o, sizes: o.sizes || {} });
+const ranged = () => Object.keys(facts.shape.sizes).filter((k) => facts.shape.sizes[k].range);
+
+// Each size at both ends of its range, the rest as the first variant has them: built for real, then measured.
+// What already breaks with no size moved is listed once, as the anchor's; each end lists only what it adds.
+function ends() {
+  const variant = variants[0], state = statesOf(variant)[0], base = P.resolve(facts, variant).sizes;
+  const check = (sizes) => {   // problems as {key, text}: the key stays the same when only a measured number changes
+    const out = [];
+    let m;
+    try { m = make({ variant, state, sizes }); } catch (e) { return { problems: [{ key: "stops", text: `the build stops: ${e.message}` }] }; }
+    const pos = [];
+    m.group.traverse((o) => { if (o.isMesh) pos.push(...o.geometry.attributes.position.array); });
+    if (pos.some((x) => !Number.isFinite(x))) out.push({ key: "nan", text: "some points aren't numbers, so the shape breaks" });
+    for (const row of sizeCheck(kit.measure(m), m.sizes).rows) {
+      if (row.pass === false) out.push({ key: `size ${row.name}`, text: `${row.name} measures ${row.got} mm, not ${row.want}` });
+      if (row.passCorners === false) out.push({ key: `size ${row.name}`, text: `${row.name} measures ${row.corners} mm at the corners, not ${row.want}` });
+    }
+    const b = P.box(m.group);
+    if (Math.abs(b.min.y) > 0.0005) out.push({ key: "ground", text: `the base is ${(b.min.y * 1000).toFixed(1)} mm off the ground` });
+    if (Math.abs(b.min.x + b.max.x) > 0.001 || Math.abs(b.min.z + b.max.z) > 0.001) out.push({ key: "pivot", text: "the pivot is off center" });
+    if (kit.fits) for (const t of kit.fits(spec, sizes)) out.push({ key: t, text: t });
+    const bud = budget(variant, false), tris = P.triangles(m.group);
+    return { problems: out, triangles: tris, trianglesPass: tris >= bud.lo && tris <= bud.hi };
+  };
+  const anchor = check({}), known = new Set(anchor.problems.map((p) => p.key)), list = [];
+  for (const name of ranged()) {
+    const r = P.rangeOf(facts, name, base);
+    ["low", "high"].forEach((end, i) => {
+      const value = +r[i].toFixed(2), got = check({ [name]: value });
+      list.push({ size: name, end, value, problems: got.problems.filter((p) => !known.has(p.key)).map((p) => p.text), triangles: got.triangles, trianglesPass: got.trianglesPass });
+    });
+  }
+  return { variant, anchor: anchor.problems.map((p) => p.text), list };
+}
+
+// Lays rows of models out on the ground, each row behind the one before, spaced by the models' own size.
+function grid(rowsOfGroups) {
+  const all = new THREE.Group();
+  let z = 0;
+  for (const row of rowsOfGroups) {   // an entry may be a list, such as a pair: its models sit close, with the full gap after it
+    const items = row.map((e) => [e].flat()), boxes = items.flat().map((g) => P.box(g));
+    const depth = Math.max(...boxes.map((b) => b.max.z - b.min.z), 0);
+    const gap = Math.max(0.03, 0.15 * Math.max(...boxes.map((b) => b.max.x - b.min.x), 0));
+    let x = 0;
+    for (const group of items) {
+      group.forEach((g) => { const b = P.box(g), w = b.max.x - b.min.x; g.position.set(x + w / 2, 0, z - depth / 2); x += w + gap / 4; all.add(g); });
+      x += gap * 0.75;
+    }
+    z -= depth + gap;
+  }
+  return all;
+}
+
 function results() {
   const models = [];
   for (const variant of variants) for (const state of statesOf(variant)) {
@@ -98,41 +154,41 @@ function results() {
       const picks = {};
       names.forEach((n, i) => { const r = P.rangeOf(facts, n, { ...base, ...picks }); picks[n] = r[(mask >> i) & 1]; });
       names.forEach((n) => { const r = P.rangeOf(facts, n, { ...base, ...picks }); picks[n] = Math.min(Math.max(picks[n], r[0]), r[1]); });
-      const problems = kit.fits(spec, picks);
+      const problems = kit.fits(spec, picks);   // fits(spec, sizes)
       if (problems.length) ranges.push({ picks, problems });
     }
     ranges.total = 1 << names.length;
   }
-  return { spec: { file: spec.spec, status: spec.status, specCommit: spec.specCommit, head: spec.head, specSaved: spec.specSaved, sharedSaved: spec.sharedSaved }, models, damaged, ranges: { tested: 1 << Object.keys(facts.shape.sizes).filter((k) => facts.shape.sizes[k].range).length, broken: ranges.length, examples: ranges.slice(0, 40) } };
+  return { ends: ends(), spec: { file: spec.spec, status: spec.status, specCommit: spec.specCommit, head: spec.head, specSaved: spec.specSaved, sharedSaved: spec.sharedSaved }, models, damaged, ranges: { tested: 1 << Object.keys(facts.shape.sizes).filter((k) => facts.shape.sizes[k].range).length, broken: ranges.length, examples: ranges.slice(0, 40) } };
 }
 
-// view: "hero" fills the frame; "near" is the judging distance; "far" is 10 m; "sheet" lays out every variant in rows.
-function show({ variant = variants[0], state = statesOf(variant)[0], damage = null, view = "hero", width = 1920, height = 1080, rows, tilt, turn } = {}) {
-  const hero = { ...spec.shared.hero, ...(tilt != null ? { tilt } : {}), ...(turn != null ? { turn } : {}) }, list = [];
-  if (view === "sheet") {
-    const rowList = rows || Array.from({ length: Math.max(...variants.map((v) => statesOf(v).length)) }, (_, i) => ({ i }));
-    let z = 0;
-    for (const row of rowList) {
-      let x = 0;
-      for (const v of variants) {
+// view: "hero" fills the frame; "near" is the judging distance; "far" is 10 m; "sheet" lays out every variant in rows;
+// "ends" puts every ranged size at its low end (front row) and high end (back row). `sizes` replace the variant's.
+function show({ variant = variants[0], state = statesOf(variant)[0], damage = null, sizes = {}, view = "hero", width = 1920, height = 1080, rows, tilt, turn } = {}) {
+  let hero = { ...heroAngle, ...(tilt != null ? { tilt } : {}), ...(turn != null ? { turn } : {}) }, list = [];
+  if (view === "sheet" || view === "ends") {
+    const rowsOfGroups = [];
+    if (view === "ends") {   // one row: each ranged size as a pair, low end then high end, in the spec's order, seen from low down
+      const base = P.resolve(facts, variant).sizes;
+      rowsOfGroups.push(ranged().map((n) => [0, 1].map((i) => make({ variant, state, sizes: { [n]: P.rangeOf(facts, n, base)[i] } }).group)));
+      if (tilt == null) hero.tilt = 12;
+      if (turn == null) hero.turn = 0;
+    } else {
+      const rowList = rows || Array.from({ length: Math.max(...variants.map((v) => statesOf(v).length)) }, (_, i) => ({ i }));
+      for (const row of rowList) rowsOfGroups.push(variants.map((v) => {
         const st = row.state || statesOf(v)[row.i ?? 0];   // row i is each variant's i-th state; a variant with fewer leaves a gap
-        if (!st) continue;
-        const m = kit.build(spec, { variant: v, state: st, damage: row.damage || null });
-        const b = P.box(m.group), w = b.max.x - b.min.x;
-        m.group.position.set(x + w / 2, 0, z);
-        x += w + 0.03;
-        list.push(m.group);
-      }
-      z -= 0.16;
+        return st ? make({ variant: v, state: st, damage: row.damage || null }).group : null;
+      }).filter(Boolean));
     }
-    const all = new THREE.Group(); list.forEach((g) => all.add(g));
+    rowsOfGroups.flat(2).forEach((g) => list.push(g));
+    const all = grid(rowsOfGroups);
     const b = P.box(all), c = b.getCenter(new THREE.Vector3());
     all.position.x -= c.x; all.position.z -= c.z;
-    P.look(new THREE.Vector3(0, (b.max.y) / 2, 0), { turn: hero.turn, tilt: hero.tilt, fit: P.box(all), width, height });
+    P.look(new THREE.Vector3(0, (b.max.y) / 2, 0), { turn: hero.turn, tilt: hero.tilt, fit: P.box(all), width, height, wide: view === "ends" });
     P.draw([all]);
     return { models: list.length };
   }
-  const m = kit.build(spec, { variant, state, damage });
+  const m = make({ variant, state, damage, sizes });
   const b = P.box(m.group), target = b.getCenter(new THREE.Vector3());
   const bud = budget(variant, !!damage);
   const distance = view === "near" ? bud.judgedAt : view === "far" ? 10 : null;
@@ -146,7 +202,7 @@ function texture({ variant = variants[0], state = statesOf(variant)[0] } = {}) {
 
 window.probe = { results, show, texture, showcase: kit.showcase ?? null, ready: true };
 // For looking at the models by hand: pick a variant, state, damage and view; drag to turn. Headless runs don't use this.
-const pick = { variant: variants[0], state: statesOf(variants[0])[0], damage: null, view: "hero", turn: spec.shared.hero.turn, tilt: spec.shared.hero.tilt };
+const pick = { variant: variants[0], state: statesOf(variants[0])[0], damage: null, view: "hero", turn: heroAngle.turn, tilt: heroAngle.tilt };
 const views = { hero: "Hero angle", top: "From above", near: `At ${spec.shared.classTable[spec.classes[variants[0]].class].judgedAt} m`, far: "At 10 m", sheet: "All variants" };
 const panel = document.getElementById("controls"), note = document.getElementById("note");
 function redraw() {

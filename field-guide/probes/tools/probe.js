@@ -9,8 +9,9 @@ export const mm = (v) => v * MM;
 
 // ---------- Sizes ----------
 
-// One variant, worked out from the object and the variant's own block (format 3: a variant can change anything).
-// Sizes in mm: the object's anchors, the variant's numbers and {anchor} sizes, any probe picks (for range tests), then ratios.
+// One variant, worked out from the object and the variant's own block, with any sizes given on top (format 3: a variant can change anything).
+// Sizes in mm: the object's anchors, the variant's numbers and {anchor} sizes, then the sizes given (a slider, a range test), then ratios.
+// A size given replaces any share it had; shares of it follow it.
 // A variant's {ratio} without "of" keeps the object's "of". Parts, details and switches are names (the phrase before its first comma),
 // with the variant's additions and its "without" taken away. Plain words a variant sets, like a shoulder, are its picks.
 const NOT_SIZES = new Set(["era", "material", "without", "loose parts", "fixed details", "switches", "each variant"]);
@@ -45,9 +46,12 @@ export function resolve(facts, variant, picks = {}) {
 }
 
 // A size's range, with ends that name other sizes worked out. Null when the spec gives no range.
+// A share's range is in shares too ({ratio: 1.13, range: [1.0, 1.2], of: diameter}), so its ends are times its parent.
 export function rangeOf(facts, name, sizes) {
-  const r = facts.shape.sizes[name]?.range;
-  return r ? r.map((e) => (typeof e === "number" ? e : sizes[e])) : null;
+  const d = facts.shape.sizes[name], r = d?.range;
+  if (!r) return null;
+  const share = d.ratio != null && d.of != null ? sizes[d.of] : 1;
+  return r.map((e) => (typeof e === "number" ? e * share : sizes[e]));
 }
 
 // ---------- Building ----------
@@ -207,13 +211,17 @@ export function stage(canvas) {
 
 // Puts the camera at the hero angle: turned `turn` degrees from the front (+Z) toward +X, tilted `tilt` degrees down.
 // At `distance` metres from the target when given, or far enough to fill the frame with `fit`.
-export function look(target, { turn, tilt, distance, fit, width, height }) {
+// `wide` fits a long row by its width and height rather than its bounding sphere, so it fills the frame.
+export function look(target, { turn, tilt, distance, fit, width, height, wide = false }) {
   renderer.setSize(width, height, false);
   camera.aspect = width / height;
   const t = THREE.MathUtils.degToRad(turn), p = THREE.MathUtils.degToRad(tilt);
   const dir = new THREE.Vector3(Math.sin(t) * Math.cos(p), Math.sin(p), Math.cos(t) * Math.cos(p));
   let d = distance;
-  if (!d) {
+  if (!d && wide) {
+    const half = THREE.MathUtils.degToRad(camera.fov / 2), across = Math.atan(Math.tan(half) * camera.aspect), size = fit.getSize(new THREE.Vector3());
+    d = Math.max((size.x / 2) * 1.08 / Math.tan(across), (size.y / 2) * 1.3 / Math.tan(half)) + size.z / 2;
+  } else if (!d) {
     const s = new THREE.Sphere(); fit.getBoundingSphere(s);
     const half = THREE.MathUtils.degToRad(camera.fov / 2);
     d = (s.radius * 1.15) / Math.sin(Math.min(half, Math.atan(Math.tan(half) * camera.aspect)));

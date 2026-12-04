@@ -27,7 +27,7 @@ function rings(s, state) {
   return { outer, inner };
 }
 
-export function build(spec, { variant, state = "crimped", damage = null, picks = {} }) {
+export function build(spec, { variant, state = "crimped", damage = null, sizes: picks = {} }) {
   const facts = spec.facts;
   const { sizes: s, material, states } = resolve(facts, variant, picks);
   const named = [];   // every place the build had to know a variant by name: none, both variants differ in sizes only

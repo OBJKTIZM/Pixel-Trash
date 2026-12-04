@@ -160,7 +160,7 @@ const metres = (g) => { g.scale(0.001, 0.001, 0.001); return g; };
 
 // ---------- The fridge ----------
 
-export function build(spec, { variant, state = "closed", damage = null, picks = {} }) {
+export function build(spec, { variant, state = "closed", damage = null, sizes: picks = {} }) {
   const facts = spec.facts;
   const R = resolve(facts, variant, picks);
   const s = R.sizes, named = [];

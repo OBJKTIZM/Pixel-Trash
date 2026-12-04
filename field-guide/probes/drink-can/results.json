@@ -1,4 +1,147 @@
 {
+  "ends": {
+    "variant": "standard 12 oz",
+    "anchor": [],
+    "list": [
+      {
+        "size": "body diameter",
+        "end": "low",
+        "value": 50,
+        "problems": [
+          "the neck top is wider than the body",
+          "the rim stands out past the body, so the body is not the widest point"
+        ],
+        "triangles": 244,
+        "trianglesPass": true
+      },
+      {
+        "size": "body diameter",
+        "end": "high",
+        "value": 70,
+        "problems": [],
+        "triangles": 244,
+        "trianglesPass": true
+      },
+      {
+        "size": "height",
+        "end": "low",
+        "value": 85,
+        "problems": [],
+        "triangles": 244,
+        "trianglesPass": true
+      },
+      {
+        "size": "height",
+        "end": "high",
+        "value": 160,
+        "problems": [],
+        "triangles": 244,
+        "trianglesPass": true
+      },
+      {
+        "size": "neck height",
+        "end": "low",
+        "value": 0,
+        "problems": [
+          "neck top diameter measures 66 mm at the corners, not 52",
+          "rim width measures -4 mm, not 3",
+          "no neck height to narrow in: the can steps in on a flat ledge"
+        ],
+        "triangles": 196,
+        "trianglesPass": true
+      },
+      {
+        "size": "neck height",
+        "end": "high",
+        "value": 20,
+        "problems": [],
+        "triangles": 244,
+        "trianglesPass": true
+      },
+      {
+        "size": "neck top diameter",
+        "end": "low",
+        "value": 48,
+        "problems": [],
+        "triangles": 244,
+        "trianglesPass": true
+      },
+      {
+        "size": "neck top diameter",
+        "end": "high",
+        "value": 66,
+        "problems": [
+          "the rim stands out past the body, so the body is not the widest point"
+        ],
+        "triangles": 244,
+        "trianglesPass": true
+      },
+      {
+        "size": "lid below rim",
+        "end": "low",
+        "value": 3,
+        "problems": [],
+        "triangles": 244,
+        "trianglesPass": true
+      },
+      {
+        "size": "lid below rim",
+        "end": "high",
+        "value": 7,
+        "problems": [],
+        "triangles": 244,
+        "trianglesPass": true
+      },
+      {
+        "size": "tab length",
+        "end": "low",
+        "value": 22,
+        "problems": [],
+        "triangles": 244,
+        "trianglesPass": true
+      },
+      {
+        "size": "tab length",
+        "end": "high",
+        "value": 25,
+        "problems": [],
+        "triangles": 244,
+        "trianglesPass": true
+      },
+      {
+        "size": "tab width",
+        "end": "low",
+        "value": 15,
+        "problems": [],
+        "triangles": 244,
+        "trianglesPass": true
+      },
+      {
+        "size": "tab width",
+        "end": "high",
+        "value": 19,
+        "problems": [],
+        "triangles": 244,
+        "trianglesPass": true
+      },
+      {
+        "size": "opening width",
+        "end": "low",
+        "value": 20,
+        "problems": [],
+        "triangles": 244,
+        "trianglesPass": true
+      },
+      {
+        "size": "opening width",
+        "end": "high",
+        "value": 25,
+        "problems": [],
+        "triangles": 244,
+        "trianglesPass": true
+      }
+    ]
+  },
   "spec": {
     "file": "library/docs/specs/drink-can.md",
     "status": "draft 0.7, 2026-12-04",
@@ -2895,13 +3038,16 @@
     "sheetDamaged": {
       "models": 8
     },
+    "ends": {
+      "models": 16
+    },
     "near": {
-      "pixelsTall": 230.7,
+      "pixelsTall": 209.9,
       "distance": 0.6,
       "judgedAt": 0.6
     },
     "far": {
-      "pixelsTall": 13.8,
+      "pixelsTall": 12.6,
       "distance": 10,
       "judgedAt": 0.6
     }

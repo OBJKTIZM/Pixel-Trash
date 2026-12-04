@@ -29,6 +29,7 @@ try {
   results.views = {
     sheet: await shot("sheet", { view: "sheet" }),
     sheetDamaged: damage ? await shot("sheet-damaged", { view: "sheet", rows: [{ damage }] }) : null,
+    ends: results.ends.list.length ? await shot("ends", { view: "ends" }) : null,   // each ranged size at its low end (front) and high end (back)
   };
   // Every variant is in the sheets. Single views are kept only for the first variant and for variants the build knew by name.
   const slug = (t) => t.replace(/\W+/g, "-");
@@ -48,5 +49,5 @@ try {
   results.errors = c.errors;
   writeFileSync(join(dir, "results.json"), JSON.stringify(results, null, 2) + "\n");
   const pass = (k) => results.models.filter((m) => m[k]).length;
-  console.log(`${object}: ${results.models.length} models, triangles pass ${pass("trianglesPass")}, ${results.damaged.length} damaged, ranges broken ${results.ranges.broken} of ${results.ranges.tested}, errors ${c.errors.length}`);
+  console.log(`${object}: ${results.models.length} models, range ends broken ${results.ends.list.filter((e) => e.problems.length).length} of ${results.ends.list.length}${results.ends.anchor.length ? ` (and ${results.ends.anchor.length} problems with no size moved)` : ""}, triangles pass ${pass("trianglesPass")}, ${results.damaged.length} damaged, ranges broken ${results.ranges.broken} of ${results.ranges.tested}, errors ${c.errors.length}`);
 } finally { c.stop(); }

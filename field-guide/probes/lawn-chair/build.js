@@ -85,7 +85,7 @@ const armThickness = (design, t) => (design === "aluminum strip" ? 6 : t / 2);  
 // guess 17: how many straps. As many as fit side by side between the tubes, the leftover shared out as equal gaps.
 function straps(span, width) { const n = Math.floor(span / width); return { n, gap: (span - n * width) / n, pitch: span / n, width, span }; }
 
-export function build(spec, { variant, state = "open", damage = null, picks = {} }) {
+export function build(spec, { variant, state = "open", damage = null, sizes: picks = {} }) {
   const facts = spec.facts;
   const { sizes: s, material } = resolve(facts, variant, picks);
   const named = [];

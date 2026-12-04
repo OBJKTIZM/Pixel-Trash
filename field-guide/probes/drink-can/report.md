@@ -2,6 +2,7 @@
 
 - **Spec:** `library/docs/specs/drink-can.md`, status "draft 0.7, 2026-12-04", format 5
 - **Spec commit:** `55b9e32`, repo at `164d0af`. The spec, shared lists, map and template had no unsaved changes. The probe tools had unsaved changes from another session and were used as they were.
+- **Rerun** later on 2026-12-04, against the same spec, with the tools' new range ends check, sizes that override a variant's, and the two tool fixes this report asked for. The build changed only to take sizes.
 - **Built:** 8 variants × sealed and opened (16 models), plus "crushed from the side" on all 8. Probed 2026-12-04.
 - **Evidence:** `results.json` (every measurement), `shots/`. To redo: `node field-guide/probes/tools/run.mjs drink-can`, then `node field-guide/probes/drink-can/extra-shots.mjs`.
 - **Not read:** the spun profile recipe page. The spec names it, but a probe may only use the spec, the shared lists and the map's rules.
@@ -13,7 +14,7 @@ The revision closed most of the gaps. The biggest new problem: on four of the ei
 
 | Check | Result | Measured |
 |---|---|---|
-| Triangles (small: 100 to 300) | pass | 168 to 244. Damaged 264 to 340, under the 600 allowed. `results.json` marks 7 damaged models as failing: that is a tool mistake (see Tool suggestions). |
+| Triangles (small: 100 to 300) | pass | 168 to 244. Damaged 264 to 340, under the 600 allowed. |
 | Texture (small: 512, one set) | pass | 512, one texture set |
 | Sizes within 1 mm | fail for pull ring | Every measured size passes at the polygon's corners, except the pull ring's opening length: 31 mm against 19 (failure 2) |
 | Pivot at base center, front +Z | pass | Base at y = 0, centered. The label's middle faces +Z. |
@@ -23,11 +24,13 @@ The revision closed most of the gaps. The biggest new problem: on four of the ei
 | Damage keeps the texture layout | pass | All 8 damaged models cover the same texels as their whole models (0 differ) |
 | Variants from sizes alone | fail for 1 of 8 | Seven build from their facts. The early stay tab needs its name for its lid design (failure 3). |
 | Range corners | fail | The tab and opening fit on the lid at all 256 corners. 224 corners have a shape problem: 192 put the rim past the body, 64 have a flat ledge where the neck should be (32 have both). |
+| Range ends | fail for 3 of 16 | Each ranged size built at its low and high end, the rest as the standard can has them, and measured. Body diameter 50, neck height 0 and neck top diameter 66 break. See "Range ends". |
 
 Shots:
 - `sheet.png` (all variants; sealed in front, opened behind), `sheet-damaged.png`, `side.png` (all sealed, from the side).
 - `top-*` are the spec's hero angle (turn 20, tilt 60). `near-spec-hero-*` and `far-spec-hero.png` are that angle at 0.6 m and 10 m.
-- `hero-*`, `near.png` and `far-10m.png` are at the shared default tilt 30, because the tool doesn't read the spec's own angle.
+- `hero-*`, `near.png` and `far-10m.png` are now at the spec's hero angle too, since the tool reads it.
+- `ends.png`: each ranged size at its low end, then its high end, in the spec's order, from low down.
 - `bottom-*`, `texture.png`.
 
 ## What the numbers mean
@@ -46,6 +49,25 @@ Shots:
 On those four, the widest point of the model is the rim, not the body diameter. The slim can narrows by only 0.5 mm a side and then flares out, so must-have 2 ("modern cans narrow before the rim") doesn't read (`side.png`, fifth can). Sleek and slim inherit the standard neck top of 52.
 
 **Triangles.** A standard can is 244: bottom 36, foot 48, body 24, shoulder and neck 48, rim 72, lid 12, tab 4. Comfortably inside the small budget.
+
+## Range ends
+
+The specs promise that sizes fit together across their ranges. This builds each ranged size at both ends, one at a time, with every other size as the standard can has it. Shares follow: at body diameter 50 the foot, foot rise and dome shrink with it. Each model is then measured like the variants, and checked for parts that clash. A problem the standard can already has would be listed once, not at every end; it has none.
+
+| Size | Low end | High end |
+|---|---|---|
+| body diameter | **50: breaks.** The neck top (52) is wider than the body, so the can flares out to its rim like a cup, and the rim stands 4 mm past the body each side. | 70: fine |
+| height | 85: fine | 160: fine |
+| neck height | **0: breaks.** No neck to narrow in, so the body steps in to the 52 mm neck top on a flat ledge under the rim. Measured, the ring under the rim is the body (66 mm), not the neck top. | 20: fine |
+| neck top diameter | 48: fine | **66 (the body): breaks.** The rim stands 3 mm past the body all round. |
+| lid below rim | 3: fine | 7: fine |
+| tab length | 22: fine | 25: fine |
+| tab width | 15: fine | 19: fine |
+| opening width | 20: fine | 25: fine |
+
+All three are the corners' problems, met one size at a time: the neck top's range doesn't follow the body, and a neck height of 0 only works with a neck as wide as the body (as the flat top sets it). Suggestion 2 below covers both. In `ends.png` the first pair shows the cup shape; the third and fourth pairs show the ledge and the rim past the body.
+
+Every end stays inside the small class's triangles (196 to 244). The neck height 0 can drops to 196, since it has no neck rings.
 
 ## Guesses
 
@@ -159,5 +181,5 @@ Numbers 1 and 3 would fix the most visible problems.
 
 For whoever owns `field-guide/probes/tools/`; this probe changed none of them.
 
-1. `read-spec.mjs` looks for the words "twice the triangles" to find the damage budget. The shared lists now say "twice the top of their class's triangle range", so `damageFactor` comes out as 1 in every probe's `spec.json`, and damaged models are judged against the undamaged budget.
-2. `probe.html` draws every shot from the shared hero angle and ignores a spec's `exceptions: {hero angle: ...}`. `extra-shots.mjs` in this folder works around it.
+1. **Fixed.** `read-spec.mjs` looked for the words "twice the triangles" to find the damage budget. The shared lists now say "twice the top of their class's triangle range", so damaged models were judged against the undamaged budget.
+2. **Fixed.** `probe.html` drew every shot from the shared hero angle and ignored a spec's `exceptions: {hero angle: ...}`. `extra-shots.mjs` in this folder worked around it, and is no longer needed for that.

@@ -159,7 +159,7 @@ function plan(s, { aluminum }) {
 
 // ---------- Build ----------
 
-export function build(spec, { variant, state = "whole", damage = null, picks = {} }) {
+export function build(spec, { variant, state = "whole", damage = null, sizes: picks = {} }) {
   const facts = spec.facts;
   const r = resolve(facts, variant, picks), s = r.sizes, material = r.material;
   const own = facts.variants?.[variant] || {};

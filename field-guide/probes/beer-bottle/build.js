@@ -42,7 +42,7 @@ const LAYOUT = {
   broken: [0.8, 0.04, 0.86, 0.1], back: [0.9, 0.01, 0.99, 0.13],
 };
 
-export function build(spec, { variant, state = "sealed", damage = null, picks = {} }) {
+export function build(spec, { variant, state = "sealed", damage = null, sizes: picks = {} }) {
   const facts = spec.facts;
   const r = sized(facts, variant, picks), s = r.sizes;
   const named = [];

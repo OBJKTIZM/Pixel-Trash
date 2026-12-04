@@ -46,9 +46,9 @@ Each object's `build.js` is a module the probe page loads. `drink-can/build.js` 
 |---|---|
 | `damages` | A list of the damage names this probe builds, usually one: `["crushed from the side"]` |
 | `showcase` | Optional. The variants worth their own hero and top shots, when there are many. The sheets show every variant anyway. |
-| `build(spec, { variant, state, damage, picks })` | Makes one model. `spec` is `spec.json`. `picks` are sizes the range test sets. |
+| `build(spec, { variant, state, damage, sizes })` | Makes one model. `spec` is `spec.json`. `sizes` (in mm, optional) replace the variant's own, as the library browser's sliders and the range tests set them. |
 | `measure(model)` | Measures the model back from its mesh: `{ "size name": { value, part } }` in mm, or `{ corners, flats }` for a diameter on a polygon. |
-| `fits(spec, picks)` | Optional. Given one corner of the ranges, returns a list of problems in words, such as "no room for a neck". It is empty if the parts fit. |
+| `fits(spec, sizes)` | Optional. Given some sizes (one corner of the ranges, or one size at one end), returns a list of problems in words, such as "no room for a neck". It is empty if the parts fit. |
 
 `build` returns `{ group, canvas, texSize, material, sizes, named, frontUV, frontMesh }`:
 - `group` is a three.js group of named meshes, in metres, with the base at y = 0 and the front facing +Z.
@@ -57,7 +57,7 @@ Each object's `build.js` is a module the probe page loads. `drink-can/build.js` 
 - `named` lists every place the code had to know a variant by its name rather than its facts. Each entry fails "variants from sizes alone".
 - `frontUV` is the texture point that marks the front, and `frontMesh` is the mesh that holds it.
 
-`resolve(facts, variant, picks)` from `probe.js` works out one variant from the object and the variant's own block (spec format 3, where a variant can change anything). It returns:
+`resolve(facts, variant, sizes)` from `probe.js` works out one variant from the object and the variant's own block (spec format 3 and later, where a variant can change anything), with the sizes given on top. A size given replaces the variant's, and any share it had; shares of it follow it, so a smaller body diameter shrinks the foot with it. Pass the build's `sizes` straight to `resolve`. It returns:
 - `sizes`, in mm, with ratios worked out;
 - `material` and `era`;
 - `loose`, `fixed` and `switches`: part names, with the variant's additions and its `without` taken out;
@@ -90,6 +90,8 @@ Each check gives **pass**, **fail**, or **can't tell** (the spec doesn't say eno
 | Readable | Drawn at the hero angle, at the judging distance and at 10 m. Judged by eye; the shots are kept. |
 | Damage keeps the texture layout | The area each model covers on the texture, drawn at 128 by 128 and compared with the whole model's. |
 | Variants from sizes alone | Each variant built from its sizes. Fails where the code needs to know a variant by name. |
+| Range corners | Every corner of the ranges given to `fits`: which combinations leave parts that clash. Not built. |
+| Range ends | Each ranged size built at its low and high end, one at a time, the rest as the first variant has them. Each is measured like the variants and given to `fits`. A problem the first variant already has, with no size moved, is listed once as the anchor's, and each end lists only what it adds. `ends.png` shows them in pairs. |
 
 ## Camera
 

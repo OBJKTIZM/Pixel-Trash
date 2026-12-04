@@ -245,7 +245,7 @@ function meshOf(name, tris, material) {
 
 // ---------- The model ----------
 
-export function build(spec, { variant, state = "closed", damage = null, picks = {}, choose = {} }) {
+export function build(spec, { variant, state = "closed", damage = null, sizes: picks = {}, choose = {} }) {
   const facts = spec.facts;
   const r = resolve(facts, variant, picks);
   const s = { ...r.sizes };

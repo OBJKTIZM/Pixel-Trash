@@ -35,7 +35,7 @@ function layout(s) {
   return { R, H, sw, sh, Rb, rl, ro, lb, topY, earW, earD, earH, earY };
 }
 
-export function build(spec, { variant, state = "sealed", damage = null, picks = {} }) {
+export function build(spec, { variant, state = "sealed", damage = null, sizes: picks = {} }) {
   const { sizes: s, material, loose, fixed, switches } = sizesOf(spec, variant, picks);
   const o = { ...options };
   const named = [];   // every place the build had to know the variant by name

@@ -41,7 +41,7 @@ function plan(s) {
   return { t, rw, L, H, gripD, handleY, handleZ, rim, floor, bl, bw, fw, back, front, casterD, wheelW, casterHalf, baseY, bumperR, frontZ, rearZ, rearX, frontX, underY };
 }
 
-export function build(spec, { variant, state = "seat folded", damage = null, picks = {} }) {
+export function build(spec, { variant, state = "seat folded", damage = null, sizes: picks = {} }) {
   const facts = spec.facts;
   const v = resolve(facts, variant, picks);
   const s = v.sizes, p = plan(s);

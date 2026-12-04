@@ -162,7 +162,7 @@ function flatSheet(d, add) {
   }
 }
 
-export function build(spec, { variant, state, damage = null, picks = {} }) {
+export function build(spec, { variant, state, damage = null, sizes: picks = {} }) {
   const facts = spec.facts;
   const r = resolve(facts, variant, picks), s = r.sizes;
   state ??= r.states[0];
