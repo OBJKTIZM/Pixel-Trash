@@ -1,0 +1,1826 @@
+{
+  "spec": {
+    "file": "library/docs/specs/drink-can.md",
+    "status": "draft 0.5, 2026-12-03",
+    "specCommit": "8da4283",
+    "head": "8d271e8",
+    "specSaved": true,
+    "sharedSaved": {
+      "library/docs/shared-lists.md": true,
+      "library/docs/map.md": true,
+      "library/docs/specs/template.md": true
+    }
+  },
+  "models": [
+    {
+      "variant": "standard 12 oz",
+      "state": "sealed",
+      "material": "aluminum",
+      "triangles": 232,
+      "budget": {
+        "class": "small",
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "aluminum"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 33,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "body diameter",
+            "want": 66,
+            "corners": 66,
+            "flats": 63.75,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 122,
+            "got": 122,
+            "pass": true
+          },
+          {
+            "name": "neck height",
+            "want": 18,
+            "got": 18,
+            "pass": true
+          },
+          {
+            "name": "neck top diameter",
+            "want": 52,
+            "corners": 52,
+            "flats": 50.23,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "lid below rim",
+            "want": 6,
+            "got": 6,
+            "pass": true
+          },
+          {
+            "name": "foot diameter",
+            "want": 48.18,
+            "corners": 48.18,
+            "flats": 46.54,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "tab length",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "tab"
+          },
+          {
+            "name": "tab width",
+            "want": 16,
+            "got": 16,
+            "pass": true,
+            "part": "tab"
+          }
+        ],
+        "notMeasured": [
+          "opening width",
+          "opening length"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 216",
+        "tab 16"
+      ]
+    },
+    {
+      "variant": "standard 12 oz",
+      "state": "opened",
+      "material": "aluminum",
+      "triangles": 232,
+      "budget": {
+        "class": "small",
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "aluminum"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 33,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "body diameter",
+            "want": 66,
+            "corners": 66,
+            "flats": 63.75,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 122,
+            "got": 122,
+            "pass": true
+          },
+          {
+            "name": "neck height",
+            "want": 18,
+            "got": 18,
+            "pass": true
+          },
+          {
+            "name": "neck top diameter",
+            "want": 52,
+            "corners": 52,
+            "flats": 50.23,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "lid below rim",
+            "want": 6,
+            "got": 6,
+            "pass": true
+          },
+          {
+            "name": "foot diameter",
+            "want": 48.18,
+            "corners": 48.18,
+            "flats": 46.54,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "tab length",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "tab"
+          },
+          {
+            "name": "tab width",
+            "want": 16,
+            "got": 16,
+            "pass": true,
+            "part": "tab"
+          },
+          {
+            "name": "opening width",
+            "want": 22,
+            "got": 22,
+            "pass": true,
+            "part": "printed"
+          },
+          {
+            "name": "opening length",
+            "want": 19,
+            "got": 19,
+            "pass": true,
+            "part": "printed"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "body 216",
+        "tab 16"
+      ]
+    },
+    {
+      "variant": "330 ml",
+      "state": "sealed",
+      "material": "aluminum",
+      "triangles": 232,
+      "budget": {
+        "class": "small",
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "aluminum"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 33,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "body diameter",
+            "want": 66,
+            "corners": 66,
+            "flats": 63.75,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 115,
+            "got": 115,
+            "pass": true
+          },
+          {
+            "name": "neck height",
+            "want": 18,
+            "got": 18,
+            "pass": true
+          },
+          {
+            "name": "neck top diameter",
+            "want": 52,
+            "corners": 52,
+            "flats": 50.23,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "lid below rim",
+            "want": 6,
+            "got": 6,
+            "pass": true
+          },
+          {
+            "name": "foot diameter",
+            "want": 48.18,
+            "corners": 48.18,
+            "flats": 46.54,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "tab length",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "tab"
+          },
+          {
+            "name": "tab width",
+            "want": 16,
+            "got": 16,
+            "pass": true,
+            "part": "tab"
+          }
+        ],
+        "notMeasured": [
+          "opening width",
+          "opening length"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 216",
+        "tab 16"
+      ]
+    },
+    {
+      "variant": "330 ml",
+      "state": "opened",
+      "material": "aluminum",
+      "triangles": 232,
+      "budget": {
+        "class": "small",
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "aluminum"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 33,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "body diameter",
+            "want": 66,
+            "corners": 66,
+            "flats": 63.75,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 115,
+            "got": 115,
+            "pass": true
+          },
+          {
+            "name": "neck height",
+            "want": 18,
+            "got": 18,
+            "pass": true
+          },
+          {
+            "name": "neck top diameter",
+            "want": 52,
+            "corners": 52,
+            "flats": 50.23,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "lid below rim",
+            "want": 6,
+            "got": 6,
+            "pass": true
+          },
+          {
+            "name": "foot diameter",
+            "want": 48.18,
+            "corners": 48.18,
+            "flats": 46.54,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "tab length",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "tab"
+          },
+          {
+            "name": "tab width",
+            "want": 16,
+            "got": 16,
+            "pass": true,
+            "part": "tab"
+          },
+          {
+            "name": "opening width",
+            "want": 22,
+            "got": 22,
+            "pass": true,
+            "part": "printed"
+          },
+          {
+            "name": "opening length",
+            "want": 19,
+            "got": 19,
+            "pass": true,
+            "part": "printed"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "body 216",
+        "tab 16"
+      ]
+    },
+    {
+      "variant": "sleek 12 oz",
+      "state": "sealed",
+      "material": "aluminum",
+      "triangles": 232,
+      "budget": {
+        "class": "small",
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "aluminum"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 28.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "body diameter",
+            "want": 57,
+            "corners": 57,
+            "flats": 55.06,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 155,
+            "got": 155,
+            "pass": true
+          },
+          {
+            "name": "neck height",
+            "want": 18,
+            "got": 18,
+            "pass": true
+          },
+          {
+            "name": "neck top diameter",
+            "want": 52,
+            "corners": 52,
+            "flats": 50.23,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "lid below rim",
+            "want": 6,
+            "got": 6,
+            "pass": true
+          },
+          {
+            "name": "foot diameter",
+            "want": 41.61,
+            "corners": 41.61,
+            "flats": 40.19,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "tab length",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "tab"
+          },
+          {
+            "name": "tab width",
+            "want": 16,
+            "got": 16,
+            "pass": true,
+            "part": "tab"
+          }
+        ],
+        "notMeasured": [
+          "opening width",
+          "opening length"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 216",
+        "tab 16"
+      ]
+    },
+    {
+      "variant": "sleek 12 oz",
+      "state": "opened",
+      "material": "aluminum",
+      "triangles": 232,
+      "budget": {
+        "class": "small",
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "aluminum"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 28.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "body diameter",
+            "want": 57,
+            "corners": 57,
+            "flats": 55.06,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 155,
+            "got": 155,
+            "pass": true
+          },
+          {
+            "name": "neck height",
+            "want": 18,
+            "got": 18,
+            "pass": true
+          },
+          {
+            "name": "neck top diameter",
+            "want": 52,
+            "corners": 52,
+            "flats": 50.23,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "lid below rim",
+            "want": 6,
+            "got": 6,
+            "pass": true
+          },
+          {
+            "name": "foot diameter",
+            "want": 41.61,
+            "corners": 41.61,
+            "flats": 40.19,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "tab length",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "tab"
+          },
+          {
+            "name": "tab width",
+            "want": 16,
+            "got": 16,
+            "pass": true,
+            "part": "tab"
+          },
+          {
+            "name": "opening width",
+            "want": 22,
+            "got": 22,
+            "pass": true,
+            "part": "printed"
+          },
+          {
+            "name": "opening length",
+            "want": 19,
+            "got": 19,
+            "pass": true,
+            "part": "printed"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "body 216",
+        "tab 16"
+      ]
+    },
+    {
+      "variant": "tall 16 oz",
+      "state": "sealed",
+      "material": "aluminum",
+      "triangles": 232,
+      "budget": {
+        "class": "small",
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "aluminum"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 33,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "body diameter",
+            "want": 66,
+            "corners": 66,
+            "flats": 63.75,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 157,
+            "got": 157,
+            "pass": true
+          },
+          {
+            "name": "neck height",
+            "want": 18,
+            "got": 18,
+            "pass": true
+          },
+          {
+            "name": "neck top diameter",
+            "want": 52,
+            "corners": 52,
+            "flats": 50.23,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "lid below rim",
+            "want": 6,
+            "got": 6,
+            "pass": true
+          },
+          {
+            "name": "foot diameter",
+            "want": 48.18,
+            "corners": 48.18,
+            "flats": 46.54,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "tab length",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "tab"
+          },
+          {
+            "name": "tab width",
+            "want": 16,
+            "got": 16,
+            "pass": true,
+            "part": "tab"
+          }
+        ],
+        "notMeasured": [
+          "opening width",
+          "opening length"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 216",
+        "tab 16"
+      ]
+    },
+    {
+      "variant": "tall 16 oz",
+      "state": "opened",
+      "material": "aluminum",
+      "triangles": 232,
+      "budget": {
+        "class": "small",
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "aluminum"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 33,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "body diameter",
+            "want": 66,
+            "corners": 66,
+            "flats": 63.75,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 157,
+            "got": 157,
+            "pass": true
+          },
+          {
+            "name": "neck height",
+            "want": 18,
+            "got": 18,
+            "pass": true
+          },
+          {
+            "name": "neck top diameter",
+            "want": 52,
+            "corners": 52,
+            "flats": 50.23,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "lid below rim",
+            "want": 6,
+            "got": 6,
+            "pass": true
+          },
+          {
+            "name": "foot diameter",
+            "want": 48.18,
+            "corners": 48.18,
+            "flats": 46.54,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "tab length",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "tab"
+          },
+          {
+            "name": "tab width",
+            "want": 16,
+            "got": 16,
+            "pass": true,
+            "part": "tab"
+          },
+          {
+            "name": "opening width",
+            "want": 22,
+            "got": 22,
+            "pass": true,
+            "part": "printed"
+          },
+          {
+            "name": "opening length",
+            "want": 19,
+            "got": 19,
+            "pass": true,
+            "part": "printed"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "body 216",
+        "tab 16"
+      ]
+    },
+    {
+      "variant": "slim 250 ml",
+      "state": "sealed",
+      "material": "aluminum",
+      "triangles": 232,
+      "budget": {
+        "class": "small",
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "aluminum"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 26.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "body diameter",
+            "want": 53,
+            "corners": 53,
+            "flats": 51.19,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 134,
+            "got": 134,
+            "pass": true
+          },
+          {
+            "name": "neck height",
+            "want": 18,
+            "got": 18,
+            "pass": true
+          },
+          {
+            "name": "neck top diameter",
+            "want": 52,
+            "corners": 52,
+            "flats": 50.23,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "lid below rim",
+            "want": 6,
+            "got": 6,
+            "pass": true
+          },
+          {
+            "name": "foot diameter",
+            "want": 38.69,
+            "corners": 38.69,
+            "flats": 37.37,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "tab length",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "tab"
+          },
+          {
+            "name": "tab width",
+            "want": 16,
+            "got": 16,
+            "pass": true,
+            "part": "tab"
+          }
+        ],
+        "notMeasured": [
+          "opening width",
+          "opening length"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 216",
+        "tab 16"
+      ]
+    },
+    {
+      "variant": "slim 250 ml",
+      "state": "opened",
+      "material": "aluminum",
+      "triangles": 232,
+      "budget": {
+        "class": "small",
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "aluminum"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 26.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "body diameter",
+            "want": 53,
+            "corners": 53,
+            "flats": 51.19,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 134,
+            "got": 134,
+            "pass": true
+          },
+          {
+            "name": "neck height",
+            "want": 18,
+            "got": 18,
+            "pass": true
+          },
+          {
+            "name": "neck top diameter",
+            "want": 52,
+            "corners": 52,
+            "flats": 50.23,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "lid below rim",
+            "want": 6,
+            "got": 6,
+            "pass": true
+          },
+          {
+            "name": "foot diameter",
+            "want": 38.69,
+            "corners": 38.69,
+            "flats": 37.37,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "tab length",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "tab"
+          },
+          {
+            "name": "tab width",
+            "want": 16,
+            "got": 16,
+            "pass": true,
+            "part": "tab"
+          },
+          {
+            "name": "opening width",
+            "want": 22,
+            "got": 22,
+            "pass": true,
+            "part": "printed"
+          },
+          {
+            "name": "opening length",
+            "want": 19,
+            "got": 19,
+            "pass": true,
+            "part": "printed"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "body 216",
+        "tab 16"
+      ]
+    },
+    {
+      "variant": "stay tab",
+      "state": "sealed",
+      "material": "aluminum",
+      "triangles": 232,
+      "budget": {
+        "class": "small",
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "aluminum"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 33,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "body diameter",
+            "want": 66,
+            "corners": 66,
+            "flats": 63.75,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 122,
+            "got": 122,
+            "pass": true
+          },
+          {
+            "name": "neck height",
+            "want": 18,
+            "got": 18,
+            "pass": true
+          },
+          {
+            "name": "neck top diameter",
+            "want": 52,
+            "corners": 52,
+            "flats": 50.23,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "lid below rim",
+            "want": 6,
+            "got": 6,
+            "pass": true
+          },
+          {
+            "name": "foot diameter",
+            "want": 48.18,
+            "corners": 48.18,
+            "flats": 46.54,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "tab length",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "tab"
+          },
+          {
+            "name": "tab width",
+            "want": 16,
+            "got": 16,
+            "pass": true,
+            "part": "tab"
+          }
+        ],
+        "notMeasured": [
+          "opening width",
+          "opening length"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 216",
+        "tab 16"
+      ]
+    },
+    {
+      "variant": "stay tab",
+      "state": "opened",
+      "material": "aluminum",
+      "triangles": 232,
+      "budget": {
+        "class": "small",
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "aluminum"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 33,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "body diameter",
+            "want": 66,
+            "corners": 66,
+            "flats": 63.75,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 122,
+            "got": 122,
+            "pass": true
+          },
+          {
+            "name": "neck height",
+            "want": 18,
+            "got": 18,
+            "pass": true
+          },
+          {
+            "name": "neck top diameter",
+            "want": 52,
+            "corners": 52,
+            "flats": 50.23,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "lid below rim",
+            "want": 6,
+            "got": 6,
+            "pass": true
+          },
+          {
+            "name": "foot diameter",
+            "want": 48.18,
+            "corners": 48.18,
+            "flats": 46.54,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "tab length",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "tab"
+          },
+          {
+            "name": "tab width",
+            "want": 16,
+            "got": 16,
+            "pass": true,
+            "part": "tab"
+          },
+          {
+            "name": "opening width",
+            "want": 22,
+            "got": 22,
+            "pass": true,
+            "part": "printed"
+          },
+          {
+            "name": "opening length",
+            "want": 19,
+            "got": 19,
+            "pass": true,
+            "part": "printed"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "body 216",
+        "tab 16"
+      ]
+    },
+    {
+      "variant": "pull ring",
+      "state": "sealed",
+      "material": "steel",
+      "triangles": 252,
+      "budget": {
+        "class": "small",
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "steel"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 33,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "body diameter",
+            "want": 66,
+            "corners": 66,
+            "flats": 63.75,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 122,
+            "got": 122,
+            "pass": true
+          },
+          {
+            "name": "neck height",
+            "want": 18,
+            "got": 18,
+            "pass": true
+          },
+          {
+            "name": "neck top diameter",
+            "want": 62,
+            "corners": 62,
+            "flats": 59.89,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "lid below rim",
+            "want": 6,
+            "got": 6,
+            "pass": true
+          },
+          {
+            "name": "foot diameter",
+            "want": 48.18,
+            "corners": 48.18,
+            "flats": 46.54,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "tab length",
+            "want": 25,
+            "got": 16,
+            "pass": false,
+            "part": "pull ring"
+          },
+          {
+            "name": "tab width",
+            "want": 16,
+            "got": 13.86,
+            "pass": false,
+            "part": "pull ring"
+          }
+        ],
+        "notMeasured": [
+          "opening width",
+          "opening length"
+        ]
+      },
+      "named": [
+        "pull ring: the ring replaces the stay tab, and its size and shape are not given"
+      ],
+      "parts": [
+        "body 216",
+        "pull ring 36"
+      ]
+    },
+    {
+      "variant": "pull ring",
+      "state": "opened",
+      "material": "steel",
+      "triangles": 216,
+      "budget": {
+        "class": "small",
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "steel"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 33,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "body diameter",
+            "want": 66,
+            "corners": 66,
+            "flats": 63.75,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 122,
+            "got": 122,
+            "pass": true
+          },
+          {
+            "name": "neck height",
+            "want": 18,
+            "got": 18,
+            "pass": true
+          },
+          {
+            "name": "neck top diameter",
+            "want": 62,
+            "corners": 62,
+            "flats": 59.89,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "lid below rim",
+            "want": 6,
+            "got": 6,
+            "pass": true
+          },
+          {
+            "name": "foot diameter",
+            "want": 48.18,
+            "corners": 48.18,
+            "flats": 46.54,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "opening width",
+            "want": 22,
+            "got": 22,
+            "pass": true,
+            "part": "printed"
+          },
+          {
+            "name": "opening length",
+            "want": 19,
+            "got": 19,
+            "pass": true,
+            "part": "printed"
+          }
+        ],
+        "notMeasured": [
+          "tab length",
+          "tab width"
+        ]
+      },
+      "named": [
+        "pull ring: the ring replaces the stay tab, and its size and shape are not given"
+      ],
+      "parts": [
+        "body 216"
+      ]
+    },
+    {
+      "variant": "flat top",
+      "state": "sealed",
+      "material": "steel",
+      "triangles": 168,
+      "budget": {
+        "class": "small",
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "steel"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 33,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "body diameter",
+            "want": 66,
+            "corners": 66,
+            "flats": 63.75,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 122,
+            "got": 122,
+            "pass": true
+          },
+          {
+            "name": "neck height",
+            "want": 0,
+            "got": 0,
+            "pass": true
+          },
+          {
+            "name": "neck top diameter",
+            "want": 52,
+            "corners": 66,
+            "flats": 63.75,
+            "passCorners": false,
+            "passFlats": false
+          },
+          {
+            "name": "lid below rim",
+            "want": 6,
+            "got": 6,
+            "pass": true
+          },
+          {
+            "name": "foot diameter",
+            "want": 48.18,
+            "corners": 48.18,
+            "flats": 46.54,
+            "passCorners": true,
+            "passFlats": false
+          }
+        ],
+        "notMeasured": [
+          "tab length",
+          "tab width",
+          "opening width",
+          "opening length"
+        ]
+      },
+      "named": [
+        "flat top: no tab (the must-haves override says so in prose, but the block still lists the stay tab)"
+      ],
+      "parts": [
+        "body 168"
+      ]
+    },
+    {
+      "variant": "flat top",
+      "state": "opened",
+      "material": "steel",
+      "triangles": 168,
+      "budget": {
+        "class": "small",
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "steel"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 33,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "body diameter",
+            "want": 66,
+            "corners": 66,
+            "flats": 63.75,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 122,
+            "got": 122,
+            "pass": true
+          },
+          {
+            "name": "neck height",
+            "want": 0,
+            "got": 0,
+            "pass": true
+          },
+          {
+            "name": "neck top diameter",
+            "want": 52,
+            "corners": 66,
+            "flats": 63.75,
+            "passCorners": false,
+            "passFlats": false
+          },
+          {
+            "name": "lid below rim",
+            "want": 6,
+            "got": 6,
+            "pass": true
+          },
+          {
+            "name": "foot diameter",
+            "want": 48.18,
+            "corners": 48.18,
+            "flats": 46.54,
+            "passCorners": true,
+            "passFlats": false
+          }
+        ],
+        "notMeasured": [
+          "tab length",
+          "tab width",
+          "opening width",
+          "opening length"
+        ]
+      },
+      "named": [
+        "flat top: no tab (the must-haves override says so in prose, but the block still lists the stay tab)",
+        "flat top: two punched holes, sizes and places not given"
+      ],
+      "parts": [
+        "body 168"
+      ]
+    }
+  ],
+  "damaged": [
+    {
+      "damage": "crushed from the side",
+      "variant": "standard 12 oz",
+      "triangles": 328,
+      "budget": {
+        "class": "small",
+        "lo": 100,
+        "hi": 600,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 14302,
+        "onlyWhole": 0,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "crushed from the side",
+      "variant": "330 ml",
+      "triangles": 328,
+      "budget": {
+        "class": "small",
+        "lo": 100,
+        "hi": 600,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 14302,
+        "onlyWhole": 0,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "crushed from the side",
+      "variant": "sleek 12 oz",
+      "triangles": 328,
+      "budget": {
+        "class": "small",
+        "lo": 100,
+        "hi": 600,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 14302,
+        "onlyWhole": 0,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "crushed from the side",
+      "variant": "tall 16 oz",
+      "triangles": 328,
+      "budget": {
+        "class": "small",
+        "lo": 100,
+        "hi": 600,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 14302,
+        "onlyWhole": 0,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "crushed from the side",
+      "variant": "slim 250 ml",
+      "triangles": 328,
+      "budget": {
+        "class": "small",
+        "lo": 100,
+        "hi": 600,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 14302,
+        "onlyWhole": 0,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "crushed from the side",
+      "variant": "stay tab",
+      "triangles": 328,
+      "budget": {
+        "class": "small",
+        "lo": 100,
+        "hi": 600,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 14302,
+        "onlyWhole": 0,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "crushed from the side",
+      "variant": "pull ring",
+      "triangles": 348,
+      "budget": {
+        "class": "small",
+        "lo": 100,
+        "hi": 600,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 14520,
+        "onlyWhole": 0,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "crushed from the side",
+      "variant": "flat top",
+      "triangles": 264,
+      "budget": {
+        "class": "small",
+        "lo": 100,
+        "hi": 600,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 11632,
+        "onlyWhole": 0,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    }
+  ],
+  "ranges": {
+    "tested": 256,
+    "broken": 0,
+    "examples": []
+  },
+  "views": {
+    "sheet": {
+      "models": 16
+    },
+    "sheetDamaged": {
+      "models": 8
+    },
+    "near": {
+      "pixelsTall": 230.7,
+      "distance": 0.6,
+      "judgedAt": 0.6
+    },
+    "far": {
+      "pixelsTall": 13.8,
+      "distance": 10,
+      "judgedAt": 0.6
+    }
+  },
+  "errors": []
+}

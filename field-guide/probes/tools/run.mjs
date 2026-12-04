@@ -1,0 +1,51 @@
+// Runs one probe in headless Chrome: saves results.json and the screenshots in probes/<object>/.
+// Usage: node field-guide/probes/tools/run.mjs drink-can      (run read-spec.mjs first)
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { start, root } from "../../tools/chrome.mjs";
+
+const object = process.argv[2];
+if (!object) { console.error("Name the object, like: drink-can"); process.exit(1); }
+const dir = join(root, "probes", object), shots = join(dir, "shots");
+mkdirSync(shots, { recursive: true });
+
+const c = await start();
+try {
+  await c.view(1920, 1080);
+  await c.call("Page.navigate", { url: `http://localhost:${c.port}/probes/tools/probe.html?object=${object}` });
+  if (!(await c.until("window.probe && window.probe.ready", 30))) throw new Error(`the probe page didn't start: ${c.errors.join("; ")}`);
+
+  const results = await c.ev("window.probe.results()");
+  const variants = [...new Set(results.models.map((m) => m.variant))], states = [...new Set(results.models.map((m) => m.state))];
+  const first = variants[0], damage = results.damaged[0]?.damage;
+  const shot = async (name, opts, clip) => {
+    const info = await c.ev(`window.probe.show(${JSON.stringify(opts)})`);
+    await c.shot(join(shots, `${name}.png`), clip ? { clip: { ...clip, scale: 1 } } : {});
+    return info;
+  };
+  const centre = (w, h) => ({ x: (1920 - w) / 2, y: (1080 - h) / 2, width: w, height: h });
+
+  results.views = {
+    sheet: await shot("sheet", { view: "sheet" }),
+    sheetDamaged: damage ? await shot("sheet-damaged", { view: "sheet", rows: [{ damage }] }) : null,
+  };
+  // Every variant is in the sheets. Single views are kept only for the first variant and for variants the build knew by name.
+  const slug = (t) => t.replace(/\W+/g, "-");
+  const showcase = await c.ev("window.probe.showcase");   // an object may name the variants worth a single view
+  const own = [...new Set([first, ...(showcase || results.models.filter((m) => m.named.length).map((m) => m.variant))])];
+  for (const v of own) for (const s of states) {
+    await shot(`hero-${slug(v)}-${slug(s)}`, { variant: v, state: s }, centre(900, 900));
+    await shot(`top-${slug(v)}-${slug(s)}`, { variant: v, state: s, tilt: 60 }, centre(900, 900));   // the top from higher up
+  }
+  if (damage) await shot(`hero-${slug(first)}-${slug(damage)}`, { variant: first, damage }, centre(900, 900));
+  // The judging distance and 10 m: a crop of the full 1920 by 1080 frame, at its real pixel size.
+  results.views.near = await shot("near", { variant: first, view: "near" }, centre(480, 360));
+  results.views.far = await shot("far-10m", { variant: first, view: "far" }, centre(160, 120));
+  const tex = await c.ev(`window.probe.texture(${JSON.stringify({ variant: first, state: states.at(-1) })})`);
+  writeFileSync(join(shots, "texture.png"), Buffer.from(tex.split(",")[1], "base64"));
+
+  results.errors = c.errors;
+  writeFileSync(join(dir, "results.json"), JSON.stringify(results, null, 2) + "\n");
+  const pass = (k) => results.models.filter((m) => m[k]).length;
+  console.log(`${object}: ${results.models.length} models, triangles pass ${pass("trianglesPass")}, ${results.damaged.length} damaged, ranges broken ${results.ranges.broken} of ${results.ranges.tested}, errors ${c.errors.length}`);
+} finally { c.stop(); }

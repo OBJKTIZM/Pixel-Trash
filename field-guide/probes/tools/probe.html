@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Probe</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #9a9a96; font: 14px/1.4 system-ui, sans-serif; color: #222; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  #note { position: fixed; left: 12px; bottom: 10px; color: #333; }
+  #controls { position: fixed; left: 16px; top: 14px; }
+  #controls div { margin-bottom: 6px; }
+  #controls span { color: #555; display: inline-block; width: 64px; }
+  #controls button { font: inherit; background: none; border: 0; padding: 2px 6px; color: #444; cursor: pointer; }
+  #controls button.on { color: #000; text-decoration: underline; text-underline-offset: 4px; }
+  canvas { cursor: grab; }
+</style>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="controls" hidden></div>
+<div id="note"></div>
+<script type="importmap">{ "imports": { "three": "../../site/vendor/three-0.187.0/three.module.js" } }</script>
+<script type="module">
+// Builds, measures and draws one object's probe models. ?object=drink-can
+// window.probe.results() returns every measurement; window.probe.show({...}) draws one view for a screenshot.
+import * as P from "./probe.js";
+const { THREE } = P;
+const object = new URLSearchParams(location.search).get("object") || "drink-can";
+const spec = await (await fetch(`../${object}/spec.json`, { cache: "no-store" })).json();
+const kit = await import(`../${object}/build.js`);
+const { renderer } = P.stage(document.getElementById("view"));
+const facts = spec.facts, variants = Object.keys(facts.variants || { only: {} }), states = facts["each variant"] || ["whole"];
+const within = 1;   // mm, the map's rule
+
+function budget(variant, damaged) {
+  const c = spec.shared.classTable[spec.classes[variant].class];
+  const [lo, hi] = c.triangles;
+  return { class: spec.classes[variant].class, lo, hi: damaged ? hi * spec.shared.damageFactor : hi, texture: c.texture, judgedAt: c.judgedAt };
+}
+
+function sizeCheck(measured, expected) {
+  const rows = [];
+  for (const [name, m] of Object.entries(measured)) {
+    const want = expected[name];
+    if (want == null) { rows.push({ name, info: m.part ?? m.value }); continue; }
+    if ("corners" in m) rows.push({ name, want, corners: +m.corners.toFixed(2), flats: +m.flats.toFixed(2), passCorners: Math.abs(m.corners - want) <= within, passFlats: Math.abs(m.flats - want) <= within });
+    else rows.push({ name, want, got: +m.value.toFixed(2), pass: Math.abs(m.value - want) <= within, part: m.part });
+  }
+  const missing = Object.keys(expected).filter((k) => !(k in measured));
+  return { rows, notMeasured: missing };
+}
+
+// Where on the model the front point of the texture lands: found inside the triangle that holds it.
+function frontCheck(group, uv, frontMesh = "body") {
+  const mesh = group.getObjectByName(frontMesh), u = mesh.geometry.attributes.uv, p = mesh.geometry.attributes.position;
+  const idx = mesh.geometry.index.array;
+  for (let t = 0; t < idx.length; t += 3) {
+    const [a, b, c] = [idx[t], idx[t + 1], idx[t + 2]];
+    const A = [u.getX(a), u.getY(a)], B = [u.getX(b), u.getY(b)], C = [u.getX(c), u.getY(c)];
+    const area = (P, Q, R) => (Q[0] - P[0]) * (R[1] - P[1]) - (Q[1] - P[1]) * (R[0] - P[0]);
+    const whole = area(A, B, C);
+    if (Math.abs(whole) < 1e-12) continue;
+    const w = [area(B, C, uv), area(C, A, uv), area(A, B, uv)].map((k) => k / whole);
+    if (w.some((k) => k < -1e-9)) continue;
+    const at = (axis) => w[0] * p[`get${axis}`](a) + w[1] * p[`get${axis}`](b) + w[2] * p[`get${axis}`](c);
+    const x = at("X"), z = at("Z");
+    return { x: +(x * 1000).toFixed(2), z: +(z * 1000).toFixed(2), pass: z > 0 && Math.abs(x) < 1e-3 };
+  }
+  return { pass: false, note: "the front point isn't on the front mesh" };
+}
+
+function results() {
+  const models = [];
+  for (const variant of variants) for (const state of states) {
+    const m = kit.build(spec, { variant, state });
+    const b = P.box(m.group), bud = budget(variant, false), tris = P.triangles(m.group);
+    models.push({
+      variant, state, material: m.material, triangles: tris, budget: bud, trianglesPass: tris >= bud.lo && tris <= bud.hi,
+      texture: m.texSize, texturePass: m.texSize <= bud.texture, materials: P.materials(m.group).length, materialNames: P.materials(m.group).map((x) => x.name),
+      pivot: { minY: +(b.min.y * 1000).toFixed(3), centerX: +((b.min.x + b.max.x) * 500).toFixed(3), centerZ: +((b.min.z + b.max.z) * 500).toFixed(3) },
+      front: frontCheck(m.group, m.frontUV, m.frontMesh), sizes: sizeCheck(kit.measure(m), m.sizes), named: m.named,
+      parts: m.group.children.map((c) => `${c.name} ${P.triangles(c)}`),
+    });
+  }
+  const damaged = [];
+  for (const damage of kit.damages) for (const variant of variants) {
+    const whole = kit.build(spec, { variant, state: states[0] }), hurt = kit.build(spec, { variant, state: states[0], damage });
+    const tris = P.triangles(hurt.group), bud = budget(variant, true), layout = P.maskDiff(P.uvMask(whole.group), P.uvMask(hurt.group));
+    damaged.push({ damage, variant, triangles: tris, budget: bud, trianglesPass: tris <= bud.hi, layout, layoutPass: layout.onlyDamaged === 0 });   // pass: the damage uses no texels the whole model doesn't
+  }
+  const ranges = [];
+  if (kit.fits) {   // every corner of the ranges that have them
+    const names = Object.keys(facts.shape.sizes).filter((k) => facts.shape.sizes[k].range);
+    const base = P.resolve(facts, null).sizes;
+    for (let mask = 0; mask < 1 << names.length; mask++) {
+      const picks = {};
+      names.forEach((n, i) => { const r = P.rangeOf(facts, n, { ...base, ...picks }); picks[n] = r[(mask >> i) & 1]; });
+      names.forEach((n) => { const r = P.rangeOf(facts, n, { ...base, ...picks }); picks[n] = Math.min(Math.max(picks[n], r[0]), r[1]); });
+      const problems = kit.fits(spec, picks);
+      if (problems.length) ranges.push({ picks, problems });
+    }
+    ranges.total = 1 << names.length;
+  }
+  return { spec: { file: spec.spec, status: spec.status, specCommit: spec.specCommit, head: spec.head, specSaved: spec.specSaved, sharedSaved: spec.sharedSaved }, models, damaged, ranges: { tested: 1 << Object.keys(facts.shape.sizes).filter((k) => facts.shape.sizes[k].range).length, broken: ranges.length, examples: ranges.slice(0, 40) } };
+}
+
+// view: "hero" fills the frame; "near" is the judging distance; "far" is 10 m; "sheet" lays out every variant in rows.
+function show({ variant = variants[0], state = states[0], damage = null, view = "hero", width = 1920, height = 1080, rows, tilt, turn } = {}) {
+  const hero = { ...spec.shared.hero, ...(tilt != null ? { tilt } : {}), ...(turn != null ? { turn } : {}) }, list = [];
+  if (view === "sheet") {
+    const rowList = rows || states.map((st) => ({ state: st }));
+    let z = 0;
+    for (const row of rowList) {
+      let x = 0;
+      for (const v of variants) {
+        const m = kit.build(spec, { variant: v, state: row.state || states[0], damage: row.damage || null });
+        const b = P.box(m.group), w = b.max.x - b.min.x;
+        m.group.position.set(x + w / 2, 0, z);
+        x += w + 0.03;
+        list.push(m.group);
+      }
+      z -= 0.16;
+    }
+    const all = new THREE.Group(); list.forEach((g) => all.add(g));
+    const b = P.box(all), c = b.getCenter(new THREE.Vector3());
+    all.position.x -= c.x; all.position.z -= c.z;
+    P.look(new THREE.Vector3(0, (b.max.y) / 2, 0), { turn: hero.turn, tilt: hero.tilt, fit: P.box(all), width, height });
+    P.draw([all]);
+    return { models: list.length };
+  }
+  const m = kit.build(spec, { variant, state, damage });
+  const b = P.box(m.group), target = b.getCenter(new THREE.Vector3());
+  const bud = budget(variant, !!damage);
+  const distance = view === "near" ? bud.judgedAt : view === "far" ? 10 : null;
+  P.look(target, { turn: hero.turn, tilt: hero.tilt, distance, fit: b, width, height });
+  P.draw([m.group]);
+  if (view === "texture") return { texture: m.canvas.toDataURL() };
+  return { pixelsTall: +P.screenHeight(m.group, height).toFixed(1), distance, judgedAt: bud.judgedAt };
+}
+
+function texture({ variant = variants[0], state = states[0] } = {}) { return kit.build(spec, { variant, state }).canvas.toDataURL("image/png"); }
+
+window.probe = { results, show, texture, showcase: kit.showcase ?? null, ready: true };
+// For looking at the models by hand: pick a variant, state, damage and view; drag to turn. Headless runs don't use this.
+const pick = { variant: variants[0], state: states[0], damage: null, view: "hero", turn: spec.shared.hero.turn, tilt: spec.shared.hero.tilt };
+const views = { hero: "Hero angle", top: "From above", near: `At ${spec.shared.classTable[spec.classes[variants[0]].class].judgedAt} m`, far: "At 10 m", sheet: "All variants" };
+const panel = document.getElementById("controls"), note = document.getElementById("note");
+function redraw() {
+  const v = pick.view, opts = { variant: pick.variant, state: pick.state, damage: pick.damage, width: innerWidth, height: innerHeight, turn: pick.turn };
+  if (v === "top") opts.tilt = 60; else if (v !== "sheet") opts.tilt = pick.tilt;
+  if (v === "sheet") Object.assign(opts, { view: "sheet", rows: pick.damage ? [{ damage: pick.damage }] : undefined });
+  else if (v !== "top") opts.view = v;
+  const info = show(opts);
+  const m = kit.build(spec, { variant: pick.variant, state: pick.state, damage: pick.damage });
+  note.textContent = `${object}, ${spec.status}. ${v === "sheet" ? `${info.models} models` : `${pick.variant}, ${pick.state}${pick.damage ? `, ${pick.damage}` : ""}: ${P.triangles(m.group)} triangles${info.distance ? `, ${info.pixelsTall} px tall at ${info.distance} m on this window` : ""}`}. Drag to turn.`;
+  panel.innerHTML = "";
+  const row = (label, list, key, names = {}) => {
+    const d = document.createElement("div");
+    d.innerHTML = `<span>${label}</span>`;
+    for (const value of list) {
+      const b = document.createElement("button");
+      b.textContent = names[value] ?? value ?? "whole";
+      if (pick[key] === value) b.className = "on";
+      b.onclick = () => { pick[key] = value; redraw(); };
+      d.append(b);
+    }
+    panel.append(d);
+  };
+  row("Variant", variants, "variant");
+  row("State", states, "state");
+  row("Damage", [null, ...kit.damages], "damage");
+  views.near = `At ${spec.shared.classTable[spec.classes[pick.variant].class].judgedAt} m`;   // the picked variant's class decides
+  row("View", Object.keys(views), "view", views);
+}
+if (!navigator.webdriver && !/HeadlessChrome/.test(navigator.userAgent)) {
+  panel.hidden = false;
+  let drag = null;
+  const canvas = document.getElementById("view");
+  canvas.onpointerdown = (e) => { drag = { x: e.clientX, y: e.clientY, turn: pick.turn, tilt: pick.tilt }; canvas.setPointerCapture(e.pointerId); };
+  canvas.onpointermove = (e) => { if (!drag) return; pick.turn = drag.turn - (e.clientX - drag.x) * 0.4; pick.tilt = Math.max(-10, Math.min(85, drag.tilt + (e.clientY - drag.y) * 0.3)); redraw(); };
+  canvas.onpointerup = () => (drag = null);
+  addEventListener("resize", redraw);
+  redraw();
+} else { note.textContent = `${object}: ${spec.status}`; show(); }
+</script>
+</body>
+</html>

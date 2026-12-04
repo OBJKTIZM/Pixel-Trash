@@ -1,0 +1,266 @@
+{
+  "spec": "library/docs/specs/cardboard-box.md",
+  "status": "draft 0.1, 2026-12-04",
+  "read": "2026-12-04",
+  "head": "8d271e8",
+  "specCommit": "8da4283",
+  "specSaved": false,
+  "sharedSaved": {
+    "library/docs/shared-lists.md": false,
+    "library/docs/map.md": false,
+    "library/docs/specs/template.md": false
+  },
+  "classes": {
+    "medium moving box": {
+      "class": "medium",
+      "longest": 460
+    },
+    "small moving box": {
+      "class": "medium",
+      "longest": 416
+    },
+    "large moving box": {
+      "class": "medium",
+      "longest": 610
+    },
+    "extra-large moving box": {
+      "class": "medium",
+      "longest": 610
+    },
+    "small shipping box": {
+      "class": "medium",
+      "longest": 305
+    },
+    "appliance box": {
+      "class": "large",
+      "longest": 1829
+    }
+  },
+  "shared": {
+    "classTable": {
+      "tiny": {
+        "triangles": [
+          20,
+          100
+        ],
+        "texture": 128,
+        "sides": [
+          6,
+          8
+        ],
+        "judgedAt": 0.6,
+        "text": {
+          "tris": "20 to 100",
+          "tex": "128",
+          "sides": "6 to 8",
+          "judged": "Arm's length, 0.6 m"
+        }
+      },
+      "small": {
+        "triangles": [
+          100,
+          300
+        ],
+        "texture": 512,
+        "sides": [
+          12
+        ],
+        "judgedAt": 0.6,
+        "text": {
+          "tris": "100 to 300",
+          "tex": "512",
+          "sides": "12",
+          "judged": "Arm's length, 0.6 m"
+        }
+      },
+      "medium": {
+        "triangles": [
+          300,
+          1500
+        ],
+        "texture": 1024,
+        "sides": [
+          12,
+          16
+        ],
+        "judgedAt": 2,
+        "text": {
+          "tris": "300 to 1,500",
+          "tex": "1024",
+          "sides": "12 to 16",
+          "judged": "2 m"
+        }
+      },
+      "large": {
+        "triangles": [
+          500,
+          3000
+        ],
+        "texture": 2048,
+        "sides": [
+          16,
+          24
+        ],
+        "judgedAt": 3,
+        "text": {
+          "tris": "500 to 3,000",
+          "tex": "2048",
+          "sides": "16 to 24",
+          "judged": "3 m"
+        }
+      },
+      "huge": {
+        "triangles": [],
+        "texture": null,
+        "sides": [],
+        "judgedAt": null,
+        "text": {
+          "tris": "Open",
+          "tex": "Open",
+          "sides": "Open",
+          "judged": "Open"
+        }
+      }
+    },
+    "hero": {
+      "turn": 20,
+      "tilt": 30
+    },
+    "damageFactor": 2
+  },
+  "facts": {
+    "format": 3,
+    "name": "Cardboard box",
+    "status": "draft 0.1, 2026-12-04",
+    "reference": "cardboard-box-reference.md",
+    "also called": [
+      "shipping box",
+      "moving box",
+      "carton",
+      "corrugated box",
+      "packing box",
+      "appliance box"
+    ],
+    "group": "Packaging",
+    "category": "Shipping",
+    "id": null,
+    "goes with": [
+      "packing tape roll",
+      "packing peanuts",
+      "bubble sheet"
+    ],
+    "tags": {
+      "material": "cardboard",
+      "era": "about 1910 to now",
+      "place": [
+        "curb",
+        "alley",
+        "dumpster",
+        "warehouse",
+        "garage",
+        "store back room",
+        "junkyard",
+        "camp"
+      ]
+    },
+    "shape": {
+      "complexity": "single shape",
+      "recipe": "folded sheet, as a regular slotted box (FEFCO 0201)",
+      "sizes": {
+        "length": {
+          "anchor": 460,
+          "range": [
+            150,
+            1000
+          ]
+        },
+        "width": {
+          "anchor": 457,
+          "range": [
+            100,
+            "length"
+          ]
+        },
+        "height": {
+          "anchor": 406,
+          "range": [
+            50,
+            1900
+          ]
+        },
+        "board": {
+          "anchor": 4,
+          "range": [
+            2,
+            8
+          ]
+        },
+        "flap length": {
+          "ratio": 0.5,
+          "of": "width"
+        },
+        "tape width": {
+          "anchor": 48,
+          "range": [
+            36,
+            72
+          ]
+        }
+      },
+      "loose parts": [],
+      "fixed details": [
+        "glued corner joint"
+      ]
+    },
+    "variants": {
+      "medium moving box": {},
+      "small moving box": {
+        "length": 416,
+        "width": 321,
+        "height": 321
+      },
+      "large moving box": {
+        "length": 457,
+        "height": 610
+      },
+      "extra-large moving box": {
+        "length": 610,
+        "height": 610
+      },
+      "small shipping box": {
+        "length": 305,
+        "width": 215,
+        "height": 200
+      },
+      "appliance box": {
+        "length": 914,
+        "width": 864,
+        "height": 1829,
+        "board": 7
+      }
+    },
+    "each variant": [
+      "taped shut",
+      "flaps open",
+      "broken down flat"
+    ],
+    "picks": {},
+    "switches": [
+      "handle holes",
+      "tape"
+    ],
+    "damage": [
+      "crushed from the side",
+      "crushed end-on",
+      "flattened",
+      "torn",
+      "sagged"
+    ],
+    "tints": [
+      "board",
+      "tape"
+    ],
+    "labels": true,
+    "exceptions": {}
+  }
+}

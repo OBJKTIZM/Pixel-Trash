@@ -1,0 +1,241 @@
+// Shared code for probes: sizes from a spec, a spun-profile builder, the rule checks and drawing.
+// Every object's build.js uses this. Nothing here knows any object.
+import * as THREE from "../../site/vendor/three-0.187.0/three.module.js";
+import { RoomEnvironment } from "../../site/vendor/three-0.187.0/addons/environments/RoomEnvironment.js";
+export { THREE };
+
+const MM = 0.001;
+export const mm = (v) => v * MM;
+
+// ---------- Sizes ----------
+
+// One variant's sizes in mm: the object's anchors, the variant's overrides, any probe picks (for range tests), then ratios.
+export function resolve(facts, variant, picks = {}) {
+  const defs = facts.shape.sizes, own = (variant && facts.variants?.[variant]) || {};
+  const sizes = {};
+  for (const [k, d] of Object.entries(defs)) if (d.anchor != null) sizes[k] = d.anchor;
+  for (const [k, v] of Object.entries(own)) if (k in defs && typeof v === "number") sizes[k] = v;
+  Object.assign(sizes, picks);
+  for (const [k, d] of Object.entries(defs)) if (d.ratio != null && !(k in own) && !(k in picks)) sizes[k] = d.ratio * sizes[d.of];
+  return {
+    sizes,
+    material: own.material ?? facts.tags.material,
+    era: own.era ?? facts.tags.era,
+    unknown: Object.keys(own).filter((k) => !(k in defs) && !["era", "material"].includes(k)),
+  };
+}
+
+// A size's range, with ends that name other sizes worked out. Null when the spec gives no range.
+export function rangeOf(facts, name, sizes) {
+  const r = facts.shape.sizes[name]?.range;
+  return r ? r.map((e) => (typeof e === "number" ? e : sizes[e])) : null;
+}
+
+// ---------- Building ----------
+
+// A spun profile. `profile` is a list of [radius, height] in metres, walked so the face is on the left of the walk
+// (up the outside wall, inward across a top, outward across a bottom). Each section is one smoothing group.
+// `uv` maps it: {rect: [u0, v0, u1, v1]} wraps it round (u = 0.5 faces +Z), {polar: [cu, cv, radius]} lays it flat.
+// `fractions` gives each ring's place along the rect (0 to 1), so a cut-short profile keeps the whole one's UVs.
+export function spin(profile, sides, uv, { fractions } = {}) {
+  const pos = [], uvs = [], idx = [];
+  const len = [0];
+  for (let i = 1; i < profile.length; i++) len.push(len[i - 1] + Math.hypot(profile[i][0] - profile[i - 1][0], profile[i][1] - profile[i - 1][1]));
+  const total = len.at(-1) || 1, rMax = Math.max(...profile.map((p) => p[0])) || 1;
+  for (let i = 0; i < profile.length; i++) {
+    const [r, y] = profile[i];
+    for (let j = 0; j <= sides; j++) {
+      const u = j / sides, a = (u - 0.5) * Math.PI * 2;
+      pos.push(r * Math.sin(a), y, r * Math.cos(a));
+      if (uv.rect) { const [u0, v0, u1, v1] = uv.rect; uvs.push(u0 + (u1 - u0) * u, v0 + (v1 - v0) * (fractions ? fractions[i] : len[i] / total)); }
+      else { const [cu, cv, rad] = uv.polar; uvs.push(cu + Math.sin(a) * rad * (r / rMax), cv + Math.cos(a) * rad * (r / rMax)); }
+    }
+  }
+  const at = (i, j) => i * (sides + 1) + j;
+  for (let i = 0; i < profile.length - 1; i++) for (let j = 0; j < sides; j++) {
+    const a = at(i, j), b = at(i, j + 1), c = at(i + 1, j), d = at(i + 1, j + 1);
+    if (profile[i][0] > 1e-9) idx.push(a, b, c);      // skip the empty triangle where a ring shrinks to the axis
+    if (profile[i + 1][0] > 1e-9) idx.push(b, d, c);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+  g.setIndex(idx);
+  g.userData.seam = sides + 1;   // columns per ring, so normals can be welded across the seam
+  return g;
+}
+
+// Each ring's place along a profile, 0 to 1, by length.
+export function along(profile) {
+  const len = [0];
+  for (let i = 1; i < profile.length; i++) len.push(len[i - 1] + Math.hypot(profile[i][0] - profile[i - 1][0], profile[i][1] - profile[i - 1][1]));
+  return len.map((l) => l / (len.at(-1) || 1));
+}
+
+// A flat polygon (a list of [x, z] in metres, counterclockwise with x to the right and z up) at height y, facing up or down,
+// with optional walls down to `depth` below it. UVs fill the rect [u0, v0, u1, v1].
+export function flat(points, y, uvRect, { down = false, walls = 0 } = {}) {
+  const pos = [], uvs = [], idx = [];
+  const xs = points.map((p) => p[0]), zs = points.map((p) => p[1]);
+  const [x0, x1, z0, z1] = [Math.min(...xs), Math.max(...xs), Math.min(...zs), Math.max(...zs)];
+  const [u0, v0, u1, v1] = uvRect, n = points.length;
+  for (const [x, z] of points) { pos.push(x, y, z); uvs.push(u0 + (u1 - u0) * (x - x0) / (x1 - x0 || 1), v0 + (v1 - v0) * (z1 - z) / (z1 - z0 || 1)); }
+  for (let i = 1; i < n - 1; i++) down ? idx.push(0, i, i + 1) : idx.push(0, i + 1, i);
+  if (walls) {   // a recess: walls from the rim at y + walls down to the floor at y, facing inward
+    const top = pos.length / 3;
+    for (const [x, z] of points) { pos.push(x, y + walls, z); uvs.push(u0, v1); }
+    const bottom = pos.length / 3;
+    for (const [x, z] of points) { pos.push(x, y, z); uvs.push(u0, v0); }
+    for (let i = 0; i < n; i++) { const k = (i + 1) % n; idx.push(top + i, bottom + i, top + k, top + k, bottom + i, bottom + k); }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+  g.setIndex(idx);
+  return g;
+}
+
+// Normals: smooth inside each section, hard between sections. Sections that share a `userData.smooth` name are
+// smoothed across their joins too, and every section is welded across its own seam.
+export function finish(geometries) {
+  const groups = new Map();
+  geometries.forEach((g, i) => { g.computeVertexNormals(); const k = g.userData.smooth ?? `own-${i}`; groups.set(k, [...(groups.get(k) || []), g]); });
+  const key = (p, i) => `${Math.round(p.getX(i) * 1e6)},${Math.round(p.getY(i) * 1e6)},${Math.round(p.getZ(i) * 1e6)}`;
+  for (const list of groups.values()) {
+    const sum = new Map();
+    for (const g of list) { const p = g.attributes.position, n = g.attributes.normal; for (let i = 0; i < p.count; i++) { const k = key(p, i), v = sum.get(k) || [0, 0, 0]; v[0] += n.getX(i); v[1] += n.getY(i); v[2] += n.getZ(i); sum.set(k, v); } }
+    for (const g of list) { const p = g.attributes.position, n = g.attributes.normal; for (let i = 0; i < p.count; i++) { const v = new THREE.Vector3(...sum.get(key(p, i))).normalize(); n.setXYZ(i, v.x, v.y, v.z); } }
+  }
+  return geometries;
+}
+
+// ---------- Checking ----------
+
+export function triangles(group) {
+  let t = 0;
+  group.traverse((o) => { if (o.isMesh) t += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; });
+  return t;
+}
+
+export function materials(group) {
+  const set = new Set();
+  group.traverse((o) => { if (o.isMesh) [].concat(o.material).forEach((m) => set.add(m)); });
+  return [...set];
+}
+
+export function box(group) { group.updateMatrixWorld(true); return new THREE.Box3().setFromObject(group); }
+
+// Every vertex in world space, with the name of the mesh it belongs to.
+export function points(group, only) {
+  const out = [];
+  group.updateMatrixWorld(true);
+  group.traverse((o) => {
+    if (!o.isMesh || (only && !only(o))) return;
+    const p = o.geometry.attributes.position, v = new THREE.Vector3();
+    for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld); out.push({ x: v.x, y: v.y, z: v.z, r: Math.hypot(v.x, v.z), part: o.name }); }
+  });
+  return out;
+}
+
+// Which texels the model's faces cover, at n by n. Two models keep the same texture layout when these match.
+export function uvMask(group, n = 128) {
+  const mask = new Uint8Array(n * n);
+  group.traverse((o) => {
+    if (!o.isMesh) return;
+    const uv = o.geometry.attributes.uv, idx = o.geometry.index;
+    const tri = idx ? idx.array : [...Array(uv.count).keys()];
+    for (let t = 0; t < tri.length; t += 3) {
+      const p = [0, 1, 2].map((k) => [uv.getX(tri[t + k]) * n, uv.getY(tri[t + k]) * n]);
+      const [x0, x1] = [Math.floor(Math.min(...p.map((q) => q[0]))), Math.ceil(Math.max(...p.map((q) => q[0])))];
+      const [y0, y1] = [Math.floor(Math.min(...p.map((q) => q[1]))), Math.ceil(Math.max(...p.map((q) => q[1])))];
+      const area = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+      const whole = area(p[0], p[1], p[2]);
+      if (Math.abs(whole) < 1e-9) continue;
+      for (let y = Math.max(0, y0); y < Math.min(n, y1); y++) for (let x = Math.max(0, x0); x < Math.min(n, x1); x++) {
+        const c = [x + 0.5, y + 0.5];
+        const w = [area(p[1], p[2], c), area(p[2], p[0], c), area(p[0], p[1], c)].map((a) => a / whole);
+        if (w.every((k) => k >= -1e-6)) mask[y * n + x] = 1;
+      }
+    }
+  });
+  return mask;
+}
+
+export function maskDiff(a, b) {
+  let onlyA = 0, onlyB = 0, both = 0;
+  for (let i = 0; i < a.length; i++) { if (a[i] && b[i]) both++; else if (a[i]) onlyA++; else if (b[i]) onlyB++; }
+  return { both, onlyWhole: onlyA, onlyDamaged: onlyB };
+}
+
+// ---------- Drawing ----------
+
+let renderer, scene, camera, env;
+export function stage(canvas) {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(1);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x9a9a96);
+  env = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environment = env;
+  const sun = new THREE.DirectionalLight(0xffffff, 1.4);
+  sun.position.set(2, 4, 3);
+  scene.add(sun);
+  camera = new THREE.PerspectiveCamera(60, 16 / 9, 0.001, 100);
+  return { renderer, scene, camera };
+}
+
+// Puts the camera at the hero angle: turned `turn` degrees from the front (+Z) toward +X, tilted `tilt` degrees down.
+// At `distance` metres from the target when given, or far enough to fill the frame with `fit`.
+export function look(target, { turn, tilt, distance, fit, width, height }) {
+  renderer.setSize(width, height, false);
+  camera.aspect = width / height;
+  const t = THREE.MathUtils.degToRad(turn), p = THREE.MathUtils.degToRad(tilt);
+  const dir = new THREE.Vector3(Math.sin(t) * Math.cos(p), Math.sin(p), Math.cos(t) * Math.cos(p));
+  let d = distance;
+  if (!d) {
+    const s = new THREE.Sphere(); fit.getBoundingSphere(s);
+    const half = THREE.MathUtils.degToRad(camera.fov / 2);
+    d = (s.radius * 1.15) / Math.sin(Math.min(half, Math.atan(Math.tan(half) * camera.aspect)));
+  }
+  camera.near = Math.max(0.001, d / 200);
+  camera.position.copy(target).addScaledVector(dir, d);
+  camera.lookAt(target);
+  camera.updateProjectionMatrix();
+}
+
+export function draw(objects) {
+  const holder = new THREE.Group();
+  objects.forEach((o) => holder.add(o));
+  scene.add(holder);
+  renderer.render(scene, camera);
+  scene.remove(holder);
+}
+
+// How tall the object stands on screen, in pixels, from its box corners.
+export function screenHeight(group, height) {
+  const b = box(group), ys = [];
+  for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) ys.push(new THREE.Vector3(x, y, z).project(camera).y);
+  return ((Math.max(...ys) - Math.min(...ys)) / 2) * height;
+}
+
+// Writes text that reads upright on the model, centered on (x, y) in UV-pixel terms.
+export function upright(ctx, text, x, y) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(1, -1);
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText(text, 0, 0);
+  ctx.restore();
+}
+
+export function canvasTexture(size, paint) {
+  const c = document.createElement("canvas");
+  c.width = c.height = size;
+  const ctx = c.getContext("2d");
+  ctx.translate(0, size); ctx.scale(1, -1);   // draw in UV terms: y = v * size, v = 0 at the bottom. Text must flip back (see upright)
+  paint(ctx, size);
+  const t = new THREE.CanvasTexture(c);   // flipY stays on, so the canvas's bottom row is v = 0
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  return { texture: t, canvas: c };
+}

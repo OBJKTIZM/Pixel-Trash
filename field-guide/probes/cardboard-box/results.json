@@ -1,0 +1,1326 @@
+{
+  "spec": {
+    "file": "library/docs/specs/cardboard-box.md",
+    "status": "draft 0.1, 2026-12-04",
+    "specCommit": "8da4283",
+    "head": "8d271e8",
+    "specSaved": false,
+    "sharedSaved": {
+      "library/docs/shared-lists.md": false,
+      "library/docs/map.md": false,
+      "library/docs/specs/template.md": false
+    }
+  },
+  "models": [
+    {
+      "variant": "medium moving box",
+      "state": "taped shut",
+      "material": "cardboard",
+      "triangles": 56,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": false,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "cardboard"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 232.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "flap length",
+            "want": 228.5,
+            "got": 228.5,
+            "pass": true,
+            "part": "front flap, from the fold"
+          },
+          {
+            "name": "tape width",
+            "want": 48,
+            "got": 48,
+            "pass": true
+          },
+          {
+            "name": "outside",
+            "info": "468.6 × 465.0 × 422.3 mm"
+          }
+        ],
+        "notMeasured": [
+          "length",
+          "width",
+          "height",
+          "board"
+        ]
+      },
+      "named": [
+        "medium moving box: handle holes, allowed by name in the prose"
+      ],
+      "parts": [
+        "walls 10",
+        "flap front 10",
+        "flap back 10",
+        "flap right 10",
+        "flap left 10",
+        "tape 6"
+      ]
+    },
+    {
+      "variant": "medium moving box",
+      "state": "flaps open",
+      "material": "cardboard",
+      "triangles": 76,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": false,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "cardboard"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 232.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "length",
+            "want": 460,
+            "got": 460,
+            "pass": true,
+            "part": "inside"
+          },
+          {
+            "name": "width",
+            "want": 457,
+            "got": 457,
+            "pass": true,
+            "part": "inside"
+          },
+          {
+            "name": "board",
+            "want": 4,
+            "got": 4,
+            "pass": true
+          },
+          {
+            "name": "height",
+            "want": 406,
+            "got": 406,
+            "pass": true,
+            "part": "inside, floor to fold"
+          }
+        ],
+        "notMeasured": [
+          "tape width",
+          "flap length"
+        ]
+      },
+      "named": [
+        "medium moving box: handle holes, allowed by name in the prose"
+      ],
+      "parts": [
+        "walls 28",
+        "flap front 12",
+        "flap back 12",
+        "flap right 12",
+        "flap left 12"
+      ]
+    },
+    {
+      "variant": "medium moving box",
+      "state": "broken down flat",
+      "material": "cardboard",
+      "triangles": 12,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": false,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "cardboard"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": -232.5,
+        "z": 0,
+        "pass": false
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "flat sheet",
+            "info": "933.0 × 871.0 × 8.0 mm"
+          }
+        ],
+        "notMeasured": [
+          "length",
+          "width",
+          "height",
+          "board",
+          "tape width",
+          "flap length"
+        ]
+      },
+      "named": [
+        "medium moving box: handle holes, allowed by name in the prose"
+      ],
+      "parts": [
+        "sheet 12"
+      ]
+    },
+    {
+      "variant": "small moving box",
+      "state": "taped shut",
+      "material": "cardboard",
+      "triangles": 56,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": false,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "cardboard"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 164.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "flap length",
+            "want": 160.5,
+            "got": 160.5,
+            "pass": true,
+            "part": "front flap, from the fold"
+          },
+          {
+            "name": "tape width",
+            "want": 48,
+            "got": 48,
+            "pass": true
+          },
+          {
+            "name": "outside",
+            "info": "424.6 × 329.0 × 337.3 mm"
+          }
+        ],
+        "notMeasured": [
+          "length",
+          "width",
+          "height",
+          "board"
+        ]
+      },
+      "named": [
+        "small moving box: handle holes, allowed by name in the prose"
+      ],
+      "parts": [
+        "walls 10",
+        "flap front 10",
+        "flap back 10",
+        "flap right 10",
+        "flap left 10",
+        "tape 6"
+      ]
+    },
+    {
+      "variant": "small moving box",
+      "state": "flaps open",
+      "material": "cardboard",
+      "triangles": 76,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": false,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "cardboard"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 164.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "length",
+            "want": 416,
+            "got": 416,
+            "pass": true,
+            "part": "inside"
+          },
+          {
+            "name": "width",
+            "want": 321,
+            "got": 321,
+            "pass": true,
+            "part": "inside"
+          },
+          {
+            "name": "board",
+            "want": 4,
+            "got": 4,
+            "pass": true
+          },
+          {
+            "name": "height",
+            "want": 321,
+            "got": 321,
+            "pass": true,
+            "part": "inside, floor to fold"
+          }
+        ],
+        "notMeasured": [
+          "tape width",
+          "flap length"
+        ]
+      },
+      "named": [
+        "small moving box: handle holes, allowed by name in the prose"
+      ],
+      "parts": [
+        "walls 28",
+        "flap front 12",
+        "flap back 12",
+        "flap right 12",
+        "flap left 12"
+      ]
+    },
+    {
+      "variant": "small moving box",
+      "state": "broken down flat",
+      "material": "cardboard",
+      "triangles": 12,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": false,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "cardboard"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": -164.5,
+        "z": 0,
+        "pass": false
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "flat sheet",
+            "info": "753.0 × 650.0 × 8.0 mm"
+          }
+        ],
+        "notMeasured": [
+          "length",
+          "width",
+          "height",
+          "board",
+          "tape width",
+          "flap length"
+        ]
+      },
+      "named": [
+        "small moving box: handle holes, allowed by name in the prose"
+      ],
+      "parts": [
+        "sheet 12"
+      ]
+    },
+    {
+      "variant": "large moving box",
+      "state": "taped shut",
+      "material": "cardboard",
+      "triangles": 56,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": false,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "cardboard"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 232.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "flap length",
+            "want": 228.5,
+            "got": 228.5,
+            "pass": true,
+            "part": "front flap, from the fold"
+          },
+          {
+            "name": "tape width",
+            "want": 48,
+            "got": 48,
+            "pass": true
+          },
+          {
+            "name": "outside",
+            "info": "465.6 × 465.0 × 626.3 mm"
+          }
+        ],
+        "notMeasured": [
+          "length",
+          "width",
+          "height",
+          "board"
+        ]
+      },
+      "named": [
+        "large moving box: handle holes, allowed by name in the prose"
+      ],
+      "parts": [
+        "walls 10",
+        "flap front 10",
+        "flap back 10",
+        "flap right 10",
+        "flap left 10",
+        "tape 6"
+      ]
+    },
+    {
+      "variant": "large moving box",
+      "state": "flaps open",
+      "material": "cardboard",
+      "triangles": 76,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": false,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "cardboard"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 232.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "length",
+            "want": 457,
+            "got": 457,
+            "pass": true,
+            "part": "inside"
+          },
+          {
+            "name": "width",
+            "want": 457,
+            "got": 457,
+            "pass": true,
+            "part": "inside"
+          },
+          {
+            "name": "board",
+            "want": 4,
+            "got": 4,
+            "pass": true
+          },
+          {
+            "name": "height",
+            "want": 610,
+            "got": 610,
+            "pass": true,
+            "part": "inside, floor to fold"
+          }
+        ],
+        "notMeasured": [
+          "tape width",
+          "flap length"
+        ]
+      },
+      "named": [
+        "large moving box: handle holes, allowed by name in the prose"
+      ],
+      "parts": [
+        "walls 28",
+        "flap front 12",
+        "flap back 12",
+        "flap right 12",
+        "flap left 12"
+      ]
+    },
+    {
+      "variant": "large moving box",
+      "state": "broken down flat",
+      "material": "cardboard",
+      "triangles": 12,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": false,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "cardboard"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": -232.5,
+        "z": 0,
+        "pass": false
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "flat sheet",
+            "info": "930.0 × 1075.0 × 8.0 mm"
+          }
+        ],
+        "notMeasured": [
+          "length",
+          "width",
+          "height",
+          "board",
+          "tape width",
+          "flap length"
+        ]
+      },
+      "named": [
+        "large moving box: handle holes, allowed by name in the prose"
+      ],
+      "parts": [
+        "sheet 12"
+      ]
+    },
+    {
+      "variant": "extra-large moving box",
+      "state": "taped shut",
+      "material": "cardboard",
+      "triangles": 56,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": false,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "cardboard"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 232.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "flap length",
+            "want": 228.5,
+            "got": 228.5,
+            "pass": true,
+            "part": "front flap, from the fold"
+          },
+          {
+            "name": "tape width",
+            "want": 48,
+            "got": 48,
+            "pass": true
+          },
+          {
+            "name": "outside",
+            "info": "618.6 × 465.0 × 626.3 mm"
+          }
+        ],
+        "notMeasured": [
+          "length",
+          "width",
+          "height",
+          "board"
+        ]
+      },
+      "named": [
+        "extra-large moving box: handle holes, allowed by name in the prose"
+      ],
+      "parts": [
+        "walls 10",
+        "flap front 10",
+        "flap back 10",
+        "flap right 10",
+        "flap left 10",
+        "tape 6"
+      ]
+    },
+    {
+      "variant": "extra-large moving box",
+      "state": "flaps open",
+      "material": "cardboard",
+      "triangles": 76,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": false,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "cardboard"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 232.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "length",
+            "want": 610,
+            "got": 610,
+            "pass": true,
+            "part": "inside"
+          },
+          {
+            "name": "width",
+            "want": 457,
+            "got": 457,
+            "pass": true,
+            "part": "inside"
+          },
+          {
+            "name": "board",
+            "want": 4,
+            "got": 4,
+            "pass": true
+          },
+          {
+            "name": "height",
+            "want": 610,
+            "got": 610,
+            "pass": true,
+            "part": "inside, floor to fold"
+          }
+        ],
+        "notMeasured": [
+          "tape width",
+          "flap length"
+        ]
+      },
+      "named": [
+        "extra-large moving box: handle holes, allowed by name in the prose"
+      ],
+      "parts": [
+        "walls 28",
+        "flap front 12",
+        "flap back 12",
+        "flap right 12",
+        "flap left 12"
+      ]
+    },
+    {
+      "variant": "extra-large moving box",
+      "state": "broken down flat",
+      "material": "cardboard",
+      "triangles": 12,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": false,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "cardboard"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": -232.5,
+        "z": 0,
+        "pass": false
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "flat sheet",
+            "info": "1083.0 × 1075.0 × 8.0 mm"
+          }
+        ],
+        "notMeasured": [
+          "length",
+          "width",
+          "height",
+          "board",
+          "tape width",
+          "flap length"
+        ]
+      },
+      "named": [
+        "extra-large moving box: handle holes, allowed by name in the prose"
+      ],
+      "parts": [
+        "sheet 12"
+      ]
+    },
+    {
+      "variant": "small shipping box",
+      "state": "taped shut",
+      "material": "cardboard",
+      "triangles": 56,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": false,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "cardboard"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 111.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "flap length",
+            "want": 107.5,
+            "got": 107.5,
+            "pass": true,
+            "part": "front flap, from the fold"
+          },
+          {
+            "name": "tape width",
+            "want": 48,
+            "got": 48,
+            "pass": true
+          },
+          {
+            "name": "outside",
+            "info": "313.6 × 223.0 × 216.3 mm"
+          }
+        ],
+        "notMeasured": [
+          "length",
+          "width",
+          "height",
+          "board"
+        ]
+      },
+      "named": [
+        "small shipping box: no handle holes, by name in the prose"
+      ],
+      "parts": [
+        "walls 10",
+        "flap front 10",
+        "flap back 10",
+        "flap right 10",
+        "flap left 10",
+        "tape 6"
+      ]
+    },
+    {
+      "variant": "small shipping box",
+      "state": "flaps open",
+      "material": "cardboard",
+      "triangles": 76,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": false,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "cardboard"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 111.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "length",
+            "want": 305,
+            "got": 305,
+            "pass": true,
+            "part": "inside"
+          },
+          {
+            "name": "width",
+            "want": 215,
+            "got": 215,
+            "pass": true,
+            "part": "inside"
+          },
+          {
+            "name": "board",
+            "want": 4,
+            "got": 4,
+            "pass": true
+          },
+          {
+            "name": "height",
+            "want": 200,
+            "got": 200,
+            "pass": true,
+            "part": "inside, floor to fold"
+          }
+        ],
+        "notMeasured": [
+          "tape width",
+          "flap length"
+        ]
+      },
+      "named": [
+        "small shipping box: no handle holes, by name in the prose"
+      ],
+      "parts": [
+        "walls 28",
+        "flap front 12",
+        "flap back 12",
+        "flap right 12",
+        "flap left 12"
+      ]
+    },
+    {
+      "variant": "small shipping box",
+      "state": "broken down flat",
+      "material": "cardboard",
+      "triangles": 12,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": false,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "cardboard"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": -111.5,
+        "z": 0,
+        "pass": false
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "flat sheet",
+            "info": "536.0 × 423.0 × 8.0 mm"
+          }
+        ],
+        "notMeasured": [
+          "length",
+          "width",
+          "height",
+          "board",
+          "tape width",
+          "flap length"
+        ]
+      },
+      "named": [
+        "small shipping box: no handle holes, by name in the prose"
+      ],
+      "parts": [
+        "sheet 12"
+      ]
+    },
+    {
+      "variant": "appliance box",
+      "state": "taped shut",
+      "material": "cardboard",
+      "triangles": 56,
+      "budget": {
+        "class": "large",
+        "lo": 500,
+        "hi": 3000,
+        "texture": 2048,
+        "judgedAt": 3
+      },
+      "trianglesPass": false,
+      "texture": 2048,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "cardboard"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 439,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "flap length",
+            "want": 432,
+            "got": 432,
+            "pass": true,
+            "part": "front flap, from the fold"
+          },
+          {
+            "name": "tape width",
+            "want": 48,
+            "got": 48,
+            "pass": true
+          },
+          {
+            "name": "outside",
+            "info": "928.6 × 878.0 × 1857.3 mm"
+          }
+        ],
+        "notMeasured": [
+          "length",
+          "width",
+          "height",
+          "board"
+        ]
+      },
+      "named": [
+        "appliance box: handle holes, allowed by name in the prose"
+      ],
+      "parts": [
+        "walls 10",
+        "flap front 10",
+        "flap back 10",
+        "flap right 10",
+        "flap left 10",
+        "tape 6"
+      ]
+    },
+    {
+      "variant": "appliance box",
+      "state": "flaps open",
+      "material": "cardboard",
+      "triangles": 76,
+      "budget": {
+        "class": "large",
+        "lo": 500,
+        "hi": 3000,
+        "texture": 2048,
+        "judgedAt": 3
+      },
+      "trianglesPass": false,
+      "texture": 2048,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "cardboard"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 439,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "length",
+            "want": 914,
+            "got": 914,
+            "pass": true,
+            "part": "inside"
+          },
+          {
+            "name": "width",
+            "want": 864,
+            "got": 864,
+            "pass": true,
+            "part": "inside"
+          },
+          {
+            "name": "board",
+            "want": 7,
+            "got": 7,
+            "pass": true
+          },
+          {
+            "name": "height",
+            "want": 1829,
+            "got": 1829,
+            "pass": true,
+            "part": "inside, floor to fold"
+          }
+        ],
+        "notMeasured": [
+          "tape width",
+          "flap length"
+        ]
+      },
+      "named": [
+        "appliance box: handle holes, allowed by name in the prose"
+      ],
+      "parts": [
+        "walls 28",
+        "flap front 12",
+        "flap back 12",
+        "flap right 12",
+        "flap left 12"
+      ]
+    },
+    {
+      "variant": "appliance box",
+      "state": "broken down flat",
+      "material": "cardboard",
+      "triangles": 12,
+      "budget": {
+        "class": "large",
+        "lo": 500,
+        "hi": 3000,
+        "texture": 2048,
+        "judgedAt": 3
+      },
+      "trianglesPass": false,
+      "texture": 2048,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "cardboard"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": -439,
+        "z": 0,
+        "pass": false
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "flat sheet",
+            "info": "1806.0 × 2707.0 × 14.0 mm"
+          }
+        ],
+        "notMeasured": [
+          "length",
+          "width",
+          "height",
+          "board",
+          "tape width",
+          "flap length"
+        ]
+      },
+      "named": [
+        "appliance box: handle holes, allowed by name in the prose"
+      ],
+      "parts": [
+        "sheet 12"
+      ]
+    }
+  ],
+  "damaged": [
+    {
+      "damage": "sagged",
+      "variant": "medium moving box",
+      "triangles": 2016,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 10372,
+        "onlyWhole": 0,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "sagged",
+      "variant": "small moving box",
+      "triangles": 2016,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 10372,
+        "onlyWhole": 0,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "sagged",
+      "variant": "large moving box",
+      "triangles": 2016,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 10372,
+        "onlyWhole": 0,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "sagged",
+      "variant": "extra-large moving box",
+      "triangles": 2016,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 10372,
+        "onlyWhole": 0,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "sagged",
+      "variant": "small shipping box",
+      "triangles": 2016,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 10372,
+        "onlyWhole": 0,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "sagged",
+      "variant": "appliance box",
+      "triangles": 2016,
+      "budget": {
+        "class": "large",
+        "lo": 500,
+        "hi": 6000,
+        "texture": 2048,
+        "judgedAt": 3
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 10372,
+        "onlyWhole": 0,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    }
+  ],
+  "ranges": {
+    "tested": 32,
+    "broken": 0,
+    "examples": []
+  },
+  "views": {
+    "sheet": {
+      "models": 18
+    },
+    "sheetDamaged": {
+      "models": 6
+    },
+    "near": {
+      "pixelsTall": 312.5,
+      "distance": 2,
+      "judgedAt": 2
+    },
+    "far": {
+      "pixelsTall": 62.2,
+      "distance": 10,
+      "judgedAt": 2
+    }
+  },
+  "errors": []
+}
