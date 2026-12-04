@@ -133,6 +133,7 @@ How they connect:
 - **Proposed:** explored alongside every other level, since seeing the data will shape it.
 - **Built ahead (2026-12-03):** the library browser in [browser/](../browser/index.html). It reads the catalog and the specs through `build.py` and never writes them. A spec that fails the check is left out.
 - **Proposed (2026-12-04):** pause browser polish until about four specs exist, so its pages aren't shaped around one example.
+- **Proposed (2026-12-04, from the browser's stand-in sliders):** the browser's controls come only from the spec, so each object's panel fits it with nothing set by hand. A size with a range is a slider from its anchor; a share follows its parent; a fixed size is a number; a pick is a choice; a switch is on or off; a variant is a preset of every size; a state is a button; the size class's budget sets the triangles. The spec says what can change and how far, never how the panel looks. Moving a control needs a generator, the recipe in code, which takes sizes as well as a variant; for now that is each probe's build code in the Field Guide. An approved object is a generator that passed review, and an exported model is one setting of it. Sliders also test the rule that ranges fit at every corner: every slider at either end should still give a believable object, and what breaks goes in the [feedback log](feedback.md).
 - **Open:** what the browser needs that specs don't hold yet: a list of looks, and a typical triangle count per size class.
 
 ## How we keep it clean (proposed 2026-12-04)
