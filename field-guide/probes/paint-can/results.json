@@ -1,0 +1,1193 @@
+{
+  "spec": {
+    "file": "library/docs/specs/paint-can.md",
+    "status": "draft 0.2, 2026-12-04",
+    "specCommit": "55b9e32",
+    "head": "164d0af",
+    "specSaved": true,
+    "sharedSaved": {
+      "library/docs/shared-lists.md": true,
+      "library/docs/map.md": true,
+      "library/docs/specs/template.md": true
+    }
+  },
+  "models": [
+    {
+      "variant": "gallon",
+      "state": "sealed",
+      "material": "steel",
+      "triangles": 316,
+      "budget": {
+        "class": "small",
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": false,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "steel"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0.021,
+        "centerZ": 7.864
+      },
+      "front": {
+        "x": 0,
+        "z": 82,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "diameter",
+            "want": 168,
+            "corners": 168,
+            "flats": 162.28,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 189.83999999999997,
+            "got": 189.84,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "seam width",
+            "want": 2,
+            "got": 2,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "seam height",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "lid diameter",
+            "want": 157.08,
+            "corners": 157.08,
+            "flats": 151.73,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "lid below seam",
+            "want": 2,
+            "got": 2,
+            "pass": true,
+            "part": "lid"
+          },
+          {
+            "name": "ear width",
+            "want": 22,
+            "got": 22,
+            "pass": true,
+            "part": "ears"
+          },
+          {
+            "name": "ear depth",
+            "want": 6,
+            "got": 6,
+            "pass": true,
+            "part": "ears"
+          },
+          {
+            "name": "bail wire",
+            "want": 3,
+            "corners": 3,
+            "flats": 2.6,
+            "passCorners": true,
+            "passFlats": true
+          },
+          {
+            "name": "grip length",
+            "want": 76,
+            "got": 76,
+            "pass": true,
+            "part": "grip"
+          },
+          {
+            "name": "grip diameter",
+            "want": 19,
+            "corners": 19,
+            "flats": 16.45,
+            "passCorners": true,
+            "passFlats": false
+          }
+        ],
+        "notMeasured": [
+          "opening diameter"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 204",
+        "lid 12",
+        "ears 32",
+        "bail 48",
+        "grip 20"
+      ]
+    },
+    {
+      "variant": "gallon",
+      "state": "opened",
+      "material": "steel",
+      "triangles": 340,
+      "budget": {
+        "class": "small",
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": false,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "steel"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0.021,
+        "centerZ": 7.864
+      },
+      "front": {
+        "x": 0,
+        "z": 82,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "diameter",
+            "want": 168,
+            "corners": 168,
+            "flats": 162.28,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 189.83999999999997,
+            "got": 189.84,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "seam width",
+            "want": 2,
+            "got": 2,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "seam height",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "lid below seam",
+            "want": 2,
+            "got": 2,
+            "pass": true,
+            "part": "band"
+          },
+          {
+            "name": "opening diameter",
+            "want": 141.12,
+            "corners": 141.12,
+            "flats": 136.31,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "ear width",
+            "want": 22,
+            "got": 22,
+            "pass": true,
+            "part": "ears"
+          },
+          {
+            "name": "ear depth",
+            "want": 6,
+            "got": 6,
+            "pass": true,
+            "part": "ears"
+          },
+          {
+            "name": "bail wire",
+            "want": 3,
+            "corners": 3,
+            "flats": 2.6,
+            "passCorners": true,
+            "passFlats": true
+          },
+          {
+            "name": "grip length",
+            "want": 76,
+            "got": 76,
+            "pass": true,
+            "part": "grip"
+          },
+          {
+            "name": "grip diameter",
+            "want": 19,
+            "corners": 19,
+            "flats": 16.45,
+            "passCorners": true,
+            "passFlats": false
+          }
+        ],
+        "notMeasured": [
+          "lid diameter"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 240",
+        "ears 32",
+        "bail 48",
+        "grip 20"
+      ]
+    },
+    {
+      "variant": "quart",
+      "state": "sealed",
+      "material": "steel",
+      "triangles": 216,
+      "budget": {
+        "class": "small",
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "steel"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 52,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "diameter",
+            "want": 108,
+            "corners": 108,
+            "flats": 104.32,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 122.03999999999999,
+            "got": 122.04,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "seam width",
+            "want": 2,
+            "got": 2,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "seam height",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "lid diameter",
+            "want": 100.98,
+            "corners": 100.98,
+            "flats": 97.54,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "lid below seam",
+            "want": 2,
+            "got": 2,
+            "pass": true,
+            "part": "lid"
+          }
+        ],
+        "notMeasured": [
+          "ear width",
+          "ear depth",
+          "bail wire",
+          "grip length",
+          "grip diameter",
+          "opening diameter"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 204",
+        "lid 12"
+      ]
+    },
+    {
+      "variant": "quart",
+      "state": "opened",
+      "material": "steel",
+      "triangles": 240,
+      "budget": {
+        "class": "small",
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "steel"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 52,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "diameter",
+            "want": 108,
+            "corners": 108,
+            "flats": 104.32,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 122.03999999999999,
+            "got": 122.04,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "seam width",
+            "want": 2,
+            "got": 2,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "seam height",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "lid below seam",
+            "want": 2,
+            "got": 2,
+            "pass": true,
+            "part": "band"
+          },
+          {
+            "name": "opening diameter",
+            "want": 90.72,
+            "corners": 90.72,
+            "flats": 87.63,
+            "passCorners": true,
+            "passFlats": false
+          }
+        ],
+        "notMeasured": [
+          "ear width",
+          "ear depth",
+          "bail wire",
+          "grip length",
+          "grip diameter",
+          "lid diameter"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 240"
+      ]
+    }
+  ],
+  "damaged": [
+    {
+      "damage": "crushed from the side",
+      "variant": "gallon",
+      "triangles": 532,
+      "budget": {
+        "class": "small",
+        "lo": 100,
+        "hi": 600,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 10258,
+        "onlyWhole": 442,
+        "onlyDamaged": 2493
+      },
+      "layoutPass": false
+    },
+    {
+      "damage": "crushed from the side",
+      "variant": "quart",
+      "triangles": 432,
+      "budget": {
+        "class": "small",
+        "lo": 100,
+        "hi": 600,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 9919,
+        "onlyWhole": 442,
+        "onlyDamaged": 2493
+      },
+      "layoutPass": false
+    }
+  ],
+  "ranges": {
+    "tested": 1024,
+    "broken": 384,
+    "examples": [
+      {
+        "picks": {
+          "diameter": 65,
+          "height": 1,
+          "seam width": 3,
+          "seam height": 2,
+          "lid below seam": 0,
+          "ear width": 18,
+          "ear depth": 4,
+          "bail wire": 2,
+          "grip length": 60,
+          "grip diameter": 15
+        },
+        "problems": [
+          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "diameter": 65,
+          "height": 1.2,
+          "seam width": 3,
+          "seam height": 2,
+          "lid below seam": 0,
+          "ear width": 18,
+          "ear depth": 4,
+          "bail wire": 2,
+          "grip length": 60,
+          "grip diameter": 15
+        },
+        "problems": [
+          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "diameter": 65,
+          "height": 1,
+          "seam width": 3,
+          "seam height": 4,
+          "lid below seam": 0,
+          "ear width": 18,
+          "ear depth": 4,
+          "bail wire": 2,
+          "grip length": 60,
+          "grip diameter": 15
+        },
+        "problems": [
+          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "diameter": 65,
+          "height": 1.2,
+          "seam width": 3,
+          "seam height": 4,
+          "lid below seam": 0,
+          "ear width": 18,
+          "ear depth": 4,
+          "bail wire": 2,
+          "grip length": 60,
+          "grip diameter": 15
+        },
+        "problems": [
+          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "diameter": 65,
+          "height": 1,
+          "seam width": 3,
+          "seam height": 2,
+          "lid below seam": 4,
+          "ear width": 18,
+          "ear depth": 4,
+          "bail wire": 2,
+          "grip length": 60,
+          "grip diameter": 15
+        },
+        "problems": [
+          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "diameter": 65,
+          "height": 1.2,
+          "seam width": 3,
+          "seam height": 2,
+          "lid below seam": 4,
+          "ear width": 18,
+          "ear depth": 4,
+          "bail wire": 2,
+          "grip length": 60,
+          "grip diameter": 15
+        },
+        "problems": [
+          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "diameter": 65,
+          "height": 1,
+          "seam width": 3,
+          "seam height": 4,
+          "lid below seam": 4,
+          "ear width": 18,
+          "ear depth": 4,
+          "bail wire": 2,
+          "grip length": 60,
+          "grip diameter": 15
+        },
+        "problems": [
+          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "diameter": 65,
+          "height": 1.2,
+          "seam width": 3,
+          "seam height": 4,
+          "lid below seam": 4,
+          "ear width": 18,
+          "ear depth": 4,
+          "bail wire": 2,
+          "grip length": 60,
+          "grip diameter": 15
+        },
+        "problems": [
+          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "diameter": 65,
+          "height": 1,
+          "seam width": 3,
+          "seam height": 2,
+          "lid below seam": 0,
+          "ear width": 30,
+          "ear depth": 4,
+          "bail wire": 2,
+          "grip length": 60,
+          "grip diameter": 15
+        },
+        "problems": [
+          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "diameter": 65,
+          "height": 1.2,
+          "seam width": 3,
+          "seam height": 2,
+          "lid below seam": 0,
+          "ear width": 30,
+          "ear depth": 4,
+          "bail wire": 2,
+          "grip length": 60,
+          "grip diameter": 15
+        },
+        "problems": [
+          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "diameter": 65,
+          "height": 1,
+          "seam width": 3,
+          "seam height": 4,
+          "lid below seam": 0,
+          "ear width": 30,
+          "ear depth": 4,
+          "bail wire": 2,
+          "grip length": 60,
+          "grip diameter": 15
+        },
+        "problems": [
+          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "diameter": 65,
+          "height": 1.2,
+          "seam width": 3,
+          "seam height": 4,
+          "lid below seam": 0,
+          "ear width": 30,
+          "ear depth": 4,
+          "bail wire": 2,
+          "grip length": 60,
+          "grip diameter": 15
+        },
+        "problems": [
+          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "diameter": 65,
+          "height": 1,
+          "seam width": 3,
+          "seam height": 2,
+          "lid below seam": 4,
+          "ear width": 30,
+          "ear depth": 4,
+          "bail wire": 2,
+          "grip length": 60,
+          "grip diameter": 15
+        },
+        "problems": [
+          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "diameter": 65,
+          "height": 1.2,
+          "seam width": 3,
+          "seam height": 2,
+          "lid below seam": 4,
+          "ear width": 30,
+          "ear depth": 4,
+          "bail wire": 2,
+          "grip length": 60,
+          "grip diameter": 15
+        },
+        "problems": [
+          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "diameter": 65,
+          "height": 1,
+          "seam width": 3,
+          "seam height": 4,
+          "lid below seam": 4,
+          "ear width": 30,
+          "ear depth": 4,
+          "bail wire": 2,
+          "grip length": 60,
+          "grip diameter": 15
+        },
+        "problems": [
+          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "diameter": 65,
+          "height": 1.2,
+          "seam width": 3,
+          "seam height": 4,
+          "lid below seam": 4,
+          "ear width": 30,
+          "ear depth": 4,
+          "bail wire": 2,
+          "grip length": 60,
+          "grip diameter": 15
+        },
+        "problems": [
+          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "diameter": 65,
+          "height": 1,
+          "seam width": 3,
+          "seam height": 2,
+          "lid below seam": 0,
+          "ear width": 18,
+          "ear depth": 8,
+          "bail wire": 2,
+          "grip length": 60,
+          "grip diameter": 15
+        },
+        "problems": [
+          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "diameter": 65,
+          "height": 1.2,
+          "seam width": 3,
+          "seam height": 2,
+          "lid below seam": 0,
+          "ear width": 18,
+          "ear depth": 8,
+          "bail wire": 2,
+          "grip length": 60,
+          "grip diameter": 15
+        },
+        "problems": [
+          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "diameter": 65,
+          "height": 1,
+          "seam width": 3,
+          "seam height": 4,
+          "lid below seam": 0,
+          "ear width": 18,
+          "ear depth": 8,
+          "bail wire": 2,
+          "grip length": 60,
+          "grip diameter": 15
+        },
+        "problems": [
+          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "diameter": 65,
+          "height": 1.2,
+          "seam width": 3,
+          "seam height": 4,
+          "lid below seam": 0,
+          "ear width": 18,
+          "ear depth": 8,
+          "bail wire": 2,
+          "grip length": 60,
+          "grip diameter": 15
+        },
+        "problems": [
+          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "diameter": 65,
+          "height": 1,
+          "seam width": 3,
+          "seam height": 2,
+          "lid below seam": 4,
+          "ear width": 18,
+          "ear depth": 8,
+          "bail wire": 2,
+          "grip length": 60,
+          "grip diameter": 15
+        },
+        "problems": [
+          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "diameter": 65,
+          "height": 1.2,
+          "seam width": 3,
+          "seam height": 2,
+          "lid below seam": 4,
+          "ear width": 18,
+          "ear depth": 8,
+          "bail wire": 2,
+          "grip length": 60,
+          "grip diameter": 15
+        },
+        "problems": [
+          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "diameter": 65,
+          "height": 1,
+          "seam width": 3,
+          "seam height": 4,
+          "lid below seam": 4,
+          "ear width": 18,
+          "ear depth": 8,
+          "bail wire": 2,
+          "grip length": 60,
+          "grip diameter": 15
+        },
+        "problems": [
+          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "diameter": 65,
+          "height": 1.2,
+          "seam width": 3,
+          "seam height": 4,
+          "lid below seam": 4,
+          "ear width": 18,
+          "ear depth": 8,
+          "bail wire": 2,
+          "grip length": 60,
+          "grip diameter": 15
+        },
+        "problems": [
+          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "diameter": 65,
+          "height": 1,
+          "seam width": 3,
+          "seam height": 2,
+          "lid below seam": 0,
+          "ear width": 30,
+          "ear depth": 8,
+          "bail wire": 2,
+          "grip length": 60,
+          "grip diameter": 15
+        },
+        "problems": [
+          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "diameter": 65,
+          "height": 1.2,
+          "seam width": 3,
+          "seam height": 2,
+          "lid below seam": 0,
+          "ear width": 30,
+          "ear depth": 8,
+          "bail wire": 2,
+          "grip length": 60,
+          "grip diameter": 15
+        },
+        "problems": [
+          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "diameter": 65,
+          "height": 1,
+          "seam width": 3,
+          "seam height": 4,
+          "lid below seam": 0,
+          "ear width": 30,
+          "ear depth": 8,
+          "bail wire": 2,
+          "grip length": 60,
+          "grip diameter": 15
+        },
+        "problems": [
+          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "diameter": 65,
+          "height": 1.2,
+          "seam width": 3,
+          "seam height": 4,
+          "lid below seam": 0,
+          "ear width": 30,
+          "ear depth": 8,
+          "bail wire": 2,
+          "grip length": 60,
+          "grip diameter": 15
+        },
+        "problems": [
+          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "diameter": 65,
+          "height": 1,
+          "seam width": 3,
+          "seam height": 2,
+          "lid below seam": 4,
+          "ear width": 30,
+          "ear depth": 8,
+          "bail wire": 2,
+          "grip length": 60,
+          "grip diameter": 15
+        },
+        "problems": [
+          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "diameter": 65,
+          "height": 1.2,
+          "seam width": 3,
+          "seam height": 2,
+          "lid below seam": 4,
+          "ear width": 30,
+          "ear depth": 8,
+          "bail wire": 2,
+          "grip length": 60,
+          "grip diameter": 15
+        },
+        "problems": [
+          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "diameter": 65,
+          "height": 1,
+          "seam width": 3,
+          "seam height": 4,
+          "lid below seam": 4,
+          "ear width": 30,
+          "ear depth": 8,
+          "bail wire": 2,
+          "grip length": 60,
+          "grip diameter": 15
+        },
+        "problems": [
+          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "diameter": 65,
+          "height": 1.2,
+          "seam width": 3,
+          "seam height": 4,
+          "lid below seam": 4,
+          "ear width": 30,
+          "ear depth": 8,
+          "bail wire": 2,
+          "grip length": 60,
+          "grip diameter": 15
+        },
+        "problems": [
+          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "diameter": 65,
+          "height": 1,
+          "seam width": 3,
+          "seam height": 2,
+          "lid below seam": 0,
+          "ear width": 18,
+          "ear depth": 4,
+          "bail wire": 4,
+          "grip length": 60,
+          "grip diameter": 15
+        },
+        "problems": [
+          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "diameter": 65,
+          "height": 1.2,
+          "seam width": 3,
+          "seam height": 2,
+          "lid below seam": 0,
+          "ear width": 18,
+          "ear depth": 4,
+          "bail wire": 4,
+          "grip length": 60,
+          "grip diameter": 15
+        },
+        "problems": [
+          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "diameter": 65,
+          "height": 1,
+          "seam width": 3,
+          "seam height": 4,
+          "lid below seam": 0,
+          "ear width": 18,
+          "ear depth": 4,
+          "bail wire": 4,
+          "grip length": 60,
+          "grip diameter": 15
+        },
+        "problems": [
+          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "diameter": 65,
+          "height": 1.2,
+          "seam width": 3,
+          "seam height": 4,
+          "lid below seam": 0,
+          "ear width": 18,
+          "ear depth": 4,
+          "bail wire": 4,
+          "grip length": 60,
+          "grip diameter": 15
+        },
+        "problems": [
+          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "diameter": 65,
+          "height": 1,
+          "seam width": 3,
+          "seam height": 2,
+          "lid below seam": 4,
+          "ear width": 18,
+          "ear depth": 4,
+          "bail wire": 4,
+          "grip length": 60,
+          "grip diameter": 15
+        },
+        "problems": [
+          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "diameter": 65,
+          "height": 1.2,
+          "seam width": 3,
+          "seam height": 2,
+          "lid below seam": 4,
+          "ear width": 18,
+          "ear depth": 4,
+          "bail wire": 4,
+          "grip length": 60,
+          "grip diameter": 15
+        },
+        "problems": [
+          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "diameter": 65,
+          "height": 1,
+          "seam width": 3,
+          "seam height": 4,
+          "lid below seam": 4,
+          "ear width": 18,
+          "ear depth": 4,
+          "bail wire": 4,
+          "grip length": 60,
+          "grip diameter": 15
+        },
+        "problems": [
+          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "diameter": 65,
+          "height": 1.2,
+          "seam width": 3,
+          "seam height": 4,
+          "lid below seam": 4,
+          "ear width": 18,
+          "ear depth": 4,
+          "bail wire": 4,
+          "grip length": 60,
+          "grip diameter": 15
+        },
+        "problems": [
+          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
+        ]
+      }
+    ]
+  },
+  "views": {
+    "sheet": {
+      "models": 4
+    },
+    "sheetDamaged": {
+      "models": 2
+    },
+    "near": {
+      "pixelsTall": 442.1,
+      "distance": 0.6,
+      "judgedAt": 0.6
+    },
+    "far": {
+      "pixelsTall": 26.3,
+      "distance": 10,
+      "judgedAt": 0.6
+    }
+  },
+  "errors": []
+}

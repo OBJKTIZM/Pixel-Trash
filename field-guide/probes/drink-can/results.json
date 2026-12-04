@@ -1,9 +1,9 @@
 {
   "spec": {
     "file": "library/docs/specs/drink-can.md",
-    "status": "draft 0.5, 2026-12-03",
-    "specCommit": "8da4283",
-    "head": "8d271e8",
+    "status": "draft 0.7, 2026-12-04",
+    "specCommit": "55b9e32",
+    "head": "164d0af",
     "specSaved": true,
     "sharedSaved": {
       "library/docs/shared-lists.md": true,
@@ -16,9 +16,10 @@
       "variant": "standard 12 oz",
       "state": "sealed",
       "material": "aluminum",
-      "triangles": 232,
+      "triangles": 244,
       "budget": {
         "class": "small",
+        "glass": 1,
         "lo": 100,
         "hi": 300,
         "texture": 512,
@@ -44,6 +45,12 @@
       "sizes": {
         "rows": [
           {
+            "name": "height",
+            "want": 122,
+            "got": 122,
+            "pass": true
+          },
+          {
             "name": "body diameter",
             "want": 66,
             "corners": 66,
@@ -52,10 +59,12 @@
             "passFlats": false
           },
           {
-            "name": "height",
-            "want": 122,
-            "got": 122,
-            "pass": true
+            "name": "neck top diameter",
+            "want": 52,
+            "corners": 52,
+            "flats": 50.23,
+            "passCorners": true,
+            "passFlats": false
           },
           {
             "name": "neck height",
@@ -64,12 +73,11 @@
             "pass": true
           },
           {
-            "name": "neck top diameter",
-            "want": 52,
-            "corners": 52,
-            "flats": 50.23,
-            "passCorners": true,
-            "passFlats": false
+            "name": "rim width",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "rim, at the corners"
           },
           {
             "name": "lid below rim",
@@ -86,6 +94,18 @@
             "passFlats": false
           },
           {
+            "name": "foot rise",
+            "want": 9.9,
+            "got": 9.9,
+            "pass": true
+          },
+          {
+            "name": "dome depth",
+            "want": 10.56,
+            "got": 10.56,
+            "pass": true
+          },
+          {
             "name": "tab length",
             "want": 25,
             "got": 25,
@@ -98,26 +118,43 @@
             "got": 16,
             "pass": true,
             "part": "tab"
+          },
+          {
+            "name": "opening width",
+            "want": 22,
+            "got": 22,
+            "pass": true,
+            "part": "printed"
+          },
+          {
+            "name": "opening length",
+            "want": 19,
+            "got": 19,
+            "pass": true,
+            "part": "printed"
           }
         ],
-        "notMeasured": [
-          "opening width",
-          "opening length"
-        ]
+        "notMeasured": []
       },
       "named": [],
       "parts": [
-        "body 216",
-        "tab 16"
+        "bottom 36",
+        "foot 48",
+        "body 24",
+        "shoulder 48",
+        "rim 72",
+        "lid 12",
+        "tab 4"
       ]
     },
     {
       "variant": "standard 12 oz",
       "state": "opened",
       "material": "aluminum",
-      "triangles": 232,
+      "triangles": 244,
       "budget": {
         "class": "small",
+        "glass": 1,
         "lo": 100,
         "hi": 300,
         "texture": 512,
@@ -142,14 +179,6 @@
       },
       "sizes": {
         "rows": [
-          {
-            "name": "body diameter",
-            "want": 66,
-            "corners": 66,
-            "flats": 63.75,
-            "passCorners": true,
-            "passFlats": false
-          },
           {
             "name": "height",
             "want": 122,
@@ -157,10 +186,12 @@
             "pass": true
           },
           {
-            "name": "neck height",
-            "want": 18,
-            "got": 18,
-            "pass": true
+            "name": "body diameter",
+            "want": 66,
+            "corners": 66,
+            "flats": 63.75,
+            "passCorners": true,
+            "passFlats": false
           },
           {
             "name": "neck top diameter",
@@ -169,6 +200,19 @@
             "flats": 50.23,
             "passCorners": true,
             "passFlats": false
+          },
+          {
+            "name": "neck height",
+            "want": 18,
+            "got": 18,
+            "pass": true
+          },
+          {
+            "name": "rim width",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "rim, at the corners"
           },
           {
             "name": "lid below rim",
@@ -183,6 +227,18 @@
             "flats": 46.54,
             "passCorners": true,
             "passFlats": false
+          },
+          {
+            "name": "foot rise",
+            "want": 9.9,
+            "got": 9.9,
+            "pass": true
+          },
+          {
+            "name": "dome depth",
+            "want": 10.56,
+            "got": 10.56,
+            "pass": true
           },
           {
             "name": "tab length",
@@ -217,17 +273,23 @@
       },
       "named": [],
       "parts": [
-        "body 216",
-        "tab 16"
+        "bottom 36",
+        "foot 48",
+        "body 24",
+        "shoulder 48",
+        "rim 72",
+        "lid 12",
+        "tab 4"
       ]
     },
     {
       "variant": "330 ml",
       "state": "sealed",
       "material": "aluminum",
-      "triangles": 232,
+      "triangles": 244,
       "budget": {
         "class": "small",
+        "glass": 1,
         "lo": 100,
         "hi": 300,
         "texture": 512,
@@ -253,6 +315,12 @@
       "sizes": {
         "rows": [
           {
+            "name": "height",
+            "want": 115,
+            "got": 115,
+            "pass": true
+          },
+          {
             "name": "body diameter",
             "want": 66,
             "corners": 66,
@@ -261,10 +329,12 @@
             "passFlats": false
           },
           {
-            "name": "height",
-            "want": 115,
-            "got": 115,
-            "pass": true
+            "name": "neck top diameter",
+            "want": 52,
+            "corners": 52,
+            "flats": 50.23,
+            "passCorners": true,
+            "passFlats": false
           },
           {
             "name": "neck height",
@@ -273,12 +343,11 @@
             "pass": true
           },
           {
-            "name": "neck top diameter",
-            "want": 52,
-            "corners": 52,
-            "flats": 50.23,
-            "passCorners": true,
-            "passFlats": false
+            "name": "rim width",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "rim, at the corners"
           },
           {
             "name": "lid below rim",
@@ -295,6 +364,18 @@
             "passFlats": false
           },
           {
+            "name": "foot rise",
+            "want": 9.9,
+            "got": 9.9,
+            "pass": true
+          },
+          {
+            "name": "dome depth",
+            "want": 10.56,
+            "got": 10.56,
+            "pass": true
+          },
+          {
             "name": "tab length",
             "want": 25,
             "got": 25,
@@ -307,26 +388,43 @@
             "got": 16,
             "pass": true,
             "part": "tab"
+          },
+          {
+            "name": "opening width",
+            "want": 22,
+            "got": 22,
+            "pass": true,
+            "part": "printed"
+          },
+          {
+            "name": "opening length",
+            "want": 19,
+            "got": 19,
+            "pass": true,
+            "part": "printed"
           }
         ],
-        "notMeasured": [
-          "opening width",
-          "opening length"
-        ]
+        "notMeasured": []
       },
       "named": [],
       "parts": [
-        "body 216",
-        "tab 16"
+        "bottom 36",
+        "foot 48",
+        "body 24",
+        "shoulder 48",
+        "rim 72",
+        "lid 12",
+        "tab 4"
       ]
     },
     {
       "variant": "330 ml",
       "state": "opened",
       "material": "aluminum",
-      "triangles": 232,
+      "triangles": 244,
       "budget": {
         "class": "small",
+        "glass": 1,
         "lo": 100,
         "hi": 300,
         "texture": 512,
@@ -352,6 +450,12 @@
       "sizes": {
         "rows": [
           {
+            "name": "height",
+            "want": 115,
+            "got": 115,
+            "pass": true
+          },
+          {
             "name": "body diameter",
             "want": 66,
             "corners": 66,
@@ -360,10 +464,12 @@
             "passFlats": false
           },
           {
-            "name": "height",
-            "want": 115,
-            "got": 115,
-            "pass": true
+            "name": "neck top diameter",
+            "want": 52,
+            "corners": 52,
+            "flats": 50.23,
+            "passCorners": true,
+            "passFlats": false
           },
           {
             "name": "neck height",
@@ -372,12 +478,11 @@
             "pass": true
           },
           {
-            "name": "neck top diameter",
-            "want": 52,
-            "corners": 52,
-            "flats": 50.23,
-            "passCorners": true,
-            "passFlats": false
+            "name": "rim width",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "rim, at the corners"
           },
           {
             "name": "lid below rim",
@@ -392,6 +497,18 @@
             "flats": 46.54,
             "passCorners": true,
             "passFlats": false
+          },
+          {
+            "name": "foot rise",
+            "want": 9.9,
+            "got": 9.9,
+            "pass": true
+          },
+          {
+            "name": "dome depth",
+            "want": 10.56,
+            "got": 10.56,
+            "pass": true
           },
           {
             "name": "tab length",
@@ -426,17 +543,23 @@
       },
       "named": [],
       "parts": [
-        "body 216",
-        "tab 16"
+        "bottom 36",
+        "foot 48",
+        "body 24",
+        "shoulder 48",
+        "rim 72",
+        "lid 12",
+        "tab 4"
       ]
     },
     {
       "variant": "sleek 12 oz",
       "state": "sealed",
       "material": "aluminum",
-      "triangles": 232,
+      "triangles": 244,
       "budget": {
         "class": "small",
+        "glass": 1,
         "lo": 100,
         "hi": 300,
         "texture": 512,
@@ -462,6 +585,12 @@
       "sizes": {
         "rows": [
           {
+            "name": "height",
+            "want": 155,
+            "got": 155,
+            "pass": true
+          },
+          {
             "name": "body diameter",
             "want": 57,
             "corners": 57,
@@ -470,10 +599,12 @@
             "passFlats": false
           },
           {
-            "name": "height",
-            "want": 155,
-            "got": 155,
-            "pass": true
+            "name": "neck top diameter",
+            "want": 52,
+            "corners": 52,
+            "flats": 50.23,
+            "passCorners": true,
+            "passFlats": false
           },
           {
             "name": "neck height",
@@ -482,12 +613,11 @@
             "pass": true
           },
           {
-            "name": "neck top diameter",
-            "want": 52,
-            "corners": 52,
-            "flats": 50.23,
-            "passCorners": true,
-            "passFlats": false
+            "name": "rim width",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "rim, at the corners"
           },
           {
             "name": "lid below rim",
@@ -504,6 +634,18 @@
             "passFlats": false
           },
           {
+            "name": "foot rise",
+            "want": 8.549999999999999,
+            "got": 8.55,
+            "pass": true
+          },
+          {
+            "name": "dome depth",
+            "want": 9.120000000000001,
+            "got": 9.12,
+            "pass": true
+          },
+          {
             "name": "tab length",
             "want": 25,
             "got": 25,
@@ -516,26 +658,43 @@
             "got": 16,
             "pass": true,
             "part": "tab"
+          },
+          {
+            "name": "opening width",
+            "want": 22,
+            "got": 22,
+            "pass": true,
+            "part": "printed"
+          },
+          {
+            "name": "opening length",
+            "want": 19,
+            "got": 19,
+            "pass": true,
+            "part": "printed"
           }
         ],
-        "notMeasured": [
-          "opening width",
-          "opening length"
-        ]
+        "notMeasured": []
       },
       "named": [],
       "parts": [
-        "body 216",
-        "tab 16"
+        "bottom 36",
+        "foot 48",
+        "body 24",
+        "shoulder 48",
+        "rim 72",
+        "lid 12",
+        "tab 4"
       ]
     },
     {
       "variant": "sleek 12 oz",
       "state": "opened",
       "material": "aluminum",
-      "triangles": 232,
+      "triangles": 244,
       "budget": {
         "class": "small",
+        "glass": 1,
         "lo": 100,
         "hi": 300,
         "texture": 512,
@@ -561,6 +720,12 @@
       "sizes": {
         "rows": [
           {
+            "name": "height",
+            "want": 155,
+            "got": 155,
+            "pass": true
+          },
+          {
             "name": "body diameter",
             "want": 57,
             "corners": 57,
@@ -569,10 +734,12 @@
             "passFlats": false
           },
           {
-            "name": "height",
-            "want": 155,
-            "got": 155,
-            "pass": true
+            "name": "neck top diameter",
+            "want": 52,
+            "corners": 52,
+            "flats": 50.23,
+            "passCorners": true,
+            "passFlats": false
           },
           {
             "name": "neck height",
@@ -581,12 +748,11 @@
             "pass": true
           },
           {
-            "name": "neck top diameter",
-            "want": 52,
-            "corners": 52,
-            "flats": 50.23,
-            "passCorners": true,
-            "passFlats": false
+            "name": "rim width",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "rim, at the corners"
           },
           {
             "name": "lid below rim",
@@ -603,6 +769,18 @@
             "passFlats": false
           },
           {
+            "name": "foot rise",
+            "want": 8.549999999999999,
+            "got": 8.55,
+            "pass": true
+          },
+          {
+            "name": "dome depth",
+            "want": 9.120000000000001,
+            "got": 9.12,
+            "pass": true
+          },
+          {
             "name": "tab length",
             "want": 25,
             "got": 25,
@@ -635,17 +813,23 @@
       },
       "named": [],
       "parts": [
-        "body 216",
-        "tab 16"
+        "bottom 36",
+        "foot 48",
+        "body 24",
+        "shoulder 48",
+        "rim 72",
+        "lid 12",
+        "tab 4"
       ]
     },
     {
       "variant": "tall 16 oz",
       "state": "sealed",
       "material": "aluminum",
-      "triangles": 232,
+      "triangles": 244,
       "budget": {
         "class": "small",
+        "glass": 1,
         "lo": 100,
         "hi": 300,
         "texture": 512,
@@ -671,6 +855,12 @@
       "sizes": {
         "rows": [
           {
+            "name": "height",
+            "want": 157,
+            "got": 157,
+            "pass": true
+          },
+          {
             "name": "body diameter",
             "want": 66,
             "corners": 66,
@@ -679,10 +869,12 @@
             "passFlats": false
           },
           {
-            "name": "height",
-            "want": 157,
-            "got": 157,
-            "pass": true
+            "name": "neck top diameter",
+            "want": 52,
+            "corners": 52,
+            "flats": 50.23,
+            "passCorners": true,
+            "passFlats": false
           },
           {
             "name": "neck height",
@@ -691,12 +883,11 @@
             "pass": true
           },
           {
-            "name": "neck top diameter",
-            "want": 52,
-            "corners": 52,
-            "flats": 50.23,
-            "passCorners": true,
-            "passFlats": false
+            "name": "rim width",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "rim, at the corners"
           },
           {
             "name": "lid below rim",
@@ -713,6 +904,18 @@
             "passFlats": false
           },
           {
+            "name": "foot rise",
+            "want": 9.9,
+            "got": 9.9,
+            "pass": true
+          },
+          {
+            "name": "dome depth",
+            "want": 10.56,
+            "got": 10.56,
+            "pass": true
+          },
+          {
             "name": "tab length",
             "want": 25,
             "got": 25,
@@ -725,26 +928,43 @@
             "got": 16,
             "pass": true,
             "part": "tab"
+          },
+          {
+            "name": "opening width",
+            "want": 22,
+            "got": 22,
+            "pass": true,
+            "part": "printed"
+          },
+          {
+            "name": "opening length",
+            "want": 19,
+            "got": 19,
+            "pass": true,
+            "part": "printed"
           }
         ],
-        "notMeasured": [
-          "opening width",
-          "opening length"
-        ]
+        "notMeasured": []
       },
       "named": [],
       "parts": [
-        "body 216",
-        "tab 16"
+        "bottom 36",
+        "foot 48",
+        "body 24",
+        "shoulder 48",
+        "rim 72",
+        "lid 12",
+        "tab 4"
       ]
     },
     {
       "variant": "tall 16 oz",
       "state": "opened",
       "material": "aluminum",
-      "triangles": 232,
+      "triangles": 244,
       "budget": {
         "class": "small",
+        "glass": 1,
         "lo": 100,
         "hi": 300,
         "texture": 512,
@@ -770,6 +990,12 @@
       "sizes": {
         "rows": [
           {
+            "name": "height",
+            "want": 157,
+            "got": 157,
+            "pass": true
+          },
+          {
             "name": "body diameter",
             "want": 66,
             "corners": 66,
@@ -778,10 +1004,12 @@
             "passFlats": false
           },
           {
-            "name": "height",
-            "want": 157,
-            "got": 157,
-            "pass": true
+            "name": "neck top diameter",
+            "want": 52,
+            "corners": 52,
+            "flats": 50.23,
+            "passCorners": true,
+            "passFlats": false
           },
           {
             "name": "neck height",
@@ -790,12 +1018,11 @@
             "pass": true
           },
           {
-            "name": "neck top diameter",
-            "want": 52,
-            "corners": 52,
-            "flats": 50.23,
-            "passCorners": true,
-            "passFlats": false
+            "name": "rim width",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "rim, at the corners"
           },
           {
             "name": "lid below rim",
@@ -810,6 +1037,18 @@
             "flats": 46.54,
             "passCorners": true,
             "passFlats": false
+          },
+          {
+            "name": "foot rise",
+            "want": 9.9,
+            "got": 9.9,
+            "pass": true
+          },
+          {
+            "name": "dome depth",
+            "want": 10.56,
+            "got": 10.56,
+            "pass": true
           },
           {
             "name": "tab length",
@@ -844,17 +1083,23 @@
       },
       "named": [],
       "parts": [
-        "body 216",
-        "tab 16"
+        "bottom 36",
+        "foot 48",
+        "body 24",
+        "shoulder 48",
+        "rim 72",
+        "lid 12",
+        "tab 4"
       ]
     },
     {
       "variant": "slim 250 ml",
       "state": "sealed",
       "material": "aluminum",
-      "triangles": 232,
+      "triangles": 244,
       "budget": {
         "class": "small",
+        "glass": 1,
         "lo": 100,
         "hi": 300,
         "texture": 512,
@@ -880,6 +1125,12 @@
       "sizes": {
         "rows": [
           {
+            "name": "height",
+            "want": 134,
+            "got": 134,
+            "pass": true
+          },
+          {
             "name": "body diameter",
             "want": 53,
             "corners": 53,
@@ -888,10 +1139,12 @@
             "passFlats": false
           },
           {
-            "name": "height",
-            "want": 134,
-            "got": 134,
-            "pass": true
+            "name": "neck top diameter",
+            "want": 52,
+            "corners": 52,
+            "flats": 50.23,
+            "passCorners": true,
+            "passFlats": false
           },
           {
             "name": "neck height",
@@ -900,12 +1153,11 @@
             "pass": true
           },
           {
-            "name": "neck top diameter",
-            "want": 52,
-            "corners": 52,
-            "flats": 50.23,
-            "passCorners": true,
-            "passFlats": false
+            "name": "rim width",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "rim, at the corners"
           },
           {
             "name": "lid below rim",
@@ -922,6 +1174,18 @@
             "passFlats": false
           },
           {
+            "name": "foot rise",
+            "want": 7.949999999999999,
+            "got": 7.95,
+            "pass": true
+          },
+          {
+            "name": "dome depth",
+            "want": 8.48,
+            "got": 8.48,
+            "pass": true
+          },
+          {
             "name": "tab length",
             "want": 25,
             "got": 25,
@@ -934,26 +1198,43 @@
             "got": 16,
             "pass": true,
             "part": "tab"
+          },
+          {
+            "name": "opening width",
+            "want": 22,
+            "got": 22,
+            "pass": true,
+            "part": "printed"
+          },
+          {
+            "name": "opening length",
+            "want": 19,
+            "got": 19,
+            "pass": true,
+            "part": "printed"
           }
         ],
-        "notMeasured": [
-          "opening width",
-          "opening length"
-        ]
+        "notMeasured": []
       },
       "named": [],
       "parts": [
-        "body 216",
-        "tab 16"
+        "bottom 36",
+        "foot 48",
+        "body 24",
+        "shoulder 48",
+        "rim 72",
+        "lid 12",
+        "tab 4"
       ]
     },
     {
       "variant": "slim 250 ml",
       "state": "opened",
       "material": "aluminum",
-      "triangles": 232,
+      "triangles": 244,
       "budget": {
         "class": "small",
+        "glass": 1,
         "lo": 100,
         "hi": 300,
         "texture": 512,
@@ -979,6 +1260,12 @@
       "sizes": {
         "rows": [
           {
+            "name": "height",
+            "want": 134,
+            "got": 134,
+            "pass": true
+          },
+          {
             "name": "body diameter",
             "want": 53,
             "corners": 53,
@@ -987,10 +1274,12 @@
             "passFlats": false
           },
           {
-            "name": "height",
-            "want": 134,
-            "got": 134,
-            "pass": true
+            "name": "neck top diameter",
+            "want": 52,
+            "corners": 52,
+            "flats": 50.23,
+            "passCorners": true,
+            "passFlats": false
           },
           {
             "name": "neck height",
@@ -999,12 +1288,11 @@
             "pass": true
           },
           {
-            "name": "neck top diameter",
-            "want": 52,
-            "corners": 52,
-            "flats": 50.23,
-            "passCorners": true,
-            "passFlats": false
+            "name": "rim width",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "rim, at the corners"
           },
           {
             "name": "lid below rim",
@@ -1021,6 +1309,18 @@
             "passFlats": false
           },
           {
+            "name": "foot rise",
+            "want": 7.949999999999999,
+            "got": 7.95,
+            "pass": true
+          },
+          {
+            "name": "dome depth",
+            "want": 8.48,
+            "got": 8.48,
+            "pass": true
+          },
+          {
             "name": "tab length",
             "want": 25,
             "got": 25,
@@ -1053,17 +1353,23 @@
       },
       "named": [],
       "parts": [
-        "body 216",
-        "tab 16"
+        "bottom 36",
+        "foot 48",
+        "body 24",
+        "shoulder 48",
+        "rim 72",
+        "lid 12",
+        "tab 4"
       ]
     },
     {
-      "variant": "stay tab",
+      "variant": "early stay tab",
       "state": "sealed",
       "material": "aluminum",
-      "triangles": 232,
+      "triangles": 244,
       "budget": {
         "class": "small",
+        "glass": 1,
         "lo": 100,
         "hi": 300,
         "texture": 512,
@@ -1089,6 +1395,12 @@
       "sizes": {
         "rows": [
           {
+            "name": "height",
+            "want": 122,
+            "got": 122,
+            "pass": true
+          },
+          {
             "name": "body diameter",
             "want": 66,
             "corners": 66,
@@ -1097,10 +1409,12 @@
             "passFlats": false
           },
           {
-            "name": "height",
-            "want": 122,
-            "got": 122,
-            "pass": true
+            "name": "neck top diameter",
+            "want": 57,
+            "corners": 57,
+            "flats": 55.06,
+            "passCorners": true,
+            "passFlats": false
           },
           {
             "name": "neck height",
@@ -1109,12 +1423,11 @@
             "pass": true
           },
           {
-            "name": "neck top diameter",
-            "want": 52,
-            "corners": 52,
-            "flats": 50.23,
-            "passCorners": true,
-            "passFlats": false
+            "name": "rim width",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "rim, at the corners"
           },
           {
             "name": "lid below rim",
@@ -1131,103 +1444,16 @@
             "passFlats": false
           },
           {
-            "name": "tab length",
-            "want": 25,
-            "got": 25,
-            "pass": true,
-            "part": "tab"
-          },
-          {
-            "name": "tab width",
-            "want": 16,
-            "got": 16,
-            "pass": true,
-            "part": "tab"
-          }
-        ],
-        "notMeasured": [
-          "opening width",
-          "opening length"
-        ]
-      },
-      "named": [],
-      "parts": [
-        "body 216",
-        "tab 16"
-      ]
-    },
-    {
-      "variant": "stay tab",
-      "state": "opened",
-      "material": "aluminum",
-      "triangles": 232,
-      "budget": {
-        "class": "small",
-        "lo": 100,
-        "hi": 300,
-        "texture": 512,
-        "judgedAt": 0.6
-      },
-      "trianglesPass": true,
-      "texture": 512,
-      "texturePass": true,
-      "materials": 1,
-      "materialNames": [
-        "aluminum"
-      ],
-      "pivot": {
-        "minY": 0,
-        "centerX": 0,
-        "centerZ": 0
-      },
-      "front": {
-        "x": 0,
-        "z": 33,
-        "pass": true
-      },
-      "sizes": {
-        "rows": [
-          {
-            "name": "body diameter",
-            "want": 66,
-            "corners": 66,
-            "flats": 63.75,
-            "passCorners": true,
-            "passFlats": false
-          },
-          {
-            "name": "height",
-            "want": 122,
-            "got": 122,
+            "name": "foot rise",
+            "want": 9.9,
+            "got": 9.9,
             "pass": true
           },
           {
-            "name": "neck height",
-            "want": 18,
-            "got": 18,
+            "name": "dome depth",
+            "want": 10.56,
+            "got": 10.56,
             "pass": true
-          },
-          {
-            "name": "neck top diameter",
-            "want": 52,
-            "corners": 52,
-            "flats": 50.23,
-            "passCorners": true,
-            "passFlats": false
-          },
-          {
-            "name": "lid below rim",
-            "want": 6,
-            "got": 6,
-            "pass": true
-          },
-          {
-            "name": "foot diameter",
-            "want": 48.18,
-            "corners": 48.18,
-            "flats": 46.54,
-            "passCorners": true,
-            "passFlats": false
           },
           {
             "name": "tab length",
@@ -1260,19 +1486,164 @@
         ],
         "notMeasured": []
       },
-      "named": [],
+      "named": [
+        "early stay tab: its lid design (small oval) is only in the prose; the block doesn't set the pick"
+      ],
       "parts": [
-        "body 216",
-        "tab 16"
+        "bottom 36",
+        "foot 48",
+        "body 24",
+        "shoulder 48",
+        "rim 72",
+        "lid 12",
+        "tab 4"
+      ]
+    },
+    {
+      "variant": "early stay tab",
+      "state": "opened",
+      "material": "aluminum",
+      "triangles": 244,
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "aluminum"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 33,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "height",
+            "want": 122,
+            "got": 122,
+            "pass": true
+          },
+          {
+            "name": "body diameter",
+            "want": 66,
+            "corners": 66,
+            "flats": 63.75,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "neck top diameter",
+            "want": 57,
+            "corners": 57,
+            "flats": 55.06,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "neck height",
+            "want": 18,
+            "got": 18,
+            "pass": true
+          },
+          {
+            "name": "rim width",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "rim, at the corners"
+          },
+          {
+            "name": "lid below rim",
+            "want": 6,
+            "got": 6,
+            "pass": true
+          },
+          {
+            "name": "foot diameter",
+            "want": 48.18,
+            "corners": 48.18,
+            "flats": 46.54,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "foot rise",
+            "want": 9.9,
+            "got": 9.9,
+            "pass": true
+          },
+          {
+            "name": "dome depth",
+            "want": 10.56,
+            "got": 10.56,
+            "pass": true
+          },
+          {
+            "name": "tab length",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "tab"
+          },
+          {
+            "name": "tab width",
+            "want": 16,
+            "got": 16,
+            "pass": true,
+            "part": "tab"
+          },
+          {
+            "name": "opening width",
+            "want": 22,
+            "got": 22,
+            "pass": true,
+            "part": "printed"
+          },
+          {
+            "name": "opening length",
+            "want": 19,
+            "got": 19,
+            "pass": true,
+            "part": "printed"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [
+        "early stay tab: its lid design (small oval) is only in the prose; the block doesn't set the pick"
+      ],
+      "parts": [
+        "bottom 36",
+        "foot 48",
+        "body 24",
+        "shoulder 48",
+        "rim 72",
+        "lid 12",
+        "tab 4"
       ]
     },
     {
       "variant": "pull ring",
       "state": "sealed",
       "material": "steel",
-      "triangles": 252,
+      "triangles": 228,
       "budget": {
         "class": "small",
+        "glass": 1,
         "lo": 100,
         "hi": 300,
         "texture": 512,
@@ -1298,24 +1669,18 @@
       "sizes": {
         "rows": [
           {
-            "name": "body diameter",
-            "want": 66,
-            "corners": 66,
-            "flats": 63.75,
-            "passCorners": true,
-            "passFlats": false
-          },
-          {
             "name": "height",
             "want": 122,
             "got": 122,
             "pass": true
           },
           {
-            "name": "neck height",
-            "want": 18,
-            "got": 18,
-            "pass": true
+            "name": "body diameter",
+            "want": 66,
+            "corners": 66,
+            "flats": 63.75,
+            "passCorners": true,
+            "passFlats": false
           },
           {
             "name": "neck top diameter",
@@ -1326,6 +1691,19 @@
             "passFlats": false
           },
           {
+            "name": "neck height",
+            "want": 18,
+            "got": 18,
+            "pass": true
+          },
+          {
+            "name": "rim width",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "rim, at the corners"
+          },
+          {
             "name": "lid below rim",
             "want": 6,
             "got": 6,
@@ -1333,38 +1711,65 @@
           },
           {
             "name": "foot diameter",
-            "want": 48.18,
-            "corners": 48.18,
-            "flats": 46.54,
+            "want": 66,
+            "corners": 66,
+            "flats": 63.75,
             "passCorners": true,
             "passFlats": false
           },
           {
-            "name": "tab length",
-            "want": 25,
-            "got": 16,
-            "pass": false,
-            "part": "pull ring"
+            "name": "foot rise",
+            "want": 0,
+            "got": 0,
+            "pass": true
           },
           {
-            "name": "tab width",
+            "name": "dome depth",
+            "want": 5.9399999999999995,
+            "got": 5.94,
+            "pass": true
+          },
+          {
+            "name": "ring diameter",
+            "want": 22,
+            "corners": 22,
+            "flats": 19.05,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "ring hole",
             "want": 16,
-            "got": 13.86,
+            "corners": 16,
+            "flats": 13.86,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "opening width",
+            "want": 22,
+            "got": 22,
+            "pass": true,
+            "part": "printed"
+          },
+          {
+            "name": "opening length",
+            "want": 19,
+            "got": 31,
             "pass": false,
-            "part": "pull ring"
+            "part": "printed"
           }
         ],
-        "notMeasured": [
-          "opening width",
-          "opening length"
-        ]
+        "notMeasured": []
       },
-      "named": [
-        "pull ring: the ring replaces the stay tab, and its size and shape are not given"
-      ],
+      "named": [],
       "parts": [
-        "body 216",
-        "pull ring 36"
+        "bottom 60",
+        "body 24",
+        "shoulder 48",
+        "rim 72",
+        "lid 12",
+        "pull ring 12"
       ]
     },
     {
@@ -1374,6 +1779,7 @@
       "triangles": 216,
       "budget": {
         "class": "small",
+        "glass": 1,
         "lo": 100,
         "hi": 300,
         "texture": 512,
@@ -1399,24 +1805,18 @@
       "sizes": {
         "rows": [
           {
-            "name": "body diameter",
-            "want": 66,
-            "corners": 66,
-            "flats": 63.75,
-            "passCorners": true,
-            "passFlats": false
-          },
-          {
             "name": "height",
             "want": 122,
             "got": 122,
             "pass": true
           },
           {
-            "name": "neck height",
-            "want": 18,
-            "got": 18,
-            "pass": true
+            "name": "body diameter",
+            "want": 66,
+            "corners": 66,
+            "flats": 63.75,
+            "passCorners": true,
+            "passFlats": false
           },
           {
             "name": "neck top diameter",
@@ -1427,6 +1827,19 @@
             "passFlats": false
           },
           {
+            "name": "neck height",
+            "want": 18,
+            "got": 18,
+            "pass": true
+          },
+          {
+            "name": "rim width",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "rim, at the corners"
+          },
+          {
             "name": "lid below rim",
             "want": 6,
             "got": 6,
@@ -1434,11 +1847,23 @@
           },
           {
             "name": "foot diameter",
-            "want": 48.18,
-            "corners": 48.18,
-            "flats": 46.54,
+            "want": 66,
+            "corners": 66,
+            "flats": 63.75,
             "passCorners": true,
             "passFlats": false
+          },
+          {
+            "name": "foot rise",
+            "want": 0,
+            "got": 0,
+            "pass": true
+          },
+          {
+            "name": "dome depth",
+            "want": 5.9399999999999995,
+            "got": 5.94,
+            "pass": true
           },
           {
             "name": "opening width",
@@ -1450,21 +1875,20 @@
           {
             "name": "opening length",
             "want": 19,
-            "got": 19,
-            "pass": true,
+            "got": 31,
+            "pass": false,
             "part": "printed"
           }
         ],
-        "notMeasured": [
-          "tab length",
-          "tab width"
-        ]
+        "notMeasured": []
       },
-      "named": [
-        "pull ring: the ring replaces the stay tab, and its size and shape are not given"
-      ],
+      "named": [],
       "parts": [
-        "body 216"
+        "bottom 60",
+        "body 24",
+        "shoulder 48",
+        "rim 72",
+        "lid 12"
       ]
     },
     {
@@ -1474,6 +1898,7 @@
       "triangles": 168,
       "budget": {
         "class": "small",
+        "glass": 1,
         "lo": 100,
         "hi": 300,
         "texture": 512,
@@ -1499,6 +1924,12 @@
       "sizes": {
         "rows": [
           {
+            "name": "height",
+            "want": 122,
+            "got": 122,
+            "pass": true
+          },
+          {
             "name": "body diameter",
             "want": 66,
             "corners": 66,
@@ -1507,10 +1938,12 @@
             "passFlats": false
           },
           {
-            "name": "height",
-            "want": 122,
-            "got": 122,
-            "pass": true
+            "name": "neck top diameter",
+            "want": 66,
+            "corners": 66,
+            "flats": 63.75,
+            "passCorners": true,
+            "passFlats": false
           },
           {
             "name": "neck height",
@@ -1519,12 +1952,11 @@
             "pass": true
           },
           {
-            "name": "neck top diameter",
-            "want": 52,
-            "corners": 66,
-            "flats": 63.75,
-            "passCorners": false,
-            "passFlats": false
+            "name": "rim width",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "rim, at the corners"
           },
           {
             "name": "lid below rim",
@@ -1534,25 +1966,33 @@
           },
           {
             "name": "foot diameter",
-            "want": 48.18,
-            "corners": 48.18,
-            "flats": 46.54,
+            "want": 66,
+            "corners": 66,
+            "flats": 63.75,
             "passCorners": true,
             "passFlats": false
+          },
+          {
+            "name": "foot rise",
+            "want": 0,
+            "got": 0,
+            "pass": true
+          },
+          {
+            "name": "dome depth",
+            "want": 5.9399999999999995,
+            "got": 5.94,
+            "pass": true
           }
         ],
-        "notMeasured": [
-          "tab length",
-          "tab width",
-          "opening width",
-          "opening length"
-        ]
+        "notMeasured": []
       },
-      "named": [
-        "flat top: no tab (the must-haves override says so in prose, but the block still lists the stay tab)"
-      ],
+      "named": [],
       "parts": [
-        "body 168"
+        "bottom 60",
+        "body 24",
+        "rim 72",
+        "lid 12"
       ]
     },
     {
@@ -1562,6 +2002,7 @@
       "triangles": 168,
       "budget": {
         "class": "small",
+        "glass": 1,
         "lo": 100,
         "hi": 300,
         "texture": 512,
@@ -1587,6 +2028,12 @@
       "sizes": {
         "rows": [
           {
+            "name": "height",
+            "want": 122,
+            "got": 122,
+            "pass": true
+          },
+          {
             "name": "body diameter",
             "want": 66,
             "corners": 66,
@@ -1595,10 +2042,12 @@
             "passFlats": false
           },
           {
-            "name": "height",
-            "want": 122,
-            "got": 122,
-            "pass": true
+            "name": "neck top diameter",
+            "want": 66,
+            "corners": 66,
+            "flats": 63.75,
+            "passCorners": true,
+            "passFlats": false
           },
           {
             "name": "neck height",
@@ -1607,12 +2056,11 @@
             "pass": true
           },
           {
-            "name": "neck top diameter",
-            "want": 52,
-            "corners": 66,
-            "flats": 63.75,
-            "passCorners": false,
-            "passFlats": false
+            "name": "rim width",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "rim, at the corners"
           },
           {
             "name": "lid below rim",
@@ -1622,26 +2070,47 @@
           },
           {
             "name": "foot diameter",
-            "want": 48.18,
-            "corners": 48.18,
-            "flats": 46.54,
+            "want": 66,
+            "corners": 66,
+            "flats": 63.75,
             "passCorners": true,
             "passFlats": false
+          },
+          {
+            "name": "foot rise",
+            "want": 0,
+            "got": 0,
+            "pass": true
+          },
+          {
+            "name": "dome depth",
+            "want": 5.9399999999999995,
+            "got": 5.94,
+            "pass": true
+          },
+          {
+            "name": "punched hole width",
+            "want": 15,
+            "got": 15,
+            "pass": true,
+            "part": "printed"
+          },
+          {
+            "name": "punched hole length",
+            "want": 12,
+            "got": 12,
+            "pass": true,
+            "part": "printed"
           }
         ],
-        "notMeasured": [
-          "tab length",
-          "tab width",
-          "opening width",
-          "opening length"
-        ]
+        "notMeasured": []
       },
-      "named": [
-        "flat top: no tab (the must-haves override says so in prose, but the block still lists the stay tab)",
-        "flat top: two punched holes, sizes and places not given"
-      ],
+      "named": [],
       "parts": [
-        "body 168"
+        "bottom 60",
+        "body 24",
+        "rim 72",
+        "lid 12"
       ]
     }
   ],
@@ -1649,9 +2118,10 @@
     {
       "damage": "crushed from the side",
       "variant": "standard 12 oz",
-      "triangles": 328,
+      "triangles": 340,
       "budget": {
         "class": "small",
+        "glass": 1,
         "lo": 100,
         "hi": 600,
         "texture": 512,
@@ -1659,7 +2129,7 @@
       },
       "trianglesPass": true,
       "layout": {
-        "both": 14302,
+        "both": 12682,
         "onlyWhole": 0,
         "onlyDamaged": 0
       },
@@ -1668,9 +2138,10 @@
     {
       "damage": "crushed from the side",
       "variant": "330 ml",
-      "triangles": 328,
+      "triangles": 340,
       "budget": {
         "class": "small",
+        "glass": 1,
         "lo": 100,
         "hi": 600,
         "texture": 512,
@@ -1678,7 +2149,7 @@
       },
       "trianglesPass": true,
       "layout": {
-        "both": 14302,
+        "both": 12682,
         "onlyWhole": 0,
         "onlyDamaged": 0
       },
@@ -1687,9 +2158,10 @@
     {
       "damage": "crushed from the side",
       "variant": "sleek 12 oz",
-      "triangles": 328,
+      "triangles": 340,
       "budget": {
         "class": "small",
+        "glass": 1,
         "lo": 100,
         "hi": 600,
         "texture": 512,
@@ -1697,7 +2169,7 @@
       },
       "trianglesPass": true,
       "layout": {
-        "both": 14302,
+        "both": 12682,
         "onlyWhole": 0,
         "onlyDamaged": 0
       },
@@ -1706,9 +2178,10 @@
     {
       "damage": "crushed from the side",
       "variant": "tall 16 oz",
-      "triangles": 328,
+      "triangles": 340,
       "budget": {
         "class": "small",
+        "glass": 1,
         "lo": 100,
         "hi": 600,
         "texture": 512,
@@ -1716,7 +2189,7 @@
       },
       "trianglesPass": true,
       "layout": {
-        "both": 14302,
+        "both": 12682,
         "onlyWhole": 0,
         "onlyDamaged": 0
       },
@@ -1725,9 +2198,10 @@
     {
       "damage": "crushed from the side",
       "variant": "slim 250 ml",
-      "triangles": 328,
+      "triangles": 340,
       "budget": {
         "class": "small",
+        "glass": 1,
         "lo": 100,
         "hi": 600,
         "texture": 512,
@@ -1735,7 +2209,7 @@
       },
       "trianglesPass": true,
       "layout": {
-        "both": 14302,
+        "both": 12682,
         "onlyWhole": 0,
         "onlyDamaged": 0
       },
@@ -1743,10 +2217,11 @@
     },
     {
       "damage": "crushed from the side",
-      "variant": "stay tab",
-      "triangles": 328,
+      "variant": "early stay tab",
+      "triangles": 340,
       "budget": {
         "class": "small",
+        "glass": 1,
         "lo": 100,
         "hi": 600,
         "texture": 512,
@@ -1754,7 +2229,7 @@
       },
       "trianglesPass": true,
       "layout": {
-        "both": 14302,
+        "both": 12682,
         "onlyWhole": 0,
         "onlyDamaged": 0
       },
@@ -1763,9 +2238,10 @@
     {
       "damage": "crushed from the side",
       "variant": "pull ring",
-      "triangles": 348,
+      "triangles": 324,
       "budget": {
         "class": "small",
+        "glass": 1,
         "lo": 100,
         "hi": 600,
         "texture": 512,
@@ -1773,7 +2249,7 @@
       },
       "trianglesPass": true,
       "layout": {
-        "both": 14520,
+        "both": 13120,
         "onlyWhole": 0,
         "onlyDamaged": 0
       },
@@ -1785,6 +2261,7 @@
       "triangles": 264,
       "budget": {
         "class": "small",
+        "glass": 1,
         "lo": 100,
         "hi": 600,
         "texture": 512,
@@ -1792,7 +2269,7 @@
       },
       "trianglesPass": true,
       "layout": {
-        "both": 11632,
+        "both": 10672,
         "onlyWhole": 0,
         "onlyDamaged": 0
       },
@@ -1801,8 +2278,615 @@
   ],
   "ranges": {
     "tested": 256,
-    "broken": 0,
-    "examples": []
+    "broken": 224,
+    "examples": [
+      {
+        "picks": {
+          "body diameter": 50,
+          "height": 85,
+          "neck height": 0,
+          "neck top diameter": 48,
+          "lid below rim": 3,
+          "tab length": 22,
+          "tab width": 15,
+          "opening width": 20
+        },
+        "problems": [
+          "the rim stands out past the body, so the body is not the widest point",
+          "no neck height to narrow in: the can steps in on a flat ledge"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 70,
+          "height": 85,
+          "neck height": 0,
+          "neck top diameter": 48,
+          "lid below rim": 3,
+          "tab length": 22,
+          "tab width": 15,
+          "opening width": 20
+        },
+        "problems": [
+          "no neck height to narrow in: the can steps in on a flat ledge"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 50,
+          "height": 160,
+          "neck height": 0,
+          "neck top diameter": 48,
+          "lid below rim": 3,
+          "tab length": 22,
+          "tab width": 15,
+          "opening width": 20
+        },
+        "problems": [
+          "the rim stands out past the body, so the body is not the widest point",
+          "no neck height to narrow in: the can steps in on a flat ledge"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 70,
+          "height": 160,
+          "neck height": 0,
+          "neck top diameter": 48,
+          "lid below rim": 3,
+          "tab length": 22,
+          "tab width": 15,
+          "opening width": 20
+        },
+        "problems": [
+          "no neck height to narrow in: the can steps in on a flat ledge"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 50,
+          "height": 85,
+          "neck height": 20,
+          "neck top diameter": 48,
+          "lid below rim": 3,
+          "tab length": 22,
+          "tab width": 15,
+          "opening width": 20
+        },
+        "problems": [
+          "the rim stands out past the body, so the body is not the widest point"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 50,
+          "height": 160,
+          "neck height": 20,
+          "neck top diameter": 48,
+          "lid below rim": 3,
+          "tab length": 22,
+          "tab width": 15,
+          "opening width": 20
+        },
+        "problems": [
+          "the rim stands out past the body, so the body is not the widest point"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 50,
+          "height": 85,
+          "neck height": 0,
+          "neck top diameter": 50,
+          "lid below rim": 3,
+          "tab length": 22,
+          "tab width": 15,
+          "opening width": 20
+        },
+        "problems": [
+          "the rim stands out past the body, so the body is not the widest point"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 70,
+          "height": 85,
+          "neck height": 0,
+          "neck top diameter": 70,
+          "lid below rim": 3,
+          "tab length": 22,
+          "tab width": 15,
+          "opening width": 20
+        },
+        "problems": [
+          "the rim stands out past the body, so the body is not the widest point"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 50,
+          "height": 160,
+          "neck height": 0,
+          "neck top diameter": 50,
+          "lid below rim": 3,
+          "tab length": 22,
+          "tab width": 15,
+          "opening width": 20
+        },
+        "problems": [
+          "the rim stands out past the body, so the body is not the widest point"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 70,
+          "height": 160,
+          "neck height": 0,
+          "neck top diameter": 70,
+          "lid below rim": 3,
+          "tab length": 22,
+          "tab width": 15,
+          "opening width": 20
+        },
+        "problems": [
+          "the rim stands out past the body, so the body is not the widest point"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 50,
+          "height": 85,
+          "neck height": 20,
+          "neck top diameter": 50,
+          "lid below rim": 3,
+          "tab length": 22,
+          "tab width": 15,
+          "opening width": 20
+        },
+        "problems": [
+          "the rim stands out past the body, so the body is not the widest point"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 70,
+          "height": 85,
+          "neck height": 20,
+          "neck top diameter": 70,
+          "lid below rim": 3,
+          "tab length": 22,
+          "tab width": 15,
+          "opening width": 20
+        },
+        "problems": [
+          "the rim stands out past the body, so the body is not the widest point"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 50,
+          "height": 160,
+          "neck height": 20,
+          "neck top diameter": 50,
+          "lid below rim": 3,
+          "tab length": 22,
+          "tab width": 15,
+          "opening width": 20
+        },
+        "problems": [
+          "the rim stands out past the body, so the body is not the widest point"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 70,
+          "height": 160,
+          "neck height": 20,
+          "neck top diameter": 70,
+          "lid below rim": 3,
+          "tab length": 22,
+          "tab width": 15,
+          "opening width": 20
+        },
+        "problems": [
+          "the rim stands out past the body, so the body is not the widest point"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 50,
+          "height": 85,
+          "neck height": 0,
+          "neck top diameter": 48,
+          "lid below rim": 7,
+          "tab length": 22,
+          "tab width": 15,
+          "opening width": 20
+        },
+        "problems": [
+          "the rim stands out past the body, so the body is not the widest point",
+          "no neck height to narrow in: the can steps in on a flat ledge"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 70,
+          "height": 85,
+          "neck height": 0,
+          "neck top diameter": 48,
+          "lid below rim": 7,
+          "tab length": 22,
+          "tab width": 15,
+          "opening width": 20
+        },
+        "problems": [
+          "no neck height to narrow in: the can steps in on a flat ledge"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 50,
+          "height": 160,
+          "neck height": 0,
+          "neck top diameter": 48,
+          "lid below rim": 7,
+          "tab length": 22,
+          "tab width": 15,
+          "opening width": 20
+        },
+        "problems": [
+          "the rim stands out past the body, so the body is not the widest point",
+          "no neck height to narrow in: the can steps in on a flat ledge"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 70,
+          "height": 160,
+          "neck height": 0,
+          "neck top diameter": 48,
+          "lid below rim": 7,
+          "tab length": 22,
+          "tab width": 15,
+          "opening width": 20
+        },
+        "problems": [
+          "no neck height to narrow in: the can steps in on a flat ledge"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 50,
+          "height": 85,
+          "neck height": 20,
+          "neck top diameter": 48,
+          "lid below rim": 7,
+          "tab length": 22,
+          "tab width": 15,
+          "opening width": 20
+        },
+        "problems": [
+          "the rim stands out past the body, so the body is not the widest point"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 50,
+          "height": 160,
+          "neck height": 20,
+          "neck top diameter": 48,
+          "lid below rim": 7,
+          "tab length": 22,
+          "tab width": 15,
+          "opening width": 20
+        },
+        "problems": [
+          "the rim stands out past the body, so the body is not the widest point"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 50,
+          "height": 85,
+          "neck height": 0,
+          "neck top diameter": 50,
+          "lid below rim": 7,
+          "tab length": 22,
+          "tab width": 15,
+          "opening width": 20
+        },
+        "problems": [
+          "the rim stands out past the body, so the body is not the widest point"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 70,
+          "height": 85,
+          "neck height": 0,
+          "neck top diameter": 70,
+          "lid below rim": 7,
+          "tab length": 22,
+          "tab width": 15,
+          "opening width": 20
+        },
+        "problems": [
+          "the rim stands out past the body, so the body is not the widest point"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 50,
+          "height": 160,
+          "neck height": 0,
+          "neck top diameter": 50,
+          "lid below rim": 7,
+          "tab length": 22,
+          "tab width": 15,
+          "opening width": 20
+        },
+        "problems": [
+          "the rim stands out past the body, so the body is not the widest point"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 70,
+          "height": 160,
+          "neck height": 0,
+          "neck top diameter": 70,
+          "lid below rim": 7,
+          "tab length": 22,
+          "tab width": 15,
+          "opening width": 20
+        },
+        "problems": [
+          "the rim stands out past the body, so the body is not the widest point"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 50,
+          "height": 85,
+          "neck height": 20,
+          "neck top diameter": 50,
+          "lid below rim": 7,
+          "tab length": 22,
+          "tab width": 15,
+          "opening width": 20
+        },
+        "problems": [
+          "the rim stands out past the body, so the body is not the widest point"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 70,
+          "height": 85,
+          "neck height": 20,
+          "neck top diameter": 70,
+          "lid below rim": 7,
+          "tab length": 22,
+          "tab width": 15,
+          "opening width": 20
+        },
+        "problems": [
+          "the rim stands out past the body, so the body is not the widest point"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 50,
+          "height": 160,
+          "neck height": 20,
+          "neck top diameter": 50,
+          "lid below rim": 7,
+          "tab length": 22,
+          "tab width": 15,
+          "opening width": 20
+        },
+        "problems": [
+          "the rim stands out past the body, so the body is not the widest point"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 70,
+          "height": 160,
+          "neck height": 20,
+          "neck top diameter": 70,
+          "lid below rim": 7,
+          "tab length": 22,
+          "tab width": 15,
+          "opening width": 20
+        },
+        "problems": [
+          "the rim stands out past the body, so the body is not the widest point"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 50,
+          "height": 85,
+          "neck height": 0,
+          "neck top diameter": 48,
+          "lid below rim": 3,
+          "tab length": 25,
+          "tab width": 15,
+          "opening width": 20
+        },
+        "problems": [
+          "the rim stands out past the body, so the body is not the widest point",
+          "no neck height to narrow in: the can steps in on a flat ledge"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 70,
+          "height": 85,
+          "neck height": 0,
+          "neck top diameter": 48,
+          "lid below rim": 3,
+          "tab length": 25,
+          "tab width": 15,
+          "opening width": 20
+        },
+        "problems": [
+          "no neck height to narrow in: the can steps in on a flat ledge"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 50,
+          "height": 160,
+          "neck height": 0,
+          "neck top diameter": 48,
+          "lid below rim": 3,
+          "tab length": 25,
+          "tab width": 15,
+          "opening width": 20
+        },
+        "problems": [
+          "the rim stands out past the body, so the body is not the widest point",
+          "no neck height to narrow in: the can steps in on a flat ledge"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 70,
+          "height": 160,
+          "neck height": 0,
+          "neck top diameter": 48,
+          "lid below rim": 3,
+          "tab length": 25,
+          "tab width": 15,
+          "opening width": 20
+        },
+        "problems": [
+          "no neck height to narrow in: the can steps in on a flat ledge"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 50,
+          "height": 85,
+          "neck height": 20,
+          "neck top diameter": 48,
+          "lid below rim": 3,
+          "tab length": 25,
+          "tab width": 15,
+          "opening width": 20
+        },
+        "problems": [
+          "the rim stands out past the body, so the body is not the widest point"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 50,
+          "height": 160,
+          "neck height": 20,
+          "neck top diameter": 48,
+          "lid below rim": 3,
+          "tab length": 25,
+          "tab width": 15,
+          "opening width": 20
+        },
+        "problems": [
+          "the rim stands out past the body, so the body is not the widest point"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 50,
+          "height": 85,
+          "neck height": 0,
+          "neck top diameter": 50,
+          "lid below rim": 3,
+          "tab length": 25,
+          "tab width": 15,
+          "opening width": 20
+        },
+        "problems": [
+          "the rim stands out past the body, so the body is not the widest point"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 70,
+          "height": 85,
+          "neck height": 0,
+          "neck top diameter": 70,
+          "lid below rim": 3,
+          "tab length": 25,
+          "tab width": 15,
+          "opening width": 20
+        },
+        "problems": [
+          "the rim stands out past the body, so the body is not the widest point"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 50,
+          "height": 160,
+          "neck height": 0,
+          "neck top diameter": 50,
+          "lid below rim": 3,
+          "tab length": 25,
+          "tab width": 15,
+          "opening width": 20
+        },
+        "problems": [
+          "the rim stands out past the body, so the body is not the widest point"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 70,
+          "height": 160,
+          "neck height": 0,
+          "neck top diameter": 70,
+          "lid below rim": 3,
+          "tab length": 25,
+          "tab width": 15,
+          "opening width": 20
+        },
+        "problems": [
+          "the rim stands out past the body, so the body is not the widest point"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 50,
+          "height": 85,
+          "neck height": 20,
+          "neck top diameter": 50,
+          "lid below rim": 3,
+          "tab length": 25,
+          "tab width": 15,
+          "opening width": 20
+        },
+        "problems": [
+          "the rim stands out past the body, so the body is not the widest point"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 70,
+          "height": 85,
+          "neck height": 20,
+          "neck top diameter": 70,
+          "lid below rim": 3,
+          "tab length": 25,
+          "tab width": 15,
+          "opening width": 20
+        },
+        "problems": [
+          "the rim stands out past the body, so the body is not the widest point"
+        ]
+      }
+    ]
   },
   "views": {
     "sheet": {

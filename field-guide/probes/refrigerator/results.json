@@ -1,0 +1,1844 @@
+{
+  "spec": {
+    "file": "library/docs/specs/refrigerator.md",
+    "status": "draft 0.2, 2026-12-04",
+    "specCommit": "55b9e32",
+    "head": "164d0af",
+    "specSaved": true,
+    "sharedSaved": {
+      "library/docs/shared-lists.md": true,
+      "library/docs/map.md": true,
+      "library/docs/specs/template.md": true
+    }
+  },
+  "models": [
+    {
+      "variant": "top freezer",
+      "state": "closed",
+      "material": [
+        "steel",
+        "hard plastic",
+        "rubber",
+        "glass"
+      ],
+      "triangles": 388,
+      "budget": {
+        "class": "large",
+        "glass": 1,
+        "lo": 500,
+        "hi": 3000,
+        "texture": 2048,
+        "judgedAt": 3
+      },
+      "trianglesPass": false,
+      "texture": 2048,
+      "texturePass": true,
+      "materials": 2,
+      "materialNames": [
+        "painted steel, plastic and rubber",
+        "see-through panels"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 293.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "width",
+            "want": 756,
+            "got": 756,
+            "pass": true,
+            "part": "cabinet"
+          },
+          {
+            "name": "height",
+            "want": 1673,
+            "got": 1673,
+            "pass": true,
+            "part": "cabinet"
+          },
+          {
+            "name": "edge round",
+            "want": 15,
+            "got": 15,
+            "pass": true,
+            "part": "cabinet's top corners, seen from the front"
+          },
+          {
+            "name": "toe grille height",
+            "want": 100,
+            "got": 100,
+            "pass": true
+          },
+          {
+            "name": "depth",
+            "want": 797,
+            "got": 797,
+            "pass": true,
+            "part": "coil to handle"
+          },
+          {
+            "name": "door thickness",
+            "want": 60,
+            "got": 60,
+            "pass": true,
+            "part": "main door"
+          },
+          {
+            "name": "freezer door",
+            "want": 501.9,
+            "got": 501.9,
+            "pass": true,
+            "part": "freezer door, its height"
+          },
+          {
+            "name": "handle length",
+            "want": 380,
+            "got": 380,
+            "pass": true,
+            "part": "main door handle"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "cabinet 28",
+        "toe grille 2",
+        "freezer door 92",
+        "freezer door gasket 48",
+        "freezer door handle 28",
+        "main door 92",
+        "main door gasket 48",
+        "main door handle 28",
+        "hinge covers 20",
+        "coil 2"
+      ]
+    },
+    {
+      "variant": "top freezer",
+      "state": "door open",
+      "material": [
+        "steel",
+        "hard plastic",
+        "rubber",
+        "glass"
+      ],
+      "triangles": 482,
+      "budget": {
+        "class": "large",
+        "glass": 1,
+        "lo": 500,
+        "hi": 3000,
+        "texture": 2048,
+        "judgedAt": 3
+      },
+      "trianglesPass": false,
+      "texture": 2048,
+      "texturePass": true,
+      "materials": 2,
+      "materialNames": [
+        "painted steel, plastic and rubber",
+        "see-through panels"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 22.5,
+        "centerZ": 355.5
+      },
+      "front": {
+        "x": 0,
+        "z": 293.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "width",
+            "want": 756,
+            "got": 756,
+            "pass": true,
+            "part": "cabinet"
+          },
+          {
+            "name": "height",
+            "want": 1673,
+            "got": 1673,
+            "pass": true,
+            "part": "cabinet"
+          },
+          {
+            "name": "edge round",
+            "want": 15,
+            "got": 15,
+            "pass": true,
+            "part": "cabinet's top corners, seen from the front"
+          },
+          {
+            "name": "toe grille height",
+            "want": 100,
+            "got": 100,
+            "pass": true
+          }
+        ],
+        "notMeasured": [
+          "depth",
+          "door thickness",
+          "handle length",
+          "freezer door"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "cabinet 76",
+        "toe grille 2",
+        "freezer door 92",
+        "freezer door gasket 48",
+        "freezer door handle 28",
+        "main door 92",
+        "main door gasket 48",
+        "main door handle 28",
+        "main door bin 1 8",
+        "main door bin 2 8",
+        "main door bin 3 8",
+        "hinge covers 20",
+        "crisper drawer 1 8",
+        "crisper drawer 2 8",
+        "shelf 1 2",
+        "shelf 2 2",
+        "shelf 3 2",
+        "coil 2"
+      ]
+    },
+    {
+      "variant": "bottom freezer",
+      "state": "closed",
+      "material": [
+        "steel",
+        "hard plastic",
+        "rubber",
+        "glass"
+      ],
+      "triangles": 388,
+      "budget": {
+        "class": "large",
+        "glass": 1,
+        "lo": 500,
+        "hi": 3000,
+        "texture": 2048,
+        "judgedAt": 3
+      },
+      "trianglesPass": false,
+      "texture": 2048,
+      "texturePass": true,
+      "materials": 2,
+      "materialNames": [
+        "painted steel, plastic and rubber",
+        "see-through panels"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 227.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "width",
+            "want": 600,
+            "got": 600,
+            "pass": true,
+            "part": "cabinet"
+          },
+          {
+            "name": "height",
+            "want": 1850,
+            "got": 1850,
+            "pass": true,
+            "part": "cabinet"
+          },
+          {
+            "name": "edge round",
+            "want": 15,
+            "got": 15,
+            "pass": true,
+            "part": "cabinet's top corners, seen from the front"
+          },
+          {
+            "name": "toe grille height",
+            "want": 100,
+            "got": 100,
+            "pass": true
+          },
+          {
+            "name": "depth",
+            "want": 665,
+            "got": 665,
+            "pass": true,
+            "part": "coil to handle"
+          },
+          {
+            "name": "door thickness",
+            "want": 60,
+            "got": 60,
+            "pass": true,
+            "part": "main door"
+          },
+          {
+            "name": "freezer door",
+            "want": 740,
+            "got": 740,
+            "pass": true,
+            "part": "freezer door, its height"
+          },
+          {
+            "name": "handle length",
+            "want": 380,
+            "got": 380,
+            "pass": true,
+            "part": "main door handle"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "cabinet 28",
+        "toe grille 2",
+        "main door 92",
+        "main door gasket 48",
+        "main door handle 28",
+        "freezer door 92",
+        "freezer door gasket 48",
+        "freezer door handle 28",
+        "hinge covers 20",
+        "coil 2"
+      ]
+    },
+    {
+      "variant": "bottom freezer",
+      "state": "door open",
+      "material": [
+        "steel",
+        "hard plastic",
+        "rubber",
+        "glass"
+      ],
+      "triangles": 482,
+      "budget": {
+        "class": "large",
+        "glass": 1,
+        "lo": 500,
+        "hi": 3000,
+        "texture": 2048,
+        "judgedAt": 3
+      },
+      "trianglesPass": false,
+      "texture": 2048,
+      "texturePass": true,
+      "materials": 2,
+      "materialNames": [
+        "painted steel, plastic and rubber",
+        "see-through panels"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 22.5,
+        "centerZ": 277.5
+      },
+      "front": {
+        "x": 0,
+        "z": 227.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "width",
+            "want": 600,
+            "got": 600,
+            "pass": true,
+            "part": "cabinet"
+          },
+          {
+            "name": "height",
+            "want": 1850,
+            "got": 1850,
+            "pass": true,
+            "part": "cabinet"
+          },
+          {
+            "name": "edge round",
+            "want": 15,
+            "got": 15,
+            "pass": true,
+            "part": "cabinet's top corners, seen from the front"
+          },
+          {
+            "name": "toe grille height",
+            "want": 100,
+            "got": 100,
+            "pass": true
+          }
+        ],
+        "notMeasured": [
+          "depth",
+          "door thickness",
+          "handle length",
+          "freezer door"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "cabinet 76",
+        "toe grille 2",
+        "main door 92",
+        "main door gasket 48",
+        "main door handle 28",
+        "main door bin 1 8",
+        "main door bin 2 8",
+        "main door bin 3 8",
+        "freezer door 92",
+        "freezer door gasket 48",
+        "freezer door handle 28",
+        "hinge covers 20",
+        "crisper drawer 1 8",
+        "crisper drawer 2 8",
+        "shelf 1 2",
+        "shelf 2 2",
+        "shelf 3 2",
+        "coil 2"
+      ]
+    },
+    {
+      "variant": "side by side",
+      "state": "closed",
+      "material": [
+        "steel",
+        "hard plastic",
+        "rubber",
+        "glass"
+      ],
+      "triangles": 408,
+      "budget": {
+        "class": "large",
+        "glass": 1,
+        "lo": 500,
+        "hi": 3000,
+        "texture": 2048,
+        "judgedAt": 3
+      },
+      "trianglesPass": false,
+      "texture": 2048,
+      "texturePass": true,
+      "materials": 2,
+      "materialNames": [
+        "painted steel, plastic and rubber",
+        "see-through panels"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 356,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "width",
+            "want": 911,
+            "got": 911,
+            "pass": true,
+            "part": "cabinet"
+          },
+          {
+            "name": "height",
+            "want": 1791,
+            "got": 1791,
+            "pass": true,
+            "part": "cabinet"
+          },
+          {
+            "name": "edge round",
+            "want": 15,
+            "got": 15,
+            "pass": true,
+            "part": "cabinet's top corners, seen from the front"
+          },
+          {
+            "name": "toe grille height",
+            "want": 100,
+            "got": 100,
+            "pass": true
+          },
+          {
+            "name": "depth",
+            "want": 922,
+            "got": 922,
+            "pass": true,
+            "part": "coil to handle"
+          },
+          {
+            "name": "door thickness",
+            "want": 60,
+            "got": 60,
+            "pass": true,
+            "part": "main door"
+          },
+          {
+            "name": "freezer door",
+            "want": 382.62,
+            "got": 382.62,
+            "pass": true,
+            "part": "freezer door, its width"
+          },
+          {
+            "name": "handle length",
+            "want": 380,
+            "got": 380,
+            "pass": true,
+            "part": "main door handle"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "cabinet 28",
+        "toe grille 2",
+        "freezer door 92",
+        "freezer door gasket 48",
+        "freezer door handle 28",
+        "main door 92",
+        "main door gasket 48",
+        "main door handle 28",
+        "hinge covers 40",
+        "coil 2"
+      ]
+    },
+    {
+      "variant": "side by side",
+      "state": "door open",
+      "material": [
+        "steel",
+        "hard plastic",
+        "rubber",
+        "glass"
+      ],
+      "triangles": 502,
+      "budget": {
+        "class": "large",
+        "glass": 1,
+        "lo": 500,
+        "hi": 3000,
+        "texture": 2048,
+        "judgedAt": 3
+      },
+      "trianglesPass": true,
+      "texture": 2048,
+      "texturePass": true,
+      "materials": 2,
+      "materialNames": [
+        "painted steel, plastic and rubber",
+        "see-through panels"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 22.5,
+        "centerZ": 236.69
+      },
+      "front": {
+        "x": 0,
+        "z": 356,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "width",
+            "want": 911,
+            "got": 911,
+            "pass": true,
+            "part": "cabinet"
+          },
+          {
+            "name": "height",
+            "want": 1791,
+            "got": 1791,
+            "pass": true,
+            "part": "cabinet"
+          },
+          {
+            "name": "edge round",
+            "want": 15,
+            "got": 15,
+            "pass": true,
+            "part": "cabinet's top corners, seen from the front"
+          },
+          {
+            "name": "toe grille height",
+            "want": 100,
+            "got": 100,
+            "pass": true
+          }
+        ],
+        "notMeasured": [
+          "depth",
+          "door thickness",
+          "handle length",
+          "freezer door"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "cabinet 76",
+        "toe grille 2",
+        "freezer door 92",
+        "freezer door gasket 48",
+        "freezer door handle 28",
+        "main door 92",
+        "main door gasket 48",
+        "main door handle 28",
+        "main door bin 1 8",
+        "main door bin 2 8",
+        "main door bin 3 8",
+        "hinge covers 40",
+        "crisper drawer 1 8",
+        "crisper drawer 2 8",
+        "shelf 1 2",
+        "shelf 2 2",
+        "shelf 3 2",
+        "coil 2"
+      ]
+    },
+    {
+      "variant": "french door",
+      "state": "closed",
+      "material": [
+        "steel",
+        "hard plastic",
+        "rubber",
+        "glass"
+      ],
+      "triangles": 576,
+      "budget": {
+        "class": "large",
+        "glass": 1,
+        "lo": 500,
+        "hi": 3000,
+        "texture": 2048,
+        "judgedAt": 3
+      },
+      "trianglesPass": true,
+      "texture": 2048,
+      "texturePass": true,
+      "materials": 2,
+      "materialNames": [
+        "painted steel, plastic and rubber",
+        "see-through panels"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 349,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "width",
+            "want": 908,
+            "got": 908,
+            "pass": true,
+            "part": "cabinet"
+          },
+          {
+            "name": "height",
+            "want": 1778,
+            "got": 1778,
+            "pass": true,
+            "part": "cabinet"
+          },
+          {
+            "name": "edge round",
+            "want": 15,
+            "got": 15,
+            "pass": true,
+            "part": "cabinet's top corners, seen from the front"
+          },
+          {
+            "name": "toe grille height",
+            "want": 100,
+            "got": 100,
+            "pass": true
+          },
+          {
+            "name": "depth",
+            "want": 908,
+            "got": 908,
+            "pass": true,
+            "part": "coil to handle"
+          },
+          {
+            "name": "door thickness",
+            "want": 60,
+            "got": 60,
+            "pass": true,
+            "part": "main door right"
+          },
+          {
+            "name": "freezer door",
+            "want": 533.4,
+            "got": 533.4,
+            "pass": true,
+            "part": "freezer door, its height"
+          },
+          {
+            "name": "handle length",
+            "want": 380,
+            "got": 380,
+            "pass": true,
+            "part": "main door right handle"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "cabinet 28",
+        "toe grille 2",
+        "main door left 92",
+        "main door left gasket 48",
+        "main door left handle 28",
+        "main door right 92",
+        "main door right gasket 48",
+        "main door right handle 28",
+        "freezer door 92",
+        "freezer door gasket 48",
+        "freezer door handle 28",
+        "hinge covers 40",
+        "coil 2"
+      ]
+    },
+    {
+      "variant": "french door",
+      "state": "door open",
+      "material": [
+        "steel",
+        "hard plastic",
+        "rubber",
+        "glass"
+      ],
+      "triangles": 670,
+      "budget": {
+        "class": "large",
+        "glass": 1,
+        "lo": 500,
+        "hi": 3000,
+        "texture": 2048,
+        "judgedAt": 3
+      },
+      "trianglesPass": true,
+      "texture": 2048,
+      "texturePass": true,
+      "materials": 2,
+      "materialNames": [
+        "painted steel, plastic and rubber",
+        "see-through panels"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 22.5,
+        "centerZ": 202
+      },
+      "front": {
+        "x": 0,
+        "z": 349,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "width",
+            "want": 908,
+            "got": 908,
+            "pass": true,
+            "part": "cabinet"
+          },
+          {
+            "name": "height",
+            "want": 1778,
+            "got": 1778,
+            "pass": true,
+            "part": "cabinet"
+          },
+          {
+            "name": "edge round",
+            "want": 15,
+            "got": 15,
+            "pass": true,
+            "part": "cabinet's top corners, seen from the front"
+          },
+          {
+            "name": "toe grille height",
+            "want": 100,
+            "got": 100,
+            "pass": true
+          }
+        ],
+        "notMeasured": [
+          "depth",
+          "door thickness",
+          "handle length",
+          "freezer door"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "cabinet 76",
+        "toe grille 2",
+        "main door left 92",
+        "main door left gasket 48",
+        "main door left handle 28",
+        "main door right 92",
+        "main door right gasket 48",
+        "main door right handle 28",
+        "main door right bin 1 8",
+        "main door right bin 2 8",
+        "main door right bin 3 8",
+        "freezer door 92",
+        "freezer door gasket 48",
+        "freezer door handle 28",
+        "hinge covers 40",
+        "crisper drawer 1 8",
+        "crisper drawer 2 8",
+        "shelf 1 2",
+        "shelf 2 2",
+        "shelf 3 2",
+        "coil 2"
+      ]
+    },
+    {
+      "variant": "early single door",
+      "state": "closed",
+      "material": [
+        "steel",
+        "hard plastic",
+        "rubber",
+        "glass"
+      ],
+      "triangles": 406,
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 2,
+      "materialNames": [
+        "painted steel, plastic and rubber",
+        "see-through panels"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 200,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "width",
+            "want": 660,
+            "got": 660,
+            "pass": true,
+            "part": "cabinet"
+          },
+          {
+            "name": "height",
+            "want": 1473,
+            "got": 1473,
+            "pass": true,
+            "part": "cabinet"
+          },
+          {
+            "name": "edge round",
+            "want": 100,
+            "got": 100,
+            "pass": true,
+            "part": "cabinet's top corners, seen from the front"
+          },
+          {
+            "name": "toe grille height",
+            "want": 100,
+            "got": 100,
+            "pass": true
+          },
+          {
+            "name": "depth",
+            "want": 610,
+            "got": 610,
+            "pass": true,
+            "part": "coil to handle"
+          },
+          {
+            "name": "door thickness",
+            "want": 60,
+            "got": 60,
+            "pass": true,
+            "part": "main door"
+          },
+          {
+            "name": "handle length",
+            "want": 380,
+            "got": 380,
+            "pass": true,
+            "part": "main door handle"
+          }
+        ],
+        "notMeasured": [
+          "freezer door"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "cabinet 44",
+        "toe grille 2",
+        "main door 236",
+        "main door gasket 80",
+        "main door handle 22",
+        "hinge covers 20",
+        "coil 2"
+      ]
+    },
+    {
+      "variant": "early single door",
+      "state": "door open",
+      "material": [
+        "steel",
+        "hard plastic",
+        "rubber",
+        "glass"
+      ],
+      "triangles": 550,
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 2,
+      "materialNames": [
+        "painted steel, plastic and rubber",
+        "see-through panels"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 22.5,
+        "centerZ": 307.5
+      },
+      "front": {
+        "x": 0,
+        "z": 200,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "width",
+            "want": 660,
+            "got": 660,
+            "pass": true,
+            "part": "cabinet"
+          },
+          {
+            "name": "height",
+            "want": 1473,
+            "got": 1473,
+            "pass": true,
+            "part": "cabinet"
+          },
+          {
+            "name": "edge round",
+            "want": 100,
+            "got": 100,
+            "pass": true,
+            "part": "cabinet's top corners, seen from the front"
+          },
+          {
+            "name": "toe grille height",
+            "want": 100,
+            "got": 100,
+            "pass": true
+          }
+        ],
+        "notMeasured": [
+          "depth",
+          "door thickness",
+          "handle length",
+          "freezer door"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "cabinet 124",
+        "toe grille 2",
+        "main door 236",
+        "main door gasket 80",
+        "main door handle 22",
+        "main door bin 1 8",
+        "main door bin 2 8",
+        "main door bin 3 8",
+        "hinge covers 20",
+        "crisper drawer 1 8",
+        "crisper drawer 2 8",
+        "freezer box 18",
+        "shelf 1 2",
+        "shelf 2 2",
+        "shelf 3 2",
+        "coil 2"
+      ]
+    }
+  ],
+  "damaged": [
+    {
+      "damage": "snapped",
+      "variant": "top freezer",
+      "triangles": 482,
+      "budget": {
+        "class": "large",
+        "glass": 1,
+        "lo": 500,
+        "hi": 6000,
+        "texture": 2048,
+        "judgedAt": 3
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 10461,
+        "onlyWhole": 377,
+        "onlyDamaged": 1974
+      },
+      "layoutPass": false
+    },
+    {
+      "damage": "snapped",
+      "variant": "bottom freezer",
+      "triangles": 482,
+      "budget": {
+        "class": "large",
+        "glass": 1,
+        "lo": 500,
+        "hi": 6000,
+        "texture": 2048,
+        "judgedAt": 3
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 10502,
+        "onlyWhole": 336,
+        "onlyDamaged": 1974
+      },
+      "layoutPass": false
+    },
+    {
+      "damage": "snapped",
+      "variant": "side by side",
+      "triangles": 502,
+      "budget": {
+        "class": "large",
+        "glass": 1,
+        "lo": 500,
+        "hi": 6000,
+        "texture": 2048,
+        "judgedAt": 3
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 10525,
+        "onlyWhole": 315,
+        "onlyDamaged": 1974
+      },
+      "layoutPass": false
+    },
+    {
+      "damage": "snapped",
+      "variant": "french door",
+      "triangles": 670,
+      "budget": {
+        "class": "large",
+        "glass": 1,
+        "lo": 500,
+        "hi": 6000,
+        "texture": 2048,
+        "judgedAt": 3
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 10409,
+        "onlyWhole": 419,
+        "onlyDamaged": 1974
+      },
+      "layoutPass": false
+    },
+    {
+      "damage": "snapped",
+      "variant": "early single door",
+      "triangles": 550,
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 10172,
+        "onlyWhole": 580,
+        "onlyDamaged": 1974
+      },
+      "layoutPass": false
+    },
+    {
+      "damage": "crushed from the side",
+      "variant": "top freezer",
+      "triangles": 2020,
+      "budget": {
+        "class": "large",
+        "glass": 1,
+        "lo": 500,
+        "hi": 6000,
+        "texture": 2048,
+        "judgedAt": 3
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 10838,
+        "onlyWhole": 0,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "crushed from the side",
+      "variant": "bottom freezer",
+      "triangles": 2170,
+      "budget": {
+        "class": "large",
+        "glass": 1,
+        "lo": 500,
+        "hi": 6000,
+        "texture": 2048,
+        "judgedAt": 3
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 10838,
+        "onlyWhole": 0,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "crushed from the side",
+      "variant": "side by side",
+      "triangles": 3062,
+      "budget": {
+        "class": "large",
+        "glass": 1,
+        "lo": 500,
+        "hi": 6000,
+        "texture": 2048,
+        "judgedAt": 3
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 10840,
+        "onlyWhole": 0,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "crushed from the side",
+      "variant": "french door",
+      "triangles": 3486,
+      "budget": {
+        "class": "large",
+        "glass": 1,
+        "lo": 500,
+        "hi": 6000,
+        "texture": 2048,
+        "judgedAt": 3
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 10828,
+        "onlyWhole": 0,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "crushed from the side",
+      "variant": "early single door",
+      "triangles": 2322,
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 10752,
+        "onlyWhole": 0,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    }
+  ],
+  "ranges": {
+    "tested": 128,
+    "broken": 96,
+    "examples": [
+      {
+        "picks": {
+          "width": 550,
+          "height": 1200,
+          "depth": 550,
+          "door thickness": 40,
+          "edge round": 120,
+          "handle length": 150,
+          "toe grille height": 60
+        },
+        "problems": [
+          "edge round (120 mm) is more than the door is thick (40 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 920,
+          "height": 1200,
+          "depth": 550,
+          "door thickness": 40,
+          "edge round": 120,
+          "handle length": 150,
+          "toe grille height": 60
+        },
+        "problems": [
+          "edge round (120 mm) is more than the door is thick (40 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 550,
+          "height": 2030,
+          "depth": 550,
+          "door thickness": 40,
+          "edge round": 120,
+          "handle length": 150,
+          "toe grille height": 60
+        },
+        "problems": [
+          "edge round (120 mm) is more than the door is thick (40 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 920,
+          "height": 2030,
+          "depth": 550,
+          "door thickness": 40,
+          "edge round": 120,
+          "handle length": 150,
+          "toe grille height": 60
+        },
+        "problems": [
+          "edge round (120 mm) is more than the door is thick (40 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 550,
+          "height": 1200,
+          "depth": 950,
+          "door thickness": 40,
+          "edge round": 120,
+          "handle length": 150,
+          "toe grille height": 60
+        },
+        "problems": [
+          "edge round (120 mm) is more than the door is thick (40 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 920,
+          "height": 1200,
+          "depth": 950,
+          "door thickness": 40,
+          "edge round": 120,
+          "handle length": 150,
+          "toe grille height": 60
+        },
+        "problems": [
+          "edge round (120 mm) is more than the door is thick (40 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 550,
+          "height": 2030,
+          "depth": 950,
+          "door thickness": 40,
+          "edge round": 120,
+          "handle length": 150,
+          "toe grille height": 60
+        },
+        "problems": [
+          "edge round (120 mm) is more than the door is thick (40 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 920,
+          "height": 2030,
+          "depth": 950,
+          "door thickness": 40,
+          "edge round": 120,
+          "handle length": 150,
+          "toe grille height": 60
+        },
+        "problems": [
+          "edge round (120 mm) is more than the door is thick (40 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 550,
+          "height": 1200,
+          "depth": 550,
+          "door thickness": 100,
+          "edge round": 120,
+          "handle length": 150,
+          "toe grille height": 60
+        },
+        "problems": [
+          "edge round (120 mm) is more than the door is thick (100 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 920,
+          "height": 1200,
+          "depth": 550,
+          "door thickness": 100,
+          "edge round": 120,
+          "handle length": 150,
+          "toe grille height": 60
+        },
+        "problems": [
+          "edge round (120 mm) is more than the door is thick (100 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 550,
+          "height": 2030,
+          "depth": 550,
+          "door thickness": 100,
+          "edge round": 120,
+          "handle length": 150,
+          "toe grille height": 60
+        },
+        "problems": [
+          "edge round (120 mm) is more than the door is thick (100 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 920,
+          "height": 2030,
+          "depth": 550,
+          "door thickness": 100,
+          "edge round": 120,
+          "handle length": 150,
+          "toe grille height": 60
+        },
+        "problems": [
+          "edge round (120 mm) is more than the door is thick (100 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 550,
+          "height": 1200,
+          "depth": 950,
+          "door thickness": 100,
+          "edge round": 120,
+          "handle length": 150,
+          "toe grille height": 60
+        },
+        "problems": [
+          "edge round (120 mm) is more than the door is thick (100 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 920,
+          "height": 1200,
+          "depth": 950,
+          "door thickness": 100,
+          "edge round": 120,
+          "handle length": 150,
+          "toe grille height": 60
+        },
+        "problems": [
+          "edge round (120 mm) is more than the door is thick (100 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 550,
+          "height": 2030,
+          "depth": 950,
+          "door thickness": 100,
+          "edge round": 120,
+          "handle length": 150,
+          "toe grille height": 60
+        },
+        "problems": [
+          "edge round (120 mm) is more than the door is thick (100 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 920,
+          "height": 2030,
+          "depth": 950,
+          "door thickness": 100,
+          "edge round": 120,
+          "handle length": 150,
+          "toe grille height": 60
+        },
+        "problems": [
+          "edge round (120 mm) is more than the door is thick (100 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 550,
+          "height": 1200,
+          "depth": 550,
+          "door thickness": 40,
+          "edge round": 5,
+          "handle length": 1000,
+          "toe grille height": 60
+        },
+        "problems": [
+          "handle (1000 mm) is longer than the freezer door takes (280 mm of 360)",
+          "handle (1000 mm) is longer than the main door takes (665 mm of 745)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 920,
+          "height": 1200,
+          "depth": 550,
+          "door thickness": 40,
+          "edge round": 5,
+          "handle length": 1000,
+          "toe grille height": 60
+        },
+        "problems": [
+          "handle (1000 mm) is longer than the freezer door takes (280 mm of 360)",
+          "handle (1000 mm) is longer than the main door takes (665 mm of 745)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 550,
+          "height": 2030,
+          "depth": 550,
+          "door thickness": 40,
+          "edge round": 5,
+          "handle length": 1000,
+          "toe grille height": 60
+        },
+        "problems": [
+          "handle (1000 mm) is longer than the freezer door takes (529 mm of 609)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 920,
+          "height": 2030,
+          "depth": 550,
+          "door thickness": 40,
+          "edge round": 5,
+          "handle length": 1000,
+          "toe grille height": 60
+        },
+        "problems": [
+          "handle (1000 mm) is longer than the freezer door takes (529 mm of 609)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 550,
+          "height": 1200,
+          "depth": 950,
+          "door thickness": 40,
+          "edge round": 5,
+          "handle length": 1000,
+          "toe grille height": 60
+        },
+        "problems": [
+          "handle (1000 mm) is longer than the freezer door takes (280 mm of 360)",
+          "handle (1000 mm) is longer than the main door takes (665 mm of 745)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 920,
+          "height": 1200,
+          "depth": 950,
+          "door thickness": 40,
+          "edge round": 5,
+          "handle length": 1000,
+          "toe grille height": 60
+        },
+        "problems": [
+          "handle (1000 mm) is longer than the freezer door takes (280 mm of 360)",
+          "handle (1000 mm) is longer than the main door takes (665 mm of 745)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 550,
+          "height": 2030,
+          "depth": 950,
+          "door thickness": 40,
+          "edge round": 5,
+          "handle length": 1000,
+          "toe grille height": 60
+        },
+        "problems": [
+          "handle (1000 mm) is longer than the freezer door takes (529 mm of 609)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 920,
+          "height": 2030,
+          "depth": 950,
+          "door thickness": 40,
+          "edge round": 5,
+          "handle length": 1000,
+          "toe grille height": 60
+        },
+        "problems": [
+          "handle (1000 mm) is longer than the freezer door takes (529 mm of 609)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 550,
+          "height": 1200,
+          "depth": 550,
+          "door thickness": 100,
+          "edge round": 5,
+          "handle length": 1000,
+          "toe grille height": 60
+        },
+        "problems": [
+          "handle (1000 mm) is longer than the freezer door takes (280 mm of 360)",
+          "handle (1000 mm) is longer than the main door takes (665 mm of 745)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 920,
+          "height": 1200,
+          "depth": 550,
+          "door thickness": 100,
+          "edge round": 5,
+          "handle length": 1000,
+          "toe grille height": 60
+        },
+        "problems": [
+          "handle (1000 mm) is longer than the freezer door takes (280 mm of 360)",
+          "handle (1000 mm) is longer than the main door takes (665 mm of 745)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 550,
+          "height": 2030,
+          "depth": 550,
+          "door thickness": 100,
+          "edge round": 5,
+          "handle length": 1000,
+          "toe grille height": 60
+        },
+        "problems": [
+          "handle (1000 mm) is longer than the freezer door takes (529 mm of 609)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 920,
+          "height": 2030,
+          "depth": 550,
+          "door thickness": 100,
+          "edge round": 5,
+          "handle length": 1000,
+          "toe grille height": 60
+        },
+        "problems": [
+          "handle (1000 mm) is longer than the freezer door takes (529 mm of 609)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 550,
+          "height": 1200,
+          "depth": 950,
+          "door thickness": 100,
+          "edge round": 5,
+          "handle length": 1000,
+          "toe grille height": 60
+        },
+        "problems": [
+          "handle (1000 mm) is longer than the freezer door takes (280 mm of 360)",
+          "handle (1000 mm) is longer than the main door takes (665 mm of 745)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 920,
+          "height": 1200,
+          "depth": 950,
+          "door thickness": 100,
+          "edge round": 5,
+          "handle length": 1000,
+          "toe grille height": 60
+        },
+        "problems": [
+          "handle (1000 mm) is longer than the freezer door takes (280 mm of 360)",
+          "handle (1000 mm) is longer than the main door takes (665 mm of 745)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 550,
+          "height": 2030,
+          "depth": 950,
+          "door thickness": 100,
+          "edge round": 5,
+          "handle length": 1000,
+          "toe grille height": 60
+        },
+        "problems": [
+          "handle (1000 mm) is longer than the freezer door takes (529 mm of 609)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 920,
+          "height": 2030,
+          "depth": 950,
+          "door thickness": 100,
+          "edge round": 5,
+          "handle length": 1000,
+          "toe grille height": 60
+        },
+        "problems": [
+          "handle (1000 mm) is longer than the freezer door takes (529 mm of 609)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 550,
+          "height": 1200,
+          "depth": 550,
+          "door thickness": 40,
+          "edge round": 120,
+          "handle length": 1000,
+          "toe grille height": 60
+        },
+        "problems": [
+          "handle (1000 mm) is longer than the freezer door takes (280 mm of 360)",
+          "handle (1000 mm) is longer than the main door takes (665 mm of 745)",
+          "edge round (120 mm) is more than the door is thick (40 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 920,
+          "height": 1200,
+          "depth": 550,
+          "door thickness": 40,
+          "edge round": 120,
+          "handle length": 1000,
+          "toe grille height": 60
+        },
+        "problems": [
+          "handle (1000 mm) is longer than the freezer door takes (280 mm of 360)",
+          "handle (1000 mm) is longer than the main door takes (665 mm of 745)",
+          "edge round (120 mm) is more than the door is thick (40 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 550,
+          "height": 2030,
+          "depth": 550,
+          "door thickness": 40,
+          "edge round": 120,
+          "handle length": 1000,
+          "toe grille height": 60
+        },
+        "problems": [
+          "handle (1000 mm) is longer than the freezer door takes (529 mm of 609)",
+          "edge round (120 mm) is more than the door is thick (40 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 920,
+          "height": 2030,
+          "depth": 550,
+          "door thickness": 40,
+          "edge round": 120,
+          "handle length": 1000,
+          "toe grille height": 60
+        },
+        "problems": [
+          "handle (1000 mm) is longer than the freezer door takes (529 mm of 609)",
+          "edge round (120 mm) is more than the door is thick (40 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 550,
+          "height": 1200,
+          "depth": 950,
+          "door thickness": 40,
+          "edge round": 120,
+          "handle length": 1000,
+          "toe grille height": 60
+        },
+        "problems": [
+          "handle (1000 mm) is longer than the freezer door takes (280 mm of 360)",
+          "handle (1000 mm) is longer than the main door takes (665 mm of 745)",
+          "edge round (120 mm) is more than the door is thick (40 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 920,
+          "height": 1200,
+          "depth": 950,
+          "door thickness": 40,
+          "edge round": 120,
+          "handle length": 1000,
+          "toe grille height": 60
+        },
+        "problems": [
+          "handle (1000 mm) is longer than the freezer door takes (280 mm of 360)",
+          "handle (1000 mm) is longer than the main door takes (665 mm of 745)",
+          "edge round (120 mm) is more than the door is thick (40 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 550,
+          "height": 2030,
+          "depth": 950,
+          "door thickness": 40,
+          "edge round": 120,
+          "handle length": 1000,
+          "toe grille height": 60
+        },
+        "problems": [
+          "handle (1000 mm) is longer than the freezer door takes (529 mm of 609)",
+          "edge round (120 mm) is more than the door is thick (40 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 920,
+          "height": 2030,
+          "depth": 950,
+          "door thickness": 40,
+          "edge round": 120,
+          "handle length": 1000,
+          "toe grille height": 60
+        },
+        "problems": [
+          "handle (1000 mm) is longer than the freezer door takes (529 mm of 609)",
+          "edge round (120 mm) is more than the door is thick (40 mm)"
+        ]
+      }
+    ]
+  },
+  "views": {
+    "sheet": {
+      "models": 10
+    },
+    "sheetDamaged": {
+      "models": 5
+    },
+    "near": {
+      "pixelsTall": 608.8,
+      "distance": 3,
+      "judgedAt": 3
+    },
+    "far": {
+      "pixelsTall": 182.6,
+      "distance": 10,
+      "judgedAt": 3
+    }
+  },
+  "errors": []
+}

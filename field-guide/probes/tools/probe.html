@@ -29,13 +29,15 @@ const object = new URLSearchParams(location.search).get("object") || "drink-can"
 const spec = await (await fetch(`../${object}/spec.json`, { cache: "no-store" })).json();
 const kit = await import(`../${object}/build.js`);
 const { renderer } = P.stage(document.getElementById("view"));
-const facts = spec.facts, variants = Object.keys(facts.variants || { only: {} }), states = facts["each variant"] || ["whole"];
+const facts = spec.facts, variants = Object.keys(facts.variants || { only: {} });
+const statesOf = (v) => P.resolve(facts, v).states;   // a variant may replace its object's states
 const within = 1;   // mm, the map's rule
 
 function budget(variant, damaged) {
   const c = spec.shared.classTable[spec.classes[variant].class];
-  const [lo, hi] = c.triangles;
-  return { class: spec.classes[variant].class, lo, hi: damaged ? hi * spec.shared.damageFactor : hi, texture: c.texture, judgedAt: c.judgedAt };
+  const glass = P.resolve(facts, variant).material === "glass" ? spec.shared.glassFactor ?? 1 : 1;   // glass objects model their inside too
+  const [lo, hi] = c.triangles.map((t) => t * glass);
+  return { class: spec.classes[variant].class, glass, lo, hi: damaged ? hi * spec.shared.damageFactor : hi, texture: c.texture, judgedAt: c.judgedAt };
 }
 
 function sizeCheck(measured, expected) {
@@ -71,7 +73,7 @@ function frontCheck(group, uv, frontMesh = "body") {
 
 function results() {
   const models = [];
-  for (const variant of variants) for (const state of states) {
+  for (const variant of variants) for (const state of statesOf(variant)) {
     const m = kit.build(spec, { variant, state });
     const b = P.box(m.group), bud = budget(variant, false), tris = P.triangles(m.group);
     models.push({
@@ -84,7 +86,7 @@ function results() {
   }
   const damaged = [];
   for (const damage of kit.damages) for (const variant of variants) {
-    const whole = kit.build(spec, { variant, state: states[0] }), hurt = kit.build(spec, { variant, state: states[0], damage });
+    const st = statesOf(variant)[0], whole = kit.build(spec, { variant, state: st }), hurt = kit.build(spec, { variant, state: st, damage });
     const tris = P.triangles(hurt.group), bud = budget(variant, true), layout = P.maskDiff(P.uvMask(whole.group), P.uvMask(hurt.group));
     damaged.push({ damage, variant, triangles: tris, budget: bud, trianglesPass: tris <= bud.hi, layout, layoutPass: layout.onlyDamaged === 0 });   // pass: the damage uses no texels the whole model doesn't
   }
@@ -105,15 +107,17 @@ function results() {
 }
 
 // view: "hero" fills the frame; "near" is the judging distance; "far" is 10 m; "sheet" lays out every variant in rows.
-function show({ variant = variants[0], state = states[0], damage = null, view = "hero", width = 1920, height = 1080, rows, tilt, turn } = {}) {
+function show({ variant = variants[0], state = statesOf(variant)[0], damage = null, view = "hero", width = 1920, height = 1080, rows, tilt, turn } = {}) {
   const hero = { ...spec.shared.hero, ...(tilt != null ? { tilt } : {}), ...(turn != null ? { turn } : {}) }, list = [];
   if (view === "sheet") {
-    const rowList = rows || states.map((st) => ({ state: st }));
+    const rowList = rows || Array.from({ length: Math.max(...variants.map((v) => statesOf(v).length)) }, (_, i) => ({ i }));
     let z = 0;
     for (const row of rowList) {
       let x = 0;
       for (const v of variants) {
-        const m = kit.build(spec, { variant: v, state: row.state || states[0], damage: row.damage || null });
+        const st = row.state || statesOf(v)[row.i ?? 0];   // row i is each variant's i-th state; a variant with fewer leaves a gap
+        if (!st) continue;
+        const m = kit.build(spec, { variant: v, state: st, damage: row.damage || null });
         const b = P.box(m.group), w = b.max.x - b.min.x;
         m.group.position.set(x + w / 2, 0, z);
         x += w + 0.03;
@@ -138,11 +142,11 @@ function show({ variant = variants[0], state = states[0], damage = null, view = 
   return { pixelsTall: +P.screenHeight(m.group, height).toFixed(1), distance, judgedAt: bud.judgedAt };
 }
 
-function texture({ variant = variants[0], state = states[0] } = {}) { return kit.build(spec, { variant, state }).canvas.toDataURL("image/png"); }
+function texture({ variant = variants[0], state = statesOf(variant)[0] } = {}) { return kit.build(spec, { variant, state }).canvas.toDataURL("image/png"); }
 
 window.probe = { results, show, texture, showcase: kit.showcase ?? null, ready: true };
 // For looking at the models by hand: pick a variant, state, damage and view; drag to turn. Headless runs don't use this.
-const pick = { variant: variants[0], state: states[0], damage: null, view: "hero", turn: spec.shared.hero.turn, tilt: spec.shared.hero.tilt };
+const pick = { variant: variants[0], state: statesOf(variants[0])[0], damage: null, view: "hero", turn: spec.shared.hero.turn, tilt: spec.shared.hero.tilt };
 const views = { hero: "Hero angle", top: "From above", near: `At ${spec.shared.classTable[spec.classes[variants[0]].class].judgedAt} m`, far: "At 10 m", sheet: "All variants" };
 const panel = document.getElementById("controls"), note = document.getElementById("note");
 function redraw() {
@@ -167,7 +171,8 @@ function redraw() {
     panel.append(d);
   };
   row("Variant", variants, "variant");
-  row("State", states, "state");
+  if (!statesOf(pick.variant).includes(pick.state)) pick.state = statesOf(pick.variant)[0];
+  row("State", statesOf(pick.variant), "state");
   row("Damage", [null, ...kit.damages], "damage");
   views.near = `At ${spec.shared.classTable[spec.classes[pick.variant].class].judgedAt} m`;   // the picked variant's class decides
   row("View", Object.keys(views), "view", views);

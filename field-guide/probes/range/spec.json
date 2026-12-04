@@ -1,0 +1,337 @@
+{
+  "spec": "library/docs/specs/range.md",
+  "status": "draft 0.2, 2026-12-04",
+  "read": "2026-12-04",
+  "head": "164d0af",
+  "specCommit": "55b9e32",
+  "specSaved": true,
+  "sharedSaved": {
+    "library/docs/shared-lists.md": true,
+    "library/docs/map.md": true,
+    "library/docs/specs/template.md": true
+  },
+  "classes": {
+    "freestanding 30 inch": {
+      "class": "medium",
+      "longest": 1200
+    },
+    "apartment 20 inch": {
+      "class": "medium",
+      "longest": 1029
+    },
+    "wide 40 inch": {
+      "class": "medium",
+      "longest": 1168
+    },
+    "european 60 cm": {
+      "class": "medium",
+      "longest": 900
+    },
+    "early on legs": {
+      "class": "medium",
+      "longest": 1264
+    }
+  },
+  "shared": {
+    "classTable": {
+      "tiny": {
+        "triangles": [
+          20,
+          100
+        ],
+        "texture": 128,
+        "sides": [
+          6,
+          8
+        ],
+        "judgedAt": 0.6,
+        "text": {
+          "tris": "20 to 100",
+          "tex": "128",
+          "sides": "6 to 8",
+          "judged": "Arm's length, 0.6 m"
+        }
+      },
+      "small": {
+        "triangles": [
+          100,
+          300
+        ],
+        "texture": 512,
+        "sides": [
+          12
+        ],
+        "judgedAt": 0.6,
+        "text": {
+          "tris": "100 to 300",
+          "tex": "512",
+          "sides": "12",
+          "judged": "Arm's length, 0.6 m"
+        }
+      },
+      "medium": {
+        "triangles": [
+          300,
+          1500
+        ],
+        "texture": 1024,
+        "sides": [
+          12,
+          16
+        ],
+        "judgedAt": 2,
+        "text": {
+          "tris": "300 to 1,500",
+          "tex": "1024",
+          "sides": "12 to 16",
+          "judged": "2 m"
+        }
+      },
+      "large": {
+        "triangles": [
+          500,
+          3000
+        ],
+        "texture": 2048,
+        "sides": [
+          16,
+          24
+        ],
+        "judgedAt": 3,
+        "text": {
+          "tris": "500 to 3,000",
+          "tex": "2048",
+          "sides": "16 to 24",
+          "judged": "3 m"
+        }
+      },
+      "huge": {
+        "triangles": [],
+        "texture": null,
+        "sides": [],
+        "judgedAt": null,
+        "text": {
+          "tris": "Open",
+          "tex": "Open",
+          "sides": "Open",
+          "judged": "Open"
+        }
+      }
+    },
+    "hero": {
+      "turn": 20,
+      "tilt": 30
+    },
+    "damageFactor": 2,
+    "glassFactor": 1.5
+  },
+  "facts": {
+    "format": 5,
+    "name": "Range",
+    "status": "draft 0.2, 2026-12-04",
+    "reference": "range-reference.md",
+    "also called": [
+      "stove",
+      "cooker",
+      "cookstove",
+      "oven",
+      "kitchen stove",
+      "gas stove",
+      "electric stove",
+      "gas range",
+      "electric range",
+      "cooking range",
+      "stove and oven"
+    ],
+    "group": "Appliances",
+    "category": "Large",
+    "id": null,
+    "goes with": [
+      "refrigerator",
+      "range hood",
+      "cooking pot",
+      "frying pan"
+    ],
+    "tags": {
+      "material": [
+        "steel",
+        "cast iron",
+        "glass",
+        "hard plastic"
+      ],
+      "era": "about 1915 to now",
+      "place": [
+        "kitchen",
+        "curb",
+        "junkyard",
+        "dump",
+        "field",
+        "roadside",
+        "alley",
+        "trailer park",
+        "garage"
+      ]
+    },
+    "shape": {
+      "complexity": "body with details",
+      "recipe": {
+        "name": "panel box",
+        "joins": "raised slab"
+      },
+      "sizes": {
+        "width": {
+          "anchor": 762,
+          "range": [
+            500,
+            1020
+          ]
+        },
+        "height": {
+          "anchor": 1200,
+          "range": [
+            900,
+            1270
+          ]
+        },
+        "depth": {
+          "anchor": 730,
+          "range": [
+            530,
+            760
+          ]
+        },
+        "cooktop height": {
+          "anchor": 914,
+          "range": [
+            830,
+            940
+          ]
+        },
+        "oven door": {
+          "ratio": 0.55,
+          "of": "cooktop height"
+        },
+        "drawer": {
+          "ratio": 0.17,
+          "of": "cooktop height"
+        },
+        "oven window": {
+          "ratio": 0.6,
+          "of": "width"
+        },
+        "edge round": {
+          "anchor": 6,
+          "range": [
+            2,
+            50
+          ]
+        }
+      },
+      "loose parts": [
+        "oven door",
+        "drawer",
+        "handle, a bar handle on the oven door",
+        "knobs, where the knobs pick puts them",
+        "burners, set into the top, with their grates or drip pans",
+        "oven racks, inside the oven"
+      ],
+      "fixed details": [
+        "backguard, a raised panel along the back of the top, holding knobs and a clock",
+        "door window, in the middle of the oven door",
+        "oven vent, a slot at the back of the top or in the backguard"
+      ],
+      "layout": {
+        "boxes": "one body, as tall as the cooktop height",
+        "front": "oven door (drop-down door) over drawer (drawer) over toe kick (fixed panel, recessed)"
+      }
+    },
+    "variants": {
+      "freestanding 30 inch": {
+        "era": "about 1950 to now"
+      },
+      "apartment 20 inch": {
+        "width": 508,
+        "height": 1029,
+        "depth": 629,
+        "era": "about 1950 to now"
+      },
+      "wide 40 inch": {
+        "width": 1003,
+        "height": 1168,
+        "depth": 699,
+        "oven window": {
+          "ratio": 0.3
+        },
+        "layout": {
+          "front": "two oven doors (drop-down doors) side by side over two drawers (drawers) side by side over toe kick (fixed panel, recessed)"
+        },
+        "era": "about 1945 to late 1960s"
+      },
+      "european 60 cm": {
+        "width": 600,
+        "height": 900,
+        "depth": 600,
+        "cooktop height": 900,
+        "recipe": {
+          "joins": "none"
+        },
+        "backguard": "none",
+        "knobs": "along the front",
+        "era": "about 1970 to now"
+      },
+      "early on legs": {
+        "width": 1016,
+        "height": 1264,
+        "depth": 533,
+        "cooktop height": 838,
+        "leg height": {
+          "anchor": 502
+        },
+        "recipe": {
+          "joins": [
+            "side by side",
+            "on legs"
+          ]
+        },
+        "backguard": "none",
+        "knobs": "along the front",
+        "layout": {
+          "boxes": "oven box on the left, the taller; cooktop box on the right, as tall as the cooktop height",
+          "front": "on the oven box, oven door (drop-down door) over broiler door (drop-down door); on the cooktop box, drawer (drawer)"
+        },
+        "era": "about 1915 to late 1930s"
+      }
+    },
+    "each variant": [
+      "closed",
+      "oven door open"
+    ],
+    "picks": {
+      "cooktop": "gas burners under grates, coil elements over drip pans, or a smooth glass top",
+      "burner count": "four in a square, or six in two rows",
+      "knobs": "on the backguard, or along the front",
+      "backguard": "tall panel with a clock, low strip, or none",
+      "finish": "enameled, painted or stainless"
+    },
+    "switches": [
+      "oven window",
+      "clock"
+    ],
+    "damage": [
+      "dented",
+      "bent",
+      "crushed from the side",
+      "shattered",
+      "shot",
+      "melted"
+    ],
+    "tints": [
+      "body",
+      "trim",
+      "knobs",
+      "cooktop"
+    ],
+    "labels": true,
+    "exceptions": {}
+  }
+}

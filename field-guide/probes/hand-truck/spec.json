@@ -1,0 +1,317 @@
+{
+  "spec": "library/docs/specs/hand-truck.md",
+  "status": "draft 0.2, 2026-12-04",
+  "read": "2026-12-04",
+  "head": "164d0af",
+  "specCommit": "55b9e32",
+  "specSaved": true,
+  "sharedSaved": {
+    "library/docs/shared-lists.md": true,
+    "library/docs/map.md": true,
+    "library/docs/specs/template.md": true
+  },
+  "classes": {
+    "standard 50 in": {
+      "class": "medium",
+      "longest": 1270
+    },
+    "tall 54 in": {
+      "class": "medium",
+      "longest": 1378
+    },
+    "convertible 52 in": {
+      "class": "medium",
+      "longest": 1334
+    },
+    "appliance 60 in": {
+      "class": "large",
+      "longest": 1524
+    }
+  },
+  "shared": {
+    "classTable": {
+      "tiny": {
+        "triangles": [
+          20,
+          100
+        ],
+        "texture": 128,
+        "sides": [
+          6,
+          8
+        ],
+        "judgedAt": 0.6,
+        "text": {
+          "tris": "20 to 100",
+          "tex": "128",
+          "sides": "6 to 8",
+          "judged": "Arm's length, 0.6 m"
+        }
+      },
+      "small": {
+        "triangles": [
+          100,
+          300
+        ],
+        "texture": 512,
+        "sides": [
+          12
+        ],
+        "judgedAt": 0.6,
+        "text": {
+          "tris": "100 to 300",
+          "tex": "512",
+          "sides": "12",
+          "judged": "Arm's length, 0.6 m"
+        }
+      },
+      "medium": {
+        "triangles": [
+          300,
+          1500
+        ],
+        "texture": 1024,
+        "sides": [
+          12,
+          16
+        ],
+        "judgedAt": 2,
+        "text": {
+          "tris": "300 to 1,500",
+          "tex": "1024",
+          "sides": "12 to 16",
+          "judged": "2 m"
+        }
+      },
+      "large": {
+        "triangles": [
+          500,
+          3000
+        ],
+        "texture": 2048,
+        "sides": [
+          16,
+          24
+        ],
+        "judgedAt": 3,
+        "text": {
+          "tris": "500 to 3,000",
+          "tex": "2048",
+          "sides": "16 to 24",
+          "judged": "3 m"
+        }
+      },
+      "huge": {
+        "triangles": [],
+        "texture": null,
+        "sides": [],
+        "judgedAt": null,
+        "text": {
+          "tris": "Open",
+          "tex": "Open",
+          "sides": "Open",
+          "judged": "Open"
+        }
+      }
+    },
+    "hero": {
+      "turn": 20,
+      "tilt": 30
+    },
+    "damageFactor": 2,
+    "glassFactor": 1.5
+  },
+  "facts": {
+    "format": 5,
+    "name": "Hand truck",
+    "status": "draft 0.2, 2026-12-04",
+    "reference": "hand-truck-reference.md",
+    "also called": [
+      "dolly",
+      "two wheeler",
+      "sack truck",
+      "sack barrow",
+      "hand trolley",
+      "stack truck",
+      "appliance dolly",
+      "moving dolly"
+    ],
+    "group": "Vehicles",
+    "category": "Bikes & carts",
+    "id": null,
+    "goes with": [
+      "cardboard box",
+      "refrigerator",
+      "keg",
+      "ratchet strap",
+      "wood pallet"
+    ],
+    "tags": {
+      "material": [
+        "steel",
+        "aluminum",
+        "rubber",
+        "hard plastic"
+      ],
+      "era": "about 1950 to now",
+      "place": [
+        "loading dock",
+        "warehouse",
+        "store back room",
+        "moving truck",
+        "alley",
+        "curb",
+        "basement",
+        "garage",
+        "camp",
+        "junkyard"
+      ]
+    },
+    "shape": {
+      "complexity": "assembly",
+      "recipe": {
+        "name": "tube frame",
+        "panels": "solid",
+        "rolls on": "wheels"
+      },
+      "sizes": {
+        "height": {
+          "anchor": 1270,
+          "range": [
+            1100,
+            1530
+          ]
+        },
+        "width": {
+          "anchor": 508,
+          "range": [
+            450,
+            620
+          ]
+        },
+        "depth": {
+          "anchor": 508,
+          "range": [
+            330,
+            560
+          ]
+        },
+        "nose plate width": {
+          "anchor": 356,
+          "range": [
+            300,
+            "width"
+          ]
+        },
+        "nose plate depth": {
+          "anchor": 178,
+          "range": [
+            100,
+            230
+          ]
+        },
+        "wheel diameter": {
+          "anchor": 254,
+          "range": [
+            150,
+            305
+          ]
+        },
+        "tire width": {
+          "anchor": 64,
+          "range": [
+            41,
+            89
+          ]
+        },
+        "tube": {
+          "anchor": 25,
+          "range": [
+            19,
+            32
+          ]
+        }
+      },
+      "loose parts": [
+        "wheel, the shared wheel, on each end of the axle behind the nose plate",
+        "handle grip, a plastic sleeve over each handle end"
+      ],
+      "fixed details": [
+        "cross straps, three or four curved flat bars across the back of the rails",
+        "axle, through brackets at the foot of the rails",
+        "wheel guards, curved over the top back of each wheel"
+      ],
+      "layout": {
+        "rails": "one up each edge of the nose plate's back, bending back a little toward the person pushing near the top",
+        "handle": "the top of the rails, by the handle pick; dual handles end each rail in its own grip, bent back; a continuous loop bends one tube across from rail to rail; a p-handle closes the top into a single loop in the middle",
+        "cross straps": "spread up the rails from just above the nose plate to below the handle, each bowing backward",
+        "nose plate": "welded across the foot of the rails, sticking forward, its front edge beveled, flat on the ground",
+        "wheels": "outside the rails, their bottoms level with the nose plate"
+      }
+    },
+    "variants": {
+      "standard 50 in": {},
+      "tall 54 in": {
+        "height": 1378,
+        "width": 502,
+        "nose plate depth": 203
+      },
+      "convertible 52 in": {
+        "height": 1334,
+        "nose plate width": 457,
+        "nose plate depth": 191,
+        "loose parts": [
+          "caster, the shared caster, on each end of the caster bar"
+        ],
+        "fixed details": [
+          "caster bar, across the top of the rails, folding out"
+        ],
+        "layout": {
+          "caster bar": "pivoting on both rails; folded against their back when upright, swung out behind so the casters stand on the ground when it lies back"
+        },
+        "recipe": {
+          "rolls on": "both"
+        },
+        "each variant": [
+          "upright",
+          "lying back as a cart"
+        ]
+      },
+      "appliance 60 in": {
+        "height": 1524,
+        "width": 610,
+        "depth": 356,
+        "nose plate width": 610,
+        "nose plate depth": 102,
+        "wheel diameter": 203,
+        "handle": "continuous loop",
+        "fixed details": [
+          "strap, a belt with a ratchet across the front of the rails",
+          "stair glides, belts down the back of the rails"
+        ]
+      }
+    },
+    "picks": {
+      "handle": "dual handles, continuous loop, or p-handle",
+      "tire": "pneumatic tire, or solid rubber",
+      "frame": "painted steel tube, or bare aluminum channel"
+    },
+    "switches": [
+      "wheel guards"
+    ],
+    "damage": [
+      "bent",
+      "snapped",
+      "flattened",
+      "melted",
+      "deflated"
+    ],
+    "tints": [
+      "frame",
+      "wheel hubs",
+      "handle grips"
+    ],
+    "labels": true,
+    "exceptions": {}
+  }
+}

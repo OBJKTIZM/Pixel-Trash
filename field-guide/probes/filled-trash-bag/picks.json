@@ -1,0 +1,242 @@
+{
+  "lumps": {
+    "full and round": {
+      "triangles": 442,
+      "filled height": 411.6,
+      "filled width": 457.5,
+      "filled depth": 305,
+      "neck": 102.9,
+      "girth at the widest ring": 1202,
+      "whole box": [
+        458,
+        515,
+        305
+      ]
+    },
+    "press out": {
+      "triangles": 442,
+      "filled height": 411.6,
+      "filled width": 457.5,
+      "filled depth": 305,
+      "neck": 102.9,
+      "girth at the widest ring": 1202,
+      "whole box": [
+        457,
+        515,
+        305
+      ]
+    },
+    "press out + corner": {
+      "triangles": 442,
+      "filled height": 411.6,
+      "filled width": 502.7,
+      "filled depth": 305,
+      "neck": 102.9,
+      "girth at the widest ring": 1279.5,
+      "whole box": [
+        503,
+        515,
+        305
+      ]
+    },
+    "slump": {
+      "triangles": 442,
+      "filled height": 249,
+      "filled width": 503.3,
+      "filled depth": 335.5,
+      "neck": 97.3,
+      "girth at the widest ring": 1322.2,
+      "whole box": [
+        503,
+        346,
+        336
+      ]
+    },
+    "overstuff": {
+      "triangles": 442,
+      "filled height": 444.5,
+      "filled width": 494.1,
+      "filled depth": 329.4,
+      "neck": 51.4,
+      "girth at the widest ring": 1298.1,
+      "whole box": [
+        494,
+        496,
+        329
+      ]
+    }
+  },
+  "closures": {
+    "flaps knotted": {
+      "triangles": 442,
+      "filled height": 411.6,
+      "filled width": 457.5,
+      "filled depth": 305,
+      "neck": 102.9,
+      "girth at the widest ring": 1202,
+      "whole box": [
+        458,
+        515,
+        305
+      ]
+    },
+    "drawstring bow": {
+      "triangles": 656,
+      "filled height": 411.6,
+      "filled width": 457.5,
+      "filled depth": 305,
+      "neck": 102.9,
+      "girth at the widest ring": 1202,
+      "whole box": [
+        458,
+        515,
+        305
+      ]
+    },
+    "twist tie": {
+      "triangles": 528,
+      "filled height": 411.6,
+      "filled width": 457.5,
+      "filled depth": 305,
+      "neck": 102.9,
+      "girth at the widest ring": 1202,
+      "whole box": [
+        458,
+        515,
+        305
+      ]
+    },
+    "white film, drawstring": {
+      "triangles": 656,
+      "filled height": 411.6,
+      "filled width": 457.5,
+      "filled depth": 305,
+      "neck": 102.9,
+      "girth at the widest ring": 1202,
+      "whole box": [
+        458,
+        515,
+        305
+      ]
+    },
+    "white film, open": {
+      "triangles": 448,
+      "filled height": 411.6,
+      "filled width": 457.5,
+      "filled depth": 305,
+      "neck": 102.9,
+      "girth at the widest ring": 1202,
+      "whole box": [
+        458,
+        515,
+        305
+      ]
+    }
+  },
+  "damage": {
+    "whole": {
+      "triangles": 442,
+      "filled height": 411.6,
+      "filled width": 457.5,
+      "filled depth": 305,
+      "neck": 102.9,
+      "girth at the widest ring": 1202,
+      "whole box": [
+        458,
+        515,
+        305
+      ]
+    },
+    "torn": {
+      "triangles": 444,
+      "filled height": 411.6,
+      "filled width": 457.5,
+      "filled depth": 305,
+      "neck": 102.9,
+      "girth at the widest ring": 1202,
+      "whole box": [
+        458,
+        515,
+        305
+      ]
+    },
+    "flattened": {
+      "triangles": 442,
+      "filled height": 76.5,
+      "filled width": 594.1,
+      "filled depth": 402.7,
+      "neck": 55.9,
+      "girth at the widest ring": 1570,
+      "whole box": [
+        594,
+        132,
+        403
+      ]
+    },
+    "melted": {
+      "triangles": 442,
+      "filled height": 185.2,
+      "filled width": 621.9,
+      "filled depth": 424,
+      "neck": 51,
+      "girth at the widest ring": 1646.9,
+      "whole box": [
+        622,
+        236,
+        424
+      ]
+    },
+    "open, flattened": {
+      "triangles": 448,
+      "filled height": 76.5,
+      "filled width": 594.1,
+      "filled depth": 402.7,
+      "neck": 109.6,
+      "girth at the widest ring": 1570,
+      "whole box": [
+        594,
+        186,
+        403
+      ]
+    }
+  },
+  "mouth": {
+    "black, 2 m, hero": {
+      "pixels": 29,
+      "brightnessPrinted": 52,
+      "brightnessUnprinted": 72,
+      "brightnessAround": 74
+    },
+    "black, 2 m, tilt 60": {
+      "pixels": 1232,
+      "brightnessPrinted": 47,
+      "brightnessUnprinted": 66,
+      "brightnessAround": 82
+    },
+    "black, 10 m, hero": {
+      "pixels": 0,
+      "brightnessPrinted": null,
+      "brightnessUnprinted": null,
+      "brightnessAround": null
+    },
+    "white, 2 m, hero": {
+      "pixels": 29,
+      "brightnessPrinted": 52,
+      "brightnessUnprinted": 224,
+      "brightnessAround": 205
+    },
+    "black, 2 m, hero, shallow mouth": {
+      "pixels": 475,
+      "brightnessPrinted": 61,
+      "brightnessUnprinted": 79,
+      "brightnessAround": 75
+    },
+    "black, 10 m, tilt 60, shallow mouth": {
+      "pixels": 37,
+      "brightnessPrinted": 48,
+      "brightnessUnprinted": 67,
+      "brightnessAround": 87
+    }
+  },
+  "errors": []
+}

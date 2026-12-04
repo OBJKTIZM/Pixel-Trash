@@ -1,14 +1,14 @@
 {
   "spec": {
     "file": "library/docs/specs/beer-bottle.md",
-    "status": "draft 0.1, 2026-12-04",
-    "specCommit": "8da4283",
-    "head": "8d271e8",
-    "specSaved": false,
+    "status": "draft 0.5, 2026-12-04",
+    "specCommit": "55b9e32",
+    "head": "164d0af",
+    "specSaved": true,
     "sharedSaved": {
-      "library/docs/shared-lists.md": false,
-      "library/docs/map.md": false,
-      "library/docs/specs/template.md": false
+      "library/docs/shared-lists.md": true,
+      "library/docs/map.md": true,
+      "library/docs/specs/template.md": true
     }
   },
   "models": [
@@ -16,11 +16,12 @@
       "variant": "longneck 12 oz",
       "state": "sealed",
       "material": "glass",
-      "triangles": 444,
+      "triangles": 492,
       "budget": {
         "class": "small",
-        "lo": 100,
-        "hi": 300,
+        "glass": 1.5,
+        "lo": 150,
+        "hi": 450,
         "texture": 512,
         "judgedAt": 0.6
       },
@@ -61,16 +62,33 @@
           },
           {
             "name": "body height",
-            "want": 120,
-            "got": 120,
-            "pass": true
+            "want": 119.08,
+            "got": 119.08,
+            "pass": true,
+            "part": "base to the shoulder's start"
           },
           {
             "name": "shoulder length",
-            "want": 25,
-            "got": 25,
+            "want": 25.19,
+            "got": 25.19,
             "pass": true,
-            "part": "4th ring from the top"
+            "part": "up to the neck's base ring"
+          },
+          {
+            "name": "neck base width",
+            "want": 32,
+            "corners": 32,
+            "flats": 30.91,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "neck top width",
+            "want": 23,
+            "corners": 23,
+            "flats": 22.22,
+            "passCorners": true,
+            "passFlats": true
           },
           {
             "name": "finish diameter",
@@ -81,11 +99,26 @@
             "passFlats": true
           },
           {
+            "name": "finish height",
+            "want": 6,
+            "got": 6,
+            "pass": true,
+            "part": "lip's underside to the top"
+          },
+          {
             "name": "glass wall",
             "want": 3,
             "got": 3,
             "pass": true,
             "part": "at the corners, top of the body"
+          },
+          {
+            "name": "body label height",
+            "info": "not a spec size"
+          },
+          {
+            "name": "neck label height",
+            "info": "not a spec size"
           },
           {
             "name": "height with cap",
@@ -94,14 +127,14 @@
         ],
         "notMeasured": []
       },
-      "named": [
-        "longneck 12 oz: no shoulder pick given; took rounded"
-      ],
+      "named": [],
       "parts": [
         "glass 204",
         "glass inside 156",
         "label 24",
+        "label back 24",
         "neck label 24",
+        "neck label back 24",
         "cap 36"
       ]
     },
@@ -109,11 +142,12 @@
       "variant": "longneck 12 oz",
       "state": "opened",
       "material": "glass",
-      "triangles": 408,
+      "triangles": 456,
       "budget": {
         "class": "small",
-        "lo": 100,
-        "hi": 300,
+        "glass": 1.5,
+        "lo": 150,
+        "hi": 450,
         "texture": 512,
         "judgedAt": 0.6
       },
@@ -154,16 +188,33 @@
           },
           {
             "name": "body height",
-            "want": 120,
-            "got": 120,
-            "pass": true
+            "want": 119.08,
+            "got": 119.08,
+            "pass": true,
+            "part": "base to the shoulder's start"
           },
           {
             "name": "shoulder length",
-            "want": 25,
-            "got": 25,
+            "want": 25.19,
+            "got": 25.19,
             "pass": true,
-            "part": "4th ring from the top"
+            "part": "up to the neck's base ring"
+          },
+          {
+            "name": "neck base width",
+            "want": 32,
+            "corners": 32,
+            "flats": 30.91,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "neck top width",
+            "want": 23,
+            "corners": 23,
+            "flats": 22.22,
+            "passCorners": true,
+            "passFlats": true
           },
           {
             "name": "finish diameter",
@@ -174,34 +225,50 @@
             "passFlats": true
           },
           {
+            "name": "finish height",
+            "want": 6,
+            "got": 6,
+            "pass": true,
+            "part": "lip's underside to the top"
+          },
+          {
             "name": "glass wall",
             "want": 3,
             "got": 3,
             "pass": true,
             "part": "at the corners, top of the body"
+          },
+          {
+            "name": "body label height",
+            "info": "not a spec size"
+          },
+          {
+            "name": "neck label height",
+            "info": "not a spec size"
           }
         ],
         "notMeasured": []
       },
-      "named": [
-        "longneck 12 oz: no shoulder pick given; took rounded"
-      ],
+      "named": [],
       "parts": [
         "glass 204",
         "glass inside 156",
         "label 24",
-        "neck label 24"
+        "label back 24",
+        "neck label 24",
+        "neck label back 24"
       ]
     },
     {
       "variant": "stubby",
       "state": "sealed",
       "material": "glass",
-      "triangles": 444,
+      "triangles": 492,
       "budget": {
         "class": "small",
-        "lo": 100,
-        "hi": 300,
+        "glass": 1.5,
+        "lo": 150,
+        "hi": 450,
         "texture": 512,
         "judgedAt": 0.6
       },
@@ -242,16 +309,33 @@
           },
           {
             "name": "body height",
-            "want": 100,
-            "got": 100,
-            "pass": true
+            "want": 100.48,
+            "got": 100.48,
+            "pass": true,
+            "part": "base to the shoulder's start"
           },
           {
             "name": "shoulder length",
-            "want": 15,
-            "got": 15,
+            "want": 15.700000000000001,
+            "got": 15.7,
             "pass": true,
-            "part": "4th ring from the top"
+            "part": "up to the neck's base ring"
+          },
+          {
+            "name": "neck base width",
+            "want": 40,
+            "corners": 40,
+            "flats": 38.64,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "neck top width",
+            "want": 23,
+            "corners": 23,
+            "flats": 22.22,
+            "passCorners": true,
+            "passFlats": true
           },
           {
             "name": "finish diameter",
@@ -262,11 +346,26 @@
             "passFlats": true
           },
           {
+            "name": "finish height",
+            "want": 6,
+            "got": 6,
+            "pass": true,
+            "part": "lip's underside to the top"
+          },
+          {
             "name": "glass wall",
             "want": 3,
             "got": 3,
             "pass": true,
             "part": "at the corners, top of the body"
+          },
+          {
+            "name": "body label height",
+            "info": "not a spec size"
+          },
+          {
+            "name": "neck label height",
+            "info": "not a spec size"
           },
           {
             "name": "height with cap",
@@ -275,14 +374,14 @@
         ],
         "notMeasured": []
       },
-      "named": [
-        "stubby: its shoulder pick is set in the prose, not the block"
-      ],
+      "named": [],
       "parts": [
         "glass 204",
         "glass inside 156",
         "label 24",
+        "label back 24",
         "neck label 24",
+        "neck label back 24",
         "cap 36"
       ]
     },
@@ -290,11 +389,12 @@
       "variant": "stubby",
       "state": "opened",
       "material": "glass",
-      "triangles": 408,
+      "triangles": 456,
       "budget": {
         "class": "small",
-        "lo": 100,
-        "hi": 300,
+        "glass": 1.5,
+        "lo": 150,
+        "hi": 450,
         "texture": 512,
         "judgedAt": 0.6
       },
@@ -335,16 +435,33 @@
           },
           {
             "name": "body height",
-            "want": 100,
-            "got": 100,
-            "pass": true
+            "want": 100.48,
+            "got": 100.48,
+            "pass": true,
+            "part": "base to the shoulder's start"
           },
           {
             "name": "shoulder length",
-            "want": 15,
-            "got": 15,
+            "want": 15.700000000000001,
+            "got": 15.7,
             "pass": true,
-            "part": "4th ring from the top"
+            "part": "up to the neck's base ring"
+          },
+          {
+            "name": "neck base width",
+            "want": 40,
+            "corners": 40,
+            "flats": 38.64,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "neck top width",
+            "want": 23,
+            "corners": 23,
+            "flats": 22.22,
+            "passCorners": true,
+            "passFlats": true
           },
           {
             "name": "finish diameter",
@@ -355,34 +472,50 @@
             "passFlats": true
           },
           {
+            "name": "finish height",
+            "want": 6,
+            "got": 6,
+            "pass": true,
+            "part": "lip's underside to the top"
+          },
+          {
             "name": "glass wall",
             "want": 3,
             "got": 3,
             "pass": true,
             "part": "at the corners, top of the body"
+          },
+          {
+            "name": "body label height",
+            "info": "not a spec size"
+          },
+          {
+            "name": "neck label height",
+            "info": "not a spec size"
           }
         ],
         "notMeasured": []
       },
-      "named": [
-        "stubby: its shoulder pick is set in the prose, not the block"
-      ],
+      "named": [],
       "parts": [
         "glass 204",
         "glass inside 156",
         "label 24",
-        "neck label 24"
+        "label back 24",
+        "neck label 24",
+        "neck label back 24"
       ]
     },
     {
       "variant": "bomber 22 oz",
       "state": "sealed",
       "material": "glass",
-      "triangles": 444,
+      "triangles": 492,
       "budget": {
         "class": "small",
-        "lo": 100,
-        "hi": 300,
+        "glass": 1.5,
+        "lo": 150,
+        "hi": 450,
         "texture": 512,
         "judgedAt": 0.6
       },
@@ -423,16 +556,33 @@
           },
           {
             "name": "body height",
-            "want": 150,
-            "got": 150,
-            "pass": true
+            "want": 151.20000000000002,
+            "got": 151.2,
+            "pass": true,
+            "part": "base to the shoulder's start"
           },
           {
             "name": "shoulder length",
-            "want": 25,
-            "got": 25,
+            "want": 42,
+            "got": 42,
             "pass": true,
-            "part": "4th ring from the top"
+            "part": "up to the neck's base ring"
+          },
+          {
+            "name": "neck base width",
+            "want": 32,
+            "corners": 32,
+            "flats": 30.91,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "neck top width",
+            "want": 23,
+            "corners": 23,
+            "flats": 22.22,
+            "passCorners": true,
+            "passFlats": true
           },
           {
             "name": "finish diameter",
@@ -443,11 +593,26 @@
             "passFlats": true
           },
           {
+            "name": "finish height",
+            "want": 6,
+            "got": 6,
+            "pass": true,
+            "part": "lip's underside to the top"
+          },
+          {
             "name": "glass wall",
             "want": 3,
             "got": 3,
             "pass": true,
             "part": "at the corners, top of the body"
+          },
+          {
+            "name": "body label height",
+            "info": "not a spec size"
+          },
+          {
+            "name": "neck label height",
+            "info": "not a spec size"
           },
           {
             "name": "height with cap",
@@ -456,14 +621,14 @@
         ],
         "notMeasured": []
       },
-      "named": [
-        "bomber 22 oz: its shoulder pick is set in the prose, not the block"
-      ],
+      "named": [],
       "parts": [
         "glass 204",
         "glass inside 156",
         "label 24",
+        "label back 24",
         "neck label 24",
+        "neck label back 24",
         "cap 36"
       ]
     },
@@ -471,11 +636,12 @@
       "variant": "bomber 22 oz",
       "state": "opened",
       "material": "glass",
-      "triangles": 408,
+      "triangles": 456,
       "budget": {
         "class": "small",
-        "lo": 100,
-        "hi": 300,
+        "glass": 1.5,
+        "lo": 150,
+        "hi": 450,
         "texture": 512,
         "judgedAt": 0.6
       },
@@ -516,16 +682,33 @@
           },
           {
             "name": "body height",
-            "want": 150,
-            "got": 150,
-            "pass": true
+            "want": 151.20000000000002,
+            "got": 151.2,
+            "pass": true,
+            "part": "base to the shoulder's start"
           },
           {
             "name": "shoulder length",
-            "want": 25,
-            "got": 25,
+            "want": 42,
+            "got": 42,
             "pass": true,
-            "part": "4th ring from the top"
+            "part": "up to the neck's base ring"
+          },
+          {
+            "name": "neck base width",
+            "want": 32,
+            "corners": 32,
+            "flats": 30.91,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "neck top width",
+            "want": 23,
+            "corners": 23,
+            "flats": 22.22,
+            "passCorners": true,
+            "passFlats": true
           },
           {
             "name": "finish diameter",
@@ -536,34 +719,50 @@
             "passFlats": true
           },
           {
+            "name": "finish height",
+            "want": 6,
+            "got": 6,
+            "pass": true,
+            "part": "lip's underside to the top"
+          },
+          {
             "name": "glass wall",
             "want": 3,
             "got": 3,
             "pass": true,
             "part": "at the corners, top of the body"
+          },
+          {
+            "name": "body label height",
+            "info": "not a spec size"
+          },
+          {
+            "name": "neck label height",
+            "info": "not a spec size"
           }
         ],
         "notMeasured": []
       },
-      "named": [
-        "bomber 22 oz: its shoulder pick is set in the prose, not the block"
-      ],
+      "named": [],
       "parts": [
         "glass 204",
         "glass inside 156",
         "label 24",
-        "neck label 24"
+        "label back 24",
+        "neck label 24",
+        "neck label back 24"
       ]
     },
     {
       "variant": "forty 40 oz",
       "state": "sealed",
       "material": "glass",
-      "triangles": 444,
+      "triangles": 492,
       "budget": {
         "class": "small",
-        "lo": 100,
-        "hi": 300,
+        "glass": 1.5,
+        "lo": 150,
+        "hi": 450,
         "texture": 512,
         "judgedAt": 0.6
       },
@@ -604,16 +803,33 @@
           },
           {
             "name": "body height",
-            "want": 175,
-            "got": 175,
-            "pass": true
+            "want": 174,
+            "got": 174,
+            "pass": true,
+            "part": "base to the shoulder's start"
           },
           {
             "name": "shoulder length",
-            "want": 40,
-            "got": 40,
+            "want": 39,
+            "got": 39,
             "pass": true,
-            "part": "4th ring from the top"
+            "part": "up to the neck's base ring"
+          },
+          {
+            "name": "neck base width",
+            "want": 32,
+            "corners": 32,
+            "flats": 30.91,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "neck top width",
+            "want": 23,
+            "corners": 23,
+            "flats": 22.22,
+            "passCorners": true,
+            "passFlats": true
           },
           {
             "name": "finish diameter",
@@ -624,11 +840,26 @@
             "passFlats": true
           },
           {
+            "name": "finish height",
+            "want": 6,
+            "got": 6,
+            "pass": true,
+            "part": "lip's underside to the top"
+          },
+          {
             "name": "glass wall",
             "want": 3,
             "got": 3,
             "pass": true,
             "part": "at the corners, top of the body"
+          },
+          {
+            "name": "body label height",
+            "info": "not a spec size"
+          },
+          {
+            "name": "neck label height",
+            "info": "not a spec size"
           },
           {
             "name": "height with cap",
@@ -637,14 +868,14 @@
         ],
         "notMeasured": []
       },
-      "named": [
-        "forty 40 oz: its shoulder pick is set in the prose, not the block"
-      ],
+      "named": [],
       "parts": [
         "glass 204",
         "glass inside 156",
         "label 24",
+        "label back 24",
         "neck label 24",
+        "neck label back 24",
         "cap 36"
       ]
     },
@@ -652,11 +883,12 @@
       "variant": "forty 40 oz",
       "state": "opened",
       "material": "glass",
-      "triangles": 408,
+      "triangles": 456,
       "budget": {
         "class": "small",
-        "lo": 100,
-        "hi": 300,
+        "glass": 1.5,
+        "lo": 150,
+        "hi": 450,
         "texture": 512,
         "judgedAt": 0.6
       },
@@ -697,16 +929,33 @@
           },
           {
             "name": "body height",
-            "want": 175,
-            "got": 175,
-            "pass": true
+            "want": 174,
+            "got": 174,
+            "pass": true,
+            "part": "base to the shoulder's start"
           },
           {
             "name": "shoulder length",
-            "want": 40,
-            "got": 40,
+            "want": 39,
+            "got": 39,
             "pass": true,
-            "part": "4th ring from the top"
+            "part": "up to the neck's base ring"
+          },
+          {
+            "name": "neck base width",
+            "want": 32,
+            "corners": 32,
+            "flats": 30.91,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "neck top width",
+            "want": 23,
+            "corners": 23,
+            "flats": 22.22,
+            "passCorners": true,
+            "passFlats": true
           },
           {
             "name": "finish diameter",
@@ -717,23 +966,38 @@
             "passFlats": true
           },
           {
+            "name": "finish height",
+            "want": 6,
+            "got": 6,
+            "pass": true,
+            "part": "lip's underside to the top"
+          },
+          {
             "name": "glass wall",
             "want": 3,
             "got": 3,
             "pass": true,
             "part": "at the corners, top of the body"
+          },
+          {
+            "name": "body label height",
+            "info": "not a spec size"
+          },
+          {
+            "name": "neck label height",
+            "info": "not a spec size"
           }
         ],
         "notMeasured": []
       },
-      "named": [
-        "forty 40 oz: its shoulder pick is set in the prose, not the block"
-      ],
+      "named": [],
       "parts": [
         "glass 204",
         "glass inside 156",
         "label 24",
-        "neck label 24"
+        "label back 24",
+        "neck label 24",
+        "neck label back 24"
       ]
     }
   ],
@@ -741,181 +1005,88 @@
     {
       "damage": "snapped",
       "variant": "longneck 12 oz",
-      "triangles": 216,
+      "triangles": 240,
       "budget": {
         "class": "small",
-        "lo": 100,
-        "hi": 600,
+        "glass": 1.5,
+        "lo": 150,
+        "hi": 900,
         "texture": 512,
         "judgedAt": 0.6
       },
       "trianglesPass": true,
       "layout": {
-        "both": 10401,
-        "onlyWhole": 3744,
-        "onlyDamaged": 0
+        "both": 10357,
+        "onlyWhole": 3868,
+        "onlyDamaged": 30
       },
-      "layoutPass": true
+      "layoutPass": false
     },
     {
       "damage": "snapped",
       "variant": "stubby",
-      "triangles": 216,
+      "triangles": 240,
       "budget": {
         "class": "small",
-        "lo": 100,
-        "hi": 600,
+        "glass": 1.5,
+        "lo": 150,
+        "hi": 900,
         "texture": 512,
         "judgedAt": 0.6
       },
       "trianglesPass": true,
       "layout": {
-        "both": 10657,
-        "onlyWhole": 3488,
-        "onlyDamaged": 0
+        "both": 10661,
+        "onlyWhole": 3564,
+        "onlyDamaged": 30
       },
-      "layoutPass": true
+      "layoutPass": false
     },
     {
       "damage": "snapped",
       "variant": "bomber 22 oz",
-      "triangles": 216,
+      "triangles": 240,
       "budget": {
         "class": "small",
-        "lo": 100,
-        "hi": 600,
+        "glass": 1.5,
+        "lo": 150,
+        "hi": 900,
         "texture": 512,
         "judgedAt": 0.6
       },
       "trianglesPass": true,
       "layout": {
-        "both": 10401,
-        "onlyWhole": 3744,
-        "onlyDamaged": 0
+        "both": 10485,
+        "onlyWhole": 3740,
+        "onlyDamaged": 30
       },
-      "layoutPass": true
+      "layoutPass": false
     },
     {
       "damage": "snapped",
       "variant": "forty 40 oz",
-      "triangles": 216,
+      "triangles": 240,
       "budget": {
         "class": "small",
-        "lo": 100,
-        "hi": 600,
+        "glass": 1.5,
+        "lo": 150,
+        "hi": 900,
         "texture": 512,
         "judgedAt": 0.6
       },
       "trianglesPass": true,
       "layout": {
-        "both": 10529,
-        "onlyWhole": 3616,
-        "onlyDamaged": 0
+        "both": 10541,
+        "onlyWhole": 3684,
+        "onlyDamaged": 30
       },
-      "layoutPass": true
+      "layoutPass": false
     }
   ],
   "ranges": {
-    "tested": 32,
-    "broken": 8,
-    "examples": [
-      {
-        "picks": {
-          "body diameter": 55,
-          "height": 150,
-          "body height": 190,
-          "shoulder length": 12,
-          "glass wall": 2
-        },
-        "problems": [
-          "no neck: body 190 + shoulder 12 + finish 7 is more than the height 150"
-        ]
-      },
-      {
-        "picks": {
-          "body diameter": 96,
-          "height": 150,
-          "body height": 190,
-          "shoulder length": 12,
-          "glass wall": 2
-        },
-        "problems": [
-          "no neck: body 190 + shoulder 12 + finish 7 is more than the height 150"
-        ]
-      },
-      {
-        "picks": {
-          "body diameter": 55,
-          "height": 150,
-          "body height": 190,
-          "shoulder length": 50,
-          "glass wall": 2
-        },
-        "problems": [
-          "no neck: body 190 + shoulder 50 + finish 7 is more than the height 150"
-        ]
-      },
-      {
-        "picks": {
-          "body diameter": 96,
-          "height": 150,
-          "body height": 190,
-          "shoulder length": 50,
-          "glass wall": 2
-        },
-        "problems": [
-          "no neck: body 190 + shoulder 50 + finish 7 is more than the height 150"
-        ]
-      },
-      {
-        "picks": {
-          "body diameter": 55,
-          "height": 150,
-          "body height": 190,
-          "shoulder length": 12,
-          "glass wall": 5
-        },
-        "problems": [
-          "no neck: body 190 + shoulder 12 + finish 7 is more than the height 150"
-        ]
-      },
-      {
-        "picks": {
-          "body diameter": 96,
-          "height": 150,
-          "body height": 190,
-          "shoulder length": 12,
-          "glass wall": 5
-        },
-        "problems": [
-          "no neck: body 190 + shoulder 12 + finish 7 is more than the height 150"
-        ]
-      },
-      {
-        "picks": {
-          "body diameter": 55,
-          "height": 150,
-          "body height": 190,
-          "shoulder length": 50,
-          "glass wall": 5
-        },
-        "problems": [
-          "no neck: body 190 + shoulder 50 + finish 7 is more than the height 150"
-        ]
-      },
-      {
-        "picks": {
-          "body diameter": 96,
-          "height": 150,
-          "body height": 190,
-          "shoulder length": 50,
-          "glass wall": 5
-        },
-        "problems": [
-          "no neck: body 190 + shoulder 50 + finish 7 is more than the height 150"
-        ]
-      }
-    ]
+    "tested": 256,
+    "broken": 0,
+    "examples": []
   },
   "views": {
     "sheet": {

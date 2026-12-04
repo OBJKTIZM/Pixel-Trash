@@ -16,7 +16,8 @@ try {
   if (!(await c.until("window.probe && window.probe.ready", 30))) throw new Error(`the probe page didn't start: ${c.errors.join("; ")}`);
 
   const results = await c.ev("window.probe.results()");
-  const variants = [...new Set(results.models.map((m) => m.variant))], states = [...new Set(results.models.map((m) => m.state))];
+  const variants = [...new Set(results.models.map((m) => m.variant))];
+  const statesOf = (v) => [...new Set(results.models.filter((m) => m.variant === v).map((m) => m.state))];   // a variant may have its own states
   const first = variants[0], damage = results.damaged[0]?.damage;
   const shot = async (name, opts, clip) => {
     const info = await c.ev(`window.probe.show(${JSON.stringify(opts)})`);
@@ -33,7 +34,7 @@ try {
   const slug = (t) => t.replace(/\W+/g, "-");
   const showcase = await c.ev("window.probe.showcase");   // an object may name the variants worth a single view
   const own = [...new Set([first, ...(showcase || results.models.filter((m) => m.named.length).map((m) => m.variant))])];
-  for (const v of own) for (const s of states) {
+  for (const v of own) for (const s of statesOf(v)) {
     await shot(`hero-${slug(v)}-${slug(s)}`, { variant: v, state: s }, centre(900, 900));
     await shot(`top-${slug(v)}-${slug(s)}`, { variant: v, state: s, tilt: 60 }, centre(900, 900));   // the top from higher up
   }
@@ -41,7 +42,7 @@ try {
   // The judging distance and 10 m: a crop of the full 1920 by 1080 frame, at its real pixel size.
   results.views.near = await shot("near", { variant: first, view: "near" }, centre(480, 360));
   results.views.far = await shot("far-10m", { variant: first, view: "far" }, centre(160, 120));
-  const tex = await c.ev(`window.probe.texture(${JSON.stringify({ variant: first, state: states.at(-1) })})`);
+  const tex = await c.ev(`window.probe.texture(${JSON.stringify({ variant: first, state: statesOf(first).at(-1) })})`);
   writeFileSync(join(shots, "texture.png"), Buffer.from(tex.split(",")[1], "base64"));
 
   results.errors = c.errors;

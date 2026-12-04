@@ -1,0 +1,139 @@
+{
+  "against": "woven plastic bag, filled, laid and tamped, tied",
+  "texels": {
+    "torn": {
+      "newInKeptSpots": 548,
+      "newElsewhere": 0,
+      "unused": 387
+    },
+    "shot": {
+      "newInKeptSpots": 197,
+      "newElsewhere": 0,
+      "unused": 0
+    },
+    "melted": {
+      "newInKeptSpots": 0,
+      "newElsewhere": 0,
+      "unused": 0
+    },
+    "torn, spill switched off": {
+      "newInKeptSpots": 351,
+      "newElsewhere": 0,
+      "unused": 387
+    },
+    "loosen": {
+      "newInKeptSpots": 0,
+      "newElsewhere": 0,
+      "unused": 18
+    },
+    "slump": {
+      "newInKeptSpots": 0,
+      "newElsewhere": 2,
+      "unused": 2
+    },
+    "set hard with cement": {
+      "newInKeptSpots": 0,
+      "newElsewhere": 0,
+      "unused": 0
+    },
+    "folded under the bag": {
+      "newInKeptSpots": 0,
+      "newElsewhere": 0,
+      "unused": 130
+    },
+    "empty": {
+      "newInKeptSpots": 0,
+      "newElsewhere": 26,
+      "unused": 129
+    }
+  },
+  "models": {
+    "torn": {
+      "triangles": 560,
+      "mm": [
+        528,
+        117.5,
+        338.4
+      ],
+      "girth": 704
+    },
+    "shot": {
+      "triangles": 480,
+      "mm": [
+        528,
+        113.1,
+        338.4
+      ],
+      "girth": 631
+    },
+    "melted": {
+      "triangles": 444,
+      "mm": [
+        528,
+        92.6,
+        267.5
+      ],
+      "girth": 616
+    },
+    "torn, spill switched off": {
+      "triangles": 524,
+      "mm": [
+        528,
+        117.5,
+        249.2
+      ],
+      "girth": 704
+    },
+    "loosen": {
+      "triangles": 444,
+      "mm": [
+        528,
+        141,
+        236.7
+      ],
+      "girth": 627
+    },
+    "slump": {
+      "triangles": 444,
+      "mm": [
+        528,
+        99.9,
+        274.1
+      ],
+      "girth": 655
+    },
+    "set hard with cement": {
+      "triangles": 444,
+      "mm": [
+        528,
+        117.5,
+        249.2
+      ],
+      "girth": 637
+    },
+    "folded under the bag": {
+      "triangles": 288,
+      "mm": [
+        396,
+        117.5,
+        249.2
+      ],
+      "girth": 637
+    },
+    "empty": {
+      "triangles": 528,
+      "mm": [
+        660,
+        42,
+        356
+      ],
+      "girth": null
+    }
+  },
+  "girth": {
+    "measured": 637.4,
+    "twiceFlatWidth": 712
+  },
+  "pxPerMMAt2m": 0.468,
+  "errors": []
+}

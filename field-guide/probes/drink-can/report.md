@@ -1,69 +1,138 @@
-# Probe: Drink can
+# Probe: Drink can, second round
 
-- **Spec:** `library/docs/specs/drink-can.md`, status "draft 0.5, 2026-12-03"
-- **Spec commit:** `8da4283`, repo at `8d271e8`. The spec, shared lists, map and template had no unsaved changes.
+- **Spec:** `library/docs/specs/drink-can.md`, status "draft 0.7, 2026-12-04", format 5
+- **Spec commit:** `55b9e32`, repo at `164d0af`. The spec, shared lists, map and template had no unsaved changes. The probe tools had unsaved changes from another session and were used as they were.
 - **Built:** 8 variants × sealed and opened (16 models), plus "crushed from the side" on all 8. Probed 2026-12-04.
-- **Evidence:** `results.json` (every measurement), `shots/`. To redo: `node field-guide/probes/tools/run.mjs drink-can`.
+- **Evidence:** `results.json` (every measurement), `shots/`. To redo: `node field-guide/probes/tools/run.mjs drink-can`, then `node field-guide/probes/drink-can/extra-shots.mjs`.
+- **Not read:** the spun profile recipe page. The spec names it, but a probe may only use the spec, the shared lists and the map's rules.
+- **First probe:** [report-1.md](report-1.md). Its screenshots are in git history; `shots/` now holds this round's.
 
 ## Result
 
+The revision closed most of the gaps. The biggest new problem: on four of the eight variants the rim is now wider than the can's body.
+
 | Check | Result | Measured |
 |---|---|---|
-| Triangles (small: 100 to 300) | pass | 168 to 252. Damaged 264 to 348, under the 600 allowed. |
+| Triangles (small: 100 to 300) | pass | 168 to 244. Damaged 264 to 340, under the 600 allowed. `results.json` marks 7 damaged models as failing: that is a tool mistake (see Tool suggestions). |
 | Texture (small: 512, one set) | pass | 512, one texture set |
-| Sizes within 1 mm | can't tell | Heights and lengths pass. Diameters pass at the polygon's corners, but are 2.2 mm under across its flats (guess 1). Two failures follow from gaps: the flat top's rim and the pull ring. |
-| Pivot at base center, front +Z | pass | Base at y = 0, centered to 0.001 mm. Front is the label's middle (guess 19). |
+| Sizes within 1 mm | fail for pull ring | Every measured size passes at the polygon's corners, except the pull ring's opening length: 31 mm against 19 (failure 2) |
+| Pivot at base center, front +Z | pass | Base at y = 0, centered. The label's middle faces +Z. |
 | One material | pass | 1 on every model |
-| Readable at 0.6 m | fail at the hero angle | 231 px tall on a 1920 × 1080 frame. Body, color and brand read. The tab and opening don't: the rim hides them at tilt 30. They read at tilt 60. |
-| At 10 m | pass | 14 px: only the red and the outline read, as the map's rule expects |
-| Damage keeps the texture layout | pass | All 8 damaged models cover exactly the same texels as their whole models (0 differ, at 128 × 128) |
-| Variants from sizes alone | fail for 2 of 8 | Five variants come out right from their sizes. Stay tab gives the same model as standard 12 oz. Pull ring and flat top need the build to know them by name. |
-| Range corners | pass | All 256 corners of the size ranges build a can whose parts fit |
+| Readable at 0.6 m | pass at the spec's hero angle | 210 px tall at tilt 60. Brand, color, tab and opening read (`near-spec-hero-opened.png`). The sealed can's score line is faint but there. |
+| At 10 m | pass | 13 px: only the red and the outline read, as the map's rule expects |
+| Damage keeps the texture layout | pass | All 8 damaged models cover the same texels as their whole models (0 differ) |
+| Variants from sizes alone | fail for 1 of 8 | Seven build from their facts. The early stay tab needs its name for its lid design (failure 3). |
+| Range corners | fail | The tab and opening fit on the lid at all 256 corners. 224 corners have a shape problem: 192 put the rim past the body, 64 have a flat ledge where the neck should be (32 have both). |
 
-Shots: `sheet.png` (all variants, sealed and opened), `sheet-damaged.png`, `near.png` (0.6 m), `far-10m.png`, `hero-*` and `top-*` (the lid from tilt 60), `texture.png`.
+Shots:
+- `sheet.png` (all variants; sealed in front, opened behind), `sheet-damaged.png`, `side.png` (all sealed, from the side).
+- `top-*` are the spec's hero angle (turn 20, tilt 60). `near-spec-hero-*` and `far-spec-hero.png` are that angle at 0.6 m and 10 m.
+- `hero-*`, `near.png` and `far-10m.png` are at the shared default tilt 30, because the tool doesn't read the spec's own angle.
+- `bottom-*`, `texture.png`.
 
 ## What the numbers mean
 
-**Corners and flats.** A low-poly can is a 12-sided polygon, not a circle. Measured from corner to corner it is 66 mm, as the spec says. Measured across two flat sides it is 63.8 mm, 2.2 mm less. The rule "sizes within 1 mm" passes or fails depending on which one the spec means, and nothing says.
+**The rim stands outside the neck.** The spec now measures the neck top diameter just under the rim, and adds a 3 mm rim width all round it. So the rim is 6 mm wider than the neck top. Variants that keep a wide neck, or have a narrow body, end up with a rim wider than the body:
 
-**Triangles.** The spec's Exceptions line says "about 150 triangles". The probe lands at 232 for a standard can: 120 for the outside wall (6 rings × 12 sides), 36 for the domed bottom, 48 for the rim, 12 for the lid and 16 for the tab. That's inside the small budget, but well over 150. Reaching 150 would mean dropping the dome or the rim's inside wall.
+| Variant | Body | Rim, outside | Rim past the body, each side |
+|---|---|---|---|
+| standard 12 oz, 330 ml, tall 16 oz | 66 | 58 | none (4 mm inside) |
+| early stay tab | 66 | 63 | none (1.5 mm inside) |
+| sleek 12 oz | 57 | 58 | 0.5 mm |
+| pull ring | 66 | 68 | 1 mm |
+| slim 250 ml | 53 | 58 | 2.5 mm |
+| flat top | 66 | 72 | 3 mm |
+
+On those four, the widest point of the model is the rim, not the body diameter. The slim can narrows by only 0.5 mm a side and then flares out, so must-have 2 ("modern cans narrow before the rim") doesn't read (`side.png`, fifth can). Sleek and slim inherit the standard neck top of 52.
+
+**Triangles.** A standard can is 244: bottom 36, foot 48, body 24, shoulder and neck 48, rim 72, lid 12, tab 4. Comfortably inside the small budget.
 
 ## Guesses
 
-Each guess is the smallest one that let the build go on. The code marks each one (`// guess 3`).
+Each guess is the smallest one that let the build go on. The code marks each one (`// guess 3`). Numbering starts afresh.
 
 | # | What the spec didn't say | The guess |
 |---|---|---|
-| 1 | Where a diameter is measured on a 12-sided polygon | At the corners |
-| 2 | What `rings: 6` counts | Rings on the outside wall, from foot to rim: foot edge, foot curve, body bottom, body top, shoulder curve, rim top |
-| 3 | How tall the foot's taper is | It rises as much as it narrows (9 mm on a standard can) |
-| 4 | The shoulder's curve | One ring between body and rim, bulging outward |
-| 5 | Where the neck top diameter is measured, and the rim's width | At the rim's outer edge. A flat rim top 1.5 mm wide. |
-| 6 | How deep the domed foot is | A tenth of the body width, with one ring between edge and middle |
-| 7 | Which part of the can the label covers, and where the rest goes on the texture | The label is the straight body only, on the top half. Foot, shoulder, rim, lid, bottom and tab share the bottom half. |
-| 8 | Where the tab sits, its shape and thickness | Centered on the lid, long side front to back, six-sided, 0.8 mm thick, no underside |
-| 9 | Where the opening sits, its shape, and whether it is a hole | Toward the front, 1 mm in from the rim, six-sided. Printed on the lid, not cut: a score line when sealed, dark when opened. A cut lid would need the inside modeled. |
-| 10 | What an opened stay-tab can's tab looks like | It stays flat |
-| 11 | The pull ring's size and shape, and whether it replaces the stay tab | It replaces the tab. A flat six-sided ring as wide as the tab (16 mm), hole 10 mm, 0.8 mm thick, at the lid's middle. |
-| 12 | The flat top's rim width: it keeps the object's neck top diameter (52) but the prose says the lid is as wide as the body | Rim at body width, so the neck top diameter fails |
-| 13 | The flat top's two punched holes | Six-sided, 8 × 10 mm, front and back, 2 mm in from the rim |
-| 14 | The lid designs to pick from | One design only |
-| 15 | How far "crushed from the side" goes | The body's middle squeezed to 40% across, bulging 20% front to back, with 4 extra rings to bend |
-| 16 | Tint colors and label art | Placeholders: red label, gray metal, brand letters 25 mm tall |
+| 1 | How tall the rim is, and whether neck height includes it | The rim is 3 mm tall (as tall as wide). Neck height runs from the body's top to the neck's top, so the rim sits above it. This also lets "neck height: 0" work on the flat top. |
+| 2 | The rim's outer shape between the neck's top and the rim's top | One face flaring outward, then a flat ring, then a straight inner wall down to the lid |
+| 3 | Where the "top of the foot's curve" ring sits, and whether foot rise is measured to it or to the body's bottom | Foot rise is to the body's bottom. The curve ring is three quarters of the way out and two fifths of the way up. |
+| 4 | Where the shoulder's curve ring sits | Halfway up the neck height, bulging outward |
+| 5 | The dome's shape inside the foot (rings only count the outside) | One ring between the middle and the foot's edge |
+| 6 | The steel bottom: "sits a little below the bottom seam" can mean set up inside the can or hanging under it, and the seam has no width | Set up inside, like the lid. A 3 mm flat seam (the rim width), then a flat disc raised by the dome depth. |
+| 7 | The stay tab's outline, where the rivet sits along it, and its thickness | Six-sided, centered on the rivet, a single flat face 0.8 mm above the lid. No side walls: they would be thinner than the 2 mm rule allows in the mesh. |
+| 8 | Exactly where the opening sits between the rivet and the rim | Halfway between |
+| 9 | The shapes of the three lid designs, which one the other stay-tab variants get, and what a sealed lid shows | A 12-point oval and a teardrop with its narrow end at the rivet. All but the early stay tab get the teardrop. A sealed lid shows the outline as a score line. |
+| 10 | How far "lies back down nearly flat" leaves an opened tab raised | Not at all: the same tab sealed and opened |
+| 11 | The tear strip's shape and width | A narrow nose at the lid's middle widening to the opening width (22) near the rim, so it is 31 mm long |
+| 12 | Where the pull ring lies from its rivet, and its thickness | Behind the rivet, front edge over it, 0.8 mm above the lid, flat. 6 sides, as the shared lists give thin parts. |
+| 13 | The punched holes' shape and which way the 15 × 12 runs | Six-sided, 15 across and 12 front to back, tips touching the rim |
+| 14 | How far "crushed from the side" goes | The body's middle squeezed to 40% across, bulging 20% front to back, with 4 extra rings to bend |
+| 15 | How big the texture gap and the broken-edge spot are | At least 6 px between parts; a 30 px spot |
+| 16 | Tint colors and label art | Placeholders: red label, gray lid, light tab, brand letters 25 mm tall |
 | 17 | Aluminum and steel looks | Drawn the same. Looks aren't written yet. |
-| 18 | The camera for the judging distance, and which way the hero angle turns | 60° field of view on 1920 × 1080. Turn 20 goes toward +X. |
-| 19 | Which side of a round can is its front | The label's middle, and the opening, face +Z |
 
 ## What failed
 
-1. **The tab and opening don't read at the hero angle.** The lid sits 6 mm below the rim, so at tilt 30 the front rim hides the nearest 10 mm of a 49 mm lid. That's where the opening is. In the hero shot only the back edge of the tab shows, and the opening not at all, so the must-have "a tab or ring on the lid, and its opening" can't be seen. Compare `hero-standard-12-oz-opened.png` with `top-standard-12-oz-opened.png`.
-2. **Two variants can't be built from sizes.** Pull ring needs a ring the spec gives no size for, and must drop the stay tab, which the block lists for every variant. Flat top must drop the tab too, and needs two holes with no size or place. The rule that it has neither is only in the prose ("the flat top overrides 2 and 3").
-3. **Stay tab and standard 12 oz give the same model.** They differ only in era and in the lid design pick, and the spec describes no lid designs.
-4. **The flat top's neck top diameter.** The variant keeps 52 mm from the object, which can't be right with no neck and a lid as wide as the body.
-5. **Diameters across the flats are 2.2 mm short.** This is a rule gap, not a build error: see "Corners and flats" above.
-6. **The label bleeds onto the rim.** Guess 7 put the rim strip right against the label on the texture, with no gap, so a thin red line shows inside the rim (`hero-standard-12-oz-opened.png`). The probe's own mistake, but no rule asks for a gap between parts of the texture.
+1. **The rim is wider than the body on four variants** (sleek, slim, pull ring, flat top). See the table above. Built exactly as written.
+2. **The pull ring's opening length contradicts its tear strip.** The block gives every variant an opening 19 mm long. The prose says the strip runs from the lid's middle to the rim, which on this lid is 31 mm, and an opened can has lost the strip.
+3. **The early stay tab's lid design is only in the prose.** "The small oval opening is the early stay tab's lid design", but its block doesn't say `lid design: small oval opening`. Without the name, the build can't tell it should differ.
+4. **Range corners.** Neck top diameter may go up to the body diameter, which always pushes the rim 3 mm past the body. At body 50 even the smallest neck top (48) does. Neck height 0 with a neck top narrower than the body leaves a flat ledge. The first probe passed all 256 corners only because its guesses kept the rim inside the neck top and widened the rim to the body when there was no neck.
 
-Not tested: normal maps (the probe bakes none), looks, labels as their own axis, and the other five damages.
+Smaller points:
+- At tilt 60 the whole stay-tab opening shows over the rim, but the tab's nose covers about half of it, on the rivet's side (guesses 7 and 8). About a third of the flat top's front hole stays hidden behind the rim.
+- Variants without a stay tab still inherit its sizes: the pull ring keeps tab length and width, and the flat top keeps those and the opening's size. The build drops them by looking at which parts the variant has.
+- Several facts a builder needs are only in the prose: what opening does to each lid, which zone takes which tint, the steel bottom, and where the opening sits. The template says a builder reads only the block.
+
+Not tested: normal maps (so no lid beads), looks, labels as their own axis, the other five damages, the wide pear-shaped mouth (no variant forces it), and a loose twisted-off tab.
+
+## Since the first probe
+
+### Old guesses
+
+| Old # | About | Now |
+|---|---|---|
+| 1 | Where a diameter is measured | **Settled:** at the corners (shared lists) |
+| 2 | What `rings` counts | **Settled:** seven rings, each named |
+| 3 | Foot taper height | **Settled:** foot rise 0.15. The curve ring's place is still guessed (new 3). |
+| 4 | Shoulder curve | **Open:** the ring is named but not placed (new 4) |
+| 5 | Where the neck top is measured, rim width | **Settled:** under the rim, rim 3 mm. Brought in new problems (rim height, rim past body). |
+| 6 | Dome depth | **Settled:** 0.16. The ring inside it is still guessed (new 5). |
+| 7 | What the label covers, where the rest goes | **Settled:** the straight body, and a tint for every other zone |
+| 8 | Tab place, shape, thickness | **Partly:** riveted at the middle, nose over the opening, long side front to back. Outline and thickness open (new 7). |
+| 9 | Opening place, shape, cut or printed | **Partly:** printed (map rule), between rivet and rim, on the front. Exact place and shape open (new 8, 9). |
+| 10 | Opened stay tab | **Settled:** kept, nearly flat, opening pushed in |
+| 11 | Pull ring size, replaces the tab | **Mostly:** ring 22 with a 16 hole, no stay tab, gone when opened. Placement and strip open (new 11, 12). |
+| 12 | Flat top rim width | **Settled** as a number: neck top equals the body. The rim now stands outside it. |
+| 13 | Punched holes | **Mostly:** size, place, only when opened. Shape open (new 13). |
+| 14 | Lid designs | **Partly:** three are named and the old one tied to a variant, in prose. None are drawn (new 9). |
+| 15 | Crushed from the side | **Open** (new 14). The shared lists mark it open too. |
+| 16 | Tint colors, label art | **Partly:** which zone takes which tint is settled. Colors are still placeholders (new 16). |
+| 17 | Aluminum and steel looks | **Open** (new 17) |
+| 18 | Camera and turn direction | **Settled** (shared lists) |
+| 19 | Which side is the front | **Settled** (map rule and spec) |
+
+### Old failures
+
+| Old # | Failure | Now |
+|---|---|---|
+| 1 | Tab and opening hidden at the hero angle | **Fixed:** the spec's own hero angle, tilt 60 |
+| 2 | Pull ring and flat top couldn't be built from sizes | **Fixed:** `without`, ring sizes, hole sizes |
+| 3 | Stay tab was the same model as standard | **Fixed:** now "early stay tab", with a neck top of 57 |
+| 4 | Flat top's neck top diameter | **Fixed:** equals the body diameter |
+| 5 | Diameters 2.2 mm short across the flats | **Fixed:** the rule says corners |
+| 6 | Label color bled onto the rim | **Fixed:** the map asks for a gap |
+
+Also gone: the "about 150 triangles" line. Of the 16 old suggestions, still open are the damage shapes (12), whether a twisted-off tab can be missing (14, now in the spec's Open list), and the lid design shapes (half of 5).
+
+### New with the revision
+
+- The rim wider than the body (failures 1 and 4). From the new rim width, added outside a neck top that several variants inherit.
+- The rim now has its own ring but no height (guess 1).
+- The tear strip against the inherited opening length (failure 2).
+- The steel bottom is now described, but can be read two ways (guess 6).
+- The lid design tie sits in prose only (failure 3).
+- The new rule that very thin parts go in the texture doesn't say whether it means thickness. A tab is wide but very thin. This probe kept the tab in the mesh and dropped its side walls.
+- The spec's recipe line now points to a recipe page. The map says recipes hold defaults like how far a curve bulges, so guesses 2 to 5 and 9 may be answered there. This probe didn't look.
 
 ## What the spec could add
 
@@ -71,21 +140,24 @@ Each says where it belongs, using the map's "How we keep it clean" table. These 
 
 | # | Suggestion | Goes to |
 |---|---|---|
-| 1 | Store a hero angle for the can, with a tilt near 60, so the lid reads. The rules already allow a spec its own. | The spec |
-| 2 | Give the flat top `neck top diameter: 66` (its body diameter), or say it has none | The spec |
-| 3 | Give the pull ring a size (ring diameter, hole) and the flat top's holes a size and place | The spec |
-| 4 | A way for a variant to drop a fixed detail, so the block can say "pull ring and flat top have no stay tab". A proposal for exactly this was being written in map part 3 while this probe ran (unsaved, from the range, hand truck and sandbag): "a variant can change anything on the object". The can is one more spec that needs it. | The template |
-| 5 | Describe the 2 or 3 lid designs, or merge the stay tab variant into the standard ones | The spec |
-| 6 | Say whether diameters on low-poly round parts are measured at the corners or across the flats | Shared lists, next to sides on round parts |
-| 7 | Say what `rings` counts | The template |
-| 8 | A few shape ratios: foot rise, dome depth, rim width. The can is recognizable without them, but every build will guess differently. | The spec |
-| 9 | Drop "about 150 triangles, 12 sides, one 512 texture" from Exceptions. The prose shouldn't repeat numbers, and 150 is too low for this shape. | The spec |
-| 10 | Decide whether openings are cut or printed | Map part 3, beside "outline in mesh, print in texture" |
-| 11 | For round objects, say where the front is (the label's middle) | Map part 3, beside "front facing +Z" |
-| 12 | One line per damage shape on how far it goes | Shared lists, damage shapes |
-| 13 | A camera (field of view, frame size) for the judging distances, and which way the hero angle turns | Shared lists, size classes |
-| 14 | Say whether a twisted-off stay tab means the tab is gone, since a fixed detail can't come off | The spec |
-| 15 | Say which part of the can the label covers, and which tint the shoulder, foot and bottom take | The spec |
-| 16 | A gap (padding) between the parts of a texture layout, so colors don't bleed across | Map part 5, recipes |
+| 1 | Keep the rim inside the body: give sleek and slim their own neck top diameter, and decide whether the pull ring's and flat top's rims should stand out | The spec |
+| 2 | Narrow the ranges so no corner pushes the rim past the body or leaves a ledge: tie the neck top's top end to the body less the rim, and allow neck height 0 only with a neck as wide as the body. The first needs a sum, which the template doesn't allow. | The spec and the template |
+| 3 | Add `lid design: small oval opening` to the early stay tab's block, and say which design the others default to | The spec |
+| 4 | Add a rim height, and say what neck height runs between | The spec |
+| 5 | For the pull ring, override the opening length (or give the strip its own sizes), and say which side of the rivet the ring lies | The spec |
+| 6 | Say the steel bottom is set up inside the can, and give the seam's width | The spec |
+| 7 | A way for `without` to take a part's sizes with it | The template |
+| 8 | Move what a builder needs from prose to the block: states per lid, tint zones, opening place | The spec and the template |
+| 9 | Outlines for the opening designs and the punched holes | The recipe page and the spec |
+| 10 | Say whether the thin-part rule is about thickness or visible width | Shared lists |
+| 11 | Decide whether probes read the recipe page. A real builder would. | The probe rules and map part 5 |
+| 12 | One line per damage shape on how far it goes | Shared lists, damage shapes (already open) |
 
-The first three would fix most of what failed. Number 6 matters for every round object in the library, so it may be the most useful of all.
+Numbers 1 and 3 would fix the most visible problems.
+
+## Tool suggestions
+
+For whoever owns `field-guide/probes/tools/`; this probe changed none of them.
+
+1. `read-spec.mjs` looks for the words "twice the triangles" to find the damage budget. The shared lists now say "twice the top of their class's triangle range", so `damageFactor` comes out as 1 in every probe's `spec.json`, and damaged models are judged against the undamaged budget.
+2. `probe.html` draws every shot from the shared hero angle and ignores a spec's `exceptions: {hero angle: ...}`. `extra-shots.mjs` in this folder works around it.

@@ -1,0 +1,441 @@
+{
+  "spec": {
+    "file": "library/docs/specs/sandbag.md",
+    "status": "draft 0.2, 2026-12-04",
+    "specCommit": "55b9e32",
+    "head": "164d0af",
+    "specSaved": true,
+    "sharedSaved": {
+      "library/docs/shared-lists.md": true,
+      "library/docs/map.md": true,
+      "library/docs/specs/template.md": true
+    }
+  },
+  "models": [
+    {
+      "variant": "woven plastic bag",
+      "state": "filled",
+      "material": "woven plastic",
+      "triangles": 444,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "woven plastic"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 107.63,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "filled length",
+            "want": 396,
+            "got": 396,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled width",
+            "want": 249.2,
+            "got": 249.2,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled height",
+            "want": 117.48,
+            "got": 117.48,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "neck",
+            "want": 132,
+            "got": 132,
+            "pass": true,
+            "part": "neck"
+          },
+          {
+            "name": "girth at the fullest ring (spec prose: twice the flat width)",
+            "info": 637.4
+          }
+        ],
+        "notMeasured": [
+          "flat width",
+          "flat length"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 270",
+        "neck 174"
+      ]
+    },
+    {
+      "variant": "woven plastic bag",
+      "state": "empty",
+      "material": "woven plastic",
+      "triangles": 528,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "woven plastic"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 115.7,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "flat length",
+            "want": 660,
+            "got": 660,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "flat width",
+            "want": 356,
+            "got": 356,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "empty height (not in the spec)",
+            "info": 42
+          }
+        ],
+        "notMeasured": [
+          "filled length",
+          "filled width",
+          "filled height",
+          "neck"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 528"
+      ]
+    },
+    {
+      "variant": "hessian bag",
+      "state": "filled",
+      "material": "fabric",
+      "triangles": 444,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "fabric"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 107.63,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "filled length",
+            "want": 502.79999999999995,
+            "got": 502.8,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled width",
+            "want": 249.2,
+            "got": 249.2,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled height",
+            "want": 117.48,
+            "got": 117.48,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "neck",
+            "want": 167.60000000000002,
+            "got": 167.6,
+            "pass": true,
+            "part": "neck"
+          },
+          {
+            "name": "girth at the fullest ring (spec prose: twice the flat width)",
+            "info": 637.4
+          }
+        ],
+        "notMeasured": [
+          "flat width",
+          "flat length"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 270",
+        "neck 174"
+      ]
+    },
+    {
+      "variant": "hessian bag",
+      "state": "empty",
+      "material": "fabric",
+      "triangles": 528,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "fabric"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 115.7,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "flat length",
+            "want": 838,
+            "got": 838,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "flat width",
+            "want": 356,
+            "got": 356,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "empty height (not in the spec)",
+            "info": 42
+          }
+        ],
+        "notMeasured": [
+          "filled length",
+          "filled width",
+          "filled height",
+          "neck"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 528"
+      ]
+    }
+  ],
+  "damaged": [
+    {
+      "damage": "torn",
+      "variant": "woven plastic bag",
+      "triangles": 560,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 12962,
+        "onlyWhole": 387,
+        "onlyDamaged": 548
+      },
+      "layoutPass": false
+    },
+    {
+      "damage": "torn",
+      "variant": "hessian bag",
+      "triangles": 560,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 12962,
+        "onlyWhole": 387,
+        "onlyDamaged": 548
+      },
+      "layoutPass": false
+    },
+    {
+      "damage": "shot",
+      "variant": "woven plastic bag",
+      "triangles": 480,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 13349,
+        "onlyWhole": 0,
+        "onlyDamaged": 197
+      },
+      "layoutPass": false
+    },
+    {
+      "damage": "shot",
+      "variant": "hessian bag",
+      "triangles": 480,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 13349,
+        "onlyWhole": 0,
+        "onlyDamaged": 197
+      },
+      "layoutPass": false
+    },
+    {
+      "damage": "melted",
+      "variant": "woven plastic bag",
+      "triangles": 444,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 13349,
+        "onlyWhole": 0,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "melted",
+      "variant": "hessian bag",
+      "triangles": 444,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 13349,
+        "onlyWhole": 0,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    }
+  ],
+  "ranges": {
+    "tested": 4,
+    "broken": 1,
+    "examples": [
+      {
+        "picks": {
+          "flat width": 460,
+          "flat length": 560
+        },
+        "problems": [
+          "hardly a long side: the filled bag is 336 long and 322 wide",
+          "the cloth runs short: body, neck and both ends need about 600 mm of a 560 mm bag"
+        ]
+      }
+    ]
+  },
+  "views": {
+    "sheet": {
+      "models": 4
+    },
+    "sheetDamaged": {
+      "models": 2
+    },
+    "near": {
+      "pixelsTall": 145.4,
+      "distance": 2,
+      "judgedAt": 2
+    },
+    "far": {
+      "pixelsTall": 28.9,
+      "distance": 10,
+      "judgedAt": 2
+    }
+  },
+  "errors": []
+}

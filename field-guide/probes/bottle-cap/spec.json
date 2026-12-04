@@ -1,0 +1,218 @@
+{
+  "spec": "library/docs/specs/bottle-cap.md",
+  "status": "draft 0.2, 2026-12-04",
+  "read": "2026-12-04",
+  "head": "164d0af",
+  "specCommit": "55b9e32",
+  "specSaved": true,
+  "sharedSaved": {
+    "library/docs/shared-lists.md": true,
+    "library/docs/map.md": true,
+    "library/docs/specs/template.md": true
+  },
+  "classes": {
+    "26 mm": {
+      "class": "tiny",
+      "longest": 29
+    },
+    "29 mm": {
+      "class": "tiny",
+      "longest": 32
+    }
+  },
+  "shared": {
+    "classTable": {
+      "tiny": {
+        "triangles": [
+          20,
+          100
+        ],
+        "texture": 128,
+        "sides": [
+          6,
+          8
+        ],
+        "judgedAt": 0.6,
+        "text": {
+          "tris": "20 to 100",
+          "tex": "128",
+          "sides": "6 to 8",
+          "judged": "Arm's length, 0.6 m"
+        }
+      },
+      "small": {
+        "triangles": [
+          100,
+          300
+        ],
+        "texture": 512,
+        "sides": [
+          12
+        ],
+        "judgedAt": 0.6,
+        "text": {
+          "tris": "100 to 300",
+          "tex": "512",
+          "sides": "12",
+          "judged": "Arm's length, 0.6 m"
+        }
+      },
+      "medium": {
+        "triangles": [
+          300,
+          1500
+        ],
+        "texture": 1024,
+        "sides": [
+          12,
+          16
+        ],
+        "judgedAt": 2,
+        "text": {
+          "tris": "300 to 1,500",
+          "tex": "1024",
+          "sides": "12 to 16",
+          "judged": "2 m"
+        }
+      },
+      "large": {
+        "triangles": [
+          500,
+          3000
+        ],
+        "texture": 2048,
+        "sides": [
+          16,
+          24
+        ],
+        "judgedAt": 3,
+        "text": {
+          "tris": "500 to 3,000",
+          "tex": "2048",
+          "sides": "16 to 24",
+          "judged": "3 m"
+        }
+      },
+      "huge": {
+        "triangles": [],
+        "texture": null,
+        "sides": [],
+        "judgedAt": null,
+        "text": {
+          "tris": "Open",
+          "tex": "Open",
+          "sides": "Open",
+          "judged": "Open"
+        }
+      }
+    },
+    "hero": {
+      "turn": 20,
+      "tilt": 30
+    },
+    "damageFactor": 2,
+    "glassFactor": 1.5
+  },
+  "facts": {
+    "format": 5,
+    "name": "Bottle cap",
+    "status": "draft 0.2, 2026-12-04",
+    "reference": "bottle-cap-reference.md",
+    "also called": [
+      "crown cap",
+      "crown cork",
+      "crown",
+      "beer cap",
+      "soda cap"
+    ],
+    "group": "Scrap",
+    "category": "Litter",
+    "id": null,
+    "goes with": [
+      "beer bottle"
+    ],
+    "tags": {
+      "material": [
+        "steel",
+        "hard plastic"
+      ],
+      "era": "1950s to now",
+      "place": [
+        "roadside",
+        "ditch",
+        "alley",
+        "bar",
+        "kitchen",
+        "parking lot",
+        "campsite",
+        "beach",
+        "junkyard"
+      ]
+    },
+    "shape": {
+      "complexity": "single shape",
+      "recipe": {
+        "name": "spun profile",
+        "top": "closed top on an open shell"
+      },
+      "rings": 3,
+      "sizes": {
+        "inside diameter": {
+          "anchor": 27
+        },
+        "crimped diameter": {
+          "ratio": 1.07,
+          "of": "inside diameter"
+        },
+        "uncrimped diameter": {
+          "anchor": 32,
+          "outline": false
+        },
+        "height": {
+          "anchor": 6,
+          "range": [
+            5,
+            7
+          ]
+        },
+        "shoulder radius": {
+          "anchor": 2,
+          "range": [
+            1,
+            3
+          ]
+        }
+      },
+      "loose parts": [],
+      "fixed details": [
+        "fluted skirt, 21 flutes round the side, crimped in under the bottle's lip",
+        "inner face, the skirt and top seen from below, one sheet in from the outside",
+        "liner, a plastic disc lining the inside of the top"
+      ]
+    },
+    "variants": {
+      "26 mm": {},
+      "29 mm": {
+        "inside diameter": 30,
+        "uncrimped diameter": 35
+      }
+    },
+    "each variant": [
+      "crimped",
+      "unused"
+    ],
+    "picks": {},
+    "switches": [],
+    "damage": [
+      "bent",
+      "flattened"
+    ],
+    "tints": [
+      "cap",
+      "inside lacquer",
+      "liner"
+    ],
+    "labels": true,
+    "exceptions": {}
+  }
+}

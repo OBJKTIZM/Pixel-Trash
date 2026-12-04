@@ -1,0 +1,684 @@
+{
+  "spec": {
+    "file": "library/docs/specs/filled-trash-bag.md",
+    "status": "draft 0.2, 2026-12-04",
+    "specCommit": "55b9e32",
+    "head": "164d0af",
+    "specSaved": true,
+    "sharedSaved": {
+      "library/docs/shared-lists.md": true,
+      "library/docs/map.md": true,
+      "library/docs/specs/template.md": true
+    }
+  },
+  "models": [
+    {
+      "variant": "kitchen bag 13 gal",
+      "state": "tied",
+      "material": "plastic film",
+      "triangles": 442,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 147.74,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "filled height",
+            "want": 411.59999999999997,
+            "got": 411.6,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled width",
+            "want": 457.5,
+            "got": 457.5,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled depth",
+            "want": 305,
+            "got": 305,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "neck",
+            "want": 102.89999999999999,
+            "got": 102.9,
+            "pass": true,
+            "part": "neck"
+          },
+          {
+            "name": "girth at the widest ring",
+            "info": "1202 mm"
+          }
+        ],
+        "notMeasured": [
+          "flat width",
+          "flat length"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 336",
+        "neck 64",
+        "knot 36",
+        "ears 6"
+      ]
+    },
+    {
+      "variant": "kitchen bag 13 gal",
+      "state": "open",
+      "material": "plastic film",
+      "triangles": 448,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 147.74,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "filled height",
+            "want": 411.59999999999997,
+            "got": 411.6,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled width",
+            "want": 457.5,
+            "got": 457.5,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled depth",
+            "want": 305,
+            "got": 305,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "neck",
+            "want": 102.89999999999999,
+            "got": 102.9,
+            "pass": true,
+            "part": "neck"
+          },
+          {
+            "name": "girth at the widest ring",
+            "info": "1202 mm"
+          }
+        ],
+        "notMeasured": [
+          "flat width",
+          "flat length"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 336",
+        "neck 96",
+        "mouth 16"
+      ]
+    },
+    {
+      "variant": "large bag 33 gal",
+      "state": "tied",
+      "material": "plastic film",
+      "triangles": 442,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 202.99,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "filled height",
+            "want": 594.6,
+            "got": 594.6,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled width",
+            "want": 628.5,
+            "got": 628.5,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled depth",
+            "want": 419,
+            "got": 419,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "neck",
+            "want": 148.65,
+            "got": 148.65,
+            "pass": true,
+            "part": "neck"
+          },
+          {
+            "name": "girth at the widest ring",
+            "info": "1651 mm"
+          }
+        ],
+        "notMeasured": [
+          "flat width",
+          "flat length"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 336",
+        "neck 64",
+        "knot 36",
+        "ears 6"
+      ]
+    },
+    {
+      "variant": "large bag 33 gal",
+      "state": "open",
+      "material": "plastic film",
+      "triangles": 448,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 202.99,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "filled height",
+            "want": 594.6,
+            "got": 594.6,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled width",
+            "want": 628.5,
+            "got": 628.5,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled depth",
+            "want": 419,
+            "got": 419,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "neck",
+            "want": 148.65,
+            "got": 148.65,
+            "pass": true,
+            "part": "neck"
+          },
+          {
+            "name": "girth at the widest ring",
+            "info": "1651 mm"
+          }
+        ],
+        "notMeasured": [
+          "flat width",
+          "flat length"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 336",
+        "neck 96",
+        "mouth 16"
+      ]
+    },
+    {
+      "variant": "contractor bag 42 gal",
+      "state": "tied",
+      "material": "plastic film",
+      "triangles": 442,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 203.07,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "filled height",
+            "want": 731.4,
+            "got": 731.4,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled width",
+            "want": 628.5,
+            "got": 628.5,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled depth",
+            "want": 419,
+            "got": 419,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "neck",
+            "want": 182.85,
+            "got": 182.85,
+            "pass": true,
+            "part": "neck"
+          },
+          {
+            "name": "girth at the widest ring",
+            "info": "1651 mm"
+          }
+        ],
+        "notMeasured": [
+          "flat width",
+          "flat length"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 336",
+        "neck 64",
+        "knot 36",
+        "ears 6"
+      ]
+    },
+    {
+      "variant": "contractor bag 42 gal",
+      "state": "open",
+      "material": "plastic film",
+      "triangles": 448,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 203.07,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "filled height",
+            "want": 731.4,
+            "got": 731.4,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled width",
+            "want": 628.5,
+            "got": 628.5,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled depth",
+            "want": 419,
+            "got": 419,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "neck",
+            "want": 182.85,
+            "got": 182.85,
+            "pass": true,
+            "part": "neck"
+          },
+          {
+            "name": "girth at the widest ring",
+            "info": "1651 mm"
+          }
+        ],
+        "notMeasured": [
+          "flat width",
+          "flat length"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 336",
+        "neck 96",
+        "mouth 16"
+      ]
+    }
+  ],
+  "damaged": [
+    {
+      "damage": "torn",
+      "variant": "kitchen bag 13 gal",
+      "triangles": 444,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 11813,
+        "onlyWhole": 445,
+        "onlyDamaged": 496
+      },
+      "layoutPass": false
+    },
+    {
+      "damage": "torn",
+      "variant": "large bag 33 gal",
+      "triangles": 444,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 11798,
+        "onlyWhole": 460,
+        "onlyDamaged": 496
+      },
+      "layoutPass": false
+    },
+    {
+      "damage": "torn",
+      "variant": "contractor bag 42 gal",
+      "triangles": 444,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 11781,
+        "onlyWhole": 477,
+        "onlyDamaged": 496
+      },
+      "layoutPass": false
+    },
+    {
+      "damage": "flattened",
+      "variant": "kitchen bag 13 gal",
+      "triangles": 442,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 12258,
+        "onlyWhole": 0,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "flattened",
+      "variant": "large bag 33 gal",
+      "triangles": 442,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 12258,
+        "onlyWhole": 0,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "flattened",
+      "variant": "contractor bag 42 gal",
+      "triangles": 442,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 12258,
+        "onlyWhole": 0,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "melted",
+      "variant": "kitchen bag 13 gal",
+      "triangles": 442,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 12258,
+        "onlyWhole": 0,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "melted",
+      "variant": "large bag 33 gal",
+      "triangles": 442,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 12258,
+        "onlyWhole": 0,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "melted",
+      "variant": "contractor bag 42 gal",
+      "triangles": 442,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 12258,
+        "onlyWhole": 0,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    }
+  ],
+  "ranges": {
+    "tested": 4,
+    "broken": 1,
+    "examples": [
+      {
+        "picks": {
+          "flat width": 965,
+          "flat length": 430
+        },
+        "problems": [
+          "not enough film: under the bottom, up the side and the neck take at least 564 mm of a 430 mm flat length",
+          "not a standing bag: 258 mm tall and 724 × 483 mm round",
+          "the knot (about 72 mm across, guess 4) is wider than the neck is tall (65 mm)"
+        ]
+      }
+    ]
+  },
+  "views": {
+    "sheet": {
+      "models": 6
+    },
+    "sheetDamaged": {
+      "models": 3
+    },
+    "near": {
+      "pixelsTall": 312.3,
+      "distance": 2,
+      "judgedAt": 2
+    },
+    "far": {
+      "pixelsTall": 62.4,
+      "distance": 10,
+      "judgedAt": 2
+    }
+  },
+  "errors": []
+}

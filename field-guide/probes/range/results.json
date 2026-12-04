@@ -1,0 +1,1699 @@
+{
+  "spec": {
+    "file": "library/docs/specs/range.md",
+    "status": "draft 0.2, 2026-12-04",
+    "specCommit": "55b9e32",
+    "head": "164d0af",
+    "specSaved": true,
+    "sharedSaved": {
+      "library/docs/shared-lists.md": true,
+      "library/docs/map.md": true,
+      "library/docs/specs/template.md": true
+    }
+  },
+  "models": [
+    {
+      "variant": "freestanding 30 inch",
+      "state": "closed",
+      "material": "steel",
+      "triangles": 852,
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 3,
+      "materialNames": [
+        "steel",
+        "glass",
+        "see-through"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 280,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "width",
+            "want": 762,
+            "got": 762,
+            "pass": true
+          },
+          {
+            "name": "height",
+            "want": 1200,
+            "got": 1200,
+            "pass": true
+          },
+          {
+            "name": "depth",
+            "want": 730,
+            "got": 730,
+            "pass": true
+          },
+          {
+            "name": "cooktop height",
+            "want": 914,
+            "got": 914,
+            "pass": true,
+            "part": "cooktop"
+          },
+          {
+            "name": "edge round",
+            "want": 6,
+            "got": 6,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "oven door",
+            "want": 502.70000000000005,
+            "got": 502.7,
+            "pass": true,
+            "part": "oven door 1"
+          },
+          {
+            "name": "drawer",
+            "want": 155.38000000000002,
+            "got": 155.38,
+            "pass": true,
+            "part": "drawer 1"
+          },
+          {
+            "name": "oven window",
+            "want": 457.2,
+            "got": 457.2,
+            "pass": true,
+            "part": "door window 1"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "body 176",
+        "cooktop 194",
+        "backguard 132",
+        "oven door 1 12",
+        "handle 1 36",
+        "door window 1 2",
+        "drawer 1 12",
+        "burner 1 48",
+        "grate 1 2",
+        "burner 2 48",
+        "grate 2 2",
+        "burner 3 48",
+        "grate 3 2",
+        "burner 4 48",
+        "grate 4 2",
+        "knob 1 22",
+        "knob 2 22",
+        "knob 3 22",
+        "knob 4 22"
+      ]
+    },
+    {
+      "variant": "freestanding 30 inch",
+      "state": "oven door open",
+      "material": "steel",
+      "triangles": 872,
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 3,
+      "materialNames": [
+        "see-through",
+        "steel",
+        "glass"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 208.85
+      },
+      "front": {
+        "x": 0,
+        "z": 280,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "width",
+            "want": 762,
+            "got": 762,
+            "pass": true
+          },
+          {
+            "name": "height",
+            "want": 1200,
+            "got": 1200,
+            "pass": true
+          },
+          {
+            "name": "depth",
+            "want": 730,
+            "got": 730,
+            "pass": true
+          },
+          {
+            "name": "cooktop height",
+            "want": 914,
+            "got": 914,
+            "pass": true,
+            "part": "cooktop"
+          },
+          {
+            "name": "edge round",
+            "want": 6,
+            "got": 6,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "oven door",
+            "want": 502.70000000000005,
+            "got": 502.7,
+            "pass": true,
+            "part": "oven door 1"
+          },
+          {
+            "name": "drawer",
+            "want": 155.38000000000002,
+            "got": 155.38,
+            "pass": true,
+            "part": "drawer 1"
+          },
+          {
+            "name": "oven window",
+            "want": 457.2,
+            "got": 457.2,
+            "pass": true,
+            "part": "door window 1"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "rack 1 2",
+        "rack 2 2",
+        "body 182",
+        "cooktop 194",
+        "cavity 10",
+        "backguard 132",
+        "oven door 1 hinge 50",
+        "drawer 1 12",
+        "burner 1 48",
+        "grate 1 2",
+        "burner 2 48",
+        "grate 2 2",
+        "burner 3 48",
+        "grate 3 2",
+        "burner 4 48",
+        "grate 4 2",
+        "knob 1 22",
+        "knob 2 22",
+        "knob 3 22",
+        "knob 4 22"
+      ]
+    },
+    {
+      "variant": "apartment 20 inch",
+      "state": "closed",
+      "material": "steel",
+      "triangles": 852,
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 3,
+      "materialNames": [
+        "steel",
+        "glass",
+        "see-through"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 229.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "width",
+            "want": 508,
+            "got": 508,
+            "pass": true
+          },
+          {
+            "name": "height",
+            "want": 1029,
+            "got": 1029,
+            "pass": true
+          },
+          {
+            "name": "depth",
+            "want": 629,
+            "got": 629,
+            "pass": true
+          },
+          {
+            "name": "cooktop height",
+            "want": 914,
+            "got": 914,
+            "pass": true,
+            "part": "cooktop"
+          },
+          {
+            "name": "edge round",
+            "want": 6,
+            "got": 6,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "oven door",
+            "want": 502.70000000000005,
+            "got": 502.7,
+            "pass": true,
+            "part": "oven door 1"
+          },
+          {
+            "name": "drawer",
+            "want": 155.38000000000002,
+            "got": 155.38,
+            "pass": true,
+            "part": "drawer 1"
+          },
+          {
+            "name": "oven window",
+            "want": 304.8,
+            "got": 304.8,
+            "pass": true,
+            "part": "door window 1"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [
+        "apartment 20 inch: low backguard and knobs along the front, said only in the prose"
+      ],
+      "parts": [
+        "body 176",
+        "cooktop 194",
+        "backguard 132",
+        "oven door 1 12",
+        "handle 1 36",
+        "door window 1 2",
+        "drawer 1 12",
+        "burner 1 48",
+        "grate 1 2",
+        "burner 2 48",
+        "grate 2 2",
+        "burner 3 48",
+        "grate 3 2",
+        "burner 4 48",
+        "grate 4 2",
+        "knob 1 22",
+        "knob 2 22",
+        "knob 3 22",
+        "knob 4 22"
+      ]
+    },
+    {
+      "variant": "apartment 20 inch",
+      "state": "oven door open",
+      "material": "steel",
+      "triangles": 872,
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 3,
+      "materialNames": [
+        "see-through",
+        "steel",
+        "glass"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 208.85
+      },
+      "front": {
+        "x": 0,
+        "z": 229.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "width",
+            "want": 508,
+            "got": 508,
+            "pass": true
+          },
+          {
+            "name": "height",
+            "want": 1029,
+            "got": 1029,
+            "pass": true
+          },
+          {
+            "name": "depth",
+            "want": 629,
+            "got": 629,
+            "pass": true
+          },
+          {
+            "name": "cooktop height",
+            "want": 914,
+            "got": 914,
+            "pass": true,
+            "part": "cooktop"
+          },
+          {
+            "name": "edge round",
+            "want": 6,
+            "got": 6,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "oven door",
+            "want": 502.70000000000005,
+            "got": 502.7,
+            "pass": true,
+            "part": "oven door 1"
+          },
+          {
+            "name": "drawer",
+            "want": 155.38000000000002,
+            "got": 155.38,
+            "pass": true,
+            "part": "drawer 1"
+          },
+          {
+            "name": "oven window",
+            "want": 304.8,
+            "got": 304.8,
+            "pass": true,
+            "part": "door window 1"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [
+        "apartment 20 inch: low backguard and knobs along the front, said only in the prose"
+      ],
+      "parts": [
+        "rack 1 2",
+        "rack 2 2",
+        "body 182",
+        "cooktop 194",
+        "cavity 10",
+        "backguard 132",
+        "oven door 1 hinge 50",
+        "drawer 1 12",
+        "burner 1 48",
+        "grate 1 2",
+        "burner 2 48",
+        "grate 2 2",
+        "burner 3 48",
+        "grate 3 2",
+        "burner 4 48",
+        "grate 4 2",
+        "knob 1 22",
+        "knob 2 22",
+        "knob 3 22",
+        "knob 4 22"
+      ]
+    },
+    {
+      "variant": "wide 40 inch",
+      "state": "closed",
+      "material": "steel",
+      "triangles": 1154,
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 3,
+      "materialNames": [
+        "steel",
+        "glass",
+        "see-through"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 264.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "width",
+            "want": 1003,
+            "got": 1003,
+            "pass": true
+          },
+          {
+            "name": "height",
+            "want": 1168,
+            "got": 1168,
+            "pass": true
+          },
+          {
+            "name": "depth",
+            "want": 699,
+            "got": 699,
+            "pass": true
+          },
+          {
+            "name": "cooktop height",
+            "want": 914,
+            "got": 914,
+            "pass": true,
+            "part": "cooktop"
+          },
+          {
+            "name": "edge round",
+            "want": 6,
+            "got": 6,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "oven door",
+            "want": 502.70000000000005,
+            "got": 502.7,
+            "pass": true,
+            "part": "oven door 1"
+          },
+          {
+            "name": "drawer",
+            "want": 155.38000000000002,
+            "got": 155.38,
+            "pass": true,
+            "part": "drawer 1"
+          },
+          {
+            "name": "oven window",
+            "want": 300.9,
+            "got": 300.9,
+            "pass": true,
+            "part": "door window 1"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [
+        "wide 40 inch: six burners (or four with a griddle), said only in the prose"
+      ],
+      "parts": [
+        "body 176",
+        "cooktop 290",
+        "backguard 132",
+        "oven door 1 12",
+        "handle 1 36",
+        "door window 1 2",
+        "oven door 2 12",
+        "handle 2 36",
+        "door window 2 2",
+        "drawer 1 12",
+        "drawer 2 12",
+        "burner 1 48",
+        "grate 1 2",
+        "burner 2 48",
+        "grate 2 2",
+        "burner 3 48",
+        "grate 3 2",
+        "burner 4 48",
+        "grate 4 2",
+        "burner 5 48",
+        "grate 5 2",
+        "burner 6 48",
+        "grate 6 2",
+        "knob 1 22",
+        "knob 2 22",
+        "knob 3 22",
+        "knob 4 22",
+        "knob 5 22",
+        "knob 6 22"
+      ]
+    },
+    {
+      "variant": "wide 40 inch",
+      "state": "oven door open",
+      "material": "steel",
+      "triangles": 1192,
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 3,
+      "materialNames": [
+        "see-through",
+        "steel",
+        "glass"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 208.85
+      },
+      "front": {
+        "x": 0,
+        "z": 264.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "width",
+            "want": 1003,
+            "got": 1003,
+            "pass": true
+          },
+          {
+            "name": "height",
+            "want": 1168,
+            "got": 1168,
+            "pass": true
+          },
+          {
+            "name": "depth",
+            "want": 699,
+            "got": 699,
+            "pass": true
+          },
+          {
+            "name": "cooktop height",
+            "want": 914,
+            "got": 914,
+            "pass": true,
+            "part": "cooktop"
+          },
+          {
+            "name": "edge round",
+            "want": 6,
+            "got": 6,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "oven door",
+            "want": 502.70000000000005,
+            "got": 502.7,
+            "pass": true,
+            "part": "oven door 1"
+          },
+          {
+            "name": "drawer",
+            "want": 155.38000000000002,
+            "got": 155.38,
+            "pass": true,
+            "part": "drawer 1"
+          },
+          {
+            "name": "oven window",
+            "want": 300.9,
+            "got": 300.9,
+            "pass": true,
+            "part": "door window 1"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [
+        "wide 40 inch: six burners (or four with a griddle), said only in the prose"
+      ],
+      "parts": [
+        "rack 1 2",
+        "rack 2 2",
+        "rack 3 2",
+        "rack 4 2",
+        "body 186",
+        "cooktop 290",
+        "cavity 20",
+        "backguard 132",
+        "oven door 1 hinge 50",
+        "oven door 2 hinge 50",
+        "drawer 1 12",
+        "drawer 2 12",
+        "burner 1 48",
+        "grate 1 2",
+        "burner 2 48",
+        "grate 2 2",
+        "burner 3 48",
+        "grate 3 2",
+        "burner 4 48",
+        "grate 4 2",
+        "burner 5 48",
+        "grate 5 2",
+        "burner 6 48",
+        "grate 6 2",
+        "knob 1 22",
+        "knob 2 22",
+        "knob 3 22",
+        "knob 4 22",
+        "knob 5 22",
+        "knob 6 22"
+      ]
+    },
+    {
+      "variant": "european 60 cm",
+      "state": "closed",
+      "material": "steel",
+      "triangles": 720,
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 3,
+      "materialNames": [
+        "steel",
+        "glass",
+        "see-through"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 215,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "width",
+            "want": 600,
+            "got": 600,
+            "pass": true
+          },
+          {
+            "name": "height",
+            "want": 900,
+            "got": 900.5,
+            "pass": true
+          },
+          {
+            "name": "depth",
+            "want": 600,
+            "got": 600,
+            "pass": true
+          },
+          {
+            "name": "cooktop height",
+            "want": 900,
+            "got": 900,
+            "pass": true,
+            "part": "cooktop"
+          },
+          {
+            "name": "edge round",
+            "want": 6,
+            "got": 6,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "oven door",
+            "want": 495.00000000000006,
+            "got": 495,
+            "pass": true,
+            "part": "oven door 1"
+          },
+          {
+            "name": "drawer",
+            "want": 153,
+            "got": 153,
+            "pass": true,
+            "part": "drawer 1"
+          },
+          {
+            "name": "oven window",
+            "want": 360,
+            "got": 360,
+            "pass": true,
+            "part": "door window 1"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "body 176",
+        "cooktop 194",
+        "oven door 1 12",
+        "handle 1 36",
+        "door window 1 2",
+        "drawer 1 12",
+        "burner 1 48",
+        "grate 1 2",
+        "burner 2 48",
+        "grate 2 2",
+        "burner 3 48",
+        "grate 3 2",
+        "burner 4 48",
+        "grate 4 2",
+        "knob 1 22",
+        "knob 2 22",
+        "knob 3 22",
+        "knob 4 22"
+      ]
+    },
+    {
+      "variant": "european 60 cm",
+      "state": "oven door open",
+      "material": "steel",
+      "triangles": 740,
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 3,
+      "materialNames": [
+        "see-through",
+        "steel",
+        "glass"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 205
+      },
+      "front": {
+        "x": 0,
+        "z": 215,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "width",
+            "want": 600,
+            "got": 600,
+            "pass": true
+          },
+          {
+            "name": "height",
+            "want": 900,
+            "got": 900.5,
+            "pass": true
+          },
+          {
+            "name": "depth",
+            "want": 600,
+            "got": 600,
+            "pass": true
+          },
+          {
+            "name": "cooktop height",
+            "want": 900,
+            "got": 900,
+            "pass": true,
+            "part": "cooktop"
+          },
+          {
+            "name": "edge round",
+            "want": 6,
+            "got": 6,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "oven door",
+            "want": 495.00000000000006,
+            "got": 495,
+            "pass": true,
+            "part": "oven door 1"
+          },
+          {
+            "name": "drawer",
+            "want": 153,
+            "got": 153,
+            "pass": true,
+            "part": "drawer 1"
+          },
+          {
+            "name": "oven window",
+            "want": 360,
+            "got": 360,
+            "pass": true,
+            "part": "door window 1"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "rack 1 2",
+        "rack 2 2",
+        "body 182",
+        "cooktop 194",
+        "cavity 10",
+        "oven door 1 hinge 50",
+        "drawer 1 12",
+        "burner 1 48",
+        "grate 1 2",
+        "burner 2 48",
+        "grate 2 2",
+        "burner 3 48",
+        "grate 3 2",
+        "burner 4 48",
+        "grate 4 2",
+        "knob 1 22",
+        "knob 2 22",
+        "knob 3 22",
+        "knob 4 22"
+      ]
+    },
+    {
+      "variant": "early on legs",
+      "state": "closed",
+      "material": "steel",
+      "triangles": 760,
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 2,
+      "materialNames": [
+        "steel",
+        "see-through"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 181.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "width",
+            "want": 1016,
+            "got": 1016,
+            "pass": true
+          },
+          {
+            "name": "height",
+            "want": 1264,
+            "got": 1264,
+            "pass": true
+          },
+          {
+            "name": "depth",
+            "want": 533,
+            "got": 533,
+            "pass": true
+          },
+          {
+            "name": "cooktop height",
+            "want": 838,
+            "got": 838,
+            "pass": true,
+            "part": "cooktop"
+          },
+          {
+            "name": "edge round",
+            "want": 6,
+            "got": 6,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "oven door",
+            "want": 460.90000000000003,
+            "got": 460.9,
+            "pass": true,
+            "part": "oven door 1"
+          },
+          {
+            "name": "drawer",
+            "want": 142.46,
+            "got": 142.46,
+            "pass": true,
+            "part": "drawer 1"
+          },
+          {
+            "name": "leg height",
+            "want": 502,
+            "got": 502,
+            "pass": true,
+            "part": "legs"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "body 166",
+        "cooktop 194",
+        "legs 40",
+        "oven door 1 12",
+        "handle 1 36",
+        "broiler door 1 12",
+        "drawer 1 12",
+        "burner 1 48",
+        "grate 1 2",
+        "burner 2 48",
+        "grate 2 2",
+        "burner 3 48",
+        "grate 3 2",
+        "burner 4 48",
+        "grate 4 2",
+        "knob 1 22",
+        "knob 2 22",
+        "knob 3 22",
+        "knob 4 22"
+      ]
+    },
+    {
+      "variant": "early on legs",
+      "state": "oven door open",
+      "material": "steel",
+      "triangles": 780,
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 2,
+      "materialNames": [
+        "see-through",
+        "steel"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 187.95
+      },
+      "front": {
+        "x": 0,
+        "z": 181.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "width",
+            "want": 1016,
+            "got": 1016,
+            "pass": true
+          },
+          {
+            "name": "height",
+            "want": 1264,
+            "got": 1264,
+            "pass": true
+          },
+          {
+            "name": "depth",
+            "want": 533,
+            "got": 533,
+            "pass": true
+          },
+          {
+            "name": "cooktop height",
+            "want": 838,
+            "got": 838,
+            "pass": true,
+            "part": "cooktop"
+          },
+          {
+            "name": "edge round",
+            "want": 6,
+            "got": 6,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "oven door",
+            "want": 460.90000000000003,
+            "got": 460.9,
+            "pass": true,
+            "part": "oven door 1"
+          },
+          {
+            "name": "drawer",
+            "want": 142.46,
+            "got": 142.46,
+            "pass": true,
+            "part": "drawer 1"
+          },
+          {
+            "name": "leg height",
+            "want": 502,
+            "got": 502,
+            "pass": true,
+            "part": "legs"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "rack 1 2",
+        "rack 2 2",
+        "body 172",
+        "cooktop 194",
+        "cavity 10",
+        "legs 40",
+        "oven door 1 hinge 48",
+        "broiler door 1 12",
+        "drawer 1 12",
+        "burner 1 48",
+        "grate 1 2",
+        "burner 2 48",
+        "grate 2 2",
+        "burner 3 48",
+        "grate 3 2",
+        "burner 4 48",
+        "grate 4 2",
+        "knob 1 22",
+        "knob 2 22",
+        "knob 3 22",
+        "knob 4 22"
+      ]
+    }
+  ],
+  "damaged": [
+    {
+      "damage": "crushed from the side",
+      "variant": "freestanding 30 inch",
+      "triangles": 1482,
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 8682,
+        "onlyWhole": 196,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "crushed from the side",
+      "variant": "apartment 20 inch",
+      "triangles": 1150,
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 9406,
+        "onlyWhole": 196,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "crushed from the side",
+      "variant": "wide 40 inch",
+      "triangles": 1744,
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 8788,
+        "onlyWhole": 196,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "crushed from the side",
+      "variant": "european 60 cm",
+      "triangles": 986,
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 8811,
+        "onlyWhole": 196,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "crushed from the side",
+      "variant": "early on legs",
+      "triangles": 882,
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 4982,
+        "onlyWhole": 196,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "shattered",
+      "variant": "freestanding 30 inch",
+      "triangles": 858,
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 8806,
+        "onlyWhole": 72,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "shattered",
+      "variant": "apartment 20 inch",
+      "triangles": 858,
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 9530,
+        "onlyWhole": 72,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "shattered",
+      "variant": "wide 40 inch",
+      "triangles": 1166,
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 8912,
+        "onlyWhole": 72,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "shattered",
+      "variant": "european 60 cm",
+      "triangles": 726,
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 8935,
+        "onlyWhole": 72,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "shattered",
+      "variant": "early on legs",
+      "triangles": 760,
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 5178,
+        "onlyWhole": 0,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    }
+  ],
+  "ranges": {
+    "tested": 32,
+    "broken": 24,
+    "examples": [
+      {
+        "picks": {
+          "width": 500,
+          "height": 900,
+          "depth": 530,
+          "cooktop height": 830,
+          "edge round": 2
+        },
+        "problems": [
+          "the backguard is 70 mm tall, too low for the 90 mm clock the tall backguard needs"
+        ]
+      },
+      {
+        "picks": {
+          "width": 1020,
+          "height": 900,
+          "depth": 530,
+          "cooktop height": 830,
+          "edge round": 2
+        },
+        "problems": [
+          "the backguard is 70 mm tall, too low for the 90 mm clock the tall backguard needs"
+        ]
+      },
+      {
+        "picks": {
+          "width": 500,
+          "height": 900,
+          "depth": 760,
+          "cooktop height": 830,
+          "edge round": 2
+        },
+        "problems": [
+          "the backguard is 70 mm tall, too low for the 90 mm clock the tall backguard needs"
+        ]
+      },
+      {
+        "picks": {
+          "width": 1020,
+          "height": 900,
+          "depth": 760,
+          "cooktop height": 830,
+          "edge round": 2
+        },
+        "problems": [
+          "the backguard is 70 mm tall, too low for the 90 mm clock the tall backguard needs"
+        ]
+      },
+      {
+        "picks": {
+          "width": 500,
+          "height": 900,
+          "depth": 530,
+          "cooktop height": 940,
+          "edge round": 2
+        },
+        "problems": [
+          "the cooktop (940) is higher than the range (900): no backguard"
+        ]
+      },
+      {
+        "picks": {
+          "width": 1020,
+          "height": 900,
+          "depth": 530,
+          "cooktop height": 940,
+          "edge round": 2
+        },
+        "problems": [
+          "the cooktop (940) is higher than the range (900): no backguard"
+        ]
+      },
+      {
+        "picks": {
+          "width": 500,
+          "height": 900,
+          "depth": 760,
+          "cooktop height": 940,
+          "edge round": 2
+        },
+        "problems": [
+          "the cooktop (940) is higher than the range (900): no backguard"
+        ]
+      },
+      {
+        "picks": {
+          "width": 1020,
+          "height": 900,
+          "depth": 760,
+          "cooktop height": 940,
+          "edge round": 2
+        },
+        "problems": [
+          "the cooktop (940) is higher than the range (900): no backguard"
+        ]
+      },
+      {
+        "picks": {
+          "width": 500,
+          "height": 900,
+          "depth": 530,
+          "cooktop height": 830,
+          "edge round": 50
+        },
+        "problems": [
+          "the backguard is 70 mm tall, too low for the 90 mm clock the tall backguard needs",
+          "an edge round of 50 mm can't go round a 60 mm thick backguard (thickness guessed)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 1020,
+          "height": 900,
+          "depth": 530,
+          "cooktop height": 830,
+          "edge round": 50
+        },
+        "problems": [
+          "the backguard is 70 mm tall, too low for the 90 mm clock the tall backguard needs",
+          "an edge round of 50 mm can't go round a 60 mm thick backguard (thickness guessed)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 500,
+          "height": 1270,
+          "depth": 530,
+          "cooktop height": 830,
+          "edge round": 50
+        },
+        "problems": [
+          "an edge round of 50 mm can't go round a 60 mm thick backguard (thickness guessed)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 1020,
+          "height": 1270,
+          "depth": 530,
+          "cooktop height": 830,
+          "edge round": 50
+        },
+        "problems": [
+          "an edge round of 50 mm can't go round a 60 mm thick backguard (thickness guessed)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 500,
+          "height": 900,
+          "depth": 760,
+          "cooktop height": 830,
+          "edge round": 50
+        },
+        "problems": [
+          "the backguard is 70 mm tall, too low for the 90 mm clock the tall backguard needs",
+          "an edge round of 50 mm can't go round a 60 mm thick backguard (thickness guessed)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 1020,
+          "height": 900,
+          "depth": 760,
+          "cooktop height": 830,
+          "edge round": 50
+        },
+        "problems": [
+          "the backguard is 70 mm tall, too low for the 90 mm clock the tall backguard needs",
+          "an edge round of 50 mm can't go round a 60 mm thick backguard (thickness guessed)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 500,
+          "height": 1270,
+          "depth": 760,
+          "cooktop height": 830,
+          "edge round": 50
+        },
+        "problems": [
+          "an edge round of 50 mm can't go round a 60 mm thick backguard (thickness guessed)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 1020,
+          "height": 1270,
+          "depth": 760,
+          "cooktop height": 830,
+          "edge round": 50
+        },
+        "problems": [
+          "an edge round of 50 mm can't go round a 60 mm thick backguard (thickness guessed)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 500,
+          "height": 900,
+          "depth": 530,
+          "cooktop height": 940,
+          "edge round": 50
+        },
+        "problems": [
+          "the cooktop (940) is higher than the range (900): no backguard",
+          "an edge round of 50 mm can't go round a 60 mm thick backguard (thickness guessed)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 1020,
+          "height": 900,
+          "depth": 530,
+          "cooktop height": 940,
+          "edge round": 50
+        },
+        "problems": [
+          "the cooktop (940) is higher than the range (900): no backguard",
+          "an edge round of 50 mm can't go round a 60 mm thick backguard (thickness guessed)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 500,
+          "height": 1270,
+          "depth": 530,
+          "cooktop height": 940,
+          "edge round": 50
+        },
+        "problems": [
+          "an edge round of 50 mm can't go round a 60 mm thick backguard (thickness guessed)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 1020,
+          "height": 1270,
+          "depth": 530,
+          "cooktop height": 940,
+          "edge round": 50
+        },
+        "problems": [
+          "an edge round of 50 mm can't go round a 60 mm thick backguard (thickness guessed)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 500,
+          "height": 900,
+          "depth": 760,
+          "cooktop height": 940,
+          "edge round": 50
+        },
+        "problems": [
+          "the cooktop (940) is higher than the range (900): no backguard",
+          "an edge round of 50 mm can't go round a 60 mm thick backguard (thickness guessed)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 1020,
+          "height": 900,
+          "depth": 760,
+          "cooktop height": 940,
+          "edge round": 50
+        },
+        "problems": [
+          "the cooktop (940) is higher than the range (900): no backguard",
+          "an edge round of 50 mm can't go round a 60 mm thick backguard (thickness guessed)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 500,
+          "height": 1270,
+          "depth": 760,
+          "cooktop height": 940,
+          "edge round": 50
+        },
+        "problems": [
+          "an edge round of 50 mm can't go round a 60 mm thick backguard (thickness guessed)"
+        ]
+      },
+      {
+        "picks": {
+          "width": 1020,
+          "height": 1270,
+          "depth": 760,
+          "cooktop height": 940,
+          "edge round": 50
+        },
+        "problems": [
+          "an edge round of 50 mm can't go round a 60 mm thick backguard (thickness guessed)"
+        ]
+      }
+    ]
+  },
+  "views": {
+    "sheet": {
+      "models": 10
+    },
+    "sheetDamaged": {
+      "models": 5
+    },
+    "near": {
+      "pixelsTall": 709.5,
+      "distance": 2,
+      "judgedAt": 2
+    },
+    "far": {
+      "pixelsTall": 141.5,
+      "distance": 10,
+      "judgedAt": 2
+    }
+  },
+  "errors": []
+}

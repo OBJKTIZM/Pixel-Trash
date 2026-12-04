@@ -1,0 +1,292 @@
+{
+  "spec": "library/docs/specs/lawn-chair.md",
+  "status": "draft 0.2, 2026-12-04",
+  "read": "2026-12-04",
+  "head": "164d0af",
+  "specCommit": "55b9e32",
+  "specSaved": true,
+  "sharedSaved": {
+    "library/docs/shared-lists.md": true,
+    "library/docs/map.md": true,
+    "library/docs/specs/template.md": true
+  },
+  "classes": {
+    "classic": {
+      "class": "medium",
+      "longest": 786
+    },
+    "wide": {
+      "class": "medium",
+      "longest": 786
+    },
+    "low beach": {
+      "class": "medium",
+      "longest": 672
+    }
+  },
+  "shared": {
+    "classTable": {
+      "tiny": {
+        "triangles": [
+          20,
+          100
+        ],
+        "texture": 128,
+        "sides": [
+          6,
+          8
+        ],
+        "judgedAt": 0.6,
+        "text": {
+          "tris": "20 to 100",
+          "tex": "128",
+          "sides": "6 to 8",
+          "judged": "Arm's length, 0.6 m"
+        }
+      },
+      "small": {
+        "triangles": [
+          100,
+          300
+        ],
+        "texture": 512,
+        "sides": [
+          12
+        ],
+        "judgedAt": 0.6,
+        "text": {
+          "tris": "100 to 300",
+          "tex": "512",
+          "sides": "12",
+          "judged": "Arm's length, 0.6 m"
+        }
+      },
+      "medium": {
+        "triangles": [
+          300,
+          1500
+        ],
+        "texture": 1024,
+        "sides": [
+          12,
+          16
+        ],
+        "judgedAt": 2,
+        "text": {
+          "tris": "300 to 1,500",
+          "tex": "1024",
+          "sides": "12 to 16",
+          "judged": "2 m"
+        }
+      },
+      "large": {
+        "triangles": [
+          500,
+          3000
+        ],
+        "texture": 2048,
+        "sides": [
+          16,
+          24
+        ],
+        "judgedAt": 3,
+        "text": {
+          "tris": "500 to 3,000",
+          "tex": "2048",
+          "sides": "16 to 24",
+          "judged": "3 m"
+        }
+      },
+      "huge": {
+        "triangles": [],
+        "texture": null,
+        "sides": [],
+        "judgedAt": null,
+        "text": {
+          "tris": "Open",
+          "tex": "Open",
+          "sides": "Open",
+          "judged": "Open"
+        }
+      }
+    },
+    "hero": {
+      "turn": 20,
+      "tilt": 30
+    },
+    "damageFactor": 2,
+    "glassFactor": 1.5
+  },
+  "facts": {
+    "format": 5,
+    "name": "Lawn chair",
+    "status": "draft 0.2, 2026-12-04",
+    "reference": "lawn-chair-reference.md",
+    "also called": [
+      "folding lawn chair",
+      "webbed lawn chair",
+      "web chair",
+      "aluminum lawn chair",
+      "folding web chair",
+      "patio chair",
+      "beach chair"
+    ],
+    "group": "Furniture",
+    "category": "Seating",
+    "id": null,
+    "goes with": [
+      "cooler",
+      "drink can",
+      "beer bottle",
+      "kettle grill",
+      "folding table",
+      "patio table"
+    ],
+    "tags": {
+      "material": [
+        "aluminum",
+        "woven plastic",
+        "hard plastic",
+        "wood"
+      ],
+      "era": "about 1947 to now",
+      "place": [
+        "backyard",
+        "porch",
+        "trailer park",
+        "campsite",
+        "beach",
+        "curb",
+        "roadside",
+        "dump",
+        "junkyard",
+        "camp"
+      ]
+    },
+    "shape": {
+      "complexity": "assembly",
+      "recipe": {
+        "name": "tube frame",
+        "panels": "see-through",
+        "rolls on": "nothing"
+      },
+      "sizes": {
+        "seat height": {
+          "anchor": 394,
+          "range": [
+            230,
+            430
+          ]
+        },
+        "seat width": {
+          "anchor": 470,
+          "range": [
+            420,
+            540
+          ]
+        },
+        "seat depth": {
+          "anchor": 419,
+          "range": [
+            380,
+            460
+          ]
+        },
+        "back height": {
+          "anchor": 546,
+          "range": [
+            480,
+            650
+          ]
+        },
+        "height": {
+          "ratio": 1.44,
+          "of": "back height"
+        },
+        "depth": {
+          "ratio": 1.27,
+          "of": "seat depth"
+        },
+        "folded height": {
+          "anchor": 813,
+          "range": [
+            600,
+            900
+          ],
+          "outline": false
+        },
+        "folded thickness": {
+          "anchor": 71,
+          "range": [
+            50,
+            100
+          ]
+        },
+        "tube": {
+          "anchor": 25,
+          "range": [
+            19,
+            25
+          ]
+        },
+        "webbing width": {
+          "anchor": 57,
+          "range": [
+            57,
+            76
+          ]
+        }
+      },
+      "loose parts": [
+        "arm rest, along the top of each side frame, from the front leg to the back"
+      ],
+      "fixed details": [
+        "webbing, straps woven over and under, side by side across the seat frame and the back frame, wrapped round the tubes and screwed underneath",
+        "pivots, riveted where the legs, seat frame and back frame of each side meet",
+        "base braces, a U-shaped tube across the front legs and another across the back legs, resting on the ground"
+      ],
+      "layout": {
+        "front legs": "one each side, from the front base brace up to the front end of the arm rest",
+        "back legs": "one each side, from the back base brace up and forward to the middle of the arm rest",
+        "seat frame": "a U of tube, open at the back, its sides from the middle of the front legs back to the middle of the back legs, sloping down a little toward the back",
+        "back frame": "an upside-down U, its feet at the back of the seat frame, rising and leaning back past the back end of the arm rests",
+        "pivots": "arm rest to front leg, back leg and back frame; seat frame to front leg; seat frame, back frame and back leg together at the back of the seat",
+        "folding": "each side folds in its own plane, so the width stays; the seat swings up against the back and the front legs close onto the back legs, into one flat bundle"
+      }
+    },
+    "variants": {
+      "classic": {},
+      "wide": {
+        "seat width": 527
+      },
+      "low beach": {
+        "seat height": 254,
+        "folded height": 635,
+        "height": {
+          "ratio": 1.23
+        }
+      }
+    },
+    "each variant": [
+      "open",
+      "folded flat"
+    ],
+    "picks": {
+      "arms": "plastic, wood, or aluminum strip"
+    },
+    "switches": [],
+    "damage": [
+      "torn",
+      "bent",
+      "snapped",
+      "flattened",
+      "melted"
+    ],
+    "tints": [
+      "webbing",
+      "arm rests"
+    ],
+    "labels": false,
+    "exceptions": {}
+  }
+}

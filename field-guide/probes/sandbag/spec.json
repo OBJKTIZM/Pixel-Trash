@@ -1,0 +1,236 @@
+{
+  "spec": "library/docs/specs/sandbag.md",
+  "status": "draft 0.2, 2026-12-04",
+  "read": "2026-12-04",
+  "head": "164d0af",
+  "specCommit": "55b9e32",
+  "specSaved": true,
+  "sharedSaved": {
+    "library/docs/shared-lists.md": true,
+    "library/docs/map.md": true,
+    "library/docs/specs/template.md": true
+  },
+  "classes": {
+    "woven plastic bag": {
+      "class": "medium",
+      "longest": 396
+    },
+    "hessian bag": {
+      "class": "medium",
+      "longest": 503
+    }
+  },
+  "shared": {
+    "classTable": {
+      "tiny": {
+        "triangles": [
+          20,
+          100
+        ],
+        "texture": 128,
+        "sides": [
+          6,
+          8
+        ],
+        "judgedAt": 0.6,
+        "text": {
+          "tris": "20 to 100",
+          "tex": "128",
+          "sides": "6 to 8",
+          "judged": "Arm's length, 0.6 m"
+        }
+      },
+      "small": {
+        "triangles": [
+          100,
+          300
+        ],
+        "texture": 512,
+        "sides": [
+          12
+        ],
+        "judgedAt": 0.6,
+        "text": {
+          "tris": "100 to 300",
+          "tex": "512",
+          "sides": "12",
+          "judged": "Arm's length, 0.6 m"
+        }
+      },
+      "medium": {
+        "triangles": [
+          300,
+          1500
+        ],
+        "texture": 1024,
+        "sides": [
+          12,
+          16
+        ],
+        "judgedAt": 2,
+        "text": {
+          "tris": "300 to 1,500",
+          "tex": "1024",
+          "sides": "12 to 16",
+          "judged": "2 m"
+        }
+      },
+      "large": {
+        "triangles": [
+          500,
+          3000
+        ],
+        "texture": 2048,
+        "sides": [
+          16,
+          24
+        ],
+        "judgedAt": 3,
+        "text": {
+          "tris": "500 to 3,000",
+          "tex": "2048",
+          "sides": "16 to 24",
+          "judged": "3 m"
+        }
+      },
+      "huge": {
+        "triangles": [],
+        "texture": null,
+        "sides": [],
+        "judgedAt": null,
+        "text": {
+          "tris": "Open",
+          "tex": "Open",
+          "sides": "Open",
+          "judged": "Open"
+        }
+      }
+    },
+    "hero": {
+      "turn": 20,
+      "tilt": 30
+    },
+    "damageFactor": 2,
+    "glassFactor": 1.5
+  },
+  "facts": {
+    "format": 5,
+    "name": "Sandbag",
+    "status": "draft 0.2, 2026-12-04",
+    "reference": "sandbag-reference.md",
+    "also called": [
+      "sand bag",
+      "sand sack",
+      "flood bag",
+      "burlap sandbag",
+      "hessian sandbag",
+      "poly sandbag"
+    ],
+    "group": "Military",
+    "category": "Fortifications",
+    "id": null,
+    "goes with": [
+      "sandbag wall section",
+      "barrier basket",
+      "entrenching tool",
+      "ammo crate"
+    ],
+    "tags": {
+      "material": [
+        "woven plastic",
+        "fabric"
+      ],
+      "era": "about 1900 to now",
+      "place": [
+        "trench",
+        "checkpoint",
+        "roadblock",
+        "bunker",
+        "window",
+        "doorway",
+        "rooftop",
+        "riverbank",
+        "flooded street",
+        "camp"
+      ]
+    },
+    "shape": {
+      "complexity": "irregular",
+      "recipe": {
+        "name": "soft lump",
+        "rests": "lying"
+      },
+      "sizes": {
+        "flat width": {
+          "anchor": 356,
+          "range": [
+            300,
+            460
+          ],
+          "outline": false
+        },
+        "flat length": {
+          "anchor": 660,
+          "range": [
+            560,
+            900
+          ],
+          "outline": false
+        },
+        "filled length": {
+          "ratio": 0.6,
+          "of": "flat length"
+        },
+        "filled width": {
+          "ratio": 0.7,
+          "of": "flat width"
+        },
+        "filled height": {
+          "ratio": 0.33,
+          "of": "flat width"
+        },
+        "neck": {
+          "ratio": 0.2,
+          "of": "flat length"
+        }
+      },
+      "loose parts": [],
+      "fixed details": [
+        "tie cord, round the mouth",
+        "seam, across the closed end"
+      ]
+    },
+    "variants": {
+      "woven plastic bag": {
+        "material": "woven plastic",
+        "era": "1970s to now"
+      },
+      "hessian bag": {
+        "flat length": 838,
+        "material": "fabric"
+      }
+    },
+    "each variant": [
+      "filled",
+      "empty"
+    ],
+    "picks": {
+      "lump": "laid and tamped, loosen, slump, or set hard with cement",
+      "closure": "tied with its cord, or folded under the bag"
+    },
+    "switches": [
+      "sand spill, a low heap beside a torn or shot bag"
+    ],
+    "damage": [
+      "torn",
+      "shot",
+      "melted"
+    ],
+    "tints": [
+      "bag",
+      "tie cord"
+    ],
+    "labels": false,
+    "exceptions": {}
+  }
+}

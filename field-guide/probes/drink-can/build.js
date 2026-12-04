@@ -1,108 +1,164 @@
-// Probe: drink can. Builds every variant, state and one damage from spec.json, and measures them back.
+// Probe: drink can, second round. Builds every variant, state and one damage from spec.json, and measures them back.
 // Built only from the spec, the shared lists and the map's rules. Each "guess N" is explained in report.md.
+// A variant's differences are read from resolve(): its sizes, parts, states and picks. Never from its name,
+// except where `named` says so.
 import { THREE, mm, resolve, spin, flat, finish, points, box, canvasTexture, upright } from "../tools/probe.js";
 
 export const damages = ["crushed from the side"];   // the one damage this probe builds
+export const showcase = ["early stay tab", "pull ring", "flat top"];
+
+// Texture layout, in UV. guess 15: the gap between parts is 6 px or more at 512, and the broken-edge spot is 30 px square.
+const UV = {
+  label: [0, 0.52, 1, 1],
+  shoulder: [0, 0.405, 1, 0.505],
+  rimOuter: [0, 0.365, 1, 0.385],
+  rimTop: [0, 0.345, 1, 0.365],
+  rimInner: [0, 0.325, 1, 0.345],
+  foot: [0, 0.285, 1, 0.305],           // aluminum: the foot
+  seam: [0, 0.285, 1, 0.305],           // steel: the bottom seam, in the same place
+  recess: [0, 0.265, 1, 0.285],         // steel: the wall inside the bottom seam
+  lid: [0.125, 0.125, 0.115],           // centre u, v and radius
+  bottom: [0.375, 0.125, 0.115],
+  tab: [0.51, 0.015, 0.73, 0.235],
+  broken: [0.77, 0.015, 0.83, 0.075],
+};
+
+// Everything the facts say about one model, worked out once. Lengths here are in mm.
+function plan(spec, { variant, state, picks }) {
+  const r = resolve(spec.facts, variant, picks);
+  const s = r.sizes;
+  const named = [];
+  const stayTab = r.fixed.includes("stay tab");
+  const pullRing = r.loose.includes("pull ring");
+  const punched = r.fixed.includes("punched holes");
+  const opened = state === "opened";
+
+  // The lid design pick. The prose gives the early stay tab the small oval, but its block doesn't say so.
+  let lidDesign = r.picks["lid design"] ?? null;
+  if (!lidDesign && stayTab) {
+    if (variant === "early stay tab") { lidDesign = "small oval opening"; named.push("early stay tab: its lid design (small oval) is only in the prose; the block doesn't set the pick"); }
+    else lidDesign = "teardrop opening";                                       // guess 9: the first of the two modern designs
+  }
+
+  const R = s["body diameter"] / 2, rn = s["neck top diameter"] / 2, rimW = s["rim width"], H = s.height;
+  const rimH = rimW;                                                           // guess 1: the rim is as tall as it is wide
+  const neckTopY = H - rimH, bodyTop = neckTopY - s["neck height"];            // guess 1: neck height runs from the body's top to the neck's top
+  const rf = s["foot diameter"] / 2, rise = s["foot rise"], dome = s["dome depth"];
+  const seamed = rise === 0 && rf >= R;                                        // the prose's steel bottom, read from the sizes
+  const lidR = rn, lidY = H - s["lid below rim"];
+  return { r, s, named, stayTab, pullRing, punched, opened, lidDesign, R, rn, rimW, rimH, H, neckTopY, bodyTop, rf, rise, dome, seamed, lidR, lidY };
+}
+
+// ---------- Shapes printed on or lying on the lid. x to the right, z toward the front, in mm ----------
+
+const sixSided = (w, l, cz, end = 0.25) => [[-w / 2, cz - l / 2 + l * end], [0, cz - l / 2], [w / 2, cz - l / 2 + l * end], [w / 2, cz + l / 2 - l * end], [0, cz + l / 2], [-w / 2, cz + l / 2 - l * end]];
+const oval = (w, l, cz) => Array.from({ length: 12 }, (_, i) => { const a = (i / 12) * Math.PI * 2; return [(w / 2) * Math.sin(a), cz + (l / 2) * Math.cos(a)]; });
+// guess 9: the teardrop's narrow end points at the rivet
+const teardrop = (w, l, cz) => [[0, -0.5], [0.22, -0.34], [0.42, -0.08], [0.5, 0.15], [0.4, 0.37], [0.18, 0.48], [0, 0.5], [-0.18, 0.48], [-0.4, 0.37], [-0.5, 0.15], [-0.42, -0.08], [-0.22, -0.34]].map(([x, z]) => [x * w, cz + z * l]);
+// guess 11: the tear strip runs from a narrow nose at the lid's middle to the rim, as wide as the opening near the rim
+const tearStrip = (w, end) => [[0, 0], [0.14, 0.12], [0.2, 0.35], [0.42, 0.55], [0.5, 0.72], [0.38, 0.9], [0.16, 0.98], [0, 1], [-0.16, 0.98], [-0.38, 0.9], [-0.5, 0.72], [-0.42, 0.55], [-0.2, 0.35], [-0.14, 0.12]].map(([x, z]) => [x * w, z * end]);
+
+function lidPrint(p) {
+  const { s, lidR, stayTab, pullRing, punched, opened, lidDesign } = p;
+  const holes = [], scores = [];   // guess 9: a sealed stay-tab or pull-ring lid shows its opening as a printed score line
+  if (punched) {
+    if (opened) {   // guess 13: six-sided holes, length front to back, their far tips touching the rim
+      const w = s["punched hole width"], l = s["punched hole length"];
+      holes.push({ kind: "punched hole", poly: sixSided(w, l, lidR - l / 2) }, { kind: "punched hole", poly: sixSided(w, l, -(lidR - l / 2)) });
+    }
+  } else if (pullRing) {
+    (opened ? holes : scores).push({ kind: "opening", poly: tearStrip(s["opening width"], lidR) });
+  } else if (stayTab) {   // guess 8: the opening sits halfway between the rivet and the rim
+    const shape = lidDesign === "small oval opening" ? oval : teardrop;
+    (opened ? holes : scores).push({ kind: "opening", poly: shape(s["opening width"], s["opening length"], lidR / 2) });
+  }
+  return { holes, scores };
+}
+
+// ---------- Building ----------
 
 export function build(spec, { variant, state = "sealed", damage = null, picks = {} }) {
-  const facts = spec.facts;
-  const { sizes: s, material } = resolve(facts, variant, picks);
-  const named = [];   // every place the build had to know the variant by name, not just its sizes
+  const p = plan(spec, { variant, state, picks });
+  const { r, s, stayTab, pullRing, punched, opened } = p;
   const cls = spec.classes[variant]?.class ?? "small";
-  const sides = spec.shared.classTable[cls].sides[0];   // guess 1: the class gives 12; diameters sit on the polygon's corners
+  const sides = spec.shared.classTable[cls].sides[0];
+  const [R, rn, rimW, H, neckTopY, bodyTop, rf, rise, dome, lidR, lidY] = [p.R, p.rn, p.rimW, p.H, p.neckTopY, p.bodyTop, p.rf, p.rise, p.dome, p.lidR, p.lidY].map(mm);
+  const extra = damage ? 4 : 0;                                                // guess 14: damage adds 4 body rings to bend
+  const polar = ([u, v, rad]) => ({ polar: [u, v, rad] });
+  const sections = [];   // { mesh, profile, uv, smooth }
+  const add = (mesh, profile, uv, smooth) => sections.push({ mesh, profile, uv, smooth });
 
-  const R = mm(s["body diameter"] / 2), H = mm(s.height), nh = mm(s["neck height"]);
-  const rf = mm(s["foot diameter"] / 2), lb = mm(s["lid below rim"]);
-  const flatTop = s["neck height"] === 0;
-  const rn = flatTop ? R : mm(s["neck top diameter"] / 2);   // guess 12: with no neck, the rim is the body's width
-  const rimW = mm(1.5);                                         // guess 5: a flat rim top 1.5 mm wide
-  const lidR = rn - rimW, lidY = H - lb;
-  const footRise = R - rf;                                      // guess 3: the foot rises as much as it narrows
-  const dome = mm(s["body diameter"] * 0.1);                    // guess 6: the dome rises a tenth of the body width
-  const bodyTop = H - nh, extra = damage ? 4 : 0;               // guess 15: damage adds 4 body rings to bend
+  // The bottom
+  if (p.seamed) {   // guess 6: a flat bottom set up inside a seam as wide as the rim, by the dome depth
+    const inner = R - rimW;
+    add("bottom", [[0, dome], [inner, dome]], polar(UV.bottom));
+    add("bottom", [[inner, dome], [inner, 0]], { rect: UV.recess });
+    add("bottom", [[inner, 0], [R, 0]], { rect: UV.seam });
+  } else {          // guess 5: one ring between the dome's middle and the foot's edge
+    add("bottom", [[0, dome], [rf * 0.55, dome * 0.7], [rf, 0]], polar(UV.bottom));
+  }
 
-  // guess 2: the 6 rings sit on the outside wall: foot edge, foot curve, body bottom, body top, shoulder curve, rim top
-  const footCurve = [[rf, 0], [rf + (R - rf) * 0.75, footRise * 0.4], [R, footRise]];          // guess 3
-  const body = [[R, footRise]];
-  for (let i = 1; i <= extra; i++) body.push([R, footRise + ((bodyTop - footRise) * i) / (extra + 1)]);
+  // The seven rings: foot edge, top of foot curve, body bottom, body top, shoulder curve, neck top, rim top.
+  // Rings that fall on top of each other (no foot, no neck) are left out, so no triangle has zero area.
+  if (!p.seamed) add("foot", [[rf, 0], [rf + (R - rf) * 0.75, rise * 0.4], [R, rise]], { rect: UV.foot }, "wall");   // guess 3
+  const body = [[R, rise]];
+  for (let i = 1; i <= extra; i++) body.push([R, rise + ((bodyTop - rise) * i) / (extra + 1)]);
   body.push([R, bodyTop]);
-  const shoulder = flatTop ? null : [[R, bodyTop], [rn + (R - rn) * 0.75, H - nh * 0.5], [rn, H]];   // guess 4
+  add("body", body, { rect: UV.label }, "wall");
+  if (p.neckTopY - p.bodyTop > 1e-6) add("shoulder", [[R, bodyTop], [rn + (R - rn) * 0.75, bodyTop + (neckTopY - bodyTop) * 0.5], [rn, neckTopY]], { rect: UV.shoulder }, "wall");   // guess 4
+  add("rim", [[rn, neckTopY], [rn + rimW, H]], { rect: UV.rimOuter });         // guess 2: the rim flares out in one face
+  add("rim", [[rn + rimW, H], [rn, H]], { rect: UV.rimTop });
+  add("rim", [[rn, H], [rn, lidY]], { rect: UV.rimInner });
+  add("lid", [[lidR, lidY], [0, lidY]], polar(UV.lid));
 
-  // guess 7: the label is the straight body, on the top half. The rest is laid out on the bottom half.
-  const sections = [
-    { name: "bottom", profile: [[0, dome], [rf * 0.55, dome * 0.7], [rf, 0]], uv: { polar: [0.375, 0.125, 0.12] } },   // guess 6
-    { name: "foot", profile: footCurve, uv: { rect: [0, 0.25, 1, 0.31] }, smooth: "wall" },
-    { name: "label", profile: body, uv: { rect: [0, 0.5, 1, 1] }, smooth: "wall" },
-    ...(shoulder ? [{ name: "shoulder", profile: shoulder, uv: { rect: [0, 0.31, 1, 0.44] }, smooth: "wall" }] : []),
-    { name: "rim top", profile: [[rn, H], [lidR, H]], uv: { rect: [0, 0.44, 1, 0.47] } },
-    { name: "rim inside", profile: [[lidR, H], [lidR, lidY]], uv: { rect: [0, 0.47, 1, 0.5] } },
-    { name: "lid", profile: [[lidR, lidY], [0, lidY]], uv: { polar: [0.125, 0.125, 0.12] } },
-  ];
-  const geos = sections.map((sec) => { const g = spin(sec.profile, sides, sec.uv); g.name = sec.name; g.userData.smooth = sec.smooth; return g; });
+  const geos = sections.map((sec) => { const g = spin(sec.profile, sides, sec.uv); g.userData.smooth = sec.smooth; g.userData.mesh = sec.mesh; return g; });
 
-  // Lid parts. guess 19: the front of a round can is where the label's middle and the opening face, +Z.
-  const lidUV = (x, z) => [0.125 + 0.12 * (x / lidR), 0.125 + 0.12 * (z / lidR)];
-  const hex = (w, l, cz, end = 0.3) => [[-w / 2, cz - l / 2 + l * end], [0, cz - l / 2], [w / 2, cz - l / 2 + l * end], [w / 2, cz + l / 2 - l * end], [0, cz + l / 2], [-w / 2, cz + l / 2 - l * end]];
-  const opW = mm(s["opening width"]), opL = mm(s["opening length"]);
-  const opZ = lidR - mm(1) - opL / 2;                                                  // guess 9: toward the front, 1 mm in from the rim
-  const openings = [];
-  const parts = [];
-
-  let detail = "stay tab";
-  if (variant === "pull ring") { detail = "pull ring"; named.push("pull ring: the ring replaces the stay tab, and its size and shape are not given"); }   // guess 11
-  if (flatTop) { detail = null; named.push("flat top: no tab (the must-haves override says so in prose, but the block still lists the stay tab)"); }       // guess 12
-
-  if (detail === "stay tab") {   // guess 8: centered on the lid, long side front to back, six-sided, 0.8 mm thick, no underside
-    const t = mm(0.8), outline = hex(mm(s["tab width"]), mm(s["tab length"]), 0, 0.25);
-    const top = flat(outline, lidY + t, [0.52, 0.01, 0.74, 0.24]);
-    const side = wall(outline, lidY, t, [0.52, 0.01, 0.53, 0.02]);
-    parts.push(named3("tab", [top, side]));   // guess 10: an opened stay tab stays flat
+  // Parts on the lid
+  const extraParts = [];
+  if (stayTab) {   // guess 7: six-sided, centred on the rivet, a flat face 0.8 mm above the lid. guess 10: opened, it lies fully flat
+    const outline = sixSided(s["tab width"], s["tab length"], 0).map(([x, z]) => [mm(x), mm(z)]);
+    extraParts.push(["tab", flat(outline, lidY + mm(0.8), UV.tab)]);
   }
-  if (detail === "pull ring" && state === "sealed") {   // guess 11: a flat ring as wide as the tab, hole 5/8 of that, 0.8 mm thick, at the lid's middle
-    const ro = mm(s["tab width"] / 2), ri = ro * 0.625, t = mm(0.8);
-    const ring = spin([[ro, lidY], [ro, lidY + t], [ri, lidY + t], [ri, lidY]], 6, { rect: [0.52, 0.01, 0.74, 0.24] });
-    parts.push(named3("pull ring", [ring]));
+  if (pullRing && !opened) {   // guess 12: flat, 6 sides, lying behind the rivet with its front edge over it, 0.8 mm above the lid
+    const ro = mm(s["ring diameter"] / 2), ri = mm(s["ring hole"] / 2), y = lidY + mm(0.8);
+    const ring = spin([[ro, y], [ri, y]], 6, { rect: UV.tab });
+    ring.translate(0, 0, -(ro + ri) / 2);
+    extraParts.push(["pull ring", ring]);
   }
-  if (flatTop) { if (state === "opened") { named.push("flat top: two punched holes, sizes and places not given"); const w = mm(8), l = mm(10);   // guess 13
-    openings.push(hex(w, l, lidR - mm(2) - l / 2), hex(w, l, -(lidR - mm(2) - l / 2))); } }
-  else if (state === "opened") openings.push(hex(opW, opL, opZ));
-  // guess 9: the lid isn't cut. An opened can prints its opening dark on the lid, so sealed and opened share one mesh and layout.
-  // guess 15: crushed from the side squeezes the body's middle to 40% across X and bulges it 20% along Z
+
+  // guess 14: crushed from the side squeezes the body's middle to 40% across X and bulges it 20% along Z
   if (damage === "crushed from the side") {
-    const crush = (g) => {
-      const p = g.attributes.position;
-      for (let i = 0; i < p.count; i++) {
-        const y = p.getY(i), w = Math.sin(Math.PI * THREE.MathUtils.clamp((y - footRise) / (bodyTop - footRise), 0, 1));
-        p.setX(i, p.getX(i) * (1 - 0.6 * w)); p.setZ(i, p.getZ(i) * (1 + 0.2 * w));
+    for (const g of geos) {
+      const a = g.attributes.position;
+      for (let i = 0; i < a.count; i++) {
+        const w = Math.sin(Math.PI * THREE.MathUtils.clamp((a.getY(i) - rise) / (bodyTop - rise), 0, 1));
+        a.setX(i, a.getX(i) * (1 - 0.6 * w)); a.setZ(i, a.getZ(i) * (1 + 0.2 * w));
       }
-    };
-    geos.forEach(crush);
+    }
   }
 
   finish(geos);
-  // guess 17: one material for every part. Aluminum and steel are drawn the same: looks are not written yet.
+  finish(extraParts.map(([, g]) => g));
+
+  const print = lidPrint(p);
   const texSize = spec.shared.classTable[cls].texture;
-  const { texture, canvas } = canvasTexture(texSize, (ctx, n) => paint(ctx, n, { s, lidR, lidUV, score: !flatTop && state === "sealed" && hex(opW, opL, opZ), holes: openings, detail, flatTop, labelMM: (bodyTop - footRise) * 1000 }));
-  const mat = new THREE.MeshStandardMaterial({ map: texture, metalness: 0.55, roughness: 0.38, name: material });
+  const { texture, canvas } = canvasTexture(texSize, (ctx, n) => paint(ctx, n, p, print));
+  // guess 17: one material for every part. Aluminum and steel are drawn the same: looks are not written yet.
+  const mat = new THREE.MeshStandardMaterial({ map: texture, metalness: 0.55, roughness: 0.38, name: r.material });
   const group = new THREE.Group();
   group.name = "drink can";
-  group.add(new THREE.Mesh(mergeAll(geos), mat)).children[0].name = "body";
-  for (const p of parts) { finish(p.geos); group.add(Object.assign(new THREE.Mesh(mergeAll(p.geos), mat), { name: p.name })); }
-  return { group, canvas, texSize, named, sides, material, sizes: s, frontUV: [0.5, 0.75], printed: openings };
-}
+  for (const name of [...new Set(geos.map((g) => g.userData.mesh))]) group.add(Object.assign(new THREE.Mesh(mergeAll(geos.filter((g) => g.userData.mesh === name)), mat), { name }));
+  for (const [name, g] of extraParts) group.add(Object.assign(new THREE.Mesh(g, mat), { name }));
 
-function named3(name, geos) { return { name, geos }; }
+  // The sizes this model should have: resolve's, less the ones that belong to something this model doesn't have.
+  const sizes = { ...s };
+  const drop = (...names) => names.forEach((n) => delete sizes[n]);
+  if (!stayTab) drop("tab length", "tab width");
+  if (punched) drop("opening width", "opening length");
+  if (pullRing && opened) drop("ring diameter", "ring hole");
+  if (punched && !opened) drop("punched hole width", "punched hole length");
 
-// Walls round a polygon, from y up by t, facing out.
-function wall(outline, y, t, uv) {
-  const pos = [], uvs = [], idx = [], n = outline.length;
-  outline.forEach(([x, z]) => { pos.push(x, y, z, x, y + t, z); uvs.push(uv[0], uv[1], uv[2], uv[3]); });
-  for (let i = 0; i < n; i++) { const k = (i + 1) % n; idx.push(2 * i, 2 * i + 1, 2 * k, 2 * k, 2 * i + 1, 2 * k + 1); }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-  g.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
-  g.setIndex(idx);
-  return g;
+  return { group, canvas, texSize, named: p.named, sides, material: r.material, sizes, frontUV: [0.5, (UV.label[1] + UV.label[3]) / 2], print, plan: p };
 }
 
 function mergeAll(geos) {
@@ -120,57 +176,104 @@ function mergeAll(geos) {
   return m;
 }
 
-// guess 16: tints and label art are placeholders. Brand letters 25 mm tall (the map's rule for reading at 2 m).
-function paint(ctx, n, { s, lidR, lidUV, score, holes, detail, flatTop, labelMM }) {
-  const tint = { "label background": "#a8262d", lid: "#8f9296", tab: "#c9cbce" };
-  ctx.fillStyle = tint.lid; ctx.fillRect(0, 0, n, n / 2);                              // bare metal: foot, shoulder, rim, lid, bottom
-  ctx.fillStyle = "#7f8286"; ctx.beginPath(); ctx.arc(0.375 * n, 0.125 * n, 0.12 * n, 0, 7); ctx.fill();   // the bottom, a little darker
-  ctx.fillStyle = tint["label background"]; ctx.fillRect(0, n / 2, n, n / 2);          // the label
-  ctx.fillStyle = "#f2efe6"; ctx.fillRect(0, n * 0.6, n, n * 0.012); ctx.fillRect(0, n * 0.92, n, n * 0.012);
-  const pxPerMM = (n / 2) / labelMM;
-  ctx.font = `600 ${Math.round(25 * pxPerMM * 1.35)}px sans-serif`;                     // cap height about 0.74 of the font size
-  upright(ctx, "PROBE", n * 0.5, n * 0.76);
-  ctx.fillStyle = tint.tab; ctx.fillRect(0.52 * n, 0.01 * n, 0.22 * n, 0.23 * n);
-  const shape = (poly) => { ctx.beginPath(); poly.forEach(([x, z], i) => { const [u, v] = lidUV(x, z); i ? ctx.lineTo(u * n, v * n) : ctx.moveTo(u * n, v * n); }); ctx.closePath(); };
-  if (score) { ctx.strokeStyle = "#5d6064"; ctx.lineWidth = 1.5; shape(score); ctx.stroke(); }   // guess 9: the score line, printed on the sealed lid
-  for (const h of holes) { ctx.fillStyle = "#141210"; shape(h); ctx.fill(); }                   // guess 9: the opening, printed dark
-  if (detail === "stay tab") { ctx.fillStyle = "#6d7074"; const [u, v] = lidUV(0, 0); ctx.beginPath(); ctx.arc(u * n, v * n, 3, 0, 7); ctx.fill(); }
+// guess 16: tint colours and label art are placeholders. Brand letters 25 mm tall (the map's rule for reading at 2 m).
+function paint(ctx, n, p, print) {
+  const tint = { "label background": "#a8262d", lid: "#85898e", tab: "#d4d6d8" }, bare = "#b9bcbf";
+  const rect = ([u0, v0, u1, v1], color, bleed = 0.006) => { ctx.fillStyle = color; ctx.fillRect(u0 * n, (v0 - bleed) * n, (u1 - u0) * n, (v1 - v0 + 2 * bleed) * n); };
+  const disc = ([u, v, rad], color) => { ctx.fillStyle = color; ctx.beginPath(); ctx.arc(u * n, v * n, (rad + 0.006) * n, 0, 7); ctx.fill(); };
+  ctx.fillStyle = bare; ctx.fillRect(0, 0, n, n);
+  // The shoulder and neck take the label background's tint; the label sits above them in the texture.
+  rect([0, UV.shoulder[1], 1, 1], tint["label background"]);
+  rect([0, UV.rimInner[1], 1, UV.rimOuter[3]], tint.lid);                       // the rim takes the lid's tint
+  rect([0, UV.recess[1], 1, UV.foot[3]], bare);                                 // the foot (or the bottom seam) is bare metal
+  disc(UV.lid, tint.lid);
+  disc(UV.bottom, bare);
+  rect(UV.tab, tint.tab);
+  rect(UV.broken, "#e4e6e8");                                                   // the spot for broken edges
+
+  const [, v0, , v1] = UV.label, tall = v1 - v0, labelMM = p.bodyTop - p.rise;
+  ctx.fillStyle = "#f2efe6"; ctx.fillRect(0, n * (v0 + tall * 0.2), n, n * 0.012); ctx.fillRect(0, n * (v0 + tall * 0.84), n, n * 0.012);
+  const pxPerMM = (tall * n) / labelMM;
+  ctx.font = `600 ${Math.round(25 * pxPerMM * 1.35)}px sans-serif`;             // cap height about 0.74 of the font size
+  upright(ctx, "PROBE", n * 0.5, n * (v0 + tall * 0.52));
+
+  // Lid prints. Lid mm to texture pixels, the same mapping spin's polar UV gives the lid.
+  const [cu, cv, rad] = UV.lid;
+  const shape = (poly) => { ctx.beginPath(); poly.forEach(([x, z], i) => { const u = (cu + rad * (x / p.lidR)) * n, v = (cv + rad * (z / p.lidR)) * n; i ? ctx.lineTo(u, v) : ctx.moveTo(u, v); }); ctx.closePath(); };
+  for (const o of print.scores) { ctx.strokeStyle = "#45484c"; ctx.lineWidth = 2; shape(o.poly); ctx.stroke(); }
+  for (const o of print.holes) { ctx.fillStyle = "#141210"; shape(o.poly); ctx.fill(); }
+  // The rivet, a dot at the middle of the tab's own texture area
+  if (p.stayTab) { ctx.fillStyle = "#6d7074"; ctx.beginPath(); ctx.arc(((UV.tab[0] + UV.tab[2]) / 2) * n, ((UV.tab[1] + UV.tab[3]) / 2) * n, 0.014 * n, 0, 7); ctx.fill(); }
+  if (p.pullRing) { ctx.fillStyle = "#6d7074"; ctx.beginPath(); ctx.arc(cu * n, cv * n, 3, 0, 7); ctx.fill(); }
 }
 
+// ---------- Measuring ----------
+
 // Measures the sizes the spec names, from the mesh alone. Diameters both at the corners and across the flats.
+// Openings and punched holes are printed, so they are measured from the printed shapes.
 export function measure(model) {
-  const { group, sides } = model;
-  const P = points(group, (o) => o.name === "body");
-  const H = Math.max(...P.map((p) => p.y));
-  const rMax = Math.max(...P.map((p) => p.r));
+  const { group, sides, print } = model;
+  const of = (name) => points(group, (o) => o.name === name);
+  const all = points(group);
+  const ys = (P) => P.map((q) => q.y), maxR = (P) => Math.max(...P.map((q) => q.r));
   const flatOf = (d) => d * Math.cos(Math.PI / sides);
   const out = {};
   const dia = (name, r) => (out[name] = { corners: r * 2000, flats: flatOf(r * 2000) });
-  dia("body diameter", rMax);
-  out.height = { value: H * 1000 };
-  out["neck height"] = { value: (H - Math.max(...P.filter((p) => p.r > rMax - 1e-5).map((p) => p.y))) * 1000 };
-  dia("neck top diameter", Math.max(...P.filter((p) => p.y > H - 1e-5).map((p) => p.r)));
-  const lidC = P.filter((p) => p.r < 1e-6 && p.y > H / 2);
-  out["lid below rim"] = { value: (H - Math.max(...lidC.map((p) => p.y))) * 1000 };
-  dia("foot diameter", Math.max(...P.filter((p) => p.y < 1e-6).map((p) => p.r)));
-  const partBox = (name) => { const m = group.getObjectByName(name); return m ? box(m) : null; };
-  const tabPart = group.getObjectByName("tab") ? "tab" : group.getObjectByName("pull ring") ? "pull ring" : null;
-  if (tabPart) { const t = partBox(tabPart); out["tab length"] = { value: (t.max.z - t.min.z) * 1000, part: tabPart }; out["tab width"] = { value: (t.max.x - t.min.x) * 1000, part: tabPart }; }
-  const op = model.printed[0];   // the opening is printed, so it is measured from the printed shape, not the mesh
-  if (op && model.printed.length === 1) { const xs = op.map((p) => p[0]), zs = op.map((p) => p[1]); out["opening width"] = { value: (Math.max(...xs) - Math.min(...xs)) * 1000, part: "printed" }; out["opening length"] = { value: (Math.max(...zs) - Math.min(...zs)) * 1000, part: "printed" }; }
+  const val = (name, metres, part) => (out[name] = { value: metres * 1000, part });
+
+  const body = of("body"), rim = of("rim"), bottom = of("bottom"), shoulder = of("shoulder");
+  const H = Math.max(...ys(all));
+  val("height", H - Math.min(...ys(all)));
+  dia("body diameter", maxR(body));
+  // The neck's top is the top ring of whatever sits under the rim: the shoulder and neck, or the body when there is no neck.
+  const under = shoulder.length ? shoulder : body;
+  const neckTopY = Math.max(...ys(under));
+  const neckR = maxR(under.filter((q) => Math.abs(q.y - neckTopY) < 1e-6));
+  dia("neck top diameter", neckR);
+  val("neck height", neckTopY - Math.max(...ys(body)));
+  val("rim width", maxR(rim) - neckR, "rim, at the corners");
+  val("lid below rim", H - Math.max(...ys(of("lid"))));
+  dia("foot diameter", maxR(all.filter((q) => q.y < 1e-6)));
+  val("foot rise", Math.min(...ys(body)));
+  val("dome depth", Math.max(...ys(bottom.filter((q) => q.r < 1e-6))));
+
+  const extent = (P, k) => Math.max(...P.map((q) => q[k])) - Math.min(...P.map((q) => q[k]));
+  const tab = of("tab");
+  if (tab.length) { val("tab length", extent(tab, "z"), "tab"); val("tab width", extent(tab, "x"), "tab"); }
+  const ring = of("pull ring");
+  if (ring.length) {
+    const b = box(group.getObjectByName("pull ring")), c = b.getCenter(new THREE.Vector3());
+    const rs = ring.map((q) => Math.hypot(q.x - c.x, q.z - c.z));
+    dia("ring diameter", Math.max(...rs)); out["ring diameter"].flats = Math.max(...rs) * 2000 * Math.cos(Math.PI / 6);
+    dia("ring hole", Math.min(...rs)); out["ring hole"].flats = Math.min(...rs) * 2000 * Math.cos(Math.PI / 6);
+  }
+  const printed = (kind, prefix) => {
+    const o = [...print.holes, ...print.scores].find((q) => q.kind === kind);
+    if (!o) return;
+    const xs = o.poly.map((q) => q[0]), zs = o.poly.map((q) => q[1]);
+    out[`${prefix} width`] = { value: Math.max(...xs) - Math.min(...xs), part: "printed" };
+    out[`${prefix} length`] = { value: Math.max(...zs) - Math.min(...zs), part: "printed" };
+  };
+  printed("opening", "opening");
+  printed("punched hole", "punched hole");
   return out;
 }
 
-// Checks a profile for sizes that can't fit together. Used by the range test.
+// ---------- Range test ----------
+
+// Checks one corner of the ranges for parts that can't fit together.
 export function fits(spec, picks) {
-  const { sizes: s } = resolve(spec.facts, null, picks);
+  const p = plan(spec, { variant: null, state: "sealed", picks });
+  const { s, R, rn, rimW, rise, bodyTop, lidR, lidY, dome } = p;
   const problems = [];
-  const R = s["body diameter"] / 2, rn = s["neck height"] === 0 ? R : s["neck top diameter"] / 2, lidR = rn - 1.5;
-  const footRise = R - s["foot diameter"] / 2, bodyTop = s.height - s["neck height"];
-  if (bodyTop <= footRise) problems.push(`no straight body left: the foot and neck take ${(footRise + s["neck height"]).toFixed(1)} of ${s.height} mm`);
-  if (s["lid below rim"] >= s.height - s["body diameter"] * 0.1) problems.push("the lid sits below the domed foot");
-  if (s["opening length"] + 1 > lidR) problems.push(`the opening (${s["opening length"]} mm, 1 mm in from the rim) reaches past the lid's middle (lid radius ${lidR.toFixed(1)} mm)`);
-  if (s["tab length"] / 2 > lidR) problems.push(`the tab (${s["tab length"]} mm) doesn't fit on the lid (radius ${lidR.toFixed(1)} mm)`);
-  if (s["opening width"] > 2 * Math.sqrt(Math.max(0, lidR ** 2 - (lidR - 1 - s["opening length"]) ** 2))) problems.push(`the opening (${s["opening width"]} mm wide) is wider than the lid at its inner end`);
+  if (bodyTop <= rise) problems.push("no straight body left between the foot and the neck");
+  if (rn > R + 1e-9) problems.push("the neck top is wider than the body");
+  if (rn + rimW > R + 1e-9) problems.push("the rim stands out past the body, so the body is not the widest point");
+  if (s["neck height"] === 0 && rn < R - 1e-9) problems.push("no neck height to narrow in: the can steps in on a flat ledge");
+  if (lidY <= dome) problems.push("the lid sits below the domed bottom");
+  const inLid = (poly) => poly.every(([x, z]) => Math.hypot(x, z) <= lidR + 1e-6);
+  if (!inLid(sixSided(s["tab width"], s["tab length"], 0))) problems.push("the tab doesn't fit on the lid");
+  if (!lidPrint(p).scores.every((o) => inLid(o.poly))) problems.push("the opening doesn't fit on the lid");
+  if (s["opening length"] > lidR) problems.push("the opening is longer than the room between the rivet and the rim");
   return problems;
 }

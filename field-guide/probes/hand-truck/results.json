@@ -1,0 +1,1468 @@
+{
+  "spec": {
+    "file": "library/docs/specs/hand-truck.md",
+    "status": "draft 0.2, 2026-12-04",
+    "specCommit": "55b9e32",
+    "head": "164d0af",
+    "specSaved": true,
+    "sharedSaved": {
+      "library/docs/shared-lists.md": true,
+      "library/docs/map.md": true,
+      "library/docs/specs/template.md": true
+    }
+  },
+  "models": [
+    {
+      "variant": "standard 50 in",
+      "state": "whole",
+      "material": [
+        "steel",
+        "aluminum",
+        "rubber",
+        "hard plastic"
+      ],
+      "triangles": 944,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "steel, aluminum, rubber, hard plastic"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 165,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "height",
+            "want": 1270,
+            "got": 1270,
+            "pass": true,
+            "part": "ground to the top of the grips"
+          },
+          {
+            "name": "width",
+            "want": 508,
+            "got": 508,
+            "pass": true,
+            "part": "across the wheels"
+          },
+          {
+            "name": "depth",
+            "want": 508,
+            "got": 508,
+            "pass": true,
+            "part": "nose plate's front edge to the back of the handle"
+          },
+          {
+            "name": "nose plate width",
+            "want": 356,
+            "got": 356,
+            "pass": true
+          },
+          {
+            "name": "nose plate depth",
+            "want": 178,
+            "got": 178,
+            "pass": true
+          },
+          {
+            "name": "wheel diameter",
+            "want": 254,
+            "corners": 254,
+            "flats": 245.35,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "tire width",
+            "want": 64,
+            "got": 64,
+            "pass": true
+          },
+          {
+            "name": "tube",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "left rail's foot, side to side"
+          },
+          {
+            "name": "rails, outside to outside",
+            "info": "356.0 mm"
+          },
+          {
+            "name": "wheels behind the handle's end",
+            "info": "the handle reaches 76.0 mm behind the wheels"
+          },
+          {
+            "name": "outline as posed",
+            "info": "508 × 508 × 1270 mm (across × along × tall)"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "nose plate 16",
+        "rail left 56",
+        "rail right 56",
+        "grip left 20",
+        "grip right 20",
+        "cross strap 1 36",
+        "cross strap 2 36",
+        "cross strap 3 36",
+        "axle 44",
+        "bracket left 12",
+        "bracket right 12",
+        "tire left 168",
+        "hub left 72",
+        "valve left 12",
+        "tire right 168",
+        "hub right 72",
+        "valve right 12",
+        "guard left 48",
+        "guard right 48"
+      ]
+    },
+    {
+      "variant": "tall 54 in",
+      "state": "whole",
+      "material": [
+        "steel",
+        "aluminum",
+        "rubber",
+        "hard plastic"
+      ],
+      "triangles": 944,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "steel, aluminum, rubber, hard plastic"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 152.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "height",
+            "want": 1378,
+            "got": 1378,
+            "pass": true,
+            "part": "ground to the top of the grips"
+          },
+          {
+            "name": "width",
+            "want": 502,
+            "got": 502,
+            "pass": true,
+            "part": "across the wheels"
+          },
+          {
+            "name": "depth",
+            "want": 508,
+            "got": 508,
+            "pass": true,
+            "part": "nose plate's front edge to the back of the handle"
+          },
+          {
+            "name": "nose plate width",
+            "want": 356,
+            "got": 356,
+            "pass": true
+          },
+          {
+            "name": "nose plate depth",
+            "want": 203,
+            "got": 203,
+            "pass": true
+          },
+          {
+            "name": "wheel diameter",
+            "want": 254,
+            "corners": 254,
+            "flats": 245.35,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "tire width",
+            "want": 64,
+            "got": 64,
+            "pass": true
+          },
+          {
+            "name": "tube",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "left rail's foot, side to side"
+          },
+          {
+            "name": "rails, outside to outside",
+            "info": "354.0 mm"
+          },
+          {
+            "name": "wheels behind the handle's end",
+            "info": "the handle reaches 51.0 mm behind the wheels"
+          },
+          {
+            "name": "outline as posed",
+            "info": "502 × 508 × 1378 mm (across × along × tall)"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "nose plate 16",
+        "rail left 56",
+        "rail right 56",
+        "grip left 20",
+        "grip right 20",
+        "cross strap 1 36",
+        "cross strap 2 36",
+        "cross strap 3 36",
+        "axle 44",
+        "bracket left 12",
+        "bracket right 12",
+        "tire left 168",
+        "hub left 72",
+        "valve left 12",
+        "tire right 168",
+        "hub right 72",
+        "valve right 12",
+        "guard left 48",
+        "guard right 48"
+      ]
+    },
+    {
+      "variant": "convertible 52 in",
+      "state": "upright",
+      "material": [
+        "steel",
+        "aluminum",
+        "rubber",
+        "hard plastic"
+      ],
+      "triangles": 1328,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "steel, aluminum, rubber, hard plastic"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 158.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "height",
+            "want": 1334,
+            "got": 1334,
+            "pass": true,
+            "part": "ground to the top of the grips"
+          },
+          {
+            "name": "width",
+            "want": 508,
+            "got": 508,
+            "pass": true,
+            "part": "across the wheels"
+          },
+          {
+            "name": "depth",
+            "want": 508,
+            "got": 508,
+            "pass": true,
+            "part": "nose plate's front edge to the back of the handle"
+          },
+          {
+            "name": "nose plate width",
+            "want": 457,
+            "got": 457,
+            "pass": true
+          },
+          {
+            "name": "nose plate depth",
+            "want": 191,
+            "got": 191,
+            "pass": true
+          },
+          {
+            "name": "wheel diameter",
+            "want": 254,
+            "corners": 254,
+            "flats": 245.35,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "tire width",
+            "want": 64,
+            "got": 64,
+            "pass": true
+          },
+          {
+            "name": "tube",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "left rail's foot, side to side"
+          },
+          {
+            "name": "rails, outside to outside",
+            "info": "360.0 mm"
+          },
+          {
+            "name": "wheels behind the handle's end",
+            "info": "the handle reaches 63.0 mm behind the wheels"
+          },
+          {
+            "name": "caster arm",
+            "info": "107.8 mm"
+          },
+          {
+            "name": "outline as posed",
+            "info": "508 × 508 × 1334 mm (across × along × tall)"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "nose plate 16",
+        "rail left 56",
+        "rail right 56",
+        "grip left 20",
+        "grip right 20",
+        "cross strap 1 36",
+        "cross strap 2 36",
+        "cross strap 3 36",
+        "axle 44",
+        "bracket left 12",
+        "bracket right 12",
+        "tire left 168",
+        "hub left 72",
+        "valve left 12",
+        "tire right 168",
+        "hub right 72",
+        "valve right 12",
+        "guard left 48",
+        "guard right 48",
+        "caster bar 120",
+        "caster left 96",
+        "caster fork left 36",
+        "caster right 96",
+        "caster fork right 36"
+      ]
+    },
+    {
+      "variant": "convertible 52 in",
+      "state": "lying back as a cart",
+      "material": [
+        "steel",
+        "aluminum",
+        "rubber",
+        "hard plastic"
+      ],
+      "triangles": 1328,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "steel, aluminum, rubber, hard plastic"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 670.32,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "height",
+            "want": 1334,
+            "got": 1334,
+            "pass": true,
+            "part": "ground to the top of the grips"
+          },
+          {
+            "name": "width",
+            "want": 508,
+            "got": 508,
+            "pass": true,
+            "part": "across the wheels"
+          },
+          {
+            "name": "depth",
+            "want": 508,
+            "got": 508,
+            "pass": true,
+            "part": "nose plate's front edge to the back of the handle"
+          },
+          {
+            "name": "nose plate width",
+            "want": 457,
+            "got": 457,
+            "pass": true
+          },
+          {
+            "name": "nose plate depth",
+            "want": 191,
+            "got": 191,
+            "pass": true
+          },
+          {
+            "name": "wheel diameter",
+            "want": 254,
+            "corners": 254,
+            "flats": 245.35,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "tire width",
+            "want": 64,
+            "got": 64,
+            "pass": true
+          },
+          {
+            "name": "tube",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "left rail's foot, side to side"
+          },
+          {
+            "name": "rails, outside to outside",
+            "info": "360.0 mm"
+          },
+          {
+            "name": "wheels behind the handle's end",
+            "info": "the handle reaches 63.0 mm behind the wheels"
+          },
+          {
+            "name": "caster arm",
+            "info": "107.8 mm"
+          },
+          {
+            "name": "outline as posed",
+            "info": "508 × 1366 × 435 mm (across × along × tall)"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "nose plate 16",
+        "rail left 56",
+        "rail right 56",
+        "grip left 20",
+        "grip right 20",
+        "cross strap 1 36",
+        "cross strap 2 36",
+        "cross strap 3 36",
+        "axle 44",
+        "bracket left 12",
+        "bracket right 12",
+        "tire left 168",
+        "hub left 72",
+        "valve left 12",
+        "tire right 168",
+        "hub right 72",
+        "valve right 12",
+        "guard left 48",
+        "guard right 48",
+        "caster bar 120",
+        "caster left 96",
+        "caster fork left 36",
+        "caster right 96",
+        "caster fork right 36"
+      ]
+    },
+    {
+      "variant": "appliance 60 in",
+      "state": "whole",
+      "material": [
+        "steel",
+        "aluminum",
+        "rubber",
+        "hard plastic"
+      ],
+      "triangles": 1216,
+      "budget": {
+        "class": "large",
+        "lo": 500,
+        "hi": 3000,
+        "texture": 2048,
+        "judgedAt": 3
+      },
+      "trianglesPass": true,
+      "texture": 2048,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "steel, aluminum, rubber, hard plastic"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 127,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "height",
+            "want": 1524,
+            "got": 1524,
+            "pass": true,
+            "part": "ground to the top of the grips"
+          },
+          {
+            "name": "width",
+            "want": 610,
+            "got": 610,
+            "pass": true,
+            "part": "across the wheels"
+          },
+          {
+            "name": "depth",
+            "want": 356,
+            "got": 356,
+            "pass": true,
+            "part": "nose plate's front edge to the back of the handle"
+          },
+          {
+            "name": "nose plate width",
+            "want": 610,
+            "got": 610,
+            "pass": true
+          },
+          {
+            "name": "nose plate depth",
+            "want": 102,
+            "got": 102,
+            "pass": true
+          },
+          {
+            "name": "wheel diameter",
+            "want": 203,
+            "corners": 203,
+            "flats": 199.1,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "tire width",
+            "want": 64,
+            "got": 64,
+            "pass": true
+          },
+          {
+            "name": "tube",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "left rail's foot, side to side"
+          },
+          {
+            "name": "rails, outside to outside",
+            "info": "462.0 mm"
+          },
+          {
+            "name": "wheels behind the handle's end",
+            "info": "the handle reaches 51.0 mm behind the wheels"
+          },
+          {
+            "name": "outline as posed",
+            "info": "610 × 356 × 1524 mm (across × along × tall)"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "nose plate 16",
+        "rail 116",
+        "grip left 20",
+        "grip right 20",
+        "cross strap 1 36",
+        "cross strap 2 36",
+        "cross strap 3 36",
+        "axle 44",
+        "bracket left 12",
+        "bracket right 12",
+        "tire left 224",
+        "hub left 96",
+        "valve left 12",
+        "tire right 224",
+        "hub right 96",
+        "valve right 12",
+        "guard left 48",
+        "guard right 48",
+        "strap 12",
+        "ratchet 24",
+        "stair glide left 36",
+        "stair glide right 36"
+      ]
+    }
+  ],
+  "damaged": [
+    {
+      "damage": "bent",
+      "variant": "standard 50 in",
+      "triangles": 1016,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 11467,
+        "onlyWhole": 0,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "bent",
+      "variant": "tall 54 in",
+      "triangles": 1016,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 11467,
+        "onlyWhole": 0,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "bent",
+      "variant": "convertible 52 in",
+      "triangles": 1400,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 11917,
+        "onlyWhole": 0,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "bent",
+      "variant": "appliance 60 in",
+      "triangles": 1288,
+      "budget": {
+        "class": "large",
+        "lo": 500,
+        "hi": 6000,
+        "texture": 2048,
+        "judgedAt": 3
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 10109,
+        "onlyWhole": 0,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "deflated",
+      "variant": "standard 50 in",
+      "triangles": 944,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 11467,
+        "onlyWhole": 0,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "deflated",
+      "variant": "tall 54 in",
+      "triangles": 944,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 11467,
+        "onlyWhole": 0,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "deflated",
+      "variant": "convertible 52 in",
+      "triangles": 1328,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 11917,
+        "onlyWhole": 0,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "deflated",
+      "variant": "appliance 60 in",
+      "triangles": 1216,
+      "budget": {
+        "class": "large",
+        "lo": 500,
+        "hi": 6000,
+        "texture": 2048,
+        "judgedAt": 3
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 10109,
+        "onlyWhole": 0,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    }
+  ],
+  "ranges": {
+    "tested": 256,
+    "broken": 196,
+    "examples": [
+      {
+        "picks": {
+          "height": 1100,
+          "width": 450,
+          "depth": 330,
+          "nose plate width": 450,
+          "nose plate depth": 100,
+          "wheel diameter": 150,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "no room for the wheels outside rails set at the nose plate's edges"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1530,
+          "width": 450,
+          "depth": 330,
+          "nose plate width": 450,
+          "nose plate depth": 100,
+          "wheel diameter": 150,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "no room for the wheels outside rails set at the nose plate's edges"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1100,
+          "width": 620,
+          "depth": 330,
+          "nose plate width": 620,
+          "nose plate depth": 100,
+          "wheel diameter": 150,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "no room for the wheels outside rails set at the nose plate's edges"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1530,
+          "width": 620,
+          "depth": 330,
+          "nose plate width": 620,
+          "nose plate depth": 100,
+          "wheel diameter": 150,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "no room for the wheels outside rails set at the nose plate's edges"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1100,
+          "width": 450,
+          "depth": 560,
+          "nose plate width": 450,
+          "nose plate depth": 100,
+          "wheel diameter": 150,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "no room for the wheels outside rails set at the nose plate's edges"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1530,
+          "width": 450,
+          "depth": 560,
+          "nose plate width": 450,
+          "nose plate depth": 100,
+          "wheel diameter": 150,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "no room for the wheels outside rails set at the nose plate's edges"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1100,
+          "width": 620,
+          "depth": 560,
+          "nose plate width": 620,
+          "nose plate depth": 100,
+          "wheel diameter": 150,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "no room for the wheels outside rails set at the nose plate's edges"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1530,
+          "width": 620,
+          "depth": 560,
+          "nose plate width": 620,
+          "nose plate depth": 100,
+          "wheel diameter": 150,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "no room for the wheels outside rails set at the nose plate's edges"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1100,
+          "width": 450,
+          "depth": 330,
+          "nose plate width": 300,
+          "nose plate depth": 230,
+          "wheel diameter": 150,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "the wheels, behind the nose plate, reach 50 mm past the depth"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1530,
+          "width": 450,
+          "depth": 330,
+          "nose plate width": 300,
+          "nose plate depth": 230,
+          "wheel diameter": 150,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "the wheels, behind the nose plate, reach 50 mm past the depth"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1100,
+          "width": 620,
+          "depth": 330,
+          "nose plate width": 300,
+          "nose plate depth": 230,
+          "wheel diameter": 150,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "the wheels, behind the nose plate, reach 50 mm past the depth"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1530,
+          "width": 620,
+          "depth": 330,
+          "nose plate width": 300,
+          "nose plate depth": 230,
+          "wheel diameter": 150,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "the wheels, behind the nose plate, reach 50 mm past the depth"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1100,
+          "width": 450,
+          "depth": 330,
+          "nose plate width": 450,
+          "nose plate depth": 230,
+          "wheel diameter": 150,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "the wheels, behind the nose plate, reach 50 mm past the depth",
+          "no room for the wheels outside rails set at the nose plate's edges"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1530,
+          "width": 450,
+          "depth": 330,
+          "nose plate width": 450,
+          "nose plate depth": 230,
+          "wheel diameter": 150,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "the wheels, behind the nose plate, reach 50 mm past the depth",
+          "no room for the wheels outside rails set at the nose plate's edges"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1100,
+          "width": 620,
+          "depth": 330,
+          "nose plate width": 620,
+          "nose plate depth": 230,
+          "wheel diameter": 150,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "the wheels, behind the nose plate, reach 50 mm past the depth",
+          "no room for the wheels outside rails set at the nose plate's edges"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1530,
+          "width": 620,
+          "depth": 330,
+          "nose plate width": 620,
+          "nose plate depth": 230,
+          "wheel diameter": 150,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "the wheels, behind the nose plate, reach 50 mm past the depth",
+          "no room for the wheels outside rails set at the nose plate's edges"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1100,
+          "width": 450,
+          "depth": 560,
+          "nose plate width": 450,
+          "nose plate depth": 230,
+          "wheel diameter": 150,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "no room for the wheels outside rails set at the nose plate's edges"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1530,
+          "width": 450,
+          "depth": 560,
+          "nose plate width": 450,
+          "nose plate depth": 230,
+          "wheel diameter": 150,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "no room for the wheels outside rails set at the nose plate's edges"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1100,
+          "width": 620,
+          "depth": 560,
+          "nose plate width": 620,
+          "nose plate depth": 230,
+          "wheel diameter": 150,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "no room for the wheels outside rails set at the nose plate's edges"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1530,
+          "width": 620,
+          "depth": 560,
+          "nose plate width": 620,
+          "nose plate depth": 230,
+          "wheel diameter": 150,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "no room for the wheels outside rails set at the nose plate's edges"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1100,
+          "width": 450,
+          "depth": 330,
+          "nose plate width": 300,
+          "nose plate depth": 100,
+          "wheel diameter": 305,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "the wheels, behind the nose plate, reach 75 mm past the depth"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1530,
+          "width": 450,
+          "depth": 330,
+          "nose plate width": 300,
+          "nose plate depth": 100,
+          "wheel diameter": 305,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "the wheels, behind the nose plate, reach 75 mm past the depth"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1100,
+          "width": 620,
+          "depth": 330,
+          "nose plate width": 300,
+          "nose plate depth": 100,
+          "wheel diameter": 305,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "the wheels, behind the nose plate, reach 75 mm past the depth"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1530,
+          "width": 620,
+          "depth": 330,
+          "nose plate width": 300,
+          "nose plate depth": 100,
+          "wheel diameter": 305,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "the wheels, behind the nose plate, reach 75 mm past the depth"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1100,
+          "width": 450,
+          "depth": 330,
+          "nose plate width": 450,
+          "nose plate depth": 100,
+          "wheel diameter": 305,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "the wheels, behind the nose plate, reach 75 mm past the depth",
+          "no room for the wheels outside rails set at the nose plate's edges"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1530,
+          "width": 450,
+          "depth": 330,
+          "nose plate width": 450,
+          "nose plate depth": 100,
+          "wheel diameter": 305,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "the wheels, behind the nose plate, reach 75 mm past the depth",
+          "no room for the wheels outside rails set at the nose plate's edges"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1100,
+          "width": 620,
+          "depth": 330,
+          "nose plate width": 620,
+          "nose plate depth": 100,
+          "wheel diameter": 305,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "the wheels, behind the nose plate, reach 75 mm past the depth",
+          "no room for the wheels outside rails set at the nose plate's edges"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1530,
+          "width": 620,
+          "depth": 330,
+          "nose plate width": 620,
+          "nose plate depth": 100,
+          "wheel diameter": 305,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "the wheels, behind the nose plate, reach 75 mm past the depth",
+          "no room for the wheels outside rails set at the nose plate's edges"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1100,
+          "width": 450,
+          "depth": 560,
+          "nose plate width": 450,
+          "nose plate depth": 100,
+          "wheel diameter": 305,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "no room for the wheels outside rails set at the nose plate's edges"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1530,
+          "width": 450,
+          "depth": 560,
+          "nose plate width": 450,
+          "nose plate depth": 100,
+          "wheel diameter": 305,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "no room for the wheels outside rails set at the nose plate's edges"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1100,
+          "width": 620,
+          "depth": 560,
+          "nose plate width": 620,
+          "nose plate depth": 100,
+          "wheel diameter": 305,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "no room for the wheels outside rails set at the nose plate's edges"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1530,
+          "width": 620,
+          "depth": 560,
+          "nose plate width": 620,
+          "nose plate depth": 100,
+          "wheel diameter": 305,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "no room for the wheels outside rails set at the nose plate's edges"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1100,
+          "width": 450,
+          "depth": 330,
+          "nose plate width": 300,
+          "nose plate depth": 230,
+          "wheel diameter": 305,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "the wheels, behind the nose plate, reach 205 mm past the depth"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1530,
+          "width": 450,
+          "depth": 330,
+          "nose plate width": 300,
+          "nose plate depth": 230,
+          "wheel diameter": 305,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "the wheels, behind the nose plate, reach 205 mm past the depth"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1100,
+          "width": 620,
+          "depth": 330,
+          "nose plate width": 300,
+          "nose plate depth": 230,
+          "wheel diameter": 305,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "the wheels, behind the nose plate, reach 205 mm past the depth"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1530,
+          "width": 620,
+          "depth": 330,
+          "nose plate width": 300,
+          "nose plate depth": 230,
+          "wheel diameter": 305,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "the wheels, behind the nose plate, reach 205 mm past the depth"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1100,
+          "width": 450,
+          "depth": 330,
+          "nose plate width": 450,
+          "nose plate depth": 230,
+          "wheel diameter": 305,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "the wheels, behind the nose plate, reach 205 mm past the depth",
+          "no room for the wheels outside rails set at the nose plate's edges"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1530,
+          "width": 450,
+          "depth": 330,
+          "nose plate width": 450,
+          "nose plate depth": 230,
+          "wheel diameter": 305,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "the wheels, behind the nose plate, reach 205 mm past the depth",
+          "no room for the wheels outside rails set at the nose plate's edges"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1100,
+          "width": 620,
+          "depth": 330,
+          "nose plate width": 620,
+          "nose plate depth": 230,
+          "wheel diameter": 305,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "the wheels, behind the nose plate, reach 205 mm past the depth",
+          "no room for the wheels outside rails set at the nose plate's edges"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1530,
+          "width": 620,
+          "depth": 330,
+          "nose plate width": 620,
+          "nose plate depth": 230,
+          "wheel diameter": 305,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "the wheels, behind the nose plate, reach 205 mm past the depth",
+          "no room for the wheels outside rails set at the nose plate's edges"
+        ]
+      }
+    ]
+  },
+  "views": {
+    "sheet": {
+      "models": 5
+    },
+    "sheetDamaged": {
+      "models": 4
+    },
+    "near": {
+      "pixelsTall": 666.8,
+      "distance": 2,
+      "judgedAt": 2
+    },
+    "far": {
+      "pixelsTall": 133.3,
+      "distance": 10,
+      "judgedAt": 2
+    }
+  },
+  "errors": []
+}

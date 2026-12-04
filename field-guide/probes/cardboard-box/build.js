@@ -1,40 +1,56 @@
-// Probe: cardboard box. Builds every variant, state and one damage from spec.json, and measures them back.
+// Probe: cardboard box, second round. Builds every variant, state and one damage from spec.json, and measures them back.
 // Built only from the spec, the shared lists and the map's rules. Each "guess N" is explained in report.md.
-import { THREE, mm, resolve, points, box, canvasTexture, upright } from "../tools/probe.js";
+import { THREE, mm, resolve, points, box, upright } from "../tools/probe.js";
 
-export const damages = ["sagged"];
-export const showcase = ["appliance box", "small shipping box"];   // the large one, and the one without handle holes   // the one damage this probe builds: it bends every face, so it tests the layout hardest
+export const damages = ["sagged"];   // the one damage this probe builds: it bends every face, so it tests the layout hardest
+export const showcase = ["appliance box", "small shipping box"];   // the large one, and the one without handle holes
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const HOLES = ["handle hole length", "handle hole height", "handle hole drop"];
+const TAPE_DOWN = 50;    // guess 2: how far the tape runs down a short side, mm. Under the lowest handle hole drop (51), as the holes sit below it.
+const STRIP = 35;        // guess 3: the glued strip's width, mm
+const SPLIT = 6;         // guess 13: how finely sagging splits a face
+const TINT = { board: "#b0885a", inside: "#c49d6e", tape: "#d9c08a", hole: "#1b140d" };   // guess 12
 
-// A four-cornered panel, split into n by n quads so damage can bend it. Faces the side U × V points to.
-// Corners: p00 at (u0, v0), p10 at (u1, v0), p01 at (u0, v1), p11 at (u1, v1) of the UV rect.
-function quad(p00, p10, p01, p11, rect, n = 1) {
-  const pos = [], uv = [], idx = [];
-  const [u0, v0, u1, v1] = rect;
-  for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) {
-    const a = i / n, b = j / n;
+// The texture, in UV terms. The outside of the flat sheet (four panels in a row, flaps above and below) on top,
+// the same for the inside under it, then the edge strips, the floor, and a spot kept for broken edges.   guess 10
+const OUT = [0.004, 0.552, 0.996, 0.996], IN = [0.004, 0.096, 0.996, 0.540];
+const EDGE = { cut: [0.004, 0.072, 0.6, 0.086], fold: [0.004, 0.054, 0.6, 0.068], endCut: [0.004, 0.036, 0.6, 0.050], endFold: [0.004, 0.018, 0.6, 0.032] };
+const FLOOR = [0.62, 0.006, 0.84, 0.086], BROKEN = [0.86, 0.006, 0.996, 0.086];
+
+// Every length the build needs, in metres, from the sizes alone.
+function dims(s) {
+  const t = mm(s.board), L = mm(s.length), W = mm(s.width), H = mm(s.height);
+  const Lo = L + 2 * t, Wo = W + 2 * t;                  // the spec: outside is a board more on every wall
+  const f = Wo / 2;                                      // the spec: every flap is half the outside width, from its fold
+  const Hw = H + 2 * t;                                  // the walls, from the ground to the top fold: the inside height over two bottom layers
+  const P = 2 * (Lo + Wo), B = Hw + 2 * f, slot = t;     // the spec: a slot about a board wide between neighboring flaps
+  return { t, L, W, H, Lo, Wo, f, Hw, P, B, slot };
+}
+
+// Where panel i (0 front, 1 right, 2 back, 3 left) sits on a blank: its wall, or the flap above or below it.
+function region(d, blank, i, band) {
+  const [u0, v0, u1, v1] = blank, widths = [d.Lo, d.Wo, d.Lo, d.Wo];
+  const start = widths.slice(0, i).reduce((a, b) => a + b, 0);
+  const inset = band === "panel" ? 0 : d.slot / 2;       // flaps keep the slot between them on the texture too
+  const U = (m) => u0 + (u1 - u0) * m / d.P, Vv = (m) => v0 + (v1 - v0) * m / d.B;
+  const y = { bottom: [0, d.f], panel: [d.f, d.f + d.Hw], top: [d.f + d.Hw, d.B] }[band];
+  return [U(start + inset), Vv(y[0]), U(start + widths[i] - inset), Vv(y[1])];
+}
+
+// A four-cornered face, split nu by nv so damage can bend it. Faces the side U × V points to.
+function quad(p00, p10, p01, p11, rect, nu = 1, nv = nu) {
+  const pos = [], uv = [], idx = [], [u0, v0, u1, v1] = rect;
+  for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) {
+    const a = i / nu, b = j / nv;
     const p = p00.clone().multiplyScalar((1 - a) * (1 - b)).add(p10.clone().multiplyScalar(a * (1 - b))).add(p01.clone().multiplyScalar((1 - a) * b)).add(p11.clone().multiplyScalar(a * b));
     pos.push(p.x, p.y, p.z); uv.push(u0 + (u1 - u0) * a, v0 + (v1 - v0) * b);
   }
-  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
-    const k = j * (n + 1) + i, r = k + n + 1;
+  for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) {
+    const k = j * (nu + 1) + i, r = k + nu + 1;
     idx.push(k, k + 1, r + 1, k, r + 1, r);
   }
   return { pos, uv, idx };
-}
-
-// A thin slab from x0..x1, y0..y1, z0..z1: big faces get `faces` rects, the four edges get the edge strip. `skip` leaves faces out.
-function slab([x0, x1], [y0, y1], [z0, z1], { top, bottom, edge, skip = [] }, n) {
-  const f = [];
-  if (!skip.includes("top")) f.push(quad(V(x0, y1, z1), V(x1, y1, z1), V(x0, y1, z0), V(x1, y1, z0), top, n));
-  if (!skip.includes("bottom")) f.push(quad(V(x0, y0, z0), V(x1, y0, z0), V(x0, y0, z1), V(x1, y0, z1), bottom, n));
-  const e = edge;
-  f.push(quad(V(x0, y0, z1), V(x1, y0, z1), V(x0, y1, z1), V(x1, y1, z1), e, n));   // +z
-  f.push(quad(V(x1, y0, z0), V(x0, y0, z0), V(x1, y1, z0), V(x0, y1, z0), e, n));   // -z
-  f.push(quad(V(x1, y0, z1), V(x1, y0, z0), V(x1, y1, z1), V(x1, y1, z0), e, n));   // +x
-  f.push(quad(V(x0, y0, z0), V(x0, y0, z1), V(x0, y1, z0), V(x0, y1, z1), e, n));   // -x
-  return f;
 }
 
 function geometry(faces, matrix) {
@@ -48,186 +64,343 @@ function geometry(faces, matrix) {
   return g;
 }
 
-// Moving boxes and the appliance box may have handle holes; the prose says so by name.
-const HANDLES = (v) => /moving box|appliance box/.test(v);
-
-export function build(spec, { variant, state = "taped shut", damage = null, picks = {} }) {
-  const facts = spec.facts;
-  const { sizes: s, material } = resolve(facts, variant, picks);
-  const named = [];
-  const cls = spec.classes[variant]?.class ?? "medium";
-  const t = mm(s.board), L = mm(s.length), W = mm(s.width), H = mm(s.height), f = mm(s["flap length"]), tw = mm(s["tape width"]);
-  // guess 1: the sizes are inside. Outside is a board more on every wall, and the closed bottom and top are two layers of flaps.
-  const Lo = L + 2 * t, Wo = W + 2 * t, Hw = H + 2 * t;   // Hw: the walls' height, from the ground to the fold
-  // guess 2: length runs along x and a long side is the front, facing +Z
-  const n = damage ? 6 : 1;                                // guess 15: sagging splits each face 6 by 6 so it can bend
-  const handles = HANDLES(variant);
-  named.push(handles ? `${variant}: handle holes, allowed by name in the prose` : `${variant}: no handle holes, by name in the prose`);
-
-  // guess 10: the texture. Outside walls wrap the top half; inside walls below; flaps, bottom, floor, edges and tape on the rest. Gaps between parts.
-  const P = 2 * (Lo + Wo), a = Lo / P, b = (Lo + Wo) / P, c = (2 * Lo + Wo) / P;
-  const T = {
-    out: [[0, 0.5, a, 1], [a, 0.5, b, 1], [b, 0.5, c, 1], [c, 0.5, 1, 1]],          // front, right, back, left
-    in: [[0, 0.28, a, 0.49], [a, 0.28, b, 0.49], [b, 0.28, c, 0.49], [c, 0.28, 1, 0.49]],
-    flapOut: [[0, 0.12, 0.24, 0.23], [0.25, 0.12, 0.49, 0.23], [0.5, 0.12, 0.61, 0.23], [0.62, 0.12, 0.73, 0.23]],   // front, back, right, left
-    flapIn: [[0, 0.005, 0.24, 0.11], [0.25, 0.005, 0.49, 0.11], [0.5, 0.005, 0.61, 0.11], [0.62, 0.005, 0.73, 0.11]],
-    bottom: [0.76, 0.12, 0.99, 0.23], floor: [0.76, 0.005, 0.99, 0.11],
-    edge: [0, 0.24, 0.7, 0.27], tape: [0.72, 0.24, 0.99, 0.27],
-  };
-  const parts = [];   // [name, geometry]
-  const add = (name, faces, matrix) => parts.push([name, geometry(faces, matrix)]);
-  const walls = (inside) => {
-    const out = [
-      quad(V(-Lo / 2, 0, Wo / 2), V(Lo / 2, 0, Wo / 2), V(-Lo / 2, Hw, Wo / 2), V(Lo / 2, Hw, Wo / 2), T.out[0], n),
-      quad(V(Lo / 2, 0, Wo / 2), V(Lo / 2, 0, -Wo / 2), V(Lo / 2, Hw, Wo / 2), V(Lo / 2, Hw, -Wo / 2), T.out[1], n),
-      quad(V(Lo / 2, 0, -Wo / 2), V(-Lo / 2, 0, -Wo / 2), V(Lo / 2, Hw, -Wo / 2), V(-Lo / 2, Hw, -Wo / 2), T.out[2], n),
-      quad(V(-Lo / 2, 0, -Wo / 2), V(-Lo / 2, 0, Wo / 2), V(-Lo / 2, Hw, -Wo / 2), V(-Lo / 2, Hw, Wo / 2), T.out[3], n),
-      quad(V(-Lo / 2, 0, -Wo / 2), V(Lo / 2, 0, -Wo / 2), V(-Lo / 2, 0, Wo / 2), V(Lo / 2, 0, Wo / 2), T.bottom, n),
+// The upright box: shut, or with the top flaps open by the angle in the state's name.
+function upBox(d, angle, n, add) {
+  const { t, L, W, Lo, Wo, f, Hw } = d, open = angle != null;
+  const x = Lo / 2, z = Wo / 2;
+  const corners = [[V(-x, 0, z), V(x, 0, z)], [V(x, 0, z), V(x, 0, -z)], [V(x, 0, -z), V(-x, 0, -z)], [V(-x, 0, -z), V(-x, 0, z)]];
+  const names = ["front", "right", "back", "left"];
+  corners.forEach(([a, b], i) => add(`wall ${names[i]}`, [quad(a, b, a.clone().setY(Hw), b.clone().setY(Hw), region(d, OUT, i, "panel"), n)]));
+  // The bottom: the two long bottom flaps, which meet under the middle
+  add("bottom", [
+    quad(V(-x, 0, 0), V(x, 0, 0), V(-x, 0, z), V(x, 0, z), region(d, OUT, 0, "bottom"), n),
+    quad(V(x, 0, 0), V(-x, 0, 0), V(x, 0, -z), V(-x, 0, -z), region(d, OUT, 2, "bottom"), n),
+  ]);
+  if (open) {   // the spec: open, the inside walls, the floor and the board's top edge are modeled
+    const y = 2 * t, a = L / 2, b = W / 2;
+    const inner = [[V(a, y, b), V(-a, y, b)], [V(a, y, -b), V(a, y, b)], [V(-a, y, -b), V(a, y, -b)], [V(-a, y, b), V(-a, y, -b)]];
+    add("inside walls", inner.map(([p, q], i) => quad(p, q, p.clone().setY(Hw), q.clone().setY(Hw), region(d, IN, i, "panel"), n)));
+    add("floor", [quad(V(-a, y, b), V(a, y, b), V(-a, y, -b), V(a, y, -b), FLOOR, n)]);
+    add("top edge", [
+      quad(V(-x, Hw, z), V(x, Hw, z), V(-a, Hw, b), V(a, Hw, b), EDGE.fold),
+      quad(V(x, Hw, z), V(x, Hw, -z), V(a, Hw, b), V(a, Hw, -b), EDGE.fold),
+      quad(V(x, Hw, -z), V(-x, Hw, -z), V(a, Hw, -b), V(-a, Hw, -b), EDGE.fold),
+      quad(V(-x, Hw, -z), V(-x, Hw, z), V(-a, Hw, -b), V(-a, Hw, b), EDGE.fold),
+    ]);
+  }
+  // guess 14: all four walls fold at one height, so shut, the long flaps sit a board up and the short flaps' cut edges show under them.
+  // Between those two short flaps, under each long flap, an inside-colored face closes the gap, or the box could be seen through.
+  const gap = Lo - 2 * f;
+  if (!open && gap > 1e-9) add("closer", [[1, z], [-1, -z]].map(([side, at]) => {
+    const [u0, , u1, v1] = region(d, IN, side > 0 ? 0 : 2, "panel");
+    return quad(V(-side * gap / 2, Hw, at), V(side * gap / 2, Hw, at), V(-side * gap / 2, Hw + t, at), V(side * gap / 2, Hw + t, at), [u0, v1 - 0.01, u1, v1 - 0.006], n, 1);
+  }));
+  // The four top flaps. `along` runs across the panel, `out` points away from the middle.
+  const flaps = [
+    { along: V(1, 0, 0), out: V(0, 0, 1), w: Lo, depth: z }, { along: V(0, 0, -1), out: V(1, 0, 0), w: Wo, depth: x },
+    { along: V(-1, 0, 0), out: V(0, 0, -1), w: Lo, depth: z }, { along: V(0, 0, 1), out: V(-1, 0, 0), w: Wo, depth: x },
+  ];
+  flaps.forEach((fl, i) => {
+    const long = i % 2 === 0;
+    const [y0, y1] = open || !long ? [Hw, Hw + t] : [Hw + t, Hw + 2 * t];   // the spec: shut, short flaps fold in first and long ones lie over them
+    const P = (a, r, y) => fl.along.clone().multiplyScalar(a).addScaledVector(fl.out, r).setY(y);
+    const h = fl.w / 2, near = fl.depth, far = fl.depth - f;
+    // an edge face along a short side takes its place on the strip from z, so the tape can cross it
+    const end = (strip, p, q) => { const u = (v) => strip[0] + (strip[2] - strip[0]) * (v.z + z) / Wo; return [u(p), strip[1], u(q), strip[3]]; };
+    const edge = (a0, r0, a1, r1, rect) => { const p = P(a0, r0, y0), q = P(a1, r1, y0); return quad(p, q, P(a0, r0, y1), P(a1, r1, y1), typeof rect === "function" ? rect(p, q) : rect, n, 1); };
+    const faces = [
+      quad(P(-h, near, y1), P(h, near, y1), P(-h, far, y1), P(h, far, y1), region(d, OUT, i, "top"), n),
+      edge(-h, near, h, near, long ? EDGE.fold : (p, q) => end(EDGE.endFold, p, q)),          // the fold
+      edge(h, far, -h, far, EDGE.cut),                                                          // the free end
+      edge(h, near, h, far, long ? (p, q) => end(EDGE.endCut, p, q) : EDGE.cut),                // the two slot sides
+      edge(-h, far, -h, near, long ? (p, q) => end(EDGE.endCut, p, q) : EDGE.cut),
     ];
-    if (!inside) return out;
-    const y0 = 2 * t;
-    return [...out,   // guess 9: open, the inside shows: inside walls, the floor, and the board's top edge
-      quad(V(L / 2, y0, W / 2), V(-L / 2, y0, W / 2), V(L / 2, Hw, W / 2), V(-L / 2, Hw, W / 2), T.in[0], n),
-      quad(V(L / 2, y0, -W / 2), V(L / 2, y0, W / 2), V(L / 2, Hw, -W / 2), V(L / 2, Hw, W / 2), T.in[1], n),
-      quad(V(-L / 2, y0, -W / 2), V(L / 2, y0, -W / 2), V(-L / 2, Hw, -W / 2), V(L / 2, Hw, -W / 2), T.in[2], n),
-      quad(V(-L / 2, y0, W / 2), V(-L / 2, y0, -W / 2), V(-L / 2, Hw, W / 2), V(-L / 2, Hw, -W / 2), T.in[3], n),
-      quad(V(-L / 2, y0, W / 2), V(L / 2, y0, W / 2), V(-L / 2, y0, -W / 2), V(L / 2, y0, -W / 2), T.floor, n),
-      quad(V(-Lo / 2, Hw, Wo / 2), V(Lo / 2, Hw, Wo / 2), V(-L / 2, Hw, W / 2), V(L / 2, Hw, W / 2), T.edge, n),
-      quad(V(Lo / 2, Hw, Wo / 2), V(Lo / 2, Hw, -Wo / 2), V(L / 2, Hw, W / 2), V(L / 2, Hw, -W / 2), T.edge, n),
-      quad(V(Lo / 2, Hw, -Wo / 2), V(-Lo / 2, Hw, -Wo / 2), V(L / 2, Hw, -W / 2), V(-L / 2, Hw, -W / 2), T.edge, n),
-      quad(V(-Lo / 2, Hw, -Wo / 2), V(-Lo / 2, Hw, Wo / 2), V(-L / 2, Hw, -W / 2), V(-L / 2, Hw, W / 2), T.edge, n),
-    ];
-  };
+    let matrix = null;
+    if (open) {
+      faces.push(quad(P(h, near, y0), P(-h, near, y0), P(h, far, y0), P(-h, far, y0), region(d, IN, i, "top"), n));
+      const hinge = P(0, near, Hw), axis = fl.out.clone().cross(V(0, 1, 0)).normalize();   // a turn about this axis lifts the tip and swings it outward
+      matrix = new THREE.Matrix4().makeTranslation(hinge.x, hinge.y, hinge.z)
+        .multiply(new THREE.Matrix4().makeRotationAxis(axis, -THREE.MathUtils.degToRad(angle)))
+        .multiply(new THREE.Matrix4().makeTranslation(-hinge.x, -hinge.y, -hinge.z));
+    }
+    add(`flap ${names[i]}`, faces, matrix);
+  });
+}
 
-  if (state === "broken down flat") {
-    // guess 12: the tube pressed flat (two layers) with the flaps out: front and right panels side by side, flaps above and below
-    const sx = Lo + Wo, sz = Hw + 2 * f;
-    add("sheet", slab([-sx / 2, sx / 2], [0, 2 * t], [-sz / 2, sz / 2], { top: [0, 0.5, b, 1], bottom: [b, 0.5, 1, 1], edge: T.edge }, n));
-  } else {
-    add("walls", walls(state === "flaps open"));
-    // The top flaps. guess 4: the long flaps lie over the short ones. guess 5: each is the spec's half of the inside width, from the fold,
-    // so the long flaps stop two boards short of meeting.
-    const flaps = [
-      { name: "flap front", x: [-Lo / 2, Lo / 2], z: [Wo / 2 - f, Wo / 2], uv: 0, axis: "x", sign: 1, hinge: V(0, Hw, Wo / 2) },
-      { name: "flap back", x: [-Lo / 2, Lo / 2], z: [-Wo / 2, -Wo / 2 + f], uv: 1, axis: "x", sign: -1, hinge: V(0, Hw, -Wo / 2) },
-      { name: "flap right", x: [Lo / 2 - f, Lo / 2], z: [-Wo / 2, Wo / 2], uv: 2, axis: "z", sign: -1, hinge: V(Lo / 2, Hw, 0) },
-      { name: "flap left", x: [-Lo / 2, -Lo / 2 + f], z: [-Wo / 2, Wo / 2], uv: 3, axis: "z", sign: 1, hinge: V(-Lo / 2, Hw, 0) },
-    ];
-    for (const fl of flaps) {
-      const long = fl.axis === "x";
-      if (state === "flaps open") {   // guess 11: open flaps lean out 20° past upright (110° from shut)
-        const m = new THREE.Matrix4().makeTranslation(fl.hinge.x, fl.hinge.y, fl.hinge.z)
-          .multiply(new THREE.Matrix4()[long ? "makeRotationX" : "makeRotationZ"](THREE.MathUtils.degToRad(110 * fl.sign)))
-          .multiply(new THREE.Matrix4().makeTranslation(-fl.hinge.x, -fl.hinge.y, -fl.hinge.z));
-        add(fl.name, slab(fl.x, [Hw, Hw + t], fl.z, { top: T.flapOut[fl.uv], bottom: T.flapIn[fl.uv], edge: T.edge }, n), m);   // the shut top face turns outward
-      } else {   // shut: the short flaps lie under the long ones, so the top is two boards thick
-        const y = long ? [Hw + t, Hw + 2 * t] : [Hw, Hw + t];
-        add(fl.name, slab(fl.x, y, fl.z, { top: T.flapOut[fl.uv], bottom: T.flapIn[fl.uv], edge: T.edge, skip: ["bottom"] }, n));
+// Broken down flat: the glued tube pressed flat, two boards thick. The top face shows front and right, the underside back and left.  guess 5, 6
+function flatSheet(d, add) {
+  const { t, H, Lo, Wo, f, slot } = d;
+  const x0 = -(Lo + Wo) / 2, x1 = -x0, h = H / 2;        // guess 4: "the height" up the flat sheet is the size called height
+  const layers = [
+    { name: "front", y: [t, 2 * t], up: true, cells: [{ i: 0, x: [x0, x0 + Lo] }, { i: 1, x: [x0 + Lo, x1] }] },
+    { name: "back", y: [0, t], up: false, cells: [{ i: 2, x: [x0 + Wo, x1] }, { i: 3, x: [x0, x0 + Wo] }] },
+  ];
+  // a level face over x and z; its "top of the sheet" is toward -z. Facing down, u runs toward -x.
+  const level = (up, y, [a, b], [za, zb], rect) => up
+    ? quad(V(a, y, zb), V(b, y, zb), V(a, y, za), V(b, y, za), rect)
+    : quad(V(b, y, zb), V(a, y, zb), V(b, y, za), V(a, y, za), rect);
+  const sideX = (X, face, [ya, yb], [za, zb], rect) => { const [p, q] = face < 0 ? [za, zb] : [zb, za]; return quad(V(X, ya, p), V(X, ya, q), V(X, yb, p), V(X, yb, q), rect); };
+  const sideZ = (Z, face, [ya, yb], [a, b], rect) => { const [p, q] = face > 0 ? [a, b] : [b, a]; return quad(V(p, ya, Z), V(q, ya, Z), V(p, yb, Z), V(q, yb, Z), rect); };
+  for (const layer of layers) {
+    const face = layer.up ? layer.y[1] : layer.y[0], hidden = layer.up ? layer.y[0] : layer.y[1];
+    const edges = [sideX(x0, -1, layer.y, [-h, h], EDGE.fold), sideX(x1, 1, layer.y, [-h, h], EDGE.fold)];
+    for (const c of layer.cells) {
+      add(`sheet ${["front", "right", "back", "left"][c.i]}`, [level(layer.up, face, c.x, [-h, h], region(d, OUT, c.i, "panel"))]);
+      for (const [band, z, dir] of [["top", [-h - f, -h], -1], ["bottom", [h, h + f], 1]]) {
+        const x = [c.x[0] + slot / 2, c.x[1] - slot / 2];
+        add(`sheet ${band} flap ${c.i}`, [
+          level(layer.up, face, x, z, region(d, OUT, c.i, band)),
+          level(!layer.up, hidden, x, z, region(d, IN, c.i, band)),   // the other side of the flap: seen only through a slot
+        ]);
+        edges.push(sideX(x[0], -1, layer.y, z, EDGE.cut), sideX(x[1], 1, layer.y, z, EDGE.cut), sideZ(dir * (h + f), dir, layer.y, x, EDGE.cut));
       }
     }
-    if (state === "taped shut") {   // guess 13: tape along the top seam, 60 mm down each short side. The bottom's tape is printed.
-      const y = Hw + 2 * t + mm(0.3), x = Lo / 2 + mm(0.3), d = mm(60);
-      add("tape", [
-        quad(V(-x, y, tw / 2), V(x, y, tw / 2), V(-x, y, -tw / 2), V(x, y, -tw / 2), T.tape, n),
-        quad(V(x, y - d, tw / 2), V(x, y - d, -tw / 2), V(x, y, tw / 2), V(x, y, -tw / 2), T.tape, n),
-        quad(V(-x, y - d, -tw / 2), V(-x, y - d, tw / 2), V(-x, y, -tw / 2), V(-x, y, tw / 2), T.tape, n),
-      ]);
-    }
+    // the bottom of each slot
+    const folds = [x0, layer.cells[0].i === 0 ? x0 + Lo : x0 + Wo, x1];
+    for (const dir of [-1, 1]) folds.forEach((fx, k) => edges.push(sideZ(dir * h, dir, layer.y, [k === 0 ? fx : fx - slot / 2, k === 2 ? fx : fx + slot / 2], EDGE.cut)));
+    add(`sheet edges ${layer.name}`, edges);
   }
+}
 
-  // guess 15: sagged, from wet. The top bows in by 8% of the width; the sides belly out by 4%, most at mid height.
+export function build(spec, { variant, state, damage = null, picks = {} }) {
+  const facts = spec.facts;
+  const r = resolve(facts, variant, picks), s = r.sizes;
+  state ??= r.states[0];
+  const cls = spec.classes[variant]?.class ?? "medium";
+  const d = dims(s);
+  const angle = state.match(/open at (\d+) degrees/)?.[1];   // the spec: the angle is in the state's name, from shut
+  const flat = state === "broken down flat";
+  const holes = r.switches.includes("handle holes") && s["handle hole drop"] + s["handle hole height"] <= s.height;   // guess 7: "very low" is where the hole would reach past the floor
+  const tape = r.switches.includes("tape");
+  const taped = { top: tape && state === "taped shut", bottom: tape && !flat };   // guess 8: a flat sheet has no tape left on it
+  const n = damage ? SPLIT : 1;
+
+  const parts = [];
+  const add = (name, faces, matrix) => parts.push([name, geometry(faces, matrix)]);
+  if (flat) flatSheet(d, add);
+  else upBox(d, angle == null ? null : Number(angle), n, add);
+
+  // guess 13: sagged, from wet. The spec says the top bows in and the sides belly out; how far is a guess: 8% and 4% of the width.
   if (damage === "sagged") {
-    const top = state === "broken down flat" ? 2 * t : Hw + 2 * t;
+    const top = d.Hw + 2 * d.t;
     for (const [, g] of parts) {
       const p = g.attributes.position;
       for (let i = 0; i < p.count; i++) {
         const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
-        const ex = 1 - (2 * x / Lo) ** 2, ez = 1 - (2 * z / Wo) ** 2, hy = Math.max(0, Math.min(1, y / top));
-        const bowl = 0.08 * W * Math.max(0, ex) * Math.max(0, ez) * hy ** 3;
-        const belly = 0.04 * W * Math.sin(Math.PI * Math.min(1, y / Hw));
-        p.setXYZ(i, x + Math.sign(x) * belly * Math.max(0, ez) * Math.abs(2 * x / Lo), y - bowl, z + Math.sign(z) * belly * Math.max(0, ex) * Math.abs(2 * z / Wo));
+        const ex = 1 - (2 * x / d.Lo) ** 2, ez = 1 - (2 * z / d.Wo) ** 2, hy = Math.max(0, Math.min(1, y / top));
+        const bowl = 0.08 * d.W * Math.max(0, ex) * Math.max(0, ez) * hy ** 3;
+        const belly = 0.04 * d.W * Math.sin(Math.PI * Math.min(1, y / d.Hw));
+        p.setXYZ(i, x + Math.sign(x) * belly * Math.max(0, ez) * Math.abs(2 * x / d.Lo), y - bowl, z + Math.sign(z) * belly * Math.max(0, ex) * Math.abs(2 * z / d.Wo));
       }
     }
   }
   for (const [, g] of parts) g.computeVertexNormals();
 
   const texSize = spec.shared.classTable[cls].texture;
-  const { texture, canvas } = canvasTexture(texSize, (ctx, size) => paint(ctx, size, T, { s, Lo, Wo, Hw, t, handles, taped: state === "taped shut", a }));
-  const mat = new THREE.MeshStandardMaterial({ name: material, map: texture, roughness: 0.9, metalness: 0, side: THREE.FrontSide });
+  const canvas = sheetCanvas(texSize, (ctx) => paint(ctx, texSize, d, s, { holes, taped }));
+  const normals = sheetCanvas(texSize, (ctx) => paintFolds(ctx, texSize, d));
+  const map = new THREE.CanvasTexture(canvas), normalMap = new THREE.CanvasTexture(normals);
+  map.colorSpace = THREE.SRGBColorSpace; normalMap.colorSpace = THREE.NoColorSpace; map.anisotropy = normalMap.anisotropy = 4;
+  const mat = new THREE.MeshStandardMaterial({ name: r.material, map, normalMap, roughness: 0.9, metalness: 0 });
   const group = new THREE.Group();
   group.name = "cardboard box";
   for (const [name, g] of parts) { const m = new THREE.Mesh(g, mat); m.name = name; group.add(m); }
-  return { group, canvas, texSize, named, material, sizes: s, state, frontUV: [a / 2, 0.75], frontMesh: state === "broken down flat" ? "sheet" : "walls", L, W, Lo, Wo, Hw, t, f };
+
+  // The sizes this model should have: the spec's, plus the sums its prose gives for this state.
+  const sizes = { ...s };
+  if (!holes) for (const k of HOLES) delete sizes[k];
+  const t = s.board, Lo = s.length + 2 * t, Wo = s.width + 2 * t;
+  if (state === "taped shut") Object.assign(sizes, { "flap length": Wo / 2, "outside length": Lo, "outside width": Wo, "outside height": s.height + 4 * t });
+  if (flat) Object.assign(sizes, { "flat across": Lo + Wo, "flat up": s.height + Wo, "flat thickness": 2 * t });
+
+  const front = region(d, OUT, 0, "panel");
+  return { group, canvas, texSize, named: [], material: r.material, sizes, state, holes, taped, frontUV: [(front[0] + front[2]) / 2, (front[1] + front[3]) / 2], frontMesh: flat ? "sheet front" : "wall front" };
 }
 
-// guess 14: tints and art are placeholders. Brown board, tan tape, 25 mm letters on the front. guess 6: no label is placed; the spec gives no place.
-function paint(ctx, n, T, { s, Lo, Wo, Hw, t, handles, taped, a }) {
-  const tint = { board: "#b0885a", tape: "#d9c08a" };
-  const R = ([u0, v0, u1, v1], color) => { ctx.fillStyle = color; ctx.fillRect(u0 * n, v0 * n, (u1 - u0) * n, (v1 - v0) * n); };
-  for (const r of [...T.out, ...T.flapOut, T.bottom]) R(r, tint.board);
-  for (const r of [...T.in, ...T.flapIn, T.floor]) R(r, "#c49d6e");   // the inside is a little lighter
-  // guess 8: corrugation on the edge strip, a wavy line along it
-  R(T.edge, "#c9a678");
-  ctx.strokeStyle = "#7a5a34"; ctx.lineWidth = Math.max(1, n / 512);
-  ctx.beginPath();
-  const [e0, ev0, e1, ev1] = T.edge, mid = (ev0 + ev1) / 2 * n, amp = (ev1 - ev0) * n * 0.35;
-  for (let x = e0 * n; x <= e1 * n; x += 1) { const y = mid + Math.sin(x / (n / 256)) * amp; x === e0 * n ? ctx.moveTo(x, y) : ctx.lineTo(x, y); }
-  ctx.stroke();
-  R(T.tape, tint.tape);
-  // guess 7: the glued corner joint, printed as a 35 mm band at the back of the right side, inside and out
-  const band = (35 / 1000) / (2 * (Lo + Wo));
-  const [ru0, rv0, ru1, rv1] = T.out[1];
-  R([ru1 - band, rv0, ru1, rv1], "#9c774b"); R([ru1 - band - 0.002, rv0, ru1 - band, rv1], "#6b4e2c");
-  // guess 3: handle holes printed dark on the short sides: 90 by 30 mm, centered 70% up
-  if (handles) for (const r of [T.out[1], T.out[3], T.in[1], T.in[3]]) {
-    const [u0, v0, u1, v1] = r, cu = (u0 + u1) / 2, cv = v0 + (v1 - v0) * 0.7;
-    const hw = (90 / 1000) / (2 * (Lo + Wo)) / 2, hh = (30 / 1000) / Hw * (v1 - v0) / 2;
-    ctx.fillStyle = "#1b140d"; ctx.beginPath(); ctx.ellipse(cu * n, cv * n, hw * n, hh * n, 0, 0, 7); ctx.fill();
+// A canvas drawn in UV terms: y = v * size, v = 0 at the bottom.
+function sheetCanvas(size, draw) {
+  const c = document.createElement("canvas");
+  c.width = c.height = size;
+  const ctx = c.getContext("2d", { willReadFrequently: true });
+  ctx.translate(0, size); ctx.scale(1, -1);
+  draw(ctx);
+  return c;
+}
+
+const fill = (ctx, n, [u0, v0, u1, v1], color) => { ctx.fillStyle = color; ctx.fillRect(u0 * n, v0 * n, (u1 - u0) * n, (v1 - v0) * n); };
+
+// Draws in a face's own millimetres: (0, 0) at the region's lower left, on a face w by h mm.
+function onFace(ctx, n, [u0, v0, u1, v1], w, h, draw) {
+  ctx.save();
+  ctx.beginPath(); ctx.rect(u0 * n, v0 * n, (u1 - u0) * n, (v1 - v0) * n); ctx.clip();
+  ctx.translate(u0 * n, v0 * n); ctx.scale((u1 - u0) * n / w, (v1 - v0) * n / h);
+  draw(ctx);
+  ctx.restore();
+}
+
+function paint(ctx, n, d, s, { holes, taped }) {
+  const k = 1000, Lo = d.Lo * k, Wo = d.Wo * k, Hw = d.Hw * k, L = d.L * k, W = d.W * k, H = d.H * k, f = d.f * k;
+  const tw = s["tape width"];
+  ctx.fillStyle = TINT.board; ctx.fillRect(0, 0, n, n);
+  fill(ctx, n, [IN[0], IN[1], IN[2], IN[3]], TINT.inside); fill(ctx, n, FLOOR, TINT.inside);
+  // the glued strip, guess 3: printed on the right wall at its back edge, outside and inside
+  const strip = (rect, w, h, atEnd) => onFace(ctx, n, rect, w, h, () => {
+    ctx.fillStyle = "#8f6b42"; ctx.fillRect(atEnd ? w - STRIP : 0, 0, STRIP, h);
+    ctx.fillStyle = "#5d4428"; ctx.fillRect(atEnd ? w - STRIP - 4 : STRIP, 0, 4, h);
+  });
+  strip(region(d, OUT, 1, "panel"), Wo, Hw, true);
+  strip(region(d, IN, 1, "panel"), W, H, false);
+  // handle holes: the spec's rounded slot, centered across each short side, printed dark on both faces of the wall.  guess 1: fully round ends
+  if (holes) for (const i of [1, 3]) for (const [blank, w, h] of [[OUT, Wo, Hw], [IN, W, H]]) onFace(ctx, n, region(d, blank, i, "panel"), w, h, () => {
+    const hl = s["handle hole length"], hh = s["handle hole height"], drop = s["handle hole drop"];
+    ctx.fillStyle = TINT.hole; ctx.beginPath(); ctx.roundRect((w - hl) / 2, h - drop - hh, hl, hh, hh / 2); ctx.fill();
+  });
+  // the main label, centered on the front long side, upright.  guess 11: its size and art
+  onFace(ctx, n, region(d, OUT, 0, "panel"), Lo, Hw, () => {
+    const w = Math.min(200, Lo * 0.8), h = Math.min(100, Hw * 0.6);
+    ctx.strokeStyle = "#3b2a17"; ctx.lineWidth = 4; ctx.strokeRect((Lo - w) / 2, (Hw - h) / 2, w, h);
+    ctx.fillStyle = "#3b2a17"; ctx.font = "700 34px sans-serif";   // capitals about 25 mm tall
+    upright(ctx, "PROBE", Lo / 2, Hw / 2);
+  });
+  // the edge strips. Corrugation: a wavy line on every cut edge; folds stay plain.  guess 9: the wave's size
+  const wave = ([u0, v0, u1, v1]) => {
+    const mid = (v0 + v1) / 2 * n, amp = (v1 - v0) * n * 0.32;
+    ctx.strokeStyle = "#6e5030"; ctx.lineWidth = Math.max(1.5, n / 512);
+    ctx.beginPath();
+    for (let x = u0 * n; x <= u1 * n; x += 0.5) { const y = mid + Math.sin((x - u0 * n) / (n / 1024) / 1.6) * amp; x === u0 * n ? ctx.moveTo(x, y) : ctx.lineTo(x, y); }
+    ctx.stroke();
+  };
+  for (const [name, rect] of Object.entries(EDGE)) {
+    const cut = name.endsWith("Cut") || name === "cut";
+    fill(ctx, n, rect, cut ? "#c9a678" : "#a68055");
+    if (cut) wave(rect);
   }
-  // guess 13: the bottom's seam and tape, printed
-  const [bu0, bv0, bu1, bv1] = T.bottom, bm = (bv0 + bv1) / 2;
-  R([bu0, bm - 0.0015, bu1, bm + 0.0015], "#5d4428");
-  if (taped) R([bu0, bm - (s["tape width"] / 1000) / Wo * (bv1 - bv0) / 2, bu1, bm + (s["tape width"] / 1000) / Wo * (bv1 - bv0) / 2], tint.tape);
-  // 25 mm letters on the front, to judge reading at the class's distance
-  ctx.fillStyle = "#3b2a17";
-  const pxPerMM = (0.5 * n) / (Hw * 1000);
-  ctx.font = `700 ${Math.round(25 * pxPerMM * 1.35)}px sans-serif`;
-  const squeeze = (n / (2 * (Lo + Wo) * 1000)) / pxPerMM;   // the wrap has fewer pixels per mm across than up
-  ctx.save(); ctx.translate((a / 2) * n, 0.75 * n); ctx.scale(squeeze, 1); upright(ctx, "PROBE", 0, 0); ctx.restore();
+  // the tape, drawn in the texture: along the seam of the long flaps and down each short side, top and bottom
+  if (taped.top) {
+    for (const i of [0, 2]) onFace(ctx, n, region(d, OUT, i, "top"), Lo, f, () => { ctx.fillStyle = TINT.tape; ctx.fillRect(-5, f - tw / 2, Lo + 10, tw / 2 + 5); });
+    for (const rect of [EDGE.endCut, EDGE.endFold]) onFace(ctx, n, rect, Wo, 10, () => { ctx.fillStyle = TINT.tape; ctx.fillRect((Wo - tw) / 2, -5, tw, 20); });
+    for (const i of [1, 3]) onFace(ctx, n, region(d, OUT, i, "panel"), Wo, Hw, () => { ctx.fillStyle = TINT.tape; ctx.fillRect((Wo - tw) / 2, Hw - TAPE_DOWN, tw, TAPE_DOWN + 5); });
+  }
+  if (taped.bottom) {
+    for (const i of [0, 2]) onFace(ctx, n, region(d, OUT, i, "bottom"), Lo, f, () => { ctx.fillStyle = TINT.tape; ctx.fillRect(-5, -5, Lo + 10, tw / 2 + 5); });
+    for (const i of [1, 3]) onFace(ctx, n, region(d, OUT, i, "panel"), Wo, Hw, () => { ctx.fillStyle = TINT.tape; ctx.fillRect((Wo - tw) / 2, -5, tw, TAPE_DOWN + 5); });
+  }
+  // the floor: where the two short bottom flaps end, inside
+  onFace(ctx, n, FLOOR, L, W, () => {
+    ctx.fillStyle = "#7a5a34";
+    for (const x of [L / 2 - (L - W) / 2, L / 2 + (L - W) / 2]) ctx.fillRect(x - 2, 0, 4, W);
+  });
+  fill(ctx, n, BROKEN, "#d8bd92");   // kept for broken edges, as the map asks. Nothing uses it yet.
 }
 
-// Measures the sizes the spec names, from the mesh alone. Inside sizes only exist when the inside is modeled (flaps open).
+// The normal map: flat, with a shallow groove along every fold line of the sheet.
+function paintFolds(ctx, n, d) {
+  ctx.fillStyle = "rgb(128,128,255)"; ctx.fillRect(0, 0, n, n);
+  const g = 2 * n / 1024, tilt = 0.5, z = Math.sqrt(1 - tilt * tilt);
+  const color = (x, y) => `rgb(${Math.round((x + 1) * 127.5)},${Math.round((y + 1) * 127.5)},${Math.round((z + 1) * 127.5)})`;
+  for (const blank of [OUT, IN]) {
+    const [u0, , u1] = blank;
+    const panel = region(d, blank, 0, "panel");
+    for (const v of [panel[1] * n, panel[3] * n]) {   // where each flap meets its panel
+      ctx.fillStyle = color(0, tilt); ctx.fillRect(u0 * n, v - g, (u1 - u0) * n, g);
+      ctx.fillStyle = color(0, -tilt); ctx.fillRect(u0 * n, v, (u1 - u0) * n, g);
+    }
+    for (let i = 0; i <= 4; i++) {                    // between neighboring panels
+      const u = (i < 4 ? region(d, blank, i, "panel")[0] : u1) * n;
+      ctx.fillStyle = color(tilt, 0); ctx.fillRect(u - g, panel[1] * n, g, (panel[3] - panel[1]) * n);
+      ctx.fillStyle = color(-tilt, 0); ctx.fillRect(u, panel[1] * n, g, (panel[3] - panel[1]) * n);
+    }
+  }
+}
+
+// ---------- Measuring ----------
+
+const extent = (group, test) => {
+  const P = points(group, (o) => test(o.name));
+  const span = (k) => (Math.max(...P.map((q) => q[k])) - Math.min(...P.map((q) => q[k]))) * 1000;
+  return { x: span("x"), y: span("y"), z: span("z"), P };
+};
+
+// Reads what is printed on the right wall back from the texture, using that wall's own UVs to turn pixels into millimetres.
+function printed(model) {
+  const { group, canvas, texSize: n } = model, mesh = group.getObjectByName("wall right");
+  const uv = mesh.geometry.attributes.uv, p = mesh.geometry.attributes.position;
+  const all = (a, get) => Array.from({ length: a.count }, (_, i) => a[get](i));
+  const us = all(uv, "getX"), vs = all(uv, "getY");
+  const [u0, u1, v0, v1] = [Math.min(...us), Math.max(...us), Math.min(...vs), Math.max(...vs)];
+  const wide = (Math.max(...all(p, "getZ")) - Math.min(...all(p, "getZ"))) * 1000, tall = (Math.max(...all(p, "getY")) - Math.min(...all(p, "getY"))) * 1000;
+  const perU = wide / ((u1 - u0) * n), perV = tall / ((v1 - v0) * n);   // mm per pixel
+  const ctx = canvas.getContext("2d");
+  const lum = (hex) => { const v = parseInt(hex.slice(1), 16); return 0.3 * (v >> 16) + 0.6 * ((v >> 8) & 255) + 0.1 * (v & 255); };
+  const cover = (data, color) => {
+    const bg = lum(TINT.board), fg = lum(color), out = [];
+    for (let i = 0; i < data.length; i += 4) out.push(Math.max(0, Math.min(1, (0.3 * data[i] + 0.6 * data[i + 1] + 0.1 * data[i + 2] - bg) / (fg - bg))));
+    return out;
+  };
+  const mid = (u0 + u1) / 2 * n, topRow = (1 - v1) * n, bottomRow = (1 - v0) * n;
+  return {
+    // how much of one pixel row, `down` mm under the wall's top edge, is the color
+    across(down, color) {
+      const half = (wide / 2 - 40) / perU, x = Math.floor(mid - half);
+      return cover(ctx.getImageData(x, Math.floor(topRow + down / perV), Math.ceil(2 * half), 1).data, color).reduce((a, b) => a + b, 0) * perU;
+    },
+    // the color down the middle column, between two depths: how tall it is, and how far under the top edge it starts
+    down(from, to, color) {
+      const y = Math.floor(topRow + from / perV), rows = Math.ceil((to - from) / perV);
+      const c = cover(ctx.getImageData(Math.floor(mid), y, 1, rows).data, color);
+      const sum = c.reduce((a, b) => a + b, 0), centre = c.reduce((a, v, i) => a + v * (y + i + 0.5), 0) / sum;
+      return { height: sum * perV, top: (centre - topRow) * perV - (sum * perV) / 2 };
+    },
+    tall: (bottomRow - topRow) * perV,
+  };
+}
+
+// Measures the sizes back from the mesh, and the printed ones from the texture. Inside sizes only exist when the inside is modeled (flaps open).
 export function measure(model) {
-  const { group, state } = model, out = {};
-  if (state === "flaps open") {
-    const P = points(group, (o) => o.name === "walls");
-    const xs = P.map((q) => Math.abs(q.x)), zs = P.map((q) => Math.abs(q.z));
-    out.length = { value: 2 * Math.min(...xs) * 1000, part: "inside" };
-    out.width = { value: 2 * Math.min(...zs) * 1000, part: "inside" };
-    out.board = { value: (Math.max(...xs) - Math.min(...xs)) * 1000 };
-    const floor = Math.min(...P.filter((q) => Math.abs(q.x) < Math.max(...xs) - 1e-6 && q.y > 1e-6).map((q) => q.y));
-    out.height = { value: (Math.max(...P.map((q) => q.y)) - floor) * 1000, part: "inside, floor to fold" };
-  }
-  if (state === "taped shut") {
-    const fb = box(group.getObjectByName("flap front"));
-    out["flap length"] = { value: (fb.max.z - fb.min.z) * 1000, part: "front flap, from the fold" };
-    const tb = box(group.getObjectByName("tape"));
-    out["tape width"] = { value: (tb.max.z - tb.min.z) * 1000 };
-    const b = box(group);
-    out["outside"] = { value: 0, part: `${((b.max.x - b.min.x) * 1000).toFixed(1)} × ${((b.max.z - b.min.z) * 1000).toFixed(1)} × ${((b.max.y - b.min.y) * 1000).toFixed(1)} mm` };
-  }
+  const { group, state, sizes: want } = model, out = {};
   if (state === "broken down flat") {
-    const b = box(group);
-    out["flat sheet"] = { value: 0, part: `${((b.max.x - b.min.x) * 1000).toFixed(1)} × ${((b.max.z - b.min.z) * 1000).toFixed(1)} × ${((b.max.y - b.min.y) * 1000).toFixed(1)} mm` };
+    const b = extent(group, () => true);
+    out["flat across"] = { value: b.x }; out["flat up"] = { value: b.z }; out["flat thickness"] = { value: b.y };
+    out["flat sheet"] = { value: 0, part: `${b.x.toFixed(1)} × ${b.z.toFixed(1)} × ${b.y.toFixed(1)} mm` };
+    return out;
+  }
+  const walls = extent(group, (n) => n.startsWith("wall "));
+  const wall = printed(model);
+  if (state === "taped shut") {
+    const b = extent(group, () => true);
+    out["outside length"] = { value: b.x }; out["outside width"] = { value: b.z }; out["outside height"] = { value: b.y };
+    out["flap length"] = { value: extent(group, (n) => n === "flap front").z, part: "front flap, from the fold" };
+    const gap = (a, b2, k) => (Math.min(...extent(group, (n) => n === a).P.map((q) => q[k])) - Math.max(...extent(group, (n) => n === b2).P.map((q) => q[k]))) * 1000;
+    out["gaps"] = { value: 0, part: `long flaps ${gap("flap front", "flap back", "z").toFixed(1)} mm apart on the seam, short flaps ${gap("flap right", "flap left", "x").toFixed(1)} mm apart under them` };
+  } else {
+    const inside = extent(group, (n) => n === "inside walls");
+    out.length = { value: inside.x, part: "inside" };
+    out.width = { value: inside.z, part: "inside" };
+    out.height = { value: inside.y, part: "inside, floor to fold" };
+    out.board = { value: (walls.x - inside.x) / 2 };
+    // the angle of the open front flap from shut: its outer face runs from the fold (vertex 0) to the free end (vertex 2)
+    const p = group.getObjectByName("flap front").geometry.attributes.position;
+    const angle = Math.atan2(p.getY(2) - p.getY(0), -(p.getZ(2) - p.getZ(0))) * 180 / Math.PI;
+    out["flap angle"] = { value: 0, part: `${angle.toFixed(1)} degrees from shut` };
+  }
+  if (model.taped.top) out["tape width"] = { value: wall.across(TAPE_DOWN / 2, TINT.tape), part: "from the texture, down the right side at the top" };
+  else if (model.taped.bottom) out["tape width"] = { value: wall.across(wall.tall - TAPE_DOWN / 2, TINT.tape), part: "from the texture, up the right side at the bottom" };
+  if (model.holes) {
+    const drop = want["handle hole drop"], h = want["handle hole height"];
+    const col = wall.down(TAPE_DOWN + 5, drop + h + 20, TINT.hole);
+    out["handle hole length"] = { value: wall.across(drop + h / 2, TINT.hole), part: "from the texture, right side" };
+    out["handle hole height"] = { value: col.height, part: "from the texture" };
+    out["handle hole drop"] = { value: col.top, part: "from the texture, from the top fold" };
   }
   return out;
 }
 
-// Sizes that can't fit together. Used by the range test.
+// Sizes that can't fit together. Used by the range test. A very low box leaves its holes out, as the spec says, so that is no problem.
 export function fits(spec, picks) {
-  const { sizes: s } = resolve(spec.facts, null, picks);
+  const { sizes: s, switches } = resolve(spec.facts, null, picks);
   const problems = [];
-  if (s["tape width"] > s.length) problems.push(`tape (${s["tape width"]} mm) wider than the box is long`);
-  if (s.board * 4 >= s.height) problems.push(`the board (${s.board} mm) takes ${s.board * 4} of the ${s.height} mm height in flaps alone`);
+  const holes = switches.includes("handle holes") && s["handle hole drop"] + s["handle hole height"] <= s.height;
+  if (holes && s["handle hole length"] > s.width) problems.push(`the handle hole (${s["handle hole length"]} mm) is longer than the short side is wide inside (${s.width} mm)`);
+  if (s["tape width"] > s.width) problems.push(`tape (${s["tape width"]} mm) wider than the short side`);
   return problems;
 }

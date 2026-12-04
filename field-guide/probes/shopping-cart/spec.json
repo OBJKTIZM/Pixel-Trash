@@ -1,0 +1,338 @@
+{
+  "spec": "library/docs/specs/shopping-cart.md",
+  "status": "draft 0.2, 2026-12-04",
+  "read": "2026-12-04",
+  "head": "164d0af",
+  "specCommit": "55b9e32",
+  "specSaved": true,
+  "sharedSaved": {
+    "library/docs/shared-lists.md": true,
+    "library/docs/map.md": true,
+    "library/docs/specs/template.md": true
+  },
+  "classes": {
+    "standard cart 6.3 cu ft": {
+      "class": "medium",
+      "longest": 1016
+    },
+    "compact cart 3.5 cu ft": {
+      "class": "medium",
+      "longest": 970
+    },
+    "large cart 8.5 cu ft": {
+      "class": "medium",
+      "longest": 1100
+    },
+    "european trolley 180 l": {
+      "class": "medium",
+      "longest": 1060
+    }
+  },
+  "shared": {
+    "classTable": {
+      "tiny": {
+        "triangles": [
+          20,
+          100
+        ],
+        "texture": 128,
+        "sides": [
+          6,
+          8
+        ],
+        "judgedAt": 0.6,
+        "text": {
+          "tris": "20 to 100",
+          "tex": "128",
+          "sides": "6 to 8",
+          "judged": "Arm's length, 0.6 m"
+        }
+      },
+      "small": {
+        "triangles": [
+          100,
+          300
+        ],
+        "texture": 512,
+        "sides": [
+          12
+        ],
+        "judgedAt": 0.6,
+        "text": {
+          "tris": "100 to 300",
+          "tex": "512",
+          "sides": "12",
+          "judged": "Arm's length, 0.6 m"
+        }
+      },
+      "medium": {
+        "triangles": [
+          300,
+          1500
+        ],
+        "texture": 1024,
+        "sides": [
+          12,
+          16
+        ],
+        "judgedAt": 2,
+        "text": {
+          "tris": "300 to 1,500",
+          "tex": "1024",
+          "sides": "12 to 16",
+          "judged": "2 m"
+        }
+      },
+      "large": {
+        "triangles": [
+          500,
+          3000
+        ],
+        "texture": 2048,
+        "sides": [
+          16,
+          24
+        ],
+        "judgedAt": 3,
+        "text": {
+          "tris": "500 to 3,000",
+          "tex": "2048",
+          "sides": "16 to 24",
+          "judged": "3 m"
+        }
+      },
+      "huge": {
+        "triangles": [],
+        "texture": null,
+        "sides": [],
+        "judgedAt": null,
+        "text": {
+          "tris": "Open",
+          "tex": "Open",
+          "sides": "Open",
+          "judged": "Open"
+        }
+      }
+    },
+    "hero": {
+      "turn": 20,
+      "tilt": 30
+    },
+    "damageFactor": 2,
+    "glassFactor": 1.5
+  },
+  "facts": {
+    "format": 5,
+    "name": "Shopping cart",
+    "status": "draft 0.2, 2026-12-04",
+    "reference": "shopping-cart-reference.md",
+    "also called": [
+      "grocery cart",
+      "shopping trolley",
+      "trolley",
+      "supermarket cart",
+      "buggy",
+      "carriage",
+      "wire cart"
+    ],
+    "group": "Vehicles",
+    "category": "Bikes & carts",
+    "id": null,
+    "goes with": [
+      "plastic shopping bag",
+      "shopping basket",
+      "filled trash bag"
+    ],
+    "tags": {
+      "material": [
+        "steel",
+        "hard plastic",
+        "rubber"
+      ],
+      "era": "about 1946 to now",
+      "place": [
+        "parking lot",
+        "supermarket",
+        "curb",
+        "alley",
+        "ditch",
+        "creek",
+        "underpass",
+        "camp",
+        "junkyard"
+      ]
+    },
+    "shape": {
+      "complexity": "assembly",
+      "recipe": {
+        "name": "tube frame",
+        "panels": "see-through",
+        "rolls on": "casters"
+      },
+      "sizes": {
+        "length": {
+          "anchor": 1008,
+          "range": [
+            800,
+            1100
+          ]
+        },
+        "width": {
+          "anchor": 579,
+          "range": [
+            450,
+            620
+          ]
+        },
+        "height": {
+          "anchor": 1016,
+          "range": [
+            950,
+            1110
+          ]
+        },
+        "handle width": {
+          "anchor": 591,
+          "range": [
+            450,
+            640
+          ]
+        },
+        "basket length": {
+          "anchor": 800,
+          "range": [
+            600,
+            "length"
+          ]
+        },
+        "basket width": {
+          "anchor": 421,
+          "range": [
+            330,
+            "width"
+          ]
+        },
+        "basket depth": {
+          "anchor": 672,
+          "range": [
+            400,
+            700
+          ]
+        },
+        "caster diameter": {
+          "anchor": 127,
+          "range": [
+            100,
+            152
+          ]
+        },
+        "tube": {
+          "anchor": 25,
+          "range": [
+            19,
+            32
+          ]
+        },
+        "wire": {
+          "anchor": 5,
+          "range": [
+            4,
+            7
+          ]
+        },
+        "rim wire": {
+          "anchor": 8,
+          "range": [
+            7,
+            10
+          ]
+        },
+        "wheelbase": {
+          "ratio": 0.8,
+          "of": "length"
+        },
+        "rim height": {
+          "ratio": 0.9,
+          "of": "height"
+        },
+        "rack height": {
+          "ratio": 0.15,
+          "of": "height"
+        },
+        "front taper": {
+          "ratio": 0.75,
+          "of": "basket width"
+        },
+        "nest step": {
+          "ratio": 0.25,
+          "of": "length"
+        }
+      },
+      "loose parts": [
+        "caster, bolted under each corner of the base frame, swiveling at the front and fixed at the back",
+        "child seat, a flap hinged on the back gate",
+        "handle grip, a plastic sleeve over the handle bar",
+        "coin lock, on the handle",
+        "ad panel, on the front of the basket or under the handle"
+      ],
+      "fixed details": [
+        "swinging back gate, hinged along the top of the basket's back",
+        "bottom rack, between the side tubes just above the casters",
+        "corner bumpers, on the front corners of the base frame"
+      ],
+      "layout": {
+        "side tubes": "one each side, from an end of the handle down and forward to a front corner of the base frame, the basket resting on them",
+        "base frame": "a loop of tube near the ground, narrower at the front, the side tubes ending on its front corners",
+        "handle": "across the top ends of the side tubes, just above and behind the basket's rim",
+        "basket": "wire panels on the floor, both sides and the front, the sides tapering toward the front",
+        "basket edges": "the rim wire round the top of the basket and down each corner, the panels' edges just inside it"
+      }
+    },
+    "variants": {
+      "standard cart 6.3 cu ft": {},
+      "compact cart 3.5 cu ft": {
+        "length": 849,
+        "width": 479,
+        "height": 970,
+        "handle width": 521,
+        "basket width": 346
+      },
+      "large cart 8.5 cu ft": {
+        "length": 1060,
+        "width": 591,
+        "height": 1100
+      },
+      "european trolley 180 l": {
+        "length": 1060,
+        "width": 600,
+        "height": 1040
+      }
+    },
+    "each variant": [
+      "seat folded",
+      "seat open"
+    ],
+    "picks": {
+      "caster wheel": "gray rubber tire, or hard plastic wheel",
+      "finish": "plated or painted"
+    },
+    "switches": [
+      "bottom rack"
+    ],
+    "damage": [
+      "bent",
+      "crushed from the side",
+      "flattened",
+      "snapped",
+      "melted"
+    ],
+    "tints": [
+      "frame",
+      "handle grip",
+      "child seat",
+      "bumpers"
+    ],
+    "labels": true,
+    "exceptions": {}
+  }
+}

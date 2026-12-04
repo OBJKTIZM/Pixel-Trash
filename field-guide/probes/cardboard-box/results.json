@@ -1,14 +1,14 @@
 {
   "spec": {
     "file": "library/docs/specs/cardboard-box.md",
-    "status": "draft 0.1, 2026-12-04",
-    "specCommit": "8da4283",
-    "head": "8d271e8",
-    "specSaved": false,
+    "status": "draft 0.4, 2026-12-04",
+    "specCommit": "55b9e32",
+    "head": "164d0af",
+    "specSaved": true,
     "sharedSaved": {
-      "library/docs/shared-lists.md": false,
-      "library/docs/map.md": false,
-      "library/docs/specs/template.md": false
+      "library/docs/shared-lists.md": true,
+      "library/docs/map.md": true,
+      "library/docs/specs/template.md": true
     }
   },
   "models": [
@@ -44,21 +44,61 @@
       "sizes": {
         "rows": [
           {
+            "name": "outside length",
+            "want": 468,
+            "got": 468,
+            "pass": true
+          },
+          {
+            "name": "outside width",
+            "want": 465,
+            "got": 465,
+            "pass": true
+          },
+          {
+            "name": "outside height",
+            "want": 422,
+            "got": 422,
+            "pass": true
+          },
+          {
             "name": "flap length",
-            "want": 228.5,
-            "got": 228.5,
+            "want": 232.5,
+            "got": 232.5,
             "pass": true,
             "part": "front flap, from the fold"
           },
           {
-            "name": "tape width",
-            "want": 48,
-            "got": 48,
-            "pass": true
+            "name": "gaps",
+            "info": "long flaps 0.0 mm apart on the seam, short flaps 3.0 mm apart under them"
           },
           {
-            "name": "outside",
-            "info": "468.6 × 465.0 × 422.3 mm"
+            "name": "tape width",
+            "want": 48,
+            "got": 47.99,
+            "pass": true,
+            "part": "from the texture, down the right side at the top"
+          },
+          {
+            "name": "handle hole length",
+            "want": 89,
+            "got": 88.54,
+            "pass": true,
+            "part": "from the texture, right side"
+          },
+          {
+            "name": "handle hole height",
+            "want": 25,
+            "got": 25.14,
+            "pass": true,
+            "part": "from the texture"
+          },
+          {
+            "name": "handle hole drop",
+            "want": 64,
+            "got": 64.08,
+            "pass": true,
+            "part": "from the texture, from the top fold"
           }
         ],
         "notMeasured": [
@@ -68,23 +108,25 @@
           "board"
         ]
       },
-      "named": [
-        "medium moving box: handle holes, allowed by name in the prose"
-      ],
+      "named": [],
       "parts": [
-        "walls 10",
+        "wall front 2",
+        "wall right 2",
+        "wall back 2",
+        "wall left 2",
+        "bottom 4",
+        "closer 4",
         "flap front 10",
-        "flap back 10",
         "flap right 10",
-        "flap left 10",
-        "tape 6"
+        "flap back 10",
+        "flap left 10"
       ]
     },
     {
       "variant": "medium moving box",
-      "state": "flaps open",
+      "state": "flaps open at 110 degrees",
       "material": "cardboard",
-      "triangles": 76,
+      "triangles": 78,
       "budget": {
         "class": "medium",
         "lo": 300,
@@ -126,32 +168,66 @@
             "part": "inside"
           },
           {
+            "name": "height",
+            "want": 406,
+            "got": 406,
+            "pass": true,
+            "part": "inside, floor to fold"
+          },
+          {
             "name": "board",
             "want": 4,
             "got": 4,
             "pass": true
           },
           {
-            "name": "height",
-            "want": 406,
-            "got": 406,
+            "name": "flap angle",
+            "info": "110.0 degrees from shut"
+          },
+          {
+            "name": "tape width",
+            "want": 48,
+            "got": 47.99,
             "pass": true,
-            "part": "inside, floor to fold"
+            "part": "from the texture, up the right side at the bottom"
+          },
+          {
+            "name": "handle hole length",
+            "want": 89,
+            "got": 88.54,
+            "pass": true,
+            "part": "from the texture, right side"
+          },
+          {
+            "name": "handle hole height",
+            "want": 25,
+            "got": 25.14,
+            "pass": true,
+            "part": "from the texture"
+          },
+          {
+            "name": "handle hole drop",
+            "want": 64,
+            "got": 64.08,
+            "pass": true,
+            "part": "from the texture, from the top fold"
           }
         ],
-        "notMeasured": [
-          "tape width",
-          "flap length"
-        ]
+        "notMeasured": []
       },
-      "named": [
-        "medium moving box: handle holes, allowed by name in the prose"
-      ],
+      "named": [],
       "parts": [
-        "walls 28",
+        "wall front 2",
+        "wall right 2",
+        "wall back 2",
+        "wall left 2",
+        "bottom 4",
+        "inside walls 8",
+        "floor 2",
+        "top edge 8",
         "flap front 12",
-        "flap back 12",
         "flap right 12",
+        "flap back 12",
         "flap left 12"
       ]
     },
@@ -159,7 +235,7 @@
       "variant": "medium moving box",
       "state": "broken down flat",
       "material": "cardboard",
-      "triangles": 12,
+      "triangles": 120,
       "budget": {
         "class": "medium",
         "lo": 300,
@@ -187,6 +263,24 @@
       "sizes": {
         "rows": [
           {
+            "name": "flat across",
+            "want": 933,
+            "got": 933,
+            "pass": true
+          },
+          {
+            "name": "flat up",
+            "want": 871,
+            "got": 871,
+            "pass": true
+          },
+          {
+            "name": "flat thickness",
+            "want": 8,
+            "got": 8,
+            "pass": true
+          },
+          {
             "name": "flat sheet",
             "info": "933.0 × 871.0 × 8.0 mm"
           }
@@ -197,14 +291,27 @@
           "height",
           "board",
           "tape width",
-          "flap length"
+          "handle hole length",
+          "handle hole height",
+          "handle hole drop"
         ]
       },
-      "named": [
-        "medium moving box: handle holes, allowed by name in the prose"
-      ],
+      "named": [],
       "parts": [
-        "sheet 12"
+        "sheet front 2",
+        "sheet top flap 0 4",
+        "sheet bottom flap 0 4",
+        "sheet right 2",
+        "sheet top flap 1 4",
+        "sheet bottom flap 1 4",
+        "sheet edges front 40",
+        "sheet back 2",
+        "sheet top flap 2 4",
+        "sheet bottom flap 2 4",
+        "sheet left 2",
+        "sheet top flap 3 4",
+        "sheet bottom flap 3 4",
+        "sheet edges back 40"
       ]
     },
     {
@@ -239,21 +346,61 @@
       "sizes": {
         "rows": [
           {
+            "name": "outside length",
+            "want": 424,
+            "got": 424,
+            "pass": true
+          },
+          {
+            "name": "outside width",
+            "want": 329,
+            "got": 329,
+            "pass": true
+          },
+          {
+            "name": "outside height",
+            "want": 337,
+            "got": 337,
+            "pass": true
+          },
+          {
             "name": "flap length",
-            "want": 160.5,
-            "got": 160.5,
+            "want": 164.5,
+            "got": 164.5,
             "pass": true,
             "part": "front flap, from the fold"
           },
           {
-            "name": "tape width",
-            "want": 48,
-            "got": 48,
-            "pass": true
+            "name": "gaps",
+            "info": "long flaps 0.0 mm apart on the seam, short flaps 95.0 mm apart under them"
           },
           {
-            "name": "outside",
-            "info": "424.6 × 329.0 × 337.3 mm"
+            "name": "tape width",
+            "want": 48,
+            "got": 47.99,
+            "pass": true,
+            "part": "from the texture, down the right side at the top"
+          },
+          {
+            "name": "handle hole length",
+            "want": 89,
+            "got": 89.09,
+            "pass": true,
+            "part": "from the texture, right side"
+          },
+          {
+            "name": "handle hole height",
+            "want": 25,
+            "got": 24.97,
+            "pass": true,
+            "part": "from the texture"
+          },
+          {
+            "name": "handle hole drop",
+            "want": 64,
+            "got": 64.03,
+            "pass": true,
+            "part": "from the texture, from the top fold"
           }
         ],
         "notMeasured": [
@@ -263,23 +410,25 @@
           "board"
         ]
       },
-      "named": [
-        "small moving box: handle holes, allowed by name in the prose"
-      ],
+      "named": [],
       "parts": [
-        "walls 10",
+        "wall front 2",
+        "wall right 2",
+        "wall back 2",
+        "wall left 2",
+        "bottom 4",
+        "closer 4",
         "flap front 10",
-        "flap back 10",
         "flap right 10",
-        "flap left 10",
-        "tape 6"
+        "flap back 10",
+        "flap left 10"
       ]
     },
     {
       "variant": "small moving box",
-      "state": "flaps open",
+      "state": "flaps open at 110 degrees",
       "material": "cardboard",
-      "triangles": 76,
+      "triangles": 78,
       "budget": {
         "class": "medium",
         "lo": 300,
@@ -321,32 +470,66 @@
             "part": "inside"
           },
           {
+            "name": "height",
+            "want": 321,
+            "got": 321,
+            "pass": true,
+            "part": "inside, floor to fold"
+          },
+          {
             "name": "board",
             "want": 4,
             "got": 4,
             "pass": true
           },
           {
-            "name": "height",
-            "want": 321,
-            "got": 321,
+            "name": "flap angle",
+            "info": "110.0 degrees from shut"
+          },
+          {
+            "name": "tape width",
+            "want": 48,
+            "got": 47.99,
             "pass": true,
-            "part": "inside, floor to fold"
+            "part": "from the texture, up the right side at the bottom"
+          },
+          {
+            "name": "handle hole length",
+            "want": 89,
+            "got": 89.09,
+            "pass": true,
+            "part": "from the texture, right side"
+          },
+          {
+            "name": "handle hole height",
+            "want": 25,
+            "got": 24.97,
+            "pass": true,
+            "part": "from the texture"
+          },
+          {
+            "name": "handle hole drop",
+            "want": 64,
+            "got": 64.03,
+            "pass": true,
+            "part": "from the texture, from the top fold"
           }
         ],
-        "notMeasured": [
-          "tape width",
-          "flap length"
-        ]
+        "notMeasured": []
       },
-      "named": [
-        "small moving box: handle holes, allowed by name in the prose"
-      ],
+      "named": [],
       "parts": [
-        "walls 28",
+        "wall front 2",
+        "wall right 2",
+        "wall back 2",
+        "wall left 2",
+        "bottom 4",
+        "inside walls 8",
+        "floor 2",
+        "top edge 8",
         "flap front 12",
-        "flap back 12",
         "flap right 12",
+        "flap back 12",
         "flap left 12"
       ]
     },
@@ -354,7 +537,7 @@
       "variant": "small moving box",
       "state": "broken down flat",
       "material": "cardboard",
-      "triangles": 12,
+      "triangles": 120,
       "budget": {
         "class": "medium",
         "lo": 300,
@@ -382,6 +565,24 @@
       "sizes": {
         "rows": [
           {
+            "name": "flat across",
+            "want": 753,
+            "got": 753,
+            "pass": true
+          },
+          {
+            "name": "flat up",
+            "want": 650,
+            "got": 650,
+            "pass": true
+          },
+          {
+            "name": "flat thickness",
+            "want": 8,
+            "got": 8,
+            "pass": true
+          },
+          {
             "name": "flat sheet",
             "info": "753.0 × 650.0 × 8.0 mm"
           }
@@ -392,21 +593,34 @@
           "height",
           "board",
           "tape width",
-          "flap length"
+          "handle hole length",
+          "handle hole height",
+          "handle hole drop"
         ]
       },
-      "named": [
-        "small moving box: handle holes, allowed by name in the prose"
-      ],
+      "named": [],
       "parts": [
-        "sheet 12"
+        "sheet front 2",
+        "sheet top flap 0 4",
+        "sheet bottom flap 0 4",
+        "sheet right 2",
+        "sheet top flap 1 4",
+        "sheet bottom flap 1 4",
+        "sheet edges front 40",
+        "sheet back 2",
+        "sheet top flap 2 4",
+        "sheet bottom flap 2 4",
+        "sheet left 2",
+        "sheet top flap 3 4",
+        "sheet bottom flap 3 4",
+        "sheet edges back 40"
       ]
     },
     {
       "variant": "large moving box",
       "state": "taped shut",
       "material": "cardboard",
-      "triangles": 56,
+      "triangles": 52,
       "budget": {
         "class": "medium",
         "lo": 300,
@@ -434,21 +648,61 @@
       "sizes": {
         "rows": [
           {
+            "name": "outside length",
+            "want": 465,
+            "got": 465,
+            "pass": true
+          },
+          {
+            "name": "outside width",
+            "want": 465,
+            "got": 465,
+            "pass": true
+          },
+          {
+            "name": "outside height",
+            "want": 626,
+            "got": 626,
+            "pass": true
+          },
+          {
             "name": "flap length",
-            "want": 228.5,
-            "got": 228.5,
+            "want": 232.5,
+            "got": 232.5,
             "pass": true,
             "part": "front flap, from the fold"
           },
           {
-            "name": "tape width",
-            "want": 48,
-            "got": 48,
-            "pass": true
+            "name": "gaps",
+            "info": "long flaps 0.0 mm apart on the seam, short flaps 0.0 mm apart under them"
           },
           {
-            "name": "outside",
-            "info": "465.6 × 465.0 × 626.3 mm"
+            "name": "tape width",
+            "want": 48,
+            "got": 47.96,
+            "pass": true,
+            "part": "from the texture, down the right side at the top"
+          },
+          {
+            "name": "handle hole length",
+            "want": 89,
+            "got": 88.71,
+            "pass": true,
+            "part": "from the texture, right side"
+          },
+          {
+            "name": "handle hole height",
+            "want": 25,
+            "got": 25.02,
+            "pass": true,
+            "part": "from the texture"
+          },
+          {
+            "name": "handle hole drop",
+            "want": 64,
+            "got": 63.8,
+            "pass": true,
+            "part": "from the texture, from the top fold"
           }
         ],
         "notMeasured": [
@@ -458,23 +712,24 @@
           "board"
         ]
       },
-      "named": [
-        "large moving box: handle holes, allowed by name in the prose"
-      ],
+      "named": [],
       "parts": [
-        "walls 10",
+        "wall front 2",
+        "wall right 2",
+        "wall back 2",
+        "wall left 2",
+        "bottom 4",
         "flap front 10",
-        "flap back 10",
         "flap right 10",
-        "flap left 10",
-        "tape 6"
+        "flap back 10",
+        "flap left 10"
       ]
     },
     {
       "variant": "large moving box",
-      "state": "flaps open",
+      "state": "flaps open at 110 degrees",
       "material": "cardboard",
-      "triangles": 76,
+      "triangles": 78,
       "budget": {
         "class": "medium",
         "lo": 300,
@@ -516,32 +771,66 @@
             "part": "inside"
           },
           {
+            "name": "height",
+            "want": 610,
+            "got": 610,
+            "pass": true,
+            "part": "inside, floor to fold"
+          },
+          {
             "name": "board",
             "want": 4,
             "got": 4,
             "pass": true
           },
           {
-            "name": "height",
-            "want": 610,
-            "got": 610,
+            "name": "flap angle",
+            "info": "110.0 degrees from shut"
+          },
+          {
+            "name": "tape width",
+            "want": 48,
+            "got": 47.96,
             "pass": true,
-            "part": "inside, floor to fold"
+            "part": "from the texture, up the right side at the bottom"
+          },
+          {
+            "name": "handle hole length",
+            "want": 89,
+            "got": 88.71,
+            "pass": true,
+            "part": "from the texture, right side"
+          },
+          {
+            "name": "handle hole height",
+            "want": 25,
+            "got": 25.02,
+            "pass": true,
+            "part": "from the texture"
+          },
+          {
+            "name": "handle hole drop",
+            "want": 64,
+            "got": 63.8,
+            "pass": true,
+            "part": "from the texture, from the top fold"
           }
         ],
-        "notMeasured": [
-          "tape width",
-          "flap length"
-        ]
+        "notMeasured": []
       },
-      "named": [
-        "large moving box: handle holes, allowed by name in the prose"
-      ],
+      "named": [],
       "parts": [
-        "walls 28",
+        "wall front 2",
+        "wall right 2",
+        "wall back 2",
+        "wall left 2",
+        "bottom 4",
+        "inside walls 8",
+        "floor 2",
+        "top edge 8",
         "flap front 12",
-        "flap back 12",
         "flap right 12",
+        "flap back 12",
         "flap left 12"
       ]
     },
@@ -549,7 +838,7 @@
       "variant": "large moving box",
       "state": "broken down flat",
       "material": "cardboard",
-      "triangles": 12,
+      "triangles": 120,
       "budget": {
         "class": "medium",
         "lo": 300,
@@ -576,6 +865,24 @@
       },
       "sizes": {
         "rows": [
+          {
+            "name": "flat across",
+            "want": 930,
+            "got": 930,
+            "pass": true
+          },
+          {
+            "name": "flat up",
+            "want": 1075,
+            "got": 1075,
+            "pass": true
+          },
+          {
+            "name": "flat thickness",
+            "want": 8,
+            "got": 8,
+            "pass": true
+          },
           {
             "name": "flat sheet",
             "info": "930.0 × 1075.0 × 8.0 mm"
@@ -587,14 +894,27 @@
           "height",
           "board",
           "tape width",
-          "flap length"
+          "handle hole length",
+          "handle hole height",
+          "handle hole drop"
         ]
       },
-      "named": [
-        "large moving box: handle holes, allowed by name in the prose"
-      ],
+      "named": [],
       "parts": [
-        "sheet 12"
+        "sheet front 2",
+        "sheet top flap 0 4",
+        "sheet bottom flap 0 4",
+        "sheet right 2",
+        "sheet top flap 1 4",
+        "sheet bottom flap 1 4",
+        "sheet edges front 40",
+        "sheet back 2",
+        "sheet top flap 2 4",
+        "sheet bottom flap 2 4",
+        "sheet left 2",
+        "sheet top flap 3 4",
+        "sheet bottom flap 3 4",
+        "sheet edges back 40"
       ]
     },
     {
@@ -629,21 +949,61 @@
       "sizes": {
         "rows": [
           {
+            "name": "outside length",
+            "want": 618,
+            "got": 618,
+            "pass": true
+          },
+          {
+            "name": "outside width",
+            "want": 465,
+            "got": 465,
+            "pass": true
+          },
+          {
+            "name": "outside height",
+            "want": 626,
+            "got": 626,
+            "pass": true
+          },
+          {
             "name": "flap length",
-            "want": 228.5,
-            "got": 228.5,
+            "want": 232.5,
+            "got": 232.5,
             "pass": true,
             "part": "front flap, from the fold"
+          },
+          {
+            "name": "gaps",
+            "info": "long flaps 0.0 mm apart on the seam, short flaps 153.0 mm apart under them"
           },
           {
             "name": "tape width",
             "want": 48,
             "got": 48,
-            "pass": true
+            "pass": true,
+            "part": "from the texture, down the right side at the top"
           },
           {
-            "name": "outside",
-            "info": "618.6 × 465.0 × 626.3 mm"
+            "name": "handle hole length",
+            "want": 89,
+            "got": 88.85,
+            "pass": true,
+            "part": "from the texture, right side"
+          },
+          {
+            "name": "handle hole height",
+            "want": 25,
+            "got": 25.02,
+            "pass": true,
+            "part": "from the texture"
+          },
+          {
+            "name": "handle hole drop",
+            "want": 64,
+            "got": 63.8,
+            "pass": true,
+            "part": "from the texture, from the top fold"
           }
         ],
         "notMeasured": [
@@ -653,23 +1013,25 @@
           "board"
         ]
       },
-      "named": [
-        "extra-large moving box: handle holes, allowed by name in the prose"
-      ],
+      "named": [],
       "parts": [
-        "walls 10",
+        "wall front 2",
+        "wall right 2",
+        "wall back 2",
+        "wall left 2",
+        "bottom 4",
+        "closer 4",
         "flap front 10",
-        "flap back 10",
         "flap right 10",
-        "flap left 10",
-        "tape 6"
+        "flap back 10",
+        "flap left 10"
       ]
     },
     {
       "variant": "extra-large moving box",
-      "state": "flaps open",
+      "state": "flaps open at 110 degrees",
       "material": "cardboard",
-      "triangles": 76,
+      "triangles": 78,
       "budget": {
         "class": "medium",
         "lo": 300,
@@ -711,32 +1073,66 @@
             "part": "inside"
           },
           {
+            "name": "height",
+            "want": 610,
+            "got": 610,
+            "pass": true,
+            "part": "inside, floor to fold"
+          },
+          {
             "name": "board",
             "want": 4,
             "got": 4,
             "pass": true
           },
           {
-            "name": "height",
-            "want": 610,
-            "got": 610,
+            "name": "flap angle",
+            "info": "110.0 degrees from shut"
+          },
+          {
+            "name": "tape width",
+            "want": 48,
+            "got": 48,
             "pass": true,
-            "part": "inside, floor to fold"
+            "part": "from the texture, up the right side at the bottom"
+          },
+          {
+            "name": "handle hole length",
+            "want": 89,
+            "got": 88.85,
+            "pass": true,
+            "part": "from the texture, right side"
+          },
+          {
+            "name": "handle hole height",
+            "want": 25,
+            "got": 25.02,
+            "pass": true,
+            "part": "from the texture"
+          },
+          {
+            "name": "handle hole drop",
+            "want": 64,
+            "got": 63.8,
+            "pass": true,
+            "part": "from the texture, from the top fold"
           }
         ],
-        "notMeasured": [
-          "tape width",
-          "flap length"
-        ]
+        "notMeasured": []
       },
-      "named": [
-        "extra-large moving box: handle holes, allowed by name in the prose"
-      ],
+      "named": [],
       "parts": [
-        "walls 28",
+        "wall front 2",
+        "wall right 2",
+        "wall back 2",
+        "wall left 2",
+        "bottom 4",
+        "inside walls 8",
+        "floor 2",
+        "top edge 8",
         "flap front 12",
-        "flap back 12",
         "flap right 12",
+        "flap back 12",
         "flap left 12"
       ]
     },
@@ -744,7 +1140,7 @@
       "variant": "extra-large moving box",
       "state": "broken down flat",
       "material": "cardboard",
-      "triangles": 12,
+      "triangles": 120,
       "budget": {
         "class": "medium",
         "lo": 300,
@@ -772,6 +1168,24 @@
       "sizes": {
         "rows": [
           {
+            "name": "flat across",
+            "want": 1083,
+            "got": 1083,
+            "pass": true
+          },
+          {
+            "name": "flat up",
+            "want": 1075,
+            "got": 1075,
+            "pass": true
+          },
+          {
+            "name": "flat thickness",
+            "want": 8,
+            "got": 8,
+            "pass": true
+          },
+          {
             "name": "flat sheet",
             "info": "1083.0 × 1075.0 × 8.0 mm"
           }
@@ -782,14 +1196,27 @@
           "height",
           "board",
           "tape width",
-          "flap length"
+          "handle hole length",
+          "handle hole height",
+          "handle hole drop"
         ]
       },
-      "named": [
-        "extra-large moving box: handle holes, allowed by name in the prose"
-      ],
+      "named": [],
       "parts": [
-        "sheet 12"
+        "sheet front 2",
+        "sheet top flap 0 4",
+        "sheet bottom flap 0 4",
+        "sheet right 2",
+        "sheet top flap 1 4",
+        "sheet bottom flap 1 4",
+        "sheet edges front 40",
+        "sheet back 2",
+        "sheet top flap 2 4",
+        "sheet bottom flap 2 4",
+        "sheet left 2",
+        "sheet top flap 3 4",
+        "sheet bottom flap 3 4",
+        "sheet edges back 40"
       ]
     },
     {
@@ -824,21 +1251,40 @@
       "sizes": {
         "rows": [
           {
+            "name": "outside length",
+            "want": 313,
+            "got": 313,
+            "pass": true
+          },
+          {
+            "name": "outside width",
+            "want": 223,
+            "got": 223,
+            "pass": true
+          },
+          {
+            "name": "outside height",
+            "want": 216,
+            "got": 216,
+            "pass": true
+          },
+          {
             "name": "flap length",
-            "want": 107.5,
-            "got": 107.5,
+            "want": 111.5,
+            "got": 111.5,
             "pass": true,
             "part": "front flap, from the fold"
           },
           {
-            "name": "tape width",
-            "want": 48,
-            "got": 48,
-            "pass": true
+            "name": "gaps",
+            "info": "long flaps 0.0 mm apart on the seam, short flaps 90.0 mm apart under them"
           },
           {
-            "name": "outside",
-            "info": "313.6 × 223.0 × 216.3 mm"
+            "name": "tape width",
+            "want": 48,
+            "got": 47.99,
+            "pass": true,
+            "part": "from the texture, down the right side at the top"
           }
         ],
         "notMeasured": [
@@ -848,23 +1294,25 @@
           "board"
         ]
       },
-      "named": [
-        "small shipping box: no handle holes, by name in the prose"
-      ],
+      "named": [],
       "parts": [
-        "walls 10",
+        "wall front 2",
+        "wall right 2",
+        "wall back 2",
+        "wall left 2",
+        "bottom 4",
+        "closer 4",
         "flap front 10",
-        "flap back 10",
         "flap right 10",
-        "flap left 10",
-        "tape 6"
+        "flap back 10",
+        "flap left 10"
       ]
     },
     {
       "variant": "small shipping box",
-      "state": "flaps open",
+      "state": "flaps open at 110 degrees",
       "material": "cardboard",
-      "triangles": 76,
+      "triangles": 78,
       "budget": {
         "class": "medium",
         "lo": 300,
@@ -906,32 +1354,45 @@
             "part": "inside"
           },
           {
+            "name": "height",
+            "want": 200,
+            "got": 200,
+            "pass": true,
+            "part": "inside, floor to fold"
+          },
+          {
             "name": "board",
             "want": 4,
             "got": 4,
             "pass": true
           },
           {
-            "name": "height",
-            "want": 200,
-            "got": 200,
+            "name": "flap angle",
+            "info": "110.0 degrees from shut"
+          },
+          {
+            "name": "tape width",
+            "want": 48,
+            "got": 47.99,
             "pass": true,
-            "part": "inside, floor to fold"
+            "part": "from the texture, up the right side at the bottom"
           }
         ],
-        "notMeasured": [
-          "tape width",
-          "flap length"
-        ]
+        "notMeasured": []
       },
-      "named": [
-        "small shipping box: no handle holes, by name in the prose"
-      ],
+      "named": [],
       "parts": [
-        "walls 28",
+        "wall front 2",
+        "wall right 2",
+        "wall back 2",
+        "wall left 2",
+        "bottom 4",
+        "inside walls 8",
+        "floor 2",
+        "top edge 8",
         "flap front 12",
-        "flap back 12",
         "flap right 12",
+        "flap back 12",
         "flap left 12"
       ]
     },
@@ -939,7 +1400,7 @@
       "variant": "small shipping box",
       "state": "broken down flat",
       "material": "cardboard",
-      "triangles": 12,
+      "triangles": 120,
       "budget": {
         "class": "medium",
         "lo": 300,
@@ -967,6 +1428,24 @@
       "sizes": {
         "rows": [
           {
+            "name": "flat across",
+            "want": 536,
+            "got": 536,
+            "pass": true
+          },
+          {
+            "name": "flat up",
+            "want": 423,
+            "got": 423,
+            "pass": true
+          },
+          {
+            "name": "flat thickness",
+            "want": 8,
+            "got": 8,
+            "pass": true
+          },
+          {
             "name": "flat sheet",
             "info": "536.0 × 423.0 × 8.0 mm"
           }
@@ -976,15 +1455,25 @@
           "width",
           "height",
           "board",
-          "tape width",
-          "flap length"
+          "tape width"
         ]
       },
-      "named": [
-        "small shipping box: no handle holes, by name in the prose"
-      ],
+      "named": [],
       "parts": [
-        "sheet 12"
+        "sheet front 2",
+        "sheet top flap 0 4",
+        "sheet bottom flap 0 4",
+        "sheet right 2",
+        "sheet top flap 1 4",
+        "sheet bottom flap 1 4",
+        "sheet edges front 40",
+        "sheet back 2",
+        "sheet top flap 2 4",
+        "sheet bottom flap 2 4",
+        "sheet left 2",
+        "sheet top flap 3 4",
+        "sheet bottom flap 3 4",
+        "sheet edges back 40"
       ]
     },
     {
@@ -1019,21 +1508,61 @@
       "sizes": {
         "rows": [
           {
+            "name": "outside length",
+            "want": 928,
+            "got": 928,
+            "pass": true
+          },
+          {
+            "name": "outside width",
+            "want": 878,
+            "got": 878,
+            "pass": true
+          },
+          {
+            "name": "outside height",
+            "want": 1857,
+            "got": 1857,
+            "pass": true
+          },
+          {
             "name": "flap length",
-            "want": 432,
-            "got": 432,
+            "want": 439,
+            "got": 439,
             "pass": true,
             "part": "front flap, from the fold"
           },
           {
-            "name": "tape width",
-            "want": 48,
-            "got": 48,
-            "pass": true
+            "name": "gaps",
+            "info": "long flaps 0.0 mm apart on the seam, short flaps 50.0 mm apart under them"
           },
           {
-            "name": "outside",
-            "info": "928.6 × 878.0 × 1857.3 mm"
+            "name": "tape width",
+            "want": 48,
+            "got": 47.98,
+            "pass": true,
+            "part": "from the texture, down the right side at the top"
+          },
+          {
+            "name": "handle hole length",
+            "want": 89,
+            "got": 89.06,
+            "pass": true,
+            "part": "from the texture, right side"
+          },
+          {
+            "name": "handle hole height",
+            "want": 25,
+            "got": 25.44,
+            "pass": true,
+            "part": "from the texture"
+          },
+          {
+            "name": "handle hole drop",
+            "want": 64,
+            "got": 63.89,
+            "pass": true,
+            "part": "from the texture, from the top fold"
           }
         ],
         "notMeasured": [
@@ -1043,23 +1572,25 @@
           "board"
         ]
       },
-      "named": [
-        "appliance box: handle holes, allowed by name in the prose"
-      ],
+      "named": [],
       "parts": [
-        "walls 10",
+        "wall front 2",
+        "wall right 2",
+        "wall back 2",
+        "wall left 2",
+        "bottom 4",
+        "closer 4",
         "flap front 10",
-        "flap back 10",
         "flap right 10",
-        "flap left 10",
-        "tape 6"
+        "flap back 10",
+        "flap left 10"
       ]
     },
     {
       "variant": "appliance box",
-      "state": "flaps open",
+      "state": "flaps open at 110 degrees",
       "material": "cardboard",
-      "triangles": 76,
+      "triangles": 78,
       "budget": {
         "class": "large",
         "lo": 500,
@@ -1101,32 +1632,66 @@
             "part": "inside"
           },
           {
+            "name": "height",
+            "want": 1829,
+            "got": 1829,
+            "pass": true,
+            "part": "inside, floor to fold"
+          },
+          {
             "name": "board",
             "want": 7,
             "got": 7,
             "pass": true
           },
           {
-            "name": "height",
-            "want": 1829,
-            "got": 1829,
+            "name": "flap angle",
+            "info": "110.0 degrees from shut"
+          },
+          {
+            "name": "tape width",
+            "want": 48,
+            "got": 47.98,
             "pass": true,
-            "part": "inside, floor to fold"
+            "part": "from the texture, up the right side at the bottom"
+          },
+          {
+            "name": "handle hole length",
+            "want": 89,
+            "got": 89.06,
+            "pass": true,
+            "part": "from the texture, right side"
+          },
+          {
+            "name": "handle hole height",
+            "want": 25,
+            "got": 25.44,
+            "pass": true,
+            "part": "from the texture"
+          },
+          {
+            "name": "handle hole drop",
+            "want": 64,
+            "got": 63.89,
+            "pass": true,
+            "part": "from the texture, from the top fold"
           }
         ],
-        "notMeasured": [
-          "tape width",
-          "flap length"
-        ]
+        "notMeasured": []
       },
-      "named": [
-        "appliance box: handle holes, allowed by name in the prose"
-      ],
+      "named": [],
       "parts": [
-        "walls 28",
+        "wall front 2",
+        "wall right 2",
+        "wall back 2",
+        "wall left 2",
+        "bottom 4",
+        "inside walls 8",
+        "floor 2",
+        "top edge 8",
         "flap front 12",
-        "flap back 12",
         "flap right 12",
+        "flap back 12",
         "flap left 12"
       ]
     },
@@ -1134,7 +1699,7 @@
       "variant": "appliance box",
       "state": "broken down flat",
       "material": "cardboard",
-      "triangles": 12,
+      "triangles": 120,
       "budget": {
         "class": "large",
         "lo": 500,
@@ -1162,6 +1727,24 @@
       "sizes": {
         "rows": [
           {
+            "name": "flat across",
+            "want": 1806,
+            "got": 1806,
+            "pass": true
+          },
+          {
+            "name": "flat up",
+            "want": 2707,
+            "got": 2707,
+            "pass": true
+          },
+          {
+            "name": "flat thickness",
+            "want": 14,
+            "got": 14,
+            "pass": true
+          },
+          {
             "name": "flat sheet",
             "info": "1806.0 × 2707.0 × 14.0 mm"
           }
@@ -1172,14 +1755,27 @@
           "height",
           "board",
           "tape width",
-          "flap length"
+          "handle hole length",
+          "handle hole height",
+          "handle hole drop"
         ]
       },
-      "named": [
-        "appliance box: handle holes, allowed by name in the prose"
-      ],
+      "named": [],
       "parts": [
-        "sheet 12"
+        "sheet front 2",
+        "sheet top flap 0 4",
+        "sheet bottom flap 0 4",
+        "sheet right 2",
+        "sheet top flap 1 4",
+        "sheet bottom flap 1 4",
+        "sheet edges front 40",
+        "sheet back 2",
+        "sheet top flap 2 4",
+        "sheet bottom flap 2 4",
+        "sheet left 2",
+        "sheet top flap 3 4",
+        "sheet bottom flap 3 4",
+        "sheet edges back 40"
       ]
     }
   ],
@@ -1187,7 +1783,7 @@
     {
       "damage": "sagged",
       "variant": "medium moving box",
-      "triangles": 2016,
+      "triangles": 936,
       "budget": {
         "class": "medium",
         "lo": 300,
@@ -1197,7 +1793,7 @@
       },
       "trianglesPass": true,
       "layout": {
-        "both": 10372,
+        "both": 6643,
         "onlyWhole": 0,
         "onlyDamaged": 0
       },
@@ -1206,7 +1802,7 @@
     {
       "damage": "sagged",
       "variant": "small moving box",
-      "triangles": 2016,
+      "triangles": 936,
       "budget": {
         "class": "medium",
         "lo": 300,
@@ -1216,7 +1812,7 @@
       },
       "trianglesPass": true,
       "layout": {
-        "both": 10372,
+        "both": 6818,
         "onlyWhole": 0,
         "onlyDamaged": 0
       },
@@ -1225,7 +1821,7 @@
     {
       "damage": "sagged",
       "variant": "large moving box",
-      "triangles": 2016,
+      "triangles": 912,
       "budget": {
         "class": "medium",
         "lo": 300,
@@ -1235,7 +1831,7 @@
       },
       "trianglesPass": true,
       "layout": {
-        "both": 10372,
+        "both": 6832,
         "onlyWhole": 0,
         "onlyDamaged": 0
       },
@@ -1244,7 +1840,7 @@
     {
       "damage": "sagged",
       "variant": "extra-large moving box",
-      "triangles": 2016,
+      "triangles": 936,
       "budget": {
         "class": "medium",
         "lo": 300,
@@ -1254,7 +1850,7 @@
       },
       "trianglesPass": true,
       "layout": {
-        "both": 10372,
+        "both": 6940,
         "onlyWhole": 0,
         "onlyDamaged": 0
       },
@@ -1263,7 +1859,7 @@
     {
       "damage": "sagged",
       "variant": "small shipping box",
-      "triangles": 2016,
+      "triangles": 936,
       "budget": {
         "class": "medium",
         "lo": 300,
@@ -1273,7 +1869,7 @@
       },
       "trianglesPass": true,
       "layout": {
-        "both": 10372,
+        "both": 6906,
         "onlyWhole": 0,
         "onlyDamaged": 0
       },
@@ -1282,7 +1878,7 @@
     {
       "damage": "sagged",
       "variant": "appliance box",
-      "triangles": 2016,
+      "triangles": 936,
       "budget": {
         "class": "large",
         "lo": 500,
@@ -1292,7 +1888,7 @@
       },
       "trianglesPass": true,
       "layout": {
-        "both": 10372,
+        "both": 7021,
         "onlyWhole": 0,
         "onlyDamaged": 0
       },
@@ -1300,9 +1896,490 @@
     }
   ],
   "ranges": {
-    "tested": 32,
-    "broken": 0,
-    "examples": []
+    "tested": 256,
+    "broken": 32,
+    "examples": [
+      {
+        "picks": {
+          "length": 150,
+          "width": 100,
+          "height": 1900,
+          "board": 2,
+          "tape width": 36,
+          "handle hole length": 114,
+          "handle hole height": 19,
+          "handle hole drop": 51
+        },
+        "problems": [
+          "the handle hole (114 mm) is longer than the short side is wide inside (100 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "length": 1000,
+          "width": 100,
+          "height": 1900,
+          "board": 2,
+          "tape width": 36,
+          "handle hole length": 114,
+          "handle hole height": 19,
+          "handle hole drop": 51
+        },
+        "problems": [
+          "the handle hole (114 mm) is longer than the short side is wide inside (100 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "length": 150,
+          "width": 100,
+          "height": 1900,
+          "board": 8,
+          "tape width": 36,
+          "handle hole length": 114,
+          "handle hole height": 19,
+          "handle hole drop": 51
+        },
+        "problems": [
+          "the handle hole (114 mm) is longer than the short side is wide inside (100 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "length": 1000,
+          "width": 100,
+          "height": 1900,
+          "board": 8,
+          "tape width": 36,
+          "handle hole length": 114,
+          "handle hole height": 19,
+          "handle hole drop": 51
+        },
+        "problems": [
+          "the handle hole (114 mm) is longer than the short side is wide inside (100 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "length": 150,
+          "width": 100,
+          "height": 1900,
+          "board": 2,
+          "tape width": 72,
+          "handle hole length": 114,
+          "handle hole height": 19,
+          "handle hole drop": 51
+        },
+        "problems": [
+          "the handle hole (114 mm) is longer than the short side is wide inside (100 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "length": 1000,
+          "width": 100,
+          "height": 1900,
+          "board": 2,
+          "tape width": 72,
+          "handle hole length": 114,
+          "handle hole height": 19,
+          "handle hole drop": 51
+        },
+        "problems": [
+          "the handle hole (114 mm) is longer than the short side is wide inside (100 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "length": 150,
+          "width": 100,
+          "height": 1900,
+          "board": 8,
+          "tape width": 72,
+          "handle hole length": 114,
+          "handle hole height": 19,
+          "handle hole drop": 51
+        },
+        "problems": [
+          "the handle hole (114 mm) is longer than the short side is wide inside (100 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "length": 1000,
+          "width": 100,
+          "height": 1900,
+          "board": 8,
+          "tape width": 72,
+          "handle hole length": 114,
+          "handle hole height": 19,
+          "handle hole drop": 51
+        },
+        "problems": [
+          "the handle hole (114 mm) is longer than the short side is wide inside (100 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "length": 150,
+          "width": 100,
+          "height": 1900,
+          "board": 2,
+          "tape width": 36,
+          "handle hole length": 114,
+          "handle hole height": 38,
+          "handle hole drop": 51
+        },
+        "problems": [
+          "the handle hole (114 mm) is longer than the short side is wide inside (100 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "length": 1000,
+          "width": 100,
+          "height": 1900,
+          "board": 2,
+          "tape width": 36,
+          "handle hole length": 114,
+          "handle hole height": 38,
+          "handle hole drop": 51
+        },
+        "problems": [
+          "the handle hole (114 mm) is longer than the short side is wide inside (100 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "length": 150,
+          "width": 100,
+          "height": 1900,
+          "board": 8,
+          "tape width": 36,
+          "handle hole length": 114,
+          "handle hole height": 38,
+          "handle hole drop": 51
+        },
+        "problems": [
+          "the handle hole (114 mm) is longer than the short side is wide inside (100 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "length": 1000,
+          "width": 100,
+          "height": 1900,
+          "board": 8,
+          "tape width": 36,
+          "handle hole length": 114,
+          "handle hole height": 38,
+          "handle hole drop": 51
+        },
+        "problems": [
+          "the handle hole (114 mm) is longer than the short side is wide inside (100 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "length": 150,
+          "width": 100,
+          "height": 1900,
+          "board": 2,
+          "tape width": 72,
+          "handle hole length": 114,
+          "handle hole height": 38,
+          "handle hole drop": 51
+        },
+        "problems": [
+          "the handle hole (114 mm) is longer than the short side is wide inside (100 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "length": 1000,
+          "width": 100,
+          "height": 1900,
+          "board": 2,
+          "tape width": 72,
+          "handle hole length": 114,
+          "handle hole height": 38,
+          "handle hole drop": 51
+        },
+        "problems": [
+          "the handle hole (114 mm) is longer than the short side is wide inside (100 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "length": 150,
+          "width": 100,
+          "height": 1900,
+          "board": 8,
+          "tape width": 72,
+          "handle hole length": 114,
+          "handle hole height": 38,
+          "handle hole drop": 51
+        },
+        "problems": [
+          "the handle hole (114 mm) is longer than the short side is wide inside (100 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "length": 1000,
+          "width": 100,
+          "height": 1900,
+          "board": 8,
+          "tape width": 72,
+          "handle hole length": 114,
+          "handle hole height": 38,
+          "handle hole drop": 51
+        },
+        "problems": [
+          "the handle hole (114 mm) is longer than the short side is wide inside (100 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "length": 150,
+          "width": 100,
+          "height": 1900,
+          "board": 2,
+          "tape width": 36,
+          "handle hole length": 114,
+          "handle hole height": 19,
+          "handle hole drop": 76
+        },
+        "problems": [
+          "the handle hole (114 mm) is longer than the short side is wide inside (100 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "length": 1000,
+          "width": 100,
+          "height": 1900,
+          "board": 2,
+          "tape width": 36,
+          "handle hole length": 114,
+          "handle hole height": 19,
+          "handle hole drop": 76
+        },
+        "problems": [
+          "the handle hole (114 mm) is longer than the short side is wide inside (100 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "length": 150,
+          "width": 100,
+          "height": 1900,
+          "board": 8,
+          "tape width": 36,
+          "handle hole length": 114,
+          "handle hole height": 19,
+          "handle hole drop": 76
+        },
+        "problems": [
+          "the handle hole (114 mm) is longer than the short side is wide inside (100 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "length": 1000,
+          "width": 100,
+          "height": 1900,
+          "board": 8,
+          "tape width": 36,
+          "handle hole length": 114,
+          "handle hole height": 19,
+          "handle hole drop": 76
+        },
+        "problems": [
+          "the handle hole (114 mm) is longer than the short side is wide inside (100 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "length": 150,
+          "width": 100,
+          "height": 1900,
+          "board": 2,
+          "tape width": 72,
+          "handle hole length": 114,
+          "handle hole height": 19,
+          "handle hole drop": 76
+        },
+        "problems": [
+          "the handle hole (114 mm) is longer than the short side is wide inside (100 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "length": 1000,
+          "width": 100,
+          "height": 1900,
+          "board": 2,
+          "tape width": 72,
+          "handle hole length": 114,
+          "handle hole height": 19,
+          "handle hole drop": 76
+        },
+        "problems": [
+          "the handle hole (114 mm) is longer than the short side is wide inside (100 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "length": 150,
+          "width": 100,
+          "height": 1900,
+          "board": 8,
+          "tape width": 72,
+          "handle hole length": 114,
+          "handle hole height": 19,
+          "handle hole drop": 76
+        },
+        "problems": [
+          "the handle hole (114 mm) is longer than the short side is wide inside (100 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "length": 1000,
+          "width": 100,
+          "height": 1900,
+          "board": 8,
+          "tape width": 72,
+          "handle hole length": 114,
+          "handle hole height": 19,
+          "handle hole drop": 76
+        },
+        "problems": [
+          "the handle hole (114 mm) is longer than the short side is wide inside (100 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "length": 150,
+          "width": 100,
+          "height": 1900,
+          "board": 2,
+          "tape width": 36,
+          "handle hole length": 114,
+          "handle hole height": 38,
+          "handle hole drop": 76
+        },
+        "problems": [
+          "the handle hole (114 mm) is longer than the short side is wide inside (100 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "length": 1000,
+          "width": 100,
+          "height": 1900,
+          "board": 2,
+          "tape width": 36,
+          "handle hole length": 114,
+          "handle hole height": 38,
+          "handle hole drop": 76
+        },
+        "problems": [
+          "the handle hole (114 mm) is longer than the short side is wide inside (100 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "length": 150,
+          "width": 100,
+          "height": 1900,
+          "board": 8,
+          "tape width": 36,
+          "handle hole length": 114,
+          "handle hole height": 38,
+          "handle hole drop": 76
+        },
+        "problems": [
+          "the handle hole (114 mm) is longer than the short side is wide inside (100 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "length": 1000,
+          "width": 100,
+          "height": 1900,
+          "board": 8,
+          "tape width": 36,
+          "handle hole length": 114,
+          "handle hole height": 38,
+          "handle hole drop": 76
+        },
+        "problems": [
+          "the handle hole (114 mm) is longer than the short side is wide inside (100 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "length": 150,
+          "width": 100,
+          "height": 1900,
+          "board": 2,
+          "tape width": 72,
+          "handle hole length": 114,
+          "handle hole height": 38,
+          "handle hole drop": 76
+        },
+        "problems": [
+          "the handle hole (114 mm) is longer than the short side is wide inside (100 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "length": 1000,
+          "width": 100,
+          "height": 1900,
+          "board": 2,
+          "tape width": 72,
+          "handle hole length": 114,
+          "handle hole height": 38,
+          "handle hole drop": 76
+        },
+        "problems": [
+          "the handle hole (114 mm) is longer than the short side is wide inside (100 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "length": 150,
+          "width": 100,
+          "height": 1900,
+          "board": 8,
+          "tape width": 72,
+          "handle hole length": 114,
+          "handle hole height": 38,
+          "handle hole drop": 76
+        },
+        "problems": [
+          "the handle hole (114 mm) is longer than the short side is wide inside (100 mm)"
+        ]
+      },
+      {
+        "picks": {
+          "length": 1000,
+          "width": 100,
+          "height": 1900,
+          "board": 8,
+          "tape width": 72,
+          "handle hole length": 114,
+          "handle hole height": 38,
+          "handle hole drop": 76
+        },
+        "problems": [
+          "the handle hole (114 mm) is longer than the short side is wide inside (100 mm)"
+        ]
+      }
+    ]
   },
   "views": {
     "sheet": {
@@ -1312,12 +2389,12 @@
       "models": 6
     },
     "near": {
-      "pixelsTall": 312.5,
+      "pixelsTall": 312.3,
       "distance": 2,
       "judgedAt": 2
     },
     "far": {
-      "pixelsTall": 62.2,
+      "pixelsTall": 62.1,
       "distance": 10,
       "judgedAt": 2
     }

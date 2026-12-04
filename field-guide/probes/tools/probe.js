@@ -9,19 +9,38 @@ export const mm = (v) => v * MM;
 
 // ---------- Sizes ----------
 
-// One variant's sizes in mm: the object's anchors, the variant's overrides, any probe picks (for range tests), then ratios.
+// One variant, worked out from the object and the variant's own block (format 3: a variant can change anything).
+// Sizes in mm: the object's anchors, the variant's numbers and {anchor} sizes, any probe picks (for range tests), then ratios.
+// A variant's {ratio} without "of" keeps the object's "of". Parts, details and switches are names (the phrase before its first comma),
+// with the variant's additions and its "without" taken away. Plain words a variant sets, like a shoulder, are its picks.
+const NOT_SIZES = new Set(["era", "material", "without", "loose parts", "fixed details", "switches", "each variant"]);
 export function resolve(facts, variant, picks = {}) {
-  const defs = facts.shape.sizes, own = (variant && facts.variants?.[variant]) || {};
+  const base = facts.shape.sizes, own = (variant && facts.variants?.[variant]) || {};
+  const defs = { ...base }, chosen = {};
+  for (const [k, v] of Object.entries(own)) {
+    if (NOT_SIZES.has(k)) continue;
+    if (typeof v === "number") defs[k] = { ...(base[k] || {}), anchor: v, ratio: undefined };
+    else if (v && typeof v === "object" && !Array.isArray(v) && ("anchor" in v || "ratio" in v)) defs[k] = "ratio" in v ? { of: base[k]?.of, ...v, anchor: undefined } : { ...v };
+    else if (typeof v === "string") chosen[k] = v;
+  }
   const sizes = {};
-  for (const [k, d] of Object.entries(defs)) if (d.anchor != null) sizes[k] = d.anchor;
-  for (const [k, v] of Object.entries(own)) if (k in defs && typeof v === "number") sizes[k] = v;
+  for (const [k, d] of Object.entries(defs)) if (d.anchor != null && d.ratio == null) sizes[k] = d.anchor;
   Object.assign(sizes, picks);
-  for (const [k, d] of Object.entries(defs)) if (d.ratio != null && !(k in own) && !(k in picks)) sizes[k] = d.ratio * sizes[d.of];
+  for (let pass = 0; pass < 6; pass++)   // a ratio may be of another ratio
+    for (const [k, d] of Object.entries(defs)) if (d.ratio != null && !(k in picks) && sizes[d.of] != null) sizes[k] = d.ratio * sizes[d.of];
+  const names = (list) => (Array.isArray(list) ? list : []).map((p) => String(p).split(",")[0].trim());
+  const without = new Set(names(own.without));
+  const merged = (key, objectList) => [...names(objectList), ...names(own[key])].filter((n) => !without.has(n));
   return {
     sizes,
     material: own.material ?? facts.tags.material,
     era: own.era ?? facts.tags.era,
-    unknown: Object.keys(own).filter((k) => !(k in defs) && !["era", "material"].includes(k)),
+    loose: merged("loose parts", facts.shape["loose parts"]),
+    fixed: merged("fixed details", facts.shape["fixed details"]),
+    switches: merged("switches", facts.switches),
+    states: own["each variant"] ?? facts["each variant"] ?? ["whole"],
+    picks: chosen,
+    defs,
   };
 }
 

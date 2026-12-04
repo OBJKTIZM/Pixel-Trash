@@ -4,7 +4,8 @@ A probe tests one of the library's specs by building throwaway models from it. I
 
 ## Rules
 
-- Build only from the spec, the [shared lists](../../library/docs/shared-lists.md) and part 3 of the [map](../../library/docs/map.md). No other sources, and no outside knowledge of the object. Not even the Field Guide's own helpers, since those were made from other sources.
+- Build only from the spec, the [shared lists](../../library/docs/shared-lists.md) and part 3 of the [map](../../library/docs/map.md). Also read what the spec names: its recipe page (the `recipe` line), and any other spec it points to, such as the bottle cap for a sealed bottle. A real builder would read them too (agreed with the owner 2026-12-04). No other sources: not the spec's `-reference.md` file, no outside knowledge of the object, and not even the Field Guide's own helpers, since those were made from other sources.
+- The report lists every page read beyond the spec, shared lists and map. A guess that one of them settles isn't a guess.
 - Where the spec doesn't say enough, make the smallest guess and log it. Each guess is numbered in the report and marked in the code (`// guess 3`).
 - Report spec gaps. Never edit the library: its sessions move the suggestions.
 - Models are remade by the code. Only the code, the report, the measurements and a few screenshots are kept.
@@ -36,6 +37,44 @@ node field-guide/probes/tools/run.mjs drink-can
 ```
 
 To look at the models, run `node field-guide/tools/serve.mjs` and open `http://localhost:4173/probes/tools/probe.html?object=drink-can`.
+
+## Writing a build.js
+
+Each object's `build.js` is a module the probe page loads. `drink-can/build.js` is a worked example. It exports:
+
+| Export | What it is |
+|---|---|
+| `damages` | A list of the damage names this probe builds, usually one: `["crushed from the side"]` |
+| `showcase` | Optional. The variants worth their own hero and top shots, when there are many. The sheets show every variant anyway. |
+| `build(spec, { variant, state, damage, picks })` | Makes one model. `spec` is `spec.json`. `picks` are sizes the range test sets. |
+| `measure(model)` | Measures the model back from its mesh: `{ "size name": { value, part } }` in mm, or `{ corners, flats }` for a diameter on a polygon. |
+| `fits(spec, picks)` | Optional. Given one corner of the ranges, returns a list of problems in words, such as "no room for a neck". It is empty if the parts fit. |
+
+`build` returns `{ group, canvas, texSize, material, sizes, named, frontUV, frontMesh }`:
+- `group` is a three.js group of named meshes, in metres, with the base at y = 0 and the front facing +Z.
+- `canvas` and `texSize` are the one texture and its size.
+- `sizes` are the sizes the model should have, in mm, usually straight from `resolve`.
+- `named` lists every place the code had to know a variant by its name rather than its facts. Each entry fails "variants from sizes alone".
+- `frontUV` is the texture point that marks the front, and `frontMesh` is the mesh that holds it.
+
+`resolve(facts, variant, picks)` from `probe.js` works out one variant from the object and the variant's own block (spec format 3, where a variant can change anything). It returns:
+- `sizes`, in mm, with ratios worked out;
+- `material` and `era`;
+- `loose`, `fixed` and `switches`: part names, with the variant's additions and its `without` taken out;
+- `states`: the variant's own list from `each variant`, or the object's;
+- `picks`: plain words the variant sets, like `shoulder: rounded`;
+- `defs`: each size's definition after the variant's changes.
+
+Read a variant's differences from these, not from its name. Where the spec leaves a choice to the prose, the code may still need the name: add it to `named` and log the guess.
+
+`probe.js` also has helpers for building:
+- `spin`: a spun profile, for round things.
+- `flat`: a flat shape, with optional walls.
+- `finish`: welds and smooths the geometry.
+- `canvasTexture`, `upright`: draw the texture and its text.
+- `points`, `box`: for measuring.
+
+Write a new helper into the object's own `build.js`. A tool change goes in the report as a suggestion.
 
 ## The checks
 

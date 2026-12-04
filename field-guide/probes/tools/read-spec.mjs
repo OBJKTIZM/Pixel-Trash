@@ -39,7 +39,9 @@ for (const row of classSection.split("\n").filter((l) => l.startsWith("|")).slic
   classTable[name.toLowerCase()] = { triangles: num(tris), texture: num(tex)[0] ?? null, sides: num(sides), judgedAt: num(judged).at(-1) ?? null, text: { tris, tex, sides, judged } };
 }
 const hero = classSection.match(/turn (\d+), tilt (\d+)/);
-const damageFactor = /twice the triangles/.test(classSection) ? 2 : 1;
+const damageFactor = /[Dd]amaged models may use up to twice|twice the triangles/.test(classSection) ? 2 : 1;
+const glassText = sharedText.match(/glass object may use ([\d.]+) times its class's triangles/);   // the glass allowance, for the inside
+const glassFactor = glassText ? Number(glassText[1]) : 1;
 
 const clean = (path) => run("git", ["status", "--porcelain", "--", path]).trim() === "";
 const shared = ["library/docs/shared-lists.md", "library/docs/map.md", "library/docs/specs/template.md"];
@@ -52,7 +54,7 @@ const out = {
   specSaved: clean(specPath),
   sharedSaved: Object.fromEntries(shared.map((p) => [p, clean(p)])),
   classes,
-  shared: { classTable, hero: hero ? { turn: Number(hero[1]), tilt: Number(hero[2]) } : null, damageFactor },
+  shared: { classTable, hero: hero ? { turn: Number(hero[1]), tilt: Number(hero[2]) } : null, damageFactor, glassFactor },
   facts,
 };
 mkdirSync(join(repo, "field-guide/probes", object), { recursive: true });

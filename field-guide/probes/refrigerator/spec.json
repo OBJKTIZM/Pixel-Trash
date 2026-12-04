@@ -1,0 +1,330 @@
+{
+  "spec": "library/docs/specs/refrigerator.md",
+  "status": "draft 0.2, 2026-12-04",
+  "read": "2026-12-04",
+  "head": "164d0af",
+  "specCommit": "55b9e32",
+  "specSaved": true,
+  "sharedSaved": {
+    "library/docs/shared-lists.md": true,
+    "library/docs/map.md": true,
+    "library/docs/specs/template.md": true
+  },
+  "classes": {
+    "top freezer": {
+      "class": "large",
+      "longest": 1673
+    },
+    "bottom freezer": {
+      "class": "large",
+      "longest": 1850
+    },
+    "side by side": {
+      "class": "large",
+      "longest": 1791
+    },
+    "french door": {
+      "class": "large",
+      "longest": 1778
+    },
+    "early single door": {
+      "class": "medium",
+      "longest": 1473
+    }
+  },
+  "shared": {
+    "classTable": {
+      "tiny": {
+        "triangles": [
+          20,
+          100
+        ],
+        "texture": 128,
+        "sides": [
+          6,
+          8
+        ],
+        "judgedAt": 0.6,
+        "text": {
+          "tris": "20 to 100",
+          "tex": "128",
+          "sides": "6 to 8",
+          "judged": "Arm's length, 0.6 m"
+        }
+      },
+      "small": {
+        "triangles": [
+          100,
+          300
+        ],
+        "texture": 512,
+        "sides": [
+          12
+        ],
+        "judgedAt": 0.6,
+        "text": {
+          "tris": "100 to 300",
+          "tex": "512",
+          "sides": "12",
+          "judged": "Arm's length, 0.6 m"
+        }
+      },
+      "medium": {
+        "triangles": [
+          300,
+          1500
+        ],
+        "texture": 1024,
+        "sides": [
+          12,
+          16
+        ],
+        "judgedAt": 2,
+        "text": {
+          "tris": "300 to 1,500",
+          "tex": "1024",
+          "sides": "12 to 16",
+          "judged": "2 m"
+        }
+      },
+      "large": {
+        "triangles": [
+          500,
+          3000
+        ],
+        "texture": 2048,
+        "sides": [
+          16,
+          24
+        ],
+        "judgedAt": 3,
+        "text": {
+          "tris": "500 to 3,000",
+          "tex": "2048",
+          "sides": "16 to 24",
+          "judged": "3 m"
+        }
+      },
+      "huge": {
+        "triangles": [],
+        "texture": null,
+        "sides": [],
+        "judgedAt": null,
+        "text": {
+          "tris": "Open",
+          "tex": "Open",
+          "sides": "Open",
+          "judged": "Open"
+        }
+      }
+    },
+    "hero": {
+      "turn": 20,
+      "tilt": 30
+    },
+    "damageFactor": 2,
+    "glassFactor": 1.5
+  },
+  "facts": {
+    "format": 5,
+    "name": "Refrigerator",
+    "status": "draft 0.2, 2026-12-04",
+    "reference": "refrigerator-reference.md",
+    "also called": [
+      "fridge",
+      "fridge-freezer",
+      "fridge freezer",
+      "refrigerator-freezer",
+      "icebox",
+      "top-freezer fridge",
+      "side-by-side fridge",
+      "french door fridge"
+    ],
+    "group": "Appliances",
+    "category": "Large",
+    "id": null,
+    "goes with": [
+      "range",
+      "cardboard box"
+    ],
+    "tags": {
+      "material": [
+        "steel",
+        "hard plastic",
+        "rubber",
+        "glass"
+      ],
+      "era": "about 1930 to now",
+      "place": [
+        "kitchen",
+        "curb",
+        "junkyard",
+        "dump",
+        "field",
+        "roadside",
+        "alley",
+        "garage",
+        "basement",
+        "trailer park"
+      ]
+    },
+    "shape": {
+      "complexity": "body with details",
+      "recipe": {
+        "name": "panel box",
+        "joins": "none"
+      },
+      "sizes": {
+        "width": {
+          "anchor": 756,
+          "range": [
+            550,
+            920
+          ]
+        },
+        "height": {
+          "anchor": 1673,
+          "range": [
+            1200,
+            2030
+          ]
+        },
+        "depth": {
+          "anchor": 797,
+          "range": [
+            550,
+            950
+          ]
+        },
+        "freezer door": {
+          "ratio": 0.3,
+          "of": "height"
+        },
+        "door thickness": {
+          "anchor": 60,
+          "range": [
+            40,
+            100
+          ]
+        },
+        "edge round": {
+          "anchor": 15,
+          "range": [
+            5,
+            120
+          ]
+        },
+        "handle length": {
+          "anchor": 380,
+          "range": [
+            150,
+            1000
+          ]
+        },
+        "toe grille height": {
+          "anchor": 100,
+          "range": [
+            60,
+            150
+          ]
+        }
+      },
+      "loose parts": [
+        "doors",
+        "handles",
+        "shelves",
+        "crisper drawers, at the bottom of the inside",
+        "door bins"
+      ],
+      "fixed details": [
+        "door gasket, a rubber strip round the inside edge of each door",
+        "hinge covers, at the top and bottom corners on the hinge side"
+      ],
+      "layout": {
+        "front": "freezer door (side door) over main door (side door) over toe grille (fixed panel)"
+      }
+    },
+    "variants": {
+      "top freezer": {
+        "era": "about 1955 to now"
+      },
+      "bottom freezer": {
+        "width": 600,
+        "height": 1850,
+        "depth": 665,
+        "freezer door": {
+          "ratio": 0.4
+        },
+        "layout": {
+          "front": "main door (side door) over freezer door (side door) over toe grille (fixed panel)"
+        },
+        "era": "about 1990 to now"
+      },
+      "side by side": {
+        "width": 911,
+        "height": 1791,
+        "depth": 922,
+        "freezer door": {
+          "ratio": 0.42,
+          "of": "width"
+        },
+        "layout": {
+          "front": "freezer door (side door) on the left beside main door (side door) on the right, both over toe grille (fixed panel)"
+        },
+        "era": "about 1965 to now"
+      },
+      "french door": {
+        "width": 908,
+        "height": 1778,
+        "depth": 908,
+        "layout": {
+          "front": "two main doors (side doors) side by side over freezer door (drawer) over toe grille (fixed panel)"
+        },
+        "era": "about 2005 to now"
+      },
+      "early single door": {
+        "width": 660,
+        "height": 1473,
+        "depth": 610,
+        "edge round": 100,
+        "layout": {
+          "front": "main door (side door) over toe grille (fixed panel)"
+        },
+        "fixed details": [
+          "freezer box, a small box inside at the top, with its own small door"
+        ],
+        "era": "about 1935 to late 1950s"
+      }
+    },
+    "each variant": [
+      "closed",
+      "door open"
+    ],
+    "picks": {
+      "handle": "latch handle, bar handle, full-length pull, or recessed grip",
+      "hinge side": "right or left",
+      "shelves": "wire or glass",
+      "finish": "painted or stainless",
+      "coil": "on the back, or under the body behind the toe grille"
+    },
+    "switches": [
+      "ice dispenser"
+    ],
+    "damage": [
+      "dented",
+      "bent",
+      "crushed from the side",
+      "snapped",
+      "shot",
+      "melted"
+    ],
+    "tints": [
+      "body",
+      "handles",
+      "trim",
+      "liner"
+    ],
+    "labels": true,
+    "exceptions": {}
+  }
+}

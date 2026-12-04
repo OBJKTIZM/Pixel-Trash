@@ -1,0 +1,1484 @@
+{
+  "spec": {
+    "file": "library/docs/specs/lawn-chair.md",
+    "status": "draft 0.2, 2026-12-04",
+    "specCommit": "55b9e32",
+    "head": "164d0af",
+    "specSaved": true,
+    "sharedSaved": {
+      "library/docs/shared-lists.md": true,
+      "library/docs/map.md": true,
+      "library/docs/specs/template.md": true
+    }
+  },
+  "models": [
+    {
+      "variant": "classic",
+      "state": "open",
+      "material": [
+        "aluminum",
+        "woven plastic",
+        "hard plastic",
+        "wood"
+      ],
+      "triangles": 348,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 2,
+      "materialNames": [
+        "opaque",
+        "webbing"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": -87.226
+      },
+      "front": {
+        "x": 0,
+        "z": 230.32,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "seat width",
+            "want": 470,
+            "got": 470,
+            "pass": true,
+            "part": "seat frame"
+          },
+          {
+            "name": "tube",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "front legs"
+          },
+          {
+            "name": "webbing width",
+            "want": 57,
+            "got": 57,
+            "pass": true,
+            "part": "printed"
+          },
+          {
+            "name": "back height",
+            "want": 546,
+            "got": 546,
+            "pass": true,
+            "part": "back frame"
+          },
+          {
+            "name": "seat height",
+            "want": 394,
+            "got": 394,
+            "pass": true,
+            "part": "seat frame"
+          },
+          {
+            "name": "seat depth",
+            "want": 419,
+            "got": 418.98,
+            "pass": true,
+            "part": "seat frame"
+          },
+          {
+            "name": "height",
+            "want": 786.24,
+            "got": 786.24,
+            "pass": true,
+            "part": "whole"
+          },
+          {
+            "name": "depth",
+            "want": 532.13,
+            "got": 820.1,
+            "pass": false,
+            "part": "whole"
+          },
+          {
+            "name": "footprint, base braces front to back",
+            "info": 645.6
+          },
+          {
+            "name": "back lean from upright, degrees",
+            "info": 38.6
+          },
+          {
+            "name": "arm rest top",
+            "info": 590.1
+          },
+          {
+            "name": "outside width",
+            "info": 520
+          },
+          {
+            "name": "arms",
+            "info": "plastic"
+          },
+          {
+            "name": "straps: front to back, across the seat, across the back",
+            "info": "7, 6, 9"
+          }
+        ],
+        "notMeasured": [
+          "folded height",
+          "folded thickness"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "front brace 60",
+        "front legs 32",
+        "back brace 60",
+        "back legs 32",
+        "seat frame 68",
+        "back frame 68",
+        "arm rests 24",
+        "seat webbing 2",
+        "back webbing 2"
+      ]
+    },
+    {
+      "variant": "classic",
+      "state": "folded flat",
+      "material": [
+        "aluminum",
+        "woven plastic",
+        "hard plastic",
+        "wood"
+      ],
+      "triangles": 348,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 2,
+      "materialNames": [
+        "opaque",
+        "webbing"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 24.67,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "seat width",
+            "want": 470,
+            "got": 470,
+            "pass": true,
+            "part": "seat frame"
+          },
+          {
+            "name": "tube",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "front legs"
+          },
+          {
+            "name": "webbing width",
+            "want": 57,
+            "got": 57,
+            "pass": true,
+            "part": "printed"
+          },
+          {
+            "name": "back height",
+            "want": 546,
+            "got": 546,
+            "pass": true,
+            "part": "back frame"
+          },
+          {
+            "name": "folded height",
+            "want": 813,
+            "got": 939.48,
+            "pass": false,
+            "part": "whole"
+          },
+          {
+            "name": "folded thickness",
+            "want": 71,
+            "got": 71,
+            "pass": true,
+            "part": "whole"
+          },
+          {
+            "name": "outside width",
+            "info": 520
+          },
+          {
+            "name": "arms",
+            "info": "plastic"
+          },
+          {
+            "name": "straps: front to back, across the seat, across the back",
+            "info": "7, 6, 9"
+          }
+        ],
+        "notMeasured": [
+          "seat height",
+          "seat depth",
+          "height",
+          "depth"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "front brace 60",
+        "front legs 32",
+        "back brace 60",
+        "back legs 32",
+        "seat frame 68",
+        "back frame 68",
+        "arm rests 24",
+        "seat webbing 2",
+        "back webbing 2"
+      ]
+    },
+    {
+      "variant": "wide",
+      "state": "open",
+      "material": [
+        "aluminum",
+        "woven plastic",
+        "hard plastic",
+        "wood"
+      ],
+      "triangles": 348,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 2,
+      "materialNames": [
+        "opaque",
+        "webbing"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": -87.226
+      },
+      "front": {
+        "x": 0,
+        "z": 230.32,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "seat width",
+            "want": 527,
+            "got": 527,
+            "pass": true,
+            "part": "seat frame"
+          },
+          {
+            "name": "tube",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "front legs"
+          },
+          {
+            "name": "webbing width",
+            "want": 57,
+            "got": 57,
+            "pass": true,
+            "part": "printed"
+          },
+          {
+            "name": "back height",
+            "want": 546,
+            "got": 546,
+            "pass": true,
+            "part": "back frame"
+          },
+          {
+            "name": "seat height",
+            "want": 394,
+            "got": 394,
+            "pass": true,
+            "part": "seat frame"
+          },
+          {
+            "name": "seat depth",
+            "want": 419,
+            "got": 418.98,
+            "pass": true,
+            "part": "seat frame"
+          },
+          {
+            "name": "height",
+            "want": 786.24,
+            "got": 786.24,
+            "pass": true,
+            "part": "whole"
+          },
+          {
+            "name": "depth",
+            "want": 532.13,
+            "got": 820.1,
+            "pass": false,
+            "part": "whole"
+          },
+          {
+            "name": "footprint, base braces front to back",
+            "info": 645.6
+          },
+          {
+            "name": "back lean from upright, degrees",
+            "info": 38.6
+          },
+          {
+            "name": "arm rest top",
+            "info": 590.1
+          },
+          {
+            "name": "outside width",
+            "info": 577
+          },
+          {
+            "name": "arms",
+            "info": "wood"
+          },
+          {
+            "name": "straps: front to back, across the seat, across the back",
+            "info": "8, 6, 9"
+          }
+        ],
+        "notMeasured": [
+          "folded height",
+          "folded thickness"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "front brace 60",
+        "front legs 32",
+        "back brace 60",
+        "back legs 32",
+        "seat frame 68",
+        "back frame 68",
+        "arm rests 24",
+        "seat webbing 2",
+        "back webbing 2"
+      ]
+    },
+    {
+      "variant": "wide",
+      "state": "folded flat",
+      "material": [
+        "aluminum",
+        "woven plastic",
+        "hard plastic",
+        "wood"
+      ],
+      "triangles": 348,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 2,
+      "materialNames": [
+        "opaque",
+        "webbing"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 24.67,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "seat width",
+            "want": 527,
+            "got": 527,
+            "pass": true,
+            "part": "seat frame"
+          },
+          {
+            "name": "tube",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "front legs"
+          },
+          {
+            "name": "webbing width",
+            "want": 57,
+            "got": 57,
+            "pass": true,
+            "part": "printed"
+          },
+          {
+            "name": "back height",
+            "want": 546,
+            "got": 546,
+            "pass": true,
+            "part": "back frame"
+          },
+          {
+            "name": "folded height",
+            "want": 813,
+            "got": 939.48,
+            "pass": false,
+            "part": "whole"
+          },
+          {
+            "name": "folded thickness",
+            "want": 71,
+            "got": 71,
+            "pass": true,
+            "part": "whole"
+          },
+          {
+            "name": "outside width",
+            "info": 577
+          },
+          {
+            "name": "arms",
+            "info": "wood"
+          },
+          {
+            "name": "straps: front to back, across the seat, across the back",
+            "info": "8, 6, 9"
+          }
+        ],
+        "notMeasured": [
+          "seat height",
+          "seat depth",
+          "height",
+          "depth"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "front brace 60",
+        "front legs 32",
+        "back brace 60",
+        "back legs 32",
+        "seat frame 68",
+        "back frame 68",
+        "arm rests 24",
+        "seat webbing 2",
+        "back webbing 2"
+      ]
+    },
+    {
+      "variant": "low beach",
+      "state": "open",
+      "material": [
+        "aluminum",
+        "woven plastic",
+        "hard plastic",
+        "wood"
+      ],
+      "triangles": 372,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 2,
+      "materialNames": [
+        "opaque",
+        "webbing"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": -107.365
+      },
+      "front": {
+        "x": 0,
+        "z": 192.52,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "seat width",
+            "want": 470,
+            "got": 470,
+            "pass": true,
+            "part": "seat frame"
+          },
+          {
+            "name": "tube",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "front legs"
+          },
+          {
+            "name": "webbing width",
+            "want": 57,
+            "got": 57,
+            "pass": true,
+            "part": "printed"
+          },
+          {
+            "name": "back height",
+            "want": 546,
+            "got": 546,
+            "pass": true,
+            "part": "back frame"
+          },
+          {
+            "name": "seat height",
+            "want": 254,
+            "got": 254,
+            "pass": true,
+            "part": "seat frame"
+          },
+          {
+            "name": "seat depth",
+            "want": 419,
+            "got": 418.98,
+            "pass": true,
+            "part": "seat frame"
+          },
+          {
+            "name": "height",
+            "want": 671.58,
+            "got": 671.58,
+            "pass": true,
+            "part": "whole"
+          },
+          {
+            "name": "depth",
+            "want": 532.13,
+            "got": 785.5,
+            "pass": false,
+            "part": "whole"
+          },
+          {
+            "name": "footprint, base braces front to back",
+            "info": 570.8
+          },
+          {
+            "name": "back lean from upright, degrees",
+            "info": 34
+          },
+          {
+            "name": "arm rest top",
+            "info": 462.8
+          },
+          {
+            "name": "outside width",
+            "info": 520
+          },
+          {
+            "name": "arms",
+            "info": "aluminum strip"
+          },
+          {
+            "name": "straps: front to back, across the seat, across the back",
+            "info": "7, 6, 9"
+          }
+        ],
+        "notMeasured": [
+          "folded height",
+          "folded thickness"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "front brace 60",
+        "front legs 32",
+        "back brace 60",
+        "back legs 32",
+        "seat frame 68",
+        "back frame 68",
+        "arm rests 48",
+        "seat webbing 2",
+        "back webbing 2"
+      ]
+    },
+    {
+      "variant": "low beach",
+      "state": "folded flat",
+      "material": [
+        "aluminum",
+        "woven plastic",
+        "hard plastic",
+        "wood"
+      ],
+      "triangles": 372,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 2,
+      "materialNames": [
+        "opaque",
+        "webbing"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 24.67,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "seat width",
+            "want": 470,
+            "got": 470,
+            "pass": true,
+            "part": "seat frame"
+          },
+          {
+            "name": "tube",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "front legs"
+          },
+          {
+            "name": "webbing width",
+            "want": 57,
+            "got": 57,
+            "pass": true,
+            "part": "printed"
+          },
+          {
+            "name": "back height",
+            "want": 546,
+            "got": 546,
+            "pass": true,
+            "part": "back frame"
+          },
+          {
+            "name": "folded height",
+            "want": 635,
+            "got": 780.92,
+            "pass": false,
+            "part": "whole"
+          },
+          {
+            "name": "folded thickness",
+            "want": 71,
+            "got": 71,
+            "pass": true,
+            "part": "whole"
+          },
+          {
+            "name": "outside width",
+            "info": 520
+          },
+          {
+            "name": "arms",
+            "info": "aluminum strip"
+          },
+          {
+            "name": "straps: front to back, across the seat, across the back",
+            "info": "7, 6, 9"
+          }
+        ],
+        "notMeasured": [
+          "seat height",
+          "seat depth",
+          "height",
+          "depth"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "front brace 60",
+        "front legs 32",
+        "back brace 60",
+        "back legs 32",
+        "seat frame 68",
+        "back frame 68",
+        "arm rests 48",
+        "seat webbing 2",
+        "back webbing 2"
+      ]
+    }
+  ],
+  "damaged": [
+    {
+      "damage": "torn",
+      "variant": "classic",
+      "triangles": 358,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 11142,
+        "onlyWhole": 1800,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "torn",
+      "variant": "wide",
+      "triangles": 358,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 11295,
+        "onlyWhole": 1647,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "torn",
+      "variant": "low beach",
+      "triangles": 382,
+      "budget": {
+        "class": "medium",
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 11142,
+        "onlyWhole": 1800,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    }
+  ],
+  "ranges": {
+    "tested": 256,
+    "broken": 256,
+    "examples": [
+      {
+        "picks": {
+          "seat height": 230,
+          "seat width": 420,
+          "seat depth": 380,
+          "back height": 480,
+          "folded height": 600,
+          "folded thickness": 50,
+          "tube": 19,
+          "webbing width": 57
+        },
+        "problems": [
+          "the back can't reach the height, even standing straight up"
+        ]
+      },
+      {
+        "picks": {
+          "seat height": 430,
+          "seat width": 420,
+          "seat depth": 380,
+          "back height": 480,
+          "folded height": 600,
+          "folded thickness": 50,
+          "tube": 19,
+          "webbing width": 57
+        },
+        "problems": [
+          "folds 333 mm taller than the folded height",
+          "no room for the arm rests between the two folded layers of tube",
+          "the folded arm rest reaches below the ground",
+          "the back has to lean 54 degrees from upright to be that low"
+        ]
+      },
+      {
+        "picks": {
+          "seat height": 230,
+          "seat width": 540,
+          "seat depth": 380,
+          "back height": 480,
+          "folded height": 600,
+          "folded thickness": 50,
+          "tube": 19,
+          "webbing width": 57
+        },
+        "problems": [
+          "the back can't reach the height, even standing straight up"
+        ]
+      },
+      {
+        "picks": {
+          "seat height": 430,
+          "seat width": 540,
+          "seat depth": 380,
+          "back height": 480,
+          "folded height": 600,
+          "folded thickness": 50,
+          "tube": 19,
+          "webbing width": 57
+        },
+        "problems": [
+          "folds 333 mm taller than the folded height",
+          "no room for the arm rests between the two folded layers of tube",
+          "the folded arm rest reaches below the ground",
+          "the back has to lean 54 degrees from upright to be that low"
+        ]
+      },
+      {
+        "picks": {
+          "seat height": 230,
+          "seat width": 420,
+          "seat depth": 460,
+          "back height": 480,
+          "folded height": 600,
+          "folded thickness": 50,
+          "tube": 19,
+          "webbing width": 57
+        },
+        "problems": [
+          "the back can't reach the height, even standing straight up"
+        ]
+      },
+      {
+        "picks": {
+          "seat height": 430,
+          "seat width": 420,
+          "seat depth": 460,
+          "back height": 480,
+          "folded height": 600,
+          "folded thickness": 50,
+          "tube": 19,
+          "webbing width": 57
+        },
+        "problems": [
+          "folds 387 mm taller than the folded height",
+          "no room for the arm rests between the two folded layers of tube",
+          "the folded arm rest reaches below the ground",
+          "the back has to lean 54 degrees from upright to be that low"
+        ]
+      },
+      {
+        "picks": {
+          "seat height": 230,
+          "seat width": 540,
+          "seat depth": 460,
+          "back height": 480,
+          "folded height": 600,
+          "folded thickness": 50,
+          "tube": 19,
+          "webbing width": 57
+        },
+        "problems": [
+          "the back can't reach the height, even standing straight up"
+        ]
+      },
+      {
+        "picks": {
+          "seat height": 430,
+          "seat width": 540,
+          "seat depth": 460,
+          "back height": 480,
+          "folded height": 600,
+          "folded thickness": 50,
+          "tube": 19,
+          "webbing width": 57
+        },
+        "problems": [
+          "folds 387 mm taller than the folded height",
+          "no room for the arm rests between the two folded layers of tube",
+          "the folded arm rest reaches below the ground",
+          "the back has to lean 54 degrees from upright to be that low"
+        ]
+      },
+      {
+        "picks": {
+          "seat height": 230,
+          "seat width": 420,
+          "seat depth": 380,
+          "back height": 650,
+          "folded height": 600,
+          "folded thickness": 50,
+          "tube": 19,
+          "webbing width": 57
+        },
+        "problems": [
+          "the back can't reach the height, even standing straight up"
+        ]
+      },
+      {
+        "picks": {
+          "seat height": 430,
+          "seat width": 420,
+          "seat depth": 380,
+          "back height": 650,
+          "folded height": 600,
+          "folded thickness": 50,
+          "tube": 19,
+          "webbing width": 57
+        },
+        "problems": [
+          "folds 468 mm taller than the folded height",
+          "no room for the arm rests between the two folded layers of tube"
+        ]
+      },
+      {
+        "picks": {
+          "seat height": 230,
+          "seat width": 540,
+          "seat depth": 380,
+          "back height": 650,
+          "folded height": 600,
+          "folded thickness": 50,
+          "tube": 19,
+          "webbing width": 57
+        },
+        "problems": [
+          "the back can't reach the height, even standing straight up"
+        ]
+      },
+      {
+        "picks": {
+          "seat height": 430,
+          "seat width": 540,
+          "seat depth": 380,
+          "back height": 650,
+          "folded height": 600,
+          "folded thickness": 50,
+          "tube": 19,
+          "webbing width": 57
+        },
+        "problems": [
+          "folds 468 mm taller than the folded height",
+          "no room for the arm rests between the two folded layers of tube"
+        ]
+      },
+      {
+        "picks": {
+          "seat height": 230,
+          "seat width": 420,
+          "seat depth": 460,
+          "back height": 650,
+          "folded height": 600,
+          "folded thickness": 50,
+          "tube": 19,
+          "webbing width": 57
+        },
+        "problems": [
+          "the back can't reach the height, even standing straight up"
+        ]
+      },
+      {
+        "picks": {
+          "seat height": 430,
+          "seat width": 420,
+          "seat depth": 460,
+          "back height": 650,
+          "folded height": 600,
+          "folded thickness": 50,
+          "tube": 19,
+          "webbing width": 57
+        },
+        "problems": [
+          "folds 485 mm taller than the folded height",
+          "no room for the arm rests between the two folded layers of tube"
+        ]
+      },
+      {
+        "picks": {
+          "seat height": 230,
+          "seat width": 540,
+          "seat depth": 460,
+          "back height": 650,
+          "folded height": 600,
+          "folded thickness": 50,
+          "tube": 19,
+          "webbing width": 57
+        },
+        "problems": [
+          "the back can't reach the height, even standing straight up"
+        ]
+      },
+      {
+        "picks": {
+          "seat height": 430,
+          "seat width": 540,
+          "seat depth": 460,
+          "back height": 650,
+          "folded height": 600,
+          "folded thickness": 50,
+          "tube": 19,
+          "webbing width": 57
+        },
+        "problems": [
+          "folds 485 mm taller than the folded height",
+          "no room for the arm rests between the two folded layers of tube"
+        ]
+      },
+      {
+        "picks": {
+          "seat height": 230,
+          "seat width": 420,
+          "seat depth": 380,
+          "back height": 480,
+          "folded height": 900,
+          "folded thickness": 50,
+          "tube": 19,
+          "webbing width": 57
+        },
+        "problems": [
+          "the back can't reach the height, even standing straight up"
+        ]
+      },
+      {
+        "picks": {
+          "seat height": 430,
+          "seat width": 420,
+          "seat depth": 380,
+          "back height": 480,
+          "folded height": 900,
+          "folded thickness": 50,
+          "tube": 19,
+          "webbing width": 57
+        },
+        "problems": [
+          "folds 33 mm taller than the folded height",
+          "no room for the arm rests between the two folded layers of tube",
+          "the folded arm rest reaches below the ground",
+          "the back has to lean 54 degrees from upright to be that low"
+        ]
+      },
+      {
+        "picks": {
+          "seat height": 230,
+          "seat width": 540,
+          "seat depth": 380,
+          "back height": 480,
+          "folded height": 900,
+          "folded thickness": 50,
+          "tube": 19,
+          "webbing width": 57
+        },
+        "problems": [
+          "the back can't reach the height, even standing straight up"
+        ]
+      },
+      {
+        "picks": {
+          "seat height": 430,
+          "seat width": 540,
+          "seat depth": 380,
+          "back height": 480,
+          "folded height": 900,
+          "folded thickness": 50,
+          "tube": 19,
+          "webbing width": 57
+        },
+        "problems": [
+          "folds 33 mm taller than the folded height",
+          "no room for the arm rests between the two folded layers of tube",
+          "the folded arm rest reaches below the ground",
+          "the back has to lean 54 degrees from upright to be that low"
+        ]
+      },
+      {
+        "picks": {
+          "seat height": 230,
+          "seat width": 420,
+          "seat depth": 460,
+          "back height": 480,
+          "folded height": 900,
+          "folded thickness": 50,
+          "tube": 19,
+          "webbing width": 57
+        },
+        "problems": [
+          "the back can't reach the height, even standing straight up"
+        ]
+      },
+      {
+        "picks": {
+          "seat height": 430,
+          "seat width": 420,
+          "seat depth": 460,
+          "back height": 480,
+          "folded height": 900,
+          "folded thickness": 50,
+          "tube": 19,
+          "webbing width": 57
+        },
+        "problems": [
+          "folds 87 mm taller than the folded height",
+          "no room for the arm rests between the two folded layers of tube",
+          "the folded arm rest reaches below the ground",
+          "the back has to lean 54 degrees from upright to be that low"
+        ]
+      },
+      {
+        "picks": {
+          "seat height": 230,
+          "seat width": 540,
+          "seat depth": 460,
+          "back height": 480,
+          "folded height": 900,
+          "folded thickness": 50,
+          "tube": 19,
+          "webbing width": 57
+        },
+        "problems": [
+          "the back can't reach the height, even standing straight up"
+        ]
+      },
+      {
+        "picks": {
+          "seat height": 430,
+          "seat width": 540,
+          "seat depth": 460,
+          "back height": 480,
+          "folded height": 900,
+          "folded thickness": 50,
+          "tube": 19,
+          "webbing width": 57
+        },
+        "problems": [
+          "folds 87 mm taller than the folded height",
+          "no room for the arm rests between the two folded layers of tube",
+          "the folded arm rest reaches below the ground",
+          "the back has to lean 54 degrees from upright to be that low"
+        ]
+      },
+      {
+        "picks": {
+          "seat height": 230,
+          "seat width": 420,
+          "seat depth": 380,
+          "back height": 650,
+          "folded height": 900,
+          "folded thickness": 50,
+          "tube": 19,
+          "webbing width": 57
+        },
+        "problems": [
+          "the back can't reach the height, even standing straight up"
+        ]
+      },
+      {
+        "picks": {
+          "seat height": 430,
+          "seat width": 420,
+          "seat depth": 380,
+          "back height": 650,
+          "folded height": 900,
+          "folded thickness": 50,
+          "tube": 19,
+          "webbing width": 57
+        },
+        "problems": [
+          "folds 168 mm taller than the folded height",
+          "no room for the arm rests between the two folded layers of tube"
+        ]
+      },
+      {
+        "picks": {
+          "seat height": 230,
+          "seat width": 540,
+          "seat depth": 380,
+          "back height": 650,
+          "folded height": 900,
+          "folded thickness": 50,
+          "tube": 19,
+          "webbing width": 57
+        },
+        "problems": [
+          "the back can't reach the height, even standing straight up"
+        ]
+      },
+      {
+        "picks": {
+          "seat height": 430,
+          "seat width": 540,
+          "seat depth": 380,
+          "back height": 650,
+          "folded height": 900,
+          "folded thickness": 50,
+          "tube": 19,
+          "webbing width": 57
+        },
+        "problems": [
+          "folds 168 mm taller than the folded height",
+          "no room for the arm rests between the two folded layers of tube"
+        ]
+      },
+      {
+        "picks": {
+          "seat height": 230,
+          "seat width": 420,
+          "seat depth": 460,
+          "back height": 650,
+          "folded height": 900,
+          "folded thickness": 50,
+          "tube": 19,
+          "webbing width": 57
+        },
+        "problems": [
+          "the back can't reach the height, even standing straight up"
+        ]
+      },
+      {
+        "picks": {
+          "seat height": 430,
+          "seat width": 420,
+          "seat depth": 460,
+          "back height": 650,
+          "folded height": 900,
+          "folded thickness": 50,
+          "tube": 19,
+          "webbing width": 57
+        },
+        "problems": [
+          "folds 185 mm taller than the folded height",
+          "no room for the arm rests between the two folded layers of tube"
+        ]
+      },
+      {
+        "picks": {
+          "seat height": 230,
+          "seat width": 540,
+          "seat depth": 460,
+          "back height": 650,
+          "folded height": 900,
+          "folded thickness": 50,
+          "tube": 19,
+          "webbing width": 57
+        },
+        "problems": [
+          "the back can't reach the height, even standing straight up"
+        ]
+      },
+      {
+        "picks": {
+          "seat height": 430,
+          "seat width": 540,
+          "seat depth": 460,
+          "back height": 650,
+          "folded height": 900,
+          "folded thickness": 50,
+          "tube": 19,
+          "webbing width": 57
+        },
+        "problems": [
+          "folds 185 mm taller than the folded height",
+          "no room for the arm rests between the two folded layers of tube"
+        ]
+      },
+      {
+        "picks": {
+          "seat height": 230,
+          "seat width": 420,
+          "seat depth": 380,
+          "back height": 480,
+          "folded height": 600,
+          "folded thickness": 100,
+          "tube": 19,
+          "webbing width": 57
+        },
+        "problems": [
+          "the back can't reach the height, even standing straight up"
+        ]
+      },
+      {
+        "picks": {
+          "seat height": 430,
+          "seat width": 420,
+          "seat depth": 380,
+          "back height": 480,
+          "folded height": 600,
+          "folded thickness": 100,
+          "tube": 19,
+          "webbing width": 57
+        },
+        "problems": [
+          "folds 333 mm taller than the folded height",
+          "the folded arm rest reaches below the ground",
+          "the back has to lean 54 degrees from upright to be that low"
+        ]
+      },
+      {
+        "picks": {
+          "seat height": 230,
+          "seat width": 540,
+          "seat depth": 380,
+          "back height": 480,
+          "folded height": 600,
+          "folded thickness": 100,
+          "tube": 19,
+          "webbing width": 57
+        },
+        "problems": [
+          "the back can't reach the height, even standing straight up"
+        ]
+      },
+      {
+        "picks": {
+          "seat height": 430,
+          "seat width": 540,
+          "seat depth": 380,
+          "back height": 480,
+          "folded height": 600,
+          "folded thickness": 100,
+          "tube": 19,
+          "webbing width": 57
+        },
+        "problems": [
+          "folds 333 mm taller than the folded height",
+          "the folded arm rest reaches below the ground",
+          "the back has to lean 54 degrees from upright to be that low"
+        ]
+      },
+      {
+        "picks": {
+          "seat height": 230,
+          "seat width": 420,
+          "seat depth": 460,
+          "back height": 480,
+          "folded height": 600,
+          "folded thickness": 100,
+          "tube": 19,
+          "webbing width": 57
+        },
+        "problems": [
+          "the back can't reach the height, even standing straight up"
+        ]
+      },
+      {
+        "picks": {
+          "seat height": 430,
+          "seat width": 420,
+          "seat depth": 460,
+          "back height": 480,
+          "folded height": 600,
+          "folded thickness": 100,
+          "tube": 19,
+          "webbing width": 57
+        },
+        "problems": [
+          "folds 387 mm taller than the folded height",
+          "the folded arm rest reaches below the ground",
+          "the back has to lean 54 degrees from upright to be that low"
+        ]
+      },
+      {
+        "picks": {
+          "seat height": 230,
+          "seat width": 540,
+          "seat depth": 460,
+          "back height": 480,
+          "folded height": 600,
+          "folded thickness": 100,
+          "tube": 19,
+          "webbing width": 57
+        },
+        "problems": [
+          "the back can't reach the height, even standing straight up"
+        ]
+      },
+      {
+        "picks": {
+          "seat height": 430,
+          "seat width": 540,
+          "seat depth": 460,
+          "back height": 480,
+          "folded height": 600,
+          "folded thickness": 100,
+          "tube": 19,
+          "webbing width": 57
+        },
+        "problems": [
+          "folds 387 mm taller than the folded height",
+          "the folded arm rest reaches below the ground",
+          "the back has to lean 54 degrees from upright to be that low"
+        ]
+      }
+    ]
+  },
+  "views": {
+    "sheet": {
+      "models": 6
+    },
+    "sheetDamaged": {
+      "models": 3
+    },
+    "near": {
+      "pixelsTall": 546.5,
+      "distance": 2,
+      "judgedAt": 2
+    },
+    "far": {
+      "pixelsTall": 108.1,
+      "distance": 10,
+      "judgedAt": 2
+    }
+  },
+  "errors": []
+}

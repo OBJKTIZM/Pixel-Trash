@@ -1,9 +1,9 @@
 {
   "spec": "library/docs/specs/drink-can.md",
-  "status": "draft 0.5, 2026-12-03",
+  "status": "draft 0.7, 2026-12-04",
   "read": "2026-12-04",
-  "head": "8d271e8",
-  "specCommit": "8da4283",
+  "head": "164d0af",
+  "specCommit": "55b9e32",
   "specSaved": true,
   "sharedSaved": {
     "library/docs/shared-lists.md": true,
@@ -31,7 +31,7 @@
       "class": "small",
       "longest": 134
     },
-    "stay tab": {
+    "early stay tab": {
       "class": "small",
       "longest": 122
     },
@@ -134,12 +134,13 @@
       "turn": 20,
       "tilt": 30
     },
-    "damageFactor": 2
+    "damageFactor": 2,
+    "glassFactor": 1.5
   },
   "facts": {
-    "format": 2,
+    "format": 5,
     "name": "Drink can",
-    "status": "draft 0.5, 2026-12-03",
+    "status": "draft 0.7, 2026-12-04",
     "reference": "drink-can-reference.md",
     "also called": [
       "soda can",
@@ -171,8 +172,11 @@
     },
     "shape": {
       "complexity": "single shape",
-      "recipe": "spun profile, with a lid on top",
-      "rings": 6,
+      "recipe": {
+        "name": "spun profile",
+        "top": "lid below a rim"
+      },
+      "rings": 7,
       "sizes": {
         "body diameter": {
           "anchor": 66,
@@ -201,6 +205,9 @@
             48,
             "body diameter"
           ]
+        },
+        "rim width": {
+          "anchor": 3
         },
         "lid below rim": {
           "anchor": 6,
@@ -236,13 +243,19 @@
         "foot diameter": {
           "ratio": 0.73,
           "of": "body diameter"
+        },
+        "foot rise": {
+          "ratio": 0.15,
+          "of": "body diameter"
+        },
+        "dome depth": {
+          "ratio": 0.16,
+          "of": "body diameter"
         }
       },
-      "loose parts": [
-        "pull ring"
-      ],
+      "loose parts": [],
       "fixed details": [
-        "stay tab"
+        "stay tab, riveted at the lid's middle, its nose over the opening"
       ]
     },
     "variants": {
@@ -267,18 +280,65 @@
         "height": 134,
         "era": "1990s to now"
       },
-      "stay tab": {
+      "early stay tab": {
+        "neck top diameter": 57,
         "era": "about 1975 to 2000"
       },
       "pull ring": {
         "era": "about 1965 to late 1970s",
         "material": "steel",
-        "neck top diameter": 62
+        "neck top diameter": 62,
+        "foot diameter": {
+          "ratio": 1
+        },
+        "foot rise": {
+          "ratio": 0
+        },
+        "dome depth": {
+          "ratio": 0.09
+        },
+        "ring diameter": {
+          "anchor": 22
+        },
+        "ring hole": {
+          "anchor": 16
+        },
+        "without": [
+          "stay tab"
+        ],
+        "loose parts": [
+          "pull ring, riveted to the nose of the tear strip at the lid's middle"
+        ]
       },
       "flat top": {
         "era": "about 1935 to early 1960s",
         "material": "steel",
-        "neck height": 0
+        "neck height": 0,
+        "neck top diameter": {
+          "ratio": 1,
+          "of": "body diameter"
+        },
+        "foot diameter": {
+          "ratio": 1
+        },
+        "foot rise": {
+          "ratio": 0
+        },
+        "dome depth": {
+          "ratio": 0.09
+        },
+        "punched hole width": {
+          "anchor": 15
+        },
+        "punched hole length": {
+          "anchor": 12
+        },
+        "without": [
+          "stay tab"
+        ],
+        "fixed details": [
+          "punched holes, two, at the front and back of the lid against the rim, only when opened"
+        ]
       }
     },
     "each variant": [
@@ -286,7 +346,7 @@
       "opened"
     ],
     "picks": {
-      "lid design": "2 or 3 designs within an era"
+      "lid design": "small oval opening, teardrop opening, or wide pear-shaped mouth"
     },
     "switches": [],
     "damage": [
@@ -303,6 +363,11 @@
       "tab"
     ],
     "labels": true,
-    "exceptions": {}
+    "exceptions": {
+      "hero angle": {
+        "turn": 20,
+        "tilt": 60
+      }
+    }
   }
 }

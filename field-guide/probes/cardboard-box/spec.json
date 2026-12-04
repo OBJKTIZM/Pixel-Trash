@@ -1,14 +1,14 @@
 {
   "spec": "library/docs/specs/cardboard-box.md",
-  "status": "draft 0.1, 2026-12-04",
+  "status": "draft 0.4, 2026-12-04",
   "read": "2026-12-04",
-  "head": "8d271e8",
-  "specCommit": "8da4283",
-  "specSaved": false,
+  "head": "164d0af",
+  "specCommit": "55b9e32",
+  "specSaved": true,
   "sharedSaved": {
-    "library/docs/shared-lists.md": false,
-    "library/docs/map.md": false,
-    "library/docs/specs/template.md": false
+    "library/docs/shared-lists.md": true,
+    "library/docs/map.md": true,
+    "library/docs/specs/template.md": true
   },
   "classes": {
     "medium moving box": {
@@ -126,12 +126,13 @@
       "turn": 20,
       "tilt": 30
     },
-    "damageFactor": 2
+    "damageFactor": 2,
+    "glassFactor": 1.5
   },
   "facts": {
-    "format": 3,
+    "format": 5,
     "name": "Cardboard box",
-    "status": "draft 0.1, 2026-12-04",
+    "status": "draft 0.4, 2026-12-04",
     "reference": "cardboard-box-reference.md",
     "also called": [
       "shipping box",
@@ -165,7 +166,10 @@
     },
     "shape": {
       "complexity": "single shape",
-      "recipe": "folded sheet, as a regular slotted box (FEFCO 0201)",
+      "recipe": {
+        "name": "folded sheet",
+        "style": "FEFCO 0201"
+      },
       "sizes": {
         "length": {
           "anchor": 460,
@@ -195,21 +199,39 @@
             8
           ]
         },
-        "flap length": {
-          "ratio": 0.5,
-          "of": "width"
-        },
         "tape width": {
           "anchor": 48,
           "range": [
             36,
             72
           ]
+        },
+        "handle hole length": {
+          "anchor": 89,
+          "range": [
+            76,
+            114
+          ]
+        },
+        "handle hole height": {
+          "anchor": 25,
+          "range": [
+            19,
+            38
+          ]
+        },
+        "handle hole drop": {
+          "anchor": 64,
+          "range": [
+            51,
+            76
+          ]
         }
       },
       "loose parts": [],
       "fixed details": [
-        "glued corner joint"
+        "glued corner joint, a strip down one back corner where the sheet's end flap is glued",
+        "corrugated edges, the wavy board seen at every cut edge and slot"
       ]
     },
     "variants": {
@@ -230,7 +252,10 @@
       "small shipping box": {
         "length": 305,
         "width": 215,
-        "height": 200
+        "height": 200,
+        "without": [
+          "handle holes"
+        ]
       },
       "appliance box": {
         "length": 914,
@@ -241,12 +266,12 @@
     },
     "each variant": [
       "taped shut",
-      "flaps open",
+      "flaps open at 110 degrees",
       "broken down flat"
     ],
     "picks": {},
     "switches": [
-      "handle holes",
+      "handle holes, one through the middle of each short side, near the top",
       "tape"
     ],
     "damage": [

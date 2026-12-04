@@ -1,14 +1,14 @@
 {
   "spec": "library/docs/specs/beer-bottle.md",
-  "status": "draft 0.1, 2026-12-04",
+  "status": "draft 0.5, 2026-12-04",
   "read": "2026-12-04",
-  "head": "8d271e8",
-  "specCommit": "8da4283",
-  "specSaved": false,
+  "head": "164d0af",
+  "specCommit": "55b9e32",
+  "specSaved": true,
   "sharedSaved": {
-    "library/docs/shared-lists.md": false,
-    "library/docs/map.md": false,
-    "library/docs/specs/template.md": false
+    "library/docs/shared-lists.md": true,
+    "library/docs/map.md": true,
+    "library/docs/specs/template.md": true
   },
   "classes": {
     "longneck 12 oz": {
@@ -118,12 +118,13 @@
       "turn": 20,
       "tilt": 30
     },
-    "damageFactor": 2
+    "damageFactor": 2,
+    "glassFactor": 1.5
   },
   "facts": {
-    "format": 3,
+    "format": 5,
     "name": "Beer bottle",
-    "status": "draft 0.1, 2026-12-04",
+    "status": "draft 0.5, 2026-12-04",
     "reference": "beer-bottle-reference.md",
     "also called": [
       "longneck",
@@ -156,7 +157,10 @@
     },
     "shape": {
       "complexity": "single shape",
-      "recipe": "spun profile, with a crown finish on top",
+      "recipe": {
+        "name": "spun profile",
+        "top": "crown finish"
+      },
       "rings": 8,
       "sizes": {
         "body diameter": {
@@ -174,21 +178,44 @@
           ]
         },
         "body height": {
-          "anchor": 120,
+          "ratio": 0.52,
           "range": [
-            70,
-            190
-          ]
+            0.5,
+            0.65
+          ],
+          "of": "height"
         },
         "shoulder length": {
-          "anchor": 25,
+          "ratio": 0.11,
           "range": [
-            12,
-            50
+            0.09,
+            0.16
+          ],
+          "of": "height"
+        },
+        "neck base width": {
+          "anchor": 32,
+          "range": [
+            28,
+            45
+          ]
+        },
+        "neck top width": {
+          "anchor": 23,
+          "range": [
+            21,
+            25
           ]
         },
         "finish diameter": {
           "anchor": 26
+        },
+        "finish height": {
+          "anchor": 6,
+          "range": [
+            5,
+            8
+          ]
         },
         "glass wall": {
           "anchor": 3,
@@ -200,27 +227,47 @@
       },
       "loose parts": [],
       "fixed details": [
-        "crown finish"
+        "crown finish, a thick lip ring at the top",
+        "body label, a band round the middle two thirds of the body"
       ]
     },
     "variants": {
-      "longneck 12 oz": {},
+      "longneck 12 oz": {
+        "shoulder": "rounded"
+      },
       "stubby": {
         "body diameter": 66,
         "height": 157,
-        "body height": 100,
-        "shoulder length": 15
+        "body height": {
+          "ratio": 0.64
+        },
+        "shoulder length": {
+          "ratio": 0.1
+        },
+        "neck base width": 40,
+        "shoulder": "rounded"
       },
       "bomber 22 oz": {
         "body diameter": 74,
         "height": 280,
-        "body height": 150
+        "body height": {
+          "ratio": 0.54
+        },
+        "shoulder length": {
+          "ratio": 0.15
+        },
+        "shoulder": "long and sloped"
       },
       "forty 40 oz": {
         "body diameter": 95,
         "height": 300,
-        "body height": 175,
-        "shoulder length": 40
+        "body height": {
+          "ratio": 0.58
+        },
+        "shoulder length": {
+          "ratio": 0.13
+        },
+        "shoulder": "long and sloped"
       }
     },
     "each variant": [
@@ -230,7 +277,9 @@
     "picks": {
       "shoulder": "rounded or long and sloped"
     },
-    "switches": [],
+    "switches": [
+      "neck label, a band round the middle half of the neck"
+    ],
     "damage": [
       "chipped",
       "cracked",

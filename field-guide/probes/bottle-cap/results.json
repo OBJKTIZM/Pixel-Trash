@@ -1,0 +1,406 @@
+{
+  "spec": {
+    "file": "library/docs/specs/bottle-cap.md",
+    "status": "draft 0.2, 2026-12-04",
+    "specCommit": "55b9e32",
+    "head": "164d0af",
+    "specSaved": true,
+    "sharedSaved": {
+      "library/docs/shared-lists.md": true,
+      "library/docs/map.md": true,
+      "library/docs/specs/template.md": true
+    }
+  },
+  "models": [
+    {
+      "variant": "26 mm",
+      "state": "crimped",
+      "material": [
+        "steel",
+        "hard plastic"
+      ],
+      "triangles": 80,
+      "budget": {
+        "class": "tiny",
+        "lo": 20,
+        "hi": 100,
+        "texture": 128,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "texture": 128,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "painted steel"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 7.02,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "crimped diameter",
+            "want": 28.89,
+            "corners": 28.89,
+            "flats": 26.69,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "inside diameter",
+            "want": 27,
+            "corners": 27,
+            "flats": 24.94,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 6,
+            "got": 6,
+            "pass": true
+          },
+          {
+            "name": "shoulder radius",
+            "want": 2,
+            "got": 2,
+            "pass": true
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "body 40",
+        "inner face 32",
+        "liner 8"
+      ]
+    },
+    {
+      "variant": "26 mm",
+      "state": "unused",
+      "material": [
+        "steel",
+        "hard plastic"
+      ],
+      "triangles": 80,
+      "budget": {
+        "class": "tiny",
+        "lo": 20,
+        "hi": 100,
+        "texture": 128,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "texture": 128,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "painted steel"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 7.02,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "uncrimped diameter",
+            "want": 32,
+            "corners": 32,
+            "flats": 29.56,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "inside diameter",
+            "want": 27,
+            "corners": 27,
+            "flats": 24.94,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 6,
+            "got": 6,
+            "pass": true
+          },
+          {
+            "name": "shoulder radius",
+            "want": 2,
+            "got": 2,
+            "pass": true
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "body 40",
+        "inner face 32",
+        "liner 8"
+      ]
+    },
+    {
+      "variant": "29 mm",
+      "state": "crimped",
+      "material": [
+        "steel",
+        "hard plastic"
+      ],
+      "triangles": 80,
+      "budget": {
+        "class": "tiny",
+        "lo": 20,
+        "hi": 100,
+        "texture": 128,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "texture": 128,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "painted steel"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 7.92,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "crimped diameter",
+            "want": 32.1,
+            "corners": 32.1,
+            "flats": 29.66,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "inside diameter",
+            "want": 30,
+            "corners": 30,
+            "flats": 27.72,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 6,
+            "got": 6,
+            "pass": true
+          },
+          {
+            "name": "shoulder radius",
+            "want": 2,
+            "got": 2,
+            "pass": true
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "body 40",
+        "inner face 32",
+        "liner 8"
+      ]
+    },
+    {
+      "variant": "29 mm",
+      "state": "unused",
+      "material": [
+        "steel",
+        "hard plastic"
+      ],
+      "triangles": 80,
+      "budget": {
+        "class": "tiny",
+        "lo": 20,
+        "hi": 100,
+        "texture": 128,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "texture": 128,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "painted steel"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 7.92,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "uncrimped diameter",
+            "want": 35,
+            "corners": 35,
+            "flats": 32.34,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "inside diameter",
+            "want": 30,
+            "corners": 30,
+            "flats": 27.72,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 6,
+            "got": 6,
+            "pass": true
+          },
+          {
+            "name": "shoulder radius",
+            "want": 2,
+            "got": 2,
+            "pass": true
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "body 40",
+        "inner face 32",
+        "liner 8"
+      ]
+    }
+  ],
+  "damaged": [
+    {
+      "damage": "bent",
+      "variant": "26 mm",
+      "triangles": 128,
+      "budget": {
+        "class": "tiny",
+        "lo": 20,
+        "hi": 200,
+        "texture": 128,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 11300,
+        "onlyWhole": 0,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "bent",
+      "variant": "29 mm",
+      "triangles": 128,
+      "budget": {
+        "class": "tiny",
+        "lo": 20,
+        "hi": 200,
+        "texture": 128,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 11300,
+        "onlyWhole": 0,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "flattened",
+      "variant": "26 mm",
+      "triangles": 80,
+      "budget": {
+        "class": "tiny",
+        "lo": 20,
+        "hi": 200,
+        "texture": 128,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 11300,
+        "onlyWhole": 0,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "flattened",
+      "variant": "29 mm",
+      "triangles": 80,
+      "budget": {
+        "class": "tiny",
+        "lo": 20,
+        "hi": 200,
+        "texture": 128,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 11300,
+        "onlyWhole": 0,
+        "onlyDamaged": 0
+      },
+      "layoutPass": true
+    }
+  ],
+  "ranges": {
+    "tested": 4,
+    "broken": 0,
+    "examples": []
+  },
+  "views": {
+    "sheet": {
+      "models": 4
+    },
+    "sheetDamaged": {
+      "models": 2
+    },
+    "near": {
+      "pixelsTall": 37,
+      "distance": 0.6,
+      "judgedAt": 0.6
+    },
+    "far": {
+      "pixelsTall": 2.2,
+      "distance": 10,
+      "judgedAt": 0.6
+    }
+  },
+  "errors": []
+}
