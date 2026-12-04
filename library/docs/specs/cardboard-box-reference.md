@@ -16,17 +16,17 @@ The box trade names its styles with codes. FEFCO 0201, called a regular slotted 
 
 Box sizes are measured inside the box, length by width by height, as the trade does (B). The longest outside side is a few millimeters more, which doesn't change any size class.
 
-| Size | Value | Status | Source |
-|---|---|---|---|
-| Small moving box | 16 3/8 × 12 5/8 × 12 5/8 in (416 × 321 × 321 mm) | proposed | C |
-| Medium moving box | 18 1/8 × 18 × 16 in (460 × 457 × 406 mm) | proposed | C |
-| Large moving box | 18 × 18 × 24 in (457 × 457 × 610 mm) | proposed | C |
-| Extra-large moving box | 24 × 18 × 24 in (610 × 457 × 610 mm) | proposed | C |
-| Small shipping box | 305 × 215 × 200 mm | proposed | D |
-| Appliance box | About 914 × 864 × 1829 mm, for a fridge | unchecked | None found |
-| Board, single wall | B flute about 3 mm, C flute about 4 mm | proposed | E |
-| Board, double wall | About 7 mm | proposed, estimated from B plus C | E |
-| Packing tape | 48 mm (the 2 in roll) | proposed | Common roll width |
+| Size | Value | Where measured | Status | Source |
+|---|---|---|---|---|
+| Small moving box | 16 3/8 × 12 5/8 × 12 5/8 in (416 × 321 × 321 mm) | Inside | proposed | C |
+| Medium moving box | 18 1/8 × 18 × 16 in (460 × 457 × 406 mm) | Inside | proposed | C |
+| Large moving box | 18 × 18 × 24 in (457 × 457 × 610 mm) | Inside | proposed | C |
+| Extra-large moving box | 24 × 18 × 24 in (610 × 457 × 610 mm) | Inside | proposed | C |
+| Small shipping box | 305 × 215 × 200 mm | Inside | proposed | D |
+| Appliance box | About 914 × 864 × 1829 mm, for a fridge | Inside | unchecked | None found |
+| Board, single wall | B flute about 3 mm, C flute about 4 mm | Board thickness | proposed | E |
+| Board, double wall | About 7 mm | Board thickness | proposed, estimated from B plus C | E |
+| Packing tape | 48 mm (the 2 in roll) | Tape width | proposed | Common roll width |
 
 ## Sources
 

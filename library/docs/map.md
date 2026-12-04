@@ -56,7 +56,7 @@ How they connect:
 
 ### 3. Specs
 - **Agreed 2026-12-03:** a spec's facts sit in a YAML block at the top of its page, and the prose below explains them. A fact is written once, in the block. A script, [tools/check.py](../tools/check.py), checks every block against the spec rules and the shared lists. Why: a script, the browser and an AI builder can read exact values, and mistakes get caught at 1K specs ([research](../research/data-tooling.md)).
-- **Proposed (2026-12-03):** one page per object on the [template](specs/template.md), with one screen of facts and a short page of prose. The facts: identity, tags, shape (complexity, recipe, sizes with anchors and ranges, parts), variants, picks and switches, damage and looks, exceptions. The prose: what it is, must-haves, shape notes, goes together, references, exceptions, open. The field names, the era wording and how a variant overrides its object are on the template. The examples so far are the [drink can](specs/drink-can.md), the [beer bottle](specs/beer-bottle.md) and the [cardboard box](specs/cardboard-box.md). Research and reasons go in a separate reference file, like [specs/drink-can-reference.md](specs/drink-can-reference.md).
+- **Proposed (2026-12-03):** one page per object on the [template](specs/template.md), with one screen of facts and a short page of prose. The facts: identity, tags, shape (complexity, recipe, sizes with anchors and ranges, parts), variants, picks and switches, damage and looks, exceptions. The prose: what it is, must-haves, shape notes, goes together, references, exceptions, open. The field names, the era wording and how a variant overrides its object are on the template. The examples so far are the [drink can](specs/drink-can.md), the [beer bottle](specs/beer-bottle.md), the [cardboard box](specs/cardboard-box.md) and the [filled trash bag](specs/filled-trash-bag.md). Research and reasons go in a separate reference file, like [specs/drink-can-reference.md](specs/drink-can-reference.md).
 - **Proposed:** a spec writes only what is true of that object. How its materials break and age, and its size class's budget, come from the [shared lists](shared-lists.md); the spec lists only exceptions. Tags the database can work out are left out.
 - **Proposed:** a spec carries one status line and an Open list, not a mark on every line. The agreed, proposed and open marks stay here in the map.
 - **Proposed rules for every object** (written once here, so specs don't repeat them):
@@ -77,6 +77,7 @@ How they connect:
   - Designs that differ only between makers, like can lids, are a choice inside the recipe.
 - **Leaning:** labels are their own axis, apart from looks.
 - **Agreed 2026-12-02:** a pile is one object only if it reads as one lump; piles built from objects are made by a pile builder ([catalog.md](catalog.md), rule 5).
+- **Proposed (2026-12-04, from the filled trash bag):** the size class should come from the outline only. The check now takes it from the largest anchor, which can be a size that isn't the outline: the bag's flat length, the box's inside sizes. Either mark which sizes are outside sizes, or have the check skip the others.
 - **Open:** which fields are required, and how many looks one object may have.
 
 ### 4. Shared lists
@@ -89,6 +90,7 @@ How they connect:
 - **Proposed:** a short list of recipes shared by many objects, such as a profile spun around an axis for cups, cans and bottles. Each covers steps, measurements, ratios, style rules and prompts.
 - **Proposed (2026-12-03):** a spec and its recipe together are the object's generator. The spec names what can change: sizes, picks, switches, damage and looks, and which combinations are real. Untested until one spec is run through a recipe.
 - **Proposed (2026-12-04, from the beer bottle and cardboard box):** two recipes are named so far. A spun profile covers the can and the bottle, with a choice of what sits on top (a lid or a crown finish). A folded sheet covers the box, named by its trade style code (FEFCO 0201). Two objects needing no new recipe is the first sign the shared recipes hold.
+- **Proposed (2026-12-04, from the filled trash bag):** a third recipe, the soft lump: a squashed sphere gathered into a tied neck, with folds in the normal map and contents shown only as bulges. It varies by a few hand-described lumps rather than many sizes. It could also cover the sandbag, flour sack, cement bag and bulk sack.
 - **Open:** the list of recipes, the list of shared details (knobs, handles, vents), and how a prompt is assembled from a spec.
 
 ### 6. Presentation
@@ -119,6 +121,7 @@ Research, [card-sort.md](card-sort.md) and the archive sit to the side. Nothing 
 | Only about this object | The spec, or its reference file |
 | True because of material or size | [shared-lists.md](shared-lists.md) |
 | True of every spec | The template, or part 3 of this map |
+| About recipes | Part 5 of this map |
 | About a word | [words.md](../../docs/words.md) |
 | A change of direction | [goals.md](goals.md), What changed |
 
@@ -130,7 +133,7 @@ Research, [card-sort.md](card-sort.md) and the archive sit to the side. Nothing 
 
 1. **Purpose and map:** done enough to work from
 2. **Catalog and collections:** the catalog is drafted; collections are not started
-3. **Specs** (here now): one spec written, three more next, one per complexity
+3. **Specs** (here now): written one by one with the [spec playbook](specs/README.md). Part 3 names the examples so far
 4. Recipes
 5. Individual objects, group by group
 

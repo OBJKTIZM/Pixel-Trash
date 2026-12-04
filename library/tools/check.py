@@ -97,9 +97,10 @@ def shared_lists():
     text = SHARED.read_text(encoding="utf-8")
     materials = {m.lower() for m in first_column(section(text, "Materials"))}
     complexity = {c.lower() for c in first_column(section(text, "Complexity"))}
-    dmg_lines = [l for l in section(text, "Damage shapes").splitlines()
-                 if l and not l.startswith("Names")]
-    damage = {d.strip().rstrip(".").lower() for d in " ".join(dmg_lines).split(",") if d.strip()}
+    # the list is the first paragraph after the "Names ..." line; notes below it are not names
+    paras = [p.strip() for p in section(text, "Damage shapes").split("\n\n") if p.strip()]
+    dmg_list = next((p for p in paras if not p.startswith("Names")), "")
+    damage = {d.strip().rstrip(".").lower() for d in dmg_list.split(",") if d.strip()}
     classes = []
     for row in [l for l in section(text, "Size classes").splitlines() if l.startswith("|")][2:]:
         cells = [c.strip() for c in row.split("|")[1:-1]]
@@ -277,10 +278,15 @@ def check(path, lists, groups):
     return problems, notes
 
 
+def spec_paths():
+    """Every spec file: skips the template, the specs README and reference files."""
+    return sorted(p for p in SPECS.glob("*.md")
+                  if p.name not in ("template.md", "README.md") and not p.name.endswith("-reference.md"))
+
+
 def main():
     lists, groups = shared_lists(), catalog()
-    paths = sorted(p for p in SPECS.glob("*.md")
-                   if p.name != "template.md" and not p.name.endswith("-reference.md"))
+    paths = spec_paths()
     total = 0
     for path in paths:
         problems, notes = check(path, lists, groups)

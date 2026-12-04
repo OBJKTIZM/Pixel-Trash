@@ -12,6 +12,8 @@ After editing a spec, run `python3 library/tools/check.py`.
 
 - **Words.** Values are plain words, in lower case. Materials, complexity and damage must match the [shared lists](../shared-lists.md); the check says when one doesn't.
 - **Sizes** are in mm. `anchor` is a real size rounded to 1 mm. `range` is where the generator may go, and its ends can name another size (`[48, body diameter]`). A size can be a share of another instead: `{ratio: 0.73, of: body diameter}`.
+- **Sizes that aren't the outline.** *Proposed 2026-12-04, from the filled trash bag.* When the only real sizes are of something else, like a bag laid flat before it is filled, anchor those and give the outline as ratios of them. Say on the sizes line which sizes are which. The check takes the size class from the largest anchor, so it may then read the class from a size that isn't the outline.
+- **Irregular objects** describe their few hand-made shapes as a pick (like `lump`), one short phrase each, and explain each in the prose under Shape. *Proposed 2026-12-04, from the filled trash bag; a field of their own may be better.*
 - **Eras** read like speech, in one of these forms: `1990s to now`, `about 1965 to late 1970s`, `early 1960s`. Words allowed: about, early, mid, late, now.
 - **Variants** write only what differs from the object: sizes, era, material. A size equal to the object's anchor is left out; the check flags it. Leave out "variants" when there are no standard sizes, and the ranges do the work.
 - **Leave out derived tags**, like size class, form, burnable or rusts. The check works them out.
