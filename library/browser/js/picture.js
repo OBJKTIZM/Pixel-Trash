@@ -4,7 +4,7 @@
 // Along the top right, a column of icons: the surface (textured, gray or wire), the sizes, and the view.
 // In the bottom right corner, the info icon, and above it, while it is on, what you are looking at, a line each.
 import { state } from './state.js';
-import { specOf, versionNames } from './specs.js';
+import { specOf, versionNames, shapeOf } from './specs.js';
 import { modelFor, loadedViewer, withViewer } from './models.js';
 
 const VIEWS = ['Front', 'Side', 'Top'];   // one button steps through them
@@ -74,7 +74,7 @@ export function showPicture(picture) {
   nameVersion();
   markTools();
   const mine = ++asked;
-  modelFor(state.object).then(model => {
+  modelFor(state.object, state.version, shapeOf(state.object)).then(model => {
     if (mine !== asked || picture !== current || !picture.isConnected) return;
     picture.classList.toggle('has-model', !!model.source);
     picture.querySelector('.picture-note').replaceChildren(...(model.notes || []).map(line => Object.assign(document.createElement('span'), { textContent: line })));
@@ -136,6 +136,7 @@ function countTriangles() {
   const count = current?.querySelector('.triangle-count');
   const triangles = loadedViewer()?.triangles();
   if (count) count.textContent = triangles && current.classList.contains('has-model') ? triangles.toLocaleString() + ' triangles' : '';
+  document.dispatchEvent(new Event('picture-changed'));   // the Shape tab shows the count against the budget
 }
 
 // A click on one of the tools, wherever the picture is.

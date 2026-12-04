@@ -1388,6 +1388,81 @@ a {
 }
 
 
+/* Stand-ins (js/shape.js): controls the spec gives but no probe builds from yet. Shown, in the fainter
+   gray, and plainly off. */
+.stand-ins .slider-name,
+.stand-ins .slider b,
+.stand-ins .facts dt,
+.stand-ins .facts dd,
+.choice-row.off .format-choice button {
+  color: var(--faint);
+}
+
+.choice-row.off .format-choice button.on {
+  color: var(--mute);
+}
+
+.stand-ins .slider-off,
+.stand-ins .slider-mark {
+  display: none;
+}
+
+.note.stand-in {
+  margin: 0 0 8px;
+}
+
+.card.stand-ins:has(> .note.stand-in:first-child) {
+  padding-top: 14px;
+}
+
+/* A pick or a switch: its name, then its options in a row */
+.choice-row {
+  display: grid;
+  grid-template-columns: clamp(96px, 36%, 132px) minmax(0, 1fr);
+  column-gap: 14px;
+  align-items: baseline;
+  padding: 7px 0;
+  font-size: var(--text-size);
+}
+
+.choice-row .format-choice {
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+
+.format-choice button:disabled {
+  cursor: default;
+}
+
+.format-choice.presets {
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+/* The triangles: this model's count on the size class's budget, read only */
+.budget .slider-range {
+  opacity: 1;
+}
+
+.budget.over b {
+  color: var(--ink);
+}
+
+.budget.over b::after {
+  content: ' over';
+  color: var(--mute);
+  font-weight: 400;
+}
+
+.note.budget-note,
+.note.facts-from {
+  margin: 14px 0 0;
+}
+
+.note.facts-from {
+  padding-left: 16px;
+}
+
 /* ---------- Export: the model, then the spec ---------- */
 
 .facts {

@@ -5,7 +5,8 @@
 import { groups, objectById, escapeHtml, editorLink } from './catalog.js';
 import { state, el, searching } from './state.js';
 import { reducedMotion, SLIDE } from './util.js';
-import { specOf, versionText, sizesOf, changedCount, specMarkdown } from './specs.js';
+import { specOf, versionText, changedCount, specMarkdown } from './specs.js';
+import { fillShape, onShapeInput, onShapeClick } from './shape.js';
 import { tileFor } from './gallery.js';
 import { matchedObjects, fitQuery } from './results.js';
 import { openObject, onObjectClick, versionsHtml, fitName, ICON_CLOSE, showPeekModel } from './object.js';
@@ -290,79 +291,40 @@ function renderTab() {
   if (!body || !state.object) return;
   const object = state.object, spec = specOf(object);
   body.className = 'tab-body' + (spec.isTemplate ? ' is-template' : '');
-  body.innerHTML = tab === 'versions' ? versionsHtml(spec) : tab === 'shape' ? shapeHtml(object, spec) : exportHtml(object, spec);
+  body.innerHTML = tab === 'versions' ? versionsHtml(spec) : tab === 'shape' ? '' : exportHtml(object, spec);
+  if (tab === 'shape') fillShape(body);
   if (tab === 'versions') pictureTiles(body);
 }
 
 // A version was picked: the Export tab names it, so it is drawn again.
 export function versionPicked() {
   if (state.fullOpen) showPicture(page.querySelector('.viewport'));
-  if (state.fullOpen && tab === 'export') renderTab();
+  if (state.fullOpen && (tab === 'export' || tab === 'shape')) renderTab();
   if (state.fullOpen && tab === 'versions') pictureTiles(part('tab-body'));   // each tile shows the open version with one choice changed
 }
 
 
-// ---- Shape: the spec's sizes as sliders. Nothing is made yet: they show what a generator could be asked for.
+// ---- Shape: built from the spec's facts, in js/shape.js. A slider's drag changes the panel in place and
+// builds the model again, at most once a frame.
 
-// One row: the name, a thin line with a circle on it, and the value. --at is where the standard sits on the
-// line and --v where the circle is, both from 0 to 1; the line is lit between the two.
-function sliderHtml(key, label, value, low, high, standard, disabled, unmarked) {
-  const step = high - low <= 20 ? .5 : 1;
-  const along = number => (number - low) / (high - low);
-  const marked = !disabled && !unmarked;
-  return `<div class="slider${marked ? '' : ' unmarked'}" style="--at:${along(standard)};--v:${along(value)}">
-    <span class="slider-name">${escapeHtml(label)}</span>
-    <div class="slider-track">${marked ? `<i class="slider-off"></i><i class="slider-mark" title="Standard ${standard}"></i>` : ''}<input type="range" data-size="${key}" min="${low}" max="${high}" step="${step}" value="${value}"${disabled ? ' disabled' : ''} aria-label="${escapeHtml(label)}">${disabled ? '' : `<div class="slider-range"><span>${low}</span><span>${high}</span></div>`}</div>
-    <b${value !== standard ? ' class="changed"' : ''} data-value-of="${key}">${disabled ? '—' : value}</b></div>`;
-}
+page.addEventListener('input', onShapeInput);
 
-const resetButton = count => `<button data-reset>Back to standard (${count})</button>`;
-
-function shapeHtml(object, spec) {
-  const shape = state.shapes[object.id] || {};
-  const sizes = sizesOf(spec);
-
-  if (spec.isTemplate) {
-    return `<div class="section-head">Sizes</div><section class="card">${sizes.map(size => sliderHtml(size.row, size.name, 50, 0, 100, 50, true)).join('')}</section>
-    <section class="card">${sliderHtml('triangles', 'Triangles', 50, 0, 100, 50, true)}</section>`;
+let redrawing = false;
+document.addEventListener('shape-changed', ({ detail }) => {
+  if (!state.fullOpen) return;
+  if (detail.version) {
+    // A preset was chosen, or the sizes went back to standard: the version's name, the picture and the panel
+    nameVersion();
+    showPicture(page.querySelector('.viewport'));
+    renderTab();
+    return;
   }
-
-  const changed = changedCount(object);
-  const sliders = sizes.filter(size => size.slides).map(size => sliderHtml(size.row, size.name, shape[size.row] ?? size.standard, size.low, size.high, size.standard));
-  const fixed = sizes.filter(size => !size.slides);
-  const fixedList = fixed.length ? `<dl class="facts fixed-sizes">${fixed.map(size => `<dt>${escapeHtml(size.name)}</dt><dd>${escapeHtml([size.standardText, size.rangeText].filter(Boolean).join(', '))}</dd>`).join('')}</dl>` : '';
-  // The size class gives a range of triangles but no standard yet, so this slider starts in the middle, unmarked.
-  const [fewest, middle, most] = spec.triangleRange || [];
-  const triangles = spec.triangleRange ? `<section class="card">${sliderHtml('triangles', 'Triangles', shape.triangles ?? middle, fewest, most, middle, false, true)}</section>` : '';
-
-  return `<div class="section-head">Sizes, mm${changed ? resetButton(changed) : ''}</div><section class="card">
-    ${sliders.join('')}
-    ${fixedList}</section>
-    ${triangles}`;
-}
-
-// Moving a slider changes only its own value and the count, so the drag is never interrupted.
-page.addEventListener('input', e => {
-  const slider = e.target.closest('input[data-size]');
-  if (!slider || !state.object) return;
-  const object = state.object, spec = specOf(object);
-  const key = slider.dataset.size, value = +slider.value;
-  slider.closest('.slider').style.setProperty('--v', (value - slider.min) / (slider.max - slider.min));
-  const forTriangles = key === 'triangles';
-  (state.shapes[object.id] ??= {})[forTriangles ? key : +key] = value;
-
-  const standard = forTriangles ? spec.triangleRange[1] : sizesOf(spec)[+key].standard;
-  const shownValue = page.querySelector(`[data-value-of="${key}"]`);
-  if (shownValue) {
-    shownValue.textContent = value;
-    shownValue.classList.toggle('changed', value !== standard);
-  }
-  const changed = changedCount(object);
-  const head = page.querySelector('.section-head');
-  if (head) {
-    head.querySelector('[data-reset]')?.remove();
-    if (changed) head.insertAdjacentHTML('beforeend', resetButton(changed));
-  }
+  if (redrawing) return;
+  redrawing = true;
+  requestAnimationFrame(() => {
+    redrawing = false;
+    showPicture(page.querySelector('.viewport'));
+  });
 });
 
 
@@ -370,7 +332,7 @@ page.addEventListener('input', e => {
 
 function exportHtml(object, spec) {
   const changed = changedCount(object);
-  const triangles = state.shapes[object.id]?.triangles ?? spec.triangleRange?.[1];
+  const triangles = spec.triangleRange ? `${spec.triangleRange[0]} to ${spec.triangleRange[2]}` : null;
   const texture = spec.texture || '—';
   const formats = FORMATS.map(format => `<button data-format="${format}"${format === state.format ? ' class="on"' : ''}>${format}</button>`).join('');
   const unavailable = spec.isTemplate ? ' disabled' : '';
@@ -444,11 +406,7 @@ page.addEventListener('click', e => {
     renderTab();
     return;
   }
-  if (on('[data-reset]')) {
-    delete state.shapes[object.id];
-    renderTab();
-    return;
-  }
+  if (onShapeClick(e)) return;
   if (on('[data-download-spec]')) {
     downloadSpec(object);
     return;

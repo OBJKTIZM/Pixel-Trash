@@ -41,7 +41,7 @@ export function openObject(object, tile) {
   state.openTile = tile || tileFor(object);
   enterObjectStep();   // one step in the browser's history, so its back button, or a swipe, closes it
   writeAddress();
-  if (state.version?.object !== object) state.version = { object, variant: 0, damage: 0, look: 0 };
+  if (state.version?.object !== object) state.version = { object, variant: 0, damage: 0, look: 0, state: null };
 
   showPeek(previous);
   markSelected();

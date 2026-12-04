@@ -43,26 +43,28 @@ export function sizesOf(spec) {
   });
 }
 
-// How many sliders have been moved off the standard.
+// What was changed in the Shape tab for the object's chosen variant: {variant, sizes, picks, switches},
+// sizes by name in mm. Null when nothing was, or when it was changed on another variant.
+export function shapeOf(object) {
+  const shape = state.shapes[object.id];
+  return shape && shape.variant === state.version?.variant ? shape : null;
+}
+
+// How many sizes, picks and switches have been moved off the standard.
 export function changedCount(object) {
-  const shape = state.shapes[object.id] || {};
-  const spec = specOf(object);
-  let count = 0;
-  for (const size of sizesOf(spec)) {
-    if (size.slides && shape[size.row] !== undefined && shape[size.row] !== size.standard) count++;
-  }
-  if (spec.triangleRange && shape.triangles !== undefined && shape.triangles !== spec.triangleRange[1]) count++;
-  return count;
+  const shape = shapeOf(object);
+  return shape ? Object.keys(shape.sizes).length + Object.keys(shape.picks).length + Object.keys(shape.switches).length : 0;
 }
 
 // What was chosen here: the version, any sizes moved, the triangles and the format.
 function chosenHere(object, spec) {
-  const shape = state.shapes[object.id] || {};
-  const sizes = sizesOf(spec).filter(size => size.slides).map(size => size.name + ' ' + (shape[size.row] ?? size.standard)).join(', ');
+  const shape = shapeOf(object);
+  const sizes = Object.entries(shape?.sizes || {}).map(([name, value]) => `${name} ${Math.round(value * 10) / 10}`).join(', ');
+  const [fewest, , most] = spec.triangleRange || [];
   return [
-    `Version: ${versionText(spec)}`,
-    `Sizes, mm: ${sizes || 'standard'}`,
-    `Triangles: ${shape.triangles ?? spec.triangleRange?.[1] ?? '—'}`,
+    `Version: ${versionText(spec)}${state.version?.state ? ', ' + state.version.state : ''}`,
+    `Sizes, mm: ${sizes ? 'the variant\'s, with ' + sizes : 'the variant\'s'}`,
+    `Triangles: ${spec.triangleRange ? `${fewest} to ${most}, from the size class` : '—'}`,
     `Format: ${state.format}`,
   ];
 }

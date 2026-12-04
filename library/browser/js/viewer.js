@@ -90,15 +90,16 @@ export function show(viewport, source, changed, settings = {}) {
     return;
   }
   load(source).then(loaded => {
-    if (wanted === key) place(key, loaded);
+    if (wanted === key) place(key, loaded, source);
   }, () => {
     if (wanted === key) clear();
   });
 }
 
-// A model's scene, loaded from its file or built, once.
+// A model's scene, loaded from its file or built, once. A "fresh" one, built for a slider's step, is not kept.
 function load(source) {
   if (!renderer) setUp();
+  if (source.fresh) return Promise.resolve().then(source.make);
   const key = typeof source === 'string' ? source : source.key;
   if (!loads.has(key)) {
     loads.set(key, (typeof source === 'string'
@@ -113,17 +114,33 @@ function load(source) {
   return loads.get(key);
 }
 
+// A fresh model is let go of once another takes its place: its geometry, materials and texture are freed.
+function letGo(old) {
+  if (!old?.fresh) return;
+  old.object.traverse(part => {
+    part.geometry?.dispose();
+    for (const material of [part.material, part.userData.material].flat()) {
+      material?.map?.dispose();
+      material?.dispose();
+    }
+  });
+}
+
 function clear() {
   root.clear();
+  letGo(model);
   model = null;
   drawSizes();
   onChange();
   if (renderer && host?.isConnected) renderer.clear();
 }
 
-// A new model: kept as loaded, with a gray and a wire stand-in ready for each part, and the camera fitted round it.
-function place(key, loaded) {
+// A new model: kept as loaded, with a gray and a wire stand-in ready for each part, and the camera fitted round
+// it. Models in the same frame (one variant, as its sizes or state change) keep the camera where it was,
+// moving back only to fit a bigger one, so a size changed in the Shape panel shows as the model growing.
+function place(key, loaded, source = {}) {
   root.clear();
+  if (model?.object !== loaded) letGo(model);
   root.add(loaded);
   const meshes = [];
   let triangles = 0;
@@ -139,7 +156,8 @@ function place(key, loaded) {
     meshes.push(part);
   });
   const box = new THREE.Box3().setFromObject(loaded);
-  model = { key, meshes, box, triangles: Math.round(triangles) };
+  const frame = source.frame && model?.frame === source.frame ? model.frameBox.clone().union(box) : box;
+  model = { key, object: loaded, fresh: !!source.fresh, frame: source.frame, frameBox: frame, meshes, box, triangles: Math.round(triangles) };
 
   const size = box.getSize(new THREE.Vector3());
   const ground = Math.max(size.x, size.z) * 1.5;
@@ -435,7 +453,7 @@ function frame(time) {
 // Draws the model as the camera is now.
 function draw() {
   // The camera stands far enough back for the whole model, whatever way it is turned.
-  aimAt(camera, model.box, at.yaw, at.pitch, at.zoom, showSizes ? 1.25 : 1);   // before the sizes are placed, which read it
+  aimAt(camera, model.frameBox, at.yaw, at.pitch, at.zoom, showSizes ? 1.25 : 1);   // before the sizes are placed, which read it
   shadow.visible = THREE.MathUtils.degToRad(at.pitch) > -.05;
   sizesOnScreen();
   renderer.render(scene, camera);

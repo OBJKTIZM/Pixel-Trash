@@ -30,7 +30,7 @@ const probeList = () => (probeNames ??= fetch(new URL('probes/index.json', docum
 
 // An object's probe: its spec.json and build.js, read once per page load. Null when it has none.
 const probes = new Map();
-function probeOf(object) {
+export function probeOf(object) {
   if (!probes.has(object.id)) {
     const name = object.id.replaceAll('_', '-');
     probes.set(object.id, probeList().then(async names => {
@@ -48,25 +48,44 @@ function probeOf(object) {
 
 // The probe's name for a choice: the same name, or one inside the other ("Early stay tab" is the probe's
 // "stay tab"). Undefined when the probe has none.
-const matching = (choice, names) => {
+export const matching = (choice, names) => {
   const wanted = plain(choice);
   return names.find(name => plain(name) === wanted) ?? names.find(name => wanted.includes(plain(name)) || plain(name).includes(wanted));
 };
 
-// The probe's model for a version, built once. The look isn't built: probes paint one placeholder look.
-// The state is the probe's first (sealed, taped shut): the browser doesn't offer states yet.
+// Whether a probe's build takes sizes from the Shape panel: its build.js says so with
+// `export const takesSizes = true`, and then build() reads `sizes`, {size name: mm}, on top of the variant's.
+export const takesSizes = probe => probe?.kit.takesSizes === true;
+
+// The probe's model for a version, and any sizes changed in the Shape panel. A standard model is built once
+// and kept; one with changed sizes is built each time and not kept, since a slider makes a new one at every
+// step. The look isn't built: probes paint one placeholder look. The state is the one chosen in the Shape
+// panel, or the variant's first (sealed, taped shut).
 const built = new Map();
-function probeModel(probe, object, version) {
+function probeModel(probe, object, version, shape) {
   const spec = specOf(object);
   const variant = probe.variants.length ? matching(nameOf(spec.variants[version.variant]), probe.variants) : null;
   const damageName = nameOf(spec.damage[version.damage]);
   const damage = version.damage === 0 ? null : matching(damageName, probe.kit.damages || []);
   if (variant === undefined || damage === undefined) return { missing: 'The probe doesn’t build this version' };
-  const state = probe.states[0];
-  const key = `probe:${probe.name}:${variant}:${state}:${damage}`;
+  const states = probe.spec.facts.variants?.[variant]?.['each variant'] || probe.states;
+  const state = (version.state && matching(version.state, states.filter(Boolean))) || states[0];
+  const sizes = takesSizes(probe) && shape?.sizes && Object.keys(shape.sizes).length ? shape.sizes : null;
+  const frame = `probe:${probe.name}:${variant}`;   // models that share a frame keep the camera's distance
+  const key = `${frame}:${state}:${damage}${sizes ? ':' + JSON.stringify(sizes) : ''}`;
+  const make = () => probe.kit.build(probe.spec, { variant, state, damage, ...(sizes ? { sizes } : {}) }).group;
+  if (sizes) {
+    try {
+      const group = make();
+      return { source: { key, frame, fresh: true, make: () => group }, notes: probeNotes(probe, spec, state) };
+    } catch (problem) {
+      console.warn(`The ${probe.name} probe could not build these sizes:`, sizes, problem);
+      return { missing: 'The probe failed to build these sizes' };
+    }
+  }
   if (!built.has(key)) {
     try {
-      built.set(key, probe.kit.build(probe.spec, { variant, state, damage }).group);
+      built.set(key, make());
     } catch (problem) {
       console.warn(`The ${probe.name} probe could not build ${key}:`, problem);
       built.set(key, null);
@@ -74,7 +93,7 @@ function probeModel(probe, object, version) {
   }
   const group = built.get(key);
   if (!group) return { missing: 'The probe failed to build this version' };
-  return { source: { key, make: () => group }, notes: probeNotes(probe, spec, state) };
+  return { source: { key, frame, make: () => group }, notes: probeNotes(probe, spec, state) };
 }
 
 // What the info says about a probe model: that it is one, which draft of the spec it was built from, and
@@ -92,10 +111,11 @@ function probeNotes(probe, spec, state) {
 // ---- The version's model
 
 // What the picture shows for a version: {source, notes} for a model, or {missing} saying why there is none.
-// A probe comes first; a test model fills in where the probe doesn't build the version.
-export async function modelFor(object, version = state.version) {
+// "shape" is what was changed in the Shape panel, if anything. A probe comes first; a test model fills in
+// where the probe doesn't build the version.
+export async function modelFor(object, version = state.version, shape = null) {
   const probe = await probeOf(object);
-  const fromProbe = probe ? probeModel(probe, object, version) : null;
+  const fromProbe = probe ? probeModel(probe, object, version, shape) : null;
   if (fromProbe?.source) return fromProbe;
 
   const tests = TEST_MODELS[object.id];

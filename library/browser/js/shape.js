@@ -1,0 +1,295 @@
+// The Shape tab: what the spec lets change, as controls, built from the spec's facts with nothing set by
+// hand, so every object's panel fits it (map part 6, proposed 2026-12-04):
+// - a variant is a preset: choosing one moves every slider to its sizes;
+// - a state is a button (sealed, opened);
+// - a size with a range is a slider from its anchor; a range's end may be another size;
+// - a share follows its parent and shows as text; a fixed size is a plain number;
+// - a pick is a choice and a switch is on or off (off to start: it is an optional part);
+// - the size class's budget sets the triangles: the model's count is shown against it.
+// Moving a control rebuilds the model, where its probe's build takes it (see takesSizes in models.js).
+// Where it doesn't yet, the controls are stand-ins: shown, but plainly off.
+//
+// The facts come from the spec data (js/specs-data.js) once the spec build writes them there. Until then,
+// from the copy each probe reads from the same spec file (its spec.json).
+import { escapeHtml } from './catalog.js';
+import { state } from './state.js';
+import { specOf, sizesOf, changedCount, shapeOf } from './specs.js';
+import { probeOf, matching, takesSizes, loadedViewer } from './models.js';
+
+const NOT_SIZES = new Set(['era', 'material', 'without', 'loose parts', 'fixed details', 'switches', 'each variant']);
+const nameOf = choice => (Array.isArray(choice) ? choice[0] : choice);
+const upper = text => String(text).charAt(0).toUpperCase() + String(text).slice(1);
+const round = number => Math.round(number * 10) / 10;
+
+// ---- Reading the facts
+
+// The object's facts block: {facts, from: 'spec' or 'probe'}, or null.
+async function factsOf(object) {
+  const spec = specOf(object);
+  if (spec.facts) return { facts: spec.facts, from: 'spec' };
+  const probe = await probeOf(object);
+  return probe ? { facts: probe.spec.facts, from: 'probe' } : null;
+}
+
+// One variant worked out from the object and the variant's own block, as the probes do: each size's
+// definition after the variant's changes, the standard sizes, the sizes with the panel's changes on top
+// (shares follow their parents unless changed themselves), and the variant's states, picks and switches.
+function resolve(facts, variant, changes = {}) {
+  const base = facts.shape?.sizes || {}, own = (variant && facts.variants?.[variant]) || {};
+  const defs = { ...base }, chosen = {};
+  for (const [name, value] of Object.entries(own)) {
+    if (NOT_SIZES.has(name)) continue;
+    if (typeof value === 'number') defs[name] = { ...(base[name] || {}), anchor: value, ratio: undefined };
+    else if (value && typeof value === 'object' && !Array.isArray(value) && ('anchor' in value || 'ratio' in value)) defs[name] = 'ratio' in value ? { of: base[name]?.of, ...value, anchor: undefined } : { ...value };
+    else if (typeof value === 'string') chosen[name] = value;
+  }
+  const work = given => {
+    const sizes = {};
+    for (const [name, def] of Object.entries(defs)) if (def.anchor != null && def.ratio == null) sizes[name] = def.anchor;
+    Object.assign(sizes, given);
+    for (let pass = 0; pass < 6; pass++) {   // a share may be of another share
+      for (const [name, def] of Object.entries(defs)) if (def.ratio != null && !(name in given) && sizes[def.of] != null) sizes[name] = def.ratio * sizes[def.of];
+    }
+    return sizes;
+  };
+  const partNames = list => (Array.isArray(list) ? list : []).map(part => String(part).split(',')[0].trim());
+  const without = new Set(partNames(own.without));
+  return {
+    defs,
+    standard: work({}),
+    sizes: work(changes),
+    states: own['each variant'] ?? facts['each variant'] ?? [],
+    picks: chosen,
+    switches: [...partNames(facts.switches), ...partNames(own.switches)].filter(name => !without.has(name)),
+  };
+}
+
+// A range's ends, with an end that names another size worked out.
+const rangeOf = (def, sizes) => def.range?.map(end => (typeof end === 'number' ? end : sizes[end])) ?? null;
+
+// A pick's options, from its words: "plated or painted", "small, medium, or large".
+const optionsOf = text => String(text).split(/,\s*(?:or\s+)?|\s+or\s+/).map(option => option.trim()).filter(Boolean);
+
+// ---- Drawing the panel
+
+// One slider row: the name, a thin line with a circle on it, and the value. --at is where the standard sits
+// on the line and --v where the circle is, both from 0 to 1; the line is lit between the two.
+export function sliderHtml(key, label, value, low, high, standard, { off = false, unmarked = false } = {}) {
+  const step = high - low <= 20 ? .5 : 1;
+  const along = number => (high > low ? (number - low) / (high - low) : 0);
+  const marked = !unmarked;
+  return `<div class="slider${marked ? '' : ' unmarked'}${off ? ' off' : ''}" style="--at:${along(standard)};--v:${along(value)}">
+    <span class="slider-name">${escapeHtml(label)}</span>
+    <div class="slider-track">${marked ? `<i class="slider-off"></i><i class="slider-mark" title="Standard ${standard}"></i>` : ''}<input type="range" data-shape-size="${escapeHtml(key)}" min="${low}" max="${high}" step="${step}" value="${value}"${off ? ' disabled' : ''} aria-label="${escapeHtml(label)}"><div class="slider-range"><span>${round(low)}</span><span>${round(high)}</span></div></div>
+    <b${value !== standard ? ' class="changed"' : ''} data-value-of="${escapeHtml(key)}">${round(value)}</b></div>`;
+}
+
+const choiceRow = (label, options, on, attributes, off) => `<div class="choice-row${off ? ' off' : ''}"><span class="slider-name">${escapeHtml(label)}</span><div class="format-choice">${options.map(option =>
+  `<button ${attributes(option)}${option === on ? ' class="on"' : ''}${off ? ' disabled' : ''}>${escapeHtml(upper(option))}</button>`).join('')}</div></div>`;
+
+const resetButton = count => `<button data-shape-reset>Back to standard (${count})</button>`;
+
+let asked = 0;       // so only the last panel asked for is drawn
+let drawn = null;    // what the panel was drawn from: {object, facts, variant, live, probe}
+
+// Fills the Shape tab. It may wait a moment the first time, while a probe's copy of the facts is read.
+export async function fillShape(body) {
+  const object = state.object, spec = specOf(object);
+  if (spec.isTemplate) {
+    body.innerHTML = templateHtml(spec);
+    return;
+  }
+  const mine = ++asked;
+  const [found, probe] = await Promise.all([factsOf(object), probeOf(object)]);
+  if (mine !== asked || !body.isConnected || state.object !== object) return;
+  if (!found) {
+    body.innerHTML = noFactsHtml(spec);
+    return;
+  }
+  const { facts } = found;
+  const variant = facts.variants ? matching(nameOf(spec.variants[state.version.variant]), Object.keys(facts.variants)) ?? null : null;
+  drawn = { object, facts, variant, probe, live: takesSizes(probe) };
+  body.innerHTML = panelHtml(spec, found, probe);
+  showTriangles();
+}
+
+function panelHtml(spec, { facts, from }, probe) {
+  const { object, variant, live } = drawn;
+  const shape = shapeOf(object) || {};
+  const worked = resolve(facts, variant, shape.sizes);
+  const parts = [];
+
+  // Presets: the variants
+  const presets = spec.variants.map((row, i) => `<button data-preset="${i}"${i === state.version.variant ? ' class="on"' : ''}>${escapeHtml(nameOf(row))}</button>`).join('');
+  parts.push(`<div class="section-head">Preset</div><section class="card"><div class="format-choice presets">${presets}</div></section>`);
+
+  // States
+  if (worked.states.length) {
+    const on = (state.version.state && worked.states.find(name => name === state.version.state)) || worked.states[0];
+    parts.push(`<div class="section-head">State</div><section class="card"><div class="format-choice">${worked.states.map(name =>
+      `<button data-shape-state="${escapeHtml(name)}"${name === on ? ' class="on"' : ''}${probe ? '' : ' disabled'}>${escapeHtml(upper(name))}</button>`).join('')}</div></section>`);
+  }
+
+  // Sizes: sliders, then shares and fixed sizes
+  const sliders = [], rest = [];
+  for (const [name, def] of Object.entries(worked.defs)) {
+    const label = upper(name), value = worked.sizes[name];
+    const range = def.ratio == null ? rangeOf(def, worked.sizes) : null;
+    if (range && range.every(end => typeof end === 'number') && value != null) {
+      sliders.push(sliderHtml(name, label, value, range[0], range[1], worked.standard[name], { off: !live }));
+    } else if (def.ratio != null) {
+      rest.push(`<dt>${escapeHtml(label)}</dt><dd data-share-of="${escapeHtml(name)}">${shareText(def, worked.sizes[name])}</dd>`);
+    } else if (value != null) {
+      rest.push(`<dt>${escapeHtml(label)}</dt><dd>${round(value)}</dd>`);
+    }
+  }
+  const changed = changedCount(object);
+  const why = live ? '' : `<p class="note stand-in">${probe ? 'Stand-ins: this probe doesn’t take sizes yet.' : 'Stand-ins: no probe builds this object yet.'}</p>`;
+  parts.push(`<div class="section-head">Sizes, mm${changed ? resetButton(changed) : ''}</div><section class="card${live ? '' : ' stand-ins'}">${why}${sliders.join('')}${rest.length ? `<dl class="facts fixed-sizes">${rest.join('')}</dl>` : ''}</section>`);
+
+  // Picks and switches: no probe takes them yet, so they are stand-ins for now.
+  const picks = Object.entries(facts.picks || {});
+  if (picks.length || worked.switches.length) {
+    const rows = [
+      ...picks.map(([name, words]) => {
+        const options = optionsOf(words);
+        const on = (worked.picks[name] && matching(worked.picks[name], options)) || options[0];
+        return choiceRow(upper(name), options, on, option => `data-pick="${escapeHtml(name)}" data-option="${escapeHtml(option)}"`, true);
+      }),
+      ...worked.switches.map(name => choiceRow(upper(name), ['on', 'off'], 'off',   // a switch is an optional part: off unless chosen
+        option => `data-switch="${escapeHtml(name)}" data-option="${option}"`, true)),
+    ];
+    parts.push(`<div class="section-head">Picks and switches</div><section class="card stand-ins"><p class="note stand-in">Stand-ins: no probe takes these yet.</p>${rows.join('')}</section>`);
+  }
+
+  // Triangles: the size class's budget, and the model's count against it
+  if (spec.triangleRange) parts.push(`<div class="section-head">Triangles</div><section class="card" data-triangles></section>`);
+
+  if (from === 'probe') parts.push(`<p class="note facts-from">Read from the probe’s copy of the spec (${escapeHtml(probe.spec.status || '')}), until the spec data carries it.</p>`);
+  return parts.join('');
+}
+
+const shareText = (def, value) => `${value == null ? '—' : round(value)}, ${def.ratio} of ${escapeHtml(def.of)}`;
+
+// The model's triangles against the size class's budget: a line from the fewest to the most, a damaged
+// model allowed twice the top (shared lists, proposed). Drawn again whenever the picture's model changes.
+export function showTriangles() {
+  const card = document.querySelector('[data-triangles]');
+  const spec = state.object && specOf(state.object);
+  if (!card || !spec?.triangleRange) return;
+  const [fewest, , most] = spec.triangleRange;
+  const top = state.version.damage ? most * 2 : most;
+  const count = loadedViewer()?.triangles();
+  const along = count == null ? 0 : Math.min(1, Math.max(0, (count - fewest) / (top - fewest)));
+  const over = count != null && count > top;
+  card.innerHTML = `<div class="slider unmarked off budget${over ? ' over' : ''}" style="--at:0;--v:${along}">
+    <span class="slider-name">This model</span>
+    <div class="slider-track"><input type="range" min="0" max="1" step="any" value="${along}" disabled aria-label="Triangles against the budget"><div class="slider-range"><span>${fewest}</span><span>${top}</span></div></div>
+    <b>${count == null ? '—' : count.toLocaleString()}</b></div>
+    <p class="note budget-note">The size class allows ${fewest} to ${most}${state.version.damage ? `, and a damaged model up to ${top}` : ''}. Set by the class, not here.</p>`;
+}
+
+document.addEventListener('picture-changed', showTriangles);
+
+// No spec yet: the template's sizes, as stand-ins.
+function templateHtml(spec) {
+  return `<div class="section-head">Sizes</div><section class="card stand-ins">${sizesOf(spec).map(size => sliderHtml(String(size.row), size.name, 50, 0, 100, 50, { off: true })).join('')}</section>`;
+}
+
+// A spec, but no facts to build from: its sizes as stand-ins.
+function noFactsHtml(spec) {
+  const rows = sizesOf(spec);
+  return `<div class="section-head">Sizes, mm</div><section class="card stand-ins"><p class="note stand-in">Stand-ins: no probe builds this object yet.</p>${rows.filter(size => size.slides).map(size => sliderHtml(size.name, size.name, size.standard, size.low, size.high, size.standard, { off: true })).join('')}</section>`;
+}
+
+// ---- Changing it
+
+// The shape being changed: kept per object, for the variant it was changed on. Choosing another variant
+// starts it over, since a preset moves every slider.
+function shapeToChange(object) {
+  let shape = shapeOf(object);
+  if (!shape) shape = state.shapes[object.id] = { variant: state.version.variant, sizes: {}, picks: {}, switches: {} };
+  return shape;
+}
+
+const told = detail => document.dispatchEvent(new CustomEvent('shape-changed', { detail }));
+
+// A slider moved: its value and the shares that follow it change in place, so the drag is never
+// interrupted, and the model is built again.
+export function onShapeInput(e) {
+  const slider = e.target.closest('input[data-shape-size]');
+  if (!slider || !drawn || drawn.object !== state.object) return false;
+  const name = slider.dataset.shapeSize, value = +slider.value;
+  const shape = shapeToChange(drawn.object);
+  const standard = resolve(drawn.facts, drawn.variant).standard[name];
+  if (value === standard) delete shape.sizes[name];
+  else shape.sizes[name] = value;
+  refresh();
+  told({ sizes: true });
+  return true;
+}
+
+// The parts of the panel that follow the sizes: each slider's place and value, ranges whose ends are other
+// sizes, the shares, and the count of changes.
+function refresh() {
+  const panel = document.querySelector('#tab-body');
+  if (!panel || !drawn) return;
+  const shape = shapeOf(drawn.object) || {};
+  const worked = resolve(drawn.facts, drawn.variant, shape.sizes);
+  panel.querySelectorAll('input[data-shape-size]').forEach(input => {
+    const name = input.dataset.shapeSize, def = worked.defs[name];
+    const range = def && rangeOf(def, worked.sizes);
+    if (range) {
+      input.min = range[0];
+      input.max = range[1];
+      const ends = input.parentElement.querySelectorAll('.slider-range span');
+      ends[0].textContent = round(range[0]);
+      ends[1].textContent = round(range[1]);
+    }
+    const value = worked.sizes[name], standard = worked.standard[name];
+    const along = number => (input.max > input.min ? (number - input.min) / (input.max - input.min) : 0);
+    const row = input.closest('.slider');
+    row.style.setProperty('--v', along(value));
+    row.style.setProperty('--at', along(standard));
+    const shown = row.querySelector('[data-value-of]');
+    shown.textContent = round(value);
+    shown.classList.toggle('changed', value !== standard);
+  });
+  panel.querySelectorAll('[data-share-of]').forEach(cell => {
+    const name = cell.dataset.shareOf;
+    cell.innerHTML = shareText(worked.defs[name], worked.sizes[name]);
+  });
+  const head = [...panel.querySelectorAll('.section-head')].find(each => each.textContent.startsWith('Sizes'));
+  if (head) {
+    head.querySelector('[data-shape-reset]')?.remove();
+    const changed = changedCount(drawn.object);
+    if (changed) head.insertAdjacentHTML('beforeend', resetButton(changed));
+  }
+}
+
+// A click in the panel: a preset, a state, or back to standard. True if it was one.
+export function onShapeClick(e) {
+  const on = selector => e.target.closest(selector);
+  const object = state.object;
+  if (!object) return false;
+  const preset = on('[data-preset]');
+  if (preset) {
+    state.version.variant = +preset.dataset.preset;
+    delete state.shapes[object.id];
+    told({ version: true });
+    return true;
+  }
+  const stateButton = on('[data-shape-state]');
+  if (stateButton && !stateButton.disabled) {
+    state.version.state = stateButton.dataset.shapeState;
+    stateButton.parentElement.querySelectorAll('button').forEach(button => button.classList.toggle('on', button === stateButton));
+    told({ state: true });
+    return true;
+  }
+  if (on('[data-shape-reset]')) {
+    delete state.shapes[object.id];
+    told({ version: true });
+    return true;
+  }
+  return false;
+}
