@@ -1,0 +1,25 @@
+# Lanes: which folders each kind of session owns.
+# The pre-commit check refuses a commit whose files come from more than one lane.
+# A path ending in / covers everything under it; any other path is one file.
+# A file may sit in two lanes (the browser data the spec build writes).
+# Files in no lane are shared (docs/, READMEs, CLAUDE.md files, .claude/, archive/)
+# and may go with any lane. Change one session's shared file at a time.
+
+browser     library/browser/
+
+specs       library/docs/
+specs       library/tools/
+specs       library/research/
+specs       library/browser/build.py
+specs       library/browser/js/catalog-data.js
+specs       library/browser/js/specs-data.js
+specs       library/browser/editor.html
+
+probes      field-guide/probes/
+
+field-guide field-guide/assets/
+field-guide field-guide/data/
+field-guide field-guide/docs/
+field-guide field-guide/research/
+field-guide field-guide/site/
+field-guide field-guide/tools/
