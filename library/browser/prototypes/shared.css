@@ -1,5 +1,5 @@
 /* Shared look for the navigation prototypes: neutral grays on white, or on near black at night. */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0a0a);--ink:light-dark(#111,#f5f5f5);--mute:light-dark(#5e5e5e,#999);--faint:light-dark(#8a8a8a,#666);--rule:light-dark(#d6d6d6,#3a3a3a);--soft:light-dark(#f4f4f4,#171717);--pick:light-dark(#eaeaea,#262626);--head:'Inter Tight',Inter,system-ui,sans-serif}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0a0a);--ink:light-dark(#111,#f5f5f5);--mute:light-dark(#5e5e5e,#999);--faint:light-dark(#8a8a8a,#666);--rule:light-dark(#d6d6d6,#3a3a3a);--soft:light-dark(#f4f4f4,#171717);--pick:light-dark(#eaeaea,#262626);--lit:light-dark(#dcdcdc,#303030);--head:'Inter Tight',Inter,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
 button,input{font:inherit;color:inherit}
