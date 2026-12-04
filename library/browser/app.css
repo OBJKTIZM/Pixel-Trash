@@ -275,7 +275,8 @@ a {
    --shown   0 to 1: the links come in as the rest of the list goes out, and leave as it comes back
    --shift   the links travel with the words: out the way the old word goes, in from where the new one comes
    --line-top, --line-bottom   the ends of the line beside the links (its first and last link)
-   --progress   how far the gallery has scrolled through the group, as a point on that line */
+   --progress   how far the gallery has scrolled through the group, as a point on that line
+   and on each link its size, and --near, 0 to 1: how much it is the one in view, which lights it */
 
 .category-links {
   position: absolute;
@@ -306,13 +307,11 @@ a {
   text-align: left;
   cursor: pointer;
   font: 500 18px/1.3 Inter, sans-serif;
-  color: var(--mute);
+  color: color-mix(in srgb, var(--ink) calc(var(--near, 0) * 100%), var(--mute));
   opacity: var(--shown);
-  transition: color .2s;
 }
 
-.category-links button:hover,
-.category-links button.on {
+.category-links button:hover {
   color: var(--ink);
 }
 
@@ -338,10 +337,6 @@ a {
   height: calc(var(--progress, var(--line-top)) - var(--line-top));
   margin-left: -.5px;
   background: var(--ink);
-}
-
-.category-links.animate .progress-mark {
-  transition: height .12s linear;
 }
 
 
@@ -973,6 +968,7 @@ a {
 }
 
 /* In Shape and Export each section sits on its own panel: the ground a picture has, with its round corners.
+   Its heading sits above the panel, not on it, in line with the panel's text.
    A panel that starts or ends with a slider needs less room there, since a slider's row has its own. */
 .card {
   padding: 16px;
@@ -992,8 +988,13 @@ a {
   padding-bottom: 7px;
 }
 
-.card .section-head {
+.section-head:has(+ .card) {
   margin-bottom: 10px;
+  padding-left: 16px;
+}
+
+.card + .section-head {
+  margin-top: 30px;
 }
 
 /* A small quiet paragraph */
@@ -1357,10 +1358,6 @@ a {
   opacity: .35;
   cursor: default;
   text-decoration-color: var(--rule);
-}
-
-.export .section-head {
-  margin-top: 0;
 }
 
 .export .section-head + * {

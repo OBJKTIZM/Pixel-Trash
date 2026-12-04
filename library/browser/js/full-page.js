@@ -315,7 +315,7 @@ function shapeHtml(object, spec) {
   const sizes = sizesOf(spec);
 
   if (spec.isTemplate) {
-    return `<section class="card"><div class="section-head">Sizes</div>${sizes.map(size => sliderHtml(size.row, size.name, 50, 0, 100, 50, true)).join('')}</section>
+    return `<div class="section-head">Sizes</div><section class="card">${sizes.map(size => sliderHtml(size.row, size.name, 50, 0, 100, 50, true)).join('')}</section>
     <section class="card">${sliderHtml('triangles', 'Triangles', 50, 0, 100, 50, true)}</section>`;
   }
 
@@ -327,7 +327,7 @@ function shapeHtml(object, spec) {
   const [fewest, middle, most] = spec.triangleRange || [];
   const triangles = spec.triangleRange ? `<section class="card">${sliderHtml('triangles', 'Triangles', shape.triangles ?? middle, fewest, most, middle, false, true)}</section>` : '';
 
-  return `<section class="card"><div class="section-head">Sizes, mm${changed ? resetButton(changed) : ''}</div>
+  return `<div class="section-head">Sizes, mm${changed ? resetButton(changed) : ''}</div><section class="card">
     ${sliders.join('')}
     ${fixedList}</section>
     ${triangles}`;
@@ -367,7 +367,7 @@ function exportHtml(object, spec) {
   const formats = FORMATS.map(format => `<button data-format="${format}"${format === state.format ? ' class="on"' : ''}>${format}</button>`).join('');
   const unavailable = spec.isTemplate ? ' disabled' : '';
 
-  return `<div class="export"><section class="card"><div class="section-head">Model</div><dl class="facts">
+  return `<div class="export"><div class="section-head">Model</div><section class="card"><dl class="facts">
       <dt>Version</dt><dd>${escapeHtml(versionText(spec))}</dd>
       <dt>Sizes</dt><dd>${changed ? changed + ' changed' : 'Standard'}</dd>
       <dt>Triangles</dt><dd>${triangles ?? '—'}</dd>
@@ -376,8 +376,7 @@ function exportHtml(object, spec) {
     </dl>
     <button class="primary-button" disabled>Export model</button>
     <p class="note">No models are made yet. Once they are, this exports the version and shape chosen here.</p>
-    </section><section class="card">
-    <div class="section-head">Spec</div>
+    </section><div class="section-head">Spec</div><section class="card">
     <p class="note before-actions">${spec.isTemplate ? 'No spec yet: below is the template every spec follows.' : 'What a generator builds from: the spec file, with the version and sizes chosen here on top.'}</p>
     <div class="actions"><button class="primary-button" data-copy-spec${unavailable}>Copy for AI</button><button class="text-link" data-download-spec${unavailable}>Download (.md)</button></div>
     <details class="spec-preview"${previewOpen ? ' open' : ''}><summary>Preview</summary><pre>${escapeHtml(specMarkdown(object, spec))}</pre></details>
