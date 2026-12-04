@@ -4,7 +4,7 @@ Working draft, unreviewed. Words are defined in [words.md](../../docs/words.md).
 
 A broad, shallow pass over the groups in [catalog.md](catalog.md). It was written to 10–15 objects per category, so the total is not a measure of what the library needs. Variants, damage and looks are left out.
 
-On 2026-12-02 the groups were regrouped into 20 (see Decisions in catalog.md). The objects in the new categories, Garments, Shoes, Headwear, Accessories, Workwear, the four Military categories, Wreckage, Burnt remains and Collapse, are a first pass written then.
+On 2026-12-02 the groups were regrouped into 20 (see Decisions in catalog.md). The objects in the new categories, Garments, Shoes, Headwear, Accessories, Workwear, the four Military categories, Wreckage, Burnt remains, Collapse, Documents and Carcasses, are a first pass written then.
 
 Each object appears once, in one group. Tags and search cover everywhere else it might belong.
 
@@ -21,12 +21,14 @@ Each object appears once, in one group. Tags and search cover everywhere else it
 
 - **Books:** hardcover book, paperback book, newspaper, newspaper bundle, magazine, comic book, phone book, encyclopedia set, road atlas, coloring book, catalog, photo album
 - **Mail:** letter, postcard, bill, receipt, lottery ticket, event ticket, flyer, coupon sheet, business card, parking ticket, greeting card, shipping label, poster
+- **Documents:** folded map, blueprint roll, ledger, wall calendar, certificate, banknote, banknote bundle, handwritten note, sticky note, instruction manual, file box, medical chart, passport
 - **Office:** pen, pencil, marker, stapler, tape dispenser, notebook, ring binder, file folder, clipboard, paper ream, scissors, ruler, calculator, desk organizer, globe
 
 ## 3. Organic
 
 - **Scraps:** apple core, banana peel, pizza slice, bread loaf, chicken bone, corn cob, eggshell, orange peel, watermelon rind, french fries, hamburger, coffee grounds, potato
 - **Yard waste:** grass clippings pile, dead leaves, dead houseplant, cut branch, tree stump, shrub, pinecone, weed clump, holiday tree, pumpkin, cut flower bouquet, vine tangle
+- **Carcasses:** dead rat, dead mouse, dead pigeon, dead seagull, dead fish, dead frog, dead snake, flattened roadkill, deer carcass, cattle carcass, dried hide, animal pelt
 - **Bones:** animal skull, long bone, rib cage, antler, horn, feather, seashell, fish skeleton, bird nest, wasp nest, turtle shell, snake skin
 
 ## 4. Furniture
@@ -168,4 +170,4 @@ Each object appears once, in one group. Tags and search cover everywhere else it
 - **Rubble:** brick rubble, plaster chunk, asphalt chunk, insulation clump, mud clod, gravel heap, dirt clod, tangled debris, rock pile, stone rubble
 - **Burnt remains:** charred timber, charred log, ash heap, cinders, smoldering embers, burn pile, burnt debris pile, melted plastic lump, fused glass blob, slag lump, charred paper scraps
 - **Collapse:** wall chunk, brick wall section, concrete wall slab, floor slab chunk, collapsed roof section, fallen ceiling section, broken column, stair fragment, balcony slab, chimney stack, facade piece, rebar-studded beam
-- **Piles & bales:** filled trash bag, filled clear bag, cardboard bale, can bale, plastic bale, tire stack, clothing heap, paper stack, scrap heap, trash heap, bundled branches, leaf bag
+- **Piles & bales:** filled trash bag, filled clear bag, cardboard bale, can bale, plastic bale, clothing heap, paper stack, bundled branches, leaf bag

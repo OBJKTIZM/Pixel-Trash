@@ -10,7 +10,18 @@ A first list of objects for every category is in [objects.md](objects.md).
 
 They sort by what an object is. Place, waste stream and how it is made are tags, so each can be used to regroup the same objects.
 
-## Groups
+## What's in the library
+
+Agreed 2026-12-03.
+
+**Props, not levels or gameplay.** An object is anything a scene places whole as dressing, at any size: a bottle cap, a piano, an aircraft wing piece.
+
+- **Out: the level itself.** Walls, floors, roads, terrain and whole buildings, and modular pieces built to fit a level grid.
+- **Out: things that do something in play.** Characters, working vehicles and weapons.
+- **Size is a tag, not a limit.** The size class sets budgets ([shared-lists.md](shared-lists.md)). Large objects are in.
+
+It replaces the old rule, "if one or two people can't move it, it's out". By this rule a wrecked car shell is a prop and can be an object; the list has none yet.
+
 
 Each category is a short name, then what it holds. Numbers in brackets show which of the 83 early categories feed it. A category can feed more than one. "New" means no early category or example covered it clearly.
 
@@ -25,11 +36,13 @@ Each category is a short name, then what it holds. Numbers in brackets show whic
 ### 2. Paper
 - Books: books, magazines and newspapers [5]
 - Mail: mail, receipts and tickets [5, 27, 82]
+- Documents: maps, records, notes and money (new)
 - Office: office and school supplies [68]
 
 ### 3. Organic
 - Scraps: food scraps [78]
 - Yard waste: plants and yard waste [78]
+- Carcasses: dead animals, whole or flattened (new)
 - Bones: bones and remains [78]
 
 ### 4. Furniture
@@ -153,8 +166,8 @@ Each category is a short name, then what it holds. Numbers in brackets show whic
 ### 20. Debris
 - Rubble: rubble and mixed debris (new)
 - Burnt remains: things burned past knowing what they were (new)
-- Collapse: pieces of buildings, bigger than a building material (new)
-- Piles & bales: piles, bales and filled bags [83]
+- Collapse: broken chunks of buildings, bigger than a building material; not wall sections built to fit a level grid (new)
+- Piles & bales: piles, bales and filled bags that read as one lump [83]
 
 ## Naming rules
 
@@ -162,13 +175,17 @@ Each category is a short name, then what it holds. Numbers in brackets show whic
 2. **Each name once.** No two groups or categories share a name, so search and YAML never need the group to tell them apart.
 3. **The longer meaning goes after the colon** here, not in the name.
 
-## Sorting rules (proposed)
+## Sorting rules
+
+Rules 1–4 and 7 are proposed. Rules 5 and 6 were agreed on 2026-12-02.
 
 1. **What it is wins over where it is.** An office chair and a lawn chair are both seating.
 2. **Damage and looks don't move an object.** A crushed can is still a drink container, and a full one is too.
 3. **Still recognizable, stays home.** A cracked TV is a TV. A shard nobody can identify is scrap. A burned car is a car; a charred beam nobody can place is debris.
 4. **An object that came off something sits with it.** A car seat removed from a car is under Vehicles.
-5. **Close calls don't need a debate.** Pick one group; tags and search cover the rest.
+5. **A pile is an object only if it reads as one lump.** A filled trash bag, a bale or an ash heap is one object. A pile built from library objects, like a tire stack or a scrap heap, is not: a pile builder makes it from objects.
+6. **No weapons.** Leftovers like casings, empty magazines and ammo boxes are in, and so are tools that can be used as weapons, like an axe or a bat. Working weapons are game items with their own needs, not trash.
+7. **Close calls don't need a debate.** Pick one group; tags and search cover the rest.
 
 ## When to split a group
 
@@ -177,10 +194,9 @@ A group splits when each half would hold at least 4 categories and the halves ar
 ## Decisions
 
 - **Agreed 2026-12-02: 16 groups became 20.** Clothing and personal split into Clothing and Personal: cloth and small hard objects are modeled differently. Play and hobby split into Play and Hobby, and Collectibles moved from Household to Hobby. Scrap and debris split into Scrap and Debris, because wreckage and rubble are core to a post-apocalyptic setting. Military became its own group: it was one category before. Hard hats and hi-vis moved to Workwear under Clothing. All names were shortened.
+- **Agreed 2026-12-02: piles, weapons and small groups.** Piles split by how they are built (rule 5): tire stack, scrap heap and trash heap left the list. No weapons (rule 6). Paper and Organic grew to 4 categories, with Documents and Carcasses.
+- **Agreed 2026-12-03: the edge of the library.** Props, not levels or gameplay, at any size (see What's in the library). The one-or-two-people rule is retired.
 
 ## Open questions
 
-- Is a size limit needed? Dumpsters, pianos and swing sets strain the old one-or-two-people rule.
-- Are piles and filled bags objects, or collections made of other objects?
-- Do weapons belong in the library? Military leaves them out for now; casings, magazines and ammo boxes are in.
-- Paper and Organic have only 3 categories. Keep them, or fold them into other groups?
+None right now.

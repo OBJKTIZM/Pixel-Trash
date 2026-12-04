@@ -27,7 +27,6 @@ Values come from shared lists, so "metal", "steel" and "rusty metal" don't becom
 | Tag | Answers | Values per object | Example values |
 |---|---|---|---|
 | Material | What is it made of? | Several, one marked main | paper, steel, glass |
-| Form | What basic shape is it? | One main | spun, box, sheet, frame, soft |
 | Size | How big is it really? | Measured | height, width and depth in cm |
 | Place | Where is it found? | Several | roadside, kitchen, junkyard |
 | Use | What was it for? | Several | drinking, sitting, storage |
@@ -42,6 +41,7 @@ These are worked out from recorded facts, not tagged by hand. Each needs a rule 
 | Derived tag | Worked out from | Example rule for mixed objects |
 |---|---|---|
 | Size class | Measurements | Largest dimension |
+| Form | Recipe | The main part's recipe: spun, box, sheet, frame or soft. Proposed 2026-12-03: it was a recorded tag, but the recipe already says it |
 | Broad material | Material | Main material |
 | Burnable | Material | Main material burns |
 | Floats | Material and form | Open; hollow objects need care |

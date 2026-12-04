@@ -1,6 +1,6 @@
 # Pixel Trash: words
 
-Agreed 2026-12-01, variant widened 2026-12-02. These can change, but use one word for one thing.
+Agreed 2026-12-01, variant widened 2026-12-02, generator, complexity and version added 2026-12-03. These can change, but use one word for one thing.
 
 ## Sorting: where things belong
 
@@ -17,8 +17,9 @@ Agreed 2026-12-01, variant widened 2026-12-02. These can change, but use one wor
 | **Variant** | Different size, type, era, or open and closed | 12 oz, tall, 1970s pull-tab, opened |
 | **Damage** | Its shape has changed | Whole, half crushed, flattened |
 | **Look** | Only the surface has changed | Rusty, faded, different label |
+| **Version** | One variant, with its damage and a look: what you see | Tall 16 oz, side crushed, weathered |
 
-**Variation** is the everyday word for all three.
+**Variation** is the everyday word for all three. A **version** is one pick of each.
 
 ## Building: how it gets made
 
@@ -26,8 +27,11 @@ Agreed 2026-12-01, variant widened 2026-12-02. These can change, but use one wor
 |---|---|
 | **Spec** | The lasting description of one object |
 | **Recipe** | Instructions and code that build a shape, shared by many objects |
+| **Generator** | An object's spec and its recipe working together, able to produce its models |
+| **Complexity** | How much an object can vary: single shape, body with details, assembly or irregular (proposed word) |
 | **Model** | One finished 3D shape: a variant with its damage |
 | **Part** | A piece that can come off or be swapped |
+| **Pile builder** | Makes a pile from library objects (proposed word) |
 
 ### Parts test (testing)
 
@@ -50,7 +54,7 @@ When unclear, start as a loose part. It can become an object later.
 
 Packaging (group) → Drink containers (category) → Drink can (object)
 
-3 variants × 3 damage shapes = 9 models. 9 models × 10 looks = 90 visible versions.
+3 variants × 3 damage shapes = 9 models. 9 models × 10 looks = 90 versions.
 
 **New object or variant?** It's a new object when it needs its own spec. Objects can share a recipe.
 
@@ -62,8 +66,9 @@ Packaging (group) → Drink containers (category) → Drink can (object)
 | Type | Variant |
 | Condition, state | Damage for shape, look for surface, variant for open and closed |
 | Subcategory | Category |
-| Set, grouping | Collection for a purpose, group for the 16 |
+| Set, grouping | Collection for a purpose, group for the 20 in the catalog |
 | Build method | Recipe |
 | Asset | Object or model ("asset library" is fine for the whole project) |
+| Pile generator | Pile builder |
 
 Older docs still use some retired words.

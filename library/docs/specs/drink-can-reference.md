@@ -14,7 +14,7 @@ Sizes for the standard can come from a can supplier's spec sheet and can-end dra
 | Plain name | Drink can | proposed | words.md example |
 | Also called | soda can, pop can, beer can, tin can, tallboy | field agreed, names proposed | section 16 |
 | Group | Packaging | proposed | catalog.md |
-| Category | Drink containers | proposed | catalog.md |
+| Category | Drinks (was Drink containers until the 2026-12-02 regroup) | proposed | catalog.md |
 | Spec version | 0.1 | proposed | Per-asset versions (maybe) |
 | Status | Draft, waiting for the owner's review | proposed | Coverage tracking |
 

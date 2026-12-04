@@ -1,0 +1,64 @@
+# Shared lists
+
+Working draft, 2026-12-03. Everything here is proposed. Part 4 of the [map](map.md). Words are defined in [words.md](../../docs/words.md).
+
+Specs pick values from these lists instead of writing them out. What a material does, or what a size class costs, is written once here and holds for every object. A spec only notes where an object breaks the default.
+
+The lists grow as specs need them. Eras, looks and places are still to write.
+
+## Materials
+
+How each material breaks and ages. A spec names its materials, and these come with them.
+
+| Material | Breaks by | Ages by | Rusts | Burns | Floats |
+|---|---|---|---|---|---|
+| Aluminum | Dents, crumples, tears with sharp edges | Dulls, gray bloom, pits; paint fades and scratches | No | No | Hollow and sealed, yes |
+| Steel | Dents and bends, holds its shape | Rust from seams, edges and scratches, streaks running down | Yes | No | No |
+| Cardboard | Folds, tears, goes soft when wet | Darkens, swells, stains, sags | No | Yes | Briefly |
+| Paper | Crumples, tears | Yellows, curls, goes soft | No | Yes | Briefly |
+| Hard plastic | Cracks, snaps, crushes | Fades, chalks, goes brittle | No | Melts | Often |
+| Plastic film | Crumples, stretches, tears | Fades, clouds, holds dirt | No | Melts | Yes |
+| Glass | Cracks, shatters into shards | Frosts, takes a dirt film | No | No | No |
+| Wood | Splits, splinters, snaps | Grays, cracks, rots, grows moss | No | Yes | Yes |
+| Fabric | Tears, frays | Fades, stains, mildews | No | Yes | Until soaked |
+| Rubber | Splits, cracks | Cracks, chalks, hardens | No | Yes | Some |
+
+Glass always gets its own material, because it is see-through and drawn differently.
+
+## Size classes
+
+Defaults by the longest side. A spec takes its class's defaults unless it lists an exception.
+
+| Class | Longest side | Triangles | Texture | Sides on round parts | Judged at |
+|---|---|---|---|---|---|
+| Tiny | Up to 5 cm | 20 to 100 | 128 | 6 to 8 | Arm's length, 0.6 m |
+| Small | Up to 30 cm | 100 to 300 | 512 | 12 | Arm's length, 0.6 m |
+| Medium | Up to 1.5 m | 300 to 1,500 | 1024 | 12 to 16 | 2 m |
+| Large | Over 1.5 m | Open | Open | Open | Open |
+
+Defaults for every class:
+
+- One material and one texture set. Glass is the exception.
+- Damaged models may use up to twice the triangles.
+- Hero angle: turn 20, tilt 30. A spec stores its own only when another angle reads better.
+
+All of these are working guesses. The class limits come from a Field Guide guess, and the triangle ranges are set lower than the Field Guide's (tiny 50 to 150, small 150 to 500), because the drink can came out at about 150 and measured packs put small props near 100. Large objects are in the library at any size ([catalog.md](catalog.md)); their budgets are still open.
+
+## Complexity
+
+How much an object can vary. A spec names its complexity, so nobody expects controls it can't have.
+
+| Complexity | Examples | What changes | What the spec adds |
+|---|---|---|---|
+| Single shape | Bottle, can, box, bucket | Sizes inside ranges, and a few picks | Sizes, ranges and picks |
+| Body with details | Fridge, TV, microwave, washer | Body sizes; which details, how many, which design | Where each detail sits, and the designs to pick from |
+| Assembly | Bike, shopping cart, lawn chair | Mostly named variants; parts removed or swapped | How parts connect, and which sizes drive the others |
+| Irregular | Crumpled bag, mattress, tarp | Very little | A few hand-described models |
+
+Details like knobs, handles and vents are described once and shared between objects. An assembly is built from parts that are often objects themselves, like a bike wheel. The list of shared details is still to write.
+
+## Damage shapes
+
+Names specs pick from, so the same damage has the same name everywhere. The material decides how it looks.
+
+Dented, crushed from the side, crushed end-on, flattened, bent, torn, cracked, shattered, snapped, shot, melted.

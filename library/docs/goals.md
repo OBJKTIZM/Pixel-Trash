@@ -4,14 +4,14 @@ One page, always current. How things work goes in [map.md](map.md). Words are de
 
 ## Purpose
 
-A new kind of asset library: one cohesive collection of post-apocalyptic trash and junk for games, where each object is a lasting spec that can produce many versions.
+A new kind of asset library: one cohesive collection of post-apocalyptic trash and junk for games, where each object is a generator: a lasting spec and a shared recipe that produce many versions. *(testing)*
 
 ## Goals
 
 1. **The spec outlasts the model.** Better AI can rebuild any object from its data. *(leaning)*
 2. **Searchable and adjustable.** People can find and regroup objects, then change detail, wear, damage, graphics and parts wherever practical. *(testing)*
 3. **Balanced and consistent.** The fewest triangles and smallest textures that still look good up close, in one style. Small objects are judged at arm's length. *(leaning)*
-4. **Wide and deep, with a trusted build list.** Every setting covered, with as much variation as each object deserves. About 1K objects, 5K–10K models and up to 100K looks. *(numbers are placeholders)*
+4. **Wide and deep, with a trusted build list.** Every setting covered, with as much variation as each object deserves. About 1K objects, able to produce 5K–10K models and up to 100K looks. *(numbers are placeholders)*
 5. **Explore and learn.** Test ideas, carry Field Guide lessons into the specs and keep pushing into new ground. *(firm)*
 
 ## Not now
@@ -24,8 +24,6 @@ A new kind of asset library: one cohesive collection of post-apocalyptic trash a
 
 - Who it's for first: one game, or a public library
 - What the first version is
-- How piles and filled bags are counted
-- How to handle very large objects
 
 ## Next step
 
@@ -35,6 +33,8 @@ Write one complete drink can spec on paper (proposed).
 
 | Date | What we learned | What it changed |
 |---|---|---|
+| 2026-12-03 | The library is props, at any size; piles count only as one lump | Size and piles closed in Still open |
+| 2026-12-03 | Objects are generators, and they differ in how much they can vary | Purpose names the generator; counts start from objects; specs name a level |
 | 2026-12-01 | Finding objects matters as much as adjusting them | Searchable added to goal 2 |
 | 2026-12-01 | The 1,193-object list was written to 10–15 per category and is unreviewed, so it doesn't prove a total | Goal 4 back to 1K, numbers are placeholders |
 | 2026-12-01 | One set of words for the project | [words.md](../../docs/words.md) agreed; "What counts as one object" closed |
