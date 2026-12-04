@@ -12,6 +12,7 @@ One cohesive collection of post-apocalyptic trash and junk for games, where each
 | [card-sort.md](docs/card-sort.md) | Field Guide cards sorted into the map |
 | [shared-lists.md](docs/shared-lists.md) | Values specs draw on: materials, size classes and their budgets, damage shapes. Proposed |
 | [specs/README.md](docs/specs/README.md) | How to write a spec, step by step, for any session. Start here to add an object. `/write-spec <object>` runs it. Manager mode lets several spec sessions run at once |
+| [recipes/spun-profile.md](docs/recipes/spun-profile.md) | The first recipe page: how a round object is made from a spec. Its headings are the shape of every recipe page |
 | [specs/template.md](docs/specs/template.md) | Blank one-page spec to copy for a new object: facts in a YAML block at the top, prose below. Proposed |
 | [specs/drink-can.md](docs/specs/drink-can.md) | The first spec, a drink can, on one page, built on the template. Mostly proposed |
 | [tools/check.py](tools/check.py) | Checks every spec's facts against the spec rules and the shared lists, and shows each variant's size class and years. After editing a spec, run `python3 library/tools/check.py` |

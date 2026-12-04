@@ -20,8 +20,8 @@ All overall sizes are measured on the outside: height from the base to the top o
 | Stubby | 157 mm tall, 66 to 67 mm wide | Overall | proposed, sources disagree slightly | C |
 | Bomber, 22 oz | 280 mm tall, 74 mm wide | Overall | proposed | C |
 | Forty, 40 oz | 300 mm tall, 95 mm wide | Overall | proposed | C |
-| Body height, as a share of height | 0.52 longneck (119 mm), 0.64 stubby, 0.54 bomber, 0.58 forty | Base to where the shoulder starts | unchecked | Estimated from product photos |
-| Shoulder length, as a share of height | 0.11 longneck (25 mm), 0.10 stubby, 0.15 bomber, 0.13 forty | Along the axis, body top to neck base | unchecked | Estimated from product photos |
+| Body height, as a share of height | 0.52 longneck (119 mm), 0.64 stubby, 0.54 bomber, 0.58 forty; range 0.5 to 0.65, just round the variants | Base to where the shoulder starts | unchecked | Estimated from product photos |
+| Shoulder length, as a share of height | 0.11 longneck (25 mm), 0.10 stubby, 0.15 bomber, 0.13 forty; range 0.09 to 0.16, just round the variants | Along the axis, body top to neck base | unchecked | Estimated from product photos |
 | Neck base width | 32 mm, 40 on the stubby | Outside, where the shoulder ends | unchecked | Estimated; the probe's guess was 32.5 |
 | Neck top width | 23 mm | Outside, just under the finish | unchecked | Estimated, below the 26 mm finish |
 | Finish height | 6 mm | The lip alone, from the underside the cap crimps under to the top | unchecked | Estimated from the crown cap's 6 mm height (D, search summary only), which the [bottle cap](bottle-cap.md) spec matches |
@@ -30,7 +30,7 @@ All overall sizes are measured on the outside: height from the base to the top o
 
 Volumes, for naming only: longneck 355 ml, stubby 325 to 355 ml, bomber 650 ml, forty about 1.18 l.
 
-Every range corner was worked out on 2026-12-04: 64 corners on each of the 4 variants, 256 in all, with the shares fixed per variant. Each leaves a neck (the shortest is 31 mm, a stubby share at 150 mm tall with an 8 mm finish), a neck no wider than the body, a neck top under the finish, and an open bore. The four named variants come out with necks of 79 (longneck), 35 (stubby), 81 (bomber) and 81 mm (forty).
+Every range corner was worked out on 2026-12-04, with the shares' ranges (draft 0.4): 256 corners across the 8 ranged sizes. Each leaves a neck (the shortest is 21 mm: the longest body and shoulder shares at 150 mm tall with an 8 mm finish), a neck no wider than the body, a neck top under the finish, and an open bore. The four named variants come out with necks of 79 (longneck), 35 (stubby), 81 (bomber) and 81 mm (forty).
 
 The cap's own size isn't here: it is in the [bottle cap](bottle-cap.md) spec, whose 26 mm variant fits this finish. Its inside clears the finish diameter, and its height matches the finish height, so the probe's guess for the cap is no longer needed.
 
@@ -55,7 +55,7 @@ The probe built all four variants, sealed, opened and snapped. Six changes came 
 
 6. **A variant needs to carry a pick, and the check doesn't allow it.** Each variant now names its shoulder. The check rejects any key that isn't a size, part list, state list, era or material, so it reports 4 problems. Kept, since format 3 says a variant can change anything. Goes to `tools/check.py` and the template rules: a variant may name one of its object's picks, with a value from that pick's choices.
 7. **Sizes stacked along one height must be shares of it.** Body height and shoulder length had their own ranges, and 8 of 32 corners left no neck. As shares of the height, every corner fits. This spec now follows the proposed template rule; nothing more to move.
-8. **A share has no range.** With body height and shoulder as fixed shares, a bottle's proportions change only between named variants, never inside one. Goes to the template rules: let a share take a range, like `{ratio: 0.52, of: height, range: [0.45, 0.65]}`, if a second spec needs it.
+8. **A share has no range.** With body height and shoulder as fixed shares, a bottle's proportions change only between named variants, never inside one. Goes to the template rules: let a share take a range. The paint can needed it too, and it was agreed 2026-12-04 (format 4). The shares' ranges here only span the four variants, since no source gives proportions.
 9. **A state can include another object.** Sealed means the cap is on, and the cap is its own object, which had no spec at the time (it has one now, [bottle-cap.md](bottle-cap.md)). The rule used here: the state's model includes it, its size comes from that object's spec, and the host's sizes leave it out. Goes to map part 3, beside open and closed as variants. The drink can's pull ring may be the same case.
 10. **Damage that removes a piece needs where and how far.** Snapped now says where it breaks, how jagged, and that the lost piece isn't in the model. Goes to the shared lists, Damage shapes, as the line for snapped that the open "how far it goes" asks for.
 11. **Labels on glass are faces, not print.** The rule "print in the color texture" can't hold on see-through glass: the label needs its own faces in the opaque material. The shared lists' glass note implies it. Goes to map part 3, beside the print rule, as one clause.

@@ -309,30 +309,22 @@ The research numbers come from stylized packs, so they are a lower bound for a r
 
 ## 11. Recipe
 
-| Field | Value | Status | From |
-|---|---|---|---|
-| Recipe | Spun profile: a profile line turned around an upright axis. Shared with bottles, cups and food cans | proposed | map.md |
-| Lid insert | A flat lid with its opening and tab, swapped per era. Within an era the recipe picks one of 2 or 3 lid designs (agreed) | proposed | Era-accurate details |
-| Damage | Applied after the whole can is built, with a seed | proposed | Damage post-pass |
-| Units and pivot | Meters, Y up, pivot at the center of the base, label front facing +Z | proposed | Units and orientation |
+The recipe is the [spun profile](../recipes/spun-profile.md), proposed 2026-12-04. Its page holds the steps, the texture layout, damage after the build, and where sides, budgets, pivot and front come from. This section keeps only what is the can's own.
 
-**Parameters with ranges** (from Generators, not one-offs). The real cans in section 5 sit inside these ranges. The generator can make cans that never existed, as long as they stay inside them:
+- **Top:** the lid below a rim. The opening is printed and the stay tab or pull ring sits on the lid. Within an era the recipe picks one of the lid designs the spec names (agreed: designs that differ between makers are a choice inside the recipe).
+- **Ranges** (from Generators, not one-offs). The real cans in section 5 sit inside the spec's ranges; the generator can make cans that never existed, as long as they stay inside them. The standard can's real values, for comparison:
 
-| Parameter | Range | Standard can |
+| Size | In the spec | Standard can |
 |---|---|---|
-| Diameter | 50 to 70 mm | 66 |
-| Height | 85 to 160 mm | 122 |
+| Diameter | 50 to 70 mm | 66.1 |
+| Height | 85 to 160 mm | 122.2 |
 | Neck top diameter | 48 mm to the body diameter | 52.4 |
 | Neck height | 0 to 20 mm | 18.3 |
-| Rim width | Fixed, not a range | 3 |
-| Foot rise, dome depth | 0.15 and 0.16 of the body diameter | About 10 and 11 |
+| Rim width | Fixed | About 3 |
+| Foot rise, dome depth | 0.15 and 0.16 of the body diameter | About 10, and 10.7 |
 | Lid depth below rim | 3 to 7 mm | 6 |
-| Sides | 8 to 16 | 12 |
-| Seed | Any whole number | open |
 
-**Notes for the AI builder** (proposed; how a prompt is put together from a spec is open):
-
-> Build a drink can from the measurements in section 5. Keep the side a smooth cylinder and put triangles into the neck, the rim and the sunken lid, which carry its outline. The tab is a thin flat piece on the lid. Finish the base. Do not model the inside. Use the shared UV layout, with the label on the top half of the sheet. Stay within the triangle budget in section 10.
+- **Where the triangles go:** keep the side a plain cylinder, and spend triangles on the neck, the rim and the sunken lid, which carry the outline (section 9, Silhouette).
 
 ## 12. Links and collections
 

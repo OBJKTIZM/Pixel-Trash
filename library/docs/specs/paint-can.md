@@ -20,7 +20,7 @@ shape:
   rings: 6
   sizes:                     # mm. The anchor is real, rounded to 1 mm. Diameter is across the seams, the widest point of the can; height runs from the bottom seam to the top seam's top
     diameter:          {anchor: 168, range: [65, 175]}
-    height:            {ratio: 1.13, of: diameter}
+    height:            {ratio: 1.13, range: [1.0, 1.2], of: diameter}
     seam width:        {anchor: 2, range: [1, 3]}
     seam height:       {anchor: 3, range: [2, 4]}
     lid diameter:      {ratio: 0.935, of: diameter}
@@ -77,15 +77,15 @@ The quart overrides 3: it has no bail and no ears.
 
 ## Shape
 
-The six rings, from the bottom: the bottom seam's lower edge, its upper edge, the body's bottom just inside it, the body's top, the top seam's lower edge and the top seam's top. The seams stand out from the body by the seam width all round, so the body's own diameter is the diameter less two seam widths. The bottom is flat inside the bottom seam; the shallow recess there is a normal map.
+The six rings, from the bottom: the bottom seam's lower edge, its upper edge, the body's bottom just inside it, the body's top, the top seam's lower edge and the top seam's top. The seams stand out from the body by the seam width all round, so the body's own diameter is the diameter less two seam widths. The bottom is flat inside the bottom seam.
 
-From above, inside the top seam: a narrow flat band, then the lid's edge, sitting below the seam's top. The lid has a round groove just inside its edge, where it plugs into the opening below; the groove is a normal map, and the lid's middle is flat. When opened, the lid is off, the opening shows the band's inner edge, and the inside is modeled, since it is seen: the inner wall down to the bottom or to the paint left.
+From above, inside the top seam: a narrow flat band, then the lid's edge, sitting below the seam's top. The lid has a round groove just inside its edge, where it plugs into the opening below, and its middle is flat. Opened, the opening shows the band's inner edge, and the inside runs down to the bottom or to the paint left.
 
-Front is the label's middle. The ears sit at the left and right, so the bail swings front to back across the lid. At rest it lies down against the front or the back of the body, as cans sit on a shelf. The bail is thin wire, so it takes the thin-rod side count; the grip is a short tube round its middle.
+The ears sit at the left and right, so the bail swings front to back across the lid. At rest it lies down against the front or the back of the body, as cans sit on a shelf.
 
 The finish pick decides how the steel ages. Plated is bare tinplate with a paper label round the body, between the seams; it stays bright until scratched, then rusts there and at the seams. Painted is printed all over, lid and seams bare; it chips and fades as paint does. The shared lists' Finishes say how each ages.
 
-Height is a share of the diameter, because every standard size is nearly as tall as wide. A share can't have a range yet, so the generator keeps that proportion.
+Height is a share of the diameter, because every standard size is nearly as tall as wide. The share's range covers the squatter and taller cans makers sell.
 
 ## Goes together
 
