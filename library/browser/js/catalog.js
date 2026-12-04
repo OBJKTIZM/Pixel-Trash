@@ -1,0 +1,90 @@
+// The catalog: groups, their categories, and the objects in each. Built from catalog-data.js,
+// which build.py writes from docs/objects.md.
+import data from './catalog-data.js';
+
+export const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+export const capitalize = s => (s ? s[0].toUpperCase() + s.slice(1) : s);
+export const escapeHtml = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// Objects with a sample spec in the spec editor, plus any edited there in this browser.
+const SAMPLE_SPECS = new Set(['drink can', 'CRT console TV', 'portable TV', 'paper cup', 'egg carton', 'chip bag', 'aerosol can', 'plastic flamingo'].map(slug));
+let edited = {};
+try { edited = JSON.parse(localStorage.getItem('pixel-trash-library-browser-v1'))?.edits || {}; } catch (e) {}
+
+// Other names people search by. A sample: the library has no "also called" list for every object yet.
+const ALSO_CALLED = {
+  'drink can': ['soda can', 'pop can', 'beer can', 'tallboy'],
+  'refrigerator': ['fridge', 'icebox'],
+  'couch': ['sofa', 'settee'],
+  'loveseat': ['sofa'],
+  'CRT console TV': ['television', 'tube TV'],
+  'CRT tabletop TV': ['television', 'tube TV'],
+  'flat-panel TV': ['television', 'flatscreen'],
+  'portable TV': ['television'],
+  'cardboard box': ['carton'],
+  'filled trash bag': ['garbage bag', 'bin bag'],
+  'dumpster': ['skip', 'garbage bin'],
+  'metal trash can': ['garbage can', 'bin'],
+  'plastic trash can': ['garbage can', 'bin'],
+  'shopping cart': ['trolley'],
+  'car tire': ['tyre'],
+  'truck tire': ['tyre'],
+  'cigarette butt': ['stub'],
+  'oil drum': ['barrel', '55 gallon drum'],
+  'five-gallon bucket': ['pail'],
+  'flip phone': ['cell phone', 'mobile'],
+  'smartphone': ['cell phone', 'mobile'],
+  'washing machine': ['washer'],
+  'clothes dryer': ['dryer'],
+  'range': ['stove', 'cooker'],
+  'traffic cone': ['pylon'],
+  'arcade cabinet': ['video game'],
+  'VHS tape': ['videotape'],
+  'paper cup': ['coffee cup'],
+  'foam cup': ['styrofoam cup'],
+  'foam plate': ['styrofoam plate'],
+  'foam packing block': ['styrofoam'],
+  'plastic drink bottle': ['soda bottle', 'water bottle'],
+  'mattress': ['bed'],
+  'hubcap': ['wheel cover'],
+  'propane tank': ['gas bottle'],
+  'hard hat': ['helmet'],
+  'shotgun shell': ['ammo'],
+  'ammo can': ['ammo box'],
+  'wheelbarrow': ['barrow'],
+  'boombox': ['ghetto blaster', 'stereo'],
+  'plastic flamingo': ['lawn flamingo', 'pink flamingo'],
+  'garden gnome': ['lawn gnome'],
+  'mobile home skirting': ['trailer skirting'],
+};
+
+export const groups = data.groups.map(source => {
+  const group = { id: slug(source.name), name: source.name, categories: [] };
+  group.categories = source.cats.map(sourceCategory => {
+    const category = { id: slug(sourceCategory.name), name: sourceCategory.name, group, objects: [] };
+    category.objects = sourceCategory.objects.map(plainName => {
+      const id = slug(plainName);
+      return {
+        id,
+        name: capitalize(plainName),
+        plainName,                                      // as written in objects.md
+        category,
+        group,
+        also: ALSO_CALLED[plainName] || [],
+        started: SAMPLE_SPECS.has(id) || !!edited[id],  // marked with a dot in the galleries
+      };
+    });
+    return category;
+  });
+  return group;
+});
+
+export const categories = groups.flatMap(group => group.categories);
+export const objects = categories.flatMap(category => category.objects);
+
+const objectsById = new Map();
+for (const object of objects) if (!objectsById.has(object.id)) objectsById.set(object.id, object);
+export const objectById = id => objectsById.get(id);
+
+// The spec editor's page for an object.
+export const editorLink = object => 'editor.html#o=' + object.id;

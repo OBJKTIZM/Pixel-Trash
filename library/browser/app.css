@@ -1,0 +1,1364 @@
+/* The library browser.
+
+   Left: the groups as a list of large words that loops forever. The word on the line is the chosen group,
+   with its categories as links under it. Right: the gallery, which runs on from group to group and loops too.
+   Searching sets the list aside for the matches. An object opens as a peek beside the gallery, then as a
+   full page.
+
+   No divider lines: space, fades and fills separate the parts.
+
+   Order of this file: settings, base, layout, search, group list, category links, gallery, search results,
+   peek, full page, versions, shape, export. */
+
+
+/* ---------- Settings ---------- */
+
+:root {
+  color-scheme: light dark;
+
+  /* Neutral grays on white, or on near black at night */
+  --bg: light-dark(#fff, #0a0a0a);
+  --ink: light-dark(#111, #f5f5f5);
+  --mute: light-dark(#5e5e5e, #999);
+  --faint: light-dark(#8a8a8a, #666);
+  --rule: light-dark(#d6d6d6, #3a3a3a);
+  --soft: light-dark(#f4f4f4, #171717);    /* a picture */
+  --pick: light-dark(#eaeaea, #262626);    /* a picture under the mouse */
+  --lit: light-dark(#dcdcdc, #303030);     /* the chosen picture */
+
+  --head: 'Inter Tight', Inter, system-ui, sans-serif;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+
+  --edge: 24px;                                      /* the page's left margin */
+  --gutter: clamp(16px, 2vw, 28px);                  /* space beside the gallery */
+  --word-size: clamp(34px, 3.5vw, 54px);             /* the group words */
+  --title-size: clamp(28px, 3.4vw, 42px);            /* the search, the headings and an object's name: one size, so the top line reads as one */
+  --top-row: calc(var(--title-size) * 1.15 + 40px);  /* the height of that top line */
+}
+
+
+/* ---------- Base ---------- */
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.5 Inter, system-ui, sans-serif;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* A small square that marks an object whose spec is started */
+.spec-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 6px;
+  background: var(--ink);
+  vertical-align: middle;
+}
+
+/* The ✕, the plus and the fold arrow are drawn, so their lines stay thin at any size */
+.search-clear svg,
+.icon-button svg {
+  display: block;
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.icon-button {
+  flex: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  font-size: 28px;
+  line-height: 1;
+  color: var(--mute);
+  transition: color .2s;
+}
+
+.icon-button:hover {
+  color: var(--ink);
+}
+
+.icon-button svg {
+  stroke-width: 1.3;
+}
+
+
+/* ---------- Layout: the list on the left, the gallery on the right ---------- */
+
+.app {
+  position: relative;
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+/* The list is always out, as wide as its longest word. The script sets --sidebar-width. */
+.sidebar {
+  position: relative;
+  flex: none;
+  width: var(--sidebar-width, 300px);
+
+  /* The line beside the category links sits under the stem of the word's first letter; the link text is indented from it */
+  --line-x: calc(var(--edge) + var(--word-size) * .07);
+  --text-x: calc(var(--line-x) + 40px);
+}
+
+.content {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.gallery-frame {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+
+/* ---------- Search ----------
+   The search sits in the top left corner, over the list. When the list wakes, the search fades and the list
+   fills the column; it comes back when the list rests, or as you type. The query shrinks to fit the column. */
+
+.search {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--top-row);
+  padding: 22px 12px 18px var(--edge);
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  padding: 0;
+  font: 600 var(--title-size)/1.15 var(--head);
+  letter-spacing: -.025em;
+  color: var(--ink);
+  outline: none;
+}
+
+.search-input::placeholder {
+  color: var(--faint);
+}
+
+.search-clear {
+  border: 0;
+  background: none;
+  padding: 0 2px;
+  cursor: pointer;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--mute);
+}
+
+.search-clear:hover {
+  color: var(--ink);
+}
+
+/* While searching, a large ✕ before the query closes the search. It is centred on the query's line, and its
+   drawn lines (not its box) line up with the names below. */
+:is(.app, .full-page).searching .search-clear {
+  order: -1;
+  margin: 0 calc(14px - .21em) 0 -.21em;
+  padding: 0;
+  font-size: calc(var(--title-size) * 1.1);
+  color: var(--faint);
+}
+
+:is(.app, .full-page).searching .search-clear:hover {
+  color: var(--ink);
+}
+
+:is(.app, .full-page).searching .search-clear svg {
+  stroke-width: 1.25;
+}
+
+
+/* ---------- The looping list of groups ----------
+   At rest it shows only the chosen group; the rest fades in while the mouse is over it, or while you drag
+   or use the keys. The top and bottom fades are a mask set from the script, so they can close in on the
+   chosen word. */
+
+.group-list {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+}
+
+.group-list.dragging {
+  cursor: grabbing;
+}
+
+.group-word {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px 0 var(--edge);
+  font: 700 var(--word-size)/1 var(--head);
+  letter-spacing: -.04em;
+  white-space: nowrap;
+  color: var(--ink);
+  will-change: transform, opacity;
+}
+
+.group-word span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-bottom: .08em;
+}
+
+
+/* ---------- The chosen group's categories, as links under its word ----------
+   The script sets:
+   --shown   0 to 1: the links come in as the rest of the list goes out, and leave as it comes back
+   --shift   the links travel with the words: out the way the old word goes, in from where the new one comes
+   --line-top, --line-bottom   the ends of the line beside the links (its first and last link)
+   --progress   how far the gallery has scrolled through the group, as a point on that line */
+
+.category-links {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  padding: 0 12px 0 var(--text-x);
+  pointer-events: none;
+  transform: translateY(var(--shift, 0px));
+  --shown: 0;
+}
+
+.category-links.on {
+  pointer-events: auto;
+}
+
+.category-links-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.category-links button {
+  position: relative;
+  border: 0;
+  background: none;
+  padding: 6px 0;
+  text-align: left;
+  cursor: pointer;
+  font: 500 18px/1.3 Inter, sans-serif;
+  color: var(--mute);
+  opacity: var(--shown);
+  transition: color .2s;
+}
+
+.category-links button:hover,
+.category-links button.on {
+  color: var(--ink);
+}
+
+/* Beside the links, a faint line that fills as the gallery scrolls through the group */
+.progress-track,
+.progress-mark {
+  position: absolute;
+  top: 0;
+  left: var(--line-x);
+  pointer-events: none;
+  opacity: var(--shown);
+  transform: translateY(var(--line-top));
+}
+
+.progress-track {
+  width: 1px;
+  height: calc(var(--line-bottom) - var(--line-top));
+  background: var(--rule);
+}
+
+.progress-mark {
+  width: 2px;
+  height: calc(var(--progress, var(--line-top)) - var(--line-top));
+  margin-left: -.5px;
+  background: var(--ink);
+}
+
+.category-links.animate .progress-mark {
+  transition: height .12s linear;
+}
+
+
+/* ---------- The gallery ----------
+   Browsing, it holds every group, one after another, and loops. Space, not a line, separates two groups. */
+
+.gallery {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-anchor: none;
+  overscroll-behavior: contain;
+  outline: none;
+}
+
+/* No scroll bar while browsing: a bar could only show a sliver that leaps when the gallery loops. The line
+   beside the links shows where you are in the group instead. */
+.gallery.browsing {
+  scrollbar-width: none;
+}
+
+.gallery.browsing::-webkit-scrollbar {
+  display: none;
+}
+
+.group-block {
+  padding-bottom: 16vh;
+}
+
+/* At the top of the gallery, a category's heading sits on the search's line */
+.category {
+  padding: 22px var(--gutter) 26px;
+}
+
+.category h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 18px;
+  font: 600 var(--title-size)/1.15 var(--head);
+  letter-spacing: -.025em;
+}
+
+/* The count sits at the right, as big as the title, in the quieter gray */
+.category h2 small {
+  margin-left: auto;
+  font: 200 var(--title-size)/1.15 var(--head);
+  letter-spacing: -.02em;
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+}
+
+.tile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(184px, 1fr));
+  gap: 14px;
+}
+
+.tile {
+  display: block;
+  border: 0;
+  background: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink);
+  font-size: 14px;
+  border-radius: 12px;
+}
+
+.tile-picture {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  background: var(--soft);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: background-color .15s;
+}
+
+.tile-picture .spec-dot {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  margin: 0;
+}
+
+/* The name sits inside the picture and shows on hover or keyboard focus. The same goes for the small
+   gallery's pictures and the version squares further down. */
+.tile-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 32px 14px 12px;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--bg) 75%, transparent));
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .2s, transform .25s var(--ease);
+}
+
+.tile:hover .tile-caption,
+.tile:focus-visible .tile-caption,
+.tile.hot .tile-caption {
+  opacity: 1;
+  transform: none;
+}
+
+.tile:hover .tile-picture,
+.tile.hot .tile-picture {
+  background: var(--pick);
+}
+
+/* The chosen picture, everywhere, is lit: a step brighter than the rest, with no line round it */
+.tile.selected .tile-picture,
+.tile.selected:hover .tile-picture {
+  background: var(--lit);
+}
+
+/* Under a match's name: where it lives */
+.tile-detail {
+  font-size: 12px;
+  color: var(--mute);
+}
+
+/* The part of a name that matches the search */
+.tile mark {
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 2px;
+}
+
+
+/* ---------- Search results ----------
+   The results are one grid, best match first, titled “Found”. The left panel turns to the matches by name,
+   and the list waits underneath, as you left it. */
+
+.results {
+  padding-bottom: 64px;
+}
+
+.nothing-found {
+  max-width: 22ch;
+  margin: 0;
+  padding: clamp(20px, 3vw, 40px);
+  font: 600 clamp(24px, 3vw, 36px)/1.15 var(--head);
+  letter-spacing: -.02em;
+}
+
+.nothing-found-note {
+  padding: 0 40px;
+}
+
+/* The matches by name. They scroll along with the grid and fade out at the bottom (and at the top, once
+   scrolled: the script sets --top-fade), like the list. */
+.matches {
+  position: absolute;
+  inset: 0;
+  top: var(--top-row);
+  z-index: 4;
+  display: none;
+  flex-direction: column;
+  padding: 12px 16px var(--bottom-fade) var(--edge);
+  overflow-y: auto;
+  scrollbar-width: none;
+  background: var(--bg);
+  --bottom-fade: 22vh;
+  -webkit-mask-image: linear-gradient(transparent, #000 var(--top-fade, 0px), #000 calc(100% - var(--bottom-fade)), transparent);
+  mask-image: linear-gradient(transparent, #000 var(--top-fade, 0px), #000 calc(100% - var(--bottom-fade)), transparent);
+}
+
+.matches::-webkit-scrollbar {
+  display: none;
+}
+
+.app.searching .matches {
+  display: flex;
+}
+
+.app.searching .group-list,
+.app.searching .category-links {
+  visibility: hidden;
+}
+
+/* Set like the category links, but closer together, so more of them show */
+.match-names {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.match-names button {
+  border: 0;
+  background: none;
+  padding: 2px 0;
+  cursor: pointer;
+  text-align: left;
+  font: 500 18px/1.2 Inter, sans-serif;
+  color: var(--mute);
+  transition: color .2s;
+}
+
+/* Pointing at a name or a picture lights both; the open object's name stays dark */
+.match-names button:hover,
+.match-names button.hot,
+.match-names button.current {
+  color: var(--ink);
+}
+
+
+/* ---------- The peek: one object in a panel on the right ----------
+   Made to be read at a glance while browsing. The gallery narrows beside it and stays put. One screen, no
+   scrolling: a top row on the search's line (a plus that opens the full page, the name, and close at the
+   far right), the picture, and under it the versions in three columns. No fill of its own. */
+
+.peek {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  width: clamp(400px, 48%, 860px);
+  padding: 0 var(--gutter) 24px 14px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  background: var(--bg);
+  container-type: inline-size;
+  transform: translateX(102%);
+  transition: transform .38s var(--ease);
+}
+
+.peek.open {
+  transform: none;
+}
+
+/* Below this height the panel scrolls */
+.peek-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: 100%;
+  min-height: 460px;
+  transition: opacity .18s;
+}
+
+.peek.swapping .peek-card {
+  opacity: 0;
+}
+
+/* The top row, here and on the full page */
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 22px 0 18px;
+}
+
+.title-row div {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  min-width: 0;
+}
+
+.title-row .icon-button {
+  margin-left: -.21em;
+  font-size: calc(var(--title-size) * 1.1);
+}
+
+.title-row .icon-button svg {
+  stroke-width: 1.25;
+}
+
+.object-name {
+  margin: 0;
+  font: 600 var(--title-size)/1.15 var(--head);
+  letter-spacing: -.025em;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.peek-top {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  box-sizing: border-box;
+  height: var(--top-row);
+  background: var(--bg);
+}
+
+/* The plus: its drawn arms start at the picture's edge, and it sits closer to the name */
+.peek-top .icon-button.open-full {
+  margin-left: -.125em;
+  margin-right: -6px;
+}
+
+/* Close, at the far right: its drawn lines end at the picture's right edge */
+.peek-top .icon-button.close-peek {
+  margin-left: auto;
+  margin-right: -.21em;
+}
+
+.peek-picture {
+  position: relative;
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 180px;
+  margin-top: 4px;
+  background: var(--soft);
+  border-radius: 14px;
+  font-size: 13px;
+  color: var(--faint);
+}
+
+
+/* ---------- The full page: the peek grows over the whole window, from the panel's edge ----------
+   Three columns, no top bar. Left: the gallery's objects as a small gallery of their own. Middle: the
+   picture, as big as it gets. Right: the versions, the shape and the export, one at a time. Over the three,
+   one top row: the search, the name, then the tabs with close at the far right. The script sets --from. */
+
+.full-page {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: clamp(230px, 18vw, 300px) minmax(0, 1fr) clamp(320px, 27vw, 420px);
+  grid-template-rows: var(--top-row) minmax(0, 1fr);
+  background: var(--bg);
+  clip-path: inset(0 0 0 var(--from, 0px));
+  transition: clip-path .42s var(--ease);
+}
+
+.full-page[hidden] {
+  display: none;
+}
+
+.full-page.still {
+  transition: none;
+}
+
+/* The search comes along, in the same corner */
+.full-search {
+  position: relative;
+  min-width: 0;
+}
+
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 24px 18px;
+}
+
+.tabs button {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  padding: 4px 0;
+  cursor: pointer;
+  font: 600 18px var(--head);
+  letter-spacing: -.02em;
+  color: var(--faint);
+  transition: color .2s;
+}
+
+.tabs button:hover {
+  color: var(--ink);
+}
+
+.tabs button.on {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+/* Close, at the far right, as on the peek: its drawn lines end at the panel's edge */
+.tabs .icon-button.close-full {
+  margin-left: auto;
+  margin-right: -.21em;
+  border: 0;
+  padding: 0;
+  font-size: calc(var(--title-size) * 1.1);
+  color: var(--mute);
+}
+
+.tabs .icon-button.close-full:hover {
+  color: var(--ink);
+}
+
+.tabs .icon-button.close-full svg {
+  stroke-width: 1.25;
+}
+
+/* The small gallery: the gallery's objects, in its order, under their category names. The open one is lit.
+   It fades at the top (once scrolled) and the bottom, like the lists. */
+.small-gallery {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding: 4px 16px 40vh var(--edge);
+  -webkit-mask-image: linear-gradient(transparent, #000 var(--top-fade, 0px), #000 calc(100% - 20vh), transparent);
+  mask-image: linear-gradient(transparent, #000 var(--top-fade, 0px), #000 calc(100% - 20vh), transparent);
+}
+
+.small-gallery::-webkit-scrollbar {
+  display: none;
+}
+
+.small-gallery h3 {
+  margin: 22px 0 8px;
+  font: 500 12px Inter, sans-serif;
+  color: var(--faint);
+}
+
+.small-gallery h3:first-child {
+  margin-top: 0;
+}
+
+.small-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(58px, 1fr));
+  gap: 12px 8px;
+}
+
+.small-tile {
+  display: block;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.small-picture {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  background: var(--soft);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: background-color .15s;
+}
+
+.small-picture .spec-dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 4px;
+  height: 4px;
+  margin: 0;
+}
+
+.small-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 16px 6px 5px;
+  font-size: 10px;
+  line-height: 1.2;
+  text-align: left;
+  color: var(--ink);
+  background: linear-gradient(transparent, color-mix(in srgb, var(--bg) 80%, transparent));
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity .2s, transform .25s var(--ease);
+}
+
+.small-tile:hover .small-caption,
+.small-tile:focus-visible .small-caption {
+  opacity: 1;
+  transform: none;
+}
+
+.small-tile:hover .small-picture {
+  background: var(--pick);
+}
+
+.small-tile.on .small-picture,
+.small-tile.on:hover .small-picture {
+  background: var(--lit);
+}
+
+/* The picture (later the model, to turn and look at), with the chosen version's name and the view angles on it */
+.full-view {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 4px 0 22px;
+}
+
+.viewport {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  background: var(--soft);
+  border-radius: 16px;
+  font-size: 13px;
+  color: var(--faint);
+}
+
+.viewport .version-name {
+  position: absolute;
+  left: 20px;
+  bottom: 16px;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.view-angles {
+  position: absolute;
+  right: 20px;
+  bottom: 15px;
+  display: flex;
+  gap: 16px;
+}
+
+.view-angles button {
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--mute);
+}
+
+.view-angles button:hover,
+.view-angles button.on {
+  color: var(--ink);
+}
+
+.view-angles button.on {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* The panel under the tabs */
+.full-panel {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding: 4px 24px 60px;
+}
+
+/* A small quiet paragraph */
+.note {
+  margin: 0 0 22px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--mute);
+}
+
+.small-gallery .note {
+  margin: 0;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  margin: 30px 0 14px;
+  font: 600 16px var(--head);
+  letter-spacing: -.015em;
+}
+
+.section-head:first-of-type {
+  margin-top: 0;
+}
+
+.section-head button {
+  margin-left: auto;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  font: 400 13px Inter, sans-serif;
+  color: var(--mute);
+}
+
+.section-head button:hover {
+  color: var(--ink);
+}
+
+
+/* ---------- Versions: variant, damage and look ----------
+   Three columns side by side, each under its name (the names stay as the columns scroll), its pictures one
+   under another. A picture's name, and a variant's size, shows on it on hover; the chosen one is lit. */
+
+.version-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  align-items: start;
+}
+
+.version-column .section-head {
+  position: sticky;
+  top: -4px;
+  z-index: 1;
+  display: block;
+  margin: 0;
+  padding: 4px 0 12px;
+  background: var(--bg);
+}
+
+.version-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.version-tile {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  background: var(--soft);
+  border-radius: 10px;
+  transition: background-color .15s;
+}
+
+.version-tile:hover {
+  background: var(--pick);
+}
+
+.version-tile.on,
+.version-tile.on:hover {
+  background: var(--lit);
+}
+
+.version-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 22px 10px 8px;
+  border-radius: 0 0 10px 10px;
+  font-size: 12px;
+  line-height: 1.25;
+  text-align: left;
+  color: var(--ink);
+  background: linear-gradient(transparent, color-mix(in srgb, var(--bg) 75%, transparent));
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity .2s, transform .25s var(--ease);
+}
+
+.version-caption small {
+  display: block;
+  font-size: 11px;
+  color: var(--mute);
+}
+
+.version-tile:hover .version-caption,
+.version-tile:focus-visible .version-caption {
+  opacity: 1;
+  transform: none;
+}
+
+/* In the peek, the versions are small squares: each column a block of squares under its name that wraps.
+   They take only the room they need; the picture takes the rest. */
+.peek-versions {
+  position: relative;
+  flex: none;
+  margin-top: 18px;
+}
+
+.peek-versions .version-columns {
+  gap: 24px;
+}
+
+.peek-versions .version-column {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  transition: grid-template-rows .3s var(--ease);
+}
+
+.peek-versions .version-column .section-head {
+  position: static;
+  padding: 0 0 10px;
+  transition: padding .3s var(--ease);
+}
+
+/* Three across, up to 50px each */
+.peek-versions .version-grid {
+  grid-template-columns: repeat(3, minmax(0, 50px));
+  gap: 8px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.peek-versions .version-tile {
+  border-radius: 8px;
+}
+
+/* Too small for a name; the full page has them */
+.peek-versions .version-caption {
+  display: none;
+}
+
+/* The fold: a small arrow at the right of the names hides the squares, leaving the names, and the picture
+   grows into the room. A click on the arrow or a name brings them back. */
+.peek-versions.folded .version-column {
+  grid-template-rows: auto 0fr;
+}
+
+.peek-versions.folded .version-column .section-head {
+  padding-bottom: 0;
+  cursor: pointer;
+}
+
+.fold-button {
+  position: absolute;
+  top: -3px;
+  right: -5px;
+  z-index: 2;
+  border: 0;
+  background: none;
+  padding: 2px;
+  cursor: pointer;
+  color: var(--mute);
+  transition: color .2s;
+}
+
+.fold-button:hover {
+  color: var(--ink);
+}
+
+.fold-button svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  transition: transform .3s var(--ease);
+}
+
+.peek-versions.folded .fold-button svg {
+  transform: rotate(180deg);
+}
+
+
+/* ---------- Shape: each size from the spec is a slider ----------
+   The ends are its range, the mark under the track is the standard. */
+
+.slider {
+  margin-bottom: 20px;
+}
+
+.slider-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--mute);
+}
+
+.slider-head small {
+  font-size: 11px;
+  color: var(--faint);
+}
+
+.slider-head b {
+  margin-left: auto;
+  font-weight: 500;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A dot before a value that is not the standard */
+.slider-head b.changed::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 7px 1px 0;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.slider-track {
+  position: relative;
+}
+
+.slider-track input {
+  display: block;
+  width: 100%;
+  height: 16px;
+  margin: 8px 0 0;
+  accent-color: var(--ink);
+}
+
+/* The standard's mark (--at, from 0 to 1). The handle stops half its width from each end, so the mark does too. */
+.slider-track i {
+  position: absolute;
+  top: 27px;
+  left: calc(8px + (100% - 16px) * var(--at));
+  width: 2px;
+  height: 6px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--mute);
+}
+
+.slider-range {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 11px;
+  font-size: 11px;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+
+/* An object with no spec yet shows the template, in the fainter gray */
+.tab-body.is-template .slider-head,
+.tab-body.is-template .slider-head b {
+  color: var(--faint);
+}
+
+
+/* ---------- Export: the model, then the spec ---------- */
+
+.facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 18px;
+  margin: 0;
+  font-size: 14px;
+}
+
+.facts dt {
+  color: var(--mute);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+/* The sizes that have no range, listed under the sliders */
+.facts.fixed-sizes {
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+.text-link {
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 4px;
+}
+
+.text-link:hover {
+  text-decoration-color: var(--ink);
+}
+
+.primary-button {
+  display: inline-block;
+  margin-top: 28px;
+  border: 0;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 11px 18px;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 8px;
+}
+
+.primary-button:hover {
+  opacity: .85;
+}
+
+.primary-button:disabled,
+.text-link:disabled {
+  opacity: .35;
+  cursor: default;
+  text-decoration-color: var(--rule);
+}
+
+.export .section-head {
+  margin-top: 0;
+}
+
+.export .section-head + * {
+  margin-top: 0;
+}
+
+.export section + section {
+  margin-top: 44px;
+  padding-top: 28px;
+  border-top: 1px solid var(--rule);
+}
+
+.export .facts {
+  gap: 10px 18px;
+  font-size: 14px;
+}
+
+.export .note {
+  margin: 10px 0 0;
+}
+
+/* The line that says what the spec is, over its buttons */
+.export .note.before-actions {
+  margin: 0 0 18px;
+}
+
+.export .actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 4px;
+}
+
+.export .actions .primary-button {
+  margin-top: 0;
+}
+
+.export .text-link {
+  font-size: 14px;
+}
+
+.export .text-link.edit-link {
+  display: inline-block;
+  margin-top: 22px;
+}
+
+.format-choice {
+  display: flex;
+  gap: 16px;
+}
+
+.format-choice button {
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+  color: var(--mute);
+}
+
+.format-choice button:hover,
+.format-choice button.on {
+  color: var(--ink);
+}
+
+.format-choice button.on {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* The spec as text, folded until asked for */
+.spec-preview {
+  margin-top: 22px;
+}
+
+.spec-preview summary {
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--mute);
+  list-style: none;
+}
+
+.spec-preview summary::-webkit-details-marker {
+  display: none;
+}
+
+.spec-preview summary:hover,
+.spec-preview[open] summary {
+  color: var(--ink);
+}
+
+.spec-preview summary::after {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 0 3px 9px;
+  border: solid currentColor;
+  border-width: 0 1.3px 1.3px 0;
+  transform: rotate(45deg);
+  transition: transform .2s;
+}
+
+.spec-preview[open] summary::after {
+  margin-bottom: -1px;
+  transform: rotate(-135deg);
+}
+
+.spec-preview pre {
+  max-height: 360px;
+  overflow: auto;
+  margin: 12px 0 0;
+  padding: 14px 16px;
+  background: var(--soft);
+  border-radius: 10px;
+  font: 12px/1.55 'JetBrains Mono', ui-monospace, monospace;
+  color: var(--mute);
+  white-space: pre-wrap;
+  scrollbar-width: thin;
+}

@@ -1,0 +1,87 @@
+// Reading a spec: its versions, its sizes, and the spec as text for a generator.
+import { specs, template } from './specs-data.js';
+import { state } from './state.js';
+
+export const specOf = object => specs[object.id] || template;
+
+// The three ways one object varies. "list" is where the spec keeps the choices.
+export const AXES = [
+  { key: 'variant', list: 'variants', title: 'Variant' },
+  { key: 'damage', list: 'damage', title: 'Damage' },
+  { key: 'look', list: 'looks', title: 'Look' },
+];
+
+// A choice is a name, or a row that starts with one.
+const nameOf = choice => (Array.isArray(choice) ? choice[0] : choice);
+
+// A version in words: "Tall 16 oz · Whole · New".
+export function versionText(spec, version = state.version) {
+  return AXES.map(axis => nameOf(spec[axis.list][version[axis.key]])).join(' · ');
+}
+
+const firstNumber = text => {
+  const found = String(text).match(/\d+(\.\d+)?/);
+  return found ? +found[0] : null;
+};
+
+// The spec's sizes, read for the sliders. A size with a standard and a range ("50 to 70") can be a slider;
+// the rest are listed as they are.
+export function sizesOf(spec) {
+  return spec.sizes.map(([name, standardText, rangeText], row) => {
+    const range = String(rangeText).match(/(\d+(?:\.\d+)?)\s*to\s*(\d+(?:\.\d+)?)/);
+    const standard = firstNumber(standardText);
+    return {
+      row, name, standardText, rangeText, standard,
+      low: range ? +range[1] : null,
+      high: range ? +range[2] : null,
+      slides: standard !== null && !!range,
+    };
+  });
+}
+
+// How many sliders have been moved off the standard.
+export function changedCount(object) {
+  const shape = state.shapes[object.id] || {};
+  const spec = specOf(object);
+  let count = 0;
+  for (const size of sizesOf(spec)) {
+    if (size.slides && shape[size.row] !== undefined && shape[size.row] !== size.standard) count++;
+  }
+  if (spec.triangleRange && shape.triangles !== undefined && shape.triangles !== spec.triangleRange[1]) count++;
+  return count;
+}
+
+// The spec as Markdown, with the choices made here at the top: what a generator would be handed.
+export function specMarkdown(object, spec) {
+  const shape = state.shapes[object.id] || {};
+  const lines = [
+    `# ${object.name}`, '',
+    `${object.group.name} / ${object.category.name}${object.also.length ? '. Also called ' + object.also.join(', ') : ''}.`, '',
+  ];
+  const item = x => (Array.isArray(x) ? x.filter(Boolean).join(' — ') : x);
+  const section = (heading, items, note, numbered) => {
+    lines.push(`## ${heading}`, '', ...items.map((x, i) => (numbered ? (i + 1) + '. ' : '- ') + item(x)));
+    if (note) lines.push('', note);
+    lines.push('');
+  };
+
+  const sizes = sizesOf(spec).filter(size => size.slides).map(size => size.name + ' ' + (shape[size.row] ?? size.standard)).join(', ');
+  section('Chosen here', [
+    `Version: ${versionText(spec)}`,
+    `Sizes, mm: ${sizes || 'standard'}`,
+    `Triangles: ${shape.triangles ?? spec.triangleRange?.[1] ?? '—'}`,
+    `Format: ${state.format}`,
+  ]);
+  lines.push('## What it is', '', spec.description, '');
+  section('Variants', spec.variants, spec.variantNote);
+  section('Damage', spec.damage, spec.damageNote);
+  section('Looks', spec.looks, spec.looksNote);
+  section('Must show', spec.mustShow, spec.mustShowNote, true);
+  lines.push('## Sizes, mm', '', '| Part | Standard | Range |', '|---|---|---|', ...spec.sizes.map(row => `| ${row.join(' | ')} |`), '', spec.sizesNote, '');
+  section('Tags', spec.tags.map(([tag, value]) => `${tag}: ${value}`));
+  section('Budget', spec.budget);
+  section('Found with', [`Goes with: ${spec.goesWith.join(', ')}`, `Found near: ${spec.foundNear.join(', ')}`]);
+  lines.push('## Still open', '', spec.stillOpen);
+
+  return (spec.isTemplate ? '<!-- Template: no spec yet. Each part says what it will hold. -->\n\n' : '') + lines.join('\n') + '\n';
+}

@@ -1,0 +1,45 @@
+// What the page is showing, shared by every part, and the page's fixed elements.
+
+export const state = {
+  search: null,      // the current search's result ({terms, matches}), or null while browsing
+  hits: null,        // while searching: a Map of each matched object to its match
+  group: null,       // the chosen group
+  category: null,    // the category in view
+  object: null,      // the open object
+  openTile: null,    // the tile the open object came from, to go back to
+  fullOpen: false,   // the open object fills the window
+  version: null,     // the version the big picture shows: {object, variant, damage, look}, as places in the spec's lists
+  shapes: {},        // slider values per object id, by size row; "triangles" is the triangle count
+  format: 'GLB',     // the model format chosen on the Export tab
+};
+
+// The looping list's motion, in pixels: row j sits on the line when position = j * rowHeight.
+export const list = {
+  position: 0,
+  target: 0,
+  rowHeight: 64,
+  dragging: false,
+  following: false,  // gliding to keep up with the gallery: ignore the groups it passes
+  wake: 0,           // 0: only the chosen group shows; 1: the whole list shows
+  wakeTo: 0,
+};
+
+const byId = id => document.getElementById(id);
+
+export const el = {
+  app: byId('app'),
+  sidebar: document.querySelector('.sidebar'),
+  search: document.querySelector('.search'),
+  searchInput: byId('search-input'),
+  searchClear: byId('search-clear'),
+  groupList: byId('group-list'),
+  categoryLinks: byId('category-links'),
+  categoryLinksList: byId('category-links-list'),
+  matches: byId('matches'),
+  matchNames: byId('match-names'),
+  gallery: byId('gallery'),
+  peek: byId('peek'),
+  fullPage: byId('full-page'),
+};
+
+export const searching = () => !!state.search;

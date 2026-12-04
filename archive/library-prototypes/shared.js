@@ -1,4 +1,4 @@
-// Shared by the navigation prototypes. Reads window.LIBRARY from ../data.js.
+// Shared by the navigation prototypes. Reads window.LIBRARY from data.js.
 (function(){
 const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');
 const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
@@ -74,12 +74,12 @@ function mark(name,ts){
 }
 
 
-const PAGES=[["browse.html","Browse"],["browse-big.html","Big list"],["search.html","Search"],["columns.html","Columns"],["../index.html","Spec editor"]];
+const PAGES=[["browse.html","Browse"],["browse-big.html","Big list"],["search.html","Search"],["columns.html","Columns"],["../../library/browser/editor.html","Spec editor"]];
 function top(here,extra){
   const el=document.getElementById('top');if(!el)return;
-  el.innerHTML=`<a class="brand" href="../index.html">Pixel Trash library</a>${extra||''}<nav>${PAGES.map(([h,t])=>`<a href="${h}"${h===here?' aria-current="page"':''}>${t}</a>`).join('')}</nav>`;
+  el.innerHTML=`<a class="brand" href="../../library/browser/index.html">Pixel Trash library</a>${extra||''}<nav>${PAGES.map(([h,t])=>`<a href="${h}"${h===here?' aria-current="page"':''}>${t}</a>`).join('')}</nav>`;
 }
-const editor=o=>'../index.html#o='+o.id;
+const editor=o=>'../../library/browser/editor.html#o='+o.id;
 
 window.PT={slug,cap,esc,groups,cats,objects,count,top,editor,search,mark,words,
   find:id=>objects.find(o=>o.id===id)};
