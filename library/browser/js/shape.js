@@ -6,8 +6,9 @@
 // - a share follows its parent and shows as text; a fixed size is a plain number;
 // - a pick is a choice and a switch is on or off (off to start: it is an optional part);
 // - the size class's budget sets the triangles: the model's count is shown against it.
-// Moving a control rebuilds the model, where its probe's build takes it (see takesSizes in models.js).
-// Where it doesn't yet, the controls are stand-ins: shown, but plainly off.
+// Moving a control rebuilds the model, where its probe's build takes it (see takesSizes in models.js): every
+// probe takes sizes, states and the variant. Where nothing builds it, the controls are stand-ins: shown, but
+// plainly off. No probe takes picks or switches in one shared way yet, so those are stand-ins for now.
 //
 // The facts come from the spec data (js/specs-data.js) once the spec build writes them there. Until then,
 // from the copy each probe reads from the same spec file (its spec.json).

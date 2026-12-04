@@ -53,9 +53,9 @@ export const matching = (choice, names) => {
   return names.find(name => plain(name) === wanted) ?? names.find(name => wanted.includes(plain(name)) || plain(name).includes(wanted));
 };
 
-// Whether a probe's build takes sizes from the Shape panel: its build.js says so with
-// `export const takesSizes = true`, and then build() reads `sizes`, {size name: mm}, on top of the variant's.
-export const takesSizes = probe => probe?.kit.takesSizes === true;
+// Whether a probe's build takes sizes from the Shape panel. Every probe's does: build(spec, {..., sizes}), with
+// sizes {size name: mm} replacing the variant's own (field-guide/probes/README.md, from 2026-12-04).
+export const takesSizes = probe => !!probe;
 
 // The probe's model for a version, and any sizes changed in the Shape panel. A standard model is built once
 // and kept; one with changed sizes is built each time and not kept, since a slider makes a new one at every
