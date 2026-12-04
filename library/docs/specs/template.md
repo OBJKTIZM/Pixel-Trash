@@ -12,13 +12,18 @@ After editing a spec, run `python3 library/tools/check.py`.
 
 - **Words.** Values are plain words, in lower case. Materials, complexity and damage must match the [shared lists](../shared-lists.md); the check says when one doesn't.
 - **Sizes** are in mm. `anchor` is a real size rounded to 1 mm. `range` is where the generator may go, and its ends can name another size (`[48, body diameter]`). A size can be a share of another instead: `{ratio: 0.73, of: body diameter}`.
-- **Sizes that aren't the outline.** *Agreed 2026-12-04, from the filled trash bag.* The size class comes from the outline only. Mark a size that is longer than the outline but isn't part of it with `outline: false`, like a bag's flat length: `{anchor: 686, range: [430, 1470], outline: false}`. The check skips it and works out the class from the other sizes, ratios included. When the only real sizes are of something else, anchor those, mark them, and give the outline as ratios of them. Inside sizes close to the outside, like a box's, count as the outline.
-- **Irregular objects** describe their few hand-made shapes as a pick (like `lump`), one short phrase each, and explain each in the prose under Shape. *Proposed 2026-12-04, from the filled trash bag; a field of their own may be better.*
+- **Sizes that aren't the outline.** *Agreed 2026-12-04, from the filled trash bag.* The size class comes from the outline only. Mark a size that is longer than the outline but isn't part of it with `outline: false`, like a bag's flat length: `{anchor: 686, range: [430, 1470], outline: false}`. The check skips it and works out the class from the other sizes, ratios included. When the only real sizes are of something else, anchor those, mark them, and give the outline as ratios of them. Inside sizes close to the outside, like a box's, count as the outline. Known limit: a state can't change which sizes are the outline, like an empty sandbag lying flat.
+- **Irregular objects** describe their few hand-made shapes as a pick (like `lump`), one short phrase each, and explain each in the prose under Shape. *Agreed 2026-12-04, from the filled trash bag and the sandbag.*
+- **Rings** count the rings along the outside of a spun profile, from the foot's edge to the rim's top, edges included. *Proposed 2026-12-04, from the drink can probe.*
 - **Eras** read like speech, in one of these forms: `1990s to now`, `about 1965 to late 1970s`, `early 1960s`. Words allowed: about, early, mid, late, now.
-- **Parts and details** are one phrase each: the name, then where it sits or what it joins, like `toe grille, across the bottom of the front`. Shared details take their names from the [shared lists](../shared-lists.md). An assembly also says under Shape how its main parts connect and which sizes drive the others. *Agreed 2026-12-04, from the refrigerator and shopping cart.*
+- **Parts and details** are one phrase each: the name, then where it sits or what it joins, like `toe grille, across the bottom of the front`. Write them as a `-` list, one per line: inside `[...]` a comma splits a phrase in two (from the sandbag, 2026-12-04). Shared details take their names from the [shared lists](../shared-lists.md). An assembly also says under Shape how its main parts connect and which sizes drive the others. *Agreed 2026-12-04, from the refrigerator and shopping cart.*
 - **Switches** list only what else can be present or missing. Every loose part can already be missing, so it isn't listed again. *Agreed 2026-12-04, from the refrigerator and shopping cart.*
 - **Materials** list every material any version can have, even one only a pick brings, like glass shelves. The prose says which pick brings it. *Agreed 2026-12-04, from the refrigerator and shopping cart.*
-- **Variants** write only what differs from the object: sizes, era, material. A size equal to the object's anchor is left out; the check flags it. Leave out "variants" when there are no standard sizes, and the ranges do the work.
+- **Variants** write only what differs from the object. *Agreed 2026-12-04, from the range, hand truck and sandbag.* A variant can change anything on its object:
+  - A size in mm replaces the anchor: `{height: 1850}`. A size written out changes a ratio, `{freezer door: {ratio: 0.4}}`, or adds a size only this variant has, `{leg height: {anchor: 502}}`. A size equal to the object's anchor is left out; the check flags it.
+  - `loose parts`, `fixed details` and `switches` add to the object's lists, and `without: [stay tab]` takes one away by its name. `each variant` replaces the object's states. (`without` from the drink can probe.)
+  - A variant with parts or states is written as a block, one change per line, so commas in phrases stay inside them.
+  - Picks stay plain words: a pick that would change sizes is a variant. Sizes made by adding other sizes aren't written; the prose explains them. Leave out "variants" when there are no standard sizes, and the ranges do the work.
 - **Leave out derived tags**, like size class, form, burnable or rusts. The check works them out.
 - **Group and category** must match [objects.md](../objects.md). The check says when they don't.
 - **Empty is fine.** `[]` for none, `null` for not known yet.
@@ -27,7 +32,7 @@ After editing a spec, run `python3 library/tools/check.py`.
 
 ```markdown
 ---
-format: 2
+format: 3
 name: <Object name>
 status: draft 0.1, <date>
 reference: <object>-reference.md
@@ -48,11 +53,15 @@ shape:
   rings: <how many along a spun profile; leave out for other recipes>
   sizes:                     # mm. The anchor is real, rounded to 1 mm. The range is where the generator may go. outline: false marks a longer size that isn't the outline
     <size name>: {anchor: <mm>, range: [<min>, <max>]}
-  loose parts: []            # each: name, then what it joins
-  fixed details: []          # each: name, then where it sits
+  loose parts: []            # a - list, one per line: name, then what it joins
+  fixed details: []          # a - list, one per line: name, then where it sits
 
 variants:                    # each one writes only what differs from the object
   <variant name>: {<size name>: <mm>, era: <era>}
+  <variant name>:              # a block, when it adds parts or states
+    <size name>: <mm>
+    fixed details:
+      - <name, then where it sits>
 each variant: [sealed, opened]   # the states every variant comes in, like sealed and opened, or taped shut and broken down flat. Leave out if none
 
 picks:                       # one from a short list, like a handle design

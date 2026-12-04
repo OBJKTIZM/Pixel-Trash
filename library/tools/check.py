@@ -24,7 +24,8 @@ DOCS = HERE.parent / "docs"
 SPECS = DOCS / "specs"
 SHARED = DOCS / "shared-lists.md"
 
-FORMAT = 2
+FORMAT = 3
+VARIANT_LISTS = {"loose parts", "fixed details", "switches", "each variant"}   # a variant adds to the first three; its states replace the object's
 DERIVED = {"size class", "form", "broad material", "burnable", "rusts", "floats", "recyclable"}
 OBJECTS = DOCS / "objects.md"
 
@@ -264,11 +265,48 @@ def check(path, lists, groups):
     rows = spec.variants or {"(the object)": {}}
     for vname, v in rows.items():
         merged = dict(anchors)
+        vsizes = dict(sizes)
         for key, val in v.items():
             if key in ("era", "material"):
                 continue
+            if key in VARIANT_LISTS or key == "without":
+                if not (isinstance(val, list) and all(isinstance(x, str) for x in val)):
+                    problems.append(f"variant '{vname}': '{key}' should be a list of phrases")
+                elif key == "without":
+                    names = {x.split(",")[0].strip().lower()
+                             for x in spec.shape.loose_parts + spec.shape.fixed_details + spec.switches}
+                    for x in val:
+                        if x.strip().lower() not in names:
+                            problems.append(f"variant '{vname}': without '{x}', which is not a part, detail or switch of the object")
+                continue
+            if isinstance(val, dict):   # a size written out: a changed ratio, or a size only this variant has
+                base = sizes.get(key)
+                fields = base.model_dump(by_alias=True, exclude_none=True) if base else {}
+                if "anchor" in val:
+                    fields.pop("ratio", None); fields.pop("of", None)
+                if "ratio" in val:
+                    fields.pop("anchor", None); fields.pop("range", None)
+                try:
+                    vs = Size.model_validate({**fields, **val})
+                except ValidationError:
+                    problems.append(f"variant '{vname}': size '{key}' isn't written as a size")
+                    continue
+                if base is None and vs.anchor is None:
+                    problems.append(f"variant '{vname}': '{key}' is a size only this variant has, so it needs an anchor")
+                    continue
+                if vs.ratio is not None and vs.of not in sizes:
+                    problems.append(f"variant '{vname}': size '{key}' is a share of '{vs.of}', which is not a size")
+                    continue
+                vsizes[key] = vs
+                merged.pop(key, None)
+                if vs.anchor is not None and vs.ratio is None:
+                    merged[key] = vs.anchor
+                    if vs.range and all(isinstance(x, (int, float)) for x in vs.range) and not vs.range[0] <= vs.anchor <= vs.range[1]:
+                        problems.append(f"variant '{vname}': {key} {vs.anchor:g} is outside {vs.range[0]:g} to {vs.range[1]:g}")
+                continue
             if key not in sizes:
-                problems.append(f"variant '{vname}': '{key}' is not a size, era or material")
+                problems.append(f"variant '{vname}': '{key}' is not a size, part list, state list, era or material "
+                                "(a size only this variant has is written {anchor: mm})")
                 continue
             if not isinstance(val, (int, float)):
                 problems.append(f"variant '{vname}': '{key}' should be a number in mm")
@@ -286,7 +324,7 @@ def check(path, lists, groups):
         span = era_years(era) if era else None
         if era and not span:
             problems.append(f"variant '{vname}': era '{era}' doesn't read as an era (see the template)")
-        longest = outline_longest(sizes, merged)
+        longest = outline_longest(vsizes, merged)
         if not longest:
             problems.append(f"variant '{vname}': no outline size to work out the size class from")
         when = "" if not span else f", {span[0]} to {span[1] or 'now'}"

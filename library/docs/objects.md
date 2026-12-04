@@ -90,7 +90,7 @@ Each object appears once, in one group. Tags and search cover everywhere else it
 - **Protective gear:** combat helmet, gas mask, gas mask filter, chemical suit, body armor vest, load-bearing vest, field jacket, combat boot, ballistic goggles, riot shield, riot helmet, dog tags
 - **Ammo & supplies:** ammo crate, ammo can, ammo belt, ammo magazine, shell casing, artillery shell casing, ration pack, ration box, supply crate, airdrop container, smoke canister, signal flare
 - **Field gear:** canteen, mess kit, rucksack, field radio, field telephone, entrenching tool, binoculars, compass, poncho, map case, jerrycan, military tent
-- **Fortifications:** sandbag, sandbag wall section, barrier basket, tank trap, concertina wire, camouflage net, boom barrier, sentry box, guard tower section, bunker door
+- **Fortifications:** sandbag, barrier basket, tank trap, concertina wire, camouflage net, boom barrier, sentry box, guard tower section, bunker door
 
 ## 11. Play
 

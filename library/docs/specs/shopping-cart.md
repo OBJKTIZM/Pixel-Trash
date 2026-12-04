@@ -1,5 +1,5 @@
 ---
-format: 2
+format: 3
 name: Shopping cart
 status: draft 0.1, 2026-12-04
 reference: shopping-cart-reference.md

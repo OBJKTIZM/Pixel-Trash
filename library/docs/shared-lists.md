@@ -22,6 +22,10 @@ How each material breaks and ages. A spec names its materials, and these come wi
 | Wood | Splits, splinters, snaps | Grays, cracks, rots, grows moss | No | Yes | Yes |
 | Fabric | Tears, frays | Fades, stains, mildews | No | Yes | Until soaked |
 | Rubber | Splits, cracks | Cracks, chalks, hardens | No | Yes | Some |
+| Cast iron | Cracks and snaps; doesn't bend | Rusts all over, then flakes | Yes | No | No |
+| Woven plastic | Frays at cut edges, tears along the weave, splits at seams | Fades, goes brittle in sun, shreds into threads | No | Melts | Some |
+
+Cast iron (from the range) and woven plastic (from the sandbag) were agreed 2026-12-04.
 
 Glass always gets its own material, because it is see-through and drawn differently. Its inner wall shows through, so a glass object is modeled inside as well (from the beer bottle, 2026-12-04).
 
@@ -42,7 +46,9 @@ Defaults for every class:
 - One material and one texture set. Glass is the exception. A see-through cutout, like wire mesh, may need its own material too: open.
 - Sides on round parts go by the part's own thickness. The table gives the main round parts; thin tubes and rods take 6 (agreed 2026-12-04, from the shopping cart).
 - Damaged models may use up to twice the triangles.
-- Hero angle: turn 20, tilt 30. A spec stores its own only when another angle reads better.
+- Hero angle: turn 20, tilt 30. A spec stores its own only when another angle reads better. The turn goes toward +X.
+- Camera for the judging distances: 60° vertical field of view, on a 1920 by 1080 frame. *Proposed 2026-12-04, from the drink can probe.*
+- A round part's diameter is measured at the corners of its polygon, so the model's widest point matches the real size. *Proposed 2026-12-04, from the drink can probe.*
 
 All of these are working guesses. The class limits come from a Field Guide guess, and the triangle ranges are set lower than the Field Guide's (tiny 50 to 150, small 150 to 500), because the drink can came out at about 150 and measured packs put small props near 100. Large objects are in the library at any size ([catalog.md](catalog.md)). The large budget and the split at 3 m came from the refrigerator, and were agreed as working guesses on 2026-12-04: one budget from 1.5 m to any size was too wide. Huge objects, like a car shell or an aircraft wing piece, are still open.
 
@@ -68,6 +74,9 @@ Agreed 2026-12-04, from the refrigerator and shopping cart. The same steel ages 
 | Painted | Paint chips and fades; rust starts at the chips and edges |
 | Plated | Chrome or zinc stays bright until it chips; rust starts there and at welds |
 | Stainless | Dulls and spots; hardly rusts |
+| Enameled | Glassy and hard, hardly fades; chips at edges and knocks, and rust starts in the chips |
+
+Enameled was agreed 2026-12-04, from the range. Powder coat ages like paint, so it counts as painted (from the hand truck).
 
 ## Shared details
 
@@ -81,11 +90,27 @@ Agreed 2026-12-04 as a first list, from the refrigerator and shopping cart. Deta
 | Toe grille | A slotted strip across the bottom of the front |
 | Condenser coil | A wire grid on the back, or under the body |
 | Caster | A small wheel in a fork, swiveling or fixed, 100 to 152 mm |
+| Wheel | A tire on a hub, on an axle; pneumatic or solid; 150 to 410 mm |
+| Knob | A round or fluted grip on a short shaft, 30 to 65 mm |
+| Burner | A gas ring under a grate, or a coil element over a drip pan, 120 to 230 mm |
+| Door window | Dark glass over a texture of the inside. The inside is modeled only when the door is open |
+| Oven rack | A wire shelf, drawn as see-through mesh |
+
+Wheel, knob, burner, door window and oven rack were agreed 2026-12-04, from the range and hand truck.
+
+## Colors by era
+
+Proposed 2026-12-04, from the refrigerator and range. Unchecked: general knowledge. Painted appliances take their era's colors as tints.
+
+- 1950s: pastels
+- 1960s and 1970s: coppertone, harvest gold, avocado
+- 1980s: almond
+- Throughout: white, and black on some
 
 ## Damage shapes
 
-Names specs pick from, so the same damage has the same name everywhere. The material decides how it looks.
+Names specs pick from, so the same damage has the same name everywhere. The material decides how it looks. Open: one line per shape on how far it goes, since every build guesses differently (from the drink can probe, 2026-12-04).
 
-Dented, chipped, crushed from the side, crushed end-on, flattened, sagged, bent, torn, cracked, shattered, snapped, shot, melted.
+Dented, chipped, crushed from the side, crushed end-on, flattened, sagged, bent, torn, cracked, shattered, snapped, shot, melted, deflated.
 
-Chipped (a lip or corner knocked off) came from the beer bottle, and sagged (bent by wet) from the cardboard box, both 2026-12-04.
+Chipped (a lip or corner knocked off) came from the beer bottle, and sagged (bent by wet) from the cardboard box, both 2026-12-04. Deflated (a tire gone flat), from the hand truck, was agreed the same day.

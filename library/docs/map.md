@@ -28,6 +28,11 @@ Every agreed decision, one line each, with where it lives. To know what is agree
 | 2026-12-04 | "Finish" is a word; a part that moves but stays on is a fixed detail | [words.md](../../docs/words.md) |
 | 2026-12-04 | A size read only from a search summary, or measured at an unclear point, is unchecked | [specs/README.md](specs/README.md), step 2 |
 | 2026-12-04 | The size class comes from the outline only; longer sizes that aren't the outline are marked | [specs/template.md](specs/template.md), `tools/check.py` |
+| 2026-12-04 | A variant can change anything on its object; picks stay words; sums stay out (format 3) | [specs/template.md](specs/template.md), part 3 below |
+| 2026-12-04 | Four shared recipes: spun profile, soft lump, panel box, tube frame | Part 5 below |
+| 2026-12-04 | An irregular object's hand-made shapes are a pick, one phrase each | [specs/template.md](specs/template.md) |
+| 2026-12-04 | Sandbag wall section removed: a pile of objects is the pile builder's (rule 5) | [objects.md](objects.md) |
+| 2026-12-04 | Cast iron, woven plastic, enameled, deflated, and five more shared details | [shared-lists.md](shared-lists.md) |
 
 Add a line here whenever something is agreed, in the same edit that records it where it lives.
 
@@ -64,14 +69,16 @@ How they connect:
 
 ### 3. Specs
 - **Agreed 2026-12-03:** a spec's facts sit in a YAML block at the top of its page, and the prose below explains them. A fact is written once, in the block. A script, [tools/check.py](../tools/check.py), checks every block against the spec rules and the shared lists. Why: a script, the browser and an AI builder can read exact values, and mistakes get caught at 1K specs ([research](../research/data-tooling.md)).
-- **Proposed (2026-12-03):** one page per object on the [template](specs/template.md), with one screen of facts and a short page of prose. The facts: identity, tags, shape (complexity, recipe, sizes with anchors and ranges, parts), variants, picks and switches, damage and looks, exceptions. The prose: what it is, must-haves, shape notes, goes together, references, exceptions, open. The field names, the era wording and how a variant overrides its object are on the template. The examples so far are the [drink can](specs/drink-can.md), the [beer bottle](specs/beer-bottle.md), the [cardboard box](specs/cardboard-box.md), the [filled trash bag](specs/filled-trash-bag.md), the [refrigerator](specs/refrigerator.md) and the [shopping cart](specs/shopping-cart.md). Research and reasons go in a separate reference file, like [specs/drink-can-reference.md](specs/drink-can-reference.md).
+- **Proposed (2026-12-03):** one page per object on the [template](specs/template.md), with one screen of facts and a short page of prose. The facts: identity, tags, shape (complexity, recipe, sizes with anchors and ranges, parts), variants, picks and switches, damage and looks, exceptions. The prose: what it is, must-haves, shape notes, goes together, references, exceptions, open. The field names, the era wording and how a variant overrides its object are on the template. The examples so far are the [drink can](specs/drink-can.md), the [beer bottle](specs/beer-bottle.md), the [cardboard box](specs/cardboard-box.md), the [filled trash bag](specs/filled-trash-bag.md), the [refrigerator](specs/refrigerator.md), the [shopping cart](specs/shopping-cart.md), the [range](specs/range.md), the [hand truck](specs/hand-truck.md) and the [sandbag](specs/sandbag.md). Research and reasons go in a separate reference file, like [specs/drink-can-reference.md](specs/drink-can-reference.md).
 - **Proposed:** a spec writes only what is true of that object. How its materials break and age, and its size class's budget, come from the [shared lists](shared-lists.md); the spec lists only exceptions. Tags the database can work out are left out.
 - **Proposed:** a spec carries one status line and an Open list, not a mark on every line. The agreed, proposed and open marks stay here in the map.
 - **Proposed rules for every object** (written once here, so specs don't repeat them):
-  - Meters, Y up, pivot at the center of the base, front facing +Z.
+  - Meters, Y up, pivot at the center of the base, front facing +Z. A round object's front is the middle of its label or its main feature, like a can's opening. *Proposed 2026-12-04, from the drink can probe.*
   - Outline in the mesh, small bumps in the normal map, print in the color texture. Tiny or hidden parts are left out.
   - Small objects are judged at arm's length (0.6 m). At 10 m only the main color and outline read. A brand name needs letters about 25 mm tall to read at 2 m.
   - Every outside face is finished, bottoms included. Insides are not modeled unless seen.
+  - An opening nobody can see into, like a can's, is printed on the texture, not cut. *Proposed 2026-12-04, from the drink can probe.*
+  - Parts on a texture layout keep a small gap between them, so colors don't bleed across. *Proposed 2026-12-04, from the drink can probe.*
   - Every damage keeps the whole object's texture layout, so any look works on any damage.
   - Wire mesh, grilles and netting are a see-through cutout texture on flat panels, seen from both sides, not modeled wire. *Agreed 2026-12-04, from the shopping cart.*
   - Wear sits on a clean base, where its cause acts: knocks on edges, stains where water stands, fading on the sun side.
@@ -88,6 +95,8 @@ How they connect:
 - **Agreed 2026-12-02:** a pile is one object only if it reads as one lump; piles built from objects are made by a pile builder ([catalog.md](catalog.md), rule 5).
 - **Agreed (2026-12-04, from the filled trash bag):** the size class comes from the outline only. A longer size that isn't the outline is marked `outline: false`, and the check skips it (template rules, format 2).
 - **Agreed (2026-12-04, from the refrigerator and shopping cart):** no new fields for body with details or assembly yet. Where parts sit fits in one phrase per part, and how they connect fits under Shape (template rules). Three gaps wait until a third spec needs them: a variant can't change a ratio (the bottom freezer), a size can't be a sum of others (the cart's basket floor), and there is no field for angles (how far a door opens). A row of nested objects, like carts, may be the pile builder's work if more turn up.
+- **Agreed (2026-12-04, from the range, hand truck and sandbag):** a variant can change anything on its object: sizes and ratios, a size only it has, parts, switches and states. Picks stay plain words. Sums stay out, and the prose explains them. The template is on format 3. Angles still wait for a spec that needs them.
+- **Proposed (2026-12-04, from the range, hand truck and sandbag):** a pose, like a cart on its side or a hand truck on its back, is the scene builder's: it turns the model, and specs don't list it. Contents that pour, like sand, belong to the damaged model; contents that are library objects are the pile builder's.
 - **Open:** which fields are required, and how many looks one object may have.
 
 ### 4. Shared lists
@@ -103,6 +112,7 @@ How they connect:
 - **Proposed (2026-12-04, from the beer bottle and cardboard box):** two recipes are named so far. A spun profile covers the can and the bottle, with a choice of what sits on top (a lid or a crown finish). A folded sheet covers the box, named by its trade style code (FEFCO 0201). Two objects needing no new recipe is the first sign the shared recipes hold.
 - **Proposed (2026-12-04, from the filled trash bag):** a third recipe, the soft lump: a squashed sphere gathered into a tied neck, with folds in the normal map and contents shown only as bulges. It varies by a few hand-described lumps rather than many sizes. It could also cover the sandbag, flour sack, cement bag and bulk sack.
 - **Proposed (2026-12-04, from the refrigerator and shopping cart):** two more recipes. The **panel box**, a box with rounded edges whose faces are cut into doors, drawers and panels, with shared details placed on them, could cover the range, washer, dryer, dishwasher, microwave, filing cabinet and locker. The **tube frame**, bent tubes joined at nodes with see-through panels, could cover the hand truck, wheelbarrow, lawn chair, wire shelf and bike frame. That makes five recipes for six specs: each new complexity brought one, so the next specs should test reuse.
+- **Agreed (2026-12-04, from the range, hand truck and sandbag):** four recipes, each carrying at least two objects: the spun profile (can, bottle), the soft lump (trash bag, sandbag), the panel box (refrigerator, range) and the tube frame (shopping cart, hand truck). The folded sheet (box) stays proposed until a second object uses it. Each recipe carried its second object, and each grew one option. The panel box joins several boxes at named faces, with legs if needed (the range's backguard, the early range on legs). The tube frame sweeps any profile, round tube, flat bar or channel, and its panels are solid or see-through (the hand truck's nose plate). The soft lump stands or lies, takes a fill level, and runs from ball to pillow (the sandbag).
 - **Open:** the list of recipes, and how a prompt is assembled from a spec. A first list of shared details is in the [shared lists](shared-lists.md).
 
 ### 6. Presentation
@@ -122,7 +132,7 @@ How they connect:
 | 3. Content | [objects.md](objects.md), `specs/*.md` and their reference files | The objects themselves |
 | 4. Views and tools | `tools/check.py`, `browser/build.py`, the browser | Made from layers 2 and 3, never a source |
 
-Research, [card-sort.md](card-sort.md) and the archive sit to the side. Nothing in them counts until it moves into a layer.
+Research, [card-sort.md](card-sort.md), the archive and the Field Guide's probe reports (`field-guide/probes/`) sit to the side. Nothing in them counts until it moves into a layer. A probe builds throwaway models from a spec and reports what the spec doesn't say; the spec manager moves its lessons, like a spec session's.
 
 **One home per fact.** Each fact is written in one doc, and others link to it. A spec holds only what is true of that one object.
 

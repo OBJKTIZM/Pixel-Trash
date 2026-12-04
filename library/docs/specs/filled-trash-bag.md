@@ -1,5 +1,5 @@
 ---
-format: 2
+format: 3
 name: Filled trash bag
 status: draft 0.1, 2026-12-04
 reference: filled-trash-bag-reference.md

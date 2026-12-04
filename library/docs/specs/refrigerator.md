@@ -1,5 +1,5 @@
 ---
-format: 2
+format: 3
 name: Refrigerator
 status: draft 0.1, 2026-12-04
 reference: refrigerator-reference.md
@@ -90,7 +90,7 @@ Closed, the inside isn't modeled. Door open shows the main door swung wide and t
 - The latch handle goes only with the early single door and early top freezers, up to about 1960. After that, doors close with a magnetic gasket and the handle is a plain pull.
 - The early single door has its coil on the back and wire shelves. Glass shelves come from about the 1990s, and bring in glass as a second material.
 - The ice dispenser is only on side by side and French door fridges, on the freezer door or the left door.
-- Colors follow era as tints: pastels in the 1950s, coppertone, harvest gold and avocado in the 1960s and 1970s, almond in the 1980s, black and white throughout. These are all the painted finish.
+- Colors follow era as tints, from the shared lists' Colors by era. These are all the painted finish.
 - Stainless is a finish from the 1990s, on the doors and often the sides. It dulls and spots instead of rusting.
 - Doors missing goes with any damage. Dumped fridges very often have their doors off, the main door at least.
 - Melted acts on the plastic: liner, handles, bins and grille. The steel body only burns its paint, which is a look.

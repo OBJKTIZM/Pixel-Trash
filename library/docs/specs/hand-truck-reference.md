@@ -1,0 +1,78 @@
+# Hand truck: reference
+
+Background for the spec in [hand-truck.md](hand-truck.md), which is the spec. Research, sources, reasons and lessons from writing it on 2026-12-04. Nothing here needs reading to build a hand truck. Words are defined in [words.md](../../../docs/words.md).
+
+Everything here is proposed.
+
+## Why this object
+
+It was picked to test reuse. The shopping cart brought a new recipe, the tube frame, and named the hand truck as one object it could cover. The question was whether a second assembly fits that recipe and the shared details (the caster) and finishes without anything new. Mostly it does. Where it doesn't is in What writing this taught us below.
+
+It is also a common sight wherever goods were moved: loading docks, store back rooms, moving trucks. In a ruined world people use it to haul water, scrap and their things, and it ends up dumped on its back with a flat tire.
+
+## The hand truck style
+
+The spec covers the upright two-wheel hand truck: two rails, a flat nose plate at the bottom, two wheels on an axle behind it, and a handle at the top. It is the steel-tube kind sold today by many makers, and its aluminum twin. Three larger versions are variants: the tall truck, the convertible (it folds down onto two more casters as a flat cart) and the appliance truck (tall, with a strap and stair glides).
+
+Older hand trucks were built differently. A 1925 patent (E) shows sheet steel bent into deep channels, with wooden handles. A 1962 patent (F) shows the welded tube frame. Wooden hand trucks with iron wheels came before both. Neither patent dates the start of the tube style, so the era in the spec is an estimate.
+
+## Sizes
+
+US makers publish sizes in inches. The standard sizes come from one maker's listings on a retailer's site (A, B, C), which were opened. The variant sizes beyond the tall truck were read only from search summaries.
+
+| Size | Value | Where measured | Status | Source |
+|---|---|---|---|---|
+| Height, standard | 50 in (1270 mm) | Overall, ground to top of handle | proposed | A, B |
+| Width, standard | 20 in (508 mm), dual handle; 21 1/4 in (540 mm), continuous handle | Overall, likely across the wheels | proposed; where measured not stated | B, A |
+| Nose plate, standard | 14 × 7 in (356 × 178 mm) | Plate width × depth, listed as "base plate" | proposed | A, B |
+| Wheel, standard | 10 in (254 mm) | Wheel diameter | proposed | A, B |
+| Tire width | 2 1/2 in (64 mm) solid; 3 1/2 in (89 mm) pneumatic; 1 5/8 in (41 mm) the narrowest listed | Tire width | proposed for 64 and 89; 41 from a listing title, unchecked | B, A |
+| Axle | 5/8 in (16 mm) | Axle diameter | proposed; not in the spec, too small to model apart | A |
+| Depth, standard | 20 in (508 mm) | Overall, front of nose plate to back of wheels | unchecked, from a search summary, another maker | H |
+| Frame tube | 1 in (25 mm), 16 gauge | Tube outside diameter | unchecked, from a search summary | G |
+| Height, tall | 54 1/4 in (1378 mm) | Overall | proposed | C |
+| Width, tall | 19 3/4 in (502 mm) | Overall | proposed | C |
+| Nose plate depth, tall | 8 in (203 mm) | Plate depth | proposed | C |
+| Height, convertible | 52 1/2 in (1334 mm) | Overall, upright | unchecked, from a search summary | J |
+| Nose plate, convertible | 18 × 7 1/2 in (457 × 191 mm) | Plate width × depth | unchecked, from a search summary | J |
+| Appliance truck | 60 × 24 × 14 in (1524 × 610 × 356 mm) | Overall height × width × depth | unchecked, from a search summary | I |
+| Nose plate, appliance | 24 × 4 in (610 × 102 mm) | Plate width × depth | unchecked, from a search summary | I |
+| Wheel, appliance | 8 in (203 mm) | Wheel diameter | unchecked, from a listing title (another model) | L |
+
+The listings call width "width" without saying where it is taken. On a hand truck the wheels stick out past the rails, so the overall width is read as across the wheels, or the handle if wider. That is why the dual and continuous handles differ by 32 mm.
+
+Other tube sizes seen in search summaries: 3/4 in on one appliance truck, 1 1/4 in on a heavy truck. They set the tube range.
+
+The best next sources: the maker's full catalog (K), a PDF that wasn't opened, with every model's sizes in one table; and the appliance and convertible product pages (I, J, L), which were seen only in search results.
+
+## Sources
+
+- A. Harper 52TK19, continuous handle, steel, 10 × 3 1/2 in pneumatic wheels: https://www.webstaurantstore.com/harper-52tk19-continuous-handle-600-lb-steel-hand-truck-with-10-x-3-12-pneumatic-wheels/40552TK19.html (opened 2026-12-04; green paint, welded frame with curved steel straps, beveled base plate, 5/8 in axle)
+- B. Harper 50T60, dual handle, steel, 10 × 2 1/2 in solid rubber wheels: https://www.webstaurantstore.com/harper-50t60-dual-handle-600-lb-steel-hand-truck-with-10-x-2-1-2-solid-rubber-wheels/40550T60.html (opened 2026-12-04)
+- C. Harper 5860, loop handle, tall, steel: https://www.webstaurantstore.com/harper-5860-loop-handle-800-lb-tall-steel-eze-off-hand-truck-with-10-x-2-1-2-solid-rubber-wheels/4055860.html (opened 2026-12-04)
+- D. Hand truck, Wikipedia: https://en.wikipedia.org/wiki/Hand_truck (opened 2026-12-04). Other names; materials (steel tube, aluminum tube, aluminum extrusion, plastic); toe plate; stair climbers. Its 18th-century start is weakly sourced.
+- E. US patent 1,908,618, hand truck, filed 1925, granted 1933: https://patents.google.com/patent/US1908618 (opened 2026-12-04). Bent sheet steel channels, wooden handles.
+- F. US patent 3,081,892, hand truck, filed 1962, granted 1963: https://patents.google.com/patent/US3081892 (opened 2026-12-04). A tubular frame, each side one bent tube.
+- G. Kleton steel hand truck, 1 in 16 gauge tube, 46 in high, 14 × 9 in nose plate: https://www.staples.ca/products/70549-en-kleton-all-welded-hand-truck-dual-handle-steel-46-height-600-lbs-capacity (search summary only)
+- H. Milwaukee P-handle hand truck, 50 1/2 in high, 20 in deep, 8 in toe plate: https://www.walmart.com/ip/Milwaukee-Hand-Truck-800-lbs-P-Handle-Truck-with-10-in-Solid-Puncture-Proof-Tire-Red/640208137 (search summary only)
+- I. Harper appliance hand truck, 60 × 24 × 14 in, 4 × 24 in nose plate, offset belt strap: https://www.zoro.com/harper-trucks-appliance-hand-truck-60h-x-24w-x-14d-6557/i/G6927771/ (search summary only)
+- J. Magliner Gemini Jr, aluminum convertible, 52 1/2 in high as a hand truck, 18 × 7 1/2 in nose plate: https://www.webstaurantstore.com/magliner-gemini-jr-1-100-lb-aluminum-convertible-hand-truck-with-u-loop-handle-and-10-4-ply-pneumatic-wheels-gekj1-ua4r/546GEKJ1UA4R.html (search summary only)
+- K. Harper catalog, PDF: https://www.douglasequipment.com/wp-content/uploads/2019/01/Harper_Catalog.pdf (not opened)
+- L. Harper 60RTW appliance truck, 8 in rubber wheels and 4 in casters: https://www.webstaurantstore.com/harper-1-200-lb-steel-appliance-hand-truck-with-8-rubber-wheels-and-4-poly-casters-60rtw/40560RTW.html (title only)
+
+## What writing this taught us
+
+Each lesson was moved up by the manager session, proposed 2026-12-04, to the place named.
+
+1. **The tube frame recipe fits the frame.** Two bent rails, a bent handle loop, nodes where they are welded, and the shared caster on the convertible: all carried with no change. The second object on a recipe needed no new recipe, as the cart's lesson hoped. Went to map part 5, with lessons 2 and 3.
+2. **A tube frame sweeps more than round tube.** The cross straps are curved flat bar, and aluminum trucks use extruded channel rails. The recipe sweeps any profile along a path: round tube, flat bar or channel. Went to map part 5, the tube frame.
+3. **A tube frame's panels can be solid.** The nose plate is a flat steel plate, not see-through mesh. The recipe's panels are solid or see-through, by the part. Went to map part 5, the tube frame.
+4. **A wheel on an axle is a shared detail, apart from the caster.** The hand truck's main wheels are 8 to 12 in, on a fixed axle, with a pneumatic or solid tire on a hub. The caster (a small wheel in a fork) doesn't cover them. The same wheel turns up on the wheelbarrow, wagon, lawn mower and grill. Went to [shared-lists.md](../shared-lists.md), Shared details: the **wheel**.
+5. **A flat tire is damage.** A pneumatic tire goes flat and sags under the rim. It is a shape change, so damage, not a look. Went to [shared-lists.md](../shared-lists.md), Damage shapes: **deflated**. The wheelbarrow, bicycle, car tire and air mattress need it too.
+6. **A variant can't bring a part.** The appliance truck has a strap and stair glides; the convertible has a caster bar and two more casters. A variant may only change sizes, era and material, so these are marked "(convertible only)" and "(appliance only)" and explained in Goes together. The cart's coin lock was the same case. Went to map part 3, the variant proposal waiting for the owner.
+7. **States can belong to one variant.** The convertible stands upright or lies flat as a cart; no other variant does. `each variant` holds states for every variant, so these went in prose. Went to map part 3, with lesson 6.
+8. **A material pick can change the recipe's profile.** Aluminum trucks have channel rails, not round tube. The pick says so in a phrase. Not moved: it waits until a third object needs it.
+9. **Powder coat reads as painted.** Most steel hand trucks are powder coated. It ages like paint. Went to [shared-lists.md](../shared-lists.md), Finishes: powder coat counts as painted.
+10. **Lying on its back is a pose, not damage.** A dumped hand truck usually lies on its back or side. Like the cart tipped on its side, that is for the scene builder. Went to map part 3.
+11. **The three waiting template gaps weren't hit.** No size is a sum, no variant changes a ratio, and no angle is needed. The handle's backward bend fits in a phrase. Not moved: they still wait.
+12. **How many variants to source.** The variants whose sizes came only from search summaries make up most of the unchecked list. Went to the [playbook](README.md), step 2.
