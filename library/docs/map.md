@@ -1,10 +1,27 @@
 # Pixel Trash: top-level map
 
-Working draft, 2026-12-01. Everything here can change. Goals are in [goals.md](goals.md), and words are defined in [words.md](../../docs/words.md).
+Working draft, 2026-12-01, updated 2026-12-04. Everything here can change. Goals are in [goals.md](goals.md), and words are defined in [words.md](../../docs/words.md).
 
 Pixel Trash is a new kind of asset library: one cohesive collection of post-apocalyptic trash and junk for games, where each object is a generator: a lasting spec and a shared recipe that produce many versions. This project defines the library: what is in it, how it is organized, what is recorded about each object, how an AI would build it, and how people work with it. The library's models are not built for now. AI will build them later from this data.
 
 Each point below is marked **agreed**, **proposed** or **open**.
+
+## Decisions so far
+
+Every agreed decision, one line each, with where it lives. To know what is agreed, read this list.
+
+| Date | Decision | Where |
+|---|---|---|
+| 2026-12-01 | The six parts below are the starting map | This page |
+| 2026-12-01 | One set of words, one word for one thing | [words.md](../../docs/words.md) |
+| 2026-12-02 | Spec rules from the drink can: also called, sizes as anchors and ranges, must-haves, named variants, open and closed as variants, maker designs as a recipe choice | Part 3 below |
+| 2026-12-02 | A tag is recorded at the highest level where it is always true | [database.md](database.md) |
+| 2026-12-02 | 20 groups with short names | [catalog.md](catalog.md), Decisions |
+| 2026-12-02 | A pile is one object only if it reads as one lump. No weapons. Paper and Organic grow to 4 categories | [catalog.md](catalog.md), rules 5 and 6 |
+| 2026-12-03 | What's in: props, not levels or gameplay, at any size | [catalog.md](catalog.md), What's in the library |
+| 2026-12-03 | A spec's facts sit in a YAML block, checked by `tools/check.py` | Part 3 below |
+
+Add a line here whenever something is agreed, in the same edit that records it where it lives.
 
 ## The six parts (agreed as the starting map)
 
@@ -75,13 +92,44 @@ How they connect:
 
 ### 6. Presentation
 - **Proposed:** explored alongside every other level, since seeing the data will shape it.
-- **Open:** all of it.
+- **Built ahead (2026-12-03):** the library browser in [browser/](../browser/index.html). It reads the catalog and the specs through `build.py` and never writes them. A spec that fails the check is left out.
+- **Proposed (2026-12-04):** pause browser polish until about four specs exist, so its pages aren't shaped around one example.
+- **Open:** what the browser needs that specs don't hold yet: a list of looks, and a typical triangle count per size class.
+
+## How we keep it clean (proposed 2026-12-04)
+
+**Layers.** Each layer feeds the one below, and nothing below changes anything above.
+
+| Layer | Docs | Its job |
+|---|---|---|
+| 1. Direction | [goals.md](goals.md), this map | Why, and what is decided |
+| 2. Rules | [words.md](../../docs/words.md), [catalog.md](catalog.md), [shared-lists.md](shared-lists.md), [specs/template.md](specs/template.md) | What every spec draws on |
+| 3. Content | [objects.md](objects.md), `specs/*.md` and their reference files | The objects themselves |
+| 4. Views and tools | `tools/check.py`, `browser/build.py`, the browser | Made from layers 2 and 3, never a source |
+
+Research, [card-sort.md](card-sort.md) and the archive sit to the side. Nothing in them counts until it moves into a layer.
+
+**One home per fact.** Each fact is written in one doc, and others link to it. A spec holds only what is true of that one object.
+
+**After each spec, move its lessons up** to the most general place where they are still true:
+
+| A lesson that is... | Goes to |
+|---|---|
+| Only about this object | The spec, or its reference file |
+| True because of material or size | [shared-lists.md](shared-lists.md) |
+| True of every spec | The template, or part 3 of this map |
+| About a word | [words.md](../../docs/words.md) |
+| A change of direction | [goals.md](goals.md), What changed |
+
+**Changing the template.** Raise `format` in the template and in `tools/check.py` when the fields change. The check then flags every spec still on the old format.
+
+**Sessions.** One session edits the docs at a time. A browser session reads specs and docs and doesn't write them. Each session commits its own work when it stops.
 
 ## Zoom levels
 
-1. **Purpose and map** (here now)
-2. Catalog and collections
-3. Specs
+1. **Purpose and map:** done enough to work from
+2. **Catalog and collections:** the catalog is drafted; collections are not started
+3. **Specs** (here now): one spec written, three more next, one per complexity
 4. Recipes
 5. Individual objects, group by group
 

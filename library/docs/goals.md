@@ -27,14 +27,15 @@ A new kind of asset library: one cohesive collection of post-apocalyptic trash a
 
 ## Next step
 
-Write one complete drink can spec on paper (proposed).
+Write three more specs, one for each complexity the drink can doesn't cover: a filled trash bag (irregular), a fridge (body with details) and a shopping cart (assembly). After each, move its lessons up to the shared lists, template or map (proposed).
 
 ## What changed
 
 | Date | What we learned | What it changed |
 |---|---|---|
+| 2026-12-04 | The drink can spec is done, and one example can't prove a template | Next step: three more specs, one per complexity |
 | 2026-12-03 | The library is props, at any size; piles count only as one lump | Size and piles closed in Still open |
-| 2026-12-03 | Objects are generators, and they differ in how much they can vary | Purpose names the generator; counts start from objects; specs name a level |
+| 2026-12-03 | Objects are generators, and they differ in how much they can vary | Purpose names the generator; counts start from objects; specs name a complexity |
 | 2026-12-01 | Finding objects matters as much as adjusting them | Searchable added to goal 2 |
 | 2026-12-01 | The 1,193-object list was written to 10–15 per category and is unreviewed, so it doesn't prove a total | Goal 4 back to 1K, numbers are placeholders |
 | 2026-12-01 | One set of words for the project | [words.md](../../docs/words.md) agreed; "What counts as one object" closed |
