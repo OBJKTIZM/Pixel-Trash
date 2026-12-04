@@ -46,11 +46,12 @@
 <div class="full-page" id="full-page" role="dialog" aria-label="Object" hidden></div>
 
 <!-- three.js, for the full page's 3D picture: a copy of the Field Guide's, loaded only when a model shows -->
-<!-- The probes' code (served by serve.mjs) asks for the Field Guide's copy of three.js by path: it gets this one, so there is only one -->
+<!-- The probes' code (served by serve.mjs, or online under probes/) asks for the Field Guide's copy of three.js by path: it gets this one, so there is only one.
+     The key is relative so it still matches when the browser is served from a subfolder (objk.dev/Pixel-Trash/library/) -->
 <script type="importmap">{ "imports": {
   "three": "./vendor/three-0.187.0/three.module.js",
   "three/addons/": "./vendor/three-0.187.0/addons/",
-  "/site/vendor/three-0.187.0/": "./vendor/three-0.187.0/"
+  "./site/vendor/three-0.187.0/": "./vendor/three-0.187.0/"
 } }</script>
 <script type="module" src="js/main.js"></script>
 </body>

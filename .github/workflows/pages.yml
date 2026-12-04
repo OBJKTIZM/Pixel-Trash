@@ -1,0 +1,78 @@
+# Publishes Pixel Trash to GitHub Pages (objk.dev/Pixel-Trash/). A repo has one Pages site,
+# so both projects go into it:
+#   /           the Field Guide (redirects to site/): its site/, assets/ and data/
+#   /library/   the library browser, with the probes' models beside it under library/probes/
+# Only the files the pages load go online.
+name: Pixel Trash on GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "field-guide/site/**"
+      - "field-guide/assets/**"
+      - "field-guide/data/**"
+      - "field-guide/probes/**"
+      - "library/browser/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Gather the Field Guide
+        run: |
+          mkdir _site
+          cp -R field-guide/site field-guide/assets field-guide/data _site/
+          cat > _site/index.html <<'EOF'
+          <!doctype html>
+          <meta charset="utf-8">
+          <title>Pixel Trash Field Guide</title>
+          <meta http-equiv="refresh" content="0; url=site/">
+          <a href="site/">Open the Field Guide</a>
+          EOF
+      - name: Gather the library browser and the probes' models
+        run: |
+          # The browser, without its local tools (the build script, the dev server, the spec editor).
+          mkdir _site/library
+          cp -R library/browser/. _site/library/
+          rm -f _site/library/build.py _site/library/serve.mjs _site/library/editor.html
+          # Each probe's spec.json and build.js, and their shared code: what serve.mjs serves under /probes/.
+          mkdir _site/library/probes
+          cp -R field-guide/probes/tools _site/library/probes/
+          names=()
+          for dir in field-guide/probes/*/; do
+            name=$(basename "$dir")
+            [ "$name" = tools ] && continue
+            [ -f "$dir/build.js" ] || continue
+            mkdir "_site/library/probes/$name"
+            cp "$dir/build.js" "_site/library/probes/$name/"
+            [ -f "$dir/spec.json" ] && cp "$dir/spec.json" "_site/library/probes/$name/"
+            names+=("\"$name\"")
+          done
+          (IFS=,; echo "[${names[*]}]") > _site/library/probes/index.json
+          cat _site/library/probes/index.json
+      - name: Tidy
+        run: |
+          find _site -name README.md -delete
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v5
