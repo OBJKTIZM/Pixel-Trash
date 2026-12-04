@@ -1,19 +1,14 @@
 // The catalog: groups, their categories, and the objects in each. Built from catalog-data.js,
 // which build.py writes from docs/objects.md.
 import data from './catalog-data.js';
+import { specs } from './specs-data.js';
 
 export const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
 export const capitalize = s => (s ? s[0].toUpperCase() + s.slice(1) : s);
 export const escapeHtml = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-// Objects with a sample spec in the spec editor, plus any edited there in this browser.
-const SAMPLE_SPECS = new Set(['drink can', 'CRT console TV', 'portable TV', 'paper cup', 'egg carton', 'chip bag', 'aerosol can', 'plastic flamingo'].map(slug));
-let edited = {};
-try { edited = JSON.parse(localStorage.getItem('pixel-trash-library-browser-v1'))?.edits || {}; } catch (e) {}
-
-// Other names people search by. A sample: the library has no "also called" list for every object yet.
+// Other names people search by. A sample, for objects with no spec yet: a spec brings its own list.
 const ALSO_CALLED = {
-  'drink can': ['soda can', 'pop can', 'beer can', 'tallboy'],
   'refrigerator': ['fridge', 'icebox'],
   'couch': ['sofa', 'settee'],
   'loveseat': ['sofa'],
@@ -70,8 +65,8 @@ export const groups = data.groups.map(source => {
         plainName,                                      // as written in objects.md
         category,
         group,
-        also: ALSO_CALLED[plainName] || [],
-        started: SAMPLE_SPECS.has(id) || !!edited[id],  // marked with a dot in the galleries
+        also: specs[id]?.also || ALSO_CALLED[plainName] || [],
+        started: !!specs[id],                           // has a spec file: marked with a dot in the galleries
       };
     });
     return category;

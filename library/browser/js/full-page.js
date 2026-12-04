@@ -1,10 +1,10 @@
-// The full page: the peek grows over the whole window, from the panel's edge. Three columns. Left: the
+// The full page: the peek's picture grows until the object fills the window. Three columns. Left: the
 // gallery's objects as a small gallery of their own, so you can jump to any of them without leaving.
 // Middle: the picture, as big as it gets. Right: the versions, the shape and the export, one tab at a time.
 // Esc, the ✕ or the browser's back go back to the peek, with the gallery where you left it.
-import { objectById, escapeHtml, editorLink } from './catalog.js';
+import { groups, objectById, escapeHtml, editorLink } from './catalog.js';
 import { state, el, searching } from './state.js';
-import { reducedMotion, afterPaint } from './util.js';
+import { reducedMotion, SLIDE } from './util.js';
 import { specOf, versionText, sizesOf, changedCount, specMarkdown } from './specs.js';
 import { tileFor } from './gallery.js';
 import { matchedObjects, fitQuery } from './results.js';
@@ -21,51 +21,153 @@ const FORMATS = ['GLB', 'FBX', 'OBJ'];
 let tab = 'versions';        // the open tab
 let viewAngle = 'Hero';
 let previewOpen = false;     // the spec preview stays open or folded as the version changes
-let smallGalleryFor = null;  // which list the small gallery shows: a group, or a search
+let smallGallery = null;     // the small gallery itself, kept from one opening to the next: with every object in it, it is slow to build
+let smallGalleryFor = null;  // which list it shows: every group, or a search
+let smallGalleryHome = 0;    // where it was scrolled to when the page opened
 
 
 // ---- Opening and closing
+// The peek's picture grows into the full page's, and on the way back shrinks onto the peek again. The name
+// travels along the top line with it, the peek's plus turns into the ✕ at the far right, and the search is
+// in the same corner on both, so those never blink. What the two don't share comes and goes in turn, so they never show
+// through each other: opening, the page behind goes dark first, then the two side columns rise from the
+// bottom; closing, the columns go first and then the page behind comes back.
 
-// Where the page grows from, and shrinks back to: the peek's left edge.
-const peekEdge = () => (el.peek.classList.contains('open') ? el.peek.getBoundingClientRect().left : innerWidth * .52);
+const FLIGHT = 420;        // how long the picture takes, in ms
+let flight = null;         // the move still running: {moves, land}
+
+// Finish a move at once, where it was going.
+function land() {
+  if (!flight) return;
+  const { moves, done } = flight;
+  flight = null;
+  moves.forEach(move => move.cancel());
+  setDown();
+  done?.();
+}
+
+// The picture has arrived: the real one takes over from the stand-in.
+function setDown() {
+  page.querySelector('.picture-in-flight')?.remove();
+  page.classList.remove('in-flight');
+  el.peek.classList.remove('lifted');
+}
+
+// The side columns build in from the bottom: their blocks rise into place one after another, and go on
+// settling gently after the picture has landed. "frame" is the column, "wait" how long before the first block starts.
+function rise(blocks, frame, wait, moves) {
+  const box = frame.getBoundingClientRect();
+  const from = `translateY(${Math.round(box.height * .3)}px)`;
+  let turn = 0;
+  for (const block of blocks) {
+    const at = block.getBoundingClientRect();
+    if (at.bottom < box.top || at.top > box.bottom) continue;
+    moves.push(block.animate({ transform: [from, 'none'], opacity: [0, 1] }, { delay: wait + turn++ * 45, duration: 750, easing: SLIDE.easing, fill: 'both' }));
+  }
+}
+
+// The small gallery's blocks: its category names and blocks of pictures, out of the fade at its foot. Only
+// the groups in view are looked into: the others are not drawn.
+function smallGalleryBlocks(gallery) {
+  const frame = gallery.getBoundingClientRect();
+  const sections = [...gallery.querySelectorAll('.small-group')].filter(section => { const box = section.getBoundingClientRect(); return box.bottom > frame.top && box.top < frame.bottom; });
+  return (sections.length ? sections : [gallery]).flatMap(section => [...section.querySelectorAll('h3, .small-grid, .note')]);
+}
+
+// The right panel's blocks: the tabs, then the parts of the open tab (for the versions, the three columns).
+function panelBlocks(panel) {
+  const body = panel.querySelector('.tab-body');
+  const only = body.children.length === 1 && body.firstElementChild.matches('.version-columns, .export') ? body.firstElementChild : body;
+  return [panel.querySelector('.tabs'), ...only.children];
+}
+
+// Where the peek's picture, name and plus are, to fly from or to.
+function peekParts() {
+  const find = selector => el.peek.querySelector(selector)?.getBoundingClientRect();
+  const parts = { picture: find('.peek-picture'), name: find('.peek-top .object-name'), close: find('[data-open-full] svg') };
+  return el.peek.classList.contains('open') && parts.picture && parts.name && parts.close ? parts : null;
+}
+
+function fly(peekAt, opening, done) {
+  const picture = page.querySelector('.viewport'), name = page.querySelector('#full-title .object-name'), close = page.querySelector('.close-full svg');
+  const here = { picture: picture.getBoundingClientRect(), name: name.getBoundingClientRect(), close: close.getBoundingClientRect() };
+  const way = frames => (opening ? frames : [...frames].reverse());   // closing is opening run backwards
+  // Opening, the picture starts gently, so the page behind is dark before it crosses it. Closing, it leaves
+  // at once, so it is out of the way before the page behind is back.
+  const timing = { duration: FLIGHT, easing: opening ? 'cubic-bezier(.45, 0, .15, 1)' : SLIDE.easing, fill: 'both' };
+  const moves = [];
+
+  // The picture: a stand-in flies between the two places, while both real ones wait empty.
+  const box = at => ({ left: at.left + 'px', top: at.top + 'px', width: at.width + 'px', height: at.height + 'px' });
+  const standIn = document.createElement('div');
+  standIn.className = 'picture-in-flight';
+  standIn.textContent = 'No picture yet';
+  page.prepend(standIn);
+  page.classList.add('in-flight');
+  el.peek.classList.add('lifted');
+  const pictureMove = standIn.animate(way([{ ...box(peekAt.picture), borderRadius: '14px' }, { ...box(here.picture), borderRadius: '16px' }]), timing);
+  moves.push(pictureMove);
+
+  // The name moves from its place in the peek to its place here.
+  const from = (now, was) => `translate(${was.left - now.left}px, ${was.top - now.top}px) scale(${was.height / now.height})`;
+  moves.push(name.animate({ transform: way([from(here.name, peekAt.name), 'none']), transformOrigin: ['0 0', '0 0'] }, timing));
+
+  // The peek's plus turns an eighth and is the ✕ here, in the same corner. (The ✕ is drawn a little longer
+  // than the plus, so it also grows by that much.)
+  const middle = box => [box.left + box.width / 2, box.top + box.height / 2];
+  const [x, y] = middle(peekAt.close), [toX, toY] = middle(here.close);
+  moves.push(close.animate({ transform: way([`translate(${x - toX}px, ${y - toY}px) rotate(-45deg) scale(.909)`, 'none']) }, timing));
+
+  // The page behind goes dark quickly, then the words on the picture fade in and the two side columns rise
+  // from the bottom, the right one a moment after the left, once the picture has cleared it. On the way back
+  // the columns go quickly, then the page behind returns.
+  const ground = getComputedStyle(page).backgroundColor;
+  const fade = (part, keyframes, delay, duration) => moves.push(part.animate(keyframes, { delay, duration, easing: 'ease-out', fill: 'both' }));
+  fade(page, { backgroundColor: way(['transparent', ground]) }, opening ? 0 : 150, opening ? 130 : 250);
+  for (const part of page.querySelectorAll((opening ? '' : '.small-gallery, .full-panel, ') + '.viewport > *')) {
+    fade(part, { opacity: way([0, 1]) }, opening ? 200 : 0, opening ? 220 : 110);
+  }
+  if (opening) {
+    const gallery = page.querySelector('.small-gallery'), panel = page.querySelector('.full-panel');
+    rise(smallGalleryBlocks(gallery), gallery, 150, moves);
+    rise(panelBlocks(panel), panel, 240, moves);
+  }
+
+  const mine = flight = { moves, done };
+  if (opening) pictureMove.finished.then(() => { if (flight === mine) setDown(); }, () => {});   // the small gallery is still settling
+  Promise.all(moves.map(move => move.finished)).then(() => { if (flight === mine) land(); }, () => {});
+}
 
 export function openFull(instant) {
   if (!state.object || state.fullOpen) return;
+  land();   // a close still running: it finishes first
   state.fullOpen = true;
   enterFullStep();   // a second step in the browser's history, so back goes to the peek first
-  page.classList.add('still');
-  page.style.setProperty('--from', peekEdge() + 'px');
+  const peekAt = instant || reducedMotion.matches ? null : peekParts();
   page.hidden = false;
   renderFull();   // once it is showing, so the small gallery can bring the open object into view
-  if (instant || reducedMotion.matches) {
-    page.style.setProperty('--from', '0px');
-  } else {
-    afterPaint(() => {
-      page.classList.remove('still');
-      page.style.setProperty('--from', '0px');
-    });
-  }
+  if (peekAt) fly(peekAt, true);
   writeAddress();
 }
 
+// "instant" also cuts short a close that is still running.
 export function closeFull(instant) {
-  if (!state.fullOpen) return;
-  state.fullOpen = false;
-  const edge = peekEdge();
-  el.sidebar.prepend(el.search);   // the search goes back to the main page's corner, where it looks the same
-  fitQuery();
-  const empty = () => {
-    page.hidden = true;
-    page.innerHTML = '';
-    smallGalleryFor = null;
-  };
-  if (instant || reducedMotion.matches) {
-    empty();
-  } else {
-    page.classList.remove('still');
-    page.style.setProperty('--from', edge + 'px');
-    setTimeout(() => { if (!state.fullOpen) empty(); }, 420);
+  if (!state.fullOpen) {
+    if (instant) land();
+    return;
   }
+  land();   // an opening still running: it finishes first
+  state.fullOpen = false;
+  const empty = () => {
+    el.sidebar.prepend(el.search);   // the search goes back to the main page's corner, where it looks the same
+    fitQuery();
+    page.hidden = true;
+    smallGallery?.remove();   // kept for next time
+    page.innerHTML = '';
+  };
+  const peekAt = instant || reducedMotion.matches ? null : peekParts();
+  if (peekAt) fly(peekAt, false, empty);
+  else empty();
   writeAddress();
 }
 
@@ -78,20 +180,27 @@ function frameHtml() {
   const tabs = TABS.map(([key, name]) => `<button data-tab="${key}"${key === tab ? ' class="on"' : ''}>${name}</button>`).join('');
   return `<div class="full-search" id="full-search"></div>
   <div class="title-row" id="full-title"></div>
-  <nav class="tabs">${tabs}<button class="icon-button close-full" data-close aria-label="Back to the gallery">${ICON_CLOSE}</button></nav>
+  <div class="full-close"><button class="icon-button close-full" data-close aria-label="Back to the peek">${ICON_CLOSE}</button></div>
   <nav class="small-gallery" id="small-gallery" aria-label="Objects"></nav>
   <section class="full-view" id="full-view"></section>
-  <aside class="full-panel"><div class="tab-body" id="tab-body"></div></aside>`;
+  <aside class="full-panel"><nav class="tabs">${tabs}</nav><div class="tab-body" id="tab-body"></div></aside>`;
 }
 
 export function renderFull() {
   const object = state.object;
-  if (!page.firstChild) {
+  const opening = !page.firstChild;
+  if (opening) {
     page.innerHTML = frameHtml();
-    part('full-search').append(el.search);   // the search comes along, in the same corner
+    if (smallGallery) {
+      part('small-gallery').replaceWith(smallGallery);
+    } else {
+      smallGallery = part('small-gallery');
+      smallGallery.addEventListener('scroll', fadeSmallGalleryTop, { passive: true });
+    }
+  }
+  if (el.search.parentElement !== part('full-search')) {
+    part('full-search').append(el.search);   // the search comes along, in the same corner (also when the page opens again while it is still closing)
     fitQuery();
-    const gallery = part('small-gallery');
-    gallery.addEventListener('scroll', () => gallery.style.setProperty('--top-fade', Math.min(40, gallery.scrollTop) + 'px'), { passive: true });
   }
   page.classList.toggle('searching', searching());
 
@@ -103,11 +212,22 @@ export function renderFull() {
   part('full-view').innerHTML = `<div class="viewport">No picture yet<span class="version-name">${escapeHtml(versionText(specOf(object)))}</span><div class="view-angles">${angles}</div></div>`;
 
   const gallery = part('small-gallery');
-  const showing = searching() ? 'search:' + el.searchInput.value : 'group:' + state.group?.id;
-  if (smallGalleryFor !== showing) {
+  const showing = searching() ? 'search:' + el.searchInput.value : 'every group';
+  const changed = smallGalleryFor !== showing;
+  if (changed) {
     smallGalleryFor = showing;
     gallery.innerHTML = smallGalleryHtml();
+  }
+  if (changed || opening) {
     gallery.scrollTop = 0;
+    // Browsing, it holds every group: it starts at the open object's, with the others above and below.
+    const group = searching() ? null : gallery.querySelector(`[data-group="${state.group.id}"]`);
+    if (group) {
+      reserveRoom(gallery, group);
+      gallery.scrollTop = group.querySelector('h3').getBoundingClientRect().top - gallery.getBoundingClientRect().top - 4;
+    }
+    smallGalleryHome = gallery.scrollTop;
+    fadeSmallGalleryTop();
   }
   gallery.querySelectorAll('.small-tile').forEach(tile => tile.classList.toggle('on', tile.dataset.object === object.id));
   const lit = gallery.querySelector('.small-tile.on');
@@ -119,14 +239,42 @@ export function renderFull() {
   renderTab();
 }
 
-// The gallery's objects, small, under their category names (or "Found" while searching).
+// The small gallery fades at the top once it has been scrolled from where it started.
+function fadeSmallGalleryTop() {
+  smallGallery.style.setProperty('--top-fade', Math.min(40, Math.abs(smallGallery.scrollTop - smallGalleryHome)) + 'px');
+}
+
+// The browser only draws the groups in view (see .small-group in app.css), which keeps the page quick to
+// open with the whole library in the small gallery. For the others it needs a height to hold their place:
+// worked out here from how many pictures each has, so nothing shifts when they are drawn. "shown" is a
+// group that is drawn, to measure a name in.
+function reserveRoom(gallery, shown) {
+  const style = getComputedStyle(gallery);
+  const width = gallery.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+  const across = Math.max(1, Math.floor((width + 8) / (58 + 8)));   // as .small-grid lays them out: 58px at least, 8px apart
+  const tile = (width - 8 * (across - 1)) / across;
+  const categoryName = shown.querySelector('h3').offsetHeight + 8;
+  gallery.querySelectorAll('.small-group').forEach((section, i) => {
+    let height = 0;
+    groups[i].categories.forEach((category, j) => {
+      const rows = Math.ceil(category.objects.length / across);
+      height += (i || j ? 22 : 0) + categoryName + rows * tile + Math.max(0, rows - 1) * 8;
+    });
+    section.style.containIntrinsicBlockSize = `auto ${Math.round(height)}px`;
+  });
+}
+
+// Every object, small: group after group, its objects under their category names. The small gallery runs
+// through the whole library, so you can go anywhere from here. While searching, only what was found.
 function smallGalleryHtml() {
   const grid = objects => `<div class="small-grid">${objects.map(object => {
     const dot = object.started ? '<span class="spec-dot" title="Spec started"></span>' : '';
     return `<button class="small-tile${object === state.object ? ' on' : ''}" data-object="${object.id}" aria-label="${escapeHtml(object.name)}"><span class="small-picture">${dot}<span class="small-caption">${escapeHtml(object.name)}</span></span></button>`;
   }).join('')}</div>`;
 
-  if (!searching()) return state.group.categories.map(category => `<h3>${escapeHtml(category.name)}</h3>${grid(category.objects)}`).join('');
+  if (!searching()) {
+    return groups.map(group => `<section class="small-group" data-group="${group.id}">${group.categories.map(category => `<h3>${escapeHtml(category.name)}</h3>${grid(category.objects)}`).join('')}</section>`).join('');
+  }
   const found = matchedObjects();
   return found.length ? `<h3>Found</h3>${grid(found)}` : `<p class="note">Nothing called “${escapeHtml(el.searchInput.value.trim())}” yet.</p>`;
 }
@@ -147,12 +295,16 @@ export function versionPicked() {
 
 // ---- Shape: the spec's sizes as sliders. Nothing is made yet: they show what a generator could be asked for.
 
-function sliderHtml(key, label, value, low, high, standard, disabled) {
+// One row: the name, a thin line with a circle on it, and the value. --at is where the standard sits on the
+// line and --v where the circle is, both from 0 to 1; the line is lit between the two.
+function sliderHtml(key, label, value, low, high, standard, disabled, unmarked) {
   const step = high - low <= 20 ? .5 : 1;
-  const at = (standard - low) / (high - low);
-  return `<div class="slider"><div class="slider-head"><span>${escapeHtml(label)}</span>${disabled ? '' : `<small>standard ${standard}</small>`}<b${value !== standard ? ' class="changed"' : ''} data-value-of="${key}">${disabled ? '—' : value}</b></div>
-    <div class="slider-track">${disabled ? '' : `<i style="--at:${at}"></i>`}<input type="range" data-size="${key}" min="${low}" max="${high}" step="${step}" value="${value}"${disabled ? ' disabled' : ''} aria-label="${escapeHtml(label)}"></div>
-    <div class="slider-range"><span>${disabled ? '' : low}</span><span>${disabled ? '' : high}</span></div></div>`;
+  const along = number => (number - low) / (high - low);
+  const marked = !disabled && !unmarked;
+  return `<div class="slider${marked ? '' : ' unmarked'}" style="--at:${along(standard)};--v:${along(value)}">
+    <span class="slider-name">${escapeHtml(label)}</span>
+    <div class="slider-track">${marked ? `<i class="slider-off"></i><i class="slider-mark" title="Standard ${standard}"></i>` : ''}<input type="range" data-size="${key}" min="${low}" max="${high}" step="${step}" value="${value}"${disabled ? ' disabled' : ''} aria-label="${escapeHtml(label)}">${disabled ? '' : `<div class="slider-range"><span>${low}</span><span>${high}</span></div>`}</div>
+    <b${value !== standard ? ' class="changed"' : ''} data-value-of="${key}">${disabled ? '—' : value}</b></div>`;
 }
 
 const resetButton = count => `<button data-reset>Back to standard (${count})</button>`;
@@ -162,20 +314,19 @@ function shapeHtml(object, spec) {
   const sizes = sizesOf(spec);
 
   if (spec.isTemplate) {
-    return `<p class="note">Each size in the spec, with a standard and a range, becomes a slider here. No spec yet, so these are empty.</p>
-    <div class="section-head">Sizes</div>${sizes.map(size => sliderHtml(size.row, size.name, 50, 0, 100, 50, true)).join('')}
-    <div class="section-head">Triangles</div>${sliderHtml('triangles', 'Triangles', 50, 0, 100, 50, true)}`;
+    return `<div class="section-head">Sizes</div>${sizes.map(size => sliderHtml(size.row, size.name, 50, 0, 100, 50, true)).join('')}
+    <div class="slider-gap"></div>${sliderHtml('triangles', 'Triangles', 50, 0, 100, 50, true)}`;
   }
 
   const changed = changedCount(object);
   const sliders = sizes.filter(size => size.slides).map(size => sliderHtml(size.row, size.name, shape[size.row] ?? size.standard, size.low, size.high, size.standard));
   const fixed = sizes.filter(size => !size.slides);
-  const fixedList = fixed.length ? `<dl class="facts fixed-sizes">${fixed.map(size => `<dt>${escapeHtml(size.name)}</dt><dd>${escapeHtml(size.standardText)}, ${escapeHtml(size.rangeText)}</dd>`).join('')}</dl>` : '';
-  const [fewest, standard, most] = spec.triangleRange || [];
-  const triangles = spec.triangleRange ? `<div class="section-head">Triangles</div>${sliderHtml('triangles', 'Triangles', shape.triangles ?? standard, fewest, most, standard)}` : '';
+  const fixedList = fixed.length ? `<dl class="facts fixed-sizes">${fixed.map(size => `<dt>${escapeHtml(size.name)}</dt><dd>${escapeHtml([size.standardText, size.rangeText].filter(Boolean).join(', '))}</dd>`).join('')}</dl>` : '';
+  // The size class gives a range of triangles but no standard yet, so this slider starts in the middle, unmarked.
+  const [fewest, middle, most] = spec.triangleRange || [];
+  const triangles = spec.triangleRange ? `<div class="slider-gap"></div>${sliderHtml('triangles', 'Triangles', shape.triangles ?? middle, fewest, most, middle, false, true)}` : '';
 
-  return `<p class="note">The spec's sizes as sliders: the ends are the range a generator can use, the mark is the standard. Nothing is made yet, so they show what a model could be asked for.</p>
-    <div class="section-head">Sizes, mm${changed ? resetButton(changed) : ''}</div>
+  return `<div class="section-head">Sizes, mm${changed ? resetButton(changed) : ''}</div>
     ${sliders.join('')}
     ${fixedList}
     ${triangles}`;
@@ -187,6 +338,7 @@ page.addEventListener('input', e => {
   if (!slider || !state.object) return;
   const object = state.object, spec = specOf(object);
   const key = slider.dataset.size, value = +slider.value;
+  slider.closest('.slider').style.setProperty('--v', (value - slider.min) / (slider.max - slider.min));
   const forTriangles = key === 'triangles';
   (state.shapes[object.id] ??= {})[forTriangles ? key : +key] = value;
 
@@ -210,7 +362,7 @@ page.addEventListener('input', e => {
 function exportHtml(object, spec) {
   const changed = changedCount(object);
   const triangles = state.shapes[object.id]?.triangles ?? spec.triangleRange?.[1];
-  const texture = (spec.budget[1] || '').match(/\d+ × \d+/)?.[0] || '—';
+  const texture = spec.texture || '—';
   const formats = FORMATS.map(format => `<button data-format="${format}"${format === state.format ? ' class="on"' : ''}>${format}</button>`).join('');
   const unavailable = spec.isTemplate ? ' disabled' : '';
 
@@ -225,7 +377,7 @@ function exportHtml(object, spec) {
     <p class="note">No models are made yet. Once they are, this exports the version and shape chosen here.</p>
     </section><section>
     <div class="section-head">Spec</div>
-    <p class="note before-actions">${spec.isTemplate ? 'No spec yet: below is the template every spec follows.' : 'What a generator builds from, with the version and sizes chosen here.'}</p>
+    <p class="note before-actions">${spec.isTemplate ? 'No spec yet: below is the template every spec follows.' : 'What a generator builds from: the spec file, with the version and sizes chosen here on top.'}</p>
     <div class="actions"><button class="primary-button" data-copy-spec${unavailable}>Copy for AI</button><button class="text-link" data-download-spec${unavailable}>Download (.md)</button></div>
     <details class="spec-preview"${previewOpen ? ' open' : ''}><summary>Preview</summary><pre>${escapeHtml(specMarkdown(object, spec))}</pre></details>
     <a class="text-link edit-link" href="${editorLink(object)}">Edit the spec file</a></section></div>`;

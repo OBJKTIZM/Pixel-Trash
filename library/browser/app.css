@@ -34,6 +34,7 @@
   --word-size: clamp(34px, 3.5vw, 54px);             /* the group words */
   --title-size: clamp(28px, 3.4vw, 42px);            /* the search, the headings and an object's name: one size, so the top line reads as one */
   --top-row: calc(var(--title-size) * 1.15 + 40px);  /* the height of that top line */
+  --peek-width: clamp(400px, 48%, 860px);            /* the peek, and the room the gallery makes for it */
 }
 
 
@@ -84,7 +85,7 @@ a {
   vertical-align: middle;
 }
 
-/* The ✕, the plus and the fold arrow are drawn, so their lines stay thin at any size */
+/* The ✕, the plus and the arrows are drawn, so their lines stay thin at any size */
 .search-clear svg,
 .icon-button svg {
   display: block;
@@ -361,6 +362,16 @@ a {
   display: none;
 }
 
+/* Room for the peek. While the panel slides in the room is padding, so the tiles gliding out of its way
+   still show under it; once it is in, a margin, so a scroll bar sits at the panel's edge. */
+.gallery.under-peek {
+  padding-right: var(--peek-width);
+}
+
+.gallery.beside-peek {
+  margin-right: var(--peek-width);
+}
+
 .group-block {
   padding-bottom: 16vh;
 }
@@ -552,9 +563,10 @@ a {
 
 
 /* ---------- The peek: one object in a panel on the right ----------
-   Made to be read at a glance while browsing. The gallery narrows beside it and stays put. One screen, no
-   scrolling: a top row on the search's line (a plus that opens the full page, the name, and close at the
-   far right), the picture, and under it the versions in three columns. No fill of its own. */
+   Made to be read at a glance while browsing. The gallery narrows beside it as it slides in, its rows parting
+   into fewer columns (the script moves the tiles, in step with the slide below). One screen, no
+   scrolling: a top row on the search's line (the name, which puts the panel away when clicked, and at the
+   far right a plus that opens the full page), and the picture, which takes the rest. No fill of its own. */
 
 .peek {
   position: absolute;
@@ -562,7 +574,7 @@ a {
   right: 0;
   bottom: 0;
   z-index: 5;
-  width: clamp(400px, 48%, 860px);
+  width: var(--peek-width);
   padding: 0 var(--gutter) 24px 14px;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -577,6 +589,12 @@ a {
   transform: none;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .peek {
+    transition: none;
+  }
+}
+
 /* Below this height the panel scrolls */
 .peek-card {
   position: relative;
@@ -585,11 +603,6 @@ a {
   box-sizing: border-box;
   height: 100%;
   min-height: 460px;
-  transition: opacity .18s;
-}
-
-.peek.swapping .peek-card {
-  opacity: 0;
 }
 
 /* The top row, here and on the full page */
@@ -636,16 +649,21 @@ a {
   background: var(--bg);
 }
 
-/* The plus: its drawn arms start at the picture's edge, and it sits closer to the name */
-.peek-top .icon-button.open-full {
-  margin-left: -.125em;
-  margin-right: -6px;
+/* A click on the name puts the panel away */
+.peek-top .object-name {
+  cursor: pointer;
+  transition: color .2s;
 }
 
-/* Close, at the far right: its drawn lines end at the picture's right edge */
-.peek-top .icon-button.close-peek {
+.peek-top .object-name:hover {
+  color: var(--mute);
+}
+
+/* The plus that opens the full page, at the far right: its drawn arms end at the picture's right edge. As the
+   page opens it turns an eighth and becomes the full page's ✕, in the same corner (the script turns it). */
+.peek-top .icon-button.open-full {
   margin-left: auto;
-  margin-right: -.21em;
+  margin-right: -.125em;
 }
 
 .peek-picture {
@@ -664,10 +682,11 @@ a {
 }
 
 
-/* ---------- The full page: the peek grows over the whole window, from the panel's edge ----------
+/* ---------- The full page: the peek's picture grows until the object fills the window ----------
    Three columns, no top bar. Left: the gallery's objects as a small gallery of their own. Middle: the
    picture, as big as it gets. Right: the versions, the shape and the export, one at a time. Over the three,
-   one top row: the search, the name, then the tabs with close at the far right. The script sets --from. */
+   one top row: the search, the name, then the ✕ at the far right. The script moves the picture,
+   the name and the close between their places in the peek and here, and fades the rest. */
 
 .full-page {
   position: fixed;
@@ -677,16 +696,33 @@ a {
   grid-template-columns: clamp(230px, 18vw, 300px) minmax(0, 1fr) clamp(320px, 27vw, 420px);
   grid-template-rows: var(--top-row) minmax(0, 1fr);
   background: var(--bg);
-  clip-path: inset(0 0 0 var(--from, 0px));
-  transition: clip-path .42s var(--ease);
 }
 
 .full-page[hidden] {
   display: none;
 }
 
-.full-page.still {
-  transition: none;
+/* While the picture is on its way between the peek and here, a stand-in flies and both real ones wait empty.
+   It is the page's first part, so the words on the picture show over it and the columns under it. */
+.picture-in-flight {
+  position: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--soft);
+  font-size: 13px;
+  color: var(--faint);
+  pointer-events: none;
+}
+
+.full-page.in-flight .viewport {
+  background: none;
+  color: transparent;
+}
+
+.peek.lifted .peek-picture,
+.peek.lifted .peek-top .object-name {
+  visibility: hidden;
 }
 
 /* The search comes along, in the same corner */
@@ -695,37 +731,16 @@ a {
   min-width: 0;
 }
 
-.tabs {
+/* The top row's right end holds only the ✕, at the far right, where the plus is on the peek: its drawn lines
+   end at the panel's edge */
+.full-close {
   display: flex;
   align-items: center;
-  gap: 20px;
+  justify-content: flex-end;
   padding: 22px 24px 18px;
 }
 
-.tabs button {
-  border: 0;
-  border-bottom: 2px solid transparent;
-  background: none;
-  padding: 4px 0;
-  cursor: pointer;
-  font: 600 18px var(--head);
-  letter-spacing: -.02em;
-  color: var(--faint);
-  transition: color .2s;
-}
-
-.tabs button:hover {
-  color: var(--ink);
-}
-
-.tabs button.on {
-  color: var(--ink);
-  border-color: var(--ink);
-}
-
-/* Close, at the far right, as on the peek: its drawn lines end at the panel's edge */
-.tabs .icon-button.close-full {
-  margin-left: auto;
+.full-close .icon-button.close-full {
   margin-right: -.21em;
   border: 0;
   padding: 0;
@@ -733,16 +748,43 @@ a {
   color: var(--mute);
 }
 
-.tabs .icon-button.close-full:hover {
+.full-close .icon-button.close-full:hover {
   color: var(--ink);
 }
 
-.tabs .icon-button.close-full svg {
+.full-close .icon-button.close-full svg {
   stroke-width: 1.25;
 }
 
-/* The small gallery: the gallery's objects, in its order, under their category names. The open one is lit.
-   It fades at the top (once scrolled) and the bottom, like the lists. */
+/* The tabs, at the top of the right panel, level with the picture's top. The open one is dark, the others
+   faint: no line under it. They stay put while the panel under them scrolls. */
+.tabs {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  gap: 22px;
+  padding: 0 24px 16px;
+}
+
+.tabs button {
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  font: 600 22px/1.15 var(--head);
+  letter-spacing: -.02em;
+  color: var(--faint);
+  transition: color .2s;
+}
+
+.tabs button:hover,
+.tabs button.on {
+  color: var(--ink);
+}
+
+/* The small gallery: every object, group after group, under their category names. The open one
+   is lit. It fades at the top (once scrolled) and the bottom, like the lists; as the page opens, its blocks
+   rise out of the fade at the bottom (the script moves them). */
 .small-gallery {
   min-height: 0;
   overflow-y: auto;
@@ -756,20 +798,28 @@ a {
   display: none;
 }
 
+/* A group. Only the groups in view are drawn; the script gives each of the others the height it will have. */
+.small-group {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 600px;
+}
+
+/* A category's name. The groups have none here: one runs on into the next. */
 .small-gallery h3 {
   margin: 22px 0 8px;
   font: 500 12px Inter, sans-serif;
   color: var(--faint);
 }
 
-.small-gallery h3:first-child {
+.small-gallery > h3:first-child,
+.small-group:first-child > h3:first-child {
   margin-top: 0;
 }
 
 .small-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(58px, 1fr));
-  gap: 12px 8px;
+  gap: 8px;
 }
 
 .small-tile {
@@ -888,12 +938,20 @@ a {
   text-underline-offset: 4px;
 }
 
-/* The panel under the tabs */
+/* The right panel: the tabs, and under them the open tab, which scrolls */
 .full-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding-top: 4px;
+}
+
+.tab-body {
+  flex: 1;
   min-height: 0;
   overflow-y: auto;
   scrollbar-width: thin;
-  padding: 4px 24px 60px;
+  padding: 0 24px 60px;
 }
 
 /* A small quiet paragraph */
@@ -948,7 +1006,7 @@ a {
 
 .version-column .section-head {
   position: sticky;
-  top: -4px;
+  top: 0;
   z-index: 1;
   display: block;
   margin: 0;
@@ -1012,165 +1070,188 @@ a {
   transform: none;
 }
 
-/* In the peek, the versions are small squares: each column a block of squares under its name that wraps.
-   They take only the room they need; the picture takes the rest. */
-.peek-versions {
-  position: relative;
-  flex: none;
-  margin-top: 18px;
-}
-
-.peek-versions .version-columns {
-  gap: 24px;
-}
-
-.peek-versions .version-column {
-  display: grid;
-  grid-template-rows: auto 1fr;
-  transition: grid-template-rows .3s var(--ease);
-}
-
-.peek-versions .version-column .section-head {
-  position: static;
-  padding: 0 0 10px;
-  transition: padding .3s var(--ease);
-}
-
-/* Three across, up to 50px each */
-.peek-versions .version-grid {
-  grid-template-columns: repeat(3, minmax(0, 50px));
-  gap: 8px;
-  min-height: 0;
-  overflow: hidden;
-}
-
-.peek-versions .version-tile {
-  border-radius: 8px;
-}
-
-/* Too small for a name; the full page has them */
-.peek-versions .version-caption {
-  display: none;
-}
-
-/* The fold: a small arrow at the right of the names hides the squares, leaving the names, and the picture
-   grows into the room. A click on the arrow or a name brings them back. */
-.peek-versions.folded .version-column {
-  grid-template-rows: auto 0fr;
-}
-
-.peek-versions.folded .version-column .section-head {
-  padding-bottom: 0;
-  cursor: pointer;
-}
-
-.fold-button {
-  position: absolute;
-  top: -3px;
-  right: -5px;
-  z-index: 2;
-  border: 0;
-  background: none;
-  padding: 2px;
-  cursor: pointer;
-  color: var(--mute);
-  transition: color .2s;
-}
-
-.fold-button:hover {
-  color: var(--ink);
-}
-
-.fold-button svg {
-  display: block;
-  width: 22px;
-  height: 22px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.4;
-  transition: transform .3s var(--ease);
-}
-
-.peek-versions.folded .fold-button svg {
-  transform: rotate(180deg);
-}
-
 
 /* ---------- Shape: each size from the spec is a slider ----------
-   The ends are its range, the mark under the track is the standard. */
+   One row each: the name, a thin line with a circle on it, the value. A tick on the line is the standard,
+   and the line is lit from there to the circle. The ends of the range show under the line when you point
+   at the row or move its circle. */
 
 .slider {
-  margin-bottom: 20px;
+  --handle: 12px;
+  display: grid;
+  grid-template-columns: clamp(96px, 36%, 132px) minmax(0, 1fr) 48px;
+  align-items: center;
+  column-gap: 14px;
+  min-height: 38px;
+  font-size: 14px;
 }
 
-.slider-head {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  font-size: 14px;
+.slider-name {
+  line-height: 1.2;
   color: var(--mute);
 }
 
-.slider-head small {
-  font-size: 11px;
-  color: var(--faint);
-}
-
-.slider-head b {
-  margin-left: auto;
+.slider b {
+  text-align: right;
   font-weight: 500;
-  color: var(--ink);
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 
 /* A dot before a value that is not the standard */
-.slider-head b.changed::before {
+.slider b.changed::before {
   content: '';
   display: inline-block;
-  width: 6px;
-  height: 6px;
-  margin: 0 7px 1px 0;
+  width: 5px;
+  height: 5px;
+  margin: 0 6px 2px 0;
   border-radius: 50%;
   background: var(--ink);
 }
 
 .slider-track {
   position: relative;
+  height: 20px;
 }
 
+/* The control itself, drawn by hand: only a line and a circle */
 .slider-track input {
+  position: relative;
   display: block;
   width: 100%;
-  height: 16px;
-  margin: 8px 0 0;
-  accent-color: var(--ink);
+  height: 20px;
+  margin: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
 }
 
-/* The standard's mark (--at, from 0 to 1). The handle stops half its width from each end, so the mark does too. */
-.slider-track i {
+.slider-track input::-webkit-slider-runnable-track {
+  height: 1px;
+  background: var(--rule);
+}
+
+.slider-track input::-moz-range-track {
+  height: 1px;
+  background: var(--rule);
+}
+
+.slider-track input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: var(--handle);
+  height: var(--handle);
+  margin-top: calc(.5px - var(--handle) / 2);
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  transition: transform .2s var(--ease);
+}
+
+.slider-track input::-moz-range-thumb {
+  width: var(--handle);
+  height: var(--handle);
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  transition: transform .2s var(--ease);
+}
+
+.slider-track input:hover::-webkit-slider-thumb,
+.slider-track input:active::-webkit-slider-thumb {
+  transform: scale(1.25);
+}
+
+.slider-track input:hover::-moz-range-thumb,
+.slider-track input:active::-moz-range-thumb {
+  transform: scale(1.25);
+}
+
+.slider-track input:focus-visible {
+  outline: 0;
+}
+
+.slider-track input:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.slider-track input:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* The circle's middle stops half its width from each end of the line, so the tick and the lit part do too */
+.slider-mark,
+.slider-off {
+  --run: calc(100% - var(--handle));
   position: absolute;
-  top: 27px;
-  left: calc(8px + (100% - 16px) * var(--at));
-  width: 2px;
-  height: 6px;
-  margin-left: -1px;
-  border-radius: 1px;
+  top: 50%;
+}
+
+.slider-mark {
+  left: calc(var(--handle) / 2 + var(--run) * var(--at));
+  width: 1px;
+  height: 9px;
+  margin: -4.5px 0 0 -.5px;
   background: var(--mute);
 }
 
+.slider-off {
+  left: calc(var(--handle) / 2 + var(--run) * min(var(--at), var(--v)));
+  width: calc(var(--run) * max(var(--v) - var(--at), var(--at) - var(--v)));
+  z-index: 1;   /* over the line; where it meets the circle the two are one colour */
+  height: 1px;
+  margin-top: -.5px;
+  background: var(--ink);
+  pointer-events: none;
+}
+
 .slider-range {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
   display: flex;
   justify-content: space-between;
-  margin-top: 11px;
-  font-size: 11px;
+  margin-top: -3px;
+  font-size: 10px;
+  line-height: 1;
   color: var(--faint);
   font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transition: opacity .2s;
+  pointer-events: none;
+}
+
+.slider:hover .slider-range,
+.slider:focus-within .slider-range {
+  opacity: 1;
+}
+
+/* Room between the sizes and the triangles */
+.slider-gap {
+  height: 22px;
 }
 
 /* An object with no spec yet shows the template, in the fainter gray */
-.tab-body.is-template .slider-head,
-.tab-body.is-template .slider-head b {
+.tab-body.is-template .slider-name,
+.tab-body.is-template .slider b {
   color: var(--faint);
+}
+
+.slider-track input:disabled {
+  cursor: default;
+}
+
+.slider-track input:disabled::-webkit-slider-thumb {
+  background: var(--faint);
+  transform: none;
+}
+
+.slider-track input:disabled::-moz-range-thumb {
+  background: var(--faint);
+  transform: none;
 }
 
 
@@ -1192,10 +1273,11 @@ a {
   margin: 0;
 }
 
-/* The sizes that have no range, listed under the sliders */
+/* The sizes that have no range, listed under the sliders in the same two columns */
 .facts.fixed-sizes {
-  margin-top: 6px;
-  font-size: 13px;
+  grid-template-columns: clamp(96px, 36%, 132px) 1fr;
+  gap: 10px 14px;
+  margin-top: 12px;
 }
 
 .text-link {

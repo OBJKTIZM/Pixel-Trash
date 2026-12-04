@@ -4,7 +4,7 @@
 // scroll. The gallery decides the group as it scrolls; the list only shows it.
 import { groups, objectById, escapeHtml } from './catalog.js';
 import { state, list, el, searching } from './state.js';
-import { clamp, glide } from './util.js';
+import { clamp, glide, reducedMotion, SLIDE } from './util.js';
 import { markMatches } from './search.js';
 import { goToGroup } from './group-list.js';
 import { markLink, showProgress } from './category-links.js';
@@ -216,6 +216,11 @@ export function holdPlace() {
   if (anchor?.section.isConnected) view.scrollTop = anchor.section.offsetTop + anchor.fraction * anchor.section.offsetHeight;
 }
 
+// The gallery's width changed with nothing moving in it (the room for the peek went from padding to a margin).
+export function noteWidth() {
+  seenWidth = view.clientWidth;
+}
+
 // The window started changing size: hold the place from the first moment.
 export function onWindowResize() {
   holdUntil = performance.now() + 400;
@@ -230,12 +235,85 @@ export function afterRelayout() {
 }
 
 
+// ---- Changing width with the peek
+// The peek opens or closes beside the gallery, and the tiles fall into other columns. Nothing jumps and no
+// two tiles cross: each part is measured before and after the change, and those in view move from where
+// they were.
+//   - A tile that stays in its column glides straight up or down, as the rows part or close up.
+//   - A tile bound for another column fades out where it was and in where it belongs.
+//   - "keep", the open object's tile, stays at its height and glides sideways if it has to, over the others.
+// If "keep" was out of view it is brought to the middle instead, and nothing moves: that is a jump to
+// another place.
+
+let glides = [];   // the moves still running
+
+export function reflowGallery(change, keep) {
+  const frame = view.getBoundingClientRect();
+  const inFrame = box => box.bottom > frame.top && box.top < frame.bottom;
+  const keepBox = keep?.isConnected ? keep.getBoundingClientRect() : null;
+  const stays = keepBox && inFrame(keepBox);
+
+  // Where each part is now. Mid-move, that is where it has got to and how faded it is, so one move can take
+  // over from another. Only the categories within a few screens are measured: nothing further off can end up in view.
+  const near = box => box.bottom > frame.top - 3 * frame.height && box.top < frame.bottom + 3 * frame.height;
+  const parts = (stays || !keep) && !reducedMotion.matches
+    ? [...view.querySelectorAll('.category')].filter(section => near(section.getBoundingClientRect()))
+      .flatMap(section => [...section.querySelectorAll('.tile, h2, h2 small')]).map(part => [part, part.getBoundingClientRect()])
+    : [];
+  const faded = new Map(glides.map(each => [each.effect.target, +getComputedStyle(each.effect.target).opacity]));
+  glides.forEach(each => each.cancel());
+  glides = [];
+
+  change();
+
+  if (stays) view.scrollTop += keep.getBoundingClientRect().top - keepBox.top;
+  else if (keepBox) keep.scrollIntoView({ block: 'center', behavior: 'instant' });
+  else if (isBrowsing()) holdPlace();
+
+  // This is the place to keep from now on, and the jump in the scroll was not a scroll.
+  seenWidth = view.clientWidth;
+  holdUntil = 0;
+  watchGallery();
+  holdUntil = performance.now() + 300;
+
+  const moves = new Map();
+  for (const [part, was] of parts) {
+    const now = part.getBoundingClientRect();
+    if (inFrame(was) || inFrame(now)) moves.set(part, { x: was.left - now.left, y: was.top - now.top, wide: was.width / now.width, tall: was.height / now.height, width: now.width });
+  }
+  for (const [part, move] of moves) {
+    const heading = moves.get(part.parentElement);   // a count rides in its heading, which is moving too
+    const x = move.x - (heading?.x ?? 0), y = move.y - (heading?.y ?? 0);
+    const isTile = part.matches('.tile');
+    const resized = isTile && (Math.abs(move.wide - 1) > .001 || Math.abs(move.tall - 1) > .001);
+    const opacity = faded.get(part) ?? 1;
+    if (Math.abs(x) < .5 && Math.abs(y) < .5 && !resized && opacity === 1) continue;
+    const there = { transform: `translate(${x}px, ${y}px)` + (resized ? ` scale(${move.wide}, ${move.tall})` : ''), transformOrigin: '0 0' };
+    const here = { transform: 'none', transformOrigin: '0 0' };
+
+    if (isTile && part !== keep && Math.abs(x) > move.width / 2) {
+      // Another column: out where it was, quickly, then in where it belongs
+      glides.push(part.animate([
+        { ...there, opacity, offset: 0 },
+        { ...there, opacity: 0, offset: .26 },
+        { ...here, opacity: 0, offset: .3, easing: 'ease-out' },
+        { ...here, opacity: 1, offset: 1 },
+      ], { duration: SLIDE.duration }));
+    } else {
+      const onTop = part === keep ? { zIndex: 1 } : {};
+      glides.push(part.animate([{ ...there, ...onTop, opacity }, { ...here, ...onTop, opacity: 1 }], SLIDE));
+    }
+  }
+}
+
+
 // ---- Clicks
 
 view.addEventListener('click', e => {
   const tile = e.target.closest('.tile');
   if (!tile) return;
   const object = objectById(tile.dataset.object);
+  tile.focus({ preventScroll: true });   // some browsers leave the focus in the search after a click, where Esc and the arrows would not reach the object
   if (object === state.object) back();   // the open tile again closes it
   else openObject(object, tile);
 });

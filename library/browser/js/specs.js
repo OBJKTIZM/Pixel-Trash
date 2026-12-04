@@ -1,5 +1,6 @@
 // Reading a spec: its versions, its sizes, and the spec as text for a generator.
-import { specs, template } from './specs-data.js';
+import { specs } from './specs-data.js';
+import { template } from './spec-template.js';
 import { state } from './state.js';
 
 export const specOf = object => specs[object.id] || template;
@@ -51,9 +52,33 @@ export function changedCount(object) {
   return count;
 }
 
-// The spec as Markdown, with the choices made here at the top: what a generator would be handed.
-export function specMarkdown(object, spec) {
+// What was chosen here: the version, any sizes moved, the triangles and the format.
+function chosenHere(object, spec) {
   const shape = state.shapes[object.id] || {};
+  const sizes = sizesOf(spec).filter(size => size.slides).map(size => size.name + ' ' + (shape[size.row] ?? size.standard)).join(', ');
+  return [
+    `Version: ${versionText(spec)}`,
+    `Sizes, mm: ${sizes || 'standard'}`,
+    `Triangles: ${shape.triangles ?? spec.triangleRange?.[1] ?? '—'}`,
+    `Format: ${state.format}`,
+  ];
+}
+
+// What a generator would be handed: the choices made here, what the shared lists add, and then the
+// spec file itself, word for word.
+export function specMarkdown(object, spec) {
+  if (spec.isTemplate) return templateMarkdown(object, spec);
+  const list = items => items.map(item => '- ' + item);
+  return [
+    `<!-- ${object.name}, from the Pixel Trash library: the choices made in the browser, what the shared lists add, then the spec file unchanged. -->`, '',
+    '## Chosen here', '', ...list(chosenHere(object, spec)), '',
+    '## From the shared lists', '', ...list(spec.shared), '',
+    spec.source.trimEnd(), '',
+  ].join('\n');
+}
+
+// The same for an object with no spec yet: every part of a spec, saying what it will hold.
+function templateMarkdown(object, spec) {
   const lines = [
     `# ${object.name}`, '',
     `${object.group.name} / ${object.category.name}${object.also.length ? '. Also called ' + object.also.join(', ') : ''}.`, '',
@@ -65,13 +90,7 @@ export function specMarkdown(object, spec) {
     lines.push('');
   };
 
-  const sizes = sizesOf(spec).filter(size => size.slides).map(size => size.name + ' ' + (shape[size.row] ?? size.standard)).join(', ');
-  section('Chosen here', [
-    `Version: ${versionText(spec)}`,
-    `Sizes, mm: ${sizes || 'standard'}`,
-    `Triangles: ${shape.triangles ?? spec.triangleRange?.[1] ?? '—'}`,
-    `Format: ${state.format}`,
-  ]);
+  section('Chosen here', chosenHere(object, spec));
   lines.push('## What it is', '', spec.description, '');
   section('Variants', spec.variants, spec.variantNote);
   section('Damage', spec.damage, spec.damageNote);
@@ -83,5 +102,5 @@ export function specMarkdown(object, spec) {
   section('Found with', [`Goes with: ${spec.goesWith.join(', ')}`, `Found near: ${spec.foundNear.join(', ')}`]);
   lines.push('## Still open', '', spec.stillOpen);
 
-  return (spec.isTemplate ? '<!-- Template: no spec yet. Each part says what it will hold. -->\n\n' : '') + lines.join('\n') + '\n';
+  return '<!-- Template: no spec yet. Each part says what it will hold. -->\n\n' + lines.join('\n') + '\n';
 }

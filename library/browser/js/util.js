@@ -18,5 +18,5 @@ export function approach(value, goal, dt, rate, near) {
   return Math.abs(goal - value) < near ? goal : value;
 }
 
-// Runs once the page has been drawn, so a change made after it can animate.
-export const afterPaint = f => requestAnimationFrame(() => requestAnimationFrame(f));
+// How the peek slides, and the gallery's tiles with it. The same as the peek's own slide in app.css.
+export const SLIDE = { duration: 380, easing: 'cubic-bezier(.2, .7, .2, 1)' };

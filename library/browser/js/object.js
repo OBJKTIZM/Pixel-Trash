@@ -1,27 +1,23 @@
-// One object, open. First as a peek: a panel on the right, beside the gallery, which narrows and stays put
-// so you can compare. Another tile swaps it; the open tile again, the ✕, Esc or the browser's back close it.
-// The peek shows the name, the picture, and the versions as small squares. Everything else is on the full page.
+// One object, open. First as a peek: a panel on the right, beside the gallery, which narrows as the panel
+// slides in, so you can compare. Another tile changes what it shows; the open tile again, its name in the
+// panel, Esc or the browser's back close it.
+// The peek shows the name and the picture. Everything else is on the full page. A click on the name puts the
+// panel away; at the far right a plus opens the full page, turning into its ✕.
 import { escapeHtml } from './catalog.js';
 import { state, el, searching } from './state.js';
-import { mod, glide, afterPaint } from './util.js';
+import { mod, glide, reducedMotion, SLIDE } from './util.js';
 import { specOf, AXES, versionText } from './specs.js';
 import { goToGroup } from './group-list.js';
-import { renderGallery, cancelRender, tileFor, objectsInView, holdPlace, isBrowsing } from './gallery.js';
+import { renderGallery, cancelRender, tileFor, objectsInView, reflowGallery, noteWidth } from './gallery.js';
 import { openFull, closeFull, renderFull, versionPicked } from './full-page.js';
 import { back, writeAddress, enterObjectStep } from './route.js';
 
 const peek = el.peek, view = el.gallery;
+peek.inert = true;   // closed until an object opens
 
 // Drawn, so their lines stay thin at any size
 export const ICON_CLOSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg>';
-const ICON_OPEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3V21M3 12H21"/></svg>';   // a plus, its arms as long as the ✕'s strokes look
-const ICON_FOLD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>';    // points down to hide, up to show
-
-// Whether the peek's version squares are folded away. The choice holds from object to object, and from visit to visit.
-const FOLD_KEY = 'pt-peek-min';
-let versionsFolded = false;
-try { versionsFolded = localStorage.getItem(FOLD_KEY) === '1'; } catch (e) {}
-
+const ICON_OPEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3V21M3 12H21"/></svg>';   // a plus, its arms as long as the ✕'s strokes look: turned an eighth, it is the ✕
 
 // ---- Opening and closing
 
@@ -31,7 +27,7 @@ export function openObject(object, tile) {
 
   // An object from another group: the gallery goes to its group first.
   if (!searching() && object.group !== state.group) {
-    if (previous) closeObject(true);
+    if (previous) closeObject(true, stayFull);   // on the full page, only the peek underneath starts again
     state.group = object.group;
     goToGroup(object.group, true);
     state.category = object.category;
@@ -52,53 +48,71 @@ export function openObject(object, tile) {
   else if (state.fullOpen) renderFull();
 }
 
-// The gallery stays where it is; the panel slides in beside it. With one open already, only its contents swap.
+// The panel slides in beside the gallery, which narrows as it comes: the tiles glide into fewer columns, and
+// the chosen tile stays at its height. With an object open already, only the name changes; the panel
+// itself stays still.
 function showPeek(previous) {
-  const fill = () => {
-    peek.innerHTML = peekHtml(state.object);
-    peek.scrollTop = 0;
-    fitName();
-  };
   if (previous && peek.classList.contains('open')) {
-    peek.classList.add('swapping');
-    setTimeout(() => {
-      fill();
-      afterPaint(() => peek.classList.remove('swapping'));
-    }, 140);
-  } else {
-    fill();
-    peek.classList.add('open');
-    // Once the panel is in, the gallery narrows beside it, once, and the chosen tile is brought into view.
-    setTimeout(() => {
-      if (!state.object || !peek.classList.contains('open')) return;
-      makeRoom();
-      if (!searching()) holdPlace();
-      state.openTile?.scrollIntoView({ block: 'center', behavior: 'instant' });
-    }, 380);
+    stepPeek();
+    if (state.openTile && !inView(state.openTile)) state.openTile.scrollIntoView({ block: 'nearest', behavior: glide() });
+    return;
   }
-  if (previous && state.openTile && !inView(state.openTile)) state.openTile.scrollIntoView({ block: 'nearest', behavior: glide() });
+  peek.innerHTML = peekHtml(state.object);
+  peek.scrollTop = 0;
+  peek.inert = false;
+  peek.classList.add('open');
+  fitName();
+  reflowGallery(() => makeRoom('under'), state.openTile);
+
+  // Once the panel is in, the gallery ends at its edge. (No slide: it was open a moment ago, or motion is off.)
+  const slide = peek.getAnimations().find(each => each.transitionProperty === 'transform');
+  if (!slide) makeRoom('beside');
+  else slide.finished.then(() => { if (peek.classList.contains('open')) makeRoom('beside'); }, () => {});
 }
 
-// The reverse of opening. "instant" when the page is changing anyway.
-export function closeObject(instant) {
+// Stepping to another object. The name rises into place, unless the steps come fast, as with a key held down.
+let lastStep = 0;
+function stepPeek() {
+  const object = state.object;
+  const name = peek.querySelector('.peek-top .object-name');
+  name.textContent = name.title = object.name;
+  fitName(name);
+  peek.scrollTop = 0;
+
+  const now = performance.now();
+  if (now - lastStep > 300 && !reducedMotion.matches) {
+    name.animate({ opacity: [0, 1], transform: ['translateY(6px)', 'none'] }, { duration: 250, easing: SLIDE.easing });
+  }
+  lastStep = now;
+}
+
+// The reverse of opening: the gallery widens as the panel leaves. "instant" when the page is changing anyway;
+// "keepFull" when the full page is staying open for another object.
+export function closeObject(instant, keepFull) {
   if (!state.object) return;
   const tile = state.openTile;
   state.object = null;
   state.openTile = null;
-  if (state.fullOpen) closeFull(true);
+  if (!keepFull) closeFull(true);
   if (peek.classList.contains('open')) {
+    const focusInside = peek.contains(document.activeElement);
     peek.classList.remove('open');
-    makeRoom();
-    if (!searching() && isBrowsing()) holdPlace();
-    if (tile && !instant) tile.scrollIntoView({ block: 'center', behavior: 'instant' });
+    peek.inert = true;   // out of sight: its buttons are out of reach too
+    if (focusInside) (tile || view).focus({ preventScroll: true });
+    if (instant) makeRoom();
+    else reflowGallery(makeRoom, tile);
   }
   markSelected();
   writeAddress();
 }
 
-// The gallery makes room for the panel, or takes it back.
-function makeRoom() {
-  view.style.marginRight = state.object && peek.classList.contains('open') ? peek.offsetWidth + 'px' : '';
+// The gallery makes room for the panel, or takes it back. While the panel slides in, the room is "under" it:
+// the gallery keeps its full width, so tiles still show where the panel has not reached. Once it is in, the
+// gallery ends "beside" it, and a scroll bar sits at the panel's edge. Either way the tiles are in the same places.
+function makeRoom(where) {
+  view.classList.toggle('under-peek', where === 'under');
+  view.classList.toggle('beside-peek', where === 'beside');
+  noteWidth();
 }
 
 function inView(tile) {
@@ -128,14 +142,12 @@ export function stepObject(by) {
 function peekHtml(object) {
   const name = escapeHtml(object.name);
   return `<div class="peek-card">
-    <div class="title-row peek-top"><button class="icon-button open-full" data-open-full aria-label="Open the full page" title="Open">${ICON_OPEN}</button><div><h2 class="object-name" title="${name}">${name}</h2></div><button class="icon-button close-peek" data-close aria-label="Close">${ICON_CLOSE}</button></div>
+    <div class="title-row peek-top"><div><h2 class="object-name" data-close title="${name}">${name}</h2></div><button class="icon-button open-full" data-open-full aria-label="Open the full page" title="Open">${ICON_OPEN}</button></div>
     <div class="peek-picture">No picture yet</div>
-    <div class="peek-versions${versionsFolded ? ' folded' : ''}"><button class="fold-button" data-fold aria-expanded="${!versionsFolded}" aria-label="${versionsFolded ? 'Show' : 'Hide'} the versions">${ICON_FOLD}</button>${versionsHtml(specOf(object))}</div>
   </div>`;
 }
 
-// The versions: variant, damage and look, each a column of pictures under its name. The peek and the full
-// page both show them; only their size differs.
+// The versions: variant, damage and look, each a column of pictures under its name, on the full page.
 export function versionsHtml(spec) {
   const column = axis => {
     const tiles = spec[axis.list].map((choice, i) => {
@@ -157,17 +169,6 @@ function pickVersion(axis, choice) {
   const text = versionText(specOf(state.object));
   document.querySelectorAll('.version-name').forEach(name => { name.textContent = text; });
   versionPicked();
-}
-
-function toggleFold() {
-  versionsFolded = !versionsFolded;
-  try { localStorage.setItem(FOLD_KEY, versionsFolded ? '1' : '0'); } catch (e) {}
-  const versions = peek.querySelector('.peek-versions');
-  if (!versions) return;
-  versions.classList.toggle('folded', versionsFolded);
-  const button = versions.querySelector('[data-fold]');
-  button.setAttribute('aria-expanded', !versionsFolded);
-  button.setAttribute('aria-label', versionsFolded ? 'Show the versions' : 'Hide the versions');
 }
 
 // A long name, in the peek or on the full page, shrinks to fit its row, down to three quarters of its size;
@@ -193,10 +194,6 @@ export function onObjectClick(e) {
   const version = e.target.closest('button[data-axis]');
   if (version) {
     pickVersion(version.dataset.axis, +version.dataset.choice);
-    return true;
-  }
-  if (e.target.closest('[data-fold], .peek-versions.folded .section-head')) {
-    toggleFold();
     return true;
   }
   if (e.target.closest('[data-close]')) {
