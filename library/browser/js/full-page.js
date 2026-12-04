@@ -8,62 +8,18 @@ import { reducedMotion, SLIDE } from './util.js';
 import { specOf, versionText, sizesOf, changedCount, specMarkdown } from './specs.js';
 import { tileFor } from './gallery.js';
 import { matchedObjects, fitQuery } from './results.js';
-import { openObject, onObjectClick, versionsHtml, fitName, ICON_CLOSE } from './object.js';
+import { openObject, onObjectClick, versionsHtml, fitName, ICON_CLOSE, showPeekModel } from './object.js';
+import { modelFor, noModelText, loadedViewer } from './models.js';
+import { pictureHtml, showPicture, nameVersion } from './picture.js';
 import { writeAddress, enterFullStep } from './route.js';
 
 const page = el.fullPage;
 const part = id => document.getElementById(id);   // the page's frame is built each time it opens
 
 const TABS = [['versions', 'Versions'], ['shape', 'Shape'], ['export', 'Export']];
-const VIEWS = ['Front', 'Side', 'Top'];   // one button steps through them
-const SURFACES = ['Textured', 'Gray', 'Wire'];
-
-// The picture's tools, drawn as small icons, all from one isometric cube: the surfaces as a cube with
-// checkered sides, shaded, or bare edges; the sizes as a corner gauge, three measured arms; the view as the
-// cube's three faces, with no edges, filled lightly and the one it shows filled in (none when turned by hand).
-const CUBE = 'M12 3L19.8 7.5V16.5L12 21L4.2 16.5V7.5Z M4.2 7.5L12 12L19.8 7.5M12 12V21';
-const CUBE_FACES = {
-  Top: '12,3 19.8,7.5 12,12 4.2,7.5',
-  Front: '4.2,7.5 12,12 12,21 4.2,16.5',
-  Side: '12,12 19.8,7.5 19.8,16.5 12,21',
-};
-const icon = paths => `<svg viewBox="0 0 24 24" aria-hidden="true">${paths}</svg>`;
-const face = (points, strength) => `<polygon class="fill" points="${points}" fill-opacity="${strength}"/>`;
-const ICONS = {
-  Textured: icon(['4.2,7.5 8.1,9.75 8.1,14.25 4.2,12', '8.1,14.25 12,16.5 12,21 8.1,18.75', '15.9,9.75 19.8,7.5 19.8,12 15.9,14.25', '12,16.5 15.9,14.25 15.9,18.75 12,21']
-    .map(square => face(square, .9)).join('') + `<path d="${CUBE}"/>`),
-  Gray: icon(face(CUBE_FACES.Top, .9) + face(CUBE_FACES.Front, .55) + face(CUBE_FACES.Side, .3) + `<path d="${CUBE}"/>`),
-  Wire: icon(`<path d="${CUBE}"/>`),
-  Sizes: icon('<path d="M12 13V4M12 13L4.2 17.5M12 13L19.8 17.5M10.6 4H13.4M3.5 16.3L4.9 18.7M20.5 16.3L19.1 18.7"/>'),
-  Info: icon('<circle cx="12" cy="12" r="8.5"/><path d="M12 11V16.5"/><circle class="fill" cx="12" cy="7.8" r="1"/>'),
-};
-// The view cube has no edges: its three faces, each drawn a little in from the cube's edges so a thin gap
-// shows between them.
-const inset = (points, by) => {
-  const corners = points.split(' ').map(corner => corner.split(',').map(Number));
-  const [cx, cy] = [0, 1].map(axis => corners.reduce((sum, corner) => sum + corner[axis], 0) / corners.length);
-  return corners.map(([x, y]) => [cx + (x - cx) * by, cy + (y - cy) * by].map(n => n.toFixed(2)).join(',')).join(' ');
-};
-// Drawn a size up, so its faces reach as far as the edges of the outlined cubes above it.
-const cubeIcon = view => icon(`<g transform="translate(12 12) scale(1.16) translate(-12 -12)">${Object.entries(CUBE_FACES).map(([name, points]) => face(inset(points, .86), name === view ? 1 : .35)).join('')}</g>`);
-const SURFACE_NAMES = { Textured: 'Textured', Gray: 'Gray: the shape, with no paint', Wire: 'Wire: its triangles' };
-const nextSurface = () => SURFACES[(SURFACES.indexOf(surface) + 1) % SURFACES.length];
-
-// No models are made from specs yet. Until they are, the drink can borrows the owner's test models from the
-// Field Guide's shared set (field-guide/docs/test-assets.md), copied unchanged into test-models/, so the
-// picture's tools have something real to work on. By object, then by damage.
-const TEST_MODELS = {
-  drink_can: { 'Whole': 'test-models/a-drinks-can.glb', 'Crushed end-on': 'test-models/a-drinks-can-crushed.glb' },
-};
 const FORMATS = ['GLB', 'FBX', 'OBJ'];
 
 let tab = 'versions';        // the open tab
-let viewAngle = null;         // Front, Side or Top; null when turned by hand
-let surface = 'Textured';
-let sizesOn = false;
-let infoOn = false;           // the version's name and the triangles, along the bottom of the picture
-let viewer = null;           // the 3D picture (js/viewer.js), loaded the first time there is a model to show
-let viewerLoading = null;
 let previewOpen = false;     // the spec preview stays open or folded as the version changes
 let smallGallery = null;     // the small gallery itself, kept from one opening to the next: with every object in it, it is slow to build
 let smallGalleryFor = null;  // which list it shows: every group, or a search
@@ -92,6 +48,7 @@ function land() {
 
 // The picture has arrived: the real one takes over from the stand-in.
 function setDown() {
+  loadedViewer()?.unpin();   // the model goes back into its picture
   page.querySelector('.picture-in-flight')?.remove();
   page.classList.remove('in-flight');
   el.peek.classList.remove('lifted');
@@ -145,7 +102,8 @@ function fly(peekAt, opening, done) {
   const box = at => ({ left: at.left + 'px', top: at.top + 'px', width: at.width + 'px', height: at.height + 'px' });
   const standIn = document.createElement('div');
   standIn.className = 'picture-in-flight';
-  standIn.textContent = 'No picture yet';
+  // The model rides in the stand-in, growing or shrinking with it; with no model, the stand-in says so.
+  if (!loadedViewer()?.pin(standIn)) standIn.textContent = noModelText(modelFor(state.object));
   page.prepend(standIn);
   page.classList.add('in-flight');
   el.peek.classList.add('lifted');
@@ -208,6 +166,7 @@ export function closeFull(instant) {
     page.hidden = true;
     smallGallery?.remove();   // kept for next time
     page.innerHTML = '';
+    showPeekModel();   // the model is the peek's again
   };
   const peekAt = instant || reducedMotion.matches ? null : peekParts();
   if (peekAt) fly(peekAt, false, empty);
@@ -252,17 +211,8 @@ export function renderFull() {
   part('full-title').innerHTML = `<div><h1 class="object-name" data-close title="${name}">${name}</h1></div>`;
   fitName(document.querySelector('#full-title .object-name'));
 
-  part('full-view').innerHTML = `<div class="viewport">
-    <div class="picture-tools">
-      <button class="icon-tool on" data-surface-step></button>
-      <button class="icon-tool${sizesOn ? ' on' : ''}" data-sizes title="Sizes, in mm" aria-label="Sizes" aria-pressed="${sizesOn}">${ICONS.Sizes}</button>
-      <button class="icon-tool view-button" data-view-step></button>
-    </div>
-    <span class="no-picture"></span>
-    <div class="picture-info${infoOn ? ' on' : ''}"><button class="icon-tool${infoOn ? ' on' : ''}" data-info title="Info" aria-label="Info" aria-pressed="${infoOn}">${ICONS.Info}</button><span class="info-text"><span class="version-name">${escapeHtml(versionText(specOf(object)))}</span><span class="picture-note"></span><span class="triangle-count"></span></span></div></div>`;
-  markSurface();
-  markView();
-  showModel(true);
+  part('full-view').innerHTML = `<div class="viewport">${pictureHtml()}</div>`;
+  showPicture(page.querySelector('.viewport'));
 
   const gallery = part('small-gallery');
   const showing = searching() ? 'search:' + el.searchInput.value : 'every group';
@@ -333,72 +283,6 @@ function smallGalleryHtml() {
   return found.length ? `<h3>Found</h3>${grid(found)}` : `<p class="note">Nothing called “${escapeHtml(el.searchInput.value.trim())}” yet.</p>`;
 }
 
-// ---- The picture: the version's model, if there is one, in 3D
-
-function testModelFor(object) {
-  const models = TEST_MODELS[object.id];
-  if (!models) return { url: null, some: false };
-  const damage = specOf(object).damage?.[state.version.damage];
-  return { url: models[Array.isArray(damage) ? damage[0] : damage] || null, some: true };
-}
-
-// Shows the chosen version's model, loading the viewer the first time. "fresh" is a new object: the camera
-// goes back to the chosen view.
-function showModel(fresh) {
-  const viewport = page.querySelector('.viewport');
-  if (!viewport || !state.object) return;
-  const { url, some } = testModelFor(state.object);
-  viewport.classList.toggle('has-model', !!url);
-  viewport.querySelector('.picture-note').textContent = url ? 'Test model' : '';
-  viewport.querySelector('.no-picture').textContent = url ? '' : some ? 'No test model for this version' : 'No picture yet';
-  countTriangles();
-  if (!url && !viewer) return;
-  viewerLoading ??= import('./viewer.js').then(module => {
-    viewer = module;
-    viewer.setSurface(surface);
-    viewer.setSizes(sizesOn);
-  });
-  viewerLoading.then(() => {
-    if (!viewport.isConnected) return;
-    if (fresh) viewer.setView(viewAngle);
-    viewer.show(viewport, url, event => {
-      if (event === 'turned') {
-        viewAngle = null;
-        markView();
-      }
-      countTriangles();
-    });
-  });
-}
-
-// The surface button shows the surface it is on, and says which comes next.
-function markSurface() {
-  const button = page.querySelector('[data-surface-step]');
-  if (!button) return;
-  button.innerHTML = ICONS[surface];
-  button.title = `${SURFACE_NAMES[surface]} · click for ${nextSurface()}`;
-  button.setAttribute('aria-label', `Surface: ${surface}. Show ${nextSurface()}`);
-}
-
-// The view button shows the view it is on, and says which comes next.
-function markView() {
-  const button = page.querySelector('[data-view-step]');
-  if (!button) return;
-  const next = nextView();
-  button.classList.toggle('on', !!viewAngle);
-  button.innerHTML = cubeIcon(viewAngle);
-  button.title = (viewAngle ? viewAngle + ' view' : 'Turned by hand') + ` · click for ${next}, double-click the model to start again`;
-  button.setAttribute('aria-label', `View: ${viewAngle || 'turned by hand'}. Show ${next}`);
-}
-const nextView = () => (viewAngle ? VIEWS[(VIEWS.indexOf(viewAngle) + 1) % VIEWS.length] : 'Front');
-
-// The triangle count shows in the corner while the wires do.
-function countTriangles() {
-  const count = page.querySelector('.triangle-count');
-  const triangles = viewer?.triangles();
-  if (count) count.textContent = surface === 'Wire' && triangles && page.querySelector('.viewport.has-model') ? triangles.toLocaleString() + ' triangles' : '';
-}
-
 function renderTab() {
   const body = part('tab-body');
   if (!body || !state.object) return;
@@ -409,7 +293,7 @@ function renderTab() {
 
 // A version was picked: the Export tab names it, so it is drawn again.
 export function versionPicked() {
-  if (state.fullOpen) showModel();
+  if (state.fullOpen) showPicture(page.querySelector('.viewport'));
   if (state.fullOpen && tab === 'export') renderTab();
 }
 
@@ -550,34 +434,6 @@ page.addEventListener('click', e => {
     renderTab();
     return;
   }
-  if (on('[data-view-step]')) {
-    viewAngle = nextView();
-    markView();
-    viewer?.setView(viewAngle);
-    return;
-  }
-  if (on('[data-surface-step]')) {
-    surface = nextSurface();
-    markSurface();
-    viewer?.setSurface(surface);
-    return;
-  }
-  const infoButton = on('[data-info]');
-  if (infoButton) {
-    infoOn = !infoOn;
-    infoButton.classList.toggle('on', infoOn);
-    infoButton.setAttribute('aria-pressed', infoOn);
-    infoButton.parentElement.classList.toggle('on', infoOn);
-    return;
-  }
-  const sizesButton = on('[data-sizes]');
-  if (sizesButton) {
-    sizesOn = !sizesOn;
-    sizesButton.classList.toggle('on', sizesOn);
-    sizesButton.setAttribute('aria-pressed', sizesOn);
-    viewer?.setSizes(sizesOn);
-    return;
-  }
   const formatButton = on('[data-format]');
   if (formatButton) {
     state.format = formatButton.dataset.format;
@@ -608,11 +464,10 @@ page.addEventListener('toggle', e => {
 
 // Pointing at a version's picture names that version on the big picture, for a moment.
 function nameHovered(e) {
-  const name = page.querySelector('.version-name');
-  if (!state.object || !name) return;
+  if (!state.object) return;
   const tile = e.target.closest('[data-axis]');
   const pointedAt = tile && e.type === 'pointerover' ? { ...state.version, [tile.dataset.axis]: +tile.dataset.choice } : state.version;
-  name.textContent = versionText(specOf(state.object), pointedAt);
+  nameVersion(pointedAt);
 }
 page.addEventListener('pointerover', nameHovered);
 page.addEventListener('pointerout', nameHovered);

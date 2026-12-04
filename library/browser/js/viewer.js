@@ -18,7 +18,8 @@ const GRAY = new THREE.MeshStandardMaterial({ color: 0x9c9c9c, roughness: .85, m
   polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });   // pushed back a hair, so the wires sit on top
 
 let renderer, scene, camera, loader, root, shadow, sizeLines;
-let host = null;          // the viewport the canvas is in
+let host = null;          // the picture the model belongs in: the peek's or the full page's
+let pinned = null;        // where the canvas is held for now instead: the picture flying between the two
 let model = null;         // {url, object, meshes: [{mesh, material, wire}], box, triangles}
 let wanted = null;        // the url last asked for, so a slow load can't land on another object
 const cache = new Map();  // url → loaded scene
@@ -63,12 +64,19 @@ function setUp() {
 
 // ---- Showing a model
 
-// Puts the canvas in this viewport and shows the model at url there (or nothing, for no url).
-export function show(viewport, url, changed) {
+// Puts the canvas in this picture and shows the model at url there (or nothing, for no url). "settings"
+// can set the surface, the sizes and the view: {surface, sizes, view}.
+export function show(viewport, url, changed, settings = {}) {
   if (!renderer) setUp();
   onChange = changed || (() => {});
   host = viewport;
-  viewport.prepend(renderer.domElement);
+  if ('surface' in settings) surface = settings.surface;
+  if ('sizes' in settings) showSizes = settings.sizes;
+  if ('view' in settings) setView(settings.view);
+  if (!pinned) {
+    viewport.prepend(renderer.domElement);
+    fit();   // sized to this picture now: moved between two pictures, the canvas may not be told it changed
+  }
   labels.forEach(label => viewport.append(label.element));
   wanted = url;
   if (!url) {
@@ -136,6 +144,22 @@ function redraw() {
 }
 
 export const triangles = () => (model ? model.triangles : null);
+
+// While the picture flies between the peek and the full page, the canvas rides in the flying picture,
+// drawn again at each size, so the model grows or shrinks with it. Then it goes back to its picture.
+export function pin(element) {
+  if (!renderer || !model || !host?.isConnected) return false;
+  pinned = element;
+  element.prepend(renderer.domElement);
+  return true;
+}
+
+export function unpin() {
+  if (!pinned) return;
+  pinned = null;
+  if (host?.isConnected) host.prepend(renderer.domElement);
+  fit();
+}
 
 export function setSurface(name) {
   surface = name;
@@ -282,7 +306,7 @@ function turnByHand(canvas) {
 // ---- Drawing
 
 function fit() {
-  if (!renderer || !host) return;
+  if (!renderer || !(pinned || host)) return;
   const canvas = renderer.domElement;
   const width = canvas.clientWidth, height = canvas.clientHeight;
   if (!width || !height) return;
@@ -302,9 +326,10 @@ function wake() {
 function frame(time) {
   const dt = Math.min(.05, (time - (lastTime || time)) / 1000);
   lastTime = time;
-  if (!host?.isConnected || !model) {
+  const shownIn = pinned || host;
+  if (!shownIn?.isConnected || !model) {
     running = false;
-    if (host?.isConnected) renderer.clear();
+    if (shownIn?.isConnected) renderer.clear();
     return;
   }
   for (const key of ['yaw', 'pitch', 'zoom']) at[key] = approach(at[key], aim[key], dt, 10, .0001);

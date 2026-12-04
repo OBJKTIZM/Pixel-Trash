@@ -720,6 +720,7 @@ a {
   pointer-events: none;
 }
 
+/* the model rides in the stand-in (js/viewer.js pins it there), so the real pictures show none */
 .full-page.in-flight .viewport {
   background: none;
   color: transparent;
@@ -916,8 +917,8 @@ a {
   color: var(--faint);
 }
 
-/* The picture: how you look at it along the top (the surface, the sizes and the views), what you're looking
-   at along the bottom (the version, and the triangles while the wires show). The 3D canvas fills it. */
+/* The picture, in the peek and on the full page (js/picture.js): how you look at it in the top right (the
+   surface, the sizes and the views), what you're looking at in the bottom right (the version, and the triangles). The 3D canvas fills it. */
 .viewer-canvas {
   position: absolute;
   inset: 0;
@@ -933,38 +934,32 @@ a {
 }
 
 .viewport:not(.has-model) .viewer-canvas,
+.peek-picture:not(.has-model) .viewer-canvas,
 .viewport:not(.has-model) .picture-tools,
-.full-page.in-flight .viewer-canvas,
+.peek-picture:not(.has-model) .picture-tools,
 .full-page.in-flight .size-label {
   visibility: hidden;
 }
 
 .picture-info {
   position: absolute;
-  left: 20px;
-  right: 20px;
+  right: 10px;
+  bottom: 10px;
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 24px;
+  flex-direction: column-reverse;   /* the icon in the corner, the lines above it */
+  align-items: flex-end;
   font-size: var(--text-size);
   pointer-events: none;
 }
 
-/* Along the bottom, behind the info icon: shown when it is on */
-.picture-info {
-  bottom: 10px;
-  left: 12px;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 4px;
-  color: var(--ink);
-}
-
+/* Above the info icon, while it is on: a line each, lined up with the icon's right edge */
 .info-text {
   display: flex;
-  flex: 1;
-  align-items: baseline;
+  flex-direction: column;
+  gap: 2px;
+  align-items: flex-end;
+  padding-right: 6px;   /* the icon's drawing ends this far into its box */
+  color: var(--mute);
   opacity: 0;
   transition: opacity .2s;
 }
@@ -973,18 +968,15 @@ a {
   opacity: 1;
 }
 
-.triangle-count {
-  margin-left: auto;
-  padding-right: 8px;   /* with the row's own edge, under the middle of the icons above */
+.version-name {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
 }
 
-.picture-note,
-.triangle-count {
-  color: var(--mute);
-}
-
-.picture-note:not(:empty) {
-  margin-left: 12px;
+.info-text > :empty {
+  display: none;
 }
 
 /* The tools: a column of icons in the top right corner. The surface and the view each step on with a click. */

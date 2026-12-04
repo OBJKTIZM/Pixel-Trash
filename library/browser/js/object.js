@@ -6,11 +6,12 @@
 import { escapeHtml } from './catalog.js';
 import { state, el, searching } from './state.js';
 import { mod, glide, reducedMotion, SLIDE } from './util.js';
-import { specOf, AXES, versionText } from './specs.js';
+import { AXES } from './specs.js';
 import { goToGroup } from './group-list.js';
 import { renderGallery, cancelRender, tileFor, objectsInView, reflowGallery, noteWidth } from './gallery.js';
 import { openFull, closeFull, renderFull, versionPicked } from './full-page.js';
 import { back, writeAddress, enterObjectStep } from './route.js';
+import { pictureHtml, showPicture, nameVersion } from './picture.js';
 
 const peek = el.peek, view = el.gallery;
 peek.inert = true;   // closed until an object opens
@@ -58,6 +59,7 @@ function showPeek(previous) {
     return;
   }
   peek.innerHTML = peekHtml(state.object);
+  showPeekModel();
   peek.scrollTop = 0;
   peek.inert = false;
   peek.classList.add('open');
@@ -77,6 +79,7 @@ function stepPeek() {
   const name = peek.querySelector('.peek-top .object-name');
   name.textContent = name.title = object.name;
   fitName(name);
+  showPeekModel();
   peek.scrollTop = 0;
 
   const now = performance.now();
@@ -143,8 +146,13 @@ function peekHtml(object) {
   const name = escapeHtml(object.name);
   return `<div class="peek-card">
     <div class="title-row peek-top"><div><h2 class="object-name" data-open-full title="${name}">${name}</h2></div><button class="icon-button open-full" data-open-full aria-label="Open the full page" title="Open">${ICON_OPEN}</button></div>
-    <div class="peek-picture">No picture yet</div>
+    <div class="peek-picture">${pictureHtml()}</div>
   </div>`;
+}
+
+// The picture, with its tools. Only while the full page is closed: when it is open, the picture is there.
+export function showPeekModel() {
+  if (state.object && !state.fullOpen) showPicture(peek.querySelector('.peek-picture'));
 }
 
 // The versions: variant, damage and look, each a column of pictures under its name, on the full page.
@@ -166,8 +174,7 @@ function pickVersion(axis, choice) {
   if (!state.object) return;
   state.version[axis] = choice;
   document.querySelectorAll(`[data-axis="${axis}"]`).forEach(tile => tile.classList.toggle('on', +tile.dataset.choice === choice));
-  const text = versionText(specOf(state.object));
-  document.querySelectorAll('.version-name').forEach(name => { name.textContent = text; });
+  nameVersion();
   versionPicked();
 }
 

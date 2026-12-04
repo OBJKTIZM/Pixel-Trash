@@ -45,7 +45,7 @@ One object opens as a card in a panel on the right, running the full height, so 
 - **Closing it.** The open tile again, Esc, the browser's back or a click on the group word.
 - **What it shows.** One screen with no scrolling and no fill of its own:
   - a top row like the full page's, on the search's line: the name alone (a long one shrinks a little to fit), and at the far right a plus. A click on either opens the full page;
-  - the picture, as big as the rest leaves room for, with nothing on it.
+  - the picture, as big as the rest leaves room for, the same picture as the full page's: the model in 3D, with the same tools (see the full page's middle). How you look at it carries between the two: the surface, the sizes, the view and the info stay as you left them when the full page opens or closes.
 
 The versions are not on the peek for now: how to show them there is not settled.
 
@@ -55,17 +55,17 @@ Everything else is on the full page.
 
 The plus, the name (or Enter) opens the object over the whole window. The ✕, the name here, Esc or back return to the peek.
 
-- **Opening and closing.** The peek's picture grows into the full page's, and the name travels along the top line with it. The page behind goes dark first, then the two side columns rise gently from the bottom, block after block: the small gallery, and a moment later the right panel. The search stays where it is, and the peek's plus turns an eighth to become the ✕ in the same corner. Closing is quicker: the columns fade, the picture shrinks back onto the peek, and the ✕ turns back into the plus.
+- **Opening and closing.** The peek's picture grows into the full page's, and the name travels along the top line with it. The page behind goes dark first, then the two side columns rise gently from the bottom, block after block: the small gallery, and a moment later the right panel. The search stays where it is, and the peek's plus turns an eighth to become the ✕ in the same corner. Closing is quicker: the columns fade, the picture shrinks back onto the peek, and the ✕ turns back into the plus. The model rides in the picture as it flies, drawn again at each size.
 - **The top row.** The search in the same top left corner (it works here too, its matches filling the small gallery), the name over the picture, then the right panel's tabs on the title's line and the ✕ at the far right, where the plus is on the peek.
 - **Left.** A small scrolling gallery that looks like the main one (names on the picture on hover), to jump to any object without leaving. It holds the whole library, group after group, under category names only; it starts at the open object's group, and scrolling goes on into the others. It keeps its place and lights the open one. Once scrolled, its top edge fades a little under the search, without dimming the first name or row. While searching it holds only what was found.
-- **Middle.** The picture, as big as it gets: the model in 3D, to check a model made from a spec (is the shape right, is it low-poly enough, is the texture right, is it the right size). A few tools, all plain words, on the picture. Agreed 2026-12-04:
+- **Middle.** The picture, as big as it gets: the model in 3D, to check a model made from a spec (is the shape right, is it low-poly enough, is the texture right, is it the right size). A few tools on the picture, the same in the peek. Agreed 2026-12-04:
   - **Top right, how you look at it:** a column of small icons, each named on hover.
     - The icons are all drawn from one isometric cube.
     - *Surface*: each click goes on from *Textured* (a cube with checkered sides) to *Gray* (a shaded cube: the gray test, the shape with no paint) to *Wire* (the cube's bare edges: gray, with its triangles drawn), and the icon shows the one on.
     - *Sizes*, a corner gauge (three measured arms), lit when on: the width, height and depth in mm on lines beside the model. They move with the camera so they never cross it, and a line seen end-on hides.
     - *View*, the cube's three faces with no edges, filled lightly: each click goes on to Front, Side, then Top, and that face fills in solid. Drag to turn, which leaves no face lit; wheel to come closer. The model opens at the specs' hero angle (turn 20, tilt 30), and a double click goes back there. (A Hero view that turned by itself was tried and dropped on 2026-12-04: turning by hand gives any other angle.)
     - With no model, the column hides.
-  - **Along the bottom, what you're looking at,** behind an info icon in the corner, off at first: the version's name, and at the far right the triangle count while the wires show.
+  - **Bottom right, what you're looking at,** above an info icon in the corner, off at first: a line each, all in the same light gray: the variant, the damage and the look, *Test model* while it borrows one, and the model's triangle count.
   - **Left out on purpose:** lighting and backgrounds, material channels, fullscreen, grid and axes, vertex counts, VR, and export or credits on the picture. One neutral light is enough when the spec decides the look, and the rest lives in the tabs.
   - **Test models.** No models are made from specs yet, so the drink can borrows the owner's test models from the Field Guide's shared set (`field-guide/docs/test-assets.md`), copied unchanged into `test-models/`: the whole can, and the crushed one for *Crushed end-on*. Its other versions, and every other object, say so on an empty picture. three.js is a copy of the Field Guide's, in `vendor/`, loaded only when a model shows.
 - **Right.** Versions, Shape and Export, one at a time. Their names are tabs in the top row beside the ✕: the open one dark, the others faint, with no line under it. The open tab starts level with the picture's top and scrolls. In Shape and Export each section sits on its own panel, on the ground a picture has, with its name above the panel, in line with the text on it.

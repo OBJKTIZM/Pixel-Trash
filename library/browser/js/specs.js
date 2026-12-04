@@ -17,8 +17,11 @@ const nameOf = choice => (Array.isArray(choice) ? choice[0] : choice);
 
 // A version in words: "Tall 16 oz · Whole · New".
 export function versionText(spec, version = state.version) {
-  return AXES.map(axis => nameOf(spec[axis.list][version[axis.key]])).join(' · ');
+  return versionNames(spec, version).join(' · ');
 }
+
+// The same, as a list: the variant, the damage and the look.
+export const versionNames = (spec, version = state.version) => AXES.map(axis => nameOf(spec[axis.list][version[axis.key]]));
 
 const firstNumber = text => {
   const found = String(text).match(/\d+(\.\d+)?/);

@@ -1,0 +1,151 @@
+// The picture: the chosen version's model in 3D, with a few tools on it. The peek and the full page show the
+// same picture, one at a time, so they share how you look at it: the surface, the sizes, the view and the
+// info stay as you left them when you open or close the full page.
+// Along the top right, a column of icons: the surface (textured, gray or wire), the sizes, and the view.
+// In the bottom right corner, the info icon, and above it, while it is on, what you are looking at, a line each.
+import { state } from './state.js';
+import { specOf, versionNames } from './specs.js';
+import { modelFor, noModelText, loadedViewer, withViewer } from './models.js';
+
+const VIEWS = ['Front', 'Side', 'Top'];   // one button steps through them
+const SURFACES = ['Textured', 'Gray', 'Wire'];
+const SURFACE_NAMES = { Textured: 'Textured', Gray: 'Gray: the shape, with no paint', Wire: 'Wire: its triangles' };
+
+// The icons, all from one isometric cube: the surfaces as a cube with checkered sides, shaded, or bare
+// edges; the sizes as a corner gauge, three measured arms; the view as the cube's three faces, with no
+// edges, filled lightly and the one it shows filled in (none when turned by hand).
+const CUBE = 'M12 3L19.8 7.5V16.5L12 21L4.2 16.5V7.5Z M4.2 7.5L12 12L19.8 7.5M12 12V21';
+const CUBE_FACES = {
+  Top: '12,3 19.8,7.5 12,12 4.2,7.5',
+  Front: '4.2,7.5 12,12 12,21 4.2,16.5',
+  Side: '12,12 19.8,7.5 19.8,16.5 12,21',
+};
+const icon = paths => `<svg viewBox="0 0 24 24" aria-hidden="true">${paths}</svg>`;
+const face = (points, strength) => `<polygon class="fill" points="${points}" fill-opacity="${strength}"/>`;
+const ICONS = {
+  Textured: icon(['4.2,7.5 8.1,9.75 8.1,14.25 4.2,12', '8.1,14.25 12,16.5 12,21 8.1,18.75', '15.9,9.75 19.8,7.5 19.8,12 15.9,14.25', '12,16.5 15.9,14.25 15.9,18.75 12,21']
+    .map(square => face(square, .9)).join('') + `<path d="${CUBE}"/>`),
+  Gray: icon(face(CUBE_FACES.Top, .9) + face(CUBE_FACES.Front, .55) + face(CUBE_FACES.Side, .3) + `<path d="${CUBE}"/>`),
+  Wire: icon(`<path d="${CUBE}"/>`),
+  Sizes: icon('<path d="M12 13V4M12 13L4.2 17.5M12 13L19.8 17.5M10.6 4H13.4M3.5 16.3L4.9 18.7M20.5 16.3L19.1 18.7"/>'),
+  Info: icon('<circle cx="12" cy="12" r="8.5"/><path d="M12 11V16.5"/><circle class="fill" cx="12" cy="7.8" r="1"/>'),
+};
+// The view cube has no edges: its three faces, each drawn a little in from the cube's edges so a thin gap
+// shows between them.
+const inset = (points, by) => {
+  const corners = points.split(' ').map(corner => corner.split(',').map(Number));
+  const [cx, cy] = [0, 1].map(axis => corners.reduce((sum, corner) => sum + corner[axis], 0) / corners.length);
+  return corners.map(([x, y]) => [cx + (x - cx) * by, cy + (y - cy) * by].map(n => n.toFixed(2)).join(',')).join(' ');
+};
+// Drawn a size up, so its faces reach as far as the edges of the outlined cubes above it.
+const cubeIcon = view => icon(`<g transform="translate(12 12) scale(1.16) translate(-12 -12)">${Object.entries(CUBE_FACES).map(([name, points]) => face(inset(points, .86), name === view ? 1 : .35)).join('')}</g>`);
+
+// How you look at it, shared by the peek and the full page.
+let surface = 'Textured';
+let sizesOn = false;
+let viewAngle = null;   // Front, Side or Top; null when turned by hand
+let infoOn = false;
+const nextSurface = () => SURFACES[(SURFACES.indexOf(surface) + 1) % SURFACES.length];
+const nextView = () => (viewAngle ? VIEWS[(VIEWS.indexOf(viewAngle) + 1) % VIEWS.length] : 'Front');
+
+let current = null;     // the picture showing now: the peek's or the full page's
+let shownObject = null; // the object it last showed: another one starts at the chosen view again
+
+// What goes inside a picture: the tools, the info and the note for no model.
+export function pictureHtml() {
+  return `<div class="picture-tools">
+      <button class="icon-tool on" data-surface-step></button>
+      <button class="icon-tool" data-sizes title="Sizes, in mm" aria-label="Sizes"></button>
+      <button class="icon-tool view-button" data-view-step></button>
+    </div>
+    <span class="no-picture"></span>
+    <div class="picture-info"><button class="icon-tool" data-info title="Info" aria-label="Info">${ICONS.Info}</button><div class="info-text"><span class="version-name"></span><span class="picture-note"></span><span class="triangle-count"></span></div></div>`;
+}
+
+// Shows the chosen version's model in this picture, loading the viewer the first time.
+export function showPicture(picture) {
+  if (!picture || !state.object) return;
+  current = picture;
+  const fresh = state.object !== shownObject;
+  shownObject = state.object;
+  const model = modelFor(state.object);
+  picture.classList.toggle('has-model', !!model.url);
+  nameVersion();
+  picture.querySelector('.picture-note').textContent = model.url ? 'Test model' : '';
+  picture.querySelector('.no-picture').textContent = noModelText(model);
+  markTools();
+  if (!model.url && !loadedViewer()) return;
+  withViewer(viewer => {
+    if (picture !== current || !picture.isConnected) return;
+    viewer.show(picture, model.url, event => {
+      if (event === 'turned') {
+        viewAngle = null;
+        markTools();
+      }
+      countTriangles();
+    }, { surface, sizes: sizesOn, ...(fresh ? { view: viewAngle } : {}) });
+  });
+}
+
+// The info names the version, a line each for the variant, the damage and the look: the chosen one, or
+// "version", one pointed at for a moment.
+export function nameVersion(version = state.version) {
+  const name = current?.querySelector('.version-name');
+  if (!name || !state.object) return;
+  name.replaceChildren(...versionNames(specOf(state.object), version).map(text => Object.assign(document.createElement('span'), { textContent: text })));
+}
+
+// The buttons show what they are on, and say what comes next.
+function markTools() {
+  const find = selector => current?.querySelector(selector);
+  const surfaceButton = find('[data-surface-step]');
+  if (!surfaceButton) return;
+  surfaceButton.innerHTML = ICONS[surface];
+  surfaceButton.title = `${SURFACE_NAMES[surface]} · click for ${nextSurface()}`;
+  surfaceButton.setAttribute('aria-label', `Surface: ${surface}. Show ${nextSurface()}`);
+
+  const sizesButton = find('[data-sizes]');
+  sizesButton.innerHTML ||= ICONS.Sizes;
+  sizesButton.classList.toggle('on', sizesOn);
+  sizesButton.setAttribute('aria-pressed', sizesOn);
+
+  const viewButton = find('[data-view-step]'), next = nextView();
+  viewButton.classList.toggle('on', !!viewAngle);
+  viewButton.innerHTML = cubeIcon(viewAngle);
+  viewButton.title = (viewAngle ? viewAngle + ' view' : 'Turned by hand') + ` · click for ${next}, double-click the model to start again`;
+  viewButton.setAttribute('aria-label', `View: ${viewAngle || 'turned by hand'}. Show ${next}`);
+
+  const infoButton = find('[data-info]');
+  infoButton.classList.toggle('on', infoOn);
+  infoButton.setAttribute('aria-pressed', infoOn);
+  infoButton.parentElement.classList.toggle('on', infoOn);
+  countTriangles();
+}
+
+// The model's triangle count, in the info.
+function countTriangles() {
+  const count = current?.querySelector('.triangle-count');
+  const triangles = loadedViewer()?.triangles();
+  if (count) count.textContent = triangles && current.classList.contains('has-model') ? triangles.toLocaleString() + ' triangles' : '';
+}
+
+// A click on one of the tools, wherever the picture is.
+document.addEventListener('click', e => {
+  const on = selector => e.target.closest(selector);
+  if (!current?.contains(e.target)) return;
+  if (on('[data-view-step]')) {
+    viewAngle = nextView();
+    loadedViewer()?.setView(viewAngle);
+  } else if (on('[data-surface-step]')) {
+    surface = nextSurface();
+    loadedViewer()?.setSurface(surface);
+  } else if (on('[data-sizes]')) {
+    sizesOn = !sizesOn;
+    loadedViewer()?.setSizes(sizesOn);
+  } else if (on('[data-info]')) {
+    infoOn = !infoOn;
+  } else {
+    return;
+  }
+  markTools();
+});
