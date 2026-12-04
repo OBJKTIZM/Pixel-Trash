@@ -20,6 +20,14 @@ Every agreed decision, one line each, with where it lives. To know what is agree
 | 2026-12-02 | A pile is one object only if it reads as one lump. No weapons. Paper and Organic grow to 4 categories | [catalog.md](catalog.md), rules 5 and 6 |
 | 2026-12-03 | What's in: props, not levels or gameplay, at any size | [catalog.md](catalog.md), What's in the library |
 | 2026-12-03 | A spec's facts sit in a YAML block, checked by `tools/check.py` | Part 3 below |
+| 2026-12-04 | Manager mode: several spec sessions at once, each writing only its own spec and reference file; one manager edits the shared docs | [specs/README.md](specs/README.md#manager-mode), How we keep it clean |
+| 2026-12-04 | Large class up to 3 m with a budget, huge over 3 m still open; round parts take sides by their own thickness | [shared-lists.md](shared-lists.md), Size classes |
+| 2026-12-04 | Steel finishes (painted, plated, stainless) and a first list of shared details | [shared-lists.md](shared-lists.md), Finishes and Shared details |
+| 2026-12-04 | Wire mesh is a see-through texture on flat panels | Part 3 below |
+| 2026-12-04 | Parts and details are one phrase with where each sits; loose parts aren't repeated in switches; materials list every material any version can have; no new fields until a third spec needs one | [specs/template.md](specs/template.md), part 3 below |
+| 2026-12-04 | "Finish" is a word; a part that moves but stays on is a fixed detail | [words.md](../../docs/words.md) |
+| 2026-12-04 | A size read only from a search summary, or measured at an unclear point, is unchecked | [specs/README.md](specs/README.md), step 2 |
+| 2026-12-04 | The size class comes from the outline only; longer sizes that aren't the outline are marked | [specs/template.md](specs/template.md), `tools/check.py` |
 
 Add a line here whenever something is agreed, in the same edit that records it where it lives.
 
@@ -56,7 +64,7 @@ How they connect:
 
 ### 3. Specs
 - **Agreed 2026-12-03:** a spec's facts sit in a YAML block at the top of its page, and the prose below explains them. A fact is written once, in the block. A script, [tools/check.py](../tools/check.py), checks every block against the spec rules and the shared lists. Why: a script, the browser and an AI builder can read exact values, and mistakes get caught at 1K specs ([research](../research/data-tooling.md)).
-- **Proposed (2026-12-03):** one page per object on the [template](specs/template.md), with one screen of facts and a short page of prose. The facts: identity, tags, shape (complexity, recipe, sizes with anchors and ranges, parts), variants, picks and switches, damage and looks, exceptions. The prose: what it is, must-haves, shape notes, goes together, references, exceptions, open. The field names, the era wording and how a variant overrides its object are on the template. The examples so far are the [drink can](specs/drink-can.md), the [beer bottle](specs/beer-bottle.md), the [cardboard box](specs/cardboard-box.md) and the [filled trash bag](specs/filled-trash-bag.md). Research and reasons go in a separate reference file, like [specs/drink-can-reference.md](specs/drink-can-reference.md).
+- **Proposed (2026-12-03):** one page per object on the [template](specs/template.md), with one screen of facts and a short page of prose. The facts: identity, tags, shape (complexity, recipe, sizes with anchors and ranges, parts), variants, picks and switches, damage and looks, exceptions. The prose: what it is, must-haves, shape notes, goes together, references, exceptions, open. The field names, the era wording and how a variant overrides its object are on the template. The examples so far are the [drink can](specs/drink-can.md), the [beer bottle](specs/beer-bottle.md), the [cardboard box](specs/cardboard-box.md), the [filled trash bag](specs/filled-trash-bag.md), the [refrigerator](specs/refrigerator.md) and the [shopping cart](specs/shopping-cart.md). Research and reasons go in a separate reference file, like [specs/drink-can-reference.md](specs/drink-can-reference.md).
 - **Proposed:** a spec writes only what is true of that object. How its materials break and age, and its size class's budget, come from the [shared lists](shared-lists.md); the spec lists only exceptions. Tags the database can work out are left out.
 - **Proposed:** a spec carries one status line and an Open list, not a mark on every line. The agreed, proposed and open marks stay here in the map.
 - **Proposed rules for every object** (written once here, so specs don't repeat them):
@@ -65,6 +73,7 @@ How they connect:
   - Small objects are judged at arm's length (0.6 m). At 10 m only the main color and outline read. A brand name needs letters about 25 mm tall to read at 2 m.
   - Every outside face is finished, bottoms included. Insides are not modeled unless seen.
   - Every damage keeps the whole object's texture layout, so any look works on any damage.
+  - Wire mesh, grilles and netting are a see-through cutout texture on flat panels, seen from both sides, not modeled wire. *Agreed 2026-12-04, from the shopping cart.*
   - Wear sits on a clean base, where its cause acts: knocks on edges, stains where water stands, fading on the sun side.
   - The hero angle is two numbers, turn and tilt, with a default in the shared lists. A spec stores its own only when another angle reads better.
   - Once models exist, a script checks: triangles within budget, one material unless glass, size within 1 mm, texture layout matches.
@@ -77,12 +86,14 @@ How they connect:
   - Designs that differ only between makers, like can lids, are a choice inside the recipe.
 - **Leaning:** labels are their own axis, apart from looks.
 - **Agreed 2026-12-02:** a pile is one object only if it reads as one lump; piles built from objects are made by a pile builder ([catalog.md](catalog.md), rule 5).
-- **Proposed (2026-12-04, from the filled trash bag):** the size class should come from the outline only. The check now takes it from the largest anchor, which can be a size that isn't the outline: the bag's flat length, the box's inside sizes. Either mark which sizes are outside sizes, or have the check skip the others.
+- **Agreed (2026-12-04, from the filled trash bag):** the size class comes from the outline only. A longer size that isn't the outline is marked `outline: false`, and the check skips it (template rules, format 2).
+- **Agreed (2026-12-04, from the refrigerator and shopping cart):** no new fields for body with details or assembly yet. Where parts sit fits in one phrase per part, and how they connect fits under Shape (template rules). Three gaps wait until a third spec needs them: a variant can't change a ratio (the bottom freezer), a size can't be a sum of others (the cart's basket floor), and there is no field for angles (how far a door opens). A row of nested objects, like carts, may be the pile builder's work if more turn up.
 - **Open:** which fields are required, and how many looks one object may have.
 
 ### 4. Shared lists
 - **Proposed:** materials, eras, sizes, damage, looks, places. Labels and fictional brands get their own database.
 - **Proposed (2026-12-03):** a first draft in [shared-lists.md](shared-lists.md): materials (how each breaks and ages), size classes with budget defaults, and damage shape names.
+- **Agreed (2026-12-04, from the refrigerator and shopping cart):** a budget for large objects up to 3 m, with huge objects over 3 m still open; sides that follow each part's thickness; finishes for steel (painted, plated, stainless); and a first list of shared details.
 - **Proposed (2026-12-03):** four degrees of complexity, for how much an object can vary: single shape, body with details, assembly, irregular. A spec names its complexity.
 - **Open:** the values, all working guesses so far. Eras, looks and places are not written yet.
 
@@ -91,7 +102,8 @@ How they connect:
 - **Proposed (2026-12-03):** a spec and its recipe together are the object's generator. The spec names what can change: sizes, picks, switches, damage and looks, and which combinations are real. Untested until one spec is run through a recipe.
 - **Proposed (2026-12-04, from the beer bottle and cardboard box):** two recipes are named so far. A spun profile covers the can and the bottle, with a choice of what sits on top (a lid or a crown finish). A folded sheet covers the box, named by its trade style code (FEFCO 0201). Two objects needing no new recipe is the first sign the shared recipes hold.
 - **Proposed (2026-12-04, from the filled trash bag):** a third recipe, the soft lump: a squashed sphere gathered into a tied neck, with folds in the normal map and contents shown only as bulges. It varies by a few hand-described lumps rather than many sizes. It could also cover the sandbag, flour sack, cement bag and bulk sack.
-- **Open:** the list of recipes, the list of shared details (knobs, handles, vents), and how a prompt is assembled from a spec.
+- **Proposed (2026-12-04, from the refrigerator and shopping cart):** two more recipes. The **panel box**, a box with rounded edges whose faces are cut into doors, drawers and panels, with shared details placed on them, could cover the range, washer, dryer, dishwasher, microwave, filing cabinet and locker. The **tube frame**, bent tubes joined at nodes with see-through panels, could cover the hand truck, wheelbarrow, lawn chair, wire shelf and bike frame. That makes five recipes for six specs: each new complexity brought one, so the next specs should test reuse.
+- **Open:** the list of recipes, and how a prompt is assembled from a spec. A first list of shared details is in the [shared lists](shared-lists.md).
 
 ### 6. Presentation
 - **Proposed:** explored alongside every other level, since seeing the data will shape it.
@@ -127,7 +139,7 @@ Research, [card-sort.md](card-sort.md) and the archive sit to the side. Nothing 
 
 **Changing the template.** Raise `format` in the template and in `tools/check.py` when the fields change. The check then flags every spec still on the old format.
 
-**Sessions.** One session edits the docs at a time. A browser session reads specs and docs and doesn't write them. Each session commits its own work when it stops.
+**Sessions.** One session edits the shared docs at a time. A browser session reads specs and docs and doesn't write them. Each session commits its own work when it stops. *Agreed 2026-12-04:* in [manager mode](specs/README.md#manager-mode), several spec sessions run at once. Each writes only its own spec and reference file; the manager is the one session editing the shared docs, and commits the batch when the owner asks.
 
 ## Zoom levels
 

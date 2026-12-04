@@ -32,6 +32,7 @@ Agreed 2026-12-01, variant widened 2026-12-02, generator, complexity and version
 | **Model** | One finished 3D shape: a variant with its damage |
 | **Part** | A piece that can come off or be swapped |
 | **Pile builder** | Makes a pile from library objects (proposed word) |
+| **Finish** | The surface a material is given, like paint, plating or stainless (agreed 2026-12-04) |
 
 ### Parts test (testing)
 
@@ -42,6 +43,8 @@ Agreed 2026-12-01, variant widened 2026-12-02, generator, complexity and version
 | **Fixed detail** | It never comes off | TV vents |
 
 When unclear, start as a loose part. It can become an object later.
+
+A part that moves but stays on, like a cart's hinged back gate, is a fixed detail. Its positions are states, listed under each variant (agreed 2026-12-04, from the shopping cart).
 
 ## Using
 

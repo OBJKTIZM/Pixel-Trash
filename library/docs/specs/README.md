@@ -1,10 +1,12 @@
 # Writing a spec
 
-Proposed, 2026-12-04. How to write one object's spec, from picking it to committing it. Any session should be able to follow this page alone. The drink can, beer bottle and cardboard box were written this way.
+Proposed, 2026-12-04. How to write one object's spec, from picking it to committing it. Any session should be able to follow this page alone. The drink can, beer bottle, cardboard box and filled trash bag were written this way.
 
 The rules themselves live elsewhere, and this page links to them: the [template](template.md) for the format, the [shared lists](../shared-lists.md) for values, the [map](../map.md) for rules every object follows and what is decided. If this page and one of those disagree, that doc wins and this page needs fixing.
 
 To start in Claude Code, type `/write-spec <object>`. With no object named, take the one in the Next step of [goals.md](../goals.md).
+
+If the session that started you says to use manager mode, follow [Manager mode](#manager-mode) below as well. It changes steps 5 to 9.
 
 ## Before you start
 
@@ -17,13 +19,13 @@ Read, in this order:
 5. The [template](template.md), including its rules, and the [shared lists](../shared-lists.md).
 6. The existing spec closest to the new object, and its reference file. For a complexity with no spec yet, read the one closest in material or recipe.
 
-Then run `git status`. "The docs" are `library/docs/` and `docs/words.md`. Uncommitted changes there are fine if they are finished work, like this playbook before its first commit. If another session is still working on a file you need to edit, ask the owner first: one session edits the docs at a time.
+Then run `git status`. "The docs" are `library/docs/` and `docs/words.md`. Uncommitted changes there are fine if they are finished work, like this playbook before its first commit. If another session is still working on a file you need to edit, ask the owner first: one session edits the docs at a time. In manager mode, other spec sessions may be writing their own specs at the same time: leave their files alone.
 
 ## The steps
 
 1. **Place the object.** It must be in [objects.md](../objects.md); its group and category come from there. Use the gray test in [words.md](../../../docs/words.md): if it would only be a variant, range, tint or label of an existing spec, say so and stop. Name its complexity from the shared lists. Name its recipe, reusing one from map part 5 if it fits. Needing a new recipe is a lesson, not a failure. For ideas, [card-sort.md](../card-sort.md) lists the Field Guide cards that inform specs.
 
-2. **Find real sizes.** Anchors are real sizes from products or standards, rounded to 1 mm. Ranges are where the generator may go. A few good sources are enough: stop once the main sizes have anchors. A size nobody publishes can be an estimate, marked unchecked in the spec's Open list and in the reference file. Record where each size is measured (outside, inside, at the widest point). If the outline itself has no published size, as with a soft bag, anchor what is published and give the outline as ratios of it, as the template's rules say.
+2. **Find real sizes.** Anchors are real sizes from products or standards, rounded to 1 mm. Ranges are where the generator may go. A few good sources are enough: stop once the main sizes have anchors. A size nobody publishes can be an estimate, marked unchecked in the spec's Open list and in the reference file. Record where each size is measured (outside, inside, at the widest point). A size read only from a search summary, or whose measuring point is unclear, is unchecked (agreed 2026-12-04). If a good source can't be opened, like a PDF or a page too large to fetch, name it in the reference file as the best next source. If the outline itself has no published size, as with a soft bag, anchor what is published and give the outline as ratios of it, as the template's rules say.
 
 3. **Write the spec.** Copy the block from the [template](template.md) into `<object>.md`. Facts go in the block once; the prose explains them and never repeats a number. Write only what is true of this object: what follows from its material or size class comes from the shared lists. Variants write only what differs from the object. Status is `draft 0.1, <date>`. Put every guess and undecided point in Open.
 
@@ -49,6 +51,31 @@ Then run `git status`. "The docs" are `library/docs/` and `docs/words.md`. Uncom
 - [ ] The browser build is clean and shows the spec.
 - [ ] README and map part 3 name the spec.
 
+## Manager mode
+
+Agreed 2026-12-04. Lets several spec sessions run at once without editing the same files. A manager session picks the objects, starts one spec session for each, and is the only session that edits the shared docs. A spec session is in manager mode when the session that started it says so.
+
+**A spec session in manager mode writes two files:** `<object>.md` and `<object>-reference.md`. It doesn't edit the shared docs (shared lists, template, map, words, catalog, objects, the library README, this playbook or `tools/check.py`), doesn't run the browser build and doesn't commit. When the manager sends fixes, it changes only its own two files. It may read another session's new spec, but shouldn't build on it as settled.
+
+| Step | In manager mode |
+|---|---|
+| 1 to 4 | As written. If the object isn't in objects.md, say so in the report instead of adding it. |
+| 5. Run the check | Run it until the only problems left are ones a shared doc would have to fix, like a material missing from the shared lists. Keep the value the object really needs, and name each such problem in the report. A bug in the check goes in the report, not in `check.py`. |
+| 6. Move the lessons up | Write each lesson in the reference file, under What writing this taught us, and in the report with the place it should go. A proposal for a shared doc, like a budget for a size class that has none, goes there too. The manager moves it. |
+| 7 and 8 | The manager does them. |
+| 9. Report | Use the report below. Don't commit. |
+
+**The report**, in this order:
+
+1. Files written.
+2. Check: 0 problems, or each problem left and which shared doc would fix it.
+3. Sizes marked unchecked, and other guesses.
+4. Lessons, one line each, with where each should go (the table under How we keep it clean in the [map](../map.md)).
+5. Playbook gaps: any step that was unclear, missing or wrong.
+6. Open questions for the owner.
+
+**Then the manager** runs the check and the browser build, reads the spec against Done when, and sends fixes back to the spec session. It moves each lesson up as step 6 says, settles lessons from different specs that clash, fixes playbook gaps, and does steps 7 and 8. In manager mode, the Done when boxes for lessons, the browser and the README are the manager's.
+
 ## Keep in mind
 
 - Specs and data only: no 3D models are built in this project.
@@ -59,4 +86,4 @@ Then run `git status`. "The docs" are `library/docs/` and `docs/words.md`. Uncom
 
 ## What comes next
 
-The Next step in [goals.md](../goals.md) names the next objects. As of 2026-12-04: a filled trash bag (irregular), a fridge (body with details) and a shopping cart (assembly), so the template is tried on every complexity.
+The Next step in [goals.md](../goals.md) names the next objects. As of 2026-12-04, every complexity has a spec: single shape (drink can, beer bottle, cardboard box), irregular (filled trash bag), body with details (refrigerator) and assembly (shopping cart). The next batch comes from the goals check.

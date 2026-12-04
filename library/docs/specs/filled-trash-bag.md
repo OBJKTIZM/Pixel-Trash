@@ -1,5 +1,5 @@
 ---
-format: 1
+format: 2
 name: Filled trash bag
 status: draft 0.1, 2026-12-04
 reference: filled-trash-bag-reference.md
@@ -18,8 +18,8 @@ shape:
   complexity: irregular
   recipe: soft lump, a squashed sphere gathered into a tied neck
   sizes:                     # mm. Flat sizes are the empty bag laid flat, as sold. Filled sizes are the full bag standing, and are estimates
-    flat width:    {anchor: 610, range: [430, 965]}
-    flat length:   {anchor: 686, range: [430, 1470]}
+    flat width:    {anchor: 610, range: [430, 965], outline: false}
+    flat length:   {anchor: 686, range: [430, 1470], outline: false}
     filled height: {ratio: 0.75, of: flat length}
     filled width:  {ratio: 0.75, of: flat width}
     filled depth:  {ratio: 0.5, of: flat width}

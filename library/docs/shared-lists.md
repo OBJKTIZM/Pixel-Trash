@@ -1,6 +1,6 @@
 # Shared lists
 
-Working draft, 2026-12-03. Everything here is proposed. Part 4 of the [map](map.md). Words are defined in [words.md](../../docs/words.md).
+Working draft, 2026-12-03. Everything here is proposed unless marked agreed. Part 4 of the [map](map.md). Words are defined in [words.md](../../docs/words.md).
 
 Specs pick values from these lists instead of writing them out. What a material does, or what a size class costs, is written once here and holds for every object. A spec only notes where an object breaks the default.
 
@@ -34,15 +34,17 @@ Defaults by the longest side. A spec takes its class's defaults unless it lists 
 | Tiny | Up to 5 cm | 20 to 100 | 128 | 6 to 8 | Arm's length, 0.6 m |
 | Small | Up to 30 cm | 100 to 300 | 512 | 12 | Arm's length, 0.6 m |
 | Medium | Up to 1.5 m | 300 to 1,500 | 1024 | 12 to 16 | 2 m |
-| Large | Over 1.5 m | Open | Open | Open | Open |
+| Large | Up to 3 m | 500 to 3,000 | 2048 | 16 to 24 | 3 m |
+| Huge | Over 3 m | Open | Open | Open | Open |
 
 Defaults for every class:
 
-- One material and one texture set. Glass is the exception.
+- One material and one texture set. Glass is the exception. A see-through cutout, like wire mesh, may need its own material too: open.
+- Sides on round parts go by the part's own thickness. The table gives the main round parts; thin tubes and rods take 6 (agreed 2026-12-04, from the shopping cart).
 - Damaged models may use up to twice the triangles.
 - Hero angle: turn 20, tilt 30. A spec stores its own only when another angle reads better.
 
-All of these are working guesses. The class limits come from a Field Guide guess, and the triangle ranges are set lower than the Field Guide's (tiny 50 to 150, small 150 to 500), because the drink can came out at about 150 and measured packs put small props near 100. Large objects are in the library at any size ([catalog.md](catalog.md)); their budgets are still open.
+All of these are working guesses. The class limits come from a Field Guide guess, and the triangle ranges are set lower than the Field Guide's (tiny 50 to 150, small 150 to 500), because the drink can came out at about 150 and measured packs put small props near 100. Large objects are in the library at any size ([catalog.md](catalog.md)). The large budget and the split at 3 m came from the refrigerator, and were agreed as working guesses on 2026-12-04: one budget from 1.5 m to any size was too wide. Huge objects, like a car shell or an aircraft wing piece, are still open.
 
 ## Complexity
 
@@ -55,7 +57,30 @@ How much an object can vary. A spec names its complexity, so nobody expects cont
 | Assembly | Bike, shopping cart, lawn chair | Mostly named variants; parts removed or swapped | How parts connect, and which sizes drive the others |
 | Irregular | Crumpled bag, mattress, tarp | Very little | A few hand-described models |
 
-Details like knobs, handles and vents are described once and shared between objects. An assembly is built from parts that are often objects themselves, like a bike wheel. The list of shared details is still to write.
+Details like knobs, handles and vents are described once and shared between objects: see Shared details below. An assembly is built from parts that are often objects themselves, like a bike wheel.
+
+## Finishes
+
+Agreed 2026-12-04, from the refrigerator and shopping cart. The same steel ages differently by its finish. When an object comes with more than one, the spec names its finish as a pick.
+
+| Finish | Ages by |
+|---|---|
+| Painted | Paint chips and fades; rust starts at the chips and edges |
+| Plated | Chrome or zinc stays bright until it chips; rust starts there and at welds |
+| Stainless | Dulls and spots; hardly rusts |
+
+## Shared details
+
+Agreed 2026-12-04 as a first list, from the refrigerator and shopping cart. Details described once and placed on many objects. A spec names them in its loose parts or fixed details, and says where each sits.
+
+| Detail | Designs |
+|---|---|
+| Handle | Latch (to about 1960), bar, full-length pull, recessed grip |
+| Door gasket | A rubber strip round a door's inside edge |
+| Hinge cover | A small cap at a door's top and bottom corners |
+| Toe grille | A slotted strip across the bottom of the front |
+| Condenser coil | A wire grid on the back, or under the body |
+| Caster | A small wheel in a fork, swiveling or fixed, 100 to 152 mm |
 
 ## Damage shapes
 

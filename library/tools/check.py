@@ -24,7 +24,7 @@ DOCS = HERE.parent / "docs"
 SPECS = DOCS / "specs"
 SHARED = DOCS / "shared-lists.md"
 
-FORMAT = 1
+FORMAT = 2
 DERIVED = {"size class", "form", "broad material", "burnable", "rusts", "floats", "recyclable"}
 OBJECTS = DOCS / "objects.md"
 
@@ -48,6 +48,7 @@ class Size(Facts):
     range: Optional[list[Union[float, str]]] = None
     ratio: Optional[float] = None
     of: Optional[str] = None
+    outline: Optional[bool] = None   # false: a longer size that isn't the outline, skipped for the size class
 
 
 class Shape(Facts):
@@ -109,6 +110,20 @@ def shared_lists():
             limit = float(m.group(2)) * (10 if m.group(3) == "cm" else 1000)
             classes.append((cells[0].lower(), m.group(1) == "Over", limit))
     return materials, complexity, damage, classes
+
+
+def outline_longest(sizes, merged):
+    """The longest outline size, in mm: ratios worked out, sizes marked outline: false skipped."""
+    values = dict(merged)
+    pending = {n: s for n, s in sizes.items() if s.ratio is not None}
+    while pending:
+        ready = {n: s for n, s in pending.items() if s.of in values}
+        if not ready:
+            break
+        for n, s in ready.items():
+            values[n] = s.ratio * values[s.of]
+            del pending[n]
+    return max((v for n, v in values.items() if not (n in sizes and sizes[n].outline is False)), default=0)
 
 
 def size_class(longest_mm, classes):
@@ -271,9 +286,11 @@ def check(path, lists, groups):
         span = era_years(era) if era else None
         if era and not span:
             problems.append(f"variant '{vname}': era '{era}' doesn't read as an era (see the template)")
-        longest = max(merged.values(), default=0)
+        longest = outline_longest(sizes, merged)
+        if not longest:
+            problems.append(f"variant '{vname}': no outline size to work out the size class from")
         when = "" if not span else f", {span[0]} to {span[1] or 'now'}"
-        notes.append(f"{vname}: {size_class(longest, classes)} ({longest:g} mm){when}")
+        notes.append(f"{vname}: {size_class(longest, classes)} ({longest:.0f} mm){when}")
 
     return problems, notes
 

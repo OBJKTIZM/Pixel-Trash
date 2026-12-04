@@ -11,7 +11,7 @@ One cohesive collection of post-apocalyptic trash and junk for games, where each
 | [objects.md](docs/objects.md) | The first object list, unreviewed |
 | [card-sort.md](docs/card-sort.md) | Field Guide cards sorted into the map |
 | [shared-lists.md](docs/shared-lists.md) | Values specs draw on: materials, size classes and their budgets, damage shapes. Proposed |
-| [specs/README.md](docs/specs/README.md) | How to write a spec, step by step, for any session. Start here to add an object. `/write-spec <object>` runs it |
+| [specs/README.md](docs/specs/README.md) | How to write a spec, step by step, for any session. Start here to add an object. `/write-spec <object>` runs it. Manager mode lets several spec sessions run at once |
 | [specs/template.md](docs/specs/template.md) | Blank one-page spec to copy for a new object: facts in a YAML block at the top, prose below. Proposed |
 | [specs/drink-can.md](docs/specs/drink-can.md) | The first spec, a drink can, on one page, built on the template. Mostly proposed |
 | [tools/check.py](tools/check.py) | Checks every spec's facts against the spec rules and the shared lists, and shows each variant's size class and years. After editing a spec, run `python3 library/tools/check.py` |
@@ -19,6 +19,7 @@ One cohesive collection of post-apocalyptic trash and junk for games, where each
 | [specs/drink-can-reference.md](docs/specs/drink-can-reference.md) | Research, sources and lessons behind the drink can spec |
 | [specs/beer-bottle.md](docs/specs/beer-bottle.md), [specs/cardboard-box.md](docs/specs/cardboard-box.md) | The second and third specs, each with a reference file. The bottle tests a shared recipe; the box tests an object with no standard size |
 | [specs/filled-trash-bag.md](docs/specs/filled-trash-bag.md) | The fourth spec and the first irregular object, with a reference file. It tests a shape with no real sizes of its own, worked out from the flat bag |
+| [specs/refrigerator.md](docs/specs/refrigerator.md), [specs/shopping-cart.md](docs/specs/shopping-cart.md) | The fifth and sixth specs, each with a reference file: the first body with details and the first assembly |
 | [browser/](browser/README.md) | The library browser: the main page for moving through groups, categories and objects. How it works and how to run it: [browser/README.md](browser/README.md) |
 | [browser/editor.html](browser/editor.html) | The earlier black and white page for browsing and filling in objects, kept as the place the browser's edit link opens. Its fields are the kickoff drafts, not the current spec format; for a spec, copy the template. Opens by double-click |
 | [../archive/library-prototypes/](../archive/library-prototypes/README.md) | The navigation prototypes the browser grew out of. Old material, reference only |

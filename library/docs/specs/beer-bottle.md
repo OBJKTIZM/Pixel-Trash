@@ -1,5 +1,5 @@
 ---
-format: 1
+format: 2
 name: Beer bottle
 status: draft 0.1, 2026-12-04
 reference: beer-bottle-reference.md
