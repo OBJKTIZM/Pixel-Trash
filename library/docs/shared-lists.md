@@ -14,7 +14,7 @@ How each material breaks and ages. A spec names its materials, and these come wi
 |---|---|---|---|---|---|
 | Aluminum | Dents, crumples, tears with sharp edges | Dulls, gray bloom, pits; paint fades and scratches | No | No | Hollow and sealed, yes |
 | Steel | Dents and bends, holds its shape | Rust from seams, edges and scratches, streaks running down | Yes | No | No |
-| Cardboard | Folds, tears, goes soft when wet | Darkens, swells, stains, sags | No | Yes | Briefly |
+| Cardboard | Folds, tears, sags when wet | Darkens, swells, stains | No | Yes | Briefly |
 | Paper | Crumples, tears | Yellows, curls, goes soft | No | Yes | Briefly |
 | Hard plastic | Cracks, snaps, crushes | Fades, chalks, goes brittle | No | Melts | Often |
 | Plastic film | Crumples, stretches, tears | Fades, clouds, holds dirt | No | Melts | Yes |
@@ -23,7 +23,7 @@ How each material breaks and ages. A spec names its materials, and these come wi
 | Fabric | Tears, frays | Fades, stains, mildews | No | Yes | Until soaked |
 | Rubber | Splits, cracks | Cracks, chalks, hardens | No | Yes | Some |
 
-Glass always gets its own material, because it is see-through and drawn differently.
+Glass always gets its own material, because it is see-through and drawn differently. Its inner wall shows through, so a glass object is modeled inside as well (from the beer bottle, 2026-12-04).
 
 ## Size classes
 
@@ -61,4 +61,6 @@ Details like knobs, handles and vents are described once and shared between obje
 
 Names specs pick from, so the same damage has the same name everywhere. The material decides how it looks.
 
-Dented, crushed from the side, crushed end-on, flattened, bent, torn, cracked, shattered, snapped, shot, melted.
+Dented, chipped, crushed from the side, crushed end-on, flattened, sagged, bent, torn, cracked, shattered, snapped, shot, melted.
+
+Chipped (a lip or corner knocked off) came from the beer bottle, and sagged (bent by wet) from the cardboard box, both 2026-12-04.

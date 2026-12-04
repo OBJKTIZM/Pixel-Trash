@@ -22,6 +22,7 @@ Agreed 2026-12-03.
 
 It replaces the old rule, "if one or two people can't move it, it's out". By this rule a wrecked car shell is a prop and can be an object; the list has none yet.
 
+## Groups
 
 Each category is a short name, then what it holds. Numbers in brackets show which of the 83 early categories feed it. A category can feed more than one. "New" means no early category or example covered it clearly.
 

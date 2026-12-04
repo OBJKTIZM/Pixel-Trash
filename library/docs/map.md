@@ -56,7 +56,7 @@ How they connect:
 
 ### 3. Specs
 - **Agreed 2026-12-03:** a spec's facts sit in a YAML block at the top of its page, and the prose below explains them. A fact is written once, in the block. A script, [tools/check.py](../tools/check.py), checks every block against the spec rules and the shared lists. Why: a script, the browser and an AI builder can read exact values, and mistakes get caught at 1K specs ([research](../research/data-tooling.md)).
-- **Proposed (2026-12-03):** one page per object on the [template](specs/template.md), with one screen of facts and a short page of prose. The facts: identity, tags, shape (complexity, recipe, sizes with anchors and ranges, parts), variants, picks and switches, damage and looks, exceptions. The prose: what it is, must-haves, shape notes, goes together, references, exceptions, open. The field names, the era wording and how a variant overrides its object are on the template. The first example is [specs/drink-can.md](specs/drink-can.md). Research and reasons go in a separate reference file, like [specs/drink-can-reference.md](specs/drink-can-reference.md).
+- **Proposed (2026-12-03):** one page per object on the [template](specs/template.md), with one screen of facts and a short page of prose. The facts: identity, tags, shape (complexity, recipe, sizes with anchors and ranges, parts), variants, picks and switches, damage and looks, exceptions. The prose: what it is, must-haves, shape notes, goes together, references, exceptions, open. The field names, the era wording and how a variant overrides its object are on the template. The examples so far are the [drink can](specs/drink-can.md), the [beer bottle](specs/beer-bottle.md) and the [cardboard box](specs/cardboard-box.md). Research and reasons go in a separate reference file, like [specs/drink-can-reference.md](specs/drink-can-reference.md).
 - **Proposed:** a spec writes only what is true of that object. How its materials break and age, and its size class's budget, come from the [shared lists](shared-lists.md); the spec lists only exceptions. Tags the database can work out are left out.
 - **Proposed:** a spec carries one status line and an Open list, not a mark on every line. The agreed, proposed and open marks stay here in the map.
 - **Proposed rules for every object** (written once here, so specs don't repeat them):
@@ -88,6 +88,7 @@ How they connect:
 ### 5. Recipes
 - **Proposed:** a short list of recipes shared by many objects, such as a profile spun around an axis for cups, cans and bottles. Each covers steps, measurements, ratios, style rules and prompts.
 - **Proposed (2026-12-03):** a spec and its recipe together are the object's generator. The spec names what can change: sizes, picks, switches, damage and looks, and which combinations are real. Untested until one spec is run through a recipe.
+- **Proposed (2026-12-04, from the beer bottle and cardboard box):** two recipes are named so far. A spun profile covers the can and the bottle, with a choice of what sits on top (a lid or a crown finish). A folded sheet covers the box, named by its trade style code (FEFCO 0201). Two objects needing no new recipe is the first sign the shared recipes hold.
 - **Open:** the list of recipes, the list of shared details (knobs, handles, vents), and how a prompt is assembled from a spec.
 
 ### 6. Presentation

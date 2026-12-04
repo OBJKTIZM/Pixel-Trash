@@ -58,6 +58,8 @@ Packaging (group) → Drink containers (category) → Drink can (object)
 
 **New object or variant?** It's a new object when it needs its own spec. Objects can share a recipe.
 
+**The gray test (proposed 2026-12-04).** Paint it plain gray. If people would still call it something else, or it needs different must-haves, it's a new object. If not, the difference is a variant, a range, a tint or a label. Most of the variety in bottles and boxes is print, color and contents, not shape.
+
 ## Retired words
 
 | Instead of | Use |

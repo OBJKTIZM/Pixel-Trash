@@ -48,7 +48,7 @@ shape:
 
 variants:                    # each one writes only what differs from the object
   <variant name>: {<size name>: <mm>, era: <era>}
-each variant: [sealed, opened]   # or leave out if it can't be opened
+each variant: [sealed, opened]   # the states every variant comes in, like sealed and opened, or taped shut and broken down flat. Leave out if none
 
 picks:                       # one from a short list, like a handle design
   <pick>: <the choices>
