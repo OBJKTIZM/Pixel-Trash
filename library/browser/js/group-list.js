@@ -1,6 +1,7 @@
 // The looping list of groups: large words on the left that glide when you scroll, drag or flick them.
 // The word on the line, high in the column, is the chosen group. At rest only that word shows; the rest
-// fade in while the mouse is over the list, or while you drag or use the keys.
+// fade in while the mouse is over the list, or while you drag or use the keys. A fresh page starts with
+// the whole list showing.
 import { groups } from './catalog.js';
 import { state, list, el } from './state.js';
 import { mod, mix, ease, approach } from './util.js';
@@ -209,6 +210,20 @@ function wakeFor(ms) {
   wake(true);
   sleepTimer = setTimeout(() => { if (!reel.matches(':hover') && !list.dragging) wake(false); }, ms);
 }
+
+// A fresh page starts with the whole list showing, so the first thing you see is every group. It goes to
+// rest as it always does (the mouse leaving it, a click on a word), or once you use the gallery or type.
+export function startAwake() {
+  list.wake = list.wakeTo = 1;
+  if (slots.length) drawList();
+}
+
+function restUnlessOver() {
+  if (list.wakeTo && !list.dragging && !reel.matches(':hover')) wake(false);
+}
+el.gallery.addEventListener('wheel', restUnlessOver, { passive: true });
+el.gallery.addEventListener('pointerdown', restUnlessOver);
+el.searchInput.addEventListener('input', restUnlessOver);
 
 reel.addEventListener('pointerenter', e => {
   if (e.pointerType === 'touch') return;

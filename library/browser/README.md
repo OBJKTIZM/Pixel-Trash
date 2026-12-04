@@ -24,7 +24,7 @@ It writes the catalog to `js/catalog-data.js` and every spec that passes the che
 
 ### The list and the gallery
 
-- The groups are big words in a looping list on the left. The chosen group's word sits high and stays put, and the full list fades in around it on hover.
+- The groups are big words in a looping list on the left. The chosen group's word sits high and stays put, and the full list fades in around it on hover. A fresh page (first load or a refresh) starts with the full list showing; it goes to rest once you leave it, pick a word, use the gallery or type.
 - The chosen group's categories are links under its word. A line beside them fills as the gallery scrolls.
 - The gallery runs on from group to group and loops like the list. The list glides on as the next group fills the gallery, its links sliding out and in with the words.
 - The chosen picture, everywhere, is lit: a step brighter, with no line round it.
@@ -41,9 +41,9 @@ One object opens as a card in a panel on the right, running the full height, so 
 
 - **Opening and closing.** The gallery narrows beside the panel as it slides in, its rows parting to make fewer columns. A tile that changes column fades out and back in at its new place, so no two cross. The chosen tile stays at its height. Closing is the same in reverse.
 - **Another object.** Another tile changes the name on the card, which itself stays still.
-- **Closing it.** A click on the name, the open tile again, Esc, the browser's back or a click on the group word.
+- **Closing it.** The open tile again, Esc, the browser's back or a click on the group word.
 - **What it shows.** One screen with no scrolling and no fill of its own:
-  - a top row like the full page's, on the search's line: the name alone (a long one shrinks a little to fit; a click on it puts the panel away), and at the far right a plus that opens the full page;
+  - a top row like the full page's, on the search's line: the name alone (a long one shrinks a little to fit), and at the far right a plus. A click on either opens the full page;
   - the picture, as big as the rest leaves room for, with nothing on it.
 
 The versions are not on the peek for now: how to show them there is not settled.
@@ -52,16 +52,18 @@ Everything else is on the full page.
 
 ### The full page
 
-The plus (or Enter) opens the object over the whole window. The ✕, Esc or back return to the peek.
+The plus, the name (or Enter) opens the object over the whole window. The ✕, the name here, Esc or back return to the peek.
 
 - **Opening and closing.** The peek's picture grows into the full page's, and the name travels along the top line with it. The page behind goes dark first, then the two side columns rise gently from the bottom, block after block: the small gallery, and a moment later the right panel. The search stays where it is, and the peek's plus turns an eighth to become the ✕ in the same corner. Closing is quicker: the columns fade, the picture shrinks back onto the peek, and the ✕ turns back into the plus.
-- **The top row.** The search in the same top left corner (it works here too, its matches filling the small gallery), the name over the picture, and the ✕ alone at the far right, where the plus is on the peek.
-- **Left.** A small scrolling gallery that looks like the main one (names on the picture on hover), to jump to any object without leaving. It holds the whole library, group after group, under category names only; it starts at the open object's group, and scrolling goes on into the others. It keeps its place and lights the open one. While searching it holds only what was found.
+- **The top row.** The search in the same top left corner (it works here too, its matches filling the small gallery), the name over the picture, then the right panel's tabs on the title's line and the ✕ at the far right, where the plus is on the peek.
+- **Left.** A small scrolling gallery that looks like the main one (names on the picture on hover), to jump to any object without leaving. It holds the whole library, group after group, under category names only; it starts at the open object's group, and scrolling goes on into the others. It keeps its place and lights the open one. Once scrolled, its top edge fades a little under the search, without dimming the first name or row. While searching it holds only what was found.
 - **Middle.** The picture, as big as it gets, with views to choose.
-- **Right.** Versions, Shape and Export, one at a time. Their names are tabs at the top of the panel, level with the picture's top: the open one dark, the others faint, with no line under it. They stay put while the tab under them scrolls.
+- **Right.** Versions, Shape and Export, one at a time. Their names are tabs in the top row beside the ✕: the open one dark, the others faint, with no line under it. The open tab starts level with the picture's top and scrolls. In Shape and Export each section sits on its own panel, on the ground a picture has.
   - **Versions** (shown first): three columns side by side, variant, damage and look, each a column of pictures under its name, which stays as the column scrolls, with names on the pictures on hover.
   - **Shape** turns each size in the spec with a standard and a range into a slider, plus the triangle budget. Each is one row: the name, a thin line with a circle on it, and the value. A tick on the line is the standard, and the line is lit from there to the circle. The ends of the range show under the line when you point at the row. Sizes with no range are listed under the sliders. Nothing is made yet, so it shows what a model could be asked for.
   - **Export** has two parts. The model: the version and shape chosen, a format and a placeholder Export button. The spec, which has no tab of its own since it is mostly for the generator: Copy for AI or Download (.md) give the spec with the choices made here at the top, a folded preview shows it, and a link opens the spec file to edit.
+
+- **Text sizes.** Five on the peek and the full page, named at the top of `app.css`: the title, the tabs (22), a heading inside a panel (16), anything you read or press (14) and small text (12). The one exception is a name on a small gallery tile (10), which would not fit at 12.
 
 ### Objects with and without a spec
 

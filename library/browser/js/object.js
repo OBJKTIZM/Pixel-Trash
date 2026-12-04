@@ -1,8 +1,8 @@
 // One object, open. First as a peek: a panel on the right, beside the gallery, which narrows as the panel
-// slides in, so you can compare. Another tile changes what it shows; the open tile again, its name in the
-// panel, Esc or the browser's back close it.
-// The peek shows the name and the picture. Everything else is on the full page. A click on the name puts the
-// panel away; at the far right a plus opens the full page, turning into its ✕.
+// slides in, so you can compare. Another tile changes what it shows; the open tile again, Esc or the
+// browser's back close it.
+// The peek shows the name and the picture. Everything else is on the full page, which the name or the plus
+// at the far right opens; the plus turns into its ✕.
 import { escapeHtml } from './catalog.js';
 import { state, el, searching } from './state.js';
 import { mod, glide, reducedMotion, SLIDE } from './util.js';
@@ -142,7 +142,7 @@ export function stepObject(by) {
 function peekHtml(object) {
   const name = escapeHtml(object.name);
   return `<div class="peek-card">
-    <div class="title-row peek-top"><div><h2 class="object-name" data-close title="${name}">${name}</h2></div><button class="icon-button open-full" data-open-full aria-label="Open the full page" title="Open">${ICON_OPEN}</button></div>
+    <div class="title-row peek-top"><div><h2 class="object-name" data-open-full title="${name}">${name}</h2></div><button class="icon-button open-full" data-open-full aria-label="Open the full page" title="Open">${ICON_OPEN}</button></div>
     <div class="peek-picture">No picture yet</div>
   </div>`;
 }

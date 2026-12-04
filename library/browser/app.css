@@ -33,6 +33,11 @@
   --gutter: clamp(16px, 2vw, 28px);                  /* space beside the gallery */
   --word-size: clamp(34px, 3.5vw, 54px);             /* the group words */
   --title-size: clamp(28px, 3.4vw, 42px);            /* the search, the headings and an object's name: one size, so the top line reads as one */
+  /* Under the title, the peek and the full page use four more sizes and no others */
+  --tab-size: clamp(18px, 1.55vw, 22px);             /* the right panel's tabs, which share the top line with the ✕ */
+  --head-size: 16px;                                 /* a heading inside a panel */
+  --text-size: 14px;                                 /* anything you read or press */
+  --small-size: 12px;                                /* names on pictures, the small gallery's headings, a slider's ends */
   --top-row: calc(var(--title-size) * 1.15 + 40px);  /* the height of that top line */
   --peek-width: clamp(400px, 48%, 860px);            /* the peek, and the room the gallery makes for it */
 }
@@ -256,10 +261,12 @@ a {
   will-change: transform, opacity;
 }
 
+/* The tight spacing pulls the box in past the last letter's edge, so it gets a little room back on the
+   right: without it the letter's edge is sliced off. */
 .group-word span {
   overflow: hidden;
   text-overflow: ellipsis;
-  padding-bottom: .08em;
+  padding: 0 .06em .08em 0;
 }
 
 
@@ -386,11 +393,12 @@ a {
   align-items: baseline;
   gap: 10px;
   margin: 0 0 18px;
-  font: 600 var(--title-size)/1.15 var(--head);
-  letter-spacing: -.025em;
+  font: 200 var(--title-size)/1.15 var(--head);   /* light, like its count: the bold words are the group and the open object */
+  letter-spacing: -.02em;
+  color: color-mix(in srgb, var(--ink) 70%, var(--mute));   /* a little gray, still brighter than the count */
 }
 
-/* The count sits at the right, as big as the title, in the quieter gray */
+/* The count sits at the right, as big and as light as the title, in the quieter gray */
 .category h2 small {
   margin-left: auto;
   font: 200 var(--title-size)/1.15 var(--head);
@@ -565,8 +573,8 @@ a {
 /* ---------- The peek: one object in a panel on the right ----------
    Made to be read at a glance while browsing. The gallery narrows beside it as it slides in, its rows parting
    into fewer columns (the script moves the tiles, in step with the slide below). One screen, no
-   scrolling: a top row on the search's line (the name, which puts the panel away when clicked, and at the
-   far right a plus that opens the full page), and the picture, which takes the rest. No fill of its own. */
+   scrolling: a top row on the search's line (the name and, at the far right, a plus: either opens the full
+   page), and the picture, which takes the rest. No fill of its own. */
 
 .peek {
   position: absolute;
@@ -649,13 +657,15 @@ a {
   background: var(--bg);
 }
 
-/* A click on the name puts the panel away */
-.peek-top .object-name {
+/* A click on the name opens the full page, as the plus does; on the full page it goes back to the peek, as the ✕ does */
+.peek-top .object-name,
+.full-page .object-name {
   cursor: pointer;
   transition: color .2s;
 }
 
-.peek-top .object-name:hover {
+.peek-top .object-name:hover,
+.full-page .object-name:hover {
   color: var(--mute);
 }
 
@@ -677,7 +687,7 @@ a {
   margin-top: 4px;
   background: var(--soft);
   border-radius: 14px;
-  font-size: 13px;
+  font-size: var(--text-size);
   color: var(--faint);
 }
 
@@ -685,7 +695,7 @@ a {
 /* ---------- The full page: the peek's picture grows until the object fills the window ----------
    Three columns, no top bar. Left: the gallery's objects as a small gallery of their own. Middle: the
    picture, as big as it gets. Right: the versions, the shape and the export, one at a time. Over the three,
-   one top row: the search, the name, then the ✕ at the far right. The script moves the picture,
+   one top row: the search, the name, then the right panel's tabs and the ✕ at the far right. The script moves the picture,
    the name and the close between their places in the peek and here, and fades the rest. */
 
 .full-page {
@@ -710,7 +720,7 @@ a {
   align-items: center;
   justify-content: center;
   background: var(--soft);
-  font-size: 13px;
+  font-size: var(--text-size);
   color: var(--faint);
   pointer-events: none;
 }
@@ -731,16 +741,24 @@ a {
   min-width: 0;
 }
 
-/* The top row's right end holds only the ✕, at the far right, where the plus is on the peek: its drawn lines
-   end at the panel's edge */
+/* The top row's right end holds the right panel's tabs and, at the far right where the plus is on the peek,
+   the ✕: its drawn lines end at the panel's edge. The tabs sit on the title's line: an unseen letter of the
+   title's size gives the row that line. */
 .full-close {
   display: flex;
-  align-items: center;
-  justify-content: flex-end;
+  align-items: baseline;
+  min-width: 0;
   padding: 22px 24px 18px;
 }
 
+.full-close::before {
+  content: '\200b';
+  font: 600 var(--title-size)/1.15 var(--head);
+}
+
 .full-close .icon-button.close-full {
+  align-self: center;
+  margin-left: auto;
   margin-right: -.21em;
   border: 0;
   padding: 0;
@@ -756,14 +774,13 @@ a {
   stroke-width: 1.25;
 }
 
-/* The tabs, at the top of the right panel, level with the picture's top. The open one is dark, the others
-   faint: no line under it. They stay put while the panel under them scrolls. */
+/* The tabs: the open one is dark, the others faint, with no line under it */
 .tabs {
-  flex: none;
   display: flex;
   align-items: baseline;
-  gap: 22px;
-  padding: 0 24px 16px;
+  gap: clamp(14px, 1.4vw, 22px);
+  min-width: 0;
+  margin-right: 14px;
 }
 
 .tabs button {
@@ -771,7 +788,7 @@ a {
   background: none;
   padding: 0;
   cursor: pointer;
-  font: 600 22px/1.15 var(--head);
+  font: 600 var(--tab-size)/1.15 var(--head);
   letter-spacing: -.02em;
   color: var(--faint);
   transition: color .2s;
@@ -807,7 +824,8 @@ a {
 /* A category's name. The groups have none here: one runs on into the next. */
 .small-gallery h3 {
   margin: 22px 0 8px;
-  font: 500 12px Inter, sans-serif;
+  font: 600 var(--small-size) var(--head);   /* the panels' heading face, small */
+  letter-spacing: .01em;
   color: var(--faint);
 }
 
@@ -856,7 +874,7 @@ a {
   right: 0;
   bottom: 0;
   padding: 16px 6px 5px;
-  font-size: 10px;
+  font-size: 10px;   /* the one size outside the five: at 12px one name in seven would not fit a tile this small */
   line-height: 1.2;
   text-align: left;
   color: var(--ink);
@@ -899,7 +917,7 @@ a {
   min-height: 0;
   background: var(--soft);
   border-radius: 16px;
-  font-size: 13px;
+  font-size: var(--text-size);
   color: var(--faint);
 }
 
@@ -907,7 +925,7 @@ a {
   position: absolute;
   left: 20px;
   bottom: 16px;
-  font-size: 14px;
+  font-size: var(--text-size);
   color: var(--ink);
 }
 
@@ -924,7 +942,7 @@ a {
   background: none;
   padding: 0;
   cursor: pointer;
-  font-size: 13px;
+  font-size: var(--text-size);
   color: var(--mute);
 }
 
@@ -938,7 +956,7 @@ a {
   text-underline-offset: 4px;
 }
 
-/* The right panel: the tabs, and under them the open tab, which scrolls */
+/* The right panel: the open tab, which scrolls. Its top is level with the picture's. */
 .full-panel {
   display: flex;
   flex-direction: column;
@@ -954,10 +972,34 @@ a {
   padding: 0 24px 60px;
 }
 
+/* In Shape and Export each section sits on its own panel: the ground a picture has, with its round corners.
+   A panel that starts or ends with a slider needs less room there, since a slider's row has its own. */
+.card {
+  padding: 16px;
+  background: var(--soft);
+  border-radius: 14px;
+}
+
+.card + .card {
+  margin-top: 10px;
+}
+
+.card:has(> .slider:first-child) {
+  padding-top: 7px;
+}
+
+.card:has(> .slider:last-child) {
+  padding-bottom: 7px;
+}
+
+.card .section-head {
+  margin-bottom: 10px;
+}
+
 /* A small quiet paragraph */
 .note {
   margin: 0 0 22px;
-  font-size: 13px;
+  font-size: var(--text-size);
   line-height: 1.5;
   color: var(--mute);
 }
@@ -970,7 +1012,7 @@ a {
   display: flex;
   align-items: baseline;
   margin: 30px 0 14px;
-  font: 600 16px var(--head);
+  font: 600 var(--head-size) var(--head);
   letter-spacing: -.015em;
 }
 
@@ -984,7 +1026,7 @@ a {
   background: none;
   padding: 0;
   cursor: pointer;
-  font: 400 13px Inter, sans-serif;
+  font: 400 var(--text-size) Inter, sans-serif;
   color: var(--mute);
 }
 
@@ -1048,7 +1090,7 @@ a {
   bottom: 0;
   padding: 22px 10px 8px;
   border-radius: 0 0 10px 10px;
-  font-size: 12px;
+  font-size: var(--small-size);
   line-height: 1.25;
   text-align: left;
   color: var(--ink);
@@ -1060,7 +1102,7 @@ a {
 
 .version-caption small {
   display: block;
-  font-size: 11px;
+  font-size: var(--small-size);
   color: var(--mute);
 }
 
@@ -1083,7 +1125,7 @@ a {
   align-items: center;
   column-gap: 14px;
   min-height: 38px;
-  font-size: 14px;
+  font-size: var(--text-size);
 }
 
 .slider-name {
@@ -1215,7 +1257,7 @@ a {
   display: flex;
   justify-content: space-between;
   margin-top: -3px;
-  font-size: 10px;
+  font-size: var(--small-size);
   line-height: 1;
   color: var(--faint);
   font-variant-numeric: tabular-nums;
@@ -1227,11 +1269,6 @@ a {
 .slider:hover .slider-range,
 .slider:focus-within .slider-range {
   opacity: 1;
-}
-
-/* Room between the sizes and the triangles */
-.slider-gap {
-  height: 22px;
 }
 
 /* An object with no spec yet shows the template, in the fainter gray */
@@ -1262,7 +1299,7 @@ a {
   grid-template-columns: auto 1fr;
   gap: 6px 18px;
   margin: 0;
-  font-size: 14px;
+  font-size: var(--text-size);
 }
 
 .facts dt {
@@ -1306,7 +1343,7 @@ a {
   cursor: pointer;
   text-decoration: none;
   font-family: inherit;
-  font-size: 14px;
+  font-size: var(--text-size);
   font-weight: 500;
   border-radius: 8px;
 }
@@ -1330,15 +1367,10 @@ a {
   margin-top: 0;
 }
 
-.export section + section {
-  margin-top: 44px;
-  padding-top: 28px;
-  border-top: 1px solid var(--rule);
-}
 
 .export .facts {
   gap: 10px 18px;
-  font-size: 14px;
+  font-size: var(--text-size);
 }
 
 .export .note {
@@ -1362,7 +1394,7 @@ a {
 }
 
 .export .text-link {
-  font-size: 14px;
+  font-size: var(--text-size);
 }
 
 .export .text-link.edit-link {
@@ -1401,7 +1433,7 @@ a {
 
 .spec-preview summary {
   cursor: pointer;
-  font-size: 14px;
+  font-size: var(--text-size);
   color: var(--mute);
   list-style: none;
 }
@@ -1437,9 +1469,9 @@ a {
   overflow: auto;
   margin: 12px 0 0;
   padding: 14px 16px;
-  background: var(--soft);
+  background: var(--bg);   /* it sits on a panel, so it takes the page's ground */
   border-radius: 10px;
-  font: 12px/1.55 'JetBrains Mono', ui-monospace, monospace;
+  font: var(--small-size)/1.55 'JetBrains Mono', ui-monospace, monospace;
   color: var(--mute);
   white-space: pre-wrap;
   scrollbar-width: thin;

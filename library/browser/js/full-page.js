@@ -78,7 +78,7 @@ function smallGalleryBlocks(gallery) {
 function panelBlocks(panel) {
   const body = panel.querySelector('.tab-body');
   const only = body.children.length === 1 && body.firstElementChild.matches('.version-columns, .export') ? body.firstElementChild : body;
-  return [panel.querySelector('.tabs'), ...only.children];
+  return [...only.children];
 }
 
 // Where the peek's picture, name and plus are, to fly from or to.
@@ -124,7 +124,7 @@ function fly(peekAt, opening, done) {
   const ground = getComputedStyle(page).backgroundColor;
   const fade = (part, keyframes, delay, duration) => moves.push(part.animate(keyframes, { delay, duration, easing: 'ease-out', fill: 'both' }));
   fade(page, { backgroundColor: way(['transparent', ground]) }, opening ? 0 : 150, opening ? 130 : 250);
-  for (const part of page.querySelectorAll((opening ? '' : '.small-gallery, .full-panel, ') + '.viewport > *')) {
+  for (const part of page.querySelectorAll((opening ? '' : '.small-gallery, .full-panel, ') + '.tabs, .viewport > *')) {
     fade(part, { opacity: way([0, 1]) }, opening ? 200 : 0, opening ? 220 : 110);
   }
   if (opening) {
@@ -180,10 +180,10 @@ function frameHtml() {
   const tabs = TABS.map(([key, name]) => `<button data-tab="${key}"${key === tab ? ' class="on"' : ''}>${name}</button>`).join('');
   return `<div class="full-search" id="full-search"></div>
   <div class="title-row" id="full-title"></div>
-  <div class="full-close"><button class="icon-button close-full" data-close aria-label="Back to the peek">${ICON_CLOSE}</button></div>
+  <div class="full-close"><nav class="tabs">${tabs}</nav><button class="icon-button close-full" data-close aria-label="Back to the peek">${ICON_CLOSE}</button></div>
   <nav class="small-gallery" id="small-gallery" aria-label="Objects"></nav>
   <section class="full-view" id="full-view"></section>
-  <aside class="full-panel"><nav class="tabs">${tabs}</nav><div class="tab-body" id="tab-body"></div></aside>`;
+  <aside class="full-panel"><div class="tab-body" id="tab-body"></div></aside>`;
 }
 
 export function renderFull() {
@@ -205,7 +205,7 @@ export function renderFull() {
   page.classList.toggle('searching', searching());
 
   const name = escapeHtml(object.name);
-  part('full-title').innerHTML = `<div><h1 class="object-name" title="${name}">${name}</h1></div>`;
+  part('full-title').innerHTML = `<div><h1 class="object-name" data-close title="${name}">${name}</h1></div>`;
   fitName(document.querySelector('#full-title .object-name'));
 
   const angles = VIEW_ANGLES.map(angle => `<button data-view="${angle}"${angle === viewAngle ? ' class="on"' : ''}>${angle}</button>`).join('');
@@ -239,9 +239,10 @@ export function renderFull() {
   renderTab();
 }
 
-// The small gallery fades at the top once it has been scrolled from where it started.
+// The small gallery fades at the top once it has been scrolled from where it started. The fade is shallow:
+// enough to soften the cut edge under the search, not to dim the first name or row.
 function fadeSmallGalleryTop() {
-  smallGallery.style.setProperty('--top-fade', Math.min(40, Math.abs(smallGallery.scrollTop - smallGalleryHome)) + 'px');
+  smallGallery.style.setProperty('--top-fade', Math.min(14, Math.abs(smallGallery.scrollTop - smallGalleryHome)) + 'px');
 }
 
 // The browser only draws the groups in view (see .small-group in app.css), which keeps the page quick to
@@ -314,8 +315,8 @@ function shapeHtml(object, spec) {
   const sizes = sizesOf(spec);
 
   if (spec.isTemplate) {
-    return `<div class="section-head">Sizes</div>${sizes.map(size => sliderHtml(size.row, size.name, 50, 0, 100, 50, true)).join('')}
-    <div class="slider-gap"></div>${sliderHtml('triangles', 'Triangles', 50, 0, 100, 50, true)}`;
+    return `<section class="card"><div class="section-head">Sizes</div>${sizes.map(size => sliderHtml(size.row, size.name, 50, 0, 100, 50, true)).join('')}</section>
+    <section class="card">${sliderHtml('triangles', 'Triangles', 50, 0, 100, 50, true)}</section>`;
   }
 
   const changed = changedCount(object);
@@ -324,11 +325,11 @@ function shapeHtml(object, spec) {
   const fixedList = fixed.length ? `<dl class="facts fixed-sizes">${fixed.map(size => `<dt>${escapeHtml(size.name)}</dt><dd>${escapeHtml([size.standardText, size.rangeText].filter(Boolean).join(', '))}</dd>`).join('')}</dl>` : '';
   // The size class gives a range of triangles but no standard yet, so this slider starts in the middle, unmarked.
   const [fewest, middle, most] = spec.triangleRange || [];
-  const triangles = spec.triangleRange ? `<div class="slider-gap"></div>${sliderHtml('triangles', 'Triangles', shape.triangles ?? middle, fewest, most, middle, false, true)}` : '';
+  const triangles = spec.triangleRange ? `<section class="card">${sliderHtml('triangles', 'Triangles', shape.triangles ?? middle, fewest, most, middle, false, true)}</section>` : '';
 
-  return `<div class="section-head">Sizes, mm${changed ? resetButton(changed) : ''}</div>
+  return `<section class="card"><div class="section-head">Sizes, mm${changed ? resetButton(changed) : ''}</div>
     ${sliders.join('')}
-    ${fixedList}
+    ${fixedList}</section>
     ${triangles}`;
 }
 
@@ -366,7 +367,7 @@ function exportHtml(object, spec) {
   const formats = FORMATS.map(format => `<button data-format="${format}"${format === state.format ? ' class="on"' : ''}>${format}</button>`).join('');
   const unavailable = spec.isTemplate ? ' disabled' : '';
 
-  return `<div class="export"><section><div class="section-head">Model</div><dl class="facts">
+  return `<div class="export"><section class="card"><div class="section-head">Model</div><dl class="facts">
       <dt>Version</dt><dd>${escapeHtml(versionText(spec))}</dd>
       <dt>Sizes</dt><dd>${changed ? changed + ' changed' : 'Standard'}</dd>
       <dt>Triangles</dt><dd>${triangles ?? '—'}</dd>
@@ -375,7 +376,7 @@ function exportHtml(object, spec) {
     </dl>
     <button class="primary-button" disabled>Export model</button>
     <p class="note">No models are made yet. Once they are, this exports the version and shape chosen here.</p>
-    </section><section>
+    </section><section class="card">
     <div class="section-head">Spec</div>
     <p class="note before-actions">${spec.isTemplate ? 'No spec yet: below is the template every spec follows.' : 'What a generator builds from: the spec file, with the version and sizes chosen here on top.'}</p>
     <div class="actions"><button class="primary-button" data-copy-spec${unavailable}>Copy for AI</button><button class="text-link" data-download-spec${unavailable}>Download (.md)</button></div>

@@ -14,7 +14,7 @@
 //   full-page.js       the open object filling the window
 //   route.js           the address and the browser's back and forward
 import { state, list, el, searching } from './state.js';
-import { tickList, relayoutList, stepList } from './group-list.js';
+import { tickList, relayoutList, stepList, startAwake } from './group-list.js';
 import { tickLinks } from './category-links.js';
 import { onWindowResize, afterRelayout } from './gallery.js';
 import { runSearch, tickNames, tickSearchBox, fitQuery } from './results.js';
@@ -107,6 +107,7 @@ input.value = start.query;
 document.fonts.ready.then(() => {
   runSearch();
   showAddress(start);
+  if (!searching() && !state.object) startAwake();   // every group first, unless the link asked for a search or an object
   input.focus({ preventScroll: true });
   requestAnimationFrame(frame);
 });
