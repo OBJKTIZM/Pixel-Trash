@@ -9,8 +9,9 @@ import { specOf, versionText, sizesOf, changedCount, specMarkdown } from './spec
 import { tileFor } from './gallery.js';
 import { matchedObjects, fitQuery } from './results.js';
 import { openObject, onObjectClick, versionsHtml, fitName, ICON_CLOSE, showPeekModel } from './object.js';
-import { modelFor, noModelText, loadedViewer } from './models.js';
+import { loadedViewer } from './models.js';
 import { pictureHtml, showPicture, nameVersion } from './picture.js';
+import { pictureTiles } from './tile-pictures.js';
 import { writeAddress, enterFullStep } from './route.js';
 
 const page = el.fullPage;
@@ -103,7 +104,7 @@ function fly(peekAt, opening, done) {
   const standIn = document.createElement('div');
   standIn.className = 'picture-in-flight';
   // The model rides in the stand-in, growing or shrinking with it; with no model, the stand-in says so.
-  if (!loadedViewer()?.pin(standIn)) standIn.textContent = noModelText(modelFor(state.object));
+  if (!loadedViewer()?.pin(standIn)) standIn.textContent = el.peek.querySelector('.peek-picture .no-picture')?.textContent || '';
   page.prepend(standIn);
   page.classList.add('in-flight');
   el.peek.classList.add('lifted');
@@ -220,6 +221,7 @@ export function renderFull() {
   if (changed) {
     smallGalleryFor = showing;
     gallery.innerHTML = smallGalleryHtml();
+    pictureTiles(gallery);
   }
   if (changed || opening) {
     gallery.scrollTop = 0;
@@ -289,12 +291,14 @@ function renderTab() {
   const object = state.object, spec = specOf(object);
   body.className = 'tab-body' + (spec.isTemplate ? ' is-template' : '');
   body.innerHTML = tab === 'versions' ? versionsHtml(spec) : tab === 'shape' ? shapeHtml(object, spec) : exportHtml(object, spec);
+  if (tab === 'versions') pictureTiles(body);
 }
 
 // A version was picked: the Export tab names it, so it is drawn again.
 export function versionPicked() {
   if (state.fullOpen) showPicture(page.querySelector('.viewport'));
   if (state.fullOpen && tab === 'export') renderTab();
+  if (state.fullOpen && tab === 'versions') pictureTiles(part('tab-body'));   // each tile shows the open version with one choice changed
 }
 
 

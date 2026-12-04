@@ -11,6 +11,7 @@ import { markLink, showProgress } from './category-links.js';
 import { renderResults, followNames, matchedObjects } from './results.js';
 import { openObject, closeObject } from './object.js';
 import { back, writeAddress } from './route.js';
+import { pictureTiles } from './tile-pictures.js';
 
 const view = el.gallery;
 
@@ -64,6 +65,7 @@ export function renderGallery() {
   // Every group, built once; choosing a group scrolls to it.
   if (!view.querySelector('.group-block')) {
     view.innerHTML = blockHtml(groups[groups.length - 1], true) + groups.map(group => blockHtml(group)).join('') + blockHtml(groups[0], true);
+    pictureTiles(view);
     view.classList.add('browsing');
   }
   lock = null;

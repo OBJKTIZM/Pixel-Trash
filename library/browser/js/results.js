@@ -11,6 +11,7 @@ import { renderGallery, leaveBrowsing, cancelRender, tileHtml, tileFor } from '.
 import { openObject, closeObject, markSelected } from './object.js';
 import { renderFull } from './full-page.js';
 import { writeAddress } from './route.js';
+import { pictureTiles } from './tile-pictures.js';
 
 const input = el.searchInput, clear = el.searchClear;
 const view = el.gallery, panel = el.matches, names = el.matchNames;
@@ -72,6 +73,7 @@ export function renderResults() {
     return object.group.name + ' / ' + object.category.name + (via ? ' · also called ' + via : '');
   };
   view.innerHTML = `<div class="results"><section class="category"><h2>Found<small>${found.length}</small></h2><div class="tile-grid">${found.map(object => tileHtml(object, whereOf(object))).join('')}</div></section></div>`;
+  pictureTiles(view);
   fillNames();
   leaveBrowsing();
   forgetLinks(true);

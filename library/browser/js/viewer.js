@@ -1,8 +1,8 @@
-// The full page's picture, in 3D: one model you can turn, seen as it is, plain gray or as its triangles,
-// with its sizes on it if you want them. Loaded only when there is a model to show, since three.js is big.
+// The picture in 3D, in the peek and on the full page: one model you can turn, seen as it is, plain gray or
+// as its triangles, with its sizes on it if you want them. Loaded only when there is a model to show, since
+// three.js is big.
 //
-// No models are made from specs yet. Until they are, a few objects borrow a test model from the Field
-// Guide's shared set (see TEST_MODELS), so the tools have something real to work on.
+// What model to show is decided in js/models.js: a model a probe builds, or a borrowed test model.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -20,9 +20,9 @@ const GRAY = new THREE.MeshStandardMaterial({ color: 0x9c9c9c, roughness: .85, m
 let renderer, scene, camera, loader, root, shadow, sizeLines;
 let host = null;          // the picture the model belongs in: the peek's or the full page's
 let pinned = null;        // where the canvas is held for now instead: the picture flying between the two
-let model = null;         // {url, object, meshes: [{mesh, material, wire}], box, triangles}
-let wanted = null;        // the url last asked for, so a slow load can't land on another object
-const cache = new Map();  // url → loaded scene
+let model = null;         // {key, meshes, box, triangles}
+let wanted = null;        // the model last asked for, so a slow load can't land on another object
+const loads = new Map();  // key → the loaded or built scene, as a promise, so each is loaded once
 
 let surface = 'Textured';
 let showSizes = false;
@@ -64,9 +64,10 @@ function setUp() {
 
 // ---- Showing a model
 
-// Puts the canvas in this picture and shows the model at url there (or nothing, for no url). "settings"
-// can set the surface, the sizes and the view: {surface, sizes, view}.
-export function show(viewport, url, changed, settings = {}) {
+// Puts the canvas in this picture and shows a model there (or nothing, for none). The model is a file's url,
+// or one built here: {key, make}, where make() returns the model and key names it, so it is made only once.
+// "settings" can set the surface, the sizes and the view: {surface, sizes, view}.
+export function show(viewport, source, changed, settings = {}) {
   if (!renderer) setUp();
   onChange = changed || (() => {});
   host = viewport;
@@ -78,21 +79,38 @@ export function show(viewport, url, changed, settings = {}) {
     fit();   // sized to this picture now: moved between two pictures, the canvas may not be told it changed
   }
   labels.forEach(label => viewport.append(label.element));
-  wanted = url;
-  if (!url) {
+  const key = typeof source === 'string' ? source : source?.key;
+  wanted = key;
+  if (!key) {
     clear();
     return;
   }
-  if (model?.url === url) {
+  if (model?.key === key) {
     redraw();
     return;
   }
-  const ready = cache.get(url);
-  (ready ? Promise.resolve(ready) : new Promise((done, fail) => loader.load(url, gltf => done(gltf.scene), undefined, fail)))
-    .then(loaded => {
-      cache.set(url, loaded);
-      if (wanted === url) place(url, loaded);
-    }, () => { if (wanted === url) clear(); });
+  load(source).then(loaded => {
+    if (wanted === key) place(key, loaded);
+  }, () => {
+    if (wanted === key) clear();
+  });
+}
+
+// A model's scene, loaded from its file or built, once.
+function load(source) {
+  if (!renderer) setUp();
+  const key = typeof source === 'string' ? source : source.key;
+  if (!loads.has(key)) {
+    loads.set(key, (typeof source === 'string'
+      ? new Promise((done, fail) => loader.load(source, gltf => done(gltf.scene), undefined, fail))
+      : Promise.resolve().then(source.make)
+    ).catch(problem => {
+      console.warn('The model could not be shown:', key, problem);
+      loads.delete(key);   // tried again next time
+      throw problem;
+    }));
+  }
+  return loads.get(key);
 }
 
 function clear() {
@@ -104,7 +122,7 @@ function clear() {
 }
 
 // A new model: kept as loaded, with a gray and a wire stand-in ready for each part, and the camera fitted round it.
-function place(url, loaded) {
+function place(key, loaded) {
   root.clear();
   root.add(loaded);
   const meshes = [];
@@ -121,7 +139,7 @@ function place(url, loaded) {
     meshes.push(part);
   });
   const box = new THREE.Box3().setFromObject(loaded);
-  model = { url, meshes, box, triangles: Math.round(triangles) };
+  model = { key, meshes, box, triangles: Math.round(triangles) };
 
   const size = box.getSize(new THREE.Vector3());
   const ground = Math.max(size.x, size.z) * 1.5;
@@ -303,6 +321,75 @@ function turnByHand(canvas) {
 }
 
 
+// ---- Stills: a picture of a model for a tile, made on the fly and never saved. Drawn by a second, small
+// renderer, so the picture's own canvas is never touched. Always textured, at the start angle.
+
+let still = null;
+const stills = new Map();   // key → the picture, as a promise of a data url
+const STILL_SIZE = 256;     // px: sharp on a tile up to 128 px wide on a 2× screen
+
+export function stillOf(source) {
+  const key = typeof source === 'string' ? source : source.key;
+  if (!stills.has(key)) stills.set(key, load(source).then(drawStill, () => null));
+  return stills.get(key);
+}
+
+function drawStill(loaded) {
+  if (!still) {
+    const drawer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+    drawer.toneMapping = THREE.NeutralToneMapping;
+    drawer.setSize(STILL_SIZE, STILL_SIZE, false);
+    const stage = new THREE.Scene();
+    stage.environment = new THREE.PMREMGenerator(drawer).fromScene(new RoomEnvironment(), .04).texture;
+    const ground = new THREE.Mesh(shadow.geometry, shadow.material);
+    ground.rotation.x = -Math.PI / 2;
+    stage.add(ground);
+    still = { drawer, stage, ground, camera: new THREE.PerspectiveCamera(28, 1, .001, 100) };
+  }
+  // The model may be in the picture now: it is borrowed for a moment, as it is, then put back.
+  const parent = loaded.parent, meshes = [];
+  loaded.traverse(part => { if (part.isMesh) meshes.push(part); });
+  const was = meshes.map(mesh => [mesh.material, mesh.userData.wire?.visible]);
+  meshes.forEach(mesh => {
+    mesh.material = mesh.userData.material ?? mesh.material;
+    if (mesh.userData.wire) mesh.userData.wire.visible = false;
+  });
+  still.stage.add(loaded);
+
+  const box = new THREE.Box3().setFromObject(loaded);
+  const size = box.getSize(new THREE.Vector3()), center = box.getCenter(new THREE.Vector3());
+  const ground = Math.max(size.x, size.z) * 1.5;
+  still.ground.scale.set(ground, ground, 1);
+  still.ground.position.set(center.x, box.min.y + .0002, center.z);
+  aimAt(still.camera, box, START[0], START[1], .9, 1);   // a little closer than the picture: a tile has no tools to keep clear of
+  still.drawer.render(still.stage, still.camera);
+  const picture = still.drawer.domElement.toDataURL('image/png');
+
+  if (parent) parent.add(loaded);
+  else still.stage.remove(loaded);
+  meshes.forEach((mesh, i) => {
+    mesh.material = was[i][0];
+    if (mesh.userData.wire) mesh.userData.wire.visible = was[i][1];
+  });
+  return picture;
+}
+
+// Puts a camera where it sees the whole box, from yaw and pitch in degrees, whatever way the model is turned.
+function aimAt(eye, box, yawDegrees, pitchDegrees, zoom, room) {
+  const center = box.getCenter(new THREE.Vector3());
+  const radius = box.getBoundingSphere(new THREE.Sphere()).radius * room;
+  const fov = THREE.MathUtils.degToRad(eye.fov) / 2;
+  const distance = radius / Math.sin(Math.min(fov, Math.atan(Math.tan(fov) * eye.aspect))) * 1.1 * zoom;
+  const yaw = THREE.MathUtils.degToRad(yawDegrees), pitch = THREE.MathUtils.degToRad(pitchDegrees);
+  eye.position.set(
+    center.x + distance * Math.cos(pitch) * Math.sin(yaw),
+    center.y + distance * Math.sin(pitch),
+    center.z + distance * Math.cos(pitch) * Math.cos(yaw));
+  eye.lookAt(center);
+  eye.updateMatrixWorld();
+}
+
+
 // ---- Drawing
 
 function fit() {
@@ -348,18 +435,8 @@ function frame(time) {
 // Draws the model as the camera is now.
 function draw() {
   // The camera stands far enough back for the whole model, whatever way it is turned.
-  const center = model.box.getCenter(new THREE.Vector3());
-  const radius = model.box.getBoundingSphere(new THREE.Sphere()).radius * (showSizes ? 1.25 : 1);
-  const fov = THREE.MathUtils.degToRad(camera.fov) / 2;
-  const distance = radius / Math.sin(Math.min(fov, Math.atan(Math.tan(fov) * camera.aspect))) * 1.1 * at.zoom;
-  const yaw = THREE.MathUtils.degToRad(at.yaw), pitch = THREE.MathUtils.degToRad(at.pitch);
-  camera.position.set(
-    center.x + distance * Math.cos(pitch) * Math.sin(yaw),
-    center.y + distance * Math.sin(pitch),
-    center.z + distance * Math.cos(pitch) * Math.cos(yaw));
-  camera.lookAt(center);
-  camera.updateMatrixWorld();   // before the sizes are placed, which read it
-  shadow.visible = pitch > -.05;
+  aimAt(camera, model.box, at.yaw, at.pitch, at.zoom, showSizes ? 1.25 : 1);   // before the sizes are placed, which read it
+  shadow.visible = THREE.MathUtils.degToRad(at.pitch) > -.05;
   sizesOnScreen();
   renderer.render(scene, camera);
 }

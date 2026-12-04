@@ -12,6 +12,14 @@ python3 -m http.server 8766 --bind 127.0.0.1 --directory library/browser
 
 Then open `http://127.0.0.1:8766/`.
 
+To see the models the Field Guide's probes build, serve it with `serve.mjs` instead, which also serves `field-guide/probes/` read-only (see *Probe models* below):
+
+```bash
+node library/browser/serve.mjs
+```
+
+Then open `http://localhost:8767/`.
+
 After editing `objects.md`, a spec or the shared lists, run:
 
 ```bash
@@ -29,6 +37,7 @@ It writes the catalog to `js/catalog-data.js` and every spec that passes the che
 - The link of the category in view is a little bigger and lit. One link at a time: near the end of a category it hands over to the next, which grows as the old one shrinks. The words make room for each other, and the line follows them.
 - The gallery runs on from group to group and loops like the list. The list glides on as the next group fills the gallery, its links sliding out and in with the words.
 - The chosen picture, everywhere, is lit: a step brighter, with no line round it.
+- An object with a model (a probe's, or a test model) shows a still of its first version on its tile, in the gallery, the search results and the full page's small gallery. The rest stay plain. See *Stills* under the full page.
 
 ### Search
 
@@ -65,11 +74,17 @@ The plus, the name (or Enter) opens the object over the whole window. The ✕, t
     - *Sizes*, a corner gauge (three measured arms), lit when on: the width, height and depth in mm on lines beside the model. They move with the camera so they never cross it, and a line seen end-on hides.
     - *View*, the cube's three faces with no edges, filled lightly: each click goes on to Front, Side, then Top, and that face fills in solid. Drag to turn, which leaves no face lit; wheel to come closer. The model opens at the specs' hero angle (turn 20, tilt 30), and a double click goes back there. (A Hero view that turned by itself was tried and dropped on 2026-12-04: turning by hand gives any other angle.)
     - With no model, the column hides.
-  - **Bottom right, what you're looking at,** above an info icon in the corner, off at first: a line each, all in the same light gray: the variant, the damage and the look, *Test model* while it borrows one, and the model's triangle count.
+  - **Bottom right, what you're looking at,** above an info icon in the corner, off at first: a line each, all in the same light gray: the variant, the damage and the look, where the model comes from (a probe model: the spec draft it was built from, the state it shows, and the spec's draft now if it has moved on; or *Test model*), and the model's triangle count.
   - **Left out on purpose:** lighting and backgrounds, material channels, fullscreen, grid and axes, vertex counts, VR, and export or credits on the picture. One neutral light is enough when the spec decides the look, and the rest lives in the tabs.
-  - **Test models.** No models are made from specs yet, so the drink can borrows the owner's test models from the Field Guide's shared set (`field-guide/docs/test-assets.md`), copied unchanged into `test-models/`: the whole can, and the crushed one for *Crushed end-on*. Its other versions, and every other object, say so on an empty picture. three.js is a copy of the Field Guide's, in `vendor/`, loaded only when a model shows.
+  - **Probe models.** No library models are made from specs yet. The Field Guide's probes test a spec by building throwaway models from it, in code (`field-guide/probes/README.md`). Served with `serve.mjs`, the picture runs a probe's own `build.js` for the chosen version, read-only: nothing is copied, so a probe rebuilt by its session shows on the next reload, and nothing is written in the Field Guide. Added 2026-12-04, to inform the design of the versions and Shape panels.
+    - A probe is found by its folder name (`drink-can` for `drink_can`). Its variants and damage are matched by name, ignoring case, or one name inside the other (*Early stay tab* is the probe's *stay tab*). A probe builds every variant but only one or two damages. Looks aren't built: probes paint one placeholder look.
+    - States (sealed or opened, taped shut or flaps open) are in the specs but not in the versions panel yet, so the picture shows the probe's first state and the info names it.
+    - Where the probe doesn't build the version, a test model fills in if there is one; otherwise the picture says so. If a probe's code fails, the picture says that instead, and the page goes on working.
+    - From a plain server, there are no probes, only test models.
+  - **Stills.** The tiles' pictures are stills of the same models, drawn on the fly at the start angle, always textured, by a second small renderer, and never saved. With only a few models there is no need for saved thumbnails yet. Added 2026-12-04.
+  - **Test models.** The drink can also borrows the owner's test models from the Field Guide's shared set (`field-guide/docs/test-assets.md`), copied unchanged into `test-models/`: the whole can, and the crushed one for *Crushed end-on*. three.js is a copy of the Field Guide's, in `vendor/`, loaded only when a model shows; the probes' code is given this copy too (by the import map in `index.html`), so only one is loaded.
 - **Right.** Versions, Shape and Export, one at a time. Their names are tabs in the top row beside the ✕: the open one dark, the others faint, with no line under it. The open tab starts level with the picture's top and scrolls. In Shape and Export each section sits on its own panel, on the ground a picture has, with its name above the panel, in line with the text on it.
-  - **Versions** (shown first): three columns side by side, variant, damage and look, each a column of pictures under its name, which stays as the column scrolls, with names on the pictures on hover.
+  - **Versions** (shown first): three columns side by side, variant, damage and look, each a column of pictures under its name, which stays as the column scrolls, with names on the pictures on hover. Each picture is a still of the version it would pick: the open version with that one choice changed. A version with no model stays plain, so the gaps show what isn't built yet.
   - **Shape** turns each size in the spec with a standard and a range into a slider, plus the triangle budget. Each is one row: the name, a thin line with a circle on it, and the value. A tick on the line is the standard, and the line is lit from there to the circle. The ends of the range show under the line when you point at the row. Sizes with no range are listed under the sliders. Nothing is made yet, so it shows what a model could be asked for.
   - **Export** has two parts. The model: the version and shape chosen, a format and a placeholder Export button. The spec, which has no tab of its own since it is mostly for the generator: Copy for AI or Download (.md) give the spec with the choices made here at the top, a folded preview shows it, and a link opens the spec file to edit.
 

@@ -968,7 +968,8 @@ a {
   opacity: 1;
 }
 
-.version-name {
+.version-name,
+.picture-note {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -1165,6 +1166,17 @@ a {
 .version-tile.on,
 .version-tile.on:hover {
   background: var(--lit);
+}
+
+/* A still of the tile's model, made on the fly (js/tile-pictures.js), on the tile's own ground */
+.still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
 }
 
 .version-caption {

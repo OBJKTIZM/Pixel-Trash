@@ -46,7 +46,12 @@
 <div class="full-page" id="full-page" role="dialog" aria-label="Object" hidden></div>
 
 <!-- three.js, for the full page's 3D picture: a copy of the Field Guide's, loaded only when a model shows -->
-<script type="importmap">{ "imports": { "three": "./vendor/three-0.187.0/three.module.js", "three/addons/": "./vendor/three-0.187.0/addons/" } }</script>
+<!-- The probes' code (served by serve.mjs) asks for the Field Guide's copy of three.js by path: it gets this one, so there is only one -->
+<script type="importmap">{ "imports": {
+  "three": "./vendor/three-0.187.0/three.module.js",
+  "three/addons/": "./vendor/three-0.187.0/addons/",
+  "/site/vendor/three-0.187.0/": "./vendor/three-0.187.0/"
+} }</script>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>

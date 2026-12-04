@@ -5,7 +5,7 @@
 // In the bottom right corner, the info icon, and above it, while it is on, what you are looking at, a line each.
 import { state } from './state.js';
 import { specOf, versionNames } from './specs.js';
-import { modelFor, noModelText, loadedViewer, withViewer } from './models.js';
+import { modelFor, loadedViewer, withViewer } from './models.js';
 
 const VIEWS = ['Front', 'Side', 'Top'];   // one button steps through them
 const SURFACES = ['Textured', 'Gray', 'Wire'];
@@ -50,6 +50,8 @@ const nextView = () => (viewAngle ? VIEWS[(VIEWS.indexOf(viewAngle) + 1) % VIEWS
 
 let current = null;     // the picture showing now: the peek's or the full page's
 let shownObject = null; // the object it last showed: another one starts at the chosen view again
+let backToView = false;  // a new object is on its way: once its model is found, the camera goes to the chosen view
+let asked = 0;          // counts the models asked for, so only the last one asked for is shown
 
 // What goes inside a picture: the tools, the info and the note for no model.
 export function pictureHtml() {
@@ -62,28 +64,35 @@ export function pictureHtml() {
     <div class="picture-info"><button class="icon-tool" data-info title="Info" aria-label="Info">${ICONS.Info}</button><div class="info-text"><span class="version-name"></span><span class="picture-note"></span><span class="triangle-count"></span></div></div>`;
 }
 
-// Shows the chosen version's model in this picture, loading the viewer the first time.
+// Shows the chosen version's model in this picture, loading the viewer the first time. Finding the model can
+// take a moment the first time (a probe is read), so the version's name shows first.
 export function showPicture(picture) {
   if (!picture || !state.object) return;
   current = picture;
-  const fresh = state.object !== shownObject;
+  if (state.object !== shownObject) backToView = true;
   shownObject = state.object;
-  const model = modelFor(state.object);
-  picture.classList.toggle('has-model', !!model.url);
   nameVersion();
-  picture.querySelector('.picture-note').textContent = model.url ? 'Test model' : '';
-  picture.querySelector('.no-picture').textContent = noModelText(model);
   markTools();
-  if (!model.url && !loadedViewer()) return;
-  withViewer(viewer => {
-    if (picture !== current || !picture.isConnected) return;
-    viewer.show(picture, model.url, event => {
-      if (event === 'turned') {
-        viewAngle = null;
-        markTools();
-      }
-      countTriangles();
-    }, { surface, sizes: sizesOn, ...(fresh ? { view: viewAngle } : {}) });
+  const mine = ++asked;
+  modelFor(state.object).then(model => {
+    if (mine !== asked || picture !== current || !picture.isConnected) return;
+    picture.classList.toggle('has-model', !!model.source);
+    picture.querySelector('.picture-note').replaceChildren(...(model.notes || []).map(line => Object.assign(document.createElement('span'), { textContent: line })));
+    picture.querySelector('.no-picture').textContent = model.missing || '';
+    countTriangles();
+    if (!model.source && !loadedViewer()) return;
+    withViewer(viewer => {
+      if (mine !== asked || picture !== current || !picture.isConnected) return;
+      const view = backToView ? { view: viewAngle } : {};
+      backToView = false;
+      viewer.show(picture, model.source, event => {
+        if (event === 'turned') {
+          viewAngle = null;
+          markTools();
+        }
+        countTriangles();
+      }, { surface, sizes: sizesOn, ...view });
+    });
   });
 }
 

@@ -3,6 +3,7 @@
   "configurations": [
     {"name": "field-guide", "runtimeExecutable": "node", "runtimeArgs": ["field-guide/tools/serve.mjs"], "port": 4173},
     {"name": "research-review", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "8765", "--bind", "127.0.0.1", "--directory", "field-guide/research"], "port": 8765},
-    {"name": "library-browser", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "8766", "--bind", "127.0.0.1", "--directory", "library/browser"], "port": 8766}
+    {"name": "library-browser", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "8766", "--bind", "127.0.0.1", "--directory", "library/browser"], "port": 8766},
+    {"name": "library-browser-probes", "runtimeExecutable": "node", "runtimeArgs": ["library/browser/serve.mjs"], "port": 8767}
   ]
 }
