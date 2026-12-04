@@ -310,9 +310,15 @@ function fit() {
   const canvas = renderer.domElement;
   const width = canvas.clientWidth, height = canvas.clientHeight;
   if (!width || !height) return;
-  renderer.setSize(width, height, false);
-  camera.aspect = width / height;
-  camera.updateProjectionMatrix();
+  const size = renderer.getSize(new THREE.Vector2());
+  if (size.x !== width || size.y !== height) {
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+    // A new size wipes the canvas, and the browser may show it before the next frame is drawn: as the
+    // picture grows or shrinks, the model would blink. So it is drawn again at once.
+    if (model && (pinned || host).isConnected) draw();
+  }
   wake();
 }
 
@@ -333,7 +339,14 @@ function frame(time) {
     return;
   }
   for (const key of ['yaw', 'pitch', 'zoom']) at[key] = approach(at[key], aim[key], dt, 10, .0001);
+  draw();
+  const still = ['yaw', 'pitch', 'zoom'].every(key => at[key] === aim[key]);
+  if (still) running = false;
+  else requestAnimationFrame(frame);
+}
 
+// Draws the model as the camera is now.
+function draw() {
   // The camera stands far enough back for the whole model, whatever way it is turned.
   const center = model.box.getCenter(new THREE.Vector3());
   const radius = model.box.getBoundingSphere(new THREE.Sphere()).radius * (showSizes ? 1.25 : 1);
@@ -349,8 +362,4 @@ function frame(time) {
   shadow.visible = pitch > -.05;
   sizesOnScreen();
   renderer.render(scene, camera);
-
-  const still = ['yaw', 'pitch', 'zoom'].every(key => at[key] === aim[key]);
-  if (still) running = false;
-  else requestAnimationFrame(frame);
 }
