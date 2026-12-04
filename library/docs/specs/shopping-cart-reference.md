@@ -25,7 +25,7 @@ US makers publish sizes in inches and baskets in cubic feet. The overall sizes c
 | Basket length, standard | 31 1/2 in (800 mm) | Basket; not stated where | unchecked, where unclear | A |
 | Basket width, standard | 16 9/16 in (421 mm) | Basket; not stated where, likely the floor or the front, since it is much less than the outside width | unchecked, where unclear | A |
 | Basket depth, standard | 26 7/16 in (672 mm), listed as "basket height" | Basket; read as depth, since a rim that low would sit below the waist | unchecked, where unclear | A |
-| Caster | 5 in (127 mm) | Wheel diameter | proposed | A |
+| Caster diameter | 5 in (127 mm) | Wheel diameter | proposed | A |
 | Compact cart, 3.5 cu ft | 33 7/16 × 18 7/8 × 38 3/16 in (849 × 479 × 970 mm) | Outside | unchecked, from a search summary | B |
 | Handle width, compact | 20 1/2 in (521 mm) | Across the handle | unchecked, from a search summary | B |
 | Basket width, compact | 13 5/8 in (346 mm) | Basket; not stated where | unchecked, from a search summary | B |

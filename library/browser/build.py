@@ -109,13 +109,13 @@ def for_browser(spec, text, check, shared):
     # Variants: each is the object's sizes with its own changes on top. It shows its longest side.
     variant_rows = []
     for name, changes in (spec.variants or {"standard": {}}).items():
-        merged = {**anchors, **{key: value for key, value in changes.items() if key in sizes}}
-        longest = max(merged.values(), default=0)
+        merged = {**anchors, **{key: value for key, value in changes.items() if key in sizes and isinstance(value, (int, float))}}
+        longest = round(check.outline_longest(sizes, merged))   # the outline only, as the check works it out
         era = changes.get("era", spec.tags.era) or ""
         variant_rows.append([capital(name), f"{number(longest)} mm" if longest else "", capital(era)])
 
     # What the shared lists add: the size class with its budget, and how each material gives way.
-    longest = max(anchors.values(), default=0)
+    longest = round(check.outline_longest(sizes, anchors))
     size_class = check.size_class(longest, class_limits)
     budget = classes.get(size_class, {})
     triangles = re.match(r"([\d,]+) to ([\d,]+)$", budget.get("Triangles", ""))

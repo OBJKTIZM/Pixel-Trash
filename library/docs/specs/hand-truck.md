@@ -23,7 +23,7 @@ shape:
     depth:             {anchor: 508, range: [330, 560]}
     nose plate width:  {anchor: 356, range: [300, width]}
     nose plate depth:  {anchor: 178, range: [100, 230]}
-    wheel:             {anchor: 254, range: [150, 305]}
+    wheel diameter:    {anchor: 254, range: [150, 305]}
     tire width:        {anchor: 64, range: [41, 89]}
     tube:              {anchor: 25, range: [19, 32]}
   loose parts:
@@ -52,14 +52,14 @@ variants:                    # each one writes only what differs from the object
     depth: 356
     nose plate width: 610
     nose plate depth: 102
-    wheel: 203
+    wheel diameter: 203
     fixed details:
       - strap, a belt with a ratchet across the front of the rails
       - stair glides, belts down the back of the rails
 
 picks:
   handle: dual handles, continuous loop, or p-handle
-  wheel: pneumatic tire, or solid rubber
+  tire: pneumatic tire, or solid rubber
   frame: painted steel tube, or bare aluminum channel
 switches: [wheel guards]
 
@@ -95,7 +95,7 @@ An assembly on the tube frame recipe, the second after the [shopping cart](shopp
 - **Wheels.** Brackets at the foot of the rails hold the axle behind them, with a wheel on each end. Standing upright, the truck rests on the nose plate and the wheels together. The wheels sit outside the rails, so they set the width.
 - **Wheel guards.** Short curved bars over the top back of each wheel, when present.
 
-**Which sizes drive the others.** Height, width and depth set the outline. The nose plate width sets how far apart the rails are. The wheel sets the axle height, and with the nose plate depth, most of the depth.
+**Which sizes drive the others.** Height, width and depth set the outline. The nose plate width sets how far apart the rails are. The wheel diameter sets the axle height, and with the nose plate depth, most of the depth.
 
 The rails, handle and axle are tubes in the mesh. The straps and nose plate are flat. With the aluminum pick, the rails are a channel shape, not round.
 
@@ -119,4 +119,4 @@ None. The thin tubes take 6 sides and the wheels the class's sides, by the share
 
 ## Open
 
-The depth and the tube are unchecked: each read only from a search summary. The convertible and appliance sizes are unchecked, from search summaries, and so is the appliance wheel. The era is an estimate: no source dates the start of the steel-tube style. Whether the wooden hand truck, with wooden rails and iron wheels, is an early variant or its own object; the tube frame recipe wouldn't cover it. Whether nylon-frame trucks need a material pick. Whether lying on its back is a pose for the scene builder, like the cart on its side.
+The depth and the tube are unchecked: each read only from a search summary. The convertible and appliance sizes are unchecked, from search summaries, and so is the appliance wheel diameter. The era is an estimate: no source dates the start of the steel-tube style. Whether the wooden hand truck, with wooden rails and iron wheels, is an early variant or its own object; the tube frame recipe wouldn't cover it. Whether nylon-frame trucks need a material pick. Whether lying on its back is a pose for the scene builder, like the cart on its side.

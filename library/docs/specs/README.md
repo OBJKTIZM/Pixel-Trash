@@ -41,10 +41,21 @@ Then run `git status`. "The docs" are `library/docs/` and `docs/words.md`. Uncom
 
 9. **Report, then commit when asked.** Tell the owner what was written, what is unchecked, which lessons moved up and what is open. Commit only when the owner asks, and stage only the files this session changed.
 
+## Revising a spec
+
+Proposed, 2026-12-04, from the drink can, beer bottle and cardboard box. A spec is revised when a probe report or a new rule shows what it is missing. Follow the steps above, with these changes:
+
+- Start from the probe report in `field-guide/probes/<object>/report.md` (read it, never edit it) and the fixes the owner approved.
+- Raise the draft number in the status by 0.1, with the new date.
+- A probe's guess the spec takes on becomes an estimate, marked unchecked.
+- A probe failure that a shared doc now settles leaves the spec's Open list; don't repeat the rule in the spec.
+- Before merging an old variant into a new one, check whether its standard sizes changed by era.
+- In the reference file, add a dated section for the revision, and keep the lesson numbers running.
+
 ## Done when
 
 - [ ] The check reports 0 problems.
-- [ ] The spec fits one screen of facts and a short page of prose.
+- [ ] The facts block is about 80 lines at most, with no line written twice, and the prose is a short page.
 - [ ] Every size has a source or is marked unchecked, and says where it is measured.
 - [ ] The reference file has What writing this taught us.
 - [ ] Each lesson is moved up and marked proposed.
@@ -86,4 +97,4 @@ Agreed 2026-12-04. Lets several spec sessions run at once without editing the sa
 
 ## What comes next
 
-The Next step in [goals.md](../goals.md) names the next objects. As of 2026-12-04, every complexity has a spec: single shape (drink can, beer bottle, cardboard box), irregular (filled trash bag), body with details (refrigerator) and assembly (shopping cart). The next batch comes from the goals check.
+The Next step in [goals.md](../goals.md) names the next objects. As of 2026-12-04, every complexity has a spec: single shape (drink can, beer bottle, cardboard box), irregular (filled trash bag), body with details (refrigerator) and assembly (shopping cart). The next batch comes from the goals check. Proposed: the bottle cap, so a sealed bottle stops guessing its cap, and three objects from groups with no spec yet on existing recipes (a paint can, a lawn chair and a filing cabinet).

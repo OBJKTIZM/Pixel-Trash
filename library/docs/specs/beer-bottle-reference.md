@@ -1,6 +1,6 @@
 # Beer bottle: reference
 
-Background for the spec in [beer-bottle.md](beer-bottle.md), which is the spec. Research, sources, reasons and lessons from writing it on 2026-12-04. Nothing here needs reading to build a bottle. Words are defined in [words.md](../../../docs/words.md).
+Background for the spec in [beer-bottle.md](beer-bottle.md), which is the spec. Research, sources, reasons and lessons from writing it on 2026-12-04, and from revising it the same day after the Field Guide's probe (`field-guide/probes/beer-bottle/report.md`). Nothing here needs reading to build a bottle. Words are defined in [words.md](../../../docs/words.md).
 
 Everything here is proposed.
 
@@ -20,17 +20,26 @@ All overall sizes are measured on the outside: height from the base to the top o
 | Stubby | 157 mm tall, 66 to 67 mm wide | Overall | proposed, sources disagree slightly | C |
 | Bomber, 22 oz | 280 mm tall, 74 mm wide | Overall | proposed | C |
 | Forty, 40 oz | 300 mm tall, 95 mm wide | Overall | proposed | C |
-| Body height, shoulder length | 120 mm and 25 mm on the longneck | Estimated from product photos | unchecked | None found |
+| Body height, as a share of height | 0.52 longneck (119 mm), 0.64 stubby, 0.54 bomber, 0.58 forty | Base to where the shoulder starts | unchecked | Estimated from product photos |
+| Shoulder length, as a share of height | 0.11 longneck (25 mm), 0.10 stubby, 0.15 bomber, 0.13 forty | Along the axis, body top to neck base | unchecked | Estimated from product photos |
+| Neck base width | 32 mm, 40 on the stubby | Outside, where the shoulder ends | unchecked | Estimated; the probe's guess was 32.5 |
+| Neck top width | 23 mm | Outside, just under the finish | unchecked | Estimated, below the 26 mm finish |
+| Finish height | 6 mm | The lip alone, from the underside the cap crimps under to the top | unchecked | Estimated from the crown cap's 6 mm height (D, search summary only) |
 | Glass wall | 2 to 5 mm | Estimated | unchecked | None found |
+| Labels | Body label on the middle two thirds of the body; neck label on the middle half of the neck | Along the axis | unchecked | Estimated; the probe used three fifths and two fifths |
 
 Volumes, for naming only: longneck 355 ml, stubby 325 to 355 ml, bomber 650 ml, forty about 1.18 l.
+
+Every range corner was worked out on 2026-12-04: 64 corners on each of the 4 variants, 256 in all, with the shares fixed per variant. Each leaves a neck (the shortest is 31 mm, a stubby share at 150 mm tall with an 8 mm finish), a neck no wider than the body, a neck top under the finish, and an open bore. The four named variants come out with necks of 79 (longneck), 35 (stubby), 81 (bomber) and 81 mm (forty).
+
+The cap's own size isn't here: it belongs to the bottle cap's spec. Until that is written, a build can use the probe's guess, a crimped crown about 28 mm wide that reaches 1 mm above the lip (unchecked).
 
 ## Sources
 
 - A. Dimensions.com, "Beer Bottle - Long Neck (12 oz)": https://www.dimensions.com/element/beer-bottle-12-oz-long-neck
 - B. The Cary Company, 12 oz clear long neck, crown pry-off 26-611: https://www.thecarycompany.com/12-oz-355-ml-clear-glass-long-neck-beer-bottle-crown-pry-off-26-611-24-cs
 - C. The Cary Company, "Beer Bottle Dimensions": https://www.thecarycompany.com/insights/articles/beer-bottle-dimensions, and Dimensions.com for the stubby, bomber and forty.
-- D. ISO 12821 (26 H 180 crown finish) and EN 17177 (26 mm crown cap). Titles only; the dimension tables were not read: https://committee.iso.org/standard/74278.html
+- D. ISO 12821 (26 H 180 crown finish) and EN 17177 (26 mm crown cap). Titles only; the dimension tables were not read: https://committee.iso.org/standard/74278.html. A search summary gives the crown cap as 6 mm tall and a minimum bore of 15.5 mm, both unchecked. "180" in the name may be a finish height of 18.0 mm, counting the neck below the lip; also unchecked. **Best next source:** the ISO 12821:2019 drawing, sold by ISO and national standards bodies, which would anchor the finish height, the neck top width and the bore.
 
 ## What writing this taught us
 
@@ -39,3 +48,16 @@ Volumes, for naming only: longneck 355 ml, stubby 325 to 355 ml, bomber 650 ml, 
 3. **Two damage shapes were missing.** Chipped (a lip or corner knocked off) and snapped (the neck broken off) are the commonest ways a bottle breaks. Chipped was added to the shared damage shapes; snapped was already there.
 4. **Content is a new question.** A sealed glass bottle may show liquid. Left open on the spec.
 5. **Glass color is a tint.** Brown, green and clear are one material in three tints, not three materials.
+
+### From the probe, revision 0.2 (2026-12-04)
+
+The probe built all four variants, sealed, opened and snapped. Six changes came from its report, all approved by the owner. Two of its failures, the triangle budget and the material count, are settled by proposals now in the shared lists (glass on top of one material, 1.5 times the triangles for glass), so the spec doesn't repeat them and its Open list no longer asks about the inner wall.
+
+6. **A variant needs to carry a pick, and the check doesn't allow it.** Each variant now names its shoulder. The check rejects any key that isn't a size, part list, state list, era or material, so it reports 4 problems. Kept, since format 3 says a variant can change anything. Goes to `tools/check.py` and the template rules: a variant may name one of its object's picks, with a value from that pick's choices.
+7. **Sizes stacked along one height must be shares of it.** Body height and shoulder length had their own ranges, and 8 of 32 corners left no neck. As shares of the height, every corner fits. This spec now follows the proposed template rule; nothing more to move.
+8. **A share has no range.** With body height and shoulder as fixed shares, a bottle's proportions change only between named variants, never inside one. Goes to the template rules: let a share take a range, like `{ratio: 0.52, of: height, range: [0.45, 0.65]}`, if a second spec needs it.
+9. **A state can include another object.** Sealed means the cap is on, and the cap is its own object with no spec. The rule used here: the state's model includes it, its size comes from that object's spec, and the host's sizes leave it out. Goes to map part 3, beside open and closed as variants. The drink can's pull ring may be the same case.
+10. **Damage that removes a piece needs where and how far.** Snapped now says where it breaks, how jagged, and that the lost piece isn't in the model. Goes to the shared lists, Damage shapes, as the line for snapped that the open "how far it goes" asks for.
+11. **Labels on glass are faces, not print.** The rule "print in the color texture" can't hold on see-through glass: the label needs its own faces in the opaque material. The shared lists' glass note implies it. Goes to map part 3, beside the print rule, as one clause.
+12. **Probe guesses became estimates, not facts.** The neck widths, finish height and label places follow the probe's guesses where they looked right, and are marked unchecked. The longneck's shoulder was the probe's guess too (rounded); the bomber's shoulder changed from 25 mm to a long one, since its old size didn't match its sloped shoulder.
+13. **A label can be a switch.** Many stubbies have no neck label, so the neck label is a switch, not a fixed detail. Agreed by the owner, 2026-12-04 (draft 0.3).

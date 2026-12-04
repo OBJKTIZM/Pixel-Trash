@@ -25,7 +25,7 @@ shape:
     basket length: {anchor: 800, range: [600, length]}
     basket width:  {anchor: 421, range: [330, width]}
     basket depth:  {anchor: 672, range: [400, 700]}
-    caster:        {anchor: 127, range: [100, 152]}
+    caster diameter: {anchor: 127, range: [100, 152]}
     tube:          {anchor: 25, range: [19, 32]}
     wire:          {anchor: 5, range: [4, 7]}
     wheelbase:     {ratio: 0.8, of: length}
@@ -52,7 +52,7 @@ variants:                    # each one writes only what differs from the object
 each variant: [seat folded, seat open]
 
 picks:
-  caster: gray rubber tire, or hard plastic wheel
+  caster wheel: gray rubber tire, or hard plastic wheel
   finish: plated or painted
 switches: [bottom rack]
 

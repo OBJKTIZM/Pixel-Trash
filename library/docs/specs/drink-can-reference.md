@@ -1,6 +1,6 @@
 # Drink can: reference
 
-Background for the one-page spec in [drink-can.md](drink-can.md), which is the spec. This file keeps the research, sources, reasons and lessons from writing it on 2026-12-02. Nothing here needs reading to build a can. Words are defined in [words.md](../../../docs/words.md).
+Background for the one-page spec in [drink-can.md](drink-can.md), which is the spec. This file keeps the research, sources, reasons and lessons from writing it on 2026-12-02, and from revising it on 2026-12-04 after the Field Guide's probe built it (section 17). Nothing here needs reading to build a can. Words are defined in [words.md](../../../docs/words.md).
 
 **Mostly proposed.** Points the owner agreed on 2026-12-02 are marked **agreed**; everything else is **proposed** or **open**. The **From** column names the Field Guide card or research fact behind a value, so it is clear which demos earned their place.
 
@@ -15,7 +15,7 @@ Sizes for the standard can come from a can supplier's spec sheet and can-end dra
 | Also called | soda can, pop can, beer can, tin can, tallboy | field agreed, names proposed | section 16 |
 | Group | Packaging | proposed | catalog.md |
 | Category | Drinks (was Drink containers until the 2026-12-02 regroup) | proposed | catalog.md |
-| Spec version | 0.1 | proposed | Per-asset versions (maybe) |
+| Spec version | 0.6 (0.5 was probed on 2026-12-04) | proposed | Per-asset versions (maybe) |
 | Status | Draft, waiting for the owner's review | proposed | Coverage tracking |
 
 ## 2. Description
@@ -81,21 +81,26 @@ In millimeters. Height includes the rim.
 | Sleek 12 oz | 57 | 155 | 202 | 355 ml | proposed, unchecked | B |
 | Tall 16 oz | 66 | 157 | 202 | 473 ml | proposed, unchecked | B |
 | Slim 250 ml | 53 | 134 | 200 | 250 ml | proposed, unchecked | B |
-| Flat top, 1950s | 66 | 122 | 66 | 355 ml | open, unchecked | Field Guide era can |
-| Pull ring, 1970s | 66 | 122 | 62 | 355 ml | open, unchecked | Field Guide era can |
+| Early stay tab, 1980s | 66 | 122 | 206 (57 mm) | 355 ml | proposed, unchecked | N, O |
+| Pull ring, 1970s | 66 | 122 | 209 (62 mm) | 355 ml | open, unchecked | Field Guide era can; fits the steps in N and O |
+| Flat top, 1950s | 66 | 122 | 66, as wide as the body | 355 ml | open, unchecked | Field Guide era can |
+
+**Lid sizes shrank in steps** (N, O): 211, 209, 207.5, 206, 204, 202, and now 200 outside North America. A 66 mm body is necked to 57 mm for a 206 lid, 55 for a 204, 52 for a 202 and 50 for a 200 (N). The stay-tab years ran through 209, 206 and 204 lids before 202 took over in the 1990s, so a 1980s can's neck top was about 5 mm wider than today's. At arm's length that is about 9 pixels: a visible shape difference, so the early stay tab stays a variant with the 206 neck top, the middle of its years. The dates of each step are not sourced: unchecked.
 
 **Profile of the standard can**, bottom to top. These are the points a spun recipe turns around the axis.
 
 | Point | Size | Status | Source |
 |---|---|---|---|
 | Foot (the ring it stands on) | 48.3 across | proposed | A |
-| Dome inside the foot | 10.7 deep | proposed | A |
+| Foot rise, from the foot's edge to where the wall reaches full width | About 10, written as 0.15 of the body diameter | proposed, unchecked | Estimated from A's drawing, which shows the shape but gives no size for it |
+| Dome inside the foot | 10.7 deep, written as 0.16 of the body diameter | proposed | A |
 | Body | 66.1 across | proposed | A |
 | Neck height | 18.3 | proposed | A |
 | Curve where the body turns into the neck | 7.1 radius | proposed | A |
 | Top of the neck | 52.4 across | proposed | A |
 | Flange, before the lid is seamed on | 56.6 across | proposed | A |
 | Rim after seaming (the outer edge seen from above) | About 57 to 59 across | open | Between A's flange and E's lid curl. No source gives it. Seen from above, two images show the lid, rim and neck together about 62 across (L, M) |
+| Rim width, how far the rim stands out from the neck top, all round | About 3, a fixed size: the seam doesn't grow with the body (the owner, 2026-12-04) | proposed, unchecked | Half of 58 minus 52.4: the middle of the row above. From above it reads as a flat ring about this wide |
 | Lid panel below the rim top | About 6 deep | proposed | D, E (5.97 and 6.35) |
 | Finished height | 122.2 | proposed | A |
 | Wall height between the base curve and the neck | Not given | open | |
@@ -137,6 +142,16 @@ Tab sizes come from patents, and Ball, Crown and Ardagh tabs differ a little. Th
 
 **What this means for the model** (proposed): the tab is one flat surface lifted about 1.3 mm above the lid panel, never above the rim. Its thickness and underside are left out, since they are hidden. At arm's length the finger hole is about 17 × 11 pixels, so it is cut into the mesh. The rivet (about 5 pixels), its coined ring, the C-shaped slot and the rolled edge stay in the normal map and color texture.
 
+**Where diameters are measured** (proposed in the shared lists, 2026-12-04, from this can's probe): at the corners of the low-poly polygon, so the model's widest point is the real size. Across its flats a 12-sided can is 2.2 mm narrower. The neck top diameter is measured at the top of the neck, just under the rim; the probe had measured it at the rim's outer edge.
+
+**Old lids** (all estimates, unchecked):
+
+| Part | Size | Note |
+|---|---|---|
+| Pull ring | About 22 across, hole about 16 | A fingertip has to fit. One patent summary gives 16 to 18 mm for the finger ring of a tear-tab closure, not a can (search result, not read). No dimensioned can drawing was found |
+| Flat top's punched holes | About 15 wide at the rim, 12 long toward the middle | A can opener (church key) hooks under the rim and punches a triangle. One to drink from at the front, one to let air in at the back |
+| Steel cans' bottom | A seamed end like the lid: no foot, sunk about 6 below the bottom seam (0.09 of the body diameter) | From the reference's "seamed end" in section 6. The probe didn't test it |
+
 **Source rule (agreed):** every size carries its source letter and says where it is measured. A manufacturer's sheet beats a web page; a web page beats general knowledge. Values from one web page stay marked unchecked.
 
 **Sanity check (proposed):** a plain cylinder of the given size must hold at least the stated volume. 66 × 122 mm holds about 417 ml, enough for 355 ml. From: Real-world dimensions.
@@ -156,6 +171,8 @@ Tab sizes come from patents, and Ball, Crown and Ardagh tabs differ a little. Th
 - K. The owner's photo of a loose gold tab, 2026-12-02. Measured by pixel counts and scaled to F.
 - L. A line drawing of a stay-tab lid with an inch ruler, from the owner, 2026-12-02. The drawing's 202 circle measures 53.8 mm against the ruler. Other sizes are scaled from it. Rough: its tab is drawn about 19 mm wide.
 - M. A photo of a lid with a pear-shaped opening and a wide tab, from the owner, 2026-12-02. No scale, so it was scaled to a 58 mm rim. Rough.
+- N. Patent summaries from a web search, 2026-12-04, including [small diameter can end with large opening](https://patents.justia.com/patent/7594585): a 66 mm body necked to 57 mm (206), 55 (204), 52 (202) or 50 (200). Read only in the search summary: unchecked.
+- O. A Michigan State University thesis, quoted in a search summary: lid diameters fell in steps from 211 to 209, 207.5, 206, 204 and 202. Not read in full. Best next source for the dates of each step: a can maker's history, like the Can Manufacturers Institute's.
 - F to I come from research the owner pasted in. Their numbers are recorded as given; the patents were not reread here.
 - Not used: a size chart image from sizesvisualizer.com. Its labels contradict themselves ("500 mL = 160 mL", "440 oz").
 
@@ -174,9 +191,11 @@ A variant differs in size, type or era.
 | Sleek 12 oz | 2000s to now | Same as standard, narrower body | Same | Same | proposed |
 | Tall 16 oz | 1980s to now | Same as standard | Same | Same | proposed |
 | Slim 250 ml | 1990s to now | Same as standard | Same | Same | proposed |
-| Stay tab, 1980s | About 1975 to 2000 | Aluminum, 2 pieces | Domed | Small oval, stay tab | proposed |
-| Pull ring, 1970s | About 1965 to late 1970s | Steel, 3 pieces, side seam | Seamed end | Tear strip with ring | proposed |
-| Flat top, 1950s | About 1935 to early 1960s | Steel, 3 pieces, side seam | Seamed end | Flat, opened with two punched holes | proposed |
+| Early stay tab, 1980s | About 1975 to 2000 | Aluminum, 2 pieces | Domed | Wider neck top (206 lid), small oval opening, stay tab | proposed |
+| Pull ring, 1970s | About 1965 to late 1970s | Steel, 3 pieces, side seam | Seamed end | Tear strip with ring, no stay tab | proposed |
+| Flat top, 1950s | About 1935 to early 1960s | Steel, 3 pieces, side seam | Seamed end | Flat, as wide as the body, opened with two punched holes, no stay tab | proposed |
+
+**Stay tab: merge or keep** (2026-12-04). The probe found the stay tab and standard 12 oz built the same model. The owner approved merging them, with the lid design as a pick by era, unless research showed a visible shape difference. It did: the 1980s can's neck top is about 5 mm wider (section 5). So the variant stays, renamed early stay tab so it doesn't share a name with the fixed detail, and now differs by its neck top. Its small oval opening is a lid design.
 
 Dates are approximate and overlap, as in the Era-accurate details demo. Status: open until checked.
 
@@ -210,8 +229,8 @@ Damage changes the shape. Aluminum crumples and tears; steel dents and holds its
 
 | Part | Result | Status |
 |---|---|---|
-| Stay tab | Fixed detail on the can. But people twist tabs off, and a loose tab is a find of its own, with a torn tongue | open |
-| Pull ring with its strip | Loose part, listed under the drink can. Found on the ground by itself | proposed |
+| Stay tab | Fixed detail on the can. It stays on when the can is opened. People do twist tabs off, and whether a loose tab is a find of its own, with a torn tongue, is open | proposed; the loose tab open |
+| Pull ring with its strip | Loose part, added by the pull ring variant. Found on the ground by itself | proposed |
 | Lid | Fixed detail, except on torn cans | proposed |
 
 Every damage keeps the same UV layout as the whole can, so every label and look works on every damage. Proposed. From: Shared UV layout per family, and the planned idea "Unwrap before you crumple".
@@ -241,12 +260,12 @@ Looks change only the surface. A look is a wear layer on a clean base (from Deca
 |---|---|---|
 | Mesh | Body, neck, rim, sunken lid, foot, tab outline with its finger hole | proposed |
 | Normal map | Lid score line and rivet, the tab's C-shaped slot, lid beads, small dents, the dome inside the foot | proposed |
-| Color texture | Label, the dark opening when seen from afar, pressed words on the lid | proposed |
+| Color texture | Label, the opening (a score line when sealed, dark when opened: printed, not cut, by the map's proposed rule), pressed words on the lid | proposed |
 | Left out | Inside wall, the drink, the plastic liner, stacking grooves, real lid text | proposed |
 
 **Material zones** (from Material budget per item): one material and one texture set. Two zones: printed side, and bare metal for the lid, rim, base and tab. Metalness and roughness maps tell them apart. Proposed.
 
-**Label area and UV layout** (from Shared UV layout per family): the wall unwraps to a strip 207 mm by about 100 mm, close to 2 to 1. It fills the top half of a square sheet. Lid, base and tab share the bottom half. The layout is the same for every can of one size. Proposed.
+**Label area and UV layout** (from Shared UV layout per family): the label covers the straight body only. The shoulder and neck take the label background's tint, the rim takes the lid's, and the foot and bottom are bare metal. The wall unwraps to a strip 207 mm by about 100 mm, close to 2 to 1. It fills the top half of a square sheet. Lid, base and tab share the bottom half. The layout is the same for every can of one size. Proposed.
 
 Open: variants of a different size have a different strip shape (the slim can is closer to 1.5 to 1), so a label made for one size does not fit another without stretching.
 
@@ -264,21 +283,23 @@ Proposed rules: brand name letters at least 25 mm tall; one strong main color so
 
 **Silhouette** (from Silhouette first): from the side, the step from wall to neck to rim; from above, a ring around a sunken lid with the tab; lying down, a rectangle with one stepped end. Spend triangles on these. Proposed.
 
-**Hero angle** (from Hero angle): turn 20 degrees from the label front, tilt 30 degrees down, so the label, rim and tab all show. Proposed, picked by reasoning, not by eye.
+**Hero angle** (from Hero angle): turn 20, tilt 60, stored as the spec's exception. The default tilt of 30 was picked by reasoning; the probe showed that the rim then hides the near 10 mm of the sunken lid, where the opening is. Tilt 60 shows the tab and opening. Proposed.
 
 ## 10. Budgets
 
 | Field | Value | Status | From |
 |---|---|---|---|
 | Sides | 12 | proposed | Segment counts |
-| Rings along the profile | 6: foot, wall bottom, wall top, neck top, rim top, lid | proposed | Rings where it curves |
+| Rings along the profile | 7 on the outside: foot edge, foot curve, body bottom, body top, shoulder curve, neck top, rim top | proposed | Rings where it curves; the template's rule for counting them |
 | Fewer sides where it narrows | Not used. The neck only narrows from 66 to 52 mm | proposed | Fewer sides where it narrows |
-| Triangles, whole can | About 150. Range 100 to 250 | proposed | Triangle budgets by size, research |
+| Triangles, whole can | The small class's 100 to 300. The probe measured 232 with 6 rings; the 7th ring adds 24 | proposed | Triangle budgets by size, the probe |
 | Triangles, damaged | Up to twice the whole can | proposed | Field Guide test models |
 | Materials | 1 | proposed | Material budget per item |
 | Texture sheet | 512 × 512 | proposed | Readable labels, research |
 
-**How the 150 adds up:** 5 bands between 6 rings at 12 sides cost 5 × 2 × 12 = 120 triangles. The lid and base are flat 12-sided faces with no center point, 10 triangles each. The tab adds about 10 to 20: a flat outline of about 8 points with a finger hole of about 6. At arm's length the tab is about 40 pixels long and its finger hole about 17 across, so the hole reads; the 2 mm slot round the rivet is 3 pixels, so it stays in the normal map. From research LP-932, LP-933, LP-966.
+**How it adds up** (the probe, 2026-12-04): 232 for a standard can, from 120 on the outside wall (6 rings, 12 sides), 36 for the domed bottom, 48 for the rim's inside, 12 for the lid and 16 for the tab. The ring between the neck top and the rim's top brings it to about 256, still inside the class. Reaching 150 would mean dropping the dome or the rim's inside, which carry the outline.
+
+**The first estimate, kept for the reasons:** 5 bands between 6 rings at 12 sides cost 5 × 2 × 12 = 120 triangles. The lid and base are flat 12-sided faces with no center point, 10 triangles each. The tab adds about 10 to 20: a flat outline of about 8 points with a finger hole of about 6. At arm's length the tab is about 40 pixels long and its finger hole about 17 across, so the hole reads; the 2 mm slot round the rivet is 3 pixels, so it stays in the normal map. From research LP-932, LP-933, LP-966.
 
 **Why 12 sides:** the research gives no single answer. The Segment counts demo suggests 6 to 8 sides for small round things. Kenney's measured food cans use 16 (LP-938). The owner's test can uses 20, at 80 triangles, by leaving the neck and rim out of the mesh. Twelve is the middle, and cans are often seen at arm's length, where the rim shows its corners first. Status: open until checked in the Segment counts demo at 0.6 m.
 
@@ -303,6 +324,8 @@ The research numbers come from stylized packs, so they are a lower bound for a r
 | Height | 85 to 160 mm | 122 |
 | Neck top diameter | 48 mm to the body diameter | 52.4 |
 | Neck height | 0 to 20 mm | 18.3 |
+| Rim width | Fixed, not a range | 3 |
+| Foot rise, dome depth | 0.15 and 0.16 of the body diameter | About 10 and 11 |
 | Lid depth below rim | 3 to 7 mm | 6 |
 | Sides | 8 to 16 | 12 |
 | Seed | Any whole number | open |
@@ -399,3 +422,28 @@ The notes below are kept as the reasons behind these decisions.
 6. **Opened states.** States and pieces uses a bottle. Openings with a dark plug (planned) covers the mouth from afar but not a close-up.
 
 **Demos that did the most work:** Era as a parameter, Era-accurate details, Shared UV layout per family, Detail split rule, Readable labels, Identifying features and the research triangle arithmetic. Spec inheritance, Containers and Hero angle added little for a can.
+
+## 17. Revision from the probe, 2026-12-04
+
+The Field Guide's probe built draft 0.5: 8 variants, sealed and opened, plus one damage. Its report is `field-guide/probes/drink-can/report.md`. The owner approved six changes, made in draft 0.6:
+
+| Change | What the spec now says |
+|---|---|
+| Hero angle | Stored as an exception: turn 20, tilt 60 |
+| Format 3 variants | Pull ring and flat top drop the stay tab with `without`. Pull ring adds its ring as a loose part, with a size. Flat top adds its punched holes, with size and place, and its neck top equals its body |
+| Stay tab variant | Kept, not merged: research showed a wider neck top (section 6). Renamed early stay tab. The lid design pick now names its designs |
+| Shape sizes | Foot rise and dome depth as ratios of the body diameter. Rim width as a fixed 3 mm, the owner's call, since the seam doesn't grow with the body |
+| Prose numbers | "About 150 triangles, 12 sides, one 512 texture" dropped from Exceptions |
+| Prose gaps | An opened stay tab stays on. The label covers the straight body; the shoulder takes the label background's tint, the foot and bottom none |
+
+Also from the new proposed rules: rings counted on the outside from the foot's edge to the rim's top (now 7, with the neck top between the shoulder and the rim); the neck top measured under the rim; front is the label's middle; the opening printed, not cut. Added beyond the six: the steel variants' seamed bottom, which the old reference already named but the block didn't.
+
+**What the revision taught us** (proposed; the manager moves them):
+
+1. **A fact only in the prose doesn't get built.** "The flat top overrides 2 and 3" said what the block didn't, and the probe built a tab on it. Whatever changes the model belongs in the block. Goes to: the template's rules.
+2. **A variant that differs only by a pick builds the same model.** Before a variant is kept, it needs at least one size, part or material of its own; otherwise it is a pick. Goes to: the template, beside the variants rule.
+3. **One name for a variant and a part confuses `without`.** The stay tab was both. Variant names shouldn't repeat a part's name. Goes to: the template.
+4. **Lid sizes have a history.** Can lids shrank in steps, so an era can change a size even inside one sort of lid. Worth a line in the playbook's step 2: check whether a standard size changed over the years before merging old variants into new ones. Goes to: the playbook.
+5. **Every diameter needs its measuring point named in the spec, not only the reference.** The probe read "neck top" as the rim's edge. Where a size is measured is now in the Shape prose; a short note in the size's own line might be better. Goes to: the template.
+6. **A rim that stands out adds a ring.** Rings are counted on the outside, and a seam that sticks out past the neck is one more. Fine for a can; worth knowing for bottles and jars. Goes to: shared lists, next to sides on round parts (as an example only).
+7. **Ratio 0 and ratio 1 do work.** "As wide as the body" and "doesn't rise" are clearer as `{ratio: 1}` and `{ratio: 0}` than as numbers that only fit the anchor. Goes to: the template's sizes rule, as an example.

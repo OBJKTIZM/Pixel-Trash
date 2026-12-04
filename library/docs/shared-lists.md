@@ -27,7 +27,7 @@ How each material breaks and ages. A spec names its materials, and these come wi
 
 Cast iron (from the range) and woven plastic (from the sandbag) were agreed 2026-12-04.
 
-Glass always gets its own material, because it is see-through and drawn differently. Its inner wall shows through, so a glass object is modeled inside as well (from the beer bottle, 2026-12-04).
+Glass always gets its own material, because it is see-through and drawn differently. Its inner wall shows through, so a glass object is modeled inside as well (from the beer bottle, 2026-12-04). Glass comes on top of the one material, so a labeled bottle has glass plus one opaque material for its labels and cap. A glass object may use 1.5 times its class's triangles, for the inside. A label on glass has a plain back. *Proposed 2026-12-04, from the beer bottle probe.*
 
 ## Size classes
 
@@ -44,8 +44,9 @@ Defaults by the longest side. A spec takes its class's defaults unless it lists 
 Defaults for every class:
 
 - One material and one texture set. Glass is the exception. A see-through cutout, like wire mesh, may need its own material too: open.
-- Sides on round parts go by the part's own thickness. The table gives the main round parts; thin tubes and rods take 6 (agreed 2026-12-04, from the shopping cart).
-- Damaged models may use up to twice the triangles.
+- Sides on round parts go by the part's own thickness. The table gives the main round parts; thin tubes and rods take 6 (agreed 2026-12-04, from the shopping cart). A spun profile keeps one side count from foot to top, so its rings join (proposed 2026-12-04, from the beer bottle probe).
+- Damaged models may use up to twice the top of their class's triangle range. *Proposed 2026-12-04, from the cardboard box probe.*
+- The lower end of a triangle range is a guide, not a rule: a flat or simple object may come in under it. *Proposed 2026-12-04, from the cardboard box probe.*
 - Hero angle: turn 20, tilt 30. A spec stores its own only when another angle reads better. The turn goes toward +X.
 - Camera for the judging distances: 60° vertical field of view, on a 1920 by 1080 frame. *Proposed 2026-12-04, from the drink can probe.*
 - A round part's diameter is measured at the corners of its polygon, so the model's widest point matches the real size. *Proposed 2026-12-04, from the drink can probe.*
@@ -109,7 +110,7 @@ Proposed 2026-12-04, from the refrigerator and range. Unchecked: general knowled
 
 ## Damage shapes
 
-Names specs pick from, so the same damage has the same name everywhere. The material decides how it looks. Open: one line per shape on how far it goes, since every build guesses differently (from the drink can probe, 2026-12-04).
+Names specs pick from, so the same damage has the same name everywhere. The material decides how it looks. Open: one line per shape on how far it goes, and where it falls when it removes a piece, since every build guesses differently (from the drink can probe and the beer bottle revision, 2026-12-04).
 
 Dented, chipped, crushed from the side, crushed end-on, flattened, sagged, bent, torn, cracked, shattered, snapped, shot, melted, deflated.
 

@@ -1,7 +1,7 @@
 ---
 format: 3
 name: Beer bottle
-status: draft 0.1, 2026-12-04
+status: draft 0.3, 2026-12-04
 reference: beer-bottle-reference.md
 also called: [longneck, stubby, bomber, forty, brown bottle, beer]
 group: Packaging
@@ -21,23 +21,45 @@ shape:
   sizes:                     # mm. The anchor is real, rounded to 1 mm. The range is where the generator may go
     body diameter:   {anchor: 61, range: [55, 96]}
     height:          {anchor: 229, range: [150, 305]}
-    body height:     {anchor: 120, range: [70, 190]}
-    shoulder length: {anchor: 25, range: [12, 50]}
+    body height:     {ratio: 0.52, of: height}
+    shoulder length: {ratio: 0.11, of: height}
+    neck base width: {anchor: 32, range: [28, 45]}
+    neck top width:  {anchor: 23, range: [21, 25]}
     finish diameter: {anchor: 26}
+    finish height:   {anchor: 6, range: [5, 8]}
     glass wall:      {anchor: 3, range: [2, 5]}
   loose parts: []
-  fixed details: [crown finish]
+  fixed details:
+    - crown finish, a thick lip ring at the top
+    - body label, a band round the middle two thirds of the body
 
 variants:                    # each one writes only what differs from the object
-  longneck 12 oz: {}
-  stubby:         {body diameter: 66, height: 157, body height: 100, shoulder length: 15}
-  bomber 22 oz:   {body diameter: 74, height: 280, body height: 150}
-  forty 40 oz:    {body diameter: 95, height: 300, body height: 175, shoulder length: 40}
+  longneck 12 oz: {shoulder: rounded}
+  stubby:
+    body diameter: 66
+    height: 157
+    body height: {ratio: 0.64}
+    shoulder length: {ratio: 0.1}
+    neck base width: 40
+    shoulder: rounded
+  bomber 22 oz:
+    body diameter: 74
+    height: 280
+    body height: {ratio: 0.54}
+    shoulder length: {ratio: 0.15}
+    shoulder: long and sloped
+  forty 40 oz:
+    body diameter: 95
+    height: 300
+    body height: {ratio: 0.58}
+    shoulder length: {ratio: 0.13}
+    shoulder: long and sloped
 each variant: [sealed, opened]
 
 picks:
   shoulder: rounded or long and sloped
-switches: []
+switches:
+  - neck label, a band round the middle half of the neck
 
 damage: [chipped, cracked, snapped, shattered, shot]
 tints: [glass, label background, neck label]
@@ -55,20 +77,27 @@ A glass bottle with a crown cap, for one or two servings of beer. Brown, green o
 ## Must-haves
 
 1. A straight-sided body with a rounded foot.
-2. A shoulder that narrows into a neck. Long on the longneck, short on the stubby.
+2. A shoulder that narrows into a neck. The neck is long on the longneck and short on the stubby.
 3. A crown finish at the top: a thick lip ring that the cap crimps onto.
 
 ## Shape
 
-The neck is whatever height is left after the body and shoulder, and it tapers to the finish. The 26 mm finish is the same on every variant, because every crown cap fits it.
+From the base up: the body, the shoulder, the neck, then the finish. Height runs from the base to the top of the finish, on the glass. Body height runs from the base to where the shoulder starts. Body height and shoulder length are shares of the height, so every height leaves room for a neck. The neck is what is left: it starts at the neck base width where the shoulder ends and tapers to the neck top width under the finish.
 
-The glass is see-through, so its inner wall shows and is modeled. The inside of the glass, and the liquid if there is any, are open below.
+The finish height is the lip alone, from its underside, where the cap's skirt crimps, to the top. Its diameter is the same on every variant, because every crown cap fits it.
+
+A rounded shoulder bulges out before it turns in to the neck. A long and sloped one is nearly a straight cone.
+
+The glass is see-through, so its inner wall shows and is modeled. The inside follows the outside's rings, one glass wall in.
+
+The labels are paper on their own faces, just proud of the glass, centered on the front. The body label sits on the straight part of the body. The neck label, when present, sits on the neck: many bottles, stubbies most of all, have none.
 
 ## Goes together
 
-- Sealed has a cap on; opened has none. The cap is its own object, the [bottle cap](../objects.md), and lies nearby.
-- Snapped means the neck broke off, leaving a jagged ring on the shoulder: the classic broken bottle. Shattered leaves only the base; the pieces are glass shards, their own object.
-- The forty and the bomber take the long, sloped shoulder; the stubby takes the rounded one.
+- A sealed bottle's model includes its cap, crimped over the lip. Height doesn't include the cap, so sealed and opened share one height. Off the bottle, the cap is its own object, the [bottle cap](../objects.md), which has no spec yet: its size and look come from that spec once written.
+- An opened bottle has no cap. A cap lying nearby is placed by the scene, not the bottle.
+- Snapped breaks round the middle of the shoulder. The edge is jagged: points rise and fall on alternate sides, by up to a third of the shoulder's length. The broken-off neck is not in the model. The labels stay. Shattered leaves only the base; the pieces are glass shards, their own object.
+- Each named variant carries its own shoulder. The pick is for bottles the generator makes between them.
 
 ## References
 
@@ -76,8 +105,8 @@ To add: a side view of a longneck and a stubby, a close view of a crown finish, 
 
 ## Exceptions
 
-None. Small-class defaults: one glass material, 12 sides, one 512 texture.
+None.
 
 ## Open
 
-Neck and shoulder lengths are estimates, unchecked. Dates of each variant. Whether a bottle can hold liquid, and if so whether the fill level is a variant, a switch or a look. Whether the inner wall fits the small-class triangle budget.
+Unchecked estimates: the body height and shoulder length shares, both neck widths, the finish height, the glass wall, and where the labels sit. Dates of each variant. Whether a bottle can hold liquid, and if so whether the fill level is a variant, a switch or a look. A share has no range, so the generator can't vary a bottle's proportions between the named variants.

@@ -257,6 +257,13 @@ def check(path, lists, groups):
                 elif not lo <= s.anchor <= hi:
                     problems.append(f"size '{name}': anchor {s.anchor:g} is outside {lo:g} to {hi:g}")
 
+    # a size and a pick can't share a name (both can be variant keys), nor a variant and a part (without names parts)
+    parts = {x.split(",")[0].strip().lower() for x in spec.shape.loose_parts + spec.shape.fixed_details}
+    for n in {k.lower() for k in sizes} & {k.lower() for k in spec.picks}:
+        problems.append(f"'{n}' is both a size and a pick; name the size by what it measures, like '{n} diameter'")
+    for n in {k.lower() for k in spec.variants} & parts:
+        problems.append(f"'{n}' is both a variant and a part; give the variant another name")
+
     # eras
     if spec.tags.era and not era_years(spec.tags.era):
         problems.append(f"era '{spec.tags.era}' doesn't read as an era (see the template)")
@@ -304,8 +311,12 @@ def check(path, lists, groups):
                     if vs.range and all(isinstance(x, (int, float)) for x in vs.range) and not vs.range[0] <= vs.anchor <= vs.range[1]:
                         problems.append(f"variant '{vname}': {key} {vs.anchor:g} is outside {vs.range[0]:g} to {vs.range[1]:g}")
                 continue
+            if key in spec.picks and isinstance(val, str):   # a variant can fix one of its object's picks
+                if val.strip().lower() not in spec.picks[key].lower():
+                    problems.append(f"variant '{vname}': pick '{key}' should be one of: {spec.picks[key]}")
+                continue
             if key not in sizes:
-                problems.append(f"variant '{vname}': '{key}' is not a size, part list, state list, era or material "
+                problems.append(f"variant '{vname}': '{key}' is not a size, pick, part list, state list, era or material "
                                 "(a size only this variant has is written {anchor: mm})")
                 continue
             if not isinstance(val, (int, float)):
