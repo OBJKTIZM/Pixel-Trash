@@ -1,0 +1,331 @@
+// The full page's picture, in 3D: one model you can turn, seen as it is, plain gray or as its triangles,
+// with its sizes on it if you want them. Loaded only when there is a model to show, since three.js is big.
+//
+// No models are made from specs yet. Until they are, a few objects borrow a test model from the Field
+// Guide's shared set (see TEST_MODELS), so the tools have something real to work on.
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { approach } from './util.js';
+
+// The views, as where the camera is: turned round the model (yaw) and raised above it (pitch), in degrees.
+// The model opens at the specs' hero angle (turn 20 toward +X, tilt 30, in the shared rules); a double
+// click goes back there. A spec that stores its own hero angle isn't read yet.
+const START = [20, 30];
+const VIEWS = { Front: [0, 0], Side: [90, 0], Top: [0, 89.9] };
+
+const GRAY = new THREE.MeshStandardMaterial({ color: 0x9c9c9c, roughness: .85, metalness: 0, flatShading: true,
+  polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });   // pushed back a hair, so the wires sit on top
+
+let renderer, scene, camera, loader, root, shadow, sizeLines;
+let host = null;          // the viewport the canvas is in
+let model = null;         // {url, object, meshes: [{mesh, material, wire}], box, triangles}
+let wanted = null;        // the url last asked for, so a slow load can't land on another object
+const cache = new Map();  // url → loaded scene
+
+let surface = 'Textured';
+let showSizes = false;
+let view = null;          // Front, Side or Top; null once turned by hand, or at the start
+const aim = { yaw: START[0], pitch: START[1], zoom: 1 };    // where the camera is going
+const at = { yaw: START[0], pitch: START[1], zoom: 1 };     // where it is
+let lastTime = 0, running = false;
+let labels = [];          // the size labels: {element, point}
+let onChange = () => {};  // tells the page what to redraw: the triangle count, or 'turned' for the view button
+
+function setUp() {
+  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  renderer.domElement.className = 'viewer-canvas';
+  scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
+  camera = new THREE.PerspectiveCamera(28, 1, .001, 100);
+  loader = new GLTFLoader();
+  root = new THREE.Group();
+  scene.add(root);
+
+  // A soft shadow under the model: a round gradient on the ground, no lights needed.
+  const paint = document.createElement('canvas');
+  paint.width = paint.height = 128;
+  const brush = paint.getContext('2d');
+  const fade = brush.createRadialGradient(64, 64, 0, 64, 64, 64);
+  fade.addColorStop(0, 'rgba(0,0,0,.45)');
+  fade.addColorStop(1, 'rgba(0,0,0,0)');
+  brush.fillStyle = fade;
+  brush.fillRect(0, 0, 128, 128);
+  shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(paint), transparent: true, depthWrite: false }));
+  shadow.rotation.x = -Math.PI / 2;
+  scene.add(shadow);
+
+  turnByHand(renderer.domElement);
+  new ResizeObserver(fit).observe(renderer.domElement);
+}
+
+// ---- Showing a model
+
+// Puts the canvas in this viewport and shows the model at url there (or nothing, for no url).
+export function show(viewport, url, changed) {
+  if (!renderer) setUp();
+  onChange = changed || (() => {});
+  host = viewport;
+  viewport.prepend(renderer.domElement);
+  labels.forEach(label => viewport.append(label.element));
+  wanted = url;
+  if (!url) {
+    clear();
+    return;
+  }
+  if (model?.url === url) {
+    redraw();
+    return;
+  }
+  const ready = cache.get(url);
+  (ready ? Promise.resolve(ready) : new Promise((done, fail) => loader.load(url, gltf => done(gltf.scene), undefined, fail)))
+    .then(loaded => {
+      cache.set(url, loaded);
+      if (wanted === url) place(url, loaded);
+    }, () => { if (wanted === url) clear(); });
+}
+
+function clear() {
+  root.clear();
+  model = null;
+  drawSizes();
+  onChange();
+  if (renderer && host?.isConnected) renderer.clear();
+}
+
+// A new model: kept as loaded, with a gray and a wire stand-in ready for each part, and the camera fitted round it.
+function place(url, loaded) {
+  root.clear();
+  root.add(loaded);
+  const meshes = [];
+  let triangles = 0;
+  loaded.traverse(part => {
+    if (!part.isMesh) return;
+    const count = part.geometry.index ? part.geometry.index.count / 3 : part.geometry.attributes.position.count / 3;
+    triangles += count;
+    part.userData.material ??= part.material;
+    if (!part.userData.wire) {
+      part.userData.wire = new THREE.LineSegments(new THREE.WireframeGeometry(part.geometry), new THREE.LineBasicMaterial({ color: 0x1a1a1a }));
+      part.add(part.userData.wire);
+    }
+    meshes.push(part);
+  });
+  const box = new THREE.Box3().setFromObject(loaded);
+  model = { url, meshes, box, triangles: Math.round(triangles) };
+
+  const size = box.getSize(new THREE.Vector3());
+  const ground = Math.max(size.x, size.z) * 1.5;
+  shadow.scale.set(ground, ground, 1);
+  shadow.position.set((box.min.x + box.max.x) / 2, box.min.y + .0002, (box.min.z + box.max.z) / 2);
+  redraw();
+  fit();
+}
+
+// The surface and the sizes, as chosen.
+function redraw() {
+  if (!model) return;
+  for (const mesh of model.meshes) {
+    mesh.material = surface === 'Textured' ? mesh.userData.material : GRAY;
+    mesh.userData.wire.visible = surface === 'Wire';
+  }
+  drawSizes();
+  onChange();
+  wake();
+}
+
+export const triangles = () => (model ? model.triangles : null);
+
+export function setSurface(name) {
+  surface = name;
+  redraw();
+}
+
+export function setSizes(on) {
+  showSizes = on;
+  redraw();
+}
+
+// A view was chosen (null for the start): the camera glides there.
+export function setView(name) {
+  view = name;
+  [aim.yaw, aim.pitch] = VIEWS[name] || START;
+  aim.zoom = 1;
+  // Turn the short way round
+  at.yaw = aim.yaw + ((((at.yaw - aim.yaw) % 360) + 540) % 360 - 180);
+  wake();
+}
+
+
+
+// ---- The sizes: width, height and depth, as lines beside the box round the model, each with its length
+// in mm. They follow the camera: width and depth along the two bottom edges nearest it (top edges, from
+// below), height up the corner
+// that is furthest right on the screen, so no line crosses the model.
+
+function drawSizes() {
+  sizeLines?.removeFromParent();
+  sizeLines = null;
+  labels.forEach(label => label.element.remove());
+  labels = [];
+  if (!model || !showSizes) return;
+
+  const material = new THREE.LineBasicMaterial({ color: 0xd8d8d8, depthTest: false, transparent: true, opacity: .8 });
+  sizeLines = new THREE.Group();
+  scene.add(sizeLines);
+  const size = model.box.getSize(new THREE.Vector3());
+  for (const [axis, length] of [['x', size.x], ['y', size.y], ['z', size.z]]) {
+    const drawn = new THREE.LineSegments(new THREE.BufferGeometry(), material);
+    drawn.renderOrder = 1;
+    sizeLines.add(drawn);
+    const element = document.createElement('span');
+    element.className = 'size-label';
+    element.textContent = Math.round(length * 1000) + ' mm';
+    host.append(element);
+    labels.push({ axis, element, line: drawn });
+  }
+}
+
+// Each frame: where the lines go for this camera, and where their labels go on the screen. A line seen
+// end-on, like the depth from the front, is hidden with its label: it would only be a stub.
+function sizesOnScreen() {
+  if (!labels.length) return;
+  const { min, max } = model.box;
+  const center = model.box.getCenter(new THREE.Vector3());
+  const gap = Math.max(max.x - min.x, max.y - min.y, max.z - min.z) * .08;   // the lines stand a little off the model
+  const tick = gap * .4;
+  const { clientWidth: width, clientHeight: height } = renderer.domElement;
+  const onScreen = point => { const p = point.clone().project(camera); return new THREE.Vector2((p.x + 1) / 2 * width, (1 - p.y) / 2 * height); };
+
+  // The bottom corner nearest the camera, and which way is out from the model there.
+  const sx = camera.position.x >= center.x ? 1 : -1, sz = camera.position.z >= center.z ? 1 : -1;
+  const nearX = sx > 0 ? max.x : min.x, nearZ = sz > 0 ? max.z : min.z;
+  const floor = camera.position.y >= center.y ? min.y : max.y;   // seen from below, along the top edges instead
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const ends = {
+    x: [V(min.x, floor, nearZ + sz * gap), V(max.x, floor, nearZ + sz * gap), V(0, 0, sz)],
+    z: [V(nearX + sx * gap, floor, min.z), V(nearX + sx * gap, floor, max.z), V(sx, 0, 0)],
+  };
+  // The height goes up the corner furthest right on the screen, or furthest left if there it would run
+  // into the depth or the width.
+  const corners = [[min.x, min.z], [min.x, max.z], [max.x, min.z], [max.x, max.z]];
+  const screenX = ([x, z]) => onScreen(V(x, min.y, z)).x;
+  const heightAt = ([x, z]) => {
+    const out = V(Math.sign(x - center.x), 0, Math.sign(z - center.z)).normalize();
+    return [V(x, min.y, z).addScaledVector(out, gap), V(x, max.y, z).addScaledVector(out, gap), out];
+  };
+  const right = heightAt(corners.reduce((best, corner) => (screenX(corner) > screenX(best) ? corner : best)));
+  const left = heightAt(corners.reduce((best, corner) => (screenX(corner) < screenX(best) ? corner : best)));
+  const clear = height => ['x', 'z'].every(axis => apart(onScreen(height[0]), onScreen(height[1]), onScreen(ends[axis][0]), onScreen(ends[axis][1])) > 40);
+  ends.y = clear(right) || !clear(left) ? right : left;
+  for (const label of labels) {
+    const [from, to, across] = ends[label.axis];
+    const points = [from, to];
+    for (const end of [from, to]) points.push(end.clone().addScaledVector(across, -tick), end.clone().addScaledVector(across, tick));   // a short tick at each end
+    label.line.geometry.setFromPoints(points);
+    const seen = onScreen(from).distanceTo(onScreen(to)) > 30;
+    label.line.visible = seen;
+    label.element.hidden = !seen;
+    const at = onScreen(from.clone().lerp(to, .5).addScaledVector(across, gap * .9));
+    label.element.style.transform = `translate(${at.x.toFixed(1)}px, ${at.y.toFixed(1)}px) translate(${label.axis === 'y' ? '0' : '-50%'}, -50%)`;
+  }
+}
+
+
+// How far apart two lines are on the screen, in px: 0 if they cross.
+function apart(a, b, c, d) {
+  const side = (p, q, r) => Math.sign((q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x));
+  if (side(a, b, c) !== side(a, b, d) && side(c, d, a) !== side(c, d, b)) return 0;
+  const toLine = (p, q, r) => {
+    const along = q.clone().sub(p), t = Math.max(0, Math.min(1, r.clone().sub(p).dot(along) / Math.max(1e-9, along.lengthSq())));
+    return p.clone().addScaledVector(along, t).distanceTo(r);
+  };
+  return Math.min(toLine(a, b, c), toLine(a, b, d), toLine(c, d, a), toLine(c, d, b));
+}
+
+
+// ---- Turning it by hand: drag to turn, wheel or pinch to come closer
+
+function turnByHand(canvas) {
+  let dragging = null;
+  canvas.addEventListener('pointerdown', e => {
+    dragging = { x: e.clientX, y: e.clientY };
+    try { canvas.setPointerCapture(e.pointerId); } catch {}   // a pointer that is already gone
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    aim.yaw -= (e.clientX - dragging.x) * .4;
+    aim.pitch = Math.max(-89.9, Math.min(89.9, aim.pitch + (e.clientY - dragging.y) * .4));
+    dragging = { x: e.clientX, y: e.clientY };
+    if (view) {
+      view = null;
+      onChange('turned');
+    }
+    wake();
+  });
+  const stop = () => { dragging = null; };
+  canvas.addEventListener('pointerup', stop);
+  canvas.addEventListener('pointercancel', stop);
+  canvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    aim.zoom = Math.max(.35, Math.min(2.5, aim.zoom * Math.exp(e.deltaY * .0015)));
+    wake();
+  }, { passive: false });
+  canvas.addEventListener('dblclick', () => {
+    setView(null);
+    onChange('turned');
+  });
+}
+
+
+// ---- Drawing
+
+function fit() {
+  if (!renderer || !host) return;
+  const canvas = renderer.domElement;
+  const width = canvas.clientWidth, height = canvas.clientHeight;
+  if (!width || !height) return;
+  renderer.setSize(width, height, false);
+  camera.aspect = width / height;
+  camera.updateProjectionMatrix();
+  wake();
+}
+
+function wake() {
+  if (running) return;
+  running = true;
+  lastTime = 0;
+  requestAnimationFrame(frame);
+}
+
+function frame(time) {
+  const dt = Math.min(.05, (time - (lastTime || time)) / 1000);
+  lastTime = time;
+  if (!host?.isConnected || !model) {
+    running = false;
+    if (host?.isConnected) renderer.clear();
+    return;
+  }
+  for (const key of ['yaw', 'pitch', 'zoom']) at[key] = approach(at[key], aim[key], dt, 10, .0001);
+
+  // The camera stands far enough back for the whole model, whatever way it is turned.
+  const center = model.box.getCenter(new THREE.Vector3());
+  const radius = model.box.getBoundingSphere(new THREE.Sphere()).radius * (showSizes ? 1.25 : 1);
+  const fov = THREE.MathUtils.degToRad(camera.fov) / 2;
+  const distance = radius / Math.sin(Math.min(fov, Math.atan(Math.tan(fov) * camera.aspect))) * 1.1 * at.zoom;
+  const yaw = THREE.MathUtils.degToRad(at.yaw), pitch = THREE.MathUtils.degToRad(at.pitch);
+  camera.position.set(
+    center.x + distance * Math.cos(pitch) * Math.sin(yaw),
+    center.y + distance * Math.sin(pitch),
+    center.z + distance * Math.cos(pitch) * Math.cos(yaw));
+  camera.lookAt(center);
+  camera.updateMatrixWorld();   // before the sizes are placed, which read it
+  shadow.visible = pitch > -.05;
+  sizesOnScreen();
+  renderer.render(scene, camera);
+
+  const still = ['yaw', 'pitch', 'zoom'].every(key => at[key] === aim[key]);
+  if (still) running = false;
+  else requestAnimationFrame(frame);
+}

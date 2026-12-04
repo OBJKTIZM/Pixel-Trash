@@ -916,39 +916,130 @@ a {
   color: var(--faint);
 }
 
-.viewport .version-name {
+/* The picture: how you look at it along the top (the surface, the sizes and the views), what you're looking
+   at along the bottom (the version, and the triangles while the wires show). The 3D canvas fills it. */
+.viewer-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  cursor: grab;
+  touch-action: none;
+}
+
+.viewer-canvas:active {
+  cursor: grabbing;
+}
+
+.viewport:not(.has-model) .viewer-canvas,
+.viewport:not(.has-model) .picture-tools,
+.full-page.in-flight .viewer-canvas,
+.full-page.in-flight .size-label {
+  visibility: hidden;
+}
+
+.picture-info {
   position: absolute;
   left: 20px;
-  bottom: 16px;
+  right: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
   font-size: var(--text-size);
+  pointer-events: none;
+}
+
+/* Along the bottom, behind the info icon: shown when it is on */
+.picture-info {
+  bottom: 10px;
+  left: 12px;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
   color: var(--ink);
 }
 
-.view-angles {
-  position: absolute;
-  right: 20px;
-  bottom: 15px;
+.info-text {
   display: flex;
-  gap: 16px;
+  flex: 1;
+  align-items: baseline;
+  opacity: 0;
+  transition: opacity .2s;
 }
 
-.view-angles button {
+.picture-info.on .info-text {
+  opacity: 1;
+}
+
+.triangle-count {
+  margin-left: auto;
+  padding-right: 8px;   /* with the row's own edge, under the middle of the icons above */
+}
+
+.picture-note,
+.triangle-count {
+  color: var(--mute);
+}
+
+.picture-note:not(:empty) {
+  margin-left: 12px;
+}
+
+/* The tools: a column of icons in the top right corner. The surface and the view each step on with a click. */
+.picture-tools {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* An icon on the picture: faint, and lit when chosen. Its name shows on hover. */
+.icon-tool {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
   border: 0;
   background: none;
   padding: 0;
   cursor: pointer;
-  font-size: var(--text-size);
   color: var(--mute);
+  pointer-events: auto;
 }
 
-.view-angles button:hover,
-.view-angles button.on {
+.icon-tool:hover,
+.icon-tool.on {
   color: var(--ink);
 }
 
-.view-angles button.on {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.icon-tool svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.icon-tool .fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* A size on the picture, beside its line */
+.size-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: var(--small-size);
+  color: var(--ink);
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 /* The right panel: the open tab, which scrolls. Its top is level with the picture's. */
