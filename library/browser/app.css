@@ -1135,41 +1135,90 @@ a {
 
 .picture-info {
   position: absolute;
+  top: 10px;
   right: 10px;
   bottom: 10px;
   display: flex;
-  flex-direction: column-reverse;   /* the icon in the corner, the lines above it */
+  flex-direction: row-reverse;   /* the icon in the corner, the info beside it, clear of the tools above */
   align-items: flex-end;
+  gap: 4px;
   font-size: var(--text-size);
   pointer-events: none;
 }
 
-/* Above the info icon, while it is on: a line each, lined up with the icon's right edge */
-.info-text {
+/* Beside the info icon, while it is on: the info, a small panel of three groups (the version, the model's
+   numbers, where it comes from), each a heading over rows of a name and its value. Quiet: the names in
+   the light gray, a note after a value in the fainter one. On the picture's own ground, a little see-through,
+   so the model shows behind it. */
+.info-panel {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  align-items: flex-end;
-  padding-right: 6px;   /* the icon's drawing ends this far into its box */
-  color: var(--mute);
+  gap: 12px;
+  width: 260px;
+  max-height: 100%;
+  padding: 14px 16px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--soft) 94%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   opacity: 0;
-  transition: opacity .2s;
+  transform: translateY(6px);
+  transition: opacity .2s, transform .25s var(--ease);
 }
 
-.picture-info.on .info-text {
+.picture-info.on .info-panel {
   opacity: 1;
+  transform: none;
+  pointer-events: auto;
 }
 
-.version-name,
+.info-panel section[hidden] {
+  display: none;
+}
+
+.info-panel h4 {
+  margin: 0 0 6px;
+  font: 600 var(--small-size) Inter, sans-serif;
+  color: var(--ink);
+}
+
+.info-rows {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 3px 14px;
+  margin: 0;
+  font-size: var(--small-size);
+  line-height: 1.4;
+}
+
+.info-rows dt {
+  color: var(--mute);
+}
+
+.info-rows dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.info-rows dd small {
+  font-size: var(--small-size);
+  color: var(--faint);
+}
+
+.info-rows dd b {
+  font-weight: 600;
+}
+
 .picture-note {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
   gap: 2px;
-}
-
-.info-text > :empty {
-  display: none;
+  font-size: var(--small-size);
+  line-height: 1.4;
+  color: var(--mute);
 }
 
 /* The tools: a column of icons in the top right corner. The surface and the view each step on with a click. */

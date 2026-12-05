@@ -207,6 +207,32 @@ function redraw() {
 
 export const triangles = () => (model ? model.triangles : null);
 
+// What the info tells about the model shown: its triangles and vertices (as drawn: a flat-shaded model
+// repeats a corner for each face), its parts (meshes), its materials, its textures' sizes, and its size in
+// mm, width × height × depth.
+const TEXTURE_SLOTS = ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'emissiveMap', 'alphaMap', 'bumpMap'];
+export function stats() {
+  if (!model) return null;
+  let vertices = 0;
+  const materials = new Set(), textures = new Map();
+  for (const mesh of model.meshes) {
+    vertices += mesh.geometry.attributes.position.count;
+    for (const material of [mesh.userData.material].flat()) {
+      if (!material) continue;
+      materials.add(material);
+      for (const slot of TEXTURE_SLOTS) {
+        const image = material[slot]?.image;
+        if (image?.width) textures.set(material[slot], [image.width, image.height]);
+      }
+    }
+  }
+  const size = model.box.getSize(new THREE.Vector3());
+  return {
+    triangles: model.triangles, vertices, parts: model.meshes.length, materials: materials.size,
+    textures: [...textures.values()], size: [size.x, size.y, size.z].map(n => Math.round(n * 1000)),
+  };
+}
+
 // The grid's square, in mm, while it shows: the info names it, so the grid reads as a scale.
 export const gridSquare = () => (grid ? grid.userData.square : null);
 

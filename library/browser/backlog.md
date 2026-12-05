@@ -28,7 +28,7 @@ Do these in this order. The panel system and the controls are built once and use
   - [x] panel widths on the full page
   - [x] the peek: drag its width; drag the height of its details section; a lower section that folds away (it holds the versions, the owner's choice)
   - [ ] the right panel's tools, as modules that open out (the sections fold now; resizing and stacking are still to do)
-- [ ] **Info panel:** more facts and a better layout. Which facts is open: triangles today; perhaps parts, sizes, the budget, where the model comes from.
+- [x] **Info panel:** more facts and a better layout. Built 2026-12-05: a small panel beside the info icon, in three groups (version; the model's triangles, vertices, parts, materials, textures, measured size, size class and grid; where it comes from), each number against the size class where the spec gives one.
 
 ## Phase 2: features on the foundations
 

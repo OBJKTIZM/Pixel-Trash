@@ -2,10 +2,12 @@
 // same picture, one at a time, so they share how you look at it: the surface, the sizes, the view and the
 // info stay as you left them when you open or close the full page.
 // Along the top right, a column of icons: the surface (textured, gray, wire or wireframe), the sizes, the
-// grid, the view, and turning by itself. In the bottom right corner, the info icon, and above it, while it
-// is on, what you are looking at, a line each.
+// grid, the view, and turning by itself. In the bottom right corner, the info icon, and beside it, while it
+// is on, the info: what you are looking at, in three groups (the version, the model's numbers, where it
+// comes from).
 import { state } from './state.js';
-import { specOf, versionNames, shapeOf } from './specs.js';
+import { specOf, versionNames, shapeOf, AXES } from './specs.js';
+import { escapeHtml } from './catalog.js';
 import { modelFor, loadedViewer, withViewer } from './models.js';
 
 const VIEWS = ['Front', 'Side', 'Top'];   // one button steps through them
@@ -70,7 +72,12 @@ export function pictureHtml() {
       <button class="icon-tool" data-spin title="Turn by itself" aria-label="Turn by itself"></button>
     </div>
     <span class="no-picture"></span>
-    <div class="picture-info"><button class="icon-tool" data-info title="Info" aria-label="Info">${ICONS.Info}</button><div class="info-text"><span class="version-name"></span><span class="picture-note"></span><span class="triangle-count"></span><span class="grid-note"></span></div></div>`;
+    <div class="picture-info"><button class="icon-tool" data-info title="Info" aria-label="Info">${ICONS.Info}</button>
+      <div class="info-panel">
+        <section><h4>Version</h4><dl class="info-rows version-name"></dl></section>
+        <section data-info-model hidden><h4>Model</h4><dl class="info-rows model-rows"></dl></section>
+        <section data-info-source hidden><h4>From</h4><div class="picture-note"></div></section>
+      </div></div>`;
 }
 
 // Shows the chosen version's model in this picture, loading the viewer the first time. Finding the model can
@@ -87,8 +94,9 @@ export function showPicture(picture) {
     if (mine !== asked || picture !== current || !picture.isConnected) return;
     picture.classList.toggle('has-model', !!model.source);
     picture.querySelector('.picture-note').replaceChildren(...(model.notes || []).map(line => Object.assign(document.createElement('span'), { textContent: line })));
+    picture.querySelector('[data-info-source]').hidden = !model.notes?.length;
     picture.querySelector('.no-picture').textContent = model.missing || '';
-    countTriangles();
+    fillInfo();
     if (!model.source && !loadedViewer()) return;
     withViewer(viewer => {
       if (mine !== asked || picture !== current || !picture.isConnected) return;
@@ -99,18 +107,20 @@ export function showPicture(picture) {
           viewAngle = null;
           markTools();
         }
-        countTriangles();
+        fillInfo();
       }, { surface, sizes: sizesOn, grid: gridOn, spin: spinOn, ...view });
     });
   });
 }
 
-// The info names the version, a line each for the variant, the damage and the look: the chosen one, or
-// "version", one pointed at for a moment.
+// The info names the version, a row each for the variant, the damage and the look (and the state, if
+// chosen): the chosen one, or "version", one pointed at for a moment.
 export function nameVersion(version = state.version) {
-  const name = current?.querySelector('.version-name');
-  if (!name || !state.object) return;
-  name.replaceChildren(...versionNames(specOf(state.object), version).map(text => Object.assign(document.createElement('span'), { textContent: text })));
+  const rows = current?.querySelector('.version-name');
+  if (!rows || !state.object) return;
+  const names = versionNames(specOf(state.object), version);
+  rows.innerHTML = AXES.map((axis, i) => `<dt>${axis.title}</dt><dd>${escapeHtml(names[i] ?? '—')}</dd>`).join('')
+    + (version.state ? `<dt>State</dt><dd>${escapeHtml(version.state.charAt(0).toUpperCase() + version.state.slice(1))}</dd>` : '');
 }
 
 // The buttons show what they are on, and say what comes next.
@@ -144,18 +154,41 @@ function markTools() {
   infoButton.classList.toggle('on', infoOn);
   infoButton.setAttribute('aria-pressed', infoOn);
   infoButton.parentElement.classList.toggle('on', infoOn);
-  countTriangles();
+  fillInfo();
 }
 
-// The model's triangle count, in the info, and the grid's square, so the grid reads as a scale.
-function countTriangles() {
-  const count = current?.querySelector('.triangle-count');
-  const triangles = loadedViewer()?.triangles();
-  const shown = current?.classList.contains('has-model');
-  if (count) count.textContent = triangles && shown ? triangles.toLocaleString() + ' triangles' : '';
-  const square = loadedViewer()?.gridSquare();
-  const gridNote = current?.querySelector('.grid-note');
-  if (gridNote) gridNote.textContent = square && shown ? `Grid: ${square.toLocaleString()} mm squares` : '';
+// The model's numbers, in the info, each against the size class where the spec gives one: its triangles,
+// vertices, parts, materials and textures; its size in mm; the size class; and the grid's square, so the
+// grid reads as a scale.
+function fillInfo() {
+  const box = current?.querySelector('.model-rows');
+  if (!box) return;
+  const shown = current.classList.contains('has-model');
+  const stats = shown ? loadedViewer()?.stats() : null;
+  const spec = state.object && specOf(state.object);
+  const rows = [];
+  const row = (name, value, note = '') => rows.push(`<dt>${name}</dt><dd>${value}${note ? ` <small>${note}</small>` : ''}</dd>`);
+  if (stats && spec) {
+    const [fewest, , most] = spec.triangleRange || [];
+    const top = state.version.damage ? most * 2 : most;
+    const over = spec.triangleRange && stats.triangles > top;
+    row('Triangles', `${over ? '<b>' : ''}${stats.triangles.toLocaleString()}${over ? '</b>' : ''}`,
+      spec.triangleRange ? `of ${fewest} to ${top}${over ? ', over' : ''}` : '');
+    row('Vertices', stats.vertices.toLocaleString());
+    row('Parts', stats.parts);
+    row('Materials', stats.materials);
+    // Textures: each size once, with how many there are when more than one; against the class's size
+    const sizes = [...new Set(stats.textures.map(([w, h]) => `${w} × ${h}`))];
+    const classTexture = String(spec.texture || '').match(/\d+/)?.[0];
+    row(stats.textures.length > 1 ? `Textures (${stats.textures.length})` : 'Texture', sizes.join(', ') || 'None', classTexture ? `class ${classTexture}` : '');
+    row('w × h × d, mm', stats.size.join(' × '));
+    const sizeClass = (spec.shared || []).map(line => line.match(/^Size class:\s*(\w+)/)?.[1]).find(Boolean);
+    if (sizeClass) row('Size class', sizeClass.charAt(0).toUpperCase() + sizeClass.slice(1));
+    const square = loadedViewer()?.gridSquare();
+    if (square) row('Grid', `${square.toLocaleString()} mm squares`);
+  }
+  box.innerHTML = rows.join('');
+  box.closest('section').hidden = !rows.length;
   document.dispatchEvent(new Event('picture-changed'));   // the Shape tab shows the count against the budget
 }
 
