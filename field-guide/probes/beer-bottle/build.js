@@ -11,13 +11,9 @@ const BULGE = { "rounded": 0.8, "long and sloped": 0.55 };   // guess 2: how far
 const PROUD = 0.3;   // guess 5: how far the labels sit off the glass
 const inset = ([u0, v0, u1, v1], by = 0.01) => [u0 + by, v0 + by, u1 - by, v1 - by];   // the small plain spots keep paint round their faces, so no gap bleeds in
 
-// Sizes for a variant. The range test hands a ratio size its share (like 0.65), not millimetres, so shares are worked out here.
-function sized(facts, variant, picks = {}) {
-  const defs = resolve(facts, variant).defs, shares = {}, plain = {};
-  for (const [k, v] of Object.entries(picks)) if (k !== "shoulder") (defs[k]?.ratio != null ? shares : plain)[k] = v;
-  const r = resolve(facts, variant, plain);
-  for (const [k, v] of Object.entries(shares)) r.sizes[k] = v * r.sizes[r.defs[k].of];
-  return r;
+// Sizes for a variant, in mm (the range tests and the browser's sliders give mm, shares too), with any picks and switches given.
+function sized(facts, variant, picks = {}, given = {}) {
+  return resolve(facts, variant, picks, given);
 }
 
 // The profiles' rings, in mm. The spec lists them: foot's edge, body's bottom, body's top, shoulder's middle,
@@ -42,13 +38,13 @@ const LAYOUT = {
   broken: [0.8, 0.04, 0.86, 0.1], back: [0.9, 0.01, 0.99, 0.13],
 };
 
-export function build(spec, { variant, state = "sealed", damage = null, sizes: picks = {} }) {
+export function build(spec, { variant, state = "sealed", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {} }) {
   const facts = spec.facts;
-  const r = sized(facts, variant, picks), s = r.sizes;
+  const r = sized(facts, variant, picks, { picks: chosen, switches: flipped }), s = r.sizes;
   const named = [];
   const cls = spec.classes[variant]?.class ?? "small";
   const sides = spec.shared.classTable[cls].sides[0];   // one side count from foot to top (shared lists)
-  const shoulder = picks.shoulder ?? r.picks.shoulder;
+  const shoulder = r.picks.shoulder;
   if (!shoulder) named.push(`${variant}: no shoulder pick in its block`);
   const p = profile(s, shoulder ?? "rounded"), w = p.w, L = LAYOUT;
   const M = (pts) => pts.map(([rad, y]) => [mm(rad), mm(y)]);

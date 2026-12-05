@@ -12,10 +12,14 @@ export const mm = (v) => v * MM;
 // One variant, worked out from the object and the variant's own block, with any sizes given on top (format 3: a variant can change anything).
 // Sizes in mm: the object's anchors, the variant's numbers and {anchor} sizes, then the sizes given (a slider, a range test), then ratios.
 // A size given replaces any share it had; shares of it follow it.
+// `given` holds choices from outside, such as the library browser's Shape panel: {picks: {name: option}, switches: {name: true or false}}.
+
+// A pick's options, in the spec's words: "rounded or long and sloped" gives ["rounded", "long and sloped"].
+export const optionsOf = (facts, name) => String(facts.picks?.[name] ?? "").split(/,\s*(?:or\s+)?|\s+or\s+/).map((o) => o.trim()).filter(Boolean);
 // A variant's {ratio} without "of" keeps the object's "of". Parts, details and switches are names (the phrase before its first comma),
 // with the variant's additions and its "without" taken away. Plain words a variant sets, like a shoulder, are its picks.
 const NOT_SIZES = new Set(["era", "material", "without", "loose parts", "fixed details", "switches", "each variant"]);
-export function resolve(facts, variant, picks = {}) {
+export function resolve(facts, variant, picks = {}, given = {}) {
   const base = facts.shape.sizes, own = (variant && facts.variants?.[variant]) || {};
   const defs = { ...base }, chosen = {};
   for (const [k, v] of Object.entries(own)) {
@@ -32,15 +36,18 @@ export function resolve(facts, variant, picks = {}) {
   const names = (list) => (Array.isArray(list) ? list : []).map((p) => String(p).split(",")[0].trim());
   const without = new Set(names(own.without));
   const merged = (key, objectList) => [...names(objectList), ...names(own[key])].filter((n) => !without.has(n));
+  // Switches given: false takes one off, true puts one on. Picks given replace the variant's. Both name things as the spec does.
+  const switches = merged("switches", facts.switches).filter((n) => given.switches?.[n] !== false);
+  for (const [n, on] of Object.entries(given.switches || {})) if (on && !switches.includes(n)) switches.push(n);
   return {
     sizes,
     material: own.material ?? facts.tags.material,
     era: own.era ?? facts.tags.era,
     loose: merged("loose parts", facts.shape["loose parts"]),
     fixed: merged("fixed details", facts.shape["fixed details"]),
-    switches: merged("switches", facts.switches),
+    switches,
     states: own["each variant"] ?? facts["each variant"] ?? ["whole"],
-    picks: chosen,
+    picks: { ...chosen, ...(given.picks || {}) },
     defs,
   };
 }

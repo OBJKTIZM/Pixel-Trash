@@ -46,7 +46,7 @@ Each object's `build.js` is a module the probe page loads. `drink-can/build.js` 
 |---|---|
 | `damages` | A list of the damage names this probe builds, usually one: `["crushed from the side"]` |
 | `showcase` | Optional. The variants worth their own hero and top shots, when there are many. The sheets show every variant anyway. |
-| `build(spec, { variant, state, damage, sizes })` | Makes one model. `spec` is `spec.json`. `sizes` (in mm, optional) replace the variant's own, as the library browser's sliders and the range tests set them. |
+| `build(spec, { variant, state, damage, sizes, picks, switches })` | Makes one model. `spec` is `spec.json`. The rest are optional and hold only what changed, as the library browser's Shape panel and the range tests send them: `sizes` in mm (shares too), `picks` as `{name: option}` in the spec's own words (`{"lid design": "teardrop opening"}`), `switches` as `{name: true or false}` with the name before the first comma (`{"tape": false}`). |
 | `measure(model)` | Measures the model back from its mesh: `{ "size name": { value, part } }` in mm, or `{ corners, flats }` for a diameter on a polygon. |
 | `fits(spec, sizes)` | Optional. Given some sizes (one corner of the ranges, or one size at one end), returns a list of problems in words, such as "no room for a neck". It is empty if the parts fit. |
 
@@ -57,12 +57,17 @@ Each object's `build.js` is a module the probe page loads. `drink-can/build.js` 
 - `named` lists every place the code had to know a variant by its name rather than its facts. Each entry fails "variants from sizes alone".
 - `frontUV` is the texture point that marks the front, and `frontMesh` is the mesh that holds it.
 
-`resolve(facts, variant, sizes)` from `probe.js` works out one variant from the object and the variant's own block (spec format 3 and later, where a variant can change anything), with the sizes given on top. A size given replaces the variant's, and any share it had; shares of it follow it, so a smaller body diameter shrinks the foot with it. Pass the build's `sizes` straight to `resolve`. It returns:
+`resolve(facts, variant, sizes, { picks, switches })` from `probe.js` works out one variant from the object and the variant's own block (spec format 3 and later, where a variant can change anything), with the choices given on top:
+- A size given replaces the variant's, and any share it had; shares of it follow it, so a smaller body diameter shrinks the foot with it.
+- A pick given replaces the variant's pick.
+- A switch given as false is taken off; as true, it is put on.
+
+Pass the build's `sizes`, `picks` and `switches` straight to `resolve`, then read every choice from what it returns. A pick nobody set is missing from `picks`: the build falls back to its own default and logs that as a guess. `optionsOf(facts, name)` splits a pick's options at commas and "or". It returns:
 - `sizes`, in mm, with ratios worked out;
 - `material` and `era`;
-- `loose`, `fixed` and `switches`: part names, with the variant's additions and its `without` taken out;
+- `loose`, `fixed` and `switches`: part names, with the variant's additions and its `without` taken out, and switches given applied;
 - `states`: the variant's own list from `each variant`, or the object's;
-- `picks`: plain words the variant sets, like `shoulder: rounded`;
+- `picks`: plain words the variant sets, like `shoulder: rounded`, with any picks given;
 - `defs`: each size's definition after the variant's changes.
 
 Read a variant's differences from these, not from its name. Where the spec leaves a choice to the prose, the code may still need the name: add it to `named` and log the guess.

@@ -159,18 +159,18 @@ function plan(s, { aluminum }) {
 
 // ---------- Build ----------
 
-export function build(spec, { variant, state = "whole", damage = null, sizes: picks = {} }) {
+export function build(spec, { variant, state = "whole", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {} }) {
   const facts = spec.facts;
-  const r = resolve(facts, variant, picks), s = r.sizes, material = r.material;
+  const r = resolve(facts, variant, picks, { picks: chosen, switches: flipped }), s = r.sizes, material = r.material;
   const own = facts.variants?.[variant] || {};
   const named = [];
   const cls = spec.classes[variant]?.class ?? "medium";
   const first = (name) => facts.picks[name].split(",")[0].trim();   // guess 1: the first pick listed is the default
-  const handle = picks.handle ?? r.picks.handle ?? first("handle");
-  const tireKind = picks.tire ?? r.picks.tire ?? first("tire");
-  const frameKind = picks.frame ?? r.picks.frame ?? first("frame");
+  const handle = r.picks.handle ?? first("handle");
+  const tireKind = r.picks.tire ?? first("tire");
+  const frameKind = r.picks.frame ?? first("frame");
   const aluminum = /aluminum/.test(frameKind), pneumatic = /pneumatic/.test(tireKind);
-  const guards = r.switches.includes("wheel guards") && picks["wheel guards"] !== false;   // guess 2: the switch starts on
+  const guards = r.switches.includes("wheel guards");   // guess 2: the switch starts on
   const has = (n) => r.fixed.includes(n) || r.loose.includes(n);
   const sides = spec.shared.classTable[cls].sides[0];   // guess 11: the class's lower number for the wheels
   const q = plan(s, { aluminum });

@@ -27,9 +27,9 @@ function rings(s, state) {
   return { outer, inner };
 }
 
-export function build(spec, { variant, state = "crimped", damage = null, sizes: picks = {} }) {
+export function build(spec, { variant, state = "crimped", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {} }) {   // the spec has no picks or switches yet
   const facts = spec.facts;
-  const { sizes: s, material, states } = resolve(facts, variant, picks);
+  const { sizes: s, material, states } = resolve(facts, variant, picks, { picks: chosen, switches: flipped });
   const named = [];   // every place the build had to know a variant by name: none, both variants differ in sizes only
   const cls = spec.classes[variant]?.class ?? "tiny";
   const sides = spec.shared.classTable[cls].sides.at(-1);   // guess 1: the class gives 6 to 8

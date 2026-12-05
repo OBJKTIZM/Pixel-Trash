@@ -84,6 +84,7 @@ Each guess is the smallest one that let the build go on. The code marks each one
 | 20 | What "torn" looks like | One ragged split on the front right, a flap peeled out, a dark inside behind. Nothing spills. | Partly |
 | 21 | How far "flattened" goes | To about a fifth of the height, 1.3 times as wide, the neck lying out to one side | No |
 | 22 | How far "melted" goes | To under half the height, the base spreading into an uneven skirt, the neck shrunk and tipped. No holes. | Partly |
+| 23 | Whether the corner switch starts on, and with which lumps (added when the library browser began sending switches) | On, like every listed switch, but it shows only with press out, as "Corner pressing out goes with press out" reads. The first run had it off. The default bag is unchanged. | Partly |
 
 ## What failed
 

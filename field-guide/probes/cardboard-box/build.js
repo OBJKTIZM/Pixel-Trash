@@ -162,9 +162,9 @@ function flatSheet(d, add) {
   }
 }
 
-export function build(spec, { variant, state, damage = null, sizes: picks = {} }) {
+export function build(spec, { variant, state, damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {} }) {
   const facts = spec.facts;
-  const r = resolve(facts, variant, picks), s = r.sizes;
+  const r = resolve(facts, variant, picks, { picks: chosen, switches: flipped }), s = r.sizes;
   state ??= r.states[0];
   const cls = spec.classes[variant]?.class ?? "medium";
   const d = dims(s);

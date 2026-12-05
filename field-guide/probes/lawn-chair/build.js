@@ -85,12 +85,12 @@ const armThickness = (design, t) => (design === "aluminum strip" ? 6 : t / 2);  
 // guess 17: how many straps. As many as fit side by side between the tubes, the leftover shared out as equal gaps.
 function straps(span, width) { const n = Math.floor(span / width); return { n, gap: (span - n * width) / n, pitch: span / n, width, span }; }
 
-export function build(spec, { variant, state = "open", damage = null, sizes: picks = {} }) {
+export function build(spec, { variant, state = "open", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {} }) {
   const facts = spec.facts;
-  const { sizes: s, material } = resolve(facts, variant, picks);
+  const { sizes: s, material, picks: words } = resolve(facts, variant, picks, { picks: chosen, switches: flipped });
   const named = [];
   const cls = spec.classes[variant]?.class ?? "medium";
-  const design = armDesign(facts, variant);
+  const design = words.arms ?? armDesign(facts, variant);   // a pick given wins over guess 15
   const open = solve(s, armThickness(design, s.tube));
   const isFolded = state === "folded flat";
   const o = isFolded ? folded(open, s) : open;

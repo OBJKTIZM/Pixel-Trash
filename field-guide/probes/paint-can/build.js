@@ -17,11 +17,9 @@ export const options = {
   groove: "printed",         // guess 6: the lid's groove is printed. Or "modeled".
 };
 
-// Sizes for one variant. The shared range tool picks a share's range as if it were mm, so a picked share is turned back here.
-function sizesOf(spec, variant, picks) {
-  const r = resolve(spec.facts, variant, picks);
-  for (const [name, d] of Object.entries(r.defs)) if (d.ratio != null && d.range && name in picks && picks[name] <= d.range[1]) r.sizes[name] = picks[name] * r.sizes[d.of];
-  return r;
+// Sizes for one variant, in mm (the range tests and the browser's sliders give mm, shares too), with any picks and switches given.
+function sizesOf(spec, variant, picks, given = {}) {
+  return resolve(spec.facts, variant, picks, given);
 }
 
 // Everything the spec doesn't give, worked out from what it does.
@@ -35,9 +33,9 @@ function layout(s) {
   return { R, H, sw, sh, Rb, rl, ro, lb, topY, earW, earD, earH, earY };
 }
 
-export function build(spec, { variant, state = "sealed", damage = null, sizes: picks = {} }) {
-  const { sizes: s, material, loose, fixed, switches } = sizesOf(spec, variant, picks);
-  const o = { ...options };
+export function build(spec, { variant, state = "sealed", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {} }) {
+  const { sizes: s, material, loose, fixed, switches, picks: words } = sizesOf(spec, variant, picks, { picks: chosen, switches: flipped });
+  const o = { ...options, ...words };   // picks given, in the spec's words, win over guess 16
   const named = [];   // every place the build had to know the variant by name
   const cls = spec.classes[variant]?.class ?? "small";
   const sides = spec.shared.classTable[cls].sides[0];     // 12, with diameters at the corners (shared lists)

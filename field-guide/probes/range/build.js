@@ -67,6 +67,17 @@ function rowsOf(line) {
   });
 }
 
+// Picks given in the spec's words, such as the browser sends, in this probe's own short words.
+function fromWords(words) {
+  const p = {}, w = (k) => words[k] ?? "";
+  if (w("cooktop")) p.cooktop = /gas/.test(w("cooktop")) ? "gas" : /coil/.test(w("cooktop")) ? "coil" : "glass";
+  if (w("burner count")) p.burners = /six/.test(w("burner count")) ? 6 : 4;
+  if (w("knobs")) p.knobs = /front/.test(w("knobs")) ? "front" : "backguard";
+  if (w("backguard")) p.backguard = /tall/.test(w("backguard")) ? "tall" : /low/.test(w("backguard")) ? "low" : "none";
+  if (w("finish")) p.finish = w("finish");
+  return p;
+}
+
 // Picks nobody fixed take the first choice listed (guess 1). Two variants say otherwise only in prose, so they go by name.
 function picksOf(variant, r, s, chosen) {
   const named = [];
@@ -245,12 +256,12 @@ function meshOf(name, tris, material) {
 
 // ---------- The model ----------
 
-export function build(spec, { variant, state = "closed", damage = null, sizes: picks = {}, choose = {} }) {
+export function build(spec, { variant, state = "closed", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {}, choose = {} }) {
   const facts = spec.facts;
-  const r = resolve(facts, variant, picks);
+  const r = resolve(facts, variant, picks, { picks: chosen, switches: flipped });
   const s = { ...r.sizes };
   const { layout, joins } = shapeOf(facts, variant);
-  const P = picksOf(variant, r, s, choose);   // `choose` is only used by this probe's own extra views
+  const P = picksOf(variant, r, s, { ...fromWords(chosen), ...choose });   // `choose` is only used by this probe's own extra views
   const named = P.named, problems = [];
   const cls = spec.classes[variant]?.class ?? "medium";
   const open = state === "oven door open";

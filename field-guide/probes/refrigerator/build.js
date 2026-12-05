@@ -75,10 +75,15 @@ function doorsOf(s, defs, text, hingeSide) {
 
 // guess 8: picks the spec leaves open take the first choice, except the handle: a latch for a variant whose era ends by the 1950s.
 // guess 23: the ice dispenser switch stays off: the spec gives it no size, place or shape.
-function picksFor(facts, variant) {
+function picksFor(facts, variant, words = {}) {
   const { era } = resolve(facts, variant);
   const old = /to (early |mid |late )?19[345]0s$/.test(era);
-  return { handle: old ? "latch handle" : "bar handle", hinge: 1, shelves: "wire", finish: "painted", coil: "on the back" };
+  const p = { handle: old ? "latch handle" : "bar handle", hinge: 1, shelves: "wire", finish: "painted", coil: "on the back" };
+  // Picks given, in the spec's words, win over these guesses
+  if (words.handle) p.handle = words.handle;
+  if (words["hinge side"]) p.hinge = words["hinge side"] === "left" ? -1 : 1;
+  for (const k of ["shelves", "finish", "coil"]) if (words[k]) p[k] = words[k];
+  return p;
 }
 
 // ---------- Building blocks ----------
@@ -160,12 +165,12 @@ const metres = (g) => { g.scale(0.001, 0.001, 0.001); return g; };
 
 // ---------- The fridge ----------
 
-export function build(spec, { variant, state = "closed", damage = null, sizes: picks = {} }) {
+export function build(spec, { variant, state = "closed", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {} }) {
   const facts = spec.facts;
-  const R = resolve(facts, variant, picks);
+  const R = resolve(facts, variant, picks, { picks: chosen, switches: flipped });
   const s = R.sizes, named = [];
   const cls = spec.classes[variant]?.class ?? "large";
-  const P = picksFor(facts, variant);
+  const P = picksFor(facts, variant, R.picks);
   const W = s.width, H = s.height, D = s.depth, t = s["door thickness"], toe = s["toe grille height"], r = s["edge round"];
   // guess 2: depth is overall, from the coil at the back to the front of the handles
   const zBack = -D / 2 + G.coilGap, zFront = D / 2 - G.handleOut - t - G.seam;   // the cabinet

@@ -24,8 +24,8 @@ const UV = {
 };
 
 // Everything the facts say about one model, worked out once. Lengths here are in mm.
-function plan(spec, { variant, state, sizes }) {
-  const r = resolve(spec.facts, variant, sizes);
+function plan(spec, { variant, state, sizes, given = {} }) {
+  const r = resolve(spec.facts, variant, sizes, given);
   const s = r.sizes;
   const named = [];
   const stayTab = r.fixed.includes("stay tab");
@@ -55,6 +55,8 @@ const sixSided = (w, l, cz, end = 0.25) => [[-w / 2, cz - l / 2 + l * end], [0, 
 const oval = (w, l, cz) => Array.from({ length: 12 }, (_, i) => { const a = (i / 12) * Math.PI * 2; return [(w / 2) * Math.sin(a), cz + (l / 2) * Math.cos(a)]; });
 // guess 9: the teardrop's narrow end points at the rivet
 const teardrop = (w, l, cz) => [[0, -0.5], [0.22, -0.34], [0.42, -0.08], [0.5, 0.15], [0.4, 0.37], [0.18, 0.48], [0, 0.5], [-0.18, 0.48], [-0.4, 0.37], [-0.5, 0.15], [-0.42, -0.08], [-0.22, -0.34]].map(([x, z]) => [x * w, cz + z * l]);
+// guess 18: the wide pear-shaped mouth is rounder than the teardrop, its narrow end blunt, its wide end square to the rim
+const pear = (w, l, cz) => [[0, -0.5], [0.24, -0.44], [0.34, -0.22], [0.42, 0.02], [0.5, 0.24], [0.46, 0.42], [0.26, 0.5], [0, 0.5], [-0.26, 0.5], [-0.46, 0.42], [-0.5, 0.24], [-0.42, 0.02], [-0.34, -0.22], [-0.24, -0.44]].map(([x, z]) => [x * w, cz + z * l]);
 // guess 11: the tear strip runs from a narrow nose at the lid's middle to the rim, as wide as the opening near the rim
 const tearStrip = (w, end) => [[0, 0], [0.14, 0.12], [0.2, 0.35], [0.42, 0.55], [0.5, 0.72], [0.38, 0.9], [0.16, 0.98], [0, 1], [-0.16, 0.98], [-0.38, 0.9], [-0.5, 0.72], [-0.42, 0.55], [-0.2, 0.35], [-0.14, 0.12]].map(([x, z]) => [x * w, z * end]);
 
@@ -69,7 +71,7 @@ function lidPrint(p) {
   } else if (pullRing) {
     (opened ? holes : scores).push({ kind: "opening", poly: tearStrip(s["opening width"], lidR) });
   } else if (stayTab) {   // guess 8: the opening sits halfway between the rivet and the rim
-    const shape = lidDesign === "small oval opening" ? oval : teardrop;
+    const shape = lidDesign === "small oval opening" ? oval : lidDesign === "wide pear-shaped mouth" ? pear : teardrop;
     (opened ? holes : scores).push({ kind: "opening", poly: shape(s["opening width"], s["opening length"], lidR / 2) });
   }
   return { holes, scores };
@@ -77,8 +79,8 @@ function lidPrint(p) {
 
 // ---------- Building ----------
 
-export function build(spec, { variant, state = "sealed", damage = null, sizes = {} }) {   // sizes replace the variant's, e.g. from a slider
-  const p = plan(spec, { variant, state, sizes });
+export function build(spec, { variant, state = "sealed", damage = null, sizes = {}, picks = {}, switches = {} }) {   // sizes, picks and switches replace the variant's, e.g. from the browser
+  const p = plan(spec, { variant, state, sizes, given: { picks, switches } });
   const { r, s, stayTab, pullRing, punched, opened } = p;
   const cls = spec.classes[variant]?.class ?? "small";
   const sides = spec.shared.classTable[cls].sides[0];

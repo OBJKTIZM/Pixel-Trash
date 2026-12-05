@@ -92,6 +92,7 @@ Each guess is the smallest one that let the build go on. The code marks each one
 | 15 | How big the texture gap and the broken-edge spot are | At least 6 px between parts; a 30 px spot |
 | 16 | Tint colors and label art | Placeholders: red label, gray lid, light tab, brand letters 25 mm tall |
 | 17 | Aluminum and steel looks | Drawn the same. Looks aren't written yet. |
+| 18 | The wide pear-shaped mouth's outline (added when the browser began sending picks) | Rounder than the teardrop, blunt at the rivet, square to the rim, at the same opening width and length. No variant picks it, so only the browser shows it. |
 
 ## What failed
 

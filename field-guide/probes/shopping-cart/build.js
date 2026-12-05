@@ -41,13 +41,15 @@ function plan(s) {
   return { t, rw, L, H, gripD, handleY, handleZ, rim, floor, bl, bw, fw, back, front, casterD, wheelW, casterHalf, baseY, bumperR, frontZ, rearZ, rearX, frontX, underY };
 }
 
-export function build(spec, { variant, state = "seat folded", damage = null, sizes: picks = {} }) {
+export function build(spec, { variant, state = "seat folded", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {} }) {   // the caster wheel and finish picks look alike here (guess 29)
   const facts = spec.facts;
-  const v = resolve(facts, variant, picks);
+  const v = resolve(facts, variant, picks, { picks: chosen, switches: flipped });
   const s = v.sizes, p = plan(s);
   const named = [];
   const cls = spec.classes[variant]?.class ?? "medium";
-  const has = (name) => v.loose.includes(name) || v.fixed.includes(name);
+  // A part the spec also lists as a switch follows the switch: the bottom rack is in both lists.
+  const switchable = new Set((facts.switches || []).map((n) => String(n).split(",")[0].trim()));
+  const has = (name) => (switchable.has(name) ? v.switches.includes(name) : v.loose.includes(name) || v.fixed.includes(name));
   const wheelSides = 12;                                      // guess 15: a caster wheel takes 12 sides; tubes and wires take 6
 
   // guess 17: the block lists a coin lock for every variant. Only the prose says which carts have one, so this needs the name.
