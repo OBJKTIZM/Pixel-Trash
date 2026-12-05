@@ -23,6 +23,7 @@ Each is small and stands alone.
 Do these in this order. The panel system and the controls are built once and used everywhere after.
 
 - [ ] **Try slider and tool designs.** Make a few side by side, and let the owner pick one before more panels are built on today's.
+  - Trial page: [trials/controls.html](trials/controls.html) (2026-12-05), four sliders (A Line, today's; B Stacked; C Bar; D Scrub) and three toolsets (1 All open, today's; 2 Folding; 3 One at a time). Waiting on the owner's pick.
 - [ ] **One panel system:** drag to resize, collapse and expand, panels that stack and open out. Then move these onto it:
   - [ ] panel widths on the full page
   - [ ] the peek: drag its width; drag the height of its details section; a lower section that folds away

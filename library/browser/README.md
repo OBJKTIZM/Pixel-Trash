@@ -101,6 +101,12 @@ The plus, the name (or Enter) opens the object over the whole window. The ✕, t
 
 - **Text sizes.** Five on the peek and the full page, named at the top of `app.css`: the title, the tabs (22), a heading inside a panel (16), anything you read or press (14) and small text (12). The one exception is a name on a small gallery tile (10), which would not fit at 12.
 
+### Trials
+
+`trials/` holds pages that try designs side by side before one is built into the browser. They are not part of the browser, and go once a design is picked and built.
+
+- `trials/controls.html`: four ways to draw a slider and three ways to lay out the Shape panel's sections, all live on the beer bottle's sizes, with an outline of the bottle that follows them (backlog, phase 1). Open `/trials/controls.html` on either server.
+
 ### Objects with and without a spec
 
 - An object with a spec file shows that spec, read from the file by `build.py`, and has a dot on its picture (so far only the drink can).
