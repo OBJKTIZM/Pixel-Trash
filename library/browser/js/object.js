@@ -231,6 +231,11 @@ function pickVersion(axis, choice) {
   showPeekModel();   // the peek's picture and versions, when the full page is closed
 }
 
+// A version clicked in the picture's lineup of all versions (js/picture.js): picked as if from its tiles
+document.addEventListener('pick-version', ({ detail }) => {
+  for (const axis of ['variant', 'damage']) pickVersion(axis, detail[axis]);
+});
+
 // A long name, in the peek or on the full page, shrinks to fit its row, down to three quarters of its size;
 // past that it ends in "…".
 export function fitName(name = peek.querySelector('.peek-top .object-name')) {

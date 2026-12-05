@@ -35,6 +35,8 @@ const ICONS = {
   Grid: icon('<path d="M12 9L19.8 13.5L12 18L4.2 13.5Z M6.8 15L14.6 10.5M9.4 16.5L17.2 12M6.8 12L14.6 16.5M9.4 10.5L17.2 15"/>'),
   Spin: icon(`<g transform="translate(12 9.6) scale(.5) translate(-12 -12)"><path d="${CUBE}" vector-effect="non-scaling-stroke"/></g><path d="M5.2 13.6A8.5 3.6 0 1 0 18.8 13.6M18.8 13.6L18.9 11.2M18.8 13.6L16.6 13"/>`),
   Sizes: icon('<path d="M12 13V4M12 13L4.2 17.5M12 13L19.8 17.5M10.6 4H13.4M3.5 16.3L4.9 18.7M20.5 16.3L19.1 18.7"/>'),
+  All: icon([[7.6, 7.4], [16.4, 7.4], [7.6, 16.6], [16.4, 16.6]].map(([x, y]) =>
+    `<g transform="translate(${x} ${y}) scale(.42) translate(-12 -12)"><path d="${CUBE}" vector-effect="non-scaling-stroke"/></g>`).join('')),
   Info: icon('<circle cx="12" cy="12" r="8.5"/><path d="M12 11V16.5"/><circle class="fill" cx="12" cy="7.8" r="1"/>'),
 };
 // The view cube has no edges: its three faces, each drawn a little in from the cube's edges so a thin gap
@@ -54,6 +56,8 @@ let gridOn = true;
 let spinOn = false;
 let viewAngle = null;   // Front, Side or Top; null when turned by hand
 let infoOn = false;
+let allOn = false;      // every version with a model at once, as a lineup
+let lineupShown = null; // while the lineup shows: {shown, total}
 const nextSurface = () => SURFACES[(SURFACES.indexOf(surface) + 1) % SURFACES.length];
 const nextView = () => (viewAngle ? VIEWS[(VIEWS.indexOf(viewAngle) + 1) % VIEWS.length] : 'Front');
 
@@ -70,6 +74,7 @@ export function pictureHtml() {
       <button class="icon-tool" data-grid title="Grid" aria-label="Grid"></button>
       <button class="icon-tool view-button" data-view-step></button>
       <button class="icon-tool" data-spin title="Turn by itself" aria-label="Turn by itself"></button>
+      <button class="icon-tool" data-all title="All versions: point at one to name it, click to pick it" aria-label="All versions"></button>
     </div>
     <span class="no-picture"></span>
     <div class="picture-info"><button class="icon-tool" data-info title="Info" aria-label="Info">${ICONS.Info}</button>
@@ -90,8 +95,9 @@ export function showPicture(picture) {
   nameVersion();
   markTools();
   const mine = ++asked;
-  modelFor(state.object, state.version, shapeOf(state.object)).then(model => {
+  (allOn ? lineupModel(state.object) : modelFor(state.object, state.version, shapeOf(state.object))).then(model => {
     if (mine !== asked || picture !== current || !picture.isConnected) return;
+    lineupShown = model.lineup || null;
     picture.classList.toggle('has-model', !!model.source);
     picture.querySelector('.picture-note').replaceChildren(...(model.notes || []).map(line => Object.assign(document.createElement('span'), { textContent: line })));
     picture.querySelector('[data-info-source]').hidden = !model.notes?.length;
@@ -102,15 +108,41 @@ export function showPicture(picture) {
       if (mine !== asked || picture !== current || !picture.isConnected) return;
       const view = backToView ? { view: viewAngle } : {};
       backToView = false;
-      viewer.show(picture, model.source, event => {
+      viewer.show(picture, model.source, (event, version) => {
         if (event === 'turned') {
           viewAngle = null;
           markTools();
+        } else if (event === 'pointed') {
+          nameVersion(version || state.version);
+          return;
+        } else if (event === 'picked') {
+          // A version picked in the lineup: back to it alone (js/object.js picks it everywhere)
+          allOn = false;
+          markTools();
+          document.dispatchEvent(new CustomEvent('pick-version', { detail: { variant: version.variant, damage: version.damage } }));
+          return;
         }
         fillInfo();
       }, { surface, sizes: sizesOn, grid: gridOn, spin: spinOn, ...view });
     });
   });
+}
+
+// Every version with a model, as one lineup: a row for each variant, a column for each damage, in the look
+// and state chosen (probes build one look only). Built from the same models as the single picture.
+async function lineupModel(object) {
+  const spec = specOf(object);
+  const versions = spec.variants.flatMap((_, variant) => spec.damage.map((_, damage) =>
+    ({ object, variant, damage, look: state.version.look, state: state.version.state })));
+  const found = await Promise.all(versions.map(version => modelFor(object, version).catch(() => ({}))));
+  const entries = versions.map((version, i) => ({ version, source: found[i].source })).filter(each => each.source);
+  if (!entries.length) return { missing: 'No version has a model yet' };
+  const source = await withViewer(viewer => viewer.lineupOf(entries));
+  return {
+    source,
+    lineup: { shown: entries.length, total: versions.length },
+    notes: ['All versions with a model, a row for each variant and a column for each damage', 'Point at one to name it; click it to pick it'],
+  };
 }
 
 // The info names the version, a row each for the variant, the damage and the look (and the state, if
@@ -137,7 +169,7 @@ function markTools() {
   sizesButton.classList.toggle('on', sizesOn);
   sizesButton.setAttribute('aria-pressed', sizesOn);
 
-  for (const [selector, on, iconName] of [['[data-grid]', gridOn, 'Grid'], ['[data-spin]', spinOn, 'Spin']]) {
+  for (const [selector, on, iconName] of [['[data-grid]', gridOn, 'Grid'], ['[data-spin]', spinOn, 'Spin'], ['[data-all]', allOn, 'All']]) {
     const button = find(selector);
     button.innerHTML ||= ICONS[iconName];
     button.classList.toggle('on', on);
@@ -168,7 +200,13 @@ function fillInfo() {
   const spec = state.object && specOf(state.object);
   const rows = [];
   const row = (name, value, note = '') => rows.push(`<dt>${name}</dt><dd>${value}${note ? ` <small>${note}</small>` : ''}</dd>`);
-  if (stats && spec) {
+  if (stats && spec && lineupShown) {
+    row('Versions', `${lineupShown.shown} with a model`, `of ${lineupShown.total}`);
+    row('Triangles, all', stats.triangles.toLocaleString());
+    row('Parts, all', stats.parts);
+    const square = loadedViewer()?.gridSquare();
+    if (square) row('Grid', `${square.toLocaleString()} mm squares`);
+  } else if (stats && spec) {
     const [fewest, , most] = spec.triangleRange || [];
     const top = state.version.damage ? most * 2 : most;
     const over = spec.triangleRange && stats.triangles > top;
@@ -210,6 +248,11 @@ document.addEventListener('click', e => {
   } else if (on('[data-grid]')) {
     gridOn = !gridOn;
     loadedViewer()?.setGrid(gridOn);
+  } else if (on('[data-all]')) {
+    allOn = !allOn;
+    markTools();
+    showPicture(current);   // the lineup, or the chosen version again
+    return;
   } else if (on('[data-spin]')) {
     spinOn = !spinOn;
     loadedViewer()?.setSpin(spinOn);

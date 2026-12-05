@@ -1125,6 +1125,11 @@ a {
   cursor: grabbing;
 }
 
+/* In the lineup of all versions, a model under the pointer can be clicked to pick it */
+.viewer-canvas.over-version {
+  cursor: pointer;
+}
+
 .viewport:not(.has-model) .viewer-canvas,
 .peek-picture:not(.has-model) .viewer-canvas,
 .viewport:not(.has-model) .picture-tools,

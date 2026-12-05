@@ -180,7 +180,7 @@ function place(key, loaded, source = {}) {
   });
   const box = new THREE.Box3().setFromObject(loaded);
   const frame = source.frame && model?.frame === source.frame ? model.frameBox.clone().union(box) : box;
-  model = { key, object: loaded, fresh: !!source.fresh, frame: source.frame, frameBox: frame, meshes, box, triangles: Math.round(triangles) };
+  model = { key, object: loaded, fresh: !!source.fresh, frame: source.frame, frameBox: frame, meshes, box, triangles: Math.round(triangles), lineup: !!source.lineup };
 
   const size = box.getSize(new THREE.Vector3());
   const ground = Math.max(size.x, size.z) * 1.5;
@@ -295,7 +295,7 @@ function drawSizes() {
   sizeLines = null;
   labels.forEach(label => label.element.remove());
   labels = [];
-  if (!model || !showSizes) return;
+  if (!model || !showSizes || model.lineup) return;   // a lineup's box would measure the lineup, not a model
 
   const material = new THREE.LineBasicMaterial({ color: 0xd8d8d8, depthTest: false, transparent: true, opacity: .8 });
   sizeLines = new THREE.Group();
@@ -408,6 +408,77 @@ function drawGrid() {
 }
 
 
+// ---- All versions at once: every version that has a model, laid out on the ground, a row for each variant
+// (from front to back) and a column for each damage (from left to right), all at once, to turn and compare.
+// Each stands on its own spot, far enough from the next that none touch. It is shown like any model: the
+// surfaces, the grid and the turning all work on it. Pointing at one names it; a click picks it (js/picture.js).
+
+// "entries": [{version, source}], in the order to lay out. Each source is loaded as for one model, and copied,
+// since the same model may be in the picture too.
+export function lineupOf(entries) {
+  const keyOf = source => (typeof source === 'string' ? source : source.key);
+  return {
+    key: 'lineup:' + entries.map(each => keyOf(each.source)).join('|'),
+    lineup: true,
+    make: async () => {
+      const loaded = await Promise.all(entries.map(each => load(each.source).then(copyOf, () => null)));
+      const placed = entries.map((each, i) => ({ ...each, copy: loaded[i] })).filter(each => each.copy);
+      const boxes = placed.map(each => new THREE.Box3().setFromObject(each.copy));
+      const widest = Math.max(...boxes.map(box => box.max.x - box.min.x), .01);
+      const deepest = Math.max(...boxes.map(box => box.max.z - box.min.z), .01);
+      const columns = [...new Set(placed.map(each => each.version.damage))].sort((a, b) => a - b);
+      const rows = [...new Set(placed.map(each => each.version.variant))].sort((a, b) => a - b);
+      const group = new THREE.Group();
+      placed.forEach((each, i) => {
+        const box = boxes[i], center = box.getCenter(new THREE.Vector3());
+        const x = (columns.indexOf(each.version.damage) - (columns.length - 1) / 2) * widest * 1.6;
+        const z = ((rows.length - 1) / 2 - rows.indexOf(each.version.variant)) * deepest * 2;
+        each.copy.position.add(new THREE.Vector3(x - center.x, -box.min.y, z - center.z));   // from wherever it stood
+        each.copy.userData.version = each.version;
+        group.add(each.copy);
+      });
+      return group;
+    },
+  };
+}
+
+// A copy of a loaded model, drawn as it was loaded. Its wires are left behind (they are made again for the
+// copy), and so is what three.js would copy of its notes, which can't be copied: the original's own material
+// is given back to each part.
+function copyOf(original) {
+  const wires = [];
+  original.traverse(part => { if (part.userData.wire) wires.push([part, part.userData.wire]); });
+  wires.forEach(([, wire]) => wire.removeFromParent());
+  const parts = [], notes = [];
+  original.traverse(part => {
+    parts.push(part);
+    notes.push(part.userData);
+    part.userData = {};
+  });
+  const copy = original.clone();
+  parts.forEach((part, i) => { part.userData = notes[i]; });
+  wires.forEach(([part, wire]) => part.add(wire));
+  let i = 0;
+  copy.traverse(part => {
+    const from = parts[i++];
+    if (part.isMesh) part.material = from.userData.material ?? from.material;
+  });
+  return copy;
+}
+
+// The version under the pointer, in a lineup: the nearest model the pointer is over, or null.
+const ray = new THREE.Raycaster(), pointer = new THREE.Vector2();
+function versionAt(e) {
+  if (!model?.lineup) return null;
+  const box = renderer.domElement.getBoundingClientRect();
+  pointer.set((e.clientX - box.left) / box.width * 2 - 1, -(e.clientY - box.top) / box.height * 2 + 1);
+  ray.setFromCamera(pointer, camera);
+  let part = ray.intersectObjects(model.meshes, false)[0]?.object;
+  while (part && !part.userData.version) part = part.parent;
+  return part?.userData.version ?? null;
+}
+
+
 // How far apart two lines are on the screen, in px: 0 if they cross.
 function apart(a, b, c, d) {
   const side = (p, q, r) => Math.sign((q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x));
@@ -423,12 +494,23 @@ function apart(a, b, c, d) {
 // ---- Turning it by hand: drag to turn, wheel or pinch to come closer
 
 function turnByHand(canvas) {
+  let pressedAt = null, pointedAt = null;
   canvas.addEventListener('pointerdown', e => {
     dragging = { x: e.clientX, y: e.clientY };
+    pressedAt = { x: e.clientX, y: e.clientY };
     try { canvas.setPointerCapture(e.pointerId); } catch {}   // a pointer that is already gone
   });
   canvas.addEventListener('pointermove', e => {
-    if (!dragging) return;
+    if (!dragging) {
+      // In a lineup, pointing at a version names it
+      const version = versionAt(e);
+      if (version !== pointedAt) {
+        pointedAt = version;
+        canvas.classList.toggle('over-version', !!version);
+        onChange('pointed', version);
+      }
+      return;
+    }
     aim.yaw -= (e.clientX - dragging.x) * .4;
     aim.pitch = Math.max(-89.9, Math.min(89.9, aim.pitch + (e.clientY - dragging.y) * .4));
     dragging = { x: e.clientX, y: e.clientY };
@@ -439,7 +521,19 @@ function turnByHand(canvas) {
     wake();
   });
   const stop = () => { dragging = null; };
-  canvas.addEventListener('pointerup', stop);
+  canvas.addEventListener('pointerup', e => {
+    // A click that didn't turn it, on a version in a lineup, picks that version
+    const still = pressedAt && Math.hypot(e.clientX - pressedAt.x, e.clientY - pressedAt.y) < 4;
+    pressedAt = null;
+    stop();
+    const version = still && versionAt(e);
+    if (version) onChange('picked', version);
+  });
+  canvas.addEventListener('pointerleave', () => {
+    if (pointedAt) onChange('pointed', null);
+    pointedAt = null;
+    canvas.classList.remove('over-version');
+  });
   canvas.addEventListener('pointercancel', stop);
   canvas.addEventListener('wheel', e => {
     e.preventDefault();

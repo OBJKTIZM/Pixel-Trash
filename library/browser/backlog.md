@@ -32,7 +32,7 @@ Do these in this order. The panel system and the controls are built once and use
 
 ## Phase 2: features on the foundations
 
-- [ ] **All variations:** a toggle that shows every version of the object at once.
+- [x] **All variations:** a toggle that shows every version of the object at once. Built 2026-12-05: *All versions* in the picture's tools, a lineup with a row for each variant and a column for each damage; point to name one, click to pick it. Only versions with a model show, and probes build one look, so looks aren't lined up.
 - [ ] **Click to edit:** click a piece of the model and the Shape panel opens at its sliders. *Waits on:* named parts in the models (specs).
 - [ ] **Export, one system:** rework the Export tab, and add export to the picture, both using the same code. *Waits on:* the export definition (specs).
 - [ ] **Texture panel (first version):** look at an object's textures, built so editing can be added later. Basic for now. *Waits on:* the texture fields (specs).
