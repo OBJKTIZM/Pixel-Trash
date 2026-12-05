@@ -1,0 +1,129 @@
+place,zone,object,scatter,variants,aftermath,elsewhere,why,also_called
+trailer park,under and around,mobile home skirting,dozens,vinyl panel;metal panel;faux stone panel;access panel,1,junkyard;landfill,Panels close in the gap under every trailer,underpinning
+trailer park,under and around,skirting vent,few,louvered;round,1,junkyard,Lets air into the crawl space,foundation vent
+trailer park,under and around,skirting track,few,top rail;bottom rail,1,junkyard;landfill,Channel that holds the skirting panels,J-channel
+trailer park,under and around,wood lattice,few,diamond;square,1,suburban house;park;junkyard,Cheap skirting and step trim,lattice panel
+trailer park,under and around,foam board,few,,1,construction site;suburban house;landfill,Rigid insulation pushed behind skirting,rigid insulation
+trailer park,under and around,hay bale,few,,2,farm;survivor camp,Stacked against skirting to block winter wind,straw bale
+trailer park,under and around,wire mesh roll,few,chicken wire;hardware cloth,1,farm;construction site;suburban house,Nailed along the skirting to keep animals out,
+trailer park,under and around,underbelly sheet,few,,2,junkyard,Torn bottom cover sagging from the floor,bottom board;belly wrap
+trailer park,under and around,insulation roll,few,,1,construction site;suburban house;landfill,Spare batts shoved into the crawl space,
+trailer park,under and around,insulation clump,dozens,,2,suburban house;apartment block;construction site;landfill,Pulled from the belly by animals,
+trailer park,under and around,plastic sheeting,few,,1,construction site;survivor camp;refugee camp,Vapor barrier laid on the crawl space dirt,vapor barrier;poly sheet
+trailer park,under and around,leveling jack,dozens,screw jack;steel pier,1,campground;junkyard,Holds the frame level on its piers,pier jack
+trailer park,under and around,cinder block,dozens,full block;half block;cap block,1,suburban house;construction site;junkyard;survivor camp;farm,Stacked into piers under the frame,concrete block;CMU
+trailer park,under and around,pier pad,dozens,concrete;plastic,1,construction site,Footing under each block pier,footing pad;ABS pad
+trailer park,under and around,wood shim,dozens,,1,construction site;suburban house,Wedged between pier and frame,shim
+trailer park,under and around,cribbing block,few,,1,junkyard;construction site;gas station,Timber stacked when the trailer was set,cribbing
+trailer park,under and around,brick,few,,1,suburban house;construction site;junkyard;landfill,Used to prop and patch,
+trailer park,under and around,railroad tie,few,,1,rail yard;farm;junkyard,Old ties used as supports and edging,
+trailer park,under and around,concrete chunk,few,,2,construction site;downtown street;landfill;junkyard,Broken pad and pier pieces,
+trailer park,under and around,ground anchor,dozens,auger anchor;slab anchor,1,campground,Strapped to the frame against wind,tie-down anchor
+trailer park,under and around,bottle jack,one,,1,junkyard;gas station;farm,Used to lift the trailer for leveling,hydraulic jack
+trailer park,under and around,tongue jack,one,crank;swivel,1,junkyard;campground;farm,Leftover from towing the home in,trailer jack;A-frame jack
+trailer park,under and around,trailer hitch,one,A-frame tongue;coupler,2,junkyard;campground;farm,Tow tongue left on or cut off,hitch
+trailer park,under and around,axle,few,,2,junkyard;highway,Running gear left under after setup,
+trailer park,under and around,trailer wheel,few,,2,junkyard;campground;farm,Wheels pulled and left by the trailer,
+trailer park,under and around,car tire,dozens,,2,junkyard;landfill;gas station;highway;farm;suburban house,Shoved underneath or weighing down tarps,tire
+trailer park,under and around,propane tank,few,upright cylinder;horizontal tank,2,suburban house;farm;campground;gas station;survivor camp,Feeds the furnace stove and water heater,LP tank
+trailer park,under and around,gas regulator,few,,1,suburban house;farm;campground,Bolted to the propane line,
+trailer park,under and around,gas meter,one,,1,suburban house;apartment block;main street shops,Natural gas hookup beside the trailer,
+trailer park,under and around,heating oil tank,one,,1,suburban house;farm,Oval tank on legs for oil heat,fuel oil tank
+trailer park,under and around,copper pipe,few,rigid;soft coil,2,suburban house;construction site;junkyard,Gas and water lines scavengers cut out,
+trailer park,under and around,power pedestal,one,,1,campground;harbor,Park power post with meter and breakers,meter pedestal
+trailer park,under and around,electric meter box,one,,1,suburban house;apartment block;farm;main street shops,Meter on a post or the trailer side,meter base
+trailer park,under and around,breaker box,one,,1,suburban house;apartment block;farm;campground,Outdoor disconnect beside the meter,disconnect box
+trailer park,under and around,power cord,one,,1,campground;junkyard,Heavy feeder cord from post to trailer,shore power cord
+trailer park,under and around,conduit,few,,1,suburban house;construction site;factory,Carries wires up from the ground,
+trailer park,under and around,ground rod,one,,1,suburban house;farm;utility works,Grounds the power and phone service,grounding rod
+trailer park,under and around,extension cord,few,,2,suburban house;campground;construction site;survivor camp,Run from a generator once the grid fails,
+trailer park,under and around,stripped wire tangle,few,,2,junkyard;suburban house;construction site;utility works;landfill,Copper pulled from under the trailer for scrap,
+trailer park,under and around,telephone terminal box,one,,1,suburban house;apartment block;farm,Phone line ends on the trailer side,phone box;network interface
+trailer park,under and around,utility pedestal,few,,1,suburban house;apartment block,Green box for phone and cable lines,cable pedestal
+trailer park,under and around,coaxial cable,few,,1,suburban house;apartment block;motel,Cable TV line stapled along the skirting,coax
+trailer park,under and around,satellite dish,one,small dish;large mesh dish,1,suburban house;farm;motel;apartment block,On a post beside the trailer,dish
+trailer park,under and around,rooftop TV antenna,one,,1,suburban house;farm,Mast strapped to the trailer's side,TV antenna
+trailer park,under and around,water meter,one,,1,suburban house;apartment block,Meter pit at the water hookup,
+trailer park,under and around,yard hydrant,one,,1,farm;campground,Tall standpipe at the water hookup,frost-free hydrant;standpipe
+trailer park,under and around,faucet,few,hose bib,1,suburban house;farm;campground,Spigot on the riser or the trailer side,spigot
+trailer park,under and around,PVC pipe,few,,1,suburban house;construction site;farm;landfill,Water line up from the ground,
+trailer park,under and around,pipe elbow,dozens,,1,suburban house;construction site;junkyard,Fittings on every hookup,
+trailer park,under and around,flexible hose,few,,1,suburban house;apartment block;campground,Short water hookup line,supply line
+trailer park,under and around,heat tape,few,,1,suburban house;farm,Wrapped on pipes so they don't freeze,pipe heat cable
+trailer park,under and around,foam pipe sleeve,few,,1,suburban house;construction site,Insulation slit over the water line,pipe insulation
+trailer park,under and around,sewer pipe,few,,1,suburban house;construction site;landfill,Drain line from trailer to ground,drain pipe
+trailer park,under and around,sewer hose,one,,1,campground;junkyard,Flexible drain hookup,
+trailer park,under and around,sewer cleanout,one,,1,suburban house;apartment block;campground,Capped pipe stub at the sewer hookup,cleanout
+trailer park,under and around,septic tank lid,one,,1,suburban house;farm;campground,Older parks run on septic,
+trailer park,under and around,flexible duct,few,,1,suburban house;construction site;landfill,Crossover duct under the floor,flex duct;crossover duct
+trailer park,under and around,dryer vent hood,one,,1,suburban house;apartment block,Dryer exhaust through the skirting,dryer vent
+trailer park,under and around,outdoor condenser unit,one,,2,suburban house;apartment block;main street shops;junkyard,Air conditioner pad beside the trailer,AC unit;heat pump
+trailer park,under and around,stovepipe,one,straight;elbow,2,survivor camp;farm;campground;refugee camp,Run out a window for a wood stove,flue pipe
+trailer park,under and around,water heater,one,,2,suburban house;apartment block;junkyard;landfill,Old unit dragged out and left,
+trailer park,under and around,portable generator,one,,2,suburban house;construction site;campground;survivor camp;farm,Power once the grid fails,generator
+trailer park,under and around,fuel can,few,,2,suburban house;gas station;farm;survivor camp;highway,Fuel for the generator,gas can
+trailer park,under and around,solar panel,few,,2,suburban house;survivor camp;farm;campground,Leaned against the trailer after the grid fails,
+trailer park,under and around,car battery,few,,2,junkyard;gas station;survivor camp;highway,Stores power for lights,
+trailer park,under and around,battery bank,one,,2,survivor camp;fallout shelter;farm,Batteries wired together under the floor,
+trailer park,under and around,inverter,one,,2,survivor camp;campground;fallout shelter,Turns battery power into house power,power inverter
+trailer park,under and around,jumper cables,one,,2,gas station;highway;parking lot;junkyard,Used to wire batteries together,booster cables
+trailer park,under and around,rain barrel,few,,2,suburban house;farm;survivor camp,Catches water off the roof,
+trailer park,under and around,plastic drum,few,,2,farm;survivor camp;refugee camp;factory;warehouse,Water storage beside the trailer,blue barrel
+trailer park,under and around,oil drum,few,,2,junkyard;farm;factory;survivor camp;gas station,Fuel or water storage,steel drum
+trailer park,under and around,intermediate bulk tank,one,,2,farm;factory;warehouse;survivor camp,Water tote set by the trailer,IBC tote
+trailer park,under and around,water tank,one,,2,farm;survivor camp;refugee camp;fallout shelter,Holds water once the taps stop,
+trailer park,under and around,gutter,few,,1,suburban house;junkyard;landfill,Fallen from the trailer edge,
+trailer park,under and around,downspout,few,,1,suburban house;junkyard;landfill,Bent and lying at the trailer corner,
+trailer park,under and around,sheet metal panel,few,,2,junkyard;construction site;survivor camp;landfill,Patches holes in the skirting,
+trailer park,under and around,corrugated panel,few,,2,junkyard;construction site;farm;survivor camp,Stored under or used as skirting,
+trailer park,under and around,plywood sheet,few,,2,suburban house;construction site;junkyard;survivor camp,Patches skirting and stored underneath,
+trailer park,under and around,ladder,one,,1,suburban house;construction site;farm,Laid along the trailer side,
+trailer park,under and around,tarp,few,,2,suburban house;campground;survivor camp;refugee camp;construction site,Covers stored things beside the trailer,
+trailer park,under and around,plastic tote,few,,1,suburban house;apartment block;warehouse,Storage shoved under the trailer,storage tub
+trailer park,under and around,cardboard box,few,,1,suburban house;warehouse;landfill;supermarket,Soggy storage boxes under the floor,
+trailer park,under and around,milk crate,few,,1,suburban house;supermarket;survivor camp;landfill,Used as a step or storage,
+trailer park,under and around,five-gallon bucket,few,,2,suburban house;construction site;farm;survivor camp,Catches drips and holds junk,
+trailer park,under and around,motor oil bottle,few,,1,gas station;suburban house;junkyard;landfill,Used oil stashed under the trailer,
+trailer park,under and around,antifreeze jug,few,,1,gas station;suburban house;junkyard;landfill,Used to winterize water lines,
+trailer park,under and around,aerosol can,few,,1,suburban house;construction site;landfill,Spray foam used to plug gaps,spray can
+trailer park,under and around,duct tape roll,few,,2,suburban house;survivor camp;construction site,Patches ducts and skirting,
+trailer park,under and around,zip tie,dozens,,1,suburban house;construction site,Holds cables and skirting together,cable tie
+trailer park,under and around,creeper,one,,1,gas station;junkyard,Rolled under the trailer for repairs,mechanic creeper
+trailer park,under and around,work light,one,,1,suburban house;gas station;construction site;junkyard,Clamped up for crawl space work,trouble light
+trailer park,under and around,wrench,few,pipe wrench;adjustable,1,suburban house;gas station;junkyard;construction site,Dropped during hookup repairs,
+trailer park,under and around,bait station,few,,1,apartment block;supermarket;warehouse;diner and fast food;factory,Rodent poison box along the skirting,rat bait box
+trailer park,under and around,animal trap,few,cage trap;snare,2,farm;campground;survivor camp,Catches animals under the trailer,
+trailer park,under and around,tie-out stake,one,,1,suburban house;campground,Dog tie-out beside the trailer,dog stake
+trailer park,under and around,sandbag,few,,2,military checkpoint;harbor;survivor camp;construction site,Holds down tarps or stops flooding,
+trailer park,under and around,lockbox,one,,2,suburban house;survivor camp;fallout shelter,Valuables hidden under the floor,cash box
+trailer park,under and around,ammo can,one,,3,military base;survivor camp;fallout shelter;military checkpoint,Stash buried or hidden under the trailer,
+trailer park,under and around,tin can alarm line,few,,3,survivor camp;refugee camp;military checkpoint,Strung around the trailer to warn of intruders,can alarm
+trailer park,under and around,shell casing,dozens,,3,military checkpoint;police station;survivor camp;highway;military base,Left from defending the trailer,brass
+trailer park,under and around,crumpled sheet metal,few,,2,junkyard;landfill;highway;construction site,Skirting torn by storms,
+trailer park,under and around,melted plastic lump,few,,2,junkyard;landfill;survivor camp,Vinyl skirting melted in a fire,
+trailer park,under and around,charred timber,few,,2,suburban house;junkyard;survivor camp;landfill,Burnt framing from a trailer fire,
+trailer park,under and around,scrap pipe,few,,2,junkyard;construction site;landfill;factory,Pipe cut out by scavengers,
+trailer park,under and around,dead raccoon,one,,2,suburban house;highway;campground;farm;landfill,Animals crawl under trailers to die,
+trailer park,under and around,dead rat,few,,2,apartment block;supermarket;landfill;diner and fast food,Rats nest in crawl spaces,
+trailer park,under and around,dead snake,one,,2,farm;campground;park,Snakes shelter in crawl spaces,
+trailer park,under and around,snake skin,few,,1,farm;campground;park,Shed in the cool crawl space,
+trailer park,under and around,rodent nest,few,,2,suburban house;apartment block;farm;warehouse,Built from torn insulation,
+trailer park,under and around,bird nest,few,,1,suburban house;farm;park,In vents and pipe gaps,
+trailer park,under and around,wasp nest,few,paper nest;mud dauber nest,1,suburban house;farm;park;campground,Under the floor edge and in vents,hornet nest
+trailer park,under and around,cobweb,dozens,,2,suburban house;warehouse;farm;fallout shelter,Fills the crawl space,spider web
+trailer park,under and around,animal skull,one,,2,farm;campground;landfill,Dragged under by dogs or coyotes,
+trailer park,under and around,dead leaves,dozens,,1,suburban house;park;campground,Blown against the skirting,
+trailer park,under and around,tumbleweed,few,,2,highway;farm;junkyard;landfill,Blown against the skirting,
+trailer park,under and around,weed clump,dozens,,1,suburban house;junkyard;highway;park,Grows along the skirting,
+trailer park,under and around,vine tangle,few,,2,suburban house;junkyard;park,Climbs the skirting once nobody cuts it,
+trailer park,under and around,cut branch,few,,1,suburban house;park;campground,Fallen in storms against the trailer,fallen branch
+trailer park,under and around,filled trash bag,few,,2,suburban house;apartment block;landfill;downtown street;motel,Shoved under the trailer when pickup stops,
+trailer park,under and around,plastic shopping bag,dozens,,1,supermarket;landfill;highway;parking lot,Blown in and snagged on skirting,
+trailer park,under and around,drink can,dozens,,1,gas station;highway;parking lot;landfill,Tossed under the trailer,
+trailer park,under and around,beer bottle,dozens,,1,main street shops;park;highway;landfill,Tossed under the trailer,
+trailer park,under and around,food can,few,,2,suburban house;survivor camp;landfill,Thrown out the door after the collapse,
+trailer park,under and around,cigarette butt,dozens,,1,parking lot;downtown street;gas station;highway,Flicked off the steps,
+trailer park,under and around,glass shard,dozens,,2,downtown street;landfill;junkyard;suburban house,Broken bottles and windows,
+trailer park,under and around,metal fragment,dozens,,2,junkyard;landfill;construction site,Bits of skirting and trim,
+trailer park,under and around,plastic fragment,dozens,,2,landfill;junkyard;highway,Broken vinyl skirting,
+trailer park,under and around,nail,dozens,,1,construction site;suburban house;junkyard,Dropped while patching skirting,

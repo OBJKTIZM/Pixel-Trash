@@ -1,0 +1,149 @@
+place,zone,object,scatter,variants,aftermath,elsewhere,why,also_called
+trailer park,porch and yard,portable steps,one,wood;metal grate;fiberglass,1,construction site;campground;junkyard,Steps up to every trailer door,trailer steps;porch steps
+trailer park,porch and yard,iron railing,few,straight;stair,1,suburban house;apartment block;downtown street;junkyard,Handrail beside the steps,handrail
+trailer park,porch and yard,awning,one,metal patio cover;fabric roll-out,1,suburban house;motel;campground;main street shops,Shade over the porch and door,patio cover
+trailer park,porch and yard,screen door,one,aluminum storm;wood,1,suburban house;motel;farm;junkyard,Outer door on the front of the trailer,storm door
+trailer park,porch and yard,wood lattice,few,,1,suburban house;park;junkyard,Privacy screen around the deck,lattice panel
+trailer park,porch and yard,picket fence panel,few,,1,suburban house;church and cemetery;farm,Low fence around a lot,
+trailer park,porch and yard,chain-link panel,few,,1,suburban house;junkyard;school;park;construction site,Yard fence and dog run,
+trailer park,porch and yard,garden gate,one,wood;chain-link;wire,1,suburban house;farm;park,Gate into a fenced lot,
+trailer park,porch and yard,barbed wire coil,one,,2,farm;military checkpoint;survivor camp;junkyard,Strung along the fence after the collapse,
+trailer park,porch and yard,wheeled trash bin,few,,1,suburban house;apartment block;school;office building;landfill,Curbside bin beside every trailer,garbage cart;wheelie bin
+trailer park,porch and yard,metal trash can,few,,1,suburban house;downtown street;park;junkyard;survivor camp,Old can with a lid by the steps,garbage can
+trailer park,porch and yard,rocking chair,one,,1,suburban house;farm;diner and fast food,Porch rocker by the door,porch rocker
+trailer park,porch and yard,porch glider,one,,1,suburban house;farm;motel,Metal seat that rocks on a frame,glider
+trailer park,porch and yard,porch swing,one,,1,suburban house;farm,Hung from the porch roof or a frame,
+trailer park,porch and yard,lawn chair,few,webbed folding;chaise lounge;vinyl strap,2,suburban house;park;campground;stadium;junkyard;survivor camp,Seats on every porch and lawn,folding lawn chair
+trailer park,porch and yard,stacking plastic chair,few,,1,suburban house;park;diner and fast food;refugee camp;survivor camp;campground,Cheap white chairs on the deck,patio chair;monobloc chair
+trailer park,porch and yard,adirondack chair,few,,1,suburban house;campground;park,Wide slatted chair on the lawn,
+trailer park,porch and yard,camp chair,few,,1,campground;stadium;survivor camp;park,Folding chair by the fire pit,folding camp chair
+trailer park,porch and yard,patio table,one,glass top;resin;wrought iron,1,suburban house;motel;diner and fast food;park,Deck table with an umbrella hole,
+trailer park,porch and yard,patio umbrella,one,market;tilt,1,suburban house;motel;diner and fast food,Shade over the patio table,
+trailer park,porch and yard,picnic table,one,,1,park;campground;school;suburban house;highway,Wood table for meals outside,
+trailer park,porch and yard,pop-up canopy,one,,1,park;campground;stadium;refugee camp;suburban house,Shade for parties and yard sales,canopy tent
+trailer park,porch and yard,hammock,one,,1,suburban house;campground;survivor camp,Strung between posts or trees,
+trailer park,porch and yard,kettle grill,one,,1,suburban house;apartment block;park;campground;survivor camp,Charcoal grill by the steps,
+trailer park,porch and yard,gas grill,one,,1,suburban house;apartment block;campground,Propane grill on the deck,
+trailer park,porch and yard,smoker,one,offset barrel;upright,1,suburban house;farm;campground,Slow cooking outside,
+trailer park,porch and yard,fire pit,one,steel bowl;tire rim,2,suburban house;campground;park;survivor camp;refugee camp,Evening fires in the yard,firepit
+trailer park,porch and yard,burn barrel,one,,2,junkyard;farm;survivor camp;refugee camp;construction site,Burning trash out back,burn drum
+trailer park,porch and yard,turkey fryer,one,,1,suburban house;farm,Pot and burner for holiday frying,
+trailer park,porch and yard,propane tank,few,,1,suburban house;gas station;campground;farm;survivor camp,Fuel for the grill,
+trailer park,porch and yard,charcoal bag,few,,1,suburban house;supermarket;gas station;campground;park,Beside the grill,
+trailer park,porch and yard,grill grate,one,,2,suburban house;park;campground;survivor camp;junkyard,Pulled off a grill to cook over a fire,
+trailer park,porch and yard,cooler,few,hard;soft,1,suburban house;campground;park;stadium;harbor;survivor camp,Drinks on the porch,ice chest
+trailer park,porch and yard,bug zapper,one,,1,suburban house;campground;farm;motel,Hanging by the porch light,
+trailer park,porch and yard,tiki torch,few,,1,suburban house;campground;park,Lining the yard for evenings,
+trailer park,porch and yard,solar garden light,dozens,,1,suburban house;park;church and cemetery,Stuck in the ground along the walk,solar path light
+trailer park,porch and yard,floodlight,one,single;twin head,1,suburban house;warehouse;parking lot;junkyard,Motion light over the yard,security light
+trailer park,porch and yard,wall sconce,one,,1,suburban house;apartment block;motel;office building,Porch light by the door,porch light
+trailer park,porch and yard,string lights,few,,1,suburban house;diner and fast food;park;campground,Hung along the awning,party lights
+trailer park,porch and yard,satellite dish,one,,1,suburban house;apartment block;motel;main street shops,On a pole or on the trailer roof,
+trailer park,porch and yard,house flag,one,bracket pole;garden stand,1,suburban house;apartment block;farm,Flag on a bracket by the door,porch flag;garden flag
+trailer park,porch and yard,doormat,one,,1,suburban house;apartment block;motel,In front of the door,
+trailer park,porch and yard,wind chime,few,,1,suburban house;church and cemetery;farm,Hanging from the awning,
+trailer park,porch and yard,plastic tote,few,,2,suburban house;apartment block;warehouse;survivor camp;refugee camp,Overflow storage on the porch,storage tote
+trailer park,porch and yard,boombox,one,,1,suburban house;apartment block;park;campground,Music on the porch,
+trailer park,porch and yard,extension cord,few,,1,suburban house;construction site;campground;survivor camp,Run out the door to the yard,
+trailer park,porch and yard,ashtray,few,,1,suburban house;diner and fast food;motel;main street shops,On the porch rail,
+trailer park,porch and yard,cigarette butt,dozens,,1,downtown street;parking lot;gas station;highway;motel;park,Ground out on the steps,
+trailer park,porch and yard,cigarette pack,few,,1,gas station;parking lot;downtown street;highway,Crushed on the porch,
+trailer park,porch and yard,drink can,dozens,,1,suburban house;park;parking lot;highway;landfill;junkyard,Empties around the cooler,beer can;soda can
+trailer park,porch and yard,beer bottle,dozens,,1,suburban house;park;parking lot;downtown street;landfill,Empties along the steps,
+trailer park,porch and yard,plastic drink bottle,dozens,,1,suburban house;park;gas station;highway;parking lot;landfill,Litter in the grass,water bottle
+trailer park,porch and yard,chip bag,few,,1,suburban house;gas station;park;parking lot;landfill,Snack litter blown into the yard,
+trailer park,porch and yard,ice pop stick,dozens,,1,park;school;suburban house;campground,Summer treats eaten on the steps,popsicle stick
+trailer park,porch and yard,bottle cap,dozens,,1,park;parking lot;diner and fast food;downtown street;landfill,Popped off on the porch,
+trailer park,porch and yard,plastic shopping bag,dozens,,1,suburban house;supermarket;parking lot;landfill;highway,Snagged on the fence,
+trailer park,porch and yard,filled trash bag,few,,2,suburban house;apartment block;downtown street;landfill;survivor camp;junkyard,Set out and never collected,garbage bag
+trailer park,porch and yard,cardboard box,few,,1,suburban house;apartment block;warehouse;supermarket;landfill,Delivery left on the steps,shipping box
+trailer park,porch and yard,flyer,few,,1,suburban house;apartment block;downtown street;main street shops,Stuck in the screen door,
+trailer park,porch and yard,clothesline,one,T-post pair;rotary;pulley line,1,suburban house;apartment block;farm;refugee camp;survivor camp,Drying laundry in the yard,washing line
+trailer park,porch and yard,clothespin,dozens,spring;peg,1,suburban house;apartment block;farm;survivor camp,Still pinned along the line,
+trailer park,porch and yard,laundry basket,one,,1,suburban house;apartment block;main street shops,Carrying wash out to the line,
+trailer park,porch and yard,drying rack,one,,1,suburban house;apartment block;refugee camp,Folding rack on the deck,clothes horse
+trailer park,porch and yard,bedsheet,few,,1,suburban house;apartment block;motel;hospital;refugee camp,Left hanging on the line,sheet
+trailer park,porch and yard,wash tub,one,,2,farm;survivor camp;refugee camp;suburban house,Washing by hand after the power failed,galvanized tub
+trailer park,porch and yard,washboard,one,,2,farm;survivor camp;refugee camp,Back to scrubbing clothes by hand,scrub board
+trailer park,porch and yard,garden hose,one,,1,suburban house;farm;gas station;park,Coiled by the spigot,
+trailer park,porch and yard,sprinkler,one,oscillating;rotary,1,suburban house;park;school;farm,Watering the lawn,
+trailer park,porch and yard,watering can,one,,1,suburban house;farm;church and cemetery,For the potted flowers,
+trailer park,porch and yard,flowerpot,few,,1,suburban house;apartment block;motel;main street shops,Flowers on the steps,plant pot
+trailer park,porch and yard,hanging planter,few,,1,suburban house;motel;main street shops,Hung from the awning,hanging basket
+trailer park,porch and yard,planter box,few,window box;raised bed,1,suburban house;apartment block;farm;survivor camp,Small garden beside the trailer,
+trailer park,porch and yard,tire planter,few,,1,suburban house;farm;junkyard,Painted tire full of flowers,
+trailer park,porch and yard,dead houseplant,few,,2,suburban house;apartment block;office building;motel,Potted plant left to die on the porch,
+trailer park,porch and yard,tomato cage,few,,1,suburban house;farm;survivor camp,Holding up the garden,
+trailer park,porch and yard,trellis,one,,1,suburban house;farm;park,Vines up the side of the trailer,
+trailer park,porch and yard,small greenhouse frame,one,,2,suburban house;farm;survivor camp,Growing food after the collapse,
+trailer park,porch and yard,compost bin,one,,1,suburban house;farm;survivor camp,Kitchen scraps out back,
+trailer park,porch and yard,rain barrel,one,,2,suburban house;farm;survivor camp;refugee camp,Catching water off the roof,
+trailer park,porch and yard,seed packet,few,,1,suburban house;farm;supermarket;main street shops;survivor camp,Saved for planting,
+trailer park,porch and yard,rake,one,leaf;bow,1,suburban house;farm;park;school,Leaning on the trailer,
+trailer park,porch and yard,shovel,one,spade;snow,1,suburban house;farm;construction site;survivor camp,Yard work and snow,
+trailer park,porch and yard,wheelbarrow,one,,1,suburban house;farm;construction site;junkyard,Hauling dirt and firewood,
+trailer park,porch and yard,push mower,one,,1,suburban house;park;school,Mowing the lot,lawn mower
+trailer park,porch and yard,fuel can,one,,2,suburban house;gas station;farm;highway;survivor camp,Gas for the mower,gas can
+trailer park,porch and yard,weed clump,dozens,,2,suburban house;parking lot;highway;downtown street,Weeds through the deck boards,
+trailer park,porch and yard,cut branch,few,,2,suburban house;park;highway;campground,Storm fall nobody cleared,
+trailer park,porch and yard,plastic flamingo,few,,1,suburban house;motel,Classic lawn ornament,pink flamingo
+trailer park,porch and yard,garden gnome,few,,1,suburban house,Lawn ornament by the steps,
+trailer park,porch and yard,birdbath,one,,1,suburban house;church and cemetery;park,Centerpiece of the yard,bird bath
+trailer park,porch and yard,bird feeder,few,tube;house;hummingbird,1,suburban house;park;farm,Hung from the awning,
+trailer park,porch and yard,birdhouse,one,,1,suburban house;farm;park,On a post in the yard,
+trailer park,porch and yard,pinwheel,few,,1,suburban house;church and cemetery,Spinning in the flower bed,
+trailer park,porch and yard,concrete goose,one,,1,suburban house;farm,Dressed for the season on the step,porch goose
+trailer park,porch and yard,lawn deer,one,,1,suburban house;farm,Deer statue in the yard,deer statue
+trailer park,porch and yard,scrap metal sculpture,one,,1,junkyard;suburban house;survivor camp,Welded yard art,yard art
+trailer park,porch and yard,blow mold,few,figure;candle;nativity piece,1,suburban house;church and cemetery,Lit plastic holiday figure on the lawn,plastic yard figure
+trailer park,porch and yard,yard inflatable,one,,1,suburban house;apartment block;main street shops,Deflated holiday decoration on the lawn,inflatable decoration
+trailer park,porch and yard,pumpkin,few,,1,suburban house;farm;supermarket,Rotting on the steps,
+trailer park,porch and yard,yard sign,few,wire stake;post mounted,1,suburban house;main street shops;downtown street,Signs stuck in the lawn,lawn sign
+trailer park,porch and yard,doghouse,one,,1,suburban house;farm,Beside the trailer,
+trailer park,porch and yard,food bowl,few,,1,suburban house;apartment block;farm,Pet bowl on the porch,dog bowl
+trailer park,porch and yard,tie-out stake,one,,1,suburban house;campground;farm,Corkscrew stake with a chain,tie-out
+trailer park,porch and yard,chicken coop,one,,2,farm;suburban house;survivor camp,Backyard hens for eggs,
+trailer park,porch and yard,swing set,one,,1,suburban house;park;school,Backyard play set,
+trailer park,porch and yard,slide,one,,1,suburban house;park;school,Plastic slide in the yard,
+trailer park,porch and yard,trampoline,one,,1,suburban house,Backyard trampoline,
+trailer park,porch and yard,kiddie pool,one,,1,suburban house;apartment block,Hard plastic pool full of rainwater,wading pool
+trailer park,porch and yard,above-ground pool panel,few,,2,suburban house;junkyard;landfill,Walls of a collapsed backyard pool,
+trailer park,porch and yard,pool float,few,,1,suburban house;motel;harbor,Flat floats blown against the fence,
+trailer park,porch and yard,sandbox,one,,1,suburban house;park;school,Plastic sandbox with a lid,
+trailer park,porch and yard,sand pail,few,,1,suburban house;park;harbor,Plastic bucket in the sandbox,beach pail
+trailer park,porch and yard,playhouse,one,,1,suburban house;park;school,Plastic play house in the yard,
+trailer park,porch and yard,tire swing,one,,1,suburban house;park;farm,Tire hung from a frame or tree,
+trailer park,porch and yard,tricycle,one,,1,suburban house;apartment block;park;school,Kids' trike by the steps,trike
+trailer park,porch and yard,bicycle,few,kids;BMX;cruiser,2,suburban house;apartment block;downtown street;park;school;junkyard;survivor camp,Kids' bikes dropped in the yard,bike
+trailer park,porch and yard,wagon,one,,1,suburban house;farm;park,Pulling toys and groceries,
+trailer park,porch and yard,skateboard,one,,1,suburban house;park;parking lot;school,Left on the steps,
+trailer park,porch and yard,ride-on toy car,one,,1,suburban house;junkyard;landfill,Plastic battery car in the yard,battery ride-on
+trailer park,porch and yard,basketball hoop,one,,1,suburban house;park;school,Portable hoop by the road,
+trailer park,porch and yard,rubber ball,few,,1,suburban house;park;school,Kids' ball in the grass,playground ball
+trailer park,porch and yard,toy truck,few,,1,suburban house;park;school,Left in the sandbox,
+trailer park,porch and yard,cornhole board,few,,1,suburban house;park;campground;stadium,Yard game at cookouts,bean bag toss
+trailer park,porch and yard,rain boot,few,,1,suburban house;farm,Muddy boots by the door,
+trailer park,porch and yard,flip-flop,few,,1,suburban house;park;harbor;motel,Kicked off on the steps,
+trailer park,porch and yard,aerosol can,few,,1,suburban house;construction site;landfill;survivor camp,Bug spray and spray paint,spray can
+trailer park,porch and yard,portable generator,one,,2,suburban house;construction site;survivor camp;fallout shelter;campground,Power once the grid went down,
+trailer park,porch and yard,solar panel,one,,2,suburban house;survivor camp;farm;campground,Propped on the porch after the grid failed,
+trailer park,porch and yard,car battery,few,,2,junkyard;gas station;survivor camp,Powering lights after the collapse,
+trailer park,porch and yard,jerrycan,few,,2,survivor camp;military base;military checkpoint;highway;refugee camp,Stored fuel and water,
+trailer park,porch and yard,five-gallon bucket,few,,2,suburban house;construction site;farm;survivor camp;refugee camp,Catching rain and hauling water,
+trailer park,porch and yard,tarp,one,,2,construction site;survivor camp;refugee camp;campground,Patched over the porch roof,
+trailer park,porch and yard,wood pallet,few,,2,warehouse;construction site;survivor camp;junkyard;supermarket,Built into fences and walkways,pallet
+trailer park,porch and yard,plywood sheet,few,,2,construction site;main street shops;survivor camp;downtown street,Boarding the windows and porch,
+trailer park,porch and yard,corrugated panel,few,,2,junkyard;farm;survivor camp;construction site,Patching the awning and fence,corrugated sheet
+trailer park,porch and yard,animal trap,few,,2,farm;survivor camp;campground,Set for small game in the yard,
+trailer park,porch and yard,sandbag,few,,3,military checkpoint;military base;survivor camp;refugee camp,Piled on the porch for cover,
+trailer park,porch and yard,barrel stove,one,,3,survivor camp;refugee camp;junkyard,Drum cut open for heat and cooking,drum stove
+trailer park,porch and yard,tin can alarm line,one,,3,survivor camp;refugee camp,Cans strung across the yard,can alarm
+trailer park,porch and yard,cardboard sign,few,,3,survivor camp;refugee camp;military checkpoint;highway,Hand-painted warning nailed to the fence,handwritten sign
+trailer park,porch and yard,shell casing,dozens,,3,military checkpoint;military base;survivor camp;highway,Signs of a fight in the yard,
+trailer park,porch and yard,roadside cross,one,,3,highway;church and cemetery;survivor camp,Makeshift grave marker in the yard,grave cross
+trailer park,porch and yard,plastic flowers,few,,2,church and cemetery;highway,Left on a yard grave,
+trailer park,porch and yard,wasp nest,one,,2,suburban house;farm;park,Under the awning,
+trailer park,porch and yard,bird nest,one,,1,suburban house;farm;park,Inside the porch light,
+trailer park,porch and yard,glass shard,dozens,,2,suburban house;downtown street;main street shops;landfill,Broken windows and bottles,
+trailer park,porch and yard,plastic fragment,dozens,,2,park;parking lot;landfill;junkyard;highway,Sun-brittled toys and chairs breaking apart,
+trailer park,porch and yard,cloth rag,few,,2,junkyard;survivor camp;landfill;downtown street,Torn laundry blown off the line,

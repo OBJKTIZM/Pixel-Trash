@@ -196,6 +196,7 @@ A group splits when each half would hold at least 4 categories and the halves ar
 
 - **Agreed 2026-12-02: 16 groups became 20.** Clothing and personal split into Clothing and Personal: cloth and small hard objects are modeled differently. Play and hobby split into Play and Hobby, and Collectibles moved from Household to Hobby. Scrap and debris split into Scrap and Debris, because wreckage and rubble are core to a post-apocalyptic setting. Military became its own group: it was one category before. Hard hats and hi-vis moved to Workwear under Clothing. All names were shortened.
 - **Agreed 2026-12-02: piles, weapons and small groups.** Piles split by how they are built (rule 5): tire stack, scrap heap and trash heap left the list. No weapons (rule 6). Paper and Organic grew to 4 categories, with Documents and Carcasses.
+- **Agreed 2026-12-04: no whole vehicles or survivor-built things for now.** Wrecked cars, vans, motorcycles and trailers, and things survivors made from trash, like a barrel stove, wait on hold in `research/places/gates.csv`. Vehicle parts stay in.
 - **Agreed 2026-12-03: the edge of the library.** Props, not levels or gameplay, at any size (see What's in the library). The one-or-two-people rule is retired.
 
 ## Open questions

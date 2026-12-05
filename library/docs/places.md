@@ -86,5 +86,5 @@ The rest of the list stays as the map of where else objects are found, so reach 
 ## For the owner to review
 
 1. **Anything missing, merged or too fine?** For example a prison, a TV station or a theme park; or Park and Campground merged.
-2. **Survivor-built things.** The survivor camp, checkpoint and refugee camp hold things made from trash after the collapse: barrel stoves, scrap barricades, patched shacks. No group in [catalog.md](catalog.md) holds them yet. Should they be objects, and in which group?
+2. **Survivor-built things.** *Owner, 2026-12-04: not yet. The ones research finds stay on hold in `research/places/gates.csv`.* The survivor camp, checkpoint and refugee camp hold things made from trash after the collapse: barrel stoves, scrap barricades, patched shacks. No group in [catalog.md](catalog.md) holds them yet. Should they be objects, and in which group?
 3. **Climate.** Desert, snow, swamp and coast change the looks more than the objects. A climate tag may suit them better than places.

@@ -1,0 +1,151 @@
+place,zone,object,scatter,variants,aftermath,elsewhere,why,also_called
+trailer park,common areas,wrecked car,few,sedan;station wagon;hatchback,2,suburban house;highway;parking lot;junkyard;downtown street;motel,Left on the park road with flat tires,abandoned car
+trailer park,common areas,wrecked pickup truck,one,regular cab;extended cab,2,suburban house;highway;farm;junkyard;gas station,Parked by the office and never moved,abandoned truck
+trailer park,common areas,utility trailer,one,flatbed;cage sided,2,suburban house;farm;junkyard;construction site,Small trailer left near the dumpsters,flatbed trailer
+trailer park,common areas,golf cart body,one,,2,junkyard;campground;suburban house,Manager's cart for getting around the park,golf cart
+trailer park,common areas,skip bin,one,open top;covered,2,construction site;junkyard;landfill;apartment block,Roll-off for cleanouts and evictions,roll-off dumpster;roll-off container
+trailer park,common areas,dumpster,few,front load;rear load;slant top,2,apartment block;motel;downtown street;supermarket;diner and fast food;main street shops;landfill;junkyard,Shared trash for the whole park,
+trailer park,common areas,cluster mailbox,one,pedestal;wall mounted,1,apartment block;suburban house;campground,Bank of locked boxes by the office,CBU;gang mailbox;mailbox bank
+trailer park,common areas,parcel locker,one,,1,apartment block;suburban house,Big boxes for packages beside the mailboxes,package locker
+trailer park,common areas,washing machine,few,top load;front load,2,suburban house;apartment block;main street shops;motel;junkyard;landfill,Coin washers in the laundry,washer
+trailer park,common areas,clothes dryer,few,single;stacked,2,suburban house;apartment block;main street shops;motel;junkyard;landfill,Coin dryers along the laundry wall,dryer
+trailer park,common areas,vending machine,one,soda;snack;detergent,2,gas station;motel;school;office building;hospital;main street shops,Outside the office and in the laundry,
+trailer park,common areas,coin changer,one,,1,main street shops;motel;parking lot,Change machine in the laundry,change machine
+trailer park,common areas,ice freezer,one,,1,gas station;motel;supermarket,Bagged ice sold at the office,ice merchandiser;ice chest
+trailer park,common areas,propane exchange cage,one,,1,gas station;supermarket;campground,Tank swap cage by the office,propane cage
+trailer park,common areas,propane tank,few,grill size;forklift,2,suburban house;gas station;campground;survivor camp;farm,Swapped at the cage and carried home,propane cylinder
+trailer park,common areas,payphone,one,wall mounted;pedestal,2,gas station;motel;highway;downtown street;main street shops,Outside the office before cell phones,pay phone
+trailer park,common areas,newspaper vending box,one,,1,downtown street;gas station;diner and fast food;motel,Paper box by the mailboxes,newspaper box
+trailer park,common areas,office desk,one,steel;wood,1,office building;school;police station;motel;junkyard,Manager's desk in the office,
+trailer park,common areas,office chair,few,,1,office building;school;motel;junkyard;landfill,Behind the manager's desk,
+trailer park,common areas,filing cabinet,few,two drawer;four drawer,1,office building;school;police station;hospital;junkyard,Leases and lot records,file cabinet
+trailer park,common areas,key cabinet,one,,1,motel;office building;apartment block,Spare keys on numbered hooks,key box
+trailer park,common areas,rent drop box,one,wall slot;post mounted,1,apartment block;motel,Rent dropped after office hours,drop box;payment slot
+trailer park,common areas,floor safe,one,,2,office building;main street shops;motel;gas station,Office safe cracked or carried off,safe
+trailer park,common areas,folding chair,few,,1,school;church and cemetery;office building;park,Office waiting seats,
+trailer park,common areas,folding table,few,,1,school;church and cemetery;park;survivor camp,Folding counter in the laundry,
+trailer park,common areas,push-button phone,one,,1,office building;suburban house;motel;police station,Office phone,desk phone
+trailer park,common areas,CRT monitor,one,,1,office building;school;junkyard;landfill,Office computer,computer monitor
+trailer park,common areas,ledger,few,,1,office building;main street shops;farm,Rent book on the desk,rent book
+trailer park,common areas,corkboard,one,,1,office building;school;main street shops,Notices in the office and laundry,bulletin board
+trailer park,common areas,window air conditioner,one,,1,suburban house;apartment block;motel;office building,Cools the office,window unit
+trailer park,common areas,open sign,one,,1,main street shops;gas station;diner and fast food;motel,Hangs in the office window,
+trailer park,common areas,laundry cart,few,,1,motel;hospital;main street shops,Rolling basket in the laundry,laundromat cart
+trailer park,common areas,laundry bag,few,,1,apartment block;motel;school,Dragged to the laundry,
+trailer park,common areas,detergent jug,few,,1,suburban house;apartment block;supermarket;landfill,Left on the folding table,
+trailer park,common areas,soap box,few,,1,main street shops;supermarket;motel,Single load box from the machine,detergent box
+trailer park,common areas,dryer sheet,dozens,,1,suburban house;apartment block;main street shops,Stuck to the laundry floor,
+trailer park,common areas,lint clump,few,,1,main street shops;apartment block,Pulled from the dryer screens,dryer lint
+trailer park,common areas,sock,dozens,,1,suburban house;apartment block;main street shops;landfill,Lost in the laundry,
+trailer park,common areas,coat hanger,dozens,wire;plastic,1,suburban house;apartment block;motel;main street shops;landfill,Left on the laundry rod,hanger
+trailer park,common areas,wet floor sign,one,,1,school;office building;supermarket;shopping mall;hospital,Laundry floor,caution sign
+trailer park,common areas,fluorescent tube,few,,1,office building;school;supermarket;warehouse;landfill,Office and laundry lights,
+trailer park,common areas,entrance sign,one,post mounted;monument,1,apartment block;motel;campground;school,Park name at the entrance,park sign
+trailer park,common areas,boom barrier,one,,2,parking lot;military checkpoint;apartment block,Gate arm at the entrance,gate arm
+trailer park,common areas,gate call box,one,,1,apartment block;parking lot,Keypad post by the gate,gate keypad
+trailer park,common areas,sentry box,one,,2,parking lot;military checkpoint;military base,Guard booth at a gated park,guard booth
+trailer park,common areas,flagpole,one,,1,school;police station;fire station;motel;military base,Flag by the office,
+trailer park,common areas,outdoor bulletin board,one,,1,park;campground;school;apartment block,Glass-fronted notices by the mailboxes,notice board
+trailer park,common areas,speed limit sign,few,,1,highway;downtown street;parking lot;school;campground,Low limit on the park roads,
+trailer park,common areas,stop sign,few,,1,downtown street;highway;suburban house;school;parking lot,At the park road corners,
+trailer park,common areas,street name sign,few,,1,downtown street;suburban house;highway,Park lanes have names,
+trailer park,common areas,warning sign,few,diamond;square,1,highway;downtown street;school;park;campground,Children at play and speed bump ahead,yellow sign
+trailer park,common areas,notice sign,few,,1,parking lot;warehouse;construction site;junkyard;apartment block,No trespassing and private property,no trespassing sign;private property sign
+trailer park,common areas,yard sign,few,,1,suburban house;downtown street,Home for sale or lot for rent,for rent sign
+trailer park,common areas,lot number marker,dozens,post;plate,1,campground;motel,Marks each lot on the road,lot marker;space number
+trailer park,common areas,slow down kid figure,few,,1,suburban house;school,Plastic figure in the road,children at play figure
+trailer park,common areas,speed bump,few,rubber;asphalt hump,1,parking lot;apartment block;school;campground,Slows cars on the park road,speed hump
+trailer park,common areas,traffic cone,few,,2,construction site;highway;parking lot;downtown street,Marks a pothole or a broken pipe,
+trailer park,common areas,sawhorse barricade,one,,2,construction site;downtown street;military checkpoint,Closed lane or blocked entrance,road barricade
+trailer park,common areas,concrete barrier,few,,2,highway;construction site;military checkpoint;parking lot,Dragged across the entrance,jersey barrier
+trailer park,common areas,street light head,few,cobra head;dusk to dawn;acorn,1,downtown street;parking lot;highway;suburban house,Lights along the park roads,
+trailer park,common areas,light pole,few,wood;metal,1,parking lot;downtown street;highway;suburban house,Holds the park road lights,lamp post
+trailer park,common areas,utility pole,few,,1,suburban house;highway;farm;downtown street;rail yard,Power runs down the park roads,power pole;telephone pole
+trailer park,common areas,transformer,few,pole mounted;pad mounted,1,suburban house;downtown street;utility works;farm,Feeds the rows of homes,
+trailer park,common areas,utility pedestal,few,,1,suburban house;apartment block;downtown street;parking lot,Green box for phone and cable lines,cable pedestal
+trailer park,common areas,floodlight,few,,1,parking lot;warehouse;junkyard;stadium,Security light on the office,flood lamp
+trailer park,common areas,fire hydrant,few,,1,downtown street;suburban house;parking lot;school,Along the park roads,hydrant
+trailer park,common areas,manhole cover,few,,1,downtown street;highway;parking lot;suburban house,Sewer access in the road,
+trailer park,common areas,drain grate,few,,1,downtown street;parking lot;suburban house,Storm drain at the road edge,storm drain
+trailer park,common areas,tornado siren,one,,2,school;downtown street;farm;park,Warning siren on a pole,storm siren
+trailer park,common areas,storm shelter door,one,,2,farm;suburban house;school;fallout shelter,Shared shelter dug in near the office,cellar door;tornado shelter door
+trailer park,common areas,mailbox,few,,1,suburban house;farm;campground,Older rows keep curbside boxes,
+trailer park,common areas,collection mailbox,one,,1,downtown street;main street shops;suburban house;office building,Outgoing mail by the office,mail drop box
+trailer park,common areas,letter,dozens,sealed;torn open,1,suburban house;apartment block;office building;landfill,Mail spilled from pried boxes,envelope
+trailer park,common areas,bill,dozens,,1,suburban house;apartment block;office building,Unpaid notices in every box,
+trailer park,common areas,flyer,dozens,,1,downtown street;main street shops;suburban house;apartment block,On the boards and blown down the roads,leaflet
+trailer park,common areas,cardboard box,dozens,,1,suburban house;apartment block;supermarket;warehouse;landfill;junkyard,Packages and dumped boxes,
+trailer park,common areas,handwritten note,few,,2,survivor camp;refugee camp;suburban house;apartment block,Notes left in mailboxes for the missing,
+trailer park,common areas,swing set,one,,1,park;school;suburban house,Center of the playground,
+trailer park,common areas,slide,one,straight;spiral,1,park;school;suburban house,Playground,
+trailer park,common areas,seesaw,one,,1,park;school,Playground,teeter-totter
+trailer park,common areas,spring rider,few,,1,park;shopping mall,Playground,spring horse
+trailer park,common areas,merry-go-round,one,,1,park;school,Playground,roundabout
+trailer park,common areas,monkey bars,one,straight;arched,1,park;school,Playground,horizontal ladder
+trailer park,common areas,climbing dome,one,,1,park;school,Playground,jungle gym;dome climber
+trailer park,common areas,tire swing,one,,1,park;suburban house;farm,Hung from the swing frame,
+trailer park,common areas,swing seat,few,belt;bucket,1,park;school;suburban house,Torn off its chains,
+trailer park,common areas,sandbox,one,,1,park;school;suburban house,Playground,sandpit
+trailer park,common areas,playhouse,one,,1,park;suburban house,Plastic playhouse at the play area,
+trailer park,common areas,tetherball pole,one,,1,park;school,Playground,
+trailer park,common areas,basketball hoop,one,portable;pole mounted,1,park;school;suburban house,Court at the end of a road,
+trailer park,common areas,basketball,few,,1,park;school;suburban house,Flat by the hoop,
+trailer park,common areas,soccer ball,few,,1,park;school;suburban house,Lost on the playground,
+trailer park,common areas,sand pail,few,,1,park;suburban house,Left in the sandbox,sand bucket
+trailer park,common areas,teddy bear,one,,2,suburban house;apartment block;park;refugee camp,Dropped on the playground,stuffed animal
+trailer park,common areas,tricycle,few,,1,suburban house;park,Left on the play area,trike
+trailer park,common areas,bicycle,few,BMX;cruiser,2,suburban house;apartment block;downtown street;school;park,Ridden on the park roads,bike
+trailer park,common areas,kick scooter,few,,1,suburban house;apartment block;school;park,Kids ride the park roads,scooter
+trailer park,common areas,bike rack,one,,1,school;park;downtown street;apartment block,By the playground,
+trailer park,common areas,park bench,few,,1,park;downtown street;school,Around the playground,
+trailer park,common areas,picnic table,few,,1,park;campground;school;suburban house,Shared table by the playground,
+trailer park,common areas,park grill,one,,1,park;campground,Pedestal grill by the tables,pedestal grill
+trailer park,common areas,drinking fountain,one,,1,park;school;shopping mall,Beside the playground,water fountain
+trailer park,common areas,metal trash can,few,,2,park;downtown street;suburban house;school,Beside the benches and the office,
+trailer park,common areas,recycling bin,few,,1,suburban house;apartment block;school;office building,At the dumpster area,
+trailer park,common areas,trash can lid,few,,2,suburban house;downtown street;park;landfill,Blown off and rolled away,
+trailer park,common areas,public ashtray,one,,1,office building;hospital;shopping mall;motel,By the office door,ash urn
+trailer park,common areas,privacy fence panel,few,,1,suburban house;apartment block;motel,Screen around the dumpsters,
+trailer park,common areas,chain-link panel,few,,2,park;school;junkyard;parking lot;construction site,Fence around the play area,chain-link fence
+trailer park,common areas,filled trash bag,dozens,,2,suburban house;apartment block;downtown street;landfill;survivor camp;refugee camp;junkyard,Piled by full dumpsters,
+trailer park,common areas,mattress,few,,2,suburban house;apartment block;motel;landfill;junkyard;survivor camp,Dumped by the dumpsters,
+trailer park,common areas,couch,one,,2,suburban house;apartment block;landfill;junkyard,Dumped by the dumpsters,
+trailer park,common areas,CRT tabletop TV,few,,2,suburban house;apartment block;motel;landfill;junkyard,Dumped by the dumpsters,
+trailer park,common areas,car tire,few,,2,junkyard;gas station;highway;landfill;farm,Dumped by the dumpsters,
+trailer park,common areas,car battery,few,,2,junkyard;gas station;landfill;survivor camp,Dumped or pulled to power lights,
+trailer park,common areas,wood pallet,few,,2,warehouse;supermarket;construction site;survivor camp;junkyard,Dumped by the dumpsters,pallet
+trailer park,common areas,dead rat,few,,2,suburban house;apartment block;landfill;warehouse,Rats took the dumpster area,
+trailer park,common areas,wasp nest,few,,2,suburban house;farm;park;campground,Built inside the mailboxes,hornet nest
+trailer park,common areas,dead leaves,dozens,,1,suburban house;park;campground;church and cemetery,Drifts against the curbs,leaf litter
+trailer park,common areas,cut branch,few,,2,suburban house;park;highway;campground,Fallen across the park road,fallen branch
+trailer park,common areas,weed clump,dozens,,2,parking lot;suburban house;highway;rail yard,Growing through the cracks,weeds
+trailer park,common areas,hubcap,few,,2,highway;junkyard;parking lot;gas station,Fallen off on the speed bumps,wheel cover
+trailer park,common areas,license plate,few,,2,junkyard;highway;parking lot;gas station,Off a stripped car,
+trailer park,common areas,shopping cart,few,,2,supermarket;parking lot;downtown street;survivor camp;landfill,Pushed home from the store,
+trailer park,common areas,drink can,dozens,,1,suburban house;apartment block;gas station;highway;parking lot;park;landfill;junkyard,Road litter,
+trailer park,common areas,plastic drink bottle,dozens,,1,gas station;highway;parking lot;park;landfill;downtown street,Road litter,
+trailer park,common areas,beer bottle,few,,1,suburban house;park;parking lot;landfill;highway,Road litter,
+trailer park,common areas,bottle cap,dozens,,1,park;parking lot;diner and fast food;downtown street,Road litter,
+trailer park,common areas,chip bag,dozens,,1,gas station;parking lot;park;school;highway,Road litter,
+trailer park,common areas,candy wrapper,dozens,,1,gas station;parking lot;park;school;downtown street,Road litter,
+trailer park,common areas,ice pop stick,dozens,,1,park;school;suburban house,Playground litter,popsicle stick
+trailer park,common areas,plastic shopping bag,dozens,,1,suburban house;apartment block;supermarket;parking lot;landfill,Blown into the fences,
+trailer park,common areas,cigarette butt,dozens,,1,parking lot;downtown street;gas station;office building;park,Outside the office and laundry,
+trailer park,common areas,coin,dozens,quarter;token,1,main street shops;parking lot;gas station;motel,Spilled from the pried machines,laundry token
+trailer park,common areas,glass shard,dozens,,2,suburban house;downtown street;main street shops;landfill,Smashed office and laundry windows,
+trailer park,common areas,disposable face mask,few,,2,hospital;supermarket;refugee camp;parking lot;downtown street,Dropped in the last weeks,face mask
+trailer park,common areas,rolling suitcase,few,,2,airport;motel;highway;refugee camp,Dropped when people fled,
+trailer park,common areas,fuel can,few,,2,gas station;suburban house;survivor camp;highway,Siphoned cars and empty cans,gas can
+trailer park,common areas,portable generator,one,,2,suburban house;construction site;survivor camp;campground,Shared power after the grid failed,
+trailer park,common areas,intermediate bulk tank,one,,2,farm;survivor camp;refugee camp;factory,Water storage in a steel cage,IBC tote
+trailer park,common areas,rain barrel,few,,2,suburban house;farm;survivor camp,Catching runoff from the laundry roof,
+trailer park,common areas,burn barrel,few,,2,junkyard;survivor camp;refugee camp;farm,Trash burned once pickup stopped,
+trailer park,common areas,fire pit,one,,2,campground;survivor camp;suburban house;park,Shared fire in the old playground,
+trailer park,common areas,planter box,few,,2,suburban house;survivor camp;school,Garden beds in the common lawn,raised bed
+trailer park,common areas,sandbag,dozens,,2,military checkpoint;military base;survivor camp;harbor,Stacked at the entrance,
+trailer park,common areas,barbed wire coil,few,,2,farm;military checkpoint;junkyard;survivor camp,Strung across the entrance,
+trailer park,common areas,cardboard sign,few,cardboard;plywood,3,survivor camp;refugee camp;military checkpoint;highway,Painted warning at the entrance,handwritten sign
+trailer park,common areas,tin can alarm line,one,,3,survivor camp;refugee camp,Strung across the park road,can alarm
+trailer park,common areas,roadside cross,few,,3,highway;church and cemetery;survivor camp,Grave markers beside the playground,grave marker
+trailer park,common areas,shell casing,dozens,,3,military checkpoint;military base;survivor camp;highway,Signs of a fight at the gate,
+trailer park,common areas,airdrop container,one,,3,refugee camp;military checkpoint;survivor camp;highway,Aid dropped in the open common,supply drop

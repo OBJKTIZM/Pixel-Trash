@@ -1,0 +1,136 @@
+place,zone,object,scatter,variants,aftermath,elsewhere,why,also_called
+trailer park,sheds and carports,carport frame,one,metal pole;wood post,1,suburban house;motel;campground,Shades the car beside the trailer,carport
+trailer park,sheds and carports,wrecked car,few,sedan;coupe;station wagon;hatchback,2,junkyard;suburban house;highway;parking lot;landfill;farm,Project car on blocks that never ran again,car shell;junker;project car
+trailer park,sheds and carports,wrecked pickup truck,one,regular cab;extended cab,2,junkyard;suburban house;highway;farm;gas station,Parts truck kept for its engine and bed,pickup shell;parts truck
+trailer park,sheds and carports,wrecked van,one,panel van;minivan,2,junkyard;highway;parking lot;suburban house,Dead van turned into a storage box,van shell
+trailer park,sheds and carports,wrecked motorcycle,one,cruiser;standard,2,junkyard;suburban house;highway;gas station,Half-stripped project bike under a tarp,motorcycle;motorbike
+trailer park,sheds and carports,dirt bike,one,,1,suburban house;junkyard;farm;campground,Trail bike with a dead engine,
+trailer park,sheds and carports,go-kart,one,,1,suburban house;junkyard;farm,Homemade frame with a mower engine,
+trailer park,sheds and carports,utility trailer,one,open;enclosed,1,suburban house;farm;construction site;junkyard;campground,Hauls brush and scrap behind a truck,flatbed trailer
+trailer park,sheds and carports,rowboat,one,aluminum jon boat;fiberglass,1,harbor;campground;suburban house;farm,Stored upside down beside the shed,jon boat
+trailer park,sheds and carports,truck bed,one,,2,junkyard;farm;highway,Cut off a pickup and made into a trailer,
+trailer park,sheds and carports,camper shell,one,,1,junkyard;campground;suburban house,Lifted off a pickup and left on the ground,truck cap;topper
+trailer park,sheds and carports,car cover,one,,1,suburban house;parking lot,Draped over a project car,
+trailer park,sheds and carports,riding mower,one,,1,suburban house;farm;junkyard;church and cemetery,Mows the lot and lives in the shed,lawn tractor
+trailer park,sheds and carports,push mower,few,,1,suburban house;park;school;junkyard,Stored in nearly every shed,lawn mower
+trailer park,sheds and carports,chest freezer,one,,2,suburban house;farm;diner and fast food;supermarket;fallout shelter,Extra freezer plugged in under the carport,deep freezer
+trailer park,sheds and carports,rolling tool chest,one,top chest;bottom cabinet,1,junkyard;gas station;factory;suburban house,Drawers of tools for the project car,tool cabinet
+trailer park,sheds and carports,workbench,one,,1,suburban house;junkyard;factory;farm;school,Built from two-by-fours along the shed wall,
+trailer park,sheds and carports,wire shelf,few,chrome wire;boltless steel;plastic utility,1,suburban house;warehouse;supermarket;junkyard,Holds paint cans and storage bins,shelving unit
+trailer park,sheds and carports,pegboard,one,,1,suburban house;main street shops;factory,Tool outlines on the shed wall,
+trailer park,sheds and carports,engine hoist,one,,2,junkyard;gas station;farm,Pulls engines out of project cars,cherry picker;shop crane
+trailer park,sheds and carports,engine stand,one,,1,junkyard;gas station;factory,Holds an engine mid-rebuild,
+trailer park,sheds and carports,engine block,one,V8;inline four;inline six,2,junkyard;gas station;farm;landfill,Pulled engine left on the ground,
+trailer park,sheds and carports,transmission,one,manual;automatic,2,junkyard;gas station,Swapped out of a project car,
+trailer park,sheds and carports,radiator,one,,2,junkyard;gas station;landfill,Leaking spare set against the wall,
+trailer park,sheds and carports,car door,few,,2,junkyard;highway;landfill;survivor camp,Spare part leaning on the shed,
+trailer park,sheds and carports,hood,one,,2,junkyard;highway;survivor camp,Pulled off and stood on end,car hood
+trailer park,sheds and carports,car bench seat,one,,2,junkyard;survivor camp;highway,Pulled out and used as a seat,bench seat
+trailer park,sheds and carports,car battery,few,,2,junkyard;gas station;survivor camp;highway;farm,Spares lined up on the shed floor,
+trailer park,sheds and carports,alternator,few,,2,junkyard;gas station,Spare part on the bench,
+trailer park,sheds and carports,muffler,one,,2,junkyard;highway;gas station,Rusted part on the floor,
+trailer park,sheds and carports,wheel with tire,few,,2,junkyard;gas station;highway;landfill;farm,Spare wheels stacked by the car,
+trailer park,sheds and carports,car tire,dozens,,2,junkyard;gas station;landfill;highway;survivor camp;farm,Old tires stacked beside the shed,tire
+trailer park,sheds and carports,hubcap,few,,1,junkyard;highway;landfill,Nailed to the shed wall,wheel cover
+trailer park,sheds and carports,license plate,few,,1,junkyard;highway;parking lot;gas station,Old plates nailed to the shed,tag
+trailer park,sheds and carports,car jack,one,floor jack;bottle jack;scissor jack,1,junkyard;gas station;highway;suburban house,Lifts project cars,jack
+trailer park,sheds and carports,jack stand,few,,1,junkyard;gas station;suburban house,Holds up a car with no wheels,axle stand
+trailer park,sheds and carports,creeper,one,,1,junkyard;gas station,Rolled under project cars,mechanic's creeper
+trailer park,sheds and carports,oil drain pan,one,,1,junkyard;gas station;suburban house,Catches oil during changes,drain pan
+trailer park,sheds and carports,cinder block,dozens,,2,construction site;junkyard;suburban house;survivor camp;farm,Holds up cars with the wheels gone,concrete block
+trailer park,sheds and carports,oil drum,few,,2,junkyard;gas station;factory;farm;survivor camp,Holds used oil and scrap,55-gallon drum
+trailer park,sheds and carports,barrel stove,one,,3,survivor camp;refugee camp;junkyard,Oil drum cut into a heater after the collapse,drum stove
+trailer park,sheds and carports,portable generator,one,,2,construction site;survivor camp;campground;suburban house;farm;military checkpoint,Runs the lights once the power is gone,generator
+trailer park,sheds and carports,pedal generator,one,,3,survivor camp;refugee camp;fallout shelter,Bicycle rigged to charge batteries,bicycle generator
+trailer park,sheds and carports,solar panel,few,,2,suburban house;survivor camp;farm;campground,Pulled from roofs to run a few lights,
+trailer park,sheds and carports,battery bank,one,,2,survivor camp;fallout shelter;utility works,Car batteries wired together for solar power,
+trailer park,sheds and carports,propane tank,few,twenty pound;hundred pound,1,suburban house;campground;gas station;farm;survivor camp,Spares for the grill and heater,
+trailer park,sheds and carports,gas cylinder,one,oxygen;acetylene,1,junkyard;factory;construction site,Welding gas chained beside the welder,welding tank
+trailer park,sheds and carports,air compressor,one,pancake;upright,1,gas station;junkyard;construction site;factory,Fills tires and runs air tools,
+trailer park,sheds and carports,welder,one,stick;wire feed,1,junkyard;factory;farm;construction site,Patches rust on project cars,welding machine
+trailer park,sheds and carports,bench vise,one,,1,junkyard;factory;farm;school,Bolted to the workbench,vise
+trailer park,sheds and carports,chainsaw,one,,1,suburban house;farm;campground;construction site;survivor camp,Cuts firewood,
+trailer park,sheds and carports,string trimmer,one,,1,suburban house;park;church and cemetery;farm,Hangs on the shed wall,weed whacker
+trailer park,sheds and carports,power drill,one,corded;cordless,1,construction site;suburban house;factory;junkyard,Left lying on the bench,
+trailer park,sheds and carports,angle grinder,one,,1,construction site;junkyard;factory,Cuts rusted bolts,
+trailer park,sheds and carports,shop light,few,,1,factory;warehouse;suburban house;gas station,Hangs over the workbench,
+trailer park,sheds and carports,battery charger,one,,1,gas station;junkyard;suburban house,Keeps the car battery alive,
+trailer park,sheds and carports,jumper cable,one,,1,gas station;highway;parking lot;junkyard,Coiled for dead batteries,booster cable
+trailer park,sheds and carports,fuel can,few,,2,gas station;suburban house;highway;survivor camp;farm;campground;junkyard,Gas for the mower and generator,gas can
+trailer park,sheds and carports,jerrycan,few,,2,military base;military checkpoint;survivor camp;highway,Stored fuel once the stations ran dry,
+trailer park,sheds and carports,fuel hand pump,one,,2,farm;gas station;survivor camp;junkyard,Pulls fuel from drums and tanks,transfer pump
+trailer park,sheds and carports,flexible hose,few,,2,gas station;junkyard;factory;survivor camp;highway,Cut short for siphoning fuel,siphon hose
+trailer park,sheds and carports,motor oil bottle,few,,1,gas station;junkyard;suburban house;landfill,Oil changes on project cars,
+trailer park,sheds and carports,antifreeze jug,few,,1,gas station;junkyard;suburban house;landfill,Tops up radiators,coolant jug
+trailer park,sheds and carports,paint can,dozens,quart;gallon,1,suburban house;construction site;landfill;main street shops,Leftover paint kept for years,
+trailer park,sheds and carports,aerosol can,dozens,,1,suburban house;gas station;junkyard;landfill;construction site,Spray paint and lubricant,spray can
+trailer park,sheds and carports,grease gun,one,,1,junkyard;farm;gas station;factory,Greases mower and car fittings,
+trailer park,sheds and carports,funnel,few,,1,gas station;junkyard;farm,For pouring oil and gas,
+trailer park,sheds and carports,toolbox,few,metal;plastic;cantilever,1,suburban house;junkyard;construction site;gas station;factory,Holds the hand tools,
+trailer park,sheds and carports,socket set,one,,1,gas station;junkyard;suburban house,Case of sockets for car work,
+trailer park,sheds and carports,wrench,dozens,open end;adjustable;pipe wrench;torque wrench,1,junkyard;gas station;factory;construction site;suburban house,Loose on the bench and the floor,spanner
+trailer park,sheds and carports,tire iron,few,cross;L shaped,1,junkyard;gas station;highway,For swapping wheels,lug wrench
+trailer park,sheds and carports,screwdriver,dozens,flat;phillips,1,suburban house;junkyard;construction site;factory,Bench clutter,
+trailer park,sheds and carports,pliers,few,slip joint;needle nose;locking,1,suburban house;junkyard;construction site;factory,Bench clutter,
+trailer park,sheds and carports,hammer,few,claw;ball peen,1,suburban house;construction site;junkyard;factory,Hangs on the pegboard,
+trailer park,sheds and carports,sledgehammer,one,,1,construction site;junkyard;farm,Knocks loose seized parts,
+trailer park,sheds and carports,crowbar,one,,1,construction site;junkyard;survivor camp,Pries apart boards and panels,pry bar
+trailer park,sheds and carports,hand saw,few,crosscut;hacksaw;bow saw,1,suburban house;construction site;farm,Hangs on a nail,
+trailer park,sheds and carports,axe,one,felling;hatchet,1,campground;farm;survivor camp;suburban house,Splits kindling,
+trailer park,sheds and carports,splitting maul,one,,1,farm;campground;survivor camp,Splits firewood rounds,maul
+trailer park,sheds and carports,paintbrush,few,,1,suburban house;construction site;school,Stiff brushes left on cans,
+trailer park,sheds and carports,ladder,one,extension;straight,1,suburban house;construction site;warehouse,Hung along the shed wall,
+trailer park,sheds and carports,stepladder,one,,1,suburban house;construction site;warehouse;school,Folded in the corner,
+trailer park,sheds and carports,sawhorse,few,wood;folding plastic,1,construction site;suburban house,Holds boards for cutting,
+trailer park,sheds and carports,shovel,few,round point;square;snow shovel,1,suburban house;construction site;farm;survivor camp,Leans with the garden tools,
+trailer park,sheds and carports,rake,few,leaf;garden,1,suburban house;park;farm,Leans with the garden tools,
+trailer park,sheds and carports,wheelbarrow,one,,1,construction site;farm;suburban house;survivor camp,Hauls firewood and dirt,
+trailer park,sheds and carports,flowerpot,dozens,clay;plastic,1,suburban house;farm;main street shops,Stacked empty in the shed,
+trailer park,sheds and carports,seed packet,few,,2,suburban house;farm;supermarket;survivor camp,Saved for food gardens after the collapse,
+trailer park,sheds and carports,lawn chair,few,,1,suburban house;park;campground;motel,Seats in the shade of the carport,folding chair
+trailer park,sheds and carports,cooler,few,chest;wheeled,1,campground;suburban house;harbor;park,Stored between fishing trips,ice chest
+trailer park,sheds and carports,fishing rod,few,,1,harbor;campground;park;suburban house,Leaning in the shed corner,fishing pole
+trailer park,sheds and carports,bicycle,few,adult;kids,1,suburban house;apartment block;school;park;junkyard,Parked under the carport,bike
+trailer park,sheds and carports,bike frame,few,,2,junkyard;landfill;survivor camp,Stripped for parts,
+trailer park,sheds and carports,small engine,few,,1,junkyard;farm;landfill,Pulled from a mower for another project,mower engine
+trailer park,sheds and carports,spark plug,dozens,,1,junkyard;gas station,Old plugs in a can on the bench,
+trailer park,sheds and carports,storage bin,dozens,,1,suburban house;apartment block;warehouse;landfill,Stacked holiday and keepsake storage,storage tote
+trailer park,sheds and carports,cardboard box,dozens,,1,suburban house;apartment block;warehouse;landfill;supermarket,Stored junk going soft in the damp,
+trailer park,sheds and carports,milk crate,few,,1,supermarket;suburban house;survivor camp;landfill,Holds parts and doubles as a seat,
+trailer park,sheds and carports,five-gallon bucket,few,,2,construction site;suburban house;farm;survivor camp;refugee camp,Holds tools and catches leaks,
+trailer park,sheds and carports,coffee can,few,,1,suburban house;farm;junkyard;landfill,Holds loose nails and screws,
+trailer park,sheds and carports,plywood sheet,few,,2,construction site;suburban house;survivor camp;landfill,Stored for repairs and window boarding,
+trailer park,sheds and carports,two-by-four,dozens,,1,construction site;suburban house;landfill;survivor camp,Leftover lumber in the rafters,
+trailer park,sheds and carports,corrugated panel,few,,2,farm;junkyard;construction site;survivor camp,Spare roofing for the shed,corrugated sheet
+trailer park,sheds and carports,scrap pipe,few,,2,junkyard;factory;construction site;landfill,Saved in case it comes in handy,
+trailer park,sheds and carports,stripped wire tangle,few,,2,junkyard;landfill;survivor camp,Stripped for copper to sell,
+trailer park,sheds and carports,rain barrel,one,,2,suburban house;farm;survivor camp,Catches runoff from the shed roof,
+trailer park,sheds and carports,intermediate bulk tank,one,,2,farm;factory;survivor camp;refugee camp,Caged tote turned into water storage,IBC tote
+trailer park,sheds and carports,tarp,few,,2,construction site;campground;survivor camp;refugee camp;junkyard,Covers firewood and the car,
+trailer park,sheds and carports,extension cord,few,,1,suburban house;construction site;survivor camp,Runs power out to the shed,
+trailer park,sheds and carports,rope coil,few,,1,farm;harbor;campground;construction site,Hung on a nail,
+trailer park,sheds and carports,chain,few,,1,junkyard;farm;construction site,Tow chain on the floor,tow chain
+trailer park,sheds and carports,ratchet strap,few,,1,warehouse;construction site;highway,Ties loads to the trailer,tie-down strap
+trailer park,sheds and carports,duct tape roll,few,,2,suburban house;construction site;survivor camp,Fixes everything,
+trailer park,sheds and carports,padlock,few,,1,suburban house;warehouse;school;junkyard,Locks the shed door,
+trailer park,sheds and carports,coveralls,one,,1,gas station;factory;farm;junkyard,Hangs on a nail by the door,
+trailer park,sheds and carports,welding mask,one,,1,factory;junkyard;farm,Hangs by the welder,welding helmet
+trailer park,sheds and carports,gas mask,one,,3,military base;military checkpoint;fallout shelter;survivor camp,Hung by the door after the collapse,respirator
+trailer park,sheds and carports,glove,dozens,,1,construction site;farm;factory;suburban house,Worn work gloves on the bench,work glove
+trailer park,sheds and carports,cloth rag,dozens,,1,gas station;junkyard;factory,Oily shop rags everywhere,shop rag
+trailer park,sheds and carports,wall calendar,one,,1,gas station;office building;suburban house,Stopped on the month it all ended,
+trailer park,sheds and carports,hand-painted sign,few,,3,survivor camp;highway;gas station;suburban house,Plywood warning painted after the collapse,warning sign
+trailer park,sheds and carports,split log,dozens,,1,farm;campground;survivor camp;suburban house,Firewood stacked along the shed wall,firewood
+trailer park,sheds and carports,log section,few,,1,farm;campground;survivor camp,Round used as a chopping block,chopping block
+trailer park,sheds and carports,firewood bundle,few,,1,campground;gas station;supermarket,Store-bought bundle still in its wrap,
+trailer park,sheds and carports,firewood rack,one,,1,suburban house;campground;farm,Holds split wood off the ground,log rack
+trailer park,sheds and carports,bundled branches,few,,1,suburban house;farm;park;survivor camp,Kindling tied for the stove,kindling bundle
+trailer park,sheds and carports,wasp nest,few,,2,suburban house;farm;park;campground,Built in the shed rafters,hornet nest
+trailer park,sheds and carports,rodent nest,few,,2,suburban house;farm;junkyard;warehouse,In stored boxes and car seats,mouse nest
+trailer park,sheds and carports,snake skin,few,,2,farm;junkyard;campground,Shed under the woodpile,
+trailer park,sheds and carports,nail,dozens,,1,construction site;suburban house;junkyard;landfill,Spilled on the shed floor,
+trailer park,sheds and carports,screw,dozens,,1,construction site;suburban house;factory,Sorted in jars and cans,
+trailer park,sheds and carports,bolt,dozens,,1,junkyard;factory;construction site,Left over from car work,
+trailer park,sheds and carports,nut,dozens,,1,junkyard;factory;construction site,Lug nuts and spares on the bench,
+trailer park,sheds and carports,hose clamp,dozens,,1,junkyard;gas station,Spare clamps from car work,
+trailer park,sheds and carports,zip tie,dozens,,1,construction site;suburban house;survivor camp,Holds wires and patches,cable tie

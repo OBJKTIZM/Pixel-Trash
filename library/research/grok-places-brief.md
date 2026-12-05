@@ -56,7 +56,7 @@ place, zone, object, scatter, variants, aftermath, elsewhere, why, also_called
 - scatter: how many a scene would hold: one, few or dozens
 - variants: shape-different versions found here, separated by semicolons, or empty
 - aftermath: 1, 2 or 3. 1 = an everyday thing that could be anywhere. 2 = common trash that fits ruined scenes. 3 = says "the world ended" on sight
-- elsewhere: which of these other places it is also commonly found in, separated by semicolons, or empty: suburban house; apartment block; gas station; supermarket; shopping mall; diner and fast food; main street shops; motel; highway; parking lot; rail yard; airport; harbor; downtown street; office building; school; hospital; police station; fire station; church and cemetery; park; stadium; factory; warehouse; construction site; landfill; utility works; military checkpoint; military base; refugee camp; survivor camp; fallout shelter; farm; campground
+- elsewhere: which of these places, other than this one, it is also commonly found in, separated by semicolons, or empty: trailer park; junkyard; suburban house; apartment block; gas station; supermarket; shopping mall; diner and fast food; main street shops; motel; highway; parking lot; rail yard; airport; harbor; downtown street; office building; school; hospital; police station; fire station; church and cemetery; park; stadium; factory; warehouse; construction site; landfill; utility works; military checkpoint; military base; refugee camp; survivor camp; fallout shelter; farm; campground
 - why: under 12 words, why it is found here
 - also_called: other common names, separated by semicolons, or empty
 ```
