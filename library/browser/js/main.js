@@ -13,6 +13,7 @@
 //   object.js          one object open, as a peek beside the gallery
 //   full-page.js       the open object filling the window
 //   route.js           the address and the browser's back and forward
+//   page-settings.js   day or night, and the size of the gallery's pictures, in the bottom left corner
 import { state, list, el, searching } from './state.js';
 import { tickList, relayoutList, stepList, startAwake } from './group-list.js';
 import { tickLinks } from './category-links.js';
@@ -21,6 +22,7 @@ import { runSearch, tickNames, tickSearchBox, fitQuery } from './results.js';
 import { stepObject, fitNames } from './object.js';
 import { openFull } from './full-page.js';
 import { back, readAddress, showAddress } from './route.js';
+import './page-settings.js';
 
 const input = el.searchInput;
 

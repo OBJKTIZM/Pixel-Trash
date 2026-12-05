@@ -7,7 +7,7 @@
 
    No divider lines: space, fades and fills separate the parts.
 
-   Order of this file: settings, base, layout, search, group list, category links, gallery, search results,
+   Order of this file: settings, base, layout, search, group list, category links, page settings, gallery, search results,
    peek, full page, versions, shape, export. */
 
 
@@ -40,6 +40,25 @@
   --small-size: 12px;                                /* names on pictures, the small gallery's headings, a slider's ends */
   --top-row: calc(var(--title-size) * 1.15 + 40px);  /* the height of that top line */
   --peek-width: clamp(400px, 48%, 860px);            /* the peek, and the room the gallery makes for it */
+  --tile-min: 184px;                                 /* the gallery's pictures, at their least: Medium */
+}
+
+/* Day or night, chosen in the bottom left corner; with no choice made, the system's */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* The gallery's pictures, sized in the bottom left corner */
+:root[data-tiles="small"] {
+  --tile-min: 132px;
+}
+
+:root[data-tiles="large"] {
+  --tile-min: 264px;
 }
 
 
@@ -340,6 +359,20 @@ a {
 }
 
 
+/* ---------- The page's settings ----------
+   Bottom left, over the list: day or night, and the size of the gallery's pictures, as two faint icons
+   lit on hover. Like the search, they give way when the list wakes. */
+
+.page-settings {
+  position: absolute;
+  left: calc(var(--edge) - 6px);   /* the icons' drawings line up with the search's text */
+  bottom: 14px;
+  z-index: 6;
+  display: flex;
+  gap: 2px;
+}
+
+
 /* ---------- The gallery ----------
    Browsing, it holds every group, one after another, and loops. Space, not a line, separates two groups. */
 
@@ -404,7 +437,7 @@ a {
 
 .tile-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(184px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(var(--tile-min), 1fr));
   gap: 14px;
 }
 

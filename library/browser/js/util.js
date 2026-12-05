@@ -18,5 +18,14 @@ export function approach(value, goal, dt, rate, near) {
   return Math.abs(goal - value) < near ? goal : value;
 }
 
+// Night or day: the page's own choice if one was made (js/page-settings.js), else the system's. Anything drawn
+// in its own colors, like the 3D picture, listens for "theme-changed" on the document.
+const night = matchMedia('(prefers-color-scheme: dark)');
+export const isDark = () => {
+  const chosen = document.documentElement.dataset.theme;
+  return chosen ? chosen === 'dark' : night.matches;
+};
+night.addEventListener('change', () => document.dispatchEvent(new Event('theme-changed')));
+
 // How the peek slides, and the gallery's tiles with it. The same as the peek's own slide in app.css.
 export const SLIDE = { duration: 380, easing: 'cubic-bezier(.2, .7, .2, 1)' };

@@ -196,8 +196,10 @@ export function tickSearchBox() {
   const opacity = input.value || state.fullOpen ? 1 : 1 - ease(Math.min(1, list.wake * 2.5));
   if (opacity === boxOpacity) return;
   boxOpacity = opacity;
-  el.search.style.opacity = opacity.toFixed(3);
-  el.search.style.pointerEvents = opacity < .5 ? 'none' : '';
+  for (const corner of [el.search, el.pageSettings]) {   // the settings in the bottom corner give way with it
+    corner.style.opacity = opacity.toFixed(3);
+    corner.style.pointerEvents = opacity < .5 ? 'none' : '';
+  }
 }
 
 // The query shrinks to fit the column, and the ✕ shrinks with it.

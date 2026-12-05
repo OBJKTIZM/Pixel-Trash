@@ -6,17 +6,17 @@ Tick an item when it's built and the README says how it works.
 
 ## Reverses earlier decisions
 
-The README's *Left out on purpose* list dropped a grid, export on the picture, and a view that turns by itself (2026-12-04). The owner now wants all three: a grid, export on the picture, and auto-rotate as a toggle (not a view of its own). Update that list as each one lands.
+The README's *Left out on purpose* list dropped a grid, export on the picture, and a view that turns by itself (2026-12-04). The owner now wants all three: a grid, export on the picture, and auto-rotate as a toggle (not a view of its own). Update that list as each one lands. The grid and auto-rotate landed on 2026-12-05; export is still to come.
 
 ## Phase 0: quick wins
 
 Each is small and stands alone.
 
-- [ ] **Grid** under the model.
-- [ ] **Full wireframe** in the Surface toggle: edges only, with no gray fill. Today's *Wire* is gray with its triangles drawn.
-- [ ] **Auto-rotate** toggle in the picture's icon column.
-- [ ] **Dark mode** toggle, bottom left.
-- [ ] **Gallery picture size** toggle.
+- [x] **Grid** under the model.
+- [x] **Full wireframe** in the Surface toggle: edges only, with no gray fill. Today's *Wire* is gray with its triangles drawn.
+- [x] **Auto-rotate** toggle in the picture's icon column.
+- [x] **Dark mode** toggle, bottom left.
+- [x] **Gallery picture size** toggle.
 
 ## Phase 1: foundations
 

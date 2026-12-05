@@ -271,10 +271,10 @@ reel.addEventListener('pointerdown', e => {
 
 reel.addEventListener('pointermove', e => {
   if (!list.dragging) {
-    // The list is up, but the pointer has gone to where the search sits: the list goes to rest and the
-    // search comes back. Moving back down onto the list wakes it again.
+    // The list is up, but the pointer has gone to where the search sits, or the settings in the bottom
+    // corner: the list goes to rest and they come back. Moving back onto the list wakes it again.
     if (e.pointerType === 'touch') return;
-    const overSearch = e.clientY < el.search.getBoundingClientRect().bottom;
+    const overSearch = e.clientY < el.search.getBoundingClientRect().bottom || e.clientY > el.pageSettings.getBoundingClientRect().top;
     if (overSearch && list.wakeTo) {
       clearTimeout(hoverTimer);
       wake(false);

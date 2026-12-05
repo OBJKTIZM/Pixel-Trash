@@ -38,6 +38,7 @@ export const el = {
   categoryLinksList: byId('category-links-list'),
   matches: byId('matches'),
   matchNames: byId('match-names'),
+  pageSettings: byId('page-settings'),
   gallery: byId('gallery'),
   peek: byId('peek'),
   fullPage: byId('full-page'),

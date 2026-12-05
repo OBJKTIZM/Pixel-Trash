@@ -1,12 +1,12 @@
-// The picture in 3D, in the peek and on the full page: one model you can turn, seen as it is, plain gray or
-// as its triangles, with its sizes on it if you want them. Loaded only when there is a model to show, since
-// three.js is big.
+// The picture in 3D, in the peek and on the full page: one model you can turn, seen as it is, plain gray,
+// gray with its triangles, or its triangles alone, on a grid, with its sizes on it if you want them, turning
+// by itself if you want. Loaded only when there is a model to show, since three.js is big.
 //
 // What model to show is decided in js/models.js: a model a probe builds, or a borrowed test model.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { approach } from './util.js';
+import { approach, isDark } from './util.js';
 
 // The views, as where the camera is: turned round the model (yaw) and raised above it (pitch), in degrees.
 // The model opens at the specs' hero angle (turn 20 toward +X, tilt 30, in the shared rules); a double
@@ -16,8 +16,13 @@ const VIEWS = { Front: [0, 0], Side: [90, 0], Top: [0, 89.9] };
 
 const GRAY = new THREE.MeshStandardMaterial({ color: 0x9c9c9c, roughness: .85, metalness: 0, flatShading: true,
   polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });   // pushed back a hair, so the wires sit on top
+const HIDDEN = new THREE.MeshBasicMaterial({ visible: false });   // Wireframe: the faces aren't drawn, only their edges
+const WIRE_ON_GRAY = new THREE.LineBasicMaterial({ color: 0x1a1a1a });
+const WIRE_ALONE = new THREE.LineBasicMaterial();                 // in the page's ink, so it shows by day and by night
+const SHARED = new Set([GRAY, HIDDEN, WIRE_ON_GRAY, WIRE_ALONE]); // never freed with a model
+const SPIN = 18;          // degrees a second, turning by itself
 
-let renderer, scene, camera, loader, root, shadow, sizeLines;
+let renderer, scene, camera, loader, root, shadow, grid, sizeLines;
 let host = null;          // the picture the model belongs in: the peek's or the full page's
 let pinned = null;        // where the canvas is held for now instead: the picture flying between the two
 let model = null;         // {key, meshes, box, triangles}
@@ -26,6 +31,9 @@ const loads = new Map();  // key → the loaded or built scene, as a promise, so
 
 let surface = 'Textured';
 let showSizes = false;
+let showGrid = true;
+let spinning = false;     // turning by itself
+let dragging = null;      // where the pointer was, while turning by hand
 let view = null;          // Front, Side or Top; null once turned by hand, or at the start
 const aim = { yaw: START[0], pitch: START[1], zoom: 1 };    // where the camera is going
 const at = { yaw: START[0], pitch: START[1], zoom: 1 };     // where it is
@@ -58,21 +66,34 @@ function setUp() {
   shadow.rotation.x = -Math.PI / 2;
   scene.add(shadow);
 
+  inkColors();
+  document.addEventListener('theme-changed', () => {
+    inkColors();
+    drawGrid();
+    wake();
+  });
   turnByHand(renderer.domElement);
   new ResizeObserver(fit).observe(renderer.domElement);
+}
+
+// The lines drawn in the page's own colors: dark by day, light by night.
+function inkColors() {
+  WIRE_ALONE.color.set(isDark() ? 0xe8e8e8 : 0x1a1a1a);
 }
 
 // ---- Showing a model
 
 // Puts the canvas in this picture and shows a model there (or nothing, for none). The model is a file's url,
 // or one built here: {key, make}, where make() returns the model and key names it, so it is made only once.
-// "settings" can set the surface, the sizes and the view: {surface, sizes, view}.
+// "settings" can set the surface, the sizes, the grid, the turning and the view: {surface, sizes, grid, spin, view}.
 export function show(viewport, source, changed, settings = {}) {
   if (!renderer) setUp();
   onChange = changed || (() => {});
   host = viewport;
   if ('surface' in settings) surface = settings.surface;
   if ('sizes' in settings) showSizes = settings.sizes;
+  if ('grid' in settings) showGrid = settings.grid;
+  if ('spin' in settings) spinning = settings.spin;
   if ('view' in settings) setView(settings.view);
   if (!pinned) {
     viewport.prepend(renderer.domElement);
@@ -120,6 +141,7 @@ function letGo(old) {
   old.object.traverse(part => {
     part.geometry?.dispose();
     for (const material of [part.material, part.userData.material].flat()) {
+      if (SHARED.has(material)) continue;
       material?.map?.dispose();
       material?.dispose();
     }
@@ -131,11 +153,12 @@ function clear() {
   letGo(model);
   model = null;
   drawSizes();
+  drawGrid();
   onChange();
   if (renderer && host?.isConnected) renderer.clear();
 }
 
-// A new model: kept as loaded, with a gray and a wire stand-in ready for each part, and the camera fitted round
+// A new model: kept as loaded, with its wires ready for each part, and the camera fitted round
 // it. Models in the same frame (one variant, as its sizes or state change) keep the camera where it was,
 // moving back only to fit a bigger one, so a size changed in the Shape panel shows as the model growing.
 function place(key, loaded, source = {}) {
@@ -150,7 +173,7 @@ function place(key, loaded, source = {}) {
     triangles += count;
     part.userData.material ??= part.material;
     if (!part.userData.wire) {
-      part.userData.wire = new THREE.LineSegments(new THREE.WireframeGeometry(part.geometry), new THREE.LineBasicMaterial({ color: 0x1a1a1a }));
+      part.userData.wire = new THREE.LineSegments(new THREE.WireframeGeometry(part.geometry), WIRE_ON_GRAY);
       part.add(part.userData.wire);
     }
     meshes.push(part);
@@ -167,19 +190,25 @@ function place(key, loaded, source = {}) {
   fit();
 }
 
-// The surface and the sizes, as chosen.
+// The surface, the sizes and the grid, as chosen. Wire is the gray shape with its triangles drawn on it;
+// Wireframe is the triangles alone, see-through.
 function redraw() {
   if (!model) return;
   for (const mesh of model.meshes) {
-    mesh.material = surface === 'Textured' ? mesh.userData.material : GRAY;
-    mesh.userData.wire.visible = surface === 'Wire';
+    mesh.material = surface === 'Textured' ? mesh.userData.material : surface === 'Wireframe' ? HIDDEN : GRAY;
+    mesh.userData.wire.visible = surface === 'Wire' || surface === 'Wireframe';
+    mesh.userData.wire.material = surface === 'Wireframe' ? WIRE_ALONE : WIRE_ON_GRAY;
   }
   drawSizes();
+  drawGrid();
   onChange();
   wake();
 }
 
 export const triangles = () => (model ? model.triangles : null);
+
+// The grid's square, in mm, while it shows: the info names it, so the grid reads as a scale.
+export const gridSquare = () => (grid ? grid.userData.square : null);
 
 // While the picture flies between the peek and the full page, the canvas rides in the flying picture,
 // drawn again at each size, so the model grows or shrinks with it. Then it goes back to its picture.
@@ -205,6 +234,17 @@ export function setSurface(name) {
 export function setSizes(on) {
   showSizes = on;
   redraw();
+}
+
+export function setGrid(on) {
+  showGrid = on;
+  redraw();
+}
+
+// Turning by itself, slowly, round and round. A drag pauses it; a view chosen stops it (in js/picture.js).
+export function setSpin(on) {
+  spinning = on;
+  wake();
 }
 
 // A view was chosen (null for the start): the camera glides there.
@@ -293,6 +333,55 @@ function sizesOnScreen() {
 }
 
 
+// ---- The grid: squares on the ground under the model, fading out toward the edges. A square is a round
+// size in mm (1, 2 or 5 times a power of ten), about an eighth of the model's footprint, so the grid reads as
+// a scale. It follows the frame, not each model in it, so it holds still while a slider changes the size.
+
+function drawGrid() {
+  if (grid) {
+    grid.removeFromParent();
+    grid.geometry.dispose();
+    grid.material.dispose();
+    grid = null;
+  }
+  if (!model || !showGrid) return;
+  const frame = model.frameBox, size = frame.getSize(new THREE.Vector3());
+  const footprint = Math.max(size.x, size.z, size.y * .4);
+  const wanted = footprint * 1000 / 8;
+  const power = 10 ** Math.floor(Math.log10(wanted));
+  const squareMm = [1, 2, 5, 10].map(step => step * power).find(step => step >= wanted * .999);
+  const square = squareMm / 1000;
+  const reach = Math.ceil(footprint * 1.6 / square) * square;    // half the grid's width
+  const center = frame.getCenter(new THREE.Vector3());
+  const cx = Math.round(center.x / square) * square, cz = Math.round(center.z / square) * square;
+
+  // Each line is cut at every square, so it can fade along its length: a point's color carries how strong it is.
+  const [r, g, b] = isDark() ? [1, 1, 1] : [0, 0, 0];
+  const strength = isDark() ? .2 : .16;
+  const points = [], colors = [];
+  const fade = (x, z) => strength * Math.max(0, 1 - Math.hypot(x, z) / reach) ** 1.4;
+  const steps = Math.round(reach / square);
+  for (let i = -steps; i <= steps; i++) {
+    for (let j = -steps; j < steps; j++) {
+      for (const [x0, z0, x1, z1] of [[i, j, i, j + 1], [j, i, j + 1, i]]) {
+        const a = fade(x0 * square, z0 * square), b2 = fade(x1 * square, z1 * square);
+        if (!a && !b2) continue;
+        points.push(cx + x0 * square, 0, cz + z0 * square, cx + x1 * square, 0, cz + z1 * square);
+        colors.push(r, g, b, a, r, g, b, b2);
+      }
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(points, 3));
+  geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 4));
+  grid = new THREE.LineSegments(geometry, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false }));
+  grid.position.y = model.box.min.y + .0001;
+  grid.renderOrder = -1;   // under the shadow
+  grid.userData.square = squareMm;
+  scene.add(grid);
+}
+
+
 // How far apart two lines are on the screen, in px: 0 if they cross.
 function apart(a, b, c, d) {
   const side = (p, q, r) => Math.sign((q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x));
@@ -308,7 +397,6 @@ function apart(a, b, c, d) {
 // ---- Turning it by hand: drag to turn, wheel or pinch to come closer
 
 function turnByHand(canvas) {
-  let dragging = null;
   canvas.addEventListener('pointerdown', e => {
     dragging = { x: e.clientX, y: e.clientY };
     try { canvas.setPointerCapture(e.pointerId); } catch {}   // a pointer that is already gone
@@ -344,7 +432,7 @@ function turnByHand(canvas) {
 
 let still = null;
 const stills = new Map();   // key → the picture, as a promise of a data url
-const STILL_SIZE = 256;     // px: sharp on a tile up to 128 px wide on a 2× screen
+const STILL_SIZE = 512;     // px: sharp on a Large tile (about 260 px wide) on a 2× screen
 
 export function stillOf(source) {
   const key = typeof source === 'string' ? source : source.key;
@@ -443,9 +531,16 @@ function frame(time) {
     if (shownIn?.isConnected) renderer.clear();
     return;
   }
+  if (spinning && !dragging) {
+    aim.yaw += SPIN * dt;
+    if (view) {
+      view = null;
+      onChange('turned');
+    }
+  }
   for (const key of ['yaw', 'pitch', 'zoom']) at[key] = approach(at[key], aim[key], dt, 10, .0001);
   draw();
-  const still = ['yaw', 'pitch', 'zoom'].every(key => at[key] === aim[key]);
+  const still = !spinning && ['yaw', 'pitch', 'zoom'].every(key => at[key] === aim[key]);
   if (still) running = false;
   else requestAnimationFrame(frame);
 }
@@ -455,6 +550,7 @@ function draw() {
   // The camera stands far enough back for the whole model, whatever way it is turned.
   aimAt(camera, model.frameBox, at.yaw, at.pitch, at.zoom, showSizes ? 1.25 : 1);   // before the sizes are placed, which read it
   shadow.visible = THREE.MathUtils.degToRad(at.pitch) > -.05;
+  if (grid) grid.visible = shadow.visible;
   sizesOnScreen();
   renderer.render(scene, camera);
 }

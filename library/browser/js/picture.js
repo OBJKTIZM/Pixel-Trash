@@ -1,19 +1,21 @@
 // The picture: the chosen version's model in 3D, with a few tools on it. The peek and the full page show the
 // same picture, one at a time, so they share how you look at it: the surface, the sizes, the view and the
 // info stay as you left them when you open or close the full page.
-// Along the top right, a column of icons: the surface (textured, gray or wire), the sizes, and the view.
-// In the bottom right corner, the info icon, and above it, while it is on, what you are looking at, a line each.
+// Along the top right, a column of icons: the surface (textured, gray, wire or wireframe), the sizes, the
+// grid, the view, and turning by itself. In the bottom right corner, the info icon, and above it, while it
+// is on, what you are looking at, a line each.
 import { state } from './state.js';
 import { specOf, versionNames, shapeOf } from './specs.js';
 import { modelFor, loadedViewer, withViewer } from './models.js';
 
 const VIEWS = ['Front', 'Side', 'Top'];   // one button steps through them
-const SURFACES = ['Textured', 'Gray', 'Wire'];
-const SURFACE_NAMES = { Textured: 'Textured', Gray: 'Gray: the shape, with no paint', Wire: 'Wire: its triangles' };
+const SURFACES = ['Textured', 'Gray', 'Wire', 'Wireframe'];
+const SURFACE_NAMES = { Textured: 'Textured', Gray: 'Gray: the shape, with no paint', Wire: 'Wire: the gray shape with its triangles', Wireframe: 'Wireframe: its triangles alone, see-through' };
 
 // The icons, all from one isometric cube: the surfaces as a cube with checkered sides, shaded, or bare
-// edges; the sizes as a corner gauge, three measured arms; the view as the cube's three faces, with no
-// edges, filled lightly and the one it shows filled in (none when turned by hand).
+// edges, or its edges with the hidden ones too; the sizes as a corner gauge, three measured arms; the grid as
+// the cube's top face laid flat in squares; the view as the cube's three faces, with no edges, filled lightly
+// and the one it shows filled in (none when turned by hand); turning as a small cube on its orbit.
 const CUBE = 'M12 3L19.8 7.5V16.5L12 21L4.2 16.5V7.5Z M4.2 7.5L12 12L19.8 7.5M12 12V21';
 const CUBE_FACES = {
   Top: '12,3 19.8,7.5 12,12 4.2,7.5',
@@ -27,6 +29,9 @@ const ICONS = {
     .map(square => face(square, .9)).join('') + `<path d="${CUBE}"/>`),
   Gray: icon(face(CUBE_FACES.Top, .9) + face(CUBE_FACES.Front, .55) + face(CUBE_FACES.Side, .3) + `<path d="${CUBE}"/>`),
   Wire: icon(`<path d="${CUBE}"/>`),
+  Wireframe: icon(`<path d="${CUBE}"/><path d="M12 3V12M4.2 16.5L12 12L19.8 16.5" stroke-dasharray="1.4 1.6" stroke-opacity=".7"/>`),
+  Grid: icon('<path d="M12 9L19.8 13.5L12 18L4.2 13.5Z M6.8 15L14.6 10.5M9.4 16.5L17.2 12M6.8 12L14.6 16.5M9.4 10.5L17.2 15"/>'),
+  Spin: icon(`<g transform="translate(12 9.6) scale(.5) translate(-12 -12)"><path d="${CUBE}" vector-effect="non-scaling-stroke"/></g><path d="M5.2 13.6A8.5 3.6 0 1 0 18.8 13.6M18.8 13.6L18.9 11.2M18.8 13.6L16.6 13"/>`),
   Sizes: icon('<path d="M12 13V4M12 13L4.2 17.5M12 13L19.8 17.5M10.6 4H13.4M3.5 16.3L4.9 18.7M20.5 16.3L19.1 18.7"/>'),
   Info: icon('<circle cx="12" cy="12" r="8.5"/><path d="M12 11V16.5"/><circle class="fill" cx="12" cy="7.8" r="1"/>'),
 };
@@ -43,6 +48,8 @@ const cubeIcon = view => icon(`<g transform="translate(12 12) scale(1.16) transl
 // How you look at it, shared by the peek and the full page.
 let surface = 'Textured';
 let sizesOn = false;
+let gridOn = true;
+let spinOn = false;
 let viewAngle = null;   // Front, Side or Top; null when turned by hand
 let infoOn = false;
 const nextSurface = () => SURFACES[(SURFACES.indexOf(surface) + 1) % SURFACES.length];
@@ -58,10 +65,12 @@ export function pictureHtml() {
   return `<div class="picture-tools">
       <button class="icon-tool on" data-surface-step></button>
       <button class="icon-tool" data-sizes title="Sizes, in mm" aria-label="Sizes"></button>
+      <button class="icon-tool" data-grid title="Grid" aria-label="Grid"></button>
       <button class="icon-tool view-button" data-view-step></button>
+      <button class="icon-tool" data-spin title="Turn by itself" aria-label="Turn by itself"></button>
     </div>
     <span class="no-picture"></span>
-    <div class="picture-info"><button class="icon-tool" data-info title="Info" aria-label="Info">${ICONS.Info}</button><div class="info-text"><span class="version-name"></span><span class="picture-note"></span><span class="triangle-count"></span></div></div>`;
+    <div class="picture-info"><button class="icon-tool" data-info title="Info" aria-label="Info">${ICONS.Info}</button><div class="info-text"><span class="version-name"></span><span class="picture-note"></span><span class="triangle-count"></span><span class="grid-note"></span></div></div>`;
 }
 
 // Shows the chosen version's model in this picture, loading the viewer the first time. Finding the model can
@@ -91,7 +100,7 @@ export function showPicture(picture) {
           markTools();
         }
         countTriangles();
-      }, { surface, sizes: sizesOn, ...view });
+      }, { surface, sizes: sizesOn, grid: gridOn, spin: spinOn, ...view });
     });
   });
 }
@@ -118,6 +127,13 @@ function markTools() {
   sizesButton.classList.toggle('on', sizesOn);
   sizesButton.setAttribute('aria-pressed', sizesOn);
 
+  for (const [selector, on, iconName] of [['[data-grid]', gridOn, 'Grid'], ['[data-spin]', spinOn, 'Spin']]) {
+    const button = find(selector);
+    button.innerHTML ||= ICONS[iconName];
+    button.classList.toggle('on', on);
+    button.setAttribute('aria-pressed', on);
+  }
+
   const viewButton = find('[data-view-step]'), next = nextView();
   viewButton.classList.toggle('on', !!viewAngle);
   viewButton.innerHTML = cubeIcon(viewAngle);
@@ -131,11 +147,15 @@ function markTools() {
   countTriangles();
 }
 
-// The model's triangle count, in the info.
+// The model's triangle count, in the info, and the grid's square, so the grid reads as a scale.
 function countTriangles() {
   const count = current?.querySelector('.triangle-count');
   const triangles = loadedViewer()?.triangles();
-  if (count) count.textContent = triangles && current.classList.contains('has-model') ? triangles.toLocaleString() + ' triangles' : '';
+  const shown = current?.classList.contains('has-model');
+  if (count) count.textContent = triangles && shown ? triangles.toLocaleString() + ' triangles' : '';
+  const square = loadedViewer()?.gridSquare();
+  const gridNote = current?.querySelector('.grid-note');
+  if (gridNote) gridNote.textContent = square && shown ? `Grid: ${square.toLocaleString()} mm squares` : '';
   document.dispatchEvent(new Event('picture-changed'));   // the Shape tab shows the count against the budget
 }
 
@@ -145,6 +165,8 @@ document.addEventListener('click', e => {
   if (!current?.contains(e.target)) return;
   if (on('[data-view-step]')) {
     viewAngle = nextView();
+    spinOn = false;   // a view holds still
+    loadedViewer()?.setSpin(false);
     loadedViewer()?.setView(viewAngle);
   } else if (on('[data-surface-step]')) {
     surface = nextSurface();
@@ -152,6 +174,12 @@ document.addEventListener('click', e => {
   } else if (on('[data-sizes]')) {
     sizesOn = !sizesOn;
     loadedViewer()?.setSizes(sizesOn);
+  } else if (on('[data-grid]')) {
+    gridOn = !gridOn;
+    loadedViewer()?.setGrid(gridOn);
+  } else if (on('[data-spin]')) {
+    spinOn = !spinOn;
+    loadedViewer()?.setSpin(spinOn);
   } else if (on('[data-info]')) {
     infoOn = !infoOn;
   } else {
