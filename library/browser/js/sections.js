@@ -5,8 +5,8 @@
 
 const open = new Map();   // section id → open or not, once someone has folded or opened it
 
-// One section. "summary" is the folded line; "slot" is an element the section's owner fills later, like the
-// Shape panel's Back to standard. data-summary lets the owner change the folded line in place.
+// One section. "summary" is the folded line; its element carries data-summary="<id>", so the section's owner
+// can change it in place, as the Shape panel does while a slider moves.
 export function foldHtml(id, name, summary, body, { startsOpen = false } = {}) {
   const isOpen = open.get(id) ?? startsOpen;
   return `<section class="card fold${isOpen ? ' open' : ''}" data-section="${id}">
