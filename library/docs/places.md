@@ -10,6 +10,27 @@ The same list later becomes the values of the Place tag ([database.md](database.
 
 The list leans American for now (agreed 2026-12-04). A place is a site, like a gas station. The rooms inside it are listed to show what it holds, not as separate places.
 
+## First focus: trailer park and junkyard
+
+Agreed 2026-12-04 as the first version (see goal 4 in [goals.md](goals.md)). The zones are proposed. The project started from these two places (see [../../archive/kickoff/](../../archive/kickoff/README.md)), and each could fill a large list on its own. They also pair well: the trailer park is where things were used, and the junkyard is where they ended up. Both make natural survivor settlements.
+
+The rest of the list stays as the map of where else objects are found, so reach can still be counted, but research starts with these two. Each is split into zones so research goes deep:
+
+**Trailer park**
+1. **Inside:** kitchen, living room, bedroom, bathroom
+2. **Porch and yard:** steps, deck, lawn, clotheslines, yard decor, kids' things
+3. **Under and around:** skirting, blocks and jacks, tanks, hookups, crawl space
+4. **Sheds and carports:** tools, stored junk, project cars, firewood
+5. **Common areas:** office, mailboxes, laundry, dumpsters, playground, roads and lights
+
+**Junkyard**
+1. **Car rows:** wrecked cars and their parts, stacked or picked over
+2. **Scrap piles:** sorted metal, appliances, tires, batteries, mixed scrap
+3. **Heavy work area:** crusher, loaders, cranes, scales, cutting gear
+4. **Office and gate:** office shack, counter, parts shelves, gate, signs
+5. **Workshop:** benches, tools, parts bins, fluids
+6. **Fence line:** fences, guard dog's things, burn barrels, the far corners
+
 ## The list
 
 ### Homes

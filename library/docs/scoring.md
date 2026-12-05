@@ -54,8 +54,8 @@ Not scored. They keep the build list balanced.
 
 | Who | What |
 |---|---|
-| Research (Grok, see [the brief](../research/grok-places-brief.md)) | Objects per place, scatter, variants seen, a first guess at aftermath with a reason |
-| Claude | Gates, merging names, recipe, size class, reach counted across places, totals |
+| Research (Grok, see [the brief](../research/grok-places-brief.md)) | Objects per zone, scatter, variants seen, other places it's found in, a first guess at aftermath with a reason |
+| Claude | Gates, merging names, recipe, size class, reach counted from the places it's found in, totals |
 | Owner | Reviews aftermath and the top of each batch |
 
 ## Open

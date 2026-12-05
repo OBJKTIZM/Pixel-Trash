@@ -11,7 +11,7 @@ A new kind of asset library: one cohesive collection of post-apocalyptic trash a
 1. **The spec outlasts the model.** Better AI can rebuild any object from its data. *(leaning)*
 2. **Searchable and adjustable.** People can find and regroup objects, then change detail, wear, damage, graphics and parts wherever practical. *(testing)*
 3. **Balanced and consistent.** The fewest triangles and smallest textures that still look good up close, in one style. Small objects are judged at arm's length. *(leaning)*
-4. **Wide and deep, with a trusted build list.** Every place covered, with as much variation as each object deserves. About 5K–10K objects, grown from [places](places.md) and ranked by a [score](scoring.md) so the best are built first. *(numbers are placeholders)*
+4. **Wide and deep, with a trusted build list.** Every place covered, with as much variation as each object deserves. About 5K–10K objects, grown from [places](places.md) and ranked by a [score](scoring.md) so the best are built first. The first version is the trailer park and junkyard. *(numbers are placeholders)*
 5. **Explore and learn.** Test ideas, carry Field Guide lessons into the specs and keep pushing into new ground. *(firm)*
 
 ## Not now
@@ -23,16 +23,16 @@ A new kind of asset library: one cohesive collection of post-apocalyptic trash a
 ## Still open
 
 - Who it's for first: one game, or a public library
-- What the first version is
 
 ## Next step
 
-Write three more specs, one for each complexity the drink can doesn't cover: a filled trash bag (irregular), a fridge (body with details) and a shopping cart (assembly). After each, move its lessons up to the shared lists, template or map (proposed).
+Research the objects in the trailer park and junkyard, one zone at a time, with the [Grok brief](../research/grok-places-brief.md). Then score them with [scoring.md](scoring.md) and pick the first batch (proposed).
 
 ## What changed
 
 | Date | What we learned | What it changed |
 |---|---|---|
+| 2026-12-04 | The project started from the trailer park and junkyard, and each holds enough for a first version | First version closed in Still open; next step is researching their zones |
 | 2026-12-04 | Picking objects needs places and a score, not 10–15 per category | Goal 4 raised to 5K–10K objects, grown from places and ranked; model and look counts dropped |
 | 2026-12-04 | The drink can spec is done, and one example can't prove a template | Next step: three more specs, one per complexity |
 | 2026-12-03 | The library is props, at any size; piles count only as one lump | Size and piles closed in Still open |
@@ -42,7 +42,6 @@ Write three more specs, one for each complexity the drink can doesn't cover: a f
 | 2026-12-01 | One set of words for the project | [words.md](../../docs/words.md) agreed; "What counts as one object" closed |
 | 2026-12-01 | Specs and metadata stay useful whatever models are made today | Spec became goal 1; adjustable became goal 2 |
 | 2026-12-01 | Detail should follow how close an object is seen | Arm's length added to goal 3 |
-| 2026-11-30 | Objects, models and looks are different counts | Three numbers in goal 4 |
 
 ## Rules
 
