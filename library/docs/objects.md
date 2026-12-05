@@ -8,6 +8,8 @@ On 2026-12-02 the groups were regrouped into 20 (see Decisions in catalog.md). T
 
 Each object appears once, in one group. Tags and search cover everywhere else it might belong.
 
+From 2026-12-04 the list grows from [places.md](places.md), and candidates are ranked by [scoring.md](scoring.md) (proposed).
+
 ## 1. Packaging
 
 - **Drinks:** drink can, plastic drink bottle, water jug, beer bottle, wine bottle, liquor bottle, paper cup, plastic cup, foam cup, juice box, juice pouch, milk carton

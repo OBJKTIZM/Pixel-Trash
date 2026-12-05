@@ -11,7 +11,7 @@ A new kind of asset library: one cohesive collection of post-apocalyptic trash a
 1. **The spec outlasts the model.** Better AI can rebuild any object from its data. *(leaning)*
 2. **Searchable and adjustable.** People can find and regroup objects, then change detail, wear, damage, graphics and parts wherever practical. *(testing)*
 3. **Balanced and consistent.** The fewest triangles and smallest textures that still look good up close, in one style. Small objects are judged at arm's length. *(leaning)*
-4. **Wide and deep, with a trusted build list.** Every setting covered, with as much variation as each object deserves. About 1K objects, able to produce 5K–10K models and up to 100K looks. *(numbers are placeholders)*
+4. **Wide and deep, with a trusted build list.** Every place covered, with as much variation as each object deserves. About 5K–10K objects, grown from [places](places.md) and ranked by a [score](scoring.md) so the best are built first. *(numbers are placeholders)*
 5. **Explore and learn.** Test ideas, carry Field Guide lessons into the specs and keep pushing into new ground. *(firm)*
 
 ## Not now
@@ -33,6 +33,7 @@ Write three more specs, one for each complexity the drink can doesn't cover: a f
 
 | Date | What we learned | What it changed |
 |---|---|---|
+| 2026-12-04 | Picking objects needs places and a score, not 10–15 per category | Goal 4 raised to 5K–10K objects, grown from places and ranked; model and look counts dropped |
 | 2026-12-04 | The drink can spec is done, and one example can't prove a template | Next step: three more specs, one per complexity |
 | 2026-12-03 | The library is props, at any size; piles count only as one lump | Size and piles closed in Still open |
 | 2026-12-03 | Objects are generators, and they differ in how much they can vary | Purpose names the generator; counts start from objects; specs name a complexity |

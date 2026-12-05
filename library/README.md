@@ -9,6 +9,8 @@ One cohesive collection of post-apocalyptic trash and junk for games, where each
 | [database.md](docs/database.md) | Objects, tags and views |
 | [catalog.md](docs/catalog.md) | Groups and categories |
 | [objects.md](docs/objects.md) | The first object list, unreviewed |
+| [places.md](docs/places.md) | Where objects are found. The list grows from these places. Draft for review |
+| [scoring.md](docs/scoring.md) | Gates and a score that decide which objects to add first. Proposed |
 | [card-sort.md](docs/card-sort.md) | Field Guide cards sorted into the map |
 | [shared-lists.md](docs/shared-lists.md) | Values specs draw on: materials, size classes and their budgets, damage shapes. Proposed |
 | [feedback.md](docs/feedback.md) | The owner's notes on models in the browser, and where each one went: build, spec, recipe or shared |
@@ -18,7 +20,7 @@ One cohesive collection of post-apocalyptic trash and junk for games, where each
 | [specs/template.md](docs/specs/template.md) | Blank one-page spec to copy for a new object: facts in a YAML block at the top, prose below. Proposed |
 | [specs/drink-can.md](docs/specs/drink-can.md) | The first spec, a drink can, on one page, built on the template. Mostly proposed |
 | [tools/check.py](tools/check.py) | Checks every spec's facts against the spec rules and the shared lists, and shows each variant's size class and years. After editing a spec, run `python3 library/tools/check.py` |
-| [research/](research/data-tooling.md) | Research on tools for the data and the build. Kept apart: nothing in it is agreed until it moves into the docs |
+| [research/](research/data-tooling.md) | Research on tools for the data and the build, and the [Grok brief](research/grok-places-brief.md) for finding objects by place. Kept apart: nothing in it is agreed until it moves into the docs |
 | [specs/drink-can-reference.md](docs/specs/drink-can-reference.md) | Research, sources and lessons behind the drink can spec |
 | [specs/beer-bottle.md](docs/specs/beer-bottle.md), [specs/cardboard-box.md](docs/specs/cardboard-box.md) | The second and third specs, each with a reference file. The bottle tests a shared recipe; the box tests an object with no standard size |
 | [specs/filled-trash-bag.md](docs/specs/filled-trash-bag.md) | The fourth spec and the first irregular object, with a reference file. It tests a shape with no real sizes of its own, worked out from the flat bag |
