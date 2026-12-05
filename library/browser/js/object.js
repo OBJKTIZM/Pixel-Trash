@@ -1,14 +1,17 @@
 // One object, open. First as a peek: a panel on the right, beside the gallery, which narrows as the panel
 // slides in, so you can compare. Another tile changes what it shows; the open tile again, Esc or the
 // browser's back close it.
-// The peek shows the name and the picture. Everything else is on the full page, which the name or the plus
-// at the far right opens; the plus turns into its ✕.
+// The peek shows the name, the picture and, under it, the versions. Everything else is on the full page,
+// which the name or the plus at the far right opens; the plus turns into its ✕. Its width, and the
+// versions' height, can be dragged (js/panels.js).
 import { escapeHtml } from './catalog.js';
 import { state, el, searching } from './state.js';
 import { mod, glide, reducedMotion, SLIDE } from './util.js';
-import { AXES } from './specs.js';
+import { AXES, specOf, versionNames } from './specs.js';
 import { goToGroup } from './group-list.js';
-import { renderGallery, cancelRender, tileFor, objectsInView, reflowGallery, noteWidth } from './gallery.js';
+import { renderGallery, cancelRender, tileFor, objectsInView, reflowGallery, noteWidth, afterRelayout } from './gallery.js';
+import { pictureTiles } from './tile-pictures.js';
+import { addHandle, keep } from './panels.js';
 import { openFull, closeFull, renderFull, versionPicked } from './full-page.js';
 import { back, writeAddress, enterObjectStep } from './route.js';
 import { pictureHtml, showPicture, nameVersion } from './picture.js';
@@ -59,6 +62,7 @@ function showPeek(previous) {
     return;
   }
   peek.innerHTML = peekHtml(state.object);
+  addPeekHandles();
   showPeekModel();
   peek.scrollTop = 0;
   peek.inert = false;
@@ -147,12 +151,60 @@ function peekHtml(object) {
   return `<div class="peek-card">
     <div class="title-row peek-top"><div><h2 class="object-name" data-open-full title="${name}">${name}</h2></div><button class="icon-button open-full" data-open-full aria-label="Open the full page" title="Open">${ICON_OPEN}</button></div>
     <div class="peek-picture">${pictureHtml()}</div>
+    <div class="peek-lower">
+      <button class="fold-head" data-peek-fold><span class="fold-name">Versions</span><span class="fold-summary" data-peek-summary></span><i class="chevron" aria-hidden="true"></i></button>
+      <div class="peek-versions"></div>
+    </div>
   </div>`;
 }
 
-// The picture, with its tools. Only while the full page is closed: when it is open, the picture is there.
+// The picture, with its tools, and the versions under it. Only while the full page is closed: when it is
+// open, the picture and the versions are there.
 export function showPeekModel() {
-  if (state.object && !state.fullOpen) showPicture(peek.querySelector('.peek-picture'));
+  if (!state.object || state.fullOpen) return;
+  showPicture(peek.querySelector('.peek-picture'));
+  showPeekVersions();
+}
+
+// The versions: variant, damage and look, a row of small pictures each, as on the full page's Versions tab.
+// Each picture is a still of the version it would pick. Folded, the heading names the version chosen.
+function showPeekVersions() {
+  const box = peek.querySelector('.peek-versions');
+  if (!box) return;
+  const spec = specOf(state.object);
+  const keepScroll = box.scrollTop;
+  box.innerHTML = versionsHtml(spec);
+  box.scrollTop = keepScroll;
+  pictureTiles(box);
+  peek.querySelector('[data-peek-summary]').textContent = versionNames(spec, state.version).join(' · ');
+}
+
+// The peek's width, on its left edge: from 340 px to all but a column of the gallery. The gallery reflows
+// beside it as it is dragged, keeping its place. And the versions' height, on their top edge: dragged
+// below 70 px they fold to their heading.
+function addPeekHandles() {
+  const room = () => el.app.querySelector('.content').clientWidth;
+  addHandle(peek, {
+    name: 'peek-width', edge: 'left',
+    measure: () => peek.offsetWidth,
+    apply: px => (px == null ? document.documentElement.style.removeProperty('--peek-width')
+      : document.documentElement.style.setProperty('--peek-width', `min(${px}px, calc(100% - 240px))`)),
+    min: 340, max: () => room() - 240,
+    moved: () => { afterRelayout(); fitName(); },
+  });
+  const lower = peek.querySelector('.peek-lower');
+  addHandle(lower, {
+    name: 'peek-lower', edge: 'top',
+    measure: () => lower.offsetHeight,
+    apply: px => (px == null ? peek.style.removeProperty('--peek-lower') : peek.style.setProperty('--peek-lower', px + 'px')),
+    min: 140, max: () => peek.querySelector('.peek-card').clientHeight - 260,
+    fold: { set: folded => foldPeekLower(folded) },
+  });
+}
+
+function foldPeekLower(folded) {
+  peek.classList.toggle('lower-folded', folded);
+  peek.querySelector('[data-peek-fold]')?.setAttribute('aria-expanded', !folded);
 }
 
 // The versions: variant, damage and look, each a column of pictures under its name, on the full page.
@@ -176,6 +228,7 @@ function pickVersion(axis, choice) {
   document.querySelectorAll(`[data-axis="${axis}"]`).forEach(tile => tile.classList.toggle('on', +tile.dataset.choice === choice));
   nameVersion();
   versionPicked();
+  showPeekModel();   // the peek's picture and versions, when the full page is closed
 }
 
 // A long name, in the peek or on the full page, shrinks to fit its row, down to three quarters of its size;
@@ -211,7 +264,22 @@ export function onObjectClick(e) {
     openFull();
     return true;
   }
+  if (e.target.closest('[data-peek-fold]')) {
+    const folded = !peek.classList.contains('lower-folded');
+    foldPeekLower(folded);
+    keep('peek-lower', { folded });
+    return true;
+  }
   return false;
 }
 
 peek.addEventListener('click', onObjectClick);
+
+// Pointing at a version's picture in the peek names that version on the picture, for a moment.
+function nameHovered(e) {
+  if (!state.object || state.fullOpen) return;
+  const tile = e.target.closest('[data-axis]');
+  nameVersion(tile && e.type === 'pointerover' ? { ...state.version, [tile.dataset.axis]: +tile.dataset.choice } : state.version);
+}
+peek.addEventListener('pointerover', nameHovered);
+peek.addEventListener('pointerout', nameHovered);

@@ -8,6 +8,7 @@ import { reducedMotion, SLIDE } from './util.js';
 import { specOf, versionText, changedCount, specMarkdown } from './specs.js';
 import { fillShape, onShapeInput, onShapeClick } from './shape.js';
 import { foldHtml } from './sections.js';
+import { addHandle } from './panels.js';
 import { tileFor } from './gallery.js';
 import { matchedObjects, fitQuery } from './results.js';
 import { openObject, onObjectClick, versionsHtml, fitName, ICON_CLOSE, showPeekModel } from './object.js';
@@ -197,6 +198,7 @@ export function renderFull() {
   const opening = !page.firstChild;
   if (opening) {
     page.innerHTML = frameHtml();
+    addColumnHandles();
     if (smallGallery) {
       part('small-gallery').replaceWith(smallGallery);
     } else {
@@ -244,6 +246,20 @@ export function renderFull() {
     if (tile.top < frame.top + 24 || tile.bottom > frame.bottom - frame.height * .2) gallery.scrollTop += tile.top - frame.top - frame.height * .3;
   }
   renderTab();
+}
+
+// The side columns' widths can be dragged, on the edges they share with the picture: the small gallery from
+// 160 to 420 px, the right panel from 280 to 640 px (and never past a third or so of the window, in app.css).
+// A double-click puts a column back to its first width. Both are kept for the next visit.
+function addColumnHandles() {
+  const column = (name, variable, measure) => ({
+    name,
+    measure,
+    apply: px => (px == null ? page.style.removeProperty(variable) : page.style.setProperty(variable, px + 'px')),
+    moved: () => fitName(document.querySelector('#full-title .object-name')),
+  });
+  addHandle(page, { ...column('full-left', '--full-left', () => part('small-gallery').offsetWidth), edge: 'right', min: 160, max: 420 });
+  addHandle(page, { ...column('full-right', '--full-right', () => page.querySelector('.full-panel').offsetWidth), edge: 'left', min: 280, max: 640 });
 }
 
 // The small gallery fades at the top once it has been scrolled from where it started. The fade is shallow:

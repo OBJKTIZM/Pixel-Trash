@@ -633,6 +633,7 @@ a {
 
 /* Below this height the panel scrolls */
 .peek-card {
+  --lower: var(--peek-lower, 34%);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -719,6 +720,163 @@ a {
   color: var(--faint);
 }
 
+/* Under the picture: the versions, as rows of small pictures. Drag its top edge to make it taller or
+   shorter; drag it right down, or click its heading, and it folds to its heading. Folded, the heading
+   names the version. */
+.peek-lower {
+  position: relative;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  height: var(--lower);
+  min-height: 0;
+  margin-top: 6px;
+}
+
+.peek.lower-folded .peek-lower {
+  height: auto;
+}
+
+.peek-lower .fold-head {
+  flex: none;
+  padding: 12px 0 10px;
+}
+
+.peek:not(.lower-folded) .peek-lower .fold-summary {
+  opacity: 0;
+}
+
+.peek:not(.lower-folded) .peek-lower .chevron {
+  transform: translateY(1px) rotate(-135deg);
+}
+
+.peek-versions {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.peek.lower-folded .peek-versions {
+  display: none;
+}
+
+.peek .version-columns {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.peek .version-column .section-head {
+  position: static;
+  padding: 0 0 8px;
+  font: 400 var(--text-size) Inter, sans-serif;
+  color: var(--mute);
+}
+
+.peek .version-grid {
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: 8px;
+}
+
+
+/* ---------- Panels you can size (js/panels.js) ----------
+   A handle on a panel's edge, unseen until you point at it: then a thin line shows the edge. No divider
+   lines otherwise. */
+
+.panel-handle {
+  position: absolute;
+  z-index: 8;
+  outline: none;
+}
+
+.panel-handle::after {
+  content: '';
+  position: absolute;
+  background: var(--rule);
+  border-radius: 1px;
+  opacity: 0;
+  transition: opacity .2s, background-color .2s;
+}
+
+.panel-handle:hover::after,
+.panel-handle:focus-visible::after,
+.panel-handle.dragging::after {
+  opacity: 1;
+}
+
+.panel-handle.dragging::after,
+.panel-handle:focus-visible::after {
+  background: var(--mute);
+}
+
+/* Beside a column: dragged sideways */
+.panel-handle-left,
+.panel-handle-right {
+  top: 0;
+  bottom: 0;
+  width: 14px;
+  cursor: col-resize;
+}
+
+.panel-handle-left::after,
+.panel-handle-right::after {
+  top: 0;
+  bottom: 0;
+  left: 6px;
+  width: 2px;
+}
+
+/* Over a lower panel: dragged up and down */
+.panel-handle-top {
+  left: 0;
+  right: 0;
+  top: -9px;
+  height: 14px;
+  cursor: row-resize;
+}
+
+.panel-handle-top::after {
+  left: 0;
+  right: 0;
+  top: 6px;
+  height: 2px;
+}
+
+/* While a size is dragged, the pointer keeps its shape everywhere and nothing gets selected */
+.sizing-columns,
+.sizing-columns * {
+  cursor: col-resize !important;
+  user-select: none;
+}
+
+.sizing-rows,
+.sizing-rows * {
+  cursor: row-resize !important;
+  user-select: none;
+}
+
+/* The peek's width: its left edge */
+.peek > .panel-handle-left {
+  left: 0;
+}
+
+/* The full page's side columns: on the edge each shares with the picture, below the top row. (Placed in a
+   grid area, an absolute element needs both its lines: with one, the other is the page's edge.) */
+.full-page > .panel-handle {
+  grid-row: 2 / 3;
+  bottom: 22px;
+}
+
+.full-page > .panel-handle-right {
+  grid-column: 1 / 2;
+  right: -7px;
+}
+
+.full-page > .panel-handle-left {
+  grid-column: 3 / 4;
+  left: 10px;   /* halfway across the gap between the picture and the panel's text */
+}
+
 
 /* ---------- The full page: the peek's picture grows until the object fills the window ----------
    Three columns, no top bar. Left: the gallery's objects as a small gallery of their own. Middle: the
@@ -731,7 +889,8 @@ a {
   inset: 0;
   z-index: 30;
   display: grid;
-  grid-template-columns: clamp(230px, 18vw, 300px) minmax(0, 1fr) clamp(320px, 27vw, 420px);
+  /* The side columns' widths can be dragged (js/panels.js), never past a third of the window or so */
+  grid-template-columns: min(var(--full-left, clamp(230px, 18vw, 300px)), 30vw) minmax(0, 1fr) min(var(--full-right, clamp(320px, 27vw, 420px)), 45vw);
   grid-template-rows: var(--top-row) minmax(0, 1fr);
   background: var(--bg);
 }
