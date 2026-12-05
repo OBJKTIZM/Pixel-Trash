@@ -1,0 +1,45 @@
+# Browser backlog
+
+From the owner's review on 2026-12-05. The order is agreed; each item's design is still open until built and seen. Other lanes have their own lists: [specs](../docs/backlog.md), [probes](../../field-guide/probes/backlog.md).
+
+Tick an item when it's built and the README says how it works.
+
+## Reverses earlier decisions
+
+The README's *Left out on purpose* list dropped a grid, export on the picture, and a view that turns by itself (2026-12-04). The owner now wants all three: a grid, export on the picture, and auto-rotate as a toggle (not a view of its own). Update that list as each one lands.
+
+## Phase 0: quick wins
+
+Each is small and stands alone.
+
+- [ ] **Grid** under the model.
+- [ ] **Full wireframe** in the Surface toggle: edges only, with no gray fill. Today's *Wire* is gray with its triangles drawn.
+- [ ] **Auto-rotate** toggle in the picture's icon column.
+- [ ] **Dark mode** toggle, bottom left.
+- [ ] **Gallery picture size** toggle.
+
+## Phase 1: foundations
+
+Do these in this order. The panel system and the controls are built once and used everywhere after.
+
+- [ ] **Try slider and tool designs.** Make a few side by side, and let the owner pick one before more panels are built on today's.
+- [ ] **One panel system:** drag to resize, collapse and expand, panels that stack and open out. Then move these onto it:
+  - [ ] panel widths on the full page
+  - [ ] the peek: drag its width; drag the height of its details section; a lower section that folds away
+  - [ ] the right panel's tools, as modules that open out
+- [ ] **Info panel:** more facts and a better layout. Which facts is open: triangles today; perhaps parts, sizes, the budget, where the model comes from.
+
+## Phase 2: features on the foundations
+
+- [ ] **All variations:** a toggle that shows every version of the object at once.
+- [ ] **Click to edit:** click a piece of the model and the Shape panel opens at its sliders. *Waits on:* named parts in the models (specs).
+- [ ] **Export, one system:** rework the Export tab, and add export to the picture, both using the same code. *Waits on:* the export definition (specs).
+- [ ] **Texture panel (first version):** look at an object's textures, built so editing can be added later. Basic for now. *Waits on:* the texture fields (specs).
+- [ ] **Shape outline tools:** edit a profile's curve directly on the model. *Waits on:* the outline editing spec (specs).
+- [ ] **Saved thumbnails** in the gallery. *Waits on:* the thumbnail spec (specs).
+
+## Phase 3: mobile
+
+Last, once the panel system has settled.
+
+- [ ] **Phone layout**, in the style already built: the search across the top, and the gallery under it. Opening an object brings up a panel from the bottom that rises over the gallery (the peek, as a bottom panel), and it can be drawn up to the full page.
