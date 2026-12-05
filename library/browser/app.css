@@ -1243,27 +1243,65 @@ a {
 
 
 /* ---------- Shape: each size from the spec is a slider ----------
-   One row each: the name, a thin line with a circle on it, the value. A tick on the line is the standard,
-   and the line is lit from there to the circle. The ends of the range show under the line when you point
-   at the row or move its circle. */
+   The Bar (picked 2026-12-05, from a trial page: see backlog.md): a bar the width of the panel, filled to the value,
+   with the name and the value on it. Drag anywhere on it; double-click for the standard, which is the thin
+   tick. Its range shows on hover, as its title. */
 
 .slider {
-  --handle: 12px;
-  display: grid;
-  grid-template-columns: clamp(96px, 36%, 132px) minmax(0, 1fr) 48px;
+  position: relative;
+  display: flex;
   align-items: center;
-  column-gap: 14px;
-  min-height: 38px;
+  justify-content: space-between;
+  gap: 12px;
+  height: 32px;
+  margin: 6px 0;
+  padding: 0 12px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg);
   font-size: var(--text-size);
+  cursor: ew-resize;
+}
+
+.fold-content > .slider:first-child,
+.fold-content > div > .slider:first-child {
+  margin-top: 0;
+}
+
+.slider-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--v) * 100%);
+  background: var(--pick);
+  transition: background-color .15s;
+}
+
+.slider:hover .slider-fill,
+.slider:focus-within .slider-fill {
+  background: var(--lit);
+}
+
+.slider-mark {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: calc(var(--at) * 100%);
+  width: 1px;
+  background: var(--faint);
 }
 
 .slider-name {
+  position: relative;
   line-height: 1.2;
   color: var(--mute);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .slider b {
-  text-align: right;
+  position: relative;
+  flex: none;
   font-weight: 500;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
@@ -1280,124 +1318,30 @@ a {
   background: var(--ink);
 }
 
-.slider-track {
-  position: relative;
-  height: 20px;
-}
-
-/* The control itself, drawn by hand: only a line and a circle */
-.slider-track input {
-  position: relative;
-  display: block;
+/* The control itself is the whole bar, unseen */
+.slider input {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: 20px;
+  height: 100%;
   margin: 0;
-  background: none;
-  cursor: pointer;
-  -webkit-appearance: none;
-  appearance: none;
-}
-
-.slider-track input::-webkit-slider-runnable-track {
-  height: 1px;
-  background: var(--rule);
-}
-
-.slider-track input::-moz-range-track {
-  height: 1px;
-  background: var(--rule);
-}
-
-.slider-track input::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: var(--handle);
-  height: var(--handle);
-  margin-top: calc(.5px - var(--handle) / 2);
-  border: 0;
-  border-radius: 50%;
-  background: var(--ink);
-  transition: transform .2s var(--ease);
-}
-
-.slider-track input::-moz-range-thumb {
-  width: var(--handle);
-  height: var(--handle);
-  border: 0;
-  border-radius: 50%;
-  background: var(--ink);
-  transition: transform .2s var(--ease);
-}
-
-.slider-track input:hover::-webkit-slider-thumb,
-.slider-track input:active::-webkit-slider-thumb {
-  transform: scale(1.25);
-}
-
-.slider-track input:hover::-moz-range-thumb,
-.slider-track input:active::-moz-range-thumb {
-  transform: scale(1.25);
-}
-
-.slider-track input:focus-visible {
-  outline: 0;
-}
-
-.slider-track input:focus-visible::-webkit-slider-thumb {
-  outline: 2px solid var(--ink);
-  outline-offset: 3px;
-}
-
-.slider-track input:focus-visible::-moz-range-thumb {
-  outline: 2px solid var(--ink);
-  outline-offset: 3px;
-}
-
-/* The circle's middle stops half its width from each end of the line, so the tick and the lit part do too */
-.slider-mark,
-.slider-off {
-  --run: calc(100% - var(--handle));
-  position: absolute;
-  top: 50%;
-}
-
-.slider-mark {
-  left: calc(var(--handle) / 2 + var(--run) * var(--at));
-  width: 1px;
-  height: 9px;
-  margin: -4.5px 0 0 -.5px;
-  background: var(--mute);
-}
-
-.slider-off {
-  left: calc(var(--handle) / 2 + var(--run) * min(var(--at), var(--v)));
-  width: calc(var(--run) * max(var(--v) - var(--at), var(--at) - var(--v)));
-  z-index: 1;   /* over the line; where it meets the circle the two are one colour */
-  height: 1px;
-  margin-top: -.5px;
-  background: var(--ink);
-  pointer-events: none;
-}
-
-.slider-range {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  display: flex;
-  justify-content: space-between;
-  margin-top: -3px;
-  font-size: var(--small-size);
-  line-height: 1;
-  color: var(--faint);
-  font-variant-numeric: tabular-nums;
   opacity: 0;
-  transition: opacity .2s;
-  pointer-events: none;
+  cursor: ew-resize;
 }
 
-.slider:hover .slider-range,
-.slider:focus-within .slider-range {
-  opacity: 1;
+.slider:has(input:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+
+/* Off: a stand-in, or read only like the triangles. Shown, but it doesn't move */
+.slider.off,
+.slider.off input {
+  cursor: default;
+}
+
+.slider.off:hover .slider-fill {
+  background: var(--pick);
 }
 
 /* An object with no spec yet shows the template, in the fainter gray */
@@ -1406,18 +1350,111 @@ a {
   color: var(--faint);
 }
 
-.slider-track input:disabled {
-  cursor: default;
+/* ---------- Folding sections (js/sections.js), in Shape and Export
+   Each section a panel whose heading is a row on it. Folded, the row says what the section holds. */
+
+.card.fold {
+  padding: 0;
 }
 
-.slider-track input:disabled::-webkit-slider-thumb {
-  background: var(--faint);
-  transform: none;
+.fold-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  width: 100%;
+  border: 0;
+  background: none;
+  padding: 15px 16px;
+  cursor: pointer;
+  text-align: left;
+  font: 600 var(--head-size) var(--head);
+  letter-spacing: -.015em;
+  color: var(--ink);
 }
 
-.slider-track input:disabled::-moz-range-thumb {
-  background: var(--faint);
-  transform: none;
+.fold-name {
+  flex: none;
+}
+
+.fold-summary {
+  flex: 1;
+  min-width: 0;
+  text-align: right;
+  font: 400 var(--text-size) Inter, sans-serif;
+  letter-spacing: 0;
+  color: var(--mute);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity .2s;
+}
+
+.fold.open .fold-summary {
+  opacity: 0;
+}
+
+.chevron {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-right: 1.4px solid var(--mute);
+  border-bottom: 1.4px solid var(--mute);
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform .25s var(--ease);
+}
+
+.fold-head:hover .chevron {
+  border-color: var(--ink);
+}
+
+.fold.open .chevron {
+  transform: translateY(1px) rotate(-135deg);
+}
+
+/* The body opens to its own height and folds to none */
+.fold-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .3s var(--ease);
+}
+
+.fold.open .fold-body {
+  grid-template-rows: 1fr;
+}
+
+.fold-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.fold-content {
+  padding: 0 16px 16px;
+}
+
+.fold:not(.open) .fold-content {
+  visibility: hidden;   /* nothing in a folded section takes the keyboard */
+  transition: visibility 0s .3s;
+}
+
+.reset-slot:empty {
+  display: none;
+}
+
+.reset-slot {
+  margin-top: 12px;
+}
+
+.reset-slot button {
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  font: 400 var(--text-size) Inter, sans-serif;
+  color: var(--mute);
+}
+
+.reset-slot button:hover {
+  color: var(--ink);
 }
 
 
@@ -1435,7 +1472,6 @@ a {
   color: var(--mute);
 }
 
-.stand-ins .slider-off,
 .stand-ins .slider-mark {
   display: none;
 }
@@ -1444,9 +1480,6 @@ a {
   margin: 0 0 8px;
 }
 
-.card.stand-ins:has(> .note.stand-in:first-child) {
-  padding-top: 14px;
-}
 
 /* A pick or a switch: its name, then its options in a row */
 .choice-row {
@@ -1473,10 +1506,6 @@ a {
 }
 
 /* The triangles: this model's count on the size class's budget, read only */
-.budget .slider-range {
-  opacity: 1;
-}
-
 .budget.over b {
   color: var(--ink);
 }

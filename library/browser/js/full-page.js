@@ -7,6 +7,7 @@ import { state, el, searching } from './state.js';
 import { reducedMotion, SLIDE } from './util.js';
 import { specOf, versionText, changedCount, specMarkdown } from './specs.js';
 import { fillShape, onShapeInput, onShapeClick } from './shape.js';
+import { foldHtml } from './sections.js';
 import { tileFor } from './gallery.js';
 import { matchedObjects, fitQuery } from './results.js';
 import { openObject, onObjectClick, versionsHtml, fitName, ICON_CLOSE, showPeekModel } from './object.js';
@@ -337,7 +338,7 @@ function exportHtml(object, spec) {
   const formats = FORMATS.map(format => `<button data-format="${format}"${format === state.format ? ' class="on"' : ''}>${format}</button>`).join('');
   const unavailable = spec.isTemplate ? ' disabled' : '';
 
-  return `<div class="export"><div class="section-head">Model</div><section class="card"><dl class="facts">
+  const model = `<dl class="facts">
       <dt>Version</dt><dd>${escapeHtml(versionText(spec))}</dd>
       <dt>Sizes</dt><dd>${changed ? changed + ' changed' : 'Standard'}</dd>
       <dt>Triangles</dt><dd>${triangles ?? '—'}</dd>
@@ -345,12 +346,12 @@ function exportHtml(object, spec) {
       <dt>Format</dt><dd><div class="format-choice">${formats}</div></dd>
     </dl>
     <button class="primary-button" disabled>Export model</button>
-    <p class="note">No models are made yet. Once they are, this exports the version and shape chosen here.</p>
-    </section><div class="section-head">Spec</div><section class="card">
-    <p class="note before-actions">${spec.isTemplate ? 'No spec yet: below is the template every spec follows.' : 'What a generator builds from: the spec file, with the version and sizes chosen here on top.'}</p>
+    <p class="note">No models are made yet. Once they are, this exports the version and shape chosen here.</p>`;
+  const specPart = `<p class="note before-actions">${spec.isTemplate ? 'No spec yet: below is the template every spec follows.' : 'What a generator builds from: the spec file, with the version and sizes chosen here on top.'}</p>
     <div class="actions"><button class="primary-button" data-copy-spec${unavailable}>Copy for AI</button><button class="text-link" data-download-spec${unavailable}>Download (.md)</button></div>
     <details class="spec-preview"${previewOpen ? ' open' : ''}><summary>Preview</summary><pre>${escapeHtml(specMarkdown(object, spec))}</pre></details>
-    <a class="text-link edit-link" href="${editorLink(object)}">Edit the spec file</a></section></div>`;
+    <a class="text-link edit-link" href="${editorLink(object)}">Edit the spec file</a>`;
+  return `<div class="export">${foldHtml('export-model', 'Model', `${state.format} · ${changed ? changed + ' sizes changed' : 'standard sizes'}`, model, { startsOpen: true })}${foldHtml('export-spec', 'Spec', spec.isTemplate ? 'Template' : 'Copy or download', specPart, { startsOpen: true })}</div>`;
 }
 
 // Copies text, falling back to the older way where the clipboard is not allowed.

@@ -16,6 +16,7 @@ import { escapeHtml } from './catalog.js';
 import { state } from './state.js';
 import { specOf, sizesOf, changedCount, shapeOf } from './specs.js';
 import { probeOf, matching, takesSizes, loadedViewer } from './models.js';
+import { foldHtml } from './sections.js';
 
 const NOT_SIZES = new Set(['era', 'material', 'without', 'loose parts', 'fixed details', 'switches', 'each variant']);
 const nameOf = choice => (Array.isArray(choice) ? choice[0] : choice);
@@ -73,22 +74,29 @@ const optionsOf = text => String(text).split(/,\s*(?:or\s+)?|\s+or\s+/).map(opti
 
 // ---- Drawing the panel
 
-// One slider row: the name, a thin line with a circle on it, and the value. --at is where the standard sits
-// on the line and --v where the circle is, both from 0 to 1; the line is lit between the two.
-export function sliderHtml(key, label, value, low, high, standard, { off = false, unmarked = false } = {}) {
+// One slider: a bar the width of the panel, filled to the value, with the name and the value on it (the Bar,
+// picked by the owner on 2026-12-05 from a trial page: see backlog.md). Drag anywhere on it; double-click it for the
+// standard. --at is where the standard's tick sits and --v how far it is filled, both from 0 to 1. The range
+// shows on hover, as the row's title.
+const rangeTitle = (low, high, standard) => `${round(low)} to ${round(high)} · standard ${round(standard)} · double-click for standard`;
+
+export function sliderHtml(key, label, value, low, high, standard, { off = false } = {}) {
   const step = high - low <= 20 ? .5 : 1;
   const along = number => (high > low ? (number - low) / (high - low) : 0);
-  const marked = !unmarked;
-  return `<div class="slider${marked ? '' : ' unmarked'}${off ? ' off' : ''}" style="--at:${along(standard)};--v:${along(value)}">
+  return `<label class="slider${off ? ' off' : ''}" style="--at:${along(standard)};--v:${along(value)}" title="${rangeTitle(low, high, standard)}" data-standard="${standard}">
+    <span class="slider-fill"></span><i class="slider-mark"></i>
     <span class="slider-name">${escapeHtml(label)}</span>
-    <div class="slider-track">${marked ? `<i class="slider-off"></i><i class="slider-mark" title="Standard ${standard}"></i>` : ''}<input type="range" data-shape-size="${escapeHtml(key)}" min="${low}" max="${high}" step="${step}" value="${value}"${off ? ' disabled' : ''} aria-label="${escapeHtml(label)}"><div class="slider-range"><span>${round(low)}</span><span>${round(high)}</span></div></div>
-    <b${value !== standard ? ' class="changed"' : ''} data-value-of="${escapeHtml(key)}">${round(value)}</b></div>`;
+    <b${value !== standard ? ' class="changed"' : ''} data-value-of="${escapeHtml(key)}">${round(value)}</b>
+    <input type="range" data-shape-size="${escapeHtml(key)}" min="${low}" max="${high}" step="${step}" value="${value}"${off ? ' disabled' : ''} aria-label="${escapeHtml(label)}"></label>`;
 }
 
 const choiceRow = (label, options, on, attributes, off) => `<div class="choice-row${off ? ' off' : ''}"><span class="slider-name">${escapeHtml(label)}</span><div class="format-choice">${options.map(option =>
   `<button ${attributes(option)}${option === on ? ' class="on"' : ''}${off ? ' disabled' : ''}>${escapeHtml(upper(option))}</button>`).join('')}</div></div>`;
 
-const resetButton = count => `<button data-shape-reset>Back to standard (${count})</button>`;
+// Back to standard sits at the foot of the sizes, in a slot filled while any size is changed.
+const resetButton = count => (count ? `<button data-shape-reset>Back to standard (${count})</button>` : '');
+const resetSlot = count => `<div class="reset-slot" data-reset-slot>${resetButton(count)}</div>`;
+const sizesSummary = count => (count ? `${count} changed` : 'Standard');
 
 let asked = 0;       // so only the last panel asked for is drawn
 let drawn = null;    // what the panel was drawn from: {object, facts, variant, live, probe}
@@ -122,13 +130,13 @@ function panelHtml(spec, { facts, from }, probe) {
 
   // Presets: the variants
   const presets = spec.variants.map((row, i) => `<button data-preset="${i}"${i === state.version.variant ? ' class="on"' : ''}>${escapeHtml(nameOf(row))}</button>`).join('');
-  parts.push(`<div class="section-head">Preset</div><section class="card"><div class="format-choice presets">${presets}</div></section>`);
+  parts.push(foldHtml('preset', 'Preset', escapeHtml(upper(nameOf(spec.variants[state.version.variant]) ?? '')), `<div class="format-choice presets">${presets}</div>`));
 
   // States
   if (worked.states.length) {
     const on = (state.version.state && worked.states.find(name => name === state.version.state)) || worked.states[0];
-    parts.push(`<div class="section-head">State</div><section class="card"><div class="format-choice">${worked.states.map(name =>
-      `<button data-shape-state="${escapeHtml(name)}"${name === on ? ' class="on"' : ''}${probe ? '' : ' disabled'}>${escapeHtml(upper(name))}</button>`).join('')}</div></section>`);
+    parts.push(foldHtml('state', 'State', escapeHtml(upper(on)), `<div class="format-choice">${worked.states.map(name =>
+      `<button data-shape-state="${escapeHtml(name)}"${name === on ? ' class="on"' : ''}${probe ? '' : ' disabled'}>${escapeHtml(upper(name))}</button>`).join('')}</div>`));
   }
 
   // Sizes: sliders, then shares and fixed sizes
@@ -146,7 +154,7 @@ function panelHtml(spec, { facts, from }, probe) {
   }
   const changed = changedCount(object);
   const why = live ? '' : `<p class="note stand-in">${probe ? 'Stand-ins: this probe doesn’t take sizes yet.' : 'Stand-ins: no probe builds this object yet.'}</p>`;
-  parts.push(`<div class="section-head">Sizes, mm${changed ? resetButton(changed) : ''}</div><section class="card${live ? '' : ' stand-ins'}">${why}${sliders.join('')}${rest.length ? `<dl class="facts fixed-sizes">${rest.join('')}</dl>` : ''}</section>`);
+  parts.push(foldHtml('sizes', 'Sizes, mm', sizesSummary(changed), `<div class="${live ? '' : 'stand-ins'}">${why}${sliders.join('')}${rest.length ? `<dl class="facts fixed-sizes">${rest.join('')}</dl>` : ''}${resetSlot(changed)}</div>`, { startsOpen: true }));
 
   // Picks and switches: each a row of choices, the one chosen here or the variant's own lit
   const picks = Object.entries(facts.picks || {});
@@ -160,11 +168,11 @@ function panelHtml(spec, { facts, from }, probe) {
         option => `data-switch="${escapeHtml(name)}" data-option="${option}"`, !live)),
     ];
     const why = live ? '' : `<p class="note stand-in">${probe ? 'Stand-ins: this probe doesn’t take these yet.' : 'Stand-ins: no probe builds this object yet.'}</p>`;
-    parts.push(`<div class="section-head">Picks and switches</div><section class="card${live ? '' : ' stand-ins'}">${why}${rows.join('')}</section>`);
+    parts.push(foldHtml('picks', 'Picks and switches', escapeHtml(picksSummary(facts, worked, shape)), `<div class="${live ? '' : 'stand-ins'}">${why}${rows.join('')}</div>`));
   }
 
   // Triangles: the size class's budget, and the model's count against it
-  if (spec.triangleRange) parts.push(`<div class="section-head">Triangles</div><section class="card" data-triangles></section>`);
+  if (spec.triangleRange) parts.push(foldHtml('triangles', 'Triangles', `${spec.triangleRange[0]} to ${spec.triangleRange[2]}`, '<div data-triangles></div>'));
 
   if (from === 'probe') parts.push(`<p class="note facts-from">Read from the probe’s copy of the spec (${escapeHtml(probe.spec.status || '')}), until the spec data carries it.</p>`);
   return parts.join('');
@@ -173,6 +181,13 @@ function panelHtml(spec, { facts, from }, probe) {
 // The option a pick shows: the one chosen here, else the variant's own, else the first listed.
 const pickOn = (name, options, worked, shape = {}) =>
   shape.picks?.[name] ?? ((worked.picks[name] && matching(worked.picks[name], options)) || options[0]);
+
+// The picks and switches as one line, for when the section is folded: "Rounded · neck label on".
+function picksSummary(facts, worked, shape = {}) {
+  const picks = Object.entries(facts.picks || {}).map(([name, words]) => upper(pickOn(name, optionsOf(words), worked, shape)));
+  const switches = worked.switches.map(name => `${name} ${shape.switches?.[name] === false ? 'off' : 'on'}`);
+  return [...picks, ...switches].join(' · ');
+}
 
 const shareText = (def, value) => `${value == null ? '—' : round(value)}, ${def.ratio} of ${escapeHtml(def.of)}`;
 
@@ -187,24 +202,24 @@ export function showTriangles() {
   const count = loadedViewer()?.triangles();
   const along = count == null ? 0 : Math.min(1, Math.max(0, (count - fewest) / (top - fewest)));
   const over = count != null && count > top;
-  card.innerHTML = `<div class="slider unmarked off budget${over ? ' over' : ''}" style="--at:0;--v:${along}">
-    <span class="slider-name">This model</span>
-    <div class="slider-track"><input type="range" min="0" max="1" step="any" value="${along}" disabled aria-label="Triangles against the budget"><div class="slider-range"><span>${fewest}</span><span>${top}</span></div></div>
-    <b>${count == null ? '—' : count.toLocaleString()}</b></div>
+  card.innerHTML = `<div class="slider off budget${over ? ' over' : ''}" style="--v:${along}" title="${fewest} to ${top}">
+    <span class="slider-fill"></span><span class="slider-name">This model</span><b>${count == null ? '—' : count.toLocaleString()}</b></div>
     <p class="note budget-note">The size class allows ${fewest} to ${most}${state.version.damage ? `, and a damaged model up to ${top}` : ''}. Set by the class, not here.</p>`;
+  const summary = document.querySelector('[data-summary="triangles"]');
+  if (summary) summary.textContent = count == null ? `${fewest} to ${top}` : `${count.toLocaleString()} of ${top}${over ? ', over' : ''}`;
 }
 
 document.addEventListener('picture-changed', showTriangles);
 
 // No spec yet: the template's sizes, as stand-ins.
 function templateHtml(spec) {
-  return `<div class="section-head">Sizes</div><section class="card stand-ins">${sizesOf(spec).map(size => sliderHtml(String(size.row), size.name, 50, 0, 100, 50, { off: true })).join('')}</section>`;
+  return foldHtml('sizes', 'Sizes', 'Template', `<div class="stand-ins">${sizesOf(spec).map(size => sliderHtml(String(size.row), size.name, 50, 0, 100, 50, { off: true })).join('')}</div>`, { startsOpen: true });
 }
 
 // A spec, but no facts to build from: its sizes as stand-ins.
 function noFactsHtml(spec) {
   const rows = sizesOf(spec);
-  return `<div class="section-head">Sizes, mm</div><section class="card stand-ins"><p class="note stand-in">Stand-ins: no probe builds this object yet.</p>${rows.filter(size => size.slides).map(size => sliderHtml(size.name, size.name, size.standard, size.low, size.high, size.standard, { off: true })).join('')}</section>`;
+  return foldHtml('sizes', 'Sizes, mm', 'Stand-ins', `<div class="stand-ins"><p class="note stand-in">Stand-ins: no probe builds this object yet.</p>${rows.filter(size => size.slides).map(size => sliderHtml(size.name, size.name, size.standard, size.low, size.high, size.standard, { off: true })).join('')}</div>`, { startsOpen: true });
 }
 
 // ---- Changing it
@@ -244,16 +259,14 @@ function refresh() {
   panel.querySelectorAll('input[data-shape-size]').forEach(input => {
     const name = input.dataset.shapeSize, def = worked.defs[name];
     const range = def && rangeOf(def, worked.sizes);
+    const value = worked.sizes[name], standard = worked.standard[name];
+    const row = input.closest('.slider');
     if (range) {
       input.min = range[0];
       input.max = range[1];
-      const ends = input.parentElement.querySelectorAll('.slider-range span');
-      ends[0].textContent = round(range[0]);
-      ends[1].textContent = round(range[1]);
+      row.title = rangeTitle(range[0], range[1], standard);
     }
-    const value = worked.sizes[name], standard = worked.standard[name];
-    const along = number => (input.max > input.min ? (number - input.min) / (input.max - input.min) : 0);
-    const row = input.closest('.slider');
+    const along = number => (+input.max > +input.min ? (number - input.min) / (input.max - input.min) : 0);
     row.style.setProperty('--v', along(value));
     row.style.setProperty('--at', along(standard));
     const shown = row.querySelector('[data-value-of]');
@@ -264,13 +277,22 @@ function refresh() {
     const name = cell.dataset.shareOf;
     cell.innerHTML = shareText(worked.defs[name], worked.sizes[name]);
   });
-  const head = [...panel.querySelectorAll('.section-head')].find(each => each.textContent.startsWith('Sizes'));
-  if (head) {
-    head.querySelector('[data-shape-reset]')?.remove();
-    const changed = changedCount(drawn.object);
-    if (changed) head.insertAdjacentHTML('beforeend', resetButton(changed));
-  }
+  const changed = changedCount(drawn.object);
+  const slot = panel.querySelector('[data-reset-slot]');
+  if (slot) slot.innerHTML = resetButton(changed);
+  const sizes = panel.querySelector('[data-summary="sizes"]');
+  if (sizes) sizes.textContent = sizesSummary(changed);
+  const picks = panel.querySelector('[data-summary="picks"]');
+  if (picks) picks.textContent = picksSummary(drawn.facts, worked, shape);
 }
+
+// A double-click on a slider puts its size back to the standard, as a drag back there would.
+document.addEventListener('dblclick', e => {
+  const input = e.target.closest('.slider')?.querySelector('input[data-shape-size]');
+  if (!input || input.disabled || !drawn || drawn.object !== state.object) return;
+  input.value = resolve(drawn.facts, drawn.variant).standard[input.dataset.shapeSize];
+  input.dispatchEvent(new Event('input', { bubbles: true }));
+});
 
 // A click in the panel: a preset, a state, or back to standard. True if it was one.
 export function onShapeClick(e) {
@@ -288,6 +310,8 @@ export function onShapeClick(e) {
   if (stateButton && !stateButton.disabled) {
     state.version.state = stateButton.dataset.shapeState;
     stateButton.parentElement.querySelectorAll('button').forEach(button => button.classList.toggle('on', button === stateButton));
+    const summary = stateButton.closest('.fold')?.querySelector('[data-summary]');
+    if (summary) summary.textContent = upper(stateButton.dataset.shapeState);
     told({ state: true });
     return true;
   }
