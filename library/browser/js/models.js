@@ -66,7 +66,8 @@ export const takesSizes = probe => !!probe;
 //   sizes     {size name: mm}, replacing the variant's own
 //   picks     {pick name: option}, in the spec's words: {"lid design": "teardrop opening"}
 //   switches  {switch name: true or false}: a switch left out keeps the probe's own choice (on, where listed)
-// Each holds only what was changed. A probe that doesn't read picks or switches yet builds its own choice.
+// Each holds only what was changed. Every probe reads all three (field-guide/probes/README.md, 2026-12-04); a
+// few options are taken but change nothing, where the probe never modeled them.
 const built = new Map();
 const changesOf = shape => {
   const changes = {};

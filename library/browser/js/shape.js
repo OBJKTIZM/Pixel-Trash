@@ -7,9 +7,8 @@
 // - a pick is a choice and a switch is on or off (on to start, as the probes build it);
 // - the size class's budget sets the triangles: the model's count is shown against it.
 // Moving a control rebuilds the model, where its probe's build takes it (see takesSizes in models.js): every
-// probe takes sizes, states and the variant. Picks and switches go to the build too (see probeModel in
-// models.js); a probe that doesn't read them yet builds its own choice. Where nothing builds the object, the
-// controls are stand-ins: shown, but plainly off.
+// probe takes sizes, states, picks, switches and the variant (see probeModel in models.js). Where nothing
+// builds the object, the controls are stand-ins: shown, but plainly off.
 //
 // The facts come from the spec data (js/specs-data.js) once the spec build writes them there. Until then,
 // from the copy each probe reads from the same spec file (its spec.json).
