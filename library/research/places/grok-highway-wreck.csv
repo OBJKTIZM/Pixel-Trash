@@ -1,0 +1,188 @@
+place,zone,object,scatter,variants,aftermath,elsewhere,why,also_called
+highway,wreck,wrecked motorhome,one,,2,campground;junkyard;motel,A coach on its side in the lanes,
+highway,wreck,wrecked semi cab,one,,2,junkyard;gas station,Folded into its trailer,semi truck
+highway,wreck,tanker trailer,one,,2,junkyard;factory;utility works,On its side in the median,tank trailer
+highway,wreck,semi trailer,few,,2,junkyard;warehouse;rail yard,Unhooked or rolled in the lanes,box trailer
+highway,wreck,car hauler,one,,2,junkyard;rail yard,A load of cars spilled off it,car carrier
+highway,wreck,travel trailer,one,,2,campground;motel;junkyard,Torn off its hitch in the lanes,camper trailer
+highway,wreck,stock trailer,one,,2,farm;junkyard,Gate open after the wreck,livestock trailer
+highway,wreck,wrecked bus,one,,2,junkyard;school,Across both lanes,
+highway,wreck,wrecked box truck,one,,2,junkyard;warehouse;supermarket,Cargo spilling out the back,
+highway,wreck,wrecked pickup truck,one,,2,trailer park;junkyard;gas station,In the ditch or the lanes,
+highway,wreck,wrecked car,few,,2,trailer park;junkyard;gas station;parking lot,Scattered through the wreck,junk car;derelict car
+highway,wreck,wrecked van,one,,2,junkyard;apartment block,A moving van on its side,
+highway,wreck,wrecked ambulance,one,,3,junkyard;police station;fire station,An emergency call that never ended,
+highway,wreck,wrecked police car,one,,3,junkyard;police station;military base,Pushed into the ditch,
+highway,wreck,wrecked tow truck,one,,2,junkyard;gas station,Came for a wreck and stayed,
+highway,wreck,wrecked tractor,one,,2,junkyard;farm,Run off the shoulder from a field,farm tractor
+highway,wreck,wrecked motorcycle,few,,2,junkyard;gas station,Down in the lanes or the ditch,
+highway,wreck,boat trailer,one,,2,harbor;campground;junkyard,Empty or with the boat still on,
+highway,wreck,fishing boat,one,,2,junkyard;harbor;campground,Off its trailer in the ditch,
+highway,wreck,tow dolly,one,,2,junkyard;gas station,A towed car dumped off it,
+highway,wreck,converter dolly,one,,2,junkyard;warehouse;rail yard,From a double trailer hookup,
+highway,wreck,utility trailer,few,,2,trailer park;junkyard;gas station;farm,Spilled tools and junk in the lanes,cargo trailer
+highway,wreck,jersey barrier,few,,2,construction site;downtown street;parking lot,Shoved out of line by a wreck,concrete barrier
+highway,wreck,guardrail section,few,,2,construction site,Torn out and left in the ditch,
+highway,wreck,arrow board,one,,2,construction site,A work zone board in the ditch,portable message board
+highway,wreck,crash barrel,few,,2,construction site,Impact barrels at the gore,impact barrel
+highway,wreck,traffic drum,few,,2,construction site,Work zone drums around the wreck,
+highway,wreck,cargo spill,few,,2,warehouse;rail yard,Freight in a heap on the pavement,
+highway,wreck,grain spill,few,,2,farm,A hopper trailer dumped its load,
+highway,wreck,lumber bundle,few,,2,construction site;farm;warehouse,Dimensional lumber off a flatbed,
+highway,wreck,ibc tote,few,,2,factory;warehouse,Cubed tanks off a flatbed,
+highway,wreck,steel drum,few,,2,junkyard;gas station;factory;utility works,Off a truck and in the ditch,oil drum;burn barrel
+highway,wreck,chemical jug,few,,2,factory;utility works,From a spilled chemical load,carboy
+highway,wreck,refrigeration unit,one,,2,warehouse;rail yard,The nose unit on a reefer trailer,reefer unit
+highway,wreck,car engine,few,,2,junkyard;gas station,Torn out and sitting in a lane,
+highway,wreck,transmission,few,,2,junkyard;gas station,Torn out beside the engine,gearbox
+highway,wreck,fuel tank,few,,2,junkyard;gas station,A saddle tank torn off a tractor,
+highway,wreck,air brake tank,few,,2,junkyard,Torn off a tractor or trailer,
+highway,wreck,truck box,few,,2,junkyard;gas station;farm,A saddle box torn off a truck,saddle box
+highway,wreck,fifth wheel hitch,one,,2,junkyard;warehouse,Unlatched or torn off the tractor,
+highway,wreck,trailer landing gear,few,,2,warehouse;rail yard,Bent or sheared off a trailer,
+highway,wreck,deployed airbag,few,,2,junkyard,Hanging from a wheel or in the road,
+highway,wreck,vehicle seat,few,,2,junkyard;gas station,Ejected into the ditch,
+highway,wreck,car door,few,,2,junkyard;gas station,Torn off and lying in a lane,
+highway,wreck,car hood,few,,2,junkyard;gas station,Folded in the pavement,
+highway,wreck,bumper,few,,2,junkyard;gas station,Torn off at the point of impact,
+highway,wreck,fender,few,,2,junkyard;gas station,Torn off and lying nearby,
+highway,wreck,windshield,few,,2,junkyard;gas station,In the road in one sheet,
+highway,wreck,grille,few,,2,junkyard,Torn off the front of a vehicle,
+highway,wreck,taillight,few,,2,junkyard;gas station,Broken off a rear corner,
+highway,wreck,headlight,few,,2,junkyard;gas station,Broken off a front corner,
+highway,wreck,vehicle mirror,few,,2,junkyard;gas station,Hanging by wires or in the road,
+highway,wreck,tire shred,few,,2,junkyard,A blowout's long strip of rubber,retread strip
+highway,wreck,tire,dozens,,2,junkyard;gas station;trailer park,Off the wrecks and in the lanes,
+highway,wreck,wheel rim,few,,2,junkyard;gas station,Separated from its tire,
+highway,wreck,axle,few,,2,junkyard,Under a wreck or in a lane,
+highway,wreck,driveshaft,few,,2,junkyard;gas station,Torn out under a truck,
+highway,wreck,muffler,few,,2,junkyard;gas station,Dragged off and left behind,
+highway,wreck,catalytic converter,few,,2,junkyard;gas station,Cut or torn off in the wreck,
+highway,wreck,leaf spring,few,,2,junkyard,Thrown from a truck or trailer,
+highway,wreck,exhaust pipe,few,,2,junkyard;gas station,A stack or pipe in the ditch,
+highway,wreck,license plate,few,,2,junkyard;gas station;parking lot,In the road and the ditch,
+highway,wreck,child car seat,few,,2,suburban house;apartment block;school,"Empty, in a wreck or on the pavement",
+highway,wreck,stretcher,few,,2,hospital;fire station,Pulled from the ambulance and left,gurney
+highway,wreck,spine board,few,,2,hospital;fire station,Beside the wreck,backboard
+highway,wreck,rescue spreader,one,,2,fire station,Left at a door that was cut open,
+highway,wreck,portable generator,one,,2,trailer park;construction site;utility works,Set out for a long cut-up,
+highway,wreck,spill boom,few,,2,harbor;utility works;gas station,Around a leaking tank or drum,
+highway,wreck,wood cribbing,few,,2,fire station;construction site,Shoring blocks around a crushed cabin,
+highway,wreck,traffic cone,dozens,,2,gas station;construction site;parking lot,Around the scene,
+highway,wreck,warning triangle,few,,2,gas station;construction site,Set behind a disabled vehicle,emergency triangle
+highway,wreck,road flare,dozens,,2,fire station;police station,Burned down to a scorch,fusee
+highway,wreck,caution tape,few,,2,construction site;police station,Strung around the scene,barrier tape
+highway,wreck,spike strip,few,,2,police station,Still stretched across a lane,stop stick
+highway,wreck,light bar,few,,2,police station;fire station,Torn off a police car or ambulance,
+highway,wreck,beacon light,few,,2,fire station;police station;construction site,A magnetic beacon thrown off a roof,strobe beacon
+highway,wreck,stop paddle,few,,2,construction site;school,A flagger paddle in the ditch,
+highway,wreck,evidence marker,few,,2,police station,Left in the road after a scene,
+highway,wreck,hazmat placard,few,,2,warehouse;factory,Off a tanker or box trailer,
+highway,wreck,cargo net,few,,2,warehouse;airport,Off a shifted load,
+highway,wreck,load bar,few,,2,warehouse,A load lock thrown from a trailer,cargo bar
+highway,wreck,ratchet strap,few,,2,warehouse;construction site,Off a load and in the lanes,tie down strap
+highway,wreck,tow strap,few,,2,gas station;construction site;farm,Hooked to a bumper or in the ditch,snatch strap
+highway,wreck,chain binder,few,,2,construction site,Off a chained load,load binder
+highway,wreck,winch,one,,2,construction site;farm,A bumper winch or portable drum,
+highway,wreck,tow bar,few,,2,gas station;junkyard,Between a wreck and a tow,
+highway,wreck,tow shackle,few,,2,construction site,At a hookup or in the ditch,
+highway,wreck,magnetic tow light,few,,2,gas station;junkyard,Cord torn off a towed car,
+highway,wreck,hand winch,few,,2,construction site;farm,Come along still hooked to a frame,come along
+highway,wreck,farm jack,few,,2,farm,A high-lift jack by a stuck rig,
+highway,wreck,car jack,few,,2,trailer park;junkyard;gas station,Still under a corner,
+highway,wreck,jumper cables,few,,2,trailer park;gas station;suburban house,Out of a trunk and in the road,booster cables
+highway,wreck,gas can,few,,2,trailer park;junkyard;gas station,Brought for a stall and left,jerrycan
+highway,wreck,antifreeze jug,few,,2,gas station,From a ruptured radiator,coolant jug
+highway,wreck,motor oil jug,few,,2,gas station;junkyard,From a spilled case,oil bottle
+highway,wreck,toolbox,few,,2,trailer park;junkyard;gas station,From a truck bed or a trailer,
+highway,wreck,first aid kit,few,,2,trailer park;suburban house;gas station;hospital,Pulled from a car or ambulance,medkit
+highway,wreck,fire extinguisher,few,,2,junkyard;gas station;fire station,Used on a burning wreck,
+highway,wreck,trauma bag,few,,2,fire station;hospital,Dumped from the ambulance,med bag
+highway,wreck,sharps container,few,,2,hospital,From the ambulance side bay,
+highway,wreck,biohazard bag,few,,2,hospital,Left after a treatment,
+highway,wreck,defibrillator,few,,2,hospital;school;office building;stadium,Pulled from a rig and left,aed
+highway,wreck,oxygen tank,few,,2,trailer park;suburban house;hospital;fire station,From the ambulance or a car,o2 tank
+highway,wreck,wheelchair,one,,2,trailer park;suburban house;hospital,Thrown from a van wreck,
+highway,wreck,walker,one,,2,trailer park;suburban house;hospital,Beside a wrecked car,mobility walker
+highway,wreck,crutches,few,,2,hospital;suburban house,Thrown from a car,
+highway,wreck,cane,few,,2,suburban house;hospital,In the grass off the shoulder,
+highway,wreck,baby stroller,one,,2,trailer park;suburban house;apartment block,From a family van,pram;buggy
+highway,wreck,diaper bag,few,,2,suburban house;apartment block,Beside a car seat,
+highway,wreck,handbag,few,,2,main street shops;suburban house;apartment block,In the road or a ditch,purse
+highway,wreck,backpack,few,,2,school;park;apartment block,From a car or a bike,
+highway,wreck,suitcase,few,,2,trailer park;suburban house;motel;airport,Spilled from a van or a trunk,luggage
+highway,wreck,duffel bag,few,,2,trailer park;suburban house;campground,From a trunk or a cab,gym bag
+highway,wreck,cargo box,few,,2,suburban house;campground,A roof box in the ditch,roof box
+highway,wreck,kayak,few,,2,harbor;park;campground,Thrown off a roof rack,
+highway,wreck,canoe,few,,2,harbor;park;campground,Off a rack and in the grass,
+highway,wreck,golf bag,few,,2,park;suburban house,Off a rack or out of a trunk,
+highway,wreck,snow ski,few,,2,campground,Off a roof rack,
+highway,wreck,snowboard,few,,2,campground,Off a roof rack,
+highway,wreck,motorcycle helmet,few,,2,gas station;junkyard,In the road or the grass,
+highway,wreck,saddlebag,few,,2,gas station,Off a motorcycle,
+highway,wreck,life jacket,few,,2,harbor;park;campground,Off a boat or a rack,
+highway,wreck,fishing rod,few,,2,harbor;campground;park,Off a rod rack or out of a truck,
+highway,wreck,tackle box,few,,2,harbor;campground,Beside a rod or a boat,
+highway,wreck,push mower,one,,2,suburban house;junkyard,Fallen off a yard trailer,
+highway,wreck,fence roll,few,,2,farm;construction site,A roll of fence off a truck,
+highway,wreck,food sack,few,,2,supermarket;farm,Feed sacks off a farm load,flour sack
+highway,wreck,pallet,few,,2,junkyard;warehouse;factory;supermarket,Under spilled freight,skid
+highway,wreck,wooden crate,few,,1,junkyard;warehouse;farm,From a produce or parts load,
+highway,wreck,cardboard box,dozens,,2,trailer park;suburban house;junkyard;supermarket;warehouse,Moving boxes and freight,carton
+highway,wreck,tarp,few,,3,trailer park;junkyard;construction site;farm,Off a tarped load,tarpaulin
+highway,wreck,blanket,few,,2,trailer park;suburban house;junkyard,Furniture pads from a moving van,throw
+highway,wreck,cooler,few,,2,trailer park;suburban house;campground;gas station,From a cab or a car,ice chest
+highway,wreck,takeout bag,few,,2,diner and fast food;gas station,Thrown from a car or a cab,fast food bag
+highway,wreck,thermos,few,,2,farm;construction site,From a cab or a cup holder,
+highway,wreck,disposable cup,dozens,,2,gas station;diner and fast food;supermarket,Coffee and soda from the wrecks,
+highway,wreck,food wrapper,dozens,,2,trailer park;gas station;diner and fast food,Food wrappers from the cars,
+highway,wreck,road map,few,,2,gas station;suburban house,From a glove box or a dash,atlas
+highway,wreck,driver logbook,few,,2,warehouse,From a truck cab,
+highway,wreck,gps unit,few,,2,suburban house,Torn off a windshield,sat nav
+highway,wreck,dash cam,few,,2,suburban house;police station,Torn off a windshield,
+highway,wreck,radar detector,few,,2,suburban house,Torn off a windshield or a visor,
+highway,wreck,phone mount,few,,2,suburban house,"Empty, still stuck to the glass",
+highway,wreck,cell phone,few,,2,trailer park;suburban house;gas station,In the road and the grass,mobile phone
+highway,wreck,power inverter,few,,2,suburban house;construction site,From a truck cab,
+highway,wreck,toll transponder,few,,2,parking lot,In the glass or the road,
+highway,wreck,gate remote,few,,2,suburban house,From a visor or a console,
+highway,wreck,windshield sunshade,few,,2,suburban house;parking lot,From a windshield,
+highway,wreck,parking pass,few,,2,school;office building;hospital,From a mirror,
+highway,wreck,handicap placard,few,,2,hospital;suburban house,From a rearview mirror,
+highway,wreck,dashboard figurine,few,,1,suburban house,Thrown from a dash,
+highway,wreck,car mat,few,,2,junkyard;gas station,Ejected from a cabin,floor mat
+highway,wreck,seat belt,few,,2,junkyard,Cut by rescuers or torn out,
+highway,wreck,car antenna,few,,2,junkyard,Snapped off a fender or a roof,
+highway,wreck,mud flap,few,,2,junkyard,Off a truck or a trailer,
+highway,wreck,marker light,few,,2,junkyard,Off a trailer rub rail,
+highway,wreck,snow chain,few,,2,campground,Off a tire or out of a box,tire chain
+highway,wreck,inner tube,few,,2,suburban house,Off a spare or a bike,
+highway,wreck,snow brush,few,,1,suburban house;parking lot,Out of a trunk,
+highway,wreck,ice scraper,few,,1,gas station;suburban house,Out of a door pocket,
+highway,wreck,air freshener,few,,1,gas station;suburban house,Torn from a mirror,
+highway,wreck,wallet,few,,2,trailer park;suburban house;gas station,In the pavement or the grass,billfold
+highway,wreck,shoe,few,,2,trailer park;suburban house;junkyard,In the lanes and the ditch,
+highway,wreck,eyeglasses,few,,2,trailer park;suburban house,In the road,glasses
+highway,wreck,baby bottle,few,,2,suburban house;apartment block,Beside a car seat,
+highway,wreck,gas cap,few,,2,gas station;junkyard,In the pavement by a tank,
+highway,wreck,hubcap,few,,2,junkyard;gas station;parking lot,In the grass and the lanes,wheel cover
+highway,wreck,glass shard,dozens,,2,trailer park;junkyard;gas station,Across the pavement,broken glass
+highway,wreck,oil dry pile,few,,2,gas station;junkyard,Dumped on oil and coolant,absorbent pile
+highway,wreck,absorbent pad,few,,2,gas station,On a puddle of oil,
+highway,wreck,safety vest,few,,2,gas station;construction site;fire station,Dropped by a driver or a crew,
+highway,wreck,hard hat,few,,2,construction site;factory,From a work truck,
+highway,wreck,flashlight,few,,2,trailer park;suburban house;gas station,From a glove box or a cab,torch
+highway,wreck,shop light,few,,2,gas station;junkyard,Set out to light the cut-up,drop light
+highway,wreck,work gloves,few,,2,gas station;junkyard;construction site,Dropped at a hookup,
+highway,wreck,warning sign,few,,2,construction site;junkyard;gas station,Blown or knocked into the ditch,
+highway,wreck,street sign,few,,1,downtown street;parking lot,Knocked down in the wreck,road sign
+highway,wreck,cardboard sign,few,,3,trailer park;gas station,A plea or a warning in the grass,
+highway,wreck,sandbag,few,,2,construction site;utility works,At a leak or under a tire,
+highway,wreck,chain,few,,2,trailer park;junkyard;gas station;construction site,Tow and safety chains in the road,
+highway,wreck,rope,few,,2,trailer park;junkyard;construction site,From a load or a tow,
+highway,wreck,bungee cord,few,,2,gas station;suburban house,Off a trunk or a rack,
+highway,wreck,newspaper,few,,2,trailer park;suburban house;gas station;downtown street,From a cab or a car,paper
+highway,wreck,dollar bill,few,,3,trailer park;suburban house;gas station,Loose cash in the pavement,cash
+highway,wreck,credit card,few,,3,gas station;supermarket,From a wallet in the road,
+highway,wreck,dead deer,few,,2,farm;park,In the lanes and the ditch,
+highway,wreck,dead raccoon,few,,2,park;farm,In the lanes and the ditch,

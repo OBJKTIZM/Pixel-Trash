@@ -1,0 +1,131 @@
+place,zone,object,scatter,variants,aftermath,elsewhere,why,also_called
+trailer park,bathroom,bathtub,one,standard;corner garden tub,1,suburban house;apartment block;motel;junkyard;landfill,Small fiberglass tub with a ring of grime,tub
+trailer park,bathroom,shower stall,one,square;corner,1,suburban house;apartment block;motel;campground;fire station;military base;stadium,One-piece stall in smaller trailers,shower enclosure
+trailer park,bathroom,shower door,one,sliding pair;hinged,1,suburban house;apartment block;motel;junkyard;landfill,Framed glass doors on the tub,tub door
+trailer park,bathroom,toilet,one,two piece;one piece,1,suburban house;apartment block;motel;school;gas station;park;junkyard;landfill,Seat up and bowl dry,commode
+trailer park,bathroom,toilet tank,one,,2,suburban house;apartment block;motel;junkyard;landfill,Lid off where someone drank the last clean water,cistern
+trailer park,bathroom,toilet seat,few,round;elongated;padded;raised,1,suburban house;apartment block;motel;school;gas station;landfill,Cracked or pulled off the bowl,
+trailer park,bathroom,bathroom vanity,one,single door;double door;with drawers,1,suburban house;apartment block;motel;junkyard;landfill,Swollen particleboard cabinet under the sink,vanity cabinet;sink base
+trailer park,bathroom,bathroom sink,one,drop-in;molded top,1,suburban house;apartment block;motel;office building,Cultured marble top with the bowl molded in,vanity sink
+trailer park,bathroom,faucet,few,two handle;single lever;tub spout,1,suburban house;apartment block;motel;school;junkyard;landfill,Sink and tub taps that stopped running,tap
+trailer park,bathroom,shower head,one,fixed;handheld,1,suburban house;apartment block;motel;school;stadium;campground,Crusted white with hard water,showerhead
+trailer park,bathroom,medicine cabinet,one,recessed;surface mount;three door,1,suburban house;apartment block;motel,Mirror door hanging open and shelves bare,
+trailer park,bathroom,wall mirror,one,frameless;framed,1,suburban house;apartment block;motel,Cracked mirror over the vanity,
+trailer park,bathroom,over-toilet shelf,one,wire;wood;cabinet,1,suburban house;apartment block;motel,Freestanding shelf above the tank,space saver;bathroom etagere
+trailer park,bathroom,wall shelf,few,floating;bracket,1,suburban house;apartment block;office building;school,Small shelf for towels and knickknacks,floating shelf
+trailer park,bathroom,bathroom exhaust fan,one,,1,suburban house;apartment block;motel;office building;school,Ceiling vent fan with a furred grille,vent fan;exhaust fan
+trailer park,bathroom,ceiling fixture,one,dome;globe,1,suburban house;apartment block;motel;office building,Light in the middle of the ceiling,
+trailer park,bathroom,wall sconce,one,vanity light bar;single sconce,1,suburban house;apartment block;motel;office building,Row of globe bulbs over the mirror,vanity light
+trailer park,bathroom,light bulb,few,globe;standard;spiral,1,suburban house;apartment block;motel;office building;landfill,Burned-out globes and spares under the sink,bulb
+trailer park,bathroom,towel bar,few,single bar;double bar;towel ring;robe hook,1,suburban house;apartment block;motel,On the wall and the back of the door,towel rack
+trailer park,bathroom,toilet paper holder,one,recessed;wall mounted;freestanding,1,suburban house;apartment block;motel;school,Beside the toilet,
+trailer park,bathroom,grab bar,few,straight;angled,1,suburban house;apartment block;motel;hospital;school,Fitted beside the tub for safety,safety bar
+trailer park,bathroom,curtain rod,one,tension;curved,1,suburban house;apartment block;motel,Shower rod across the tub,shower rod
+trailer park,bathroom,shower curtain,one,,1,suburban house;apartment block;motel,Moldy curtain half off its rings,shower liner
+trailer park,bathroom,shower curtain ring,dozens,c hook;roller ball,1,suburban house;apartment block;motel,Snapped rings in the tub and on the floor,shower hook
+trailer park,bathroom,shower caddy,one,hanging;corner pole;suction,1,suburban house;apartment block;motel,Rusty wire basket over the shower head,
+trailer park,bathroom,window blind,one,,1,suburban house;apartment block;office building;motel,Bent blind over the small window,mini blind
+trailer park,bathroom,space heater,one,,1,suburban house;apartment block;office building,Warming a cold bathroom in winter,
+trailer park,bathroom,bathroom scale,one,dial;digital,1,suburban house;apartment block,Pushed against the vanity,
+trailer park,bathroom,wastebasket,one,open;swing lid,1,suburban house;apartment block;motel;office building;school,Small bin beside the toilet,bathroom trash can
+trailer park,bathroom,hamper,one,lidded;collapsible,1,suburban house;apartment block,Dirty clothes never washed,
+trailer park,bathroom,step stool,one,one step;two step,1,suburban house;apartment block;school;main street shops,Lets kids reach the sink,
+trailer park,bathroom,litter box,one,open;covered,1,suburban house;apartment block,In the bathroom corner,
+trailer park,bathroom,shower chair,one,stool;seat with back;transfer bench,1,suburban house;apartment block;hospital,Seat in the tub for someone unsteady,bath seat;shower bench
+trailer park,bathroom,baby bathtub,one,,1,suburban house;apartment block;refugee camp,Set inside the big tub,
+trailer park,bathroom,bath mat,few,rug;rubber suction mat;contour toilet rug,1,suburban house;apartment block;motel,In front of the tub and around the toilet,bath rug
+trailer park,bathroom,towel,dozens,bath;hand;washcloth,1,suburban house;apartment block;motel,On the floor and over the rod,
+trailer park,bathroom,bathrobe,one,,1,suburban house;apartment block;motel;hospital,Hung on the back of the door,robe
+trailer park,bathroom,slipper,few,,1,suburban house;apartment block;motel;hospital,Kicked off by the tub,
+trailer park,bathroom,toilet paper roll,dozens,single roll;empty tube;wrapped multipack,2,suburban house;apartment block;motel;supermarket,Empty tubes after the last roll ran out,
+trailer park,bathroom,tissue box,few,cube;flat,1,suburban house;apartment block;motel;office building;hospital,On the back of the toilet,
+trailer park,bathroom,toothbrush,few,manual;electric,1,suburban house;apartment block;motel,Splayed bristles in a cup,
+trailer park,bathroom,toothbrush holder,one,cup;slotted stand;wall mounted,1,suburban house;apartment block;motel,Beside the faucet,toothbrush cup
+trailer park,bathroom,toothpaste tube,few,flat crimped;standing flip cap;small ointment,1,suburban house;apartment block;motel;landfill,Squeezed flat and rolled up,
+trailer park,bathroom,dental floss container,few,,1,suburban house;apartment block;motel;landfill,Small dispenser on the sink,floss
+trailer park,bathroom,soap dish,one,ceramic;wall mounted;suction,1,suburban house;apartment block;motel,Holds a dried cracked soap bar,
+trailer park,bathroom,bar of soap,few,,1,suburban house;apartment block;motel,Cracked and shrunk on the dish,soap
+trailer park,bathroom,lotion pump bottle,few,tall pump;short hand soap pump;foam pump,1,suburban house;apartment block;motel;hospital;office building,Hand soap and lotion by the sink,
+trailer park,bathroom,shampoo bottle,dozens,flip cap;disc cap;upside-down;mouthwash style,1,suburban house;apartment block;motel;supermarket;landfill,Lined up on the tub edge,
+trailer park,bathroom,aerosol can,few,tall;short,1,suburban house;apartment block;motel;supermarket;landfill,Hairspray shaving cream and air freshener,spray can
+trailer park,bathroom,spray bottle,few,trigger;fine mist,1,suburban house;apartment block;motel;office building;school,Tub and glass cleaner under the sink,
+trailer park,bathroom,deodorant stick,few,twist up;roll-on,1,suburban house;apartment block;motel;school;landfill,Medicine cabinet shelf,
+trailer park,bathroom,razor,few,disposable;cartridge;safety razor,1,suburban house;apartment block;motel;landfill,On the tub edge,
+trailer park,bathroom,electric shaver,one,foil;rotary,1,suburban house;apartment block;motel;landfill,Corded shaver on the counter,electric razor
+trailer park,bathroom,hair clipper,one,,1,suburban house;apartment block;main street shops,Home haircuts over the sink,clippers
+trailer park,bathroom,hair dryer,one,handheld;soft bonnet,1,suburban house;apartment block;motel,Cord wrapped around it in the drawer,blow dryer
+trailer park,bathroom,curling iron,one,barrel;hot air brush,1,suburban house;apartment block;motel,On the vanity top,
+trailer park,bathroom,hair straightener,one,,1,suburban house;apartment block;motel,Under the sink with the other hot tools,flat iron
+trailer park,bathroom,hairbrush,few,paddle;round,1,suburban house;apartment block;motel,Vanity top,
+trailer park,bathroom,comb,few,pocket;wide tooth;pick,1,suburban house;apartment block;motel;school,Vanity drawer,
+trailer park,bathroom,hair clip,dozens,claw clip;bobby pin;barrette,1,suburban house;apartment block;school,Spilled from a drawer,
+trailer park,bathroom,hair roller,dozens,foam;hook and loop;hot roller,1,suburban house;apartment block;main street shops,Scattered from a drawer,curler
+trailer park,bathroom,shower cap,one,,1,suburban house;apartment block;motel;hospital,Hung on the shower head,
+trailer park,bathroom,bath pouf,one,,1,suburban house;apartment block;motel;supermarket,Hanging from the caddy,loofah;shower puff
+trailer park,bathroom,sponge,few,block;sea sponge,1,suburban house;apartment block;motel,Dried hard on the tub edge,
+trailer park,bathroom,makeup compact,few,round;palette,1,suburban house;apartment block;motel;shopping mall,Vanity drawer,
+trailer park,bathroom,lipstick,few,,1,suburban house;apartment block;motel;shopping mall,Vanity drawer,
+trailer park,bathroom,mascara tube,few,mascara;liquid eyeliner,1,suburban house;apartment block;motel;shopping mall;main street shops;landfill,Makeup left in a drawer,eyeliner
+trailer park,bathroom,makeup brush,few,powder;angled,1,suburban house;apartment block;shopping mall,In a cup on the vanity,
+trailer park,bathroom,nail polish bottle,few,,1,suburban house;apartment block;shopping mall;main street shops,Dried shut in the vanity drawer,nail varnish
+trailer park,bathroom,perfume bottle,few,spray;splash,1,suburban house;apartment block;motel;shopping mall;main street shops,On the back of the toilet,cologne bottle
+trailer park,bathroom,cosmetic jar,few,tub;small pot,1,suburban house;apartment block;main street shops;supermarket,Face cream and petroleum jelly,cream jar
+trailer park,bathroom,toiletry bag,one,zip pouch;hanging,1,suburban house;apartment block;motel;airport,Half packed and left on the counter,makeup bag;dopp kit
+trailer park,bathroom,nail clippers,few,,1,suburban house;apartment block;motel,Medicine cabinet shelf,
+trailer park,bathroom,nail file,few,emery board;metal file,1,suburban house;apartment block;main street shops,Medicine cabinet shelf,emery board
+trailer park,bathroom,tweezers,few,,1,suburban house;apartment block;hospital,Medicine cabinet shelf,
+trailer park,bathroom,cotton swab,dozens,,1,suburban house;apartment block;motel;hospital;landfill,Spilled from the box,
+trailer park,bathroom,cotton ball,dozens,,1,suburban house;apartment block;hospital,Spilled from a bag in the cabinet,
+trailer park,bathroom,contact lens case,one,,1,suburban house;apartment block;motel,On the sink by the mirror,lens case
+trailer park,bathroom,eyeglasses,one,wire frame;plastic frame,1,suburban house;apartment block;motel;office building,Reading glasses on the tank,glasses
+trailer park,bathroom,pill bottle,dozens,prescription vial;wide vitamin bottle,2,suburban house;apartment block;hospital;main street shops,Emptied and tossed on the floor,prescription bottle
+trailer park,bathroom,medicine bottle,few,syrup bottle;dropper bottle;round brown bottle,2,suburban house;apartment block;hospital;main street shops;supermarket;landfill,Cough syrup and peroxide drunk or poured out,syrup bottle
+trailer park,bathroom,blister pack,dozens,,2,suburban house;apartment block;hospital;main street shops;landfill,Every pill pushed out,
+trailer park,bathroom,pill organizer,one,,1,suburban house;apartment block;hospital,Weekly pills on the vanity,pill box
+trailer park,bathroom,first aid kit,one,box;soft pouch,2,suburban house;school;office building;survivor camp;fallout shelter,Lid open and raided for bandages,
+trailer park,bathroom,bandage,few,roll;adhesive strip;elastic wrap,1,suburban house;apartment block;hospital;school;survivor camp,Loose from the first aid kit,
+trailer park,bathroom,thermometer,one,digital;glass,1,suburban house;apartment block;hospital;school,Medicine cabinet shelf,
+trailer park,bathroom,inhaler,one,,1,suburban house;apartment block;school;hospital,Empty in the medicine cabinet,
+trailer park,bathroom,hot water bottle,one,,1,suburban house;apartment block;hospital,Hung on the back of the door,
+trailer park,bathroom,glucose meter,one,,1,suburban house;apartment block;hospital,Kept in its case in the cabinet,blood sugar meter
+trailer park,bathroom,toilet brush,one,with holder;loose,1,suburban house;apartment block;motel;school,Beside the toilet,
+trailer park,bathroom,plunger,one,cup;flange,1,suburban house;apartment block;motel,Behind the toilet,
+trailer park,bathroom,toilet bowl cleaner bottle,few,,1,suburban house;apartment block;motel;school;supermarket;landfill,Angled-neck bottle behind the toilet,bowl cleaner
+trailer park,bathroom,scouring powder can,few,,1,suburban house;apartment block;motel;diner and fast food;supermarket,Scouring powder under the sink,cleanser can;scouring powder
+trailer park,bathroom,bleach bottle,few,handle jug;drain cleaner bottle,1,suburban house;apartment block;motel;supermarket;landfill,Under the sink,
+trailer park,bathroom,rubber glove,few,,1,suburban house;apartment block;hospital;diner and fast food,Draped over the pipes under the sink,
+trailer park,bathroom,scrub brush,few,handle;grout brush,1,suburban house;apartment block;motel;school,Under the sink,
+trailer park,bathroom,squeegee,one,,1,suburban house;apartment block;gas station;office building,Hung in the shower,
+trailer park,bathroom,drain trap,one,,1,suburban house;apartment block;construction site;junkyard;landfill,Plastic pipe bend under the sink,P-trap
+trailer park,bathroom,flexible hose,few,,1,suburban house;apartment block;construction site;junkyard,Supply lines under the sink and toilet,supply line
+trailer park,bathroom,wrench,one,pipe;adjustable,1,suburban house;junkyard;construction site;factory,Left under the sink after a repair,
+trailer park,bathroom,caulk tube,one,,1,suburban house;apartment block;construction site,Resealing the tub,
+trailer park,bathroom,duct tape roll,one,,2,suburban house;construction site;survivor camp;fallout shelter,Patching a leaking pipe,
+trailer park,bathroom,storage bin,few,shoebox;drawer unit,1,suburban house;apartment block;office building,Organizers under the sink,
+trailer park,bathroom,wicker basket,few,,1,suburban house;apartment block;motel,Holding towels and spare rolls,
+trailer park,bathroom,plastic shopping bag,dozens,,1,suburban house;apartment block;supermarket;parking lot;landfill,Wastebasket liners and a stash under the sink,
+trailer park,bathroom,mousetrap,few,snap;glue,1,suburban house;apartment block;warehouse;farm,Under the sink,mouse trap
+trailer park,bathroom,bait station,few,,1,suburban house;apartment block;warehouse;diner and fast food,Behind the toilet,
+trailer park,bathroom,magazine,few,,1,suburban house;apartment block;gas station;hospital,Reading pile by the toilet,
+trailer park,bathroom,paperback book,few,,1,suburban house;apartment block;school;main street shops,Swollen from the damp,
+trailer park,bathroom,handwritten note,one,,2,suburban house;apartment block;motel;survivor camp;refugee camp,Taped to the mirror for whoever came back,
+trailer park,bathroom,candle,few,pillar;jar;tea light,2,suburban house;church and cemetery;survivor camp;refugee camp;fallout shelter,Light on the tub edge after the power failed,
+trailer park,bathroom,flashlight,one,,2,suburban house;survivor camp;fallout shelter;campground,Standing on the vanity,
+trailer park,bathroom,night light,one,,1,suburban house;apartment block;motel,Plugged in by the sink,
+trailer park,bathroom,artificial plant,one,,1,suburban house;apartment block;motel;office building,Dusty fern on the tank,fake plant
+trailer park,bathroom,picture frame,few,,1,suburban house;apartment block;office building,Small print over the toilet,
+trailer park,bathroom,rubber duck,few,,1,suburban house;apartment block;motel,Bath toy on the tub edge,
+trailer park,bathroom,diaper,few,,1,suburban house;apartment block;refugee camp;landfill,In the bathroom trash,
+trailer park,bathroom,tampon applicator,few,,1,suburban house;apartment block;park;landfill,In the bathroom trash,
+trailer park,bathroom,five-gallon bucket,one,,2,suburban house;construction site;farm;survivor camp;refugee camp,Water hauled in to flush the toilet,
+trailer park,bathroom,water jug,few,one gallon;five gallon,2,suburban house;survivor camp;refugee camp;fallout shelter;supermarket,Water kept by the tub once the taps ran dry,
+trailer park,bathroom,bathtub water bladder,one,,3,suburban house;apartment block;fallout shelter,Filled in the tub before the water stopped,tub water bag
+trailer park,bathroom,glass shard,dozens,,2,suburban house;downtown street;main street shops;landfill,Broken shower door and window,
+trailer park,bathroom,mirror shard,dozens,,2,suburban house;apartment block;motel;landfill,From the smashed cabinet mirror,
+trailer park,bathroom,ceramic shard,few,,2,suburban house;apartment block;motel;landfill;junkyard,Broken tank lid and toilet bowl,porcelain shard
+trailer park,bathroom,insulation clump,few,,2,suburban house;apartment block;construction site;landfill,Fell through the wet ceiling,
+trailer park,bathroom,fallen ceiling section,one,,2,suburban house;apartment block;office building;school,Ceiling panel sagged from a roof leak,
+trailer park,bathroom,cloth rag,few,,2,suburban house;junkyard;survivor camp;factory,Stuffed around a leaking pipe,
+trailer park,bathroom,dead mouse,few,,2,suburban house;apartment block;warehouse;farm,Trapped in the dry tub,
+trailer park,bathroom,rodent nest,one,,2,suburban house;apartment block;warehouse;farm,Shredded toilet paper in the vanity,mouse nest
+trailer park,bathroom,cobweb,few,,2,suburban house;apartment block;warehouse;farm,Behind the toilet and in the corners,spider web

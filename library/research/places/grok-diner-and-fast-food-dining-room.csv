@@ -1,0 +1,60 @@
+place,zone,object,scatter,variants,aftermath,elsewhere,why,also_called
+diner and fast food,dining room,diner booth,few,,2,main street shops;motel,Along the walls and windows,
+diner and fast food,dining room,diner counter,one,,1,main street shops,The long counter facing the pass,
+diner and fast food,dining room,host stand,one,,2,main street shops;stadium;motel,Just inside the front door,hostess stand
+diner and fast food,dining room,jukebox,one,,2,main street shops;motel,Against the wall by the door,
+diner and fast food,dining room,neon sign,few,,2,main street shops;motel;downtown street,In the window and over the counter,
+diner and fast food,dining room,neon clock,one,,2,main street shops;motel,Over the counter or a booth wall,
+diner and fast food,dining room,cigarette machine,one,,2,main street shops;motel;gas station,By the door or the restrooms,
+diner and fast food,dining room,claw machine,one,,2,main street shops;stadium,In the entry by the door,skill crane
+diner and fast food,dining room,kiddie ride,one,,2,main street shops;stadium;shopping mall,A coin-op horse or car by the entrance,coin ride
+diner and fast food,dining room,ice cream dip cabinet,one,,2,supermarket,The dipping cabinet by the counter,dipping cabinet
+diner and fast food,dining room,condiment bar,one,,2,stadium;main street shops,A self-serve island near the register,fixings bar
+diner and fast food,dining room,stanchion,few,,2,stadium;airport,A wait line at the door,queue post
+diner and fast food,dining room,tabletop jukebox,few,,2,motel,On booth tables,mini jukebox
+diner and fast food,dining room,check presenter,few,,1,main street shops,On the host stand and tables,bill folder
+diner and fast food,dining room,tip tray,few,,1,main street shops,By the register,
+diner and fast food,dining room,card terminal,few,,2,main street shops;office building,Beside the register,card reader
+diner and fast food,dining room,airpot,few,,1,office building;school,Insulated pots at the wait station,
+diner and fast food,dining room,booster seat,few,,1,school,By the high chairs,
+diner and fast food,dining room,tray stand,few,,1,stadium;hospital,A jump seat for a tray,tray jack
+diner and fast food,dining room,serving tray,few,,1,stadium;school;hospital,On a stand and at the counter,cafeteria tray
+diner and fast food,dining room,condiment caddy,few,,2,main street shops,In the middle of each table,condiment rack
+diner and fast food,dining room,salt shaker,dozens,,1,suburban house;main street shops,On every table,
+diner and fast food,dining room,table tent,few,,2,main street shops;stadium,Specials still on the tables,table tent menu
+diner and fast food,dining room,placemat,dozens,,2,main street shops,Still on some tables,paper placemat
+diner and fast food,dining room,laminated menu,dozens,,2,main street shops;motel,In a box and on the tables,
+diner and fast food,dining room,guest check pad,few,,2,main street shops,By the register and the host stand,check pad
+diner and fast food,dining room,restaurant pager,few,,2,main street shops;stadium,Coasters in a dead charging rack,
+diner and fast food,dining room,wait to be seated sign,one,,2,main street shops;stadium,Just inside the door,
+diner and fast food,dining room,sundae dish,few,,1,supermarket,On a table or the dessert cart,banana split boat
+diner and fast food,dining room,saucer,dozens,,1,suburban house;church and cemetery,Under coffee mugs on the tables,
+diner and fast food,dining room,comment box,one,,2,main street shops;school,On the counter by the register,
+diner and fast food,dining room,kitchen table,few,,2,trailer park;suburban house,Four-tops and two-tops on the floor,dinette table
+diner and fast food,dining room,kitchen chair,dozens,,2,trailer park;suburban house,At tables and stacked in a corner,dinette chair
+diner and fast food,dining room,counter stool,dozens,,2,gas station;main street shops,Along the diner counter,
+diner and fast food,dining room,high chair,few,,1,supermarket;school,By the host stand,
+diner and fast food,dining room,coat rack,one,,1,office building;motel;school,Just inside the door,coat tree
+diner and fast food,dining room,ceiling fan,few,,2,trailer park;suburban house,Over the floor,
+diner and fast food,dining room,menu board,few,,2,gas station;supermarket;stadium,Over the counter and the pass,
+diner and fast food,dining room,cash register,one,,2,junkyard;gas station;supermarket,On the front counter,till
+diner and fast food,dining room,checkout counter,one,,1,supermarket;gas station;main street shops;motel,Where tickets were paid,
+diner and fast food,dining room,tip jar,few,,2,gas station;main street shops,By the register,
+diner and fast food,dining room,bakery case,one,,1,supermarket,By the counter for pies and cakes,
+diner and fast food,dining room,fountain machine,one,,1,gas station;supermarket;stadium,Behind the counter at the fountain,soda fountain
+diner and fast food,dining room,novelty freezer,one,,1,gas station;supermarket,A novelty case by the register,
+diner and fast food,dining room,napkin dispenser,few,,1,gas station;supermarket,On tables and at the counter,
+diner and fast food,dining room,sugar canister,few,,1,gas station;supermarket,On tables and at the counter,
+diner and fast food,dining room,squeeze bottle,few,,2,supermarket,On tables and on the counter,squirt bottle
+diner and fast food,dining room,pitcher,few,,1,office building;school,At the wait station,water pitcher
+diner and fast food,dining room,coffee urn,few,,1,gas station;office building;school;church and cemetery,At the wait station,
+diner and fast food,dining room,mug,dozens,,2,trailer park;suburban house;gas station,On tables and in bus tubs,coffee cup
+diner and fast food,dining room,candy dish,few,,1,office building;school,By the register,
+diner and fast food,dining room,open sign,one,,2,gas station;main street shops,In the front door,
+diner and fast food,dining room,payphone,one,,2,gas station;downtown street;motel,In the entry or a hall,pay phone
+diner and fast food,dining room,gumball machine,one,,2,gas station;supermarket,By the door,bulk candy machine
+diner and fast food,dining room,ashtray,few,,2,trailer park;gas station;supermarket,On a few tables and a ledge,
+diner and fast food,dining room,wall clock,one,,2,trailer park;suburban house;junkyard;supermarket;gas station,Over the counter,
+diner and fast food,dining room,television,one,,2,trailer park;suburban house;gas station,Over the counter or a corner,tv;set
+diner and fast food,dining room,trash can,few,,2,trailer park;suburban house;junkyard;supermarket;gas station,By the door and a station,wastebasket;garbage can
+diner and fast food,dining room,bus tub,few,,2,stadium;hospital,At the wait station,bussing tub

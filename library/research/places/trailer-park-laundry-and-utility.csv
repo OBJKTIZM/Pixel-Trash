@@ -1,0 +1,131 @@
+place,zone,object,scatter,variants,aftermath,elsewhere,why,also_called
+trailer park,laundry and utility,washing machine,one,top load;front load;stacked with dryer,1,suburban house;apartment block;junkyard;landfill;main street shops,Squeezed into the laundry nook,washer
+trailer park,laundry and utility,clothes dryer,one,electric;gas,1,suburban house;apartment block;junkyard;landfill;main street shops,Beside the washer in the nook,dryer
+trailer park,laundry and utility,water heater,one,electric;gas,1,suburban house;apartment block;junkyard;landfill,Drained for drinking water after the taps quit,hot water tank
+trailer park,laundry and utility,furnace,one,downflow gas;oil;electric,1,suburban house;apartment block;junkyard;school,Tall cabinet in the hall closet,heater
+trailer park,laundry and utility,breaker box,one,main panel;subpanel;fuse box,1,suburban house;apartment block;office building;factory;warehouse,Door hanging open in the utility closet,breaker panel;electrical panel
+trailer park,laundry and utility,utility sink,one,plastic tub on legs;steel,1,suburban house;apartment block;school;factory;gas station,Deep sink beside the washer,laundry tub;slop sink
+trailer park,laundry and utility,dehumidifier,one,,1,suburban house;apartment block,Fighting damp in the closet,
+trailer park,laundry and utility,wire shelf,few,wire;steel;plastic;wall-mounted,1,suburban house;apartment block;warehouse;supermarket;office building,Shelves above the washer and in closets,utility shelf;shelving unit
+trailer park,laundry and utility,coat rack,one,standing;wall-mounted hook rail,1,suburban house;apartment block;office building;school;diner and fast food,Coats by the front door,coat hooks
+trailer park,laundry and utility,shoe rack,one,floor;over-the-door,1,suburban house;apartment block,Shoes on the hall closet floor,
+trailer park,laundry and utility,over-the-door organizer,one,,1,suburban house;apartment block,Pockets of odds and ends on the closet door,door organizer
+trailer park,laundry and utility,bifold door,few,flat;louvered,1,suburban house;apartment block,Louvered doors hide the washer and furnace,closet door
+trailer park,laundry and utility,upright vacuum,one,bagged;bagless;stick,1,suburban house;apartment block;motel;office building;school,Stood in the hall closet,vacuum cleaner;stick vacuum
+trailer park,laundry and utility,canister vacuum,one,,1,suburban house;apartment block;office building,Older vacuum with a hose and wand,
+trailer park,laundry and utility,handheld vacuum,one,,1,suburban house;apartment block,Charging on the closet shelf,hand vac
+trailer park,laundry and utility,wet-dry vacuum,one,,1,suburban house;construction site;factory;gas station,Sucking up water from a leaking heater,shop vac
+trailer park,laundry and utility,robot vacuum,one,,1,suburban house;apartment block,Stuck under the couch when the power went,
+trailer park,laundry and utility,carpet cleaner,one,,1,suburban house;apartment block;motel,Kept for stains on the carpet,carpet shampooer;steam cleaner
+trailer park,laundry and utility,carpet sweeper,one,,1,suburban house;apartment block;diner and fast food,Push sweeper that needs no power,
+trailer park,laundry and utility,vacuum attachment,few,crevice tool;brush head;wand,1,suburban house;apartment block;office building,Loose on the closet floor,vacuum tool
+trailer park,laundry and utility,vacuum bag,few,,1,suburban house;apartment block;landfill,Full bag torn open by mice,
+trailer park,laundry and utility,clothes iron,one,,1,suburban house;apartment block;motel,On the shelf over the dryer,iron
+trailer park,laundry and utility,ironing board,one,,1,suburban house;apartment block;motel,Folded behind the closet door,
+trailer park,laundry and utility,sewing machine,one,portable;cabinet,1,suburban house;apartment block;main street shops,Case on the closet shelf,
+trailer park,laundry and utility,sewing box,one,,1,suburban house;apartment block,Mending kit in the closet,sewing kit
+trailer park,laundry and utility,laundry basket,few,,1,suburban house;apartment block;motel,Stacked on the dryer,
+trailer park,laundry and utility,hamper,one,wicker;plastic;cloth,1,suburban house;apartment block,Dirty clothes by the washer,laundry hamper
+trailer park,laundry and utility,drying rack,one,folding wood;folding metal,2,suburban house;apartment block;survivor camp,Drying by hand once the dryer died,clothes horse
+trailer park,laundry and utility,clothespin,dozens,spring;peg,2,suburban house;apartment block;survivor camp;refugee camp;farm,Bag of pins by the back door,clothes peg
+trailer park,laundry and utility,wash tub,one,galvanized;plastic,2,farm;survivor camp;refugee camp;campground,Washing clothes by hand after the collapse,washtub
+trailer park,laundry and utility,washboard,one,,2,farm;survivor camp;refugee camp,Washing clothes by hand after the collapse,scrub board
+trailer park,laundry and utility,clothing heap,few,,2,suburban house;apartment block;landfill;refugee camp,Clean laundry dumped and never folded,laundry pile
+trailer park,laundry and utility,sock,dozens,,1,suburban house;apartment block;landfill;refugee camp,Lost behind the dryer,
+trailer park,laundry and utility,coat hanger,dozens,wire;plastic;wood,1,suburban house;apartment block;motel;main street shops,Bare on the closet rod,hanger
+trailer park,laundry and utility,detergent jug,few,,1,suburban house;apartment block;supermarket;landfill;main street shops,On the shelf above the washer,laundry detergent
+trailer park,laundry and utility,detergent box,few,,1,suburban house;apartment block;supermarket;main street shops,Powder soap gone hard with damp,washing powder box
+trailer park,laundry and utility,bleach bottle,few,,1,suburban house;apartment block;supermarket;hospital;landfill,Saved for cleaning water after the collapse,
+trailer park,laundry and utility,spray bottle,few,trigger;pump,1,suburban house;apartment block;office building;school;supermarket,Cleaners lined up on the shelf,squirt bottle
+trailer park,laundry and utility,aerosol can,dozens,,1,suburban house;apartment block;gas station;supermarket;landfill,Bug spray and polish on the shelf,spray can
+trailer park,laundry and utility,scouring powder can,few,,1,suburban house;apartment block;school;supermarket,Cleanser under the sink,cleanser can
+trailer park,laundry and utility,dryer sheet,dozens,,1,suburban house;apartment block;landfill;main street shops,Used sheets fall behind the dryer,
+trailer park,laundry and utility,lint clump,few,,1,suburban house;apartment block;main street shops,Pulled from the lint screen,dryer lint
+trailer park,laundry and utility,lint screen,one,,1,suburban house;apartment block;main street shops,Pulled out of the dryer,lint trap
+trailer park,laundry and utility,lint roller,one,,1,suburban house;apartment block,On the shelf by the coats,
+trailer park,laundry and utility,broom,one,angle;corn;push,1,suburban house;apartment block;school;main street shops;warehouse,Leaning in the utility closet,
+trailer park,laundry and utility,dustpan,one,short;long handle,1,suburban house;apartment block;school;diner and fast food,Hanging beside the broom,
+trailer park,laundry and utility,mop,one,string;sponge;flat,1,suburban house;apartment block;school;hospital;diner and fast food,Drying in the mop bucket,
+trailer park,laundry and utility,mop bucket,one,with wringer;plain,1,school;hospital;office building;diner and fast food;suburban house,Gray water left to rot,
+trailer park,laundry and utility,squeegee,one,,1,suburban house;gas station;diner and fast food,Leaning in the closet,
+trailer park,laundry and utility,feather duster,one,,1,suburban house;apartment block;motel,On the closet shelf,duster
+trailer park,laundry and utility,scrub brush,few,,1,suburban house;apartment block;school;farm,Under the utility sink,
+trailer park,laundry and utility,sponge,few,cellulose;scrub-backed,1,suburban house;apartment block;diner and fast food,Dried hard on the sink edge,
+trailer park,laundry and utility,rubber glove,few,,1,suburban house;apartment block;hospital;diner and fast food,Hung over the bucket,cleaning glove
+trailer park,laundry and utility,cloth rag,dozens,,1,suburban house;junkyard;gas station;factory;survivor camp,Rag bag in the closet,rag
+trailer park,laundry and utility,five-gallon bucket,few,round;square,2,suburban house;construction site;farm;survivor camp;refugee camp,Hauling water once the pipes went dry,pail
+trailer park,laundry and utility,paper towel roll,few,,1,suburban house;apartment block;gas station;supermarket,Spares on the closet shelf,
+trailer park,laundry and utility,toilet paper roll,few,,2,suburban house;apartment block;motel;supermarket,Hoarded in the linen closet,
+trailer park,laundry and utility,litter box,one,open;covered,1,suburban house;apartment block,Tucked beside the washer,cat box
+trailer park,laundry and utility,food bowl,few,,1,suburban house;apartment block;farm,Pet bowls on the laundry floor,pet bowl
+trailer park,laundry and utility,mousetrap,few,snap;glue,1,suburban house;apartment block;warehouse;farm,Set behind the dryer,mouse trap
+trailer park,laundry and utility,bait station,few,,1,suburban house;apartment block;warehouse;diner and fast food;farm,Poison box in the furnace closet,
+trailer park,laundry and utility,dead mouse,few,,2,suburban house;apartment block;warehouse;farm;landfill,Dried up in the furnace closet,
+trailer park,laundry and utility,rodent nest,few,,2,suburban house;apartment block;warehouse;farm,Shredded linens on the closet shelf,mouse nest
+trailer park,laundry and utility,cobweb,dozens,,2,suburban house;apartment block;warehouse;farm;fallout shelter,Behind the water heater,spider web
+trailer park,laundry and utility,furnace filter,few,,1,suburban house;apartment block;office building;school,Spare filters stacked by the furnace,air filter
+trailer park,laundry and utility,blower wheel,one,,2,suburban house;junkyard;landfill,Pulled from the furnace for parts,squirrel cage blower
+trailer park,laundry and utility,expansion tank,one,,1,suburban house;apartment block,Small tank on the water heater pipe,
+trailer park,laundry and utility,drip pan,one,round;square,1,suburban house;apartment block,Catches leaks under the heater or washer,water heater pan;washer pan
+trailer park,laundry and utility,heating element,few,,1,suburban house;apartment block;junkyard,Spare water heater part on the shelf,water heater element
+trailer park,laundry and utility,flexible hose,few,washer hose;gas connector;supply line,1,suburban house;apartment block;junkyard,Burst behind the washer,supply hose
+trailer park,laundry and utility,valve,few,gate;ball,1,suburban house;factory;utility works;junkyard,Shutoff on the water heater line,shutoff valve
+trailer park,laundry and utility,copper pipe,few,,2,suburban house;apartment block;construction site;junkyard,Cut out by scrappers,
+trailer park,laundry and utility,foam pipe sleeve,few,,1,suburban house;apartment block;construction site,Slipped off the heater pipes,pipe insulation
+trailer park,laundry and utility,flexible duct,one,foil;vinyl,1,suburban house;apartment block;construction site,Crushed dryer vent behind the dryer,dryer vent hose
+trailer park,laundry and utility,vent register,few,floor;return grille,1,suburban house;apartment block;office building;school,Pried up from the hall floor,heat register
+trailer park,laundry and utility,thermostat,one,dial;digital,1,suburban house;apartment block;office building;school,On the hall wall,
+trailer park,laundry and utility,smoke detector,few,smoke;carbon monoxide,1,suburban house;apartment block;motel;school;office building;hospital,Chirping in the hall until it died,smoke alarm
+trailer park,laundry and utility,circuit breaker,few,,1,suburban house;apartment block;junkyard,Pulled from the panel,breaker
+trailer park,laundry and utility,fuse,dozens,screw-in;cartridge,1,suburban house;junkyard,Spares beside the old fuse box,
+trailer park,laundry and utility,copper wire bundle,few,,2,junkyard;construction site;suburban house;landfill,Wiring stripped out by scrappers,
+trailer park,laundry and utility,light bulb,dozens,incandescent;spiral;LED,1,suburban house;apartment block;office building;motel;landfill,Spares in the hall closet,
+trailer park,laundry and utility,nine-volt battery,few,,1,suburban house;apartment block;landfill,Pulled from the smoke detector,
+trailer park,laundry and utility,D battery,dozens,,2,suburban house;survivor camp;fallout shelter;landfill,Dead cells from emergency lights,
+trailer park,laundry and utility,flashlight,few,,2,suburban house;survivor camp;fallout shelter;campground;military checkpoint,Kept on the closet shelf,
+trailer park,laundry and utility,camp lantern,one,,2,campground;survivor camp;fallout shelter;suburban house,Stored for power outages,
+trailer park,laundry and utility,candle,dozens,pillar;taper;tea light,2,suburban house;church and cemetery;survivor camp;refugee camp;fallout shelter,Storm supplies in the closet,
+trailer park,laundry and utility,utility lighter,few,,1,suburban house;campground;survivor camp,Lighting the furnace pilot,grill lighter
+trailer park,laundry and utility,emergency radio,one,,2,suburban house;fallout shelter;survivor camp;refugee camp,Crank radio from the storm kit,crank radio
+trailer park,laundry and utility,first aid kit,one,,2,suburban house;school;office building;survivor camp;fallout shelter,Emptied in a hurry,
+trailer park,laundry and utility,water jug,few,one gallon;five gallon,2,suburban house;survivor camp;refugee camp;fallout shelter;supermarket,Stored water on the closet floor,
+trailer park,laundry and utility,fuel can,one,,2,suburban house;gas station;farm;survivor camp;junkyard,Kerosene kept for the heater,gas can
+trailer park,laundry and utility,disposable face mask,few,,2,hospital;suburban house;apartment block;refugee camp;landfill,Box of masks on the closet shelf,
+trailer park,laundry and utility,gas mask,one,,3,military base;military checkpoint;fallout shelter;survivor camp,Grabbed from a closet and dropped,respirator
+trailer park,laundry and utility,toolbox,one,,1,suburban house;construction site;factory;junkyard;gas station,Household tools on the closet floor,
+trailer park,laundry and utility,wrench,few,adjustable;pipe,1,suburban house;construction site;factory;junkyard;gas station,Used on the water heater fittings,
+trailer park,laundry and utility,utility knife,one,,1,suburban house;construction site;warehouse;factory,Opening boxes in the closet,box cutter
+trailer park,laundry and utility,caulk gun,one,,1,suburban house;construction site,Left from sealing drafts,
+trailer park,laundry and utility,caulk tube,few,,1,suburban house;construction site;main street shops,Half used on the shelf,
+trailer park,laundry and utility,drain snake,one,,1,suburban house;apartment block;construction site,Clearing the washer drain,plumber's snake;hand auger
+trailer park,laundry and utility,duct tape roll,few,,2,suburban house;construction site;survivor camp;fallout shelter,Patching the dryer vent,
+trailer park,laundry and utility,stepladder,one,,1,suburban house;construction site;warehouse;school,Folded behind the water heater,
+trailer park,laundry and utility,step stool,one,folding plastic;metal,1,suburban house;apartment block;school;supermarket,Reaching the top closet shelf,
+trailer park,laundry and utility,fire extinguisher,one,,1,suburban house;apartment block;school;office building;gas station;factory;warehouse,Hung near the furnace,
+trailer park,laundry and utility,winter coat,few,parka;puffer,1,suburban house;apartment block;refugee camp;landfill,Hanging in the hall closet,parka
+trailer park,laundry and utility,jacket,few,denim;windbreaker;leather,1,suburban house;apartment block;refugee camp;landfill,Hanging in the hall closet,
+trailer park,laundry and utility,raincoat,one,,1,suburban house;apartment block;school,Hanging in the hall closet,slicker
+trailer park,laundry and utility,glove,few,knit;leather work,1,suburban house;apartment block;construction site;refugee camp,Single gloves on the closet shelf,
+trailer park,laundry and utility,umbrella,one,folding;full length,1,suburban house;apartment block;office building;downtown street,Leaning in the closet corner,
+trailer park,laundry and utility,rain boot,few,,1,suburban house;farm;school,On the closet floor,rubber boot
+trailer park,laundry and utility,snow boot,few,,1,suburban house;apartment block;refugee camp,On the closet floor,winter boot
+trailer park,laundry and utility,garment bag,one,,1,suburban house;apartment block;motel,Good clothes zipped away,suit bag
+trailer park,laundry and utility,hard suitcase,one,,2,suburban house;apartment block;motel;airport;refugee camp,Packed to leave and never taken,
+trailer park,laundry and utility,backpack,one,,2,suburban house;school;refugee camp;survivor camp;highway,Go bag that never left,
+trailer park,laundry and utility,blanket,few,fleece;wool;electric,1,suburban house;apartment block;motel;refugee camp;survivor camp,Folded in the linen closet,
+trailer park,laundry and utility,quilt,few,patchwork;comforter,1,suburban house;apartment block;motel,Folded in the linen closet,comforter
+trailer park,laundry and utility,bedsheet,few,flat;fitted,1,suburban house;apartment block;motel;hospital;refugee camp,Folded in the linen closet,sheet
+trailer park,laundry and utility,towel,few,bath;hand;beach,1,suburban house;apartment block;motel,Stacked in the linen closet,
+trailer park,laundry and utility,sleeping bag,one,,2,survivor camp;refugee camp;fallout shelter;campground,Rolled on the closet shelf,
+trailer park,laundry and utility,air mattress,one,,1,suburban house;apartment block;campground;refugee camp,Guest bed kept in the closet,blow-up mattress
+trailer park,laundry and utility,storage bin,few,,1,suburban house;apartment block;warehouse;office building,Seasonal things on the top shelf,
+trailer park,laundry and utility,plastic tote,few,,1,suburban house;apartment block;warehouse;refugee camp,Stacked on the closet floor,tote
+trailer park,laundry and utility,cardboard box,dozens,,1,suburban house;apartment block;warehouse;landfill;office building,Moving boxes never unpacked,
+trailer park,laundry and utility,shoebox,few,,1,suburban house;apartment block;main street shops,Photos and papers in an old shoe box,shoe box
+trailer park,laundry and utility,vacuum storage bag,few,,1,suburban house;apartment block,Winter clothes flattened in plastic,space bag
+trailer park,laundry and utility,photo album,few,,2,suburban house;apartment block,Left behind on the closet shelf,
+trailer park,laundry and utility,holiday tree,one,artificial boxed;tabletop,1,suburban house;apartment block;shopping mall;landfill,Artificial tree in its box,christmas tree
+trailer park,laundry and utility,holiday tree stand,one,,1,suburban house;apartment block,Stored with the decorations,tree stand
+trailer park,laundry and utility,holiday ornament,dozens,ball;figure,1,suburban house;apartment block;shopping mall;landfill,Spilled from a decoration bin,christmas ornament
+trailer park,laundry and utility,string lights,few,,1,suburban house;apartment block;shopping mall;diner and fast food,Tangled in a storage bin,christmas lights
+trailer park,laundry and utility,wrapping paper roll,few,,1,suburban house;apartment block;main street shops,Leaning in the closet corner,gift wrap

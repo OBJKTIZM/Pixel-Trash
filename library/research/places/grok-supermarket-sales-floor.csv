@@ -1,0 +1,116 @@
+place,zone,object,scatter,variants,aftermath,elsewhere,why,also_called
+supermarket,sales floor,gondola shelf,dozens,,1,shopping mall;main street shops,Ran the main grocery aisles,aisle shelf
+supermarket,sales floor,endcap display,few,,1,shopping mall;main street shops,Filled the ends of grocery aisles,
+supermarket,sales floor,produce bin,few,,1,main street shops;diner and fast food,Held fruit and vegetables up front,
+supermarket,sales floor,bulk bin,few,,1,shopping mall;main street shops,"Held nuts, candy and grains",
+supermarket,sales floor,freezer case,few,,1,main street shops;diner and fast food,Held frozen food down the aisle,
+supermarket,sales floor,dairy case,few,,1,main street shops;diner and fast food,Held milk and cheese along the wall,
+supermarket,sales floor,deli counter,one,,1,main street shops;diner and fast food,Served meats and salads to order,
+supermarket,sales floor,meat case,one,,1,main street shops,Held packed and cut meat,
+supermarket,sales floor,bakery case,one,,1,diner and fast food;main street shops,"Held donuts, cakes and bread",
+supermarket,sales floor,salad bar,one,,2,diner and fast food;school,Sat between produce and the deli,
+supermarket,sales floor,sneeze guard,few,,1,gas station;diner and fast food;school,Covered the salad bar and deli,
+supermarket,sales floor,checkout counter,few,,1,gas station;diner and fast food;main street shops;motel,Lined the front of the store,
+supermarket,sales floor,checkout conveyor,few,,1,main street shops;shopping mall,Ran groceries down the checkout,
+supermarket,sales floor,self checkout,few,,2,shopping mall;main street shops,Worthless machines at the front,self checkout kiosk
+supermarket,sales floor,service counter,one,,1,main street shops;office building,"Returns, lotto and the pharmacy window",
+supermarket,sales floor,shopping cart,dozens,,2,trailer park;gas station;parking lot;downtown street;junkyard;landfill;survivor camp,Filled the aisles and vestibule,grocery cart
+supermarket,sales floor,shopping basket,dozens,,1,main street shops;shopping mall;diner and fast food,Stacked at the door and left in aisles,hand basket
+supermarket,sales floor,cash register,few,,2,gas station;junkyard;diner and fast food;main street shops,Sat on every checkout,till
+supermarket,sales floor,atm,one,,3,gas station;shopping mall;office building;downtown street,By the exit doors,cash machine
+supermarket,sales floor,lottery machine,one,,2,gas station;main street shops;diner and fast food,At the service counter,lotto terminal
+supermarket,sales floor,bottle return machine,one,,2,landfill;warehouse,Stood in the vestibule for empties,reverse vending machine
+supermarket,sales floor,ice machine,one,,2,hospital;diner and fast food;motel,By the produce mist and the deli,
+supermarket,sales floor,rotisserie oven,one,,1,diner and fast food,Cooked chickens behind the deli,
+supermarket,sales floor,deli slicer,one,,2,diner and fast food;main street shops,On the deli cutting board,
+supermarket,sales floor,bakery oven,one,,1,diner and fast food,Behind the bakery case,
+supermarket,sales floor,soup kettle,one,,2,diner and fast food;school,At the deli hot bar,
+supermarket,sales floor,coffee grinder,one,,1,gas station;diner and fast food,In the coffee aisle or cafe,
+supermarket,sales floor,bakery rack,few,,1,diner and fast food;warehouse,Rolled bread from back to the floor,
+supermarket,sales floor,wine rack,few,,1,main street shops;diner and fast food,Held bottles in the liquor aisle,
+supermarket,sales floor,floral display,one,,1,main street shops;church and cemetery,Sat at the front with cards and balloons,
+supermarket,sales floor,promotional bin,few,,1,shopping mall;main street shops,Sat in the aisle for sale stock,dump bin
+supermarket,sales floor,aisle sign,dozens,,1,shopping mall;warehouse,Hung over every aisle,
+supermarket,sales floor,produce scale,few,,1,main street shops;diner and fast food,Weighed fruit in produce,
+supermarket,sales floor,barcode scanner,few,,1,gas station;main street shops;warehouse,At checkouts and in aisles,
+supermarket,sales floor,price gun,few,,1,main street shops;warehouse,Hung at endcaps for markdowns,
+supermarket,sales floor,checkout divider,dozens,,1,main street shops;shopping mall,Separated orders on the belt,order divider
+supermarket,sales floor,grocery bag dispenser,few,,1,gas station;main street shops,At every checkout,bag rack
+supermarket,sales floor,drinking fountain,one,,1,school;office building;park;hospital,By the restrooms,
+supermarket,sales floor,hand sanitizer stand,few,,2,hospital;school;office building,At the doors after the 2020s,
+supermarket,sales floor,security mirror,few,,1,gas station;main street shops;shopping mall;warehouse,Watched the corners,convex mirror
+supermarket,sales floor,security camera,few,,2,parking lot;junkyard;office building;main street shops,Watched the aisles and exits,
+supermarket,sales floor,fire extinguisher,few,,2,office building;school;fire station;warehouse,On columns at the front and back,
+supermarket,sales floor,wet floor sign,few,,1,gas station;school;office building;diner and fast food,Left in produce and by the restrooms,
+supermarket,sales floor,mop bucket,one,,1,gas station;school;office building,Rolled out for spills,
+supermarket,sales floor,broom,few,,1,gas station;school;suburban house;apartment block,Kept for aisle spills,
+supermarket,sales floor,mop,few,,2,gas station;school;office building;suburban house,Kept with the bucket,
+supermarket,sales floor,trash can,few,,2,suburban house;apartment block;office building;diner and fast food,At the front and in the cafe,wastebasket;garbage can
+supermarket,sales floor,pallet,few,,2,trailer park;warehouse;construction site;farm;landfill,Held overflow water and cans,skid
+supermarket,sales floor,milk crate,dozens,,1,trailer park;gas station;downtown street,Moved milk to the case,
+supermarket,sales floor,cardboard box,dozens,,2,trailer park;suburban house;apartment block;warehouse;landfill,Overflow and broken-down freight,carton
+supermarket,sales floor,fish tank,one,,2,trailer park;suburban house;apartment block;main street shops,Held lobsters by seafood,aquarium
+supermarket,sales floor,bulletin board,one,,2,trailer park;school;office building;church and cemetery,Community ads by the exit,notice board
+supermarket,sales floor,wall clock,one,,2,trailer park;suburban house;office building;school,Over the checkouts,
+supermarket,sales floor,restroom sign,few,,1,gas station;diner and fast food;school;office building,Marked the restrooms,
+supermarket,sales floor,toilet,few,,2,trailer park;suburban house;apartment block;motel;school,In the public restroom,commode;john
+supermarket,sales floor,bathroom sink,few,,2,trailer park;suburban house;apartment block;motel,In the public restroom,lavatory;basin
+supermarket,sales floor,soap dispenser,few,,1,gas station;school;office building;hospital,In the restroom,
+supermarket,sales floor,paper towel dispenser,few,,1,gas station;school;office building,In the restroom,
+supermarket,sales floor,microwave,one,,2,trailer park;suburban house;apartment block;diner and fast food;main street shops,In a small in-store cafe,
+supermarket,sales floor,high chair,few,,1,trailer park;suburban house;apartment block;diner and fast food,In the cafe seating,
+supermarket,sales floor,park bench,few,,2,trailer park;gas station;park;school;downtown street,In the vestibule,
+supermarket,sales floor,vending machine,one,,2,trailer park;gas station;office building;school;motel;stadium,Outside the restrooms,
+supermarket,sales floor,payphone,one,,2,trailer park;gas station;parking lot;highway;main street shops,On the vestibule wall,pay phone
+supermarket,sales floor,canned food,dozens,,2,gas station;trailer park;suburban house;survivor camp;fallout shelter,Filled whole center aisles,tin can
+supermarket,sales floor,cereal box,dozens,,2,gas station;trailer park;suburban house;apartment block,A whole dry-goods aisle,
+supermarket,sales floor,plastic bottle,dozens,,2,trailer park;suburban house;gas station;landfill;highway,Drinks and some cleaning stock,
+supermarket,sales floor,glass bottle,dozens,,2,trailer park;suburban house;diner and fast food;landfill,Drinks and the liquor aisle,
+supermarket,sales floor,beer can,dozens,,2,trailer park;suburban house;park;landfill;campground,A whole drink aisle,
+supermarket,sales floor,glass jar,dozens,,2,gas station;trailer park;suburban house,Condiments and sauces,
+supermarket,sales floor,food wrapper,dozens,,2,trailer park;suburban house;survivor camp;landfill,Snack aisle stock and litter,
+supermarket,sales floor,plastic bag,dozens,,2,trailer park;gas station;suburban house;downtown street;landfill;highway,Checkout bags and litter,grocery bag
+supermarket,sales floor,detergent jug,few,,1,suburban house;apartment block,On the cleaning aisle,
+supermarket,sales floor,milk carton,dozens,,2,suburban house;diner and fast food;school,In and in front of the dairy case,
+supermarket,sales floor,egg carton,dozens,,2,suburban house;diner and fast food,In the dairy case,
+supermarket,sales floor,bread loaf,dozens,,2,suburban house;diner and fast food;school,On the bakery wall and tables,
+supermarket,sales floor,food sack,few,,2,suburban house;farm,On the bottom of dry aisles,flour sack
+supermarket,sales floor,frozen food box,dozens,,1,suburban house,In the freezer cases,
+supermarket,sales floor,ice cream carton,dozens,,2,suburban house;diner and fast food,In the freezer cases,
+supermarket,sales floor,pizza box,few,,2,diner and fast food;suburban house;apartment block;landfill,From the deli and the freezer,
+supermarket,sales floor,bakery box,few,,1,diner and fast food;main street shops;church and cemetery,From the bakery case,
+supermarket,sales floor,meat tray,dozens,,2,diner and fast food,In and in front of the meat case,
+supermarket,sales floor,deli container,dozens,,2,diner and fast food,From the deli case,
+supermarket,sales floor,dairy tub,dozens,,1,suburban house;diner and fast food,In the dairy case,
+supermarket,sales floor,mesh produce bag,dozens,,1,suburban house;farm,In the produce bins,
+supermarket,sales floor,watermelon,few,,2,suburban house;farm,In and rolled from produce,
+supermarket,sales floor,pumpkin,few,,1,suburban house;farm;church and cemetery,Seasonal produce and front displays,
+supermarket,sales floor,rotten produce,few,,2,landfill;farm,One lump of spoiled fruit and vegetables,
+supermarket,sales floor,drink pack,few,,1,suburban house;warehouse,Stacked at ends and in the drink aisle,bottle case
+supermarket,sales floor,six pack carrier,dozens,,1,gas station;diner and fast food,In the beer and soda aisle,drink carrier
+supermarket,sales floor,paper grocery bag,dozens,,1,suburban house;main street shops,At checkouts that still offered paper,
+supermarket,sales floor,foil box,few,,1,suburban house,On the wrapping aisle,
+supermarket,sales floor,plastic wrap box,few,,1,suburban house,On the wrapping aisle,
+supermarket,sales floor,trash bag box,few,,1,suburban house,On the cleaning aisle,
+supermarket,sales floor,tissue box,few,,1,gas station;suburban house;office building,Paper aisle and checkouts,
+supermarket,sales floor,paper towel roll,dozens,,1,gas station;suburban house,On the paper aisle,
+supermarket,sales floor,toilet paper roll,dozens,,2,trailer park;suburban house;gas station;survivor camp,On the paper aisle,tp
+supermarket,sales floor,diaper package,few,,1,suburban house;hospital,On the baby aisle,
+supermarket,sales floor,greeting card,dozens,,1,main street shops;church and cemetery,By floral and the front,
+supermarket,sales floor,flower bunch,few,,2,church and cemetery;main street shops,In the floral display,bouquet
+supermarket,sales floor,light bulb,dozens,,1,gas station;suburban house;junkyard,On the household aisle,
+supermarket,sales floor,battery,dozens,,2,trailer park;suburban house;survivor camp;gas station;landfill,On the household aisle,
+supermarket,sales floor,magazine,dozens,,1,suburban house;gas station;junkyard,At the checkout and the rack,
+supermarket,sales floor,newspaper,few,,2,trailer park;suburban house;downtown street;landfill,At the front rack,paper
+supermarket,sales floor,book,few,,1,suburban house;apartment block;school;office building,A small rack by the cards,
+supermarket,sales floor,pill bottle,few,,2,trailer park;suburban house;hospital;apartment block,At the pharmacy window and otc aisle,prescription bottle
+supermarket,sales floor,lottery ticket,dozens,,2,gas station;main street shops,At the service counter,
+supermarket,sales floor,cigarette pack,few,,2,gas station;main street shops;highway;parking lot,At the service counter,
+supermarket,sales floor,disposable cup,dozens,,2,diner and fast food;gas station;downtown street;landfill,In a small cafe or fountain nook,
+supermarket,sales floor,coin,dozens,,1,trailer park;suburban house;apartment block;parking lot,Spilled at checkouts,change
+supermarket,sales floor,dollar bill,dozens,,3,gas station;main street shops;downtown street,Worthless cash at the tills,cash
+supermarket,sales floor,credit card,few,,3,gas station;main street shops;motel,Left at a checkout,
+supermarket,sales floor,receipt,dozens,,2,gas station;main street shops;diner and fast food,Spilled from every register,
+supermarket,sales floor,loose paper,dozens,,2,trailer park;suburban house;office building;school;landfill,Inserts and signs on the floor,scrap paper
+supermarket,sales floor,glass shard,few,,2,trailer park;suburban house;main street shops;junkyard;downtown street,"Broken jars, bottles and cases",broken glass
+supermarket,sales floor,cigarette butt,few,,1,trailer park;suburban house;motel;parking lot;highway,Smoked just inside the doors,butt

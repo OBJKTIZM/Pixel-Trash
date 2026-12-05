@@ -1,0 +1,168 @@
+place,zone,object,scatter,variants,aftermath,elsewhere,why,also_called
+trailer park,inside,refrigerator,one,,2,suburban house;apartment block;motel;junkyard;landfill,Every trailer kitchen had one now rotting or stripped,fridge;icebox
+trailer park,inside,kitchen range,one,,2,suburban house;apartment block;junkyard;landfill,Standard built-in cooking appliance in mobile homes,stove;oven
+trailer park,inside,chest freezer,one,,2,suburban house;farm;junkyard,Bulk food storage for families on a budget,deep freezer
+trailer park,inside,washing machine,one,,2,suburban house;apartment block;junkyard;landfill,Laundry closets are common in mobile homes,washer
+trailer park,inside,clothes dryer,one,,2,suburban house;apartment block;junkyard;landfill,Paired with the washer in a utility closet,dryer
+trailer park,inside,water heater,one,,2,suburban house;apartment block;junkyard;landfill,Mobile homes hide one behind a small closet door,hot water tank
+trailer park,inside,sofa,one,,2,suburban house;apartment block;motel;junkyard;landfill;survivor camp,Main seat of every living room,couch;davenport
+trailer park,inside,armchair,few,,2,suburban house;apartment block;motel;junkyard;landfill,Second seat facing the television,easy chair
+trailer park,inside,mattress,few,,2,suburban house;apartment block;motel;junkyard;landfill;survivor camp;refugee camp,Beds were often just mattresses on the floor,
+trailer park,inside,box spring,few,,2,suburban house;apartment block;motel;junkyard;landfill,Sits under mattresses in bedrooms,bed base
+trailer park,inside,bed frame,few,,2,suburban house;apartment block;motel;junkyard,Bedrooms hold at least one,bedstead
+trailer park,inside,crib,one,,2,suburban house;apartment block;refugee camp,Young families lived in cheap trailers,cot
+trailer park,inside,dresser,few,,2,suburban house;apartment block;motel;junkyard,Clothing storage in small bedrooms,chest of drawers;bureau
+trailer park,inside,entertainment center,one,,2,suburban house;apartment block;landfill,Living room wall unit around the television,tv stand;media cabinet
+trailer park,inside,bookshelf,few,,1,suburban house;apartment block;office building;school,Holds knickknacks and paperbacks,bookcase
+trailer park,inside,kitchen table,one,,2,suburban house;apartment block;diner and fast food;survivor camp,Eat-in kitchens are standard in mobile homes,dinette table
+trailer park,inside,kitchen chair,few,,2,suburban house;apartment block;diner and fast food;school;survivor camp,Goes with the dinette table,dinette chair
+trailer park,inside,coffee table,one,,2,suburban house;apartment block;motel,Center of the living room,
+trailer park,inside,end table,few,,1,suburban house;apartment block;motel,Holds lamps beside the sofa,side table
+trailer park,inside,nightstand,few,,1,suburban house;apartment block;motel,Sits beside each bed,bedside table
+trailer park,inside,computer desk,one,,1,suburban house;apartment block;office building;school,Small home office in a bedroom corner,
+trailer park,inside,office chair,one,,2,suburban house;office building;school;junkyard,Pulled up to the computer desk,desk chair
+trailer park,inside,gun safe,one,,2,suburban house;police station;farm,Rural owners kept firearms locked up,firearm safe
+trailer park,inside,bathtub,one,,2,suburban house;apartment block;motel;junkyard,Every trailer bathroom has a small tub,tub
+trailer park,inside,toilet,one,,2,suburban house;apartment block;motel;gas station;junkyard;landfill,Standard bathroom fixture,commode;john
+trailer park,inside,bathroom sink,one,,2,suburban house;apartment block;motel;gas station,Small vanity in every trailer bathroom,lavatory;basin
+trailer park,inside,kitchen sink,one,,2,suburban house;apartment block;diner and fast food;junkyard,Stainless sink in the kitchen counter,
+trailer park,inside,window air conditioner,few,,2,suburban house;apartment block;motel;junkyard;landfill,Cheap cooling for hot trailers,window ac unit
+trailer park,inside,artificial christmas tree,one,,2,suburban house;apartment block;shopping mall,Holiday decorations left up or boxed in a closet,fake tree
+trailer park,inside,television,few,,2,suburban house;apartment block;motel;junkyard;landfill,Centerpiece of the living room,tv;set
+trailer park,inside,sewing machine,one,,1,suburban house;apartment block,Home mending and crafts,
+trailer park,inside,microwave,one,,2,suburban house;apartment block;motel;office building;junkyard,Quick meals on a countertop,
+trailer park,inside,space heater,few,,2,suburban house;apartment block;motel;survivor camp,Trailers are drafty and cold,portable heater
+trailer park,inside,barrel stove,one,,3,survivor camp;refugee camp;farm;campground,Survivors heat the trailer by burning scraps,drum stove;barrel heater
+trailer park,inside,ceiling fan,one,,2,suburban house;apartment block;motel,Cheap cooling in the living room,
+trailer park,inside,floor lamp,few,,1,suburban house;apartment block;motel,Lights the living room corner,
+trailer park,inside,table lamp,few,,1,suburban house;apartment block;motel,Sits on end tables and nightstands,
+trailer park,inside,wheelchair,one,,2,suburban house;hospital;apartment block,Many retirees lived in trailer parks,
+trailer park,inside,walker,one,,2,suburban house;hospital;apartment block,Elderly residents used mobility aids,mobility walker
+trailer park,inside,oxygen tank,few,,2,hospital;suburban house;apartment block,Home medical care for older residents,o2 tank
+trailer park,inside,high chair,one,,1,suburban house;apartment block;diner and fast food,Family kitchens with small kids,
+trailer park,inside,baby stroller,one,,2,suburban house;apartment block;shopping mall;refugee camp,Parked inside by the front door,pram;buggy
+trailer park,inside,fish tank,one,,2,suburban house;apartment block,Common living room pet setup,aquarium
+trailer park,inside,vacuum cleaner,one,,1,suburban house;apartment block;motel,Kept in a hall closet,vacuum
+trailer park,inside,ironing board,one,,1,suburban house;apartment block;motel,Stored behind doors or in closets,
+trailer park,inside,rug,few,,2,suburban house;apartment block;motel,Covers worn carpet and linoleum,area rug
+trailer park,inside,curtain,few,,2,suburban house;apartment block;motel,Covers every trailer window,drape
+trailer park,inside,window blind,few,,2,suburban house;apartment block;motel;office building,Cheap window covering standard in trailers,blinds
+trailer park,inside,shower curtain,one,,2,suburban house;apartment block;motel,Hangs over the tub-shower,
+trailer park,inside,medicine cabinet,one,,2,suburban house;apartment block;motel,Built above the bathroom sink,
+trailer park,inside,mirror,few,,2,suburban house;apartment block;motel,Bedrooms and bathrooms hang one,looking glass
+trailer park,inside,framed picture,few,,1,suburban house;apartment block;motel,Family photos line trailer walls,picture frame
+trailer park,inside,wall clock,few,,2,suburban house;apartment block;school;office building,Hangs in the kitchen,
+trailer park,inside,wall calendar,one,,2,suburban house;apartment block;office building;gas station,Marks the last month anyone lived here,calendar
+trailer park,inside,plywood sheet,few,,3,suburban house;apartment block;main street shops;construction site;survivor camp,Survivors board up windows,boarding
+trailer park,inside,tarp,few,,3,survivor camp;refugee camp;construction site;farm;campground,Patches roof leaks and broken windows,tarpaulin
+trailer park,inside,pallet,few,,2,warehouse;factory;junkyard;construction site;survivor camp,Survivors drag them in for beds and fuel,skid
+trailer park,inside,trash bag,dozens,,2,suburban house;apartment block;junkyard;landfill;parking lot;survivor camp,Garbage piles up when pickup stops,garbage bag
+trailer park,inside,clothing pile,few,,2,suburban house;apartment block;motel;refugee camp,Belongings dumped from drawers by scavengers,
+trailer park,inside,cardboard box,dozens,,2,suburban house;apartment block;warehouse;supermarket;landfill,Storage and moving boxes everywhere,carton
+trailer park,inside,storage tote,few,,2,suburban house;apartment block;warehouse,Clothes and keepsakes stored under beds,plastic bin
+trailer park,inside,suitcase,few,,2,suburban house;apartment block;motel;airport;highway,Packed for an escape and abandoned,luggage
+trailer park,inside,duffel bag,few,,2,suburban house;apartment block;military base;survivor camp,Grab bag for leaving fast,gym bag
+trailer park,inside,cooler,few,,2,suburban house;campground;park;survivor camp,Kept food cold after power failed,ice chest
+trailer park,inside,laundry basket,few,,1,suburban house;apartment block;motel,Laundry piles up in every home,hamper
+trailer park,inside,trash can,few,,2,suburban house;apartment block;office building;motel;school,Every room has a small bin,wastebasket;garbage can
+trailer park,inside,bucket,few,,2,suburban house;farm;construction site;survivor camp,Hauls water once plumbing dies,pail
+trailer park,inside,water jug,few,,2,suburban house;supermarket;survivor camp;refugee camp,Water storage after taps went dry,
+trailer park,inside,propane cylinder,few,,2,suburban house;gas station;campground;survivor camp,Fuel for heaters and camp stoves,propane tank
+trailer park,inside,gas can,few,,2,gas station;suburban house;junkyard;survivor camp;farm,Fuel stored for generators,jerrycan
+trailer park,inside,camp stove,one,,2,campground;survivor camp;refugee camp,Cooking after the power failed,
+trailer park,inside,car battery,few,,2,junkyard;gas station;survivor camp,Survivors rig salvaged batteries for light,
+trailer park,inside,solar panel,one,,3,survivor camp;farm;fallout shelter,Survivors scavenge them to power radios,
+trailer park,inside,sleeping bag,few,,2,campground;survivor camp;refugee camp,Someone camped here after the collapse,
+trailer park,inside,blanket,few,,2,suburban house;apartment block;motel;refugee camp,Layered on beds and couches for warmth,throw
+trailer park,inside,pillow,few,,1,suburban house;apartment block;motel,Found on every bed and couch,
+trailer park,inside,towel,few,,2,suburban house;apartment block;motel,Hung in every bathroom,
+trailer park,inside,coat,few,,1,suburban house;apartment block;school,Hung by the door or on beds,jacket
+trailer park,inside,toolbox,one,,2,suburban house;junkyard;construction site,Owners fixed their own trailers,
+trailer park,inside,makeshift water filter,one,,3,survivor camp;refugee camp;fallout shelter,Survivors purify rainwater with junk,
+trailer park,inside,cardboard sign,few,,3,survivor camp;refugee camp;highway;military checkpoint,Survivors leave warnings and messages,
+trailer park,inside,can alarm,few,,3,survivor camp;refugee camp,Survivors rig noise traps by the door,tripwire cans
+trailer park,inside,dog bed,one,,1,suburban house;apartment block,Pets were common in trailer homes,pet bed
+trailer park,inside,litter box,one,,2,suburban house;apartment block,Indoor cats lived here,cat box
+trailer park,inside,bird cage,one,,2,suburban house;apartment block,Parakeets were common living room pets,
+trailer park,inside,potted plant,few,,2,suburban house;apartment block;office building,Houseplants died when people left,houseplant
+trailer park,inside,insulation clump,few,,2,suburban house;construction site;junkyard,Spills from torn ceilings and walls,fiberglass batt
+trailer park,inside,broken board,dozens,,2,junkyard;construction site;suburban house;landfill,Debris from torn furniture and barricades,scrap wood
+trailer park,inside,desktop computer,one,,2,suburban house;office building;school;landfill,Household computer in a bedroom corner,pc
+trailer park,inside,computer monitor,one,,2,suburban house;office building;school;landfill,Goes with the desktop computer,screen
+trailer park,inside,laptop,one,,2,suburban house;apartment block;office building;school,Personal computer left behind,notebook computer
+trailer park,inside,video game console,one,,1,suburban house;apartment block,Under the living room television,game system
+trailer park,inside,video player,one,,1,suburban house;apartment block;motel,Stacked under the television,vcr
+trailer park,inside,radio,few,,2,suburban house;apartment block;survivor camp;fallout shelter,Survivors listened for broadcasts,
+trailer park,inside,telephone,few,,2,suburban house;apartment block;motel;office building,Landlines hung in every kitchen,phone
+trailer park,inside,toaster,one,,1,suburban house;apartment block;diner and fast food,Kitchen counter appliance,
+trailer park,inside,coffee maker,one,,1,suburban house;apartment block;office building;diner and fast food,Kitchen counter appliance,coffee pot
+trailer park,inside,blender,one,,1,suburban house;apartment block,Kitchen counter appliance,
+trailer park,inside,dish rack,one,,1,suburban house;apartment block,Dries dishes beside the sink,dish drainer
+trailer park,inside,bathroom scale,one,,1,suburban house;apartment block,Tucked by the toilet,scale
+trailer park,inside,hair dryer,one,,1,suburban house;apartment block;motel,Bathroom grooming appliance,blow dryer
+trailer park,inside,plunger,one,,1,suburban house;apartment block;motel;school,Kept beside every toilet,
+trailer park,inside,pot,few,,1,suburban house;apartment block;diner and fast food;survivor camp,Stovetop cookware,saucepan
+trailer park,inside,frying pan,few,,1,suburban house;apartment block;diner and fast food;survivor camp,Stovetop cookware,skillet
+trailer park,inside,lantern,few,,2,campground;survivor camp;farm;fallout shelter,Light after the power failed,
+trailer park,inside,first aid kit,one,,2,suburban house;school;office building;survivor camp;military base,Raided for medicine,medkit
+trailer park,inside,ammo box,few,,3,military base;police station;survivor camp;military checkpoint,Someone stocked up then ran,ammo can
+trailer park,inside,gas mask,one,,3,military base;fallout shelter;military checkpoint;survivor camp,Worn during the collapse,respirator
+trailer park,inside,plate,dozens,,1,suburban house;apartment block;diner and fast food,Stacked in cabinets and sinks,dish
+trailer park,inside,bowl,dozens,,1,suburban house;apartment block;diner and fast food,Stacked in cabinets and sinks,
+trailer park,inside,mug,few,,2,suburban house;apartment block;office building,Kitchen cabinet staple,coffee cup
+trailer park,inside,drinking glass,few,,1,suburban house;apartment block;diner and fast food,Kitchen cabinet staple,glass
+trailer park,inside,canned food,dozens,,2,supermarket;suburban house;survivor camp;fallout shelter;refugee camp,Pantry scavenged down to empties,tin can
+trailer park,inside,cereal box,few,,2,suburban house;supermarket;apartment block,Pantry shelf staple,
+trailer park,inside,glass jar,few,,2,suburban house;farm;supermarket,Home canning and leftovers,
+trailer park,inside,plastic bottle,dozens,,2,suburban house;gas station;highway;parking lot;landfill,Drinks left scattered everywhere,
+trailer park,inside,glass bottle,dozens,,2,suburban house;junkyard;parking lot;highway;landfill,Empties pile up in living rooms,
+trailer park,inside,beer can,dozens,,2,suburban house;parking lot;highway;landfill;campground,Empties pile up on coffee tables,
+trailer park,inside,pill bottle,few,,2,suburban house;hospital;apartment block,Medicine cabinets were raided first,prescription bottle
+trailer park,inside,syringe,few,,2,hospital;apartment block;motel,Medical or drug use left behind,needle
+trailer park,inside,toiletry bottle,few,,1,suburban house;apartment block;motel,Fills bathroom shelves and tub edges,
+trailer park,inside,toilet paper roll,few,,2,suburban house;apartment block;motel;supermarket,Prized and hoarded after the collapse,tp
+trailer park,inside,spray paint can,few,,2,junkyard;construction site;survivor camp,Used to tag warnings on walls,aerosol can
+trailer park,inside,duct tape roll,few,,2,suburban house;construction site;survivor camp,Patches everything after the collapse,
+trailer park,inside,extension cord,few,,2,suburban house;apartment block;construction site,Trailers never have enough outlets,power strip
+trailer park,inside,flashlight,few,,2,suburban house;survivor camp;fallout shelter,Needed once the lights went out,torch
+trailer park,inside,hammer,one,,1,suburban house;construction site;junkyard,Used to board up windows,
+trailer park,inside,screwdriver,few,,1,suburban house;construction site;junkyard,Household repairs,
+trailer park,inside,crowbar,one,,2,construction site;junkyard;survivor camp,Used to pry open doors and cans,pry bar
+trailer park,inside,book,dozens,,1,suburban house;apartment block;school;church and cemetery,Paperbacks fill shelves,
+trailer park,inside,magazine,dozens,,1,suburban house;apartment block;gas station;motel,Stacked by the couch and toilet,
+trailer park,inside,newspaper,few,,2,suburban house;apartment block;gas station;diner and fast food,Last printed news of the end,paper
+trailer park,inside,photo album,one,,2,suburban house;apartment block,Family memories left behind,scrapbook
+trailer park,inside,board game box,few,,1,suburban house;apartment block;school,Stored in closets for family nights,
+trailer park,inside,stuffed animal,few,,2,suburban house;apartment block;refugee camp,Kids' belongings left in the rush,plush toy
+trailer park,inside,doll,few,,2,suburban house;apartment block,Kids' belongings left in the rush,
+trailer park,inside,toy truck,few,,1,suburban house;apartment block;park,Kids' belongings left in the rush,
+trailer park,inside,remote control,few,,1,suburban house;apartment block;motel,Lost in couch cushions,remote;clicker
+trailer park,inside,cell phone,few,,2,suburban house;apartment block;highway;parking lot,Dead phones useless after networks fell,mobile phone
+trailer park,inside,videotape,dozens,,1,suburban house;apartment block;landfill,Home movie collection by the TV,vhs tape
+trailer park,inside,dvd case,dozens,,1,suburban house;apartment block;landfill,Movie collection by the TV,
+trailer park,inside,shoe,few,,2,suburban house;apartment block;highway;refugee camp,Left behind singly in the scramble,
+trailer park,inside,clothes hanger,dozens,,1,suburban house;apartment block;motel,Strewn from emptied closets,coat hanger
+trailer park,inside,ashtray,few,,2,suburban house;apartment block;motel;diner and fast food,Smoking indoors was common,
+trailer park,inside,candle,few,,2,suburban house;church and cemetery;survivor camp,Light after the power failed,
+trailer park,inside,toothbrush,few,,1,suburban house;apartment block;motel,Left in a cup by the sink,
+trailer park,inside,razor,few,,1,suburban house;apartment block;motel,Bathroom counter clutter,
+trailer park,inside,kitchen knife,few,,1,suburban house;apartment block;diner and fast food,Kitchen drawer staple,
+trailer park,inside,fork,dozens,,1,suburban house;apartment block;diner and fast food,Spilled from kitchen drawers,
+trailer park,inside,spoon,dozens,,1,suburban house;apartment block;diner and fast food,Spilled from kitchen drawers,
+trailer park,inside,pet bowl,few,,1,suburban house;apartment block,Pets were common in trailer homes,dog bowl
+trailer park,inside,eyeglasses,few,,2,suburban house;apartment block;highway,Personal items left in a hurry,glasses
+trailer park,inside,wallet,few,,2,suburban house;apartment block;highway;parking lot,Dropped while fleeing or looted,billfold
+trailer park,inside,key ring,few,,2,suburban house;apartment block;motel;parking lot,Keys to cars and homes now meaningless,keys
+trailer park,inside,letter,dozens,,2,suburban house;apartment block;office building,Unopened mail piled by the door,mail
+trailer park,inside,loose paper,dozens,,2,suburban house;office building;school;landfill,Litter blown and kicked around rooms,scrap paper
+trailer park,inside,food wrapper,dozens,,2,suburban house;gas station;survivor camp;landfill,Survivors ate and dropped wrappers,
+trailer park,inside,battery,dozens,,2,suburban house;survivor camp;supermarket;landfill,Drained for flashlights and radios,
+trailer park,inside,lighter,few,,1,suburban house;gas station;survivor camp,Smokers left them everywhere,
+trailer park,inside,matchbook,few,,1,suburban house;motel;diner and fast food,Fire for stoves and candles,matches
+trailer park,inside,cigarette butt,dozens,,1,suburban house;motel;parking lot;gas station;highway,Smoking indoors was common,butt
+trailer park,inside,shell casing,dozens,,3,police station;military base;military checkpoint;highway;survivor camp,Someone defended this trailer,brass;spent cartridge
+trailer park,inside,empty magazine,few,,3,military base;police station;military checkpoint,Dropped during a firefight,clip
+trailer park,inside,glass shard,dozens,,2,suburban house;main street shops;junkyard;downtown street,Broken windows and bottles cover floors,broken glass
+trailer park,inside,coin,dozens,,1,suburban house;apartment block;parking lot,Spilled from jars and pockets,change
+trailer park,inside,dollar bill,dozens,,3,suburban house;supermarket;gas station;downtown street,Worthless cash left lying on the floor,cash
+trailer park,inside,dead rat,few,,3,junkyard;landfill;suburban house;warehouse,Vermin moved in once people left,rat carcass

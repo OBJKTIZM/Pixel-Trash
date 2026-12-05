@@ -1,0 +1,103 @@
+place,zone,object,scatter,variants,aftermath,elsewhere,why,also_called
+highway,shoulder,portable toilet,few,,2,construction site;park;stadium,A work zone or rest area toilet,porta potty
+highway,shoulder,light tower,one,,2,construction site;stadium,A work zone tower left on the shoulder,
+highway,shoulder,speed trailer,one,,2,police station;construction site,A speed board left after a work zone,radar trailer
+highway,shoulder,grain auger,one,,2,farm,Fallen off a farm move or dumped,
+highway,shoulder,hot tub,one,,2,suburban house;apartment block,Illegal dump down the bank,
+highway,shoulder,trampoline,one,,2,suburban house,Dumped off the shoulder,
+highway,shoulder,stock tank,few,,2,farm,A farm tank dumped or blown off,water trough
+highway,shoulder,produce stand,one,,2,farm;main street shops,A roadside stall left at a wide spot,roadside stand
+highway,shoulder,information kiosk,one,,2,park;campground,A rest area map case,map kiosk
+highway,shoulder,cluster mailbox,few,,2,suburban house;apartment block,A rural cluster box at the fence,cbu mailbox
+highway,shoulder,portable signal,one,,2,construction site,A work zone signal left in place,
+highway,shoulder,rv dump station,one,,2,campground,At a rest area for trailers,dump station
+highway,shoulder,crash cushion,one,,2,construction site,A gore attenuator shoved aside,impact attenuator
+highway,shoulder,water filled barrier,few,,2,construction site;downtown street;stadium,Work zone barriers on the edge,
+highway,shoulder,cable barrier,few,,2,construction site,A torn section of median cable,
+highway,shoulder,snow fence,few,,2,farm;construction site,Winter drift fence along the right of way,
+highway,shoulder,silt fence,few,,2,construction site;farm,Erosion fence along a cut or a ditch,
+highway,shoulder,hunting blind,one,,2,farm;campground,Dumped or blown off a field edge,
+highway,shoulder,hunting stand,one,,2,farm,Dumped along a fence line,tree stand
+highway,shoulder,soccer goal,one,,2,park;school;stadium,Dumped from a field or a school,
+highway,shoulder,exercise bike,one,,2,suburban house;apartment block,Gym dump on the shoulder,
+highway,shoulder,wrecked atv,one,,2,farm;campground;junkyard,Run off a field access,
+highway,shoulder,wrecked snowmobile,one,,2,campground;junkyard,Off a truck or a crossing,
+highway,shoulder,farm plow,one,,2,farm,An implement left or dumped off a move,moldboard plow
+highway,shoulder,rotary cutter,one,,2,farm,A brush hog left along the fence,brush hog
+highway,shoulder,handwash station,one,,2,construction site;park,Beside a portable toilet,
+highway,shoulder,brine tank,one,,2,utility works;construction site,A deicer tank left after a storm,
+highway,shoulder,salt box,few,,2,utility works;construction site,A roadside box for ice control,road salt box
+highway,shoulder,tire pile,few,,2,junkyard;landfill,Dumped casings on the bank,
+highway,shoulder,illegal dump pile,few,,2,landfill,A household dump at a turnout,
+highway,shoulder,sand pile,few,,2,construction site;campground,A leftover shoulder pile,
+highway,shoulder,gravel pile,few,,2,construction site,A leftover shoulder pile,
+highway,shoulder,salt pile,few,,2,utility works,Spilled from a spreader or a pile,
+highway,shoulder,billboard panel,few,,2,downtown street,A face panel torn off a board,
+highway,shoulder,garage door panel,few,,2,suburban house;construction site,Dumped with renovation debris,
+highway,shoulder,drywall sheet,few,,2,construction site;suburban house,Renovation dump on the bank,
+highway,shoulder,end terminal,few,,2,construction site,A guardrail end shoved aside,guardrail end
+highway,shoulder,sign post,few,,2,construction site;downtown street,A post after the sign was torn off,
+highway,shoulder,delineator post,dozens,,2,construction site,Along the shoulder and in the dirt,reflector post
+highway,shoulder,object marker,few,,2,construction site,A hazard marker at a gore or a rail,hazard marker
+highway,shoulder,mile marker,few,,2,construction site,Knocked into the grass,milepost
+highway,shoulder,historical marker,one,,2,church and cemetery;park,At a turnout or a crossroads,interpretive sign
+highway,shoulder,roadside memorial,few,,2,church and cemetery;downtown street,A roadside cross in the grass,roadside cross
+highway,shoulder,culvert marker,few,,2,construction site;utility works,At a pipe under the road,
+highway,shoulder,flood gauge,one,,2,utility works,A high water staff by a crossing,high water gauge
+highway,shoulder,right of way marker,few,,2,construction site;farm,A monument on the right of way line,row monument
+highway,shoulder,utility marker,dozens,,2,utility works;farm,Pipeline and cable posts along the fence,pipeline marker
+highway,shoulder,snow stake,dozens,,2,utility works;construction site,Plow markers along the shoulder,plow marker
+highway,shoulder,survey stake,few,,2,construction site;farm,Along a right of way or a job,
+highway,shoulder,address marker,few,,2,suburban house;farm,A rural 911 number at the drive,fire number sign
+highway,shoulder,poly pipe roll,few,,2,farm,Irrigation pipe off a farm load,
+highway,shoulder,barbed wire roll,few,,2,farm;construction site,Off a farm load or a cut fence,
+highway,shoulder,pto shaft,few,,2,farm,A driveline dropped off an implement,
+highway,shoulder,fence charger,few,,2,farm,An electric fence box at the line,fence energizer
+highway,shoulder,game feeder,one,,2,farm,A deer feeder dumped along the fence,
+highway,shoulder,religious statue,few,,2,church and cemetery;suburban house,A madonna or saint by a memorial or a drive,
+highway,shoulder,memorial light,few,,2,church and cemetery,A solar light by a roadside cross,grave light
+highway,shoulder,pet waste station,one,,2,park,At a rest area pet walk,
+highway,shoulder,brochure box,few,,2,campground;park,Tourist flyers at a turnout,
+highway,shoulder,coin telescope,one,,2,park;harbor,A coin viewer at a scenic turnout,binocular viewer
+highway,shoulder,water spigot,few,,2,campground;park;farm,A hose bib at a turnout or rest area,yard hydrant
+highway,shoulder,fire ring,few,,2,campground;park,A campfire ring at a wide spot,
+highway,shoulder,plate compactor,one,,2,construction site,Left after a shoulder repair,
+highway,shoulder,jackhammer,few,,2,construction site,Left after a cut in the pavement,pneumatic breaker
+highway,shoulder,survey tripod,few,,2,construction site,Left after a layout crew packed up,
+highway,shoulder,traffic counter,few,,2,construction site;police station,A tube counter left after a count,axle sensor tube
+highway,shoulder,asphalt chunk,few,,2,construction site,Broken pavement shoved off the edge,
+highway,shoulder,slow moving emblem,few,,2,farm,Off a farm implement or a trailer,smv emblem
+highway,shoulder,wrecked car,few,,2,trailer park;junkyard;gas station;parking lot,Pushed onto the shoulder and left,junk car;derelict car
+highway,shoulder,wrecked pickup truck,one,,2,trailer park;junkyard;gas station,Abandoned on the shoulder,
+highway,shoulder,travel trailer,one,,2,campground;motel;junkyard,Dropped on the shoulder and left,camper trailer
+highway,shoulder,utility trailer,few,,2,trailer park;junkyard;gas station;farm,Dumped or broken down on the shoulder,cargo trailer
+highway,shoulder,sofa,few,,2,trailer park;suburban house;junkyard;landfill,Illegal dump on the shoulder,couch;davenport
+highway,shoulder,mattress,few,,2,trailer park;suburban house;junkyard;landfill,Dumped down the bank,
+highway,shoulder,refrigerator,one,,2,trailer park;suburban house;junkyard;landfill,Illegal dump at a turnout,fridge;icebox
+highway,shoulder,toilet,few,,2,trailer park;junkyard;landfill,A classic illegal dump,commode;john
+highway,shoulder,jersey barrier,few,,2,construction site;downtown street;parking lot,End of a work zone,concrete barrier
+highway,shoulder,guardrail section,few,,2,construction site,Not reset after a hit,
+highway,shoulder,traffic cone,dozens,,2,gas station;construction site;parking lot,Work zone and breakdown leftovers,
+highway,shoulder,hay bale,few,,2,farm;campground,Off a farm truck or a field,
+highway,shoulder,fence panel,few,,2,trailer park;junkyard;farm;construction site,Off a load or a right of way fence,
+highway,shoulder,fence post,few,,2,trailer park;junkyard;farm;construction site,From the right of way fence,
+highway,shoulder,mailbox,few,,2,trailer park;suburban house,Rural boxes along the highway,letterbox
+highway,shoulder,picnic table,few,,2,trailer park;park;campground,At a rest area or a turnout,
+highway,shoulder,park bench,few,,2,park;downtown street;motel,At a rest area turnout,
+highway,shoulder,barbecue grill,few,,2,trailer park;suburban house;park;campground,A rest area pedestal grill,bbq grill
+highway,shoulder,plow blade,one,,2,construction site;utility works;farm,Dropped or dumped off a truck,
+highway,shoulder,call box,few,,2,motel;parking lot;police station,An emergency box along the shoulder,gate intercom
+highway,shoulder,street sign,few,,1,downtown street;parking lot,Along the shoulder and at crossings,road sign
+highway,shoulder,warning sign,few,,2,construction site;junkyard;gas station,Knocked over or left after a job,
+highway,shoulder,cardboard sign,few,,3,trailer park;gas station,A hitchhiker or breakdown sign,
+highway,shoulder,tire,dozens,,2,junkyard;gas station;trailer park,Casings and blowouts in the grass,
+highway,shoulder,steel drum,few,,2,junkyard;gas station;factory;utility works,Dumped down the bank,oil drum;burn barrel
+highway,shoulder,shopping cart,few,,2,shopping mall;parking lot;gas station,Pushed out the ramp and left,grocery cart
+highway,shoulder,tarp,few,,3,trailer park;junkyard;construction site;farm,A camp or a dumped load,tarpaulin
+highway,shoulder,tent,few,,2,trailer park;campground;survivor camp,A camp at a wide spot,camping tent
+highway,shoulder,trash bag,dozens,,2,trailer park;suburban house;junkyard;supermarket,Dumped over the fence,garbage bag
+highway,shoulder,dead deer,few,,2,farm;park,In the grass off the fog line,
+highway,shoulder,dead armadillo,few,,2,farm;park,Southern roadkill off the fog line,
+highway,shoulder,beer can,dozens,,2,trailer park;gas station;park,The usual shoulder litter,
+highway,shoulder,plastic bottle,dozens,,2,trailer park;suburban house;gas station;supermarket,Flung from passing cars,
+highway,shoulder,cigarette butt,dozens,,1,trailer park;gas station;diner and fast food;downtown street,Flicked from passing cars,butt

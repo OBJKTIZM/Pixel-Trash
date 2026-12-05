@@ -20,6 +20,7 @@ One cohesive collection of post-apocalyptic trash and junk for games, where each
 | [specs/template.md](docs/specs/template.md) | Blank one-page spec to copy for a new object: facts in a YAML block at the top, prose below. Proposed |
 | [specs/drink-can.md](docs/specs/drink-can.md) | The first spec, a drink can, on one page, built on the template. Mostly proposed |
 | [tools/check.py](tools/check.py) | Checks every spec's facts against the spec rules and the shared lists, and shows each variant's size class and years. After editing a spec, run `python3 library/tools/check.py` |
+| [tools/grok_import.py](tools/grok_import.py) | Converts Grok's spreadsheet into `grok-` zone files. The spreadsheet itself stays out of git; the `grok-` files are the record that places.py reads. Grok's variants are dropped and our own research decides aftermath |
 | [tools/places.py](tools/places.py) | Merges the place research in `research/places/`, scores every object and adds the approved ones to objects.md. Run `python3 library/tools/places.py`, or with `--apply` to add |
 | [research/](research/data-tooling.md) | Research on tools for the data and the build, and the [Grok brief](research/grok-places-brief.md) for finding objects by place. Kept apart: nothing in it is agreed until it moves into the docs |
 | [specs/drink-can-reference.md](docs/specs/drink-can-reference.md) | Research, sources and lessons behind the drink can spec |

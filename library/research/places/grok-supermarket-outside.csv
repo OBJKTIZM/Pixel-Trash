@@ -1,0 +1,98 @@
+place,zone,object,scatter,variants,aftermath,elsewhere,why,also_called
+supermarket,outside,yard ramp,one,,2,warehouse;factory,Ramped the lot up to a trailer,
+supermarket,outside,cart pusher,one,,2,shopping mall;parking lot,Gathered carts across the lot,cart mule
+supermarket,outside,lot sweeper,one,,2,parking lot;shopping mall;construction site,Sat behind the dock between shifts,
+supermarket,outside,forklift,one,,2,junkyard;factory;warehouse,Moved pallets at the dock,
+supermarket,outside,wrecked box truck,one,,2,junkyard;highway;warehouse,Left against the dock,
+supermarket,outside,dumpster,few,,2,trailer park;junkyard;gas station,Behind the store by the dock,
+supermarket,outside,trash compactor,one,,2,landfill;warehouse,Ate store trash at the dock,
+supermarket,outside,cart corral,few,,2,parking lot;shopping mall,The lot's last carts piled here,
+supermarket,outside,donation bin,few,,2,shopping mall;church and cemetery;parking lot,Clothing and household drop box,
+supermarket,outside,grease bin,one,,2,diner and fast food;shopping mall,Bakery and deli grease out back,used grease bin
+supermarket,outside,redemption cage,one,,2,shopping mall;gas station,Held return bottles and cans,bottle cage
+supermarket,outside,wire pallet cage,few,,2,warehouse;factory;construction site,Held backstock and returns in the lot,
+supermarket,outside,ice freezer,few,,2,gas station;diner and fast food,Bagged ice by the entrance,ice merchandiser
+supermarket,outside,propane exchange cage,one,,2,gas station;diner and fast food,Empty cages by the entrance,
+supermarket,outside,condenser unit,few,,2,trailer park;suburban house;apartment block,Behind the store by the coolers,ac condenser;heat pump
+supermarket,outside,ev charger,few,,2,parking lot;shopping mall;office building,In a front stall by the entrance,
+supermarket,outside,parking kiosk,one,,2,parking lot;shopping mall;stadium,Pay station at the lot entrance,pay station
+supermarket,outside,bike locker,few,,2,airport;rail yard;school,Along the front sidewalk,
+supermarket,outside,storefront sign,one,,2,main street shops;shopping mall;diner and fast food,Channel letters over the entrance,fascia sign
+supermarket,outside,canopy tent,few,,2,trailer park;gas station;construction site;campground,A sidewalk sale left in the lot,
+supermarket,outside,aluminum awning,one,,2,trailer park;main street shops;diner and fast food,Over the front doors,
+supermarket,outside,plant rack,few,,2,farm;shopping mall,Held garden center plants out front,outdoor plant rack
+supermarket,outside,lumber rack,few,,2,construction site;main street shops;farm,Held treated boards out front,
+supermarket,outside,cut tree rack,few,,2,farm;campground,Held cut trees in winter,
+supermarket,outside,hay bale,few,,2,farm;campground,Seasonal display by the entrance,
+supermarket,outside,shrinkwrapped pallet,few,,2,warehouse;factory,Freight left on the dock,
+supermarket,outside,pallet,dozens,,2,junkyard;warehouse;factory,Stacked and scattered at the dock,skid
+supermarket,outside,shopping cart,dozens,,2,shopping mall;parking lot;gas station,"In corrals, stalls, and the lot",grocery cart
+supermarket,outside,platform cart,few,,1,warehouse;factory;shopping mall,Moved bulky freight at the dock,flat cart
+supermarket,outside,nursery cart,few,,1,farm;shopping mall,Moved plants on the sidewalk,
+supermarket,outside,pallet jack,few,,1,warehouse;factory;gas station,On the dock apron,pump jack
+supermarket,outside,bike rack,few,,2,school;park;shopping mall;downtown street,By the front doors,
+supermarket,outside,crowd barrier,few,,2,stadium;downtown street;construction site,Left from a sale or opening,crowd control barrier
+supermarket,outside,traffic barricade,few,,2,highway;construction site;downtown street,Blocked a fire lane or stall,
+supermarket,outside,planter box,few,,2,main street shops;downtown street;park,Along the front sidewalk,
+supermarket,outside,sandwich board,few,,2,main street shops;diner and fast food;downtown street,On the sidewalk by the doors,a frame sign
+supermarket,outside,fire hydrant,few,,1,downtown street;parking lot;utility works,At the lot curb,
+supermarket,outside,parking stop,dozens,,2,parking lot;shopping mall;stadium,At the head of each stall,wheel stop
+supermarket,outside,dock bumper,few,,2,warehouse;factory;rail yard,Rubber pads along the dock face,
+supermarket,outside,utility cabinet,few,,2,downtown street;utility works;parking lot,At the edge of the lot,electrical cabinet
+supermarket,outside,call box,one,,2,motel;parking lot;police station,At the lot entrance or dock,gate intercom
+supermarket,outside,night drop box,one,,2,police station;office building;main street shops,By the office door after hours,
+supermarket,outside,spill pallet,few,,2,warehouse;factory;gas station,Under drums and chemical jugs,
+supermarket,outside,trailer jack stand,few,,2,warehouse;gas station;rail yard,Left under a dropped trailer,landing gear stand
+supermarket,outside,plow blade,one,,2,construction site;utility works;farm,Leaning behind the dock in summer,
+supermarket,outside,salt spreader,one,,2,construction site;utility works;parking lot,Parked behind the store,
+supermarket,outside,hose reel,few,,2,gas station;farm;suburban house,On the dock wall,garden hose reel
+supermarket,outside,string lights,few,,2,diner and fast food;shopping mall;motel,Seasonal lights on the canopy,
+supermarket,outside,yard inflatable,few,,2,suburban house;shopping mall,A holiday figure in a heap,deflated decoration
+supermarket,outside,dock light,few,,2,warehouse;factory;rail yard,Over each dock door,
+supermarket,outside,flagpole,one,,1,trailer park;gas station;school;church and cemetery,Out front by the entrance,
+supermarket,outside,yard light,few,,2,trailer park;junkyard;gas station;parking lot,In the lot and at the dock,security light
+supermarket,outside,flag,few,,2,trailer park;gas station;school;church and cemetery,Still on the pole or in the lot,
+supermarket,outside,banner,few,,2,gas station;main street shops;diner and fast food,Sale and hiring banners on the face,
+supermarket,outside,street sign,few,,1,highway;downtown street;parking lot,At the lot entrance and fire lanes,road sign
+supermarket,outside,entrance sign,one,,2,trailer park;junkyard;park,At the driveway into the lot,park sign
+supermarket,outside,price sign,one,,2,gas station;shopping mall;main street shops,The tall sign out by the road,pole sign
+supermarket,outside,cart return sign,few,,2,parking lot;shopping mall,Please return carts here,
+supermarket,outside,yard sign,few,,2,suburban house;downtown street;main street shops,"Lease, sale, and campaign signs",
+supermarket,outside,wreath,few,,2,church and cemetery;suburban house;motel,Holiday wreath on the entrance,
+supermarket,outside,ice melt bin,one,,2,parking lot;construction site,By the front doors in winter,
+supermarket,outside,mulch bag,dozens,,2,farm;construction site;suburban house,Garden center stock in the lot,
+supermarket,outside,soil bag,dozens,,2,farm;construction site;suburban house,Garden center stock in the lot,
+supermarket,outside,seed bag,few,,2,farm,Stacked with the soils and mulch,
+supermarket,outside,watering can,few,,1,farm;suburban house,In the garden display,
+supermarket,outside,application box,one,,2,main street shops;office building;school,Job applications by the door,job drop box
+supermarket,outside,flyer box,few,,2,main street shops;downtown street,Free ads at the entrance,
+supermarket,outside,garden hose,few,,2,trailer park;suburban house;gas station;farm,Coiled at the dock and garden,hose
+supermarket,outside,metal gate,one,,2,trailer park;junkyard;farm;construction site,Across the back lot,
+supermarket,outside,padlock,few,,2,trailer park;junkyard;gas station,"On gates, cages, and the drop box",
+supermarket,outside,security camera,few,,2,junkyard;gas station;police station,Covered the lot and dock,
+supermarket,outside,traffic cone,few,,2,gas station;construction site;highway;parking lot,Around work and blocked stalls,
+supermarket,outside,caution tape,few,,2,construction site;police station;highway,Around a hole or the dock,barrier tape
+supermarket,outside,wheel chock,few,,1,gas station;junkyard;warehouse,Under trailer wheels at the dock,
+supermarket,outside,dock plate,one,,1,warehouse;factory;rail yard,Left out on the apron,
+supermarket,outside,newspaper box,few,,2,gas station;downtown street;main street shops,At the front sidewalk,
+supermarket,outside,payphone,one,,2,gas station;downtown street;motel,On a pedestal by the entrance,pay phone
+supermarket,outside,vending machine,few,,2,gas station;school;stadium,Along the front wall,
+supermarket,outside,park bench,few,,2,park;downtown street;motel,Along the front sidewalk,
+supermarket,outside,bollard,few,,2,gas station;parking lot;downtown street,Protected the doors and hydrant,
+supermarket,outside,flower pot,few,,2,trailer park;suburban house;main street shops,By the doors and in planter boxes,planter
+supermarket,outside,snow shovel,few,,1,trailer park;suburban house;gas station,Leaning by the entrance,
+supermarket,outside,salt bag,few,,2,trailer park;gas station;construction site,Stacked with the ice melt,
+supermarket,outside,ice bag,few,,2,gas station;diner and fast food,Beside the ice freezer or in a cart,
+supermarket,outside,newspaper,dozens,,2,trailer park;suburban house;gas station;downtown street,From the boxes and the lot,paper
+supermarket,outside,plastic bag,dozens,,2,trailer park;suburban house;gas station,Blowing across the lot,grocery bag
+supermarket,outside,cart lock,dozens,,2,shopping mall;parking lot,On cart handles in the corrals,cart coin lock
+supermarket,outside,cart wheel,dozens,,2,parking lot;shopping mall,Shed from carts in the lot,
+supermarket,outside,open sign,one,,2,gas station;main street shops;diner and fast food,In the front door or on the walk,
+supermarket,outside,trash bag,few,,2,trailer park;suburban house;junkyard,Beside the dumpster and in the lot,garbage bag
+supermarket,outside,trash can,few,,2,trailer park;suburban house;junkyard;gas station,By the entrance and in the lot,wastebasket;garbage can
+supermarket,outside,cardboard box,dozens,,2,trailer park;suburban house;junkyard;warehouse,Piled by the baler and dumpster,carton
+supermarket,outside,cardboard bale,few,,2,warehouse;landfill;junkyard,Waiting for pickup at the dock,
+supermarket,outside,steel drum,few,,2,junkyard;gas station;factory;utility works,Behind the store by the grease bin,oil drum;burn barrel
+supermarket,outside,milk crate,dozens,,1,gas station;diner and fast food;warehouse,At the dock and in the lot,
+supermarket,outside,wooden crate,few,,1,junkyard;warehouse;farm,Produce crates left on the dock,
+supermarket,outside,downspout,few,,2,suburban house;main street shops;office building,Fallen from the front and dock,down pipe

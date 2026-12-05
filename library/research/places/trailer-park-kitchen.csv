@@ -1,0 +1,151 @@
+place,zone,object,scatter,variants,aftermath,elsewhere,why,also_called
+trailer park,kitchen,refrigerator,one,top freezer;bottom freezer;side by side,2,suburban house;apartment block;motel;junkyard;landfill,Door taped shut on what rotted inside,fridge
+trailer park,kitchen,range,one,electric coil;gas;smooth top,2,suburban house;apartment block;junkyard;landfill,Built into every trailer kitchen,stove;oven
+trailer park,kitchen,range hood,one,,1,suburban house;apartment block;diner and fast food,Greasy vent above the stove,vent hood
+trailer park,kitchen,dishwasher,one,built-in;portable,1,suburban house;apartment block;junkyard;landfill,Under the counter in newer trailers,
+trailer park,kitchen,kitchen sink,one,single bowl;double bowl,1,suburban house;apartment block;junkyard;landfill,Stamped steel sink still full of dishes,
+trailer park,kitchen,faucet,one,single handle;two handle,1,suburban house;apartment block;motel;junkyard;landfill,Dry tap over the sink,tap
+trailer park,kitchen,kitchen cabinet,few,upper;lower;corner;tall pantry,1,suburban house;apartment block;junkyard;landfill,Doors left open after the search,cupboard
+trailer park,kitchen,cabinet door,few,flat;raised panel,2,suburban house;apartment block;junkyard;landfill,Torn off its hinges by searchers,cupboard door
+trailer park,kitchen,loose drawer,few,,2,suburban house;apartment block;office building;motel;landfill,Pulled out and dumped on the floor,
+trailer park,kitchen,countertop section,few,straight;L-shaped,1,suburban house;apartment block;junkyard;landfill;construction site,Laminate counter peeling at the edges,counter
+trailer park,kitchen,wire shelf,one,,1,suburban house;apartment block;supermarket;warehouse;fallout shelter,Pantry shelving by the back door,pantry shelf
+trailer park,kitchen,microwave,one,countertop;over the range,1,suburban house;apartment block;office building;motel;junkyard;landfill,Standard counter appliance,
+trailer park,kitchen,dining table,one,dinette;drop leaf,1,suburban house;apartment block;junkyard,Small table in the dining nook,dinette table
+trailer park,kitchen,kitchen chair,few,chrome dinette;wood;vinyl padded,1,suburban house;apartment block;diner and fast food;junkyard,Mismatched chairs around the table,dinette chair
+trailer park,kitchen,high chair,one,,2,suburban house;apartment block;diner and fast food;refugee camp,Still pulled up to the table,
+trailer park,kitchen,china cabinet,one,,1,suburban house;junkyard,Hutch that held the good dishes,hutch
+trailer park,kitchen,step trash can,one,,1,suburban house;apartment block;office building;hospital,Kitchen trash under the counter,
+trailer park,kitchen,filled trash bag,few,,2,suburban house;apartment block;downtown street;landfill;survivor camp;refugee camp;junkyard,Trash nobody took out,garbage bag
+trailer park,kitchen,five-gallon bucket,one,,2,suburban house;construction site;farm;survivor camp;refugee camp,Water hauled in when the taps went dry,
+trailer park,kitchen,wall clock,one,,1,suburban house;school;office building;diner and fast food,Stopped above the table,
+trailer park,kitchen,wall calendar,one,,2,suburban house;apartment block;office building;gas station;school,Still open to the last month,
+trailer park,kitchen,push-button phone,one,wall mounted;desk,1,suburban house;apartment block;office building;motel,Wall phone by the kitchen door,wall phone
+trailer park,kitchen,fridge magnet,dozens,,1,suburban house;apartment block,Covering the fridge door,refrigerator magnet
+trailer park,kitchen,toaster,one,two slice;four slice,1,suburban house;apartment block;landfill,Counter appliance,
+trailer park,kitchen,toaster oven,one,,1,suburban house;apartment block;office building,Counter appliance,
+trailer park,kitchen,coffee maker,one,drip;percolator;single cup,1,suburban house;apartment block;office building;motel;diner and fast food,Pot still in the warmer,
+trailer park,kitchen,blender,one,,1,suburban house;apartment block;diner and fast food,Counter appliance,
+trailer park,kitchen,stand mixer,one,,1,suburban house,Heavy mixer at the end of the counter,
+trailer park,kitchen,hand mixer,one,,1,suburban house;apartment block,Kept in a lower cupboard,
+trailer park,kitchen,slow cooker,one,,1,suburban house;apartment block;office building,Crock left on the counter,
+trailer park,kitchen,air fryer,one,basket;oven style,1,suburban house;apartment block,Newest thing on the counter,
+trailer park,kitchen,hot plate,one,single burner;double burner,1,apartment block;motel;survivor camp;refugee camp,Extra burner on the counter,electric burner
+trailer park,kitchen,camp stove,one,,2,survivor camp;refugee camp;fallout shelter;campground,Cooking on the counter after the power failed,
+trailer park,kitchen,can opener,few,manual;electric,2,suburban house;apartment block;survivor camp;fallout shelter;refugee camp,Needed for every canned meal,
+trailer park,kitchen,cooking pot,few,stock pot;saucepan;dutch oven,2,suburban house;apartment block;diner and fast food;survivor camp;refugee camp;campground,Used over fires after the collapse,saucepan
+trailer park,kitchen,pot lid,few,,1,suburban house;apartment block;diner and fast food;campground,Knocked off the stove and scattered,
+trailer park,kitchen,frying pan,few,cast iron;nonstick,2,suburban house;apartment block;diner and fast food;survivor camp;campground,Left on the burner,skillet
+trailer park,kitchen,baking sheet,few,,1,suburban house;apartment block;diner and fast food,Stored in the oven drawer,cookie sheet
+trailer park,kitchen,casserole dish,few,,1,suburban house;church and cemetery,Glass dish in the lower cupboard,baking dish
+trailer park,kitchen,cake pan,few,round;square,1,suburban house,Stacked in the lower cupboard,
+trailer park,kitchen,stovetop kettle,one,whistling,2,suburban house;apartment block;survivor camp;campground,Boils water on any heat,tea kettle
+trailer park,kitchen,pressure cooker,one,pressure canner,1,suburban house;apartment block;farm,Heavy pot left on the stove,
+trailer park,kitchen,colander,one,mesh strainer,1,suburban house;apartment block;diner and fast food,Hanging by the sink,strainer
+trailer park,kitchen,cutting board,few,,1,suburban house;apartment block;diner and fast food,Leaning behind the faucet,chopping board
+trailer park,kitchen,kitchen knife,few,chef;bread;paring,1,suburban house;apartment block;diner and fast food,Left on the cutting board,
+trailer park,kitchen,knife block,one,,1,suburban house;apartment block,Empty slots on the counter,
+trailer park,kitchen,spatula,few,,1,suburban house;diner and fast food,Utensil drawer,turner
+trailer park,kitchen,ladle,one,,1,suburban house;diner and fast food;school,Utensil drawer,
+trailer park,kitchen,whisk,one,,1,suburban house,Utensil drawer,
+trailer park,kitchen,cooking spoon,few,wooden;slotted,1,suburban house;apartment block;diner and fast food,Standing in a crock by the stove,wooden spoon
+trailer park,kitchen,tongs,few,,1,suburban house;diner and fast food;campground,Utensil drawer,
+trailer park,kitchen,vegetable peeler,one,,1,suburban house;apartment block,Utensil drawer,peeler
+trailer park,kitchen,grater,one,box;flat,1,suburban house;apartment block,Lower cupboard,cheese grater
+trailer park,kitchen,measuring cup,few,,1,suburban house,Utensil drawer,
+trailer park,kitchen,rolling pin,one,,1,suburban house,Utensil drawer,
+trailer park,kitchen,bottle opener,few,handheld;wall mounted,1,suburban house;apartment block;main street shops,Utensil drawer or screwed to the wall,church key
+trailer park,kitchen,dish rack,one,wire;plastic,1,suburban house;apartment block,Beside the sink with dishes still in it,dish drainer
+trailer park,kitchen,ice cube tray,few,metal lever;plastic,1,suburban house;apartment block,Freezer leftovers,
+trailer park,kitchen,food storage container,dozens,,1,suburban house;apartment block;office building,Leftovers gone bad in the fridge,leftover container
+trailer park,kitchen,water filter pitcher,one,,2,suburban house;apartment block;survivor camp,Clean water matters once the taps stop,
+trailer park,kitchen,dinner plate,dozens,dinner;side;divided,1,suburban house;apartment block;diner and fast food;landfill,Stacked in the sink or smashed,plate
+trailer park,kitchen,bowl,dozens,cereal;mixing;serving,1,suburban house;apartment block;diner and fast food,Everyday dishes,
+trailer park,kitchen,mug,dozens,travel,1,suburban house;apartment block;office building;diner and fast food,Hooks under the cupboard,coffee cup
+trailer park,kitchen,drinking glass,dozens,tumbler;jelly jar glass,1,suburban house;apartment block;diner and fast food;main street shops,Everyday dishes,
+trailer park,kitchen,table fork,dozens,,1,suburban house;apartment block;diner and fast food;school,Silverware drawer,fork
+trailer park,kitchen,spoon,dozens,teaspoon;soup spoon,1,suburban house;apartment block;diner and fast food;school,Silverware drawer,
+trailer park,kitchen,table knife,dozens,butter knife;steak knife,1,suburban house;apartment block;diner and fast food,Silverware drawer,butter knife
+trailer park,kitchen,butter dish,one,,1,suburban house;diner and fast food,On the kitchen table,
+trailer park,kitchen,salt shaker,few,,1,suburban house;diner and fast food,On every table,pepper shaker
+trailer park,kitchen,napkin holder,one,,1,suburban house;diner and fast food,On the kitchen table,
+trailer park,kitchen,placemat,few,,1,suburban house;diner and fast food,On the kitchen table,
+trailer park,kitchen,tablecloth,one,,1,suburban house;church and cemetery;diner and fast food,Vinyl cloth on the dinette,
+trailer park,kitchen,baby bottle,few,,2,suburban house;apartment block;refugee camp;hospital,Drying in the dish rack,
+trailer park,kitchen,paper plate,few,,1,suburban house;park;school;landfill;refugee camp,Used once there was no water for dishes,
+trailer park,kitchen,paper napkin,dozens,,1,suburban house;diner and fast food;parking lot;landfill,Takeout napkins stuffed in a drawer,
+trailer park,kitchen,kitchen canister,few,,1,suburban house;apartment block,Flour sugar and coffee set on the counter,
+trailer park,kitchen,bread box,one,,1,suburban house,Counter storage,
+trailer park,kitchen,cookie jar,one,,1,suburban house,Counter decoration,
+trailer park,kitchen,spice rack,one,,1,suburban house;apartment block,Wall rack by the stove,
+trailer park,kitchen,spice jar,dozens,,1,suburban house;apartment block;supermarket,Rack of spices,
+trailer park,kitchen,paper towel holder,one,standing;wall mounted,1,suburban house;apartment block,Kitchen counter,
+trailer park,kitchen,paper towel roll,few,,1,suburban house;apartment block;gas station;supermarket,Kitchen cleanup,
+trailer park,kitchen,plastic wrap roll,one,,1,suburban house;apartment block;supermarket;diner and fast food,Drawer by the stove,foil roll
+trailer park,kitchen,food can,dozens,tall;squat;large,2,suburban house;apartment block;supermarket;survivor camp;refugee camp;fallout shelter;landfill;campground,Opened and emptied after the collapse,tin can
+trailer park,kitchen,can lid,dozens,,2,suburban house;survivor camp;refugee camp;fallout shelter;campground;landfill,Sharp lids cut free by the opener,
+trailer park,kitchen,sardine tin,few,,2,suburban house;supermarket;survivor camp;fallout shelter,Pantry stock eaten last,
+trailer park,kitchen,cereal box,few,,1,suburban house;supermarket;landfill,Pantry shelf,
+trailer park,kitchen,flour sack,few,,2,suburban house;supermarket;farm;fallout shelter,Torn open by mice,sugar bag;rice bag
+trailer park,kitchen,bread bag,few,,1,suburban house;supermarket;landfill,Twisted shut in the bread box,
+trailer park,kitchen,bread loaf,one,,2,suburban house;supermarket;diner and fast food,Green with mold in the bread box,
+trailer park,kitchen,egg carton,few,,1,suburban house;supermarket;farm;landfill,In the fridge door,
+trailer park,kitchen,milk carton,few,,1,suburban house;school;supermarket;landfill,Spoiled in the fridge,
+trailer park,kitchen,water jug,few,one gallon;five gallon,2,suburban house;survivor camp;refugee camp;fallout shelter;military checkpoint;gas station;supermarket,Stored and refilled water,milk jug
+trailer park,kitchen,plastic drink bottle,dozens,,1,suburban house;apartment block;gas station;highway;park;landfill,Empties on the counter,water bottle
+trailer park,kitchen,drink can,dozens,,1,suburban house;apartment block;gas station;highway;parking lot;park;landfill;junkyard,Empties in the recycling bag,soda can
+trailer park,kitchen,jam jar,few,,1,suburban house;supermarket;landfill,Fridge door and pantry shelf,
+trailer park,kitchen,mason jar,dozens,pint;quart,2,suburban house;farm;survivor camp;fallout shelter,Canning and storing food and water,canning jar
+trailer park,kitchen,jar lid,dozens,,1,suburban house;farm;landfill,Loose lids and rings in a drawer,canning lid
+trailer park,kitchen,squeeze bottle,few,,1,suburban house;diner and fast food;supermarket;landfill,Condiments in the fridge door,ketchup bottle
+trailer park,kitchen,chip bag,few,,1,suburban house;gas station;park;parking lot;landfill,Torn open on the counter,
+trailer park,kitchen,candy wrapper,dozens,,1,suburban house;gas station;school;park;landfill,Scattered on the table,
+trailer park,kitchen,instant noodle cup,dozens,,2,apartment block;gas station;supermarket;office building;refugee camp,Cheap food eaten to the last,cup noodles
+trailer park,kitchen,ice cream tub,few,,1,suburban house;supermarket;landfill,Melted in the dead freezer,
+trailer park,kitchen,yogurt cup,few,,1,suburban house;school;supermarket;landfill,Swollen in the fridge,
+trailer park,kitchen,foil tray,few,compartment,1,suburban house;apartment block;supermarket;landfill,Frozen dinners from the freezer,TV dinner tray
+trailer park,kitchen,takeout carton,few,,1,suburban house;apartment block;office building;landfill,Leftovers in the fridge,
+trailer park,kitchen,pizza box,few,,1,suburban house;apartment block;office building;landfill,Last delivery before the end,
+trailer park,kitchen,sauce packet,dozens,,1,suburban house;diner and fast food;parking lot;landfill,Saved from takeout in a drawer,
+trailer park,kitchen,coffee filter,few,,1,suburban house;office building;diner and fast food;landfill,Used filter still in the basket,
+trailer park,kitchen,coffee grounds,few,,1,suburban house;diner and fast food;landfill,Dumped in the sink,
+trailer park,kitchen,ration pack,few,,2,military base;military checkpoint;refugee camp;fallout shelter;survivor camp,Emergency food on the pantry shelf,MRE
+trailer park,kitchen,ration box,one,,3,military checkpoint;refugee camp;fallout shelter;survivor camp,Aid food handed out after the collapse,aid box
+trailer park,kitchen,resealable bag,dozens,,1,suburban house;apartment block;office building;landfill,Freezer bags and snack bags,freezer bag
+trailer park,kitchen,plastic shopping bag,dozens,,1,suburban house;apartment block;supermarket;parking lot;landfill,Stuffed under the sink,
+trailer park,kitchen,apple core,few,,1,suburban house;school;park;landfill,Dried on the table,
+trailer park,kitchen,banana peel,few,,1,suburban house;school;park;landfill,Black on the counter,
+trailer park,kitchen,orange peel,few,,1,suburban house;school;park;landfill,Shriveled on a plate,
+trailer park,kitchen,eggshell,few,,1,suburban house;diner and fast food;farm;landfill,In the sink drain,
+trailer park,kitchen,chicken bone,few,,2,suburban house;diner and fast food;landfill;survivor camp,Picked clean on a plate,
+trailer park,kitchen,pizza slice,one,,1,suburban house;apartment block;diner and fast food;landfill,Dried hard in the box,
+trailer park,kitchen,potato,few,,1,suburban house;supermarket;farm;landfill,Sprouting in the pantry bin,
+trailer park,kitchen,dead mouse,few,,2,suburban house;apartment block;warehouse;farm,In the trap under the sink,
+trailer park,kitchen,dead cockroach,dozens,,2,apartment block;motel;diner and fast food;landfill,On its back along the baseboard,roach
+trailer park,kitchen,rodent nest,one,,2,suburban house;apartment block;warehouse;farm,Shredded paper nest in a drawer,mouse nest
+trailer park,kitchen,mousetrap,few,snap;glue,1,suburban house;apartment block;warehouse;farm,Under the sink,mouse trap
+trailer park,kitchen,flypaper strip,few,,2,suburban house;farm;diner and fast food,Black with flies over the table,fly ribbon
+trailer park,kitchen,fly swatter,one,,1,suburban house;farm;diner and fast food,Hanging by the door,
+trailer park,kitchen,dish soap bottle,one,,1,suburban house;apartment block;diner and fast food,On the edge of the sink,
+trailer park,kitchen,spray bottle,few,,1,suburban house;apartment block;office building;diner and fast food,Cleaner under the sink,
+trailer park,kitchen,bleach bottle,one,,1,suburban house;apartment block;hospital;survivor camp,Under the sink,
+trailer park,kitchen,sponge,few,,1,suburban house;apartment block;diner and fast food,Dried hard by the faucet,
+trailer park,kitchen,scrub brush,one,,1,suburban house;apartment block;diner and fast food,Dish brush by the sink,dish brush
+trailer park,kitchen,scouring pad,few,,1,suburban house;apartment block;diner and fast food,Rusting by the sink,steel wool pad
+trailer park,kitchen,rubber glove,few,,1,suburban house;apartment block;hospital;diner and fast food,Draped over the faucet,dish glove
+trailer park,kitchen,towel,few,dish towel;hand towel,1,suburban house;apartment block;motel,Hanging from the oven handle,
+trailer park,kitchen,oven mitt,few,,1,suburban house;diner and fast food,Hanging by the stove,
+trailer park,kitchen,bill,few,,1,suburban house;apartment block;office building,Unpaid on the counter,
+trailer park,kitchen,flyer,few,folded menu,1,suburban house;apartment block;downtown street,Takeout menus in a drawer,takeout menu
+trailer park,kitchen,sticky note,few,,1,suburban house;office building;school,Grocery list on the fridge,
+trailer park,kitchen,handwritten note,one,,2,suburban house;apartment block;survivor camp;refugee camp,Left on the table for whoever came back,note
+trailer park,kitchen,rubber band,dozens,,1,suburban house;office building;landfill,Junk drawer,
+trailer park,kitchen,twist tie,dozens,,1,suburban house;supermarket;landfill,Junk drawer,
+trailer park,kitchen,bread clip,dozens,,1,suburban house;supermarket;landfill,Junk drawer,bread tag
+trailer park,kitchen,duct tape roll,one,,2,suburban house;construction site;survivor camp;fallout shelter,Taping the fridge shut,
+trailer park,kitchen,matchbox,few,,2,suburban house;campground;survivor camp;fallout shelter,Lighting the stove by hand,kitchen matches
+trailer park,kitchen,candle,few,pillar;taper;tea light,2,suburban house;church and cemetery;survivor camp;refugee camp;fallout shelter,Light for dinner after the power failed,
+trailer park,kitchen,pill bottle,few,,2,suburban house;apartment block;hospital;main street shops,Emptied on the counter,prescription bottle
+trailer park,kitchen,food bowl,few,,1,suburban house;apartment block;farm,Pet bowls on the kitchen floor,pet bowl
+trailer park,kitchen,ceramic shard,dozens,,2,suburban house;apartment block;diner and fast food;landfill,Dishes swept off the shelves,
+trailer park,kitchen,glass shard,dozens,,2,suburban house;downtown street;main street shops;landfill,Broken glasses and jars,

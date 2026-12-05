@@ -1,0 +1,36 @@
+place,zone,object,scatter,variants,aftermath,elsewhere,why,also_called
+gas station,pumps,gas pump,few,,3,,Fuel dispensers went dead or looted,fuel dispenser
+gas station,pumps,bollard,few,,2,parking lot;supermarket;main street shops,Guards pump islands from cars,
+gas station,pumps,pump nozzle,few,,2,,Dropped when hoses were cut,gas nozzle
+gas station,pumps,fuel hose,few,,2,,Stripped from pumps,
+gas station,pumps,canopy light,few,,1,parking lot,Lit the pump islands,
+gas station,pumps,air machine,one,,2,parking lot,Tire inflation stand by the pumps,tire inflator
+gas station,pumps,ice freezer,one,,2,supermarket,Bagged ice stand,ice merchandiser
+gas station,pumps,propane exchange cage,one,,2,supermarket,Swapped bottled gas,
+gas station,pumps,newspaper box,few,,2,downtown street;main street shops,Sold papers outside,
+gas station,pumps,squeegee,few,,1,parking lot,Windshield cleaning,
+gas station,pumps,mop bucket,one,,1,school;supermarket;office building,Kept the pump islands clean,
+gas station,pumps,paper towel dispenser,few,,1,school;office building,Windshield wipes at the pumps,
+gas station,pumps,oil can,few,,1,junkyard,Topped off engines,
+gas station,pumps,funnel,few,,1,junkyard,Pouring fuel and oil,
+gas station,pumps,gas can,few,,2,trailer park;junkyard;suburban house;farm;survivor camp,Filled by customers when pumps still worked,jerrycan
+gas station,pumps,propane cylinder,few,,2,trailer park;suburban house;campground;farm;survivor camp,Swapped at the exchange cage,propane tank
+gas station,pumps,trash can,few,,2,suburban house;apartment block;office building;diner and fast food,Pump island trash,wastebasket;garbage can
+gas station,pumps,traffic cone,few,,2,trailer park;highway;construction site;parking lot,Blocked broken pumps,
+gas station,pumps,wrecked car,one,,2,trailer park;junkyard;highway;parking lot;suburban house;farm,Abandoned at the pump,junk car;derelict car
+gas station,pumps,tire,few,,2,trailer park;junkyard;highway;parking lot;farm;landfill,Spare from the shop,
+gas station,pumps,windshield wiper blade,few,,1,junkyard;parking lot,Sold in shop racks,
+gas station,pumps,air freshener,few,,1,junkyard,Hung from mirrors and hooks,
+gas station,pumps,disposable cup,dozens,,2,diner and fast food;supermarket;downtown street;landfill,Coffee and fountain drinks,
+gas station,pumps,gas cap,few,,2,junkyard,Left on pumps and lots,
+gas station,pumps,credit card,few,,3,supermarket;main street shops;motel,Worthless plastic by the pumps,
+gas station,pumps,lottery ticket,dozens,,2,supermarket;main street shops,Worthless lots of luck,
+gas station,pumps,cigarette pack,dozens,,2,supermarket;main street shops;highway;parking lot,Dropped at the pumps,
+gas station,pumps,receipt,dozens,,2,supermarket;main street shops;diner and fast food,Printed at the pump,
+gas station,pumps,road map,few,,2,highway;supermarket,Sold at the counter,atlas
+gas station,pumps,loose paper,few,,2,trailer park;suburban house;office building;school;landfill,Blown across the lot,scrap paper
+gas station,pumps,plastic bag,dozens,,2,trailer park;supermarket;suburban house;downtown street;landfill;highway,Blown across the lot,grocery bag
+gas station,pumps,food wrapper,dozens,,2,trailer park;suburban house;survivor camp;landfill,Dropped at the pump,
+gas station,pumps,cigarette butt,dozens,,1,trailer park;suburban house;motel;parking lot;highway,Smoked at the pump island,butt
+gas station,pumps,glass shard,dozens,,2,trailer park;suburban house;main street shops;junkyard;downtown street,Smashed windows and bottles,broken glass
+gas station,pumps,shell casing,few,,3,trailer park;police station;military base;military checkpoint;highway;survivor camp,Fired at pump robbers,brass;spent cartridge

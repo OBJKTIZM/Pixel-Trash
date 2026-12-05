@@ -1,0 +1,107 @@
+place,zone,object,scatter,variants,aftermath,elsewhere,why,also_called
+junkyard,yard,wrecked bus,one,,2,highway;school;parking lot;rail yard,Retired fleets end up in scrapyards,
+junkyard,yard,wrecked semi cab,one,,2,highway;rail yard;warehouse,Tractor cab left without its trailer,semi truck
+junkyard,yard,wrecked box truck,one,,2,highway;warehouse;parking lot,Delivery trucks run until they die,
+junkyard,yard,wrecked van,one,,2,highway;parking lot;suburban house,Family and work vans dumped for parts,
+junkyard,yard,wrecked pickup truck,one,,2,trailer park;highway;parking lot;farm;construction site,Stripped trucks rot in rows,
+junkyard,yard,wrecked car,one,,2,trailer park;highway;parking lot;suburban house;farm,Stripped cars rot in rows,junk car;derelict car
+junkyard,yard,wrecked motorcycle,one,,2,highway;suburban house;gas station,Crashed bikes bought for parts,
+junkyard,yard,wrecked police car,one,,3,police station;highway,Retired cruiser sold to the yard,
+junkyard,yard,wrecked ambulance,one,,3,hospital;fire station;highway,Emergency vehicle shell stripped for parts,
+junkyard,yard,wrecked tow truck,one,,2,highway;gas station;parking lot,The yard's own truck finally died,
+junkyard,yard,wrecked tractor,one,,2,farm;construction site,Farm equipment ended its life here,farm tractor
+junkyard,yard,front end loader,one,,2,construction site;farm;landfill;utility works,Moved scrap around the yard,loader
+junkyard,yard,forklift,one,,2,warehouse;factory;supermarket,Moved pallets and engines,
+junkyard,yard,car crusher,one,,2,factory;landfill,Squashed cars into cubes,
+junkyard,yard,outboard motor,few,,2,harbor;campground,Stripped off wrecked boats,
+junkyard,yard,personal watercraft,one,,2,harbor;campground,Water toys sold for parts,jet ski
+junkyard,yard,car engine,few,,2,trailer park;gas station;factory,Pulled from wrecks and resold,
+junkyard,yard,transmission,few,,2,gas station;factory,Pulled from wrecks and resold,gearbox
+junkyard,yard,axle,few,,2,construction site;highway;farm,Pulled from wrecks and resold,
+junkyard,yard,driveshaft,few,,2,gas station,Pulled from wrecks and resold,
+junkyard,yard,car radiator,few,,2,gas station,Pulled from wrecks and resold,
+junkyard,yard,cast iron radiator,few,,1,suburban house;apartment block;school,Heating radiators sold as scrap,
+junkyard,yard,car door,few,,2,gas station;highway,Stacked after being unbolted,
+junkyard,yard,car hood,few,,2,gas station;highway,Stacked after being unbolted,
+junkyard,yard,trunk lid,few,,2,gas station;highway,Stacked after being unbolted,
+junkyard,yard,fender,few,,2,gas station;highway,Stacked after being unbolted,
+junkyard,yard,bumper,few,,2,gas station;highway;parking lot,Stripped from front and rear,
+junkyard,yard,windshield,few,,2,gas station;highway,Pulled whole from wrecks,
+junkyard,yard,vehicle seat,few,,2,trailer park;survivor camp,Pulled and dragged around the yard,
+junkyard,yard,steering wheel,few,,2,gas station,Pulled from wrecks,
+junkyard,yard,dashboard,few,,2,gas station,Pulled from wrecks,
+junkyard,yard,truck bed,one,,2,farm;construction site,Cut from wrecked pickups,
+junkyard,yard,camper shell,one,,2,farm;campground,Pulled from wrecked pickups,
+junkyard,yard,muffler,few,,2,gas station;highway,Pulled from wrecks,
+junkyard,yard,catalytic converter,few,,2,gas station;highway,Stolen first from every wreck,
+junkyard,yard,license plate,few,,2,parking lot;highway;office building,Stripped from wrecks,
+junkyard,yard,headlight,few,,2,gas station;highway,Pulled from wrecks,
+junkyard,yard,fuel tank,few,,2,gas station;highway,Pulled from wrecks,
+junkyard,yard,leaf spring,few,,2,highway;farm,Pulled from wrecked trucks,
+junkyard,yard,spark plug,dozens,,1,gas station,Spilled from engine parts,
+junkyard,yard,oil filter,few,,1,gas station,Pulled from engines,
+junkyard,yard,tire,few,,2,trailer park;highway;parking lot;gas station;farm;landfill,Spare and junk tires pile up,
+junkyard,yard,wheel rim,few,,2,trailer park;gas station;highway,Stripped off wrecks,
+junkyard,yard,hubcap,few,,2,trailer park;highway;parking lot;gas station,Fell off wrecks,wheel cover
+junkyard,yard,air compressor,one,,2,construction site;warehouse;factory;gas station,Ran tools in the yard shop,
+junkyard,yard,engine hoist,one,,2,gas station;factory,Pulled engines from wrecks,cherry picker
+junkyard,yard,floor jack,one,,2,gas station;factory,Lifted wrecks in the yard shop,
+junkyard,yard,creeper,few,,1,gas station,Mechanic's board on wheels,
+junkyard,yard,anvil,one,,1,factory;farm,Shop fixture used for straightening,
+junkyard,yard,gas cylinder,few,,2,factory;construction site;hospital,Fed cutting torches,
+junkyard,yard,cutting torch,one,,2,factory;construction site,Cut cars apart,oxy acetylene torch
+junkyard,yard,fire extinguisher,few,,2,office building;school;fire station;warehouse,Shop safety gear,
+junkyard,yard,chainsaw,one,,1,farm;construction site,Cut timber and fences,
+junkyard,yard,wrench,dozens,,1,gas station;factory;construction site,Mechanic tool scattered in the shop,
+junkyard,yard,socket,dozens,,1,gas station;factory,Mechanic tool scattered in the shop,
+junkyard,yard,bolt,dozens,,1,construction site;factory,Spilled from parts bins,
+junkyard,yard,nut,dozens,,1,construction site;factory,Spilled from parts bins,
+junkyard,yard,screw,dozens,,1,construction site;suburban house,Spilled from parts bins,
+junkyard,yard,nail,dozens,,1,construction site;suburban house,Spilled from boards,
+junkyard,yard,steel beam,few,,2,construction site;factory;warehouse,Scavenged structural steel,
+junkyard,yard,rebar,dozens,,1,construction site,Pulled from concrete,
+junkyard,yard,railroad tie,few,,1,rail yard;farm;construction site,Used as yard edging and fencing,
+junkyard,yard,brick,dozens,,1,construction site;suburban house,Salvaged from demolition,
+junkyard,yard,concrete chunk,few,,2,construction site;landfill,Demolition fragments dumped in the yard,
+junkyard,yard,metal shelf unit,few,,1,warehouse;supermarket;gas station,Parts shelves from the shop,
+junkyard,yard,dishwasher,one,,2,suburban house;apartment block;diner and fast food,Appliances sold for scrap metal,
+junkyard,yard,furnace,one,,2,suburban house;factory,Appliances sold for scrap metal,
+junkyard,yard,door,few,,1,suburban house;construction site,Salvaged from trailers and houses,
+junkyard,yard,window frame,few,,1,suburban house;construction site,Salvaged from trailers and houses,
+junkyard,yard,bathtub,one,,2,trailer park;suburban house;apartment block;motel,Sold as scrap,tub
+junkyard,yard,toilet,few,,2,trailer park;suburban house;apartment block;motel;school,Porcelain dumped by plumbers,commode;john
+junkyard,yard,refrigerator,few,,2,trailer park;suburban house;apartment block;motel;landfill,Sold for scrap metal,fridge;icebox
+junkyard,yard,kitchen range,one,,2,trailer park;suburban house;apartment block;landfill,Sold for scrap metal,stove;oven
+junkyard,yard,washing machine,few,,2,trailer park;suburban house;apartment block;landfill,Sold for scrap metal,washer
+junkyard,yard,clothes dryer,few,,2,trailer park;suburban house;apartment block;landfill,Sold for scrap metal,dryer
+junkyard,yard,water heater,few,,2,trailer park;suburban house;apartment block;landfill,Sold for scrap metal,hot water tank
+junkyard,yard,window air conditioner,few,,2,trailer park;suburban house;apartment block;motel;office building,Sold for scrap metal,window ac unit
+junkyard,yard,warning sign,few,,2,construction site;factory;farm,Yard fence warnings,
+junkyard,yard,shopping cart,few,,2,trailer park;supermarket;parking lot;downtown street;landfill,Scrap metal cart,grocery cart
+junkyard,yard,wheelbarrow,few,,1,trailer park;construction site;farm,Hauled parts,
+junkyard,yard,steel drum,few,,2,trailer park;factory;warehouse;construction site;farm;landfill,Oil and parts storage,oil drum;burn barrel
+junkyard,yard,sheet metal,few,,2,trailer park;construction site;factory;farm,Yard fencing and scrap,
+junkyard,yard,pipe,dozens,,1,trailer park;construction site;suburban house,Scrap plumbing,
+junkyard,yard,wire coil,few,,2,trailer park;farm;construction site,Scrap copper,
+junkyard,yard,cinder block,few,,1,trailer park;construction site;suburban house;farm,Props under wrecks,concrete block
+junkyard,yard,metal gate,one,,2,trailer park;farm;construction site;factory;warehouse,Yard entrance,
+junkyard,yard,chain,few,,2,trailer park;construction site;farm,Tow and gate chains,
+junkyard,yard,padlock,few,,2,trailer park;suburban house;warehouse,Gate lock,
+junkyard,yard,traffic cone,few,,2,trailer park;highway;construction site;parking lot;gas station,Yard traffic,
+junkyard,yard,animal skeleton,few,,3,farm;landfill,Yard guard dog or strays,
+junkyard,yard,animal skull,few,,3,farm;landfill,Bleached bones in the weeds,
+junkyard,yard,tarp,few,,3,trailer park;construction site;survivor camp;farm,Covered parts,tarpaulin
+junkyard,yard,pallet,few,,2,trailer park;warehouse;construction site;farm;landfill,Parts staging,skid
+junkyard,yard,bucket,few,,2,trailer park;construction site;farm,Parts washing,pail
+junkyard,yard,gas can,few,,2,trailer park;gas station;farm;survivor camp,Siphoned fuel,jerrycan
+junkyard,yard,car battery,dozens,,2,trailer park;survivor camp;suburban house,Stacked for core return,
+junkyard,yard,jack stand,few,,1,trailer park;construction site,Held wrecks off the ground,
+junkyard,yard,motor oil jug,few,,2,trailer park;gas station,Drained from engines,oil bottle
+junkyard,yard,car jack,few,,2,trailer park;gas station;highway,Yard repairs,
+junkyard,yard,lug wrench,few,,1,trailer park;gas station;highway,Tire work,tire iron
+junkyard,yard,jumper cables,few,,2,trailer park;gas station;highway,Dead cars jumped,booster cables
+junkyard,yard,trailer hitch,few,,2,trailer park;highway;construction site;farm,Cut from wrecks,hitch
+junkyard,yard,trash bag,few,,2,trailer park;suburban house;apartment block;landfill,Shop trash,garbage bag
+junkyard,yard,glass shard,dozens,,2,trailer park;suburban house;main street shops;downtown street,Wrecks shed glass everywhere,broken glass
+junkyard,yard,shell casing,few,,3,police station;military base;military checkpoint;highway;trailer park;survivor camp,Guards defended the yard,brass;spent cartridge
+junkyard,yard,dead rat,few,,3,trailer park;landfill;suburban house;warehouse,Vermin in the car seats,rat carcass

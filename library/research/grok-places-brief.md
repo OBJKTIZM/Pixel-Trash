@@ -8,7 +8,8 @@ Draft 2026-12-04. Research only: nothing Grok returns is agreed until the owner 
 2. **Save each result** as `library/research/places/<place>-<zone>.csv`, such as `trailer-park-inside.csv`. Keep the CSV exactly as Grok gives it.
 3. **Then run the other zones** of the first focus in [places.md](../docs/places.md): 5 for the trailer park, 6 for the junkyard, one zone per run. A run per zone gives longer, more careful lists than one run for a whole place.
 4. **Other places wait.** The elsewhere column in prompt B already says where else each object is found, so reach can be counted without running them.
-5. **Prompt A** (missing places) and **prompt C** (real litter counts) are one run each, whenever you like.
+5. **Prompt D** (lives) runs once per life in places.md. Its CSV goes through the same merge as the zones.
+6. **Prompt A** (missing places) and **prompt C** (real litter counts) are one run each, whenever you like.
 
 Claude then merges the files, runs the gates, counts reach and totals the scores.
 
@@ -58,6 +59,42 @@ place, zone, object, scatter, variants, aftermath, elsewhere, why, also_called
 - aftermath: 1, 2 or 3. 1 = an everyday thing that could be anywhere. 2 = common trash that fits ruined scenes. 3 = says "the world ended" on sight
 - elsewhere: which of these places, other than this one, it is also commonly found in, separated by semicolons, or empty: trailer park; junkyard; suburban house; apartment block; gas station; supermarket; shopping mall; diner and fast food; main street shops; motel; highway; parking lot; rail yard; airport; harbor; downtown street; office building; school; hospital; police station; fire station; church and cemetery; park; stadium; factory; warehouse; construction site; landfill; utility works; military checkpoint; military base; refugee camp; survivor camp; fallout shelter; farm; campground
 - why: under 12 words, why it is found here
+- also_called: other common names, separated by semicolons, or empty
+```
+
+## Prompt D: one household's life
+
+Run once per life in the Lives list in [places.md](../docs/places.md). Replace the two lines in brackets. Save each result as `library/research/places/trailer-park-life-<life>.csv`, such as `trailer-park-life-mechanic.csv`.
+
+```text
+I'm building a library of 3D props for post-apocalyptic games: abandoned, broken and weathered trash and junk. The setting leans American, with things from about the 1950s to the 2020s, years after a collapse.
+
+Place: trailer park
+Household: [the life, for example: a mechanic]
+
+Picture one mobile home where this household lived, inside and out. List the physical objects that their hobby or work added to the home: what they used, kept, collected, wore, read and left lying around. Leave out what every home has (beds, plates, a TV, a toilet). Aim for 60 to 100 objects, from the biggest pieces down to the smallest litter.
+
+Rules:
+- Props only: things a scene places whole. No walls, floors, roads, terrain or whole buildings.
+- No working weapons. Leftovers such as shell casings, empty magazines and ammo boxes are fine, and so are tools.
+- No people, living animals or vehicles of any kind. Vehicle parts are fine.
+- Nothing survivors built from trash after the collapse.
+- A pile only if it reads as one lump. Not a heap made of other objects.
+- One row per object, by its plain, generic name: singular, lowercase, no brands, no characters.
+- A different size, type, era, or open or closed form of the same thing is a variant, not a new object. Put it in the variants column. Test: if both were painted plain gray, would people still call them by different names? Only then are they separate objects.
+- Describe a real household with respect. No stereotypes.
+
+Answer with CSV only: a header row, then one row per object. Quote any field that has a comma. Columns:
+place, zone, object, scatter, variants, aftermath, elsewhere, why, also_called
+
+- place: always "trailer park"
+- zone: always "life: [the life]", for example "life: mechanic"
+- object: its plain name
+- scatter: how many a scene would hold: one, few or dozens
+- variants: shape-different versions, separated by semicolons, or empty
+- aftermath: 1, 2 or 3. 1 = an everyday thing that could be anywhere. 2 = common trash that fits ruined scenes. 3 = says "the world ended" on sight
+- elsewhere: which of these places it is also commonly found in, separated by semicolons, or empty: junkyard; suburban house; apartment block; gas station; supermarket; shopping mall; diner and fast food; main street shops; motel; highway; parking lot; rail yard; airport; harbor; downtown street; office building; school; hospital; police station; fire station; church and cemetery; park; stadium; factory; warehouse; construction site; landfill; utility works; military checkpoint; military base; refugee camp; survivor camp; fallout shelter; farm; campground
+- why: under 12 words, why this household had it
 - also_called: other common names, separated by semicolons, or empty
 ```
 

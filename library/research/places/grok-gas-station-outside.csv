@@ -1,0 +1,28 @@
+place,zone,object,scatter,variants,aftermath,elsewhere,why,also_called
+gas station,outside,price sign,one,,2,highway,Prices frozen at the last numbers,pole sign
+gas station,outside,wrecked tow truck,one,,2,junkyard;highway;parking lot,Station's wrecker sat idle,
+gas station,outside,wrecked car,few,,2,trailer park;junkyard;highway;parking lot;suburban house;farm,Abandoned in line for fuel,junk car;derelict car
+gas station,outside,dumpster,one,,2,trailer park;apartment block;parking lot;supermarket;diner and fast food;construction site;landfill,Back lot trash bin,
+gas station,outside,car wash vacuum,few,,2,parking lot,Self serve vacuum stands,
+gas station,outside,vent pipe,few,,1,utility works,Vented the underground fuel tanks,tank vent
+gas station,outside,tire display rack,one,,1,parking lot;warehouse,Sold tires out front,
+gas station,outside,firewood cage,one,,1,supermarket;campground,Bundled wood sold at the door,
+gas station,outside,oil display rack,one,,1,supermarket;warehouse,Motor oil stocked by the door,
+gas station,outside,cigarette receptacle,few,,1,parking lot;office building;diner and fast food,Smokers' stand beside the door,ash stand
+gas station,outside,payphone,one,,2,trailer park;parking lot;highway;main street shops,Wall phone beside the door,pay phone
+gas station,outside,vending machine,one,,2,trailer park;office building;school;motel;stadium,Stood outside the door,
+gas station,outside,park bench,one,,2,trailer park;park;school;downtown street,Bench by the door,
+gas station,outside,open sign,one,,2,diner and fast food;main street shops;motel;supermarket,Hung in the shop window,
+gas station,outside,banner,few,,2,main street shops;supermarket;stadium,Strung over the lot,
+gas station,outside,pennant string,one,,1,main street shops;parking lot,Strung over the lot,
+gas station,outside,washer fluid jug,few,,1,junkyard;supermarket,Sold by the door,
+gas station,outside,kerosene jug,few,,2,suburban house;farm;survivor camp,Sold from the side pump,
+gas station,outside,salt bag,few,,2,supermarket;construction site,Stacked outside in winter,
+gas station,outside,snow shovel,few,,1,suburban house;school,Sold and used in winter,
+gas station,outside,ice scraper,few,,1,suburban house;parking lot,Sold at the register,
+gas station,outside,ice bag,few,,2,supermarket,Stock outside the freezer,
+gas station,outside,shopping cart,few,,2,trailer park;supermarket;parking lot;downtown street;junkyard;landfill;survivor camp,Strays at the edge,grocery cart
+gas station,outside,milk crate,few,,1,trailer park;supermarket;downtown street,Seats outside,
+gas station,outside,pallet,few,,2,trailer park;warehouse;construction site;farm;landfill,Stacked out back,skid
+gas station,outside,cardboard sign,few,,3,trailer park;survivor camp;highway;parking lot,Warnings taped to the door,
+gas station,outside,trash bag,few,,2,trailer park;suburban house;apartment block;landfill;survivor camp,Left behind,garbage bag

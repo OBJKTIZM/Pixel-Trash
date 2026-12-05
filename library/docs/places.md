@@ -17,11 +17,15 @@ Agreed 2026-12-04 as the first version (see goal 4 in [goals.md](goals.md)). The
 The rest of the list stays as the map of where else objects are found, so reach can still be counted, but research starts with these two. Each is split into zones so research goes deep:
 
 **Trailer park**
-1. **Inside:** kitchen, living room, bedroom, bathroom
+1. **Inside:** kitchen, living room, bedroom, bathroom. Researched again room by room (2026-12-04): kitchen, living room, main bedroom, kids' room, bathroom, laundry and utility
 2. **Porch and yard:** steps, deck, lawn, clotheslines, yard decor, kids' things
 3. **Under and around:** skirting, blocks and jacks, tanks, hookups, crawl space
 4. **Sheds and carports:** tools, stored junk, project cars, firewood
 5. **Common areas:** office, mailboxes, laundry, dumpsters, playground, roads and lights
+
+**Lives** (proposed 2026-12-04). The same trailer seen through what one household did. Each adds the belongings, hobbies and work things that zones miss. Named by hobby or job, never by a stereotype about who lives in trailer parks.
+
+mechanic, hunter and angler, gardener, crafter, musician, collector, gamer, churchgoer, veteran, caregiver, trucker, retiree
 
 **Junkyard**
 1. **Car rows:** wrecked cars and their parts, stacked or picked over

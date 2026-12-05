@@ -172,3 +172,273 @@ cobweb,add,Bones,close call: near the line between prop and effect
 tumbleweed,add,Yard waste,
 dead raccoon,add,Carcasses,
 firewood bundle,add,Piles & bales,reads as one lump in its wrap
+dvd case,merge,disc case,same object named two ways
+trousers,merge,jeans,gray test: the same shape
+shoebox,merge,cardboard box,gray test: a small lidded box
+pot lid,drop,,loose part of cooking pot (same ruling as swing seat)
+disc case,add,Audio,
+emergency radio,add,Audio,
+camcorder,add,Crafts,
+tablet computer,add,Computers,
+game cartridge,add,Toys,
+activity gym,add,Baby,
+baby bouncer,add,Baby,
+baby rattle,add,Baby,
+changing table,add,Baby,
+crib mobile,add,Baby,
+diaper pail,add,Baby,
+sippy cup,add,Baby,
+baby bodysuit,add,Garments,
+bathrobe,add,Garments,
+nightgown,add,Garments,
+tank top,add,Garments,
+vest,add,Garments,
+snow boot,add,Shoes,
+bobby pin,add,Accessories,
+hair tie,add,Accessories,
+sleep mask,add,Accessories,
+clothing button,add,Accessories,
+toiletry bag,add,Luggage,
+gun case,add,Luggage,empty case: a leftover; weapons stay out
+bracelet,add,Belongings,
+earring,add,Belongings,
+eyeglass case,add,Belongings,
+trinket dish,add,Belongings,
+bath pouf,add,Bathroom,
+contact lens case,add,Bathroom,
+cotton ball,add,Bathroom,
+dental floss container,add,Bathroom,
+electric shaver,add,Bathroom,
+hair clipper,add,Bathroom,
+hair roller,add,Bathroom,
+hair straightener,add,Bathroom,
+makeup brush,add,Bathroom,
+nail file,add,Bathroom,
+shower cap,add,Bathroom,
+soap dish,add,Bathroom,
+toothbrush holder,add,Bathroom,
+tweezers,add,Bathroom,
+matchbox,add,Vices,
+cpap machine,add,Medical,
+glucose meter,add,Medical,
+heating pad,add,Medical,
+hot water bottle,add,Medical,
+inhaler,add,Medical,
+shower chair,add,Medical,
+medicine bottle,add,Products,
+cosmetic jar,add,Products,
+mascara tube,add,Products,
+nail polish bottle,add,Products,
+perfume bottle,add,Products,
+toilet bowl cleaner bottle,add,Products,
+scouring powder can,add,Products,
+detergent box,add,Products,
+wipes tub,add,Products,
+vacuum storage bag,add,Bags & wraps,
+cartridge box,add,Ammo & supplies,empty ammo box: in by sorting rule 6
+ottoman,add,Seating,
+bathroom vanity,add,Storage,
+cabinet door,add,Storage,loose like the listed loose drawer
+entertainment center,add,Storage,
+hope chest,add,Storage,
+media rack,add,Storage,
+over-the-door organizer,add,Storage,
+over-toilet shelf,add,Storage,
+plastic drawer unit,add,Storage,
+toy chest,add,Storage,
+wall shelf,add,Storage,
+wig head,add,Displays,
+air fryer,add,Small,
+electric fireplace,add,Climate,
+bathroom exhaust fan,add,Climate,
+furnace filter,add,Climate,
+carpet sweeper,add,Cleaners,
+vacuum attachment,add,Cleaners,
+vacuum bag,add,Cleaners,
+bottle opener,add,Kitchenware,
+butter dish,add,Kitchenware,
+cake pan,add,Kitchenware,
+casserole dish,add,Kitchenware,
+coffee filter,add,Kitchenware,
+cooking spoon,add,Kitchenware,
+grater,add,Kitchenware,
+knife block,add,Kitchenware,
+spice rack,add,Kitchenware,
+spoon,add,Kitchenware,
+table knife,add,Kitchenware,
+tongs,add,Kitchenware,
+vegetable peeler,add,Kitchenware,
+pillowcase,add,Linens,
+shower curtain ring,add,Linens,
+wall plaque,add,Decor,
+wrapping paper roll,add,Decor,
+holiday tree stand,add,Decor,
+lint roller,add,Cleaning,
+lint screen,add,Cleaning,
+scouring pad,add,Cleaning,
+squeegee,add,Cleaning,
+dollhouse,add,Toys,
+fidget spinner,add,Toys,
+foam floor tile,add,Toys,
+kite,add,Toys,
+play kitchen,add,Toys,
+rocking horse,add,Toys,
+shape sorter,add,Toys,
+stacking ring toy,add,Toys,
+toy dinosaur,add,Toys,
+toy train,add,Toys,
+toy train track,add,Toys,
+toy xylophone,add,Toys,
+yo-yo,add,Toys,
+sled,add,Sports,
+dartboard,add,Sports,
+exercise ball,add,Fitness,
+crayon,add,Crafts,
+modeling clay tub,add,Crafts,
+sewing box,add,Crafts,
+award ribbon,add,Collectibles,
+flag display case,add,Collectibles,
+pennant,add,Collectibles,
+shadow box,add,Collectibles,
+pencil case,add,Office,
+pencil sharpener,add,Office,
+eraser,add,Office,
+glue stick,add,Office,
+door security bar,add,Security,
+gun safe,add,Security,empty safe: a leftover; weapons stay out
+caulk gun,add,Hand tools,
+drain snake,add,Hand tools,
+step stool,add,Hand tools,
+utility knife,add,Hand tools,
+utility lighter,add,Hand tools,
+heating element,add,Machine parts,
+blower wheel,add,Machine parts,
+closet rod,add,Finishes,
+grab bar,add,Plumbing,
+shower door,add,Plumbing,
+expansion tank,add,Plumbing,
+drip pan,add,Plumbing,
+drain trap,add,Pipes,
+circuit breaker,add,Electrical,
+fuse,add,Electrical,
+bathtub water bladder,add,Drums,
+can lid,add,Litter,
+jar lid,add,Litter,
+dead cockroach,add,Carcasses,
+tool chest,merge,rolling tool chest,Grok name
+floor jack,merge,car jack,variant
+welding helmet,merge,welding mask,same object
+steel desk,merge,office desk,gray test
+shop stool,merge,lab stool,gray test: low rolling stool
+air hose,merge,flexible hose,gray test
+bulletin board,merge,corkboard,same object
+radio,merge,tabletop radio,generic name
+tire,merge,car tire,generic name
+wheel rim,merge,steel rim,generic name
+car radiator,merge,radiator,same object
+motor oil jug,merge,motor oil bottle,same object
+gas can,merge,fuel can,same object
+steel drum,merge,oil drum,same object
+bucket,merge,five-gallon bucket,generic name
+lug wrench,merge,tire iron,same object
+work gloves,merge,glove,same object
+ear muffs,merge,ear defenders,same object
+shop rag,merge,cloth rag,same object
+drill,merge,power drill,same object
+c clamp,merge,C-clamp,same object
+vacuum cleaner,merge,wet-dry vacuum,shop vacuum here
+spray paint can,merge,aerosol can,same object
+shoe,merge,work boot,generic name
+brake rotor,merge,brake disc,same object
+car engine,merge,engine block,same object
+car hood,merge,hood,same object
+bumper,merge,front bumper,generic name
+vehicle seat,merge,car front seat,generic name
+fuel tank,merge,gas tank,same object
+steel beam,merge,I-beam,same object
+metal shelf unit,merge,wire shelf,boltless shelving is a wire shelf variant
+door,merge,exterior door,generic name
+kitchen range,merge,range,same object
+sheet metal,merge,sheet metal panel,same object
+pipe,merge,scrap pipe,generic name
+metal gate,merge,farm gate,generic name
+pallet,merge,wood pallet,generic name
+trash bag,merge,filled trash bag,same object
+telephone,merge,push-button phone,generic name
+loose paper,merge,paper scrap,same object
+crushed car cube,merge,crushed metal cube,same object
+metal bale,merge,can bale,gray test
+foam block,merge,foam chunk,same object
+slag chunk,merge,slag lump,same object
+clothing pile,merge,clothing heap,same object
+broken board,merge,board,damage isn't a new object
+ledger book,merge,ledger,same object
+cash box,merge,lockbox,gray test
+service manual,merge,instruction manual,gray test
+shop sink,merge,utility sink,same object
+employee locker,merge,locker,same object
+wrecked bus,hold,,owner 2026-12-04: no whole vehicles for now
+wrecked semi cab,hold,,owner 2026-12-04: no whole vehicles for now
+wrecked box truck,hold,,owner 2026-12-04: no whole vehicles for now
+wrecked police car,hold,,owner 2026-12-04: no whole vehicles for now
+wrecked ambulance,hold,,owner 2026-12-04: no whole vehicles for now
+wrecked tow truck,hold,,owner 2026-12-04: no whole vehicles for now
+wrecked tractor,hold,,owner 2026-12-04: no whole vehicles for now
+front end loader,hold,,owner 2026-12-04: no whole vehicles for now
+forklift,hold,,owner 2026-12-04: no whole vehicles for now
+personal watercraft,hold,,owner 2026-12-04: no whole vehicles for now
+vehicle lift,add,Power tools,
+parts washer,add,Power tools,
+tire changer,add,Power tools,
+wheel balancer,add,Power tools,
+alignment machine,add,Power tools,
+brake lathe,add,Power tools,
+hydraulic press,add,Power tools,
+refrigerant machine,add,Power tools,
+oil filter crusher,add,Power tools,
+strut compressor,add,Power tools,
+impact wrench,add,Power tools,
+air ratchet,add,Power tools,
+buffer,add,Power tools,
+spray gun,add,Power tools,
+blow gun,add,Power tools,
+cutting torch,add,Power tools,
+welding blanket,add,Power tools,
+car crusher,add,Power tools,a machine; placed whole as a prop
+transmission jack,add,Hand tools,
+diagnostic scanner,add,Hand tools,
+torque wrench,add,Hand tools,
+socket,add,Hand tools,
+multimeter,add,Hand tools,
+timing light,add,Hand tools,
+wheel dolly,add,Hand tools,
+fender cover,add,Hand tools,
+anvil,add,Hand tools,
+brake drum,add,Engine,
+shock absorber,add,Engine,
+radiator hose,add,Engine,
+brake caliper,add,Engine,
+starter motor,add,Engine,
+spark plug wire,add,Engine,
+air filter,add,Engine,
+catalytic converter,add,Engine,
+wheel chock,add,Wheels,
+washer fluid jug,add,Chemicals,
+brake fluid bottle,add,Chemicals,
+body filler can,add,Chemicals,
+grease cartridge,add,Chemicals,
+absorbent pad,add,Chemicals,
+waste oil tank,add,Drums,
+oil dry pile,add,Piles & bales,reads as one lump
+tire rack,add,Storage,
+parts counter,add,Displays,
+parts cart,add,Bikes & carts,
+eyewash station,add,Medical,
+standing mat,add,Linens,
+shop paper roll,add,Cleaning,
+parts catalog,add,Books,
+receipt book,add,Office,
+rubber stamp,add,Office,
+time clock,add,Office,
+adding machine,add,Computers,
+animal skeleton,add,Bones,

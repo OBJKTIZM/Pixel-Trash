@@ -1,0 +1,60 @@
+place,zone,object,scatter,variants,aftermath,elsewhere,why,also_called
+supermarket,back room,walk-in cooler,one,,1,diner and fast food;hospital,"Held dairy, meat and produce overflow",
+supermarket,back room,walk-in freezer,one,,1,diner and fast food;hospital;warehouse,Held frozen overflow and ice cream,
+supermarket,back room,forklift,one,,2,junkyard;factory;warehouse,Moved pallets at the dock,
+supermarket,back room,pallet jack,few,,1,warehouse;factory;gas station,Moved pallets from the dock to the floor,pump jack
+supermarket,back room,hand truck,few,,1,warehouse;construction site;gas station,Moved stacked cases,dolly
+supermarket,back room,stocking cart,few,,1,warehouse;shopping mall,Ran freight out to the aisles,u boat
+supermarket,back room,cardboard baler,one,,2,warehouse;landfill,Crushed boxes into bales,
+supermarket,back room,trash compactor,one,,2,landfill;warehouse,Ate store trash at the dock,
+supermarket,back room,stretch wrap roll,few,,1,warehouse;construction site,Wrapped pallets at the dock,pallet wrap
+supermarket,back room,dock plate,one,,1,warehouse;factory;rail yard,Bridged the dock to a trailer,
+supermarket,back room,strip curtain,few,,1,warehouse;factory;diner and fast food,Hung in cooler and dock doorways,pvc curtain
+supermarket,back room,metal shelf unit,few,,1,junkyard;warehouse;gas station,Held backstock off the floor,
+supermarket,back room,employee locker,few,,1,gas station;factory;school;fire station;office building,In the break hall by the time clock,
+supermarket,back room,time clock,one,,1,junkyard;factory;warehouse;office building;gas station,Staff punched in by the lockers,punch clock
+supermarket,back room,time card rack,one,,1,factory;office building;warehouse,Held time cards by the clock,
+supermarket,back room,steel desk,one,,1,junkyard;gas station;office building;school,Receiving clerk's desk,metal desk
+supermarket,back room,office chair,one,,2,trailer park;suburban house;junkyard;office building;school,At the receiving desk,desk chair
+supermarket,back room,filing cabinet,one,,1,junkyard;office building;school;hospital;police station,Held invoices and bills of lading,file cabinet
+supermarket,back room,desktop computer,one,,2,trailer park;suburban house;apartment block;office building;school,At the receiving desk,pc
+supermarket,back room,clipboard,few,,1,junkyard;gas station;office building;hospital;warehouse,Signed in deliveries,
+supermarket,back room,bulletin board,one,,2,trailer park;school;office building;church and cemetery,Posted schedules and notes,notice board
+supermarket,back room,label printer,one,,1,warehouse;office building,Printed price and shipping labels,
+supermarket,back room,tape dispenser,few,,1,warehouse;office building,Sealed cartons in receiving,
+supermarket,back room,utility knife,few,,1,gas station;warehouse;construction site,Cut bands and opened freight,box cutter
+supermarket,back room,floor scrubber,one,,1,warehouse;shopping mall;school,Parked in the back after closing,
+supermarket,back room,pressure washer,one,,1,gas station;construction site;farm;suburban house,Washed the dock and floor,
+supermarket,back room,mop sink,one,,1,gas station;school;office building;hospital,Mop water and dirty pans,utility sink
+supermarket,back room,mop bucket,one,,1,gas station;school;office building,Filled at the utility sink,
+supermarket,back room,mop,few,,2,gas station;school;office building;suburban house,Hung by the sink,
+supermarket,back room,broom,few,,1,gas station;school;suburban house;apartment block,Swept the back room,
+supermarket,back room,spill kit,one,,2,gas station;warehouse;factory;utility works,Hung by the chemical shelf,
+supermarket,back room,fire extinguisher,few,,2,office building;school;fire station;warehouse,On the dock and by the baler,
+supermarket,back room,first aid kit,one,,2,trailer park;office building;school;factory,By the time clock,medkit
+supermarket,back room,hard hat,few,,2,construction site;warehouse;factory;rail yard,Hung by the dock door,
+supermarket,back room,safety vest,few,,2,construction site;highway;rail yard,Hung by the dock,
+supermarket,back room,apron,few,,2,diner and fast food;hospital,Hung outside the cutting room,
+supermarket,back room,hair net box,few,,2,diner and fast food;hospital,By the deli and bakery doors,
+supermarket,back room,bakery rack,few,,1,diner and fast food;warehouse,Parked with baked trays,
+supermarket,back room,pallet,dozens,,2,trailer park;warehouse;construction site;farm;landfill,Covered the dock and back aisles,skid
+supermarket,back room,shrinkwrapped pallet,few,,2,warehouse;factory,A wrapped lump of backstock,
+supermarket,back room,cardboard bale,few,,2,junkyard;warehouse;landfill,Came out of the baler,
+supermarket,back room,cardboard box,dozens,,2,trailer park;suburban house;apartment block;warehouse;landfill,Freight and flattened boxes,carton
+supermarket,back room,milk crate,dozens,,1,trailer park;gas station;downtown street,Came in with the dairy,
+supermarket,back room,wooden crate,few,,1,trailer park;farm;warehouse,Produce freight,
+supermarket,back room,storage tote,few,,2,trailer park;suburban house;apartment block;warehouse,Moved meat and bakery backstock,plastic bin
+supermarket,back room,steel drum,few,,2,trailer park;junkyard;factory;warehouse;construction site;farm;landfill,Waste and rendering,oil drum;burn barrel
+supermarket,back room,bucket,few,,2,trailer park;construction site;farm;survivor camp,Prep and mop water,pail
+supermarket,back room,garden hose,few,,2,trailer park;suburban house;farm;gas station,Washed down the dock,hose
+supermarket,back room,extension cord,few,,2,trailer park;suburban house;survivor camp,Powered dock gear,power strip
+supermarket,back room,radio,one,,2,trailer park;suburban house;survivor camp;campground,Played in the break room,
+supermarket,back room,microwave,one,,2,trailer park;suburban house;apartment block;diner and fast food;main street shops,In the break room,
+supermarket,back room,coffee maker,one,,1,trailer park;suburban house;office building;diner and fast food;motel,In the break room,coffee pot
+supermarket,back room,refrigerator,one,,2,trailer park;suburban house;apartment block;motel;junkyard;landfill,Staff fridge in the break room,fridge;icebox
+supermarket,back room,trash can,few,,2,suburban house;apartment block;office building;diner and fast food,Break room and dock,wastebasket;garbage can
+supermarket,back room,trash bag,few,,2,trailer park;suburban house;apartment block;landfill;survivor camp,Tied and waiting for the compactor,garbage bag
+supermarket,back room,time card,dozens,,2,factory;office building;warehouse,Left in and under the rack,
+supermarket,back room,packing peanut bag,few,,1,warehouse;main street shops,Came in with fragile freight,
+supermarket,back room,pallet strap,dozens,,1,warehouse;construction site,Cut off incoming pallets,banding strap
+supermarket,back room,fluorescent tube,dozens,,1,warehouse;office building;utility works,Replacement lamps for the store,

@@ -85,7 +85,7 @@ def main():
     gates = read_gates(warn)
 
     found = defaultdict(lambda: {"places": set(), "zones": set(), "variants": set(),
-                                 "scatter": 0, "aftermath": 0, "also": set(), "seen_as": set(), "display": None})
+                                 "scatter": 0, "aftermath": 0, "grok_aftermath": 0, "also": set(), "seen_as": set(), "display": None})
     files = sorted(p for p in RESEARCH.glob("*.csv") if p.name != "gates.csv")
     for path in files:
         rows = list(csv.DictReader(path.open(encoding="utf-8")))
@@ -114,7 +114,8 @@ def main():
                 warn(f"{path.name} line {i}: '{name}' has scatter '{row['scatter']}'")
             item["scatter"] = max(item["scatter"], s or 0)
             try:
-                item["aftermath"] = max(item["aftermath"], int(row["aftermath"]))
+                field = "grok_aftermath" if path.name.startswith("grok-") else "aftermath"
+                item[field] = max(item[field], int(row["aftermath"]))
             except ValueError:
                 warn(f"{path.name} line {i}: '{name}' has aftermath '{row['aftermath']}'")
             item["also"].update(norm(a) for a in row["also_called"].split(";") if a.strip())
@@ -127,6 +128,9 @@ def main():
 
     rows = []
     for name, item in found.items():
+        # Grok rates aftermath higher than our own research, so ours decides when both rated it.
+        item["grok_only"] = not item["aftermath"] and bool(item["grok_aftermath"])
+        item["aftermath"] = item["aftermath"] or item["grok_aftermath"]
         reach = band(len(item["places"]), 1, 4)
         variants = band(len(item["variants"]), 1, 4)
         total = item["aftermath"] + reach + item["scatter"] + variants
@@ -168,6 +172,7 @@ def main():
         "",
         "Written by `library/tools/places.py`. Don't edit by hand: change the CSV files or `gates.csv` and run it again.",
         "Scores follow [scoring.md](../../docs/scoring.md): A aftermath, R reach, S scatter, V variants, each 1 to 3.",
+        "A star on A means only Grok rated it (files starting `grok-`); Grok rates higher than our own research, so ours decides when both did.",
         "",
         f"Zone files: {', '.join(p.name for p in files)}",
         "",
@@ -178,7 +183,7 @@ def main():
     ]
     for total, nplaces, _, name, item, reach, variants, status, place_in in rows:
         seen = "; ".join(sorted(item["variants"]))
-        out.append(f"| {total} | {item['aftermath']} | {reach} | {item['scatter']} | {variants} | {item['display']} | {status} | {place_in} | {nplaces} | {seen} |")
+        out.append(f"| {total} | {item['aftermath']}{'*' if item['grok_only'] else ''} | {reach} | {item['scatter']} | {variants} | {item['display']} | {status} | {place_in} | {nplaces} | {seen} |")
     (RESEARCH / "candidates.md").write_text("\n".join(out) + "\n", encoding="utf-8")
 
     for w in warnings:

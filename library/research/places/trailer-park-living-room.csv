@@ -1,0 +1,150 @@
+place,zone,object,scatter,variants,aftermath,elsewhere,why,also_called
+trailer park,living room,couch,one,sleeper;sectional,2,suburban house;apartment block;motel;junkyard;landfill;survivor camp,Center of the room facing the TV,sofa
+trailer park,living room,loveseat,one,,1,suburban house;apartment block;motel;landfill,Short couch along the second wall,
+trailer park,living room,recliner,one,rocker;power lift,2,suburban house;apartment block;junkyard;landfill,The worn favorite chair nearest the TV,reclining chair
+trailer park,living room,ottoman,one,storage;round,1,suburban house;apartment block;motel,Footrest in front of the couch,footstool
+trailer park,living room,seat cushion,few,,2,suburban house;apartment block;motel;landfill;survivor camp,Pulled off the couch and scattered,couch cushion
+trailer park,living room,coffee table,one,glass top;lift top,1,suburban house;apartment block;motel,Clutter surface in front of the couch,
+trailer park,living room,end table,few,,1,suburban house;apartment block;motel,Beside each end of the couch,side table
+trailer park,living room,writing desk,one,computer desk;corner desk,1,suburban house;apartment block;office building;school,Computer corner against the wall,computer desk
+trailer park,living room,office chair,one,,1,suburban house;apartment block;office building;landfill,Rolling chair at the computer desk,desk chair
+trailer park,living room,TV stand,one,,1,suburban house;apartment block;motel,Low stand under the TV,
+trailer park,living room,entertainment center,one,,1,suburban house;apartment block;landfill,Wall unit built around a tube TV,wall unit
+trailer park,living room,bookcase,one,,1,suburban house;apartment block;school;office building,Particleboard shelves of books and knickknacks,bookshelf
+trailer park,living room,china cabinet,one,curio,1,suburban house;apartment block,Glass doors over the good dishes and collectibles,curio cabinet
+trailer park,living room,wall shelf,few,floating;corner,1,suburban house;apartment block;office building,Small shelves for figurines and photos,floating shelf
+trailer park,living room,media rack,one,,1,suburban house;apartment block,Tower of CDs and movies beside the TV,CD tower;DVD tower
+trailer park,living room,gun rack,one,,2,suburban house;farm,Empty rack above the couch,
+trailer park,living room,coat rack,one,standing;wall hook rail,1,suburban house;apartment block;office building;diner and fast food,Coats and keys by the front door,coat hooks
+trailer park,living room,lockbox,one,,2,suburban house;apartment block;office building;main street shops,Pried open for cash and papers,cash box
+trailer park,living room,floor lamp,one,,1,suburban house;apartment block;motel,Reading light beside the recliner,
+trailer park,living room,table lamp,few,,1,suburban house;apartment block;motel,On the end tables,
+trailer park,living room,electric fireplace,one,,1,suburban house;apartment block;motel,Heater dressed up as a fireplace,
+trailer park,living room,CRT tabletop TV,one,,2,suburban house;apartment block;motel;junkyard;landfill,Old tube TV still on its stand,tube TV
+trailer park,living room,CRT console TV,one,,2,suburban house;junkyard;landfill,Furniture TV in older homes,console TV
+trailer park,living room,flat-panel TV,one,,1,suburban house;apartment block;motel;office building;landfill,Newer TV with a cracked screen,flat screen
+trailer park,living room,remote control,few,,1,suburban house;apartment block;motel,Lost in the couch cushions,remote
+trailer park,living room,VCR,one,,1,suburban house;apartment block;landfill,Under the TV,
+trailer park,living room,DVD player,one,,1,suburban house;apartment block;motel;landfill,Under the TV,
+trailer park,living room,game console,one,,1,suburban house;apartment block,Under the TV with its cords,video game console
+trailer park,living room,game controller,few,,1,suburban house;apartment block,Left on the couch,
+trailer park,living room,game cartridge,dozens,,1,suburban house;apartment block;main street shops,Stacked by the console,video game cartridge
+trailer park,living room,DVD case,dozens,,1,suburban house;apartment block;main street shops;landfill,Movies and games stacked by the TV,
+trailer park,living room,VHS tape,dozens,,1,suburban house;apartment block;landfill;main street shops,Stacks of old movies,videotape
+trailer park,living room,compact disc,dozens,,1,suburban house;apartment block;landfill;main street shops,Loose discs out of their cases,CD
+trailer park,living room,cassette tape,dozens,,1,suburban house;apartment block;landfill,Old mixtapes in a shoebox,
+trailer park,living room,vinyl record,dozens,,1,suburban house;apartment block;main street shops,Records stacked by the player,LP
+trailer park,living room,record player,one,console;portable,1,suburban house;apartment block;main street shops,Family stereo in the corner,turntable
+trailer park,living room,stereo receiver,one,,1,suburban house;apartment block;landfill,Stereo stacked on a shelf,
+trailer park,living room,bookshelf speaker,few,,1,suburban house;apartment block;office building,Pair on either side of the TV,
+trailer park,living room,tabletop radio,one,transistor;hand crank,2,suburban house;apartment block;fallout shelter;survivor camp,Last news came through it,
+trailer park,living room,camcorder,one,,1,suburban house;apartment block,Family videos of birthdays,video camera
+trailer park,living room,camera,one,instant;film;digital,1,suburban house;apartment block;main street shops,Kept on a shelf for occasions,
+trailer park,living room,desktop tower,one,,1,suburban house;apartment block;office building;school;landfill,Computer under the desk,computer tower
+trailer park,living room,CRT monitor,one,,1,suburban house;office building;school;landfill,Old monitor on the computer desk,
+trailer park,living room,flat-panel monitor,one,,1,suburban house;apartment block;office building;school,Newer monitor on the computer desk,
+trailer park,living room,computer keyboard,one,,1,suburban house;apartment block;office building;school,On the desk keyboard tray,
+trailer park,living room,computer mouse,one,,1,suburban house;apartment block;office building;school,Beside the keyboard,
+trailer park,living room,laptop,one,,1,suburban house;apartment block;office building;school,Left open on the couch,laptop computer
+trailer park,living room,tablet computer,one,,1,suburban house;apartment block;school,Kids' tablet with a cracked screen,tablet
+trailer park,living room,inkjet printer,one,,1,suburban house;apartment block;office building;landfill,On the desk beside the computer,printer
+trailer park,living room,modem,one,dial-up;cable,1,suburban house;apartment block;office building,Blinking box behind the desk,
+trailer park,living room,cordless phone,one,,1,suburban house;apartment block;office building,Base on an end table,
+trailer park,living room,smartphone,few,,1,suburban house;apartment block;office building;downtown street,Dead phone left on a cushion,cell phone
+trailer park,living room,acoustic guitar,one,,1,suburban house;apartment block;main street shops;church and cemetery,Leaning in the corner,
+trailer park,living room,electric guitar,one,,1,suburban house;apartment block;main street shops,On a stand by the amp,
+trailer park,living room,guitar amplifier,one,,1,suburban house;apartment block;main street shops,Small practice amp on the floor,amp
+trailer park,living room,guitar case,one,hard;soft,1,suburban house;apartment block;main street shops,Under the couch or behind a door,
+trailer park,living room,electric keyboard,one,,1,suburban house;apartment block;school;church and cemetery,On a stand against the wall,
+trailer park,living room,sewing machine,one,,1,suburban house;apartment block;main street shops,Set up on a folding table,
+trailer park,living room,board game box,few,,1,suburban house;apartment block;school,Stacked on a shelf,
+trailer park,living room,jigsaw piece,dozens,,1,suburban house;apartment block;school,Spilled from an unfinished puzzle,puzzle piece
+trailer park,living room,playing card,dozens,,1,suburban house;apartment block;motel;diner and fast food,Card games at the coffee table,
+trailer park,living room,dartboard,one,,1,suburban house;main street shops,Hung on the wall near the door,
+trailer park,living room,trophy,few,cup;figure column,1,suburban house;school;stadium,Bowling and sports trophies on a shelf,
+trailer park,living room,figurine,dozens,,1,suburban house;apartment block;main street shops,Lined up in the curio cabinet,knickknack
+trailer park,living room,bobblehead,few,,1,suburban house;apartment block;stadium,Lined up on the TV,
+trailer park,living room,commemorative plate,few,,1,suburban house,Collector plates on a wall rack,collector plate
+trailer park,living room,souvenir spoon,dozens,,1,suburban house,Small spoons in a wall display,
+trailer park,living room,model ship,one,,1,suburban house,Built by hand and kept on a shelf,
+trailer park,living room,trading card,dozens,,1,suburban house;apartment block;school,Sorted collection in a shoebox,
+trailer park,living room,medal,few,,1,suburban house;military base;church and cemetery,Service medal kept in a frame,
+trailer park,living room,shadow box,few,,1,suburban house;apartment block,Glass-front frame of keepsakes on the wall,display frame
+trailer park,living room,flag display case,one,,1,suburban house;church and cemetery;military base,Folded flag kept from a family funeral,memorial flag case
+trailer park,living room,pennant,few,,1,suburban house;school;stadium,Team pennant pinned to the paneling,
+trailer park,living room,picture frame,dozens,,1,suburban house;apartment block;office building,Family photos on the paneling,
+trailer park,living room,photo album,few,,1,suburban house;apartment block,Kept on the bottom shelf,
+trailer park,living room,photograph,dozens,,1,suburban house;apartment block;refugee camp,Loose photos scattered from albums,photo
+trailer park,living room,wall clock,one,cuckoo;starburst,1,suburban house;school;office building,Stopped on the wall,
+trailer park,living room,wall plaque,few,,1,suburban house;apartment block;church and cemetery,Wood sign with a saying or an award,decor sign
+trailer park,living room,mounted deer head,one,,1,suburban house;farm;main street shops,Trophy on the paneling,deer mount
+trailer park,living room,dead houseplant,few,,2,suburban house;apartment block;office building,Died when nobody watered it,
+trailer park,living room,holiday tree,one,artificial;tabletop,2,suburban house;apartment block;shopping mall,Decorations still up years later,Christmas tree
+trailer park,living room,holiday ornament,dozens,,1,suburban house;apartment block;shopping mall,Fallen off the tree,
+trailer park,living room,candle,dozens,pillar;taper;jar,2,suburban house;church and cemetery;survivor camp;refugee camp;fallout shelter,Light after the power fails,
+trailer park,living room,camp lantern,one,,2,campground;survivor camp;refugee camp;fallout shelter,Hung from the ceiling fan,lantern
+trailer park,living room,flashlight,few,,2,suburban house;survivor camp;fallout shelter;campground;military checkpoint,Kept by the front door,
+trailer park,living room,hardcover book,dozens,,1,suburban house;apartment block;school;office building,Bibles and novels on the shelf,
+trailer park,living room,paperback book,dozens,,1,suburban house;apartment block;school;main street shops,Swollen and scattered,
+trailer park,living room,comic book,dozens,,1,suburban house;apartment block;main street shops,Stacked in a box behind the couch,
+trailer park,living room,magazine,dozens,,1,suburban house;apartment block;gas station;hospital,Piled on the coffee table,
+trailer park,living room,newspaper,dozens,,1,suburban house;apartment block;downtown street,Last headlines,
+trailer park,living room,encyclopedia set,one,,1,suburban house;school,Full row on the bottom shelf,
+trailer park,living room,letter,dozens,,1,suburban house;apartment block;office building,Mail dropped inside the door,envelope
+trailer park,living room,bill,dozens,,1,suburban house;apartment block;office building,Unpaid on the coffee table,
+trailer park,living room,lottery ticket,dozens,,1,suburban house;gas station;apartment block,Scratched tickets on the end table,scratch ticket
+trailer park,living room,wall calendar,one,,2,suburban house;apartment block;office building;school,Stopped on the month it ended,
+trailer park,living room,handwritten note,few,,2,suburban house;apartment block;survivor camp;refugee camp,Note left for whoever came back,note
+trailer park,living room,certificate,few,,1,suburban house;school;office building,Framed diploma on the wall,diploma
+trailer park,living room,treadmill,one,,1,suburban house;apartment block;office building,Too heavy to move once it's in,
+trailer park,living room,exercise bike,one,,1,suburban house;apartment block;office building,Parked facing the TV,stationary bike
+trailer park,living room,weight bench,one,,1,suburban house;apartment block;school,Set up in a corner,
+trailer park,living room,barbell,one,,1,suburban house;school,Resting on the weight bench,
+trailer park,living room,dumbbell,few,,1,suburban house;apartment block;school,Under the couch,hand weight
+trailer park,living room,yoga mat,one,,1,suburban house;apartment block;school,Rolled up behind the couch,exercise mat
+trailer park,living room,pull-up bar,one,,1,suburban house;apartment block,Wedged in a doorway,
+trailer park,living room,exercise ball,one,,1,suburban house;apartment block;office building,Half deflated in a corner,stability ball
+trailer park,living room,wallet,one,,1,suburban house;apartment block;downtown street,Left on the end table,
+trailer park,living room,key ring,few,,1,suburban house;apartment block;office building;parking lot,On a hook by the front door,keys
+trailer park,living room,eyeglasses,few,,1,suburban house;apartment block;hospital,Reading glasses on the side table,glasses
+trailer park,living room,purse,one,,1,suburban house;apartment block;shopping mall,Hanging by the door,handbag
+trailer park,living room,coin,dozens,,1,suburban house;apartment block;downtown street,Down between the couch cushions,
+trailer park,living room,walker,one,,1,suburban house;hospital,Parked beside the recliner,walking frame
+trailer park,living room,wheelchair,one,,1,suburban house;hospital,By the front door ramp,
+trailer park,living room,oxygen tank,one,,1,suburban house;hospital,Home oxygen beside the recliner,oxygen cylinder
+trailer park,living room,pill bottle,dozens,,2,suburban house;apartment block;hospital;main street shops,Emptied by scavengers,prescription bottle
+trailer park,living room,pill organizer,one,,1,suburban house;apartment block;hospital,Weekly pills on the end table,pill box
+trailer park,living room,sock,dozens,,1,suburban house;apartment block;landfill,Under the couch,
+trailer park,living room,work boot,few,,1,suburban house;construction site;farm;factory,By the front door,
+trailer park,living room,ashtray,few,,1,suburban house;apartment block;motel;diner and fast food,Overflowing on the coffee table,
+trailer park,living room,cigarette butt,dozens,,1,suburban house;apartment block;gas station;parking lot;downtown street,Everywhere,
+trailer park,living room,beer bottle,dozens,,1,suburban house;apartment block;park;parking lot;landfill,Empties on the coffee table,
+trailer park,living room,drink can,dozens,,1,suburban house;apartment block;gas station;highway;parking lot;park;landfill;junkyard,Beer and soda cans everywhere,beer can;soda can
+trailer park,living room,chip bag,dozens,,1,suburban house;apartment block;gas station;parking lot;landfill,Snacks in front of the TV,
+trailer park,living room,pizza box,few,,1,suburban house;apartment block;office building;landfill,Last delivery before the end,
+trailer park,living room,lint clump,few,,1,suburban house;apartment block,Dust balls behind the couch,dust bunny
+trailer park,living room,filled trash bag,few,,2,suburban house;apartment block;downtown street;landfill;survivor camp;refugee camp;junkyard,Trash nobody took out,garbage bag
+trailer park,living room,pet bed,one,,1,suburban house;apartment block,On the floor by the couch,dog bed
+trailer park,living room,aquarium,one,,1,suburban house;apartment block;school,Dry tank on a stand,fish tank
+trailer park,living room,teddy bear,few,,2,suburban house;apartment block;refugee camp;school,Left behind,stuffed animal
+trailer park,living room,doll,few,,2,suburban house;apartment block;refugee camp;school,Left behind,
+trailer park,living room,toy car,dozens,,1,suburban house;apartment block;school;park,Under the couch,die-cast car
+trailer park,living room,exterior door,one,,2,suburban house;apartment block;motel;junkyard,Front door kicked in or hanging open,front door
+trailer park,living room,door security bar,one,,1,suburban house;apartment block;motel,Wedged under the front door knob,door brace
+trailer park,living room,curtain,few,,1,suburban house;apartment block;motel,Faded and pulled shut,
+trailer park,living room,window blind,few,,1,suburban house;apartment block;office building;motel,Bent and half hanging,mini blind
+trailer park,living room,wood paneling,few,,2,suburban house;motel;landfill,Sheets peeled loose from the wall,paneling
+trailer park,living room,area rug,one,,1,suburban house;apartment block;motel,Over worn carpet,
+trailer park,living room,glass shard,dozens,,2,suburban house;downtown street;main street shops;landfill,Broken windows and picture frames,
+trailer park,living room,ceramic shard,dozens,,2,suburban house;apartment block;landfill,Figurines and lamps knocked to the floor,
+trailer park,living room,foam chunk,few,,2,suburban house;apartment block;landfill;junkyard,Pulled from slashed cushions,
+trailer park,living room,charred paper scraps,few,,2,suburban house;survivor camp;refugee camp,Books burned for heat,
+trailer park,living room,cobweb,dozens,,2,suburban house;apartment block;warehouse;farm,In every corner of the ceiling,
+trailer park,living room,rodent nest,few,,2,suburban house;apartment block;warehouse;farm,Built inside the couch,mouse nest
+trailer park,living room,dead mouse,few,,2,suburban house;apartment block;warehouse;farm,Under the furniture,
+trailer park,living room,plywood sheet,few,,2,construction site;main street shops;survivor camp;downtown street,Boarding up the windows,
+trailer park,living room,five-gallon bucket,one,,2,suburban house;construction site;farm;survivor camp;refugee camp,Catching drips from a roof leak,
+trailer park,living room,mattress,one,,2,suburban house;apartment block;motel;landfill;survivor camp;refugee camp,Dragged out to sleep by the stove,
+trailer park,living room,food can,dozens,,2,suburban house;apartment block;supermarket;survivor camp;refugee camp;fallout shelter;landfill;campground,Eaten cold on the couch,tin can
+trailer park,living room,shell casing,dozens,,3,military checkpoint;military base;survivor camp;highway,Signs of a fight at the door,
+trailer park,living room,cardboard sign,few,,3,survivor camp;refugee camp;military checkpoint;highway,Warning taped in the front window,handwritten sign

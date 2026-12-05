@@ -1,0 +1,37 @@
+place,zone,object,scatter,variants,aftermath,elsewhere,why,also_called
+junkyard,office,cash register,one,,2,supermarket;gas station;diner and fast food;main street shops,Counter where scrap was paid out,till
+junkyard,office,steel desk,one,,1,office building;school,Yard office furniture,metal desk
+junkyard,office,filing cabinet,few,,1,office building;school;hospital;police station,Receipts and titles were filed,file cabinet
+junkyard,office,office chair,one,,2,trailer park;suburban house;office building;school,Pulled up to the steel desk,desk chair
+junkyard,office,time clock,one,,1,factory;warehouse;office building,Yard workers punched in,punch clock
+junkyard,office,cash box,few,,2,main street shops;diner and fast food;gas station,Held petty cash,
+junkyard,office,key cabinet,one,,2,motel;gas station;office building,Hung keys for the yard cars,
+junkyard,office,key ring,few,,2,trailer park;suburban house;motel;parking lot,Keys to vehicles left in the yard,keys
+junkyard,office,license plate,few,,2,parking lot;highway;office building,Tagged to wrecks in the paperwork,
+junkyard,office,ledger book,few,,1,office building;main street shops,Recorded scrap weight and buyers,
+junkyard,office,receipt book,few,,1,main street shops;gas station,Wrote receipts for scrap sales,
+junkyard,office,parts catalog,few,,1,gas station;warehouse,Looked up parts for customers,
+junkyard,office,clipboard,few,,1,office building;hospital;warehouse,Inventory tallies on the yard,
+junkyard,office,telephone,one,,2,trailer park;suburban house;office building;motel,Took parts and tow calls,phone
+junkyard,office,cb radio,one,,2,highway;gas station;military base,Called the tow truck driver,
+junkyard,office,security camera,few,,2,parking lot;gas station;office building;main street shops,Watched the gate,
+junkyard,office,calculator,few,,1,office building;school;main street shops,Totaled scrap payments,
+junkyard,office,adding machine,one,,1,office building;main street shops,Totaled scrap payments,
+junkyard,office,typewriter,one,,1,office building;school;main street shops,Typed titles and notices,
+junkyard,office,rubber stamp,few,,1,office building;main street shops,Stamped paid and void,
+junkyard,office,stapler,few,,1,office building;school,Held invoices,
+junkyard,office,desk lamp,few,,1,suburban house;office building;school,Lit the office desk,
+junkyard,office,desk fan,few,,1,suburban house;office building;motel,Cooled the metal office,
+junkyard,office,space heater,few,,2,trailer park;suburban house;survivor camp;motel,Warmed the office in winter,portable heater
+junkyard,office,window air conditioner,one,,2,trailer park;suburban house;apartment block;motel;office building,Cooled the office,window ac unit
+junkyard,office,coffee maker,one,,1,trailer park;suburban house;office building;diner and fast food;motel,Staff coffee,coffee pot
+junkyard,office,mug,few,,2,trailer park;suburban house;office building;diner and fast food,Stained desk mugs,coffee cup
+junkyard,office,gun safe,one,,2,trailer park;suburban house;police station,Locked up cash and a pistol,firearm safe
+junkyard,office,first aid kit,one,,2,trailer park;office building;school;factory,Safety wall item,medkit
+junkyard,office,wall calendar,one,,2,trailer park;suburban house;office building,Marked delivery and pickup days,calendar
+junkyard,office,bulletin board,one,,2,trailer park;school;office building;church and cemetery,Posted notices and prices,notice board
+junkyard,office,ashtray,few,,2,trailer park;suburban house;motel;diner and fast food,Smoking in the office,
+junkyard,office,cigarette butt,dozens,,1,trailer park;motel;parking lot;gas station;highway;suburban house,Smoked in the office,butt
+junkyard,office,loose paper,dozens,,2,trailer park;suburban house;office building;school;landfill,Invoices blown across the floor,scrap paper
+junkyard,office,newspaper,few,,2,trailer park;suburban house;downtown street;landfill,Piled for reading and wrapping,paper
+junkyard,office,magazine,few,,1,suburban house;office building,Waiting room magazines,

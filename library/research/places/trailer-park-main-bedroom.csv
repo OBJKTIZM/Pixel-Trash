@@ -1,0 +1,149 @@
+place,zone,object,scatter,variants,aftermath,elsewhere,why,also_called
+trailer park,main bedroom,bed frame,one,metal rail;platform;four-poster,1,suburban house;apartment block;motel;junkyard;landfill,Holds the bed off the floor,
+trailer park,main bedroom,headboard,one,wood;padded;metal,1,suburban house;apartment block;motel;landfill,Bolted to the bed frame against the wall,
+trailer park,main bedroom,mattress,one,full;queen;king,2,suburban house;apartment block;motel;landfill;survivor camp;refugee camp,Stained and slumped after years of damp,
+trailer park,main bedroom,box spring,one,,1,suburban house;apartment block;motel;landfill,Under the mattress,
+trailer park,main bedroom,dresser,one,tall chest;long low,1,suburban house;apartment block;motel;junkyard;landfill,Drawers pulled out and dumped by searchers,chest of drawers
+trailer park,main bedroom,nightstand,few,one drawer;open shelf,1,suburban house;apartment block;motel,One on each side of the bed,bedside table
+trailer park,main bedroom,vanity table,one,,1,suburban house;apartment block,Mirror and makeup table by the window,dressing table
+trailer park,main bedroom,hope chest,one,,1,suburban house;farm,Keepsakes and blankets at the foot of the bed,cedar chest;blanket chest
+trailer park,main bedroom,wall shelf,few,floating;bracketed,1,suburban house;apartment block;office building,Photos and keepsakes above the dresser,
+trailer park,main bedroom,CRT tabletop TV,one,,2,suburban house;apartment block;motel;junkyard;landfill,Set on the dresser facing the bed,tube TV
+trailer park,main bedroom,ceiling fan,one,with light kit;plain,1,suburban house;apartment block;motel,Turning over the bed in summer,
+trailer park,main bedroom,window air conditioner,one,,1,suburban house;apartment block;motel,Hanging in the bedroom window,window unit
+trailer park,main bedroom,table lamp,few,,1,suburban house;apartment block;motel,One on each nightstand,bedside lamp
+trailer park,main bedroom,night light,few,,1,suburban house;apartment block;hospital,Plugged in low by the bed,
+trailer park,main bedroom,curtain,few,blackout;sheer,1,suburban house;apartment block;motel,Pulled shut over the window,drape
+trailer park,main bedroom,curtain rod,one,,1,suburban house;apartment block;motel,Bent and hanging from one end,
+trailer park,main bedroom,wall mirror,one,dresser top;full-length,1,suburban house;apartment block;motel,On the dresser or closet door,
+trailer park,main bedroom,picture frame,dozens,tabletop;wall,1,suburban house;apartment block;office building,Family photos on every surface,
+trailer park,main bedroom,closet rod,one,,1,suburban house;apartment block;motel,Sagging under too many hangers,clothes rod
+trailer park,main bedroom,bifold door,one,,1,suburban house;apartment block,Closet door off its track,closet door
+trailer park,main bedroom,coat hanger,dozens,wire;plastic;wood,1,suburban house;apartment block;motel;main street shops,Bare on the rod after the clothes were taken,clothes hanger
+trailer park,main bedroom,over-the-door organizer,one,,1,suburban house;apartment block,Shoe pockets on the back of the closet door,over-the-door shoe rack;hanging shoe organizer
+trailer park,main bedroom,shoe rack,one,,1,suburban house;apartment block,On the closet floor,
+trailer park,main bedroom,shoebox,dozens,,1,suburban house;apartment block;main street shops;shopping mall;landfill,Stacked on the closet shelf holding papers,shoe box
+trailer park,main bedroom,garment bag,few,,1,suburban house;apartment block;motel;airport,The good suit zipped away,suit bag
+trailer park,main bedroom,hard suitcase,one,,1,suburban house;apartment block;motel;airport;landfill,Stored on the closet shelf,
+trailer park,main bedroom,rolling suitcase,one,,2,suburban house;apartment block;motel;airport;highway,Packed for leaving then left behind,
+trailer park,main bedroom,duffel bag,few,,2,suburban house;apartment block;military base;highway;refugee camp,Half-packed go bag abandoned on the bed,go bag
+trailer park,main bedroom,backpack,few,daypack;hiking pack,2,suburban house;apartment block;school;highway;refugee camp;survivor camp,Packed for the road then dropped,
+trailer park,main bedroom,purse,few,shoulder bag;clutch,1,suburban house;apartment block;shopping mall;highway,Hung on the bedpost and dumped out,handbag
+trailer park,main bedroom,storage bin,few,under-bed;stacking,1,suburban house;apartment block;warehouse;landfill,Off-season clothes under the bed,
+trailer park,main bedroom,cardboard box,few,,1,suburban house;apartment block;warehouse;landfill,Never unpacked since the move in,
+trailer park,main bedroom,laundry basket,one,,1,suburban house;apartment block,Clean clothes never folded,
+trailer park,main bedroom,clothing heap,few,,2,suburban house;apartment block;landfill;refugee camp;main street shops,Dumped from drawers by searchers,pile of clothes
+trailer park,main bedroom,loose drawer,few,,2,suburban house;apartment block;motel;office building;landfill,Pulled out and tossed on the floor,dresser drawer
+trailer park,main bedroom,clothing button,dozens,,1,suburban house;apartment block;landfill,Spilled from a jar in the dresser drawer,button
+trailer park,main bedroom,pillow,few,bed pillow;throw pillow,1,suburban house;apartment block;motel;hospital,Flattened on the bed,
+trailer park,main bedroom,pillowcase,few,,1,suburban house;apartment block;motel;hospital,Yellowed and slipping off the pillows,pillow cover
+trailer park,main bedroom,blanket,few,comforter;electric blanket;throw,1,suburban house;apartment block;motel;refugee camp,Tangled on the bed,
+trailer park,main bedroom,quilt,one,,1,suburban house;farm,Handmade and kept for years,
+trailer park,main bedroom,bedsheet,few,flat;fitted,1,suburban house;apartment block;motel;hospital,Tacked over the window or balled on the floor,bed sheet
+trailer park,main bedroom,T-shirt,dozens,short sleeve;long sleeve,1,suburban house;apartment block;landfill;refugee camp,Stuffed in drawers and on the floor,tee
+trailer park,main bedroom,tank top,few,,1,suburban house;apartment block;landfill,Summer wear in the top drawer,sleeveless shirt
+trailer park,main bedroom,button-up shirt,few,short sleeve;long sleeve,1,suburban house;apartment block;office building;landfill,Work shirts on hangers,dress shirt;flannel shirt
+trailer park,main bedroom,hoodie,few,pullover;zip-up,1,suburban house;apartment block;school;landfill,Thrown over the chair,hooded sweatshirt
+trailer park,main bedroom,sweater,few,pullover;cardigan,1,suburban house;apartment block;landfill,Folded in the bottom drawer,
+trailer park,main bedroom,jacket,few,windbreaker;suit jacket;bomber,1,suburban house;apartment block;office building;landfill,Hanging in the closet,
+trailer park,main bedroom,winter coat,few,parka;puffer,1,suburban house;apartment block;refugee camp;landfill,Heavy coats at the end of the rod,
+trailer park,main bedroom,raincoat,one,,1,suburban house;apartment block;school,Hanging in the closet,
+trailer park,main bedroom,vest,one,,1,suburban house;apartment block;farm,Layered over a shirt in cold months,puffer vest
+trailer park,main bedroom,jeans,few,,1,suburban house;apartment block;landfill,Folded on the closet shelf,
+trailer park,main bedroom,trousers,few,,1,suburban house;apartment block;office building;landfill,Work and church pants on hangers,slacks;dress pants
+trailer park,main bedroom,shorts,few,,1,suburban house;apartment block;landfill,Summer drawer,
+trailer park,main bedroom,sweatpants,few,,1,suburban house;apartment block;school;landfill,Worn around the house,
+trailer park,main bedroom,skirt,few,,1,suburban house;apartment block;landfill,Hanging in the closet,
+trailer park,main bedroom,dress,few,,1,suburban house;apartment block;landfill,Good dresses on hangers,
+trailer park,main bedroom,bathrobe,one,,1,suburban house;apartment block;motel;hospital,Hanging on the back of the door,robe
+trailer park,main bedroom,nightgown,one,,1,suburban house;apartment block;hospital,Folded under a pillow,nightdress
+trailer park,main bedroom,sneaker,few,,1,suburban house;apartment block;school;landfill,Kicked under the bed,
+trailer park,main bedroom,work boot,few,,1,suburban house;construction site;farm;factory,Muddy pair by the closet,
+trailer park,main bedroom,hiking boot,few,,1,suburban house;campground;park,On the closet floor,
+trailer park,main bedroom,cowboy boot,few,,1,suburban house;farm,Good boots on the closet floor,western boot
+trailer park,main bedroom,dress shoe,few,,1,suburban house;apartment block;office building;church and cemetery,Church shoes in their box,
+trailer park,main bedroom,high heel,few,pump;platform,1,suburban house;apartment block;shopping mall,Tangled on the closet floor,
+trailer park,main bedroom,sandal,few,,1,suburban house;apartment block;park,Summer shoes in a pile,
+trailer park,main bedroom,flip-flop,few,,1,suburban house;apartment block;park;landfill,By the bed,
+trailer park,main bedroom,slipper,few,slide;moccasin,1,suburban house;apartment block;hospital,Beside the bed,house shoe
+trailer park,main bedroom,baseball cap,few,trucker;fitted,1,suburban house;apartment block;gas station;landfill,Hung on the bedpost and closet hooks,ball cap
+trailer park,main bedroom,beanie,few,cuffed;pom-pom,1,suburban house;apartment block;school,Winter hats in a drawer,knit cap;stocking cap
+trailer park,main bedroom,cowboy hat,one,,1,suburban house;farm,Kept on the closet shelf,
+trailer park,main bedroom,straw hat,one,sun hat;western,1,suburban house;farm,Summer hat on a hook,sun hat
+trailer park,main bedroom,bucket hat,one,boonie,1,suburban house;campground,Fishing hat on the shelf,
+trailer park,main bedroom,trapper hat,one,,1,suburban house;farm,Winter hat with ear flaps,
+trailer park,main bedroom,bandana,few,,1,suburban house;farm;construction site,Folded in the top drawer,
+trailer park,main bedroom,headscarf,few,,1,suburban house;apartment block,Folded in the top drawer,
+trailer park,main bedroom,sock,dozens,crew;ankle;knee-high,1,suburban house;apartment block;landfill;refugee camp,Unmatched socks everywhere,
+trailer park,main bedroom,glove,few,,1,suburban house;apartment block;farm,Winter gloves in a drawer,
+trailer park,main bedroom,scarf,few,,1,suburban house;apartment block,Hanging in the closet,
+trailer park,main bedroom,belt,few,,1,suburban house;apartment block;landfill,Coiled on the dresser,
+trailer park,main bedroom,tie,few,,1,suburban house;apartment block;office building,Draped over the closet rod,necktie
+trailer park,main bedroom,handkerchief,few,,1,suburban house;apartment block,Folded in the top drawer,
+trailer park,main bedroom,hair clip,few,claw;barrette,1,suburban house;apartment block;school,On the dresser top,
+trailer park,main bedroom,hair tie,dozens,elastic;scrunchie,1,suburban house;apartment block;school;landfill,Lost on the nightstand and floor,ponytail holder
+trailer park,main bedroom,bobby pin,dozens,,1,suburban house;apartment block;school,Scattered in drawers and under the bed,hair pin
+trailer park,main bedroom,wig head,one,,1,suburban house;main street shops;shopping mall,Foam head holding a spare wig,wig stand;foam head
+trailer park,main bedroom,sleep mask,one,,1,suburban house;apartment block;airport;hospital,Left on the nightstand,eye mask
+trailer park,main bedroom,jewelry box,one,,1,suburban house;apartment block,Searched and emptied,
+trailer park,main bedroom,ring,few,,1,suburban house;apartment block;main street shops,Dropped from the jewelry box,
+trailer park,main bedroom,necklace,few,,1,suburban house;apartment block;main street shops,Tangled on the dresser,
+trailer park,main bedroom,bracelet,few,bangle;chain,1,suburban house;apartment block;main street shops,Missed by whoever searched the box,
+trailer park,main bedroom,earring,dozens,stud;hoop;dangle,1,suburban house;apartment block;main street shops,Single earrings lost in the carpet,
+trailer park,main bedroom,wristwatch,few,,1,suburban house;apartment block;main street shops,Left on the nightstand,watch
+trailer park,main bedroom,pocket watch,one,,1,suburban house;main street shops,An heirloom in the top drawer,
+trailer park,main bedroom,trinket dish,few,,1,suburban house;apartment block,Catches rings and coins on the dresser,ring dish;catchall tray
+trailer park,main bedroom,eyeglasses,few,,1,suburban house;apartment block;office building;hospital,Reading glasses on the nightstand,glasses;reading glasses
+trailer park,main bedroom,eyeglass case,few,hard clamshell;soft pouch,1,suburban house;apartment block;office building,Beside the glasses on the nightstand,glasses case
+trailer park,main bedroom,sunglasses,one,,1,suburban house;apartment block;gas station;highway,On the dresser top,
+trailer park,main bedroom,wallet,one,billfold;coin purse,1,suburban house;apartment block;highway;parking lot,Emptied and dropped on the bed,
+trailer park,main bedroom,banknote,few,,2,suburban house;apartment block;main street shops;office building,Cash left behind once it was worthless,bill;cash
+trailer park,main bedroom,photograph,dozens,,1,suburban house;apartment block;office building,Loose family photos in a drawer,photo
+trailer park,main bedroom,certificate,few,,1,suburban house;office building;school;church and cemetery,Birth and marriage papers in the dresser,
+trailer park,main bedroom,letter,dozens,,1,suburban house;apartment block;office building,Old letters kept in a shoebox,
+trailer park,main bedroom,handwritten note,few,,2,suburban house;apartment block;refugee camp;survivor camp,Goodbye note left on the pillow,
+trailer park,main bedroom,notebook,one,diary;spiral,1,suburban house;apartment block;school;office building,Diary hidden in the nightstand,diary
+trailer park,main bedroom,paperback book,few,,1,suburban house;apartment block;school;main street shops,Stacked on the nightstand,
+trailer park,main bedroom,hardcover book,few,,1,suburban house;apartment block;school;church and cemetery,Family bible on the nightstand,bible
+trailer park,main bedroom,rosary,one,,1,suburban house;church and cemetery;hospital,Hung on the bedpost,
+trailer park,main bedroom,lockbox,one,,2,suburban house;office building;main street shops,Pried open for cash and papers,cash box
+trailer park,main bedroom,gun safe,one,,2,suburban house;farm;main street shops,Pried open and emptied in the closet,gun cabinet
+trailer park,main bedroom,gun case,one,soft;hard,2,suburban house;farm;campground,Empty case under the bed,rifle case
+trailer park,main bedroom,ammo can,one,,3,military base;survivor camp;fallout shelter;military checkpoint,Stash under the bed,
+trailer park,main bedroom,cartridge box,few,,2,suburban house;farm;main street shops;survivor camp;military checkpoint,Empty ammo boxes in the nightstand drawer,ammo box
+trailer park,main bedroom,ammo magazine,few,,2,military checkpoint;military base;survivor camp;police station,Empty magazine left in the nightstand,magazine;clip
+trailer park,main bedroom,baseball bat,one,,2,suburban house;school;park;stadium,Kept by the bed just in case,
+trailer park,main bedroom,flashlight,one,,2,suburban house;survivor camp;fallout shelter;campground;military checkpoint,Kept in the nightstand for outages,
+trailer park,main bedroom,candle,few,pillar;taper;jar,2,suburban house;church and cemetery;survivor camp;refugee camp;fallout shelter,Light after the power failed,
+trailer park,main bedroom,pocket lighter,one,,1,suburban house;apartment block;gas station;parking lot,On the nightstand by the ashtray,lighter
+trailer park,main bedroom,ashtray,one,,1,suburban house;apartment block;motel;diner and fast food,On the nightstand,
+trailer park,main bedroom,cigarette butt,dozens,,1,suburban house;apartment block;gas station;parking lot;downtown street,Spilled from the ashtray,
+trailer park,main bedroom,drinking glass,few,,1,suburban house;apartment block;motel;diner and fast food,Water glass by the bed,
+trailer park,main bedroom,tissue box,one,,1,suburban house;apartment block;office building;hospital;motel,On the nightstand,
+trailer park,main bedroom,wastebasket,one,,1,suburban house;apartment block;office building;school;motel,Beside the nightstand,trash can
+trailer park,main bedroom,alarm clock,one,twin bell;digital,1,suburban house;apartment block;motel,On the nightstand,
+trailer park,main bedroom,clock radio,one,,1,suburban house;apartment block;motel,On the nightstand,
+trailer park,main bedroom,smartphone,one,,1,suburban house;apartment block;office building;highway;parking lot,Dead on its charger,cell phone
+trailer park,main bedroom,phone charger,few,,1,suburban house;apartment block;office building;motel,Cord hanging from the nightstand,charging cable
+trailer park,main bedroom,emergency radio,one,,2,suburban house;fallout shelter;survivor camp;refugee camp;campground,Bought for emergencies and used at the end,hand-crank radio;crank radio
+trailer park,main bedroom,AA battery,dozens,,2,suburban house;apartment block;survivor camp;fallout shelter;landfill,Dead batteries from every remote and clock,
+trailer park,main bedroom,CPAP machine,one,,1,suburban house;apartment block;hospital,Bedside breathing machine silenced by the outage,sleep apnea machine
+trailer park,main bedroom,pill bottle,few,,2,suburban house;apartment block;hospital;main street shops,Emptied from the nightstand drawer,prescription bottle
+trailer park,main bedroom,pill organizer,one,,1,suburban house;apartment block;hospital,Weekly pills on the nightstand,pill box
+trailer park,main bedroom,inhaler,few,,1,suburban house;apartment block;school;hospital;main street shops,Kept within reach of the bed,
+trailer park,main bedroom,glucose meter,one,,1,suburban house;apartment block;hospital;main street shops,Diabetes kit in the nightstand drawer,blood sugar meter
+trailer park,main bedroom,heating pad,one,,1,suburban house;apartment block;hospital,Cord trailing from under the covers,
+trailer park,main bedroom,hot water bottle,one,,2,suburban house;apartment block;refugee camp;fallout shelter,Warmth in bed after the heat went out,
+trailer park,main bedroom,hairbrush,one,,1,suburban house;apartment block;motel,On the dresser top,
+trailer park,main bedroom,perfume bottle,few,,1,suburban house;apartment block;shopping mall;main street shops,Lined up on the dresser top,cologne bottle
+trailer park,main bedroom,makeup compact,few,,1,suburban house;apartment block;shopping mall,On the vanity,
+trailer park,main bedroom,nail polish bottle,few,,1,suburban house;apartment block;shopping mall,Dried up on the vanity,
+trailer park,main bedroom,toiletry bag,one,zip pouch,1,suburban house;apartment block;motel;airport,Spilled out on the vanity,makeup bag;cosmetic bag
+trailer park,main bedroom,figurine,few,,1,suburban house;apartment block;main street shops,Knickknacks on the wall shelf,
+trailer park,main bedroom,dog tags,one,,1,suburban house;military base,Old service keepsake in the top drawer,
+trailer park,main bedroom,glass shard,dozens,,2,suburban house;downtown street;main street shops;landfill,Broken bedroom window,
+trailer park,main bedroom,mirror shard,few,,2,suburban house;apartment block;motel;landfill,From the smashed dresser mirror,
+trailer park,main bedroom,rodent nest,few,,2,suburban house;apartment block;warehouse;farm,Shredded clothes in a bottom drawer,mouse nest
+trailer park,main bedroom,plastic sheeting,one,,2,construction site;survivor camp;refugee camp,Taped over the broken window,
+trailer park,main bedroom,gas mask,one,,3,military base;military checkpoint;fallout shelter;survivor camp,Hung on the bedpost within reach,respirator
+trailer park,main bedroom,cardboard sign,one,,3,survivor camp;refugee camp;military checkpoint;highway,Help sign taped inside the window,handwritten sign

@@ -1,0 +1,146 @@
+place,zone,object,scatter,variants,aftermath,elsewhere,why,also_called
+trailer park,kids' room,bunk bed,one,twin over twin;loft,1,suburban house;apartment block;fallout shelter;military base;campground;refugee camp,Siblings sharing a small room,loft bed
+trailer park,kids' room,bed frame,one,twin;toddler;trundle;car shaped,1,suburban house;apartment block;motel;junkyard;landfill,The child's own bed,
+trailer park,kids' room,mattress,few,twin;crib,2,suburban house;apartment block;motel;landfill;survivor camp;refugee camp,Pulled to the floor to sleep on,
+trailer park,kids' room,crib,one,slatted;convertible;round,2,suburban house;apartment block;hospital;refugee camp;landfill,An empty crib says a lot,cot
+trailer park,kids' room,bassinet,one,woven;rocking,1,suburban house;apartment block;hospital,Newborn bed beside the parents' bed or crib,
+trailer park,kids' room,crib mobile,one,,1,suburban house;apartment block,Hanging over the crib,mobile
+trailer park,kids' room,changing table,one,open shelf;dresser top,1,suburban house;apartment block;landfill,Nursery diaper station,changing station
+trailer park,kids' room,playpen,one,,1,suburban house;apartment block;refugee camp,Folding play yard in the corner,play yard
+trailer park,kids' room,baby swing,one,,1,suburban house;apartment block,Wind-up seat that rocked the baby,
+trailer park,kids' room,baby bouncer,one,,1,suburban house;apartment block,Low rocking seat on the floor,bouncy seat
+trailer park,kids' room,activity gym,one,,1,suburban house;apartment block,Infant play mat with toy arches,play gym;baby play mat
+trailer park,kids' room,dresser,one,tall;low,1,suburban house;apartment block;motel;junkyard,Drawers pulled out and searched,chest of drawers
+trailer park,kids' room,nightstand,one,,1,suburban house;apartment block;motel,Beside the bed,
+trailer park,kids' room,wardrobe,one,,1,suburban house;apartment block;motel,Freestanding closet in a small room,armoire
+trailer park,kids' room,toy chest,one,lidded;bench,1,suburban house;apartment block;school,Toys piled up to the lid,toy box
+trailer park,kids' room,bookcase,one,cube storage;ladder;low,1,suburban house;apartment block;school;office building,Picture books and toy bins,cube shelf
+trailer park,kids' room,plastic drawer unit,one,rolling;tabletop,1,suburban house;apartment block;school;office building,Cheap storage for small toys,plastic drawers
+trailer park,kids' room,wall shelf,few,floating;corner,1,suburban house;apartment block;office building,Trophies and keepsakes on display,floating shelf
+trailer park,kids' room,writing desk,one,child size;computer desk,1,suburban house;apartment block;school;office building,Homework spot,desk
+trailer park,kids' room,vanity table,one,,1,suburban house;apartment block;motel,Mirror and makeup for an older child,dressing table
+trailer park,kids' room,bean bag,one,,1,suburban house;apartment block;school,Floor seat for games and reading,bean bag chair
+trailer park,kids' room,baby gate,one,pressure mounted;hardware mounted,1,suburban house;apartment block,Across the bedroom door,safety gate
+trailer park,kids' room,baby monitor,one,audio;video,1,suburban house;apartment block,On the dresser by the crib,
+trailer park,kids' room,night light,few,plug-in;tabletop,1,suburban house;apartment block;motel;hospital,Glowed by the bed every night,
+trailer park,kids' room,diaper pail,one,,1,suburban house;apartment block,Lidded can by the changing table,
+trailer park,kids' room,diaper,dozens,,2,suburban house;apartment block;refugee camp;landfill;park;highway,Stacked by the changing table or thrown out,nappy
+trailer park,kids' room,wipes tub,few,,1,suburban house;apartment block;refugee camp;supermarket,Baby wipes on the changing table,wipes container
+trailer park,kids' room,baby bottle,few,,2,suburban house;apartment block;refugee camp;hospital;supermarket,Left in the crib,
+trailer park,kids' room,sippy cup,few,,1,suburban house;apartment block;diner and fast food;refugee camp,Toddler cup rolled under the crib,
+trailer park,kids' room,pacifier,few,,1,suburban house;apartment block;refugee camp,Dropped on the floor,dummy
+trailer park,kids' room,baby rattle,few,,1,suburban house;apartment block,Infant toy in the crib,rattle
+trailer park,kids' room,stacking ring toy,one,,1,suburban house;apartment block,Classic baby toy,ring stacker
+trailer park,kids' room,shape sorter,one,,1,suburban house;apartment block;school,Toddler puzzle toy,
+trailer park,kids' room,baby bodysuit,few,,1,suburban house;apartment block;refugee camp,Folded in the dresser,creeper
+trailer park,kids' room,potty chair,one,,1,suburban house;apartment block;refugee camp,Toilet training in the corner,potty
+trailer park,kids' room,stroller,one,umbrella;jogging,2,suburban house;apartment block;shopping mall;park;refugee camp;highway,Folded behind the door,pram;buggy
+trailer park,kids' room,blanket,few,fleece;knit;baby,1,suburban house;apartment block;motel;refugee camp;survivor camp,Pulled off the bed,
+trailer park,kids' room,pillow,few,,1,suburban house;apartment block;motel;hospital,On the bed or the floor,
+trailer park,kids' room,sleeping bag,few,,2,survivor camp;refugee camp;fallout shelter;campground,Sleepovers and floor sleeping,
+trailer park,kids' room,area rug,one,round;rectangle,1,suburban house;apartment block;school,Play rug over worn carpet,play rug
+trailer park,kids' room,foam floor tile,dozens,,1,suburban house;apartment block;school;refugee camp,Interlocking play mat squares,puzzle mat
+trailer park,kids' room,teddy bear,few,plush bunny;plush dog,2,suburban house;apartment block;refugee camp;school;church and cemetery,Left behind on the bed,stuffed animal;plush toy
+trailer park,kids' room,doll,few,baby doll;fashion doll;rag doll,2,suburban house;apartment block;refugee camp;school;landfill,Left behind,
+trailer park,kids' room,dollhouse,one,,1,suburban house;apartment block;landfill,Rooms of tiny furniture,
+trailer park,kids' room,play kitchen,one,,1,suburban house;apartment block;school,Toy stove and sink against the wall,toy kitchen
+trailer park,kids' room,rocking horse,one,wood;spring mounted,1,suburban house;apartment block,Nursery toy to ride,
+trailer park,kids' room,ride-on toy car,one,push car;battery car,1,suburban house;park;junkyard;landfill,Toddler car pushed with the feet,
+trailer park,kids' room,toy car,dozens,die-cast;pull-back;remote control,1,suburban house;apartment block;school;landfill,Scattered across the floor,
+trailer park,kids' room,toy truck,few,dump truck;fire truck,1,suburban house;apartment block;park;landfill,Played with indoors and out,
+trailer park,kids' room,toy train,few,wood;battery,1,suburban house;apartment block;shopping mall,Engine and cars on the floor,
+trailer park,kids' room,toy train track,dozens,straight;curved,1,suburban house;apartment block,Pieces snapped apart on the rug,
+trailer park,kids' room,toy dinosaur,few,,1,suburban house;apartment block;school,Plastic figures in the toy bin,
+trailer park,kids' room,action figure,few,,1,suburban house;apartment block;landfill,Posed on the shelf,
+trailer park,kids' room,building block,dozens,wooden block;interlocking brick,1,suburban house;apartment block;school,Spilled from the bin,toy brick
+trailer park,kids' room,jigsaw piece,dozens,,1,suburban house;apartment block;school,Scattered from a dropped box,puzzle piece
+trailer park,kids' room,board game box,few,,1,suburban house;apartment block;school,Stacked on the closet shelf,puzzle box
+trailer park,kids' room,marble,dozens,,1,suburban house;apartment block;school;park,Spilled under the bed,
+trailer park,kids' room,yo-yo,few,,1,suburban house;school,Pocket toy in a drawer,
+trailer park,kids' room,fidget spinner,few,,1,suburban house;apartment block;school,Craze toy forgotten in a drawer,
+trailer park,kids' room,toy xylophone,one,,1,suburban house;apartment block;school,Toddler music toy,
+trailer park,kids' room,rubber ball,few,bouncy ball;playground ball;beach ball,1,suburban house;apartment block;park;school,Rolled under the bed,
+trailer park,kids' room,modeling clay tub,few,,1,suburban house;school,Dried-out clay with the lid off,play clay
+trailer park,kids' room,crayon,dozens,,1,suburban house;school;diner and fast food;apartment block,Broken bits everywhere,
+trailer park,kids' room,coloring book,few,,1,suburban house;school;diner and fast food;hospital,Half colored on the floor,
+trailer park,kids' room,easel,one,chalkboard;tabletop,1,suburban house;school,Kids' art easel,art easel
+trailer park,kids' room,kite,one,diamond;box,1,suburban house;park;campground,Kept in the closet,
+trailer park,kids' room,jump rope,one,,1,suburban house;school;park,Tangled in the toy bin,skipping rope
+trailer park,kids' room,sled,one,toboggan;saucer,1,suburban house;park;farm,Stored behind the door,sledge
+trailer park,kids' room,kick scooter,one,,1,suburban house;park;school;downtown street,Parked beside the bed,scooter
+trailer park,kids' room,tricycle,one,,1,suburban house;apartment block;park,Ridden up and down the hall,trike
+trailer park,kids' room,skateboard,one,,1,suburban house;park;downtown street;parking lot,Leaning against the wall,
+trailer park,kids' room,bike helmet,one,,1,suburban house;park;school,Hanging on the bedpost,
+trailer park,kids' room,baseball glove,one,,1,suburban house;park;school;stadium,On the closet shelf,mitt
+trailer park,kids' room,basketball,one,,1,suburban house;park;school;stadium,Under the bed,
+trailer park,kids' room,soccer ball,one,,1,suburban house;park;school;stadium,In the corner,
+trailer park,kids' room,game console,one,,1,suburban house;apartment block;landfill,Under the TV,video game console
+trailer park,kids' room,game controller,few,,1,suburban house;apartment block,Cords tangled on the floor,
+trailer park,kids' room,handheld game console,one,,1,suburban house;apartment block;school,Under the pillow,handheld
+trailer park,kids' room,game cartridge,dozens,,1,suburban house;apartment block;main street shops;landfill,Loose games by the console,
+trailer park,kids' room,disc case,dozens,,1,suburban house;apartment block;main street shops;landfill,Stacked game and movie cases,DVD case;game case
+trailer park,kids' room,CRT tabletop TV,one,,2,suburban house;apartment block;motel;junkyard;landfill,Hand-me-down TV on the dresser,tube TV
+trailer park,kids' room,laptop,one,,1,suburban house;apartment block;office building;school,School laptop on the desk,
+trailer park,kids' room,headphones,few,over-ear;earbuds,1,suburban house;apartment block;school,On the desk,earphones
+trailer park,kids' room,smartphone,one,,1,suburban house;apartment block;downtown street;school,Dead phone on the nightstand,cell phone
+trailer park,kids' room,portable cassette player,one,,1,suburban house;apartment block;landfill,Under the pillow,
+trailer park,kids' room,cassette tape,dozens,,1,suburban house;apartment block;landfill,Mixtapes and story tapes,
+trailer park,kids' room,compact disc,dozens,,1,suburban house;apartment block;landfill,Out of their cases,CD
+trailer park,kids' room,alarm clock,one,twin bell;digital,1,suburban house;apartment block;motel,On the nightstand,
+trailer park,kids' room,electric guitar,one,,1,suburban house;apartment block;main street shops,Teen's guitar against the wall,
+trailer park,kids' room,backpack,few,,1,suburban house;apartment block;school;refugee camp;survivor camp;highway,School bag by the door,schoolbag;bookbag
+trailer park,kids' room,lunchbox,one,,1,suburban house;school,School lunch box,lunch pail
+trailer park,kids' room,pencil case,few,zip pouch;box,1,suburban house;school,School supplies in the backpack,pencil box
+trailer park,kids' room,pencil,dozens,,1,suburban house;school;office building,On the desk and under it,
+trailer park,kids' room,marker,dozens,,1,suburban house;school;office building,Capless on the desk,
+trailer park,kids' room,pencil sharpener,few,handheld;electric,1,suburban house;school;office building,On the desk,
+trailer park,kids' room,eraser,few,,1,suburban house;school;office building,In the pencil case,
+trailer park,kids' room,glue stick,few,,1,suburban house;school;office building,School supply list item,
+trailer park,kids' room,scissors,few,,1,suburban house;school;office building,Safety scissors on the desk,
+trailer park,kids' room,notebook,few,spiral;composition;diary,1,suburban house;school;office building,School notes and diaries,
+trailer park,kids' room,hardcover book,dozens,picture book;board book;textbook;yearbook,1,suburban house;apartment block;school;main street shops;landfill,Shelves of picture books,
+trailer park,kids' room,paperback book,dozens,,1,suburban house;apartment block;school;main street shops,Chapter books swollen and scattered,
+trailer park,kids' room,comic book,few,,1,suburban house;apartment block;gas station;main street shops,Stacked under the bed,
+trailer park,kids' room,desk lamp,one,,1,suburban house;apartment block;school;office building,Homework light,
+trailer park,kids' room,lava lamp,one,,1,suburban house;apartment block,Teen decor on the dresser,
+trailer park,kids' room,string lights,one,,1,suburban house;apartment block;diner and fast food,Draped over the bed,fairy lights
+trailer park,kids' room,poster,few,,1,suburban house;apartment block;school;main street shops,Curling off the wall,
+trailer park,kids' room,pennant,few,,1,suburban house;school;stadium,Team pennant on the wall,
+trailer park,kids' room,corkboard,one,,1,suburban house;school;office building,Photos and tickets pinned up,bulletin board
+trailer park,kids' room,picture frame,few,,1,suburban house;apartment block;office building,Family photos on the dresser,
+trailer park,kids' room,photograph,few,,1,suburban house;apartment block;church and cemetery,Tucked in the mirror frame,photo
+trailer park,kids' room,trophy,few,,1,suburban house;school;stadium,Lined up on the shelf,
+trailer park,kids' room,medal,few,,1,suburban house;school;stadium,Hanging from the bedpost,
+trailer park,kids' room,award ribbon,few,rosette;flat,1,suburban house;school;farm,Pinned above the desk,prize ribbon
+trailer park,kids' room,music box,one,,1,suburban house;apartment block,Keepsake on the dresser,
+trailer park,kids' room,piggy bank,one,,1,suburban house;apartment block,Smashed for coins,coin bank
+trailer park,kids' room,trading card,dozens,,1,suburban house;apartment block;school;main street shops,Collection spilled from a binder,
+trailer park,kids' room,coat hanger,dozens,,1,suburban house;apartment block;motel;main street shops,Empty in the closet,
+trailer park,kids' room,T-shirt,dozens,,1,suburban house;apartment block;landfill;refugee camp,Clothes everywhere,
+trailer park,kids' room,hoodie,few,,1,suburban house;apartment block;school;landfill,Thrown on the bed,sweatshirt
+trailer park,kids' room,jeans,few,,1,suburban house;apartment block;landfill,Clothes on the floor,
+trailer park,kids' room,sock,dozens,,1,suburban house;apartment block;landfill;refugee camp,Under the bed,
+trailer park,kids' room,baseball cap,few,,1,suburban house;school;park;stadium,On the bedpost,
+trailer park,kids' room,sneaker,few,,1,suburban house;apartment block;school;landfill,Under the bed,
+trailer park,kids' room,rain boot,few,,1,suburban house;school;farm,Small pair by the closet,
+trailer park,kids' room,laundry basket,one,,1,suburban house;apartment block,Clothes never folded,
+trailer park,kids' room,storage bin,few,lidded;open,1,suburban house;apartment block;school;warehouse,Toy bins on the shelf,toy bin
+trailer park,kids' room,plastic tote,few,,1,suburban house;apartment block;warehouse;refugee camp,Outgrown clothes in the closet,
+trailer park,kids' room,rolling suitcase,one,,1,suburban house;apartment block;motel;airport;highway,Half packed on the bed,
+trailer park,kids' room,hair clip,dozens,,1,suburban house;apartment block;school,Scattered on the dresser,barrette
+trailer park,kids' room,nail polish bottle,few,,1,suburban house;apartment block;shopping mall,Lined up on the vanity,
+trailer park,kids' room,candy wrapper,dozens,,1,suburban house;apartment block;school;gas station;park;landfill,Hidden snacks under the bed,
+trailer park,kids' room,juice box,few,,1,suburban house;apartment block;school;park;landfill,Straw still in it,
+trailer park,kids' room,wastebasket,one,,1,suburban house;apartment block;school;office building;motel,Under the desk,
+trailer park,kids' room,lint clump,few,,1,suburban house;apartment block,Dust under the bed,dust bunny
+trailer park,kids' room,balloon,few,foil;latex,1,suburban house;apartment block;school;hospital;park,Deflated from the last birthday,
+trailer park,kids' room,gift box,few,,1,suburban house;apartment block;shopping mall,Unopened present on the shelf,present
+trailer park,kids' room,handwritten note,few,,2,suburban house;apartment block;school;refugee camp,Note left on the bed for whoever came back,
+trailer park,kids' room,AA battery,dozens,,1,suburban house;apartment block;office building;landfill,Pulled from every toy,
+trailer park,kids' room,flashlight,one,,2,suburban house;survivor camp;fallout shelter;campground;military checkpoint,Kept by the bed for the dark,
+trailer park,kids' room,glass shard,dozens,,2,suburban house;downtown street;main street shops;landfill,Broken window,
+trailer park,kids' room,cobweb,few,,2,suburban house;apartment block;warehouse;farm,Across the empty crib,spider web
+trailer park,kids' room,rodent nest,few,,2,suburban house;apartment block;warehouse;farm,Shredded stuffing in the toy chest,mouse nest
+trailer park,kids' room,dead mouse,few,,2,suburban house;apartment block;warehouse;farm,Vermin took over,
+trailer park,kids' room,disposable face mask,few,child size,2,hospital;school;refugee camp;supermarket;parking lot,Small masks left on the dresser,face mask
+trailer park,kids' room,gas mask,one,child size,3,military checkpoint;military base;fallout shelter;refugee camp,A child's gas mask left on the bed,

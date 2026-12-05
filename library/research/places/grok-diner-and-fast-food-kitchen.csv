@@ -1,0 +1,121 @@
+place,zone,object,scatter,variants,aftermath,elsewhere,why,also_called
+diner and fast food,kitchen,flat top grill,one,,2,supermarket;stadium,The diner's main cook surface,griddle
+diner and fast food,kitchen,charbroiler,one,,2,stadium,Char marks still on the cold grates,
+diner and fast food,kitchen,deep fryer,few,,2,supermarket;stadium,Oil still in the vats,fryer
+diner and fast food,kitchen,kitchen range,one,,2,trailer park;suburban house;supermarket,The hot side range and oven,stove;oven
+diner and fast food,kitchen,convection oven,one,,1,supermarket;school,Against the back wall,
+diner and fast food,kitchen,salamander,one,,1,stadium,Over the range for melting and finishing,cheese melter
+diner and fast food,kitchen,proofing cabinet,one,,1,supermarket,For dough and holding buns,proofer
+diner and fast food,kitchen,rotisserie oven,one,,1,supermarket,In the back for chickens,
+diner and fast food,kitchen,bakery oven,one,,1,supermarket,In the back for pies and bread,
+diner and fast food,kitchen,microwave,few,,2,trailer park;suburban house;supermarket;gas station,On a shelf over the line,
+diner and fast food,kitchen,waffle iron,few,,1,school,On the breakfast line,
+diner and fast food,kitchen,panini press,one,,1,main street shops,On the sandwich board,
+diner and fast food,kitchen,milkshake machine,one,,2,supermarket,On the fountain counter,shake mixer
+diner and fast food,kitchen,soft serve machine,one,,2,stadium;park,At the end of the fountain,
+diner and fast food,kitchen,steam table,one,,2,school;stadium;hospital,The pass and the buffet line,
+diner and fast food,kitchen,sandwich prep cooler,one,,2,supermarket,Make table on the sandwich line,make table
+diner and fast food,kitchen,heat lamp,few,,2,supermarket;stadium,Over the pass window,
+diner and fast food,kitchen,walk-in cooler,one,,1,supermarket;hospital,Behind the line for prep overflow,
+diner and fast food,kitchen,walk-in freezer,one,,1,supermarket;hospital;warehouse,Behind the line for meat and fries,
+diner and fast food,kitchen,display cooler,few,,1,supermarket;gas station;main street shops;motel,Against the wall for prepped food,reach in cooler
+diner and fast food,kitchen,chest freezer,one,,2,trailer park;suburban house;supermarket,For fries and ice cream overflow,deep freezer
+diner and fast food,kitchen,ice machine,one,,2,supermarket;gas station;stadium,In the back by the fountain,
+diner and fast food,kitchen,ice bin,one,,1,supermarket;stadium,Under the fountain and at the pass,
+diner and fast food,kitchen,dish machine,one,,2,hospital;school,In the dish pit,commercial dishwasher
+diner and fast food,kitchen,three compartment sink,one,,1,supermarket;hospital,Wash rinse and sanitize in the pit,three bay sink
+diner and fast food,kitchen,mop sink,one,,1,gas station;supermarket,In the back corner,utility sink
+diner and fast food,kitchen,kitchen sink,one,,2,trailer park;suburban house,A prep sink on the line,
+diner and fast food,kitchen,prep table,few,,1,supermarket;hospital,Work tables down the line,stainless table
+diner and fast food,kitchen,sheet pan rack,few,,1,supermarket,By the ovens and the pit,
+diner and fast food,kitchen,bakery rack,few,,1,supermarket,For bread and bun pans,
+diner and fast food,kitchen,pot rack,one,,1,suburban house,Hung over the range,
+diner and fast food,kitchen,knife rack,one,,1,suburban house,On the wall over the prep table,magnetic knife strip
+diner and fast food,kitchen,floor mixer,one,,2,supermarket,In the back for dough and batter,planetary mixer
+diner and fast food,kitchen,meat grinder,one,,2,supermarket,On a back table,
+diner and fast food,kitchen,food processor,one,,1,supermarket;suburban house,On the prep table,
+diner and fast food,kitchen,deli slicer,one,,2,supermarket,On a back table,
+diner and fast food,kitchen,can opener,one,,1,supermarket,Bolted to a prep table,table can opener
+diner and fast food,kitchen,portion scale,few,,1,supermarket,On the prep and the expo,
+diner and fast food,kitchen,kitchen thermometer,few,,1,supermarket;hospital,In the coolers and on a hook,probe thermometer
+diner and fast food,kitchen,kitchen timer,few,,1,suburban house;supermarket,On the shelf over the grill,
+diner and fast food,kitchen,order wheel,one,,2,main street shops,Over the pass,ticket wheel
+diner and fast food,kitchen,kitchen printer,few,,2,supermarket,On the line and at the expo,
+diner and fast food,kitchen,expo shelf,one,,1,stadium,Where plates waited for pickup,pass shelf
+diner and fast food,kitchen,bus cart,few,,1,stadium;hospital,Ran dirty dishes to the pit,
+diner and fast food,kitchen,bus tub,few,,2,stadium;hospital,On the line and in the pit,bussing tub
+diner and fast food,kitchen,ingredient bin,few,,2,supermarket,Flour sugar and toppings,food bin
+diner and fast food,kitchen,fryer basket,few,,2,stadium,In the fryer or on a hook,
+diner and fast food,kitchen,hotel pan,dozens,,1,supermarket;hospital;stadium,In the steam table and on racks,food pan
+diner and fast food,kitchen,sheet pan,dozens,,1,supermarket,On the racks and in the ovens,bun pan
+diner and fast food,kitchen,pie tin,few,,1,supermarket;suburban house,In the bakery racks,
+diner and fast food,kitchen,muffin tin,few,,1,supermarket;suburban house,In the bakery racks,
+diner and fast food,kitchen,aluminum pan,dozens,,2,supermarket;suburban house,Takeout and steam pans,foil pan
+diner and fast food,kitchen,cutting board,few,,1,supermarket;suburban house,On the prep tables,
+diner and fast food,kitchen,colander,few,,1,suburban house;supermarket,In the pit and on a hook,
+diner and fast food,kitchen,cooling rack,few,,1,supermarket;suburban house,Over sheet pans in the back,
+diner and fast food,kitchen,rolling pin,few,,1,suburban house;supermarket,On the bakery table,
+diner and fast food,kitchen,pot,few,,1,trailer park;suburban house,On the range and in the pit,saucepan
+diner and fast food,kitchen,frying pan,few,,1,trailer park;suburban house,On the flat top and the range,skillet
+diner and fast food,kitchen,cleaver,few,,1,supermarket,On the meat board,
+diner and fast food,kitchen,kitchen knife,few,,1,trailer park;suburban house,On the boards and in the pit,
+diner and fast food,kitchen,sharpening steel,few,,1,supermarket,Beside the knife rack,
+diner and fast food,kitchen,spatula,few,,1,suburban house;supermarket,On the grill and in a crock,
+diner and fast food,kitchen,ladle,few,,1,suburban house;supermarket,In the steam wells,
+diner and fast food,kitchen,tongs,few,,1,supermarket,On the line and at the pass,
+diner and fast food,kitchen,whisk,few,,1,suburban house;supermarket,On the prep table,
+diner and fast food,kitchen,ice cream scoop,few,,1,supermarket,At the dessert station,
+diner and fast food,kitchen,pot holder,few,,1,suburban house,On a hook by the range,oven mitt
+diner and fast food,kitchen,cutting glove,few,,1,supermarket,By the slicer,cut glove
+diner and fast food,kitchen,disposable glove box,few,,2,hospital;supermarket,On every station,glove box
+diner and fast food,kitchen,squeeze bottle,dozens,,2,supermarket,On the line and the prep,squirt bottle
+diner and fast food,kitchen,soda gun,few,,2,stadium,At the fountain and the pass,
+diner and fast food,kitchen,pre-rinse sprayer,one,,2,hospital,Over the pit sink,
+diner and fast food,kitchen,butcher paper roll,few,,1,supermarket,On the prep and expo,liner paper roll
+diner and fast food,kitchen,spray bottle,few,,1,supermarket;gas station,On every station,
+diner and fast food,kitchen,fly strip,few,,2,farm;supermarket,Over the pit and the back door,fly paper
+diner and fast food,kitchen,glue trap,few,,2,suburban house;supermarket,Along the baseboards,
+diner and fast food,kitchen,suppression pull,one,,2,factory;stadium,By the back door and the line,ansul pull
+diner and fast food,kitchen,fire extinguisher,few,,2,junkyard;gas station;fire station,By the range and the pit,
+diner and fast food,kitchen,wet floor sign,few,,1,gas station;supermarket;shopping mall,In the pit and by the sinks,
+diner and fast food,kitchen,standing mat,few,,2,gas station,Along the line and the pit,anti fatigue mat
+diner and fast food,kitchen,trash can,few,,2,trailer park;suburban house;junkyard;supermarket;gas station,At the line and in the pit,wastebasket;garbage can
+diner and fast food,kitchen,bucket,few,,2,trailer park;junkyard;gas station;supermarket,Under tables and in the pit,pail
+diner and fast food,kitchen,mop,few,,2,gas station;supermarket,In the pit corner,
+diner and fast food,kitchen,broom,few,,1,gas station;supermarket;suburban house,In the pit corner,
+diner and fast food,kitchen,squeegee,few,,1,gas station;supermarket,For the floor and the pit,
+diner and fast food,kitchen,apron,few,,2,supermarket;gas station,On hooks by the door,
+diner and fast food,kitchen,chef coat,few,,2,hospital;school,On hooks in the back,
+diner and fast food,kitchen,hair net box,one,,2,supermarket,By the back door,
+diner and fast food,kitchen,first aid kit,one,,2,trailer park;suburban house;gas station;hospital,On the wall by the door,medkit
+diner and fast food,kitchen,radio,one,,2,trailer park;gas station;supermarket,On a shelf over the line,
+diner and fast food,kitchen,box fan,one,,2,gas station;supermarket,In the back doorway,
+diner and fast food,kitchen,wall clock,one,,2,trailer park;suburban house;junkyard;supermarket;gas station,Over the pass,
+diner and fast food,kitchen,clipboard,few,,1,junkyard;gas station;office building;hospital;warehouse,On a hook by the pass,
+diner and fast food,kitchen,food sack,few,,2,supermarket;farm,In the back by the mixer,flour sack
+diner and fast food,kitchen,canned food,dozens,,2,trailer park;suburban house;supermarket;gas station,On the dry racks,tin can
+diner and fast food,kitchen,glass jar,few,,2,trailer park;suburban house;supermarket,On the dry racks,
+diner and fast food,kitchen,soda syrup box,few,,2,gas station;supermarket;stadium,Under the fountain,bag in box
+diner and fast food,kitchen,gas cylinder,few,,2,junkyard;factory,For the fountain and the beer,
+diner and fast food,kitchen,beer keg,few,,2,gas station;stadium,In the cooler,
+diner and fast food,kitchen,soup kettle,one,,2,supermarket,On the line for soups and chili,
+diner and fast food,kitchen,coffee urn,few,,1,gas station;office building;school;church and cemetery,On the back counter,
+diner and fast food,kitchen,ice scoop,few,,1,gas station;supermarket,In the ice bin,
+diner and fast food,kitchen,plate,dozens,,1,trailer park;suburban house,On the line and in the pit,dish
+diner and fast food,kitchen,bowl,dozens,,1,trailer park;suburban house,On prep and in the pit,
+diner and fast food,kitchen,mug,dozens,,2,trailer park;suburban house;gas station,In racks and in the pit,coffee cup
+diner and fast food,kitchen,drinking glass,dozens,,1,trailer park;suburban house,In racks in the pit,glass
+diner and fast food,kitchen,fork,dozens,,1,trailer park;suburban house,In the cutlery bin,
+diner and fast food,kitchen,spoon,dozens,,1,trailer park;suburban house,In the cutlery bin,
+diner and fast food,kitchen,cutlery bin,few,,1,stadium;hospital,In the pit and on the line,flatware bin
+diner and fast food,kitchen,glass rack,few,,1,stadium,In and beside the dish machine,
+diner and fast food,kitchen,towel,few,,2,trailer park;suburban house,On oven doors and on shoulders,
+diner and fast food,kitchen,trash bag,few,,2,trailer park;suburban house;junkyard;supermarket,In the cans and on the floor,garbage bag
+diner and fast food,kitchen,cardboard box,few,,2,trailer park;suburban house;junkyard;supermarket;warehouse,By the back door,carton
+diner and fast food,kitchen,milk crate,few,,1,gas station;supermarket;warehouse,In the cooler and the back,
+diner and fast food,kitchen,storage tote,few,,2,trailer park;suburban house;supermarket;warehouse,In the coolers and the pit,plastic bin
+diner and fast food,kitchen,deli container,dozens,,2,supermarket,Prep and leftover food,
+diner and fast food,kitchen,plastic wrap box,few,,1,supermarket,On the prep tables,
+diner and fast food,kitchen,foil box,few,,1,supermarket,On the prep tables,
+diner and fast food,kitchen,paper towel roll,few,,1,gas station;supermarket,At the hand sink and the line,
+diner and fast food,kitchen,soap dispenser,few,,1,gas station;supermarket,At the hand sink,

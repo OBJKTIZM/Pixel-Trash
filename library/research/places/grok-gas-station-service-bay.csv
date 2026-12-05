@@ -1,0 +1,124 @@
+place,zone,object,scatter,variants,aftermath,elsewhere,why,also_called
+gas station,service bay,vehicle lift,one,,2,junkyard;factory,Raised cars off the bay floor,car lift
+gas station,service bay,wrecked car,one,,2,trailer park;junkyard;highway;parking lot;suburban house;farm,The job that never left the bay,junk car;derelict car
+gas station,service bay,workbench,few,,1,factory;construction site;junkyard;warehouse,Main work surface along the wall,
+gas station,service bay,tool chest,few,,1,junkyard;factory;construction site,Rolled beside the lift,roller cabinet
+gas station,service bay,parts washer,one,,2,junkyard;factory,Degreased parts at the back wall,
+gas station,service bay,tire changer,one,,2,junkyard,Mounted and dismounted tires,
+gas station,service bay,wheel balancer,one,,2,junkyard,Spun wheels after a tire change,
+gas station,service bay,alignment machine,one,,2,junkyard;factory,Stood at the back of a long bay,
+gas station,service bay,brake lathe,one,,2,junkyard;factory,Resurfaced drums and rotors,
+gas station,service bay,hydraulic press,one,,2,factory;junkyard;construction site,Pressed bushings and bearings,shop press
+gas station,service bay,welder,one,,2,factory;construction site;junkyard,Welded exhaust and patches,welding machine
+gas station,service bay,waste oil tank,one,,2,junkyard;utility works;factory,Collected drained motor oil,used oil tank
+gas station,service bay,air compressor,one,,2,junkyard;construction site;warehouse;factory,Ran the impact tools,
+gas station,service bay,engine hoist,one,,2,junkyard;factory,Pulled engines in the bay,cherry picker
+gas station,service bay,engine stand,one,,2,junkyard;factory,Held a pulled engine,
+gas station,service bay,transmission jack,one,,2,junkyard,Held transmissions under the lift,
+gas station,service bay,floor jack,one,,2,junkyard;factory,Backed up the lift,
+gas station,service bay,jack stand,few,,1,trailer park;junkyard;construction site,Held the car once it was up,
+gas station,service bay,creeper,few,,1,junkyard,Rolled under cars on the lift,
+gas station,service bay,bench vise,few,,1,factory;construction site;junkyard,Bolted to the workbench,
+gas station,service bay,bench grinder,one,,1,factory;junkyard;construction site,Bolted to the workbench end,
+gas station,service bay,welding helmet,few,,1,factory;construction site;junkyard,Hung by the welder,
+gas station,service bay,battery charger,one,,2,junkyard,Sat in the corner for dead batteries,
+gas station,service bay,parts bin,dozens,,1,factory;warehouse;junkyard,Lined the back wall,
+gas station,service bay,parts counter,one,,1,junkyard;main street shops,Customers waited here for estimates,
+gas station,service bay,steel desk,one,,1,junkyard;office building;school,Service writer's desk in the bay office,metal desk
+gas station,service bay,office chair,one,,2,trailer park;suburban house;junkyard;office building;school,At the service writer's desk,desk chair
+gas station,service bay,shop stool,few,,1,factory;junkyard,Rolled up to the workbench,
+gas station,service bay,shop light,few,,2,factory;warehouse;construction site,Hung over the lift and bench,drop light
+gas station,service bay,air hose,few,,1,factory;construction site;junkyard,Dropped from the compressor reel,
+gas station,service bay,oil drain pan,few,,2,junkyard,Slid under cars to catch oil,
+gas station,service bay,oil dry pile,few,,2,warehouse;factory;utility works,One lump of absorbent on a spill,absorbent pile
+gas station,service bay,fender cover,few,,1,junkyard,Draped over fenders during work,
+gas station,service bay,fire extinguisher,few,,2,office building;school;fire station;warehouse,Hung on the bay column,
+gas station,service bay,eyewash station,one,,2,factory;hospital;utility works;supermarket,Mounted by the parts washer,
+gas station,service bay,first aid kit,one,,2,trailer park;office building;school;factory,Hung by the office door,medkit
+gas station,service bay,security camera,few,,2,parking lot;junkyard;office building;main street shops,Watched the bay doors,
+gas station,service bay,bulletin board,one,,2,trailer park;school;office building;church and cemetery,Hung work orders and inspections,notice board
+gas station,service bay,parts catalog,few,,1,junkyard;warehouse,Looked up parts at the counter,
+gas station,service bay,service manual,few,,1,junkyard,On the bench and the shelf,
+gas station,service bay,clipboard,few,,1,junkyard;office building;hospital;warehouse,Held inspections and estimates,
+gas station,service bay,diagnostic scanner,one,,2,junkyard,Plugged into later-model cars,code reader
+gas station,service bay,radio,one,,2,trailer park;suburban house;survivor camp;campground,Played on the workbench all day,
+gas station,service bay,toolbox,few,,2,trailer park;suburban house;construction site;farm,Portable box on the bench,
+gas station,service bay,impact wrench,few,,1,junkyard;factory;construction site,Hung on the air line,
+gas station,service bay,grease gun,few,,1,farm;junkyard;factory,Hung on a bench hook,
+gas station,service bay,pliers,few,,1,suburban house;construction site;junkyard,In the tool chest drawers,
+gas station,service bay,utility knife,few,,1,supermarket;warehouse;construction site,In a chest drawer and on the bench,box cutter
+gas station,service bay,tape measure,few,,1,construction site;suburban house;farm,In a chest drawer,
+gas station,service bay,welding blanket,few,,2,factory;construction site,Hung by the welder,
+gas station,service bay,exhaust pipe,few,,2,junkyard;highway,Pulled and stacked for cars in the bay,
+gas station,service bay,brake rotor,few,,2,junkyard,Pulled and waiting for a lathe,
+gas station,service bay,brake drum,few,,2,junkyard,Pulled off older cars,
+gas station,service bay,shock absorber,few,,2,junkyard;highway,Hung on a pegboard,
+gas station,service bay,drive belt,few,,1,junkyard,Pulled off and sold from hooks,serpentine belt
+gas station,service bay,radiator hose,few,,2,junkyard,Pulled off radiators in the bay,
+gas station,service bay,tire,few,,2,trailer park;junkyard;highway;parking lot;farm;landfill,Came off cars in the bay,
+gas station,service bay,wheel rim,few,,2,trailer park;junkyard;highway,Came off after tire work,
+gas station,service bay,car battery,few,,2,trailer park;junkyard;survivor camp;suburban house,Came out of dead cars,
+gas station,service bay,car radiator,few,,2,junkyard,Pulled in the bay,
+gas station,service bay,muffler,few,,2,junkyard;highway,Exhaust work leftovers,
+gas station,service bay,oil filter,dozens,,1,junkyard,Spun off into the drain pan,
+gas station,service bay,spark plug,dozens,,1,junkyard,Pulled during tune-ups,
+gas station,service bay,motor oil jug,few,,2,trailer park;junkyard,Poured at the lube bay,oil bottle
+gas station,service bay,washer fluid jug,few,,1,junkyard;supermarket,Top-offs and flushes,
+gas station,service bay,funnel,few,,1,junkyard,In the drain pan and on a hook,
+gas station,service bay,gas can,few,,2,trailer park;junkyard;suburban house;farm;survivor camp,Siphoned and stored in the bay,jerrycan
+gas station,service bay,gas cylinder,few,,2,junkyard;factory;construction site;hospital,Fed the cutting torch,
+gas station,service bay,cutting torch,one,,2,junkyard;factory;construction site,Cut rusted bolts and exhaust,oxy acetylene torch
+gas station,service bay,steel drum,few,,2,trailer park;junkyard;factory;warehouse;construction site;farm;landfill,Held parts and waste oil,oil drum;burn barrel
+gas station,service bay,bucket,few,,2,trailer park;construction site;farm,Caught drips and parts,pail
+gas station,service bay,extension cord,few,,2,trailer park;suburban house;survivor camp,Powered lights and chargers,power strip
+gas station,service bay,hammer,few,,1,trailer park;suburban house;construction site;farm,In the chest and on the bench,
+gas station,service bay,wrench,dozens,,1,junkyard;factory;construction site,In the chest and on the fender,
+gas station,service bay,socket,dozens,,1,junkyard;factory,In a rail and on the floor,
+gas station,service bay,crowbar,few,,2,trailer park;junkyard,Pried stuck parts,pry bar
+gas station,service bay,lug wrench,few,,1,trailer park;junkyard;highway,On the balancer and the floor,tire iron
+gas station,service bay,car jack,few,,2,trailer park;junkyard;highway,Backup if the lift was down,
+gas station,service bay,jumper cables,few,,2,trailer park;junkyard;highway,Hung on the charger,booster cables
+gas station,service bay,work gloves,few,,2,construction site;farm;junkyard,On the bench and the lift arms,
+gas station,service bay,ear muffs,few,,1,factory;construction site;school,Hung by the grinder and impact,
+gas station,service bay,shop rag,dozens,,2,junkyard;factory,Wiped hands and spilled oil,shop towel
+gas station,service bay,absorbent pad,dozens,,2,warehouse;factory;utility works,Laid under leaks,
+gas station,service bay,grease cartridge,few,,1,farm;junkyard,Fed the grease gun,
+gas station,service bay,hose clamp,dozens,,1,junkyard;construction site,Spilled from a parts bin,
+gas station,service bay,bolt,dozens,,1,junkyard;construction site;factory,Spilled from the bins,
+gas station,service bay,spark plug wire,few,,1,junkyard,Pulled during tune-ups,
+gas station,service bay,air filter,few,,1,junkyard,Pulled off engines in the bay,
+gas station,service bay,refrigerant machine,one,,2,junkyard;factory,Serviced car air conditioners,ac recovery machine
+gas station,service bay,oil filter crusher,one,,2,junkyard,Crushed filters before they went in the drum,
+gas station,service bay,strut compressor,one,,2,junkyard,Took apart struts on the bench,
+gas station,service bay,tire rack,few,,1,junkyard;warehouse,Stored tires along the bay wall,
+gas station,service bay,wheel chock,few,,1,junkyard;airport;rail yard,Wedged wheels when the lift was down,
+gas station,service bay,wheel dolly,few,,1,junkyard,Moved loose wheels around the bay,
+gas station,service bay,parts cart,few,,1,factory;warehouse;junkyard,Rolled parts to the lift,utility cart
+gas station,service bay,drill press,one,,1,factory;junkyard;construction site,Bolted at the end of the bench,
+gas station,service bay,drill,few,,1,construction site;suburban house;farm,In the chest and on the bench,power drill
+gas station,service bay,angle grinder,few,,1,factory;construction site;junkyard,Cut bolts and body panels,
+gas station,service bay,air ratchet,few,,1,junkyard;factory,Hung on the air line with the impact,
+gas station,service bay,torque wrench,few,,1,junkyard;factory;construction site,In a case on the bench,
+gas station,service bay,blow gun,few,,1,factory;construction site;junkyard,Hung on the air hose,air nozzle
+gas station,service bay,brake caliper,few,,2,junkyard,Pulled off during brake jobs,
+gas station,service bay,alternator,few,,2,junkyard,Pulled and waiting for a rebuild,
+gas station,service bay,starter motor,few,,2,junkyard,Pulled from no-start cars,
+gas station,service bay,carburetor,few,,2,junkyard,Rebuilt on the bench in older years,
+gas station,service bay,shop sink,one,,1,factory;construction site,Where hands and parts got washed,
+gas station,service bay,pressure washer,one,,1,construction site;farm;suburban house,Washed bays and underbodies,
+gas station,service bay,standing mat,few,,2,factory;warehouse,In front of the bench and lift,anti fatigue mat
+gas station,service bay,coveralls,few,,2,factory;construction site,Hung on a hook by the locker,
+gas station,service bay,employee locker,few,,1,factory;school;fire station;office building,Held mechanics' clothes and lunch,
+gas station,service bay,brake fluid bottle,few,,1,junkyard,On the bench during brake work,
+gas station,service bay,body filler can,few,,1,construction site;junkyard,Bodywork on the bench,
+gas station,service bay,spray gun,few,,1,construction site;factory;junkyard,Hung in the paint corner,
+gas station,service bay,buffer,one,,1,junkyard;construction site,Polished paint and headlights,polisher
+gas station,service bay,shop paper roll,one,,1,factory;warehouse,Rolled over the fenders and floor,
+gas station,service bay,multimeter,few,,1,factory;utility works,On the bench for electrical work,
+gas station,service bay,timing light,one,,1,junkyard,Used on older ignitions,
+gas station,service bay,c clamp,few,,1,construction site;factory;junkyard,Clamped patches and gaskets,
+gas station,service bay,vacuum cleaner,one,,1,trailer park;suburban house;apartment block,Sucked up chips and dry spill,vacuum
+gas station,service bay,spray paint can,few,,2,trailer park;construction site;junkyard,Cans on the bench and in a rack,aerosol can
+gas station,service bay,garden hose,few,,2,trailer park;suburban house;farm,Washed the bay floor,hose
+gas station,service bay,time clock,one,,1,junkyard;factory;warehouse;office building,Mechanics punched in by the office,punch clock
+gas station,service bay,shoe,few,,2,trailer park;suburban house;apartment block;highway;refugee camp,Kicked off by the locker,

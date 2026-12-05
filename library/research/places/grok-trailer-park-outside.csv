@@ -1,0 +1,135 @@
+place,zone,object,scatter,variants,aftermath,elsewhere,why,also_called
+trailer park,outside,wrecked pickup truck,one,,2,junkyard;highway;parking lot;farm;construction site,Parked in the yard and never moved again,
+trailer park,outside,wrecked car,one,,2,junkyard;highway;parking lot;suburban house;farm,Family car left to rust in the lot,junk car;derelict car
+trailer park,outside,fishing boat,one,,2,harbor;junkyard;suburban house;farm;campground,Weekend boat that never launched again,
+trailer park,outside,utility trailer,one,,2,junkyard;farm;construction site;highway;suburban house,Hauled junk and never left the lot,cargo trailer
+trailer park,outside,riding lawn mower,one,,2,suburban house;farm;junkyard;park,Park groundskeeping and yard upkeep,lawn tractor
+trailer park,outside,dumpster,one,,2,apartment block;parking lot;supermarket;diner and fast food;construction site;landfill,Park trash service stopped long ago,
+trailer park,outside,refrigerator,one,,2,suburban house;apartment block;motel;junkyard;landfill,Hauled outside when it stopped cooling,fridge;icebox
+trailer park,outside,sofa,one,,2,suburban house;apartment block;motel;junkyard;landfill;survivor camp,Porch couch left to the weather,couch;davenport
+trailer park,outside,chest freezer,one,,2,suburban house;farm;junkyard,Kept on the carport or porch,deep freezer
+trailer park,outside,washing machine,one,,2,suburban house;apartment block;junkyard;landfill,Laundry gear moved onto the porch,washer
+trailer park,outside,clothes dryer,one,,2,suburban house;apartment block;junkyard;landfill,Stood beside the washer outside,dryer
+trailer park,outside,water heater,one,,2,suburban house;apartment block;junkyard;landfill,Pulled out and dumped in the yard,hot water tank
+trailer park,outside,heating oil tank,one,,2,suburban house;farm;junkyard,Older trailers heated with fuel oil,oil tank
+trailer park,outside,condenser unit,one,,2,suburban house;apartment block;office building;junkyard,Outdoor half of central air,ac condenser;heat pump
+trailer park,outside,portable generator,one,,2,suburban house;construction site;campground;survivor camp;junkyard,Backup power once the grid failed,
+trailer park,outside,swing set,one,,1,park;suburban house;school,Kids lived in the park,
+trailer park,outside,kiddie pool,one,,1,suburban house;campground,Summer pool left to fill with rain,
+trailer park,outside,picnic table,one,,2,park;campground;school;suburban house;diner and fast food,Common area and yard seating,
+trailer park,outside,basketball hoop,one,,1,school;park;parking lot;suburban house,Kids' court beside the office,
+trailer park,outside,satellite dish,few,,2,suburban house;apartment block;motel;farm,Nearly every trailer had one on a pole,dish antenna
+trailer park,outside,tv antenna,few,,1,suburban house;apartment block,Aerial left leaning off the roof,aerial
+trailer park,outside,barbecue grill,one,,2,suburban house;campground;park;diner and fast food,Cookout fixture by the steps,bbq grill
+trailer park,outside,steel drum,few,,2,junkyard;factory;warehouse;construction site;farm;landfill,Burn barrel and rain catch,oil drum;burn barrel
+trailer park,outside,rain barrel,one,,2,suburban house;farm;campground,Collected roof water after taps stopped,
+trailer park,outside,wheelbarrow,one,,1,construction site;farm;suburban house;junkyard,Hauled yard and fix-it loads,
+trailer park,outside,shopping cart,one,,2,supermarket;parking lot;downtown street;junkyard;landfill;survivor camp,Stray carts drift into trailer parks,grocery cart
+trailer park,outside,lawn chair,few,,1,suburban house;park;campground;stadium,Front door seating,patio chair
+trailer park,outside,patio table,one,,1,suburban house;diner and fast food;motel,Outdoor table by the door,
+trailer park,outside,patio umbrella,one,,1,suburban house;diner and fast food;motel;park,Shade over the picnic table,
+trailer park,outside,canopy tent,one,,2,survivor camp;refugee camp;campground;park;stadium,Makeshift shelter between trailers,
+trailer park,outside,tent,one,,2,campground;survivor camp;refugee camp;park,Squatters camped between the lots,camping tent
+trailer park,outside,entry stairs,one,,1,suburban house;motel,Steps up to the trailer door,porch steps;trailer steps
+trailer park,outside,screen door,one,,1,suburban house;apartment block;farm,Hung loose on rusty hinges,storm door
+trailer park,outside,aluminum awning,one,,2,suburban house;motel;apartment block,Shade over trailer windows and doors,
+trailer park,outside,vinyl skirting panel,few,,2,,Skirting around the trailer base tore away,skirting
+trailer park,outside,cinder block,dozens,,1,construction site;suburban house;junkyard;farm,Trailer supports and homemade steps,concrete block
+trailer park,outside,jack stand,few,,1,junkyard;construction site,Held trailer frames off the ground,
+trailer park,outside,tire,few,,2,junkyard;highway;parking lot;gas station;farm;landfill,Spare and junk tires pile up,
+trailer park,outside,wheel rim,few,,2,junkyard;gas station;highway,Stripped off wrecks and trailers,
+trailer park,outside,trailer hitch,few,,2,junkyard;highway;construction site;farm,Left behind when trailers were scrapped,hitch
+trailer park,outside,car engine,one,,2,junkyard;gas station;factory,Hobby mechanic left it in the yard,
+trailer park,outside,mailbox,few,,2,suburban house;apartment block;main street shops,Mail stopped and boxes got dented,letterbox
+trailer park,outside,flagpole,one,,1,school;parking lot;suburban house;main street shops,Stood in front of the park office,
+trailer park,outside,flag,few,,2,suburban house;main street shops;police station;military base;school,Frayed flag outlived the collapse,
+trailer park,outside,utility pedestal,few,,2,campground;rail yard;utility works,Hookups at each lot,
+trailer park,outside,electric meter,few,,2,suburban house;apartment block;farm,Meter bases stripped for copper,
+trailer park,outside,utility pole,one,,2,highway;utility works;farm;downtown street,Lines and poles went down,telephone pole
+trailer park,outside,yard light,few,,2,parking lot;campground;farm,Park lighting went dark,security light
+trailer park,outside,street sign,few,,1,highway;downtown street;parking lot,Marked the park lanes,road sign
+trailer park,outside,entrance sign,one,,2,campground;park;main street shops,Park name board at the gate,park sign
+trailer park,outside,bulletin board,one,,2,school;office building;church and cemetery,Rent rules and notices by the office,notice board
+trailer park,outside,payphone,one,,2,gas station;parking lot;highway;main street shops,Office phone for residents without service,pay phone
+trailer park,outside,vending machine,one,,2,office building;school;gas station;motel;stadium,Soda machine outside the office,
+trailer park,outside,golf cart,one,,2,park;campground;airport,Park manager's runabout,
+trailer park,outside,park bench,one,,2,park;school;downtown street,Seating by the office,
+trailer park,outside,life ring,one,,1,harbor;park,Pool decoration by the fence,life preserver
+trailer park,outside,plastic slide,one,,1,park;suburban house,Kid yard toy,
+trailer park,outside,tricycle,one,,1,suburban house;apartment block,Left where the kid dropped it,trike
+trailer park,outside,bicycle,few,,1,suburban house;apartment block;downtown street;school,Cheap transport after cars failed,bike
+trailer park,outside,wagon,one,,1,suburban house;farm;park,Hauled loads and kids,
+trailer park,outside,dog house,one,,1,suburban house;farm,Guard dog shelter,doghouse
+trailer park,outside,dog chain,few,,2,suburban house;farm,Chain still staked in the dirt,
+trailer park,outside,garden hose,few,,2,suburban house;farm,Hose across the lot,hose
+trailer park,outside,clothesline,one,,1,suburban house;campground;farm,Laundry was hung outside,
+trailer park,outside,garden gnome,few,,1,suburban house,Yard ornament by the steps,lawn gnome
+trailer park,outside,plastic flamingo,few,,1,suburban house,Trailer park classic,lawn flamingo
+trailer park,outside,bird feeder,few,,1,suburban house;park,Hung from porch rails,
+trailer park,outside,flower pot,few,,2,suburban house,Porch decoration long dried out,planter
+trailer park,outside,potted plant,few,,2,suburban house;apartment block;office building,Dead plant left on the steps,houseplant
+trailer park,outside,doormat,few,,1,suburban house;apartment block;motel,At every door,welcome mat
+trailer park,outside,shovel,few,,1,construction site;suburban house;farm,Yard tool and grave digger,spade
+trailer park,outside,rake,few,,1,suburban house;farm,Yard tool leaning on the wall,
+trailer park,outside,axe,few,,2,suburban house;farm;campground;survivor camp,Firewood after heating failed,
+trailer park,outside,firewood log,dozens,,2,suburban house;farm;campground;survivor camp,Chopped for stoves,log
+trailer park,outside,ladder,few,,1,suburban house;construction site;farm;fire station,Roof repairs on old trailers,
+trailer park,outside,sawhorse,few,,1,construction site;suburban house,Home repair work,
+trailer park,outside,string trimmer,one,,1,suburban house;park,Lawn upkeep,weed eater
+trailer park,outside,fence post,dozens,,2,farm;construction site;suburban house,Lot fences fell,
+trailer park,outside,fence panel,few,,2,construction site;suburban house;farm,Dividers between the lots,
+trailer park,outside,metal gate,one,,2,farm;construction site;factory;warehouse;junkyard,Park entrance and lot gates,
+trailer park,outside,padlock,few,,2,suburban house;warehouse;junkyard,Locks cut open or rusted shut,
+trailer park,outside,chain,few,,2,junkyard;construction site;farm,Chained gates and dogs,
+trailer park,outside,wire coil,few,,2,farm;construction site;junkyard,Fencing and scavenged cable,
+trailer park,outside,pipe,dozens,,1,construction site;junkyard;suburban house,Plumbing scraps from repairs,
+trailer park,outside,drain hose,few,,2,campground;junkyard,Sewer hose from trailer hookups,sewer hose
+trailer park,outside,gutter,few,,1,suburban house,Roof gutters fell loose,rain gutter
+trailer park,outside,sheet metal,few,,2,construction site;junkyard;factory;farm,Patched roofs and fences,
+trailer park,outside,traffic cone,few,,2,highway;construction site;parking lot;gas station,Marked park speed zones,
+trailer park,outside,milk crate,few,,1,supermarket;downtown street,Seats and storage,
+trailer park,outside,wooden crate,few,,1,farm;warehouse;supermarket,Storage and kindling,
+trailer park,outside,rope,few,,2,harbor;farm;campground,Tie downs and clotheslines,
+trailer park,outside,paint can,few,,1,construction site;suburban house;warehouse,Touch up paint for old siding,
+trailer park,outside,charcoal bag,few,,1,suburban house;campground,Barbecue supply,
+trailer park,outside,plastic bag,dozens,,2,supermarket;suburban house;downtown street;landfill;highway,Blown across the yard,grocery bag
+trailer park,outside,motor oil jug,few,,2,gas station;junkyard,Car care by the carport,oil bottle
+trailer park,outside,jumper cables,few,,2,gas station;junkyard;highway,Dead cars kept getting jumped,booster cables
+trailer park,outside,car jack,few,,2,gas station;junkyard;highway,Roadside and yard repairs,
+trailer park,outside,lug wrench,few,,1,gas station;highway;junkyard,Tire changes,tire iron
+trailer park,outside,hubcap,few,,2,junkyard;highway;parking lot;gas station,Fell off wrecks in the lot,wheel cover
+trailer park,outside,dead dog,one,,3,junkyard;farm,Chained dog died when people left,
+trailer park,outside,dead bird,few,,3,suburban house;farm;park,Died on the porch and yard,
+trailer park,outside,trash can,few,,2,suburban house;apartment block;office building;diner and fast food,Cans left on the lot edge,wastebasket;garbage can
+trailer park,outside,solar panel,one,,3,suburban house;farm;survivor camp,Survivors rigged power from it,
+trailer park,outside,extension cord,few,,2,suburban house;survivor camp,Ran power between trailers,power strip
+trailer park,outside,can alarm,few,,3,survivor camp,Warning against intruders,tripwire cans
+trailer park,outside,cardboard sign,few,,3,survivor camp;highway;parking lot,Handmade warnings and offers,
+trailer park,outside,trash bag,dozens,,2,suburban house;apartment block;landfill;survivor camp,Left full when pickup stopped,garbage bag
+trailer park,outside,tarp,few,,3,construction site;survivor camp;campground;farm,Patched roofs and sheltered gear,tarpaulin
+trailer park,outside,plywood sheet,few,,3,suburban house;construction site;survivor camp,Boarded broken windows,boarding
+trailer park,outside,pallet,few,,2,warehouse;construction site;farm;landfill,Walkways and burn fuel,skid
+trailer park,outside,cardboard box,dozens,,2,suburban house;apartment block;warehouse;landfill,Boxes rotting by the dumpster,carton
+trailer park,outside,bucket,few,,2,suburban house;construction site;farm;survivor camp,Water hauling and leaks,pail
+trailer park,outside,gas can,few,,2,gas station;suburban house;farm;survivor camp,Fuel hoarded and drained,jerrycan
+trailer park,outside,propane cylinder,few,,2,suburban house;campground;farm;survivor camp,Trailers ran on bottled gas,propane tank
+trailer park,outside,car battery,few,,2,junkyard;survivor camp;suburban house,Dragged out to run lights,
+trailer park,outside,cooler,few,,2,campground;suburban house;stadium;farm;survivor camp,Kept food cool when power died,ice chest
+trailer park,outside,mattress,few,,2,suburban house;apartment block;motel;junkyard;landfill;survivor camp;refugee camp,Dragged outside to dry or dump,
+trailer park,outside,armchair,few,,2,suburban house;apartment block;motel;junkyard;landfill,Porch seating left to the weather,easy chair
+trailer park,outside,television,one,,2,suburban house;apartment block;motel;landfill,Dumped outside when it stopped working,tv;set
+trailer park,outside,window air conditioner,few,,2,suburban house;apartment block;motel;office building,Dropped out of trailer windows,window ac unit
+trailer park,outside,clothing pile,few,,2,suburban house;apartment block;refugee camp,Looted clothes dumped on the lot,
+trailer park,outside,shoe,few,,2,suburban house;apartment block;highway;refugee camp,Single shoes in the grass,
+trailer park,outside,doll,few,,2,suburban house;apartment block,Kids' toys outside,
+trailer park,outside,toy truck,few,,1,suburban house;apartment block,Kids' toys outside,
+trailer park,outside,newspaper,dozens,,2,suburban house;downtown street;landfill,Delivered and never picked up,paper
+trailer park,outside,beer can,dozens,,2,suburban house;gas station;park;landfill;campground,Party leftovers around the lot,
+trailer park,outside,glass bottle,few,,2,suburban house;diner and fast food;landfill,Party leftovers around the lot,
+trailer park,outside,plastic bottle,dozens,,2,suburban house;supermarket;landfill;highway,Blown along the lanes,
+trailer park,outside,food wrapper,dozens,,2,suburban house;gas station;survivor camp;landfill,Eaten and dropped outside,
+trailer park,outside,cigarette butt,dozens,,1,suburban house;motel;parking lot;gas station;highway,Smoked outside and left,butt
+trailer park,outside,shell casing,few,,3,police station;military base;military checkpoint;highway;survivor camp,Someone defended the lot,brass;spent cartridge
+trailer park,outside,glass shard,few,,2,suburban house;main street shops;junkyard;downtown street,Broken windows and bottles,broken glass
+trailer park,outside,dead rat,few,,3,junkyard;landfill;suburban house;warehouse,Vermin around the dumpster,rat carcass
+trailer park,outside,pet bowl,few,,1,suburban house;apartment block,Left by the porch steps,dog bowl

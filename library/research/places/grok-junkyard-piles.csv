@@ -1,0 +1,17 @@
+place,zone,object,scatter,variants,aftermath,elsewhere,why,also_called
+junkyard,piles,crushed car cube,few,,2,factory;landfill,Crusher output ready for hauling,car cube
+junkyard,piles,metal bale,few,,2,factory;landfill;warehouse,Baled scrap ready for shipping,
+junkyard,piles,cardboard bale,few,,2,supermarket;warehouse;landfill,Baled recyclables waiting for pickup,
+junkyard,piles,carpet roll,few,,1,suburban house;construction site;warehouse,Torn out of houses and dumped,
+junkyard,piles,shingle bundle,few,,1,construction site;suburban house,Roofing scrap and surplus,
+junkyard,piles,cement bag,few,,1,construction site;farm;warehouse,Stock left in the weather,
+junkyard,piles,sandbag,dozens,,2,military checkpoint;military base;construction site;utility works,Barricades and flood defense,
+junkyard,piles,foam block,few,,1,suburban house;warehouse,Cut from seats and sofas,
+junkyard,piles,slag chunk,few,,2,factory;utility works,Melted metal waste,
+junkyard,piles,concrete chunk,few,,2,construction site;landfill,Demolition fragments dumped here,
+junkyard,piles,mattress,few,,2,trailer park;suburban house;apartment block;motel;landfill;survivor camp,Dumped into piles,
+junkyard,piles,insulation clump,few,,2,trailer park;suburban house;construction site,Torn from walls,fiberglass batt
+junkyard,piles,clothing pile,few,,2,trailer park;suburban house;apartment block;refugee camp,Dumped from bins,
+junkyard,piles,trash bag,few,,2,trailer park;suburban house;apartment block;landfill;survivor camp,Dumped in lumps,garbage bag
+junkyard,piles,broken board,few,,2,trailer park;suburban house;construction site,Lumber scrap,scrap wood
+junkyard,piles,wire coil,few,,2,trailer park;farm;construction site,Stripped wire,

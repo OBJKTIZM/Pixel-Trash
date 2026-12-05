@@ -1,0 +1,112 @@
+place,zone,object,scatter,variants,aftermath,elsewhere,why,also_called
+supermarket,office,conference table,one,,1,office building;police station;school;hospital,Leftover from a vendor meeting,meeting table
+supermarket,office,steel desk,one,,1,junkyard;gas station;office building;school,Manager and cash office desk,metal desk
+supermarket,office,computer desk,one,,1,trailer park;suburban house;apartment block;office building;school,Held the office computer,
+supermarket,office,credenza,one,,1,office building;police station;school,Sat against the back wall,low cabinet
+supermarket,office,office partition,few,,2,office building;school;police station,Split the cash office from desks,partition screen
+supermarket,office,photocopier,one,,1,office building;police station;school;hospital,Sat in the corner by the mail,copier
+supermarket,office,water cooler,one,,2,office building;school;hospital;police station,Stood in the corner for staff,bottle cooler
+supermarket,office,bookshelf,few,,1,trailer park;suburban house;junkyard;office building;school,Held manuals and old ledgers,bookcase
+supermarket,office,filing cabinet,few,,1,junkyard;office building;school;hospital;police station,Held personnel and vendor files,file cabinet
+supermarket,office,floor safe,one,,2,gas station;junkyard,Held the deposit and change fund,
+supermarket,office,mail cart,one,,1,office building;hospital;school,Parked in the hall with leftover mail,mail cage
+supermarket,office,office chair,few,,2,trailer park;suburban house;junkyard;office building;school,At the desks and cash window,desk chair
+supermarket,office,visitor chair,few,,1,office building;hospital;police station;school,Against the wall by the door,guest chair
+supermarket,office,coat rack,one,,1,office building;diner and fast food;motel;school,By the office door,coat tree
+supermarket,office,umbrella stand,one,,1,office building;motel;downtown street,By the office door,
+supermarket,office,recycling bin,one,,2,office building;school;hospital,Paper bin beside the shredder,recycle bin
+supermarket,office,trash can,one,,2,trailer park;suburban house;junkyard;gas station,Under the desk and by the door,wastebasket;garbage can
+supermarket,office,cardboard box,few,,2,trailer park;suburban house;junkyard;warehouse,Held old records and forms,carton
+supermarket,office,file box,few,,2,office building;police station;school,Stored closed years of files,file carton
+supermarket,office,desktop computer,few,,2,trailer park;suburban house;apartment block;office building;school,On the manager and bookkeeper desks,pc
+supermarket,office,computer monitor,few,,2,trailer park;suburban house;apartment block;office building;school,On the office desks,screen
+supermarket,office,office printer,one,,2,office building;police station;school,Lights dead beside the desk,printer
+supermarket,office,fax machine,one,,2,office building;police station;school,Still waiting for a last page,fax
+supermarket,office,paper shredder,one,,2,office building;police station;school,Strips piled under the machine,shredder
+supermarket,office,currency counter,one,,2,police station;office building;gas station,Mid count when they left,bill counter
+supermarket,office,coin counter,one,,2,police station;gas station;main street shops,Coins still in the hopper,coin sorter
+supermarket,office,postage meter,one,,2,office building;police station;school,Sat on the mail bench,postage machine
+supermarket,office,laminator,one,,1,office building;school;police station,Used for signs and badges,pouch laminator
+supermarket,office,overhead projector,one,,2,school;office building;church and cemetery,Left from a training meeting,transparency projector
+supermarket,office,projector screen,one,,2,school;office building;stadium,Pulled down on the back wall,pull down screen
+supermarket,office,security monitor,one,,2,gas station;junkyard;police station,Showed the floor and cash office,surveillance monitor
+supermarket,office,security dvr,one,,2,police station;office building;gas station,Sat under the monitor stack,dvr
+supermarket,office,defibrillator,one,,2,hospital;school;office building;stadium,Hung on the wall by the door,aed
+supermarket,office,battery backup,one,,2,office building;school;police station,Under the desk by the computer,backup power unit
+supermarket,office,network router,one,,2,office building;suburban house;apartment block;school,On the shelf behind the computer,ethernet router
+supermarket,office,modem,one,,2,office building;suburban house;apartment block,Beside the router,cable modem
+supermarket,office,cash register,one,,2,junkyard;gas station;diner and fast food,On the cash office counter,till
+supermarket,office,cash drawer,few,,2,gas station;main street shops;diner and fast food,Sitting on the desk after a pull,till drawer
+supermarket,office,cash box,few,,2,junkyard;gas station,Held the till change fund,
+supermarket,office,money bag,few,,2,gas station;police station;office building,For the daily bank deposit,bank bag
+supermarket,office,key cabinet,one,,2,junkyard;gas station,Held store and register keys,
+supermarket,office,time clock,one,,1,junkyard;factory;warehouse;office building;gas station,Staff punched in by the door,punch clock
+supermarket,office,time card rack,one,,1,factory;office building;warehouse,Held time cards by the clock,
+supermarket,office,alarm keypad,one,,2,office building;police station;gas station;main street shops,By the door to the sales floor,
+supermarket,office,intercom,one,,2,office building;school;hospital;factory,By the door to the floor,
+supermarket,office,paging microphone,one,,2,school;stadium;factory,Called cashiers to the office,pa microphone
+supermarket,office,whiteboard,one,,2,office building;school;police station,Schedule still half erased,dry erase board
+supermarket,office,bulletin board,one,,2,trailer park;school;office building;church and cemetery,Posted schedules and memos,notice board
+supermarket,office,workplace poster,few,,2,office building;factory;warehouse;school,Labor law and safety postings,labor poster
+supermarket,office,motivational poster,few,,2,office building;school,Hung over the desks,
+supermarket,office,evacuation map,one,,2,office building;school;hospital,Posted by the office door,escape map
+supermarket,office,floor plan,one,,2,office building;factory;warehouse,Showed exits and cooler rooms,store plan
+supermarket,office,award plaque,few,,2,office building;school;police station,Employee of the month still hanging,
+supermarket,office,security camera,few,,2,junkyard;gas station;police station,Covered the door and cash desk,
+supermarket,office,telephone,few,,2,trailer park;suburban house;junkyard;office building;school,On the desk and the wall,phone
+supermarket,office,laptop,one,,2,trailer park;suburban house;apartment block;office building;school,On the manager's desk,notebook computer
+supermarket,office,calculator,few,,1,junkyard;gas station;office building,On the cash desk,
+supermarket,office,adding machine,one,,1,junkyard;office building;school,On the bookkeeper's desk,
+supermarket,office,typewriter,one,,1,junkyard;office building;school,Pushed to the back of a credenza,
+supermarket,office,dictation machine,one,,2,office building;police station;school,On a back shelf in a box,
+supermarket,office,postage scale,one,,1,office building;police station,Next to the outgoing mail,mail scale
+supermarket,office,computer keyboard,few,,2,office building;school;police station,On the desks,
+supermarket,office,computer mouse,few,,2,office building;school;police station,Beside the keyboards,
+supermarket,office,headset,few,,2,office building;police station;school,Hanging on the phone,phone headset
+supermarket,office,walkie talkie,few,,2,police station;fire station;construction site;warehouse,For managers on the floor,two way radio
+supermarket,office,megaphone,one,,2,school;police station;stadium,On top of the file cabinet,bullhorn
+supermarket,office,desk lamp,few,,1,trailer park;suburban house;junkyard;office building;school,On the desks,
+supermarket,office,desk clock,few,,2,office building;school;police station,On the manager's desk,
+supermarket,office,nameplate,few,,2,office building;police station;school,Still on the manager's desk,desk plate
+supermarket,office,letter tray,few,,1,office building;police station;school,In and out mail on the desk,in out tray
+supermarket,office,desk organizer,few,,1,office building;school,At the back of the desk,
+supermarket,office,desk blotter,few,,1,office building;school,Under the desk mess,desk pad
+supermarket,office,clipboard,few,,1,junkyard;gas station;office building;hospital;warehouse,Held counts and schedules,
+supermarket,office,binder,dozens,,2,office building;school;police station,Vendor and policy files on the shelf,
+supermarket,office,expanding file,few,,2,office building;police station;school,Held receipts and tax copies,accordion file
+supermarket,office,paper ream,few,,1,office building;school,Beside the printer,copy paper
+supermarket,office,toner cartridge,few,,2,office building;school,Beside the copier,
+supermarket,office,file folder,dozens,,1,office building;police station;school,Dumped from a drawer,manila folder
+supermarket,office,envelope,dozens,,1,office building;police station;school,In the mail tray and on the desk,
+supermarket,office,legal pad,few,,1,office building;school;police station,On the desks,yellow pad
+supermarket,office,sticky note pad,few,,1,office building;school,Stuck to monitors and folders,
+supermarket,office,visitor log,one,,2,office building;hospital;police station,On the counter by the door,guest log
+supermarket,office,checkbook,few,,2,office building;police station,In the cash office drawer,
+supermarket,office,ledger book,few,,1,junkyard;office building;school,On the bookkeeper's desk,
+supermarket,office,time card,dozens,,2,factory;office building;warehouse,Still in the rack by the clock,
+supermarket,office,card file,one,,2,office building;police station;school,On the bookkeeper's desk,rotary card file
+supermarket,office,rubber stamp,few,,1,junkyard;gas station;office building,For invoices and deposits,
+supermarket,office,date stamp,few,,1,office building;police station,On the blotter,
+supermarket,office,ink pad,few,,1,office building;school,Beside the stamps,
+supermarket,office,stapler,few,,1,junkyard;gas station;office building,On every desk,
+supermarket,office,staple remover,few,,1,office building;school,Sat under a pile of papers,
+supermarket,office,hole punch,few,,1,office building;school,On the mail bench,
+supermarket,office,scissors,few,,1,office building;school;suburban house,In a cup on the desk,
+supermarket,office,pen cup,few,,1,office building;school,On every desk,pencil cup
+supermarket,office,employee badge,few,,2,office building;hospital;school,Left on the desk,id badge
+supermarket,office,lanyard,few,,2,office building;hospital;school,On hooks and on the desk,
+supermarket,office,mouse pad,few,,1,office building;school,Under the mice,
+supermarket,office,ethernet cable,few,,2,office building;school,Hanging off the desks,patch cable
+supermarket,office,panic button,one,,2,police station;gas station;main street shops,Under the cash office desk,holdup button
+supermarket,office,padlock,few,,2,trailer park;junkyard;gas station,On the safe and the key cabinet,
+supermarket,office,key ring,few,,2,trailer park;suburban house;junkyard;gas station,In the key cabinet and on the desk,keys
+supermarket,office,coffee maker,one,,1,trailer park;suburban house;gas station;office building,In the corner of the office,coffee pot
+supermarket,office,electric kettle,one,,1,office building;school;suburban house,Beside the coffee maker,
+supermarket,office,pitcher,few,,1,office building;diner and fast food;school,By the water cooler,water pitcher
+supermarket,office,candy dish,few,,1,office building;diner and fast food;school,On the counter by the door,
+supermarket,office,trophy,few,,2,school;office building;stadium,A sales contest prize on the shelf,
+supermarket,office,fallen ceiling tile,few,,2,office building;school;hospital,Dropped onto a desk,drop ceiling tile
+supermarket,office,loose paper,dozens,,2,trailer park;suburban house;junkyard;gas station,All over the desks and floor,scrap paper
+supermarket,office,letter,few,,2,trailer park;suburban house;junkyard,In the mail and on the desk,mail
+supermarket,office,fire blanket,one,,1,factory;school;hospital,In a cabinet by the door,
+supermarket,office,wall clock,one,,2,trailer park;suburban house;junkyard;gas station,On the wall over the desk,

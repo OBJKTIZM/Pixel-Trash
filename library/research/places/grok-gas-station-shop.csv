@@ -1,0 +1,149 @@
+place,zone,object,scatter,variants,aftermath,elsewhere,why,also_called
+gas station,shop,checkout counter,one,,1,supermarket;diner and fast food;main street shops;motel,Clerk stood here to take payment,
+gas station,shop,display cooler,few,,1,supermarket;diner and fast food;main street shops;motel,Held cold drinks and sandwiches,reach in cooler
+gas station,shop,novelty freezer,one,,1,supermarket;diner and fast food,Held ice cream novelties,
+gas station,shop,fountain machine,one,,1,diner and fast food;supermarket;stadium,Poured fountain drinks at the counter,soda fountain
+gas station,shop,coffee urn,one,,1,diner and fast food;office building;school;church and cemetery,Kept coffee going all night,
+gas station,shop,cappuccino machine,one,,1,diner and fast food;supermarket,Sat beside the coffee urn,
+gas station,shop,hot dog roller,one,,1,diner and fast food;stadium,Cooked roller dogs by the window,
+gas station,shop,pie warmer,one,,1,diner and fast food,Kept burritos and pies hot,food warmer
+gas station,shop,atm,one,,3,supermarket;shopping mall;office building;downtown street,Worthless cash machine by the door,cash machine
+gas station,shop,lottery machine,one,,2,supermarket;main street shops;diner and fast food,Printed tickets that no longer matter,lotto terminal
+gas station,shop,money order machine,one,,2,supermarket;main street shops;office building,Wired cash and printed money orders,wire transfer kiosk
+gas station,shop,cigarette cabinet,one,,2,supermarket;main street shops,Locked smokes over the clerk's head,tobacco cabinet
+gas station,shop,merchandise shelf,few,,1,supermarket;main street shops;shopping mall;diner and fast food,Held snacks and auto supplies,
+gas station,shop,pegboard rack,few,,1,supermarket;main street shops;warehouse,Held blister packs and auto parts,
+gas station,shop,magazine rack,one,,1,supermarket;main street shops;school,"Sold maps, tabloids and manuals",
+gas station,shop,postcard rack,one,,1,main street shops;motel,Tourist cards by the door,
+gas station,shop,prepaid card rack,one,,2,supermarket;main street shops,Phone cards and gift cards went dead,
+gas station,shop,counter display rack,few,,1,supermarket;diner and fast food;main street shops,Tempted buyers at the register,impulse rack
+gas station,shop,scratch ticket dispenser,one,,2,supermarket;main street shops,Held books of scratch tickets,
+gas station,shop,gumball machine,one,,2,supermarket;diner and fast food;school,Stood by the door for loose change,bulk candy machine
+gas station,shop,floor safe,one,,2,supermarket;main street shops;office building,Held the day's cash under the counter,
+gas station,shop,security mirror,few,,1,supermarket;main street shops;shopping mall;warehouse,Let the clerk watch the aisles,convex mirror
+gas station,shop,security monitor,one,,2,supermarket;office building;police station;warehouse,Sat under the counter cameras,surveillance monitor
+gas station,shop,menu board,one,,2,diner and fast food;supermarket,Listed coffee and roller-grill prices,
+gas station,shop,flip sign,one,,1,diner and fast food;main street shops;motel;supermarket,Hung in the door glass,
+gas station,shop,exit sign,few,,1,supermarket;office building;school;hospital,Over the front and back doors,
+gas station,shop,emergency light,few,,2,supermarket;office building;school;hospital,Over the exits for power cuts,
+gas station,shop,door chime,one,,1,main street shops;diner and fast food,Rang when the door opened,
+gas station,shop,cash register,one,,2,supermarket;junkyard;diner and fast food;main street shops,Sat on the checkout counter,till
+gas station,shop,counter stool,few,,2,diner and fast food;main street shops,Clerk and regulars sat at the counter,
+gas station,shop,sneeze guard,one,,1,supermarket;diner and fast food;school,Over the hot dogs and condiments,
+gas station,shop,paper cup dispenser,few,,1,diner and fast food;office building;school,Held fountain and coffee cups,
+gas station,shop,lid rack,one,,1,diner and fast food;supermarket,Beside the fountain machine,
+gas station,shop,straw dispenser,one,,1,diner and fast food;supermarket;school,Beside the lids,
+gas station,shop,napkin dispenser,few,,1,diner and fast food;supermarket,At the condiment station,
+gas station,shop,sugar canister,one,,1,diner and fast food;office building,At the coffee station,
+gas station,shop,creamer carafe,one,,1,diner and fast food;office building,At the coffee station,
+gas station,shop,condiment pump,few,,1,diner and fast food;supermarket,Sat by the hot dog roller,
+gas station,shop,tip jar,one,,2,diner and fast food;main street shops,By the register for loose change,
+gas station,shop,penny tray,one,,1,supermarket;diner and fast food;main street shops,Left for worthless change,change dish
+gas station,shop,counter bell,one,,1,motel;main street shops;office building,Rung when the clerk was in back,
+gas station,shop,register tape roll,few,,1,supermarket;diner and fast food;main street shops,Spilled from the register,
+gas station,shop,receipt spike,one,,1,diner and fast food;main street shops;office building,Held checked tickets and receipts,
+gas station,shop,restroom key block,one,,2,supermarket;motel;diner and fast food,Huge fob for the customer restroom,
+gas station,shop,box fan,few,,2,suburban house;apartment block;office building,Moved hot air through the shop,
+gas station,shop,window air conditioner,one,,2,trailer park;suburban house;apartment block;motel;office building,Cooled the cramped shop,window ac unit
+gas station,shop,bug zapper,one,,1,diner and fast food;warehouse;farm,Hung near the back door,insect light
+gas station,shop,toilet,one,,2,trailer park;suburban house;apartment block;motel;school,In the customer restroom,commode;john
+gas station,shop,urinal,one,,1,office building;school;stadium;diner and fast food,In the customer restroom,
+gas station,shop,bathroom sink,one,,2,trailer park;suburban house;apartment block;motel,In the customer restroom,lavatory;basin
+gas station,shop,soap dispenser,few,,1,supermarket;school;office building;hospital,Over the restroom and kitchen sink,
+gas station,shop,paper towel dispenser,few,,1,school;office building,Beside the restroom sink,
+gas station,shop,mop sink,one,,1,supermarket;school;office building,In the closet where mops were filled,utility sink
+gas station,shop,trash can,few,,2,suburban house;apartment block;office building;diner and fast food,Every shop and restroom had one,wastebasket;garbage can
+gas station,shop,mop bucket,one,,1,school;supermarket;office building,Lived in the mop closet,
+gas station,shop,mop,few,,2,supermarket;school;office building;suburban house,Leaned in the mop closet,
+gas station,shop,broom,few,,1,supermarket;school;suburban house;apartment block,Swept the shop floor,
+gas station,shop,dustpan,few,,1,supermarket;suburban house;apartment block,Sat with the broom,
+gas station,shop,wet floor sign,few,,1,supermarket;school;office building;diner and fast food,Left out after mopping,
+gas station,shop,restroom sign,few,,1,supermarket;diner and fast food;school;office building,Marked the back hall bathrooms,
+gas station,shop,step stool,one,,1,supermarket;suburban house;warehouse,Reached high shelves and smokes,
+gas station,shop,fire extinguisher,one,,2,office building;school;fire station;warehouse,Hung by the exit,
+gas station,shop,first aid kit,one,,2,trailer park;office building;school;factory,Hung behind the counter,medkit
+gas station,shop,security camera,few,,2,parking lot;junkyard;office building;main street shops,Watched the counter and door,
+gas station,shop,wall clock,one,,2,trailer park;suburban house;office building;school,Over the coffee pots,
+gas station,shop,bulletin board,one,,2,trailer park;school;office building;church and cemetery,Posted help-wanted and local ads,notice board
+gas station,shop,telephone,one,,2,trailer park;suburban house;office building;motel,Took tow and lottery calls,phone
+gas station,shop,radio,one,,2,trailer park;suburban house;survivor camp;campground,Played all night behind the counter,
+gas station,shop,microwave,one,,2,trailer park;suburban house;apartment block;diner and fast food;main street shops,Heated burritos and pies,
+gas station,shop,coffee grinder,one,,1,supermarket;diner and fast food,Ground beans for the urn,
+gas station,shop,doormat,one,,1,trailer park;suburban house;apartment block;motel,Just inside the shop door,welcome mat
+gas station,shop,cardboard box,dozens,,2,trailer park;suburban house;apartment block;warehouse;landfill,Overflow stock behind the counter,carton
+gas station,shop,milk crate,few,,1,trailer park;supermarket;downtown street,Carried bottles and became a seat,
+gas station,shop,bucket,few,,2,trailer park;suburban house;construction site;farm;survivor camp,Mop closet and leaks,pail
+gas station,shop,soda syrup box,few,,2,diner and fast food;supermarket;stadium,Fed the fountain machine,bag in box
+gas station,shop,gas cylinder,few,,2,junkyard;factory;construction site;hospital,Charged the fountain drinks,
+gas station,shop,beer keg,one,,2,diner and fast food;stadium,Some shops sold draft to go,
+gas station,shop,flashlight,few,,2,trailer park;suburban house;survivor camp;campground,Kept under the counter for outages,torch
+gas station,shop,baseball bat,one,,2,suburban house;school;stadium,Kept under the counter,
+gas station,shop,jump starter,one,,2,junkyard;highway,Sold and used for dead batteries,booster pack
+gas station,shop,spill kit,one,,2,supermarket;warehouse;factory;utility works,Sat in the mop closet,
+gas station,shop,hand cleaner tub,one,,1,junkyard;factory;construction site,By the oil and the restroom,pumice soap
+gas station,shop,wet wipe pack,few,,1,supermarket;hospital;school,Counter and restroom,
+gas station,shop,bandage box,few,,1,supermarket;hospital;school,Over-the-counter shelf and kit refills,
+gas station,shop,hand sanitizer bottle,few,,2,supermarket;hospital;school;office building,Counter and door after the 2020s,
+gas station,shop,face mask box,few,,2,hospital;supermarket;school,Leftover pandemic stock by the register,
+gas station,shop,condom box,few,,1,supermarket;hospital,Kept behind the counter,
+gas station,shop,cigar box,few,,1,main street shops;supermarket,Sold at the counter with smokes,
+gas station,shop,rolling paper pack,few,,1,main street shops;supermarket,Sold with the tobacco,
+gas station,shop,six pack carrier,dozens,,1,supermarket;diner and fast food,Carried bottled and canned drinks,drink carrier
+gas station,shop,chewing tobacco tin,few,,1,supermarket;main street shops;farm,Sold at the counter with smokes,dip can
+gas station,shop,candy bar,dozens,,1,supermarket;diner and fast food;main street shops;school,Impulse rack by the register,
+gas station,shop,canned food,dozens,,2,supermarket;trailer park;suburban house;survivor camp;fallout shelter,Shelf-stable meals for travelers,tin can
+gas station,shop,plastic bottle,dozens,,2,trailer park;suburban house;supermarket;landfill;highway,Cold case and floor spills,
+gas station,shop,glass bottle,few,,2,trailer park;suburban house;diner and fast food;landfill,Cold case stock,
+gas station,shop,beer can,dozens,,2,trailer park;suburban house;park;landfill;campground,Cold case stock,
+gas station,shop,food wrapper,dozens,,2,trailer park;suburban house;survivor camp;landfill,Stock torn open and aisle litter,
+gas station,shop,disposable cup,dozens,,2,diner and fast food;supermarket;downtown street;landfill,Fountain and coffee leftovers,
+gas station,shop,condiment packet,dozens,,1,diner and fast food;supermarket,Grabbed with hot dogs,
+gas station,shop,cigarette pack,dozens,,2,supermarket;main street shops;highway;parking lot,Sold from the cabinet and dropped,
+gas station,shop,lottery ticket,dozens,,2,supermarket;main street shops,Books of tickets left on the counter,
+gas station,shop,lighter,dozens,,1,trailer park;suburban house;survivor camp,Sold in a tray at the register,
+gas station,shop,phone charger,few,,1,supermarket;main street shops,Hanging pack behind the counter,charge cable
+gas station,shop,headphones,few,,1,supermarket;main street shops;shopping mall,Peg hook by the chargers,earbuds
+gas station,shop,sunglasses,few,,1,supermarket;shopping mall;main street shops,Spinner rack by the door,shades
+gas station,shop,baseball cap,few,,1,supermarket;main street shops;stadium,Hanging with the tourist souvenirs,ball cap
+gas station,shop,umbrella,few,,1,suburban house;apartment block;office building,Barrel by the door in wet weather,
+gas station,shop,poncho pack,few,,1,supermarket;campground,Peg hook by the umbrellas,
+gas station,shop,work gloves,few,,2,construction site;farm;junkyard,Sold with the auto supplies,
+gas station,shop,pocket knife,few,,1,main street shops;farm,Peg hook with the auto tools,folder
+gas station,shop,tire pressure gauge,few,,1,junkyard,Peg hook with the auto tools,
+gas station,shop,bungee cord,dozens,,2,construction site;warehouse;farm,Peg hook with the cargo straps,
+gas station,shop,electrical tape,few,,1,construction site;junkyard;warehouse,Peg hook with the fuses,
+gas station,shop,zip tie pack,few,,1,construction site;warehouse,Peg hook with the tape,
+gas station,shop,fuse pack,few,,1,junkyard;warehouse,Automotive fuses on a peg hook,fuse card
+gas station,shop,light bulb,dozens,,1,supermarket;suburban house;junkyard,Peg hooks and a household bin,
+gas station,shop,lighter fluid can,few,,2,suburban house;campground,With the charcoal and smokes,
+gas station,shop,motor oil jug,few,,2,trailer park;junkyard,Motor oil off the auto aisle,oil bottle
+gas station,shop,washer fluid jug,few,,1,junkyard;supermarket,Auto fluids by the door,
+gas station,shop,funnel,few,,1,junkyard,Hung with the oil,
+gas station,shop,windshield wiper blade,few,,1,junkyard;parking lot,Peg hook over the auto fluids,
+gas station,shop,air freshener,few,,1,junkyard,Peg hook by the wiper blades,
+gas station,shop,ice scraper,few,,1,suburban house;parking lot,Winter bin by the door,
+gas station,shop,jumper cables,few,,2,trailer park;junkyard;highway,Hung in the auto aisle,booster cables
+gas station,shop,gas can,few,,2,trailer park;junkyard;suburban house;farm;survivor camp,Sold empty by the door,jerrycan
+gas station,shop,battery,dozens,,2,trailer park;suburban house;survivor camp;supermarket;landfill,Peg hooks and a counter bin,
+gas station,shop,road map,few,,2,highway;supermarket,Rack with the guides,atlas
+gas station,shop,newspaper,few,,2,trailer park;suburban house;downtown street;landfill,Sold by the door,paper
+gas station,shop,tissue box,few,,1,supermarket;suburban house;office building,By the register and in the restroom,
+gas station,shop,paper towel roll,few,,1,supermarket;suburban house,Mop closet and restroom,
+gas station,shop,toilet paper roll,few,,2,trailer park;suburban house;supermarket;survivor camp,Restroom staple,tp
+gas station,shop,toilet brush,one,,1,suburban house;apartment block;motel,In the restroom,
+gas station,shop,plunger,one,,1,trailer park;suburban house;apartment block;motel,In the restroom,
+gas station,shop,pill bottle,few,,2,trailer park;suburban house;hospital;apartment block,Over-the-counter bin at the counter,prescription bottle
+gas station,shop,money bag,few,,2,supermarket;office building;police station,Cash drop bag for the safe,bank bag
+gas station,shop,coin roll,dozens,,1,supermarket;office building,Change rolled for the register,
+gas station,shop,key ring,few,,2,trailer park;suburban house;motel;parking lot,Shop keys and a restroom fob,keys
+gas station,shop,credit card,few,,3,supermarket;main street shops;motel,Dropped at the counter,
+gas station,shop,receipt,dozens,,2,supermarket;main street shops;diner and fast food,Spilled from the register,
+gas station,shop,dollar bill,dozens,,3,supermarket;main street shops;downtown street,Worthless bills left in the till,cash
+gas station,shop,coin,dozens,,1,trailer park;suburban house;apartment block;parking lot,Spilled from the register,change
+gas station,shop,ashtray,few,,2,trailer park;suburban house;motel;diner and fast food,Clerk smoked behind the register,
+gas station,shop,cigarette butt,dozens,,1,trailer park;suburban house;motel;parking lot;highway,Smoked in the shop,butt
+gas station,shop,plastic bag,dozens,,2,trailer park;supermarket;suburban house;downtown street;landfill;highway,Shop bags and litter,grocery bag
+gas station,shop,cardboard sign,few,,3,trailer park;survivor camp;highway;parking lot,Taped to the door and counter,
+gas station,shop,loose paper,dozens,,2,trailer park;suburban house;office building;school;landfill,Blown across the floor,scrap paper
+gas station,shop,glass shard,few,,2,trailer park;suburban house;main street shops;junkyard;downtown street,Smashed cooler doors and bottles,broken glass
+gas station,shop,ice scoop,one,,1,supermarket;diner and fast food,Hung inside the ice chest,
