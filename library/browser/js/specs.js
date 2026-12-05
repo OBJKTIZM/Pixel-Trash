@@ -56,14 +56,17 @@ export function changedCount(object) {
   return shape ? Object.keys(shape.sizes).length + Object.keys(shape.picks).length + Object.keys(shape.switches).length : 0;
 }
 
-// What was chosen here: the version, any sizes moved, the triangles and the format.
+// What was chosen here: the version, any sizes moved, picks and switches changed, the triangles and the format.
 function chosenHere(object, spec) {
   const shape = shapeOf(object);
   const sizes = Object.entries(shape?.sizes || {}).map(([name, value]) => `${name} ${Math.round(value * 10) / 10}`).join(', ');
+  const picked = [...Object.entries(shape?.picks || {}).map(([name, option]) => `${name} ${option}`),
+    ...Object.entries(shape?.switches || {}).map(([name, on]) => `${name} ${on ? 'on' : 'off'}`)].join(', ');
   const [fewest, , most] = spec.triangleRange || [];
   return [
     `Version: ${versionText(spec)}${state.version?.state ? ', ' + state.version.state : ''}`,
     `Sizes, mm: ${sizes ? 'the variant\'s, with ' + sizes : 'the variant\'s'}`,
+    ...(picked ? [`Picks and switches: ${picked}`] : []),
     `Triangles: ${spec.triangleRange ? `${fewest} to ${most}, from the size class` : '—'}`,
     `Format: ${state.format}`,
   ];

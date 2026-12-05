@@ -57,11 +57,22 @@ export const matching = (choice, names) => {
 // sizes {size name: mm} replacing the variant's own (field-guide/probes/README.md, from 2026-12-04).
 export const takesSizes = probe => !!probe;
 
-// The probe's model for a version, and any sizes changed in the Shape panel. A standard model is built once
-// and kept; one with changed sizes is built each time and not kept, since a slider makes a new one at every
-// step. The look isn't built: probes paint one placeholder look. The state is the one chosen in the Shape
-// panel, or the variant's first (sealed, taped shut).
+// The probe's model for a version, and anything changed in the Shape panel: sizes, picks and switches. A
+// standard model is built once and kept; a changed one is built each time and not kept, since a slider makes
+// a new one at every step. The look isn't built: probes paint one placeholder look. The state is the one
+// chosen in the Shape panel, or the variant's first (sealed, taped shut).
+//
+// What goes to the build, beside the variant, the state and the damage (proposed to the probes 2026-12-04):
+//   sizes     {size name: mm}, replacing the variant's own
+//   picks     {pick name: option}, in the spec's words: {"lid design": "teardrop opening"}
+//   switches  {switch name: true or false}: a switch left out keeps the probe's own choice (on, where listed)
+// Each holds only what was changed. A probe that doesn't read picks or switches yet builds its own choice.
 const built = new Map();
+const changesOf = shape => {
+  const changes = {};
+  for (const part of ['sizes', 'picks', 'switches']) if (shape?.[part] && Object.keys(shape[part]).length) changes[part] = shape[part];
+  return Object.keys(changes).length ? changes : null;
+};
 function probeModel(probe, object, version, shape) {
   const spec = specOf(object);
   const variant = probe.variants.length ? matching(nameOf(spec.variants[version.variant]), probe.variants) : null;
@@ -70,17 +81,17 @@ function probeModel(probe, object, version, shape) {
   if (variant === undefined || damage === undefined) return { missing: 'The probe doesn’t build this version' };
   const states = probe.spec.facts.variants?.[variant]?.['each variant'] || probe.states;
   const state = (version.state && matching(version.state, states.filter(Boolean))) || states[0];
-  const sizes = takesSizes(probe) && shape?.sizes && Object.keys(shape.sizes).length ? shape.sizes : null;
+  const changes = takesSizes(probe) ? changesOf(shape) : null;
   const frame = `probe:${probe.name}:${variant}`;   // models that share a frame keep the camera's distance
-  const key = `${frame}:${state}:${damage}${sizes ? ':' + JSON.stringify(sizes) : ''}`;
-  const make = () => probe.kit.build(probe.spec, { variant, state, damage, ...(sizes ? { sizes } : {}) }).group;
-  if (sizes) {
+  const key = `${frame}:${state}:${damage}${changes ? ':' + JSON.stringify(changes) : ''}`;
+  const make = () => probe.kit.build(probe.spec, { variant, state, damage, ...changes }).group;
+  if (changes) {
     try {
       const group = make();
       return { source: { key, frame, fresh: true, make: () => group }, notes: probeNotes(probe, spec, state) };
     } catch (problem) {
-      console.warn(`The ${probe.name} probe could not build these sizes:`, sizes, problem);
-      return { missing: 'The probe failed to build these sizes' };
+      console.warn(`The ${probe.name} probe could not build these changes:`, changes, problem);
+      return { missing: 'The probe failed to build these changes' };
     }
   }
   if (!built.has(key)) {

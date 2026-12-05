@@ -4,11 +4,12 @@
 // - a state is a button (sealed, opened);
 // - a size with a range is a slider from its anchor; a range's end may be another size;
 // - a share follows its parent and shows as text; a fixed size is a plain number;
-// - a pick is a choice and a switch is on or off (off to start: it is an optional part);
+// - a pick is a choice and a switch is on or off (on to start, as the probes build it);
 // - the size class's budget sets the triangles: the model's count is shown against it.
 // Moving a control rebuilds the model, where its probe's build takes it (see takesSizes in models.js): every
-// probe takes sizes, states and the variant. Where nothing builds it, the controls are stand-ins: shown, but
-// plainly off. No probe takes picks or switches in one shared way yet, so those are stand-ins for now.
+// probe takes sizes, states and the variant. Picks and switches go to the build too (see probeModel in
+// models.js); a probe that doesn't read them yet builds its own choice. Where nothing builds the object, the
+// controls are stand-ins: shown, but plainly off.
 //
 // The facts come from the spec data (js/specs-data.js) once the spec build writes them there. Until then,
 // from the copy each probe reads from the same spec file (its spec.json).
@@ -148,19 +149,19 @@ function panelHtml(spec, { facts, from }, probe) {
   const why = live ? '' : `<p class="note stand-in">${probe ? 'Stand-ins: this probe doesn’t take sizes yet.' : 'Stand-ins: no probe builds this object yet.'}</p>`;
   parts.push(`<div class="section-head">Sizes, mm${changed ? resetButton(changed) : ''}</div><section class="card${live ? '' : ' stand-ins'}">${why}${sliders.join('')}${rest.length ? `<dl class="facts fixed-sizes">${rest.join('')}</dl>` : ''}</section>`);
 
-  // Picks and switches: no probe takes them yet, so they are stand-ins for now.
+  // Picks and switches: each a row of choices, the one chosen here or the variant's own lit
   const picks = Object.entries(facts.picks || {});
   if (picks.length || worked.switches.length) {
     const rows = [
       ...picks.map(([name, words]) => {
         const options = optionsOf(words);
-        const on = (worked.picks[name] && matching(worked.picks[name], options)) || options[0];
-        return choiceRow(upper(name), options, on, option => `data-pick="${escapeHtml(name)}" data-option="${escapeHtml(option)}"`, true);
+        return choiceRow(upper(name), options, pickOn(name, options, worked, shape), option => `data-pick="${escapeHtml(name)}" data-option="${escapeHtml(option)}"`, !live);
       }),
-      ...worked.switches.map(name => choiceRow(upper(name), ['on', 'off'], 'off',   // a switch is an optional part: off unless chosen
-        option => `data-switch="${escapeHtml(name)}" data-option="${option}"`, true)),
+      ...worked.switches.map(name => choiceRow(upper(name), ['on', 'off'], shape.switches?.[name] === false ? 'off' : 'on',
+        option => `data-switch="${escapeHtml(name)}" data-option="${option}"`, !live)),
     ];
-    parts.push(`<div class="section-head">Picks and switches</div><section class="card stand-ins"><p class="note stand-in">Stand-ins: no probe takes these yet.</p>${rows.join('')}</section>`);
+    const why = live ? '' : `<p class="note stand-in">${probe ? 'Stand-ins: this probe doesn’t take these yet.' : 'Stand-ins: no probe builds this object yet.'}</p>`;
+    parts.push(`<div class="section-head">Picks and switches</div><section class="card${live ? '' : ' stand-ins'}">${why}${rows.join('')}</section>`);
   }
 
   // Triangles: the size class's budget, and the model's count against it
@@ -169,6 +170,10 @@ function panelHtml(spec, { facts, from }, probe) {
   if (from === 'probe') parts.push(`<p class="note facts-from">Read from the probe’s copy of the spec (${escapeHtml(probe.spec.status || '')}), until the spec data carries it.</p>`);
   return parts.join('');
 }
+
+// The option a pick shows: the one chosen here, else the variant's own, else the first listed.
+const pickOn = (name, options, worked, shape = {}) =>
+  shape.picks?.[name] ?? ((worked.picks[name] && matching(worked.picks[name], options)) || options[0]);
 
 const shareText = (def, value) => `${value == null ? '—' : round(value)}, ${def.ratio} of ${escapeHtml(def.of)}`;
 
@@ -285,6 +290,25 @@ export function onShapeClick(e) {
     state.version.state = stateButton.dataset.shapeState;
     stateButton.parentElement.querySelectorAll('button').forEach(button => button.classList.toggle('on', button === stateButton));
     told({ state: true });
+    return true;
+  }
+  const choice = on('[data-pick], [data-switch]');
+  if (choice && !choice.disabled && drawn?.object === object) {
+    const shape = shapeToChange(object), option = choice.dataset.option;
+    const worked = resolve(drawn.facts, drawn.variant, shape.sizes);
+    if (choice.dataset.pick) {
+      const name = choice.dataset.pick;
+      const standard = pickOn(name, optionsOf(drawn.facts.picks[name]), worked);
+      if (option === standard) delete shape.picks[name];
+      else shape.picks[name] = option;
+    } else if (option === 'on') {
+      delete shape.switches[choice.dataset.switch];
+    } else {
+      shape.switches[choice.dataset.switch] = false;
+    }
+    choice.parentElement.querySelectorAll('button').forEach(button => button.classList.toggle('on', button === choice));
+    refresh();
+    told({ picks: true });
     return true;
   }
   if (on('[data-shape-reset]')) {
