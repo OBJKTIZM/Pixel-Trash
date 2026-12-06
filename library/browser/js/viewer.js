@@ -602,20 +602,21 @@ function turnByHand(canvas) {
 }
 
 
-// ---- Stills: a picture of a model for a tile, made on the fly and never saved. Drawn by a second, small
-// renderer, so the picture's own canvas is never touched. Always textured, at the start angle.
+// ---- Stills: a picture of a model for a tile, made on the fly. Drawn by a second, small renderer, so the
+// picture's own canvas is never touched. Always textured, at the start angle (the hero angle), on a
+// see-through ground. The same picture, as WebP, is what a saved thumbnail is (js/thumbnails.js).
 
 let still = null;
 const stills = new Map();   // key → the picture, as a promise of a data url
 const STILL_SIZE = 512;     // px: sharp on a Large tile (about 260 px wide) on a 2× screen
 
-export function stillOf(source) {
-  const key = typeof source === 'string' ? source : source.key;
-  if (!stills.has(key)) stills.set(key, load(source).then(drawStill, () => null));
+export function stillOf(source, type = 'image/png') {
+  const key = (typeof source === 'string' ? source : source.key) + ' ' + type;
+  if (!stills.has(key)) stills.set(key, load(source).then(loaded => drawStill(loaded, type), () => null));
   return stills.get(key);
 }
 
-function drawStill(loaded) {
+function drawStill(loaded, type) {
   if (!still) {
     const drawer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
     drawer.toneMapping = THREE.NeutralToneMapping;
@@ -644,7 +645,7 @@ function drawStill(loaded) {
   still.ground.position.set(center.x, box.min.y + .0002, center.z);
   aimAt(still.camera, box, START[0], START[1], .9, 1);   // a little closer than the picture: a tile has no tools to keep clear of
   still.drawer.render(still.stage, still.camera);
-  const picture = still.drawer.domElement.toDataURL('image/png');
+  const picture = still.drawer.domElement.toDataURL(type, .9);
 
   if (parent) parent.add(loaded);
   else still.stage.remove(loaded);
