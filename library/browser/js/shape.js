@@ -117,7 +117,7 @@ export async function fillShape(body) {
   }
   const { facts } = found;
   const variant = facts.variants ? matching(nameOf(spec.variants[state.version.variant]), Object.keys(facts.variants)) ?? null : null;
-  drawn = { object, facts, variant, probe, live: takesSizes(probe) };
+  drawn = { object, facts, variant, probe, live: takesSizes(probe), body };
   body.innerHTML = panelHtml(spec, found, probe);
   orderSections(body);   // in the order the sections were last left
   showTriangles();
@@ -253,8 +253,8 @@ export function onShapeInput(e) {
 // The parts of the panel that follow the sizes: each slider's place and value, ranges whose ends are other
 // sizes, the shares, and the count of changes.
 function refresh() {
-  const panel = document.querySelector('#tab-body');
-  if (!panel || !drawn) return;
+  const panel = drawn?.body;
+  if (!panel?.isConnected) return;
   const shape = shapeOf(drawn.object) || {};
   const worked = resolve(drawn.facts, drawn.variant, shape.sizes);
   panel.querySelectorAll('input[data-shape-size]').forEach(input => {

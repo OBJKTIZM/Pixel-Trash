@@ -1,8 +1,8 @@
 // One object, open. First as a peek: a panel on the right, beside the gallery, which narrows as the panel
 // slides in, so you can compare. Another tile changes what it shows; the open tile again, Esc or the
 // browser's back close it.
-// The peek shows the name, the picture and, under it, an area with two views: the info and the versions.
-// The picture's info icon opens and closes that area. Everything else is on the full page, which the name
+// The peek shows the name, the picture and, under it, an area with four views: the info, the versions, the
+// shape and the export, as on the full page. The picture's info icon opens and closes that area. Everything else is on the full page, which the name
 // or the plus at the far right opens; the plus turns into its ✕. Its width, and the lower area's height,
 // can be dragged (js/panels.js).
 import { escapeHtml } from './catalog.js';
@@ -13,7 +13,9 @@ import { goToGroup } from './group-list.js';
 import { renderGallery, cancelRender, tileFor, objectsInView, reflowGallery, noteWidth, afterRelayout } from './gallery.js';
 import { pictureTiles } from './tile-pictures.js';
 import { addHandle, keptFor, keep } from './panels.js';
-import { openFull, closeFull, renderFull, versionPicked } from './full-page.js';
+import { openFull, closeFull, renderFull, versionPicked, exportHtml, onExportClick } from './full-page.js';
+import { fillShape, onShapeInput, onShapeClick } from './shape.js';
+import { orderSections } from './sections.js';
 import { back, writeAddress, enterObjectStep } from './route.js';
 import { pictureHtml, infoHtml, showPicture, nameVersion } from './picture.js';
 
@@ -156,17 +158,32 @@ function peekHtml(object) {
       <div class="lower-views" role="tablist" aria-label="Under the picture">${LOWER_VIEWS.map(([key, title]) =>
         `<button role="tab" data-lower-view="${key}">${title}</button>`).join('')}</div>
       <div class="info-below" role="tabpanel" data-lower-pane="info">${infoHtml()}</div>
-      <div class="peek-versions" role="tabpanel" data-lower-pane="versions"></div>
+      <div class="peek-versions lower-pane" role="tabpanel" data-lower-pane="versions"></div>
+      <div class="lower-pane" role="tabpanel" data-lower-pane="shape"></div>
+      <div class="lower-pane" role="tabpanel" data-lower-pane="export"></div>
     </div>
   </div>`;
 }
 
-// The picture, with its tools, and its info and versions under it. Only while the full page is closed: when
-// it is open, the picture and the versions are there.
+// The picture, with its tools, and under it the info and the view shown. Only while the full page is
+// closed: when it is open, all of them are there.
 export function showPeekModel() {
   if (!state.object || state.fullOpen) return;
   showPicture(peek.querySelector('.peek-picture'), peek.querySelector('.info-below'));
-  showPeekVersions();
+  fillLower();
+}
+
+// The view shown under the picture, drawn for the object and version open. Only that one is drawn; the
+// others wait until they are picked.
+function fillLower() {
+  const view = lowerView(), pane = peek.querySelector(`[data-lower-pane="${view}"]`);
+  if (!pane || !state.object) return;
+  if (view === 'versions') showPeekVersions();
+  else if (view === 'shape') fillShape(pane);
+  else if (view === 'export') {
+    pane.innerHTML = exportHtml(state.object, specOf(state.object));
+    orderSections(pane.querySelector('.export'));
+  }
 }
 
 // The versions: variant, damage and look, a row of small pictures each, as on the full page's Versions tab.
@@ -210,12 +227,12 @@ function foldPeekLower(folded) {
   markLower();
 }
 
-// The area under the peek's picture: the info (the owner's choice, 2026-12-05: the info moves here from the
-// picture) or the versions, picked by the two words at its top, the choice kept. The picture's info icon is
-// lit while the area is open, and opens or closes it.
-const LOWER_VIEWS = [['info', 'Info'], ['versions', 'Versions']];
+// The area under the peek's picture (the owner's asking, 2026-12-05): the info, the versions, the shape or
+// the export, picked by the words at its top, the choice kept. The picture's info icon is lit while the
+// area is open, and opens or closes it.
+const LOWER_VIEWS = [['info', 'Info'], ['versions', 'Versions'], ['shape', 'Shape'], ['export', 'Export']];
 let lowerHandle = null;
-const lowerView = () => (keptFor('peek-lower').view === 'versions' ? 'versions' : 'info');
+const lowerView = () => (LOWER_VIEWS.some(([key]) => key === keptFor('peek-lower').view) ? keptFor('peek-lower').view : 'info');
 
 function markLower() {
   const view = lowerView(), open = !peek.classList.contains('lower-folded');
@@ -285,8 +302,10 @@ export function onObjectClick(e) {
   if (tab) {
     keep('peek-lower', { view: tab.dataset.lowerView });
     markLower();
+    fillLower();
     return true;
   }
+  if (!state.fullOpen && (onShapeClick(e) || onExportClick(e, fillLower))) return true;
   const version = e.target.closest('button[data-axis]');
   if (version) {
     pickVersion(version.dataset.axis, +version.dataset.choice);
@@ -304,6 +323,25 @@ export function onObjectClick(e) {
 }
 
 peek.addEventListener('click', onObjectClick);
+peek.addEventListener('input', onShapeInput);
+
+// The shape changed in the peek: the model is built again, at most once a frame; a preset or going back to
+// standard also names the version and draws the view again.
+let redrawing = false;
+document.addEventListener('shape-changed', ({ detail }) => {
+  if (state.fullOpen || !state.object) return;
+  if (detail.version) {
+    nameVersion();
+    showPeekModel();
+    return;
+  }
+  if (redrawing) return;
+  redrawing = true;
+  requestAnimationFrame(() => {
+    redrawing = false;
+    showPicture(peek.querySelector('.peek-picture'), peek.querySelector('.info-below'));
+  });
+});
 
 // Pointing at a version's picture in the peek names that version on the picture, for a moment.
 function nameHovered(e) {

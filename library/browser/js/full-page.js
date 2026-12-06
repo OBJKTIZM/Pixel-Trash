@@ -376,7 +376,7 @@ document.addEventListener('shape-changed', ({ detail }) => {
 
 // ---- Export: the model, what you would get and in which format; then the spec, to copy or download for a generator.
 
-function exportHtml(object, spec) {
+export function exportHtml(object, spec) {
   const changed = changedCount(object);
   const triangles = spec.triangleRange ? `${spec.triangleRange[0]} to ${spec.triangleRange[2]}` : null;
   const texture = spec.texture || '—';
@@ -446,16 +446,24 @@ page.addEventListener('click', e => {
     renderTab();
     return;
   }
+  if (onShapeClick(e)) return;
+  onExportClick(e, renderTab);
+});
+
+// A click in Export, here or in the peek: a format, Download or Copy for AI. "redraw" draws Export again.
+// True if it was one.
+export function onExportClick(e, redraw) {
+  const on = selector => e.target.closest(selector);
+  const object = state.object;
   const formatButton = on('[data-format]');
   if (formatButton) {
     state.format = formatButton.dataset.format;
-    renderTab();
-    return;
+    redraw();
+    return true;
   }
-  if (onShapeClick(e)) return;
   if (on('[data-download-spec]')) {
     downloadSpec(object);
-    return;
+    return true;
   }
   const copyButton = on('[data-copy-spec]');
   if (copyButton) {
@@ -463,10 +471,12 @@ page.addEventListener('click', e => {
       copyButton.textContent = copied ? 'Copied' : 'Copy failed';
       setTimeout(() => { copyButton.textContent = 'Copy for AI'; }, 1400);
     });
+    return true;
   }
-});
+  return false;
+}
 
-page.addEventListener('toggle', e => {
+document.addEventListener('toggle', e => {
   if (e.target.matches?.('.spec-preview')) previewOpen = e.target.open;
 }, true);
 

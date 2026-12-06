@@ -744,14 +744,16 @@ a {
   margin-top: 0;   /* folded, the picture runs down to the peek's foot */
 }
 
-.peek-versions {
+/* Versions, Shape and Export, each scrolling in the area's height */
+.lower-pane {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
   scrollbar-width: thin;
+  padding-bottom: 24px;
 }
 
-.peek.lower-folded :is(.peek-versions, .info-below, .lower-views),
+.peek.lower-folded :is(.lower-pane, .info-below, .lower-views),
 .peek [data-lower-pane][hidden] {
   display: none;
 }
@@ -1178,13 +1180,12 @@ a {
   visibility: hidden;
 }
 
+/* The info icon, in the bottom left corner (the owner's asking, 2026-12-05) */
 .picture-info {
   position: absolute;
-  top: 10px;
-  right: 10px;
+  left: 10px;
   bottom: 10px;
   display: flex;
-  align-items: flex-end;   /* the icon in the corner, clear of the tools above */
   pointer-events: none;
 }
 
