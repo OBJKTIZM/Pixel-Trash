@@ -352,11 +352,35 @@ document.addEventListener('pick-part', ({ detail }) => focusPart(detail.part));
 // starts it over, since a preset moves every slider.
 function shapeToChange(object) {
   let shape = shapeOf(object);
-  if (!shape) shape = state.shapes[object.id] = { variant: state.version.variant, sizes: {}, picks: {}, switches: {} };
+  if (!shape) shape = state.shapes[object.id] = { variant: state.version.variant, sizes: {}, picks: {}, switches: {}, curves: {} };
   return shape;
 }
 
 const told = detail => document.dispatchEvent(new CustomEvent('shape-changed', { detail }));
+
+// A point dragged on the model (js/outline.js): its sizes, in mm, and a curve's middle, {out, up}. As a
+// slider's move would, each size back at its standard is let go of, and the panel follows in place.
+export function setFromOutline(object, { sizes = {}, curves = {} }) {
+  const spec = specOf(object), facts = spec.facts;
+  const variant = facts?.variants ? matching(nameOf(spec.variants[state.version.variant]), Object.keys(facts.variants)) ?? null : null;
+  const standard = facts ? resolve(facts, variant).standard : {};
+  const shape = shapeToChange(object);
+  for (const [name, value] of Object.entries(sizes)) {
+    if (standard[name] != null && Math.abs(standard[name] - value) < 1e-6) delete shape.sizes[name];
+    else shape.sizes[name] = value;
+  }
+  for (const [id, curve] of Object.entries(curves)) (shape.curves ??= {})[id] = curve;
+  if (drawn?.object === object) refresh();
+  told({ sizes: true });
+}
+
+// The sizes as built now, in mm, every one: where a drag starts from
+export function sizesNow(object) {
+  const spec = specOf(object), facts = spec.facts;
+  if (!facts) return {};
+  const variant = facts.variants ? matching(nameOf(spec.variants[state.version.variant]), Object.keys(facts.variants)) ?? null : null;
+  return resolve(facts, variant, shapeOf(object)?.sizes).sizes;
+}
 
 // A slider moved: its value and the shares that follow it change in place, so the drag is never
 // interrupted, and the model is built again.

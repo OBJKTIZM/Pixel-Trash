@@ -4,7 +4,7 @@
 //   inside. glTF uses meters, Y up and +Z front, as the models do, so nothing is turned on the way out;
 // - the setting it was made at, in the file's extra data: the object, its spec's draft, the variant, state,
 //   damage and look, every size, pick and switch, each tint (as chosen in the Texture tab, else its default), and
-//   the outline edits and triangle step once they exist, so the model can be opened again at its setting or rebuilt after the spec changes;
+//   the curves dragged on the model and the triangle step once it exists, so the model can be opened again at its setting or rebuilt after the spec changes;
 // - named object_variant_state_damage_look, in lower case with hyphens inside words, leaving out a damage
 //   or look that is the first (Whole, New), and a state that isn't chosen. A short code follows when sizes,
 //   picks, switches or tints were moved off the variant's own, so two different models never share a name.
@@ -20,7 +20,7 @@ const words = text => String(text ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-
 // The moves off the variant's own sizes, picks and switches, and the tints chosen, or null
 function changesOf(object) {
   const shape = shapeOf(object), changes = {};
-  for (const part of ['sizes', 'picks', 'switches']) if (Object.keys(shape?.[part] || {}).length) changes[part] = shape[part];
+  for (const part of ['sizes', 'picks', 'switches', 'curves']) if (Object.keys(shape?.[part] || {}).length) changes[part] = shape[part];
   if (Object.keys(state.tints[object.id] || {}).length) changes.tints = state.tints[object.id];
   return Object.keys(changes).length ? changes : null;
 }
@@ -61,7 +61,7 @@ async function settingFor(object, version) {
     switches: worked?.switches ?? {},
     changed: changesOf(object) ?? {},    // what was moved off the variant's own
     tints: tintsOf(object),              // each zone's, as chosen, else its default
-    outline: {},                         // not yet: outline editing
+    outline: { curves: shapeOf(object)?.curves ?? {} },   // a curve's middle dragged on the model; points dragged are sizes, above
     triangleStep: null,                  // not yet: the triangle slider
   };
 }

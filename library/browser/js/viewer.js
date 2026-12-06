@@ -95,6 +95,7 @@ export function show(viewport, source, changed, settings = {}) {
   if ('sizes' in settings) showSizes = settings.sizes;
   if ('grid' in settings) showGrid = settings.grid;
   if ('spin' in settings) spinning = settings.spin;
+  if ('outline' in settings) showOutline = settings.outline;
   if ('view' in settings) setView(settings.view);
   if (!pinned) {
     viewport.prepend(renderer.domElement);
@@ -102,6 +103,7 @@ export function show(viewport, source, changed, settings = {}) {
   }
   labels.forEach(label => viewport.append(label.element));
   names.forEach(name => viewport.append(name.element));
+  dots.forEach(dot => viewport.append(dot.element));
   const key = typeof source === 'string' ? source : source?.key;
   wanted = key;
   if (!key) {
@@ -155,6 +157,7 @@ function clear() {
   letGo(model);
   model = null;
   drawNames();
+  drawOutline();
   drawSizes();
   drawGrid();
   onChange();
@@ -182,11 +185,13 @@ function place(key, loaded, source = {}) {
     meshes.push(part);
   });
   const box = new THREE.Box3().setFromObject(loaded);
-  const frame = source.frame && model?.frame === source.frame ? model.frameBox.clone().union(box) : box;
+  // While a point is dragged (js/outline.js) the camera holds still, so the point stays under the pointer
+  const frame = source.frame && model?.frame === source.frame ? (holding ? model.frameBox.clone() : model.frameBox.clone().union(box)) : box;
   model = { key, object: loaded, fresh: !!source.fresh, frame: source.frame, frameBox: frame, meshes, box, triangles: Math.round(triangles), lineup: !!source.lineup };
   lit = { pointed: null, chosen: lit.chosen, marks: [] };   // root.clear() took the old marks; the chosen part stays, by name
   lightPart();
   drawNames();
+  drawOutline();
 
   const size = box.getSize(new THREE.Vector3());
   const ground = Math.max(size.x, size.z) * 1.5;
@@ -644,6 +649,97 @@ function apart(a, b, c, d) {
 }
 
 
+// ---- Outline points (the outline tools, js/outline.js; map part 6, outline editing, proposed): each point a
+// drag may move, as the probe's build marks it in userData.points, drawn as a small dot over the model and
+// kept on its point as the camera turns. A dot keeps its element while the model is built again, so a drag
+// holds on to it. The dragging itself is the page's (js/outline.js).
+
+let showOutline = false;
+const dots = new Map();   // point id → {element, point}
+
+// Holds the camera where it is while a point is dragged; let go, it moves back to fit the model if it grew
+let holding = false;
+export function holdFrame(on) {
+  holding = on;
+  if (!on && model) {
+    model.frameBox.union(model.box);
+    wake();
+  }
+}
+
+export function setOutline(on) {
+  showOutline = on;
+  drawOutline();
+  wake();
+}
+export const outlinePoints = () => (model && !model.lineup ? model.object.userData.points || [] : []);
+export const outlineDot = id => dots.get(id)?.element ?? null;
+
+function drawOutline() {
+  const points = showOutline && host ? outlinePoints() : [];
+  const wanted = new Set(points.map(point => point.id));
+  for (const [id, dot] of dots) {
+    if (wanted.has(id)) continue;
+    dot.element.remove();
+    dots.delete(id);
+  }
+  for (const point of points) {
+    let dot = dots.get(point.id);
+    if (!dot) {
+      const element = document.createElement('button');
+      element.type = 'button';
+      element.className = 'outline-point';
+      element.dataset.point = point.id;
+      element.setAttribute('aria-label', point.id);
+      dots.set(point.id, dot = { element });
+    }
+    dot.point = point;
+    dot.element.classList.toggle('curve', !!point.curve);
+    if (dot.element.parentElement !== host) host.append(dot.element);
+  }
+  document.dispatchEvent(new Event('outline-drawn'));
+}
+
+// A ring's point is its front one (+Z). It is shown instead where the ring meets the model's right edge on
+// the picture, so a ring made wider moves its dot sideways, as a drag would expect, rather than toward the
+// camera. Its moves turn the same way: their reach out from the middle goes toward that edge.
+const right = new THREE.Vector3();
+function edgeTurn() {
+  right.setFromMatrixColumn(camera.matrixWorld, 0).setY(0);
+  if (right.lengthSq() < 1e-9) right.set(1, 0, 0);
+  return right.normalize();
+}
+export function shownAt(point) {
+  if (point.kind !== 'ring') return point.at;
+  const [x, y, z] = point.at, reach = Math.hypot(x, z), turn = edgeTurn();
+  return [reach * turn.x, y, reach * turn.z];
+}
+export function shownMove(point, move) {
+  if (point.kind !== 'ring') return move;
+  const [x, , z] = point.at, reach = Math.hypot(x, z) || 1, turn = edgeTurn();
+  const out = (move[0] * x + move[2] * z) / reach;
+  return [out * turn.x, move[1], out * turn.z];
+}
+
+// Where a point of the model is on the picture, in px from its top left: "at" in metres, in the model's space
+const spot = new THREE.Vector3();
+export function screenOf(at) {
+  if (!model || !renderer) return null;
+  model.object.updateMatrixWorld();
+  spot.set(...at).applyMatrix4(model.object.matrixWorld).project(camera);
+  const { clientWidth: width, clientHeight: height } = renderer.domElement;
+  return { x: (spot.x + 1) / 2 * width, y: (1 - spot.y) / 2 * height, behind: spot.z > 1 };
+}
+
+function dotsOnScreen() {
+  for (const { element, point } of dots.values()) {
+    const at = screenOf(shownAt(point));
+    if (!at) continue;
+    element.style.transform = `translate(${at.x.toFixed(1)}px, ${at.y.toFixed(1)}px) translate(-50%, -50%)`;
+  }
+}
+
+
 // ---- Turning it by hand: drag to turn, wheel or pinch to come closer
 
 function turnByHand(canvas) {
@@ -851,5 +947,6 @@ function draw() {
   if (grid) grid.visible = shadow.visible;
   sizesOnScreen();
   namesOnScreen();
+  dotsOnScreen();
   renderer.render(scene, camera);
 }

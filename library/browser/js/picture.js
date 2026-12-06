@@ -11,6 +11,7 @@ import { specOf, versionNames, shapeOf, AXES, damageGone } from './specs.js';
 import { escapeHtml } from './catalog.js';
 import { modelFor, loadedViewer, withViewer } from './models.js';
 import { exportModel } from './export.js';
+import { setOutlineOn } from './outline.js';
 
 const VIEWS = ['Front', 'Side', 'Top'];   // one button steps through them
 const SURFACES = ['Textured', 'Gray', 'Wire', 'Wireframe'];
@@ -40,6 +41,9 @@ const ICONS = {
   Export: icon(`<g transform="translate(12 8.4) scale(.6) translate(-12 -12)"><path d="${CUBE}" vector-effect="non-scaling-stroke"/></g><path d="M12 15.4V21M9.4 18.6L12 21.2L14.6 18.6"/>`),
   All: icon([[7.6, 7.4], [16.4, 7.4], [7.6, 16.6], [16.4, 16.6]].map(([x, y]) =>
     `<g transform="translate(${x} ${y}) scale(.42) translate(-12 -12)"><path d="${CUBE}" vector-effect="non-scaling-stroke"/></g>`).join('')),
+  // The outline: the cube's outline, with a dot on each corner to drag
+  Outline: icon('<path d="M12 3L19.8 7.5V16.5L12 21L4.2 16.5V7.5Z" stroke-opacity=".55"/>' + [[12, 3], [19.8, 7.5], [19.8, 16.5], [12, 21], [4.2, 16.5], [4.2, 7.5]]
+    .map(([x, y]) => `<circle class="fill" cx="${x}" cy="${y}" r="1.7"/>`).join('')),
   Info: icon('<circle cx="12" cy="12" r="8.5"/><path d="M12 11V16.5"/><circle class="fill" cx="12" cy="7.8" r="1"/>'),
 };
 // The view cube has no edges: its three faces, each drawn a little in from the cube's edges so a thin gap
@@ -57,6 +61,7 @@ let surface = 'Textured';
 let sizesOn = false;
 let gridOn = true;
 let spinOn = false;
+let outlineOn = false;  // the outline's points on the model, to drag (js/outline.js)
 let viewAngle = null;   // Front, Side or Top; null when turned by hand
 let allOn = false;      // every version with a model at once, as a lineup
 let lineupShown = null; // while the lineup shows: {shown, total}
@@ -93,6 +98,7 @@ export function pictureHtml() {
       <div class="tool-group">
         <button class="icon-tool" data-sizes title="Sizes, in mm" aria-label="Sizes"></button>
         <button class="icon-tool" data-grid title="Grid" aria-label="Grid"></button>
+        <button class="icon-tool" data-outline title="Outline: drag a point to change its sizes" aria-label="Outline"></button>
         <button class="icon-tool" data-spin title="Turn by itself" aria-label="Turn by itself"></button>
         <button class="icon-tool" data-all title="All versions: point at one to name it, click to pick it" aria-label="All versions"></button>
         <button class="icon-tool" data-export title="Export this model as a .glb file" aria-label="Export model">${ICONS.Export}</button>
@@ -155,7 +161,7 @@ export function showPicture(picture, info) {
           return;
         }
         fillInfo();
-      }, { surface, sizes: sizesOn, grid: gridOn, spin: spinOn, ...view });
+      }, { surface, sizes: sizesOn, grid: gridOn, spin: spinOn, outline: outlineOn && !allOn, ...view });
     });
   });
 }
@@ -209,7 +215,7 @@ function markTools() {
   sizesButton.classList.toggle('on', sizesOn);
   sizesButton.setAttribute('aria-pressed', sizesOn);
 
-  for (const [selector, on, iconName] of [['[data-grid]', gridOn, 'Grid'], ['[data-spin]', spinOn, 'Spin'], ['[data-all]', allOn, 'All']]) {
+  for (const [selector, on, iconName] of [['[data-grid]', gridOn, 'Grid'], ['[data-outline]', outlineOn, 'Outline'], ['[data-spin]', spinOn, 'Spin'], ['[data-all]', allOn, 'All']]) {
     const button = find(selector);
     button.innerHTML ||= ICONS[iconName];
     button.classList.toggle('on', on);
@@ -217,6 +223,7 @@ function markTools() {
   }
 
   find('[data-export]').disabled = allOn;   // one version at a time: pick one from the lineup first
+  find('[data-outline]').disabled = allOn;
   const viewButton = find('[data-view-step]'), next = nextView();
   viewButton.classList.toggle('on', !!viewAngle);
   viewButton.innerHTML = cubeIcon(viewAngle);
@@ -285,6 +292,10 @@ document.addEventListener('click', e => {
   } else if (on('[data-grid]')) {
     gridOn = !gridOn;
     loadedViewer()?.setGrid(gridOn);
+  } else if (on('[data-outline]')) {
+    outlineOn = !outlineOn;
+    setOutlineOn(outlineOn);
+    loadedViewer()?.setOutline(outlineOn);
   } else if (on('[data-all]')) {
     allOn = !allOn;
     markTools();

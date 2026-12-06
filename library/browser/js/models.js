@@ -70,6 +70,7 @@ export const takesSizes = probe => !!probe;
 //   picks     {pick name: option}, in the spec's words: {"lid design": "teardrop opening"}
 //   switches  {switch name: true or false}: a switch left out keeps the probe's own choice (on, where listed)
 //   tints     {zone: color word}, chosen in the Texture tab, for a build that reads the spec's tints
+//   curves    {point id: {out, up}}, a spun profile's curve middles dragged on the model (the outline tools)
 // Each holds only what was changed. Every probe reads the first three (field-guide/probes/README.md, 2026-12-04); a
 // few options are taken but change nothing, where the probe never modeled them. Tints are written like picks
 // (format 7), and the one build that reads them so far looks for them among the picks, so a tint goes in both,
@@ -78,7 +79,7 @@ const built = new Map();
 const tintsChosen = object => state.tints[object.id];   // here, as the build's own "state" is the version's
 const changesOf = (shape, tints, pickNames) => {
   const changes = {};
-  for (const part of ['sizes', 'picks', 'switches']) if (shape?.[part] && Object.keys(shape[part]).length) changes[part] = shape[part];
+  for (const part of ['sizes', 'picks', 'switches', 'curves']) if (shape?.[part] && Object.keys(shape[part]).length) changes[part] = shape[part];
   if (tints && Object.keys(tints).length) {
     changes.tints = tints;
     const asPicks = Object.fromEntries(Object.entries(tints).filter(([zone]) => !pickNames.includes(zone)));
@@ -86,7 +87,8 @@ const changesOf = (shape, tints, pickNames) => {
   }
   return Object.keys(changes).length ? changes : null;
 };
-function probeModel(probe, object, version, shape) {
+// What a probe's build() is given for a version: {variant, state, damage, changes}, or {missing}.
+function buildOptions(probe, object, version, shape) {
   const spec = specOf(object);
   const variant = probe.variants.length ? matching(nameOf(spec.variants[version.variant]), probe.variants) : null;
   const damageName = nameOf(spec.damage[version.damage]);
@@ -96,6 +98,14 @@ function probeModel(probe, object, version, shape) {
   const state = (version.state && matching(version.state, states.filter(Boolean))) || states[0];
   const tints = probe.readsTints ? tintsChosen(object) : null;   // the tints chosen for the object, on every version
   const changes = takesSizes(probe) ? changesOf(shape, tints, Object.keys(probe.spec.facts.picks || {})) : null;
+  return { variant, state, damage, changes };
+}
+
+function probeModel(probe, object, version, shape) {
+  const spec = specOf(object);
+  const options = buildOptions(probe, object, version, shape);
+  if (options.missing) return options;
+  const { variant, state, damage, changes } = options;
   const frame = `probe:${probe.name}:${variant}`;   // models that share a frame keep the camera's distance
   const key = `${frame}:${state}:${damage}${changes ? ':' + JSON.stringify(changes) : ''}`;
   const make = () => probe.kit.build(probe.spec, { variant, state, damage, ...changes }).group;
@@ -119,6 +129,45 @@ function probeModel(probe, object, version, shape) {
   const group = built.get(key);
   if (!group) return { missing: 'The probe failed to build this version' };
   return { source: { key, frame, make: () => group }, notes: probeNotes(probe, spec, state) };
+}
+
+// ---- Outline points (the outline tools, js/outline.js): which sizes move each point of the model the
+// version builds, worked out by the probes' own pointSizes (field-guide/probes/points.md): it nudges each
+// size and rebuilds, so it is called once per setting, not while dragging. A curve's middle is nudged here
+// the same way, for how far it moves per step of its "out" and "up". Null where nothing gives points.
+const outlines = new Map();
+export async function outlineOf(object, version = state.version, shape = null) {
+  const probe = await probeOf(object);
+  if (!probe || version.damage) return null;   // damaged models carry no points
+  const options = buildOptions(probe, object, version, shape);
+  if (options.missing) return null;
+  const { variant, state: chosen, damage, changes } = options;
+  const given = { variant, state: chosen, damage, ...changes };
+  const key = `${probe.name}:${JSON.stringify(given)}`;
+  if (!outlines.has(key)) {
+    outlines.set(key, (async () => {
+      const tools = await import(new URL('probes/tools/probe.js', document.baseURI).href);
+      const { points } = tools.pointSizes(probe.kit.build, probe.spec, given);
+      if (!points.length) return null;
+      for (const point of points.filter(each => each.curve)) {
+        point.curveMoves = {};
+        for (const axis of ['out', 'up']) {
+          const step = point.curve[axis] > .9 ? -.1 : .1;
+          const curves = { ...given.curves, [point.id]: { ...point.curve, [axis]: point.curve[axis] + step } };
+          try {
+            const moved = probe.kit.build(probe.spec, { ...given, curves }).group.userData.points.find(each => each.id === point.id);
+            point.curveMoves[axis] = moved.at.map((value, i) => (value - point.at[i]) / step);   // metres per whole step, 0 to 1
+          } catch {}
+        }
+      }
+      return points;
+    })().catch(problem => {
+      console.warn(`The ${probe.name} probe's outline points could not be worked out:`, problem);
+      return null;
+    }));
+    if (outlines.size > 40) outlines.delete(outlines.keys().next().value);
+  }
+  return outlines.get(key);
 }
 
 // What the info says about a probe model: that it is one, which draft of the spec it was built from, and
