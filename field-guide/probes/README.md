@@ -94,7 +94,8 @@ Each check gives **pass**, **fail**, or **can't tell** (the spec doesn't say eno
 | Pivot and orientation | Base at y = 0, centered on x and z, front facing +Z. |
 | One material | Materials counted across the model. Glass may add one. |
 | Readable | Drawn at the hero angle, at the judging distance and at 10 m. Judged by eye; the shots are kept. |
-| Damage keeps the texture layout | The area each model covers on the texture, drawn at 128 by 128 and compared with the whole model's. |
+| Damage keeps the texture layout | The area each model covers on the texture, drawn at 128 by 128 and compared with what the whole model covers in any of its states, since a damage may show another state's parts, like a chipped bottle's open top. A spot the build names in `brokenSpot` is counted apart. |
+| Picks | Each option of each pick, built on the variant that sets it (or the first variant), in each of its states, and checked like the variants. `run.mjs` takes a hero shot of each, named by the option. |
 | Variants from sizes alone | Each variant built from its sizes. Fails where the code needs to know a variant by name. |
 | Range corners | Every corner of the ranges given to `fits`: which combinations leave parts that clash. Not built. |
 | Range ends | Each ranged size built at its low and high end, one at a time, the rest as the first variant has them. Each is measured like the variants and given to `fits`. A problem the first variant already has, with no size moved, is listed once as the anchor's, and each end lists only what it adds. `ends.png` shows them in pairs. |

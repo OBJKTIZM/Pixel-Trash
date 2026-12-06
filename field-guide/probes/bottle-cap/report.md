@@ -7,7 +7,7 @@
 - **Evidence:** `results.json` (every measurement), `shots/`. To redo: `node field-guide/probes/tools/run.mjs bottle-cap`, then `node field-guide/probes/bottle-cap/extra-shots.mjs` for the underside, the fold from other sides, the 45° comparison and the enlarged arm's-length shots.
 - **Pages read beyond the spec, shared lists and map:** the spun profile recipe page (the spec's `recipe` line). It settles guess 10's broken-edge spot: every damage keeps the layout, with a spot for broken edges.
 - **First round:** [report-1.md](report-1.md). What changed is under "Since the first probe".
-- **Newer draft:** while this report was written, draft 0.4 arrived. It adds only a line on closures for the beer bottle's foil and wax. Nothing here depends on it.
+- **Newer draft:** while this report was written, draft 0.4 arrived. It adds only a line on closures for the beer bottle's foil and wax. Nothing here depends on it. Rerun on draft 0.4 (format 7, tints written like picks) on 2026-12-06 for the beer bottle's crown cap: the same results.
 
 ## The answer to the backlog question
 

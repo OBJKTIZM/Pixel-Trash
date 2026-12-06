@@ -11,9 +11,9 @@ The probe rules still hold. Build only from the spec. Where the spec doesn't say
 
 ## Phase 2: after the specs land
 
-- [ ] **Bottle:** stop the label glitching against the bottle's surface. *Waits on:* the label spec.
+- [x] **Bottle:** stop the label glitching against the bottle's surface. *Waits on:* the label spec. *Done 2026-12-06:* the labels are now the bottle's own faces, as the shared lists' label rule says, so nothing overlaps. See [the report](beer-bottle/report.md).
 - [ ] **Bottle:** inner walls look over-modeled. The specs session is already working on this. Rebuild once the spec changes.
-- [ ] **Bottle:** cap variants: cork, cap, wrap and wax. *Waits on:* the cap variants in the specs.
+- [x] **Bottle:** cap variants: cork, cap, wrap and wax. *Waits on:* the cap variants in the specs. *Done 2026-12-06:* all four build and read; the cork and the opened wax dip go over the triangle limit, and the cap is short on a tall finish. See [the report](beer-bottle/report.md).
 - [ ] **Bottle:** texture choices. *Waits on:* the texture fields (specs) and the texture panel (browser).
 - [ ] **Bottle:** more curve edits to the profile. *Waits on:* the outline editing spec.
 - [ ] **Named parts:** give each piece of a model its spec's name, once the specs say how. *Needed for:* click to edit in the browser.

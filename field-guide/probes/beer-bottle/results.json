@@ -111,7 +111,9 @@
         "size": "finish height",
         "end": "high",
         "value": 8,
-        "problems": [],
+        "problems": [
+          "with a crown cap: the cap's 6 mm skirt stops 1.8 mm above the lip's underside"
+        ],
         "triangles": 492,
         "trianglesPass": true
       },
@@ -146,14 +148,1768 @@
         "problems": [],
         "triangles": 492,
         "trianglesPass": true
+      },
+      {
+        "size": "cork proud",
+        "end": "low",
+        "value": 15,
+        "problems": [],
+        "triangles": 492,
+        "trianglesPass": true
+      },
+      {
+        "size": "cork proud",
+        "end": "high",
+        "value": 25,
+        "problems": [],
+        "triangles": 492,
+        "trianglesPass": true
+      },
+      {
+        "size": "cork top width",
+        "end": "low",
+        "value": 23.4,
+        "problems": [],
+        "triangles": 492,
+        "trianglesPass": true
+      },
+      {
+        "size": "cork top width",
+        "end": "high",
+        "value": 27.3,
+        "problems": [],
+        "triangles": 492,
+        "trianglesPass": true
+      },
+      {
+        "size": "foil reach",
+        "end": "low",
+        "value": 22.9,
+        "problems": [],
+        "triangles": 492,
+        "trianglesPass": true
+      },
+      {
+        "size": "foil reach",
+        "end": "high",
+        "value": 68.7,
+        "problems": [],
+        "triangles": 492,
+        "trianglesPass": true
+      },
+      {
+        "size": "wax reach",
+        "end": "low",
+        "value": 11.45,
+        "problems": [],
+        "triangles": 492,
+        "trianglesPass": true
+      },
+      {
+        "size": "wax reach",
+        "end": "high",
+        "value": 34.35,
+        "problems": [],
+        "triangles": 492,
+        "trianglesPass": true
+      },
+      {
+        "size": "wax thickness",
+        "end": "low",
+        "value": 1,
+        "problems": [],
+        "triangles": 492,
+        "trianglesPass": true
+      },
+      {
+        "size": "wax thickness",
+        "end": "high",
+        "value": 3,
+        "problems": [],
+        "triangles": 492,
+        "trianglesPass": true
+      },
+      {
+        "size": "drip length",
+        "end": "low",
+        "value": 3.66,
+        "problems": [],
+        "triangles": 492,
+        "trianglesPass": true
+      },
+      {
+        "size": "drip length",
+        "end": "high",
+        "value": 18.32,
+        "problems": [],
+        "triangles": 492,
+        "trianglesPass": true
       }
     ]
   },
+  "picked": [
+    {
+      "pick": "shoulder",
+      "option": "rounded",
+      "variant": "longneck 12 oz",
+      "state": "sealed",
+      "material": "glass",
+      "triangles": 492,
+      "budget": {
+        "class": "small",
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 525,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 2,
+      "materialNames": [
+        "glass",
+        "labels and closure"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 30.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "body diameter",
+            "want": 61,
+            "corners": 61,
+            "flats": 58.92,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 229,
+            "got": 229,
+            "pass": true,
+            "part": "the cap's top, less one sheet"
+          },
+          {
+            "name": "body height",
+            "want": 119.08,
+            "got": 119.08,
+            "pass": true,
+            "part": "base to the shoulder's start"
+          },
+          {
+            "name": "shoulder length",
+            "want": 25.19,
+            "got": 25.19,
+            "pass": true,
+            "part": "up to the neck's base ring"
+          },
+          {
+            "name": "neck base width",
+            "want": 32,
+            "corners": 32,
+            "flats": 30.91,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "neck top width",
+            "want": 23,
+            "corners": 23,
+            "flats": 22.22,
+            "passCorners": true,
+            "passFlats": true
+          },
+          {
+            "name": "finish diameter",
+            "want": 26,
+            "corners": 26,
+            "flats": 25.11,
+            "passCorners": true,
+            "passFlats": true
+          },
+          {
+            "name": "finish height",
+            "want": 6,
+            "got": 6,
+            "pass": true,
+            "part": "lip's underside to the top"
+          },
+          {
+            "name": "foot radius",
+            "want": 4.2700000000000005,
+            "got": 4.27,
+            "pass": true,
+            "part": "how far the foot reaches in under the base"
+          },
+          {
+            "name": "glass wall",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "at the corners, top of the body"
+          },
+          {
+            "name": "body label height",
+            "info": "not a spec size"
+          },
+          {
+            "name": "neck label height",
+            "info": "not a spec size"
+          },
+          {
+            "name": "height with the closure",
+            "info": "not a spec size"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "glass 204",
+        "glass inside 132",
+        "label 24",
+        "label back 24",
+        "neck label 24",
+        "neck label back 24",
+        "cap 60"
+      ]
+    },
+    {
+      "pick": "shoulder",
+      "option": "rounded",
+      "variant": "longneck 12 oz",
+      "state": "opened",
+      "material": "glass",
+      "triangles": 504,
+      "budget": {
+        "class": "small",
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 525,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 2,
+      "materialNames": [
+        "glass",
+        "labels and closure"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 30.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "body diameter",
+            "want": 61,
+            "corners": 61,
+            "flats": 58.92,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 229,
+            "got": 229,
+            "pass": true,
+            "part": "glass, without the closure"
+          },
+          {
+            "name": "body height",
+            "want": 119.08,
+            "got": 119.08,
+            "pass": true,
+            "part": "base to the shoulder's start"
+          },
+          {
+            "name": "shoulder length",
+            "want": 25.19,
+            "got": 25.19,
+            "pass": true,
+            "part": "up to the neck's base ring"
+          },
+          {
+            "name": "neck base width",
+            "want": 32,
+            "corners": 32,
+            "flats": 30.91,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "neck top width",
+            "want": 23,
+            "corners": 23,
+            "flats": 22.22,
+            "passCorners": true,
+            "passFlats": true
+          },
+          {
+            "name": "finish diameter",
+            "want": 26,
+            "corners": 26,
+            "flats": 25.11,
+            "passCorners": true,
+            "passFlats": true
+          },
+          {
+            "name": "finish height",
+            "want": 6,
+            "got": 6,
+            "pass": true,
+            "part": "lip's underside to the top"
+          },
+          {
+            "name": "foot radius",
+            "want": 4.2700000000000005,
+            "got": 4.27,
+            "pass": true,
+            "part": "how far the foot reaches in under the base"
+          },
+          {
+            "name": "glass wall",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "at the corners, top of the body"
+          },
+          {
+            "name": "body label height",
+            "info": "not a spec size"
+          },
+          {
+            "name": "neck label height",
+            "info": "not a spec size"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "glass 252",
+        "glass inside 156",
+        "label 24",
+        "label back 24",
+        "neck label 24",
+        "neck label back 24"
+      ]
+    },
+    {
+      "pick": "shoulder",
+      "option": "long and sloped",
+      "variant": "bomber 22 oz",
+      "state": "sealed",
+      "material": "glass",
+      "triangles": 492,
+      "budget": {
+        "class": "small",
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 525,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 2,
+      "materialNames": [
+        "glass",
+        "labels and closure"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 37,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "body diameter",
+            "want": 74,
+            "corners": 74,
+            "flats": 71.48,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 280,
+            "got": 280,
+            "pass": true,
+            "part": "the cap's top, less one sheet"
+          },
+          {
+            "name": "body height",
+            "want": 151.20000000000002,
+            "got": 151.2,
+            "pass": true,
+            "part": "base to the shoulder's start"
+          },
+          {
+            "name": "shoulder length",
+            "want": 42,
+            "got": 42,
+            "pass": true,
+            "part": "up to the neck's base ring"
+          },
+          {
+            "name": "neck base width",
+            "want": 32,
+            "corners": 32,
+            "flats": 30.91,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "neck top width",
+            "want": 23,
+            "corners": 23,
+            "flats": 22.22,
+            "passCorners": true,
+            "passFlats": true
+          },
+          {
+            "name": "finish diameter",
+            "want": 26,
+            "corners": 26,
+            "flats": 25.11,
+            "passCorners": true,
+            "passFlats": true
+          },
+          {
+            "name": "finish height",
+            "want": 6,
+            "got": 6,
+            "pass": true,
+            "part": "lip's underside to the top"
+          },
+          {
+            "name": "foot radius",
+            "want": 5.180000000000001,
+            "got": 5.18,
+            "pass": true,
+            "part": "how far the foot reaches in under the base"
+          },
+          {
+            "name": "glass wall",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "at the corners, top of the body"
+          },
+          {
+            "name": "body label height",
+            "info": "not a spec size"
+          },
+          {
+            "name": "neck label height",
+            "info": "not a spec size"
+          },
+          {
+            "name": "height with the closure",
+            "info": "not a spec size"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "glass 204",
+        "glass inside 132",
+        "label 24",
+        "label back 24",
+        "neck label 24",
+        "neck label back 24",
+        "cap 60"
+      ]
+    },
+    {
+      "pick": "shoulder",
+      "option": "long and sloped",
+      "variant": "bomber 22 oz",
+      "state": "opened",
+      "material": "glass",
+      "triangles": 504,
+      "budget": {
+        "class": "small",
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 525,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 2,
+      "materialNames": [
+        "glass",
+        "labels and closure"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 37,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "body diameter",
+            "want": 74,
+            "corners": 74,
+            "flats": 71.48,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 280,
+            "got": 280,
+            "pass": true,
+            "part": "glass, without the closure"
+          },
+          {
+            "name": "body height",
+            "want": 151.20000000000002,
+            "got": 151.2,
+            "pass": true,
+            "part": "base to the shoulder's start"
+          },
+          {
+            "name": "shoulder length",
+            "want": 42,
+            "got": 42,
+            "pass": true,
+            "part": "up to the neck's base ring"
+          },
+          {
+            "name": "neck base width",
+            "want": 32,
+            "corners": 32,
+            "flats": 30.91,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "neck top width",
+            "want": 23,
+            "corners": 23,
+            "flats": 22.22,
+            "passCorners": true,
+            "passFlats": true
+          },
+          {
+            "name": "finish diameter",
+            "want": 26,
+            "corners": 26,
+            "flats": 25.11,
+            "passCorners": true,
+            "passFlats": true
+          },
+          {
+            "name": "finish height",
+            "want": 6,
+            "got": 6,
+            "pass": true,
+            "part": "lip's underside to the top"
+          },
+          {
+            "name": "foot radius",
+            "want": 5.180000000000001,
+            "got": 5.18,
+            "pass": true,
+            "part": "how far the foot reaches in under the base"
+          },
+          {
+            "name": "glass wall",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "at the corners, top of the body"
+          },
+          {
+            "name": "body label height",
+            "info": "not a spec size"
+          },
+          {
+            "name": "neck label height",
+            "info": "not a spec size"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "glass 252",
+        "glass inside 156",
+        "label 24",
+        "label back 24",
+        "neck label 24",
+        "neck label back 24"
+      ]
+    },
+    {
+      "pick": "closure",
+      "option": "crown cap",
+      "variant": "longneck 12 oz",
+      "state": "sealed",
+      "material": "glass",
+      "triangles": 492,
+      "budget": {
+        "class": "small",
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 525,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 2,
+      "materialNames": [
+        "glass",
+        "labels and closure"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 30.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "body diameter",
+            "want": 61,
+            "corners": 61,
+            "flats": 58.92,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 229,
+            "got": 229,
+            "pass": true,
+            "part": "the cap's top, less one sheet"
+          },
+          {
+            "name": "body height",
+            "want": 119.08,
+            "got": 119.08,
+            "pass": true,
+            "part": "base to the shoulder's start"
+          },
+          {
+            "name": "shoulder length",
+            "want": 25.19,
+            "got": 25.19,
+            "pass": true,
+            "part": "up to the neck's base ring"
+          },
+          {
+            "name": "neck base width",
+            "want": 32,
+            "corners": 32,
+            "flats": 30.91,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "neck top width",
+            "want": 23,
+            "corners": 23,
+            "flats": 22.22,
+            "passCorners": true,
+            "passFlats": true
+          },
+          {
+            "name": "finish diameter",
+            "want": 26,
+            "corners": 26,
+            "flats": 25.11,
+            "passCorners": true,
+            "passFlats": true
+          },
+          {
+            "name": "finish height",
+            "want": 6,
+            "got": 6,
+            "pass": true,
+            "part": "lip's underside to the top"
+          },
+          {
+            "name": "foot radius",
+            "want": 4.2700000000000005,
+            "got": 4.27,
+            "pass": true,
+            "part": "how far the foot reaches in under the base"
+          },
+          {
+            "name": "glass wall",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "at the corners, top of the body"
+          },
+          {
+            "name": "body label height",
+            "info": "not a spec size"
+          },
+          {
+            "name": "neck label height",
+            "info": "not a spec size"
+          },
+          {
+            "name": "height with the closure",
+            "info": "not a spec size"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "glass 204",
+        "glass inside 132",
+        "label 24",
+        "label back 24",
+        "neck label 24",
+        "neck label back 24",
+        "cap 60"
+      ]
+    },
+    {
+      "pick": "closure",
+      "option": "crown cap",
+      "variant": "longneck 12 oz",
+      "state": "opened",
+      "material": "glass",
+      "triangles": 504,
+      "budget": {
+        "class": "small",
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 525,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 2,
+      "materialNames": [
+        "glass",
+        "labels and closure"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 30.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "body diameter",
+            "want": 61,
+            "corners": 61,
+            "flats": 58.92,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 229,
+            "got": 229,
+            "pass": true,
+            "part": "glass, without the closure"
+          },
+          {
+            "name": "body height",
+            "want": 119.08,
+            "got": 119.08,
+            "pass": true,
+            "part": "base to the shoulder's start"
+          },
+          {
+            "name": "shoulder length",
+            "want": 25.19,
+            "got": 25.19,
+            "pass": true,
+            "part": "up to the neck's base ring"
+          },
+          {
+            "name": "neck base width",
+            "want": 32,
+            "corners": 32,
+            "flats": 30.91,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "neck top width",
+            "want": 23,
+            "corners": 23,
+            "flats": 22.22,
+            "passCorners": true,
+            "passFlats": true
+          },
+          {
+            "name": "finish diameter",
+            "want": 26,
+            "corners": 26,
+            "flats": 25.11,
+            "passCorners": true,
+            "passFlats": true
+          },
+          {
+            "name": "finish height",
+            "want": 6,
+            "got": 6,
+            "pass": true,
+            "part": "lip's underside to the top"
+          },
+          {
+            "name": "foot radius",
+            "want": 4.2700000000000005,
+            "got": 4.27,
+            "pass": true,
+            "part": "how far the foot reaches in under the base"
+          },
+          {
+            "name": "glass wall",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "at the corners, top of the body"
+          },
+          {
+            "name": "body label height",
+            "info": "not a spec size"
+          },
+          {
+            "name": "neck label height",
+            "info": "not a spec size"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "glass 252",
+        "glass inside 156",
+        "label 24",
+        "label back 24",
+        "neck label 24",
+        "neck label back 24"
+      ]
+    },
+    {
+      "pick": "closure",
+      "option": "cork",
+      "variant": "belgian 750 ml",
+      "state": "sealed",
+      "material": "glass",
+      "triangles": 588,
+      "budget": {
+        "class": "small",
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 525,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": false,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 2,
+      "materialNames": [
+        "glass",
+        "labels and closure"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 40,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "body diameter",
+            "want": 80,
+            "corners": 80,
+            "flats": 77.27,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 291,
+            "got": 291,
+            "pass": true,
+            "part": "glass, without the closure"
+          },
+          {
+            "name": "body height",
+            "want": 168.78,
+            "got": 168.78,
+            "pass": true,
+            "part": "base to the shoulder's start"
+          },
+          {
+            "name": "shoulder length",
+            "want": 43.65,
+            "got": 43.65,
+            "pass": true,
+            "part": "up to the neck's base ring"
+          },
+          {
+            "name": "neck base width",
+            "want": 32,
+            "corners": 32,
+            "flats": 30.91,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "neck top width",
+            "want": 23,
+            "corners": 23,
+            "flats": 22.22,
+            "passCorners": true,
+            "passFlats": true
+          },
+          {
+            "name": "finish diameter",
+            "want": 29,
+            "corners": 29,
+            "flats": 28.01,
+            "passCorners": true,
+            "passFlats": true
+          },
+          {
+            "name": "finish height",
+            "want": 6,
+            "got": 6,
+            "pass": true,
+            "part": "lip's underside to the top"
+          },
+          {
+            "name": "foot radius",
+            "want": 5.6000000000000005,
+            "got": 5.6,
+            "pass": true,
+            "part": "how far the foot reaches in under the base"
+          },
+          {
+            "name": "glass wall",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "at the corners, top of the body"
+          },
+          {
+            "name": "body label height",
+            "info": "not a spec size"
+          },
+          {
+            "name": "neck label height",
+            "info": "not a spec size"
+          },
+          {
+            "name": "cork proud",
+            "want": 20,
+            "got": 20,
+            "pass": true,
+            "part": "the cork's top above the lip"
+          },
+          {
+            "name": "cork top width",
+            "want": 29,
+            "corners": 29,
+            "flats": 28.01,
+            "passCorners": true,
+            "passFlats": true
+          },
+          {
+            "name": "height with the closure",
+            "info": "not a spec size"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "glass 252",
+        "glass inside 132",
+        "label 24",
+        "label back 24",
+        "neck label 24",
+        "neck label back 24",
+        "cork 108"
+      ]
+    },
+    {
+      "pick": "closure",
+      "option": "cork",
+      "variant": "belgian 750 ml",
+      "state": "opened",
+      "material": "glass",
+      "triangles": 504,
+      "budget": {
+        "class": "small",
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 525,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 2,
+      "materialNames": [
+        "glass",
+        "labels and closure"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 40,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "body diameter",
+            "want": 80,
+            "corners": 80,
+            "flats": 77.27,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 291,
+            "got": 291,
+            "pass": true,
+            "part": "glass, without the closure"
+          },
+          {
+            "name": "body height",
+            "want": 168.78,
+            "got": 168.78,
+            "pass": true,
+            "part": "base to the shoulder's start"
+          },
+          {
+            "name": "shoulder length",
+            "want": 43.65,
+            "got": 43.65,
+            "pass": true,
+            "part": "up to the neck's base ring"
+          },
+          {
+            "name": "neck base width",
+            "want": 32,
+            "corners": 32,
+            "flats": 30.91,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "neck top width",
+            "want": 23,
+            "corners": 23,
+            "flats": 22.22,
+            "passCorners": true,
+            "passFlats": true
+          },
+          {
+            "name": "finish diameter",
+            "want": 29,
+            "corners": 29,
+            "flats": 28.01,
+            "passCorners": true,
+            "passFlats": true
+          },
+          {
+            "name": "finish height",
+            "want": 6,
+            "got": 6,
+            "pass": true,
+            "part": "lip's underside to the top"
+          },
+          {
+            "name": "foot radius",
+            "want": 5.6000000000000005,
+            "got": 5.6,
+            "pass": true,
+            "part": "how far the foot reaches in under the base"
+          },
+          {
+            "name": "glass wall",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "at the corners, top of the body"
+          },
+          {
+            "name": "body label height",
+            "info": "not a spec size"
+          },
+          {
+            "name": "neck label height",
+            "info": "not a spec size"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "glass 252",
+        "glass inside 156",
+        "label 24",
+        "label back 24",
+        "neck label 24",
+        "neck label back 24"
+      ]
+    },
+    {
+      "pick": "closure",
+      "option": "foil wrap",
+      "variant": "longneck 12 oz",
+      "state": "sealed",
+      "material": "glass",
+      "triangles": 468,
+      "budget": {
+        "class": "small",
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 525,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 2,
+      "materialNames": [
+        "glass",
+        "labels and closure"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 30.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "body diameter",
+            "want": 61,
+            "corners": 61,
+            "flats": 58.92,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 229,
+            "got": 229,
+            "pass": true,
+            "part": "the cap's top, less one sheet"
+          },
+          {
+            "name": "body height",
+            "want": 119.08,
+            "got": 119.08,
+            "pass": true,
+            "part": "base to the shoulder's start"
+          },
+          {
+            "name": "shoulder length",
+            "want": 25.19,
+            "got": 25.19,
+            "pass": true,
+            "part": "up to the neck's base ring"
+          },
+          {
+            "name": "neck base width",
+            "want": 32,
+            "corners": 32,
+            "flats": 30.91,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "neck top width",
+            "want": 23,
+            "corners": 23,
+            "flats": 22.22,
+            "passCorners": true,
+            "passFlats": true
+          },
+          {
+            "name": "finish diameter",
+            "want": 26,
+            "corners": 26,
+            "flats": 25.11,
+            "passCorners": true,
+            "passFlats": true
+          },
+          {
+            "name": "finish height",
+            "want": 6,
+            "got": 6,
+            "pass": true,
+            "part": "lip's underside to the top"
+          },
+          {
+            "name": "foot radius",
+            "want": 4.2700000000000005,
+            "got": 4.27,
+            "pass": true,
+            "part": "how far the foot reaches in under the base"
+          },
+          {
+            "name": "glass wall",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "at the corners, top of the body"
+          },
+          {
+            "name": "body label height",
+            "info": "not a spec size"
+          },
+          {
+            "name": "foil reach",
+            "want": 45.80000000000001,
+            "got": 45.8,
+            "pass": true,
+            "part": "the top to the foil's edge"
+          },
+          {
+            "name": "height with the closure",
+            "info": "not a spec size"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "glass 180",
+        "glass inside 132",
+        "label 24",
+        "label back 24",
+        "foil 24",
+        "foil cap 84"
+      ]
+    },
+    {
+      "pick": "closure",
+      "option": "foil wrap",
+      "variant": "longneck 12 oz",
+      "state": "opened",
+      "material": "glass",
+      "triangles": 456,
+      "budget": {
+        "class": "small",
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 525,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 2,
+      "materialNames": [
+        "glass",
+        "labels and closure"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 30.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "body diameter",
+            "want": 61,
+            "corners": 61,
+            "flats": 58.92,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 229,
+            "got": 229,
+            "pass": true,
+            "part": "glass, without the closure"
+          },
+          {
+            "name": "body height",
+            "want": 119.08,
+            "got": 119.08,
+            "pass": true,
+            "part": "base to the shoulder's start"
+          },
+          {
+            "name": "shoulder length",
+            "want": 25.19,
+            "got": 25.19,
+            "pass": true,
+            "part": "up to the neck's base ring"
+          },
+          {
+            "name": "neck base width",
+            "want": 32,
+            "corners": 32,
+            "flats": 30.91,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "neck top width",
+            "want": 23,
+            "corners": 23,
+            "flats": 22.22,
+            "passCorners": true,
+            "passFlats": true
+          },
+          {
+            "name": "finish diameter",
+            "want": 26,
+            "corners": 26,
+            "flats": 25.11,
+            "passCorners": true,
+            "passFlats": true
+          },
+          {
+            "name": "finish height",
+            "want": 6,
+            "got": 6,
+            "pass": true,
+            "part": "lip's underside to the top"
+          },
+          {
+            "name": "foot radius",
+            "want": 4.2700000000000005,
+            "got": 4.27,
+            "pass": true,
+            "part": "how far the foot reaches in under the base"
+          },
+          {
+            "name": "glass wall",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "at the corners, top of the body"
+          },
+          {
+            "name": "body label height",
+            "info": "not a spec size"
+          },
+          {
+            "name": "foil reach",
+            "want": 45.80000000000001,
+            "got": 45.8,
+            "pass": true,
+            "part": "the top to the foil's edge"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "glass 228",
+        "glass inside 156",
+        "label 24",
+        "label back 24",
+        "foil 24"
+      ]
+    },
+    {
+      "pick": "closure",
+      "option": "wax dip",
+      "variant": "longneck 12 oz",
+      "state": "sealed",
+      "material": "glass",
+      "triangles": 516,
+      "budget": {
+        "class": "small",
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 525,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 2,
+      "materialNames": [
+        "glass",
+        "labels and closure"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 30.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "wax thickness",
+            "want": 2,
+            "got": 2,
+            "pass": true,
+            "part": "the wax's step at its edge"
+          },
+          {
+            "name": "drip length",
+            "want": 7.362500000000011,
+            "got": 7.36,
+            "pass": true,
+            "part": "the wax's edge to the longest drip"
+          },
+          {
+            "name": "wax reach",
+            "want": 18.319999999999993,
+            "got": 18.32,
+            "pass": true,
+            "part": "the top to the wax's edge"
+          },
+          {
+            "name": "body diameter",
+            "want": 61,
+            "corners": 61,
+            "flats": 58.92,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 229,
+            "got": 229,
+            "pass": true,
+            "part": "the wax's top, less its thickness"
+          },
+          {
+            "name": "body height",
+            "want": 119.08,
+            "got": 119.08,
+            "pass": true,
+            "part": "base to the shoulder's start"
+          },
+          {
+            "name": "shoulder length",
+            "want": 25.19,
+            "got": 25.19,
+            "pass": true,
+            "part": "up to the neck's base ring"
+          },
+          {
+            "name": "neck base width",
+            "want": 32,
+            "corners": 32,
+            "flats": 30.91,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "neck top width",
+            "want": 23,
+            "corners": 23,
+            "flats": 22.22,
+            "passCorners": true,
+            "passFlats": true
+          },
+          {
+            "name": "finish diameter",
+            "want": 26,
+            "corners": 26,
+            "flats": 25.11,
+            "passCorners": true,
+            "passFlats": true
+          },
+          {
+            "name": "finish height",
+            "want": 6,
+            "got": 6,
+            "pass": true,
+            "part": "lip's underside to the top"
+          },
+          {
+            "name": "foot radius",
+            "want": 4.2700000000000005,
+            "got": 4.27,
+            "pass": true,
+            "part": "how far the foot reaches in under the base"
+          },
+          {
+            "name": "glass wall",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "at the corners, top of the body"
+          },
+          {
+            "name": "body label height",
+            "info": "not a spec size"
+          },
+          {
+            "name": "neck label height",
+            "info": "not a spec size"
+          },
+          {
+            "name": "height with the closure",
+            "info": "not a spec size"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "glass 180",
+        "glass inside 132",
+        "label 24",
+        "label back 24",
+        "neck label 24",
+        "neck label back 24",
+        "wax 108"
+      ]
+    },
+    {
+      "pick": "closure",
+      "option": "wax dip",
+      "variant": "longneck 12 oz",
+      "state": "opened",
+      "material": "glass",
+      "triangles": 576,
+      "budget": {
+        "class": "small",
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 525,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": false,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 2,
+      "materialNames": [
+        "glass",
+        "labels and closure"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 30.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "wax thickness",
+            "want": 2,
+            "got": 2,
+            "pass": true,
+            "part": "the wax's step at its edge"
+          },
+          {
+            "name": "drip length",
+            "want": 7.362500000000011,
+            "got": 7.36,
+            "pass": true,
+            "part": "the wax's edge to the longest drip"
+          },
+          {
+            "name": "wax reach",
+            "want": 18.319999999999993,
+            "got": 18.32,
+            "pass": true,
+            "part": "the top to the wax's edge"
+          },
+          {
+            "name": "body diameter",
+            "want": 61,
+            "corners": 61,
+            "flats": 58.92,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 229,
+            "got": 229,
+            "pass": true,
+            "part": "glass, without the closure"
+          },
+          {
+            "name": "body height",
+            "want": 119.08,
+            "got": 119.08,
+            "pass": true,
+            "part": "base to the shoulder's start"
+          },
+          {
+            "name": "shoulder length",
+            "want": 25.19,
+            "got": 25.19,
+            "pass": true,
+            "part": "up to the neck's base ring"
+          },
+          {
+            "name": "neck base width",
+            "want": 32,
+            "corners": 32,
+            "flats": 30.91,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "neck top width",
+            "want": 23,
+            "corners": 23,
+            "flats": 22.22,
+            "passCorners": true,
+            "passFlats": true
+          },
+          {
+            "name": "finish diameter",
+            "want": 26,
+            "corners": 26,
+            "flats": 25.11,
+            "passCorners": true,
+            "passFlats": true
+          },
+          {
+            "name": "finish height",
+            "want": 6,
+            "got": 6,
+            "pass": true,
+            "part": "lip's underside to the top"
+          },
+          {
+            "name": "foot radius",
+            "want": 4.2700000000000005,
+            "got": 4.27,
+            "pass": true,
+            "part": "how far the foot reaches in under the base"
+          },
+          {
+            "name": "glass wall",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "at the corners, top of the body"
+          },
+          {
+            "name": "body label height",
+            "info": "not a spec size"
+          },
+          {
+            "name": "neck label height",
+            "info": "not a spec size"
+          },
+          {
+            "name": "height with the closure",
+            "info": "not a spec size"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "glass 252",
+        "glass inside 156",
+        "label 24",
+        "label back 24",
+        "neck label 24",
+        "neck label back 24",
+        "wax 72"
+      ]
+    }
+  ],
   "spec": {
     "file": "library/docs/specs/beer-bottle.md",
-    "status": "draft 0.6, 2026-12-05",
-    "specCommit": "a2e6aeb",
-    "head": "9f40030",
+    "status": "draft 0.7, 2026-12-05",
+    "specCommit": "f19dff8",
+    "head": "cc7e282",
     "specSaved": true,
     "sharedSaved": {
       "library/docs/shared-lists.md": true,
@@ -181,7 +1937,7 @@
       "materials": 2,
       "materialNames": [
         "glass",
-        "label and cap"
+        "labels and closure"
       ],
       "pivot": {
         "minY": 0,
@@ -190,7 +1946,7 @@
       },
       "front": {
         "x": 0,
-        "z": 30.8,
+        "z": 30.5,
         "pass": true
       },
       "sizes": {
@@ -208,7 +1964,7 @@
             "want": 229,
             "got": 229,
             "pass": true,
-            "part": "glass, without the cap"
+            "part": "the cap's top, less one sheet"
           },
           {
             "name": "body height",
@@ -278,7 +2034,7 @@
             "info": "not a spec size"
           },
           {
-            "name": "height with cap",
+            "name": "height with the closure",
             "info": "not a spec size"
           }
         ],
@@ -287,19 +2043,19 @@
       "named": [],
       "parts": [
         "glass 204",
-        "glass inside 156",
+        "glass inside 132",
         "label 24",
         "label back 24",
         "neck label 24",
         "neck label back 24",
-        "cap 36"
+        "cap 60"
       ]
     },
     {
       "variant": "longneck 12 oz",
       "state": "opened",
       "material": "glass",
-      "triangles": 456,
+      "triangles": 504,
       "budget": {
         "class": "small",
         "glass": 1.75,
@@ -314,7 +2070,7 @@
       "materials": 2,
       "materialNames": [
         "glass",
-        "label and cap"
+        "labels and closure"
       ],
       "pivot": {
         "minY": 0,
@@ -323,7 +2079,7 @@
       },
       "front": {
         "x": 0,
-        "z": 30.8,
+        "z": 30.5,
         "pass": true
       },
       "sizes": {
@@ -341,7 +2097,7 @@
             "want": 229,
             "got": 229,
             "pass": true,
-            "part": "glass, without the cap"
+            "part": "glass, without the closure"
           },
           {
             "name": "body height",
@@ -415,7 +2171,7 @@
       },
       "named": [],
       "parts": [
-        "glass 204",
+        "glass 252",
         "glass inside 156",
         "label 24",
         "label back 24",
@@ -442,7 +2198,7 @@
       "materials": 2,
       "materialNames": [
         "glass",
-        "label and cap"
+        "labels and closure"
       ],
       "pivot": {
         "minY": 0,
@@ -451,7 +2207,7 @@
       },
       "front": {
         "x": 0,
-        "z": 33.3,
+        "z": 33,
         "pass": true
       },
       "sizes": {
@@ -469,7 +2225,7 @@
             "want": 157,
             "got": 157,
             "pass": true,
-            "part": "glass, without the cap"
+            "part": "the cap's top, less one sheet"
           },
           {
             "name": "body height",
@@ -539,7 +2295,7 @@
             "info": "not a spec size"
           },
           {
-            "name": "height with cap",
+            "name": "height with the closure",
             "info": "not a spec size"
           }
         ],
@@ -548,19 +2304,19 @@
       "named": [],
       "parts": [
         "glass 204",
-        "glass inside 156",
+        "glass inside 132",
         "label 24",
         "label back 24",
         "neck label 24",
         "neck label back 24",
-        "cap 36"
+        "cap 60"
       ]
     },
     {
       "variant": "stubby",
       "state": "opened",
       "material": "glass",
-      "triangles": 456,
+      "triangles": 504,
       "budget": {
         "class": "small",
         "glass": 1.75,
@@ -575,7 +2331,7 @@
       "materials": 2,
       "materialNames": [
         "glass",
-        "label and cap"
+        "labels and closure"
       ],
       "pivot": {
         "minY": 0,
@@ -584,7 +2340,7 @@
       },
       "front": {
         "x": 0,
-        "z": 33.3,
+        "z": 33,
         "pass": true
       },
       "sizes": {
@@ -602,7 +2358,7 @@
             "want": 157,
             "got": 157,
             "pass": true,
-            "part": "glass, without the cap"
+            "part": "glass, without the closure"
           },
           {
             "name": "body height",
@@ -676,7 +2432,7 @@
       },
       "named": [],
       "parts": [
-        "glass 204",
+        "glass 252",
         "glass inside 156",
         "label 24",
         "label back 24",
@@ -703,7 +2459,7 @@
       "materials": 2,
       "materialNames": [
         "glass",
-        "label and cap"
+        "labels and closure"
       ],
       "pivot": {
         "minY": 0,
@@ -712,7 +2468,7 @@
       },
       "front": {
         "x": 0,
-        "z": 37.3,
+        "z": 37,
         "pass": true
       },
       "sizes": {
@@ -730,7 +2486,7 @@
             "want": 280,
             "got": 280,
             "pass": true,
-            "part": "glass, without the cap"
+            "part": "the cap's top, less one sheet"
           },
           {
             "name": "body height",
@@ -800,7 +2556,7 @@
             "info": "not a spec size"
           },
           {
-            "name": "height with cap",
+            "name": "height with the closure",
             "info": "not a spec size"
           }
         ],
@@ -809,19 +2565,19 @@
       "named": [],
       "parts": [
         "glass 204",
-        "glass inside 156",
+        "glass inside 132",
         "label 24",
         "label back 24",
         "neck label 24",
         "neck label back 24",
-        "cap 36"
+        "cap 60"
       ]
     },
     {
       "variant": "bomber 22 oz",
       "state": "opened",
       "material": "glass",
-      "triangles": 456,
+      "triangles": 504,
       "budget": {
         "class": "small",
         "glass": 1.75,
@@ -836,7 +2592,7 @@
       "materials": 2,
       "materialNames": [
         "glass",
-        "label and cap"
+        "labels and closure"
       ],
       "pivot": {
         "minY": 0,
@@ -845,7 +2601,7 @@
       },
       "front": {
         "x": 0,
-        "z": 37.3,
+        "z": 37,
         "pass": true
       },
       "sizes": {
@@ -863,7 +2619,7 @@
             "want": 280,
             "got": 280,
             "pass": true,
-            "part": "glass, without the cap"
+            "part": "glass, without the closure"
           },
           {
             "name": "body height",
@@ -937,7 +2693,7 @@
       },
       "named": [],
       "parts": [
-        "glass 204",
+        "glass 252",
         "glass inside 156",
         "label 24",
         "label back 24",
@@ -964,7 +2720,7 @@
       "materials": 2,
       "materialNames": [
         "glass",
-        "label and cap"
+        "labels and closure"
       ],
       "pivot": {
         "minY": 0,
@@ -973,7 +2729,7 @@
       },
       "front": {
         "x": 0,
-        "z": 47.8,
+        "z": 47.5,
         "pass": true
       },
       "sizes": {
@@ -991,7 +2747,7 @@
             "want": 300,
             "got": 300,
             "pass": true,
-            "part": "glass, without the cap"
+            "part": "the cap's top, less one sheet"
           },
           {
             "name": "body height",
@@ -1061,7 +2817,7 @@
             "info": "not a spec size"
           },
           {
-            "name": "height with cap",
+            "name": "height with the closure",
             "info": "not a spec size"
           }
         ],
@@ -1070,19 +2826,19 @@
       "named": [],
       "parts": [
         "glass 204",
-        "glass inside 156",
+        "glass inside 132",
         "label 24",
         "label back 24",
         "neck label 24",
         "neck label back 24",
-        "cap 36"
+        "cap 60"
       ]
     },
     {
       "variant": "forty 40 oz",
       "state": "opened",
       "material": "glass",
-      "triangles": 456,
+      "triangles": 504,
       "budget": {
         "class": "small",
         "glass": 1.75,
@@ -1097,7 +2853,7 @@
       "materials": 2,
       "materialNames": [
         "glass",
-        "label and cap"
+        "labels and closure"
       ],
       "pivot": {
         "minY": 0,
@@ -1106,7 +2862,7 @@
       },
       "front": {
         "x": 0,
-        "z": 47.8,
+        "z": 47.5,
         "pass": true
       },
       "sizes": {
@@ -1124,7 +2880,7 @@
             "want": 300,
             "got": 300,
             "pass": true,
-            "part": "glass, without the cap"
+            "part": "glass, without the closure"
           },
           {
             "name": "body height",
@@ -1198,7 +2954,283 @@
       },
       "named": [],
       "parts": [
-        "glass 204",
+        "glass 252",
+        "glass inside 156",
+        "label 24",
+        "label back 24",
+        "neck label 24",
+        "neck label back 24"
+      ]
+    },
+    {
+      "variant": "belgian 750 ml",
+      "state": "sealed",
+      "material": "glass",
+      "triangles": 588,
+      "budget": {
+        "class": "small",
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 525,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": false,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 2,
+      "materialNames": [
+        "glass",
+        "labels and closure"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 40,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "body diameter",
+            "want": 80,
+            "corners": 80,
+            "flats": 77.27,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 291,
+            "got": 291,
+            "pass": true,
+            "part": "glass, without the closure"
+          },
+          {
+            "name": "body height",
+            "want": 168.78,
+            "got": 168.78,
+            "pass": true,
+            "part": "base to the shoulder's start"
+          },
+          {
+            "name": "shoulder length",
+            "want": 43.65,
+            "got": 43.65,
+            "pass": true,
+            "part": "up to the neck's base ring"
+          },
+          {
+            "name": "neck base width",
+            "want": 32,
+            "corners": 32,
+            "flats": 30.91,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "neck top width",
+            "want": 23,
+            "corners": 23,
+            "flats": 22.22,
+            "passCorners": true,
+            "passFlats": true
+          },
+          {
+            "name": "finish diameter",
+            "want": 29,
+            "corners": 29,
+            "flats": 28.01,
+            "passCorners": true,
+            "passFlats": true
+          },
+          {
+            "name": "finish height",
+            "want": 6,
+            "got": 6,
+            "pass": true,
+            "part": "lip's underside to the top"
+          },
+          {
+            "name": "foot radius",
+            "want": 5.6000000000000005,
+            "got": 5.6,
+            "pass": true,
+            "part": "how far the foot reaches in under the base"
+          },
+          {
+            "name": "glass wall",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "at the corners, top of the body"
+          },
+          {
+            "name": "body label height",
+            "info": "not a spec size"
+          },
+          {
+            "name": "neck label height",
+            "info": "not a spec size"
+          },
+          {
+            "name": "cork proud",
+            "want": 20,
+            "got": 20,
+            "pass": true,
+            "part": "the cork's top above the lip"
+          },
+          {
+            "name": "cork top width",
+            "want": 29,
+            "corners": 29,
+            "flats": 28.01,
+            "passCorners": true,
+            "passFlats": true
+          },
+          {
+            "name": "height with the closure",
+            "info": "not a spec size"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "glass 252",
+        "glass inside 132",
+        "label 24",
+        "label back 24",
+        "neck label 24",
+        "neck label back 24",
+        "cork 108"
+      ]
+    },
+    {
+      "variant": "belgian 750 ml",
+      "state": "opened",
+      "material": "glass",
+      "triangles": 504,
+      "budget": {
+        "class": "small",
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 525,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 2,
+      "materialNames": [
+        "glass",
+        "labels and closure"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 40,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "body diameter",
+            "want": 80,
+            "corners": 80,
+            "flats": 77.27,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 291,
+            "got": 291,
+            "pass": true,
+            "part": "glass, without the closure"
+          },
+          {
+            "name": "body height",
+            "want": 168.78,
+            "got": 168.78,
+            "pass": true,
+            "part": "base to the shoulder's start"
+          },
+          {
+            "name": "shoulder length",
+            "want": 43.65,
+            "got": 43.65,
+            "pass": true,
+            "part": "up to the neck's base ring"
+          },
+          {
+            "name": "neck base width",
+            "want": 32,
+            "corners": 32,
+            "flats": 30.91,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "neck top width",
+            "want": 23,
+            "corners": 23,
+            "flats": 22.22,
+            "passCorners": true,
+            "passFlats": true
+          },
+          {
+            "name": "finish diameter",
+            "want": 29,
+            "corners": 29,
+            "flats": 28.01,
+            "passCorners": true,
+            "passFlats": true
+          },
+          {
+            "name": "finish height",
+            "want": 6,
+            "got": 6,
+            "pass": true,
+            "part": "lip's underside to the top"
+          },
+          {
+            "name": "foot radius",
+            "want": 5.6000000000000005,
+            "got": 5.6,
+            "pass": true,
+            "part": "how far the foot reaches in under the base"
+          },
+          {
+            "name": "glass wall",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "at the corners, top of the body"
+          },
+          {
+            "name": "body label height",
+            "info": "not a spec size"
+          },
+          {
+            "name": "neck label height",
+            "info": "not a spec size"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "glass 252",
         "glass inside 156",
         "label 24",
         "label back 24",
@@ -1211,7 +3243,7 @@
     {
       "damage": "snapped",
       "variant": "longneck 12 oz",
-      "triangles": 240,
+      "triangles": 264,
       "budget": {
         "class": "small",
         "glass": 1.75,
@@ -1222,8 +3254,8 @@
       },
       "trianglesPass": true,
       "layout": {
-        "both": 10369,
-        "onlyWhole": 3856,
+        "both": 8577,
+        "onlyWhole": 3121,
         "onlyDamaged": 0,
         "inBrokenSpot": 30
       },
@@ -1232,7 +3264,7 @@
     {
       "damage": "snapped",
       "variant": "stubby",
-      "triangles": 240,
+      "triangles": 264,
       "budget": {
         "class": "small",
         "glass": 1.75,
@@ -1243,8 +3275,8 @@
       },
       "trianglesPass": true,
       "layout": {
-        "both": 10659,
-        "onlyWhole": 3566,
+        "both": 8739,
+        "onlyWhole": 2959,
         "onlyDamaged": 0,
         "inBrokenSpot": 30
       },
@@ -1253,7 +3285,7 @@
     {
       "damage": "snapped",
       "variant": "bomber 22 oz",
-      "triangles": 240,
+      "triangles": 264,
       "budget": {
         "class": "small",
         "glass": 1.75,
@@ -1264,8 +3296,8 @@
       },
       "trianglesPass": true,
       "layout": {
-        "both": 10482,
-        "onlyWhole": 3743,
+        "both": 8562,
+        "onlyWhole": 3136,
         "onlyDamaged": 0,
         "inBrokenSpot": 30
       },
@@ -1274,7 +3306,7 @@
     {
       "damage": "snapped",
       "variant": "forty 40 oz",
-      "triangles": 240,
+      "triangles": 264,
       "budget": {
         "class": "small",
         "glass": 1.75,
@@ -1285,8 +3317,29 @@
       },
       "trianglesPass": true,
       "layout": {
-        "both": 10554,
-        "onlyWhole": 3671,
+        "both": 8634,
+        "onlyWhole": 3064,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 30
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "snapped",
+      "variant": "belgian 750 ml",
+      "triangles": 264,
+      "budget": {
+        "class": "small",
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 1050,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 8655,
+        "onlyWhole": 2886,
         "onlyDamaged": 0,
         "inBrokenSpot": 30
       },
@@ -1295,7 +3348,7 @@
     {
       "damage": "shattered",
       "variant": "longneck 12 oz",
-      "triangles": 144,
+      "triangles": 192,
       "budget": {
         "class": "small",
         "glass": 1.75,
@@ -1306,8 +3359,8 @@
       },
       "trianglesPass": true,
       "layout": {
-        "both": 679,
-        "onlyWhole": 13546,
+        "both": 1508,
+        "onlyWhole": 10190,
         "onlyDamaged": 0,
         "inBrokenSpot": 30
       },
@@ -1316,7 +3369,7 @@
     {
       "damage": "shattered",
       "variant": "stubby",
-      "triangles": 144,
+      "triangles": 192,
       "budget": {
         "class": "small",
         "glass": 1.75,
@@ -1327,8 +3380,8 @@
       },
       "trianglesPass": true,
       "layout": {
-        "both": 797,
-        "onlyWhole": 13428,
+        "both": 1681,
+        "onlyWhole": 10017,
         "onlyDamaged": 0,
         "inBrokenSpot": 30
       },
@@ -1337,7 +3390,7 @@
     {
       "damage": "shattered",
       "variant": "bomber 22 oz",
-      "triangles": 144,
+      "triangles": 192,
       "budget": {
         "class": "small",
         "glass": 1.75,
@@ -1348,8 +3401,8 @@
       },
       "trianglesPass": true,
       "layout": {
-        "both": 703,
-        "onlyWhole": 13522,
+        "both": 1518,
+        "onlyWhole": 10180,
         "onlyDamaged": 0,
         "inBrokenSpot": 30
       },
@@ -1358,7 +3411,7 @@
     {
       "damage": "shattered",
       "variant": "forty 40 oz",
-      "triangles": 144,
+      "triangles": 192,
       "budget": {
         "class": "small",
         "glass": 1.75,
@@ -1369,8 +3422,29 @@
       },
       "trianglesPass": true,
       "layout": {
-        "both": 737,
-        "onlyWhole": 13488,
+        "both": 1532,
+        "onlyWhole": 10166,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 30
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "shattered",
+      "variant": "belgian 750 ml",
+      "triangles": 192,
+      "budget": {
+        "class": "small",
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 1050,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 1536,
+        "onlyWhole": 10005,
         "onlyDamaged": 0,
         "inBrokenSpot": 30
       },
@@ -1379,7 +3453,7 @@
     {
       "damage": "chipped",
       "variant": "longneck 12 oz",
-      "triangles": 456,
+      "triangles": 504,
       "budget": {
         "class": "small",
         "glass": 1.75,
@@ -1390,8 +3464,8 @@
       },
       "trianglesPass": true,
       "layout": {
-        "both": 13453,
-        "onlyWhole": 772,
+        "both": 11277,
+        "onlyWhole": 421,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
       },
@@ -1400,7 +3474,7 @@
     {
       "damage": "chipped",
       "variant": "stubby",
-      "triangles": 456,
+      "triangles": 504,
       "budget": {
         "class": "small",
         "glass": 1.75,
@@ -1411,8 +3485,8 @@
       },
       "trianglesPass": true,
       "layout": {
-        "both": 13453,
-        "onlyWhole": 772,
+        "both": 11277,
+        "onlyWhole": 421,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
       },
@@ -1421,7 +3495,7 @@
     {
       "damage": "chipped",
       "variant": "bomber 22 oz",
-      "triangles": 456,
+      "triangles": 504,
       "budget": {
         "class": "small",
         "glass": 1.75,
@@ -1432,8 +3506,8 @@
       },
       "trianglesPass": true,
       "layout": {
-        "both": 13453,
-        "onlyWhole": 772,
+        "both": 11277,
+        "onlyWhole": 421,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
       },
@@ -1442,7 +3516,7 @@
     {
       "damage": "chipped",
       "variant": "forty 40 oz",
-      "triangles": 456,
+      "triangles": 504,
       "budget": {
         "class": "small",
         "glass": 1.75,
@@ -1453,8 +3527,29 @@
       },
       "trianglesPass": true,
       "layout": {
-        "both": 13453,
-        "onlyWhole": 772,
+        "both": 11277,
+        "onlyWhole": 421,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "chipped",
+      "variant": "belgian 750 ml",
+      "triangles": 504,
+      "budget": {
+        "class": "small",
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 1050,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 11277,
+        "onlyWhole": 264,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
       },
@@ -1474,8 +3569,8 @@
       },
       "trianglesPass": true,
       "layout": {
-        "both": 14225,
-        "onlyWhole": 0,
+        "both": 11058,
+        "onlyWhole": 640,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
       },
@@ -1495,8 +3590,8 @@
       },
       "trianglesPass": true,
       "layout": {
-        "both": 14225,
-        "onlyWhole": 0,
+        "both": 11058,
+        "onlyWhole": 640,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
       },
@@ -1516,8 +3611,8 @@
       },
       "trianglesPass": true,
       "layout": {
-        "both": 14225,
-        "onlyWhole": 0,
+        "both": 11058,
+        "onlyWhole": 640,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
       },
@@ -1537,7 +3632,28 @@
       },
       "trianglesPass": true,
       "layout": {
-        "both": 14225,
+        "both": 11058,
+        "onlyWhole": 640,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "cracked",
+      "variant": "belgian 750 ml",
+      "triangles": 588,
+      "budget": {
+        "class": "small",
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 1050,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 11541,
         "onlyWhole": 0,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
@@ -1558,8 +3674,8 @@
       },
       "trianglesPass": true,
       "layout": {
-        "both": 14225,
-        "onlyWhole": 0,
+        "both": 11058,
+        "onlyWhole": 640,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
       },
@@ -1579,8 +3695,8 @@
       },
       "trianglesPass": true,
       "layout": {
-        "both": 14225,
-        "onlyWhole": 0,
+        "both": 11058,
+        "onlyWhole": 640,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
       },
@@ -1600,8 +3716,8 @@
       },
       "trianglesPass": true,
       "layout": {
-        "both": 14225,
-        "onlyWhole": 0,
+        "both": 11058,
+        "onlyWhole": 640,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
       },
@@ -1621,7 +3737,28 @@
       },
       "trianglesPass": true,
       "layout": {
-        "both": 14225,
+        "both": 11058,
+        "onlyWhole": 640,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "shot",
+      "variant": "belgian 750 ml",
+      "triangles": 588,
+      "budget": {
+        "class": "small",
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 1050,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 11541,
         "onlyWhole": 0,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
@@ -1630,27 +3767,928 @@
     }
   ],
   "ranges": {
-    "tested": 512,
-    "broken": 0,
-    "examples": []
+    "tested": 32768,
+    "broken": 18432,
+    "examples": [
+      {
+        "picks": {
+          "body diameter": 55,
+          "height": 150,
+          "body height": 75,
+          "shoulder length": 13.5,
+          "neck base width": 28,
+          "neck top width": 21,
+          "finish height": 8,
+          "foot radius": 2.75,
+          "glass wall": 2,
+          "cork proud": 15,
+          "cork top width": 23.400000000000002,
+          "foil reach": 15,
+          "wax reach": 7.5,
+          "wax thickness": 1,
+          "drip length": 1.5
+        },
+        "problems": [
+          "with a crown cap: the cap's 6 mm skirt stops 1.8 mm above the lip's underside",
+          "with a wax dip: the wax doesn't reach below the lip"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 96,
+          "height": 150,
+          "body height": 75,
+          "shoulder length": 13.5,
+          "neck base width": 28,
+          "neck top width": 21,
+          "finish height": 8,
+          "foot radius": 4.800000000000001,
+          "glass wall": 2,
+          "cork proud": 15,
+          "cork top width": 23.400000000000002,
+          "foil reach": 15,
+          "wax reach": 7.5,
+          "wax thickness": 1,
+          "drip length": 1.5
+        },
+        "problems": [
+          "with a crown cap: the cap's 6 mm skirt stops 1.8 mm above the lip's underside",
+          "with a wax dip: the wax doesn't reach below the lip"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 55,
+          "height": 300,
+          "body height": 150,
+          "shoulder length": 27,
+          "neck base width": 28,
+          "neck top width": 21,
+          "finish height": 8,
+          "foot radius": 2.75,
+          "glass wall": 2,
+          "cork proud": 15,
+          "cork top width": 23.400000000000002,
+          "foil reach": 30,
+          "wax reach": 15,
+          "wax thickness": 1,
+          "drip length": 3
+        },
+        "problems": [
+          "with a crown cap: the cap's 6 mm skirt stops 1.8 mm above the lip's underside"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 96,
+          "height": 300,
+          "body height": 150,
+          "shoulder length": 27,
+          "neck base width": 28,
+          "neck top width": 21,
+          "finish height": 8,
+          "foot radius": 4.800000000000001,
+          "glass wall": 2,
+          "cork proud": 15,
+          "cork top width": 23.400000000000002,
+          "foil reach": 30,
+          "wax reach": 15,
+          "wax thickness": 1,
+          "drip length": 3
+        },
+        "problems": [
+          "with a crown cap: the cap's 6 mm skirt stops 1.8 mm above the lip's underside"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 55,
+          "height": 150,
+          "body height": 97.5,
+          "shoulder length": 13.5,
+          "neck base width": 28,
+          "neck top width": 21,
+          "finish height": 8,
+          "foot radius": 2.75,
+          "glass wall": 2,
+          "cork proud": 15,
+          "cork top width": 23.400000000000002,
+          "foil reach": 15,
+          "wax reach": 7.5,
+          "wax thickness": 1,
+          "drip length": 1.5
+        },
+        "problems": [
+          "with a crown cap: the cap's 6 mm skirt stops 1.8 mm above the lip's underside",
+          "with a wax dip: the wax doesn't reach below the lip"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 96,
+          "height": 150,
+          "body height": 97.5,
+          "shoulder length": 13.5,
+          "neck base width": 28,
+          "neck top width": 21,
+          "finish height": 8,
+          "foot radius": 4.800000000000001,
+          "glass wall": 2,
+          "cork proud": 15,
+          "cork top width": 23.400000000000002,
+          "foil reach": 15,
+          "wax reach": 7.5,
+          "wax thickness": 1,
+          "drip length": 1.5
+        },
+        "problems": [
+          "with a crown cap: the cap's 6 mm skirt stops 1.8 mm above the lip's underside",
+          "with a wax dip: the wax doesn't reach below the lip"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 55,
+          "height": 300,
+          "body height": 195,
+          "shoulder length": 27,
+          "neck base width": 28,
+          "neck top width": 21,
+          "finish height": 8,
+          "foot radius": 2.75,
+          "glass wall": 2,
+          "cork proud": 15,
+          "cork top width": 23.400000000000002,
+          "foil reach": 30,
+          "wax reach": 15,
+          "wax thickness": 1,
+          "drip length": 3
+        },
+        "problems": [
+          "with a crown cap: the cap's 6 mm skirt stops 1.8 mm above the lip's underside"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 96,
+          "height": 300,
+          "body height": 195,
+          "shoulder length": 27,
+          "neck base width": 28,
+          "neck top width": 21,
+          "finish height": 8,
+          "foot radius": 4.800000000000001,
+          "glass wall": 2,
+          "cork proud": 15,
+          "cork top width": 23.400000000000002,
+          "foil reach": 30,
+          "wax reach": 15,
+          "wax thickness": 1,
+          "drip length": 3
+        },
+        "problems": [
+          "with a crown cap: the cap's 6 mm skirt stops 1.8 mm above the lip's underside"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 55,
+          "height": 150,
+          "body height": 75,
+          "shoulder length": 24,
+          "neck base width": 28,
+          "neck top width": 21,
+          "finish height": 8,
+          "foot radius": 2.75,
+          "glass wall": 2,
+          "cork proud": 15,
+          "cork top width": 23.400000000000002,
+          "foil reach": 15,
+          "wax reach": 7.5,
+          "wax thickness": 1,
+          "drip length": 1.5
+        },
+        "problems": [
+          "with a crown cap: the cap's 6 mm skirt stops 1.8 mm above the lip's underside",
+          "with a wax dip: the wax doesn't reach below the lip"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 96,
+          "height": 150,
+          "body height": 75,
+          "shoulder length": 24,
+          "neck base width": 28,
+          "neck top width": 21,
+          "finish height": 8,
+          "foot radius": 4.800000000000001,
+          "glass wall": 2,
+          "cork proud": 15,
+          "cork top width": 23.400000000000002,
+          "foil reach": 15,
+          "wax reach": 7.5,
+          "wax thickness": 1,
+          "drip length": 1.5
+        },
+        "problems": [
+          "with a crown cap: the cap's 6 mm skirt stops 1.8 mm above the lip's underside",
+          "with a wax dip: the wax doesn't reach below the lip"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 55,
+          "height": 300,
+          "body height": 150,
+          "shoulder length": 48,
+          "neck base width": 28,
+          "neck top width": 21,
+          "finish height": 8,
+          "foot radius": 2.75,
+          "glass wall": 2,
+          "cork proud": 15,
+          "cork top width": 23.400000000000002,
+          "foil reach": 30,
+          "wax reach": 15,
+          "wax thickness": 1,
+          "drip length": 3
+        },
+        "problems": [
+          "with a crown cap: the cap's 6 mm skirt stops 1.8 mm above the lip's underside"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 96,
+          "height": 300,
+          "body height": 150,
+          "shoulder length": 48,
+          "neck base width": 28,
+          "neck top width": 21,
+          "finish height": 8,
+          "foot radius": 4.800000000000001,
+          "glass wall": 2,
+          "cork proud": 15,
+          "cork top width": 23.400000000000002,
+          "foil reach": 30,
+          "wax reach": 15,
+          "wax thickness": 1,
+          "drip length": 3
+        },
+        "problems": [
+          "with a crown cap: the cap's 6 mm skirt stops 1.8 mm above the lip's underside"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 55,
+          "height": 150,
+          "body height": 97.5,
+          "shoulder length": 24,
+          "neck base width": 28,
+          "neck top width": 21,
+          "finish height": 8,
+          "foot radius": 2.75,
+          "glass wall": 2,
+          "cork proud": 15,
+          "cork top width": 23.400000000000002,
+          "foil reach": 15,
+          "wax reach": 7.5,
+          "wax thickness": 1,
+          "drip length": 1.5
+        },
+        "problems": [
+          "with a crown cap: the cap's 6 mm skirt stops 1.8 mm above the lip's underside",
+          "with a wax dip: the wax doesn't reach below the lip"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 96,
+          "height": 150,
+          "body height": 97.5,
+          "shoulder length": 24,
+          "neck base width": 28,
+          "neck top width": 21,
+          "finish height": 8,
+          "foot radius": 4.800000000000001,
+          "glass wall": 2,
+          "cork proud": 15,
+          "cork top width": 23.400000000000002,
+          "foil reach": 15,
+          "wax reach": 7.5,
+          "wax thickness": 1,
+          "drip length": 1.5
+        },
+        "problems": [
+          "with a crown cap: the cap's 6 mm skirt stops 1.8 mm above the lip's underside",
+          "with a wax dip: the wax doesn't reach below the lip"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 55,
+          "height": 300,
+          "body height": 195,
+          "shoulder length": 48,
+          "neck base width": 28,
+          "neck top width": 21,
+          "finish height": 8,
+          "foot radius": 2.75,
+          "glass wall": 2,
+          "cork proud": 15,
+          "cork top width": 23.400000000000002,
+          "foil reach": 30,
+          "wax reach": 15,
+          "wax thickness": 1,
+          "drip length": 3
+        },
+        "problems": [
+          "with a crown cap: the cap's 6 mm skirt stops 1.8 mm above the lip's underside"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 96,
+          "height": 300,
+          "body height": 195,
+          "shoulder length": 48,
+          "neck base width": 28,
+          "neck top width": 21,
+          "finish height": 8,
+          "foot radius": 4.800000000000001,
+          "glass wall": 2,
+          "cork proud": 15,
+          "cork top width": 23.400000000000002,
+          "foil reach": 30,
+          "wax reach": 15,
+          "wax thickness": 1,
+          "drip length": 3
+        },
+        "problems": [
+          "with a crown cap: the cap's 6 mm skirt stops 1.8 mm above the lip's underside"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 55,
+          "height": 150,
+          "body height": 75,
+          "shoulder length": 13.5,
+          "neck base width": 45,
+          "neck top width": 21,
+          "finish height": 8,
+          "foot radius": 2.75,
+          "glass wall": 2,
+          "cork proud": 15,
+          "cork top width": 23.400000000000002,
+          "foil reach": 15,
+          "wax reach": 7.5,
+          "wax thickness": 1,
+          "drip length": 1.5
+        },
+        "problems": [
+          "with a crown cap: the cap's 6 mm skirt stops 1.8 mm above the lip's underside",
+          "with a wax dip: the wax doesn't reach below the lip"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 96,
+          "height": 150,
+          "body height": 75,
+          "shoulder length": 13.5,
+          "neck base width": 45,
+          "neck top width": 21,
+          "finish height": 8,
+          "foot radius": 4.800000000000001,
+          "glass wall": 2,
+          "cork proud": 15,
+          "cork top width": 23.400000000000002,
+          "foil reach": 15,
+          "wax reach": 7.5,
+          "wax thickness": 1,
+          "drip length": 1.5
+        },
+        "problems": [
+          "with a crown cap: the cap's 6 mm skirt stops 1.8 mm above the lip's underside",
+          "with a wax dip: the wax doesn't reach below the lip"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 55,
+          "height": 300,
+          "body height": 150,
+          "shoulder length": 27,
+          "neck base width": 45,
+          "neck top width": 21,
+          "finish height": 8,
+          "foot radius": 2.75,
+          "glass wall": 2,
+          "cork proud": 15,
+          "cork top width": 23.400000000000002,
+          "foil reach": 30,
+          "wax reach": 15,
+          "wax thickness": 1,
+          "drip length": 3
+        },
+        "problems": [
+          "with a crown cap: the cap's 6 mm skirt stops 1.8 mm above the lip's underside"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 96,
+          "height": 300,
+          "body height": 150,
+          "shoulder length": 27,
+          "neck base width": 45,
+          "neck top width": 21,
+          "finish height": 8,
+          "foot radius": 4.800000000000001,
+          "glass wall": 2,
+          "cork proud": 15,
+          "cork top width": 23.400000000000002,
+          "foil reach": 30,
+          "wax reach": 15,
+          "wax thickness": 1,
+          "drip length": 3
+        },
+        "problems": [
+          "with a crown cap: the cap's 6 mm skirt stops 1.8 mm above the lip's underside"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 55,
+          "height": 150,
+          "body height": 97.5,
+          "shoulder length": 13.5,
+          "neck base width": 45,
+          "neck top width": 21,
+          "finish height": 8,
+          "foot radius": 2.75,
+          "glass wall": 2,
+          "cork proud": 15,
+          "cork top width": 23.400000000000002,
+          "foil reach": 15,
+          "wax reach": 7.5,
+          "wax thickness": 1,
+          "drip length": 1.5
+        },
+        "problems": [
+          "with a crown cap: the cap's 6 mm skirt stops 1.8 mm above the lip's underside",
+          "with a wax dip: the wax doesn't reach below the lip"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 96,
+          "height": 150,
+          "body height": 97.5,
+          "shoulder length": 13.5,
+          "neck base width": 45,
+          "neck top width": 21,
+          "finish height": 8,
+          "foot radius": 4.800000000000001,
+          "glass wall": 2,
+          "cork proud": 15,
+          "cork top width": 23.400000000000002,
+          "foil reach": 15,
+          "wax reach": 7.5,
+          "wax thickness": 1,
+          "drip length": 1.5
+        },
+        "problems": [
+          "with a crown cap: the cap's 6 mm skirt stops 1.8 mm above the lip's underside",
+          "with a wax dip: the wax doesn't reach below the lip"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 55,
+          "height": 300,
+          "body height": 195,
+          "shoulder length": 27,
+          "neck base width": 45,
+          "neck top width": 21,
+          "finish height": 8,
+          "foot radius": 2.75,
+          "glass wall": 2,
+          "cork proud": 15,
+          "cork top width": 23.400000000000002,
+          "foil reach": 30,
+          "wax reach": 15,
+          "wax thickness": 1,
+          "drip length": 3
+        },
+        "problems": [
+          "with a crown cap: the cap's 6 mm skirt stops 1.8 mm above the lip's underside"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 96,
+          "height": 300,
+          "body height": 195,
+          "shoulder length": 27,
+          "neck base width": 45,
+          "neck top width": 21,
+          "finish height": 8,
+          "foot radius": 4.800000000000001,
+          "glass wall": 2,
+          "cork proud": 15,
+          "cork top width": 23.400000000000002,
+          "foil reach": 30,
+          "wax reach": 15,
+          "wax thickness": 1,
+          "drip length": 3
+        },
+        "problems": [
+          "with a crown cap: the cap's 6 mm skirt stops 1.8 mm above the lip's underside"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 55,
+          "height": 150,
+          "body height": 75,
+          "shoulder length": 24,
+          "neck base width": 45,
+          "neck top width": 21,
+          "finish height": 8,
+          "foot radius": 2.75,
+          "glass wall": 2,
+          "cork proud": 15,
+          "cork top width": 23.400000000000002,
+          "foil reach": 15,
+          "wax reach": 7.5,
+          "wax thickness": 1,
+          "drip length": 1.5
+        },
+        "problems": [
+          "with a crown cap: the cap's 6 mm skirt stops 1.8 mm above the lip's underside",
+          "with a wax dip: the wax doesn't reach below the lip"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 96,
+          "height": 150,
+          "body height": 75,
+          "shoulder length": 24,
+          "neck base width": 45,
+          "neck top width": 21,
+          "finish height": 8,
+          "foot radius": 4.800000000000001,
+          "glass wall": 2,
+          "cork proud": 15,
+          "cork top width": 23.400000000000002,
+          "foil reach": 15,
+          "wax reach": 7.5,
+          "wax thickness": 1,
+          "drip length": 1.5
+        },
+        "problems": [
+          "with a crown cap: the cap's 6 mm skirt stops 1.8 mm above the lip's underside",
+          "with a wax dip: the wax doesn't reach below the lip"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 55,
+          "height": 300,
+          "body height": 150,
+          "shoulder length": 48,
+          "neck base width": 45,
+          "neck top width": 21,
+          "finish height": 8,
+          "foot radius": 2.75,
+          "glass wall": 2,
+          "cork proud": 15,
+          "cork top width": 23.400000000000002,
+          "foil reach": 30,
+          "wax reach": 15,
+          "wax thickness": 1,
+          "drip length": 3
+        },
+        "problems": [
+          "with a crown cap: the cap's 6 mm skirt stops 1.8 mm above the lip's underside"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 96,
+          "height": 300,
+          "body height": 150,
+          "shoulder length": 48,
+          "neck base width": 45,
+          "neck top width": 21,
+          "finish height": 8,
+          "foot radius": 4.800000000000001,
+          "glass wall": 2,
+          "cork proud": 15,
+          "cork top width": 23.400000000000002,
+          "foil reach": 30,
+          "wax reach": 15,
+          "wax thickness": 1,
+          "drip length": 3
+        },
+        "problems": [
+          "with a crown cap: the cap's 6 mm skirt stops 1.8 mm above the lip's underside"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 55,
+          "height": 150,
+          "body height": 97.5,
+          "shoulder length": 24,
+          "neck base width": 45,
+          "neck top width": 21,
+          "finish height": 8,
+          "foot radius": 2.75,
+          "glass wall": 2,
+          "cork proud": 15,
+          "cork top width": 23.400000000000002,
+          "foil reach": 15,
+          "wax reach": 7.5,
+          "wax thickness": 1,
+          "drip length": 1.5
+        },
+        "problems": [
+          "with a crown cap: the cap's 6 mm skirt stops 1.8 mm above the lip's underside",
+          "with a wax dip: the wax doesn't reach below the lip"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 96,
+          "height": 150,
+          "body height": 97.5,
+          "shoulder length": 24,
+          "neck base width": 45,
+          "neck top width": 21,
+          "finish height": 8,
+          "foot radius": 4.800000000000001,
+          "glass wall": 2,
+          "cork proud": 15,
+          "cork top width": 23.400000000000002,
+          "foil reach": 15,
+          "wax reach": 7.5,
+          "wax thickness": 1,
+          "drip length": 1.5
+        },
+        "problems": [
+          "with a crown cap: the cap's 6 mm skirt stops 1.8 mm above the lip's underside",
+          "with a wax dip: the wax doesn't reach below the lip"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 55,
+          "height": 300,
+          "body height": 195,
+          "shoulder length": 48,
+          "neck base width": 45,
+          "neck top width": 21,
+          "finish height": 8,
+          "foot radius": 2.75,
+          "glass wall": 2,
+          "cork proud": 15,
+          "cork top width": 23.400000000000002,
+          "foil reach": 30,
+          "wax reach": 15,
+          "wax thickness": 1,
+          "drip length": 3
+        },
+        "problems": [
+          "with a crown cap: the cap's 6 mm skirt stops 1.8 mm above the lip's underside"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 96,
+          "height": 300,
+          "body height": 195,
+          "shoulder length": 48,
+          "neck base width": 45,
+          "neck top width": 21,
+          "finish height": 8,
+          "foot radius": 4.800000000000001,
+          "glass wall": 2,
+          "cork proud": 15,
+          "cork top width": 23.400000000000002,
+          "foil reach": 30,
+          "wax reach": 15,
+          "wax thickness": 1,
+          "drip length": 3
+        },
+        "problems": [
+          "with a crown cap: the cap's 6 mm skirt stops 1.8 mm above the lip's underside"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 55,
+          "height": 150,
+          "body height": 75,
+          "shoulder length": 13.5,
+          "neck base width": 28,
+          "neck top width": 23,
+          "finish height": 8,
+          "foot radius": 2.75,
+          "glass wall": 2,
+          "cork proud": 15,
+          "cork top width": 23.400000000000002,
+          "foil reach": 15,
+          "wax reach": 7.5,
+          "wax thickness": 1,
+          "drip length": 1.5
+        },
+        "problems": [
+          "with a crown cap: the cap's 6 mm skirt stops 1.8 mm above the lip's underside",
+          "with a wax dip: the wax doesn't reach below the lip"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 96,
+          "height": 150,
+          "body height": 75,
+          "shoulder length": 13.5,
+          "neck base width": 28,
+          "neck top width": 23,
+          "finish height": 8,
+          "foot radius": 4.800000000000001,
+          "glass wall": 2,
+          "cork proud": 15,
+          "cork top width": 23.400000000000002,
+          "foil reach": 15,
+          "wax reach": 7.5,
+          "wax thickness": 1,
+          "drip length": 1.5
+        },
+        "problems": [
+          "with a crown cap: the cap's 6 mm skirt stops 1.8 mm above the lip's underside",
+          "with a wax dip: the wax doesn't reach below the lip"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 55,
+          "height": 300,
+          "body height": 150,
+          "shoulder length": 27,
+          "neck base width": 28,
+          "neck top width": 23,
+          "finish height": 8,
+          "foot radius": 2.75,
+          "glass wall": 2,
+          "cork proud": 15,
+          "cork top width": 23.400000000000002,
+          "foil reach": 30,
+          "wax reach": 15,
+          "wax thickness": 1,
+          "drip length": 3
+        },
+        "problems": [
+          "with a crown cap: the cap's 6 mm skirt stops 1.8 mm above the lip's underside"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 96,
+          "height": 300,
+          "body height": 150,
+          "shoulder length": 27,
+          "neck base width": 28,
+          "neck top width": 23,
+          "finish height": 8,
+          "foot radius": 4.800000000000001,
+          "glass wall": 2,
+          "cork proud": 15,
+          "cork top width": 23.400000000000002,
+          "foil reach": 30,
+          "wax reach": 15,
+          "wax thickness": 1,
+          "drip length": 3
+        },
+        "problems": [
+          "with a crown cap: the cap's 6 mm skirt stops 1.8 mm above the lip's underside"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 55,
+          "height": 150,
+          "body height": 97.5,
+          "shoulder length": 13.5,
+          "neck base width": 28,
+          "neck top width": 23,
+          "finish height": 8,
+          "foot radius": 2.75,
+          "glass wall": 2,
+          "cork proud": 15,
+          "cork top width": 23.400000000000002,
+          "foil reach": 15,
+          "wax reach": 7.5,
+          "wax thickness": 1,
+          "drip length": 1.5
+        },
+        "problems": [
+          "with a crown cap: the cap's 6 mm skirt stops 1.8 mm above the lip's underside",
+          "with a wax dip: the wax doesn't reach below the lip"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 96,
+          "height": 150,
+          "body height": 97.5,
+          "shoulder length": 13.5,
+          "neck base width": 28,
+          "neck top width": 23,
+          "finish height": 8,
+          "foot radius": 4.800000000000001,
+          "glass wall": 2,
+          "cork proud": 15,
+          "cork top width": 23.400000000000002,
+          "foil reach": 15,
+          "wax reach": 7.5,
+          "wax thickness": 1,
+          "drip length": 1.5
+        },
+        "problems": [
+          "with a crown cap: the cap's 6 mm skirt stops 1.8 mm above the lip's underside",
+          "with a wax dip: the wax doesn't reach below the lip"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 55,
+          "height": 300,
+          "body height": 195,
+          "shoulder length": 27,
+          "neck base width": 28,
+          "neck top width": 23,
+          "finish height": 8,
+          "foot radius": 2.75,
+          "glass wall": 2,
+          "cork proud": 15,
+          "cork top width": 23.400000000000002,
+          "foil reach": 30,
+          "wax reach": 15,
+          "wax thickness": 1,
+          "drip length": 3
+        },
+        "problems": [
+          "with a crown cap: the cap's 6 mm skirt stops 1.8 mm above the lip's underside"
+        ]
+      },
+      {
+        "picks": {
+          "body diameter": 96,
+          "height": 300,
+          "body height": 195,
+          "shoulder length": 27,
+          "neck base width": 28,
+          "neck top width": 23,
+          "finish height": 8,
+          "foot radius": 4.800000000000001,
+          "glass wall": 2,
+          "cork proud": 15,
+          "cork top width": 23.400000000000002,
+          "foil reach": 30,
+          "wax reach": 15,
+          "wax thickness": 1,
+          "drip length": 3
+        },
+        "problems": [
+          "with a crown cap: the cap's 6 mm skirt stops 1.8 mm above the lip's underside"
+        ]
+      }
+    ]
   },
   "views": {
     "sheet": {
-      "models": 8
+      "models": 10
     },
     "sheetDamaged": {
-      "models": 4
+      "models": 5
     },
     "ends": {
-      "models": 18
+      "models": 30
     },
     "near": {
-      "pixelsTall": 372.6,
+      "pixelsTall": 370.9,
       "distance": 0.6,
       "judgedAt": 0.6
     },
     "far": {
-      "pixelsTall": 22.3,
+      "pixelsTall": 22.2,
       "distance": 10,
       "judgedAt": 0.6
     }

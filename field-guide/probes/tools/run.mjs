@@ -39,6 +39,9 @@ try {
     await shot(`hero-${slug(v)}-${slug(s)}`, { variant: v, state: s }, centre(900, 900));
     await shot(`top-${slug(v)}-${slug(s)}`, { variant: v, state: s, tilt: 60 }, centre(900, 900));   // the top from higher up
   }
+  // Each pick option that isn't the variant's own: a hero shot, named by the option
+  for (const x of results.picked.filter((x, i, all) => all.findIndex((y) => y.pick === x.pick && y.option === x.option && y.state === x.state) === i))
+    await shot(`hero-${slug(x.variant)}-${slug(x.state)}-${slug(x.option)}`, { variant: x.variant, state: x.state, options: { picks: { [x.pick]: x.option } } }, centre(900, 900));
   for (const d of [...new Set(results.damaged.map((x) => x.damage))]) await shot(`hero-${slug(first)}-${slug(d)}`, { variant: first, damage: d }, centre(900, 900));   // every damage the probe builds
   // The judging distance and 10 m: a crop of the full 1920 by 1080 frame, at its real pixel size.
   results.views.near = await shot("near", { variant: first, view: "near" }, centre(480, 360));
@@ -49,5 +52,5 @@ try {
   results.errors = c.errors;
   writeFileSync(join(dir, "results.json"), JSON.stringify(results, null, 2) + "\n");
   const pass = (k) => results.models.filter((m) => m[k]).length;
-  console.log(`${object}: ${results.models.length} models, range ends broken ${results.ends.list.filter((e) => e.problems.length).length} of ${results.ends.list.length}${results.ends.anchor.length ? ` (and ${results.ends.anchor.length} problems with no size moved)` : ""}, triangles pass ${pass("trianglesPass")}, ${results.damaged.length} damaged, ranges broken ${results.ranges.broken} of ${results.ranges.tested}, errors ${c.errors.length}`);
+  console.log(`${object}: ${results.models.length} models, range ends broken ${results.ends.list.filter((e) => e.problems.length).length} of ${results.ends.list.length}${results.ends.anchor.length ? ` (and ${results.ends.anchor.length} problems with no size moved)` : ""}, triangles pass ${pass("trianglesPass")}, ${results.damaged.length} damaged, ${results.picked.length} pick builds (triangles pass ${results.picked.filter((m) => m.trianglesPass).length}), ranges broken ${results.ranges.broken} of ${results.ranges.tested}, errors ${c.errors.length}`);
 } finally { c.stop(); }

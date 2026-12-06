@@ -1,9 +1,9 @@
 {
   "spec": "library/docs/specs/bottle-cap.md",
-  "status": "draft 0.3, 2026-12-05",
+  "status": "draft 0.4, 2026-12-05",
   "read": "2026-12-06",
-  "head": "9f40030",
-  "specCommit": "a2e6aeb",
+  "head": "cc7e282",
+  "specCommit": "f19dff8",
   "specSaved": true,
   "sharedSaved": {
     "library/docs/shared-lists.md": true,
@@ -114,9 +114,9 @@
     "glassFactor": 1.75
   },
   "facts": {
-    "format": 6,
+    "format": 7,
     "name": "Bottle cap",
-    "status": "draft 0.3, 2026-12-05",
+    "status": "draft 0.4, 2026-12-05",
     "reference": "bottle-cap-reference.md",
     "also called": [
       "crown cap",
@@ -211,11 +211,11 @@
       "bent",
       "flattened"
     ],
-    "tints": [
-      "cap, the top's ground and the skirt",
-      "inside lacquer, the inner face, usually gold or clear over bare steel",
-      "liner, the inside of the top, usually off-white or pale gray"
-    ],
+    "tints": {
+      "cap": "plain metal",
+      "inside lacquer": "gold or clear",
+      "liner": "off-white or pale gray"
+    },
     "labels": true,
     "exceptions": {}
   }

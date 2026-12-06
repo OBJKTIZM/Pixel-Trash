@@ -129,21 +129,29 @@ function grid(rowsOfGroups) {
 
 function results() {
   const models = [];
-  for (const variant of variants) for (const state of statesOf(variant)) {
-    const m = kit.build(spec, { variant, state });
+  const row = (m, variant, state) => {
     const b = P.box(m.group), bud = budget(variant, false), tris = P.triangles(m.group);
-    models.push({
+    return {
       variant, state, material: m.material, triangles: tris, budget: bud, trianglesPass: tris >= bud.lo && tris <= bud.hi,
       texture: m.texSize, texturePass: m.texSize <= bud.texture, materials: P.materials(m.group).length, materialNames: P.materials(m.group).map((x) => x.name),
       pivot: { minY: +(b.min.y * 1000).toFixed(3), centerX: +((b.min.x + b.max.x) * 500).toFixed(3), centerZ: +((b.min.z + b.max.z) * 500).toFixed(3) },
       front: frontCheck(m.group, m.frontUV, m.frontMesh), sizes: sizeCheck(kit.measure(m), m.sizes), named: m.named,
       parts: m.group.children.map((c) => `${c.name} ${P.triangles(c)}`),
-    });
+    };
+  };
+  for (const variant of variants) for (const state of statesOf(variant)) models.push(row(kit.build(spec, { variant, state }), variant, state));
+  // Each option of each pick, built on the variant that sets it (or the first variant), in each of its states, checked like the variants.
+  const picked = [];
+  for (const name of Object.keys(facts.picks || {})) for (const option of P.optionsOf(facts, name)) {
+    const variant = variants.find((v) => facts.variants?.[v]?.[name] === option) ?? variants[0];
+    for (const state of statesOf(variant)) picked.push({ pick: name, option, ...row(kit.build(spec, { variant, state, picks: { [name]: option } }), variant, state) });
   }
   const damaged = [];
   for (const damage of kit.damages) for (const variant of variants) {
-    const st = statesOf(variant)[0], whole = kit.build(spec, { variant, state: st }), hurt = kit.build(spec, { variant, state: st, damage });
-    const tris = P.triangles(hurt.group), bud = budget(variant, true), layout = P.maskDiff(P.uvMask(whole.group), P.uvMask(hurt.group), kit.brokenSpot);   // a build may name its broken-edge spot
+    const st = statesOf(variant)[0], hurt = kit.build(spec, { variant, state: st, damage });
+    // The whole model's layout is what any of its states uses: a damage may show a state's parts, like a chipped bottle's open top.
+    const whole = statesOf(variant).map((x) => P.uvMask(kit.build(spec, { variant, state: x }).group)).reduce((a, b) => a.map((v, i) => v || b[i]));
+    const tris = P.triangles(hurt.group), bud = budget(variant, true), layout = P.maskDiff(whole, P.uvMask(hurt.group), kit.brokenSpot);   // a build may name its broken-edge spot
     damaged.push({ damage, variant, triangles: tris, budget: bud, trianglesPass: tris <= bud.hi, layout, layoutPass: layout.onlyDamaged === 0 });   // pass: the damage uses no texels the whole model doesn't
   }
   const ranges = [];
@@ -159,7 +167,7 @@ function results() {
     }
     ranges.total = 1 << names.length;
   }
-  return { ends: ends(), spec: { file: spec.spec, status: spec.status, specCommit: spec.specCommit, head: spec.head, specSaved: spec.specSaved, sharedSaved: spec.sharedSaved }, models, damaged, ranges: { tested: 1 << Object.keys(facts.shape.sizes).filter((k) => facts.shape.sizes[k].range).length, broken: ranges.length, examples: ranges.slice(0, 40) } };
+  return { ends: ends(), picked, spec: { file: spec.spec, status: spec.status, specCommit: spec.specCommit, head: spec.head, specSaved: spec.specSaved, sharedSaved: spec.sharedSaved }, models, damaged, ranges: { tested: 1 << Object.keys(facts.shape.sizes).filter((k) => facts.shape.sizes[k].range).length, broken: ranges.length, examples: ranges.slice(0, 40) } };
 }
 
 // view: "hero" fills the frame; "near" is the judging distance; "far" is 10 m; "sheet" lays out every variant in rows;

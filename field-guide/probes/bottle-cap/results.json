@@ -37,11 +37,12 @@
       }
     ]
   },
+  "picked": [],
   "spec": {
     "file": "library/docs/specs/bottle-cap.md",
-    "status": "draft 0.3, 2026-12-05",
-    "specCommit": "a2e6aeb",
-    "head": "9f40030",
+    "status": "draft 0.4, 2026-12-05",
+    "specCommit": "f19dff8",
+    "head": "cc7e282",
     "specSaved": true,
     "sharedSaved": {
       "library/docs/shared-lists.md": true,
@@ -392,7 +393,8 @@
       "layout": {
         "both": 11300,
         "onlyWhole": 0,
-        "onlyDamaged": 0
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
       },
       "layoutPass": true
     },
@@ -412,7 +414,8 @@
       "layout": {
         "both": 11300,
         "onlyWhole": 0,
-        "onlyDamaged": 0
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
       },
       "layoutPass": true
     },
@@ -432,7 +435,8 @@
       "layout": {
         "both": 10483,
         "onlyWhole": 817,
-        "onlyDamaged": 0
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
       },
       "layoutPass": true
     },
@@ -452,7 +456,8 @@
       "layout": {
         "both": 10482,
         "onlyWhole": 818,
-        "onlyDamaged": 0
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
       },
       "layoutPass": true
     }
