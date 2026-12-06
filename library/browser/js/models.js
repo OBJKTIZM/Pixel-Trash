@@ -71,6 +71,7 @@ export const takesSizes = probe => !!probe;
 //   switches  {switch name: true or false}: a switch left out keeps the probe's own choice (on, where listed)
 //   tints     {zone: color word}, chosen in the Texture tab, for a build that reads the spec's tints
 //   curves    {point id: {out, up}}, a spun profile's curve middles dragged on the model (the outline tools)
+//   step      a whole number, the triangle slider's step on the build's ladder: 0 as built, -1 one down, +1 one up
 // Each holds only what was changed. Every probe reads the first three (field-guide/probes/README.md, 2026-12-04); a
 // few options are taken but change nothing, where the probe never modeled them. Tints are written like picks
 // (format 7), and the one build that reads them so far looks for them among the picks, so a tint goes in both,
@@ -80,6 +81,7 @@ const tintsChosen = object => state.tints[object.id];   // here, as the build's 
 const changesOf = (shape, tints, pickNames) => {
   const changes = {};
   for (const part of ['sizes', 'picks', 'switches', 'curves']) if (shape?.[part] && Object.keys(shape[part]).length) changes[part] = shape[part];
+  if (shape?.step) changes.step = shape.step;
   if (tints && Object.keys(tints).length) {
     changes.tints = tints;
     const asPicks = Object.fromEntries(Object.entries(tints).filter(([zone]) => !pickNames.includes(zone)));
@@ -168,6 +170,49 @@ export async function outlineOf(object, version = state.version, shape = null) {
     if (outlines.size > 40) outlines.delete(outlines.keys().next().value);
   }
   return outlines.get(key);
+}
+
+// ---- Triangle steps (the triangle slider in js/shape.js): the steps a build offers on its ladder, each
+// built and counted by the probes' own triangleSteps (field-guide/probes/steps.md), closures apart, against
+// the version's triangle range, which follows the probes' budget: the variant's size class, or the spec's own
+// triangle exception, times the glass factor for a glass object, and twice the top once damaged. Null where
+// the build has no ladder. A damaged model ignores the step, so it has none either.
+const ladders = new Map();
+export async function stepsOf(object, version = state.version, shape = null) {
+  const probe = await probeOf(object);
+  if (!probe?.kit.ladder || version.damage) return null;
+  const options = buildOptions(probe, object, version, shape);
+  if (options.missing) return null;
+  const { variant, state: chosen, damage, changes } = options;
+  const { step, ...rest } = changes || {};
+  const given = { variant, state: chosen, damage, ...rest };
+  const key = `${probe.name}:${JSON.stringify(given)}`;
+  if (!ladders.has(key)) {
+    ladders.set(key, (async () => {
+      const tools = await import(new URL('probes/tools/probe.js', document.baseURI).href);
+      const range = budgetOf(probe, tools, variant);
+      const steps = tools.triangleSteps(probe.kit.build, probe.spec, probe.kit.ladder, given, range ? [range.lo, range.hi] : undefined);
+      return { steps, range, stepFor: target => tools.stepFor(steps, target) };
+    })().catch(problem => {
+      console.warn(`The ${probe.name} probe's triangle steps could not be worked out:`, problem);
+      return null;
+    }));
+    if (ladders.size > 40) ladders.delete(ladders.keys().next().value);
+  }
+  return ladders.get(key);
+}
+
+// The version's triangle range, as the probes' budget has it: {lo, hi, sizeClass, glass}
+function budgetOf(probe, tools, variant) {
+  const { shared, classes, facts } = probe.spec;
+  const name = variant ?? Object.keys(classes || {})[0];
+  const sizeClass = classes?.[name]?.class, row = shared?.classTable?.[sizeClass];
+  if (!row) return null;
+  let material = facts.tags?.material;
+  try { material = tools.resolve(facts, name).material ?? material; } catch {}
+  const glass = material === 'glass' ? shared.glassFactor ?? 1 : 1;
+  const [lo, hi] = (facts.exceptions?.triangles || row.triangles).map(count => count * glass);
+  return { lo, hi, sizeClass, glass, exception: !!facts.exceptions?.triangles };
 }
 
 // What the info says about a probe model: that it is one, which draft of the spec it was built from, and

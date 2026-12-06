@@ -1990,6 +1990,40 @@ a {
   font-weight: 400;
 }
 
+/* The triangle steps: a dot along the bar's foot for each count the build can make */
+.step-dot {
+  position: absolute;
+  bottom: 4px;
+  left: calc(6px + var(--t) * (100% - 12px));   /* kept clear of the rounded ends */
+  width: 3px;
+  height: 3px;
+  margin-left: -1.5px;
+  border-radius: 50%;
+  background: var(--faint);
+  pointer-events: none;
+}
+
+.note.step-what {
+  margin: 10px 0 0;
+  color: var(--ink);
+}
+
+.note.marked-parts button {
+  font: inherit;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--faint);
+  text-underline-offset: 3px;
+}
+
+.note.marked-parts button:hover {
+  text-decoration-color: currentColor;
+}
+
 .note.budget-note,
 .note.facts-from {
   margin: 14px 0 0;
@@ -2316,11 +2350,11 @@ a {
   color: var(--ink);
 }
 
-.focused :is(.slider, .choice-row, .facts.fixed-sizes > *):not(.for-part):not(.budget) {
+.focused :is(.slider, .choice-row, .facts.fixed-sizes > *):not(.for-part):not(.budget):not(.step-slider) {
   opacity: .32;
   transition: opacity .2s;
 }
 
-.focused :is(.slider, .choice-row, .facts.fixed-sizes > *):not(.for-part):not(.budget):hover {
+.focused :is(.slider, .choice-row, .facts.fixed-sizes > *):not(.for-part):not(.budget):not(.step-slider):hover {
   opacity: 1;
 }

@@ -15,7 +15,7 @@
 import { escapeHtml } from './catalog.js';
 import { state } from './state.js';
 import { specOf, sizesOf, changedCount, shapeOf } from './specs.js';
-import { probeOf, matching, takesSizes, loadedViewer } from './models.js';
+import { probeOf, matching, takesSizes, loadedViewer, stepsOf } from './models.js';
 import { foldHtml, orderSections } from './sections.js';
 
 const NOT_SIZES = new Set(['era', 'material', 'without', 'loose parts', 'fixed details', 'switches', 'each variant']);
@@ -144,6 +144,8 @@ const choiceRow = (label, options, on, attributes, off) => `<div class="choice-r
 const resetButton = count => (count ? `<button data-shape-reset>Back to standard (${count})</button>` : '');
 const resetSlot = count => `<div class="reset-slot" data-reset-slot>${resetButton(count)}</div>`;
 const sizesSummary = count => (count ? `${count} changed` : 'Standard');
+// The sizes line counts sizes and curves only; picks, switches and the triangle step have lines of their own
+const sizesChanged = object => { const shape = shapeOf(object); return shape ? Object.keys(shape.sizes).length + Object.keys(shape.curves || {}).length : 0; };
 
 let asked = 0;       // so only the last panel asked for is drawn
 let drawn = null;    // what the panel was drawn from: {object, facts, variant, live, probe}
@@ -203,7 +205,7 @@ function panelHtml(spec, { facts, from }, probe) {
   }
   const changed = changedCount(object);
   const why = live ? '' : `<p class="note stand-in">${probe ? 'Stand-ins: this probe doesn’t take sizes yet.' : 'Stand-ins: no probe builds this object yet.'}</p>`;
-  parts.push(foldHtml('sizes', 'Sizes, mm', sizesSummary(changed), `<div class="${live ? '' : 'stand-ins'}">${why}${sliders.join('')}${rest.length ? `<dl class="facts fixed-sizes">${rest.join('')}</dl>` : ''}${resetSlot(changed)}</div>`, { startsOpen: true }));
+  parts.push(foldHtml('sizes', 'Sizes, mm', sizesSummary(sizesChanged(object)), `<div class="${live ? '' : 'stand-ins'}">${why}${sliders.join('')}${rest.length ? `<dl class="facts fixed-sizes">${rest.join('')}</dl>` : ''}${resetSlot(changed)}</div>`, { startsOpen: true }));
 
   // Picks and switches: each a row of choices, the one chosen here or the variant's own lit
   const picks = Object.entries(facts.picks || {});
@@ -240,22 +242,116 @@ function picksSummary(facts, worked, shape = {}) {
 
 const shareText = (def, value) => `${value == null ? '—' : round(value)}, ${def.ratio} of ${escapeHtml(def.of)}`;
 
-// The model's triangles against the size class's budget: a line from the fewest to the most, a damaged
-// model allowed twice the top (shared lists, proposed). Drawn again whenever the picture's model changes.
+// The triangles: a slider through the steps the build offers on its ladder (map part 6 and the shared lists'
+// "Triangle steps", proposed 2026-12-05; the probes' ladders since 2026-12-06). The bar runs over the
+// version's triangle range, and dragging it aims at a count: the nearest step in range is built, so the bar
+// snaps to the counts the build can make, each a dot along its foot. The step's own words say what it does.
+// The model as built is step 0, its mark on the bar, offered even where it falls outside the range. A
+// closure (a cap, cork, foil or wax) is counted apart. Where the build has no ladder, or the model is
+// damaged (its builds take no steps), the count is shown against the range, read only.
+const stepWords = step => (step ? `step ${step > 0 ? '+' : '−'}${Math.abs(step)}` : 'as built');
+const offeredOf = steps => steps.filter(each => (each.inRange && each.changes) || each.step === 0);
+let stepsAsked = 0;
+
 export function showTriangles() {
   const card = document.querySelector('[data-triangles]');
-  const spec = state.object && specOf(state.object);
+  const object = state.object, spec = object && specOf(object);
   if (!card || !spec?.triangleRange) return;
-  const [fewest, , most] = spec.triangleRange;
+  const mine = ++stepsAsked;
+  stepsOf(object, state.version, shapeOf(object)).then(found => {
+    if (mine !== stepsAsked || !card.isConnected || state.object !== object) return;
+    if (found?.steps?.length > 1 && found.range) drawSteps(card, found);
+    else drawCount(card, spec, found?.range);
+    drawMarked(card);
+  });
+}
+
+// The count alone, read only, against the range
+function drawCount(card, spec, range) {
+  card.found = null;
+  const [classLow, , classHigh] = spec.triangleRange;
+  const fewest = range?.lo ?? classLow, most = range?.hi ?? classHigh;
   const top = state.version.damage ? most * 2 : most;
-  const count = loadedViewer()?.triangles();
+  const viewer = loadedViewer(), all = viewer?.triangles(), closure = viewer?.closureTriangles?.() || 0;
+  const count = all == null ? null : all - closure;
   const along = count == null ? 0 : Math.min(1, Math.max(0, (count - fewest) / (top - fewest)));
   const over = count != null && count > top;
+  const why = state.version.damage ? 'A damaged model takes no steps: it is built as it is.' : 'This build offers no steps.';
   card.innerHTML = `<div class="slider off budget${over ? ' over' : ''}" style="--v:${along}" title="${fewest} to ${top}">
     <span class="slider-fill"></span><span class="slider-name">This model</span><b>${count == null ? '—' : count.toLocaleString()}</b></div>
-    <p class="note budget-note">The size class allows ${fewest} to ${most}${state.version.damage ? `, and a damaged model up to ${top}` : ''}. Set by the class, not here.</p>`;
+    <p class="note budget-note">${rangeWords(range, fewest, most)}${state.version.damage ? `, and a damaged model up to ${top}` : ''}. ${why}${closure ? ` Its closure adds ${closure}, counted apart.` : ''}</p>`;
   const summary = document.querySelector('[data-summary="triangles"]');
-  if (summary) summary.textContent = count == null ? `${fewest} to ${top}` : `${count.toLocaleString()} of ${top}${over ? ', over' : ''}`;
+  if (summary) summary.textContent = count == null ? `${fewest} to ${top}` : `${count.toLocaleString()}${outside(count, { lo: fewest, hi: top }) || ` of ${top}`}`;
+}
+
+const rangeWords = (range, low, high) => `The ${range?.exception ? 'spec' : 'size class'} allows ${low} to ${high}${range?.glass > 1 ? `, glass ${range.glass} times the class` : ''}`;
+
+// The slider through the steps. Drawn afresh when the steps change (another version or shape), else
+// only moved, so a drag is never interrupted.
+function drawSteps(card, found) {
+  const { steps, range } = found, offered = offeredOf(steps);
+  const chosen = shapeOf(state.object)?.step ?? 0;
+  const on = offered.find(each => each.step === chosen) ?? offered.find(each => each.step === 0);
+  // The bar runs over the range, or wider where the model as built falls outside it, so every dot is in reach
+  const counts = offered.map(each => each.triangles);
+  const low = Math.min(range.lo, ...counts), high = Math.max(range.hi, ...counts);
+  const along = alongOf(low, high);
+  if (card.found !== found) {
+    card.found = found;
+    card.scale = [low, high];
+    const asBuilt = steps.find(each => each.step === 0);
+    card.innerHTML = `<label class="slider step-slider" style="--at:${along(asBuilt.triangles)};--v:${along(on.triangles)}" title="${range.lo} to ${range.hi} allowed · as built ${asBuilt.triangles} · double-click for as built">
+      <span class="slider-fill"></span><i class="slider-mark"></i>
+      ${offered.map(each => `<i class="step-dot" style="--t:${along(each.triangles)}"></i>`).join('')}
+      <span class="slider-name">This model</span><b data-step-count></b>
+      <input type="range" data-step-slider min="${low}" max="${high}" step="1" value="${on.triangles}" aria-label="Triangles"></label>
+      <p class="note step-what" data-step-what></p>
+      <p class="note budget-note">${rangeWords(range, range.lo, range.hi)}. Each dot is a step the build can make, in the shared lists’ order.${state.object && loadedViewer()?.closureTriangles?.() ? ` Its closure adds ${loadedViewer().closureTriangles()}, counted apart.` : ''}</p>`;
+  }
+  markStep(card, on, along);
+}
+
+const alongOf = (low, high) => count => Math.min(1, Math.max(0, (count - low) / (high - low)));
+const outside = (count, range) => (count < range.lo ? `, under ${range.lo}` : count > range.hi ? `, over ${range.hi}` : '');
+
+function markStep(card, on, along) {
+  const bar = card.querySelector('.step-slider');
+  bar.style.setProperty('--v', along(on.triangles));
+  const shown = card.querySelector('[data-step-count]');
+  shown.textContent = on.triangles.toLocaleString();
+  shown.classList.toggle('changed', on.step !== 0);
+  card.querySelector('[data-step-what]').textContent = `${upper(stepWords(on.step))}${outside(on.triangles, card.found.range)}${on.step ? `: ${on.what}` : ''}`;
+  const summary = document.querySelector('[data-summary="triangles"]');
+  const range = card.found.range, out = outside(on.triangles, range);
+  if (summary) summary.textContent = `${on.triangles.toLocaleString()}${out || ` of ${range.hi}`}${on.step ? `, ${stepWords(on.step)}` : ''}`;
+}
+
+// The slider moved: the step nearest the count aimed at, among those offered, is built
+function onStepInput(input) {
+  const card = input.closest('[data-triangles]'), found = card?.found;
+  if (!found) return;
+  const target = +input.value, offered = offeredOf(found.steps);
+  const on = offered.reduce((best, each) => (Math.abs(each.triangles - target) < Math.abs(best.triangles - target) ? each : best));
+  const shape = shapeToChange(state.object);
+  const was = shape.step ?? 0;
+  if (on.step) shape.step = on.step;
+  else delete shape.step;
+  markStep(card, on, alongOf(...card.scale));
+  if (on.step === was) return;
+  refresh();
+  told({ step: true });
+}
+
+// The pieces a step moved into the texture can't be pointed at on the model: they are named here, and a
+// click picks one as a click on the model would
+function drawMarked(card) {
+  const marked = loadedViewer()?.markedParts?.() || [];
+  const key = JSON.stringify(marked), shown = card.querySelector('.marked-parts');
+  if (shown?.dataset.key === key || (!shown && !marked.length)) return;   // drawn only when it changes, so a click lands
+  shown?.remove();
+  if (!marked.length) return;
+  card.insertAdjacentHTML('beforeend', `<p class="note marked-parts" data-key="${escapeHtml(key)}">In the texture now: ${marked.map(({ name, part }) =>
+    `<button data-marked-part="${escapeHtml(part)}">${escapeHtml(upper(name))}</button>`).join(', ')}</p>`);
 }
 
 document.addEventListener('picture-changed', showTriangles);
@@ -385,6 +481,11 @@ export function sizesNow(object) {
 // A slider moved: its value and the shares that follow it change in place, so the drag is never
 // interrupted, and the model is built again.
 export function onShapeInput(e) {
+  const step = e.target.closest('input[data-step-slider]');
+  if (step) {
+    onStepInput(step);
+    return true;
+  }
   const slider = e.target.closest('input[data-shape-size]');
   if (!slider || !drawn || drawn.object !== state.object) return false;
   const name = slider.dataset.shapeSize, value = +slider.value;
@@ -429,13 +530,23 @@ function refresh() {
   const slot = panel.querySelector('[data-reset-slot]');
   if (slot) slot.innerHTML = resetButton(changed);
   const sizes = panel.querySelector('[data-summary="sizes"]');
-  if (sizes) sizes.textContent = sizesSummary(changed);
+  if (sizes) sizes.textContent = sizesSummary(sizesChanged(drawn.object));
   const picks = panel.querySelector('[data-summary="picks"]');
   if (picks) picks.textContent = picksSummary(drawn.facts, worked, shape);
 }
 
-// A double-click on a slider puts its size back to the standard, as a drag back there would.
+// A double-click on a slider puts its size back to the standard, as a drag back there would; on the
+// triangles, back to the model as built.
 document.addEventListener('dblclick', e => {
+  const step = e.target.closest('.step-slider')?.querySelector('input[data-step-slider]');
+  if (step) {
+    const asBuilt = step.closest('[data-triangles]')?.found?.steps.find(each => each.step === 0);
+    if (asBuilt) {
+      step.value = asBuilt.triangles;
+      step.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    return;
+  }
   const input = e.target.closest('.slider')?.querySelector('input[data-shape-size]');
   if (!input || input.disabled || !drawn || drawn.object !== state.object) return;
   input.value = resolve(drawn.facts, drawn.variant).standard[input.dataset.shapeSize];
@@ -480,6 +591,12 @@ export function onShapeClick(e) {
     choice.parentElement.querySelectorAll('button').forEach(button => button.classList.toggle('on', button === choice));
     refresh();
     told({ picks: true });
+    return true;
+  }
+  const marked = on('[data-marked-part]');
+  if (marked) {
+    loadedViewer()?.choosePart(marked.dataset.markedPart);
+    document.dispatchEvent(new CustomEvent('pick-part', { detail: { part: marked.dataset.markedPart } }));
     return true;
   }
   if (on('[data-part-clear]')) {

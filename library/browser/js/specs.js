@@ -80,7 +80,7 @@ export function shapeOf(object) {
 // How many sizes, picks and switches have been moved off the standard.
 export function changedCount(object) {
   const shape = shapeOf(object);
-  return shape ? Object.keys(shape.sizes).length + Object.keys(shape.picks).length + Object.keys(shape.switches).length + Object.keys(shape.curves || {}).length : 0;
+  return shape ? Object.keys(shape.sizes).length + Object.keys(shape.picks).length + Object.keys(shape.switches).length + Object.keys(shape.curves || {}).length + (shape.step ? 1 : 0) : 0;
 }
 
 // What was chosen here: the version, any sizes moved, picks and switches changed, the triangles and the format.
@@ -95,7 +95,7 @@ function chosenHere(object, spec) {
     `Sizes, mm: ${sizes ? 'the variant\'s, with ' + sizes : 'the variant\'s'}`,
     ...(picked ? [`Picks and switches: ${picked}`] : []),
     ...(Object.keys(shape?.curves || {}).length ? [`Curves: ${Object.entries(shape.curves).map(([id, curve]) => `${id} out ${curve.out}, up ${curve.up}`).join('; ')}`] : []),
-    `Triangles: ${spec.triangleRange ? `${fewest} to ${most}, from the size class` : '—'}`,
+    `Triangles: ${spec.triangleRange ? `${fewest} to ${most}, from the size class` : '—'}${shape?.step ? `, at step ${shape.step > 0 ? '+' : ''}${shape.step} on the build's ladder` : ''}`,
     `Format: ${state.format}`,
   ];
 }

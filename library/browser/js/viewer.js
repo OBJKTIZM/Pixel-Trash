@@ -172,11 +172,12 @@ function place(key, loaded, source = {}) {
   if (model?.object !== loaded) letGo(model);
   root.add(loaded);
   const meshes = [];
-  let triangles = 0;
+  let triangles = 0, closure = 0;
   loaded.traverse(part => {
     if (!part.isMesh) return;
     const count = part.geometry.index ? part.geometry.index.count / 3 : part.geometry.attributes.position.count / 3;
     triangles += count;
+    if (part.userData.closure) closure += count;   // a cap, cork, foil or wax counts apart (shared lists)
     part.userData.material ??= part.material;
     if (!part.userData.wire) {
       part.userData.wire = new THREE.LineSegments(new THREE.WireframeGeometry(part.geometry), WIRE_ON_GRAY);
@@ -187,7 +188,7 @@ function place(key, loaded, source = {}) {
   const box = new THREE.Box3().setFromObject(loaded);
   // While a point is dragged (js/outline.js) the camera holds still, so the point stays under the pointer
   const frame = source.frame && model?.frame === source.frame ? (holding ? model.frameBox.clone() : model.frameBox.clone().union(box)) : box;
-  model = { key, object: loaded, fresh: !!source.fresh, frame: source.frame, frameBox: frame, meshes, box, triangles: Math.round(triangles), lineup: !!source.lineup };
+  model = { key, object: loaded, fresh: !!source.fresh, frame: source.frame, frameBox: frame, meshes, box, triangles: Math.round(triangles), closure: Math.round(closure), lineup: !!source.lineup };
   lit = { pointed: null, chosen: lit.chosen, marks: [] };   // root.clear() took the old marks; the chosen part stays, by name
   lightPart();
   drawNames();
@@ -217,6 +218,19 @@ function redraw() {
 }
 
 export const triangles = () => (model ? model.triangles : null);
+export const closureTriangles = () => (model ? model.closure : 0);
+// The pieces a triangle step moved into the texture: each leaves an empty marker with its name (userData.marker)
+// Each as {name, part}: its own name (a valve) and the part it belongs to (a wheel), which a click picks.
+export const markedParts = () => {
+  const found = new Map();
+  model?.object.traverse(piece => {
+    if (!piece.userData.marker || piece.userData.part == null) return;
+    const part = piece.userData.part, own = piece.name || part;
+    const name = own === part ? part : own.endsWith(' ' + part) ? `${own.slice(0, -part.length - 1)} on ${part}` : own;
+    found.set(name, { name, part });
+  });
+  return [...found.values()];
+};
 
 // Export (js/export.js): the model shown, one version, as a glTF binary file. A copy is written, with each
 // part's own material (not the gray or wire the picture may show) and no wires, and the setting it was made
