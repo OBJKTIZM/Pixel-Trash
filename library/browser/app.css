@@ -388,18 +388,19 @@ a {
   outline: none;
 }
 
-/* No scroll bar while browsing: a bar could only show a sliver that leaps when the gallery loops. The line
-   beside the links shows where you are in the group instead. */
-.gallery.browsing {
+/* No scroll bar, browsing or searching, with the peek open or not (the owner's asking, 2026-12-05). Browsing,
+   a bar could only show a sliver that leaps when the gallery loops; the line beside the links shows where
+   you are in the group instead. */
+.gallery {
   scrollbar-width: none;
 }
 
-.gallery.browsing::-webkit-scrollbar {
+.gallery::-webkit-scrollbar {
   display: none;
 }
 
 /* Room for the peek. While the panel slides in the room is padding, so the tiles gliding out of its way
-   still show under it; once it is in, a margin, so a scroll bar sits at the panel's edge. */
+   still show under it; once it is in, a margin, so the gallery ends at the panel's edge. */
 .gallery.under-peek {
   padding-right: var(--peek-width);
 }

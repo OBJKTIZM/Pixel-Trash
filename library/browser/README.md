@@ -33,7 +33,7 @@ It writes the catalog to `js/catalog-data.js` and every spec that passes the che
 ### The list and the gallery
 
 - The groups are big words in a looping list on the left. The chosen group's word sits high and stays put, and the full list fades in around it on hover. A fresh page (first load or a refresh) starts with the full list showing; it goes to rest once you leave it, pick a word, use the gallery or type.
-- The chosen group's categories are links under its word. A line beside them fills as the gallery scrolls.
+- The chosen group's categories are links under its word. A line beside them fills as the gallery scrolls. The gallery shows no scroll bar, browsing or searching, with the peek open or not (2026-12-05): the line shows where you are.
 - The link of the category in view is a little bigger and lit. One link at a time: near the end of a category it hands over to the next, which grows as the old one shrinks. The words make room for each other, and the line follows them.
 - The gallery runs on from group to group and loops like the list. The list glides on as the next group fills the gallery, its links sliding out and in with the words.
 - The chosen picture, everywhere, is lit: a step brighter, with no line round it.
