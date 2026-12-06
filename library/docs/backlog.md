@@ -25,5 +25,5 @@ The browser and the probes wait on several of these, so they come first. Each it
 
 ## Phase 2: storage and speed
 
-- [ ] **A thumbnail for each model:** a small saved picture made when a model is built, so the gallery loads fast. Settle its size, format, angle and where it's kept. *Unblocks:* saved thumbnails (browser).
+- [x] **A thumbnail for each model:** a small saved picture made when a model is built, so the gallery loads fast. Settle its size, format, angle and where it's kept. *Unblocks:* saved thumbnails (browser). **Written 2026-12-05,** proposed, in [map part 6](map.md#6-presentation).
 - [ ] **Review how files are stored and loaded without a database:** how the library's files are laid out, and what loads only when needed. This fits in [database.md](database.md).
