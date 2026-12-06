@@ -1,5 +1,5 @@
 ---
-format: 6
+format: 7
 name: Beer bottle
 status: draft 0.7, 2026-12-05
 reference: beer-bottle-reference.md
@@ -81,7 +81,12 @@ switches:
   - neck label, from 0.25 to 0.75 of the neck, 360 degrees round
 
 damage: [chipped, cracked, snapped, shattered, shot]
-tints: [glass, label background, neck label, foil, wax]
+tints:
+  glass: brown or green or clear
+  label background: white
+  neck label: white
+  foil: gold
+  wax: red
 labels: true
 
 exceptions: {}
@@ -144,4 +149,4 @@ None.
 
 ## Open
 
-Unchecked estimates: the body height and shoulder length shares, both neck widths, the finish height, the foot radius, the glass wall, the long shoulder's curve, where the labels sit, the Belgian 750 ml's shares and finish, and every closure size. A corked Belgian 750 ml stands about 311 mm tall with its cork, past the small class's 30 cm: whether a closure counts toward the size class. Cork and wax aren't in the shared materials, so the material tag still lists glass alone, as it leaves out the paper labels and the steel cap. Dates of each variant. Whether a bottle can hold liquid, and if so whether the fill level is a variant, a switch or a look.
+Unchecked estimates: the body height and shoulder length shares, both neck widths, the finish height, the foot radius, the glass wall, the long shoulder's curve, where the labels sit, the Belgian 750 ml's shares and finish, and every closure size. Cork and wax aren't in the shared materials, so the material tag still lists glass alone, as it leaves out the paper labels and the steel cap. Dates of each variant. Whether a bottle can hold liquid, and if so whether the fill level is a variant, a switch or a look.

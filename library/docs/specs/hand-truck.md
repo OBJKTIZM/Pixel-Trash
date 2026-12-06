@@ -1,5 +1,5 @@
 ---
-format: 6
+format: 7
 name: Hand truck
 status: draft 0.3, 2026-12-05
 reference: hand-truck-reference.md
@@ -77,7 +77,10 @@ switches:
   - wheel guards, a curved strip over each wheel from the rail, from just ahead of its top to halfway down its back, so it clears the ground when the truck lies back
 
 damage: [bent, snapped, flattened, melted, deflated]
-tints: [frame, wheel hubs, handle grips]
+tints:
+  frame: green          # painted steel only
+  wheel hubs: gray
+  handle grips: black
 labels: true
 
 exceptions: {}

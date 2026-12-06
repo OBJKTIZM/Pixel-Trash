@@ -136,3 +136,4 @@ From the specs backlog, in the owner's order: a sealed bottle comes with one of 
 20. **A share of the height can't hold a length on a part that is what's left.** The neck has no size of its own, so foil and wax reach are shares of the height with a stop at the neck's base. Goes to: the template's sizes rule, as a known limit: a clamp is allowed where the part is a remainder.
 21. **A closure can push an object past its class.** The cork adds 20 mm on top of a 291 mm bottle. Goes to: the shared lists' size classes, or map part 3's rule that a state's other object stays out of the height.
 
+Format 7, 2026-12-05: tints as picks. Glass brown, green or clear, as the spec says; foil gold, from source K. Unchecked, guessed: the label background and neck label white, the wax red. A closure doesn't count toward the size class (agreed 2026-12-05), so the corked Belgian 750 ml stays small and its Open question went.

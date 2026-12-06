@@ -134,3 +134,5 @@ The convertible's lying level and the wheel guards' clearance are rules, so they
 16. **Measure the width at the part that is really widest, and set the others from it.** The wheels stick out, so the width is theirs and the rails follow; the nose plate became a share that may reach past the rails. Only about this object. Goes nowhere.
 17. **A size that is a sum of parts in a row breaks at the corners.** The depth was nose plate, rail and wheel; written as its own size, short depths couldn't hold a deep plate and a big wheel. Goes nowhere: the template already says sums aren't written. This was a miss in writing.
 18. **A state that turns the object needs its far end to clear.** Lying back turns "behind" into "below"; anything that reached past the wheels went into the ground. Goes to the tube frame page, step 7, proposed: a state that lays the object on another face checks that nothing reaches past what it rests on.
+
+Format 7, 2026-12-05: tints as picks. The frame green, from source A's paint, painted steel only. Unchecked, guessed: the wheel hubs gray, the handle grips black.

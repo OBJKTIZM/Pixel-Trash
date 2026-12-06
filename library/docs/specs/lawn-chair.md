@@ -1,5 +1,5 @@
 ---
-format: 6
+format: 7
 name: Lawn chair
 status: draft 0.3, 2026-12-05
 reference: lawn-chair-reference.md
@@ -62,7 +62,11 @@ picks:
 switches: []
 
 damage: [torn, bent, snapped, flattened, melted]
-tints: [down straps, cross straps, stripes, arm caps]
+tints:                       # in sets: green, white and yellow; blue, white and red; brown, orange and cream
+  down straps: green or blue or brown
+  cross straps: white or orange
+  stripes: yellow or red or cream
+  arm caps: white
 labels: false
 
 exceptions: {}

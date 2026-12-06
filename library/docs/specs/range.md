@@ -1,5 +1,5 @@
 ---
-format: 6
+format: 7
 name: Range
 status: draft 0.3, 2026-12-05
 reference: range-reference.md
@@ -70,7 +70,7 @@ variants:                    # each one writes only what differs from the object
     cooktop height: 838
     leg height: {anchor: 502}
     recipe: {joins: [side by side, on legs]}
-    without: [backguard, clock, door window, window width]
+    without: [backguard, clock, door window, window width, shattered]
     knobs: along the front
     fixed details:
       - legs, cast iron, where the on legs join puts them
@@ -89,7 +89,11 @@ switches:
   - clock, a round face printed in the middle of the backguard, half its height across
 
 damage: [dented, bent, crushed from the side, shattered, shot, melted]
-tints: [body, trim, knobs, cooktop]
+tints:
+  body: white or pastel or coppertone or harvest gold or avocado or almond or black
+  trim: chrome
+  knobs: black
+  cooktop: white or black
 labels: true
 
 exceptions: {}
@@ -129,7 +133,7 @@ Grates, rings and drip pans stand on the cooktop, up to about 30 mm, and the hei
 - Painted and enameled ranges take the [colors by era](../shared-lists.md#colors-by-era) as tints. Black glass tops and stainless come later, from about the 1990s.
 - Enameled steel is the usual finish, on the top, front and door; the shared Finishes say how it ages. Sides are often painted. Stainless is from the 1990s.
 - Missing grates, knobs and burners go with any damage. Dumped ranges very often have them gone.
-- Shattered needs glass: the window or the glass top. A broken window leaves its frame with a few shards, and the dark oven inside shows through. An early range with a gas top has no glass to shatter.
+- Shattered needs glass: the window or the glass top. A broken window leaves its frame with a few shards, and the dark oven inside shows through. The early range has none, so it drops shattered.
 - Crushed bends the steel body. The early range's cast iron legs and the grates crack or snap instead of bending.
 - Melted acts on the knobs and handle. The steel only burns its enamel and paint, which is a look.
 - Labels: a maker's badge on the backguard, or on the oven door where there is none, and a model plate inside the drawer.

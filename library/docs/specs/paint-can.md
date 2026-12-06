@@ -1,5 +1,5 @@
 ---
-format: 6
+format: 7
 name: Paint can
 status: draft 0.3, 2026-12-05
 reference: paint-can-reference.md
@@ -59,8 +59,8 @@ switches:
 
 damage: [dented, crushed from the side, crushed end-on, shot]
 tints:
-  - label background, a paper label between the seams on plated, stopping short of each; the print up to the seams on painted
-  - paint, the paint left and the drips
+  label background: white   # a paper label between the seams on plated, stopping short of each; the print up to the seams on painted
+  paint: white              # the paint left and the drips
 labels: true
 
 exceptions:

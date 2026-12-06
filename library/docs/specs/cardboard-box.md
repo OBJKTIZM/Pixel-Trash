@@ -1,5 +1,5 @@
 ---
-format: 6
+format: 7
 name: Cardboard box
 status: draft 0.5, 2026-12-05
 reference: cardboard-box-reference.md
@@ -60,7 +60,9 @@ picks: {}
 switches: []
 
 damage: [crushed from the side, crushed end-on, flattened, torn, sagged]
-tints: [board, tape]
+tints:
+  board: brown
+  tape: tan
 labels: true
 
 exceptions: {}

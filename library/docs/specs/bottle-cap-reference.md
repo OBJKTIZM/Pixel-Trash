@@ -102,3 +102,4 @@ Draft 0.4. The [beer bottle](beer-bottle.md) now has four closures: the crown ca
 
 13. **An object can be a choice inside another object's pick.** The crown cap is the default of the bottle's closure pick, so a change to the cap reaches every sealed bottle that doesn't pick another closure. Goes to: this file only.
 
+Format 7, 2026-12-05: tints as picks. Inside lacquer and liner as the old tints said. Unchecked, guessed: the cap plain metal, from the tinplate or chrome steel; printed caps take any color.

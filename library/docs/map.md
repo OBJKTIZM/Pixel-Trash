@@ -49,6 +49,7 @@ Every agreed decision, one line each, with where it lives. To know what is agree
 | 2026-12-05 | Format 6: angles are sizes in degrees, `without` drops a size, a pick's first choice is its default and switches start off | [specs/template.md](specs/template.md), `tools/check.py` |
 | 2026-12-05 | How far each damage shape goes; the thin-part rule is for rods and wire; glass takes 1.75 times its class's triangles; default sizes for handles, casters, wheels and knobs | [shared-lists.md](shared-lists.md) |
 | 2026-12-05 | Recipe fixes from the probes: a cap's label on top, darkened door edges, folding layouts that can turn, racks clear of casters, a bag's neck start, a mouth that shows, a crumpled empty bag | [recipes/](recipes/spun-profile.md) |
+| 2026-12-05 | A facts block may run to about 100 lines for an object with many variants or doors; format 7: `without` drops a damage or a pick choice, and tints are written like picks; a closure doesn't count toward the size class; the drink can's flat top keeps its seam standing past the body | [specs/template.md](specs/template.md), `tools/check.py`, part 3 below, the drink can |
 | 2026-12-05 | The folded sheet's nine style words; trade codes stay on its page | [shared-lists.md](shared-lists.md#recipes), [recipes/folded-sheet.md](recipes/folded-sheet.md) |
 
 Add a line here whenever something is agreed, in the same edit that records it where it lives.
@@ -108,7 +109,7 @@ How they connect:
   - Every size names its source and where it is measured (in the reference file). Real sizes are anchors, rounded to 1 mm; the recipe works in ranges.
   - Must-haves are set on the object, and a variant can override them. A must-have has to read from the hero angle at the class's judging distance. One that doesn't becomes a detail, or the spec stores a hero angle that shows it. On tiny objects, print reads as color and shape, not letters. *Agreed 2026-12-05, from the probe reports: the cap's teeth, the sandbag's seam, the cart's gate, the fridge's door seam, the paint left in a can and the open bag's mouth didn't show.*
   - Variants are a short named list where real standard sizes exist. Objects without them use ranges in the recipe.
-  - Open and closed are variants. A state can include another object, like the cap on a sealed bottle; the object's height leaves it out. *Proposed 2026-12-04, from the probe revisions of the drink can, beer bottle and cardboard box.*
+  - Open and closed are variants. A state can include another object, like the cap on a sealed bottle; the object's height leaves it out. *Proposed 2026-12-04, from the probe revisions of the drink can, beer bottle and cardboard box.* A closure, like a cap, cork, foil or wax, never counts toward the size class, which comes from the object's own outline (agreed 2026-12-05, from the beer bottle's corked Belgian, about 311 mm with its cork).
   - Designs that differ only between makers, like can lids, are a choice inside the recipe.
 - **Leaning:** labels are their own axis, apart from looks.
 - **Proposed (2026-12-05, from the shopping cart revision):** an object that nests, like a cart, checks each part against its twin one nest step on, so one slides into the next without parts passing through.
@@ -149,7 +150,7 @@ How they connect:
   - **A set:** exporting every variant, state and damage of an object writes one folder named after the object, with the files named as above.
 - **Proposed (2026-12-05, from the specs backlog): texture fields, first version.** The least a spec says for the texture panel to show an object's look. The full look spec comes later. Every model has the same three textures: color, a normal map for small bumps, and one map for how shiny and how metal each spot is. Their size comes from the size class. The panel shows:
   - **Regions:** the spots of the texture sheet, named like the parts on them (Named parts in part 3), from the recipe page's texture layout step. A spec writes nothing for these.
-  - **Tints:** each zone that takes a color, with its usual colors to pick from, default first, like `body: white or harvest gold or avocado`. This changes the spec's `tints` from a list to the same form as picks, in one template change once agreed (format 7).
+  - **Tints:** each zone that takes a color, with its usual colors to pick from, default first, like `body: white or harvest gold or avocado`. The spec's `tints` take the same form as picks (agreed 2026-12-05, format 7).
   - **Label slots:** each label the spec names (see [Labels](shared-lists.md#labels)), with its print area worked out in mm from its band and degrees, so an image can be fitted.
   - **Finish:** the finish pick, where the spec has one.
   - **Wear:** one slider from new to ruined. How it looks comes from each material's and finish's "ages by" in the shared lists, and where it sits follows the wear rule above. A spec writes nothing for it unless its object wears differently.

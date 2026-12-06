@@ -1,5 +1,5 @@
 ---
-format: 6
+format: 7
 name: Filled trash bag
 status: draft 0.3, 2026-12-05
 reference: filled-trash-bag-reference.md
@@ -31,7 +31,7 @@ shape:
 variants:                    # each one writes only what differs from the object
   kitchen bag 13 gal:    {}
   large bag 33 gal:      {flat width: 838, flat length: {ratio: 1.183}}
-  contractor bag 42 gal: {flat width: 838, flat length: {ratio: 1.455}, closure: knotted}
+  contractor bag 42 gal: {flat width: 838, flat length: {ratio: 1.455}, without: [drawstring tied in a bow]}
 each variant:
   - tied
   - open, with no closure and no knot
@@ -44,8 +44,8 @@ switches:
 
 damage: [torn, flattened, melted]
 tints:
-  - film, black; also white or gray on kitchen bags, and dark green on large bags
-  - tie, the drawstring or twist tie, red, white, yellow or green
+  film: black or white or gray or dark green   # white and gray on kitchen bags, dark green on large bags
+  tie: red or white or yellow or green         # the drawstring or twist tie
 labels: false
 
 exceptions: {}
@@ -80,7 +80,7 @@ Contents are not modeled. Spilled trash round a torn bag is made by the pile bui
 ## Goes together
 
 - The closure pick alone decides what closes the neck, so a bag has a knot only when it is knotted, and an open bag has no closure at all.
-- Drawstring bags are kitchen and large bags. The contractor bag is knotted: a twist tie is real on it too, but a variant can't yet narrow a pick to two choices.
+- Drawstring bags are kitchen and large bags. The contractor bag has no drawstring, so it is knotted or takes a twist tie.
 - Torn is a ragged split, not a clean cut, low on the front right where the load pulls, with a flap of film hanging by one end and the dark inside behind it.
 - Flattened lays the neck and its closure out toward the front, so the bag still reads as a bag and not a puddle.
 - Melted keeps the neck and its closure, shrunk, standing above the spread skirt, for the same reason.
@@ -95,4 +95,4 @@ None. Every variant is medium.
 
 ## Open
 
-The filled sizes, the neck, the flat length's shares and the corner reach are estimates, unchecked. Whether the drawstring needs its own era. A twist tie on the contractor bag, once a variant can narrow a pick to two choices. Whether the "filled clear bag" in the catalog is its own object, or a see-through look on this one, since its contents show. Whether the "leaf bag" is a variant here, when it is plastic, or another object, when it is a paper sack with a flat bottom. On black film the open mouth's printed floor is only a little darker than the film round it, so the folded-down rim's shape has to tell it from a tied bag; the re-probe should check.
+The filled sizes, the neck, the flat length's shares and the corner reach are estimates, unchecked. Whether the drawstring needs its own era. Whether the "filled clear bag" in the catalog is its own object, or a see-through look on this one, since its contents show. Whether the "leaf bag" is a variant here, when it is plastic, or another object, when it is a paper sack with a flat bottom. On black film the open mouth's printed floor is only a little darker than the film round it, so the folded-down rim's shape has to tell it from a tied bag; the re-probe should check.

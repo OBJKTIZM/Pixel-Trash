@@ -87,3 +87,5 @@ Skipped report items: 9 (the thin-part rule) and 11 (how far sagged goes) are se
 14. **Switches starting off turn a common feature into a fixed detail.** Under format 5 the holes were an object switch that one variant took away. With switches off by default, a feature most variants have is a fixed detail, and the variants without it use `without`. Lesson 6 still holds, in the new form. Goes to: the template's Switches rule, as an example. Proposed.
 15. **A state can bring a detail.** The tape belongs to the taped shut state, so a tape switch either repeated the state or contradicted it. Goes to: the template's Switches rule: a switch is never what a state already says. Proposed.
 16. **Once the recipe page exists, the spec's prose shrinks.** The flat sheet, the flap length and the closing of the long sides were three paragraphs of the spec; the folded sheet page holds them for every style. Goes to: nowhere; the playbook already says not to repeat the recipe.
+
+Format 7, 2026-12-05: tints as picks. Board brown, as must-have 1 says. Unchecked, guessed: the tape tan.

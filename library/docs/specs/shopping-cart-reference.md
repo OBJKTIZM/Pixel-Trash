@@ -154,3 +154,5 @@ Worked from the shares, with the taper and the floor rise: standard about 164 l 
 16. **A hero angle from behind can show more than the front.** The gate, handle and ad panel are all on the back, and the taper reads more when the narrow end is farther away. Goes nowhere: the map's hero angle rule allows it.
 17. **A shared default can replace a spec's size.** The caster diameter matched the shared default, so it left the block, and the rack's height follows the caster row in the recipe. Goes nowhere: the shared lists say it.
 18. **A part on a moving piece goes on the side that ends up out of the way.** The child seat on the gate's inside ends up on top when the gate swings in. Only about this object. Goes nowhere.
+
+Format 7, 2026-12-05: tints as picks. Frame and basket silver when plated. Unchecked, guessed: red when painted, the handle grip and child seat red, the bumpers gray.

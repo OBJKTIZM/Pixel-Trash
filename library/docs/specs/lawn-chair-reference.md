@@ -154,3 +154,5 @@ The maker's sizes alone force the seat slope: a back pivot low enough for the ba
 14. **A folding chair's folded height checks its side.** Back leg below the pivot plus the back is the folded height; that one sum tied the maker's four sizes together and showed the seat must slope. Only about this object. Goes nowhere.
 15. **A part that holds a loop together isn't loose.** The arm rest was a loose part but closed the frame. Goes nowhere: the recipe page now says it.
 16. **Which tube sits outside which decides whether a fold collides.** Pivot tubes must be side by side, a leg must stay outside the webbing, and a part crossing others when folded needs a free layer. Goes to the tube frame page, step 4, proposed: an assembly that folds names its tubes across, from outside in, in one layout line.
+
+Format 7, 2026-12-05: tints as picks. The strap colors split the spec's three sets across down straps, cross straps and stripes, with the sets in a comment. Unchecked, guessed: the arm caps white.

@@ -1,5 +1,5 @@
 ---
-format: 6
+format: 7
 name: Refrigerator
 status: draft 0.3, 2026-12-05
 reference: refrigerator-reference.md
@@ -96,7 +96,11 @@ picks:
 switches: []
 
 damage: [dented, bent, crushed from the side, snapped, shot, melted]
-tints: [body, handles, trim, liner]
+tints:
+  body: white or pastel or coppertone or harvest gold or avocado or almond or black
+  handles: chrome
+  trim: chrome
+  liner: white
 labels: true
 
 exceptions: {}

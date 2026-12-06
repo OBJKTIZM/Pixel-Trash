@@ -107,3 +107,5 @@ The shares come from the sources: 686 / 610 = 1.125 for the kitchen bag (A), 991
 16. **Tints can say their colors, by variant where they differ,** as phrases like the bottle cap's. Probes 13 and 16 guessed colors because the old block named only the zones. Proposed for the template: a tint's phrase names its usual colors.
 17. **A switch that works with one pick choice only** says so in its phrase. It could have been a lump choice instead ("press out with a corner"), but the recipe reads a corner as a switch. Reference only.
 18. **On black film, printing an opening adds little.** The inside of a black bag is already dark, so the mouth reads by its shape, the folded-down rim. On light film the print makes it. Proposed for the soft lump page, step 4: the open neck's rim must read on its own.
+
+Format 7, 2026-12-05: tints as picks, film and tie as the old tints said; which film colors go with which bag is a comment, since a variant can't fix a tint. The contractor bag now has `without: [drawstring tied in a bow]` in place of `closure: knotted`, so it is knotted by default and can take a twist tie, which settles lesson 14 and its Open item.

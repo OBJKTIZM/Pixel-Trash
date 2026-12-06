@@ -1,5 +1,5 @@
 ---
-format: 6
+format: 7
 name: Bottle cap
 status: draft 0.4, 2026-12-05
 reference: bottle-cap-reference.md
@@ -41,9 +41,9 @@ switches: []
 
 damage: [bent, flattened]
 tints:
-  - cap, the top's ground and the skirt
-  - inside lacquer, the inner face, usually gold or clear over bare steel
-  - liner, the inside of the top, usually off-white or pale gray
+  cap: plain metal                  # the top's ground and the skirt
+  inside lacquer: gold or clear     # the inner face, over bare steel
+  liner: off-white or pale gray     # the inside of the top
 labels: true
 
 exceptions: {}

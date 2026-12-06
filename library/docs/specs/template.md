@@ -1,10 +1,10 @@
 # Spec template
 
-Proposed, 2026-12-03; format 6 since 2026-12-05. Copy the block below into a new `<object>.md` to start a spec. The [drink can](drink-can.md) is the first example.
+Proposed, 2026-12-03; format 7 since 2026-12-05. Copy the block below into a new `<object>.md` to start a spec. The [drink can](drink-can.md) is the first example.
 
 A spec has two halves. **The facts** sit in a YAML block at the top, between the `---` lines, so a script can check them and the browser and an AI builder can read them. **The prose** below explains the facts, and holds what can't be a value: what the object is, must-haves, how things go together, references, exceptions and open questions. A fact is written once, in the block. The prose never repeats a number.
 
-Write only what is true of this object. What follows from its materials and size comes from [shared-lists.md](../shared-lists.md), and the rules for every object are in [map.md](../map.md), part 3. Research, sources and reasons go in a separate `<object>-reference.md`. Aim for a facts block of about 80 lines at most, and a short page of prose. A builder reads only the block, so a fact it needs belongs there; keep it short by never writing a line twice (agreed 2026-12-04, from the probe revisions).
+Write only what is true of this object. What follows from its materials and size comes from [shared-lists.md](../shared-lists.md), and the rules for every object are in [map.md](../map.md), part 3. Research, sources and reasons go in a separate `<object>-reference.md`. Aim for a facts block of about 80 lines at most, or about 100 for an object with many variants or doors (agreed 2026-12-05), and a short page of prose. A builder reads only the block, so a fact it needs belongs there; keep it short by never writing a line twice (agreed 2026-12-04, from the probe revisions).
 
 After editing a spec, run `python3 library/tools/check.py`.
 
@@ -28,13 +28,13 @@ After editing a spec, run `python3 library/tools/check.py`.
 - **Variants** write only what differs from the object. *Agreed 2026-12-04, from the range, hand truck and sandbag.* A variant can change anything on its object:
   - A size in mm replaces the anchor: `{height: 1850}`. A size written out changes a ratio, `{freezer door: {ratio: 0.4}}`, or adds a size only this variant has, `{leg height: {anchor: 502}}`. A size equal to the object's anchor is left out; the check flags it.
   - A layout line or a recipe choice is changed by naming it: `layout: {front: ...}`, `recipe: {joins: [side by side, on legs]}`. A new layout line adds one.
-  - `loose parts`, `fixed details` and `switches` add to the object's lists, and `without: [stay tab]` takes one away by its name. `without` also drops a size the variant doesn't have, like a fridge with no ice dispenser height, unless another size depends on it (agreed 2026-12-05, format 6). `each variant` replaces the object's states. (`without` from the drink can probe.)
+  - `loose parts`, `fixed details` and `switches` add to the object's lists, and `without: [stay tab]` takes one away by its name. `without` also drops a size the variant doesn't have, like a fridge with no ice dispenser height, unless another size depends on it (agreed 2026-12-05, format 6). It also drops a damage the variant can't take, like `shattered` on a range with no glass, or one choice of a pick, like the drawstring on a contractor bag, which never has one (agreed 2026-12-05, format 7). `each variant` replaces the object's states. (`without` from the drink can probe.)
   - A variant with parts or states is written as a block, one change per line, so commas in phrases stay inside them.
   - A variant can fix one of its object's picks to one choice: `shoulder: rounded`. *Proposed 2026-12-04, from the probe revisions of the drink can, beer bottle and cardboard box.*
   - Anything that decides what a variant gets goes in the block. A builder reads the block, so a fact only in the prose doesn't get built. *Proposed 2026-12-04, from the probe revisions of the drink can, beer bottle and cardboard box.*
   - A variant needs at least one size, part, material or pick of its own; otherwise it's a pick of another variant. The default variant, written `{}`, is the object itself and is exempt. *Proposed 2026-12-04, from the probe revisions of the drink can, beer bottle and cardboard box.*
   - Picks stay plain words: a pick that would change sizes is a variant. Sizes made by adding other sizes aren't written; the prose explains them. Leave out "variants" when there are no standard sizes, and the ranges do the work.
-- **Tints** are phrases naming what each covers and its usual colors, like `body, white or harvest gold`. *Proposed 2026-12-05, from the spec revisions.*
+- **Tints** are written like picks: each zone that takes a color, then its usual colors, default first: `body: white or harvest gold or avocado`. The texture panel offers them. *Agreed 2026-12-05 (format 7).*
 - **Leave out derived tags**, like size class, form, burnable or rusts. The check works them out.
 - **Group and category** must match [objects.md](../objects.md). The check says when they don't.
 - **Empty is fine.** `[]` for none, `null` for not known yet.
@@ -43,7 +43,7 @@ After editing a spec, run `python3 library/tools/check.py`.
 
 ```markdown
 ---
-format: 6
+format: 7
 name: <Object name>
 status: draft 0.1, <date>
 reference: <object>-reference.md
@@ -83,7 +83,8 @@ picks:                       # one from a short list, like a handle design
 switches: []                 # other things that can be present or missing, off unless switched; loose parts already can
 
 damage: [<from the shared damage shapes>]
-tints: [<zones that take a color>]
+tints:                       # each zone that takes a color, and its usual colors, default first
+  <zone>: <the default color> or <the others>
 labels: <true or false>
 
 exceptions: {}               # anything that breaks a default, like triangles: [100, 400], a material count or a hero angle

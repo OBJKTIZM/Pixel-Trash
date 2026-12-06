@@ -1,5 +1,5 @@
 ---
-format: 6
+format: 7
 name: Shopping cart
 status: draft 0.3, 2026-12-05
 reference: shopping-cart-reference.md
@@ -77,7 +77,11 @@ picks:
 switches: [bottom rack]
 
 damage: [bent, crushed from the side, flattened, snapped, melted]
-tints: [frame and basket, handle grip, child seat, bumpers]
+tints:
+  frame and basket: silver or red   # silver plated, red painted
+  handle grip: red
+  child seat: red
+  bumpers: gray
 labels: true
 
 exceptions:

@@ -1,5 +1,5 @@
 ---
-format: 6
+format: 7
 name: Sandbag
 status: draft 0.3, 2026-12-05
 reference: sandbag-reference.md
@@ -34,7 +34,7 @@ shape:
 
 variants:                    # each one writes only what differs from the object
   woven plastic bag: {material: woven plastic, era: 1970s to now}
-  hessian bag:       {flat length: {ratio: 2.354}, material: fabric}
+  hessian bag:       {flat length: {ratio: 2.354}, material: fabric, without: [melted]}
 each variant:
   - filled
   - empty, with no lump and no closure, the tie cord hanging loose
@@ -47,9 +47,9 @@ switches:
 
 damage: [torn, shot, melted]
 tints:
-  - bag, white, green, tan or black, sometimes orange, on woven plastic; brown on hessian
-  - tie cord, green, white or black on woven plastic; pale twine on hessian
-  - sand, the spill and what shows through openings, tan to gray-brown
+  bag: white or green or tan or black or orange or brown   # brown on hessian, the others on woven plastic
+  tie cord: green or white or black or pale tan             # pale tan twine on hessian
+  sand: tan or gray-brown                                   # the spill and what shows through openings
 labels: false
 
 exceptions: {}

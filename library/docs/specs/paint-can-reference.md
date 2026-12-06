@@ -115,3 +115,4 @@ Seam height (2 to 4), lid below seam (0 to 4) and bail wire (2 to 4) stay in mil
 12. **A stored hero angle can serve a pick, not only a must-have.** The paint left is a pick, yet it was invisible at the default angle; tilt 60 shows it and keeps the must-haves. Goes to: the template's exceptions line, as an example reason.
 13. **A loose part's own sizes matter once it is off.** The lid's groove only shows when the lid lies apart, so it needed a size the sealed can never shows. Goes to: this file only.
 
+Format 7, 2026-12-05: tints as picks. Unchecked, guessed: the label background white and the paint white.

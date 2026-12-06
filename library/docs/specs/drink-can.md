@@ -1,5 +1,5 @@
 ---
-format: 6
+format: 7
 name: Drink can
 status: draft 0.8, 2026-12-05
 reference: drink-can-reference.md
@@ -56,7 +56,7 @@ variants:                    # each one writes only what differs from the object
     dome depth: {ratio: 0.09}
     ring diameter: {anchor: 22}
     ring hole: {anchor: 16}
-    without: [stay tab, opening, tab length, tab width]
+    without: [stay tab, opening, tab length, tab width, teardrop opening, wide pear-shaped mouth, small oval opening]
     loose parts:
       - pull ring, riveted at the lid's middle, lying flat over the back half, its front edge just over the rivet; gone when opened
     fixed details:
@@ -70,20 +70,20 @@ variants:                    # each one writes only what differs from the object
     dome depth: {ratio: 0.09}
     punched hole width: {anchor: 15}
     punched hole length: {anchor: 12}
-    without: [stay tab, opening, neck height, tab length, tab width, opening width, opening length]
+    without: [stay tab, opening, neck height, tab length, tab width, opening width, opening length, teardrop opening, wide pear-shaped mouth, small oval opening]
     fixed details:
       - punched holes, two triangles pointing in, at the front and back of the lid against the rim, only when opened
 each variant: [sealed, opened]
 
 picks:
-  lid design: teardrop opening, wide pear-shaped mouth, or small oval opening   # stay-tab lids only
+  lid design: teardrop opening, wide pear-shaped mouth, or small oval opening
 switches: []
 
 damage: [dented, crushed from the side, crushed end-on, flattened, torn, shot]
 tints:
-  - label background, the label's ground, the shoulder and the neck
-  - lid, the rim and the lid
-  - tab, the stay tab or pull ring
+  label background: red                   # the label's ground, the shoulder and the neck
+  lid: plain metal or black               # the rim and the lid
+  tab: plain metal or gold or black       # the stay tab or pull ring
 labels: true
 
 exceptions:
@@ -116,7 +116,7 @@ The steel variants have no foot: the bottom is a seam like the rim, and the bott
 
 The label covers the straight body only, from the body's bottom to its top. The foot and bottom are bare metal and take no tint.
 
-The lid design sets the opening's shape and the beads pressed into the lid, on stay-tab lids. It doesn't change sizes.
+The lid design sets the opening's shape and the beads pressed into the lid, on stay-tab lids; the pull ring and flat top drop all three choices. It doesn't change sizes.
 
 ## Goes together
 

@@ -121,3 +121,5 @@ The shares come from the sources: 660 / 356 = 1.854 for the woven bag (A) and 83
 16. **A variant can't drop a damage.** `without` takes sizes, parts, details and switches, so melted stays listed for the hessian bag and the materials table keeps it unmelted. Proposed for the template: `without` may name a damage too.
 17. **Melted depends on what's inside.** Trash slumps when its bag melts; sand holds its shape. The shared table's "under half the height, no holes" fits only the first. Proposed for the shared lists: say melted on a filled sack keeps the contents' shape, or leave it to each spec. It also meets the recipe's step 7 "beaded holes" against the table's "no holes" (the trash bag's lesson 15).
 18. **A must-have that can't read at the judging distance is a detail,** even when it is what the object is made of. Drawing the weave coarser than life was the other choice; creases read better and stay true. Reference only.
+
+Format 7, 2026-12-05: tints as picks, bag, tie cord and sand as the old tints said; which colors go with which bag is a comment, since a variant can't fix a tint. The hessian bag adds `without: [melted]`, which settles lesson 16.

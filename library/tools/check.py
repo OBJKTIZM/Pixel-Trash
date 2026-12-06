@@ -24,8 +24,8 @@ DOCS = HERE.parent / "docs"
 SPECS = DOCS / "specs"
 SHARED = DOCS / "shared-lists.md"
 
-FORMAT = 6
-OLDER = {5}   # still read, with a note to revise: format 6 only adds to format 5
+FORMAT = 7
+OLDER = {5, 6}   # still read, with a note to revise: each format only adds to the one before
 VARIANT_LISTS = {"loose parts", "fixed details", "switches", "each variant"}   # a variant adds to the first three; its states replace the object's
 DERIVED = {"size class", "form", "broad material", "burnable", "rusts", "floats", "recyclable"}
 OBJECTS = DOCS / "objects.md"
@@ -81,7 +81,7 @@ class Spec(Facts):
     picks: dict[str, str] = {}
     switches: list[str] = []
     damage: list[str] = []
-    tints: list[str] = []
+    tints: Union[dict[str, str], list[str]] = {}   # format 7: {zone: default or others}; a list is format 6
     labels: Optional[bool] = None
     exceptions: dict = {}
 
@@ -141,6 +141,11 @@ def recipe_problems(recipe, recipes, where, partial=False):
         for choice in set(choices) - {c.lower() for c in recipe}:
             problems.append(f"{where}: the {name} needs a '{choice}' choice")
     return problems
+
+
+def choices(pick):
+    """A pick's choices: 'crown cap, cork, foil wrap, or wax dip' -> {'crown cap', 'cork', 'foil wrap', 'wax dip'}."""
+    return {c.strip().lower() for c in re.split(r",\s*(?:or\s+)?|\s+or\s+", pick) if c.strip()}
 
 
 def outline_longest(sizes, merged):
@@ -256,6 +261,8 @@ def check(path, lists, groups):
     for d in spec.damage:
         if d.lower() not in damage:
             problems.append(f"damage '{d}' is not in the shared damage shapes")
+    if isinstance(spec.tints, list) and spec.tints and spec.format >= 7:
+        problems.append("tints: format 7 writes each zone like a pick, {<zone>: <default color> or <others>}")
     if isinstance(spec.shape.recipe, str):
         problems.append("shape: recipe is free text; format 5 writes {name: <recipe>, <choice>: <word>} in the shared lists' words")
     elif spec.shape.recipe:
@@ -350,8 +357,12 @@ def check(path, lists, groups):
                                 problems.append(f"variant '{vname}': without '{x}', but {', '.join(leaning)} depends on it")
                             vsizes.pop(size, None)
                             merged.pop(size, None)
+                        elif x.strip().lower() in {d.lower() for d in spec.damage}:
+                            pass   # a damage this variant can't take (format 7)
+                        elif any(x.strip().lower() in choices(c) for c in spec.picks.values()):
+                            pass   # one choice of a pick this variant never has (format 7)
                         elif x.strip().lower() not in names:
-                            problems.append(f"variant '{vname}': without '{x}', which is not a size, part, detail or switch of the object")
+                            problems.append(f"variant '{vname}': without '{x}', which is not a size, part, detail, switch, damage or pick choice of the object")
                 continue
             if isinstance(val, dict):   # a size written out: a changed ratio, or a size only this variant has
                 base = sizes.get(key)
