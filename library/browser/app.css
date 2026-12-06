@@ -2090,3 +2090,91 @@ a {
   white-space: pre-wrap;
   scrollbar-width: thin;
 }
+
+
+/* ---------- Texture (js/texture.js): tints, the model's textures, label slots, finish and wear ---------- */
+
+/* A tint: a small round swatch before the color's name. The swatches are placeholders; the build paints its own */
+.format-choice.tints button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.swatch {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--swatch);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent);
+}
+
+.swatch.clear {
+  background: linear-gradient(135deg, transparent 45%, color-mix(in srgb, var(--ink) 30%, transparent) 45% 55%, transparent 55%);
+}
+
+.swatch.unknown {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--faint);
+}
+
+.choice-row.off .swatch {
+  opacity: .45;
+}
+
+/* A zone's name may be long ("label background"): it wraps rather than cut */
+.texture-panel .choice-row .slider-name {
+  white-space: normal;
+}
+
+/* A zone with one color: nothing to choose, so it isn't marked */
+.format-choice.tints button:disabled:not(.on) {
+  color: var(--ink);
+}
+
+.choice-row.off .format-choice.tints button:disabled:not(.on) {
+  color: var(--faint);
+}
+
+/* The model's textures, small, side by side, each with its name and size under it */
+.texture-maps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 14px;
+}
+
+.texture-maps figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.texture-maps canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  background: var(--soft);
+}
+
+.texture-maps figcaption {
+  margin-top: 6px;
+  font-size: var(--text-size);
+}
+
+.texture-maps figcaption small {
+  display: block;
+  font-size: var(--small-size);
+  color: var(--mute);
+}
+
+/* A label slot: its print area, and under it how it lies */
+.facts.label-slots {
+  grid-template-columns: clamp(96px, 36%, 132px) 1fr;
+  gap: 10px 14px;
+}
+
+.facts.label-slots dd small {
+  display: block;
+  font-size: var(--small-size);
+}

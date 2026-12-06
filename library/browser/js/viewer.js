@@ -253,6 +253,24 @@ export function stats() {
   };
 }
 
+// The model's textures, for the Texture tab: each one once, with the slots it fills ('map', 'normalMap'...)
+// and its image, to draw small. A texture used by several parts is listed once.
+export function texturesOf() {
+  if (!model || model.lineup) return [];
+  const found = new Map();
+  for (const mesh of model.meshes) {
+    for (const material of [mesh.userData.material].flat()) {
+      for (const slot of TEXTURE_SLOTS) {
+        const texture = material?.[slot], image = texture?.image;
+        if (!image?.width) continue;
+        if (!found.has(texture)) found.set(texture, { slots: new Set(), image, width: image.width, height: image.height });
+        found.get(texture).slots.add(slot);
+      }
+    }
+  }
+  return [...found.values()].map(each => ({ ...each, slots: [...each.slots] }));
+}
+
 // The grid's square, in mm, while it shows: the info names it, so the grid reads as a scale.
 export const gridSquare = () => (grid ? grid.userData.square : null);
 

@@ -36,8 +36,11 @@ export function probeOf(object) {
     probes.set(object.id, probeList().then(async names => {
       if (!names.includes(name)) return null;
       const at = path => new URL(`probes/${name}/${path}`, document.baseURI).href;
-      const [spec, kit] = await Promise.all([fetch(at('spec.json'), { cache: 'no-store' }).then(answer => answer.json()), import(at('build.js'))]);
-      return { name, spec, kit, variants: Object.keys(spec.facts.variants || {}), states: spec.facts['each variant'] || [null] };
+      const [spec, kit, code] = await Promise.all([fetch(at('spec.json'), { cache: 'no-store' }).then(answer => answer.json()), import(at('build.js')),
+        fetch(at('build.js')).then(answer => answer.text()).catch(() => '')]);
+      // Whether the build colors the model from the spec's tints, rather than painting its own placeholders
+      const readsTints = /facts\.tints/.test(code);
+      return { name, spec, kit, readsTints, variants: Object.keys(spec.facts.variants || {}), states: spec.facts['each variant'] || [null] };
     }).catch(problem => {
       console.warn(`The ${name} probe could not be read:`, problem);
       return null;
@@ -66,12 +69,21 @@ export const takesSizes = probe => !!probe;
 //   sizes     {size name: mm}, replacing the variant's own
 //   picks     {pick name: option}, in the spec's words: {"lid design": "teardrop opening"}
 //   switches  {switch name: true or false}: a switch left out keeps the probe's own choice (on, where listed)
-// Each holds only what was changed. Every probe reads all three (field-guide/probes/README.md, 2026-12-04); a
-// few options are taken but change nothing, where the probe never modeled them.
+//   tints     {zone: color word}, chosen in the Texture tab, for a build that reads the spec's tints
+// Each holds only what was changed. Every probe reads the first three (field-guide/probes/README.md, 2026-12-04); a
+// few options are taken but change nothing, where the probe never modeled them. Tints are written like picks
+// (format 7), and the one build that reads them so far looks for them among the picks, so a tint goes in both,
+// unless a pick has the zone's name (the range's cooktop is both).
 const built = new Map();
-const changesOf = shape => {
+const tintsChosen = object => state.tints[object.id];   // here, as the build's own "state" is the version's
+const changesOf = (shape, tints, pickNames) => {
   const changes = {};
   for (const part of ['sizes', 'picks', 'switches']) if (shape?.[part] && Object.keys(shape[part]).length) changes[part] = shape[part];
+  if (tints && Object.keys(tints).length) {
+    changes.tints = tints;
+    const asPicks = Object.fromEntries(Object.entries(tints).filter(([zone]) => !pickNames.includes(zone)));
+    if (Object.keys(asPicks).length) changes.picks = { ...asPicks, ...changes.picks };
+  }
   return Object.keys(changes).length ? changes : null;
 };
 function probeModel(probe, object, version, shape) {
@@ -82,7 +94,8 @@ function probeModel(probe, object, version, shape) {
   if (variant === undefined || damage === undefined) return { missing: 'The probe doesn’t build this version' };
   const states = probe.spec.facts.variants?.[variant]?.['each variant'] || probe.states;
   const state = (version.state && matching(version.state, states.filter(Boolean))) || states[0];
-  const changes = takesSizes(probe) ? changesOf(shape) : null;
+  const tints = probe.readsTints ? tintsChosen(object) : null;   // the tints chosen for the object, on every version
+  const changes = takesSizes(probe) ? changesOf(shape, tints, Object.keys(probe.spec.facts.picks || {})) : null;
   const frame = `probe:${probe.name}:${variant}`;   // models that share a frame keep the camera's distance
   const key = `${frame}:${state}:${damage}${changes ? ':' + JSON.stringify(changes) : ''}`;
   const make = () => probe.kit.build(probe.spec, { variant, state, damage, ...changes }).group;

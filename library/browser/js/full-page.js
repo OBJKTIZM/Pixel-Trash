@@ -8,6 +8,7 @@ import { reducedMotion, SLIDE } from './util.js';
 import { specOf, versionText, changedCount, specMarkdown } from './specs.js';
 import { exportName, exportModel } from './export.js';
 import { fillShape, onShapeInput, onShapeClick } from './shape.js';
+import { fillTexture, onTextureClick } from './texture.js';
 import { foldHtml, orderSections } from './sections.js';
 import { addHandle } from './panels.js';
 import { tileFor } from './gallery.js';
@@ -21,7 +22,7 @@ import { writeAddress, enterFullStep } from './route.js';
 const page = el.fullPage;
 const part = id => document.getElementById(id);   // the page's frame is built each time it opens
 
-const TABS = [['versions', 'Versions'], ['shape', 'Shape'], ['export', 'Export']];
+const TABS = [['versions', 'Versions'], ['shape', 'Shape'], ['texture', 'Texture'], ['export', 'Export']];
 
 let tab = 'versions';        // the open tab
 let previewOpen = false;     // the spec preview stays open or folded as the version changes
@@ -336,8 +337,9 @@ function renderTab() {
   if (!body || !state.object) return;
   const object = state.object, spec = specOf(object);
   body.className = 'tab-body' + (spec.isTemplate ? ' is-template' : '');
-  body.innerHTML = tab === 'versions' ? versionsHtml(spec) : tab === 'shape' ? '' : exportHtml(object, spec);
+  body.innerHTML = tab === 'versions' ? versionsHtml(spec) : tab === 'shape' || tab === 'texture' ? '' : exportHtml(object, spec);
   if (tab === 'shape') fillShape(body);
+  if (tab === 'texture') fillTexture(body);
   if (tab === 'versions') pictureTiles(body);
   if (tab === 'export') orderSections(body.querySelector('.export'));
 }
@@ -345,7 +347,7 @@ function renderTab() {
 // A version was picked: the Export tab names it, so it is drawn again.
 export function versionPicked() {
   if (state.fullOpen) showFullPicture();
-  if (state.fullOpen && (tab === 'export' || tab === 'shape')) renderTab();
+  if (state.fullOpen && (tab === 'export' || tab === 'shape' || tab === 'texture')) renderTab();
   if (state.fullOpen && tab === 'versions') pictureTiles(part('tab-body'));   // each tile shows the open version with one choice changed
 }
 
@@ -447,7 +449,7 @@ page.addEventListener('click', e => {
     renderTab();
     return;
   }
-  if (onShapeClick(e)) return;
+  if (onShapeClick(e) || onTextureClick(e)) return;
   onExportClick(e, renderTab);
 });
 

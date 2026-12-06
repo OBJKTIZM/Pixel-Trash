@@ -15,6 +15,7 @@ import { pictureTiles } from './tile-pictures.js';
 import { addHandle, keptFor, keep } from './panels.js';
 import { openFull, closeFull, renderFull, versionPicked, exportHtml, onExportClick } from './full-page.js';
 import { fillShape, onShapeInput, onShapeClick } from './shape.js';
+import { fillTexture, onTextureClick } from './texture.js';
 import { orderSections } from './sections.js';
 import { back, writeAddress, enterObjectStep } from './route.js';
 import { pictureHtml, infoHtml, showPicture, nameVersion } from './picture.js';
@@ -160,6 +161,7 @@ function peekHtml(object) {
       <div class="info-below" role="tabpanel" data-lower-pane="info">${infoHtml()}</div>
       <div class="peek-versions lower-pane" role="tabpanel" data-lower-pane="versions"></div>
       <div class="lower-pane" role="tabpanel" data-lower-pane="shape"></div>
+      <div class="lower-pane" role="tabpanel" data-lower-pane="texture"></div>
       <div class="lower-pane" role="tabpanel" data-lower-pane="export"></div>
     </div>
   </div>`;
@@ -180,6 +182,7 @@ function fillLower() {
   if (!pane || !state.object) return;
   if (view === 'versions') showPeekVersions();
   else if (view === 'shape') fillShape(pane);
+  else if (view === 'texture') fillTexture(pane);
   else if (view === 'export') {
     pane.innerHTML = exportHtml(state.object, specOf(state.object));
     orderSections(pane.querySelector('.export'));
@@ -230,7 +233,7 @@ function foldPeekLower(folded) {
 // The area under the peek's picture (the owner's asking, 2026-12-05): the info, the versions, the shape or
 // the export, picked by the words at its top, the choice kept. The picture's info icon is lit while the
 // area is open, and opens or closes it.
-const LOWER_VIEWS = [['info', 'Info'], ['versions', 'Versions'], ['shape', 'Shape'], ['export', 'Export']];
+const LOWER_VIEWS = [['info', 'Info'], ['versions', 'Versions'], ['shape', 'Shape'], ['texture', 'Texture'], ['export', 'Export']];
 let lowerHandle = null;
 const lowerView = () => (LOWER_VIEWS.some(([key]) => key === keptFor('peek-lower').view) ? keptFor('peek-lower').view : 'info');
 
@@ -315,7 +318,7 @@ export function onObjectClick(e) {
     fillLower();
     return true;
   }
-  if (!state.fullOpen && (onShapeClick(e) || onExportClick(e, fillLower))) return true;
+  if (!state.fullOpen && (onShapeClick(e) || onTextureClick(e) || onExportClick(e, fillLower))) return true;
   const version = e.target.closest('button[data-axis]');
   if (version) {
     pickVersion(version.dataset.axis, +version.dataset.choice);

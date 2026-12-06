@@ -11,6 +11,7 @@ export const state = {
   version: null,     // the version the big picture shows: {object, variant, damage, look}, as places in the spec's lists,
                      // and the state chosen in the Shape tab by name (null for the variant's first)
   shapes: {},        // what was changed in the Shape tab, per object id: {variant, sizes, picks, switches} (see shapeOf)
+  tints: {},         // the tints chosen in the Texture tab, per object id: {zone: color word}, only those off the default
   format: 'GLB',     // the model format chosen on the Export tab
 };
 

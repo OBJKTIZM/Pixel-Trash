@@ -38,12 +38,17 @@ export function withoutOf(spec, variant = state.version.variant) {
 // Whether a variant can't take a damage, by the damage's place in the spec's list
 export const damageGone = (spec, variant, damage) => damage > 0 && withoutOf(spec, variant).has(String(nameOf(spec.damage[damage])).toLowerCase());
 
-// Each zone's default tint, the first of its choices (format 7): {glass: "brown", ...}. Tints aren't picked
-// in the browser yet.
-export function defaultTints(spec) {
+// Each zone's tint choices (format 7, written like picks, the default first): {glass: ["brown", "green", "clear"]}.
+export function tintChoices(spec) {
   return Object.fromEntries(Object.entries(spec?.facts?.tints || {}).map(([zone, words]) =>
-    [zone, String(words).split(/,\s*(?:or\s+)?|\s+or\s+/)[0].trim()]));
+    [zone, String(words).split(/,\s*(?:or\s+)?|\s+or\s+/).map(word => word.trim()).filter(Boolean)]));
 }
+
+// Each zone's default tint, the first of its choices: {glass: "brown", ...}.
+export const defaultTints = spec => Object.fromEntries(Object.entries(tintChoices(spec)).map(([zone, words]) => [zone, words[0]]));
+
+// Each zone's tint as chosen in the Texture tab, else its default.
+export const tintsOf = object => ({ ...defaultTints(specOf(object)), ...(state.tints[object.id] || {}) });
 
 const firstNumber = text => {
   const found = String(text).match(/\d+(\.\d+)?/);

@@ -26,7 +26,7 @@ const round = number => Math.round(number * 10) / 10;
 // ---- Reading the facts
 
 // The object's facts block: {facts, from: 'spec' or 'probe'}, or null.
-async function factsOf(object) {
+export async function factsOf(object) {
   const spec = specOf(object);
   if (spec.facts) return { facts: spec.facts, from: 'spec' };
   const probe = await probeOf(object);
@@ -80,6 +80,35 @@ export async function settingOf(object, version = state.version) {
   const picks = Object.fromEntries(Object.entries(facts.picks || {}).map(([name, words]) => [name, pickOn(name, optionsOf(words, worked.without), worked, shape)]));
   const switches = Object.fromEntries(worked.switches.map(name => [name, shape.switches?.[name] !== false]));
   return { sizes, picks, switches };
+}
+
+// Each pick's choices for the version, and the one on: {name: {options, on}}. The Texture tab shows the
+// finish pick from here.
+export async function picksOf(object, version = state.version) {
+  const found = await factsOf(object);
+  if (!found) return {};
+  const { facts } = found, spec = specOf(object);
+  const variant = facts.variants ? matching(nameOf(spec.variants[version.variant]), Object.keys(facts.variants)) ?? null : null;
+  const shape = shapeOf(object) || {};
+  const worked = resolve(facts, variant, shape.sizes);
+  return Object.fromEntries(Object.entries(facts.picks || {}).map(([name, words]) => {
+    const options = optionsOf(words, worked.without);
+    return [name, { options, on: pickOn(name, options, worked, shape) }];
+  }));
+}
+
+// Chooses one pick's option from outside the Shape tab (the Texture tab's finish), as a click there would.
+export async function choosePick(object, name, option) {
+  const found = await factsOf(object);
+  if (!found?.facts.picks?.[name]) return;
+  const { facts } = found, spec = specOf(object);
+  const variant = facts.variants ? matching(nameOf(spec.variants[state.version.variant]), Object.keys(facts.variants)) ?? null : null;
+  const shape = shapeToChange(object);
+  const worked = resolve(facts, variant, shape.sizes);
+  const standard = pickOn(name, optionsOf(facts.picks[name], worked.without), worked);
+  if (option === standard) delete shape.picks[name];
+  else shape.picks[name] = option;
+  told({ picks: true });
 }
 
 // A range's ends, with an end that names another size worked out.
