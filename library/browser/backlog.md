@@ -34,10 +34,10 @@ Do these in this order. The panel system and the controls are built once and use
 
 - [x] **All variations:** a toggle that shows every version of the object at once. Built 2026-12-05: *All versions* in the picture's tools, a lineup with a row for each variant and a column for each damage; point to name one, click to pick it. Only versions with a model show, and probes build one look, so looks aren't lined up.
 - [ ] **Triangle slider** in Shape's Triangles section: from the bottom of the size class's range to the top, starting in the middle, in whole steps, the model rebuilt at each step. The rules landed on 2026-12-05 as *Triangle steps* in `library/docs/shared-lists.md` (proposed, for the owner to agree). *Waits on:* the probes' builds taking a triangle target (probes); until then a slider could only be a stand-in.
-- [ ] **Click to edit:** click a piece of the model and the Shape panel opens at its sliders. *Waits on:* named parts in the models (specs).
+- [ ] **Click to edit:** click a piece of the model and the Shape panel opens at its sliders. The naming rules landed on 2026-12-05 in `library/docs/map.md` part 3 (proposed): each piece carries its spec name, and finds its controls by the sizes that name it, the pick or switch of that name, and its layout line. *Waits on:* the probes naming their pieces (probes).
 - [ ] **Export, one system:** rework the Export tab, and add export to the picture, both using the same code. *Waits on:* the export definition (specs).
 - [ ] **Texture panel (first version):** look at an object's textures, built so editing can be added later. Basic for now. *Waits on:* the texture fields (specs).
-- [ ] **Shape outline tools:** edit a profile's curve directly on the model. *Waits on:* the outline editing spec (specs).
+- [ ] **Shape outline tools:** edit a profile's curve directly on the model. The rules landed on 2026-12-05 in `library/docs/map.md` part 6 (proposed): a point drags only where a spec size moves it, within that size's range; a curve's middle drags between its recipe's limits; no points added or removed; edits saved as settings. *Waits on:* the probes saying which size moves each point (probes).
 - [ ] **Saved thumbnails** in the gallery. *Waits on:* the thumbnail spec (specs).
 
 ## Phase 3: mobile
