@@ -39,7 +39,7 @@ try {
     await shot(`hero-${slug(v)}-${slug(s)}`, { variant: v, state: s }, centre(900, 900));
     await shot(`top-${slug(v)}-${slug(s)}`, { variant: v, state: s, tilt: 60 }, centre(900, 900));   // the top from higher up
   }
-  if (damage) await shot(`hero-${slug(first)}-${slug(damage)}`, { variant: first, damage }, centre(900, 900));
+  for (const d of [...new Set(results.damaged.map((x) => x.damage))]) await shot(`hero-${slug(first)}-${slug(d)}`, { variant: first, damage: d }, centre(900, 900));   // every damage the probe builds
   // The judging distance and 10 m: a crop of the full 1920 by 1080 frame, at its real pixel size.
   results.views.near = await shot("near", { variant: first, view: "near" }, centre(480, 360));
   results.views.far = await shot("far-10m", { variant: first, view: "far" }, centre(160, 120));

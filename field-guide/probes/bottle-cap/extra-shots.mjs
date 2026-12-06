@@ -21,7 +21,10 @@ try {
   await shot("under-26-mm-crimped", { variant: v, tilt: -50 }, [900, 900]);
   await shot("under-26-mm-unused", { variant: v, state: "unused", tilt: -50 }, [900, 900]);
   await shot("bent-from-the-side", { variant: v, damage: "bent", turn: 90, tilt: 15 }, [900, 900]);
-  await shot("bent-lifted-side-away", { variant: v, damage: "bent", turn: 200 }, [900, 900]);
+  await shot("bent-from-behind", { variant: v, damage: "bent", turn: 200 }, [900, 900]);
+  // For the report: the shared lists' 30 degree fold beside a steeper one, at arm's length. The model keeps 30.
+  await shot("near-zoom-bent-45", { variant: v, damage: "bent", options: { fold: 45 }, view: "near" }, [80, 60], 8);
+  await shot("hero-26-mm-bent-45", { variant: v, damage: "bent", options: { fold: 45 } }, [900, 900]);
   // The judging distance, enlarged 8 times so single pixels can be judged.
   for (const [name, opts] of [["crimped", {}], ["unused", { state: "unused" }], ["bent", { damage: "bent" }], ["flattened", { damage: "flattened" }]])
     await shot(`near-zoom-${name}`, { variant: v, ...opts, view: "near" }, [80, 60], 8);

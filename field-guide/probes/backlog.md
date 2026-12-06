@@ -6,8 +6,8 @@ The probe rules still hold. Build only from the spec. Where the spec doesn't say
 
 ## Phase 0: start now
 
-- [ ] **Bottle cap:** rework the damaged cap. Check first whether the spec is missing something or the build got it wrong.
-- [ ] **Bottle:** refine the damage.
+- [x] **Bottle cap:** rework the damaged cap. Check first whether the spec is missing something or the build got it wrong. *Done 2026-12-05:* mostly the spec, which draft 0.3 fixed; rebuilt from it. See [the report](bottle-cap/report.md).
+- [x] **Bottle:** refine the damage. *Done 2026-12-05:* all five damages built; shattered and shot need spec answers. See [the report](beer-bottle/report.md).
 
 ## Phase 2: after the specs land
 

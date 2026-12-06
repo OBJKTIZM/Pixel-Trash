@@ -191,10 +191,12 @@ export function uvMask(group, n = 128) {
   return mask;
 }
 
-export function maskDiff(a, b) {
-  let onlyA = 0, onlyB = 0, both = 0;
-  for (let i = 0; i < a.length; i++) { if (a[i] && b[i]) both++; else if (a[i]) onlyA++; else if (b[i]) onlyB++; }
-  return { both, onlyWhole: onlyA, onlyDamaged: onlyB };
+// `spot` is the kept spot for broken edges ([u0, v0, u1, v1]): the map lets damage use it, so texels there count apart.
+export function maskDiff(a, b, spot = null, n = Math.sqrt(a.length)) {
+  let onlyA = 0, onlyB = 0, both = 0, inSpot = 0;
+  const kept = (i) => { if (!spot) return false; const u = ((i % n) + 0.5) / n, v = (Math.floor(i / n) + 0.5) / n; return u >= spot[0] && u <= spot[2] && v >= spot[1] && v <= spot[3]; };
+  for (let i = 0; i < a.length; i++) { if (a[i] && b[i]) both++; else if (a[i]) onlyA++; else if (b[i]) { if (kept(i)) inSpot++; else onlyB++; } }
+  return { both, onlyWhole: onlyA, onlyDamaged: onlyB, inBrokenSpot: inSpot };
 }
 
 // ---------- Drawing ----------

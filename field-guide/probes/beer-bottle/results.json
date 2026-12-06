@@ -1,9 +1,159 @@
 {
+  "ends": {
+    "variant": "longneck 12 oz",
+    "anchor": [],
+    "list": [
+      {
+        "size": "body diameter",
+        "end": "low",
+        "value": 55,
+        "problems": [],
+        "triangles": 492,
+        "trianglesPass": true
+      },
+      {
+        "size": "body diameter",
+        "end": "high",
+        "value": 96,
+        "problems": [],
+        "triangles": 492,
+        "trianglesPass": true
+      },
+      {
+        "size": "height",
+        "end": "low",
+        "value": 150,
+        "problems": [],
+        "triangles": 492,
+        "trianglesPass": true
+      },
+      {
+        "size": "height",
+        "end": "high",
+        "value": 300,
+        "problems": [],
+        "triangles": 492,
+        "trianglesPass": true
+      },
+      {
+        "size": "body height",
+        "end": "low",
+        "value": 114.5,
+        "problems": [],
+        "triangles": 492,
+        "trianglesPass": true
+      },
+      {
+        "size": "body height",
+        "end": "high",
+        "value": 148.85,
+        "problems": [],
+        "triangles": 492,
+        "trianglesPass": true
+      },
+      {
+        "size": "shoulder length",
+        "end": "low",
+        "value": 20.61,
+        "problems": [],
+        "triangles": 492,
+        "trianglesPass": true
+      },
+      {
+        "size": "shoulder length",
+        "end": "high",
+        "value": 36.64,
+        "problems": [],
+        "triangles": 492,
+        "trianglesPass": true
+      },
+      {
+        "size": "neck base width",
+        "end": "low",
+        "value": 28,
+        "problems": [],
+        "triangles": 492,
+        "trianglesPass": true
+      },
+      {
+        "size": "neck base width",
+        "end": "high",
+        "value": 45,
+        "problems": [],
+        "triangles": 492,
+        "trianglesPass": true
+      },
+      {
+        "size": "neck top width",
+        "end": "low",
+        "value": 21,
+        "problems": [],
+        "triangles": 492,
+        "trianglesPass": true
+      },
+      {
+        "size": "neck top width",
+        "end": "high",
+        "value": 23,
+        "problems": [],
+        "triangles": 492,
+        "trianglesPass": true
+      },
+      {
+        "size": "finish height",
+        "end": "low",
+        "value": 5,
+        "problems": [],
+        "triangles": 492,
+        "trianglesPass": true
+      },
+      {
+        "size": "finish height",
+        "end": "high",
+        "value": 8,
+        "problems": [],
+        "triangles": 492,
+        "trianglesPass": true
+      },
+      {
+        "size": "foot radius",
+        "end": "low",
+        "value": 3.05,
+        "problems": [],
+        "triangles": 492,
+        "trianglesPass": true
+      },
+      {
+        "size": "foot radius",
+        "end": "high",
+        "value": 6.1,
+        "problems": [],
+        "triangles": 492,
+        "trianglesPass": true
+      },
+      {
+        "size": "glass wall",
+        "end": "low",
+        "value": 2,
+        "problems": [],
+        "triangles": 492,
+        "trianglesPass": true
+      },
+      {
+        "size": "glass wall",
+        "end": "high",
+        "value": 5,
+        "problems": [],
+        "triangles": 492,
+        "trianglesPass": true
+      }
+    ]
+  },
   "spec": {
     "file": "library/docs/specs/beer-bottle.md",
-    "status": "draft 0.5, 2026-12-04",
-    "specCommit": "55b9e32",
-    "head": "164d0af",
+    "status": "draft 0.6, 2026-12-05",
+    "specCommit": "a2e6aeb",
+    "head": "9f40030",
     "specSaved": true,
     "sharedSaved": {
       "library/docs/shared-lists.md": true,
@@ -19,13 +169,13 @@
       "triangles": 492,
       "budget": {
         "class": "small",
-        "glass": 1.5,
-        "lo": 150,
-        "hi": 450,
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 525,
         "texture": 512,
         "judgedAt": 0.6
       },
-      "trianglesPass": false,
+      "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
       "materials": 2,
@@ -104,6 +254,13 @@
             "got": 6,
             "pass": true,
             "part": "lip's underside to the top"
+          },
+          {
+            "name": "foot radius",
+            "want": 4.2700000000000005,
+            "got": 4.27,
+            "pass": true,
+            "part": "how far the foot reaches in under the base"
           },
           {
             "name": "glass wall",
@@ -145,13 +302,13 @@
       "triangles": 456,
       "budget": {
         "class": "small",
-        "glass": 1.5,
-        "lo": 150,
-        "hi": 450,
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 525,
         "texture": 512,
         "judgedAt": 0.6
       },
-      "trianglesPass": false,
+      "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
       "materials": 2,
@@ -232,6 +389,13 @@
             "part": "lip's underside to the top"
           },
           {
+            "name": "foot radius",
+            "want": 4.2700000000000005,
+            "got": 4.27,
+            "pass": true,
+            "part": "how far the foot reaches in under the base"
+          },
+          {
             "name": "glass wall",
             "want": 3,
             "got": 3,
@@ -266,13 +430,13 @@
       "triangles": 492,
       "budget": {
         "class": "small",
-        "glass": 1.5,
-        "lo": 150,
-        "hi": 450,
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 525,
         "texture": 512,
         "judgedAt": 0.6
       },
-      "trianglesPass": false,
+      "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
       "materials": 2,
@@ -353,6 +517,13 @@
             "part": "lip's underside to the top"
           },
           {
+            "name": "foot radius",
+            "want": 4.62,
+            "got": 4.62,
+            "pass": true,
+            "part": "how far the foot reaches in under the base"
+          },
+          {
             "name": "glass wall",
             "want": 3,
             "got": 3,
@@ -392,13 +563,13 @@
       "triangles": 456,
       "budget": {
         "class": "small",
-        "glass": 1.5,
-        "lo": 150,
-        "hi": 450,
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 525,
         "texture": 512,
         "judgedAt": 0.6
       },
-      "trianglesPass": false,
+      "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
       "materials": 2,
@@ -479,6 +650,13 @@
             "part": "lip's underside to the top"
           },
           {
+            "name": "foot radius",
+            "want": 4.62,
+            "got": 4.62,
+            "pass": true,
+            "part": "how far the foot reaches in under the base"
+          },
+          {
             "name": "glass wall",
             "want": 3,
             "got": 3,
@@ -513,13 +691,13 @@
       "triangles": 492,
       "budget": {
         "class": "small",
-        "glass": 1.5,
-        "lo": 150,
-        "hi": 450,
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 525,
         "texture": 512,
         "judgedAt": 0.6
       },
-      "trianglesPass": false,
+      "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
       "materials": 2,
@@ -600,6 +778,13 @@
             "part": "lip's underside to the top"
           },
           {
+            "name": "foot radius",
+            "want": 5.180000000000001,
+            "got": 5.18,
+            "pass": true,
+            "part": "how far the foot reaches in under the base"
+          },
+          {
             "name": "glass wall",
             "want": 3,
             "got": 3,
@@ -639,13 +824,13 @@
       "triangles": 456,
       "budget": {
         "class": "small",
-        "glass": 1.5,
-        "lo": 150,
-        "hi": 450,
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 525,
         "texture": 512,
         "judgedAt": 0.6
       },
-      "trianglesPass": false,
+      "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
       "materials": 2,
@@ -726,6 +911,13 @@
             "part": "lip's underside to the top"
           },
           {
+            "name": "foot radius",
+            "want": 5.180000000000001,
+            "got": 5.18,
+            "pass": true,
+            "part": "how far the foot reaches in under the base"
+          },
+          {
             "name": "glass wall",
             "want": 3,
             "got": 3,
@@ -760,13 +952,13 @@
       "triangles": 492,
       "budget": {
         "class": "small",
-        "glass": 1.5,
-        "lo": 150,
-        "hi": 450,
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 525,
         "texture": 512,
         "judgedAt": 0.6
       },
-      "trianglesPass": false,
+      "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
       "materials": 2,
@@ -845,6 +1037,13 @@
             "got": 6,
             "pass": true,
             "part": "lip's underside to the top"
+          },
+          {
+            "name": "foot radius",
+            "want": 6.65,
+            "got": 6.65,
+            "pass": true,
+            "part": "how far the foot reaches in under the base"
           },
           {
             "name": "glass wall",
@@ -886,13 +1085,13 @@
       "triangles": 456,
       "budget": {
         "class": "small",
-        "glass": 1.5,
-        "lo": 150,
-        "hi": 450,
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 525,
         "texture": 512,
         "judgedAt": 0.6
       },
-      "trianglesPass": false,
+      "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
       "materials": 2,
@@ -971,6 +1170,13 @@
             "got": 6,
             "pass": true,
             "part": "lip's underside to the top"
+          },
+          {
+            "name": "foot radius",
+            "want": 6.65,
+            "got": 6.65,
+            "pass": true,
+            "part": "how far the foot reaches in under the base"
           },
           {
             "name": "glass wall",
@@ -1008,19 +1214,20 @@
       "triangles": 240,
       "budget": {
         "class": "small",
-        "glass": 1.5,
-        "lo": 150,
-        "hi": 900,
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 1050,
         "texture": 512,
         "judgedAt": 0.6
       },
       "trianglesPass": true,
       "layout": {
-        "both": 10357,
-        "onlyWhole": 3868,
-        "onlyDamaged": 30
+        "both": 10369,
+        "onlyWhole": 3856,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 30
       },
-      "layoutPass": false
+      "layoutPass": true
     },
     {
       "damage": "snapped",
@@ -1028,19 +1235,20 @@
       "triangles": 240,
       "budget": {
         "class": "small",
-        "glass": 1.5,
-        "lo": 150,
-        "hi": 900,
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 1050,
         "texture": 512,
         "judgedAt": 0.6
       },
       "trianglesPass": true,
       "layout": {
-        "both": 10661,
-        "onlyWhole": 3564,
-        "onlyDamaged": 30
+        "both": 10659,
+        "onlyWhole": 3566,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 30
       },
-      "layoutPass": false
+      "layoutPass": true
     },
     {
       "damage": "snapped",
@@ -1048,19 +1256,20 @@
       "triangles": 240,
       "budget": {
         "class": "small",
-        "glass": 1.5,
-        "lo": 150,
-        "hi": 900,
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 1050,
         "texture": 512,
         "judgedAt": 0.6
       },
       "trianglesPass": true,
       "layout": {
-        "both": 10485,
-        "onlyWhole": 3740,
-        "onlyDamaged": 30
+        "both": 10482,
+        "onlyWhole": 3743,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 30
       },
-      "layoutPass": false
+      "layoutPass": true
     },
     {
       "damage": "snapped",
@@ -1068,23 +1277,360 @@
       "triangles": 240,
       "budget": {
         "class": "small",
-        "glass": 1.5,
-        "lo": 150,
-        "hi": 900,
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 1050,
         "texture": 512,
         "judgedAt": 0.6
       },
       "trianglesPass": true,
       "layout": {
-        "both": 10541,
-        "onlyWhole": 3684,
-        "onlyDamaged": 30
+        "both": 10554,
+        "onlyWhole": 3671,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 30
       },
-      "layoutPass": false
+      "layoutPass": true
+    },
+    {
+      "damage": "shattered",
+      "variant": "longneck 12 oz",
+      "triangles": 144,
+      "budget": {
+        "class": "small",
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 1050,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 679,
+        "onlyWhole": 13546,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 30
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "shattered",
+      "variant": "stubby",
+      "triangles": 144,
+      "budget": {
+        "class": "small",
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 1050,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 797,
+        "onlyWhole": 13428,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 30
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "shattered",
+      "variant": "bomber 22 oz",
+      "triangles": 144,
+      "budget": {
+        "class": "small",
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 1050,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 703,
+        "onlyWhole": 13522,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 30
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "shattered",
+      "variant": "forty 40 oz",
+      "triangles": 144,
+      "budget": {
+        "class": "small",
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 1050,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 737,
+        "onlyWhole": 13488,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 30
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "chipped",
+      "variant": "longneck 12 oz",
+      "triangles": 456,
+      "budget": {
+        "class": "small",
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 1050,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 13453,
+        "onlyWhole": 772,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "chipped",
+      "variant": "stubby",
+      "triangles": 456,
+      "budget": {
+        "class": "small",
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 1050,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 13453,
+        "onlyWhole": 772,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "chipped",
+      "variant": "bomber 22 oz",
+      "triangles": 456,
+      "budget": {
+        "class": "small",
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 1050,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 13453,
+        "onlyWhole": 772,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "chipped",
+      "variant": "forty 40 oz",
+      "triangles": 456,
+      "budget": {
+        "class": "small",
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 1050,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 13453,
+        "onlyWhole": 772,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "cracked",
+      "variant": "longneck 12 oz",
+      "triangles": 492,
+      "budget": {
+        "class": "small",
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 1050,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 14225,
+        "onlyWhole": 0,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "cracked",
+      "variant": "stubby",
+      "triangles": 492,
+      "budget": {
+        "class": "small",
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 1050,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 14225,
+        "onlyWhole": 0,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "cracked",
+      "variant": "bomber 22 oz",
+      "triangles": 492,
+      "budget": {
+        "class": "small",
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 1050,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 14225,
+        "onlyWhole": 0,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "cracked",
+      "variant": "forty 40 oz",
+      "triangles": 492,
+      "budget": {
+        "class": "small",
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 1050,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 14225,
+        "onlyWhole": 0,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "shot",
+      "variant": "longneck 12 oz",
+      "triangles": 492,
+      "budget": {
+        "class": "small",
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 1050,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 14225,
+        "onlyWhole": 0,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "shot",
+      "variant": "stubby",
+      "triangles": 492,
+      "budget": {
+        "class": "small",
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 1050,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 14225,
+        "onlyWhole": 0,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "shot",
+      "variant": "bomber 22 oz",
+      "triangles": 492,
+      "budget": {
+        "class": "small",
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 1050,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 14225,
+        "onlyWhole": 0,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "shot",
+      "variant": "forty 40 oz",
+      "triangles": 492,
+      "budget": {
+        "class": "small",
+        "glass": 1.75,
+        "lo": 175,
+        "hi": 1050,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "trianglesPass": true,
+      "layout": {
+        "both": 14225,
+        "onlyWhole": 0,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
     }
   ],
   "ranges": {
-    "tested": 256,
+    "tested": 512,
     "broken": 0,
     "examples": []
   },
@@ -1094,6 +1640,9 @@
     },
     "sheetDamaged": {
       "models": 4
+    },
+    "ends": {
+      "models": 18
     },
     "near": {
       "pixelsTall": 372.6,

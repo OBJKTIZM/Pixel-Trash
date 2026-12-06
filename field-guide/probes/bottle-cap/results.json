@@ -1,9 +1,47 @@
 {
+  "ends": {
+    "variant": "26 mm",
+    "anchor": [],
+    "list": [
+      {
+        "size": "height",
+        "end": "low",
+        "value": 5,
+        "problems": [],
+        "triangles": 80,
+        "trianglesPass": true
+      },
+      {
+        "size": "height",
+        "end": "high",
+        "value": 7,
+        "problems": [],
+        "triangles": 80,
+        "trianglesPass": true
+      },
+      {
+        "size": "shoulder radius",
+        "end": "low",
+        "value": 1,
+        "problems": [],
+        "triangles": 80,
+        "trianglesPass": true
+      },
+      {
+        "size": "shoulder radius",
+        "end": "high",
+        "value": 3,
+        "problems": [],
+        "triangles": 80,
+        "trianglesPass": true
+      }
+    ]
+  },
   "spec": {
     "file": "library/docs/specs/bottle-cap.md",
-    "status": "draft 0.2, 2026-12-04",
-    "specCommit": "55b9e32",
-    "head": "164d0af",
+    "status": "draft 0.3, 2026-12-05",
+    "specCommit": "a2e6aeb",
+    "head": "9f40030",
     "specSaved": true,
     "sharedSaved": {
       "library/docs/shared-lists.md": true,
@@ -22,6 +60,7 @@
       "triangles": 80,
       "budget": {
         "class": "tiny",
+        "glass": 1,
         "lo": 20,
         "hi": 100,
         "texture": 128,
@@ -41,7 +80,7 @@
       },
       "front": {
         "x": 0,
-        "z": 7.02,
+        "z": 7.71,
         "pass": true
       },
       "sizes": {
@@ -51,6 +90,14 @@
             "want": 28.89,
             "corners": 28.89,
             "flats": 26.69,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "skirt top diameter",
+            "want": 29.700000000000003,
+            "corners": 29.7,
+            "flats": 27.44,
             "passCorners": true,
             "passFlats": false
           },
@@ -94,6 +141,7 @@
       "triangles": 80,
       "budget": {
         "class": "tiny",
+        "glass": 1,
         "lo": 20,
         "hi": 100,
         "texture": 128,
@@ -113,7 +161,7 @@
       },
       "front": {
         "x": 0,
-        "z": 7.02,
+        "z": 7.71,
         "pass": true
       },
       "sizes": {
@@ -123,6 +171,14 @@
             "want": 32,
             "corners": 32,
             "flats": 29.56,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "skirt top diameter",
+            "want": 29.700000000000003,
+            "corners": 29.7,
+            "flats": 27.44,
             "passCorners": true,
             "passFlats": false
           },
@@ -166,6 +222,7 @@
       "triangles": 80,
       "budget": {
         "class": "tiny",
+        "glass": 1,
         "lo": 20,
         "hi": 100,
         "texture": 128,
@@ -185,7 +242,7 @@
       },
       "front": {
         "x": 0,
-        "z": 7.92,
+        "z": 8.7,
         "pass": true
       },
       "sizes": {
@@ -195,6 +252,14 @@
             "want": 32.1,
             "corners": 32.1,
             "flats": 29.66,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "skirt top diameter",
+            "want": 33,
+            "corners": 33,
+            "flats": 30.49,
             "passCorners": true,
             "passFlats": false
           },
@@ -238,6 +303,7 @@
       "triangles": 80,
       "budget": {
         "class": "tiny",
+        "glass": 1,
         "lo": 20,
         "hi": 100,
         "texture": 128,
@@ -257,7 +323,7 @@
       },
       "front": {
         "x": 0,
-        "z": 7.92,
+        "z": 8.7,
         "pass": true
       },
       "sizes": {
@@ -267,6 +333,14 @@
             "want": 35,
             "corners": 35,
             "flats": 32.34,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "skirt top diameter",
+            "want": 33,
+            "corners": 33,
+            "flats": 30.49,
             "passCorners": true,
             "passFlats": false
           },
@@ -308,6 +382,7 @@
       "triangles": 128,
       "budget": {
         "class": "tiny",
+        "glass": 1,
         "lo": 20,
         "hi": 200,
         "texture": 128,
@@ -327,6 +402,7 @@
       "triangles": 128,
       "budget": {
         "class": "tiny",
+        "glass": 1,
         "lo": 20,
         "hi": 200,
         "texture": 128,
@@ -343,9 +419,10 @@
     {
       "damage": "flattened",
       "variant": "26 mm",
-      "triangles": 80,
+      "triangles": 168,
       "budget": {
         "class": "tiny",
+        "glass": 1,
         "lo": 20,
         "hi": 200,
         "texture": 128,
@@ -353,8 +430,8 @@
       },
       "trianglesPass": true,
       "layout": {
-        "both": 11300,
-        "onlyWhole": 0,
+        "both": 10483,
+        "onlyWhole": 817,
         "onlyDamaged": 0
       },
       "layoutPass": true
@@ -362,9 +439,10 @@
     {
       "damage": "flattened",
       "variant": "29 mm",
-      "triangles": 80,
+      "triangles": 168,
       "budget": {
         "class": "tiny",
+        "glass": 1,
         "lo": 20,
         "hi": 200,
         "texture": 128,
@@ -372,8 +450,8 @@
       },
       "trianglesPass": true,
       "layout": {
-        "both": 11300,
-        "onlyWhole": 0,
+        "both": 10482,
+        "onlyWhole": 818,
         "onlyDamaged": 0
       },
       "layoutPass": true
@@ -391,13 +469,16 @@
     "sheetDamaged": {
       "models": 2
     },
+    "ends": {
+      "models": 4
+    },
     "near": {
-      "pixelsTall": 37,
+      "pixelsTall": 37.8,
       "distance": 0.6,
       "judgedAt": 0.6
     },
     "far": {
-      "pixelsTall": 2.2,
+      "pixelsTall": 2.3,
       "distance": 10,
       "judgedAt": 0.6
     }

@@ -46,6 +46,7 @@ Each object's `build.js` is a module the probe page loads. `drink-can/build.js` 
 |---|---|
 | `damages` | A list of the damage names this probe builds, usually one: `["crushed from the side"]` |
 | `showcase` | Optional. The variants worth their own hero and top shots, when there are many. The sheets show every variant anyway. |
+| `brokenSpot` | Optional. The texture layout's spot for broken edges, `[u0, v0, u1, v1]`. Damage may use it (map part 3), so the layout check counts it apart. |
 | `build(spec, { variant, state, damage, sizes, picks, switches })` | Makes one model. `spec` is `spec.json`. The rest are optional and hold only what changed, as the library browser's Shape panel and the range tests send them: `sizes` in mm (shares too), `picks` as `{name: option}` in the spec's own words (`{"lid design": "teardrop opening"}`), `switches` as `{name: true or false}` with the name before the first comma (`{"tape": false}`). |
 | `measure(model)` | Measures the model back from its mesh: `{ "size name": { value, part } }` in mm, or `{ corners, flats }` for a diameter on a polygon. |
 | `fits(spec, sizes)` | Optional. Given some sizes (one corner of the ranges, or one size at one end), returns a list of problems in words, such as "no room for a neck". It is empty if the parts fit. |

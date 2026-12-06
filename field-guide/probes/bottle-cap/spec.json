@@ -1,9 +1,9 @@
 {
   "spec": "library/docs/specs/bottle-cap.md",
-  "status": "draft 0.2, 2026-12-04",
-  "read": "2026-12-04",
-  "head": "164d0af",
-  "specCommit": "55b9e32",
+  "status": "draft 0.3, 2026-12-05",
+  "read": "2026-12-06",
+  "head": "9f40030",
+  "specCommit": "a2e6aeb",
   "specSaved": true,
   "sharedSaved": {
     "library/docs/shared-lists.md": true,
@@ -13,11 +13,11 @@
   "classes": {
     "26 mm": {
       "class": "tiny",
-      "longest": 29
+      "longest": 30
     },
     "29 mm": {
       "class": "tiny",
-      "longest": 32
+      "longest": 33
     }
   },
   "shared": {
@@ -111,12 +111,12 @@
       "tilt": 30
     },
     "damageFactor": 2,
-    "glassFactor": 1.5
+    "glassFactor": 1.75
   },
   "facts": {
-    "format": 5,
+    "format": 6,
     "name": "Bottle cap",
-    "status": "draft 0.2, 2026-12-04",
+    "status": "draft 0.3, 2026-12-05",
     "reference": "bottle-cap-reference.md",
     "also called": [
       "crown cap",
@@ -160,6 +160,10 @@
         "inside diameter": {
           "anchor": 27
         },
+        "skirt top diameter": {
+          "ratio": 1.1,
+          "of": "inside diameter"
+        },
         "crimped diameter": {
           "ratio": 1.07,
           "of": "inside diameter"
@@ -185,9 +189,9 @@
       },
       "loose parts": [],
       "fixed details": [
-        "fluted skirt, 21 flutes round the side, crimped in under the bottle's lip",
-        "inner face, the skirt and top seen from below, one sheet in from the outside",
-        "liner, a plastic disc lining the inside of the top"
+        "fluted skirt, 21 flutes round the side, in the normal map and shaded dark and light in the color texture",
+        "inner face, the skirt and top seen from below, one sheet, about 0.2 mm, in from the outside",
+        "liner, a plastic disc lining the inside of the top, drawn only as its color there"
       ]
     },
     "variants": {
@@ -208,9 +212,9 @@
       "flattened"
     ],
     "tints": [
-      "cap",
-      "inside lacquer",
-      "liner"
+      "cap, the top's ground and the skirt",
+      "inside lacquer, the inner face, usually gold or clear over bare steel",
+      "liner, the inside of the top, usually off-white or pale gray"
     ],
     "labels": true,
     "exceptions": {}

@@ -1,9 +1,9 @@
 {
   "spec": "library/docs/specs/beer-bottle.md",
-  "status": "draft 0.5, 2026-12-04",
-  "read": "2026-12-04",
-  "head": "164d0af",
-  "specCommit": "55b9e32",
+  "status": "draft 0.6, 2026-12-05",
+  "read": "2026-12-06",
+  "head": "9f40030",
+  "specCommit": "a2e6aeb",
   "specSaved": true,
   "sharedSaved": {
     "library/docs/shared-lists.md": true,
@@ -119,12 +119,12 @@
       "tilt": 30
     },
     "damageFactor": 2,
-    "glassFactor": 1.5
+    "glassFactor": 1.75
   },
   "facts": {
-    "format": 5,
+    "format": 6,
     "name": "Beer bottle",
-    "status": "draft 0.5, 2026-12-04",
+    "status": "draft 0.6, 2026-12-05",
     "reference": "beer-bottle-reference.md",
     "also called": [
       "longneck",
@@ -174,7 +174,7 @@
           "anchor": 229,
           "range": [
             150,
-            305
+            300
           ]
         },
         "body height": {
@@ -204,7 +204,7 @@
           "anchor": 23,
           "range": [
             21,
-            25
+            23
           ]
         },
         "finish diameter": {
@@ -217,6 +217,14 @@
             8
           ]
         },
+        "foot radius": {
+          "ratio": 0.07,
+          "range": [
+            0.05,
+            0.1
+          ],
+          "of": "body diameter"
+        },
         "glass wall": {
           "anchor": 3,
           "range": [
@@ -227,7 +235,7 @@
       },
       "loose parts": [],
       "fixed details": [
-        "crown finish, a thick lip ring at the top",
+        "crown finish, a thick lip ring at the top, its underside a flat ledge out from the neck's top",
         "body label, a band round the middle two thirds of the body"
       ]
     },

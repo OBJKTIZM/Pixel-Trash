@@ -3,10 +3,11 @@
 import { THREE, mm, resolve, spin, finish, points, canvasTexture, along } from "../tools/probe.js";
 
 export const damages = ["bent", "flattened"];   // both damages the block lists
+export const brokenSpot = [0.485, 0.945, 0.515, 0.985];   // the layout's spot for broken edges. Neither damage here uses it.
 
-const SHEET = 0.2;                 // guess 3: the sheet's thickness, mm
-const FOLD = 30;                   // guess 14: how far the lifted side folds up, degrees
-const FLAT_HEIGHT = 1;             // guess 16: how thick a flattened cap is, mm
+const SHEET = 0.2;                 // the spec: the inner face is one sheet, about 0.2 mm, in from the outside
+const FOLD = 30;                   // the shared lists: bent is one sharp kink of about 30 degrees
+const FLAT = { height: 1 / 5, width: 1.3 };   // the shared lists: flattened goes down to about a fifth of the height, about 1.3 times as wide
 
 // Texture layout, in UV. guess 10: the top's print gets the most room; the skirt and shoulder are one strip.
 const LAYOUT = {
@@ -14,20 +15,25 @@ const LAYOUT = {
   liner: { polar: [0.75, 0.74, 0.23] },
   wall: { rect: [0, 0.27, 1, 0.47] },
   inside: { rect: [0, 0.03, 1, 0.23] },
-  broken: [0.485, 0.945, 0.515, 0.985],   // map part 3: a small spot for broken edges. Neither damage here uses it.
+  broken: brokenSpot,
 };
 
 // The profile's rings in mm, as [radius, height]: skirt's edge, skirt's top, top's edge (the block's 3 rings).
+// The spec: the skirt's top is the skirt top diameter in both states; the edge is the crimped (narrower) or uncrimped (wider) diameter;
+// the shoulder is one slant, a shoulder radius down and in.
 function rings(s, state) {
   const H = s.height, rs = s["shoulder radius"];
-  const topR = s["inside diameter"] / 2 + SHEET;                      // guess 4: the inside diameter is at the skirt's top, the outside one sheet further out
-  const edgeR = s[state === "unused" ? "uncrimped diameter" : "crimped diameter"] / 2;   // guess 5 (crimped) and guess 6 (unused)
-  const outer = [[edgeR, 0], [topR, H - rs], [topR - rs, H]];         // guess 2: the shoulder is the straight slant between its two rings
-  const inner = [[topR - rs, H - SHEET], [topR - SHEET, H - rs], [edgeR, 0]];   // guess 7: inside and outside meet at the skirt's edge
+  const topR = s["skirt top diameter"] / 2, inR = s["inside diameter"] / 2;
+  const edgeR = s[state === "unused" ? "uncrimped diameter" : "crimped diameter"] / 2;
+  const outer = [[edgeR, 0], [topR, H - rs], [topR - rs, H]];
+  // guess 4: the inside wall is the inside diameter at the skirt's top, its shoulder the same slant one sheet down, and it meets
+  // the outside at the skirt's edge (guess 7). The spec puts the skirt top diameter "across the flutes" and the inside 1.35 mm in,
+  // which is more than one sheet: the flutes' depth, read here as the space between the two.
+  const inner = [[inR - rs, H - SHEET], [inR, H - rs], [edgeR, 0]];
   return { outer, inner };
 }
 
-export function build(spec, { variant, state = "crimped", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {} }) {   // the spec has no picks or switches yet
+export function build(spec, { variant, state = "crimped", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {}, fold = FOLD }) {   // fold: only for a comparison shot   // the spec has no picks or switches yet
   const facts = spec.facts;
   const { sizes: s, material, states } = resolve(facts, variant, picks, { picks: chosen, switches: flipped });
   const named = [];   // every place the build had to know a variant by name: none, both variants differ in sizes only
@@ -41,39 +47,37 @@ export function build(spec, { variant, state = "crimped", damage = null, sizes: 
   const wallAt = along(whole.outer), insideAt = along(whole.inner);
 
   let { outer, inner } = rings(s, state);
-  if (damage === "flattened") {
-    // guess 16: the skirt and shoulder are pressed out and down: edge at the uncrimped diameter, the top flat at 1 mm, its width unchanged
-    const edgeR = s["uncrimped diameter"] / 2, topEdge = outer[2][0], midR = topEdge + (edgeR - topEdge) * (1 - wallAt[1]);
-    outer = [[edgeR, 0], [midR, FLAT_HEIGHT / 2], [topEdge, FLAT_HEIGHT]];
-    inner = [[topEdge, FLAT_HEIGHT - SHEET], [midR, FLAT_HEIGHT / 2 - SHEET], [edgeR, 0]];
+  const m = (list) => list.map(([r, y]) => [mm(r), mm(y)]);
+  const part = (name, mesh, profile, uv, opts) => { const g = spin(profile, sides, uv, opts); g.name = name; g.userData.mesh = mesh; return g; };
+  let geos;
+  if (damage === "flattened") geos = flattened({ ...s, facts }, sides, { wallAt, insideAt, whole });
+  else {
+    const topEdge = m(outer)[2], inTop = m(inner)[0];
+    geos = [
+      // guess 9: the skirt and shoulder shade smooth together, with a hard edge at the flat top
+      part("skirt and shoulder", "body", m(outer), LAYOUT.wall, { fractions: wallAt }),
+      part("top", "body", [topEdge, [0, topEdge[1]]], LAYOUT.top),
+      part("liner", "liner", [[0, inTop[1]], inTop], LAYOUT.liner),   // guess 8: the liner is the flat inside of the top, with no thickness of its own
+      part("inside", "inner face", m(inner), LAYOUT.inside, { fractions: insideAt }),
+    ];
   }
 
-  const m = (list) => list.map(([r, y]) => [mm(r), mm(y)]);
-  const topEdge = m(outer)[2], inTop = m(inner)[0];
-  const part = (name, mesh, profile, uv, opts) => { const g = spin(profile, sides, uv, opts); g.name = name; g.userData.mesh = mesh; return g; };
-  let geos = [
-    // guess 9: the skirt and shoulder shade smooth together (the "rounded shoulder"), with a hard edge at the flat top
-    part("skirt and shoulder", "body", m(outer), LAYOUT.wall, { fractions: wallAt }),
-    part("top", "body", [topEdge, [0, topEdge[1]]], LAYOUT.top),
-    part("liner", "liner", [[0, inTop[1]], inTop], LAYOUT.liner),   // guess 8: the liner is the flat inside of the top, with no thickness of its own
-    part("inside", "inner face", m(inner), LAYOUT.inside, { fractions: insideAt }),
-  ];
-
   if (damage === "bent") {
-    // guess 14: the lifted side is the front (+Z). The fold line is a third of the cap's width in from that edge.
-    const R = mm(s["crimped diameter"] / 2), z0 = R - (2 * R) / 3, axisY = mm(s.height);
-    const edgeOut = mm(s["uncrimped diameter"] / 2);
-    geos = geos.flatMap((g) => cut(g, z0));
+    // The spec: the opener lifts the back (-Z, where the print's top points), folding the cap up across a line a third of the way in
+    // from that edge, by the shared lists' 30 degrees, and the flutes on that side splay out to the uncrimped diameter.
+    const R = mm(s["skirt top diameter"] / 2), z0 = -R / 3, axisY = mm(s.height);   // guess 14: the third is of the cap's widest width, the skirt's top
+    const edgeIn = mm(s["crimped diameter"] / 2), edgeOut = mm(s["uncrimped diameter"] / 2);
+    geos = geos.flatMap((g) => cut(g, z0, -1));
     const splay = (x, y, z) => {
-      const k = y > 1e-7 ? 1 : edgeOut / R;                              // guess 15: the lifted side's skirt edge splays out to the uncrimped width
+      const k = y > 1e-7 ? 1 : edgeOut / edgeIn;                       // only the skirt's edge ring moves out
       return [x * k, z * k];
     };
-    for (const g of geos) bend(g, z0, axisY, THREE.MathUtils.degToRad(FOLD), splay);
+    for (const g of geos) bend(g, z0, axisY, THREE.MathUtils.degToRad(fold), splay, -1);
   }
 
   finish(geos);
   const texSize = spec.shared.classTable[cls].texture;
-  const { texture, canvas } = canvasTexture(texSize, (ctx, n) => paint(ctx, n, { s, whole }));
+  const { texture, canvas } = canvasTexture(texSize, (ctx, n) => paint(ctx, n, { s, whole, facts, wallAt, insideAt }));
   const normal = canvasTexture(texSize, (ctx, n) => flutes(ctx, n, facts, { wallAt, insideAt }));
   normal.texture.colorSpace = THREE.NoColorSpace;
   // guess 11: one painted-steel material for the whole cap, liner included. The flutes are a normal map in the same texture set.
@@ -94,7 +98,8 @@ export function build(spec, { variant, state = "crimped", damage = null, sizes: 
 }
 
 // Cuts a geometry by the plane z = z0, so a fold can run straight across. Returns [the side that stays, the side that lifts].
-function cut(g, z0) {
+// dir is the lifting side: +1 for z > z0, -1 for z < z0.
+function cut(g, z0, dir = 1) {
   const p = g.attributes.position, uv = g.attributes.uv, idx = g.index.array;
   const out = [{ pos: [], uv: [] }, { pos: [], uv: [] }];
   const vert = (i) => [p.getX(i), p.getY(i), p.getZ(i), uv.getX(i), uv.getY(i)];
@@ -104,7 +109,7 @@ function cut(g, z0) {
     [-1, 1].forEach((sign, side) => {
       const poly = [];
       tri.forEach((a, i) => {
-        const b = tri[(i + 1) % 3], da = sign * (a[2] - z0), db = sign * (b[2] - z0);
+        const b = tri[(i + 1) % 3], da = sign * dir * (a[2] - z0), db = sign * dir * (b[2] - z0);
         if (da >= -eps) poly.push(a);
         if ((da > eps && db < -eps) || (da < -eps && db > eps)) { const k = da / (da - db); poly.push(a.map((v, n) => v + (b[n] - v) * k)); }
       });
@@ -128,18 +133,68 @@ function cut(g, z0) {
   });
 }
 
-// Folds everything beyond the line z = z0 up around that line, level with the top. Points on the line, on both
+// Folds everything beyond the line z = z0 (on the dir side) up around that line, level with the top. Points on the line, on both
 // sides of the cut, meet halfway through the fold, so nothing gaps.
-function bend(g, z0, axisY, angle, splay) {
+function bend(g, z0, axisY, angle, splay, dir = 1) {
   const p = g.attributes.position, eps = 1e-7;
   for (let i = 0; i < p.count; i++) {
-    const was = p.getZ(i) - z0, dy = p.getY(i) - axisY;
+    const was = dir * (p.getZ(i) - z0), dy = p.getY(i) - axisY;
     if (was < -eps) continue;                                                              // the side that stays
-    if (was <= eps) { p.setZ(i, z0 - dy * Math.tan(angle / 2)); continue; }                // on the line
-    const [x, z] = splay(p.getX(i), p.getY(i), p.getZ(i)), dz = z - z0;
-    p.setXYZ(i, x, axisY + dy * Math.cos(angle) + dz * Math.sin(angle), z0 + dz * Math.cos(angle) - dy * Math.sin(angle));
+    if (was <= eps) { p.setZ(i, z0 - dir * dy * Math.tan(angle / 2)); continue; }          // on the line
+    const [x, z] = splay(p.getX(i), p.getY(i), p.getZ(i)), dz = dir * (z - z0);
+    p.setXYZ(i, x, axisY + dy * Math.cos(angle) + dz * Math.sin(angle), z0 + dir * (dz * Math.cos(angle) - dy * Math.sin(angle)));
   }
 }
+
+// The flattened cap. The spec: the skirt pressed out into a flat frilled ring, a point at each of the 21 flutes, the top flat with
+// its print. The shared lists: down to about a fifth of the height, about 1.3 times as wide. Built as fans round the axis rather than
+// a spin, so the outline can have its 21 points; every piece keeps its place on the whole cap's texture.
+function flattened(s, sides, { wallAt, insideAt, whole }) {
+  const count = flutesOf(s.facts);
+  const H = mm(s.height * FLAT.height), sheet = mm(SHEET);
+  const topR = mm(whole.outer[2][0]);                                   // guess 16: the top keeps its width
+  const tipR = mm((s["skirt top diameter"] / 2) * FLAT.width);          // guess 16: "1.3 times as wide" is the widest, at the flute tips
+  const dipR = tipR - mm(1.2);                                          // guess 18: the outline dips 1.2 mm between tips
+  const angle = (k) => (k / count) * Math.PI * 2;                       // tip k; its dip is at k + 0.5
+  const at = (r, a, y) => [r * Math.sin(a), y, r * Math.cos(a)];
+  // The top and liner keep the whole cap's 8-sided outline: their edge points sit on the polygon, so the print lands as on the whole cap.
+  const toPolygon = (a) => Math.cos(Math.PI / sides) / Math.cos(Math.abs(((((a % (2 * Math.PI / sides)) + 2 * Math.PI / sides) % (2 * Math.PI / sides))) - Math.PI / sides));
+  const polar = ([cu, cv, rad], r, a, rMax) => [cu + Math.sin(a) * rad * (r / rMax) * toPolygon(a), cv + Math.cos(a) * rad * (r / rMax) * toPolygon(a)];
+  const strip = ([u0, v0, u1, v1], a, f) => [u0 + (u1 - u0) * (((a / (Math.PI * 2)) + 0.5) % 1), v0 + (v1 - v0) * f];
+  const geo = (name, mesh, tris) => {
+    const pos = [], uv = [];
+    for (const t of tris) for (const [p, q] of t) { pos.push(...p); uv.push(...q); }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+    g.setIndex([...Array(pos.length / 3).keys()]);
+    g.name = name; g.userData = { mesh, smooth: name };
+    return g;
+  };
+  // guess 20: the ring falls from the top's edge to the outline, the tips pressed flat to the ground and the dips raised a little, so
+  // the frill waves. Underneath, the same ring one sheet down; the two meet at the outline.
+  const tipY = 0, dipY = H * 0.35;
+  const top = [], liner = [], frill = [], under = [];
+  const edgeV = wallAt[1], innerV = insideAt[1];   // where the skirt meets the shoulder on each strip
+  for (let k = 0; k < count; k++) {
+    const a0 = angle(k), a1 = angle(k + 1), am = angle(k + 0.5);
+    const edge = (a) => topR * toPolygon(a);
+    const ui = (a) => [at(edge(a), a, H), polar(LAYOUT.top.polar, topR, a, topR)];
+    top.push([[[0, H, 0], LAYOUT.top.polar.slice(0, 2)], ui(a0), ui(a1)]);
+    const li = (a) => [at(edge(a), a, H - sheet), polar(LAYOUT.liner.polar, topR, a, topR)];
+    liner.push([[[0, H - sheet, 0], LAYOUT.liner.polar.slice(0, 2)], li(a1), li(a0)]);
+    // outside: the top's edge on the shoulder end of the wall strip, the tips and dips on the skirt's edge end
+    const o = (r, a, y, f) => [at(r, a, y), strip(LAYOUT.wall.rect, a, f)];
+    const i0 = o(edge(a0), a0, H, 1), i1 = o(edge(a1), a1, H, 1), t0 = o(tipR, a0, tipY, 0), t1 = o(tipR, a1, tipY, 0), d = o(dipR, am, dipY, edgeV * 0.5);
+    frill.push([i0, t0, d], [i0, d, i1], [i1, d, t1]);
+    const u = (r, a, y, f) => [at(r, a, y), strip(LAYOUT.inside.rect, a, f)];
+    const j0 = u(edge(a0), a0, H - sheet, 0), j1 = u(edge(a1), a1, H - sheet, 0), s0 = u(tipR, a0, tipY, 1), s1 = u(tipR, a1, tipY, 1), e = u(dipR, am, dipY, 1 - (1 - innerV) * 0.5);
+    under.push([j0, e, s0], [j0, j1, e], [j1, s1, e]);
+  }
+  return [geo("top", "body", top), geo("skirt and shoulder", "body", frill), geo("liner", "liner", liner), geo("inside", "inner face", under)];
+}
+
+const flutesOf = (facts) => Number(facts.shape["fixed details"].find((p) => p.startsWith("fluted skirt")).match(/(\d+) flutes/)[1]);
 
 function mergeAll(geos) {
   const pos = [], nor = [], uv = [], idx = [];
@@ -157,10 +212,23 @@ function mergeAll(geos) {
 }
 
 // guess 12: tints and print are placeholders. "gold" for the inside is one of the two the prose names.
-function paint(ctx, n, { s, whole }) {
+function paint(ctx, n, { s, whole, facts, wallAt, insideAt }) {
   const tint = { cap: "#b3262e", "inside lacquer": "#b59a55", liner: "#dcd9cf" };
   ctx.fillStyle = tint.cap; ctx.fillRect(0, n * 0.25, n, n * 0.75);                     // top and outside strip
   ctx.fillStyle = tint["inside lacquer"]; ctx.fillRect(0, 0, n, n * 0.25);              // inside strip
+  // The spec: the flutes are shaded dark and light in the color texture, so the skirt reads striped at arm's length.
+  // guess 19: a light stripe and a dark one per flute, light where the normal map faces the light, 18% either way.
+  const count = flutesOf(facts);
+  const shade = ([u0, v0, u1, v1], from, to, base) => {
+    for (let x = 0; x < n; x++) {
+      const k = Math.sin(((x + 0.5) / n - 0.5) * Math.PI * 2 * count) * 0.18;
+      ctx.fillStyle = k > 0 ? `rgba(255,255,255,${k})` : `rgba(0,0,0,${-k})`;
+      const y0 = (v0 + (v1 - v0) * from) * n, y1 = (v0 + (v1 - v0) * to) * n;
+      ctx.fillRect(x, y0, 1, y1 - y0);
+    }
+  };
+  shade(LAYOUT.wall.rect, -0.1, wallAt[1]);
+  shade(LAYOUT.inside.rect, insideAt[1], 1.1);
   const disc = ([u, v, r], fill) => { ctx.fillStyle = fill; ctx.beginPath(); ctx.arc(u * n, v * n, r * n, 0, 7); ctx.fill(); };
   disc([0.75, 0.74, 0.248], tint["inside lacquer"]);
   disc([0.75, 0.74, 0.232], tint.liner);
@@ -205,7 +273,8 @@ export function measure(model) {
   const flatOf = (d) => d * Math.cos(Math.PI / sides);
   const out = {};
   const dia = (name, r, part) => (out[name] = { corners: r * 2000, flats: flatOf(r * 2000), part });
-  dia(state === "unused" ? "uncrimped diameter" : "crimped diameter", Math.max(...P.map((p) => p.r)), "body");
+  dia(state === "unused" ? "uncrimped diameter" : "crimped diameter", Math.max(...P.filter((p) => p.y < 1e-7).map((p) => p.r)), "body, the skirt's edge");
+  dia("skirt top diameter", Math.max(...P.filter((p) => Math.abs(p.y - skirtTop) < 2e-7).map((p) => p.r)), "body, the skirt's top");
   dia("inside diameter", Math.max(...I.filter((p) => Math.abs(p.y - skirtTop) < 2e-7).map((p) => p.r)), "inner face");
   out.height = { value: H * 1000 };
   out["shoulder radius"] = { value: (H - skirtTop) * 1000 };
@@ -221,7 +290,9 @@ export function fits(spec, picks) {
       const { outer, inner } = rings(s, state);
       if (s.height - s["shoulder radius"] < 1) problems.push(`${variant} ${state}: less than 1 mm of skirt under a ${s["shoulder radius"]} mm shoulder on a ${s.height} mm cap`);
       if (inner[0][0] <= 0) problems.push(`${variant} ${state}: the shoulder leaves no flat top`);
-      if (outer[0][0] < outer[1][0]) problems.push(`${variant} ${state}: the skirt's edge is narrower than its top`);
+      if (state === "unused" && outer[0][0] <= outer[1][0]) problems.push(`${variant} unused: the skirt's edge doesn't flare out past its top`);
+      if (state !== "unused" && outer[0][0] >= outer[1][0]) problems.push(`${variant} ${state}: the crimped edge isn't pulled in narrower than its top`);
+      if (inner[1][0] >= outer[1][0]) problems.push(`${variant} ${state}: the inside is as wide as the outside at the skirt's top`);
     }
   }
   return problems;

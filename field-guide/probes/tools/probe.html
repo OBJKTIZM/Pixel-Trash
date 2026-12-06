@@ -143,7 +143,7 @@ function results() {
   const damaged = [];
   for (const damage of kit.damages) for (const variant of variants) {
     const st = statesOf(variant)[0], whole = kit.build(spec, { variant, state: st }), hurt = kit.build(spec, { variant, state: st, damage });
-    const tris = P.triangles(hurt.group), bud = budget(variant, true), layout = P.maskDiff(P.uvMask(whole.group), P.uvMask(hurt.group));
+    const tris = P.triangles(hurt.group), bud = budget(variant, true), layout = P.maskDiff(P.uvMask(whole.group), P.uvMask(hurt.group), kit.brokenSpot);   // a build may name its broken-edge spot
     damaged.push({ damage, variant, triangles: tris, budget: bud, trianglesPass: tris <= bud.hi, layout, layoutPass: layout.onlyDamaged === 0 });   // pass: the damage uses no texels the whole model doesn't
   }
   const ranges = [];
@@ -164,7 +164,7 @@ function results() {
 
 // view: "hero" fills the frame; "near" is the judging distance; "far" is 10 m; "sheet" lays out every variant in rows;
 // "ends" puts every ranged size at its low end (front row) and high end (back row). `sizes` replace the variant's.
-function show({ variant = variants[0], state = statesOf(variant)[0], damage = null, sizes = {}, view = "hero", width = 1920, height = 1080, rows, tilt, turn } = {}) {
+function show({ variant = variants[0], state = statesOf(variant)[0], damage = null, sizes = {}, options = {}, view = "hero", width = 1920, height = 1080, rows, tilt, turn } = {}) {
   let hero = { ...heroAngle, ...(tilt != null ? { tilt } : {}), ...(turn != null ? { turn } : {}) }, list = [];
   if (view === "sheet" || view === "ends") {
     const rowsOfGroups = [];
@@ -188,7 +188,7 @@ function show({ variant = variants[0], state = statesOf(variant)[0], damage = nu
     P.draw([all]);
     return { models: list.length };
   }
-  const m = make({ variant, state, damage, sizes });
+  const m = make({ ...options, variant, state, damage, sizes });   // options: a probe's own extras, for its comparison shots
   const b = P.box(m.group), target = b.getCenter(new THREE.Vector3());
   const bud = budget(variant, !!damage);
   const distance = view === "near" ? bud.judgedAt : view === "far" ? 10 : null;
