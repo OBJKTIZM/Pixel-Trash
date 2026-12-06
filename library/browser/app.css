@@ -1271,7 +1271,41 @@ a {
   right: 10px;
   display: flex;
   flex-direction: column;
+  gap: 14px;   /* between the two groups: how it looks, and what is shown with it */
+}
+
+.tool-group {
+  display: flex;
+  flex-direction: column;
   gap: 4px;
+}
+
+/* Pointing at the surface opens the four as a row to its left, on a soft ground, the one shown lit */
+.surface-pick {
+  position: relative;
+}
+
+.surface-row {
+  position: absolute;
+  top: 0;
+  right: 100%;
+  display: flex;
+  gap: 2px;
+  padding: 0 2px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--soft) 92%, transparent);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(6px);
+  transition: opacity .15s, transform .15s var(--ease), visibility 0s .15s;
+}
+
+.surface-pick:is(:hover, :focus-within) .surface-row {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity .18s .08s, transform .18s .08s var(--ease);
 }
 
 /* An icon on the picture: faint, and lit when chosen. Its name shows on hover. */
@@ -1306,6 +1340,30 @@ a {
 .icon-tool .fill {
   fill: currentColor;
   stroke: none;
+}
+
+/* In the lineup of all versions, each damage's name under its column and each variant's beside its row */
+.lineup-name {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: var(--small-size);
+  color: var(--mute);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.lineup-row {
+  padding-right: 8px;
+}
+
+.lineup-column {
+  padding-top: 6px;
+}
+
+.full-page.in-flight .lineup-name,
+.peek.lifted .lineup-name {
+  visibility: hidden;
 }
 
 /* A size on the picture, beside its line */

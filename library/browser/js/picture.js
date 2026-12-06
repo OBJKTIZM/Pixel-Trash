@@ -66,15 +66,26 @@ let shownObject = null; // the object it last showed: another one starts at the 
 let backToView = false;  // a new object is on its way: once its model is found, the camera goes to the chosen view
 let asked = 0;          // counts the models asked for, so only the last one asked for is shown
 
-// What goes inside a picture: the tools, the info and the note for no model.
+// What goes inside a picture: the tools, the info and the note for no model. The tools are in two groups
+// (the owner's pick from the review, 2026-12-05): how the model looks (its surface and the view), then what
+// is shown with it (sizes, grid, turning by itself, all versions). Pointing at the surface opens the four
+// surfaces as a row beside it, to pick one at once; a click on the surface itself still steps on.
 export function pictureHtml() {
   return `<div class="picture-tools">
-      <button class="icon-tool on" data-surface-step></button>
-      <button class="icon-tool" data-sizes title="Sizes, in mm" aria-label="Sizes"></button>
-      <button class="icon-tool" data-grid title="Grid" aria-label="Grid"></button>
-      <button class="icon-tool view-button" data-view-step></button>
-      <button class="icon-tool" data-spin title="Turn by itself" aria-label="Turn by itself"></button>
-      <button class="icon-tool" data-all title="All versions: point at one to name it, click to pick it" aria-label="All versions"></button>
+      <div class="tool-group">
+        <div class="surface-pick">
+          <button class="icon-tool on" data-surface-step></button>
+          <div class="surface-row" role="group" aria-label="Surface">${SURFACES.map(name =>
+            `<button class="icon-tool" data-surface="${name}" title="${SURFACE_NAMES[name]}" aria-label="${name}">${ICONS[name]}</button>`).join('')}</div>
+        </div>
+        <button class="icon-tool view-button" data-view-step></button>
+      </div>
+      <div class="tool-group">
+        <button class="icon-tool" data-sizes title="Sizes, in mm" aria-label="Sizes"></button>
+        <button class="icon-tool" data-grid title="Grid" aria-label="Grid"></button>
+        <button class="icon-tool" data-spin title="Turn by itself" aria-label="Turn by itself"></button>
+        <button class="icon-tool" data-all title="All versions: point at one to name it, click to pick it" aria-label="All versions"></button>
+      </div>
     </div>
     <span class="no-picture"></span>
     <div class="picture-info"><button class="icon-tool" data-info title="Info" aria-label="Info">${ICONS.Info}</button>
@@ -106,8 +117,10 @@ export function showPicture(picture) {
     if (!model.source && !loadedViewer()) return;
     withViewer(viewer => {
       if (mine !== asked || picture !== current || !picture.isConnected) return;
-      const view = backToView ? { view: viewAngle } : {};
-      backToView = false;
+      // The lineup is seen from the front and a little above, so its rows and columns line up with the
+      // picture; back to the single model, the camera goes back to the view chosen.
+      const view = model.lineup ? { view: 'Lineup' } : backToView ? { view: viewAngle } : {};
+      backToView = !!model.lineup;
       viewer.show(picture, model.source, (event, version) => {
         if (event === 'turned') {
           viewAngle = null;
@@ -135,7 +148,10 @@ async function lineupModel(object) {
   const versions = spec.variants.flatMap((_, variant) => spec.damage.map((_, damage) =>
     ({ object, variant, damage, look: state.version.look, state: state.version.state })));
   const found = await Promise.all(versions.map(version => modelFor(object, version).catch(() => ({}))));
-  const entries = versions.map((version, i) => ({ version, source: found[i].source })).filter(each => each.source);
+  const entries = versions.map((version, i) => {
+    const [variant, damage] = versionNames(spec, version);
+    return { version, source: found[i].source, names: { variant, damage } };
+  }).filter(each => each.source);
   if (!entries.length) return { missing: 'No version has a model yet' };
   const source = await withViewer(viewer => viewer.lineupOf(entries));
   return {
@@ -163,6 +179,10 @@ function markTools() {
   surfaceButton.innerHTML = ICONS[surface];
   surfaceButton.title = `${SURFACE_NAMES[surface]} · click for ${nextSurface()}`;
   surfaceButton.setAttribute('aria-label', `Surface: ${surface}. Show ${nextSurface()}`);
+  current.querySelectorAll('[data-surface]').forEach(button => {
+    button.classList.toggle('on', button.dataset.surface === surface);
+    button.setAttribute('aria-pressed', button.dataset.surface === surface);
+  });
 
   const sizesButton = find('[data-sizes]');
   sizesButton.innerHTML ||= ICONS.Sizes;
@@ -239,8 +259,8 @@ document.addEventListener('click', e => {
     spinOn = false;   // a view holds still
     loadedViewer()?.setSpin(false);
     loadedViewer()?.setView(viewAngle);
-  } else if (on('[data-surface-step]')) {
-    surface = nextSurface();
+  } else if (on('[data-surface-step]') || on('[data-surface]')) {
+    surface = on('[data-surface]')?.dataset.surface || nextSurface();
     loadedViewer()?.setSurface(surface);
   } else if (on('[data-sizes]')) {
     sizesOn = !sizesOn;

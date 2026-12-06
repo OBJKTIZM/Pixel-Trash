@@ -12,7 +12,7 @@ import { approach, isDark } from './util.js';
 // The model opens at the specs' hero angle (turn 20 toward +X, tilt 30, in the shared rules); a double
 // click goes back there. A spec that stores its own hero angle isn't read yet.
 const START = [20, 30];
-const VIEWS = { Front: [0, 0], Side: [90, 0], Top: [0, 89.9] };
+const VIEWS = { Front: [0, 0], Side: [90, 0], Top: [0, 89.9], Lineup: [0, 35] };   // Lineup: the front, a little above
 
 const GRAY = new THREE.MeshStandardMaterial({ color: 0x9c9c9c, roughness: .85, metalness: 0, flatShading: true,
   polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });   // pushed back a hair, so the wires sit on top
@@ -39,6 +39,7 @@ const aim = { yaw: START[0], pitch: START[1], zoom: 1 };    // where the camera 
 const at = { yaw: START[0], pitch: START[1], zoom: 1 };     // where it is
 let lastTime = 0, running = false;
 let labels = [];          // the size labels: {element, point}
+let names = [];           // a lineup's names, beside its rows and under its columns: {element, point, kind}
 let onChange = () => {};  // tells the page what to redraw: the triangle count, or 'turned' for the view button
 
 function setUp() {
@@ -100,6 +101,7 @@ export function show(viewport, source, changed, settings = {}) {
     fit();   // sized to this picture now: moved between two pictures, the canvas may not be told it changed
   }
   labels.forEach(label => viewport.append(label.element));
+  names.forEach(name => viewport.append(name.element));
   const key = typeof source === 'string' ? source : source?.key;
   wanted = key;
   if (!key) {
@@ -152,6 +154,7 @@ function clear() {
   root.clear();
   letGo(model);
   model = null;
+  drawNames();
   drawSizes();
   drawGrid();
   onChange();
@@ -181,6 +184,7 @@ function place(key, loaded, source = {}) {
   const box = new THREE.Box3().setFromObject(loaded);
   const frame = source.frame && model?.frame === source.frame ? model.frameBox.clone().union(box) : box;
   model = { key, object: loaded, fresh: !!source.fresh, frame: source.frame, frameBox: frame, meshes, box, triangles: Math.round(triangles), lineup: !!source.lineup };
+  drawNames();
 
   const size = box.getSize(new THREE.Vector3());
   const ground = Math.max(size.x, size.z) * 1.5;
@@ -426,20 +430,55 @@ export function lineupOf(entries) {
       const boxes = placed.map(each => new THREE.Box3().setFromObject(each.copy));
       const widest = Math.max(...boxes.map(box => box.max.x - box.min.x), .01);
       const deepest = Math.max(...boxes.map(box => box.max.z - box.min.z), .01);
+      const tallest = Math.max(...boxes.map(box => box.max.y - box.min.y), .01);
       const columns = [...new Set(placed.map(each => each.version.damage))].sort((a, b) => a - b);
       const rows = [...new Set(placed.map(each => each.version.variant))].sort((a, b) => a - b);
+      // Seen from a little above, a row stands far enough behind the one in front to clear its tallest model.
+      // The first variant stands at the back, so the rows read top to bottom in the list's order.
+      const across = widest * 1.6, back = Math.max(deepest * 2, tallest * 1.5);
+      const xOf = column => (columns.indexOf(column) - (columns.length - 1) / 2) * across;
+      const zOf = row => (rows.indexOf(row) - (rows.length - 1) / 2) * back;
       const group = new THREE.Group();
       placed.forEach((each, i) => {
         const box = boxes[i], center = box.getCenter(new THREE.Vector3());
-        const x = (columns.indexOf(each.version.damage) - (columns.length - 1) / 2) * widest * 1.6;
-        const z = ((rows.length - 1) / 2 - rows.indexOf(each.version.variant)) * deepest * 2;
-        each.copy.position.add(new THREE.Vector3(x - center.x, -box.min.y, z - center.z));   // from wherever it stood
+        each.copy.position.add(new THREE.Vector3(xOf(each.version.damage) - center.x, -box.min.y, zOf(each.version.variant) - center.z));   // from wherever it stood
         each.copy.userData.version = each.version;
         group.add(each.copy);
       });
+      // The names: each damage under its column, at the front; each variant beside its row, on the left
+      const nameOf = (kind, index) => placed.find(each => each.version[kind] === index)?.names?.[kind] ?? '';
+      const front = zOf(rows.at(-1)) + deepest * .5 + back * .25, left = xOf(columns[0]) - widest * .5 - across * .15;
+      group.userData.names = [
+        ...columns.map(column => ({ kind: 'column', text: nameOf('damage', column), point: [xOf(column), 0, front] })),
+        ...rows.map(row => ({ kind: 'row', text: nameOf('variant', row), point: [left, 0, zOf(row)] })),
+      ];
       return group;
     },
   };
+}
+
+// The lineup's names on the picture, placed each frame where their points are on the screen.
+function drawNames() {
+  names.forEach(name => name.element.remove());
+  names = [];
+  if (!model?.lineup || !host) return;
+  for (const { kind, text, point } of model.object.userData.names || []) {
+    const element = document.createElement('span');
+    element.className = `lineup-name lineup-${kind}`;
+    element.textContent = text;
+    host.append(element);
+    names.push({ element, kind, point: new THREE.Vector3(...point) });
+  }
+}
+
+function namesOnScreen() {
+  if (!names.length) return;
+  const { clientWidth: width, clientHeight: height } = renderer.domElement;
+  for (const name of names) {
+    const p = name.point.clone().project(camera);
+    const x = (p.x + 1) / 2 * width, y = (1 - p.y) / 2 * height;
+    name.element.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) ${name.kind === 'row' ? 'translate(-100%, -50%)' : 'translate(-50%, 0)'}`;
+  }
 }
 
 // A copy of a loaded model, drawn as it was loaded. Its wires are left behind (they are made again for the
@@ -672,5 +711,6 @@ function draw() {
   shadow.visible = THREE.MathUtils.degToRad(at.pitch) > -.05;
   if (grid) grid.visible = shadow.visible;
   sizesOnScreen();
+  namesOnScreen();
   renderer.render(scene, camera);
 }
