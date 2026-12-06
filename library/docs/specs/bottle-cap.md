@@ -1,7 +1,7 @@
 ---
 format: 7
 name: Bottle cap
-status: draft 0.4, 2026-12-05
+status: draft 0.5, 2026-12-06
 reference: bottle-cap-reference.md
 also called: [crown cap, crown cork, crown, beer cap, soda cap]
 group: Scrap
@@ -76,11 +76,11 @@ The steel is tinplate or chrome-coated, lacquered and printed. It ages as painte
 
 ## Goes together
 
-- Crimped is the cap as it comes off a bottle. A twist-off cap keeps that shape. A pried-off cap is nearly always bent, so bent is the commonest loose cap.
+- Crimped is the cap as it comes off a bottle, loose: its edge at the crimped diameter. A twist-off cap keeps that shape. A pried-off cap is nearly always bent, so bent is the commonest loose cap.
 - Bent: the opener lifts the back, the side the print's top points to, so the fold faces the hero angle and the print on the lifted part tilts toward it. The cap folds up across a line a third of the way in from that edge, by the shared lists' angle, and the flutes on that side splay out to the uncrimped diameter. The print stays.
 - Flattened: stepped on or run over, the skirt is pressed out into a flat frilled ring, as flat and wide as the shared lists say. The frill is in the outline: a point at each of the 21 flutes, so it doesn't read as an octagon. By estimate that is about 150 triangles, inside the damaged budget. The top stays flat and its print shows.
 - Unused is a new cap that never went on a bottle. It is never bent. Found loose in a brewery or bottling plant; a box of them is the pile builder's.
-- On a sealed bottle the cap is part of the bottle's model, crimped over its lip. This spec gives its size and look. Under a foil wrap or a wax dip the bottle's spec says how much of it shows.
+- On a sealed bottle the cap is part of the bottle's model, crimped over its lip. This spec gives its size and look, with three changes on a bottle: the skirt's edge tucks in under the lip to the finish diameter, so it grips the lip; the height is the anchor, 6 mm, as tall as the tallest finish; and the cap takes the bottle's side count, so its corners meet the lip's. Under a foil wrap or a wax dip the bottle's spec says how much of it shows.
 
 ## References
 

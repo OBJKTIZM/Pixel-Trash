@@ -137,3 +137,25 @@ From the specs backlog, in the owner's order: a sealed bottle comes with one of 
 21. **A closure can push an object past its class.** The cork adds 20 mm on top of a 291 mm bottle. Goes to: the shared lists' size classes, or map part 3's rule that a state's other object stays out of the height.
 
 Format 7, 2026-12-05: tints as picks. Glass brown, green or clear, as the spec says; foil gold, from source K. Unchecked, guessed: the label background and neck label white, the wax red. A closure doesn't count toward the size class (agreed 2026-12-05), so the corked Belgian 750 ml stays small and its Open question went.
+
+### From the fourth probe, revision 0.8 (2026-12-06)
+
+The probe's fourth round built draft 0.7 (`field-guide/probes/beer-bottle/report.md`): five variants, every option of both picks, all five damages. Draft 0.8 takes the manager's fixes for its closure findings.
+
+| Probe item | Done |
+|---|---|
+| Failure 2, suggestion 2: the cap is short on a tall finish | The finish height's range ends at 6 mm, the crown cap's real height, so the skirt always reaches the lip's underside. No variant sets its own finish height, so the stubby, bomber, forty and Belgian keep the object's range. The 29 mm cap is 6 mm too. The bottle cap now takes its anchor height on a bottle, so its own 5 to 7 range can't leave it short |
+| Failure 3, suggestion 3: wax on the shortest bottles | The wax reach's low end is 0.08, the anchor. At the 150 mm corner it reaches 12 mm: the finish (at most 6) plus 6 mm, more than the thickest wax (3) and room for the opened break (1 to 4 mm under the lip). At its top, 0.15 of 150 is 22.5 mm, under the shortest finish and neck together (28.5), so the stop at the neck's base isn't needed there |
+| Failure 4, suggestion 4: the cap doesn't grip the lip | In the bottle cap: on a bottle, the skirt's edge tucks under the lip to the finish diameter. Below the lip the neck is at most 23 mm, so the tucked edge clears it |
+| Suggestion 7: opened wax | Cracked off 1 to 4 mm under the lip's underside, the glass kept under it: the probe's guess 26, now a fact |
+| Suggestion 8: drip width | One side of the bottle wide: about 15 mm at 12 sides on a 61 mm body, the narrowest a drip in the outline can be |
+| Drips and the neck label | The drips stop at the label's top edge, as the wax does, so nothing overlaps the label's faces |
+| Suggestion 9: the cap's side count | In the bottle cap: on a bottle it takes the bottle's sides, the probe's guess 8 |
+
+**Left for the manager:** suggestion 1 (a closure's triangles counted apart) goes to the owner, and 5 (faces hidden by a closure left out) to the shared lists; triangles weren't trimmed meanwhile. Added on the manager's go-ahead: suggestion 6, the probe's guess 25 as an unchecked estimate: a cork depth as deep as the cork stands proud (15 to 25 mm, a share of it, so the two move together), its top flat on the lip, widest a little under halfway up and rounded over, and the bore it fills left out. Real Belgian corks are 44 mm long (J), so 20 down and 20 proud fits. And suggestion 10: shattered keeps the bottom of the body label up to the break, since the label is the glass's own faces. Suggestion 11 is the template's.
+
+**What the revision taught us** (proposed; the manager moves them):
+
+22. **Where one object sits on another, the host's range ends at the guest's real size.** The finish height could outgrow the 6 mm cap that crimps under it. Goes to: map part 3, beside the rule for a state that includes another object.
+23. **A range's low end can break the parts it has to clear.** The wax's 0.05 was fine on a longneck and too short on a 150 mm bottle, so its low share comes from the shortest height: (finish + clearance) ÷ shortest height. Same arithmetic as the drink can's rim (lesson 8 there). Goes to: the spun profile recipe, step 1.
+

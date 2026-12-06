@@ -1,7 +1,7 @@
 ---
 format: 7
 name: Beer bottle
-status: draft 0.7, 2026-12-05
+status: draft 0.8, 2026-12-06
 reference: beer-bottle-reference.md
 also called: [longneck, stubby, bomber, forty, brown bottle, beer, cork and cage]
 group: Packaging
@@ -26,22 +26,23 @@ shape:
     neck base width: {anchor: 32, range: [28, 45]}
     neck top width:  {anchor: 23, range: [21, 23]}      # under the lip; at most 23, so the lip stands out 1.5 mm each side
     finish diameter: {anchor: 26}
-    finish height:   {anchor: 6, range: [5, 8]}
+    finish height:   {anchor: 6, range: [5, 6]}        # at most the crown cap's 6 mm, so its skirt always reaches the lip's underside
     foot radius:     {ratio: 0.07, range: [0.05, 0.1], of: body diameter}   # how far the rounded foot reaches up and in
     glass wall:      {anchor: 3, range: [2, 5]}
     cork proud:      {anchor: 20, range: [15, 25]}                          # with a cork: its top above the lip
-    cork top width:  {ratio: 1, range: [0.9, 1.05], of: finish diameter}    # with a cork: its mushroomed top
+    cork top width:  {ratio: 1, range: [0.9, 1.05], of: finish diameter}    # with a cork: its mushroomed top, widest a little under halfway up
+    cork depth:      {ratio: 1, of: cork proud}                             # with a cork: how far it goes down into the bore
     foil reach:      {ratio: 0.2, range: [0.1, 0.3], of: height}            # with a foil wrap: from the top down, never past the neck's base
-    wax reach:       {ratio: 0.08, range: [0.05, 0.15], of: height}         # with a wax dip: from the top down, never past the neck's base
+    wax reach:       {ratio: 0.08, range: [0.08, 0.15], of: height}         # with a wax dip: from the top down, at least the finish plus 6 mm, never past the neck's base
     wax thickness:   {anchor: 2, range: [1, 3]}
-    drip length:     {ratio: 0.5, range: [0.2, 1], of: wax reach}           # below the wax's edge
+    drip length:     {ratio: 0.5, range: [0.2, 1], of: wax reach}           # below the wax's edge, never past the neck label's top
   loose parts:
-    - cork, only with a cork closure; in the bore, its mushroomed top on the lip, the wire cage printed on it; gone when opened
+    - cork, only with a cork closure; in the bore, its top flat on the lip and rounded over, the wire cage printed on it, the bore it fills left out; gone when opened
   fixed details:
     - crown finish, a thick lip ring at the top, its underside a flat ledge out from the neck's top
     - body label, from 0.17 to 0.83 of the body height, 360 degrees round
     - foil wrap, only with a foil wrap closure; the cap's faces and the neck's own down to the foil reach, opaque; opened, torn off above the lip
-    - wax dip, only with a wax dip closure; the neck's own faces down to the wax reach, pushed out by the wax thickness, opaque, three to six drips in the outline, the cap left out; opened, cracked off above the lip
+    - wax dip, only with a wax dip closure; the neck's own faces down to the wax reach, pushed out by the wax thickness, opaque, three to six drips in the outline, each one side wide, the cap left out; opened, cracked off 1 to 4 mm under the lip's underside, the glass kept under it
 
 variants:                    # each one writes only what differs from the object
   longneck 12 oz: {shoulder: rounded}
@@ -110,7 +111,7 @@ All three show from the default hero angle at arm's length, as the probe found. 
 
 From the base up: the body, the shoulder, the neck, then the finish. The rings, from the foot's edge up: the foot's edge, the body's bottom where the rounded foot meets the straight side, the body's top where the shoulder starts, the shoulder's middle, the neck's base, the neck's top, the lip's underside and the lip's top. Height runs from the base to the top of the finish, on the glass. Body height runs from the base to where the shoulder starts. Body height and shoulder length are shares of the height, so every height leaves room for a neck, and their ranges keep one at every corner. The neck is what is left: it starts at the neck base width where the shoulder ends and tapers to the neck top width under the finish.
 
-The finish height is the lip alone, from its underside, where the cap's skirt crimps, to the top. Its diameter is 26 mm on every variant but the Belgian 750 ml, whose 29 mm finish takes a cork and wire cage, or the 29 mm crown cap. The neck's top and the lip's underside are two rings at one height: the lip steps straight out from the neck on a flat ledge. The neck top width stops at 23 mm, so the lip always stands out enough to read.
+The finish height is the lip alone, from its underside, where the cap's skirt crimps, to the top. It is never taller than the crown cap, so the skirt always reaches under the lip. Its diameter is 26 mm on every variant but the Belgian 750 ml, whose 29 mm finish takes a cork and wire cage, or the 29 mm crown cap. The neck's top and the lip's underside are two rings at one height: the lip steps straight out from the neck on a flat ledge. The neck top width stops at 23 mm, so the lip always stands out enough to read.
 
 The foot radius is a share of the body: the rounded foot reaches that far up the side and that far in under the base, as one curve.
 
@@ -125,7 +126,7 @@ A sealed bottle is closed one of four ways, the closure pick. None changes the b
 - **Crown cap**, the default: the [bottle cap](bottle-cap.md), crimped over the lip.
 - **Cork**: pushed into the bore, its top mushroomed out over the lip, held by a wire cage hooked under the lip. The cage's wire is thinner than the shared lists' limit for the mesh, so it is printed on the cork, legs and top plate; the twist under the lip is left out.
 - **Foil wrap**: thin foil pressed over a crown cap and down the neck, as on many European lagers. Like a label on glass, it is the bottle's own faces taking the opaque material, and over the top it is the cap's faces. Its creases go in the normal map. It covers the lip, so the cap's flutes don't show.
-- **Wax dip**: a crown cap dipped in wax, as on some craft beers. The wax has a thickness the mesh shows, so the neck's own outer faces are pushed out by it, down to the wax reach, with a few drips running below the edge in the outline. The cap and the glass's inside under the wax are hidden, and left out.
+- **Wax dip**: a crown cap dipped in wax, as on some craft beers. The wax has a thickness the mesh shows, so the neck's own outer faces are pushed out by it, down to the wax reach, with a few drips running below the edge in the outline, each as wide as one side of the bottle. The cap and the glass's inside under the wax are hidden, and left out.
 
 Foil and wax reach down from the top of the finish, as shares of the height; on a short neck they stop at the neck's base, so they never cross the shoulder.
 
@@ -133,10 +134,10 @@ Foil and wax reach down from the top of the finish, as shares of the height; on 
 
 - A sealed bottle's model includes its cap, crimped over the lip. Height doesn't include the cap, so sealed and opened share one height. The cap is its own object, the [bottle cap](bottle-cap.md): the sealed bottle takes its 26 mm variant, crimped, with its size and look.
 - An opened bottle has no cap. A cap lying nearby is placed by the scene, not the bottle.
-- Opened, each closure shows how it was opened: the cork and cage are gone, and the bore shows; the foil is torn off above the lip, leaving the neck's foil with a ragged top edge in the texture; the wax is cracked off above the lip, leaving the neck's wax with a jagged top edge in the outline.
-- A foil wrap is the neck's dress, so it comes without the neck label. A wax dip with the neck label stops at the label's top edge.
+- Opened, each closure shows how it was opened: the cork and cage are gone, and the bore shows; the foil is torn off above the lip, leaving the neck's foil with a ragged top edge in the texture; the wax is cracked off a little under the lip's underside, leaving the neck's wax with a jagged top edge in the outline and the glass of the lip bare above it.
+- A foil wrap is the neck's dress, so it comes without the neck label. A wax dip with the neck label stops at the label's top edge, and so do its drips.
 - The cork is the Belgian 750 ml's. A generated bottle picks it only with the 29 mm finish.
-- Snapped breaks round the middle of the shoulder. The edge is jagged: points alternate above and below the shoulder's middle, each between a sixth and a third of the shoulder's length from it, no two the same. The broken-off neck is not in the model, and the neck label goes with it; the body label stays. Shattered leaves only the base; the pieces are glass shards, their own object.
+- Snapped breaks round the middle of the shoulder. The edge is jagged: points alternate above and below the shoulder's middle, each between a sixth and a third of the shoulder's length from it, no two the same. The broken-off neck is not in the model, and the neck label goes with it; the body label stays. Shattered leaves only the base, with the bottom of the body label up to the break, since the label is the glass's own faces; the pieces are glass shards, their own object.
 - Each named variant carries its own shoulder. The pick is for bottles the generator makes between them.
 
 ## References

@@ -103,3 +103,10 @@ Draft 0.4. The [beer bottle](beer-bottle.md) now has four closures: the crown ca
 13. **An object can be a choice inside another object's pick.** The crown cap is the default of the bottle's closure pick, so a change to the cap reaches every sealed bottle that doesn't pick another closure. Goes to: this file only.
 
 Format 7, 2026-12-05: tints as picks. Inside lacquer and liner as the old tints said. Unchecked, guessed: the cap plain metal, from the tinplate or chrome steel; printed caps take any color.
+
+## On a bottle, draft 0.5 (2026-12-06)
+
+The beer bottle's fourth probe built this cap on every sealed bottle. Its edge, at the crimped diameter (28.9 mm), stood 1.4 mm out from the 26 mm lip, its 5 to 7 mm height could fall short of the lip's underside, and its 8 sides didn't meet the bottle's 12. Goes together now says that on a bottle the skirt's edge tucks in under the lip to the finish diameter, the height is the 6 mm anchor, and the cap takes the bottle's side count. The crimped diameter stays the size of a loose crimped cap, off its bottle. All three are unchecked; they come from the probe's guess 8 and its failure 4.
+
+14. **A part changes shape when it sits on its host.** A loose crimped cap springs out a little; on the bottle it hugs the lip. One object's sizes can differ by where it is, and the host decides. Goes to: map part 3, beside the rule for a state that includes another object.
+
