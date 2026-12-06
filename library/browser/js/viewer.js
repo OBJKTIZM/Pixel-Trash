@@ -189,7 +189,7 @@ function place(key, loaded, source = {}) {
   // While a point is dragged (js/outline.js) the camera holds still, so the point stays under the pointer
   const frame = source.frame && model?.frame === source.frame ? (holding ? model.frameBox.clone() : model.frameBox.clone().union(box)) : box;
   model = { key, object: loaded, fresh: !!source.fresh, frame: source.frame, frameBox: frame, meshes, box, triangles: Math.round(triangles), closure: Math.round(closure), lineup: !!source.lineup };
-  lit = { pointed: null, chosen: lit.chosen, marks: [] };   // root.clear() took the old marks; the chosen part stays, by name
+  lit = { pointed: null, chosen: lit.chosen, shownOn: lit.shownOn, marks: [] };   // root.clear() took the old marks; the chosen part stays, by name
   lightPart();
   drawNames();
   drawOutline();
@@ -220,14 +220,16 @@ function redraw() {
 export const triangles = () => (model ? model.triangles : null);
 export const closureTriangles = () => (model ? model.closure : 0);
 // The pieces a triangle step moved into the texture: each leaves an empty marker with its name (userData.marker)
-// Each as {name, part}: its own name (a valve) and the part it belongs to (a wheel), which a click picks.
+// Each as {name, part, on}. A moved piece keeps its own name (the shared lists' "Never goes"), and its marker's
+// userData.on names the part it is printed over (the probes' next round, 2026-12-06): a click picks the piece
+// and lights that part. Until a build gives `on`, a marker named for its part (a valve as its wheel) picks that.
 export const markedParts = () => {
   const found = new Map();
   model?.object.traverse(piece => {
     if (!piece.userData.marker || piece.userData.part == null) return;
-    const part = piece.userData.part, own = piece.name || part;
-    const name = own === part ? part : own.endsWith(' ' + part) ? `${own.slice(0, -part.length - 1)} on ${part}` : own;
-    found.set(name, { name, part });
+    const part = piece.userData.part, on = piece.userData.on ?? null, own = piece.name || part;
+    const name = on != null || own === part ? part : own.endsWith(' ' + part) ? `${own.slice(0, -part.length - 1)} on ${part}` : own;
+    found.set(name, { name, part, on });
   });
   return [...found.values()];
 };
@@ -592,12 +594,12 @@ function partAt(e) {
 
 // Lit parts are drawn over again, in the page's ink, faint: a copy of each mesh's shape in the root, beside
 // the model, so the model itself (and an export of it) is never touched.
-let lit = { pointed: null, chosen: null, marks: [] };
+let lit = { pointed: null, chosen: null, shownOn: null, marks: [] };
 const LIT = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 });
 function lightPart() {
   lit.marks.forEach(mark => mark.removeFromParent());
   lit.marks = [];
-  const name = lit.pointed ?? lit.chosen;
+  const name = lit.pointed ?? lit.shownOn ?? lit.chosen;
   if (!model || model.lineup || name == null) return wake();
   LIT.color.set(inkColor());
   LIT.opacity = lit.pointed != null ? .26 : .16;
@@ -627,8 +629,11 @@ function inkColor() {
 }
 
 // The part picked, lit faintly while nothing is pointed at; null for none.
-export function choosePart(name) {
+// A part chosen, and lit; or a piece moved into the texture, chosen by its own name and lit on the part it is
+// printed over (shownOn: its marker's userData.on)
+export function choosePart(name, shownOn = null) {
   lit.chosen = name ?? null;
+  lit.shownOn = name == null ? null : shownOn;
   lightPart();
 }
 export const chosenPart = () => lit.chosen;

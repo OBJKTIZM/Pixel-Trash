@@ -353,8 +353,8 @@ function drawMarked(card) {
   if (shown?.dataset.key === key || (!shown && !marked.length)) return;   // drawn only when it changes, so a click lands
   shown?.remove();
   if (!marked.length) return;
-  card.insertAdjacentHTML('beforeend', `<p class="note marked-parts" data-key="${escapeHtml(key)}">In the texture now: ${marked.map(({ name, part }) =>
-    `<button data-marked-part="${escapeHtml(part)}">${escapeHtml(upper(name))}</button>`).join(', ')}</p>`);
+  card.insertAdjacentHTML('beforeend', `<p class="note marked-parts" data-key="${escapeHtml(key)}">In the texture now: ${marked.map(({ name, part, on }) =>
+    `<button data-marked-part="${escapeHtml(part)}"${on != null ? ` data-marked-on="${escapeHtml(on)}" title="Printed on ${escapeHtml(on)}"` : ''}>${escapeHtml(upper(name))}</button>`).join(', ')}</p>`);
 }
 
 document.addEventListener('picture-changed', showTriangles);
@@ -598,7 +598,7 @@ export function onShapeClick(e) {
   }
   const marked = on('[data-marked-part]');
   if (marked) {
-    loadedViewer()?.choosePart(marked.dataset.markedPart);
+    loadedViewer()?.choosePart(marked.dataset.markedPart, marked.dataset.markedOn ?? null);
     document.dispatchEvent(new CustomEvent('pick-part', { detail: { part: marked.dataset.markedPart } }));
     return true;
   }
