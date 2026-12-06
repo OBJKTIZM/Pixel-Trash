@@ -40,7 +40,7 @@ async function paint(where, object, version, saved = false) {
     return;
   }
   if (!still) {
-    still = Object.assign(document.createElement('img'), { className: 'still', alt: '', draggable: false });
+    still = Object.assign(document.createElement('img'), { className: 'still', alt: '', draggable: false, loading: 'lazy' });   // a saved one loads once its tile is near the screen
     where.prepend(still);
   }
   if (still.getAttribute('src') !== picture) still.src = picture;

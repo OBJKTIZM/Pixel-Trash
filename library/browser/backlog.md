@@ -41,6 +41,10 @@ Do these in this order. The panel system and the controls are built once and use
 - [ ] **Shape outline tools:** edit a profile's curve directly on the model. The rules landed on 2026-12-05 in `library/docs/map.md` part 6 (proposed): a point drags only where a spec size moves it, within that size's range; a curve's middle drags between its recipe's limits; no points added or removed; edits saved as settings. *Waits on:* the probes saying which size moves each point (probes).
 - [x] **Saved thumbnails** in the gallery. The rule landed on 2026-12-05 in `library/docs/map.md` part 6 (proposed). Built 2026-12-05: `thumbnails.mjs` renders each object's default version and saves it to `thumbs/` (the owner's choice until model files exist), and the gallery uses them. Not yet: making them by itself when a probe or spec changes.
 
+## Later, when the specs split
+
+- [ ] **One file per spec.** At about 50 specs, the spec data splits into `specs/<object>.json`, loaded when an object opens, with a short line per spec in the catalog file (`library/docs/database.md`, *Files and loading*, proposed 2026-12-05). `js/specs.js` then changes with the specs' `build.py`, in step.
+
 ## Phase 3: mobile
 
 Last, once the panel system has settled.
