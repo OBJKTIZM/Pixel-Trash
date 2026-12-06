@@ -13,7 +13,7 @@ import { tileFor } from './gallery.js';
 import { matchedObjects, fitQuery } from './results.js';
 import { openObject, onObjectClick, versionsHtml, fitName, ICON_CLOSE, showPeekModel } from './object.js';
 import { loadedViewer } from './models.js';
-import { pictureHtml, showPicture, nameVersion } from './picture.js';
+import { pictureHtml, infoHtml, showPicture, nameVersion } from './picture.js';
 import { pictureTiles } from './tile-pictures.js';
 import { writeAddress, enterFullStep } from './route.js';
 
@@ -130,7 +130,7 @@ function fly(peekAt, opening, done) {
   const ground = getComputedStyle(page).backgroundColor;
   const fade = (part, keyframes, delay, duration) => moves.push(part.animate(keyframes, { delay, duration, easing: 'ease-out', fill: 'both' }));
   fade(page, { backgroundColor: way(['transparent', ground]) }, opening ? 0 : 150, opening ? 130 : 250);
-  for (const part of page.querySelectorAll((opening ? '' : '.small-gallery, .full-panel, ') + '.tabs, .viewport > *')) {
+  for (const part of page.querySelectorAll((opening ? '' : '.small-gallery, .full-panel, ') + '.tabs, .viewport > *, .full-lower')) {
     fade(part, { opacity: way([0, 1]) }, opening ? 200 : 0, opening ? 220 : 110);
   }
   if (opening) {
@@ -215,9 +215,10 @@ export function renderFull() {
   part('full-title').innerHTML = `<div><h1 class="object-name" data-close title="${name}">${name}</h1></div>`;
   fitName(document.querySelector('#full-title .object-name'));
 
-  part('full-view').innerHTML = `<div class="viewport">${pictureHtml()}</div>`;
+  part('full-view').innerHTML = `<div class="viewport">${pictureHtml()}</div>
+    <div class="full-lower"><div class="info-below">${infoHtml()}</div></div>`;
   addColumnHandles();   // their pills sit on the picture, drawn afresh here
-  showPicture(page.querySelector('.viewport'));
+  showFullPicture();
 
   const gallery = part('small-gallery');
   const showing = searching() ? 'search:' + el.searchInput.value : 'every group';
@@ -248,9 +249,16 @@ export function renderFull() {
   renderTab();
 }
 
+// The picture, with its info under it
+function showFullPicture() {
+  showPicture(page.querySelector('.viewport'), page.querySelector('.full-lower .info-below'));
+}
+
 // The side columns' widths can be dragged, on the edges they share with the picture: the small gallery from
 // 160 to 420 px, the right panel from 280 to 640 px (and never past a third or so of the window, in app.css).
 // A double-click puts a column back to its first width. Both are kept for the next visit.
+// The info under the picture sizes too, from its pill on the picture's bottom edge, and folds away when
+// dragged right down; the info icon opens and closes it. It starts folded, so the picture is as big as it gets.
 function addColumnHandles() {
   const column = (name, variable, measure) => ({
     name,
@@ -262,7 +270,25 @@ function addColumnHandles() {
   const picture = page.querySelector('.viewport');
   addHandle(picture, { ...column('full-left', '--full-left', () => part('small-gallery').offsetWidth), edge: 'right', at: 'left', min: 160, max: 420 });
   addHandle(picture, { ...column('full-right', '--full-right', () => page.querySelector('.full-panel').offsetWidth), edge: 'left', at: 'right', min: 280, max: 640 });
+  const lower = page.querySelector('.full-lower');
+  lowerHandle = addHandle(picture, {
+    name: 'full-lower', edge: 'top', at: 'bottom',
+    measure: () => lower.offsetHeight,
+    apply: px => (px == null ? page.style.removeProperty('--full-lower') : page.style.setProperty('--full-lower', px + 'px')),
+    min: 140, max: () => part('full-view').clientHeight - 300,
+    fold: { first: true, set: folded => {
+      page.classList.toggle('lower-folded', folded);
+      const info = picture.querySelector('[data-info]');
+      info.classList.toggle('on', !folded);
+      info.setAttribute('aria-pressed', !folded);
+      info.title = folded ? 'Info' : 'Close the info';
+    } },
+  });
 }
+let lowerHandle = null;
+document.addEventListener('info-below', () => {
+  if (state.fullOpen) lowerHandle?.fold?.(!page.classList.contains('lower-folded'));
+});
 
 // The small gallery fades at the top once it has been scrolled from where it started. The fade is shallow:
 // enough to soften the cut edge under the search, not to dim the first name or row.
@@ -318,7 +344,7 @@ function renderTab() {
 
 // A version was picked: the Export tab names it, so it is drawn again.
 export function versionPicked() {
-  if (state.fullOpen) showPicture(page.querySelector('.viewport'));
+  if (state.fullOpen) showFullPicture();
   if (state.fullOpen && (tab === 'export' || tab === 'shape')) renderTab();
   if (state.fullOpen && tab === 'versions') pictureTiles(part('tab-body'));   // each tile shows the open version with one choice changed
 }
@@ -335,7 +361,7 @@ document.addEventListener('shape-changed', ({ detail }) => {
   if (detail.version) {
     // A preset was chosen, or the sizes went back to standard: the version's name, the picture and the panel
     nameVersion();
-    showPicture(page.querySelector('.viewport'));
+    showFullPicture();
     renderTab();
     return;
   }
@@ -343,7 +369,7 @@ document.addEventListener('shape-changed', ({ detail }) => {
   redrawing = true;
   requestAnimationFrame(() => {
     redrawing = false;
-    showPicture(page.querySelector('.viewport'));
+    showFullPicture();
   });
 });
 

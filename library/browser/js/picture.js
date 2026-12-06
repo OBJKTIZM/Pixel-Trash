@@ -1,11 +1,11 @@
 // The picture: the chosen version's model in 3D, with a few tools on it. The peek and the full page show the
-// same picture, one at a time, so they share how you look at it: the surface, the sizes, the view and the
-// info stay as you left them when you open or close the full page.
+// same picture, one at a time, so they share how you look at it: the surface, the sizes and the view stay
+// as you left them when you open or close the full page.
 // Along the top right, a column of icons: the surface (textured, gray, wire or wireframe), the sizes, the
-// grid, the view, and turning by itself. In the bottom right corner, the info icon. On the full page the
-// info shows beside it while it is on: what you are looking at, in three groups (the version, the model's
-// numbers, where it comes from). In the peek the info is under the picture, and the icon opens that area
-// (js/object.js).
+// grid, the view, and turning by itself. In the bottom right corner, the info icon. The info itself is under
+// the picture, in the peek and on the full page (the owner's asking, 2026-12-05): what you are looking at, in
+// three groups (the version, the model's numbers, where it comes from). The icon opens and closes that area
+// (js/object.js, js/full-page.js).
 import { state } from './state.js';
 import { specOf, versionNames, shapeOf, AXES } from './specs.js';
 import { escapeHtml } from './catalog.js';
@@ -56,14 +56,13 @@ let sizesOn = false;
 let gridOn = true;
 let spinOn = false;
 let viewAngle = null;   // Front, Side or Top; null when turned by hand
-let infoOn = false;
 let allOn = false;      // every version with a model at once, as a lineup
 let lineupShown = null; // while the lineup shows: {shown, total}
 const nextSurface = () => SURFACES[(SURFACES.indexOf(surface) + 1) % SURFACES.length];
 const nextView = () => (viewAngle ? VIEWS[(VIEWS.indexOf(viewAngle) + 1) % VIEWS.length] : 'Front');
 
 let current = null;     // the picture showing now: the peek's or the full page's
-let infoHost = null;    // where its info is: on the picture, or (the peek's) under it
+let infoHost = null;    // where its info is: under it
 let shownObject = null; // the object it last showed: another one starts at the chosen view again
 let backToView = false;  // a new object is on its way: once its model is found, the camera goes to the chosen view
 let asked = 0;          // counts the models asked for, so only the last one asked for is shown
@@ -75,12 +74,11 @@ export function infoHtml() {
         <section data-info-source hidden><h4>From</h4><div class="picture-note"></div></section>`;
 }
 
-// What goes inside a picture: the tools, the info (unless it is shown elsewhere: "infoBelow") and the note
-// for no model. The tools are in two groups
+// What goes inside a picture: the tools, the info icon and the note for no model. The tools are in two groups
 // (the owner's pick from the review, 2026-12-05): how the model looks (its surface and the view), then what
 // is shown with it (sizes, grid, turning by itself, all versions). Pointing at the surface opens the four
 // surfaces as a row beside it, to pick one at once; a click on the surface itself still steps on.
-export function pictureHtml({ infoBelow = false } = {}) {
+export function pictureHtml() {
   return `<div class="picture-tools">
       <div class="tool-group">
         <div class="surface-pick">
@@ -98,14 +96,13 @@ export function pictureHtml({ infoBelow = false } = {}) {
       </div>
     </div>
     <span class="no-picture"></span>
-    <div class="picture-info"><button class="icon-tool" data-info title="Info" aria-label="Info">${ICONS.Info}</button>${
-      infoBelow ? '' : `<div class="info-panel">${infoHtml()}</div>`}</div>`;
+    <div class="picture-info"><button class="icon-tool" data-info title="Info" aria-label="Info">${ICONS.Info}</button></div>`;
 }
 
 // Shows the chosen version's model in this picture, loading the viewer the first time. Finding the model can
 // take a moment the first time (a probe is read), so the version's name shows first. "info": where the
-// picture's info is, if not on it.
-export function showPicture(picture, info = picture) {
+// picture's info is, under it.
+export function showPicture(picture, info) {
   if (!picture || !state.object) return;
   current = picture;
   infoHost = info;
@@ -210,13 +207,7 @@ function markTools() {
   viewButton.title = (viewAngle ? viewAngle + ' view' : 'Turned by hand') + ` · click for ${next}, double-click the model to start again`;
   viewButton.setAttribute('aria-label', `View: ${viewAngle || 'turned by hand'}. Show ${next}`);
 
-  const infoButton = find('[data-info]');
-  if (infoHost === current) {   // the info under the peek's picture is lit by js/object.js
-    infoButton.classList.toggle('on', infoOn);
-    infoButton.setAttribute('aria-pressed', infoOn);
-    infoButton.parentElement.classList.toggle('on', infoOn);
-  }
-  fillInfo();
+  fillInfo();   // the info icon is lit by the page it is on, while the info under the picture is open
 }
 
 // The model's numbers, in the info, each against the size class where the spec gives one: its triangles,
@@ -287,11 +278,8 @@ document.addEventListener('click', e => {
     spinOn = !spinOn;
     loadedViewer()?.setSpin(spinOn);
   } else if (on('[data-info]')) {
-    if (infoHost !== current) {   // the peek's: it opens or closes the area under the picture
-      document.dispatchEvent(new Event('info-below'));
-      return;
-    }
-    infoOn = !infoOn;
+    document.dispatchEvent(new Event('info-below'));   // it opens or closes the area under the picture
+    return;
   } else {
     return;
   }

@@ -31,7 +31,8 @@ export function forget(name) {
 //   measure()   the panel's size now, in px
 //   apply(px)   puts a size on the page (null: back to the stylesheet's)
 //   min, max    the least and most size, in px, or functions that give them (the window may have changed)
-//   fold        for a panel that folds: {set(folded)}, and it folds below half its least size
+//   fold        for a panel that folds: {set(folded), first}, and it folds below half its least size;
+//               "first": folded until it is first opened
 //   moved()     after each step of a drag, for anything that follows the size
 // Returns the handle; for a panel that folds, handle.fold(folded) folds it or opens it at the size it had.
 export function addHandle(host, { name, edge, at = edge, measure, apply, min, max, fold, moved = () => {} }) {
@@ -121,6 +122,6 @@ export function addHandle(host, { name, edge, at = edge, measure, apply, min, ma
   // A size kept from the last visit
   const { size: keptSize, folded } = keptFor(name);
   if (keptSize) apply(keptSize);
-  if (fold) setFold(!!folded);
+  if (fold) setFold(folded ?? !!fold.first);
   return handle;
 }

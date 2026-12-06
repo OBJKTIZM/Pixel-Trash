@@ -151,11 +151,11 @@ function peekHtml(object) {
   const name = escapeHtml(object.name);
   return `<div class="peek-card">
     <div class="title-row peek-top"><div><h2 class="object-name" data-open-full title="${name}">${name}</h2></div><button class="icon-button open-full" data-open-full aria-label="Open the full page" title="Open">${ICON_OPEN}</button></div>
-    <div class="peek-picture">${pictureHtml({ infoBelow: true })}</div>
+    <div class="peek-picture">${pictureHtml()}</div>
     <div class="peek-lower">
       <div class="lower-views" role="tablist" aria-label="Under the picture">${LOWER_VIEWS.map(([key, title]) =>
         `<button role="tab" data-lower-view="${key}">${title}</button>`).join('')}</div>
-      <div class="peek-info" role="tabpanel" data-lower-pane="info">${infoHtml()}</div>
+      <div class="info-below" role="tabpanel" data-lower-pane="info">${infoHtml()}</div>
       <div class="peek-versions" role="tabpanel" data-lower-pane="versions"></div>
     </div>
   </div>`;
@@ -165,7 +165,7 @@ function peekHtml(object) {
 // it is open, the picture and the versions are there.
 export function showPeekModel() {
   if (!state.object || state.fullOpen) return;
-  showPicture(peek.querySelector('.peek-picture'), peek.querySelector('.peek-info'));
+  showPicture(peek.querySelector('.peek-picture'), peek.querySelector('.info-below'));
   showPeekVersions();
 }
 
@@ -228,7 +228,9 @@ function markLower() {
   info.title = open ? 'Close the info and versions' : 'Info and versions';
 }
 
-document.addEventListener('info-below', () => lowerHandle?.fold?.(!peek.classList.contains('lower-folded')));
+document.addEventListener('info-below', () => {
+  if (!state.fullOpen) lowerHandle?.fold?.(!peek.classList.contains('lower-folded'));
+});
 
 // The versions: variant, damage and look, each a column of pictures under its name, on the full page.
 export function versionsHtml(spec) {

@@ -751,7 +751,7 @@ a {
   scrollbar-width: thin;
 }
 
-.peek.lower-folded :is(.peek-versions, .peek-info, .lower-views),
+.peek.lower-folded :is(.peek-versions, .info-below, .lower-views),
 .peek [data-lower-pane][hidden] {
   display: none;
 }
@@ -779,18 +779,6 @@ a {
 
 .lower-views button[aria-selected="true"] {
   color: var(--ink);
-}
-
-/* The info, laid out in as many columns as fit: the version, the model's numbers, where it comes from */
-.peek-info {
-  flex: 1;
-  min-height: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-  align-content: start;
-  gap: 18px 32px;
-  overflow-y: auto;
-  scrollbar-width: thin;
 }
 
 .peek .version-columns {
@@ -1144,6 +1132,23 @@ a {
   color: var(--faint);
 }
 
+/* Under the full page's picture, the info: sized by the pill on the picture's bottom edge, folded at first,
+   and opened and closed by the info icon. Folded, the picture runs down to the foot. */
+.full-lower {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  height: var(--full-lower, min(240px, 34%));
+  min-height: 0;
+  margin-top: var(--split);
+}
+
+.full-page.lower-folded .full-lower {
+  height: 0;
+  margin-top: 0;
+  overflow: hidden;
+}
+
 /* The picture, in the peek and on the full page (js/picture.js): how you look at it in the top right (the
    surface, the sizes and the views), what you're looking at in the bottom right (the version, and the triangles). The 3D canvas fills it. */
 .viewer-canvas {
@@ -1179,46 +1184,29 @@ a {
   right: 10px;
   bottom: 10px;
   display: flex;
-  flex-direction: row-reverse;   /* the icon in the corner, the info beside it, clear of the tools above */
-  align-items: flex-end;
-  gap: 4px;
-  font-size: var(--text-size);
+  align-items: flex-end;   /* the icon in the corner, clear of the tools above */
   pointer-events: none;
 }
 
-/* Beside the info icon, while it is on: the info, a small panel of three groups (the version, the model's
-   numbers, where it comes from), each a heading over rows of a name and its value. Quiet: the names in
-   the light gray, a note after a value in the fainter one. On the picture's own ground, a little see-through,
-   so the model shows behind it. */
-.info-panel {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  width: 260px;
-  max-height: 100%;
-  padding: 14px 16px;
+/* Under the picture, in the peek and on the full page: the info, in three groups (the version, the model's
+   numbers, where it comes from), each a heading over rows of a name and its value, in as many columns as
+   fit. Quiet: the names in the light gray, a note after a value in the fainter one. */
+.info-below {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  align-content: start;
+  gap: 18px 32px;
   overflow-y: auto;
-  scrollbar-width: none;
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--soft) 94%, transparent);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity .2s, transform .25s var(--ease);
+  scrollbar-width: thin;
 }
 
-.picture-info.on .info-panel {
-  opacity: 1;
-  transform: none;
-  pointer-events: auto;
-}
-
-:is(.info-panel, .peek-info) section[hidden] {
+.info-below section[hidden] {
   display: none;
 }
 
-:is(.info-panel, .peek-info) h4 {
+.info-below h4 {
   margin: 0 0 6px;
   font: 600 var(--small-size) Inter, sans-serif;
   color: var(--ink);
