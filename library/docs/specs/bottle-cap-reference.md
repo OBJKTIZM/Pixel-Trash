@@ -96,3 +96,9 @@ The Field Guide's probe built draft 0.2 (`field-guide/probes/bottle-cap/report.m
 11. **The state that flares and the state that tucks share a ring.** Giving the crimped and unused skirts one fixed top made the two states differ only at the edge, which is how real caps differ. Goes to: this file only.
 12. **One object's fit on another isn't tested.** The cap and the bottle each pass, but nothing checks the cap on the bottle. Goes to: the probe rules, a check when a state includes another object.
 
+## Closures on the beer bottle, 2026-12-05
+
+Draft 0.4. The [beer bottle](beer-bottle.md) now has four closures: the crown cap, a cork, a foil wrap and a wax dip. Only the crown cap is this object, so the cap gets no variant. Two lines changed: the 29 mm cap's finish is named as the bottle's Belgian 750 ml, which more often takes a cork, and Goes together points to the bottle's spec for how much of the cap shows under foil or wax (all of its shape under foil, none under wax). `goes with` stays as it was: a cork is an alternative to the cap on the same finish, not something found with it.
+
+13. **An object can be a choice inside another object's pick.** The crown cap is the default of the bottle's closure pick, so a change to the cap reaches every sealed bottle that doesn't pick another closure. Goes to: this file only.
+

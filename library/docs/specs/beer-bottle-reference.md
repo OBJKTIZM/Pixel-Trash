@@ -88,3 +88,51 @@ The probe's second round built draft 0.5 (`field-guide/probes/beer-bottle/report
 15. **A switch that starts off answers "which variants have it" by itself.** Format 6 settled the neck label's default with no change in the block. A variant can add a switch but not turn one on; a variant that always has the part would list it as a detail instead. Goes to: the template, beside the switches rule, if a second spec needs a variant with a switch on.
 16. **A probe that passes still finds gaps.** Every corner fit, yet the lip could shrink to half a millimetre: a range can fit and still lose a must-have. Goes to: the playbook's Done when, as a note on the range test: check each must-have at its range ends too.
 
+### Closures, revision 0.7 (2026-12-05)
+
+From the specs backlog, in the owner's order: a sealed bottle comes with one of four closures, cork, cap, wrap and wax. The manager proposed a `closure` pick, unless a closure changes the bottle's sizes. The cork does: beer corks go on 750 ml Belgian-style bottles, whose finish is larger than the 26 mm crown. So the cork comes with a new variant, the Belgian 750 ml, which fixes the pick, and the other three closures are a pick on every bottle. Draft 0.7 also writes the labels' bands as shares and degrees, by the proposed Labels rule in the shared lists.
+
+**Sizes.** All read from search summaries only, so every one is unchecked.
+
+| Size | Value | Where measured | Status | Source |
+|---|---|---|---|---|
+| Belgian 750 ml height | 291 mm | Overall | unchecked; sources give 290 to 304 | E, F, C (11.4 in), H (304, a swing-top) |
+| Belgian 750 ml body diameter | 80 mm | Widest point | unchecked; sources give 79 to 84 | E (79), F (3.13 in, 79.5), H (80.3) |
+| Belgian 750 ml finish | 29 mm | The lip, read as a 29 mm crown finish that also takes a cork and cage | unchecked: my reading. A cork-finished bottle "won't take crown caps" (F, G), which fits a 29 mm finish and a home brewer's 26 mm capper; a 75 cl bottle sold as "CR 29" (I) | F, G, I |
+| Belgian 750 ml body height and shoulder | 0.58 and 0.15 of the height | As for the other variants | unchecked: estimate from the champagne shape | None |
+| Cork, before it goes in | 25.5 mm across, 44 long | The cork | unchecked | J |
+| Cork proud | 20 mm, 15 to 25 | Its top above the lip, after it mushrooms out | unchecked: estimate, about half the cork's length | None |
+| Cork top width | As wide as the finish, 0.9 to 1.05 | The mushroomed top | unchecked: estimate | None |
+| Foil reach | 0.2 of the height, 0.1 to 0.3 | From the finish's top down | unchecked: estimate. No source gives a beer neck foil's length; on a longneck 0.2 reaches about halfway down the neck | K, L name beer neck foils, with no length |
+| Wax reach | 0.08 of the height, 0.05 to 0.15 | From the finish's top down | unchecked. Covering the cap and about half an inch more (M) is about 0.08 on a longneck; one brewery dips to mid-neck on 375 and 750 ml bottles (N), about 0.15 on the Belgian | M, N |
+| Wax thickness | 2 mm, 1 to 3 | The coat | unchecked: estimate; several coats are usual (N) | N |
+| Drips | Three to six, each 0.2 to 1 of the wax reach below the edge | | unchecked: estimate from photos' look | None |
+
+**The range corners.** Foil and wax reach from the top as shares of the height, but the neck's length is what is left, not a size, so at some corners a reach would pass the neck's base (the shortest neck plus finish is about 0.19 of the height). Their comments and the prose stop them at the neck's base, so they never cross the shoulder, where the Labels rule says a wrap can't lie. A clamp rather than a share; it needs no sum. The drips may run onto the shoulder, which is what wax does. The body label's band starts at 0.17 of the body height, at least 12.8 mm up, above the tallest foot (9.6 mm). The foil and the neck label would overlap at most corners, so the foil comes without it; wax stops at the label's top edge. The Belgian 750 ml sits inside every object range (height 291 of 300, body 80 of 96).
+
+**Two corners don't fit the size class.** A corked Belgian 750 ml stands about 311 mm, and a cork on the tallest bottle up to 325, past the small class's 30 cm. The bottle's height leaves the closure out, as the map says of a state with another object, so the check counts 291. Left for the owner: whether a closure counts toward the class.
+
+**Triangles,** by estimate, from the probe's count for a sealed longneck (492, with the neck label and a 36-triangle cap). The neck label now starts off, so a plain sealed longneck is about 444. A cork (about 80) replaces the cap: about 490. A foil wrap adds one ring for its edge: about 470. A wax dip adds its edge and drips (about 60) and leaves out the cap and the glass under it: about 470. All under glass's 525.
+
+**Sources** (numbered on from D):
+
+- E. Hauser Pack, HPB-1 Belgian 750 ml (291 mm by 79 mm, crown or cork finish): https://hauserpack.com/product-catalog/bottles/beer/hpb-1-belgian-750ml/. Search summary only.
+- F. GW Kent, Belgian beer bottle 750 ml, cork finished (11.47 by 3.13 in; crown caps will not work): https://www.gwkent.com/belgian-beer-bottle-1.html. Search summary only.
+- G. Northern Brewer, 750 ml Belgian-style beer bottles, cork finish, sealed with Belgian corks and hooded wires; a buyer says the larger lip won't take a crown: https://northernbrewer.com/products/750-ml-belgian-style-beer-bottles-case-of-12. Search summary only.
+- H. Berlin Packaging, "burg 75cl 295mm cork 18.5", a cork-finish 75 cl bottle about 296 mm tall and 80.3 mm wide: https://berlinpackaging.eu/nl-international/products/burg-75cl-295mm-cork-18-5-amber. Search summary only.
+- I. Berlin Packaging, "Kolo 75cl CR 29": https://berlinpackaging.eu/en-international/products/kolo-75cl-cr-29-flint. Title only.
+- J. The Cary Company, Belgian beer cork, 44 by 25.5 mm: https://www.thecarycompany.com/belgian-beer-cork. Search summary only.
+- K. Packaging Connections, a 600 ml stout with a gold neck foil: https://packagingconnections.com/news/thin-neck-foil-lable-beer.htm. Search summary only.
+- L. Homebrew Talk, peeling the foil off Spaten and Franziskaner bottles: https://www.homebrewtalk.com/threads/thank-you-spaten-franziskaner-bottle-foil-now-easy-to-peel.363109/post-4530425. Search summary only.
+- M. WineMaker, on wax-dipping a corked bottle: cover the cork and about half an inch more: https://winemakermag.com/?p=792. Search summary only.
+- N. All About Beer, "Making the most of waxed bottles": a brewery dips the cap, then the bottle to mid-neck; several coats: https://allaboutbeer.com/making-the-most-of-waxed-bottles/. Search summary only.
+- **Best next source:** a glass maker's drawing of a 750 ml Belgian bottle's cork finish, which would settle the 29 mm reading, the bore and the bead the cage hooks under.
+
+**What the revision taught us** (proposed; the manager moves them):
+
+17. **A closure that changes the finish is a variant; one that only covers it is a pick.** The cork needs the 29 mm finish, so it came with the Belgian 750 ml; foil and wax go over the crown cap on any bottle. Goes to: the template, beside "a pick that would change sizes is a variant", as the example.
+18. **A pick's choice can bring its own sizes and parts.** Cork, foil and wax each have sizes and a part that exist only with that choice. The block marks them in comments and phrases ("only with a wax dip closure"), since nothing ties a size or part to a pick's choice. Goes to: the template, a way to tie sizes and parts to a choice, like `with: {closure: wax dip}`.
+19. **A covering over glass follows the label rule, with a thickness when it has one.** Foil is thin, so it is the bottle's own faces taking the opaque material, as a label is. Wax is thick, so the same faces are pushed out by it, and what it hides is left out. Nothing overlaps either way. Goes to: the shared lists' Labels section, beside the line that calls a seal a closure.
+20. **A share of the height can't hold a length on a part that is what's left.** The neck has no size of its own, so foil and wax reach are shares of the height with a stop at the neck's base. Goes to: the template's sizes rule, as a known limit: a clamp is allowed where the part is a remainder.
+21. **A closure can push an object past its class.** The cork adds 20 mm on top of a 291 mm bottle. Goes to: the shared lists' size classes, or map part 3's rule that a state's other object stays out of the height.
+

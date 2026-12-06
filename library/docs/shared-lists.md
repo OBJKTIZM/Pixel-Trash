@@ -24,8 +24,10 @@ How each material breaks and ages. A spec names its materials, and these come wi
 | Rubber | Splits, cracks | Cracks, chalks, hardens | No | Yes | Some |
 | Cast iron | Cracks and snaps; doesn't bend | Rusts all over, then flakes | Yes | No | No |
 | Woven plastic | Frays at cut edges, tears along the weave, splits at seams | Fades, goes brittle in sun, shreds into threads | No | Melts | Some |
+| Cork | Crumbles, splits along its length | Darkens, dries, crumbles at the edges | No | Yes | Yes |
+| Wax | Cracks and chips off in flakes | Dulls, crazes, holds dust | No | Melts | Yes |
 
-Cast iron (from the range) and woven plastic (from the sandbag) were agreed 2026-12-04.
+Cast iron (from the range) and woven plastic (from the sandbag) were agreed 2026-12-04. Cork and wax came with the beer bottle's closures. *Proposed 2026-12-05.*
 
 Glass always gets its own material, because it is see-through and drawn differently. Its inner wall shows through, so a glass object is modeled inside as well (from the beer bottle, 2026-12-04). Glass comes on top of the one material, so a labeled bottle has glass plus one opaque material for its labels and cap. A glass object may use 1.75 times its class's triangles, for the inside and its labels' plain backs (agreed 2026-12-05, from the beer bottle probe). A label on glass is made from the glass's own faces, with a plain back: see [Labels](#labels) (proposed 2026-12-05).
 
@@ -148,7 +150,7 @@ Wheel, knob, burner, door window and oven rack were agreed 2026-12-04, from the 
 
 **Where its edges fall.** The top and bottom edges are rings added for the label, so they lie straight; they aren't counted in a spun profile's `rings`. The side edges fall on the nearest side edges of the round body. A shape finer than that, like rounded corners or a neck label's curved edge, is printed inside those faces, with the leftover corners in the glass's color as it reads from a distance.
 
-**What a spec writes.** Each label is a fixed detail phrase saying where it sits: its band as shares of the height or of the part it's on, and how far round in degrees, 360 for a wrap, like `body label, from 0.2 to 0.6 of the height, 220 degrees round`. A seal over the top, like foil or wax, is a closure, not a label (the bottle's cap variants).
+**What a spec writes.** Each label is a fixed detail phrase saying where it sits: its band as shares of the height or of the part it's on, and how far round in degrees, 360 for a wrap, like `body label, from 0.2 to 0.6 of the height, 220 degrees round`. A seal over the top, like foil or wax, is a closure, not a label (the bottle's cap variants). Foil follows the label rule; a thick covering, like wax, pushes the bottle's own faces out by its thickness, and the glass under it is left out. *Proposed 2026-12-05, from the beer bottle's closures.*
 
 ## Colors by era
 

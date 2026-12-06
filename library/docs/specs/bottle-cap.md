@@ -1,7 +1,7 @@
 ---
 format: 6
 name: Bottle cap
-status: draft 0.3, 2026-12-05
+status: draft 0.4, 2026-12-05
 reference: bottle-cap-reference.md
 also called: [crown cap, crown cork, crown, beer cap, soda cap]
 group: Scrap
@@ -66,7 +66,7 @@ Both show from the default hero angle at arm's length, where the whole cap is ab
 
 A shell of thin steel, spun round its axis and open at the bottom. From the bottom up: the skirt's edge, the skirt, the shoulder, then the flat top. Height runs from the skirt's edge to the top. The shoulder is one slanted band, not a round: the skirt's top sits a shoulder radius below the top, and the top's edge a shoulder radius in from the skirt's top. At 8 sides and this size it reads round.
 
-The inside diameter is the shell's inside at the skirt's top. It is set by the bottle finish the cap fits, so the 26 mm cap fits the [beer bottle](beer-bottle.md)'s crown finish, and the 29 mm cap fits the larger finish on some wine and beer bottles. The skirt top and crimped diameters are shares of it, so they follow the variant. The skirt's top is the same in both states. Crimped, the skirt's edge is pulled in narrower than its top; unused, it flares out wider.
+The inside diameter is the shell's inside at the skirt's top. It is set by the bottle finish the cap fits, so the 26 mm cap fits the [beer bottle](beer-bottle.md)'s crown finish, and the 29 mm cap fits the larger finish on some wine and beer bottles, like the beer bottle's Belgian 750 ml, which more often takes a cork. The skirt top and crimped diameters are shares of it, so they follow the variant. The skirt's top is the same in both states. Crimped, the skirt's edge is pulled in narrower than its top; unused, it flares out wider.
 
 A loose cap lies top up or top down about as often, so its inside is seen and modeled. The inner face follows the outside, one sheet in. The liner is seen only from below.
 
@@ -80,7 +80,7 @@ The steel is tinplate or chrome-coated, lacquered and printed. It ages as painte
 - Bent: the opener lifts the back, the side the print's top points to, so the fold faces the hero angle and the print on the lifted part tilts toward it. The cap folds up across a line a third of the way in from that edge, by the shared lists' angle, and the flutes on that side splay out to the uncrimped diameter. The print stays.
 - Flattened: stepped on or run over, the skirt is pressed out into a flat frilled ring, as flat and wide as the shared lists say. The frill is in the outline: a point at each of the 21 flutes, so it doesn't read as an octagon. By estimate that is about 150 triangles, inside the damaged budget. The top stays flat and its print shows.
 - Unused is a new cap that never went on a bottle. It is never bent. Found loose in a brewery or bottling plant; a box of them is the pile builder's.
-- On a sealed bottle the cap is part of the bottle's model, crimped over its lip. This spec gives its size and look.
+- On a sealed bottle the cap is part of the bottle's model, crimped over its lip. This spec gives its size and look. Under a foil wrap or a wax dip the bottle's spec says how much of it shows.
 
 ## References
 
