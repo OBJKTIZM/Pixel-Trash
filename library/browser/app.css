@@ -375,7 +375,9 @@ a {
 
 
 /* ---------- The gallery ----------
-   Browsing, it holds every group, one after another, and loops. Space, not a line, separates two groups. */
+   Browsing, it holds every group, one after another, and loops. Two groups are no further apart than two
+   categories (the owner's asking, 2026-12-05: a bigger gap read as lost room); the list beside shows
+   the group. */
 
 .gallery {
   position: relative;
@@ -412,10 +414,6 @@ a {
 /* Beside the peek, the gallery's gutter on that side is the narrow gap between areas */
 .gallery:is(.under-peek, .beside-peek) .category {
   padding-right: var(--split);
-}
-
-.group-block {
-  padding-bottom: 16vh;
 }
 
 /* At the top of the gallery, a category's heading sits on the search's line. It stays there while its
