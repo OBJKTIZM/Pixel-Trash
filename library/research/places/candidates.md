@@ -6,30 +6,36 @@ A star on A means only Grok rated it (files starting `grok-`); Grok rates higher
 
 Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-kitchen.csv, grok-gas-station-outside.csv, grok-gas-station-pumps.csv, grok-gas-station-service-bay.csv, grok-gas-station-shop.csv, grok-highway-shoulder.csv, grok-highway-wreck.csv, grok-junkyard-office.csv, grok-junkyard-piles.csv, grok-junkyard-yard.csv, grok-supermarket-back-room.csv, grok-supermarket-office.csv, grok-supermarket-outside.csv, grok-supermarket-sales-floor.csv, grok-trailer-park-inside.csv, grok-trailer-park-outside.csv, trailer-park-bathroom.csv, trailer-park-common-areas.csv, trailer-park-inside.csv, trailer-park-kids-room.csv, trailer-park-kitchen.csv, trailer-park-laundry-and-utility.csv, trailer-park-living-room.csv, trailer-park-main-bedroom.csv, trailer-park-porch-and-yard.csv, trailer-park-sheds-and-carports.csv, trailer-park-under-and-around.csv
 
-1708 objects found: 1147 listed, 538 new, 21 hold, 2 drop.
+1663 objects found: 1175 listed, 460 new, 21 hold, 7 drop.
 
 | Score | A | R | S | V | Object | Status | Where | Places | Variants seen |
 |---|---|---|---|---|---|---|---|---|---|
-| 10 | 2 | 3 | 3 | 2 | food can | listed | Packaging / Food | 11 | coffee can; large; squat; tall |
+| 11 | 2 | 3 | 3 | 3 | food can | listed | Packaging / Food | 13 | canned food; coffee can; large; squat; tall |
+| 10 | 2 | 3 | 3 | 2 | filled trash bag | listed | Debris / Piles & bales | 15 | biohazard bag; trash bag |
+| 10 | 2 | 3 | 3 | 2 | blister pack | listed | Packaging / Products | 10 | fuse pack; zip tie pack |
 | 10 | 3 | 3 | 3 | 1 | sandbag | listed | Military / Fortifications | 10 |  |
 | 10 | 1 | 3 | 3 | 3 | light bulb | listed | Utilities / Electrical | 9 | globe; incandescent; led; spiral; standard |
 | 10 | 2 | 3 | 2 | 3 | mattress | listed | Furniture / Beds | 9 | crib; full; king; queen; twin |
 | 10 | 3 | 3 | 3 | 1 | shell casing | listed | Military / Ammo & supplies | 8 |  |
 | 10 | 2 | 3 | 3 | 2 | water jug | listed | Packaging / Drinks | 8 | five gallon; one gallon |
 | 10 | 3 | 3 | 2 | 2 | cardboard sign | listed | Public / Signs | 8 | cardboard; hand-painted sign; plywood |
-| 10 | 3* | 3 | 3 | 1 | dollar bill | new |  | 7 |  |
+| 10 | 3* | 3 | 2 | 2 | ID card | listed | Personal / Belongings | 8 | credit card; employee badge |
 | 10 | 2 | 3 | 3 | 2 | pill bottle | listed | Packaging / Products | 7 | prescription vial; wide vitamin bottle |
 | 10 | 1 | 3 | 3 | 3 | storage bin | listed | Containers / Crates | 7 | drawer unit; lidded; open; shoebox; stacking; under-bed |
 | 10 | 2 | 3 | 3 | 2 | toilet paper roll | listed | Personal / Bathroom | 7 | empty tube; single roll; wrapped multipack |
 | 10 | 2 | 3 | 3 | 2 | candle | listed | Household / Lamps | 6 | jar; pillar; taper; tea light |
 | 10 | 2 | 3 | 3 | 2 | cinder block | listed | Building / Masonry | 6 | cap block; full block; half block |
 | 10 | 2 | 3 | 3 | 2 | clothespin | listed | Household / Cleaning | 6 | peg; spring |
+| 10 | 2* | 3 | 3 | 2 | paper shopping bag | listed | Packaging / Bags & wraps | 6 | paper grocery bag; takeout bag |
+| 10 | 1 | 3 | 3 | 3 | shampoo bottle | listed | Packaging / Products | 6 | disc cap; flip cap; mouthwash style; toiletry bottle; upside-down |
+| 10 | 2* | 3 | 3 | 2 | soil bag | listed | Tools / Garden | 6 | mulch bag; salt bag |
 | 10 | 1 | 3 | 3 | 3 | wrench | listed | Tools / Hand tools | 6 | adjustable; open end; pipe; pipe wrench; torque wrench |
 | 10 | 2 | 3 | 2 | 3 | propane tank | listed | Tools / Energy | 6 | forklift; grill size; horizontal tank; hundred pound; twenty pound; upright cylinder |
 | 10 | 1 | 3 | 3 | 3 | dinner plate | listed | Household / Kitchenware | 5 | china; dinner; divided; enamel; melamine; side |
 | 10 | 2 | 3 | 3 | 2 | mason jar | listed | Packaging / Food | 5 | pint; quart |
 | 10 | 1 | 3 | 3 | 3 | towel | listed | Household / Linens | 5 | bath; beach; dish towel; hand; hand towel; washcloth |
-| 9 | 2 | 3 | 3 | 1 | filled trash bag | listed | Debris / Piles & bales | 14 | trash bag |
+| 9 | 1 | 3 | 3 | 2 | candy wrapper | listed | Packaging / Food | 14 | candy bar; food wrapper |
+| 9 | 1 | 3 | 3 | 2 | cardboard box | listed | Packaging / Shipping | 14 | shoebox; soda syrup box |
 | 9 | 2 | 3 | 2 | 2 | first aid kit | listed | Personal / Medical | 14 | box; soft pouch |
 | 9 | 2 | 3 | 2 | 2 | dumpster | listed | Containers / Trash cans | 12 | front load; rear load; slant top |
 | 9 | 2 | 3 | 3 | 1 | wood pallet | listed | Packaging / Shipping | 11 | pallet |
@@ -39,21 +45,21 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 9 | 2 | 3 | 2 | 2 | five-gallon bucket | listed | Containers / Crates | 10 | bucket; round; square |
 | 9 | 2 | 3 | 2 | 2 | flexible hose | listed | Utilities / Pipes | 10 | air hose; gas connector; supply line; washer hose |
 | 9 | 2 | 3 | 2 | 2 | planter box | listed | Tools / Garden | 10 | raised bed; window box |
+| 9 | 1 | 3 | 2 | 3 | tissue box | listed | Packaging / Products | 10 | cube; disposable glove box; face mask box; flat; hair net box |
 | 9 | 2 | 3 | 2 | 2 | wrecked car | hold | owner 2026-12-04: no whole vehicles for now; if they come back the name drops the damage (sorting rule 2) | 10 | coupe; hatchback; sedan; station wagon |
-| 9 | 2* | 3 | 3 | 1 | beer can | new |  | 9 |  |
+| 9 | 2 | 3 | 3 | 1 | AA battery | listed | Electronics / Cables | 9 | battery |
+| 9 | 2 | 3 | 3 | 1 | banknote | listed | Paper / Documents | 9 | dollar bill |
 | 9 | 2 | 3 | 3 | 1 | car tire | listed | Vehicles / Wheels | 9 | tire |
 | 9 | 1 | 3 | 3 | 2 | coin | listed | Personal / Belongings | 9 | quarter; token |
-| 9 | 2* | 3 | 3 | 1 | glass bottle | new |  | 9 |  |
 | 9 | 2 | 3 | 3 | 1 | glass shard | listed | Scrap / Fragments | 9 |  |
+| 9 | 1 | 3 | 3 | 2 | letter | listed | Paper / Mail | 9 | envelope; sealed; torn open |
 | 9 | 1 | 3 | 2 | 3 | faucet | listed | Utilities / Plumbing | 9 | hose bib; single handle; single lever; tub spout; two handle |
 | 9 | 2 | 3 | 2 | 2 | refrigerator | listed | Appliances / Large | 9 | bottom freezer; side by side; top freezer |
 | 9 | 2 | 3 | 2 | 2 | tabletop radio | listed | Electronics / Audio | 9 | hand crank; radio; transistor |
 | 9 | 2 | 3 | 2 | 2 | vending machine | listed | Electronics / Arcade | 9 | detergent; snack; soda |
 | 9 | 1 | 3 | 2 | 3 | wire shelf | listed | Furniture / Storage | 9 | boltless steel; chrome wire; metal shelf unit; plastic; plastic utility; steel; wall-mounted; wire |
-| 9 | 2* | 3 | 3 | 1 | canned food | new |  | 8 |  |
 | 9 | 2 | 3 | 3 | 1 | car battery | listed | Vehicles / Engine | 8 |  |
 | 9 | 2 | 3 | 3 | 1 | cloth rag | listed | Scrap / Fragments | 8 | shop rag |
-| 9 | 2* | 3 | 3 | 1 | food wrapper | new |  | 8 |  |
 | 9 | 1 | 3 | 3 | 2 | hardcover book | listed | Paper / Books | 8 | board book; picture book; textbook; yearbook |
 | 9 | 2* | 3 | 3 | 1 | paper scrap | listed | Scrap / Fragments | 8 | loose paper |
 | 9 | 2 | 3 | 3 | 1 | traffic cone | listed | Public / Roadwork | 8 |  |
@@ -64,36 +70,28 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 9 | 2 | 3 | 2 | 2 | can opener | listed | Appliances / Small | 8 | electric; manual |
 | 9 | 2 | 3 | 2 | 2 | lawn chair | listed | Furniture / Seating | 8 | chaise lounge; vinyl strap; webbed folding |
 | 9 | 2 | 3 | 2 | 2 | utility trailer | hold | owner 2026-12-04: no whole vehicles for now | 8 | cage sided; enclosed; flatbed; open |
-| 9 | 2 | 3 | 3 | 1 | AA battery | listed | Electronics / Cables | 7 |  |
 | 9 | 2 | 3 | 3 | 1 | can lid | listed | Scrap / Litter | 7 |  |
 | 9 | 2 | 3 | 3 | 1 | ceramic shard | listed | Scrap / Fragments | 7 |  |
 | 9 | 2 | 3 | 3 | 1 | diaper | listed | Household / Baby | 7 |  |
 | 9 | 1 | 3 | 3 | 2 | kitchen chair | listed | Furniture / Seating | 7 | chrome dinette; vinyl padded; wood |
-| 9 | 1 | 3 | 3 | 2 | letter | listed | Paper / Mail | 7 | sealed; torn open |
-| 9 | 2* | 3 | 3 | 1 | plastic bag | new |  | 7 |  |
-| 9 | 2* | 3 | 3 | 1 | plastic bottle | new |  | 7 |  |
 | 9 | 2 | 3 | 2 | 2 | clothes dryer | listed | Appliances / Large | 7 | electric; gas; single; stacked |
 | 9 | 2 | 3 | 2 | 2 | cooking pot | listed | Household / Kitchenware | 7 | dutch oven; saucepan; stock pot |
 | 9 | 2 | 3 | 2 | 2 | engine block | listed | Vehicles / Engine | 7 | car engine; inline four; inline six; v8 |
 | 9 | 2 | 3 | 2 | 2 | medicine bottle | listed | Packaging / Products | 7 | dropper bottle; round brown bottle; syrup bottle |
 | 9 | 2 | 3 | 2 | 2 | teddy bear | listed | Play / Toys | 7 | plush bunny; plush dog |
 | 9 | 2 | 3 | 2 | 2 | washing machine | listed | Appliances / Large | 7 | front load; stacked with dryer; top load |
-| 9 | 2* | 3 | 3 | 1 | battery | new |  | 6 |  |
-| 9 | 2 | 3 | 3 | 1 | blister pack | listed | Packaging / Products | 6 |  |
 | 9 | 2* | 3 | 3 | 1 | bungee cord | listed | Building / Fasteners | 6 |  |
 | 9 | 1 | 3 | 3 | 2 | coat hanger | listed | Furniture / Displays | 6 | plastic; wire; wood |
 | 9 | 2 | 3 | 3 | 1 | cobweb | listed | Organic / Bones | 6 |  |
-| 9 | 2* | 3 | 3 | 1 | disposable cup | new |  | 6 |  |
 | 9 | 1 | 3 | 3 | 2 | drinking glass | listed | Household / Kitchenware | 6 | jelly jar glass; tumbler |
 | 9 | 2* | 3 | 3 | 1 | fence post | listed | Building / Wood | 6 |  |
 | 9 | 1 | 3 | 3 | 2 | flowerpot | listed | Tools / Garden | 6 | clay; plastic |
-| 9 | 2* | 3 | 3 | 1 | glass jar | new |  | 6 |  |
 | 9 | 2 | 3 | 3 | 1 | instant noodle cup | listed | Packaging / Food | 6 |  |
 | 9 | 2 | 3 | 3 | 1 | insulation clump | listed | Debris / Rubble | 6 |  |
 | 9 | 1 | 3 | 3 | 2 | paint can | listed | Containers / Chemicals | 6 | gallon; quart |
+| 9 | 2* | 3 | 3 | 1 | paper cup | listed | Packaging / Drinks | 6 | disposable cup |
 | 9 | 2 | 3 | 3 | 1 | plastic fragment | listed | Scrap / Fragments | 6 |  |
 | 9 | 2 | 3 | 3 | 1 | scrap pipe | listed | Scrap / Scrap metal | 6 | pipe |
-| 9 | 1 | 3 | 3 | 2 | shampoo bottle | listed | Packaging / Products | 6 | disc cap; flip cap; mouthwash style; upside-down |
 | 9 | 1 | 3 | 3 | 2 | sock | listed | Clothing / Accessories | 6 | ankle; crew; knee-high |
 | 9 | 1 | 3 | 3 | 2 | toy car | listed | Play / Toys | 6 | die-cast; pull-back; remote control |
 | 9 | 1 | 3 | 2 | 3 | bed frame | listed | Furniture / Beds | 6 | car shaped; four-poster; metal rail; platform; toddler; trundle; twin |
@@ -109,6 +107,7 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 9 | 2* | 3 | 3 | 1 | firewood log | new |  | 5 |  |
 | 9 | 1 | 3 | 3 | 2 | hair tie | listed | Clothing / Accessories | 5 | elastic; scrunchie |
 | 9 | 1 | 3 | 3 | 2 | holiday ornament | listed | Household / Decor | 5 | ball; figure |
+| 9 | 1 | 3 | 3 | 2 | ice cream tub | listed | Packaging / Food | 5 | dairy tub; deli container; ice cream carton |
 | 9 | 2 | 3 | 3 | 1 | mirror shard | listed | Scrap / Fragments | 5 |  |
 | 9 | 1 | 3 | 3 | 2 | screwdriver | listed | Tools / Hand tools | 5 | flat; phillips |
 | 9 | 1 | 3 | 3 | 2 | spoon | listed | Household / Kitchenware | 5 | soup spoon; teaspoon |
@@ -116,43 +115,43 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 9 | 3* | 3 | 2 | 1 | ammo box | new | maybe listed as Ammo & supplies: ammo can | 5 |  |
 | 9 | 2 | 3 | 2 | 2 | cabinet door | listed | Furniture / Storage | 5 | flat; raised panel |
 | 9 | 2 | 3 | 2 | 2 | copper pipe | listed | Utilities / Pipes | 5 | rigid; soft coil |
-| 9 | 3* | 3 | 2 | 1 | credit card | new |  | 5 |  |
 | 9 | 1 | 3 | 2 | 3 | shovel | listed | Tools / Garden | 5 | round point; snow; snow shovel; spade; square |
 | 9 | 2 | 3 | 2 | 2 | transmission | listed | Vehicles / Engine | 5 | automatic; manual |
 | 9 | 2 | 3 | 2 | 2 | wasp nest | listed | Organic / Bones | 5 | mud dauber nest; paper nest |
 | 9 | 2 | 3 | 2 | 2 | water heater | listed | Utilities / Plumbing | 5 | electric; gas |
 | 9 | 2 | 3 | 2 | 2 | wrecked motorcycle | hold | owner 2026-12-04: no whole vehicles for now; if they come back the name drops the damage (sorting rule 2) | 5 | cruiser; standard |
-| 8 | 1 | 3 | 3 | 1 | cardboard box | listed | Packaging / Shipping | 13 | shoebox |
+| 8 | 1 | 3 | 3 | 1 | beer bottle | listed | Packaging / Drinks | 13 | glass bottle |
 | 8 | 1 | 3 | 3 | 1 | cigarette butt | listed | Personal / Vices | 13 |  |
 | 8 | 2 | 3 | 2 | 1 | oil drum | listed | Containers / Drums | 12 | steel drum |
+| 8 | 1 | 3 | 3 | 1 | drink can | listed | Packaging / Drinks | 11 | beer can |
 | 8 | 2 | 3 | 2 | 1 | lockbox | listed | Electronics / Security | 11 | cash box |
 | 8 | 1 | 3 | 2 | 2 | microwave | listed | Appliances / Small | 11 | countertop; over the range |
 | 8 | 1 | 3 | 2 | 2 | toilet | listed | Utilities / Plumbing | 11 | one piece; two piece |
 | 8 | 1 | 3 | 2 | 2 | warning sign | listed | Public / Signs | 11 | diamond; square |
 | 8 | 1 | 3 | 3 | 1 | newspaper | listed | Paper / Books | 10 |  |
+| 8 | 1 | 3 | 3 | 1 | plastic drink bottle | listed | Packaging / Drinks | 10 | plastic bottle |
 | 8 | 1 | 3 | 2 | 2 | baseball cap | listed | Clothing / Headwear | 10 | fitted; trucker |
 | 8 | 1 | 3 | 2 | 2 | cooler | listed | Hobby / Camping | 10 | chest; hard; soft; wheeled |
 | 8 | 2 | 3 | 2 | 1 | disposable face mask | listed | Clothing / Workwear | 10 | child size |
 | 8 | 1 | 3 | 2 | 2 | push-button phone | listed | Electronics / Phones | 10 | desk; telephone; wall mounted |
 | 8 | 2* | 3 | 2 | 1 | trash can | new | maybe listed as Trash cans: wastebasket | 10 |  |
 | 8 | 1 | 3 | 3 | 1 | ashtray | listed | Personal / Vices | 9 |  |
-| 8 | 1 | 3 | 3 | 1 | beer bottle | listed | Packaging / Drinks | 9 |  |
-| 8 | 1 | 3 | 3 | 1 | candy wrapper | listed | Packaging / Food | 9 |  |
 | 8 | 1 | 3 | 3 | 1 | chip bag | listed | Packaging / Food | 9 |  |
 | 8 | 1 | 3 | 3 | 1 | cigarette pack | listed | Personal / Vices | 9 |  |
-| 8 | 1 | 3 | 3 | 1 | drink can | listed | Packaging / Drinks | 9 |  |
 | 8 | 1 | 3 | 3 | 1 | magazine | listed | Paper / Books | 9 |  |
 | 8 | 1 | 3 | 3 | 1 | milk crate | listed | Containers / Crates | 9 |  |
-| 8 | 1 | 3 | 3 | 1 | plastic drink bottle | listed | Packaging / Drinks | 9 |  |
+| 8 | 1 | 3 | 3 | 1 | plastic shopping bag | listed | Packaging / Bags & wraps | 9 | plastic bag |
 | 8 | 1 | 3 | 2 | 2 | broom | listed | Household / Cleaning | 9 | angle; corn; push |
 | 8 | 2* | 3 | 2 | 1 | canopy tent | new |  | 9 |  |
 | 8 | 2* | 3 | 2 | 1 | flag | new |  | 9 |  |
+| 8 | 1 | 3 | 2 | 2 | lotion pump bottle | listed | Packaging / Products | 9 | foam pump; hand sanitizer bottle; short hand soap pump; tall pump |
 | 8 | 1 | 3 | 2 | 2 | mop | listed | Household / Cleaning | 9 | flat; sponge; string |
 | 8 | 2 | 3 | 2 | 1 | plywood sheet | listed | Building / Wood | 9 |  |
 | 8 | 1 | 3 | 2 | 2 | spray bottle | listed | Packaging / Products | 9 | fine mist; pump; trigger |
 | 8 | 2 | 3 | 2 | 1 | tarp | listed | Hobby / Camping | 9 |  |
 | 8 | 1 | 3 | 2 | 2 | wall clock | listed | Household / Decor | 9 | cuckoo; starburst |
 | 8 | 2 | 3 | 1 | 2 | payphone | listed | Electronics / Phones | 9 | pedestal; wall mounted |
+| 8 | 1 | 3 | 3 | 1 | resealable bag | listed | Packaging / Bags & wraps | 8 | poncho pack |
 | 8 | 1 | 3 | 2 | 2 | bleach bottle | listed | Containers / Chemicals | 8 | drain cleaner bottle; handle jug |
 | 8 | 2 | 3 | 2 | 1 | clothing heap | listed | Debris / Piles & bales | 8 | clothing pile |
 | 8 | 2 | 3 | 2 | 1 | dead rat | listed | Organic / Carcasses | 8 |  |
@@ -163,13 +162,13 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 8 | 1 | 3 | 2 | 2 | headphones | listed | Electronics / Audio | 8 | earbuds; over-ear |
 | 8 | 2* | 3 | 2 | 1 | sofa | new | maybe listed as Seating: couch | 8 |  |
 | 8 | 2* | 3 | 2 | 1 | television | new |  | 8 |  |
-| 8 | 1 | 3 | 2 | 2 | tissue box | listed | Packaging / Products | 8 | cube; flat |
 | 8 | 1 | 3 | 2 | 2 | toolbox | listed | Tools / Hand tools | 8 | cantilever; metal; plastic |
 | 8 | 2 | 3 | 1 | 2 | wrecked pickup truck | hold | owner 2026-12-04: no whole vehicles for now; if they come back the name drops the damage (sorting rule 2) | 8 | extended cab; regular cab |
 | 8 | 1* | 3 | 3 | 1 | book | new |  | 7 |  |
 | 8 | 1 | 3 | 3 | 1 | fluorescent tube | listed | Utilities / Electrical | 7 |  |
+| 8 | 1 | 3 | 3 | 1 | jam jar | listed | Packaging / Food | 7 | glass jar |
 | 8 | 1 | 3 | 3 | 1 | mug | listed | Household / Kitchenware | 7 | travel |
-| 8 | 1 | 3 | 3 | 1 | plastic shopping bag | listed | Packaging / Bags & wraps | 7 |  |
+| 8 | 1 | 3 | 3 | 1 | sauce packet | listed | Packaging / Tableware | 7 | condiment packet |
 | 8 | 2 | 3 | 2 | 1 | baby bottle | listed | Household / Baby | 7 |  |
 | 8 | 1 | 3 | 2 | 2 | bathroom sink | listed | Utilities / Plumbing | 7 | drop-in; molded top |
 | 8 | 1 | 3 | 2 | 2 | car jack | listed | Tools / Hand tools | 7 | bottle jack; floor jack; scissor jack |
@@ -180,6 +179,7 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 8 | 1 | 3 | 2 | 2 | dustpan | listed | Household / Cleaning | 7 | long handle; short |
 | 8 | 1 | 3 | 2 | 2 | eyeglasses | listed | Personal / Belongings | 7 | plastic frame; wire frame |
 | 8 | 1 | 3 | 2 | 2 | filing cabinet | listed | Furniture / Storage | 7 | four drawer; two drawer |
+| 8 | 2 | 3 | 2 | 1 | flour sack | listed | Packaging / Food | 7 | food sack |
 | 8 | 1 | 3 | 2 | 2 | gas cylinder | listed | Containers / Drums | 7 | acetylene; oxygen |
 | 8 | 1 | 3 | 2 | 2 | hammer | listed | Tools / Hand tools | 7 | ball peen; claw |
 | 8 | 2 | 3 | 2 | 1 | handwritten note | listed | Paper / Documents | 7 |  |
@@ -193,6 +193,7 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 8 | 2* | 3 | 2 | 1 | security camera | listed | Electronics / Security | 7 |  |
 | 8 | 2 | 3 | 2 | 1 | sheet metal panel | listed | Building / Metal | 7 | sheet metal |
 | 8 | 1 | 3 | 2 | 2 | smoke detector | listed | Utilities / Electrical | 7 | carbon monoxide; smoke |
+| 8 | 1 | 3 | 2 | 2 | soap box | listed | Packaging / Products | 7 | bandage box; condom box |
 | 8 | 2 | 3 | 2 | 1 | stripped wire tangle | listed | Scrap / Scrap metal | 7 |  |
 | 8 | 1 | 3 | 2 | 2 | toilet seat | listed | Utilities / Plumbing | 7 | elongated; padded; raised; round |
 | 8 | 1 | 3 | 2 | 2 | wallet | listed | Personal / Belongings | 7 | billfold; coin purse |
@@ -201,13 +202,14 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 8 | 2 | 3 | 1 | 2 | range | listed | Appliances / Large | 7 | electric coil; gas; kitchen range; smooth top |
 | 8 | 2 | 3 | 1 | 2 | stroller | listed | Vehicles / Bikes & carts | 7 | jogging; umbrella |
 | 8 | 1 | 3 | 3 | 1 | bottle cap | listed | Scrap / Litter | 6 |  |
-| 8 | 1 | 3 | 3 | 1 | cereal box | listed | Packaging / Food | 6 |  |
+| 8 | 1 | 3 | 3 | 1 | cereal box | listed | Packaging / Food | 6 | frozen food box |
 | 8 | 1 | 3 | 3 | 1 | cotton swab | listed | Personal / Bathroom | 6 |  |
 | 8 | 1 | 3 | 3 | 1 | egg carton | listed | Packaging / Food | 6 |  |
 | 8 | 1 | 3 | 3 | 1 | lottery ticket | listed | Paper / Mail | 6 |  |
 | 8 | 1 | 3 | 3 | 1 | milk carton | listed | Packaging / Drinks | 6 |  |
 | 8 | 1 | 3 | 3 | 1 | paper towel roll | listed | Household / Cleaning | 6 |  |
 | 8 | 1 | 3 | 3 | 1 | photograph | listed | Personal / Belongings | 6 |  |
+| 8 | 1 | 3 | 3 | 1 | pocket lighter | listed | Personal / Vices | 6 | lighter |
 | 8 | 1 | 3 | 2 | 2 | balloon | listed | Household / Decor | 6 | foil; latex |
 | 8 | 1 | 3 | 2 | 2 | bandage | listed | Personal / Medical | 6 | adhesive strip; elastic wrap; roll |
 | 8 | 2* | 3 | 2 | 1 | barbecue grill | new |  | 6 |  |
@@ -236,7 +238,6 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 8 | 1 | 3 | 2 | 2 | ladder | listed | Tools / Hand tools | 6 | extension; straight |
 | 8 | 2 | 3 | 2 | 1 | license plate | listed | Public / Signs | 6 |  |
 | 8 | 2 | 3 | 2 | 1 | loose drawer | listed | Furniture / Storage | 6 |  |
-| 8 | 1 | 3 | 2 | 2 | lotion pump bottle | listed | Packaging / Products | 6 | foam pump; short hand soap pump; tall pump |
 | 8 | 2* | 3 | 2 | 1 | oil dry pile | listed | Debris / Piles & bales | 6 |  |
 | 8 | 1 | 3 | 2 | 2 | perfume bottle | listed | Packaging / Products | 6 | splash; spray |
 | 8 | 2 | 3 | 2 | 1 | plastic drum | listed | Containers / Drums | 6 |  |
@@ -267,7 +268,6 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 8 | 2 | 3 | 1 | 2 | wrecked van | hold | owner 2026-12-04: no whole vehicles for now; if they come back the name drops the damage (sorting rule 2) | 6 | minivan; panel van |
 | 8 | 1 | 3 | 3 | 1 | bolt | listed | Building / Fasteners | 5 |  |
 | 8 | 1 | 3 | 3 | 1 | brick | listed | Building / Masonry | 5 |  |
-| 8 | 1* | 3 | 3 | 1 | candy bar | new |  | 5 |  |
 | 8 | 1 | 3 | 3 | 1 | comic book | listed | Paper / Books | 5 |  |
 | 8 | 1 | 3 | 3 | 1 | compact disc | listed | Electronics / Audio | 5 |  |
 | 8 | 1 | 3 | 3 | 1 | crayon | listed | Hobby / Crafts | 5 |  |
@@ -283,20 +283,17 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 8 | 1 | 3 | 3 | 1 | paper napkin | listed | Packaging / Tableware | 5 |  |
 | 8 | 1 | 3 | 3 | 1 | paperback book | listed | Paper / Books | 5 |  |
 | 8 | 1 | 3 | 3 | 1 | playing card | listed | Personal / Vices | 5 |  |
-| 8 | 1 | 3 | 3 | 1 | resealable bag | listed | Packaging / Bags & wraps | 5 |  |
-| 8 | 1 | 3 | 3 | 1 | sauce packet | listed | Packaging / Tableware | 5 |  |
 | 8 | 1 | 3 | 3 | 1 | screw | listed | Building / Fasteners | 5 |  |
 | 8 | 1 | 3 | 3 | 1 | split log | listed | Building / Wood | 5 |  |
 | 8 | 1 | 3 | 3 | 1 | squeeze bottle | listed | Packaging / Food | 5 |  |
 | 8 | 1 | 3 | 3 | 1 | table fork | listed | Household / Kitchenware | 5 |  |
 | 8 | 1 | 3 | 3 | 1 | trading card | listed | Hobby / Collectibles | 5 |  |
 | 8 | 1 | 3 | 3 | 1 | two-by-four | listed | Building / Wood | 5 |  |
-| 8 | 1 | 3 | 3 | 1 | VHS tape | listed | Electronics / Audio | 5 |  |
-| 8 | 2 | 3 | 2 | 1 | ammo magazine | listed | Military / Ammo & supplies | 5 |  |
+| 8 | 1 | 3 | 3 | 1 | VHS tape | listed | Electronics / Audio | 5 | videotape |
+| 8 | 2 | 3 | 2 | 1 | ammo magazine | listed | Military / Ammo & supplies | 5 | empty magazine |
 | 8 | 2 | 3 | 2 | 1 | animal skull | listed | Organic / Bones | 5 |  |
 | 8 | 1 | 3 | 2 | 2 | axe | listed | Tools / Hand tools | 5 | felling; hatchet |
 | 8 | 2 | 3 | 2 | 1 | axle | listed | Vehicles / Engine | 5 |  |
-| 8 | 2 | 3 | 2 | 1 | banknote | listed | Paper / Documents | 5 |  |
 | 8 | 2* | 3 | 2 | 1 | banner | new |  | 5 |  |
 | 8 | 2 | 3 | 2 | 1 | barbed wire coil | listed | Building / Fences | 5 |  |
 | 8 | 2* | 3 | 2 | 1 | bollard | listed | Public / Street furniture | 5 |  |
@@ -320,9 +317,6 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 8 | 2 | 3 | 2 | 1 | duct tape roll | listed | Building / Fasteners | 5 |  |
 | 8 | 2* | 3 | 2 | 1 | emergency light | new |  | 5 |  |
 | 8 | 1 | 3 | 2 | 2 | flexible duct | listed | Utilities / Pipes | 5 | foil; vinyl |
-| 8 | 2 | 3 | 2 | 1 | flour sack | listed | Packaging / Food | 5 |  |
-| 8 | 2* | 3 | 2 | 1 | food sack | new | maybe listed as Food: flour sack | 5 |  |
-| 8 | 2* | 3 | 2 | 1 | hand sanitizer bottle | new |  | 5 |  |
 | 8 | 2 | 3 | 2 | 1 | hood | listed | Vehicles / Body | 5 | car hood |
 | 8 | 1 | 3 | 2 | 2 | hoodie | listed | Clothing / Garments | 5 | pullover; zip-up |
 | 8 | 1 | 3 | 2 | 2 | iron railing | listed | Building / Fences | 5 | stair; straight |
@@ -337,6 +331,7 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 8 | 1 | 3 | 2 | 2 | notebook | listed | Paper / Office | 5 | composition; diary; spiral |
 | 8 | 2 | 3 | 2 | 1 | oil lamp | listed | Household / Lamps | 5 |  |
 | 8 | 1 | 3 | 2 | 2 | pillow | listed | Household / Linens | 5 | bed pillow; throw pillow |
+| 8 | 1 | 3 | 2 | 2 | plastic wrap roll | listed | Packaging / Bags & wraps | 5 | foil box; plastic wrap box |
 | 8 | 2 | 3 | 2 | 1 | propane camp cylinder | listed | Hobby / Camping | 5 |  |
 | 8 | 1 | 3 | 2 | 2 | purse | listed | Clothing / Luggage | 5 | clutch; shoulder bag |
 | 8 | 1 | 3 | 2 | 2 | quilt | listed | Household / Linens | 5 | comforter; patchwork |
@@ -379,18 +374,16 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 8 | 1 | 2 | 3 | 2 | hair clip | listed | Clothing / Accessories | 4 | barrette; bobby pin; claw; claw clip |
 | 8 | 1 | 2 | 3 | 2 | hair roller | listed | Personal / Bathroom | 4 | foam; hook and loop; hot roller |
 | 8 | 2 | 2 | 3 | 1 | metal fragment | listed | Scrap / Fragments | 4 |  |
-| 8 | 2* | 2 | 3 | 1 | mulch bag | new |  | 4 |  |
 | 8 | 2* | 2 | 3 | 1 | parking stop | new |  | 4 |  |
 | 8 | 1 | 2 | 3 | 2 | picture frame | listed | Household / Decor | 4 | tabletop; wall |
 | 8 | 2* | 2 | 3 | 1 | receipt | listed | Paper / Mail | 4 |  |
 | 8 | 1 | 2 | 3 | 2 | shower curtain ring | listed | Household / Linens | 4 | c hook; roller ball |
-| 8 | 2* | 2 | 3 | 1 | soil bag | new |  | 4 |  |
 | 8 | 1 | 2 | 3 | 2 | table knife | listed | Household / Kitchenware | 4 | butter knife; steak knife |
 | 8 | 2* | 2 | 3 | 1 | time card | new |  | 4 |  |
 | 8 | 2 | 2 | 2 | 2 | animal trap | listed | Hobby / Hunting & fishing | 4 | cage trap; snare |
 | 8 | 3 | 2 | 2 | 1 | can stove | hold | owner 2026-12-04: no survivor-built things yet | 4 |  |
-| 8 | 3* | 2 | 2 | 1 | dead bird | new |  | 4 |  |
-| 8 | 3* | 2 | 2 | 1 | empty magazine | new |  | 4 |  |
+| 8 | 3* | 2 | 2 | 1 | dead pigeon | listed | Organic / Carcasses | 4 | dead bird |
+| 8 | 2* | 2 | 2 | 2 | gravel heap | listed | Debris / Rubble | 4 | gravel pile; salt pile; sand pile |
 | 8 | 3 | 2 | 2 | 1 | roadside cross | listed | Public / Memorials | 4 |  |
 | 8 | 3 | 2 | 2 | 1 | tin can alarm line | hold | owner 2026-12-04: no survivor-built things yet | 4 |  |
 | 8 | 2* | 2 | 3 | 1 | aluminum pan | new |  | 3 |  |
@@ -398,25 +391,24 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 8 | 2* | 2 | 3 | 1 | cart wheel | new |  | 3 |  |
 | 8 | 2* | 2 | 3 | 1 | counter stool | new |  | 3 |  |
 | 8 | 1 | 2 | 3 | 2 | fuse | listed | Utilities / Electrical | 3 | cartridge; screw-in |
-| 8 | 2* | 2 | 3 | 1 | ice cream carton | new |  | 3 |  |
 | 8 | 2* | 2 | 3 | 1 | laminated menu | new |  | 3 |  |
 | 8 | 1 | 2 | 3 | 2 | leveling jack | listed | Building / Structures | 3 | screw jack; steel pier |
 | 8 | 1 | 2 | 3 | 2 | lot number marker | listed | Public / Signs | 3 | plate; post |
 | 8 | 1 | 2 | 3 | 2 | mobile home skirting | listed | Building / Structures | 3 | access panel; faux stone panel; metal panel; vinyl panel |
-| 8 | 2* | 2 | 3 | 1 | road flare | new |  | 3 |  |
+| 8 | 2* | 2 | 3 | 1 | signal flare | listed | Military / Ammo & supplies | 3 | road flare |
 | 8 | 2* | 2 | 3 | 1 | snow stake | new |  | 3 |  |
 | 8 | 1 | 2 | 3 | 2 | toy train track | listed | Play / Toys | 3 | curved; straight |
 | 8 | 2* | 2 | 3 | 1 | utility marker | new |  | 3 |  |
 | 8 | 3* | 2 | 2 | 1 | animal skeleton | listed | Organic / Bones | 3 |  |
 | 8 | 3* | 2 | 2 | 1 | can alarm | new |  | 3 |  |
-| 8 | 2* | 2 | 3 | 1 | deli container | new |  | 2 |  |
 | 8 | 2* | 2 | 3 | 1 | delineator post | new |  | 2 |  |
 | 8 | 1 | 2 | 3 | 2 | ground anchor | listed | Building / Structures | 2 | auger anchor; slab anchor |
-| 8 | 2* | 2 | 3 | 1 | meat tray | new |  | 2 |  |
+| 8 | 2* | 2 | 3 | 1 | meat tray | listed | Packaging / Food | 2 |  |
 | 8 | 1 | 2 | 3 | 2 | pier pad | listed | Building / Masonry | 2 | concrete; plastic |
 | 7 | 1 | 3 | 2 | 1 | fire extinguisher | listed | Tools / Hand tools | 13 |  |
 | 7 | 2 | 3 | 1 | 1 | portable generator | listed | Tools / Energy | 11 |  |
 | 7 | 1 | 3 | 2 | 1 | office chair | listed | Furniture / Seating | 10 |  |
+| 7 | 1 | 3 | 2 | 1 | scouring powder can | listed | Packaging / Products | 10 | salt box |
 | 7 | 1 | 3 | 2 | 1 | work boot | listed | Clothing / Shoes | 10 | shoe |
 | 7 | 1 | 3 | 2 | 1 | key ring | listed | Personal / Belongings | 9 |  |
 | 7 | 1 | 3 | 2 | 1 | string lights | listed | Household / Lamps | 9 |  |
@@ -434,6 +426,7 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 7 | 1 | 3 | 2 | 1 | utility pedestal | listed | Utilities / Outdoor | 8 |  |
 | 7 | 1 | 3 | 2 | 1 | wet floor sign | listed | Household / Cleaning | 8 |  |
 | 7 | 1 | 3 | 2 | 1 | window air conditioner | listed | Appliances / Climate | 8 |  |
+| 7 | 1 | 3 | 2 | 1 | wipes tub | listed | Packaging / Products | 8 | wet wipe pack |
 | 7 | 1 | 3 | 1 | 2 | breaker box | listed | Utilities / Electrical | 8 | fuse box; main panel; subpanel |
 | 7 | 1 | 3 | 1 | 2 | coat rack | listed | Furniture / Storage | 8 | standing; wall hook rail; wall-mounted hook rail |
 | 7 | 1 | 3 | 1 | 2 | mop bucket | listed | Household / Cleaning | 8 | plain; with wringer |
@@ -452,11 +445,11 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 7 | 1 | 3 | 2 | 1 | flip-flop | listed | Clothing / Shoes | 7 |  |
 | 7 | 1 | 3 | 2 | 1 | ledger | listed | Paper / Documents | 7 | ledger book |
 | 7 | 1 | 3 | 2 | 1 | mailbox | listed | Utilities / Outdoor | 7 |  |
+| 7 | 1* | 3 | 2 | 1 | matchbook | listed | Personal / Vices | 7 | rolling paper pack |
 | 7 | 1 | 3 | 2 | 1 | padlock | listed | Electronics / Security | 7 |  |
 | 7 | 1 | 3 | 2 | 1 | picnic table | listed | Furniture / Tables | 7 |  |
 | 7 | 1 | 3 | 2 | 1 | pizza box | listed | Packaging / Food | 7 |  |
 | 7 | 1 | 3 | 2 | 1 | recycling bin | listed | Containers / Trash cans | 7 |  |
-| 7 | 1 | 3 | 2 | 1 | scouring powder can | listed | Packaging / Products | 7 |  |
 | 7 | 1 | 3 | 2 | 1 | space heater | listed | Appliances / Climate | 7 |  |
 | 7 | 1 | 3 | 2 | 1 | stacking plastic chair | listed | Furniture / Seating | 7 |  |
 | 7 | 1 | 3 | 2 | 1 | toilet bowl cleaner bottle | listed | Packaging / Products | 7 |  |
@@ -544,7 +537,7 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 7 | 1 | 3 | 2 | 1 | crowbar | listed | Tools / Hand tools | 5 |  |
 | 7 | 1 | 3 | 2 | 1 | cutting board | listed | Household / Kitchenware | 5 |  |
 | 7 | 1 | 3 | 2 | 1 | dental floss container | listed | Personal / Bathroom | 5 |  |
-| 7 | 1 | 3 | 2 | 1 | detergent box | listed | Packaging / Products | 5 |  |
+| 7 | 1 | 3 | 2 | 1 | detergent box | listed | Packaging / Products | 5 | trash bag box |
 | 7 | 1* | 3 | 2 | 1 | display cooler | new |  | 5 |  |
 | 7 | 1 | 3 | 2 | 1 | doormat | listed | Household / Linens | 5 |  |
 | 7 | 1 | 3 | 2 | 1 | dress shoe | listed | Clothing / Shoes | 5 |  |
@@ -595,7 +588,6 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 7 | 1* | 3 | 2 | 1 | visitor chair | new |  | 5 |  |
 | 7 | 1 | 3 | 2 | 1 | watering can | listed | Tools / Garden | 5 |  |
 | 7 | 1 | 3 | 2 | 1 | window blind | listed | Building / Finishes | 5 |  |
-| 7 | 1 | 3 | 2 | 1 | wipes tub | listed | Packaging / Products | 5 |  |
 | 7 | 1 | 3 | 2 | 1 | yogurt cup | listed | Packaging / Food | 5 |  |
 | 7 | 2* | 3 | 1 | 1 | alarm keypad | listed | Electronics / Security | 5 |  |
 | 7 | 1 | 3 | 1 | 2 | area rug | listed | Household / Linens | 5 | rectangle; round |
@@ -650,7 +642,6 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 7 | 1* | 2 | 3 | 1 | clothes hanger | new | maybe listed as Displays: coat hanger | 4 |  |
 | 7 | 1 | 2 | 3 | 1 | clothing button | listed | Clothing / Accessories | 4 |  |
 | 7 | 1 | 2 | 3 | 1 | cotton ball | listed | Personal / Bathroom | 4 |  |
-| 7 | 1* | 2 | 3 | 1 | envelope | new |  | 4 |  |
 | 7 | 1 | 2 | 3 | 1 | figurine | listed | Hobby / Collectibles | 4 |  |
 | 7 | 1* | 2 | 3 | 1 | file folder | listed | Paper / Office | 4 |  |
 | 7 | 1 | 2 | 3 | 1 | food storage container | listed | Household / Kitchenware | 4 |  |
@@ -659,7 +650,6 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 7 | 1* | 2 | 3 | 1 | hotel pan | new |  | 4 |  |
 | 7 | 1 | 2 | 3 | 1 | jar lid | listed | Scrap / Litter | 4 |  |
 | 7 | 1 | 2 | 3 | 1 | jigsaw piece | listed | Play / Toys | 4 |  |
-| 7 | 1* | 2 | 3 | 1 | lighter | new |  | 4 |  |
 | 7 | 1 | 2 | 3 | 1 | marker | listed | Paper / Office | 4 |  |
 | 7 | 1 | 2 | 3 | 1 | nut | listed | Building / Fasteners | 4 |  |
 | 7 | 1* | 2 | 3 | 1 | parts bin | listed | Containers / Crates | 4 |  |
@@ -673,7 +663,6 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 7 | 1 | 2 | 3 | 1 | solar garden light | listed | Household / Lamps | 4 |  |
 | 7 | 1 | 2 | 3 | 1 | spice jar | listed | Packaging / Food | 4 |  |
 | 7 | 1 | 2 | 3 | 1 | twist tie | listed | Scrap / Litter | 4 |  |
-| 7 | 1* | 2 | 3 | 1 | videotape | new | maybe listed as Audio: vhs tape | 4 |  |
 | 7 | 1 | 2 | 3 | 1 | vinyl record | listed | Electronics / Audio | 4 |  |
 | 7 | 1 | 2 | 3 | 1 | zip tie | listed | Building / Fasteners | 4 |  |
 | 7 | 2 | 2 | 2 | 1 | above-ground pool panel | listed | Play / Playground | 4 |  |
@@ -703,15 +692,14 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 7 | 2* | 2 | 2 | 1 | dock light | new |  | 4 |  |
 | 7 | 2* | 2 | 2 | 1 | donation bin | listed | Public / Street furniture | 4 |  |
 | 7 | 2* | 2 | 2 | 1 | electric meter | new |  | 4 |  |
-| 7 | 2* | 2 | 2 | 1 | employee badge | new |  | 4 |  |
 | 7 | 2* | 2 | 2 | 1 | ev charger | new |  | 4 |  |
 | 7 | 2* | 2 | 2 | 1 | expanding file | new |  | 4 |  |
 | 7 | 1 | 2 | 2 | 2 | eyeglass case | listed | Personal / Belongings | 4 | hard clamshell; soft pouch |
-| 7 | 2* | 2 | 2 | 1 | face mask box | new |  | 4 |  |
 | 7 | 2* | 2 | 2 | 1 | fallen ceiling tile | new |  | 4 |  |
 | 7 | 2* | 2 | 2 | 1 | file box | listed | Paper / Documents | 4 |  |
 | 7 | 2* | 2 | 2 | 1 | flower pot | new |  | 4 |  |
 | 7 | 2 | 2 | 2 | 1 | flypaper strip | listed | Household / Cleaning | 4 |  |
+| 7 | 2* | 2 | 2 | 1 | folded map | listed | Paper / Documents | 4 | road map |
 | 7 | 2* | 2 | 2 | 1 | front bumper | listed | Vehicles / Body | 4 | bumper |
 | 7 | 1 | 2 | 2 | 2 | hairbrush | listed | Personal / Bathroom | 4 | paddle; round |
 | 7 | 2* | 2 | 2 | 1 | hand sanitizer stand | new |  | 4 |  |
@@ -741,18 +729,16 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 7 | 2* | 2 | 2 | 1 | newspaper box | new |  | 4 |  |
 | 7 | 1 | 2 | 2 | 2 | nightstand | listed | Furniture / Storage | 4 | one drawer; open shelf |
 | 7 | 2* | 2 | 2 | 1 | office partition | new |  | 4 |  |
-| 7 | 2* | 2 | 2 | 1 | parking pass | new |  | 4 |  |
+| 7 | 2* | 2 | 2 | 1 | parking ticket | listed | Paper / Mail | 4 | parking pass |
 | 7 | 1 | 2 | 2 | 2 | pencil sharpener | listed | Paper / Office | 4 | electric; handheld |
 | 7 | 2 | 2 | 2 | 1 | plastic sheeting | listed | Building / Finishes | 4 |  |
 | 7 | 2* | 2 | 2 | 1 | portable toilet | listed | Building / Structures | 4 |  |
 | 7 | 2* | 2 | 2 | 1 | potted plant | new |  | 4 |  |
 | 7 | 2 | 2 | 2 | 1 | radiator | listed | Vehicles / Engine | 4 | car radiator |
-| 7 | 2* | 2 | 2 | 1 | road map | new |  | 4 |  |
+| 7 | 2* | 2 | 2 | 1 | receipt book | listed | Paper / Office | 4 | guest check pad |
 | 7 | 2* | 2 | 2 | 1 | rug | new | maybe listed as Linens: area rug | 4 |  |
-| 7 | 2* | 2 | 2 | 1 | salt bag | new |  | 4 |  |
 | 7 | 2* | 2 | 2 | 1 | sandwich board | listed | Public / Signs | 4 |  |
 | 7 | 2* | 2 | 2 | 1 | semi trailer | new |  | 4 |  |
-| 7 | 2* | 2 | 2 | 1 | soda syrup box | new |  | 4 |  |
 | 7 | 2* | 2 | 2 | 1 | spill boom | new |  | 4 |  |
 | 7 | 2* | 2 | 2 | 1 | spill pallet | new |  | 4 |  |
 | 7 | 2* | 2 | 2 | 1 | standing mat | listed | Household / Linens | 4 |  |
@@ -790,17 +776,14 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 7 | 3* | 2 | 1 | 1 | wrecked police car | hold | owner 2026-12-04: no whole vehicles for now | 4 |  |
 | 7 | 1* | 2 | 3 | 1 | aisle sign | new |  | 3 |  |
 | 7 | 1* | 2 | 3 | 1 | checkout divider | new |  | 3 |  |
-| 7 | 1* | 2 | 3 | 1 | coin roll | new |  | 3 |  |
-| 7 | 1* | 2 | 3 | 1 | condiment packet | new |  | 3 |  |
-| 7 | 1* | 2 | 3 | 1 | dairy tub | new |  | 3 |  |
+| 7 | 1* | 2 | 3 | 1 | coin roll | listed | Paper / Documents | 3 |  |
 | 7 | 1 | 2 | 3 | 1 | fridge magnet | listed | Household / Decor | 3 |  |
 | 7 | 1* | 2 | 3 | 1 | gondola shelf | new |  | 3 |  |
 | 7 | 1* | 2 | 3 | 1 | greeting card | listed | Paper / Mail | 3 |  |
-| 7 | 1* | 2 | 3 | 1 | mesh produce bag | new |  | 3 |  |
+| 7 | 1* | 2 | 3 | 1 | mesh fruit bag | listed | Packaging / Bags & wraps | 3 | mesh produce bag |
 | 7 | 1* | 2 | 3 | 1 | pallet strap | new |  | 3 |  |
-| 7 | 1* | 2 | 3 | 1 | paper grocery bag | new |  | 3 |  |
 | 7 | 1* | 2 | 3 | 1 | saucer | new |  | 3 |  |
-| 7 | 1* | 2 | 3 | 1 | six pack carrier | new |  | 3 |  |
+| 7 | 1* | 2 | 3 | 1 | six pack carrier | listed | Packaging / Drinks | 3 |  |
 | 7 | 1* | 2 | 3 | 1 | socket | listed | Tools / Hand tools | 3 |  |
 | 7 | 1 | 2 | 3 | 1 | spark plug | listed | Vehicles / Engine | 3 |  |
 | 7 | 1 | 2 | 3 | 1 | wood shim | listed | Building / Wood | 3 |  |
@@ -817,7 +800,7 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 7 | 2* | 2 | 2 | 1 | card terminal | new | maybe listed as Security: card reader | 3 |  |
 | 7 | 2* | 2 | 2 | 1 | cargo box | new |  | 3 |  |
 | 7 | 2* | 2 | 2 | 1 | cargo net | new |  | 3 |  |
-| 7 | 2* | 2 | 2 | 1 | cargo spill | new |  | 3 |  |
+| 7 | 2* | 2 | 2 | 1 | cargo spill | drop | trash types 1-5 (2026-12-05): rule 5, a heap of other objects | 3 |  |
 | 7 | 2* | 2 | 2 | 1 | cart corral | new |  | 3 |  |
 | 7 | 2* | 2 | 2 | 1 | cart return sign | new |  | 3 |  |
 | 7 | 2* | 2 | 2 | 1 | catalytic converter | listed | Vehicles / Engine | 3 |  |
@@ -827,14 +810,14 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 7 | 2* | 2 | 2 | 1 | crushed metal cube | listed | Scrap / Scrap metal | 3 | crushed car cube |
 | 7 | 2* | 2 | 2 | 1 | crutches | new |  | 3 |  |
 | 7 | 2* | 2 | 2 | 1 | culvert marker | new |  | 3 |  |
+| 7 | 2* | 2 | 2 | 1 | cut flower bouquet | listed | Organic / Yard waste | 3 | flower bunch |
 | 7 | 2* | 2 | 2 | 1 | cut tree rack | new |  | 3 |  |
 | 7 | 2* | 2 | 2 | 1 | dash cam | new |  | 3 |  |
-| 7 | 2* | 2 | 2 | 1 | dead armadillo | new |  | 3 |  |
-| 7 | 2* | 2 | 2 | 1 | dead deer | new |  | 3 |  |
+| 7 | 2* | 2 | 2 | 1 | dead armadillo | listed | Organic / Carcasses | 3 |  |
 | 7 | 2* | 2 | 2 | 1 | deep fryer | listed | Appliances / Restaurant | 3 |  |
+| 7 | 2* | 2 | 2 | 1 | deer carcass | listed | Organic / Carcasses | 3 | dead deer |
 | 7 | 2* | 2 | 2 | 1 | diaper bag | new |  | 3 |  |
 | 7 | 2* | 2 | 2 | 1 | diner booth | new |  | 3 |  |
-| 7 | 2* | 2 | 2 | 1 | disposable glove box | new |  | 3 |  |
 | 7 | 2* | 2 | 2 | 1 | dog chain | new |  | 3 |  |
 | 7 | 2* | 2 | 2 | 1 | drain hose | new | maybe listed as Pipes: sewer hose | 3 |  |
 | 7 | 2* | 2 | 2 | 1 | driveshaft | listed | Vehicles / Engine | 3 |  |
@@ -844,7 +827,6 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 7 | 2* | 2 | 2 | 1 | fence roll | new |  | 3 |  |
 | 7 | 2* | 2 | 2 | 1 | fender | listed | Vehicles / Body | 3 |  |
 | 7 | 2* | 2 | 2 | 1 | fire ring | new |  | 3 |  |
-| 7 | 2* | 2 | 2 | 1 | flower bunch | new |  | 3 |  |
 | 7 | 2* | 2 | 2 | 1 | fly strip | new |  | 3 |  |
 | 7 | 2* | 2 | 2 | 1 | flyer box | new |  | 3 |  |
 | 7 | 2* | 2 | 2 | 1 | garage door panel | listed | Building / Doors & windows | 3 |  |
@@ -852,7 +834,6 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 7 | 2* | 2 | 2 | 1 | gas tank | listed | Vehicles / Engine | 3 | fuel tank |
 | 7 | 2* | 2 | 2 | 1 | glue trap | new |  | 3 |  |
 | 7 | 2* | 2 | 2 | 1 | golf bag | listed | Play / Sports | 3 |  |
-| 7 | 2* | 2 | 2 | 1 | hair net box | new |  | 3 |  |
 | 7 | 2* | 2 | 2 | 1 | hand winch | new |  | 3 |  |
 | 7 | 2* | 2 | 2 | 1 | handicap placard | new |  | 3 |  |
 | 7 | 2* | 2 | 2 | 1 | hazmat placard | new |  | 3 |  |
@@ -877,9 +858,7 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 7 | 2* | 2 | 2 | 1 | restaurant pager | new |  | 3 |  |
 | 7 | 2* | 2 | 2 | 1 | right of way marker | new |  | 3 |  |
 | 7 | 2* | 2 | 2 | 1 | roadside memorial | new | maybe listed as Memorials: roadside cross | 3 |  |
-| 7 | 2* | 2 | 2 | 1 | rotten produce | new |  | 3 |  |
-| 7 | 2* | 2 | 2 | 1 | salt box | new |  | 3 |  |
-| 7 | 2* | 2 | 2 | 1 | sand pile | new |  | 3 |  |
+| 7 | 2* | 2 | 2 | 1 | rotten produce | drop | trash types 1-5 (2026-12-05): rule 5 heap; rot is damage (rule 2) | 3 |  |
 | 7 | 1 | 2 | 2 | 2 | sawhorse | listed | Tools / Hand tools | 3 | folding plastic; wood |
 | 7 | 2* | 2 | 2 | 1 | self checkout | new |  | 3 |  |
 | 7 | 2* | 2 | 2 | 1 | shock absorber | listed | Vehicles / Engine | 3 |  |
@@ -897,11 +876,10 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 7 | 2* | 2 | 2 | 1 | table tent | new |  | 3 |  |
 | 7 | 2* | 2 | 2 | 1 | tackle box | listed | Hobby / Hunting & fishing | 3 |  |
 | 7 | 2* | 2 | 2 | 1 | taillight | listed | Vehicles / Body | 3 |  |
-| 7 | 2* | 2 | 2 | 1 | takeout bag | new |  | 3 |  |
 | 7 | 2* | 2 | 2 | 1 | thermos | new |  | 3 |  |
 | 7 | 2* | 2 | 2 | 1 | tip jar | new |  | 3 |  |
-| 7 | 2* | 2 | 2 | 1 | tire pile | new |  | 3 |  |
-| 7 | 2* | 2 | 2 | 1 | toner cartridge | new |  | 3 |  |
+| 7 | 2* | 2 | 2 | 1 | tire pile | drop | trash types 1-5 (2026-12-05): rule 5, a heap of other objects | 3 |  |
+| 7 | 2* | 2 | 2 | 1 | toner cartridge | listed | Electronics / Computers | 3 |  |
 | 7 | 2* | 2 | 2 | 1 | tow bar | new |  | 3 |  |
 | 7 | 2* | 2 | 2 | 1 | traffic counter | new |  | 3 |  |
 | 7 | 2* | 2 | 2 | 1 | trailer landing gear | new |  | 3 |  |
@@ -909,15 +887,14 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 7 | 2* | 2 | 2 | 1 | trunk lid | listed | Vehicles / Body | 3 |  |
 | 7 | 2* | 2 | 2 | 1 | vehicle mirror | new |  | 3 |  |
 | 7 | 2* | 2 | 2 | 1 | warning triangle | new |  | 3 |  |
-| 7 | 2* | 2 | 2 | 1 | watermelon | new |  | 3 |  |
+| 7 | 2* | 2 | 2 | 1 | watermelon rind | listed | Organic / Scraps | 3 | watermelon |
 | 7 | 2* | 2 | 2 | 1 | welding blanket | listed | Tools / Power tools | 3 |  |
 | 7 | 2* | 2 | 2 | 1 | windshield | listed | Vehicles / Body | 3 |  |
 | 7 | 2* | 2 | 2 | 1 | windshield sunshade | new |  | 3 |  |
 | 7 | 2* | 2 | 2 | 1 | wood cribbing | new |  | 3 |  |
-| 7 | 3* | 2 | 1 | 1 | dead dog | new |  | 3 |  |
+| 7 | 3* | 2 | 1 | 1 | dead dog | listed | Organic / Carcasses | 3 |  |
 | 7 | 2 | 2 | 1 | 2 | gun rack | listed | Furniture / Storage | 3 | rear window; wall |
 | 7 | 1 | 2 | 1 | 3 | hamper | listed | Containers / Crates | 3 | cloth; collapsible; lidded; plastic; wicker |
-| 7 | 1* | 2 | 3 | 1 | frozen food box | new |  | 2 |  |
 | 7 | 1* | 2 | 3 | 1 | oil filter | listed | Vehicles / Engine | 2 |  |
 | 7 | 1* | 2 | 3 | 1 | rebar | listed | Scrap / Scrap metal | 2 |  |
 | 7 | 1* | 2 | 3 | 1 | sheet pan | new |  | 2 |  |
@@ -925,7 +902,6 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 7 | 2* | 2 | 2 | 1 | air brake tank | new |  | 2 |  |
 | 7 | 2* | 2 | 2 | 1 | asphalt chunk | listed | Debris / Rubble | 2 |  |
 | 7 | 2* | 2 | 2 | 1 | billboard panel | listed | Public / Signs | 2 |  |
-| 7 | 2* | 2 | 2 | 1 | biohazard bag | new |  | 2 |  |
 | 7 | 2* | 2 | 2 | 1 | brake caliper | listed | Vehicles / Engine | 2 |  |
 | 7 | 2* | 2 | 2 | 1 | brake disc | listed | Vehicles / Engine | 2 | brake rotor |
 | 7 | 2* | 2 | 2 | 1 | brake drum | listed | Vehicles / Engine | 2 |  |
@@ -938,21 +914,20 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 7 | 2* | 2 | 2 | 1 | condiment caddy | new |  | 2 |  |
 | 7 | 2* | 2 | 2 | 1 | crash barrel | new |  | 2 |  |
 | 7 | 2* | 2 | 2 | 1 | dashboard | listed | Vehicles / Cabin | 2 |  |
-| 7 | 2* | 2 | 2 | 1 | deployed airbag | new |  | 2 |  |
+| 7 | 2* | 2 | 2 | 1 | deployed airbag | listed | Vehicles / Cabin | 2 |  |
 | 7 | 2* | 2 | 2 | 1 | driver logbook | new |  | 2 |  |
 | 7 | 2* | 2 | 2 | 1 | end terminal | new |  | 2 |  |
 | 7 | 2* | 2 | 2 | 1 | evidence marker | new |  | 2 |  |
 | 7 | 2* | 2 | 2 | 1 | farm jack | new |  | 2 |  |
+| 7 | 2* | 2 | 2 | 1 | feed sack | listed | Tools / Farm | 2 | seed bag |
 | 7 | 2* | 2 | 2 | 1 | fence charger | listed | Tools / Farm | 2 |  |
 | 7 | 2* | 2 | 2 | 1 | fryer basket | new |  | 2 |  |
 | 7 | 2* | 2 | 2 | 1 | gate remote | new |  | 2 |  |
 | 7 | 2* | 2 | 2 | 1 | gps unit | new |  | 2 |  |
-| 7 | 2* | 2 | 2 | 1 | grain spill | new |  | 2 |  |
-| 7 | 2* | 2 | 2 | 1 | gravel pile | new |  | 2 |  |
+| 7 | 2* | 2 | 2 | 1 | grain spill | drop | trash types 1-5 (2026-12-05): rule 5, a spread, not a lump | 2 |  |
 | 7 | 2* | 2 | 2 | 1 | grille | listed | Vehicles / Body | 2 |  |
 | 7 | 2* | 2 | 2 | 1 | guardrail section | new |  | 2 |  |
-| 7 | 2* | 2 | 2 | 1 | guest check pad | new |  | 2 |  |
-| 7 | 2* | 2 | 2 | 1 | illegal dump pile | new |  | 2 |  |
+| 7 | 2* | 2 | 2 | 1 | illegal dump pile | drop | trash types 1-5 (2026-12-05): rule 5, a heap of other objects | 2 |  |
 | 7 | 2* | 2 | 2 | 1 | ingredient bin | new |  | 2 |  |
 | 7 | 2* | 2 | 2 | 1 | inner tube | listed | Vehicles / Wheels | 2 |  |
 | 7 | 2* | 2 | 2 | 1 | jackhammer | new |  | 2 |  |
@@ -969,9 +944,7 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 7 | 2* | 2 | 2 | 1 | radar detector | new |  | 2 |  |
 | 7 | 2* | 2 | 2 | 1 | radiator hose | listed | Vehicles / Engine | 2 |  |
 | 7 | 2* | 2 | 2 | 1 | saddlebag | new |  | 2 |  |
-| 7 | 2* | 2 | 2 | 1 | salt pile | new |  | 2 |  |
 | 7 | 2* | 2 | 2 | 1 | seat belt | listed | Vehicles / Cabin | 2 |  |
-| 7 | 2* | 2 | 2 | 1 | seed bag | new |  | 2 |  |
 | 7 | 2* | 2 | 2 | 1 | sharps container | listed | Containers / Chemicals | 2 |  |
 | 7 | 1 | 2 | 2 | 2 | skirting vent | listed | Building / Structures | 2 | louvered; round |
 | 7 | 2* | 2 | 2 | 1 | slow moving emblem | new |  | 2 |  |
@@ -1036,8 +1009,6 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 6 | 1 | 3 | 1 | 1 | outdoor bulletin board | listed | Public / Street furniture | 5 |  |
 | 6 | 1* | 3 | 1 | 1 | photocopier | listed | Electronics / Computers | 5 |  |
 | 6 | 1 | 3 | 1 | 1 | pizza slice | listed | Organic / Scraps | 5 |  |
-| 6 | 1 | 3 | 1 | 1 | plastic wrap roll | listed | Packaging / Bags & wraps | 5 |  |
-| 6 | 1 | 3 | 1 | 1 | pocket lighter | listed | Personal / Vices | 5 |  |
 | 6 | 1* | 3 | 1 | 1 | pressure washer | listed | Appliances / Cleaners | 5 |  |
 | 6 | 1 | 3 | 1 | 1 | propane exchange cage | listed | Tools / Energy | 5 |  |
 | 6 | 1 | 3 | 1 | 1 | public ashtray | listed | Public / Street furniture | 5 |  |
@@ -1056,9 +1027,8 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 6 | 1 | 2 | 2 | 1 | adirondack chair | listed | Furniture / Seating | 4 |  |
 | 6 | 1* | 2 | 2 | 1 | air freshener | listed | Vehicles / Cabin | 4 |  |
 | 6 | 1 | 2 | 2 | 1 | baby bodysuit | listed | Clothing / Garments | 4 |  |
-| 6 | 1* | 2 | 2 | 1 | bakery box | new |  | 4 |  |
+| 6 | 1* | 2 | 2 | 1 | bakery box | listed | Packaging / Food | 4 |  |
 | 6 | 1 | 2 | 2 | 1 | baking sheet | listed | Household / Kitchenware | 4 |  |
-| 6 | 1* | 2 | 2 | 1 | bandage box | new |  | 4 |  |
 | 6 | 1 | 2 | 2 | 1 | bandana | listed | Clothing / Headwear | 4 |  |
 | 6 | 1 | 2 | 2 | 1 | bar of soap | listed | Personal / Bathroom | 4 |  |
 | 6 | 1* | 2 | 2 | 1 | barcode scanner | new |  | 4 |  |
@@ -1074,7 +1044,7 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 6 | 1* | 2 | 2 | 1 | carpet roll | listed | Building / Finishes | 4 |  |
 | 6 | 1* | 2 | 2 | 1 | cast iron radiator | listed | Appliances / Climate | 4 |  |
 | 6 | 1* | 2 | 2 | 1 | cement bag | listed | Building / Masonry | 4 |  |
-| 6 | 1* | 2 | 2 | 1 | chewing tobacco tin | new |  | 4 |  |
+| 6 | 1* | 2 | 2 | 1 | chewing tobacco tin | listed | Personal / Vices | 4 |  |
 | 6 | 1* | 2 | 2 | 1 | cigarette receptacle | new |  | 4 |  |
 | 6 | 1 | 2 | 2 | 1 | circuit breaker | listed | Utilities / Electrical | 4 |  |
 | 6 | 1* | 2 | 2 | 1 | coat | new | maybe listed as Garments: jacket | 4 |  |
@@ -1107,18 +1077,15 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 6 | 1 | 2 | 2 | 1 | hanging planter | listed | Tools / Garden | 4 |  |
 | 6 | 1 | 2 | 2 | 1 | heating element | listed | Tools / Machine parts | 4 |  |
 | 6 | 1 | 2 | 2 | 1 | hiking boot | listed | Clothing / Shoes | 4 |  |
-| 6 | 1 | 2 | 2 | 1 | ice cream tub | listed | Packaging / Food | 4 |  |
 | 6 | 1* | 2 | 2 | 1 | ice scraper | new |  | 4 |  |
 | 6 | 1* | 2 | 2 | 1 | impact wrench | listed | Tools / Power tools | 4 |  |
 | 6 | 1 | 2 | 2 | 1 | insulation roll | listed | Building / Finishes | 4 |  |
-| 6 | 1 | 2 | 2 | 1 | jam jar | listed | Packaging / Food | 4 |  |
 | 6 | 1 | 2 | 2 | 1 | laundry bag | listed | Household / Cleaning | 4 |  |
 | 6 | 1 | 2 | 2 | 1 | laundry cart | listed | Household / Cleaning | 4 |  |
 | 6 | 1* | 2 | 2 | 1 | legal pad | new |  | 4 |  |
 | 6 | 1* | 2 | 2 | 1 | letter tray | new |  | 4 |  |
 | 6 | 1 | 2 | 2 | 1 | lint clump | listed | Scrap / Litter | 4 |  |
 | 6 | 1 | 2 | 2 | 1 | log section | listed | Building / Wood | 4 |  |
-| 6 | 1* | 2 | 2 | 1 | matchbook | listed | Personal / Vices | 4 |  |
 | 6 | 1 | 2 | 2 | 1 | nail clippers | listed | Personal / Bathroom | 4 |  |
 | 6 | 1 | 2 | 2 | 1 | necklace | listed | Personal / Belongings | 4 |  |
 | 6 | 1 | 2 | 2 | 1 | nine-volt battery | listed | Electronics / Cables | 4 |  |
@@ -1154,7 +1121,6 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 6 | 1 | 2 | 2 | 1 | small engine | listed | Tools / Machine parts | 4 |  |
 | 6 | 1* | 2 | 2 | 1 | sneeze guard | new |  | 4 |  |
 | 6 | 1 | 2 | 2 | 1 | snow boot | listed | Clothing / Shoes | 4 |  |
-| 6 | 1 | 2 | 2 | 1 | soap box | listed | Packaging / Products | 4 |  |
 | 6 | 1 | 2 | 2 | 1 | spatula | listed | Household / Kitchenware | 4 |  |
 | 6 | 1* | 2 | 2 | 1 | spray gun | listed | Tools / Power tools | 4 |  |
 | 6 | 1 | 2 | 2 | 1 | sticky note | listed | Paper / Documents | 4 |  |
@@ -1167,7 +1133,6 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 6 | 1 | 2 | 2 | 1 | tie | listed | Clothing / Accessories | 4 |  |
 | 6 | 1 | 2 | 2 | 1 | tiki torch | listed | Household / Lamps | 4 |  |
 | 6 | 1 | 2 | 2 | 1 | tire planter | listed | Household / Garden decor | 4 |  |
-| 6 | 1* | 2 | 2 | 1 | toiletry bottle | new |  | 4 |  |
 | 6 | 1 | 2 | 2 | 1 | tomato cage | listed | Tools / Garden | 4 |  |
 | 6 | 1* | 2 | 2 | 1 | torque wrench | listed | Tools / Hand tools | 4 |  |
 | 6 | 1 | 2 | 2 | 1 | toy dinosaur | listed | Play / Toys | 4 |  |
@@ -1175,7 +1140,6 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 6 | 1 | 2 | 2 | 1 | utility lighter | listed | Tools / Hand tools | 4 |  |
 | 6 | 1 | 2 | 2 | 1 | vacuum bag | listed | Appliances / Cleaners | 4 |  |
 | 6 | 1 | 2 | 2 | 1 | wall plaque | listed | Household / Decor | 4 |  |
-| 6 | 1* | 2 | 2 | 1 | wet wipe pack | new |  | 4 |  |
 | 6 | 1 | 2 | 2 | 1 | whisk | listed | Household / Kitchenware | 4 |  |
 | 6 | 1 | 2 | 2 | 1 | wicker basket | listed | Containers / Crates | 4 |  |
 | 6 | 1 | 2 | 2 | 1 | wind chime | listed | Household / Garden decor | 4 |  |
@@ -1284,9 +1248,8 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 6 | 1* | 2 | 2 | 1 | bus cart | new |  | 3 |  |
 | 6 | 1 | 2 | 2 | 1 | casserole dish | listed | Household / Kitchenware | 3 |  |
 | 6 | 1* | 2 | 2 | 1 | checkout conveyor | new |  | 3 |  |
-| 6 | 1* | 2 | 2 | 1 | cigar box | new |  | 3 |  |
+| 6 | 1* | 2 | 2 | 1 | cigar box | listed | Personal / Vices | 3 |  |
 | 6 | 1* | 2 | 2 | 1 | condiment pump | new |  | 3 |  |
-| 6 | 1* | 2 | 2 | 1 | condom box | new |  | 3 |  |
 | 6 | 1* | 2 | 2 | 1 | cooling rack | new |  | 3 |  |
 | 6 | 1 | 2 | 2 | 1 | cowboy boot | listed | Clothing / Shoes | 3 |  |
 | 6 | 1 | 2 | 2 | 1 | creeper | listed | Tools / Hand tools | 3 |  |
@@ -1295,12 +1258,10 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 6 | 1* | 2 | 2 | 1 | date stamp | new |  | 3 |  |
 | 6 | 1* | 2 | 2 | 1 | desk blotter | new |  | 3 |  |
 | 6 | 1* | 2 | 2 | 1 | desk organizer | listed | Paper / Office | 3 |  |
-| 6 | 1* | 2 | 2 | 1 | diaper package | new |  | 3 |  |
-| 6 | 1* | 2 | 2 | 1 | drink pack | new |  | 3 |  |
+| 6 | 1* | 2 | 2 | 1 | diaper package | listed | Packaging / Products | 3 |  |
+| 6 | 1* | 2 | 2 | 1 | drink pack | listed | Packaging / Drinks | 3 |  |
 | 6 | 1* | 2 | 2 | 1 | endcap display | new |  | 3 |  |
-| 6 | 1* | 2 | 2 | 1 | foil box | new |  | 3 |  |
 | 6 | 1* | 2 | 2 | 1 | freezer case | new |  | 3 |  |
-| 6 | 1* | 2 | 2 | 1 | fuse pack | new |  | 3 |  |
 | 6 | 1 | 2 | 2 | 1 | game controller | listed | Play / Toys | 3 |  |
 | 6 | 1* | 2 | 2 | 1 | grease cartridge | listed | Containers / Chemicals | 3 |  |
 | 6 | 1* | 2 | 2 | 1 | grocery bag dispenser | new |  | 3 |  |
@@ -1321,7 +1282,7 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 6 | 1* | 2 | 2 | 1 | napkin dispenser | new |  | 3 |  |
 | 6 | 1* | 2 | 2 | 1 | nursery cart | new |  | 3 |  |
 | 6 | 1 | 2 | 2 | 1 | oven mitt | listed | Household / Linens | 3 |  |
-| 6 | 1* | 2 | 2 | 1 | packing peanut bag | new |  | 3 |  |
+| 6 | 1* | 2 | 2 | 1 | packing peanuts | listed | Packaging / Shipping | 3 | packing peanut bag |
 | 6 | 1* | 2 | 2 | 1 | paper ream | listed | Paper / Office | 3 |  |
 | 6 | 1* | 2 | 2 | 1 | parts catalog | listed | Paper / Books | 3 |  |
 | 6 | 1* | 2 | 2 | 1 | pen cup | new |  | 3 |  |
@@ -1329,16 +1290,12 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 6 | 1* | 2 | 2 | 1 | pie tin | new |  | 3 |  |
 | 6 | 1 | 2 | 2 | 1 | pinwheel | listed | Household / Garden decor | 3 |  |
 | 6 | 1 | 2 | 2 | 1 | plastic flamingo | listed | Household / Garden decor | 3 |  |
-| 6 | 1* | 2 | 2 | 1 | plastic wrap box | new |  | 3 |  |
 | 6 | 1* | 2 | 2 | 1 | pocket knife | new |  | 3 |  |
-| 6 | 1* | 2 | 2 | 1 | poncho pack | new |  | 3 |  |
 | 6 | 1* | 2 | 2 | 1 | prep table | new |  | 3 |  |
 | 6 | 1* | 2 | 2 | 1 | price gun | new |  | 3 |  |
 | 6 | 1* | 2 | 2 | 1 | produce bin | new |  | 3 |  |
 | 6 | 1* | 2 | 2 | 1 | produce scale | new |  | 3 |  |
 | 6 | 1* | 2 | 2 | 1 | promotional bin | new |  | 3 |  |
-| 6 | 1* | 2 | 2 | 1 | receipt book | listed | Paper / Office | 3 |  |
-| 6 | 1* | 2 | 2 | 1 | rolling paper pack | new |  | 3 |  |
 | 6 | 1 | 2 | 2 | 1 | scarf | listed | Clothing / Accessories | 3 |  |
 | 6 | 1 | 2 | 2 | 1 | shadow box | listed | Hobby / Collectibles | 3 |  |
 | 6 | 1* | 2 | 2 | 1 | shingle bundle | listed | Building / Metal | 3 |  |
@@ -1358,10 +1315,9 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 6 | 1 | 2 | 2 | 1 | vacuum storage bag | listed | Packaging / Bags & wraps | 3 |  |
 | 6 | 1* | 2 | 2 | 1 | washer fluid jug | listed | Containers / Chemicals | 3 |  |
 | 6 | 1* | 2 | 2 | 1 | window frame | listed | Building / Doors & windows | 3 |  |
-| 6 | 1* | 2 | 2 | 1 | windshield wiper blade | new |  | 3 |  |
+| 6 | 1* | 2 | 2 | 1 | windshield wiper blade | listed | Vehicles / Body | 3 |  |
 | 6 | 1* | 2 | 2 | 1 | wine rack | new |  | 3 |  |
 | 6 | 1 | 2 | 2 | 1 | yo-yo | listed | Play / Toys | 3 |  |
-| 6 | 1* | 2 | 2 | 1 | zip tie pack | new |  | 3 |  |
 | 6 | 1 | 2 | 1 | 2 | air fryer | listed | Appliances / Small | 3 | basket; oven style |
 | 6 | 2* | 2 | 1 | 1 | alignment machine | listed | Tools / Power tools | 3 |  |
 | 6 | 1 | 2 | 1 | 2 | baby gate | listed | Household / Baby | 3 | hardware mounted; pressure mounted |
@@ -1453,7 +1409,6 @@ Zone files: grok-diner-and-fast-food-dining-room.csv, grok-diner-and-fast-food-k
 | 6 | 1* | 2 | 2 | 1 | sundae dish | new |  | 2 |  |
 | 6 | 1* | 2 | 2 | 1 | tip tray | new |  | 2 |  |
 | 6 | 1* | 2 | 2 | 1 | tire pressure gauge | new |  | 2 |  |
-| 6 | 1* | 2 | 2 | 1 | trash bag box | new |  | 2 |  |
 | 6 | 1* | 2 | 2 | 1 | vent pipe | new |  | 2 |  |
 | 6 | 1* | 2 | 2 | 1 | waffle iron | listed | Appliances / Small | 2 |  |
 | 6 | 1* | 2 | 2 | 1 | wheel dolly | listed | Tools / Hand tools | 2 |  |

@@ -442,3 +442,81 @@ rubber stamp,add,Office,
 time clock,add,Office,
 adding machine,add,Computers,
 animal skeleton,add,Bones,
+six pack carrier,add,Drinks,"trash types 1-5 (2026-12-05): type 1, thrown away by design"
+drink pack,add,Drinks,"trash types 1-5 (2026-12-05): type 1, shrink-wrapped case"
+bakery box,add,Food,trash types 1-5 (2026-12-05): type 1
+meat tray,add,Food,"trash types 1-5 (2026-12-05): type 1, foam tray"
+diaper package,add,Products,trash types 1-5 (2026-12-05): type 1
+chewing tobacco tin,add,Vices,"trash types 1-5 (2026-12-05): type 1, flat round tin"
+cigar box,add,Vices,trash types 1-5 (2026-12-05): type 1
+coin roll,add,Documents,"trash types 1-5 (2026-12-05): type 2, small litter"
+toner cartridge,add,Computers,"trash types 1-5 (2026-12-05): type 3, used up"
+windshield wiper blade,add,Body,"trash types 1-5 (2026-12-05): type 3, worn out"
+deployed airbag,add,Cabin,"trash types 1-5 (2026-12-05): type 3, spent"
+dead dog,add,Carcasses,trash types 1-5 (2026-12-05): type 4
+dead armadillo,add,Carcasses,"trash types 1-5 (2026-12-05): type 4, roadside"
+soil bag,add,Garden,"trash types 1-5 (2026-12-05): type 5, filled sack"
+beer can,merge,drink can,trash types 1-5 (2026-12-05): gray test
+glass bottle,merge,beer bottle,trash types 1-5 (2026-12-05): gray test
+canned food,merge,food can,trash types 1-5 (2026-12-05): gray test
+food wrapper,merge,candy wrapper,trash types 1-5 (2026-12-05): gray test
+candy bar,merge,candy wrapper,trash types 1-5 (2026-12-05): gray test
+plastic bag,merge,plastic shopping bag,trash types 1-5 (2026-12-05): gray test
+plastic bottle,merge,plastic drink bottle,trash types 1-5 (2026-12-05): gray test
+disposable cup,merge,paper cup,trash types 1-5 (2026-12-05): gray test
+glass jar,merge,jam jar,trash types 1-5 (2026-12-05): gray test
+ice cream carton,merge,ice cream tub,trash types 1-5 (2026-12-05): gray test
+dairy tub,merge,ice cream tub,trash types 1-5 (2026-12-05): gray test
+deli container,merge,ice cream tub,trash types 1-5 (2026-12-05): gray test
+condiment packet,merge,sauce packet,trash types 1-5 (2026-12-05): gray test
+mesh produce bag,merge,mesh fruit bag,trash types 1-5 (2026-12-05): gray test
+paper grocery bag,merge,paper shopping bag,trash types 1-5 (2026-12-05): gray test
+takeout bag,merge,paper shopping bag,trash types 1-5 (2026-12-05): gray test
+soda syrup box,merge,cardboard box,trash types 1-5 (2026-12-05): gray test
+frozen food box,merge,cereal box,trash types 1-5 (2026-12-05): gray test
+packing peanut bag,merge,packing peanuts,trash types 1-5 (2026-12-05): gray test
+foil box,merge,plastic wrap roll,trash types 1-5 (2026-12-05): gray test
+plastic wrap box,merge,plastic wrap roll,trash types 1-5 (2026-12-05): gray test
+trash bag box,merge,detergent box,trash types 1-5 (2026-12-05): gray test
+wet wipe pack,merge,wipes tub,trash types 1-5 (2026-12-05): gray test
+disposable glove box,merge,tissue box,trash types 1-5 (2026-12-05): gray test
+face mask box,merge,tissue box,trash types 1-5 (2026-12-05): gray test
+hair net box,merge,tissue box,trash types 1-5 (2026-12-05): gray test
+bandage box,merge,soap box,trash types 1-5 (2026-12-05): gray test
+condom box,merge,soap box,trash types 1-5 (2026-12-05): gray test
+zip tie pack,merge,blister pack,trash types 1-5 (2026-12-05): gray test
+fuse pack,merge,blister pack,trash types 1-5 (2026-12-05): gray test
+rolling paper pack,merge,matchbook,trash types 1-5 (2026-12-05): gray test
+poncho pack,merge,resealable bag,trash types 1-5 (2026-12-05): gray test
+toiletry bottle,merge,shampoo bottle,trash types 1-5 (2026-12-05): gray test
+hand sanitizer bottle,merge,lotion pump bottle,trash types 1-5 (2026-12-05): gray test
+salt box,merge,scouring powder can,trash types 1-5 (2026-12-05): gray test
+dollar bill,merge,banknote,trash types 1-5 (2026-12-05): gray test
+credit card,merge,ID card,trash types 1-5 (2026-12-05): gray test
+employee badge,merge,ID card,trash types 1-5 (2026-12-05): gray test
+parking pass,merge,parking ticket,trash types 1-5 (2026-12-05): gray test
+guest check pad,merge,receipt book,trash types 1-5 (2026-12-05): gray test
+envelope,merge,letter,trash types 1-5 (2026-12-05): gray test
+road map,merge,folded map,trash types 1-5 (2026-12-05): gray test
+videotape,merge,VHS tape,trash types 1-5 (2026-12-05): gray test
+empty magazine,merge,ammo magazine,trash types 1-5 (2026-12-05): gray test
+road flare,merge,signal flare,trash types 1-5 (2026-12-05): gray test
+battery,merge,AA battery,trash types 1-5 (2026-12-05): gray test
+lighter,merge,pocket lighter,trash types 1-5 (2026-12-05): gray test
+dead bird,merge,dead pigeon,trash types 1-5 (2026-12-05): gray test
+dead deer,merge,deer carcass,trash types 1-5 (2026-12-05): gray test
+flower bunch,merge,cut flower bouquet,trash types 1-5 (2026-12-05): gray test
+biohazard bag,merge,filled trash bag,trash types 1-5 (2026-12-05): gray test
+seed bag,merge,feed sack,trash types 1-5 (2026-12-05): gray test
+food sack,merge,flour sack,trash types 1-5 (2026-12-05): gray test
+mulch bag,merge,soil bag,trash types 1-5 (2026-12-05): gray test
+salt bag,merge,soil bag,trash types 1-5 (2026-12-05): gray test
+sand pile,merge,gravel heap,trash types 1-5 (2026-12-05): gray test
+gravel pile,merge,gravel heap,trash types 1-5 (2026-12-05): gray test
+salt pile,merge,gravel heap,trash types 1-5 (2026-12-05): gray test
+watermelon,merge,watermelon rind,trash types 1-5 (2026-12-05): the rind is what is left (rule 2)
+illegal dump pile,drop,,"trash types 1-5 (2026-12-05): rule 5, a heap of other objects"
+tire pile,drop,,"trash types 1-5 (2026-12-05): rule 5, a heap of other objects"
+cargo spill,drop,,"trash types 1-5 (2026-12-05): rule 5, a heap of other objects"
+grain spill,drop,,"trash types 1-5 (2026-12-05): rule 5, a spread, not a lump"
+rotten produce,drop,,trash types 1-5 (2026-12-05): rule 5 heap; rot is damage (rule 2)

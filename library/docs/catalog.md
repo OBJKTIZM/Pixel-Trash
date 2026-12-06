@@ -188,6 +188,19 @@ Rules 1–4 and 7 are proposed. Rules 5 and 6 were agreed on 2026-12-02.
 6. **No weapons.** Leftovers like casings, empty magazines and ammo boxes are in, and so are tools that can be used as weapons, like an axe or a bat. Working weapons are game items with their own needs, not trash.
 7. **Close calls don't need a debate.** Pick one group; tags and search cover the rest.
 
+## Trash types
+
+Agreed 2026-12-05. The groups sort by what an object is, so trash is spread across them: a cigarette butt sits in Vices and a used syringe in Medical. These types say how something became trash. Growing the list now favors types 1 to 5.
+
+1. **Thrown away by design:** made to be used once, like a drink can, chip bag or pizza box
+2. **Small litter:** bits that end up on the ground, like a bottle cap, receipt or lottery ticket
+3. **Used up:** the empty shell of something used, like a dead battery, shell casing or deployed airbag
+4. **Food and dead things:** what rots, like a banana peel, chicken bone or dead rat
+5. **Bagged and dumped:** waste gathered into one lump, like a filled trash bag or cardboard bale
+6. **Broken off and burnt:** pieces of something bigger, like a glass shard, rebar or charred timber. Still in the library, just not the focus.
+
+Everything else is junk: whole things that became trash only by being left behind, like a sofa or a TV. Whether the type becomes a tag is open.
+
 ## When to split a group
 
 A group splits when each half would hold at least 4 categories and the halves are modeled or used differently in a game. A group with fewer than 4 categories is thin, but it can stay when the setting needs it.
@@ -197,6 +210,7 @@ A group splits when each half would hold at least 4 categories and the halves ar
 - **Agreed 2026-12-02: 16 groups became 20.** Clothing and personal split into Clothing and Personal: cloth and small hard objects are modeled differently. Play and hobby split into Play and Hobby, and Collectibles moved from Household to Hobby. Scrap and debris split into Scrap and Debris, because wreckage and rubble are core to a post-apocalyptic setting. Military became its own group: it was one category before. Hard hats and hi-vis moved to Workwear under Clothing. All names were shortened.
 - **Agreed 2026-12-02: piles, weapons and small groups.** Piles split by how they are built (rule 5): tire stack, scrap heap and trash heap left the list. No weapons (rule 6). Paper and Organic grew to 4 categories, with Documents and Carcasses.
 - **Agreed 2026-12-04: no whole vehicles or survivor-built things for now.** Wrecked cars, vans, motorcycles and trailers, and things survivors made from trash, like a barrel stove, wait on hold in `research/places/gates.csv`. Vehicle parts stay in.
+- **Agreed 2026-12-05: trash types 1 to 5 come first.** See Trash types. Type 6 and junk stay in the library, but research and Grok batches add types 1 to 5 first.
 - **Agreed 2026-12-03: the edge of the library.** Props, not levels or gameplay, at any size (see What's in the library). The one-or-two-people rule is retired.
 
 ## Open questions

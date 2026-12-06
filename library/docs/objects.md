@@ -8,14 +8,14 @@ On 2026-12-02 the groups were regrouped into 20 (see Decisions in catalog.md). T
 
 Each object appears once, in one group. Tags and search cover everywhere else it might belong.
 
-From 2026-12-04 the list grows from [places.md](places.md), and candidates are ranked by [scoring.md](scoring.md) (proposed). The first 306 came from the trailer park's zones and rooms, and 55 more from Grok's gas station service bay and junkyard research; [candidates.md](../research/places/candidates.md) has their scores and the objects still on hold.
+From 2026-12-04 the list grows from [places.md](places.md), and candidates are ranked by [scoring.md](scoring.md) (proposed). The first 306 came from the trailer park's zones and rooms, 55 more from Grok's gas station service bay and junkyard research, and 14 trash-type ones from the rest of Grok's places (types 1 to 5 in [catalog.md](catalog.md)); [candidates.md](../research/places/candidates.md) has their scores and the objects still on hold.
 
 ## 1. Packaging
 
-- **Drinks:** drink can, plastic drink bottle, water jug, beer bottle, wine bottle, liquor bottle, paper cup, plastic cup, foam cup, juice box, juice pouch, milk carton
-- **Food:** chip bag, candy wrapper, pizza box, egg carton, food can, sardine tin, cereal box, jam jar, yogurt cup, takeout carton, burger clamshell, squeeze bottle, ice cream tub, bread bag, flour sack, instant noodle cup, mason jar, spice jar
+- **Drinks:** drink can, plastic drink bottle, water jug, beer bottle, wine bottle, liquor bottle, paper cup, plastic cup, foam cup, juice box, juice pouch, milk carton, drink pack, six pack carrier
+- **Food:** chip bag, candy wrapper, pizza box, egg carton, food can, sardine tin, cereal box, jam jar, yogurt cup, takeout carton, burger clamshell, squeeze bottle, ice cream tub, bread bag, flour sack, instant noodle cup, mason jar, spice jar, bakery box, meat tray
 - **Tableware:** paper plate, foam plate, plastic fork, plastic knife, plastic spoon, drinking straw, cup lid, stir stick, food tray, paper napkin, chopsticks, skewer, sauce packet
-- **Products:** aerosol can, spray bottle, detergent jug, dish soap bottle, shampoo bottle, lotion pump bottle, toothpaste tube, deodorant stick, pill bottle, blister pack, tissue box, makeup compact, soap box, cosmetic jar, detergent box, mascara tube, medicine bottle, nail polish bottle, perfume bottle, scouring powder can, toilet bowl cleaner bottle, wipes tub
+- **Products:** aerosol can, spray bottle, detergent jug, dish soap bottle, shampoo bottle, lotion pump bottle, toothpaste tube, deodorant stick, pill bottle, blister pack, tissue box, makeup compact, soap box, cosmetic jar, detergent box, mascara tube, medicine bottle, nail polish bottle, perfume bottle, scouring powder can, toilet bowl cleaner bottle, wipes tub, diaper package
 - **Bags & wraps:** plastic shopping bag, paper shopping bag, produce bag, resealable bag, plastic wrap roll, foil ball, foil tray, paper lunch bag, mesh fruit bag, six-pack ring, shrink wrap, ice bag, vacuum storage bag
 - **Shipping:** cardboard box, mailing tube, padded mailer, wood pallet, plastic pallet, foam packing block, packing peanuts, bubble sheet, packing tape roll, bulk sack, plastic strapping, cardboard sheet
 
@@ -23,14 +23,14 @@ From 2026-12-04 the list grows from [places.md](places.md), and candidates are r
 
 - **Books:** hardcover book, paperback book, newspaper, newspaper bundle, magazine, comic book, phone book, encyclopedia set, road atlas, coloring book, catalog, photo album, parts catalog
 - **Mail:** letter, postcard, bill, receipt, lottery ticket, event ticket, flyer, coupon sheet, business card, parking ticket, greeting card, shipping label, poster
-- **Documents:** folded map, blueprint roll, ledger, wall calendar, certificate, banknote, banknote bundle, handwritten note, sticky note, instruction manual, file box, medical chart, passport
+- **Documents:** folded map, blueprint roll, ledger, wall calendar, certificate, banknote, banknote bundle, handwritten note, sticky note, instruction manual, file box, medical chart, passport, coin roll
 - **Office:** pen, pencil, marker, stapler, tape dispenser, notebook, ring binder, file folder, clipboard, paper ream, scissors, ruler, calculator, desk organizer, globe, corkboard, eraser, glue stick, pencil case, pencil sharpener, receipt book, rubber stamp, time clock
 
 ## 3. Organic
 
 - **Scraps:** apple core, banana peel, pizza slice, bread loaf, chicken bone, corn cob, eggshell, orange peel, watermelon rind, french fries, hamburger, coffee grounds, potato
 - **Yard waste:** grass clippings pile, dead leaves, dead houseplant, cut branch, tree stump, shrub, pinecone, weed clump, holiday tree, pumpkin, cut flower bouquet, vine tangle, tumbleweed
-- **Carcasses:** dead rat, dead mouse, dead pigeon, dead seagull, dead fish, dead frog, dead snake, flattened roadkill, deer carcass, cattle carcass, dried hide, animal pelt, dead raccoon, dead cockroach
+- **Carcasses:** dead rat, dead mouse, dead pigeon, dead seagull, dead fish, dead frog, dead snake, flattened roadkill, deer carcass, cattle carcass, dried hide, animal pelt, dead raccoon, dead cockroach, dead armadillo, dead dog
 - **Bones:** animal skull, long bone, rib cage, antler, horn, feather, seashell, fish skeleton, bird nest, wasp nest, turtle shell, snake skin, rodent nest, cobweb, animal skeleton
 
 ## 4. Furniture
@@ -53,7 +53,7 @@ From 2026-12-04 the list grows from [places.md](places.md), and candidates are r
 ## 6. Electronics
 
 - **Screens:** CRT console TV, CRT tabletop TV, portable TV, rear-projection TV, flat-panel TV, CRT monitor, flat-panel monitor, film projector, video projector, projector screen, digital photo frame, remote control
-- **Computers:** desktop tower, laptop, computer keyboard, computer mouse, inkjet printer, laser printer, scanner, photocopier, paper shredder, typewriter, cash register, server rack, circuit board, hard drive, tablet computer, adding machine
+- **Computers:** desktop tower, laptop, computer keyboard, computer mouse, inkjet printer, laser printer, scanner, photocopier, paper shredder, typewriter, cash register, server rack, circuit board, hard drive, tablet computer, adding machine, toner cartridge
 - **Phones:** rotary phone, push-button phone, cordless phone, flip phone, smartphone, car phone, payphone, answering machine, fax machine, modem, two-way radio, CB radio, pager, telephone terminal box
 - **Audio:** tabletop radio, boombox, stereo receiver, floor speaker, bookshelf speaker, record player, vinyl record, cassette tape, VHS tape, compact disc, VCR, headphones, portable cassette player, car speaker, reel-to-reel deck, cable box, clock radio, DVD player, disc case, emergency radio
 - **Arcade:** arcade cabinet, pinball machine, jukebox, claw machine, slot machine, vending machine, gumball machine, kiddie ride, ball-roll lane, photo booth, coin changer, newspaper vending box
@@ -84,7 +84,7 @@ From 2026-12-04 the list grows from [places.md](places.md), and candidates are r
 
 - **Bathroom:** toothbrush, razor, hairbrush, comb, hair dryer, curling iron, nail clippers, bar of soap, toilet paper roll, lipstick, cotton swab, bathroom scale, shower caddy, tampon applicator, bath pouf, contact lens case, cotton ball, dental floss container, electric shaver, hair clipper, hair roller, hair straightener, makeup brush, nail file, shower cap, soap dish, toothbrush holder, tweezers
 - **Belongings:** key ring, wallet, eyeglasses, sunglasses, wristwatch, pocket watch, ring, necklace, photograph, ID card, umbrella, coin, pocket mirror, jewelry box, piggy bank, bracelet, earring, eyeglass case, trinket dish
-- **Vices:** cigarette butt, cigarette pack, cigar, ashtray, pocket lighter, matchbook, tobacco pipe, vape pen, shot glass, hip flask, playing card, dice, poker chip, rolling papers, matchbox
+- **Vices:** cigarette butt, cigarette pack, cigar, ashtray, pocket lighter, matchbook, tobacco pipe, vape pen, shot glass, hip flask, playing card, dice, poker chip, rolling papers, matchbox, chewing tobacco tin, cigar box
 - **Medical:** wheelchair, walker, crutch, cane, IV stand, syringe, bandage, thermometer, blood pressure cuff, oxygen tank, stretcher, prosthetic leg, hearing aid, first aid kit, pill organizer, CPAP machine, glucose meter, heating pad, hot water bottle, inhaler, shower chair, eyewash station
 
 ## 10. Military
@@ -113,7 +113,7 @@ From 2026-12-04 the list grows from [places.md](places.md), and candidates are r
 
 - **Hand tools:** hammer, wrench, screwdriver, pliers, hand saw, crowbar, axe, sledgehammer, tape measure, level, C-clamp, toolbox, ladder, stepladder, putty knife, fire extinguisher, car jack, creeper, funnel, grease gun, jack stand, rolling tool chest, sawhorse, socket set, splitting maul, tire iron, caulk gun, drain snake, step stool, utility knife, utility lighter, anvil, diagnostic scanner, fender cover, multimeter, socket, timing light, torque wrench, transmission jack, wheel dolly
 - **Power tools:** power drill, circular saw, jigsaw, angle grinder, bench grinder, table saw, chainsaw, belt sander, nail gun, air compressor, welder, drill press, bench vise, shop light, engine hoist, engine stand, air ratchet, alignment machine, blow gun, brake lathe, buffer, car crusher, cutting torch, hydraulic press, impact wrench, oil filter crusher, parts washer, refrigerant machine, spray gun, strut compressor, tire changer, vehicle lift, welding blanket, wheel balancer
-- **Garden:** shovel, rake, hoe, pitchfork, garden hose, hose reel, push mower, reel mower, riding mower, string trimmer, leaf blower, flowerpot, planter box, watering can, sprinkler, firewood rack, hanging planter, seed packet, tomato cage
+- **Garden:** shovel, rake, hoe, pitchfork, garden hose, hose reel, push mower, reel mower, riding mower, string trimmer, leaf blower, flowerpot, planter box, watering can, sprinkler, firewood rack, hanging planter, seed packet, tomato cage, soil bag
 - **Machine parts:** electric motor, gearbox, gear, pulley, valve, pump, bearing, hydraulic cylinder, conveyor roller, control panel, pressure gauge, fan blade, drive belt, sprocket, small engine, blower wheel, heating element
 - **Energy:** portable generator, solar panel, fuel can, propane tank, fuel nozzle, small wind turbine, battery bank, transformer, inverter, fuel hand pump, electric meter box, propane exchange cage
 - **Farm:** hay bale, feed trough, feed sack, water trough, plow blade, harrow disc, tractor seat, milk can, chicken coop, egg basket, saddle, horseshoe, fence charger, seed spreader
@@ -139,10 +139,10 @@ From 2026-12-04 the list grows from [places.md](places.md), and candidates are r
 
 ## 16. Vehicles
 
-- **Body:** car door, hood, trunk lid, front bumper, rear bumper, fender, grille, tailgate, side mirror, windshield, headlight, taillight, car roof panel, truck bed, camper shell, car cover
+- **Body:** car door, hood, trunk lid, front bumper, rear bumper, fender, grille, tailgate, side mirror, windshield, headlight, taillight, car roof panel, truck bed, camper shell, car cover, windshield wiper blade
 - **Wheels:** car tire, truck tire, tractor tire, motorcycle tire, bicycle tire, steel rim, alloy rim, hubcap, wheel with tire, trailer wheel, inner tube, tire chain, wheel chock
 - **Engine:** engine block, cylinder head, radiator, car battery, alternator, transmission, exhaust pipe, muffler, axle, driveshaft, carburetor, brake disc, leaf spring, gas tank, oil filter, spark plug, air filter, brake caliper, brake drum, catalytic converter, radiator hose, shock absorber, spark plug wire, starter motor
-- **Cabin:** car front seat, car bench seat, steering wheel, dashboard, car radio, gear shifter, floor mat, sun visor, seat belt, headrest, rearview mirror, instrument cluster, air freshener
+- **Cabin:** car front seat, car bench seat, steering wheel, dashboard, car radio, gear shifter, floor mat, sun visor, seat belt, headrest, rearview mirror, instrument cluster, air freshener, deployed airbag
 - **Bikes & carts:** bicycle, bike frame, tricycle, kick scooter, shopping cart, stroller, wheelbarrow, hand truck, wagon, moped, dirt bike, golf cart body, roller skate, inline skate, go-kart, parts cart
 - **Boats:** rowboat, canoe, kayak, outboard motor, propeller, anchor, buoy, life jacket, life ring, fishing net, oar, boat cleat, dock section, boat seat
 
