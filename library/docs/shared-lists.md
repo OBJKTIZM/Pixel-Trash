@@ -27,7 +27,7 @@ How each material breaks and ages. A spec names its materials, and these come wi
 
 Cast iron (from the range) and woven plastic (from the sandbag) were agreed 2026-12-04.
 
-Glass always gets its own material, because it is see-through and drawn differently. Its inner wall shows through, so a glass object is modeled inside as well (from the beer bottle, 2026-12-04). Glass comes on top of the one material, so a labeled bottle has glass plus one opaque material for its labels and cap. A glass object may use 1.75 times its class's triangles, for the inside and its labels' plain backs (agreed 2026-12-05, from the beer bottle probe). A label on glass has a plain back. *Proposed 2026-12-04, from the beer bottle probe.*
+Glass always gets its own material, because it is see-through and drawn differently. Its inner wall shows through, so a glass object is modeled inside as well (from the beer bottle, 2026-12-04). Glass comes on top of the one material, so a labeled bottle has glass plus one opaque material for its labels and cap. A glass object may use 1.75 times its class's triangles, for the inside and its labels' plain backs (agreed 2026-12-05, from the beer bottle probe). A label on glass is made from the glass's own faces, with a plain back: see [Labels](#labels) (proposed 2026-12-05).
 
 ## Size classes
 
@@ -53,6 +53,27 @@ Defaults for every class:
 - A round part's diameter is measured at the corners of its polygon, so the model's widest point matches the real size. *Proposed 2026-12-04, from the drink can probe.*
 
 All of these are working guesses. The class limits come from a Field Guide guess, and the triangle ranges are set lower than the Field Guide's (tiny 50 to 150, small 150 to 500), because the drink can came out at about 150 and measured packs put small props near 100. Large objects are in the library at any size ([catalog.md](catalog.md)). The large budget and the split at 3 m came from the refrigerator, and were agreed as working guesses on 2026-12-04: one budget from 1.5 m to any size was too wide. Huge objects, like a car shell or an aircraft wing piece, are still open.
+
+## Triangle steps
+
+*Proposed 2026-12-05, from the specs backlog, for the browser's triangle slider.* How a model gets fewer or more triangles and still reads as the same object. The recipe builds the model again at the new count, one step at a time; it never thins a finished mesh automatically, since a model made for a low count beats a reduced one at the same count (the Field Guide's lessons: why not auto-decimate, silhouette first, drop small parts first).
+
+The slider runs from the bottom of the size class's triangle range to the top, starting in the middle. A spec's triangle exception moves both ends. Each step is a whole change, so the model never shows a half-made state.
+
+**Going down, in this order:**
+
+1. Small parts and fixed details that aren't must-haves move into the texture and normal map: rivets, screws, valves, small knobs.
+2. Rings that only smooth a curve drop. Rings that make the outline, are named in the spec, or hold a seam, a label edge or a fold stay.
+3. Small round parts, like tubes, wheels and handles, drop to the fewest sides that still look round: 6.
+4. Insides that show through glass or an opening drop to their fewest rings.
+5. Rounded edges become one flat bevel, then a hard edge with the round in the normal map.
+6. The main round parts drop sides, never below the class's lowest count (6 for tiny objects).
+
+**Never goes:** the outline, the must-haves, each named part (one that moves into the texture keeps its name, so a click still finds it), the texture layout, and what a label, seam or fold needs to sit on.
+
+**Going up** runs the same steps backwards: more sides on the main round parts up to the class's top count, rounded edges, smoother curves, and small parts modeled. It stops at the top of the class's range, or at twice the top for damaged models.
+
+A recipe page lists its own order only where it differs from this one.
 
 ## Complexity
 
@@ -114,6 +135,20 @@ Agreed 2026-12-04 as a first list, from the refrigerator and shopping cart. Deta
 | Oven rack | A wire shelf, drawn as see-through mesh |
 
 Wheel, knob, burner, door window and oven rack were agreed 2026-12-04, from the range and hand truck. Default sizes for handles, casters, wheels and knobs were agreed 2026-12-05, from the probe reports, since every build guessed them; the values are unchecked, from general knowledge. A spec gives its own size only when it differs.
+
+## Labels
+
+*Proposed 2026-12-05, from the specs backlog: the bottle's label glitched against its surface.* How a label is modeled and placed, for every object that has one. A label here is print that names or sells the object: a paper or film label, a sticker, a stamp, or ink printed straight on.
+
+**On anything opaque** (cans, boxes, caps, painted steel, film bags), a label is only print in the color texture. It adds no faces. A paper label on a steel can shows its edges as a thin tone line, and peeling or torn labels go in the texture and normal map.
+
+**On glass and other see-through surfaces**, a label can't be print, since glass has no print of its own. It is made from the bottle's own outer faces where it covers them: those faces take the opaque material, and the glass shows everywhere else. Nothing sits on top of anything, so the two surfaces can't fight over which one shows, which is what made the bottle's label flicker. The label's faces are seen from both sides, since its back shows through the glass on the far side, and the back is plain paper color.
+
+**How it wraps.** A label lies only where paper can: on a straight body or a cone, never across a ring where the outline bends, like the shoulder. A wrap runs all the way round with its seam at the back. A front label runs part of the way round, centered on the front.
+
+**Where its edges fall.** The top and bottom edges are rings added for the label, so they lie straight; they aren't counted in a spun profile's `rings`. The side edges fall on the nearest side edges of the round body. A shape finer than that, like rounded corners or a neck label's curved edge, is printed inside those faces, with the leftover corners in the glass's color as it reads from a distance.
+
+**What a spec writes.** Each label is a fixed detail phrase saying where it sits: its band as shares of the height or of the part it's on, and how far round in degrees, 360 for a wrap, like `body label, from 0.2 to 0.6 of the height, 220 degrees round`. A seal over the top, like foil or wax, is a closure, not a label (the bottle's cap variants).
 
 ## Colors by era
 
