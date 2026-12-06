@@ -168,6 +168,7 @@ export async function fillShape(body) {
   body.innerHTML = panelHtml(spec, found, probe);
   orderSections(body);   // in the order the sections were last left
   showTriangles();
+  showFocus();
 }
 
 function panelHtml(spec, { facts, from }, probe) {
@@ -195,9 +196,9 @@ function panelHtml(spec, { facts, from }, probe) {
     if (range && range.every(end => typeof end === 'number') && value != null) {
       sliders.push(sliderHtml(name, label, value, range[0], range[1], worked.standard[name], { off: !live }));
     } else if (def.ratio != null) {
-      rest.push(`<dt>${escapeHtml(label)}</dt><dd data-share-of="${escapeHtml(name)}">${shareText(def, worked.sizes[name])}</dd>`);
+      rest.push(`<dt data-size-row="${escapeHtml(name)}">${escapeHtml(label)}</dt><dd data-size-row="${escapeHtml(name)}" data-share-of="${escapeHtml(name)}">${shareText(def, worked.sizes[name])}</dd>`);
     } else if (value != null) {
-      rest.push(`<dt>${escapeHtml(label)}</dt><dd>${round(value)}</dd>`);
+      rest.push(`<dt data-size-row="${escapeHtml(name)}">${escapeHtml(label)}</dt><dd data-size-row="${escapeHtml(name)}">${round(value)}</dd>`);
     }
   }
   const changed = changedCount(object);
@@ -269,6 +270,81 @@ function noFactsHtml(spec) {
   const rows = sizesOf(spec);
   return foldHtml('sizes', 'Sizes, mm', 'Stand-ins', `<div class="stand-ins"><p class="note stand-in">Stand-ins: no probe builds this object yet.</p>${rows.filter(size => size.slides).map(size => sliderHtml(size.name, size.name, size.standard, size.low, size.high, size.standard, { off: true })).join('')}</div>`, { startsOpen: true });
 }
+
+// ---- A part picked on the model (click to edit; map part 3, Named parts, proposed 2026-12-05)
+// A part finds its controls by name: the sizes that name it ("wheel diameter" is the wheel's), and the pick
+// or switch of that name. A repeat's number is left off ("caster 2" is a caster), and a plural matches its
+// singular ("ears", "ear width"). Failing the whole name, its last word ("stay tab", "tab length"), then any
+// of its words ("seat frame", "seat depth"). Its controls stay as they are; the rest of the sizes and the
+// picks fade, and a line at the top names the part. The body, where no size names it, is the whole shape.
+
+let focus = null;   // {object, part}
+
+const singular = word => (word.length > 3 && word.endsWith('s') && !word.endsWith('ss') ? word.slice(0, -1) : word);
+const wordsOf = text => String(text).toLowerCase().split(',')[0].trim().split(/\s+/).filter(Boolean).map(singular);
+const holds = (name, run) => {
+  const words = wordsOf(name);
+  for (let i = 0; i + run.length <= words.length; i++) if (run.every((word, j) => words[i + j] === word)) return true;
+  return false;
+};
+const baseOf = part => String(part).replace(/\s+\d+$/, '');
+export function controlsOf(part, names, parts = []) {
+  const base = wordsOf(baseOf(part));
+  // A control named for another part is that part's, not this one's ("neck label" isn't the body label's)
+  const others = new Set(parts.map(baseOf).filter(other => other !== baseOf(part)).map(other => wordsOf(other).join(' ')));
+  const free = names.filter(name => !others.has(wordsOf(name).join(' ')));
+  for (const run of [base, base.slice(-1), ...base.slice(0, -1).map(word => [word])]) {
+    const found = free.filter(name => run.length && holds(name, run));
+    if (found.length) return found;
+  }
+  return [];
+}
+
+// Picks a part, or none; drawn at once if the Shape panel is showing, else when it is next drawn.
+export function focusPart(part) {
+  focus = part == null ? null : { object: state.object, part };
+  showFocus();
+}
+
+function showFocus() {
+  const panel = drawn?.body;
+  if (!panel?.isConnected) return;
+  panel.querySelector('.part-focus')?.remove();
+  panel.classList.remove('focused');
+  panel.querySelectorAll('.for-part').forEach(row => row.classList.remove('for-part'));
+  if (!focus || focus.object !== drawn.object || drawn.object !== state.object) return;
+
+  const rows = [
+    ...[...panel.querySelectorAll('input[data-shape-size]')].map(input => [input.dataset.shapeSize, [input.closest('.slider')]]),
+    ...[...panel.querySelectorAll('dt[data-size-row]')].map(cell => [cell.dataset.sizeRow, [...panel.querySelectorAll(`[data-size-row="${CSS.escape(cell.dataset.sizeRow)}"]`)]]),
+    ...[...panel.querySelectorAll('.choice-row')].map(row => {
+      const button = row.querySelector('[data-pick], [data-switch]');
+      return button ? [button.dataset.pick ?? button.dataset.switch, [row]] : null;
+    }).filter(Boolean),
+  ];
+  const found = new Set(controlsOf(focus.part, rows.map(([name]) => name), loadedViewer()?.partNames?.() || []));
+  const whole = !found.size && /^body\b/.test(focus.part);
+  const name = escapeHtml(upper(focus.part));
+  const line = whole ? 'The main shape: every size' : found.size ? `${found.size} ${found.size > 1 ? 'controls name it' : 'control names it'}` : 'No size, pick or switch names it';
+  panel.insertAdjacentHTML('afterbegin', `<div class="part-focus"><span><b>${name}</b><small>${line}</small></span><button data-part-clear>Show all</button></div>`);
+  if (whole) return;
+  panel.classList.add('focused');
+  let first = null;
+  for (const [control, elements] of rows) {
+    if (!found.has(control)) continue;
+    elements.forEach(element => element.classList.add('for-part'));
+    first ??= elements[0];
+    const section = elements[0].closest('.fold');
+    if (section && !section.classList.contains('open')) {
+      section.classList.add('open');
+      section.querySelector('.fold-head')?.setAttribute('aria-expanded', 'true');
+    }
+  }
+  panel.scrollTop = 0;   // the part's name in view, then its first control if it is further down
+  first?.scrollIntoView({ block: 'nearest' });
+}
+
+document.addEventListener('pick-part', ({ detail }) => focusPart(detail.part));
 
 // ---- Changing it
 
@@ -380,6 +456,11 @@ export function onShapeClick(e) {
     choice.parentElement.querySelectorAll('button').forEach(button => button.classList.toggle('on', button === choice));
     refresh();
     told({ picks: true });
+    return true;
+  }
+  if (on('[data-part-clear]')) {
+    focusPart(null);
+    loadedViewer()?.choosePart(null);
     return true;
   }
   if (on('[data-shape-reset]')) {

@@ -1192,8 +1192,9 @@ a {
   cursor: grabbing;
 }
 
-/* In the lineup of all versions, a model under the pointer can be clicked to pick it */
-.viewer-canvas.over-version {
+/* In the lineup of all versions, a model under the pointer can be clicked to pick it; on one model, a part */
+.viewer-canvas.over-version,
+.viewer-canvas.over-part {
   cursor: pointer;
 }
 
@@ -1384,6 +1385,25 @@ a {
 
 .full-page.in-flight .lineup-name,
 .peek.lifted .lineup-name {
+  visibility: hidden;
+}
+
+/* The part under the pointer, named beside it (js/viewer.js) */
+.part-name {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: var(--small-size);
+  color: var(--ink);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.full-page.in-flight .part-name,
+.peek.lifted .part-name {
   visibility: hidden;
 }
 
@@ -2177,4 +2197,51 @@ a {
 .facts.label-slots dd small {
   display: block;
   font-size: var(--small-size);
+}
+
+
+/* ---------- A part picked on the model (js/shape.js): its name at the top of Shape, its controls forward,
+   the other sizes and picks faded ---------- */
+
+.part-focus {
+  position: sticky;   /* stays in view while the controls scroll under it, as in the peek's short area */
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 14px;
+  padding: 6px 2px 8px;
+  background: var(--bg);
+  font-size: var(--text-size);
+}
+
+.part-focus small {
+  margin-left: 10px;
+  font-size: inherit;
+  color: var(--mute);
+}
+
+.part-focus button {
+  flex: none;
+  border: 0;
+  padding: 0;
+  background: none;
+  font: inherit;
+  color: var(--mute);
+  cursor: pointer;
+}
+
+.part-focus button:hover {
+  color: var(--ink);
+}
+
+.focused :is(.slider, .choice-row, .facts.fixed-sizes > *):not(.for-part):not(.budget) {
+  opacity: .32;
+  transition: opacity .2s;
+}
+
+.focused :is(.slider, .choice-row, .facts.fixed-sizes > *):not(.for-part):not(.budget):hover {
+  opacity: 1;
 }

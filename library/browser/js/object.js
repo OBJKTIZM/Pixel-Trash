@@ -248,6 +248,18 @@ function markLower() {
   info.title = open ? 'Close the info and versions' : 'Info and versions';
 }
 
+// A part picked on the model, in the peek: the area under the picture opens at Shape, where its controls
+// are brought forward (js/shape.js)
+document.addEventListener('pick-part', ({ detail }) => {
+  if (state.fullOpen || !state.object || detail.part == null) return;
+  const opening = peek.classList.contains('lower-folded');
+  if (lowerView() === 'shape' && !opening) return;
+  keep('peek-lower', { view: 'shape' });
+  if (opening) lowerHandle?.fold?.(false);
+  markLower();
+  fillLower();
+});
+
 document.addEventListener('info-below', () => {
   if (!state.fullOpen) lowerHandle?.fold?.(!peek.classList.contains('lower-folded'));
 });

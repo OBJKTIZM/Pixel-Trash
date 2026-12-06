@@ -376,6 +376,15 @@ document.addEventListener('shape-changed', ({ detail }) => {
 });
 
 
+// A part picked on the model opens the Shape tab, where its controls are brought forward (js/shape.js)
+document.addEventListener('pick-part', ({ detail }) => {
+  if (!state.fullOpen || detail.part == null || tab === 'shape') return;
+  tab = 'shape';
+  markOnly('data-tab', page.querySelector('[data-tab="shape"]'));
+  renderTab();
+});
+
+
 // ---- Export: the model, as one .glb file with its setting inside (js/export.js, the same as the picture's
 // export icon); then the spec, to copy or download for a generator.
 

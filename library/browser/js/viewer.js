@@ -184,6 +184,8 @@ function place(key, loaded, source = {}) {
   const box = new THREE.Box3().setFromObject(loaded);
   const frame = source.frame && model?.frame === source.frame ? model.frameBox.clone().union(box) : box;
   model = { key, object: loaded, fresh: !!source.fresh, frame: source.frame, frameBox: frame, meshes, box, triangles: Math.round(triangles), lineup: !!source.lineup };
+  lit = { pointed: null, chosen: lit.chosen, marks: [] };   // root.clear() took the old marks; the chosen part stays, by name
+  lightPart();
   drawNames();
 
   const size = box.getSize(new THREE.Vector3());
@@ -541,14 +543,92 @@ function copyOf(original) {
 
 // The version under the pointer, in a lineup: the nearest model the pointer is over, or null.
 const ray = new THREE.Raycaster(), pointer = new THREE.Vector2();
-function versionAt(e) {
-  if (!model?.lineup) return null;
+function meshAt(e) {
   const box = renderer.domElement.getBoundingClientRect();
   pointer.set((e.clientX - box.left) / box.width * 2 - 1, -(e.clientY - box.top) / box.height * 2 + 1);
   ray.setFromCamera(pointer, camera);
-  let part = ray.intersectObjects(model.meshes, false)[0]?.object;
+  return ray.intersectObjects(model.meshes, false)[0]?.object ?? null;
+}
+function versionAt(e) {
+  if (!model?.lineup) return null;
+  let part = meshAt(e);
   while (part && !part.userData.version) part = part.parent;
   return part?.userData.version ?? null;
+}
+
+
+// ---- Parts: each piece of a model carries its spec's name in userData.part (map part 3, Named parts;
+// the probes since 2026-12-06). Pointing at one lights it, all its meshes, and names it by the pointer; a
+// click picks it (js/picture.js), and the part picked stays lit until another is picked or none.
+
+const partOf = mesh => {
+  for (let part = mesh; part && part !== root; part = part.parent) if (part.userData.part != null) return part.userData.part;
+  return null;
+};
+function partAt(e) {
+  if (!model || model.lineup) return null;
+  const mesh = meshAt(e);
+  return mesh ? partOf(mesh) : null;
+}
+
+// Lit parts are drawn over again, in the page's ink, faint: a copy of each mesh's shape in the root, beside
+// the model, so the model itself (and an export of it) is never touched.
+let lit = { pointed: null, chosen: null, marks: [] };
+const LIT = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 });
+function lightPart() {
+  lit.marks.forEach(mark => mark.removeFromParent());
+  lit.marks = [];
+  const name = lit.pointed ?? lit.chosen;
+  if (!model || model.lineup || name == null) return wake();
+  LIT.color.set(inkColor());
+  LIT.opacity = lit.pointed != null ? .26 : .16;
+  model.object.updateMatrixWorld(true);
+  for (const mesh of model.meshes) {
+    if (partOf(mesh) !== name) continue;
+    const mark = new THREE.Mesh(mesh.geometry, LIT);
+    mark.matrixAutoUpdate = false;
+    mark.matrix.copy(mesh.matrixWorld);
+    mark.renderOrder = 2;
+    root.add(mark);
+    lit.marks.push(mark);
+  }
+  wake();
+}
+
+// The page's ink as a color three.js reads: --ink is light-dark(...), so it is resolved by an element
+function inkColor() {
+  if (!host) return '#111';
+  const probe = document.createElement('span');
+  probe.style.color = 'var(--ink)';
+  host.append(probe);
+  const color = getComputedStyle(probe).color;
+  probe.remove();
+  const [r, g, b] = (color.match(/[\d.]+/g) || [17, 17, 17]).map(Number);
+  return new THREE.Color(r / 255, g / 255, b / 255);
+}
+
+// The part picked, lit faintly while nothing is pointed at; null for none.
+export function choosePart(name) {
+  lit.chosen = name ?? null;
+  lightPart();
+}
+export const chosenPart = () => lit.chosen;
+export const partNames = () => (model && !model.lineup ? model.object.userData.parts || [] : []);
+
+// The part's name, by the pointer
+let partName = null;
+function namePart(name, e) {
+  if (!host) return;
+  if (!partName) {
+    partName = document.createElement('span');
+    partName.className = 'part-name';
+  }
+  if (partName.parentElement !== host) host.append(partName);
+  partName.hidden = name == null;
+  if (name == null) return;
+  partName.textContent = name.charAt(0).toUpperCase() + name.slice(1);
+  const box = host.getBoundingClientRect();
+  partName.style.transform = `translate(${(e.clientX - box.left + 14).toFixed(0)}px, ${(e.clientY - box.top + 16).toFixed(0)}px)`;
 }
 
 
@@ -582,7 +662,21 @@ function turnByHand(canvas) {
         canvas.classList.toggle('over-version', !!version);
         onChange('pointed', version);
       }
+      // On one model, pointing at a part lights it and names it
+      const part = partAt(e);
+      if (part !== lit.pointed) {
+        lit.pointed = part;
+        canvas.classList.toggle('over-part', part != null);
+        lightPart();
+      }
+      namePart(part, e);
       return;
+    }
+    if (lit.pointed != null) {   // turning: no part is pointed at
+      lit.pointed = null;
+      canvas.classList.remove('over-part');
+      lightPart();
+      namePart(null);
     }
     aim.yaw -= (e.clientX - dragging.x) * .4;
     aim.pitch = Math.max(-89.9, Math.min(89.9, aim.pitch + (e.clientY - dragging.y) * .4));
@@ -601,11 +695,21 @@ function turnByHand(canvas) {
     stop();
     const version = still && versionAt(e);
     if (version) onChange('picked', version);
+    // A click that didn't turn it, on one model: the part under it, or none
+    else if (still && model && !model.lineup) {
+      const part = partAt(e);
+      if (part != null || lit.chosen != null) onChange('part', part);
+    }
   });
   canvas.addEventListener('pointerleave', () => {
     if (pointedAt) onChange('pointed', null);
     pointedAt = null;
-    canvas.classList.remove('over-version');
+    canvas.classList.remove('over-version', 'over-part');
+    if (lit.pointed != null) {
+      lit.pointed = null;
+      lightPart();
+    }
+    namePart(null);
   });
   canvas.addEventListener('pointercancel', stop);
   canvas.addEventListener('wheel', e => {

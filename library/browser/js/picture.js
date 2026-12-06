@@ -109,7 +109,13 @@ export function showPicture(picture, info) {
   if (!picture || !state.object) return;
   current = picture;
   infoHost = info;
-  if (state.object !== shownObject) backToView = true;
+  if (state.object !== shownObject) {
+    backToView = true;
+    if (shownObject) {   // a part picked belongs to its object
+      loadedViewer()?.choosePart(null);
+      document.dispatchEvent(new CustomEvent('pick-part', { detail: { part: null } }));
+    }
+  }
   shownObject = state.object;
   nameVersion();
   markTools();
@@ -135,6 +141,11 @@ export function showPicture(picture, info) {
           markTools();
         } else if (event === 'pointed') {
           nameVersion(version || state.version);
+          return;
+        } else if (event === 'part') {
+          // A part picked on the model, or none: its controls open in the Shape panel (js/shape.js)
+          viewer.choosePart(version);
+          document.dispatchEvent(new CustomEvent('pick-part', { detail: { part: version } }));
           return;
         } else if (event === 'picked') {
           // A version picked in the lineup: back to it alone (js/object.js picks it everywhere)
