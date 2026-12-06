@@ -2,9 +2,10 @@
 // same picture, one at a time, so they share how you look at it: the surface, the sizes, the view and the
 // info stay as you left them when you open or close the full page.
 // Along the top right, a column of icons: the surface (textured, gray, wire or wireframe), the sizes, the
-// grid, the view, and turning by itself. In the bottom right corner, the info icon, and beside it, while it
-// is on, the info: what you are looking at, in three groups (the version, the model's numbers, where it
-// comes from).
+// grid, the view, and turning by itself. In the bottom right corner, the info icon. On the full page the
+// info shows beside it while it is on: what you are looking at, in three groups (the version, the model's
+// numbers, where it comes from). In the peek the info is under the picture, and the icon opens that area
+// (js/object.js).
 import { state } from './state.js';
 import { specOf, versionNames, shapeOf, AXES } from './specs.js';
 import { escapeHtml } from './catalog.js';
@@ -62,15 +63,24 @@ const nextSurface = () => SURFACES[(SURFACES.indexOf(surface) + 1) % SURFACES.le
 const nextView = () => (viewAngle ? VIEWS[(VIEWS.indexOf(viewAngle) + 1) % VIEWS.length] : 'Front');
 
 let current = null;     // the picture showing now: the peek's or the full page's
+let infoHost = null;    // where its info is: on the picture, or (the peek's) under it
 let shownObject = null; // the object it last showed: another one starts at the chosen view again
 let backToView = false;  // a new object is on its way: once its model is found, the camera goes to the chosen view
 let asked = 0;          // counts the models asked for, so only the last one asked for is shown
 
-// What goes inside a picture: the tools, the info and the note for no model. The tools are in two groups
+// The info: the version, the model's numbers and where it comes from.
+export function infoHtml() {
+  return `<section><h4>Version</h4><dl class="info-rows version-name"></dl></section>
+        <section data-info-model hidden><h4>Model</h4><dl class="info-rows model-rows"></dl></section>
+        <section data-info-source hidden><h4>From</h4><div class="picture-note"></div></section>`;
+}
+
+// What goes inside a picture: the tools, the info (unless it is shown elsewhere: "infoBelow") and the note
+// for no model. The tools are in two groups
 // (the owner's pick from the review, 2026-12-05): how the model looks (its surface and the view), then what
 // is shown with it (sizes, grid, turning by itself, all versions). Pointing at the surface opens the four
 // surfaces as a row beside it, to pick one at once; a click on the surface itself still steps on.
-export function pictureHtml() {
+export function pictureHtml({ infoBelow = false } = {}) {
   return `<div class="picture-tools">
       <div class="tool-group">
         <div class="surface-pick">
@@ -88,19 +98,17 @@ export function pictureHtml() {
       </div>
     </div>
     <span class="no-picture"></span>
-    <div class="picture-info"><button class="icon-tool" data-info title="Info" aria-label="Info">${ICONS.Info}</button>
-      <div class="info-panel">
-        <section><h4>Version</h4><dl class="info-rows version-name"></dl></section>
-        <section data-info-model hidden><h4>Model</h4><dl class="info-rows model-rows"></dl></section>
-        <section data-info-source hidden><h4>From</h4><div class="picture-note"></div></section>
-      </div></div>`;
+    <div class="picture-info"><button class="icon-tool" data-info title="Info" aria-label="Info">${ICONS.Info}</button>${
+      infoBelow ? '' : `<div class="info-panel">${infoHtml()}</div>`}</div>`;
 }
 
 // Shows the chosen version's model in this picture, loading the viewer the first time. Finding the model can
-// take a moment the first time (a probe is read), so the version's name shows first.
-export function showPicture(picture) {
+// take a moment the first time (a probe is read), so the version's name shows first. "info": where the
+// picture's info is, if not on it.
+export function showPicture(picture, info = picture) {
   if (!picture || !state.object) return;
   current = picture;
+  infoHost = info;
   if (state.object !== shownObject) backToView = true;
   shownObject = state.object;
   nameVersion();
@@ -110,8 +118,8 @@ export function showPicture(picture) {
     if (mine !== asked || picture !== current || !picture.isConnected) return;
     lineupShown = model.lineup || null;
     picture.classList.toggle('has-model', !!model.source);
-    picture.querySelector('.picture-note').replaceChildren(...(model.notes || []).map(line => Object.assign(document.createElement('span'), { textContent: line })));
-    picture.querySelector('[data-info-source]').hidden = !model.notes?.length;
+    info.querySelector('.picture-note').replaceChildren(...(model.notes || []).map(line => Object.assign(document.createElement('span'), { textContent: line })));
+    info.querySelector('[data-info-source]').hidden = !model.notes?.length;
     picture.querySelector('.no-picture').textContent = model.missing || '';
     fillInfo();
     if (!model.source && !loadedViewer()) return;
@@ -164,7 +172,7 @@ async function lineupModel(object) {
 // The info names the version, a row each for the variant, the damage and the look (and the state, if
 // chosen): the chosen one, or "version", one pointed at for a moment.
 export function nameVersion(version = state.version) {
-  const rows = current?.querySelector('.version-name');
+  const rows = infoHost?.querySelector('.version-name');
   if (!rows || !state.object) return;
   const names = versionNames(specOf(state.object), version);
   rows.innerHTML = AXES.map((axis, i) => `<dt>${axis.title}</dt><dd>${escapeHtml(names[i] ?? '—')}</dd>`).join('')
@@ -203,9 +211,11 @@ function markTools() {
   viewButton.setAttribute('aria-label', `View: ${viewAngle || 'turned by hand'}. Show ${next}`);
 
   const infoButton = find('[data-info]');
-  infoButton.classList.toggle('on', infoOn);
-  infoButton.setAttribute('aria-pressed', infoOn);
-  infoButton.parentElement.classList.toggle('on', infoOn);
+  if (infoHost === current) {   // the info under the peek's picture is lit by js/object.js
+    infoButton.classList.toggle('on', infoOn);
+    infoButton.setAttribute('aria-pressed', infoOn);
+    infoButton.parentElement.classList.toggle('on', infoOn);
+  }
   fillInfo();
 }
 
@@ -213,7 +223,7 @@ function markTools() {
 // vertices, parts, materials and textures; its size in mm; the size class; and the grid's square, so the
 // grid reads as a scale.
 function fillInfo() {
-  const box = current?.querySelector('.model-rows');
+  const box = infoHost?.querySelector('.model-rows');
   if (!box) return;
   const shown = current.classList.contains('has-model');
   const stats = shown ? loadedViewer()?.stats() : null;
@@ -277,6 +287,10 @@ document.addEventListener('click', e => {
     spinOn = !spinOn;
     loadedViewer()?.setSpin(spinOn);
   } else if (on('[data-info]')) {
+    if (infoHost !== current) {   // the peek's: it opens or closes the area under the picture
+      document.dispatchEvent(new Event('info-below'));
+      return;
+    }
     infoOn = !infoOn;
   } else {
     return;

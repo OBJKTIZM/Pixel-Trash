@@ -1,8 +1,7 @@
 // Panels you can size by hand (backlog, phase 1). Every panel that sizes touches the picture, so its handle is a
 // short pill on the picture's edge, shown while the pointer is over the picture (app.css). Drag it to size the panel; double-click it for the size the panel
 // started at. A panel that folds goes away when dragged well below its least size, and opens again when
-// dragged back out. Its handle also folds and opens it on a click (or Enter), so a double-click there does
-// nothing more, and it points the way as an arrow while pointed at (app.css). Sizes are kept for the next visit.
+// dragged back out; something else may fold and open it too (handle.fold). Sizes are kept for the next visit.
 //
 // The size lives in a CSS variable, so the stylesheet decides what it moves. A panel the script never sized
 // keeps the stylesheet's own size.
@@ -34,6 +33,7 @@ export function forget(name) {
 //   min, max    the least and most size, in px, or functions that give them (the window may have changed)
 //   fold        for a panel that folds: {set(folded)}, and it folds below half its least size
 //   moved()     after each step of a drag, for anything that follows the size
+// Returns the handle; for a panel that folds, handle.fold(folded) folds it or opens it at the size it had.
 export function addHandle(host, { name, edge, at = edge, measure, apply, min, max, fold, moved = () => {} }) {
   const handle = document.createElement('div');
   handle.className = `panel-handle panel-handle-at-${at}`;
@@ -47,7 +47,6 @@ export function addHandle(host, { name, edge, at = edge, measure, apply, min, ma
     handle.classList.toggle('folded', folded);
     handle.setAttribute('aria-expanded', !folded);
   };
-  if (fold) handle.classList.add('folds');
 
   const value = limit => (typeof limit === 'function' ? limit() : limit);
   const grows = edge === 'left' || edge === 'top' ? -1 : 1;   // a handle on the left edge grows the panel as it moves left
@@ -87,18 +86,15 @@ export function addHandle(host, { name, edge, at = edge, measure, apply, min, ma
   });
   const stop = e => {
     if (!drag) return;
-    const clicked = !drag.moved && e.type === 'pointerup';
     drag = null;
-    if (clicked && fold) toggle();
     handle.classList.remove('dragging');
     document.documentElement.classList.remove('sizing-rows', 'sizing-columns');
   };
   handle.addEventListener('pointerup', stop);
   handle.addEventListener('pointercancel', stop);
 
-  // A click on a handle that folds: folded, it opens at the size it had; open, it folds
-  const toggle = () => {
-    const folded = !keptFor(name).folded;
+  // Folding from elsewhere: folded, it opens at the size it had
+  if (fold) handle.fold = folded => {
     const { size: before } = keptFor(name);
     if (!folded && before) apply(before);
     setFold(folded);
@@ -107,19 +103,15 @@ export function addHandle(host, { name, edge, at = edge, measure, apply, min, ma
   };
 
   handle.addEventListener('dblclick', () => {
-    if (fold) return;   // two clicks there fold and open it again: nothing to put back
+    const { folded } = keptFor(name);
     forget(name);
+    if (folded) keep(name, { folded });
     apply(null);
     moved();
   });
 
   // The arrow keys move it too, 16 px a press (64 with shift)
   handle.addEventListener('keydown', e => {
-    if (fold && (e.key === 'Enter' || e.key === ' ')) {
-      e.preventDefault();
-      toggle();
-      return;
-    }
     const keys = edge === 'top' ? { ArrowUp: 1, ArrowDown: -1 } : { ArrowLeft: grows === -1 ? 1 : -1, ArrowRight: grows === -1 ? -1 : 1 };
     if (!(e.key in keys)) return;
     e.preventDefault();

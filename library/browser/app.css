@@ -726,8 +726,9 @@ a {
   color: var(--faint);
 }
 
-/* Under the picture: the versions, as rows of small pictures. Drag the pill above them to make them taller or
-   shorter; drag it right down, or click it, and they fold away. Pointing at it names the version chosen. */
+/* Under the picture: the info or the versions, picked by two quiet words at the top. Drag the pill above
+   to make the area taller or shorter, or right down to fold it away; the picture's info icon opens and
+   closes it too. */
 .peek-lower {
   position: relative;
   flex: none;
@@ -750,8 +751,46 @@ a {
   scrollbar-width: thin;
 }
 
-.peek.lower-folded .peek-versions {
+.peek.lower-folded :is(.peek-versions, .peek-info, .lower-views),
+.peek [data-lower-pane][hidden] {
   display: none;
+}
+
+.lower-views {
+  flex: none;
+  display: flex;
+  gap: 18px;
+  padding: 2px 0 12px;
+}
+
+.lower-views button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 400 var(--text-size) Inter, sans-serif;
+  color: var(--faint);
+  cursor: pointer;
+  transition: color .15s;
+}
+
+.lower-views button:hover {
+  color: var(--mute);
+}
+
+.lower-views button[aria-selected="true"] {
+  color: var(--ink);
+}
+
+/* The info, laid out in as many columns as fit: the version, the model's numbers, where it comes from */
+.peek-info {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  align-content: start;
+  gap: 18px 32px;
+  overflow-y: auto;
+  scrollbar-width: thin;
 }
 
 .peek .version-columns {
@@ -777,8 +816,7 @@ a {
    the peek's width on its left, the versions' height on its bottom, the full page's columns on its left and
    right (the owner's choice, 2026-12-05). The pills show while the pointer is over the picture, quiet, and
    brighten on the pill itself and while dragged; the rest of the picture still turns the model. A soft halo
-   keeps a pill clear of a model behind it. A pill that also folds a panel turns into an arrow when pointed
-   at: down to fold it away, up to open it. Between two areas, only a narrow gap (--split), and no lines. */
+   keeps a pill clear of a model behind it. Between two areas, only a narrow gap (--split), and no lines. */
 
 .panel-handle {
   position: absolute;
@@ -859,47 +897,6 @@ a {
 .panel-handle-at-bottom::after {
   width: 44px;
   height: 3px;
-}
-
-/* A pill that folds its panel (a click folds or opens it) is two halves, which bend into an arrow */
-.panel-handle.folds::before,
-.panel-handle.folds::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  width: 23.5px;
-  height: 3px;
-  margin-top: -1.5px;
-  border-radius: 99px;
-  background: var(--pill);
-  transition: transform .22s var(--ease), background-color .2s;
-}
-
-.panel-handle.folds::before {
-  right: calc(50% - 1.5px);
-  transform-origin: calc(100% - 1.5px) 50%;
-}
-
-.panel-handle.folds::after {
-  left: calc(50% - 1.5px);
-  transform: none;
-  transform-origin: 1.5px 50%;
-}
-
-.panel-handle.folds:is(:hover, :focus-visible):not(.dragging)::before {
-  transform: rotate(20deg);
-}
-
-.panel-handle.folds:is(:hover, :focus-visible):not(.dragging)::after {
-  transform: rotate(-20deg);
-}
-
-.panel-handle.folds.folded:is(:hover, :focus-visible):not(.dragging)::before {
-  transform: rotate(-20deg);
-}
-
-.panel-handle.folds.folded:is(:hover, :focus-visible):not(.dragging)::after {
-  transform: rotate(20deg);
 }
 
 /* While a size is dragged, the pointer keeps its shape everywhere and nothing gets selected */
@@ -1217,11 +1214,11 @@ a {
   pointer-events: auto;
 }
 
-.info-panel section[hidden] {
+:is(.info-panel, .peek-info) section[hidden] {
   display: none;
 }
 
-.info-panel h4 {
+:is(.info-panel, .peek-info) h4 {
   margin: 0 0 6px;
   font: 600 var(--small-size) Inter, sans-serif;
   color: var(--ink);
