@@ -2,7 +2,7 @@
 // on the model itself, a spun profile's rings, a tube frame's bends and ends, a panel box's row lines. A point
 // moves only where a size in the spec moves it: a drag changes that size, or two of them for a point that
 // moves both ways (a ring's width and height), and stops at the ends of their ranges, so an edited outline is
-// always one the spec allows. A curve's middle (a bottle's shoulder) drags between straight and round, and
+// always one the spec allows. A curve's middle (a bottle's shoulder) drags from straight to about 0.8 round, and
 // up and down between its rings. A point no ranged size moves is shown hollow and doesn't drag.
 //
 // The points come from the probe's build (userData.points), drawn by the viewer; which sizes move each, and
@@ -91,7 +91,10 @@ function moversOf(point) {
       screen: screenStep(point, size.move.map(value => value / 1000)),
     })),
     ...Object.entries(point.curveMoves || {}).map(([axis, move]) => ({
-      kind: 'curve', name: axis, range: [0, 1], start: curve[axis], step: .01, screen: screenStep(point, move),
+      // Out from straight to about 0.8 of the way: all the way, one middle ring makes a corner, not a round (the
+      // spun profile recipe, agreed 2026-12-06); a spec's own curve further out is kept, not pulled in. Up stays
+      // between the rings either side, as the probes keep it.
+      kind: 'curve', name: axis, range: axis === 'out' ? [0, Math.max(.8, curve[axis])] : [.05, .95], start: curve[axis], step: .01, screen: screenStep(point, move),
     })),
   ].filter(mover => Math.hypot(mover.screen.x, mover.screen.y) > .02)   // a mover that hardly shows would leap
     .sort((a, b) => Math.hypot(b.screen.x, b.screen.y) - Math.hypot(a.screen.x, a.screen.y));

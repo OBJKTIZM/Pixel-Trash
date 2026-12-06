@@ -244,13 +244,16 @@ const shareText = (def, value) => `${value == null ? '—' : round(value)}, ${de
 
 // The triangles: a slider through the steps the build offers on its ladder (map part 6 and the shared lists'
 // "Triangle steps", proposed 2026-12-05; the probes' ladders since 2026-12-06). The bar runs over the
-// version's triangle range, and dragging it aims at a count: the nearest step in range is built, so the bar
+// version's triangle range, and dragging it aims at a count: the nearest step offered is built, so the bar
 // snaps to the counts the build can make, each a dot along its foot. The step's own words say what it does.
-// The model as built is step 0, its mark on the bar, offered even where it falls outside the range. A
+// The model as built is step 0, its mark on the bar, where the slider starts. Steps under the range's bottom
+// are offered, marked under; none over its top (agreed 2026-12-06). A
 // closure (a cap, cork, foil or wax) is counted apart. Where the build has no ladder, or the model is
 // damaged (its builds take no steps), the count is shown against the range, read only.
 const stepWords = step => (step ? `step ${step > 0 ? '+' : '−'}${Math.abs(step)}` : 'as built');
-const offeredOf = steps => steps.filter(each => (each.inRange && each.changes) || each.step === 0);
+// The steps offered: those that change something and stay under the range's top. The bottom of a range is a
+// guide, not a rule, so a step may go under it, marked so (shared lists, "Triangle steps", agreed 2026-12-06).
+const offeredOf = (steps, range) => steps.filter(each => (each.changes && each.triangles <= range.hi) || each.step === 0);
 let stepsAsked = 0;
 
 export function showTriangles() {
@@ -289,7 +292,7 @@ const rangeWords = (range, low, high) => `The ${range?.exception ? 'spec' : 'siz
 // The slider through the steps. Drawn afresh when the steps change (another version or shape), else
 // only moved, so a drag is never interrupted.
 function drawSteps(card, found) {
-  const { steps, range } = found, offered = offeredOf(steps);
+  const { steps, range } = found, offered = offeredOf(steps, range);
   const chosen = shapeOf(state.object)?.step ?? 0;
   const on = offered.find(each => each.step === chosen) ?? offered.find(each => each.step === 0);
   // The bar runs over the range, or wider where the model as built falls outside it, so every dot is in reach
@@ -330,7 +333,7 @@ function markStep(card, on, along) {
 function onStepInput(input) {
   const card = input.closest('[data-triangles]'), found = card?.found;
   if (!found) return;
-  const target = +input.value, offered = offeredOf(found.steps);
+  const target = +input.value, offered = offeredOf(found.steps, found.range);
   const on = offered.reduce((best, each) => (Math.abs(each.triangles - target) < Math.abs(best.triangles - target) ? each : best));
   const shape = shapeToChange(state.object);
   const was = shape.step ?? 0;
