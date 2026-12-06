@@ -1,10 +1,24 @@
 // Probe: sandbag. Builds every variant, state and damage from spec.json, and measures them back.
 // Built only from the spec, the shared lists and the map's rules. Each "guess N" is explained in report.md.
-import { THREE, mm, resolve, finish, points, canvasTexture, nameParts } from "../tools/probe.js";
+import { THREE, mm, resolve, finish, points, canvasTexture, nameParts, detailAt } from "../tools/probe.js";
 
 export const damages = ["torn", "shot", "melted"];
 
-const SIDES = 16;          // guess 1: round the girth, the top of medium's "12 to 16". Even steps put corners at the front, top, back and bottom
+// Triangle steps, in the shared lists' order. Rule 1 has nothing to take: the tie cord and the seam are printed already, and the
+// neck is a must-have. Rules 3, 4 and 5 have no small round parts, insides or rounded edges to work on. Going up, rule 6 has
+// nothing to give: the bag is built at the class's top count, 16. The empty sack is a rumpled flat sheet with no rings, so no
+// step changes it.
+export const ladder = {
+  down: [
+    { rule: 2, what: "the body drops the ring in the middle of its straight long side, and the neck the rings between its root, pinch and frill", set: { fewerRings: true } },
+    { rule: 6, what: "the bag goes from 16 sides round to the class's lowest count, 12", set: { sides: 12 } },
+  ],
+  up: [
+    { rule: 2, what: "the closed end's round and the gather to the neck get a ring between each pair, on the curve through them", set: { moreRings: true } },
+  ],
+};
+
+const FULL = 16;          // guess 1: round the girth, the top of medium's "12 to 16". Even steps put corners at the front, top, back and bottom
 const RUN = [0.01, 0.87];  // guess 18: the texture. The bag as made: its top face on the top half, its bottom face below, closed end left, mouth right
 const TOP = [0.52, 0.985], BOT = [0.035, 0.50];
 export const SPOTS = {     // guess 18: a strip down the right for everything else, with gaps
@@ -34,8 +48,10 @@ const FOLDED_END = [[0.87, 0.96, 0, 0.8], [0.95, 0.93, 0, 0.5], [1, 0.9, 0, 0.14
 const rnd = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const lerp = (a, b, t) => a + (b - a) * t;
 
-function buildModel(spec, { variant, state = "filled", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {}, lump: ownLump = "laid and tamped", closure: ownClosure = "tied with its cord", spill = true }) {
+function buildModel(spec, { variant, state = "filled", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {}, lump: ownLump = "laid and tamped", closure: ownClosure = "tied with its cord", spill = true, step = 0 }) {
   const facts = spec.facts;
+  const detail = damage ? {} : detailAt(ladder, step);   // a damaged bag is built as it is
+  const SIDES = detail.sides ?? FULL;
   const { sizes: s, material, switches, picks: words } = resolve(facts, variant, picks, { picks: chosen, switches: flipped });
   const lump = words.lump ?? ownLump, closure = words.closure ?? ownClosure;   // picks given win over this probe's defaults
   const named = [];   // nothing here needs a variant's name: the two differ by flat length and material only
@@ -84,7 +100,9 @@ function buildModel(spec, { variant, state = "filled", damage = null, sizes: pic
     const m = mesh(), pts = Array.from({ length: SIDES }, (_, j) => section(st, j, neck));
     const zs = pts.map((p) => p[2]), ys = pts.map((p) => p[1]), [u0, v0, u1, v1] = SPOTS.ends;
     const sub = mouth ? [v0, lerp(v0, v1, 0.48)] : [lerp(v0, v1, 0.52), v1];
-    const id = pts.map((p) => m.v(p, [lerp(u0, u1, (p[2] - Math.min(...zs)) / (Math.max(...zs) - Math.min(...zs))), lerp(sub[0], sub[1], (p[1] - Math.min(...ys)) / (Math.max(...ys) - Math.min(...ys) || 1))]));
+    // step guess: with fewer sides, the end's print is drawn a little smaller round its middle, so the fewer corners use no texel it didn't
+    const k = SIDES < FULL ? 0.95 : 1, inward = (a) => 0.5 + (a - 0.5) * k;
+    const id = pts.map((p) => m.v(p, [lerp(u0, u1, inward((p[2] - Math.min(...zs)) / (Math.max(...zs) - Math.min(...zs)))), lerp(sub[0], sub[1], inward((p[1] - Math.min(...ys)) / (Math.max(...ys) - Math.min(...ys) || 1)))]));
     for (let k = 1; k < SIDES - 1; k++) facing < 0 ? m.tri(id[0], id[k], id[k + 1]) : m.tri(id[0], id[k + 1], id[k]);
     return m.geo();
   };
@@ -92,14 +110,20 @@ function buildModel(spec, { variant, state = "filled", damage = null, sizes: pic
   const parts = {};
   if (empty) parts.body = emptySack(FL, FW);
   else {
-    const stations = folded ? [...BODY.slice(0, 6), ...FOLDED_END] : BODY;
+    let stations = folded ? [...BODY.slice(0, 6), ...FOLDED_END] : BODY;
+    // step guess: the ring at 0.52 only smooths the long side, which is nearly straight from 0.3 to 0.72
+    if (detail.fewerRings) stations = stations.filter((st) => st[0] !== 0.52);
+    // step guess: rings go in at the closed end (to 0.11) and from 0.72 on, clear of the tallest and widest rings, so no size grows
+    if (detail.moreRings) stations = finer(stations, (a, b) => b[0] <= 0.11 || a[0] >= 0.72);
     const bodyU = (t) => uX(-L / 2 + t * L), neckU = (t) => uX(L / 2 + t * N);
     // guess 12: torn is a split lengthwise on the upper front, from the third ring to the seventh, two cells of the girth wide
     const split = hurt === "torn" ? { i0: 2, i1: 6, j0: 1, j1: 3 } : null;
     const skip = split ? (i, j) => i >= split.i0 && i < split.i1 && j >= split.j0 && j < split.j1 : undefined;
     parts.body = [...loft(stations, false, bodyU, skip), cap(stations[0], false, -1)];
     if (split) { const t = tear(stations, split, section, bodyU, vOf); parts.body.push(t.teeth); parts.body.push(t.gap); }
-    if (!folded) parts.neck = [...loft(NECK, true, neckU), cap(NECK.at(-1), true, 1)];
+    // step guess: the neck keeps its root, its pinch (the tie cord is printed on it) and its frill
+    const neckRings = detail.fewerRings ? NECK.filter((st) => st[0] !== 0.22 && st[0] !== 0.76) : NECK;
+    if (!folded) parts.neck = [...loft(neckRings, true, neckU), cap(neckRings.at(-1), true, 1)];
     else {   // guess 5: the flap lies flat under the bag, facing down, and keeps the neck's place on the texture
       parts.body.push(cap(stations.at(-1), false, 1, false));
       parts.neck = [0, 1].map((half) => {
@@ -136,6 +160,18 @@ function buildModel(spec, { variant, state = "filled", damage = null, sizes: pic
 }
 
 // ---------- Shapes ----------
+
+// Going up: a station between each pair that `where` picks, on the curve through their neighbours (Catmull-Rom).
+function finer(list, where) {
+  const out = [];
+  list.forEach((st, i) => {
+    out.push(st);
+    if (i === list.length - 1 || !where(st, list[i + 1])) return;
+    const p0 = list[i - 1] ?? st, p2 = list[i + 1], p3 = list[i + 2] ?? p2;
+    out.push(st.map((v, k) => (k === 0 ? (v + p2[0]) / 2 : (-p0[k] + 9 * v + 9 * p2[k] - p3[k]) / 16)));
+  });
+  return out;
+}
 
 function mesh() {
   const pos = [], uv = [], idx = [];

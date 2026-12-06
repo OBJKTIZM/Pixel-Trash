@@ -1226,6 +1226,68 @@
           "rim top: height, rim width (no range), neck top diameter"
         ],
         "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "rule": 2,
+            "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
+            "triangles": 220,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 244,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 292,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 2,
+            "what": "the foot's curve gets a ring each side of its middle",
+            "triangles": 340,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          100,
+          300
+        ],
+        "inRange": 3,
+        "lowest": 220,
+        "highest": 340,
+        "asBuilt": 244,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -1397,6 +1459,68 @@
           "rim top: height, rim width (no range), neck top diameter"
         ],
         "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "rule": 2,
+            "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
+            "triangles": 220,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 244,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 292,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 2,
+            "what": "the foot's curve gets a ring each side of its middle",
+            "triangles": 340,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          100,
+          300
+        ],
+        "inRange": 3,
+        "lowest": 220,
+        "highest": 340,
+        "asBuilt": 244,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -1568,6 +1692,68 @@
           "rim top: height, rim width (no range), neck top diameter"
         ],
         "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "rule": 2,
+            "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
+            "triangles": 220,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 244,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 292,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 2,
+            "what": "the foot's curve gets a ring each side of its middle",
+            "triangles": 340,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          100,
+          300
+        ],
+        "inRange": 3,
+        "lowest": 220,
+        "highest": 340,
+        "asBuilt": 244,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -1738,6 +1924,68 @@
           "neck top: height, rim width (no range), neck top diameter",
           "rim top: height, rim width (no range), neck top diameter"
         ],
+        "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "rule": 2,
+            "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
+            "triangles": 220,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 244,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 292,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 2,
+            "what": "the foot's curve gets a ring each side of its middle",
+            "triangles": 340,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          100,
+          300
+        ],
+        "inRange": 3,
+        "lowest": 220,
+        "highest": 340,
+        "asBuilt": 244,
+        "order": true,
         "pass": true
       }
     },
@@ -1910,6 +2158,68 @@
           "rim top: height, rim width (no range), neck top diameter"
         ],
         "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "rule": 2,
+            "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
+            "triangles": 220,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 244,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 292,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 2,
+            "what": "the foot's curve gets a ring each side of its middle",
+            "triangles": 340,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          100,
+          300
+        ],
+        "inRange": 3,
+        "lowest": 220,
+        "highest": 340,
+        "asBuilt": 244,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -2081,6 +2391,68 @@
           "rim top: height, rim width (no range), neck top diameter"
         ],
         "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "rule": 2,
+            "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
+            "triangles": 220,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 244,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 292,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 2,
+            "what": "the foot's curve gets a ring each side of its middle",
+            "triangles": 340,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          100,
+          300
+        ],
+        "inRange": 3,
+        "lowest": 220,
+        "highest": 340,
+        "asBuilt": 244,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -2251,6 +2623,68 @@
           "neck top: height, rim width (no range), neck top diameter",
           "rim top: height, rim width (no range), neck top diameter"
         ],
+        "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "rule": 2,
+            "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
+            "triangles": 220,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 244,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 292,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 2,
+            "what": "the foot's curve gets a ring each side of its middle",
+            "triangles": 340,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          100,
+          300
+        ],
+        "inRange": 3,
+        "lowest": 220,
+        "highest": 340,
+        "asBuilt": 244,
+        "order": true,
         "pass": true
       }
     },
@@ -2423,6 +2857,68 @@
           "rim top: height, rim width (no range), neck top diameter"
         ],
         "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "rule": 2,
+            "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
+            "triangles": 220,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 244,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 292,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 2,
+            "what": "the foot's curve gets a ring each side of its middle",
+            "triangles": 340,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          100,
+          300
+        ],
+        "inRange": 3,
+        "lowest": 220,
+        "highest": 340,
+        "asBuilt": 244,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -2594,6 +3090,68 @@
           "rim top: height, rim width (no range), neck top diameter"
         ],
         "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "rule": 2,
+            "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
+            "triangles": 220,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 244,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 292,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 2,
+            "what": "the foot's curve gets a ring each side of its middle",
+            "triangles": 340,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          100,
+          300
+        ],
+        "inRange": 3,
+        "lowest": 220,
+        "highest": 340,
+        "asBuilt": 244,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -2764,6 +3322,68 @@
           "neck top: height, rim width (no range), neck top diameter",
           "rim top: height, rim width (no range), neck top diameter"
         ],
+        "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "rule": 2,
+            "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
+            "triangles": 220,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 244,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 292,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 2,
+            "what": "the foot's curve gets a ring each side of its middle",
+            "triangles": 340,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          100,
+          300
+        ],
+        "inRange": 3,
+        "lowest": 220,
+        "highest": 340,
+        "asBuilt": 244,
+        "order": true,
         "pass": true
       }
     },
@@ -2938,6 +3558,68 @@
           "rim top: height, rim width (no range), neck top diameter"
         ],
         "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "rule": 2,
+            "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
+            "triangles": 220,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 244,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 292,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 2,
+            "what": "the foot's curve gets a ring each side of its middle",
+            "triangles": 340,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          100,
+          300
+        ],
+        "inRange": 3,
+        "lowest": 220,
+        "highest": 340,
+        "asBuilt": 244,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -3110,6 +3792,68 @@
           "neck top: height, rim width (no range), neck top diameter",
           "rim top: height, rim width (no range), neck top diameter"
         ],
+        "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "rule": 2,
+            "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
+            "triangles": 220,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 244,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 292,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 2,
+            "what": "the foot's curve gets a ring each side of its middle",
+            "triangles": 340,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          100,
+          300
+        ],
+        "inRange": 3,
+        "lowest": 220,
+        "highest": 340,
+        "asBuilt": 244,
+        "order": true,
         "pass": true
       }
     },
@@ -3280,6 +4024,68 @@
           "rim top: height, rim width (no range), neck top diameter"
         ],
         "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "rule": 2,
+            "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
+            "triangles": 228,
+            "inRange": true,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 228,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 276,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 2,
+            "what": "the foot's curve gets a ring each side of its middle",
+            "triangles": 276,
+            "inRange": true,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          100,
+          300
+        ],
+        "inRange": 2,
+        "lowest": 228,
+        "highest": 276,
+        "asBuilt": 228,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -3431,6 +4237,68 @@
           "rim top: height, rim width (no range), neck top diameter"
         ],
         "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "rule": 2,
+            "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
+            "triangles": 216,
+            "inRange": true,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 216,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 264,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 2,
+            "what": "the foot's curve gets a ring each side of its middle",
+            "triangles": 264,
+            "inRange": true,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          100,
+          300
+        ],
+        "inRange": 2,
+        "lowest": 216,
+        "highest": 264,
+        "asBuilt": 216,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -3562,6 +4430,68 @@
           "body top: height, neck height, rim width (no range), body diameter",
           "rim top: height, rim width (no range), neck top diameter"
         ],
+        "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "rule": 2,
+            "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
+            "triangles": 168,
+            "inRange": true,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 168,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 168,
+            "inRange": true,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 2,
+            "what": "the foot's curve gets a ring each side of its middle",
+            "triangles": 168,
+            "inRange": true,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          100,
+          300
+        ],
+        "inRange": 1,
+        "lowest": 168,
+        "highest": 168,
+        "asBuilt": 168,
+        "order": true,
         "pass": true
       }
     },
@@ -3708,6 +4638,68 @@
           "body top: height, neck height, rim width (no range), body diameter",
           "rim top: height, rim width (no range), neck top diameter"
         ],
+        "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "rule": 2,
+            "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
+            "triangles": 168,
+            "inRange": true,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 168,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 168,
+            "inRange": true,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 2,
+            "what": "the foot's curve gets a ring each side of its middle",
+            "triangles": 168,
+            "inRange": true,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          100,
+          300
+        ],
+        "inRange": 1,
+        "lowest": 168,
+        "highest": 168,
+        "asBuilt": 168,
+        "order": true,
         "pass": true
       }
     }

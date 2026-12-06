@@ -2,10 +2,20 @@
 // Built only from the spec, the shared lists and the map's rules. Each "guess N" is explained in report.md.
 // A variant's differences are read from resolve(): its sizes, parts, states and picks. Never from its name,
 // except where `named` says so.
-import { THREE, mm, resolve, spin, flat, finish, points, box, canvasTexture, upright, nameParts, point, curveMiddle, curveOf } from "../tools/probe.js";
+import { THREE, mm, resolve, spin, flat, finish, points, box, canvasTexture, upright, nameParts, point, curveMiddle, curveOf, detailAt, smoother } from "../tools/probe.js";
 
 export const damages = ["crushed from the side"];   // the one damage this probe builds
 export const showcase = ["early stay tab", "pull ring", "flat top"];
+
+// Triangle steps, in the shared lists' order. A small object has one side count, 12, so rule 6 has nothing to take or give.
+// The tab or ring is a must-have, so rule 1 keeps it. The 7 rings are named in the spec, so rule 2 keeps them all.
+export const ladder = {
+  down: [{ rule: 2, what: "the bottom's dome drops its middle ring, which only smooths it (guess 5)", set: { domeRing: false } }],
+  up: [
+    { rule: 2, what: "the shoulder's curve gets a ring each side of its middle", set: { smoothShoulder: true } },
+    { rule: 2, what: "the foot's curve gets a ring each side of its middle", set: { smoothFoot: true } },
+  ],
+};
 
 // Texture layout, in UV. guess 15: the gap between parts is 6 px or more at 512, and the broken-edge spot is 30 px square.
 const UV = {
@@ -79,7 +89,8 @@ function lidPrint(p) {
 
 // ---------- Building ----------
 
-function buildModel(spec, { variant, state = "sealed", damage = null, sizes = {}, picks = {}, switches = {}, curves = {} }) {   // sizes, picks and switches replace the variant's, e.g. from the browser
+function buildModel(spec, { variant, state = "sealed", damage = null, sizes = {}, picks = {}, switches = {}, curves = {}, step = 0 }) {
+  const detail = detailAt(ladder, step);   // sizes, picks and switches replace the variant's, e.g. from the browser
   const p = plan(spec, { variant, state, sizes, given: { picks, switches } });
   const { r, s, stayTab, pullRing, punched, opened } = p;
   const cls = spec.classes[variant]?.class ?? "small";
@@ -97,7 +108,7 @@ function buildModel(spec, { variant, state = "sealed", damage = null, sizes = {}
     add("bottom", [[inner, dome], [inner, 0]], { rect: UV.recess });
     add("bottom", [[inner, 0], [R, 0]], { rect: UV.seam });
   } else {          // guess 5: one ring between the dome's middle and the foot's edge
-    add("bottom", [[0, dome], [rf * 0.55, dome * 0.7], [rf, 0]], polar(UV.bottom));
+    add("bottom", detail.domeRing === false ? [[0, dome], [rf, 0]] : [[0, dome], [rf * 0.55, dome * 0.7], [rf, 0]], polar(UV.bottom));
   }
 
   // The seven rings: foot edge, top of foot curve, body bottom, body top, shoulder curve, neck top, rim top.
@@ -106,12 +117,12 @@ function buildModel(spec, { variant, state = "sealed", damage = null, sizes = {}
   const footLo = [rf, 0], footHi = [R, rise], shLo = [R, bodyTop], shHi = [rn, neckTopY];
   const footMid = curveMiddle(footLo, footHi, curves["foot curve"] ?? curveOf(footLo, footHi, [rf + (R - rf) * 0.75, rise * 0.4]));
   const shMid = curveMiddle(shLo, shHi, curves["shoulder curve"] ?? curveOf(shLo, shHi, [rn + (R - rn) * 0.75, bodyTop + (neckTopY - bodyTop) * 0.5]));
-  if (!p.seamed) add("foot", [footLo, footMid, footHi], { rect: UV.foot }, "wall");   // guess 3
+  if (!p.seamed) add("foot", detail.smoothFoot ? smoother(footLo, footMid, footHi) : [footLo, footMid, footHi], { rect: UV.foot }, "wall");   // guess 3
   const body = [[R, rise]];
   for (let i = 1; i <= extra; i++) body.push([R, rise + ((bodyTop - rise) * i) / (extra + 1)]);
   body.push([R, bodyTop]);
   add("body", body, { rect: UV.label }, "wall");
-  if (p.neckTopY - p.bodyTop > 1e-6) add("shoulder", [shLo, shMid, shHi], { rect: UV.shoulder }, "wall");   // guess 4
+  if (p.neckTopY - p.bodyTop > 1e-6) add("shoulder", detail.smoothShoulder ? smoother(shLo, shMid, shHi) : [shLo, shMid, shHi], { rect: UV.shoulder }, "wall");   // guess 4
   add("rim", [[rn, neckTopY], [rn + rimW, H]], { rect: UV.rimOuter });         // guess 2: the rim flares out in one face
   add("rim", [[rn + rimW, H], [rn, H]], { rect: UV.rimTop });
   add("rim", [[rn, H], [rn, lidY]], { rect: UV.rimInner });

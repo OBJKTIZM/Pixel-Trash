@@ -1431,6 +1431,68 @@
       "outline": {
         "pass": null,
         "note": "the rule names no points for a soft lump"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -2,
+            "rule": 6,
+            "what": "the lump, its neck and its closure go from 16 sides round to the class's lowest count, 12",
+            "triangles": 270,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": -1,
+            "rule": 2,
+            "what": "the lump drops three of its 11 rings that only smooth its curve, to 8, about half its sides as the recipe asks",
+            "triangles": 346,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 442,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 2,
+            "what": "the lump's upper half gets a ring between each pair, on the curve through them",
+            "triangles": 634,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 3,
+        "lowest": 270,
+        "highest": 634,
+        "asBuilt": 442,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -1524,6 +1586,68 @@
       "outline": {
         "pass": null,
         "note": "the rule names no points for a soft lump"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -2,
+            "rule": 6,
+            "what": "the lump, its neck and its closure go from 16 sides round to the class's lowest count, 12",
+            "triangles": 264,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": -1,
+            "rule": 2,
+            "what": "the lump drops three of its 11 rings that only smooth its curve, to 8, about half its sides as the recipe asks",
+            "triangles": 352,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 448,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 2,
+            "what": "the lump's upper half gets a ring between each pair, on the curve through them",
+            "triangles": 640,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 3,
+        "lowest": 264,
+        "highest": 640,
+        "asBuilt": 448,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -1619,6 +1743,68 @@
       "outline": {
         "pass": null,
         "note": "the rule names no points for a soft lump"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -2,
+            "rule": 6,
+            "what": "the lump, its neck and its closure go from 16 sides round to the class's lowest count, 12",
+            "triangles": 270,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": -1,
+            "rule": 2,
+            "what": "the lump drops three of its 11 rings that only smooth its curve, to 8, about half its sides as the recipe asks",
+            "triangles": 346,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 442,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 2,
+            "what": "the lump's upper half gets a ring between each pair, on the curve through them",
+            "triangles": 634,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 3,
+        "lowest": 270,
+        "highest": 634,
+        "asBuilt": 442,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -1712,6 +1898,68 @@
       "outline": {
         "pass": null,
         "note": "the rule names no points for a soft lump"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -2,
+            "rule": 6,
+            "what": "the lump, its neck and its closure go from 16 sides round to the class's lowest count, 12",
+            "triangles": 264,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": -1,
+            "rule": 2,
+            "what": "the lump drops three of its 11 rings that only smooth its curve, to 8, about half its sides as the recipe asks",
+            "triangles": 352,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 448,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 2,
+            "what": "the lump's upper half gets a ring between each pair, on the curve through them",
+            "triangles": 640,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 3,
+        "lowest": 264,
+        "highest": 640,
+        "asBuilt": 448,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -1807,6 +2055,68 @@
       "outline": {
         "pass": null,
         "note": "the rule names no points for a soft lump"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -2,
+            "rule": 6,
+            "what": "the lump, its neck and its closure go from 16 sides round to the class's lowest count, 12",
+            "triangles": 270,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": -1,
+            "rule": 2,
+            "what": "the lump drops three of its 11 rings that only smooth its curve, to 8, about half its sides as the recipe asks",
+            "triangles": 346,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 442,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 2,
+            "what": "the lump's upper half gets a ring between each pair, on the curve through them",
+            "triangles": 634,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 3,
+        "lowest": 270,
+        "highest": 634,
+        "asBuilt": 442,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -1900,6 +2210,68 @@
       "outline": {
         "pass": null,
         "note": "the rule names no points for a soft lump"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -2,
+            "rule": 6,
+            "what": "the lump, its neck and its closure go from 16 sides round to the class's lowest count, 12",
+            "triangles": 264,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": -1,
+            "rule": 2,
+            "what": "the lump drops three of its 11 rings that only smooth its curve, to 8, about half its sides as the recipe asks",
+            "triangles": 352,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 448,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 2,
+            "what": "the lump's upper half gets a ring between each pair, on the curve through them",
+            "triangles": 640,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 3,
+        "lowest": 264,
+        "highest": 640,
+        "asBuilt": 448,
+        "order": true,
+        "pass": true
       }
     }
   ],

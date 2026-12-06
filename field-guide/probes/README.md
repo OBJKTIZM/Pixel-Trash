@@ -46,8 +46,9 @@ Each object's `build.js` is a module the probe page loads. `drink-can/build.js` 
 |---|---|
 | `damages` | A list of the damage names this probe builds, usually one: `["crushed from the side"]` |
 | `showcase` | Optional. The variants worth their own hero and top shots, when there are many. The sheets show every variant anyway. |
+| `ladder` | Optional. The triangle steps this build can take, in the shared lists' order ("Triangle steps"): `{ down: [...], up: [...] }`, each step `{ rule, what, set }`. See [steps.md](steps.md). |
 | `brokenSpot` | Optional. The texture layout's spot for broken edges, `[u0, v0, u1, v1]`. Damage may use it (map part 3), so the layout check counts it apart. |
-| `build(spec, { variant, state, damage, sizes, picks, switches, curves })` | Makes one model. `spec` is `spec.json`. The rest are optional and hold only what changed, as the library browser's Shape panel and the range tests send them: `sizes` in mm (shares too), `picks` as `{name: option}` in the spec's own words (`{"lid design": "teardrop opening"}`), `switches` as `{name: true or false}` with the name before the first comma (`{"tape": false}`), `curves` as `{point id: {out, up}}` for a spun profile's curve middles (see [points.md](points.md)). |
+| `build(spec, { variant, state, damage, sizes, picks, switches, curves, step })` | Makes one model. `spec` is `spec.json`. The rest are optional and hold only what changed, as the library browser's Shape panel and the range tests send them: `sizes` in mm (shares too), `picks` as `{name: option}` in the spec's own words (`{"lid design": "teardrop opening"}`), `switches` as `{name: true or false}` with the name before the first comma (`{"tape": false}`), `curves` as `{point id: {out, up}}` for a spun profile's curve middles (see [points.md](points.md)), `step` as a whole number: 0 builds as the probe does, -1 one step down the ladder, +1 one up. |
 | `measure(model)` | Measures the model back from its mesh: `{ "size name": { value, part } }` in mm, or `{ corners, flats }` for a diameter on a polygon. |
 | `fits(spec, sizes)` | Optional. Given some sizes (one corner of the ranges, or one size at one end), returns a list of problems in words, such as "no room for a neck". It is empty if the parts fit. |
 
@@ -80,6 +81,7 @@ Read a variant's differences from these, not from its name. Where the spec leave
 - `canvasTexture`, `upright`: draw the texture and its text.
 - `points`, `box`: for measuring.
 - `point`, `pathPoints`, `curveMiddle`, `curveOf`: mark the points a drag may move in `group.userData.points` (map part 6). `pointSizes(build, spec, options)` finds which size moves each one. See [points.md](points.md).
+- `detailAt`, `smoother`, `marker`, `triangleSteps`, `stepFor`: triangle steps. A build reads its settings for a step with `detailAt(ladder, step)`; a piece moved into the texture leaves a `marker` with its name. `triangleSteps` builds every step and counts it; `stepFor` picks the step nearest a triangle target. See [steps.md](steps.md).
 - `nameParts(group, partOf)`: gives each mesh its spec name, `userData.part`, by map part 3. Repeats are numbered from the front left, and the group's `userData.parts` lists the names. Each `build()` calls it last, with a small map from its mesh names to the spec's words. See [named-parts.md](named-parts.md).
 
 Write a new helper into the object's own `build.js`. A tool change goes in the report as a suggestion.
@@ -100,6 +102,7 @@ Each check gives **pass**, **fail**, or **can't tell** (the spec doesn't say eno
 | Picks | Each option of each pick, built on the variant that sets it (or the first variant), in each of its states, and checked like the variants. `run.mjs` takes a hero shot of each, named by the option. |
 | Named parts | Each mesh's `userData.part`, against the words the spec gives the variant (map part 3): the main shape, part phrases, layout lines. A name taken from a pick, switch or size passes, but is listed apart (`linkedOnly`). |
 | Outline points | Each whole model's points (map part 6): every size the variant has is passed in, then each alone is nudged a tenth of a mm and the points compared. Passes when the build marks points, gives the same ones with every size passed in, loses none to a nudge, and puts each curve middle where `curves` asks. A soft lump or folded sheet has none: the rule names no points for them. |
+| Triangle steps | Each whole model built at every step of its ladder. Passes when no step goes the wrong way (down never adds triangles), and every step keeps the part names, the sizes and the texture layout of the model as built. A step that changes nothing on a variant, like a shoulder's smoothing on a can with no shoulder, is marked `changes: false`. |
 | Variants from sizes alone | Each variant built from its sizes. Fails where the code needs to know a variant by name. |
 | Range corners | Every corner of the ranges given to `fits`: which combinations leave parts that clash. Not built. |
 | Range ends | Each ranged size built at its low and high end, one at a time, the rest as the first variant has them. Each is measured like the variants and given to `fits`. A problem the first variant already has, with no size moved, is listed once as the anchor's, and each end lists only what it adds. `ends.png` shows them in pairs. |

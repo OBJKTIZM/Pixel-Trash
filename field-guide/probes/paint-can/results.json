@@ -13,7 +13,7 @@
           "the grip (76 mm) is longer than the can is wide (65 mm)"
         ],
         "triangles": 316,
-        "trianglesPass": false
+        "trianglesPass": true
       },
       {
         "size": "diameter",
@@ -21,7 +21,7 @@
         "value": 175,
         "problems": [],
         "triangles": 316,
-        "trianglesPass": false
+        "trianglesPass": true
       },
       {
         "size": "height",
@@ -29,7 +29,7 @@
         "value": 168,
         "problems": [],
         "triangles": 316,
-        "trianglesPass": false
+        "trianglesPass": true
       },
       {
         "size": "height",
@@ -37,7 +37,7 @@
         "value": 201.6,
         "problems": [],
         "triangles": 316,
-        "trianglesPass": false
+        "trianglesPass": true
       },
       {
         "size": "seam width",
@@ -45,7 +45,7 @@
         "value": 1,
         "problems": [],
         "triangles": 316,
-        "trianglesPass": false
+        "trianglesPass": true
       },
       {
         "size": "seam width",
@@ -53,7 +53,7 @@
         "value": 3,
         "problems": [],
         "triangles": 316,
-        "trianglesPass": false
+        "trianglesPass": true
       },
       {
         "size": "seam height",
@@ -61,7 +61,7 @@
         "value": 2,
         "problems": [],
         "triangles": 316,
-        "trianglesPass": false
+        "trianglesPass": true
       },
       {
         "size": "seam height",
@@ -69,7 +69,7 @@
         "value": 4,
         "problems": [],
         "triangles": 316,
-        "trianglesPass": false
+        "trianglesPass": true
       },
       {
         "size": "lid below seam",
@@ -77,7 +77,7 @@
         "value": 0,
         "problems": [],
         "triangles": 316,
-        "trianglesPass": false
+        "trianglesPass": true
       },
       {
         "size": "lid below seam",
@@ -85,7 +85,7 @@
         "value": 4,
         "problems": [],
         "triangles": 316,
-        "trianglesPass": false
+        "trianglesPass": true
       },
       {
         "size": "ear width",
@@ -93,7 +93,7 @@
         "value": 18,
         "problems": [],
         "triangles": 316,
-        "trianglesPass": false
+        "trianglesPass": true
       },
       {
         "size": "ear width",
@@ -101,7 +101,7 @@
         "value": 30,
         "problems": [],
         "triangles": 316,
-        "trianglesPass": false
+        "trianglesPass": true
       },
       {
         "size": "ear depth",
@@ -109,7 +109,7 @@
         "value": 4,
         "problems": [],
         "triangles": 316,
-        "trianglesPass": false
+        "trianglesPass": true
       },
       {
         "size": "ear depth",
@@ -117,7 +117,7 @@
         "value": 8,
         "problems": [],
         "triangles": 316,
-        "trianglesPass": false
+        "trianglesPass": true
       },
       {
         "size": "bail wire",
@@ -125,7 +125,7 @@
         "value": 2,
         "problems": [],
         "triangles": 316,
-        "trianglesPass": false
+        "trianglesPass": true
       },
       {
         "size": "bail wire",
@@ -133,7 +133,7 @@
         "value": 4,
         "problems": [],
         "triangles": 316,
-        "trianglesPass": false
+        "trianglesPass": true
       },
       {
         "size": "grip length",
@@ -141,7 +141,7 @@
         "value": 60,
         "problems": [],
         "triangles": 316,
-        "trianglesPass": false
+        "trianglesPass": true
       },
       {
         "size": "grip length",
@@ -149,7 +149,7 @@
         "value": 100,
         "problems": [],
         "triangles": 316,
-        "trianglesPass": false
+        "trianglesPass": true
       },
       {
         "size": "grip diameter",
@@ -157,7 +157,7 @@
         "value": 15,
         "problems": [],
         "triangles": 316,
-        "trianglesPass": false
+        "trianglesPass": true
       },
       {
         "size": "grip diameter",
@@ -165,7 +165,7 @@
         "value": 25,
         "problems": [],
         "triangles": 316,
-        "trianglesPass": false
+        "trianglesPass": true
       }
     ]
   },
@@ -180,12 +180,12 @@
         "class": "small",
         "glass": 1,
         "lo": 100,
-        "hi": 300,
+        "hi": 400,
         "texture": 512,
         "judgedAt": 0.6
       },
       "triangles": 316,
-      "trianglesPass": false,
+      "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
       "materials": 1,
@@ -324,12 +324,12 @@
         "class": "small",
         "glass": 1,
         "lo": 100,
-        "hi": 300,
+        "hi": 400,
         "texture": 512,
         "judgedAt": 0.6
       },
       "triangles": 340,
-      "trianglesPass": false,
+      "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
       "materials": 1,
@@ -466,12 +466,12 @@
         "class": "small",
         "glass": 1,
         "lo": 100,
-        "hi": 300,
+        "hi": 400,
         "texture": 512,
         "judgedAt": 0.6
       },
       "triangles": 316,
-      "trianglesPass": false,
+      "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
       "materials": 1,
@@ -610,12 +610,12 @@
         "class": "small",
         "glass": 1,
         "lo": 100,
-        "hi": 300,
+        "hi": 400,
         "texture": 512,
         "judgedAt": 0.6
       },
       "triangles": 340,
-      "trianglesPass": false,
+      "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
       "materials": 1,
@@ -752,12 +752,12 @@
         "class": "small",
         "glass": 1,
         "lo": 100,
-        "hi": 300,
+        "hi": 400,
         "texture": 512,
         "judgedAt": 0.6
       },
       "triangles": 316,
-      "trianglesPass": false,
+      "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
       "materials": 1,
@@ -896,12 +896,12 @@
         "class": "small",
         "glass": 1,
         "lo": 100,
-        "hi": 300,
+        "hi": 400,
         "texture": 512,
         "judgedAt": 0.6
       },
       "triangles": 340,
-      "trianglesPass": false,
+      "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
       "materials": 1,
@@ -1038,12 +1038,12 @@
         "class": "small",
         "glass": 1,
         "lo": 100,
-        "hi": 300,
+        "hi": 400,
         "texture": 512,
         "judgedAt": 0.6
       },
       "triangles": 316,
-      "trianglesPass": false,
+      "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
       "materials": 1,
@@ -1182,12 +1182,12 @@
         "class": "small",
         "glass": 1,
         "lo": 100,
-        "hi": 300,
+        "hi": 400,
         "texture": 512,
         "judgedAt": 0.6
       },
       "triangles": 340,
-      "trianglesPass": false,
+      "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
       "materials": 1,
@@ -1324,12 +1324,12 @@
         "class": "small",
         "glass": 1,
         "lo": 100,
-        "hi": 300,
+        "hi": 400,
         "texture": 512,
         "judgedAt": 0.6
       },
       "triangles": 316,
-      "trianglesPass": false,
+      "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
       "materials": 1,
@@ -1468,12 +1468,12 @@
         "class": "small",
         "glass": 1,
         "lo": 100,
-        "hi": 300,
+        "hi": 400,
         "texture": 512,
         "judgedAt": 0.6
       },
       "triangles": 340,
-      "trianglesPass": false,
+      "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
       "materials": 1,
@@ -1622,12 +1622,12 @@
         "class": "small",
         "glass": 1,
         "lo": 100,
-        "hi": 300,
+        "hi": 400,
         "texture": 512,
         "judgedAt": 0.6
       },
       "triangles": 316,
-      "trianglesPass": false,
+      "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
       "materials": 1,
@@ -1773,6 +1773,56 @@
           "top seam top: height, diameter"
         ],
         "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "rule": 5,
+            "what": "the top seam's flat top and inner drop become one bevel, from the seam's top edge to the band",
+            "triangles": 292,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 316,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 1,
+            "what": "the lid's groove, printed as built, is modeled",
+            "triangles": 388,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          100,
+          400
+        ],
+        "inRange": 3,
+        "lowest": 292,
+        "highest": 388,
+        "asBuilt": 316,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -1783,12 +1833,12 @@
         "class": "small",
         "glass": 1,
         "lo": 100,
-        "hi": 300,
+        "hi": 400,
         "texture": 512,
         "judgedAt": 0.6
       },
       "triangles": 340,
-      "trianglesPass": false,
+      "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
       "materials": 1,
@@ -1932,6 +1982,56 @@
           "top seam top: height, diameter"
         ],
         "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "rule": 5,
+            "what": "the top seam's flat top and inner drop become one bevel, from the seam's top edge to the band",
+            "triangles": 316,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 340,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 1,
+            "what": "the lid's groove, printed as built, is modeled",
+            "triangles": 340,
+            "inRange": true,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          100,
+          400
+        ],
+        "inRange": 2,
+        "lowest": 316,
+        "highest": 340,
+        "asBuilt": 340,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -1942,7 +2042,7 @@
         "class": "small",
         "glass": 1,
         "lo": 100,
-        "hi": 300,
+        "hi": 400,
         "texture": 512,
         "judgedAt": 0.6
       },
@@ -2053,6 +2153,56 @@
           "top seam top: height, diameter"
         ],
         "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "rule": 5,
+            "what": "the top seam's flat top and inner drop become one bevel, from the seam's top edge to the band",
+            "triangles": 192,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 216,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 1,
+            "what": "the lid's groove, printed as built, is modeled",
+            "triangles": 288,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          100,
+          400
+        ],
+        "inRange": 3,
+        "lowest": 192,
+        "highest": 288,
+        "asBuilt": 216,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -2063,7 +2213,7 @@
         "class": "small",
         "glass": 1,
         "lo": 100,
-        "hi": 300,
+        "hi": 400,
         "texture": 512,
         "judgedAt": 0.6
       },
@@ -2172,6 +2322,56 @@
           "top seam top: height, diameter"
         ],
         "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "rule": 5,
+            "what": "the top seam's flat top and inner drop become one bevel, from the seam's top edge to the band",
+            "triangles": 216,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 240,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 1,
+            "what": "the lid's groove, printed as built, is modeled",
+            "triangles": 240,
+            "inRange": true,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          100,
+          400
+        ],
+        "inRange": 2,
+        "lowest": 216,
+        "highest": 240,
+        "asBuilt": 240,
+        "order": true,
+        "pass": true
       }
     }
   ],
@@ -2183,7 +2383,7 @@
         "class": "small",
         "glass": 1,
         "lo": 100,
-        "hi": 600,
+        "hi": 800,
         "texture": 512,
         "judgedAt": 0.6
       },
@@ -2218,7 +2418,7 @@
         "class": "small",
         "glass": 1,
         "lo": 100,
-        "hi": 600,
+        "hi": 800,
         "texture": 512,
         "judgedAt": 0.6
       },

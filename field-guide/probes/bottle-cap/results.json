@@ -157,6 +157,56 @@
           "top edge: height, shoulder radius, skirt top diameter (no range)"
         ],
         "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "rule": 6,
+            "what": "the cap drops from 8 sides to 6, the tiny class's lowest",
+            "triangles": 60,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 80,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 5,
+            "what": "the shoulder's slant becomes a round, with a ring at its middle",
+            "triangles": 96,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          20,
+          100
+        ],
+        "inRange": 3,
+        "lowest": 60,
+        "highest": 96,
+        "asBuilt": 80,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -264,6 +314,56 @@
           "skirt top: height, shoulder radius, skirt top diameter (no range)",
           "top edge: height, shoulder radius, skirt top diameter (no range)"
         ],
+        "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "rule": 6,
+            "what": "the cap drops from 8 sides to 6, the tiny class's lowest",
+            "triangles": 60,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 80,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 5,
+            "what": "the shoulder's slant becomes a round, with a ring at its middle",
+            "triangles": 96,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          20,
+          100
+        ],
+        "inRange": 3,
+        "lowest": 60,
+        "highest": 96,
+        "asBuilt": 80,
+        "order": true,
         "pass": true
       }
     },
@@ -373,6 +473,56 @@
           "top edge: height, shoulder radius, skirt top diameter (no range)"
         ],
         "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "rule": 6,
+            "what": "the cap drops from 8 sides to 6, the tiny class's lowest",
+            "triangles": 60,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 80,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 5,
+            "what": "the shoulder's slant becomes a round, with a ring at its middle",
+            "triangles": 96,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          20,
+          100
+        ],
+        "inRange": 3,
+        "lowest": 60,
+        "highest": 96,
+        "asBuilt": 80,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -480,6 +630,56 @@
           "skirt top: height, shoulder radius, skirt top diameter (no range)",
           "top edge: height, shoulder radius, skirt top diameter (no range)"
         ],
+        "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "rule": 6,
+            "what": "the cap drops from 8 sides to 6, the tiny class's lowest",
+            "triangles": 60,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 80,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 5,
+            "what": "the shoulder's slant becomes a round, with a ring at its middle",
+            "triangles": 96,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          20,
+          100
+        ],
+        "inRange": 3,
+        "lowest": 60,
+        "highest": 96,
+        "asBuilt": 80,
+        "order": true,
         "pass": true
       }
     }

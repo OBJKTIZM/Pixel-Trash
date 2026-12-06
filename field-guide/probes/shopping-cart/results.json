@@ -2005,6 +2005,68 @@
           "corner wire 4 end 2: basket length, rim height (no range), rim wire, length, front taper (no range), tube"
         ],
         "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "rule": 1,
+            "what": "the coin lock moves into the texture, keeping its name",
+            "triangles": 790,
+            "inRange": true,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 790,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 6,
+            "what": "the caster wheels get the class's top count of sides",
+            "triangles": 854,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 2,
+            "what": "the side tubes' and base frame's bends curve round twice the tube's thickness, up to three pieces each",
+            "triangles": 1142,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 3,
+        "lowest": 790,
+        "highest": 1142,
+        "asBuilt": 790,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -2238,6 +2300,68 @@
           "corner wire 4 end 2: basket length, rim height (no range), rim wire, length, front taper (no range), tube"
         ],
         "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "rule": 1,
+            "what": "the coin lock moves into the texture, keeping its name",
+            "triangles": 790,
+            "inRange": true,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 790,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 6,
+            "what": "the caster wheels get the class's top count of sides",
+            "triangles": 854,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 2,
+            "what": "the side tubes' and base frame's bends curve round twice the tube's thickness, up to three pieces each",
+            "triangles": 1142,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 3,
+        "lowest": 790,
+        "highest": 1142,
+        "asBuilt": 790,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -2470,6 +2594,68 @@
           "corner wire 4 end 1: basket depth, rim height (no range), rim wire, length, front taper (no range)",
           "corner wire 4 end 2: rim height (no range), rim wire, length, front taper (no range)"
         ],
+        "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "rule": 1,
+            "what": "the coin lock moves into the texture, keeping its name",
+            "triangles": 790,
+            "inRange": true,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 790,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 6,
+            "what": "the caster wheels get the class's top count of sides",
+            "triangles": 854,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 2,
+            "what": "the side tubes' and base frame's bends curve round twice the tube's thickness, up to three pieces each",
+            "triangles": 1142,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 3,
+        "lowest": 790,
+        "highest": 1142,
+        "asBuilt": 790,
+        "order": true,
         "pass": true
       }
     },
@@ -2704,6 +2890,68 @@
           "corner wire 4 end 2: rim height (no range), rim wire, length, front taper (no range)"
         ],
         "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "rule": 1,
+            "what": "the coin lock moves into the texture, keeping its name",
+            "triangles": 790,
+            "inRange": true,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 790,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 6,
+            "what": "the caster wheels get the class's top count of sides",
+            "triangles": 854,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 2,
+            "what": "the side tubes' and base frame's bends curve round twice the tube's thickness, up to three pieces each",
+            "triangles": 1142,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 3,
+        "lowest": 790,
+        "highest": 1142,
+        "asBuilt": 790,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -2937,6 +3185,68 @@
           "corner wire 4 end 2: basket length, rim height (no range), rim wire, length, front taper (no range), tube"
         ],
         "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "rule": 1,
+            "what": "the coin lock moves into the texture, keeping its name",
+            "triangles": 790,
+            "inRange": true,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 790,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 6,
+            "what": "the caster wheels get the class's top count of sides",
+            "triangles": 854,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 2,
+            "what": "the side tubes' and base frame's bends curve round twice the tube's thickness, up to three pieces each",
+            "triangles": 1142,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 3,
+        "lowest": 790,
+        "highest": 1142,
+        "asBuilt": 790,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -3169,6 +3479,68 @@
           "corner wire 4 end 1: basket length, basket depth, rim height (no range), rim wire, length, front taper (no range), tube",
           "corner wire 4 end 2: basket length, rim height (no range), rim wire, length, front taper (no range), tube"
         ],
+        "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "rule": 1,
+            "what": "the coin lock moves into the texture, keeping its name",
+            "triangles": 790,
+            "inRange": true,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 790,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 6,
+            "what": "the caster wheels get the class's top count of sides",
+            "triangles": 854,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 2,
+            "what": "the side tubes' and base frame's bends curve round twice the tube's thickness, up to three pieces each",
+            "triangles": 1142,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 3,
+        "lowest": 790,
+        "highest": 1142,
+        "asBuilt": 790,
+        "order": true,
         "pass": true
       }
     },
@@ -3407,6 +3779,70 @@
           "corner wire 4 end 2: basket length, rim height (no range), rim wire, length, front taper (no range), tube"
         ],
         "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "rule": 1,
+            "what": "the coin lock moves into the texture, keeping its name",
+            "triangles": 790,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "coin lock"
+            ]
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 802,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 6,
+            "what": "the caster wheels get the class's top count of sides",
+            "triangles": 866,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 2,
+            "what": "the side tubes' and base frame's bends curve round twice the tube's thickness, up to three pieces each",
+            "triangles": 1154,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 4,
+        "lowest": 790,
+        "highest": 1154,
+        "asBuilt": 802,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -3643,6 +4079,70 @@
           "corner wire 4 end 1: basket length, basket depth, rim height (no range), rim wire, length, front taper (no range), tube",
           "corner wire 4 end 2: basket length, rim height (no range), rim wire, length, front taper (no range), tube"
         ],
+        "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "rule": 1,
+            "what": "the coin lock moves into the texture, keeping its name",
+            "triangles": 790,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "coin lock"
+            ]
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 802,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 6,
+            "what": "the caster wheels get the class's top count of sides",
+            "triangles": 866,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 2,
+            "what": "the side tubes' and base frame's bends curve round twice the tube's thickness, up to three pieces each",
+            "triangles": 1154,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 4,
+        "lowest": 790,
+        "highest": 1154,
+        "asBuilt": 802,
+        "order": true,
         "pass": true
       }
     }

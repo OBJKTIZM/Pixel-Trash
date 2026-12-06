@@ -1,9 +1,17 @@
 // Probe: bottle cap. Builds every variant, state and both damages from spec.json, and measures them back.
 // Built only from the spec, the shared lists and the map's rules. Each "guess N" is explained in report.md.
-import { THREE, mm, resolve, spin, finish, points, canvasTexture, along, nameParts, point } from "../tools/probe.js";
+import { THREE, mm, resolve, spin, finish, points, canvasTexture, along, nameParts, point, detailAt } from "../tools/probe.js";
 
 export const damages = ["bent", "flattened"];   // both damages the block lists
 export const brokenSpot = [0.485, 0.945, 0.515, 0.985];   // the layout's spot for broken edges. Neither damage here uses it.
+
+// Triangle steps, in the shared lists' order. The cap has no small parts (the flutes are already in the texture), its 3 rings
+// are all named, its inside already has only the rings it is measured by, and its shoulder is already one bevel between two named
+// rings: rules 1 to 5 have nothing to take. Going up, it is already at the tiny class's top count, 8.
+export const ladder = {
+  down: [{ rule: 6, what: "the cap drops from 8 sides to 6, the tiny class's lowest", set: { sides: 6 } }],
+  up: [{ rule: 5, what: "the shoulder's slant becomes a round, with a ring at its middle", set: { roundShoulder: true } }],
+};
 
 const SHEET = 0.2;                 // the spec: the inner face is one sheet, about 0.2 mm, in from the outside
 const FOLD = 30;                   // the shared lists: bent is one sharp kink of about 30 degrees
@@ -33,12 +41,15 @@ function rings(s, state) {
   return { outer, inner };
 }
 
-function buildModel(spec, { variant, state = "crimped", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {}, fold = FOLD }) {   // fold: only for a comparison shot   // the spec has no picks or switches yet
+function buildModel(spec, { variant, state = "crimped", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {}, fold = FOLD, step = 0 }) {   // fold: only for a comparison shot   // the spec has no picks or switches yet
   const facts = spec.facts;
+  const detail = damage ? {} : detailAt(ladder, step);   // damaged builds stay as built
   const { sizes: s, material, states } = resolve(facts, variant, picks, { picks: chosen, switches: flipped });
   const named = [];   // every place the build had to know a variant by name: none, both variants differ in sizes only
   const cls = spec.classes[variant]?.class ?? "tiny";
-  const sides = spec.shared.classTable[cls].sides.at(-1);   // guess 1: the class gives 6 to 8
+  const fullSides = spec.shared.classTable[cls].sides.at(-1);   // guess 1: the class gives 6 to 8
+  // step guess: one step straight to 6, skipping 7: an odd count puts no corner at the front, and the box-centred pivot would leave the axis
+  const sides = detail.sides ?? fullSides;
 
   if (state === "unused" && damage === "bent") damage = null;   // from the prose only: an unused cap is never bent
 
@@ -53,13 +64,21 @@ function buildModel(spec, { variant, state = "crimped", damage = null, sizes: pi
   if (damage === "flattened") geos = flattened({ ...s, facts }, sides, { wallAt, insideAt, whole });
   else {
     const topEdge = m(outer)[2], inTop = m(inner)[0];
+    // A triangle step may round the shoulder: a ring at its middle. step guess: a quarter round of the shoulder radius, the ring at
+    // 45 degrees on it, the inner face left as its slant (the recipe keeps insides simpler than outsides).
+    const k = s["shoulder radius"] * (1 - Math.SQRT1_2);
+    const wall = detail.roundShoulder ? [outer[0], outer[1], [outer[1][0] - k, outer[2][1] - k], outer[2]] : outer;
+    const wallFr = detail.roundShoulder ? [wallAt[0], wallAt[1], (wallAt[1] + wallAt[2]) / 2, wallAt[2]] : wallAt;   // the middle of a symmetric round
     geos = [
       // guess 9: the skirt and shoulder shade smooth together, with a hard edge at the flat top
-      part("skirt and shoulder", "body", m(outer), LAYOUT.wall, { fractions: wallAt }),
+      part("skirt and shoulder", "body", m(wall), LAYOUT.wall, { fractions: wallFr }),
       part("top", "body", [topEdge, [0, topEdge[1]]], LAYOUT.top),
       part("liner", "liner", [[0, inTop[1]], inTop], LAYOUT.liner),   // guess 8: the liner is the flat inside of the top, with no thickness of its own
       part("inside", "inner face", m(inner), LAYOUT.inside, { fractions: insideAt }),
     ];
+    // With fewer sides, the top's and liner's corners sit on the 8-sided outline in the texture, so the print stays inside the
+    // texels the cap as built uses (its corners would poke past the 8-sided edge's middles).
+    if (sides !== fullSides) for (const g of geos) if (g.name === "top" || g.name === "liner") onPolygon(g, (g.name === "top" ? LAYOUT.top : LAYOUT.liner).polar, fullSides);
   }
 
   if (damage === "bent") {
@@ -97,7 +116,18 @@ function buildModel(spec, { variant, state = "crimped", damage = null, sizes: pi
   const sizes = { ...s };
   delete sizes[state === "unused" ? "crimped diameter" : "uncrimped diameter"];   // each state shows one of the two
   const topUV = LAYOUT.top.polar;
-  return { group, canvas, normalCanvas: normal.canvas, texSize, material, sizes, named, sides, state, frontUV: [topUV[0], topUV[1] + topUV[2] * 0.6], frontMesh: "body" };
+  return { group, canvas, normalCanvas: normal.canvas, texSize, material, sizes, named, sides, state, roundShoulder: !!detail.roundShoulder, frontUV: [topUV[0], topUV[1] + topUV[2] * 0.6], frontMesh: "body" };
+}
+
+// Moves a polar-mapped geometry's UVs in, so each point sits on the outline of an n-sided polygon (corners at multiples of 2pi/n
+// from the back, as spin lays them) rather than on the circle.
+function onPolygon(g, [cu, cv], n) {
+  const uv = g.attributes.uv, step = (2 * Math.PI) / n;
+  for (let i = 0; i < uv.count; i++) {
+    const du = uv.getX(i) - cu, dv = uv.getY(i) - cv, a = Math.atan2(du, dv);
+    const off = ((((a + Math.PI) % step) + step) % step) - step / 2, k = Math.cos(step / 2) / Math.cos(off);
+    uv.setXY(i, cu + du * k, cv + dv * k);
+  }
 }
 
 // Cuts a geometry by the plane z = z0, so a fold can run straight across. Returns [the side that stays, the side that lifts].
@@ -272,7 +302,7 @@ export function measure(model) {
   const P = points(group, (o) => o.name === "body"), I = points(group, (o) => o.name === "inner face");
   const H = Math.max(...P.map((p) => p.y));
   const levels = [...new Set(P.map((p) => Math.round(p.y * 1e7)))].sort((a, b) => b - a).map((y) => y / 1e7);
-  const skirtTop = levels[1];
+  const skirtTop = levels[model.roundShoulder ? 2 : 1];   // a rounded shoulder (a triangle step) puts a ring between the top and the skirt's top
   const flatOf = (d) => d * Math.cos(Math.PI / sides);
   const out = {};
   const dia = (name, r, part) => (out[name] = { corners: r * 2000, flats: flatOf(r * 2000), part });

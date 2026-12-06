@@ -1055,6 +1055,68 @@
       "outline": {
         "pass": null,
         "note": "the rule names no points for a soft lump"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -2,
+            "rule": 6,
+            "what": "the bag goes from 16 sides round to the class's lowest count, 12",
+            "triangles": 260,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": -1,
+            "rule": 2,
+            "what": "the body drops the ring in the middle of its straight long side, and the neck the rings between its root, pinch and frill",
+            "triangles": 348,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 444,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 2,
+            "what": "the closed end's round and the gather to the neck get a ring between each pair, on the curve through them",
+            "triangles": 604,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 3,
+        "lowest": 260,
+        "highest": 604,
+        "asBuilt": 444,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -1131,6 +1193,68 @@
       "outline": {
         "pass": null,
         "note": "the rule names no points for a soft lump"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -2,
+            "rule": 6,
+            "what": "the bag goes from 16 sides round to the class's lowest count, 12",
+            "triangles": 528,
+            "inRange": true,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": -1,
+            "rule": 2,
+            "what": "the body drops the ring in the middle of its straight long side, and the neck the rings between its root, pinch and frill",
+            "triangles": 528,
+            "inRange": true,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 528,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 2,
+            "what": "the closed end's round and the gather to the neck get a ring between each pair, on the curve through them",
+            "triangles": 528,
+            "inRange": true,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 1,
+        "lowest": 528,
+        "highest": 528,
+        "asBuilt": 528,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -1220,6 +1344,68 @@
       "outline": {
         "pass": null,
         "note": "the rule names no points for a soft lump"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -2,
+            "rule": 6,
+            "what": "the bag goes from 16 sides round to the class's lowest count, 12",
+            "triangles": 260,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": -1,
+            "rule": 2,
+            "what": "the body drops the ring in the middle of its straight long side, and the neck the rings between its root, pinch and frill",
+            "triangles": 348,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 444,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 2,
+            "what": "the closed end's round and the gather to the neck get a ring between each pair, on the curve through them",
+            "triangles": 604,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 3,
+        "lowest": 260,
+        "highest": 604,
+        "asBuilt": 444,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -1296,6 +1482,68 @@
       "outline": {
         "pass": null,
         "note": "the rule names no points for a soft lump"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -2,
+            "rule": 6,
+            "what": "the bag goes from 16 sides round to the class's lowest count, 12",
+            "triangles": 528,
+            "inRange": true,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": -1,
+            "rule": 2,
+            "what": "the body drops the ring in the middle of its straight long side, and the neck the rings between its root, pinch and frill",
+            "triangles": 528,
+            "inRange": true,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 528,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 2,
+            "what": "the closed end's round and the gather to the neck get a ring between each pair, on the curve through them",
+            "triangles": 528,
+            "inRange": true,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 1,
+        "lowest": 528,
+        "highest": 528,
+        "asBuilt": 528,
+        "order": true,
+        "pass": true
       }
     }
   ],

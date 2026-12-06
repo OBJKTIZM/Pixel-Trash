@@ -1210,6 +1210,56 @@
           "back frame bend right: back height, tube, height (no range), seat height, seat width, depth (no range), seat depth"
         ],
         "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 348,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 2,
+            "what": "the seat frame's and back frame's bends curve in three pieces instead of one",
+            "triangles": 444,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 2,
+            "what": "the base braces' bends curve in three pieces too",
+            "triangles": 540,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 3,
+        "lowest": 348,
+        "highest": 540,
+        "asBuilt": 348,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -1367,6 +1417,56 @@
           "back frame end right: tube, seat height, seat width, folded thickness, seat depth, back height, depth (no range), height (no range)",
           "back frame bend right: tube, seat height, back height, seat width, folded thickness, seat depth, depth (no range), height (no range)"
         ],
+        "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 348,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 2,
+            "what": "the seat frame's and back frame's bends curve in three pieces instead of one",
+            "triangles": 444,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 2,
+            "what": "the base braces' bends curve in three pieces too",
+            "triangles": 540,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 3,
+        "lowest": 348,
+        "highest": 540,
+        "asBuilt": 348,
+        "order": true,
         "pass": true
       }
     },
@@ -1550,6 +1650,56 @@
           "back frame bend right: back height, tube, height (no range), seat height, seat width, depth (no range), seat depth"
         ],
         "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 348,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 2,
+            "what": "the seat frame's and back frame's bends curve in three pieces instead of one",
+            "triangles": 444,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 2,
+            "what": "the base braces' bends curve in three pieces too",
+            "triangles": 540,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 3,
+        "lowest": 348,
+        "highest": 540,
+        "asBuilt": 348,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -1707,6 +1857,56 @@
           "back frame end right: tube, seat height, seat width, folded thickness, seat depth, back height, depth (no range), height (no range)",
           "back frame bend right: tube, seat height, back height, seat width, folded thickness, seat depth, depth (no range), height (no range)"
         ],
+        "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 348,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 2,
+            "what": "the seat frame's and back frame's bends curve in three pieces instead of one",
+            "triangles": 444,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 2,
+            "what": "the base braces' bends curve in three pieces too",
+            "triangles": 540,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 3,
+        "lowest": 348,
+        "highest": 540,
+        "asBuilt": 348,
+        "order": true,
         "pass": true
       }
     },
@@ -1890,6 +2090,56 @@
           "back frame bend right: tube, back height, height (no range), seat height, seat width, depth (no range), seat depth"
         ],
         "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 372,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 2,
+            "what": "the seat frame's and back frame's bends curve in three pieces instead of one",
+            "triangles": 468,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 2,
+            "what": "the base braces' bends curve in three pieces too",
+            "triangles": 564,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 3,
+        "lowest": 372,
+        "highest": 564,
+        "asBuilt": 372,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -2047,6 +2297,56 @@
           "back frame end right: tube, seat height, seat width, folded thickness, seat depth, back height, depth (no range), height (no range)",
           "back frame bend right: tube, seat height, back height, seat width, folded thickness, seat depth, depth (no range), height (no range)"
         ],
+        "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 372,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 2,
+            "what": "the seat frame's and back frame's bends curve in three pieces instead of one",
+            "triangles": 468,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 2,
+            "what": "the base braces' bends curve in three pieces too",
+            "triangles": 564,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 3,
+        "lowest": 372,
+        "highest": 564,
+        "asBuilt": 372,
+        "order": true,
         "pass": true
       }
     }

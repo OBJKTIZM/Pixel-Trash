@@ -3414,6 +3414,112 @@
           "toe grille top: door thickness, toe grille height, depth"
         ],
         "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -4,
+            "rule": 5,
+            "what": "the doors' front edges become hard edges, the round left to the normal map",
+            "triangles": 200,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "hinge covers"
+            ]
+          },
+          {
+            "step": -3,
+            "rule": 5,
+            "what": "the doors' front edges and every round under 50 mm become one flat bevel",
+            "triangles": 232,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "hinge covers"
+            ]
+          },
+          {
+            "step": -2,
+            "rule": 2,
+            "what": "a big top round (50 mm or more) drops from 4 segments to 2",
+            "triangles": 368,
+            "inRange": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "hinge covers"
+            ]
+          },
+          {
+            "step": -1,
+            "rule": 1,
+            "what": "the hinge covers move into the texture, printed on the cabinet's front",
+            "triangles": 368,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "hinge covers"
+            ]
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 388,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 5,
+            "what": "the doors' front edges get a quarter of the class's top side count in rings: 6 on a large fridge, 4 on a medium one",
+            "triangles": 580,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 5,
+            "what": "the cabinet's top round and the doors' corners get the same count of segments",
+            "triangles": 1252,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          500,
+          3000
+        ],
+        "inRange": 2,
+        "lowest": 200,
+        "highest": 1252,
+        "asBuilt": 388,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -3556,6 +3662,112 @@
           "main door bottom: toe grille height, depth",
           "toe grille top: door thickness, toe grille height, depth"
         ],
+        "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -4,
+            "rule": 5,
+            "what": "the doors' front edges become hard edges, the round left to the normal map",
+            "triangles": 294,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "hinge covers"
+            ]
+          },
+          {
+            "step": -3,
+            "rule": 5,
+            "what": "the doors' front edges and every round under 50 mm become one flat bevel",
+            "triangles": 326,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "hinge covers"
+            ]
+          },
+          {
+            "step": -2,
+            "rule": 2,
+            "what": "a big top round (50 mm or more) drops from 4 segments to 2",
+            "triangles": 462,
+            "inRange": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "hinge covers"
+            ]
+          },
+          {
+            "step": -1,
+            "rule": 1,
+            "what": "the hinge covers move into the texture, printed on the cabinet's front",
+            "triangles": 462,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "hinge covers"
+            ]
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 482,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 5,
+            "what": "the doors' front edges get a quarter of the class's top side count in rings: 6 on a large fridge, 4 on a medium one",
+            "triangles": 674,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 5,
+            "what": "the cabinet's top round and the doors' corners get the same count of segments",
+            "triangles": 1410,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          500,
+          3000
+        ],
+        "inRange": 2,
+        "lowest": 294,
+        "highest": 1410,
+        "asBuilt": 482,
+        "order": true,
         "pass": true
       }
     },
@@ -3707,6 +3919,112 @@
           "toe grille top: door thickness, toe grille height, depth"
         ],
         "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -4,
+            "rule": 5,
+            "what": "the doors' front edges become hard edges, the round left to the normal map",
+            "triangles": 200,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "hinge covers"
+            ]
+          },
+          {
+            "step": -3,
+            "rule": 5,
+            "what": "the doors' front edges and every round under 50 mm become one flat bevel",
+            "triangles": 232,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "hinge covers"
+            ]
+          },
+          {
+            "step": -2,
+            "rule": 2,
+            "what": "a big top round (50 mm or more) drops from 4 segments to 2",
+            "triangles": 368,
+            "inRange": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "hinge covers"
+            ]
+          },
+          {
+            "step": -1,
+            "rule": 1,
+            "what": "the hinge covers move into the texture, printed on the cabinet's front",
+            "triangles": 368,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "hinge covers"
+            ]
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 388,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 5,
+            "what": "the doors' front edges get a quarter of the class's top side count in rings: 6 on a large fridge, 4 on a medium one",
+            "triangles": 580,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 5,
+            "what": "the cabinet's top round and the doors' corners get the same count of segments",
+            "triangles": 1252,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          500,
+          3000
+        ],
+        "inRange": 2,
+        "lowest": 200,
+        "highest": 1252,
+        "asBuilt": 388,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -3849,6 +4167,112 @@
           "freezer door bottom: toe grille height, depth",
           "toe grille top: door thickness, toe grille height, depth"
         ],
+        "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -4,
+            "rule": 5,
+            "what": "the doors' front edges become hard edges, the round left to the normal map",
+            "triangles": 294,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "hinge covers"
+            ]
+          },
+          {
+            "step": -3,
+            "rule": 5,
+            "what": "the doors' front edges and every round under 50 mm become one flat bevel",
+            "triangles": 326,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "hinge covers"
+            ]
+          },
+          {
+            "step": -2,
+            "rule": 2,
+            "what": "a big top round (50 mm or more) drops from 4 segments to 2",
+            "triangles": 462,
+            "inRange": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "hinge covers"
+            ]
+          },
+          {
+            "step": -1,
+            "rule": 1,
+            "what": "the hinge covers move into the texture, printed on the cabinet's front",
+            "triangles": 462,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "hinge covers"
+            ]
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 482,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 5,
+            "what": "the doors' front edges get a quarter of the class's top side count in rings: 6 on a large fridge, 4 on a medium one",
+            "triangles": 674,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 5,
+            "what": "the cabinet's top round and the doors' corners get the same count of segments",
+            "triangles": 1410,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          500,
+          3000
+        ],
+        "inRange": 2,
+        "lowest": 294,
+        "highest": 1410,
+        "asBuilt": 482,
+        "order": true,
         "pass": true
       }
     },
@@ -3998,6 +4422,112 @@
           "toe grille top: door thickness, toe grille height, depth"
         ],
         "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -4,
+            "rule": 5,
+            "what": "the doors' front edges become hard edges, the round left to the normal map",
+            "triangles": 200,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "hinge covers"
+            ]
+          },
+          {
+            "step": -3,
+            "rule": 5,
+            "what": "the doors' front edges and every round under 50 mm become one flat bevel",
+            "triangles": 232,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "hinge covers"
+            ]
+          },
+          {
+            "step": -2,
+            "rule": 2,
+            "what": "a big top round (50 mm or more) drops from 4 segments to 2",
+            "triangles": 368,
+            "inRange": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "hinge covers"
+            ]
+          },
+          {
+            "step": -1,
+            "rule": 1,
+            "what": "the hinge covers move into the texture, printed on the cabinet's front",
+            "triangles": 368,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "hinge covers"
+            ]
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 408,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 5,
+            "what": "the doors' front edges get a quarter of the class's top side count in rings: 6 on a large fridge, 4 on a medium one",
+            "triangles": 600,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 5,
+            "what": "the cabinet's top round and the doors' corners get the same count of segments",
+            "triangles": 1272,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          500,
+          3000
+        ],
+        "inRange": 2,
+        "lowest": 200,
+        "highest": 1272,
+        "asBuilt": 408,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -4138,6 +4668,112 @@
           "freezer door bottom: toe grille height, depth",
           "toe grille top: door thickness, toe grille height, depth"
         ],
+        "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -4,
+            "rule": 5,
+            "what": "the doors' front edges become hard edges, the round left to the normal map",
+            "triangles": 294,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "hinge covers"
+            ]
+          },
+          {
+            "step": -3,
+            "rule": 5,
+            "what": "the doors' front edges and every round under 50 mm become one flat bevel",
+            "triangles": 326,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "hinge covers"
+            ]
+          },
+          {
+            "step": -2,
+            "rule": 2,
+            "what": "a big top round (50 mm or more) drops from 4 segments to 2",
+            "triangles": 462,
+            "inRange": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "hinge covers"
+            ]
+          },
+          {
+            "step": -1,
+            "rule": 1,
+            "what": "the hinge covers move into the texture, printed on the cabinet's front",
+            "triangles": 462,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "hinge covers"
+            ]
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 502,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 5,
+            "what": "the doors' front edges get a quarter of the class's top side count in rings: 6 on a large fridge, 4 on a medium one",
+            "triangles": 694,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 5,
+            "what": "the cabinet's top round and the doors' corners get the same count of segments",
+            "triangles": 1430,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          500,
+          3000
+        ],
+        "inRange": 3,
+        "lowest": 294,
+        "highest": 1430,
+        "asBuilt": 502,
+        "order": true,
         "pass": true
       }
     },
@@ -4296,6 +4932,112 @@
           "toe grille top: door thickness, toe grille height, depth"
         ],
         "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -4,
+            "rule": 5,
+            "what": "the doors' front edges become hard edges, the round left to the normal map",
+            "triangles": 288,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "hinge covers"
+            ]
+          },
+          {
+            "step": -3,
+            "rule": 5,
+            "what": "the doors' front edges and every round under 50 mm become one flat bevel",
+            "triangles": 336,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "hinge covers"
+            ]
+          },
+          {
+            "step": -2,
+            "rule": 2,
+            "what": "a big top round (50 mm or more) drops from 4 segments to 2",
+            "triangles": 536,
+            "inRange": true,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "hinge covers"
+            ]
+          },
+          {
+            "step": -1,
+            "rule": 1,
+            "what": "the hinge covers move into the texture, printed on the cabinet's front",
+            "triangles": 536,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "hinge covers"
+            ]
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 576,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 5,
+            "what": "the doors' front edges get a quarter of the class's top side count in rings: 6 on a large fridge, 4 on a medium one",
+            "triangles": 864,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 5,
+            "what": "the cabinet's top round and the doors' corners get the same count of segments",
+            "triangles": 1856,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          500,
+          3000
+        ],
+        "inRange": 4,
+        "lowest": 288,
+        "highest": 1856,
+        "asBuilt": 576,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -4446,6 +5188,112 @@
           "toe grille top: door thickness, toe grille height, depth"
         ],
         "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -4,
+            "rule": 5,
+            "what": "the doors' front edges become hard edges, the round left to the normal map",
+            "triangles": 382,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "hinge covers"
+            ]
+          },
+          {
+            "step": -3,
+            "rule": 5,
+            "what": "the doors' front edges and every round under 50 mm become one flat bevel",
+            "triangles": 430,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "hinge covers"
+            ]
+          },
+          {
+            "step": -2,
+            "rule": 2,
+            "what": "a big top round (50 mm or more) drops from 4 segments to 2",
+            "triangles": 630,
+            "inRange": true,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "hinge covers"
+            ]
+          },
+          {
+            "step": -1,
+            "rule": 1,
+            "what": "the hinge covers move into the texture, printed on the cabinet's front",
+            "triangles": 630,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "hinge covers"
+            ]
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 670,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 5,
+            "what": "the doors' front edges get a quarter of the class's top side count in rings: 6 on a large fridge, 4 on a medium one",
+            "triangles": 958,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 5,
+            "what": "the cabinet's top round and the doors' corners get the same count of segments",
+            "triangles": 2014,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          500,
+          3000
+        ],
+        "inRange": 4,
+        "lowest": 382,
+        "highest": 2014,
+        "asBuilt": 670,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -4582,6 +5430,112 @@
           "toe grille top: door thickness, toe grille height, depth"
         ],
         "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -4,
+            "rule": 5,
+            "what": "the doors' front edges become hard edges, the round left to the normal map",
+            "triangles": 146,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "hinge covers"
+            ]
+          },
+          {
+            "step": -3,
+            "rule": 5,
+            "what": "the doors' front edges and every round under 50 mm become one flat bevel",
+            "triangles": 170,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "hinge covers"
+            ]
+          },
+          {
+            "step": -2,
+            "rule": 2,
+            "what": "a big top round (50 mm or more) drops from 4 segments to 2",
+            "triangles": 242,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "hinge covers"
+            ]
+          },
+          {
+            "step": -1,
+            "rule": 1,
+            "what": "the hinge covers move into the texture, printed on the cabinet's front",
+            "triangles": 386,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "hinge covers"
+            ]
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 406,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 5,
+            "what": "the doors' front edges get a quarter of the class's top side count in rings: 6 on a large fridge, 4 on a medium one",
+            "triangles": 406,
+            "inRange": true,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 5,
+            "what": "the cabinet's top round and the doors' corners get the same count of segments",
+            "triangles": 406,
+            "inRange": true,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 2,
+        "lowest": 146,
+        "highest": 406,
+        "asBuilt": 406,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -4717,6 +5671,112 @@
           "main door bottom: toe grille height, depth",
           "toe grille top: door thickness, toe grille height, depth"
         ],
+        "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -4,
+            "rule": 5,
+            "what": "the doors' front edges become hard edges, the round left to the normal map",
+            "triangles": 290,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "hinge covers"
+            ]
+          },
+          {
+            "step": -3,
+            "rule": 5,
+            "what": "the doors' front edges and every round under 50 mm become one flat bevel",
+            "triangles": 314,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "hinge covers"
+            ]
+          },
+          {
+            "step": -2,
+            "rule": 2,
+            "what": "a big top round (50 mm or more) drops from 4 segments to 2",
+            "triangles": 386,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "hinge covers"
+            ]
+          },
+          {
+            "step": -1,
+            "rule": 1,
+            "what": "the hinge covers move into the texture, printed on the cabinet's front",
+            "triangles": 530,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "hinge covers"
+            ]
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 550,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 5,
+            "what": "the doors' front edges get a quarter of the class's top side count in rings: 6 on a large fridge, 4 on a medium one",
+            "triangles": 550,
+            "inRange": true,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 5,
+            "what": "the cabinet's top round and the doors' corners get the same count of segments",
+            "triangles": 550,
+            "inRange": true,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 4,
+        "lowest": 290,
+        "highest": 550,
+        "asBuilt": 550,
+        "order": true,
         "pass": true
       }
     }

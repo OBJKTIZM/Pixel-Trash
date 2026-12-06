@@ -1,9 +1,19 @@
 // Probe: paint can. Builds both variants, both states and one damage from spec.json, and measures them back.
 // Built only from the spec, the shared lists and the map's rules. Each "guess N" is explained in report.md.
-import { THREE, mm, resolve, spin, finish, points, canvasTexture, nameParts, point } from "../tools/probe.js";
+import { THREE, mm, resolve, spin, finish, points, canvasTexture, nameParts, point, detailAt } from "../tools/probe.js";
 
 export const damages = ["crushed from the side"];   // the one damage this probe builds
 export const showcase = ["gallon", "quart"];
+
+// Triangle steps, in the shared lists' order. Rule 1: the ears and bail are must-haves on the gallon, and the grip has its own sizes
+// and stands out of the outline, so nothing small goes into the texture (the lid's groove already is). Rule 2: the can has no curves.
+// Rule 3: the bail, grip and ears are already 6-sided. Rule 4: the opened inside is already one band and a floor. Rule 6: a small
+// object has one side count, 12. Going up, the small round parts and the inside aren't in the rule's list.
+export const ladder = {
+  // step guess: the rolled top seam's flat top and inner drop (guess 3) are its rounded inner edge, so rule 5 makes them one bevel
+  down: [{ rule: 5, what: "the top seam's flat top and inner drop become one bevel, from the seam's top edge to the band", set: { seamBevel: true } }],
+  up: [{ rule: 1, what: "the lid's groove, printed as built, is modeled", set: { groove: "modeled" } }],
+};
 
 // Picks, switches and open choices. The standard run uses these; extra.mjs changes them for the other shots and counts.
 export const options = {
@@ -33,9 +43,11 @@ function layout(s) {
   return { R, H, sw, sh, Rb, rl, ro, lb, topY, earW, earD, earH, earY };
 }
 
-function buildModel(spec, { variant, state = "sealed", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {} }) {
+function buildModel(spec, { variant, state = "sealed", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {}, step = 0 }) {
   const { sizes: s, material, loose, fixed, switches, picks: words } = sizesOf(spec, variant, picks, { picks: chosen, switches: flipped });
+  const detail = damage ? {} : detailAt(ladder, step);   // damaged builds stay as built
   const o = { ...options, ...words };   // picks given, in the spec's words, win over guess 16
+  if (detail.groove) o.groove = detail.groove;            // step guess: the modeled groove is guess 6's other reading, 1.5 mm deep and 4 mm wide
   const named = [];   // every place the build had to know the variant by name
   const cls = spec.classes[variant]?.class ?? "small";
   const sides = spec.shared.classTable[cls].sides[0];     // 12, with diameters at the corners (shared lists)
@@ -64,8 +76,11 @@ function buildModel(spec, { variant, state = "sealed", damage = null, sizes: pic
   sec(wall, strip(0.502, 0.998), { fractions: wall.map((_, i) => i / (extra + 1)) });   // ring 3 to ring 4: the label
   sec([[Rb, H - sh], [R, H - sh]], strip(0.436, 0.446));                    // ring 4 to ring 5
   sec([[R, H - sh], [R, H]], strip(0.418, 0.432));                          // ring 5 to ring 6
-  sec([[R, H], [Rb, H]], strip(0.404, 0.412));                              // guess 3: the seam's top is as wide as the seam stands out
-  sec([[Rb, H], [Rb, topY]], strip(0.390, 0.398));                          // guess 3: its inner face drops to the band
+  if (detail.seamBevel) sec([[R, H], [Rb, topY]], strip(0.404, 0.412));     // a triangle step: one bevel, on the seam top's own spot
+  else {
+    sec([[R, H], [Rb, H]], strip(0.404, 0.412));                            // guess 3: the seam's top is as wide as the seam stands out
+    sec([[Rb, H], [Rb, topY]], strip(0.390, 0.398));                        // guess 3: its inner face drops to the band
+  }
   const inner = state === "opened" || !hasLid ? ro : rl;                    // guess 5: sealed, the band under the lid is left out
   sec([[Rb, topY], [inner, topY]], strip(0.356, 0.382));
 

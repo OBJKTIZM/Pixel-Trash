@@ -1,8 +1,24 @@
 // Probe: filled trash bag. Builds every variant, state, damage and pick from spec.json, and measures them back.
 // Built from the spec, the shared lists and the map's rules. Each "guess N" is explained in report.md.
-import { THREE, mm, resolve, finish, points, canvasTexture, nameParts } from "../tools/probe.js";
+import { THREE, mm, resolve, finish, points, canvasTexture, nameParts, detailAt } from "../tools/probe.js";
 
 export const damages = ["torn", "flattened", "melted"];
+
+// Triangle steps, in the shared lists' order. Rule 1 has nothing to take: the knot, its ears, the drawstring and the open mouth are
+// the closure, a must-have, and the twist tie is printed already. Rules 3, 4 and 5 have no small round parts, insides or rounded
+// edges to work on. Going up, rule 6 has nothing to give: the lump is built at the class's top count, 16.
+export const ladder = {
+  down: [
+    { rule: 2, what: "the lump drops three of its 11 rings that only smooth its curve, to 8, about half its sides as the recipe asks", set: { fewerRings: true } },
+    { rule: 6, what: "the lump, its neck and its closure go from 16 sides round to the class's lowest count, 12", set: { sides: 12 } },
+  ],
+  up: [
+    { rule: 2, what: "the lump's upper half gets a ring between each pair, on the curve through them", set: { moreRings: true } },
+  ],
+};
+// step guess: the rings that only smooth: just above the ground patch, halfway down from the shoulder, and just under the top.
+// The ground patch's edge, the widest ring, the top and ring 4 (where the corner presses out) stay.
+const SMOOTHING = [1, 5, 9];
 
 export const LUMPS = ["full and round", "press out", "slump", "overstuff"];
 export const CLOSURES = ["flaps knotted", "drawstring tied in a bow", "twist tie"];
@@ -30,7 +46,8 @@ const UV = {
   knot: [0.42, 0.01, 0.61, 0.2], string: [0.63, 0.01, 0.78, 0.2], broken: [0.8, 0.01, 0.99, 0.2],
 };
 
-function buildModel(spec, { variant, state = "tied", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {}, lump: ownLump = "full and round", closure: ownClosure = "flaps knotted", corner: ownCorner, film = "#1d1f23", string = "#b8291f", mouth = "#030303", dip = 0.58 }) {
+function buildModel(spec, { variant, state = "tied", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {}, lump: ownLump = "full and round", closure: ownClosure = "flaps knotted", corner: ownCorner, film = "#1d1f23", string = "#b8291f", mouth = "#030303", dip = 0.58, step = 0 }) {
+  const detail = damage ? {} : detailAt(ladder, step);   // a damaged bag is built as it is
   const { sizes: s, material, picks: words, switches } = resolve(spec.facts, variant, picks, { picks: chosen, switches: flipped });
   // Picks and switches given, in the spec's words, win over this probe's own choices (guesses 13 and 14)
   const lump = words.lump ?? ownLump, closure = words.closure ?? ownClosure;
@@ -40,7 +57,7 @@ function buildModel(spec, { variant, state = "tied", damage = null, sizes: picks
   // guess 2: the fixed "knot" and the closure pick are read as one thing: the pick says what closes the neck, and an open bag has no knot
   const L = LUMP[lump];
   const cls = spec.classes[variant]?.class ?? "medium";
-  const sides = spec.shared.classTable[cls].sides.at(-1);   // guess 1: 16 of the class's 12 to 16, so points land on the front, back and both sides, and it can gather into 8 pleats
+  const full = spec.shared.classTable[cls].sides.at(-1), sides = detail.sides ?? full;   // guess 1: 16 of the class's 12 to 16, so points land on the front, back and both sides, and it can gather into 8 pleats
 
   const W = mm(s["filled width"] * L.w), D = mm(s["filled depth"] * L.d), H = mm(s["filled height"] * L.h), N = mm(s.neck * L.neck);
   const hw = W / 2, hd = D / 2;
@@ -53,7 +70,11 @@ function buildModel(spec, { variant, state = "tied", damage = null, sizes: picks
   });
 
   // ---------- The lump ----------
-  const profile = TEARDROP.map(([t, f, g]) => [t, t === 0 || t === 1 ? f : Math.pow(f, L.full), g * L.gather]);
+  // The rings as built, each with its place in the teardrop (`at`), so the texture keeps the place it had.
+  let drop = TEARDROP.map((r, i) => [...r, i]);
+  if (detail.fewerRings) drop = drop.filter((r) => !SMOOTHING.includes(r[3]));
+  if (detail.moreRings) drop = finer(drop, 4);
+  const profile = drop.map(([t, f, g]) => [t, t === 0 || t === 1 ? f : Math.pow(f, L.full), g * L.gather]), at = drop.map((r) => r[3]);
   const rings = profile.map(([t, f, g]) => ring(t * H, f * hw, f * hd, g));
 
   if (L.bulges) {
@@ -69,7 +90,7 @@ function buildModel(spec, { variant, state = "tied", damage = null, sizes: picks
     fitBox(rings, W, D);   // guess 7: press out keeps the first lump's sizes
   }
   if (corner) {   // guess 10: one point on the right side, where it shows in the outline, pulled out by an eighth of the filled width
-    const i = 4, j = Math.round(sides * (0.5 + 90 / 360)), out = W * 0.125, a = angle(j);
+    const i = at.indexOf(4), j = Math.round(sides * (0.5 + 90 / 360)), out = W * 0.125, a = angle(j);
     const pull = (ii, jj, k) => { rings[ii][jj].x += Math.sin(a) * out * k; rings[ii][jj].z += Math.cos(a) * out * k; };
     pull(i, j, 1); pull(i - 1, j, 0.2); pull(i + 1, j, 0.2); pull(i, j - 1, 0.15); pull(i, j + 1, 0.15);
   }
@@ -104,14 +125,18 @@ function buildModel(spec, { variant, state = "tied", damage = null, sizes: picks
 
   // ---------- UVs and meshes for the lump ----------
   const vAt = fractions(TEARDROP.map(([t, f]) => new THREE.Vector2(f * mm(s["filled width"]) / 2, t * mm(s["filled height"]))));
-  const bodyUV = (i, j) => [UV.body[0] + (UV.body[2] - UV.body[0]) * (j / sides), UV.body[1] + (UV.body[3] - UV.body[1]) * vAt[i]];
+  const vOf = (i) => { const a = at[i], k = Math.floor(a); return k === a ? vAt[a] : vAt[k] + (vAt[k + 1] - vAt[k]) * (a - k); };
+  const bodyUV = (i, j) => [UV.body[0] + (UV.body[2] - UV.body[0]) * (j / sides), UV.body[1] + (UV.body[3] - UV.body[1]) * vOf(i)];
   const skip = tear ? (i, j) => i >= tear.r0 && i < tear.r1 && j >= tear.j0 && j < tear.j0 + 2 : null;
   const lumpGeo = loft(rings, bodyUV, skip);
   lumpGeo.userData.smooth = "lump";
 
   const ground = rings[0];
   const centre = ground.map(() => new THREE.Vector3(0, 0, 0));
-  const polar = ([cu, cv, rad], j, k) => [cu + Math.sin(angle(j % sides)) * rad * k, cv + Math.cos(angle(j % sides)) * rad * k];
+  // step guess: with fewer sides, a round print spot is drawn a little smaller, inside the polygon of the full count, so the
+  // fewer corners use no texel it didn't
+  const inPoly = sides < full ? Math.cos(Math.PI / full) : 1;
+  const polar = ([cu, cv, rad], j, k) => [cu + Math.sin(angle(j % sides)) * rad * k * inPoly, cv + Math.cos(angle(j % sides)) * rad * k * inPoly];
   const bottomGeo = loft([centre, ground.map((p) => p.clone())], (i, j) => polar(UV.bottom, j, i));
   const body = [lumpGeo, bottomGeo];
   const extra = [];   // faces that aren't the lump itself, by part name
@@ -135,7 +160,9 @@ function buildModel(spec, { variant, state = "tied", damage = null, sizes: picks
   const top = rings.at(-1).map((p) => p.clone());
   const topY = profile.at(-1)[0] * H, topX = profile.at(-1)[1] * hw, topZ = profile.at(-1)[1] * hd;
   const base = ring(topY, topX, topZ, profile.at(-1)[2]);   // the neck is built on the unbent top, then bent with it
-  const nuv = (y) => UV.neck[1] + (UV.neck[3] - UV.neck[1]) * THREE.MathUtils.clamp((y - topY) / N, 0, 1);
+  // step guess: with fewer sides, the ragged top of a frill or mouth is printed level with its low points, so its wider teeth use no
+  // texel the full count's didn't
+  const nuv = (y) => UV.neck[1] + (UV.neck[3] - UV.neck[1]) * THREE.MathUtils.clamp((y - topY) / N, 0, sides < full ? 0.78 : 1);
   const neckLoft = (list, name) => { const g = loft(list, (i, j) => [UV.neck[0] + (j / sides), nuv(list[i][j].y)]); g.userData.smooth = name; return g; };
   const neck = [];
   const open = state === "open";
@@ -267,6 +294,20 @@ function bow(rp, y, N, sides, angle) {
     sheet(tail(-strap / 2), tail(strap / 2));
   }
   return geos;
+}
+
+// Going up: a ring between each pair of teardrop rings from ring `from` up, on the curve through their neighbours (Catmull-Rom),
+// at the place halfway between theirs. The widest ring is below `from`, so no new ring passes it.
+function finer(list, from) {
+  const out = [];
+  list.forEach((r, i) => {
+    out.push(r);
+    if (r[3] < from || i === list.length - 1) return;
+    const p0 = list[i - 1] ?? r, p1 = r, p2 = list[i + 1], p3 = list[i + 2] ?? p2;
+    const mid = [0, 1, 2].map((k) => (-p0[k] + 9 * p1[k] + 9 * p2[k] - p3[k]) / 16);
+    out.push([...mid, (p1[3] + p2[3]) / 2]);
+  });
+  return out;
 }
 
 // Scales rings so the whole lump is exactly W wide and D deep.

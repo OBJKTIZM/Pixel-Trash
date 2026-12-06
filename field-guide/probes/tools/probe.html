@@ -37,7 +37,7 @@ const heroAngle = { ...spec.shared.hero, ...(facts.exceptions?.["hero angle"] ||
 function budget(variant, damaged) {
   const c = spec.shared.classTable[spec.classes[variant].class];
   const glass = P.resolve(facts, variant).material === "glass" ? spec.shared.glassFactor ?? 1 : 1;   // glass objects model their inside too
-  const [lo, hi] = c.triangles.map((t) => t * glass);
+  const [lo, hi] = (facts.exceptions?.triangles || c.triangles).map((t) => t * glass);   // a spec's triangle exception moves both ends
   return { class: spec.classes[variant].class, glass, lo, hi: damaged ? hi * spec.shared.damageFactor : hi, texture: c.texture, judgedAt: c.judgedAt };
 }
 // Triangles, the object's against its budget and any closure's apart, against a tiny object's top (shared lists, 2026-12-06).
@@ -86,9 +86,36 @@ function pointCheck(variant, state) {
     pass: points.length > 0 && same && !lost.length && !curveMiss.length,
   };
 }
+// Triangle steps (shared lists): every step the build's ladder offers, each built and checked against the model as built.
+// A step must change the count the right way (down fewer, up more), keep every part's name (a piece moved into the texture keeps
+// a marker), keep the sizes, and use no texel the model as built doesn't.
+function stepCheck(variant, state) {
+  if (!kit.ladder) return { pass: null, note: "the build has no ladder" };
+  const bud = budget(variant, false), steps = P.triangleSteps(kit.build, spec, kit.ladder, { variant, state }, [bud.lo, bud.hi]);
+  const base = kit.build(spec, { variant, state }), baseParts = [...base.group.userData.parts].sort().join("|"), baseMask = P.uvMask(base.group);
+  const baseSizes = sizeCheck(kit.measure(base), base.sizes).rows;
+  for (const st of steps) {
+    const m = kit.build(spec, { variant, state, step: st.step });
+    const parts = [...m.group.userData.parts].sort().join("|");
+    st.partsKept = parts === baseParts;
+    if (!st.partsKept) st.parts = { lost: baseParts.split("|").filter((x) => !m.group.userData.parts.includes(x)), added: m.group.userData.parts.filter((x) => !baseParts.split("|").includes(x)) };
+    const rows = sizeCheck(kit.measure(m), m.sizes).rows;
+    const broke = (r, i) => (r.pass === false && baseSizes[i]?.pass !== false) || (r.passCorners === false && baseSizes[i]?.passCorners !== false);   // diameters at the corners too
+    st.sizesKept = !rows.some(broke);
+    if (!st.sizesKept) st.sizes = rows.filter(broke).map((r) => `${r.name} ${r.got ?? r.corners} not ${r.want}`);
+    st.newTexels = P.maskDiff(baseMask, P.uvMask(m.group)).onlyDamaged;
+    st.markers = []; m.group.traverse((o) => { if (o.userData.marker) st.markers.push(o.userData.part); });
+  }
+  const order = steps.every((st, i) => i === 0 || st.triangles >= steps[i - 1].triangles);   // a step that doesn't apply changes nothing
+  const atBase = steps.find((st) => st.step === 0);
+  return {
+    steps: steps.map((st) => ({ ...st })), range: [bud.lo, bud.hi], inRange: steps.filter((st) => st.inRange && st.changes).length, lowest: steps[0].triangles, highest: steps.at(-1).triangles, asBuilt: atBase.triangles,
+    order, pass: order && steps.every((st) => st.partsKept && st.sizesKept && st.newTexels === 0),
+  };
+}
 function partCheck(group, variant) {
   const words = specWords(variant), meshes = [];
-  group.traverse((o) => { if (o.isMesh) meshes.push(o); });
+  group.traverse((o) => { if (o.isMesh || o.userData.marker) meshes.push(o); });
   const unnamed = meshes.filter((m) => !m.userData.part).map((m) => m.name);
   const howOf = (base) => words.get(base) ?? words.get(singular(base)) ?? [...words].find(([w]) => singular(w) === base || singular(w) === singular(base))?.[1] ?? null;
   const parts = [...new Set(meshes.map((m) => m.userData.part).filter(Boolean))].map((part) => ({ part, how: howOf(part.replace(/ \d+$/, "")) }));
@@ -196,7 +223,7 @@ function results() {
       namedParts: partCheck(m.group, variant),
     };
   };
-  for (const variant of variants) for (const state of statesOf(variant)) models.push({ ...row(kit.build(spec, { variant, state }), variant, state), outline: pointCheck(variant, state) });
+  for (const variant of variants) for (const state of statesOf(variant)) models.push({ ...row(kit.build(spec, { variant, state }), variant, state), outline: pointCheck(variant, state), steps: stepCheck(variant, state) });
   // Each option of each pick, built on the variant that sets it (or the first variant), in each of its states, checked like the variants.
   const picked = [];
   for (const name of Object.keys(facts.picks || {})) for (const option of P.optionsOf(facts, name)) {

@@ -3926,6 +3926,92 @@
           "drawer bottom: depth, cooktop height, oven door (no range), drawer (no range)"
         ],
         "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -2,
+            "rule": 5,
+            "what": "the rounded edges and corners become one flat bevel each",
+            "triangles": 612,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": -1,
+            "rule": 3,
+            "what": "the knobs drop from 8 sides to 6",
+            "triangles": 828,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 852,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 6,
+            "what": "the burners and their wells go from 12 sides to the class's top count, 16",
+            "triangles": 980,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 5,
+            "what": "the rounded edges and corners get 4 steps, a quarter of 16 sides",
+            "triangles": 1136,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 3,
+            "rule": 3,
+            "what": "the knobs and the handle bar go to 12 sides, the class's lowest count",
+            "triangles": 1208,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 6,
+        "lowest": 612,
+        "highest": 1208,
+        "asBuilt": 852,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -4085,6 +4171,92 @@
           "drawer bottom: depth, cooktop height, oven door (no range), drawer (no range)"
         ],
         "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -2,
+            "rule": 5,
+            "what": "the rounded edges and corners become one flat bevel each",
+            "triangles": 632,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": -1,
+            "rule": 3,
+            "what": "the knobs drop from 8 sides to 6",
+            "triangles": 848,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 872,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 6,
+            "what": "the burners and their wells go from 12 sides to the class's top count, 16",
+            "triangles": 1000,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 5,
+            "what": "the rounded edges and corners get 4 steps, a quarter of 16 sides",
+            "triangles": 1156,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 3,
+            "rule": 3,
+            "what": "the knobs and the handle bar go to 12 sides, the class's lowest count",
+            "triangles": 1228,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 6,
+        "lowest": 632,
+        "highest": 1228,
+        "asBuilt": 872,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -4242,6 +4414,92 @@
           "drawer top: depth, cooktop height, oven door (no range), drawer (no range)",
           "drawer bottom: depth, cooktop height, oven door (no range), drawer (no range)"
         ],
+        "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -2,
+            "rule": 5,
+            "what": "the rounded edges and corners become one flat bevel each",
+            "triangles": 612,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": -1,
+            "rule": 3,
+            "what": "the knobs drop from 8 sides to 6",
+            "triangles": 828,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 852,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 6,
+            "what": "the burners and their wells go from 12 sides to the class's top count, 16",
+            "triangles": 980,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 5,
+            "what": "the rounded edges and corners get 4 steps, a quarter of 16 sides",
+            "triangles": 1136,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 3,
+            "rule": 3,
+            "what": "the knobs and the handle bar go to 12 sides, the class's lowest count",
+            "triangles": 1208,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 6,
+        "lowest": 612,
+        "highest": 1208,
+        "asBuilt": 852,
+        "order": true,
         "pass": true
       }
     },
@@ -4403,6 +4661,92 @@
           "drawer top: depth, cooktop height, oven door (no range), drawer (no range)",
           "drawer bottom: depth, cooktop height, oven door (no range), drawer (no range)"
         ],
+        "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -2,
+            "rule": 5,
+            "what": "the rounded edges and corners become one flat bevel each",
+            "triangles": 632,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": -1,
+            "rule": 3,
+            "what": "the knobs drop from 8 sides to 6",
+            "triangles": 848,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 872,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 6,
+            "what": "the burners and their wells go from 12 sides to the class's top count, 16",
+            "triangles": 1000,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 5,
+            "what": "the rounded edges and corners get 4 steps, a quarter of 16 sides",
+            "triangles": 1156,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 3,
+            "rule": 3,
+            "what": "the knobs and the handle bar go to 12 sides, the class's lowest count",
+            "triangles": 1228,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 6,
+        "lowest": 632,
+        "highest": 1228,
+        "asBuilt": 872,
+        "order": true,
         "pass": true
       }
     },
@@ -4579,6 +4923,92 @@
           "drawer top: depth, cooktop height, oven door (no range), drawer (no range)",
           "drawer bottom: depth, cooktop height, oven door (no range), drawer (no range)"
         ],
+        "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -2,
+            "rule": 5,
+            "what": "the rounded edges and corners become one flat bevel each",
+            "triangles": 902,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": -1,
+            "rule": 3,
+            "what": "the knobs drop from 8 sides to 6",
+            "triangles": 1118,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 1154,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 6,
+            "what": "the burners and their wells go from 12 sides to the class's top count, 16",
+            "triangles": 1346,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 5,
+            "what": "the rounded edges and corners get 4 steps, a quarter of 16 sides",
+            "triangles": 1502,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 3,
+            "rule": 3,
+            "what": "the knobs and the handle bar go to 12 sides, the class's lowest count",
+            "triangles": 1622,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 4,
+        "lowest": 902,
+        "highest": 1622,
+        "asBuilt": 1154,
+        "order": true,
         "pass": true
       }
     },
@@ -4761,6 +5191,92 @@
           "drawer bottom: depth, cooktop height, oven door (no range), drawer (no range)"
         ],
         "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -2,
+            "rule": 5,
+            "what": "the rounded edges and corners become one flat bevel each",
+            "triangles": 940,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": -1,
+            "rule": 3,
+            "what": "the knobs drop from 8 sides to 6",
+            "triangles": 1156,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 1192,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 6,
+            "what": "the burners and their wells go from 12 sides to the class's top count, 16",
+            "triangles": 1384,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 5,
+            "what": "the rounded edges and corners get 4 steps, a quarter of 16 sides",
+            "triangles": 1540,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 3,
+            "rule": 3,
+            "what": "the knobs and the handle bar go to 12 sides, the class's lowest count",
+            "triangles": 1660,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 4,
+        "lowest": 940,
+        "highest": 1660,
+        "asBuilt": 1192,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -4914,6 +5430,92 @@
           "drawer top: depth, cooktop height, oven door (no range), drawer (no range)",
           "drawer bottom: depth, cooktop height, oven door (no range), drawer (no range)"
         ],
+        "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -2,
+            "rule": 5,
+            "what": "the rounded edges and corners become one flat bevel each",
+            "triangles": 576,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": -1,
+            "rule": 3,
+            "what": "the knobs drop from 8 sides to 6",
+            "triangles": 696,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 720,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 6,
+            "what": "the burners and their wells go from 12 sides to the class's top count, 16",
+            "triangles": 848,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 5,
+            "what": "the rounded edges and corners get 4 steps, a quarter of 16 sides",
+            "triangles": 932,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 3,
+            "rule": 3,
+            "what": "the knobs and the handle bar go to 12 sides, the class's lowest count",
+            "triangles": 1004,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 6,
+        "lowest": 576,
+        "highest": 1004,
+        "asBuilt": 720,
+        "order": true,
         "pass": true
       }
     },
@@ -5072,6 +5674,92 @@
           "drawer bottom: depth, cooktop height, oven door (no range), drawer (no range)"
         ],
         "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -2,
+            "rule": 5,
+            "what": "the rounded edges and corners become one flat bevel each",
+            "triangles": 596,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": -1,
+            "rule": 3,
+            "what": "the knobs drop from 8 sides to 6",
+            "triangles": 716,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 740,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 6,
+            "what": "the burners and their wells go from 12 sides to the class's top count, 16",
+            "triangles": 868,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 5,
+            "what": "the rounded edges and corners get 4 steps, a quarter of 16 sides",
+            "triangles": 952,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 3,
+            "rule": 3,
+            "what": "the knobs and the handle bar go to 12 sides, the class's lowest count",
+            "triangles": 1024,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 6,
+        "lowest": 596,
+        "highest": 1024,
+        "asBuilt": 740,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -5228,6 +5916,92 @@
           "drawer top: leg height (no range), drawer (no range), depth, width",
           "drawer bottom: leg height (no range), depth, width"
         ],
+        "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -2,
+            "rule": 5,
+            "what": "the rounded edges and corners become one flat bevel each",
+            "triangles": 624,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": -1,
+            "rule": 3,
+            "what": "the knobs drop from 8 sides to 6",
+            "triangles": 736,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 760,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 6,
+            "what": "the burners and their wells go from 12 sides to the class's top count, 16",
+            "triangles": 888,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 5,
+            "what": "the rounded edges and corners get 4 steps, a quarter of 16 sides",
+            "triangles": 968,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 3,
+            "rule": 3,
+            "what": "the knobs and the handle bar go to 12 sides, the class's lowest count",
+            "triangles": 1040,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 6,
+        "lowest": 624,
+        "highest": 1040,
+        "asBuilt": 760,
+        "order": true,
         "pass": true
       }
     },
@@ -5389,6 +6163,92 @@
           "drawer top: leg height (no range), drawer (no range), depth, width",
           "drawer bottom: leg height (no range), depth, width"
         ],
+        "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -2,
+            "rule": 5,
+            "what": "the rounded edges and corners become one flat bevel each",
+            "triangles": 644,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": -1,
+            "rule": 3,
+            "what": "the knobs drop from 8 sides to 6",
+            "triangles": 756,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 780,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 6,
+            "what": "the burners and their wells go from 12 sides to the class's top count, 16",
+            "triangles": 908,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 5,
+            "what": "the rounded edges and corners get 4 steps, a quarter of 16 sides",
+            "triangles": 988,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 3,
+            "rule": 3,
+            "what": "the knobs and the handle bar go to 12 sides, the class's lowest count",
+            "triangles": 1060,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 6,
+        "lowest": 644,
+        "highest": 1060,
+        "asBuilt": 780,
+        "order": true,
         "pass": true
       }
     }

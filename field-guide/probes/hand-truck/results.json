@@ -1416,6 +1416,116 @@
           "axle end 2: nose plate depth, wheel diameter, width, depth, tire width"
         ],
         "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -4,
+            "rule": 5,
+            "what": "the tires' rounded shoulders become one bevel, and a solid tire's beveled edge a hard edge",
+            "triangles": 744,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "wheel 1",
+              "wheel 2"
+            ]
+          },
+          {
+            "step": -3,
+            "rule": 3,
+            "what": "the casters drop from 12 sides to 6",
+            "triangles": 840,
+            "inRange": true,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "wheel 1",
+              "wheel 2"
+            ]
+          },
+          {
+            "step": -2,
+            "rule": 2,
+            "what": "the cross straps' bow and the wheel guards' arc drop the rings between their ends and middle",
+            "triangles": 840,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "wheel 1",
+              "wheel 2"
+            ]
+          },
+          {
+            "step": -1,
+            "rule": 1,
+            "what": "the tire valves and the strap's ratchet move into the texture, keeping their names",
+            "triangles": 920,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "wheel 1",
+              "wheel 2"
+            ]
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 944,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 6,
+            "what": "the wheels get the class's top count of sides",
+            "triangles": 1104,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 2,
+            "what": "the rails' and handle's bends curve round twice the tube's thickness, up to three pieces each",
+            "triangles": 1224,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 6,
+        "lowest": 744,
+        "highest": 1224,
+        "asBuilt": 944,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -1603,6 +1713,116 @@
           "axle end 1: nose plate depth, wheel diameter, width, depth, tire width",
           "axle end 2: nose plate depth, wheel diameter, width, depth, tire width"
         ],
+        "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -4,
+            "rule": 5,
+            "what": "the tires' rounded shoulders become one bevel, and a solid tire's beveled edge a hard edge",
+            "triangles": 744,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "wheel 1",
+              "wheel 2"
+            ]
+          },
+          {
+            "step": -3,
+            "rule": 3,
+            "what": "the casters drop from 12 sides to 6",
+            "triangles": 840,
+            "inRange": true,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "wheel 1",
+              "wheel 2"
+            ]
+          },
+          {
+            "step": -2,
+            "rule": 2,
+            "what": "the cross straps' bow and the wheel guards' arc drop the rings between their ends and middle",
+            "triangles": 840,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "wheel 1",
+              "wheel 2"
+            ]
+          },
+          {
+            "step": -1,
+            "rule": 1,
+            "what": "the tire valves and the strap's ratchet move into the texture, keeping their names",
+            "triangles": 920,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "wheel 1",
+              "wheel 2"
+            ]
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 944,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 6,
+            "what": "the wheels get the class's top count of sides",
+            "triangles": 1104,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 2,
+            "what": "the rails' and handle's bends curve round twice the tube's thickness, up to three pieces each",
+            "triangles": 1200,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 6,
+        "lowest": 744,
+        "highest": 1200,
+        "asBuilt": 944,
+        "order": true,
         "pass": true
       }
     },
@@ -1806,6 +2026,116 @@
           "axle end 2: nose plate depth, wheel diameter, width, depth, tire width"
         ],
         "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -4,
+            "rule": 5,
+            "what": "the tires' rounded shoulders become one bevel, and a solid tire's beveled edge a hard edge",
+            "triangles": 1032,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "wheel 1",
+              "wheel 2"
+            ]
+          },
+          {
+            "step": -3,
+            "rule": 3,
+            "what": "the casters drop from 12 sides to 6",
+            "triangles": 1128,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "wheel 1",
+              "wheel 2"
+            ]
+          },
+          {
+            "step": -2,
+            "rule": 2,
+            "what": "the cross straps' bow and the wheel guards' arc drop the rings between their ends and middle",
+            "triangles": 1224,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "wheel 1",
+              "wheel 2"
+            ]
+          },
+          {
+            "step": -1,
+            "rule": 1,
+            "what": "the tire valves and the strap's ratchet move into the texture, keeping their names",
+            "triangles": 1304,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "wheel 1",
+              "wheel 2"
+            ]
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 1328,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 6,
+            "what": "the wheels get the class's top count of sides",
+            "triangles": 1488,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 2,
+            "what": "the rails' and handle's bends curve round twice the tube's thickness, up to three pieces each",
+            "triangles": 1608,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 6,
+        "lowest": 1032,
+        "highest": 1608,
+        "asBuilt": 1328,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -2008,6 +2338,116 @@
           "axle end 2: wheel diameter, height, width, tire width, depth, nose plate depth"
         ],
         "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -4,
+            "rule": 5,
+            "what": "the tires' rounded shoulders become one bevel, and a solid tire's beveled edge a hard edge",
+            "triangles": 1032,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "wheel 1",
+              "wheel 2"
+            ]
+          },
+          {
+            "step": -3,
+            "rule": 3,
+            "what": "the casters drop from 12 sides to 6",
+            "triangles": 1128,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "wheel 1",
+              "wheel 2"
+            ]
+          },
+          {
+            "step": -2,
+            "rule": 2,
+            "what": "the cross straps' bow and the wheel guards' arc drop the rings between their ends and middle",
+            "triangles": 1224,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "wheel 1",
+              "wheel 2"
+            ]
+          },
+          {
+            "step": -1,
+            "rule": 1,
+            "what": "the tire valves and the strap's ratchet move into the texture, keeping their names",
+            "triangles": 1304,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "wheel 1",
+              "wheel 2"
+            ]
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 1328,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 6,
+            "what": "the wheels get the class's top count of sides",
+            "triangles": 1488,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 2,
+            "what": "the rails' and handle's bends curve round twice the tube's thickness, up to three pieces each",
+            "triangles": 1608,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 6,
+        "lowest": 1032,
+        "highest": 1608,
+        "asBuilt": 1328,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -2200,6 +2640,120 @@
           "axle end 1: nose plate depth, wheel diameter, width, depth, tire width",
           "axle end 2: nose plate depth, wheel diameter, width, depth, tire width"
         ],
+        "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -4,
+            "rule": 5,
+            "what": "the tires' rounded shoulders become one bevel, and a solid tire's beveled edge a hard edge",
+            "triangles": 960,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "wheel 1",
+              "wheel 2",
+              "strap"
+            ]
+          },
+          {
+            "step": -3,
+            "rule": 3,
+            "what": "the casters drop from 12 sides to 6",
+            "triangles": 1088,
+            "inRange": true,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "wheel 1",
+              "wheel 2",
+              "strap"
+            ]
+          },
+          {
+            "step": -2,
+            "rule": 2,
+            "what": "the cross straps' bow and the wheel guards' arc drop the rings between their ends and middle",
+            "triangles": 1088,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "wheel 1",
+              "wheel 2",
+              "strap"
+            ]
+          },
+          {
+            "step": -1,
+            "rule": 1,
+            "what": "the tire valves and the strap's ratchet move into the texture, keeping their names",
+            "triangles": 1168,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "wheel 1",
+              "wheel 2",
+              "strap"
+            ]
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 1216,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 6,
+            "what": "the wheels get the class's top count of sides",
+            "triangles": 1536,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 2,
+            "what": "the rails' and handle's bends curve round twice the tube's thickness, up to three pieces each",
+            "triangles": 1704,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          500,
+          3000
+        ],
+        "inRange": 6,
+        "lowest": 960,
+        "highest": 1704,
+        "asBuilt": 1216,
+        "order": true,
         "pass": true
       }
     }

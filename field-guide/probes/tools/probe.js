@@ -146,7 +146,7 @@ export function finish(geometries) {
 export function nameParts(group, partOf) {
   group.updateMatrixWorld(true);
   const meshes = [];
-  group.traverse((o) => { if (o.isMesh) meshes.push(o); });
+  group.traverse((o) => { if (o.isMesh || o.userData.marker) meshes.push(o); });   // a marker is a piece moved into the texture
   const pieces = new Map();
   for (const m of meshes) {
     const p = partOf(m.name, m) ?? m.name, [base, key] = Array.isArray(p) ? p : [p, null];
@@ -157,13 +157,63 @@ export function nameParts(group, partOf) {
   const repeats = new Map();
   for (const v of pieces.values()) if (v.key != null) repeats.set(v.base, [...(repeats.get(v.base) || []), v]);
   for (const list of repeats.values()) {
-    for (const v of list) { const b = new THREE.Box3(); v.meshes.forEach((m) => b.expandByObject(m)); v.at = b.getCenter(new THREE.Vector3()); }
+    for (const v of list) { const b = new THREE.Box3(); v.meshes.forEach((m) => (m.isMesh ? b.expandByObject(m) : b.expandByPoint(m.getWorldPosition(new THREE.Vector3())))); v.at = b.getCenter(new THREE.Vector3()); }
     list.sort((a, b) => (Math.abs(a.at.z - b.at.z) > 0.01 ? b.at.z - a.at.z : a.at.x - b.at.x));
     if (list.length > 1) list.forEach((v, i) => (v.name = `${v.base} ${i + 1}`));
   }
   for (const v of pieces.values()) v.meshes.forEach((m) => (m.userData.part = v.name));
   group.userData.parts = [...pieces.values()].map((v) => v.name);
   return group;
+}
+
+// ---------- Triangle steps (shared lists, "Triangle steps") ----------
+
+// A build's `ladder` lists the steps it can take, in the shared lists' order: `down` from the model as built, each step applied
+// on top of the ones before it, and `up` the same way. A step is { rule, what, set }: `rule` is the shared lists' number on the
+// way down (1 small parts into the texture, 2 smoothing rings, 3 small round parts' sides, 4 insides, 5 rounded edges, 6 the main
+// round parts' sides), `what` says it in words, and `set` holds the build's own settings for it. build(spec, { step }) builds at a
+// step: 0 is the model as the probe builds it, -1 the first step down, +1 the first step up.
+export function detailAt(ladder, step = 0) {
+  const list = step < 0 ? ladder?.down || [] : ladder?.up || [];
+  const detail = {};
+  for (let i = 0; i < Math.min(Math.abs(step), list.length); i++) Object.assign(detail, list[i].set);
+  return detail;
+}
+
+// A curve made smoother: the ring each side of its middle, on the curve through its three rings (going up, rule 2 backwards).
+// Gives [lower, quarter, middle, three quarters, upper], each [radius, height].
+export function smoother(lo, mid, hi) {
+  const c = mid.map((v, i) => 2 * v - (lo[i] + hi[i]) / 2);   // the control point of the curve that passes through the middle
+  const at = (t) => lo.map((v, i) => (1 - t) ** 2 * v + 2 * t * (1 - t) * c[i] + t * t * hi[i]);
+  return [lo, at(0.25), mid, at(0.75), hi];
+}
+
+// A piece moved into the texture keeps an empty marker with its name, where it was, so a click still finds it.
+export function marker(name, at) {
+  const o = new THREE.Object3D();
+  o.name = name; o.userData.marker = true; o.position.set(...at);
+  return o;
+}
+
+// Every step a build offers, lowest first, with its triangle count (closures apart): [{ step, rule, what, triangles, inRange, changes }].
+// `range` is the object's triangle range. `changes` is false for a step that does nothing on this variant, like a shoulder's
+// smoothing on a can with no shoulder. A slider offers only the steps that are in range and change something.
+export function triangleSteps(build, spec, ladder, options = {}, [lo, hi] = [0, Infinity]) {
+  const out = [];
+  for (let k = -(ladder?.down?.length || 0); k <= (ladder?.up?.length || 0); k++) {
+    const s = k < 0 ? ladder.down[-k - 1] : k > 0 ? ladder.up[k - 1] : null;
+    const triangles = objectTriangles(build(spec, { ...options, step: k }).group);
+    out.push({ step: k, rule: s?.rule ?? null, what: s?.what ?? "as built", triangles, inRange: triangles >= lo && triangles <= hi });
+  }
+  const at0 = out.findIndex((x) => x.step === 0);
+  out.forEach((x, i) => (x.changes = i === at0 || x.triangles !== out[i < at0 ? i + 1 : i - 1].triangles));
+  return out;
+}
+
+// The step whose count is nearest a triangle target, among the steps inside the range; the lower one on a tie.
+export function stepFor(steps, target) {
+  const ok = steps.filter((s) => s.inRange && s.changes);
+  return (ok.length ? ok : steps).reduce((a, b) => (Math.abs(b.triangles - target) < Math.abs(a.triangles - target) ? b : a)).step;
 }
 
 // ---------- Checking ----------

@@ -1,9 +1,26 @@
 // Probe: kitchen range. Builds every variant, state and two damages from spec.json, and measures them back.
 // Built only from the spec, the shared lists and the map's rules. Each "guess N" is explained in report.md.
-import { THREE, mm, resolve, points, box, canvasTexture, upright, nameParts, point } from "../tools/probe.js";
+import { THREE, mm, resolve, points, box, canvasTexture, upright, nameParts, point, detailAt } from "../tools/probe.js";
 
 export const damages = ["crushed from the side", "shattered"];
 export const showcase = ["wide 40 inch", "early on legs", "european 60 cm"];   // two ovens, two boxes on legs, no backguard
+
+// Triangle steps, in the shared lists' order. Rule 1 has nothing to take: the knobs, handle, burners and legs are must-haves, and the
+// racks and door window are already single faces. Rule 2 has no curve: the only rings are the edge round's, which rule 5 takes.
+// Rule 4 has nothing: the oven inside is already five flat faces. Rule 6 can't go down: the burners are at the class's lowest count.
+// Rule 5 stops at the bevel: a hard edge would lose the spec's edge round, which is a size the mesh carries.
+export const ladder = {
+  down: [
+    { rule: 3, what: "the knobs drop from 8 sides to 6", set: { knobSides: 6 } },
+    { rule: 5, what: "the rounded edges and corners become one flat bevel each", set: { roundSteps: 1 } },
+  ],
+  up: [
+    { rule: 6, what: "the burners and their wells go from 12 sides to the class's top count, 16", set: { burnerSides: 16 } },
+    { rule: 5, what: "the rounded edges and corners get 4 steps, a quarter of 16 sides", set: { roundSteps: 4 } },
+    // step guess: the rule names no count for small round parts going up; 12 is the class's lowest count for round parts
+    { rule: 3, what: "the knobs and the handle bar go to 12 sides, the class's lowest count", set: { knobSides: 12, barSides: 12 } },
+  ],
+};
 
 // ---------- Guessed numbers, in mm. None of these is in the spec or the shared lists. ----------
 const G = {
@@ -173,8 +190,8 @@ function annulus(out, y, cx, cz, ro, ri, sides, uv) {
 // A box with rounded upright and top edges (guess 8: bottom edges sharp, 3 steps to a quarter round, a quarter of 12 sides).
 // `soft` says which sides are rounded. A box that stands against another keeps that side sharp.
 // `toe` recesses the front below a height. Returns the shell, and the top cap's outline for the caller to fill.
-function roundedBox({ x: [x0, x1], y: [y0, y1], z: [zb, zf], r, soft, toe, H }) {
-  const STEPS = 3;
+function roundedBox({ x: [x0, x1], y: [y0, y1], z: [zb, zf], r, soft, toe, H, steps = 3 }) {
+  const STEPS = steps;
   const ring = (inset, y, front) => {
     const bx0 = x0 + (soft.left ? inset : 0), bx1 = x1 - (soft.right ? inset : 0);
     const bz0 = zb + (soft.back ? inset : 0), bz1 = front - (soft.front ? inset : 0);
@@ -256,8 +273,12 @@ function meshOf(name, tris, material) {
 
 // ---------- The model ----------
 
-function buildModel(spec, { variant, state = "closed", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {}, choose = {} }) {
+function buildModel(spec, { variant, state = "closed", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {}, choose = {}, step = 0 }) {
   const facts = spec.facts;
+  const detail = detailAt(ladder, step);
+  // step guess: the burners are the range's main round parts (rule 6); the knobs and handle bar its small ones (rule 3)
+  const burnerSides = detail.burnerSides ?? G.burnerSides, knobSides = detail.knobSides ?? G.knobSides, barSides = detail.barSides ?? 6;
+  const roundSteps = detail.roundSteps ?? 3;   // step guess: going up, a quarter of the class's top count, as the recipe gives a quarter of its count
   const r = resolve(facts, variant, picks, { picks: chosen, switches: flipped });
   const s = { ...r.sizes };
   const { layout, joins } = shapeOf(facts, variant);
@@ -358,7 +379,7 @@ function buildModel(spec, { variant, state = "closed", damage = null, sizes: pic
   const meshes = [];   // [name, soup, material key, hinge]
   for (const b of boxes) {
     const reB = round(b.x[1] - b.x[0], zf - zb, b.y[1] - b.y[0]);
-    const rb = roundedBox({ x: b.x, y: b.y, z: [zb, zf], r: reB, soft: b.soft, toe: b.toe, H });
+    const rb = roundedBox({ x: b.x, y: b.y, z: [zb, zf], r: reB, soft: b.soft, toe: b.toe, H, steps: roundSteps });
     body.push(...rb.shell);
     const holes = [];
     if (open) for (const p of ovenDoors.filter((p) => p.box === b)) {
@@ -383,12 +404,15 @@ function buildModel(spec, { variant, state = "closed", damage = null, sizes: pic
 
     // The top. A box that cooks gets a round well under each gas or coil burner (guess 17); a glass top lies flat over it.
     const wells = b.cooks && P.cooktop !== "glass" ? burners : [];
+    // step guess: a well with more sides is cut just round the 12-sided one, its flats at the old corners, so the top's printed
+    // spot loses no texel it had; its floor's print is spread to match.
+    const wr = burnerSides === G.burnerSides ? bs / 2 : bs / 2 / Math.cos(Math.PI / burnerSides);
     const top = b.cooks ? cooktop : body;
-    face(top, rb.capRing, wells.map((q) => ringPoints("y", 0, q.x, q.z, bs / 2, G.burnerSides).map((p) => [p[0], p[2]])), (x, z) => [x, b.y[1], z, ...topUV(x, z)], [0, 1, 0]);
+    face(top, rb.capRing, wells.map((q) => ringPoints("y", 0, q.x, q.z, wr, burnerSides).map((p) => [p[0], p[2]])), (x, z) => [x, b.y[1], z, ...topUV(x, z)], [0, 1, 0]);
     for (const q of wells) {
-      tube(top, "y", [b.y[1] - mm(G.well), b.y[1]], q.x, q.z, bs / 2, G.burnerSides, T.pan, { caps: [false, false], inward: true });
-      const floor = ringPoints("y", b.y[1] - mm(G.well), q.x, q.z, bs / 2, G.burnerSides);
-      for (let i = 1; i < floor.length - 1; i++) tri(top, ...[floor[0], floor[i], floor[i + 1]].map((p) => [...p, ...inRect(T.iron, 0.5 + (p[0] - q.x) / bs, 0.5 + (p[2] - q.z) / bs)]), [0, 1, 0]);
+      tube(top, "y", [b.y[1] - mm(G.well), b.y[1]], q.x, q.z, wr, burnerSides, T.pan, { caps: [false, false], inward: true });
+      const floor = ringPoints("y", b.y[1] - mm(G.well), q.x, q.z, wr, burnerSides);
+      for (let i = 1; i < floor.length - 1; i++) tri(top, ...[floor[0], floor[i], floor[i + 1]].map((p) => [...p, ...inRect(T.iron, 0.5 + (p[0] - q.x) / (2 * wr), 0.5 + (p[2] - q.z) / (2 * wr))]), [0, 1, 0]);
     }
   }
   meshes.push(["body", body, "steel"], ["cooktop", cooktop, "steel"]);
@@ -400,7 +424,7 @@ function buildModel(spec, { variant, state = "closed", damage = null, sizes: pic
     if (bgH <= mm(1)) problems.push(`no height left for a backguard (height ${s.height}, cooktop ${s["cooktop height"]})`);
     else {
       const rg = round(W, bgT, bgH);
-      const rb = roundedBox({ x: [-W / 2, W / 2], y: [ct, H], z: [zb, zb + bgT], r: rg, soft: { left: true, right: true, front: true, back: true }, H });
+      const rb = roundedBox({ x: [-W / 2, W / 2], y: [ct, H], z: [zb, zb + bgT], r: rg, soft: { left: true, right: true, front: true, back: true }, H, steps: roundSteps });
       const uv = (x, y) => inRect(T.backguard, (x + W / 2) / W, (y - ct) / bgH);
       const soup = [...rb.shell];
       rect(soup, rb.flatX, [ct, H - rg], (x, y) => [x, y, zb + bgT, ...uv(x, y)], [0, 0, 1]);
@@ -431,7 +455,7 @@ function buildModel(spec, { variant, state = "closed", damage = null, sizes: pic
     if (p.name !== "oven door") continue;   // guess 5: only the oven door gets a handle
     const k = counts[p.name], hy = p.y[1] - mm(G.barDown), mid = (p.x[0] + p.x[1]) / 2, len = (p.x[1] - p.x[0]) * G.barShare;
     const handle = [], zc = zf + dt + mm(G.handleOff + G.bar / 2);
-    tube(handle, "x", [mid - len / 2, mid + len / 2], hy, zc, mm(G.bar / 2), 6, T.chrome);
+    tube(handle, "x", [mid - len / 2, mid + len / 2], hy, zc, mm(G.bar / 2), barSides, T.chrome);
     for (const side of [-1, 1]) {
       const x = mid + side * (len / 2 - mm(25));
       block(handle, [x - mm(G.post / 2), x + mm(G.post / 2)], [hy - mm(G.post / 2), hy + mm(G.post / 2)], [zf + dt, zc], () => inRect(T.chrome, 0.5, 0.5), ["front", "back"]);
@@ -458,8 +482,8 @@ function buildModel(spec, { variant, state = "closed", damage = null, sizes: pic
     const n = i + 1;
     if (P.cooktop === "gas") {
       const ring = [], ro = bs * 0.25, y0 = ct - mm(G.well);
-      tube(ring, "y", [y0, y0 + mm(18)], q.x, q.z, ro, G.burnerSides, T.iron, { caps: [false, false] });
-      annulus(ring, y0 + mm(18), q.x, q.z, ro, ro * 0.5, G.burnerSides, T.pan);
+      tube(ring, "y", [y0, y0 + mm(18)], q.x, q.z, ro, burnerSides, T.iron, { caps: [false, false] });
+      annulus(ring, y0 + mm(18), q.x, q.z, ro, ro * 0.5, burnerSides, T.pan);
       meshes.push([`burner ${n}`, ring, "steel"]);
       if (!crushed) {   // guess 25: a damaged dumped range has lost its grates
         const grate = [], h = bs / 2;
@@ -468,11 +492,11 @@ function buildModel(spec, { variant, state = "closed", damage = null, sizes: pic
       }
     } else if (P.cooktop === "coil") {
       const pan = [], ro = bs / 2 - mm(1);
-      tube(pan, "y", [ct - mm(20), ct], q.x, q.z, ro, G.burnerSides, T.pan, { caps: [false, false], inward: true });
-      annulus(pan, ct - mm(20), q.x, q.z, ro, mm(8), G.burnerSides, T.pan);
+      tube(pan, "y", [ct - mm(20), ct], q.x, q.z, ro, burnerSides, T.pan, { caps: [false, false], inward: true });
+      annulus(pan, ct - mm(20), q.x, q.z, ro, mm(8), burnerSides, T.pan);
       meshes.push([`drip pan ${n}`, pan, "steel"]);
       const coil = [];
-      annulus(coil, ct + mm(0.5), q.x, q.z, bs * 0.42, bs * 0.1, G.burnerSides, T.coil);
+      annulus(coil, ct + mm(0.5), q.x, q.z, bs * 0.42, bs * 0.1, burnerSides, T.coil);
       meshes.push([`burner ${n}`, coil, "steel"]);
     }
   });
@@ -498,7 +522,7 @@ function buildModel(spec, { variant, state = "closed", damage = null, sizes: pic
   knobs.forEach((k, i) => {
     if (crushed && i % 2 === 0) return;   // guess 25: and every other knob
     const soup = [];
-    tube(soup, "z", [k.z, k.z + mm(G.knobOut)], k.x, k.y, mm(G.knob / 2), G.knobSides, T.knob, { caps: [false, true] });
+    tube(soup, "z", [k.z, k.z + mm(G.knobOut)], k.x, k.y, mm(G.knob / 2), knobSides, T.knob, { caps: [false, true] });
     meshes.push([`knob ${i + 1}`, soup, "steel"]);
   });
 

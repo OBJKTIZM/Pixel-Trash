@@ -1,10 +1,22 @@
 // Probe: shopping cart. Builds every variant, state and two damages from spec.json, and measures them back.
 // Built only from the spec, the shared lists and the map's rules. Each "guess N" is explained in report.md.
 // Axes: +Z is the direction of travel, +Y up. All numbers in this file are mm until a geometry is made.
-import { THREE, mm, resolve, spin, finish, points, box, canvasTexture, upright, nameParts, pathPoints } from "../tools/probe.js";
+import { THREE, mm, resolve, spin, finish, points, box, canvasTexture, upright, nameParts, pathPoints, detailAt, marker } from "../tools/probe.js";
 
 export const damages = ["bent", "snapped"];
 export const showcase = ["standard cart 6.3 cu ft", "compact cart 3.5 cu ft", "european trolley 180 l"];
+
+// Triangle steps, in the shared lists' order. Going down, only the European trolley's coin lock can go (rule 1): the bends are
+// already sharp (rule 2), tubes and wires are on 6 sides (rule 3), the panels are single faces (rule 4), the boxes have hard edges
+// (rule 5), and the casters, the cart's main round parts and a must-have, are on the class's lowest count already (rule 6).
+// step guess: the casters count as the main round parts (rule 6), not as small round parts (rule 3), which would take them to 6.
+export const ladder = {
+  down: [{ rule: 1, what: "the coin lock moves into the texture, keeping its name", set: { coinLock: false } }],   // step guess: a 70 mm box counts as a small part
+  up: [
+    { rule: 6, what: "the caster wheels get the class's top count of sides", set: { wheelSides: "top" } },
+    { rule: 2, what: "the side tubes' and base frame's bends curve round twice the tube's thickness, up to three pieces each", set: { roundBends: true } },
+  ],
+};
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const HEX = Math.cos(Math.PI / 6);   // a 6-sided tube: across the flats is this share of across the corners
@@ -41,7 +53,8 @@ function plan(s) {
   return { t, rw, L, H, gripD, handleY, handleZ, rim, floor, bl, bw, fw, back, front, casterD, wheelW, casterHalf, baseY, bumperR, frontZ, rearZ, rearX, frontX, underY };
 }
 
-function buildModel(spec, { variant, state = "seat folded", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {} }) {   // the caster wheel and finish picks look alike here (guess 29)
+function buildModel(spec, { variant, state = "seat folded", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {}, step = 0 }) {
+  const detail = damage ? {} : detailAt(ladder, step);   // a damaged build keeps the model as built   // the caster wheel and finish picks look alike here (guess 29)
   const facts = spec.facts;
   const v = resolve(facts, variant, picks, { picks: chosen, switches: flipped });
   const s = v.sizes, p = plan(s);
@@ -50,7 +63,11 @@ function buildModel(spec, { variant, state = "seat folded", damage = null, sizes
   // A part the spec also lists as a switch follows the switch: the bottom rack is in both lists.
   const switchable = new Set((facts.switches || []).map((n) => String(n).split(",")[0].trim()));
   const has = (name) => (switchable.has(name) ? v.switches.includes(name) : v.loose.includes(name) || v.fixed.includes(name));
-  const wheelSides = 12;                                      // guess 15: a caster wheel takes 12 sides; tubes and wires take 6
+  const builtSides = 12;                                      // guess 15: a caster wheel takes 12 sides; tubes and wires take 6
+  const wheelSides = detail.wheelSides === "top" ? spec.shared.classTable[cls].sides.at(-1) : builtSides;
+  // step guess: with more sides, the wheel's face print shrinks to fit inside the one as built, so it uses no new texels
+  const face = [WHEEL[0], WHEEL[1], WHEEL[2] * (wheelSides > builtSides ? Math.cos(Math.PI / builtSides) : 1)];
+  const bends = (path, r, closed = false) => (detail.roundBends ? rounded(path, 4 * r, closed) : path);   // the recipe: twice the thickness
 
   // guess 17: the block lists a coin lock for every variant. Only the prose says which carts have one, so this needs the name.
   let coinLock = false;
@@ -72,7 +89,7 @@ function buildModel(spec, { variant, state = "seat folded", damage = null, sizes
       V(k * p.frontX, p.baseY, p.frontZ),
     ];
     paths.push([`side tube ${k < 0 ? "left" : "right"}`, "side tubes", path]);
-    side.push(...tube(path, p.t / 2, UV.frame, { corner: "side" }));   // guess 16: bends are sharp mitres
+    side.push(...tube(bends(path, p.t / 2), p.t / 2, UV.frame, { corner: "side" }));   // guess 16: bends are sharp mitres
   }
   add("side tubes", side);
   const hx = s["handle width"] / 2;
@@ -83,7 +100,7 @@ function buildModel(spec, { variant, state = "seat folded", damage = null, sizes
   }
   const loop = [V(-p.rearX, p.baseY, p.rearZ), V(p.rearX, p.baseY, p.rearZ), V(p.frontX, p.baseY, p.frontZ), V(-p.frontX, p.baseY, p.frontZ)];
   paths.push(["handle bar", "handle bar", [V(-hx, p.handleY, p.handleZ), V(hx, p.handleY, p.handleZ)]], ["base frame", "base frame", loop, true]);
-  add("base frame", tube(loop, p.t / 2, UV.frame, { closed: true, corner: "up" }));   // guess 1: nothing but the front corners joins it to the side tubes
+  add("base frame", tube(bends(loop, p.t / 2, true), p.t / 2, UV.frame, { closed: true, corner: "up" }));   // guess 1: nothing but the front corners joins it to the side tubes
 
   // --- Basket ---
   const r = p.rw / 2, rimY = p.rim - r * HEX;
@@ -91,6 +108,7 @@ function buildModel(spec, { variant, state = "seat folded", damage = null, sizes
   const corners = [V(-bx, rimY, bz), V(bx, rimY, bz), V(fx, rimY, fz), V(-fx, rimY, fz)];
   const rimPath = [corners[0], corners[1], ...between(corners[1], corners[2], cuts), corners[2], corners[3], ...between(corners[3], corners[0], cuts)];
   paths.push(["rim wire", "rim wire", rimPath, true], ...corners.map((c, i) => [`corner wire ${i + 1}`, "corner wires", [V(c.x, p.floor, c.z), c]]));
+  // step guess: the rim wire's corners stay sharp. Curving them pulls the basket width and front taper, measured at its corners, in 2 to 4 mm
   add("rim wire", tube(rimPath, r, UV.frame, { closed: true, corner: "side" }));
   add("corner wires", corners.flatMap((c) => tube([V(c.x, p.floor, c.z), c], r, UV.frame, { corner: "side", caps: false })));
 
@@ -134,7 +152,8 @@ function buildModel(spec, { variant, state = "seat folded", damage = null, sizes
     add("ad panel back", [panel(1, 1, (a) => { const x = (0.5 - a) * adW; return [V(x, adY, adZ + 2), V(x, adY + adH, adZ + 2)]; }, (a, b) => at(UV.frame, a, b))]);
   }
   // guess 26: the coin lock is a 70 × 40 × 24 box hung under the middle of the handle
-  if (coinLock) add("coin lock", [cuboid(70, 40, 24, [0, p.handleY - p.gripD / 2 - 18, p.handleZ], UV.lock)]);
+  const lockAt = [0, p.handleY - p.gripD / 2 - 18, p.handleZ];
+  if (coinLock && detail.coinLock !== false) add("coin lock", [cuboid(70, 40, 24, lockAt, UV.lock)]);
 
   // --- Corner bumpers --- guess 14: a 6-sided upright drum round each front corner
   if (has("corner bumpers")) add("corner bumpers", [-1, 1].flatMap((k) => drum(p.bumperR, p.t + 16, V(k * p.frontX, p.baseY, p.frontZ), UV.bumper)));
@@ -145,7 +164,7 @@ function buildModel(spec, { variant, state = "seat folded", damage = null, sizes
     const where = `${end} ${hand}`;
     if (damage === "snapped" && where === snappedAt) continue;   // guess 28: snapped takes the front right caster, whole
     const x = k * (end === "front" ? p.frontX : p.rearX), R = p.casterD / 2, w = p.wheelW;
-    add(`wheel ${where}`, wheel(R, w, wheelSides, V(x, R, z)));
+    add(`wheel ${where}`, wheel(R, w, wheelSides, V(x, R, z), face));
     const plateTop = p.baseY - p.t / 2, crown = plateTop - 5;   // underside of the frame tube
     const fork = [-1, 1].map((q) => cuboid(8, crown - R + 10, 24, [x + q * (w / 2 + 4), (crown + R - 10) / 2, z], UV.frame));
     fork.push(cuboid(p.casterHalf * 2, 5, 44, [x, crown + 2.5 - 5, z], UV.frame));
@@ -180,6 +199,7 @@ function buildModel(spec, { variant, state = "seat folded", damage = null, sizes
   const group = new THREE.Group();
   group.name = "shopping cart";
   for (const [name, geos, kind] of meshes) group.add(Object.assign(new THREE.Mesh(mergeAll(geos), kind === "wire" ? wire : solid), { name }));
+  if (coinLock && detail.coinLock === false) group.add(marker("coin lock", lockAt.map(mm)));   // rule 1: printed on the handle instead
 
   if (damage === "snapped") tip(group, p);
   if (!damage) group.userData.points = paths.flatMap(([id, mesh, path, closed]) => pathPoints(id, mesh, path.map((v) => v.clone().multiplyScalar(0.001)), { closed }));
@@ -253,6 +273,30 @@ function tube(path, radius, rect, { closed = false, corner = "up", caps = false 
   return out;
 }
 
+// A path with each corner curved round `R` (recipe: bends), at most 30 degrees a piece, never less than one piece. A closed path
+// curves every corner. A corner of under a degree stays; a curve too big for its two straight runs is shrunk to fit half of each.
+function rounded(path, R, closed = false) {
+  const n = path.length, out = [];
+  for (let i = 0; i < n; i++) {
+    if (!closed && (i === 0 || i === n - 1)) { out.push(path[i]); continue; }
+    const a = path[(i - 1 + n) % n], b = path[i], c = path[(i + 1) % n];
+    const u = b.clone().sub(a), v = c.clone().sub(b), la = u.length(), lc = v.length();
+    u.normalize(); v.normalize();
+    const turn = Math.acos(THREE.MathUtils.clamp(u.dot(v), -1, 1));
+    if (turn < Math.PI / 180) { out.push(b); continue; }
+    const pieces = Math.max(1, Math.ceil(turn / (Math.PI / 6) - 1e-9));   // step guess: a piece turns 30 degrees at most, so a right angle takes three
+    const d = Math.min(R * Math.tan(turn / 2), la / 2, lc / 2);
+    const p0 = b.clone().addScaledVector(u, -d), p1 = b.clone().addScaledVector(v, d);
+    const centre = b.clone().add(v.clone().sub(u).normalize().multiplyScalar(d / Math.tan(turn / 2) / Math.cos(turn / 2)));
+    const e0 = p0.clone().sub(centre), e1 = p1.clone().sub(centre);
+    for (let k = 0; k <= pieces; k++) {
+      const t = k / pieces;
+      out.push(centre.clone().add(e0.clone().multiplyScalar(Math.sin((1 - t) * turn) / Math.sin(turn))).add(e1.clone().multiplyScalar(Math.sin(t * turn) / Math.sin(turn))));
+    }
+  }
+  return out;
+}
+
 function cap(ring, rect, reverse) {
   const pos = [], uvs = [], idx = [];
   ring.forEach((q, j) => { pos.push(mm(q.x), mm(q.y), mm(q.z)); uvs.push(...at(rect, 0.5 + 0.4 * Math.cos((j / ring.length) * 6.283), 0.5 + 0.4 * Math.sin((j / ring.length) * 6.283))); });
@@ -271,8 +315,8 @@ function drum(radius, height, c, rect) {
 }
 
 // A wheel on an axle along X, a corner at the bottom.
-function wheel(R, w, sides, c) {
-  const face = { polar: WHEEL };
+function wheel(R, w, sides, c, polar = WHEEL) {
+  const face = { polar };
   return [[[[0, 0], [R, 0]], face], [[[R, 0], [R, w]], { rect: UV.tread }], [[[R, w], [0, w]], face]].map(([profile, uv]) => {
     const g = spin(profile.map(([r, y]) => [mm(r), mm(y)]), sides, uv);
     g.rotateZ(Math.PI / 2);

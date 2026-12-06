@@ -2461,6 +2461,68 @@
           "lip top: height, finish diameter (no range)"
         ],
         "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "rule": 4,
+            "what": "the inside drops its shoulder middle ring, running straight from the body's top to the neck's base",
+            "triangles": 408,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 432,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 5,
+            "what": "the foot's round gets a ring at its middle",
+            "triangles": 456,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 504,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          175,
+          525
+        ],
+        "inRange": 4,
+        "lowest": 408,
+        "highest": 504,
+        "asBuilt": 432,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -2627,6 +2689,68 @@
           "lip top: height, finish diameter (no range)"
         ],
         "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "rule": 4,
+            "what": "the inside drops its shoulder middle ring, running straight from the body's top to the neck's base",
+            "triangles": 480,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 504,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 5,
+            "what": "the foot's round gets a ring at its middle",
+            "triangles": 528,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 576,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          175,
+          525
+        ],
+        "inRange": 2,
+        "lowest": 480,
+        "highest": 576,
+        "asBuilt": 504,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -2805,6 +2929,68 @@
           "lip top: height, finish diameter (no range)"
         ],
         "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "rule": 4,
+            "what": "the inside drops its shoulder middle ring, running straight from the body's top to the neck's base",
+            "triangles": 408,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 432,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 5,
+            "what": "the foot's round gets a ring at its middle",
+            "triangles": 456,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 504,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          175,
+          525
+        ],
+        "inRange": 4,
+        "lowest": 408,
+        "highest": 504,
+        "asBuilt": 432,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -2970,6 +3156,68 @@
           "lip underside: height, finish height, finish diameter (no range)",
           "lip top: height, finish diameter (no range)"
         ],
+        "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "rule": 4,
+            "what": "the inside drops its shoulder middle ring, running straight from the body's top to the neck's base",
+            "triangles": 480,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 504,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 5,
+            "what": "the foot's round gets a ring at its middle",
+            "triangles": 528,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 576,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          175,
+          525
+        ],
+        "inRange": 2,
+        "lowest": 480,
+        "highest": 576,
+        "asBuilt": 504,
+        "order": true,
         "pass": true
       }
     },
@@ -3149,6 +3397,68 @@
           "lip top: height, finish diameter (no range)"
         ],
         "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "rule": 4,
+            "what": "the inside drops its shoulder middle ring, running straight from the body's top to the neck's base",
+            "triangles": 408,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 432,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 5,
+            "what": "the foot's round gets a ring at its middle",
+            "triangles": 456,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 504,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          175,
+          525
+        ],
+        "inRange": 4,
+        "lowest": 408,
+        "highest": 504,
+        "asBuilt": 432,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -3314,6 +3624,68 @@
           "lip underside: height, finish height, finish diameter (no range)",
           "lip top: height, finish diameter (no range)"
         ],
+        "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "rule": 4,
+            "what": "the inside drops its shoulder middle ring, running straight from the body's top to the neck's base",
+            "triangles": 480,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 504,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 5,
+            "what": "the foot's round gets a ring at its middle",
+            "triangles": 528,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 576,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          175,
+          525
+        ],
+        "inRange": 2,
+        "lowest": 480,
+        "highest": 576,
+        "asBuilt": 504,
+        "order": true,
         "pass": true
       }
     },
@@ -3493,6 +3865,68 @@
           "lip top: height, finish diameter (no range)"
         ],
         "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "rule": 4,
+            "what": "the inside drops its shoulder middle ring, running straight from the body's top to the neck's base",
+            "triangles": 408,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 432,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 5,
+            "what": "the foot's round gets a ring at its middle",
+            "triangles": 456,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 504,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          175,
+          525
+        ],
+        "inRange": 4,
+        "lowest": 408,
+        "highest": 504,
+        "asBuilt": 432,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -3658,6 +4092,68 @@
           "lip underside: height, finish height, finish diameter (no range)",
           "lip top: height, finish diameter (no range)"
         ],
+        "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "rule": 4,
+            "what": "the inside drops its shoulder middle ring, running straight from the body's top to the neck's base",
+            "triangles": 480,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 504,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 5,
+            "what": "the foot's round gets a ring at its middle",
+            "triangles": 528,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 576,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          175,
+          525
+        ],
+        "inRange": 2,
+        "lowest": 480,
+        "highest": 576,
+        "asBuilt": 504,
+        "order": true,
         "pass": true
       }
     },
@@ -3858,6 +4354,68 @@
           "lip top: height, finish diameter (no range)"
         ],
         "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "rule": 4,
+            "what": "the inside drops its shoulder middle ring, running straight from the body's top to the neck's base",
+            "triangles": 456,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 480,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 5,
+            "what": "the foot's round gets a ring at its middle",
+            "triangles": 504,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 552,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          175,
+          525
+        ],
+        "inRange": 3,
+        "lowest": 456,
+        "highest": 552,
+        "asBuilt": 480,
+        "order": true,
+        "pass": true
       }
     },
     {
@@ -4023,6 +4581,68 @@
           "lip underside: height, finish height, finish diameter (no range)",
           "lip top: height, finish diameter (no range)"
         ],
+        "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "rule": 4,
+            "what": "the inside drops its shoulder middle ring, running straight from the body's top to the neck's base",
+            "triangles": 480,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 0,
+            "rule": null,
+            "what": "as built",
+            "triangles": 504,
+            "inRange": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 1,
+            "rule": 5,
+            "what": "the foot's round gets a ring at its middle",
+            "triangles": 528,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          },
+          {
+            "step": 2,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 576,
+            "inRange": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": []
+          }
+        ],
+        "range": [
+          175,
+          525
+        ],
+        "inRange": 2,
+        "lowest": 480,
+        "highest": 576,
+        "asBuilt": 504,
+        "order": true,
         "pass": true
       }
     }

@@ -46,7 +46,7 @@ These are suggestions for the owner. The probes changed nothing in the library.
   - the shopping cart's side tubes and corner bumpers.
 
   So each keeps its plural phrase as one name. Splitting them would also change each probe's measuring code. That is left for a later round, if the browser needs one leg on its own.
-- **Empty markers** for a piece moved into the texture come with the backlog's "A triangle target". No probe moves a piece into the texture yet.
+- **Empty markers** for a piece moved into the texture came with the triangle steps (2026-12-06, [steps.md](steps.md)). The hand truck's valves and ratchet, the cart's coin lock and the fridge's hinge covers leave one at a step down. The check counts them like any piece.
 
 ## Changes to the probe tools
 

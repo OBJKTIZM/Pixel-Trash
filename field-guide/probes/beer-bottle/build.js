@@ -1,11 +1,23 @@
 // Probe: beer bottle, fifth round. Builds every variant and state, the four closures, and all five damages from spec.json,
 // and measures them back. Built only from the spec, the shared lists, the map's rules, the recipe page, and the bottle cap's
 // spec, which this spec names for its crown cap. Each "guess N" is explained in report.md.
-import { THREE, mm, resolve, spin, along, finish, points, canvasTexture, upright, nameParts, point } from "../tools/probe.js";
+import { THREE, mm, resolve, spin, along, finish, points, canvasTexture, upright, nameParts, point, detailAt, smoother } from "../tools/probe.js";
 
 export const damages = ["snapped", "shattered", "chipped", "cracked", "shot"];   // every damage the block lists
 export const brokenSpot = [0.8, 0.04, 0.86, 0.1];   // the layout's spot for broken edges, which the map lets damage use
 export const showcase = ["longneck 12 oz", "stubby", "bomber 22 oz", "forty 40 oz", "belgian 750 ml"];   // single views of all five
+
+// Triangle steps, in the shared lists' order. A small object has one side count, 12, so rule 6 has nothing to take or give. The 8
+// outer rings are named in the spec and the label rings hold label edges, so rule 2 drops none of them. Rule 1 and rule 3 would
+// only touch the closures (cap, cork), which count apart, so they change no count here. The foot is already one bevel, between
+// two named rings, so rule 5 can't take it to a hard edge.
+export const ladder = {
+  down: [{ rule: 4, what: "the inside drops its shoulder middle ring, running straight from the body's top to the neck's base", set: { innerMid: false } }],
+  up: [
+    { rule: 5, what: "the foot's round gets a ring at its middle", set: { roundFoot: true } },
+    { rule: 2, what: "the shoulder's curve gets a ring each side of its middle", set: { smoothShoulder: true } },
+  ],
+};
 
 // The crown cap is the bottle cap's own spec (the bottle's spec names it), read from that probe's spec.json.
 const capSpec = await fetch(new URL("../bottle-cap/spec.json", import.meta.url)).then((r) => r.json()).catch(() => null);
@@ -83,8 +95,9 @@ function tintsOf(facts, picks) {
   return out;
 }
 
-function buildModel(spec, { variant, state = "sealed", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {}, curves = {} }) {
+function buildModel(spec, { variant, state = "sealed", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {}, curves = {}, step = 0 }) {
   const facts = spec.facts;
+  const detail = damage ? {} : detailAt(ladder, step);   // damaged builds stay as built
   const r = resolve(facts, variant, picks, { picks: chosen, switches: flipped }), s = r.sizes;
   const named = [];
   const cls = spec.classes[variant]?.class ?? "small";
@@ -119,9 +132,18 @@ function buildModel(spec, { variant, state = "sealed", damage = null, sizes: pic
   // for the label), the foil's and wax's, and a break's. Rings on straight stretches keep every point's place on the texture.
   // Snapped: the spec breaks it round the shoulder's middle. Shattered: guess 13: the base is the body up to a quarter of its height.
   const cutY = snapped ? p.midY : shattered ? p.bodyTop / 4 : null;
-  let wallP = p.wall;
-  for (const y of [...(bodyBand || []), ...(neckBand || []), foilY, how === "sealed" ? waxY : null, cutY]) if (y != null) wallP = withRing(wallP, y);
-  const outFr = along(wallP);
+  // Triangle steps add rings to the wall: the foot's middle, and a ring each side of the shoulder's middle.
+  let stepWall = p.wall;
+  // step guess: the foot is a quarter round of the foot radius, so its middle ring sits at 45 degrees on it
+  if (detail.roundFoot) { const k = p.FOOT * (1 - Math.SQRT1_2); stepWall = [stepWall[0], [p.R - k, k], ...stepWall.slice(1)]; }
+  if (detail.smoothShoulder) { const i = stepWall.findIndex(([, y]) => y === p.bodyTop); stepWall = [...stepWall.slice(0, i), ...smoother(stepWall[i], stepWall[i + 1], stepWall[i + 2]), ...stepWall.slice(i + 3)]; }
+  let wallP = p.wall, wallP0;
+  for (const pass of [0, 1]) {
+    let w = pass ? stepWall : p.wall;
+    for (const y of [...(bodyBand || []), ...(neckBand || []), foilY, how === "sealed" ? waxY : null, cutY]) if (y != null) w = withRing(w, y);
+    if (pass) wallP = w; else wallP0 = w;
+  }
+  const outFr = fractionsLike(wallP, wallP0);   // rings the model as built has keep their places on the texture
   let top = wallP.length - 1;   // the wall's last ring: the lip's underside, a break, or the wax's edge when sealed
   if (cutY != null) top = wallP.findIndex(([, y]) => y === cutY);
   if (wax && how === "sealed") top = wallP.findIndex(([, y]) => y === waxY);   // the spec: the wax is the neck's own faces pushed out
@@ -162,9 +184,12 @@ function buildModel(spec, { variant, state = "sealed", damage = null, sizes: pic
   }
   // The inside, by the same rule: under the wax, the foil (it wraps all round) and a cap; and the bore the cork fills (the spec).
   const coverY = how === "sealed" && (wax || foil) ? (wax ? waxY : foilY) : capped || (closure === "cork" && how === "sealed") ? p.lipY : null;
-  let innerP = p.inner;
-  for (const y of [cutY, coverY]) if (y != null) innerP = withRing(innerP, y);
-  const inFr = along(innerP);
+  // step guess: the inside's fewest rings keep every ring where the outline turns and the foot's round (dropping it would push the
+  // inside's corner through the outside's foot); only the shoulder's middle ring goes.
+  const stepInner = detail.innerMid === false ? p.inner.filter((q) => q[1] !== p.midY) : p.inner;
+  let innerP = stepInner, innerP0 = p.inner;
+  for (const y of [cutY, coverY]) if (y != null) { innerP = withRing(innerP, y); innerP0 = withRing(innerP0, y); }
+  const inFr = fractionsLike(innerP, innerP0);
   const ki = cutY != null ? innerP.findIndex(([, y]) => y === cutY) : coverY != null ? innerP.findIndex(([, y]) => y === coverY) : 0;
   const innerG = add(glass, "inside", innerP.slice(ki), { rect: L.inner }, { fractions: inFr.slice(ki) }, "inside");
   add(glass, "inside base", [p.inner.at(-1), [0, p.inner.at(-1)[1]]], { polar: L.innerBase });
@@ -281,7 +306,7 @@ function buildModel(spec, { variant, state = "sealed", damage = null, sizes: pic
   if (foil) want["foil reach"] = p.H - foilY; else delete want["foil reach"];
   if (wax) { want["wax reach"] = p.H - waxY; want["drip length"] = Math.min(s["drip length"], waxY - Math.max(p.neckBaseY, neckBand ? neckBand[1] : -Infinity)); }
   else for (const k of ["wax reach", "wax thickness", "drip length"]) delete want[k];
-  return { group, canvas, texSize, named, sides, corkSides: spec.shared.classTable.tiny.sides.at(-1), capSheet: cap?.sheet, material: r.material, sizes: want, frontUV: [0.5, 0.78], frontMesh: "label", shoulder, closure };
+  return { group, canvas, texSize, named, sides, shoulderRings: detail.smoothShoulder ? 3 : 1, corkSides: spec.shared.classTable.tiny.sides.at(-1), capSheet: cap?.sheet, material: r.material, sizes: want, frontUV: [0.5, 0.78], frontMesh: "label", shoulder, closure };
 }
 
 // A profile with a ring at height y, put in on whichever segment crosses it (none if one is already there).
@@ -292,6 +317,22 @@ function withRing(prof, y) {
     if ((y0 - y) * (y1 - y) < 0) { const t = (y - y0) / (y1 - y0); return [...prof.slice(0, i + 1), [r0 + (r1 - r0) * t, y], ...prof.slice(i + 1)]; }
   }
   return prof;
+}
+
+// Each ring's place along a profile (0 to 1), taken from the model as built (`prof0`) so a triangle step keeps the texture layout:
+// a ring the model as built has keeps its place; a ring a step adds sits between its neighbors, by length.
+function fractionsLike(prof, prof0) {
+  const fr0 = along(prof0), key = ([r, y]) => `${r},${y}`, at = new Map(prof0.map((q, i) => [key(q), fr0[i]]));
+  const known = prof.map((q) => at.get(key(q))), seg = (k) => Math.hypot(prof[k + 1][0] - prof[k][0], prof[k + 1][1] - prof[k][1]);
+  return known.map((f, i) => {
+    if (f != null) return f;
+    let a = i - 1, b = i + 1;
+    while (known[a] == null) a--;
+    while (known[b] == null) b++;
+    let total = 0, upto = 0;
+    for (let k = a; k < b; k++) { total += seg(k); if (k < i) upto += seg(k); }
+    return known[a] + (known[b] - known[a]) * (upto / total);
+  });
 }
 
 // A spread between 0 and 1 for each point of a break, no two the same: the points' order is shuffled by a fixed step.
@@ -479,7 +520,7 @@ export function measure(model) {
     const a = [prof[i][0] - prof[i - 1][0], prof[i][1] - prof[i - 1][1]], b = [prof[i + 1][0] - prof[i][0], prof[i + 1][1] - prof[i][1]];
     if (Math.abs(a[0] * b[1] - a[1] * b[0]) / (Math.hypot(...a) * Math.hypot(...b)) > 0.005) bends.push(prof[i]);
   }
-  const neckBase = bends[1] ?? prof.at(ledge.min != null ? -2 : -1);
+  const neckBase = bends[model.shoulderRings ?? 1] ?? prof.at(ledge.min != null ? -2 : -1);   // a smoother shoulder (a triangle step) has three rings in its curve
   dia("body diameter", rMax);
   out.height = { value: H * 1000, part: W.length && wr.at(-1).y > ownTop + E ? "the wax's top, less its thickness" : capTop > ownTop ? "the cap's top, less one sheet" : "glass, without the closure" };
   out["body height"] = { value: bodyTop * 1000, part: "base to the shoulder's start" };

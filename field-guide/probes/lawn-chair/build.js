@@ -1,9 +1,20 @@
 // Probe: lawn chair. Builds every variant, open and folded flat, and one damage from spec.json, and measures them back.
 // Built only from the spec, the shared lists and the map's rules. Each "guess N" is explained in report.md.
-import { THREE, resolve, finish, points, canvasTexture, nameParts, point } from "../tools/probe.js";
+import { THREE, resolve, finish, points, canvasTexture, nameParts, point, detailAt } from "../tools/probe.js";
 
 export const damages = ["torn"];   // the one damage this probe builds
 export const showcase = ["classic", "wide", "low beach"];
+
+// Triangle steps, in the shared lists' order. Nothing goes down: the rivets are already printed (rule 1); each bend is already one
+// piece, the recipe's fewest (rule 2); every tube is already on 6 sides (rule 3); nothing shows through an opening (rule 4); the arm
+// rests are hard-edged boxes (rule 5); and there is no main round part (rule 6). Going up, the bends curve in the recipe's three pieces.
+export const ladder = {
+  down: [],
+  up: [
+    { rule: 2, what: "the seat frame's and back frame's bends curve in three pieces instead of one", set: { frameBends: 3 } },   // step guess: the frames, seen most, go first
+    { rule: 2, what: "the base braces' bends curve in three pieces too", set: { braceBends: 3 } },
+  ],
+};
 
 const SIDES = 6;                   // shared lists: thin tubes take 6
 const rad = THREE.MathUtils.degToRad, deg = THREE.MathUtils.radToDeg;
@@ -85,7 +96,8 @@ const armThickness = (design, t) => (design === "aluminum strip" ? 6 : t / 2);  
 // guess 17: how many straps. As many as fit side by side between the tubes, the leftover shared out as equal gaps.
 function straps(span, width) { const n = Math.floor(span / width); return { n, gap: (span - n * width) / n, pitch: span / n, width, span }; }
 
-function buildModel(spec, { variant, state = "open", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {} }) {
+function buildModel(spec, { variant, state = "open", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {}, step = 0 }) {
+  const detail = damage ? {} : detailAt(ladder, step);   // a damaged build keeps the model as built
   const facts = spec.facts;
   const { sizes: s, material, picks: words } = resolve(facts, variant, picks, { picks: chosen, switches: flipped });
   const named = [];
@@ -104,13 +116,33 @@ function buildModel(spec, { variant, state = "open", damage = null, sizes: picks
   const add = (name, ...geos) => (parts[name] ||= []).push(...geos);
   const at = (p, x) => V(x, p.y, p.z);
   const towards = (p, q, d) => p.clone().add(q.clone().sub(p).normalize().multiplyScalar(d));
+  // A U path's two one-piece bends (the chamfers from c to the corner's set-back) curved in `pieces` pieces through the same ends,
+  // with each point's place on the texture taken from the one-piece path, so the strap wraps printed on the tube stay put.
+  // step guess: the curve keeps guess 9's set-back of 1.6 tube thicknesses, not the recipe's radius of twice the tube's thickness.
+  const curved = (path, corners, pieces) => {
+    const len = [0];
+    for (let i = 1; i < path.length; i++) len.push(len[i - 1] + path[i].distanceTo(path[i - 1]));
+    if (!pieces) return { path, us: null };
+    const out = [path[0]], us = [0];
+    for (const [i, K] of [[1, corners[0]], [3, corners[1]]]) {   // the chamfers run from point i to point i + 1
+      const a = path[i], b = path[i + 1];
+      const C = a.clone().add(b).sub(K);   // every corner here is a right angle with equal set-backs, so the curve is a quarter circle round C
+      for (let k = 0; k <= pieces; k++) {
+        const t = k / pieces, f = (t * Math.PI) / 2;
+        out.push(C.clone().add(a.clone().sub(C).multiplyScalar(Math.cos(f))).add(b.clone().sub(C).multiplyScalar(Math.sin(f))));
+        us.push((len[i] + (len[i + 1] - len[i]) * t) / len.at(-1));
+      }
+    }
+    out.push(path.at(-1)); us.push(1);
+    return { path: out, us };
+  };
 
   // Side frames: legs and base braces
   for (const [legName, braceName, foot, top] of [["front legs", "front brace", o.A, o.B], ["back legs", "back brace", o.C, o.D]]) {
     const up = top.clone().sub(foot).normalize();
     const j = towards(foot, top, riser), c = towards(foot, top, bend);
-    const path = [at(j, -Xo), at(c, -Xo), at(foot, -(Xo - bend)), at(foot, Xo - bend), at(c, Xo), at(j, Xo)];
-    add(braceName, ...sweep(path, { plane: V(1, 0, 0).cross(up).normalize() }, r, UV[braceName], []));
+    const brace = curved([at(j, -Xo), at(c, -Xo), at(foot, -(Xo - bend)), at(foot, Xo - bend), at(c, Xo), at(j, Xo)], [at(foot, -Xo), at(foot, Xo)], detail.braceBends);
+    add(braceName, ...sweep(brace.path, { plane: V(1, 0, 0).cross(up).normalize() }, r, UV[braceName], [], brace.us));
     for (const side of [-1, 1]) add(legName, ...sweep([at(j, side * Xo), at(top, side * Xo)], { fixed: V(1, 0, 0) }, r, UV[legName], ["end"]));
   }
   // Seat frame: a U, open at the back. Back frame: an upside-down U.
@@ -118,7 +150,8 @@ function buildModel(spec, { variant, state = "open", damage = null, sizes: picks
     const c = towards(tip, root, bend);
     const path = [at(root, -Xi), at(c, -Xi), at(tip, -(Xi - bend)), at(tip, Xi - bend), at(c, Xi), at(root, Xi)];
     const along = tip.clone().sub(root).normalize();
-    add(name, ...sweep(path, { plane: V(1, 0, 0).cross(along).normalize() }, r, UV[name], ["start", "end"]));
+    const u = curved(path, [at(tip, -Xi), at(tip, Xi)], detail.frameBends);
+    add(name, ...sweep(u.path, { plane: V(1, 0, 0).cross(along).normalize() }, r, UV[name], ["start", "end"], u.us));
     return path;
   };
   const seatRoot = isFolded ? o.S2seat : o.S2;
@@ -221,7 +254,7 @@ function buildModel(spec, { variant, state = "open", damage = null, sizes: picks
 
 // A six-sided tube run along a path. Corners are mitred. `plane` is the normal of a flat path (corners keep their thickness
 // and a corner of the hexagon lies in that plane, so widths measure at the corners); `fixed` pins a corner to that axis.
-function sweep(path, mode, r, rect, caps) {
+function sweep(path, mode, r, rect, caps, us = null) {
   const len = [0];
   for (let i = 1; i < path.length; i++) len.push(len[i - 1] + path[i].distanceTo(path[i - 1]));
   const total = len.at(-1);
@@ -242,7 +275,7 @@ function sweep(path, mode, r, rect, caps) {
     return { p, t, ring };
   });
   const pos = [], uv = [], idx = [];
-  rings.forEach((g, i) => g.ring.forEach((v, j) => { pos.push(v.x, v.y, v.z); uv.push(rect[0] + (rect[2] - rect[0]) * (len[i] / total), rect[1] + (rect[3] - rect[1]) * (j / SIDES)); }));
+  rings.forEach((g, i) => g.ring.forEach((v, j) => { pos.push(v.x, v.y, v.z); uv.push(rect[0] + (rect[2] - rect[0]) * (us ? us[i] : len[i] / total), rect[1] + (rect[3] - rect[1]) * (j / SIDES)); }));
   const k = (i, j) => i * (SIDES + 1) + j;
   for (let i = 0; i < rings.length - 1; i++) for (let j = 0; j < SIDES; j++) idx.push(k(i, j), k(i, j + 1), k(i + 1, j), k(i, j + 1), k(i + 1, j + 1), k(i + 1, j));
   const out = [geometry(pos, uv, idx)];

@@ -1,9 +1,26 @@
 // Probe: refrigerator. Builds every variant and state, plus two damages, from spec.json, and measures them back.
 // Built only from the spec, the shared lists and the map's rules. Each "guess N" is explained in report.md.
-import { THREE, mm, resolve, finish, points, box, canvasTexture, upright, nameParts, point } from "../tools/probe.js";
+import { THREE, mm, resolve, finish, points, box, canvasTexture, upright, nameParts, point, detailAt, marker } from "../tools/probe.js";
 
 export const damages = ["snapped", "crushed from the side"];   // snapped is the fridge's own; crushed bends every face
 export const showcase = ["side by side", "french door", "early single door"];   // which variants get their own shots
+
+// Triangle steps, in the shared lists' order. The fridge has no round parts, so rules 3 and 6 have nothing to take or give.
+// Rule 4 has nothing: the inside is one band deep already, its fewest; its corners follow the rounds of rule 5.
+// The cabinet's top edge never goes hard: the edge round is a size the mesh carries. The early fridge's soft top is a must-have,
+// so it keeps two segments.
+export const ladder = {
+  down: [
+    { rule: 1, what: "the hinge covers move into the texture, printed on the cabinet's front", set: { coversPrinted: true } },
+    { rule: 2, what: "a big top round (50 mm or more) drops from 4 segments to 2", set: { bigRound: 2 } },
+    { rule: 5, what: "the doors' front edges and every round under 50 mm become one flat bevel", set: { smallRound: 1, doorEdge: 1 } },
+    { rule: 5, what: "the doors' front edges become hard edges, the round left to the normal map", set: { doorEdge: 0 } },
+  ],
+  up: [
+    { rule: 5, what: "the doors' front edges get a quarter of the class's top side count in rings: 6 on a large fridge, 4 on a medium one", set: { edgeUp: true } },
+    { rule: 5, what: "the cabinet's top round and the doors' corners get the same count of segments", set: { roundUp: true } },
+  ],
+};
 
 // Guessed measures, in mm. Each is a gap in the spec.
 const G = {
@@ -117,19 +134,30 @@ function cuboid([x0, x1], [y0, y1], [z0, z1], rect, skip = "") {
 }
 
 // A rounded rectangle's outline, counterclockwise seen from +Z. radii: bottom left, bottom right, top right, top left.
-function outline(x0, x1, y0, y1, radii, k, inset = 0) {
+// With uvK, a finer round (triangle steps, going up) gives each point a third and fourth number: where it falls on the round
+// of uvK segments, so the texture covers just what it covered before.
+function roundRect(x0, x1, y0, y1, radii, k, inset = 0, uvK = 0) {
   const out = [], a0 = x0 + inset, a1 = x1 - inset, b0 = y0 + inset, b1 = y1 - inset;
   const corners = [[a0, b0, 1, 1, 180], [a1, b0, -1, 1, 270], [a1, b1, -1, -1, 0], [a0, b1, 1, -1, 90]];
+  const coarse = uvK && k > uvK && k % uvK === 0;
   corners.forEach(([x, y, sx, sy, from], i) => {
     const r = Math.max(radii[i] - inset, 0.5), cx = x + sx * r, cy = y + sy * r;
-    for (let j = 0; j <= k; j++) { const a = THREE.MathUtils.degToRad(from + (90 * j) / k); out.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); }
+    for (let j = 0; j <= k; j++) {
+      const a = THREE.MathUtils.degToRad(from + (90 * j) / k), p = [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+      if (coarse) {   // onto the chord of the coarser round that this point falls on
+        const seg = Math.min(Math.floor((j * uvK) / k), uvK - 1), mid = THREE.MathUtils.degToRad(from + (90 * (seg + 0.5)) / uvK);
+        const pr = (r * Math.cos(Math.PI / 4 / uvK)) / Math.cos(a - mid);
+        p.push(cx + pr * Math.cos(a), cy + pr * Math.sin(a));
+      }
+      out.push(p);
+    }
   });
   return out;
 }
 
-const ring = (pts, z) => pts.map(([x, y]) => V(x, y, z));
+const ring = (pts, z) => pts.map(([x, y, ux, uy]) => { const v = V(x, y, z); if (ux !== undefined) Object.assign(v, { ux, uy }); return v; });
 const planar = (rect, x0, x1, y0, y1, flip = false) => (p) => {
-  const a = (p.x - x0) / (x1 - x0), b = (p.y - y0) / (y1 - y0);
+  const a = ((p.ux ?? p.x) - x0) / (x1 - x0), b = ((p.uy ?? p.y) - y0) / (y1 - y0);
   return [rect[0] + (rect[2] - rect[0]) * (flip ? 1 - a : a), rect[1] + (rect[3] - rect[1]) * b];
 };
 
@@ -152,8 +180,9 @@ function loft(A, B, uvA, uvB, smooth, { closed = true, inward = false } = {}) {
 function cap(pts, z, uvOf, { holes = [], back = false, smooth } = {}) {
   const contour = pts.map(([x, y]) => new THREE.Vector2(x, y)), hs = holes.map((h) => h.map(([x, y]) => new THREE.Vector2(x, y)).reverse());
   const faces = THREE.ShapeUtils.triangulateShape(contour, hs), all = [...contour, ...hs.flat()];
+  const src = ring([...pts, ...holes.flatMap((h) => [...h].reverse())], z);   // the same points, with any texture place they carry
   const pos = [], uv = [], idx = [];
-  for (const p of all) { pos.push(p.x, p.y, z); uv.push(...uvOf(V(p.x, p.y, z))); }
+  all.forEach((p, i) => { pos.push(p.x, p.y, z); uv.push(...uvOf(src[i])); });
   for (const [a, b, c] of faces) {
     const ccw = (all[b].x - all[a].x) * (all[c].y - all[a].y) - (all[b].y - all[a].y) * (all[c].x - all[a].x) > 0;
     ccw !== back ? idx.push(a, b, c) : idx.push(a, c, b);
@@ -165,8 +194,9 @@ const metres = (g) => { g.scale(0.001, 0.001, 0.001); return g; };
 
 // ---------- The fridge ----------
 
-function buildModel(spec, { variant, state = "closed", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {} }) {
+function buildModel(spec, { variant, state = "closed", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {}, step = 0 }) {
   const facts = spec.facts;
+  const detail = detailAt(ladder, step);
   const R = resolve(facts, variant, picks, { picks: chosen, switches: flipped });
   const s = R.sizes, named = [];
   const cls = spec.classes[variant]?.class ?? "large";
@@ -175,7 +205,15 @@ function buildModel(spec, { variant, state = "closed", damage = null, sizes: pic
   // guess 2: depth is overall, from the coil at the back to the front of the handles
   const zBack = -D / 2 + G.coilGap, zFront = D / 2 - G.handleOut - t - G.seam;   // the cabinet
   const zDoor = zFront + G.seam, zFace = zDoor + t;                                 // a door's back and front
-  const k = r >= 50 ? 4 : 2;                                                        // guess 5: segments per quarter round
+  const kBase = r >= 50 ? 4 : 2;                                                    // guess 5: segments per quarter round
+  const kUp = Math.max(kBase, spec.shared.classTable[cls].sides.at(-1) / 4);   // going up: a quarter of the class's top count, as the recipe's rounds
+  let k = detail.roundUp ? kUp : kBase;
+  if (r >= 50 && detail.bigRound) k = detail.bigRound;   // step guess: the big round's 2 segments still read as round from 3 m
+  if (r < 50 && detail.smallRound) k = detail.smallRound;
+  const kEdge = detail.edgeUp ? kUp : detail.doorEdge ?? kBase;                     // rings round a door's front edge
+  // step guess: the inside's opening keeps its corners going down; fewer would uncover texels of the cabinet's front
+  const kHole = detail.roundUp ? k : kBase;
+  const outline = (x0, x1, y0, y1, radii, kk, inset = 0) => roundRect(x0, x1, y0, y1, radii, kk, inset, kk > kBase ? kBase : 0);
   const doors = doorsOf(s, R.defs, layoutOf(facts, variant), P.hinge);
 
   const open = state === "door open", snapped = damage === "snapped";
@@ -201,7 +239,7 @@ function buildModel(spec, { variant, state = "closed", damage = null, sizes: pic
     const hr = Math.max(r - G.wall, 20);
     const touches = mains.some((d) => d.atTop);
     inside = { x0, x1, y0, y1, z0: zBack + G.back, z1: zFront };
-    hole = outline(x0, x1, y0, y1, [20, 20, touches ? hr : 20, touches ? hr : 20], k);
+    hole = outline(x0, x1, y0, y1, [20, 20, touches ? hr : 20, touches ? hr : 20], kHole);
     const lin = (v) => (p, f) => [T.liner[0] + (T.liner[2] - T.liner[0]) * f, v];
     shell.push(loft(ring(hole, inside.z0), ring(hole, zFront), lin(T.liner[1]), lin(T.liner[1] + 0.12), "liner", { inward: true }));
     shell.push(cap(hole, inside.z0, planar([T.liner[0], T.liner[1] + 0.13, T.liner[2], T.liner[3]], x0, x1, y0, y1)));
@@ -216,9 +254,9 @@ function buildModel(spec, { variant, state = "closed", damage = null, sizes: pic
   for (const d of doors) {
     const small = Math.min(r, G.smallRound), outerR = Math.max(r - G.cap, small);
     const radii = [small, small, d.atTop && d.x1 > W / 2 - 1 ? outerR : small, d.atTop && d.x0 < -W / 2 + 1 ? outerR : small];
-    const bev = Math.min(r, t * 0.8);                                             // guess 5: the front edge rounds as far as the door's thickness lets it
+    const bev = kEdge ? Math.min(r, t * 0.8) : 0;                                 // guess 5: the front edge rounds as far as the door's thickness lets it
     const rings = [ring(outline(d.x0, d.x1, d.y0, d.y1, radii, k), zDoor)], front = planar(T.front, -W / 2, W / 2, 0, H);
-    for (let i = 0; i <= k; i++) { const a = (i / k) * (Math.PI / 2); rings.push(ring(outline(d.x0, d.x1, d.y0, d.y1, radii, k, bev * (1 - Math.cos(a))), zFace - bev + bev * Math.sin(a))); }
+    for (let i = 0; i <= kEdge; i++) { const a = kEdge ? (i / kEdge) * (Math.PI / 2) : Math.PI / 2; rings.push(ring(outline(d.x0, d.x1, d.y0, d.y1, radii, k, bev * (1 - Math.cos(a))), zFace - bev + bev * Math.sin(a))); }
     const edgeUV = (v) => (p, f) => [T.edge[0] + (T.edge[2] - T.edge[0]) * f, v];
     const slab = [loft(rings[0], rings[1], edgeUV(T.edge[1]), edgeUV(T.edge[3]), "door")];
     for (let i = 1; i < rings.length - 1; i++) slab.push(loft(rings[i], rings[i + 1], front, front, "door"));
@@ -284,16 +322,17 @@ function buildModel(spec, { variant, state = "closed", damage = null, sizes: pic
   }
 
   // ----- hinge covers ----- guess 6: at the fridge's top and bottom corners on each hinged side, 60 mm wide, 15 tall
-  const covers = [];
+  const covers = [], coverSpots = [];
   for (const side of [...new Set(doors.filter((d) => d.hinge).map((d) => d.hinge))]) {
     const list = doors.filter((d) => d.hinge === side);
     const hi = list.reduce((a, b) => (b.y1 > a.y1 ? b : a)), lo = list.reduce((a, b) => (b.y0 < a.y0 ? b : a));
     for (const [y0, y1, inset] of [[hi.y1, H, Math.max(r, 5)], [lo.y0 - G.cap, lo.y0, 10]]) {
       const x = side * (W / 2 - inset - 30);
       covers.push(...cuboid([x - 30, x + 30], [y0, y1], [zFront, zDoor + t * 0.6], T.trim, "back"));
+      coverSpots.push([x - 30, y0, 60, y1 - y0]);
     }
   }
-  add("hinge covers", covers);
+  if (!detail.coversPrinted) add("hinge covers", covers);
 
   // ----- the inside's shelves, drawers and freezer box -----
   if (seeIn) {
@@ -339,7 +378,8 @@ function buildModel(spec, { variant, state = "closed", damage = null, sizes: pic
 
   // ----- texture and materials -----
   const texSize = spec.shared.classTable[cls].texture;
-  const { texture, canvas } = canvasTexture(texSize, (ctx, n) => paint(ctx, n, { s, doors, mains, P }));
+  const printed = detail.coversPrinted ? coverSpots : [];
+  const { texture, canvas } = canvasTexture(texSize, (ctx, n) => paint(ctx, n, { s, doors, mains, P, printed }));
   // guess 19: one material for steel, plastic and rubber; the see-through panels share the texture in a second material, as the shared lists allow
   const solid = new THREE.MeshStandardMaterial({ name: "painted steel, plastic and rubber", map: texture, roughness: 0.45, metalness: 0.1 });
   const mesh = new THREE.MeshStandardMaterial({ name: "see-through panels", map: texture, roughness: 0.6, metalness: 0.2, alphaTest: 0.35, side: THREE.DoubleSide });
@@ -365,6 +405,8 @@ function buildModel(spec, { variant, state = "closed", damage = null, sizes: pic
     m.name = p.name;
     group.add(m);
   }
+  // a piece moved into the texture keeps its name where it was, so a click still finds it
+  if (detail.coversPrinted && coverSpots.length) { const [x, y, w, h] = coverSpots[0]; group.add(marker("hinge covers", [(x + w / 2) / 1000, (y + h / 2) / 1000, zFront / 1000])); }
 
   const g = T.grille;
   return {
@@ -430,7 +472,7 @@ function mergeAll(geos) {
 }
 
 // guess 20: tints and art are placeholders: white body, bright metal handles, gray trim, white liner, black gasket.
-function paint(ctx, n, { s, doors, mains, P }) {
+function paint(ctx, n, { s, doors, mains, P, printed = [] }) {
   const tint = { body: "#e6e3da", handles: "#8e959b", trim: "#6b6f74", liner: "#eef1f0", gasket: "#222326" };
   const fill = ([u0, v0, u1, v1], color) => { ctx.fillStyle = color; ctx.fillRect(u0 * n, v0 * n, (u1 - u0) * n, (v1 - v0) * n); };
   for (const r of [T.front, T.sides, T.rear, T.edge, T.frame]) fill(r, tint.body);
@@ -446,6 +488,7 @@ function paint(ctx, n, { s, doors, mains, P }) {
     if (d.y0 > s["toe grille height"] + G.seam + 1) at(T.frame, d.x0, d.y0 - G.seam - 8, d.x1 - d.x0, G.seam + 16, "#2c2d30");
     if (d.x1 < W / 2 - 1) at(T.frame, d.x1 - 8, d.y0, G.seam + 16, d.y1 - d.y0, "#2c2d30");
   }
+  for (const [x, y, w, h] of printed) at(T.frame, x, y, w, h, tint.trim);   // hinge covers moved into the texture (triangle steps, rule 1)
 
   // the maker's badge: "on the main door near the top". guess 21: 25 mm letters, 120 mm down, centered; of two main doors, the left one
   const m = mains[0], cx = (m.x0 + m.x1) / 2, cy = m.y1 - 120;
