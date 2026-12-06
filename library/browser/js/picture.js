@@ -10,6 +10,7 @@ import { state } from './state.js';
 import { specOf, versionNames, shapeOf, AXES } from './specs.js';
 import { escapeHtml } from './catalog.js';
 import { modelFor, loadedViewer, withViewer } from './models.js';
+import { exportModel } from './export.js';
 
 const VIEWS = ['Front', 'Side', 'Top'];   // one button steps through them
 const SURFACES = ['Textured', 'Gray', 'Wire', 'Wireframe'];
@@ -36,6 +37,7 @@ const ICONS = {
   Grid: icon('<path d="M12 9L19.8 13.5L12 18L4.2 13.5Z M6.8 15L14.6 10.5M9.4 16.5L17.2 12M6.8 12L14.6 16.5M9.4 10.5L17.2 15"/>'),
   Spin: icon(`<g transform="translate(12 9.6) scale(.5) translate(-12 -12)"><path d="${CUBE}" vector-effect="non-scaling-stroke"/></g><path d="M5.2 13.6A8.5 3.6 0 1 0 18.8 13.6M18.8 13.6L18.9 11.2M18.8 13.6L16.6 13"/>`),
   Sizes: icon('<path d="M12 13V4M12 13L4.2 17.5M12 13L19.8 17.5M10.6 4H13.4M3.5 16.3L4.9 18.7M20.5 16.3L19.1 18.7"/>'),
+  Export: icon(`<g transform="translate(12 8.4) scale(.6) translate(-12 -12)"><path d="${CUBE}" vector-effect="non-scaling-stroke"/></g><path d="M12 15.4V21M9.4 18.6L12 21.2L14.6 18.6"/>`),
   All: icon([[7.6, 7.4], [16.4, 7.4], [7.6, 16.6], [16.4, 16.6]].map(([x, y]) =>
     `<g transform="translate(${x} ${y}) scale(.42) translate(-12 -12)"><path d="${CUBE}" vector-effect="non-scaling-stroke"/></g>`).join('')),
   Info: icon('<circle cx="12" cy="12" r="8.5"/><path d="M12 11V16.5"/><circle class="fill" cx="12" cy="7.8" r="1"/>'),
@@ -93,6 +95,7 @@ export function pictureHtml() {
         <button class="icon-tool" data-grid title="Grid" aria-label="Grid"></button>
         <button class="icon-tool" data-spin title="Turn by itself" aria-label="Turn by itself"></button>
         <button class="icon-tool" data-all title="All versions: point at one to name it, click to pick it" aria-label="All versions"></button>
+        <button class="icon-tool" data-export title="Export this model as a .glb file" aria-label="Export model">${ICONS.Export}</button>
       </div>
     </div>
     <span class="no-picture"></span>
@@ -201,6 +204,7 @@ function markTools() {
     button.setAttribute('aria-pressed', on);
   }
 
+  find('[data-export]').disabled = allOn;   // one version at a time: pick one from the lineup first
   const viewButton = find('[data-view-step]'), next = nextView();
   viewButton.classList.toggle('on', !!viewAngle);
   viewButton.innerHTML = cubeIcon(viewAngle);
@@ -272,11 +276,19 @@ document.addEventListener('click', e => {
   } else if (on('[data-all]')) {
     allOn = !allOn;
     markTools();
-    showPicture(current);   // the lineup, or the chosen version again
+    showPicture(current, infoHost);   // the lineup, or the chosen version again
     return;
   } else if (on('[data-spin]')) {
     spinOn = !spinOn;
     loadedViewer()?.setSpin(spinOn);
+  } else if (on('[data-export]')) {
+    const button = on('[data-export]');
+    exportModel().then(({ name, problem }) => {
+      button.title = problem || `Exported ${name}`;
+      button.classList.add(problem ? 'refused' : 'done');
+      setTimeout(() => { button.classList.remove('refused', 'done'); button.title = 'Export this model as a .glb file'; }, 1600);
+    });
+    return;
   } else if (on('[data-info]')) {
     document.dispatchEvent(new Event('info-below'));   // it opens or closes the area under the picture
     return;

@@ -66,6 +66,21 @@ function resolve(facts, variant, changes = {}) {
   };
 }
 
+// The setting a model is built at, for an export: every size (with the changes made here), each pick as
+// chosen, and each switch on or off. Null where no facts are found.
+export async function settingOf(object, version = state.version) {
+  const found = await factsOf(object);
+  if (!found) return null;
+  const { facts } = found, spec = specOf(object);
+  const variant = facts.variants ? matching(nameOf(spec.variants[version.variant]), Object.keys(facts.variants)) ?? null : null;
+  const shape = shapeOf(object) || {};
+  const worked = resolve(facts, variant, shape.sizes);
+  const sizes = Object.fromEntries(Object.entries(worked.sizes).map(([name, value]) => [name, round(value)]));
+  const picks = Object.fromEntries(Object.entries(facts.picks || {}).map(([name, words]) => [name, pickOn(name, optionsOf(words), worked, shape)]));
+  const switches = Object.fromEntries(worked.switches.map(name => [name, shape.switches?.[name] !== false]));
+  return { sizes, picks, switches };
+}
+
 // A range's ends, with an end that names another size worked out.
 const rangeOf = (def, sizes) => def.range?.map(end => (typeof end === 'number' ? end : sizes[end])) ?? null;
 

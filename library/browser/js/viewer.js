@@ -211,6 +211,22 @@ function redraw() {
 
 export const triangles = () => (model ? model.triangles : null);
 
+// Export (js/export.js): the model shown, one version, as a glTF binary file. A copy is written, with each
+// part's own material (not the gray or wire the picture may show) and no wires, and the setting it was made
+// at in the scene's extra data. The exporter is loaded the first time.
+export const canExport = () => !!(model && !model.lineup && model.meshes.length);
+export async function glbOf(setting, name) {
+  if (!canExport()) return null;
+  const { GLTFExporter } = await import('three/addons/exporters/GLTFExporter.js');
+  const copy = copyOf(model.object);
+  copy.name ||= name;
+  const stage = new THREE.Scene();
+  stage.name = name;
+  stage.userData = { setting };
+  stage.add(copy);
+  return new GLTFExporter().parseAsync(stage, { binary: true });
+}
+
 // What the info tells about the model shown: its triangles and vertices (as drawn: a flat-shaded model
 // repeats a corner for each face), its parts (meshes), its materials, its textures' sizes, and its size in
 // mm, width × height × depth.

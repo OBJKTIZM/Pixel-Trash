@@ -6,7 +6,7 @@ Tick an item when it's built and the README says how it works.
 
 ## Reverses earlier decisions
 
-The README's *Left out on purpose* list dropped a grid, export on the picture, and a view that turns by itself (2026-12-04). The owner now wants all three: a grid, export on the picture, and auto-rotate as a toggle (not a view of its own). Update that list as each one lands. The grid and auto-rotate landed on 2026-12-05; export is still to come.
+The README's *Left out on purpose* list dropped a grid, export on the picture, and a view that turns by itself (2026-12-04). The owner now wants all three: a grid, export on the picture, and auto-rotate as a toggle (not a view of its own). All three landed on 2026-12-05.
 
 ## Phase 0: quick wins
 
@@ -35,8 +35,9 @@ Do these in this order. The panel system and the controls are built once and use
 - [x] **All variations:** a toggle that shows every version of the object at once. Built 2026-12-05: *All versions* in the picture's tools, a lineup with a row for each variant and a column for each damage; point to name one, click to pick it. Only versions with a model show, and probes build one look, so looks aren't lined up.
 - [ ] **Triangle slider** in Shape's Triangles section: from the bottom of the size class's range to the top, starting in the middle, in whole steps, the model rebuilt at each step. The rules landed on 2026-12-05 as *Triangle steps* in `library/docs/shared-lists.md` (proposed, for the owner to agree). *Waits on:* the probes' builds taking a triangle target (probes); until then a slider could only be a stand-in.
 - [ ] **Click to edit:** click a piece of the model and the Shape panel opens at its sliders. The naming rules landed on 2026-12-05 in `library/docs/map.md` part 3 (proposed): each piece carries its spec name, and finds its controls by the sizes that name it, the pick or switch of that name, and its layout line. *Waits on:* the probes naming their pieces (probes).
-- [ ] **Export, one system:** rework the Export tab, and add export to the picture, both using the same code. *Waits on:* the export definition (specs).
-- [ ] **Texture panel (first version):** look at an object's textures, built so editing can be added later. Basic for now. *Waits on:* the texture fields (specs).
+- [x] **Export, one system:** rework the Export tab, and add export to the picture, both using the same code. Built 2026-12-05 from the export rules in `library/docs/map.md` part 6 (proposed): one `.glb` per model with its setting inside, named by the rule, from the tab and from an icon on the picture (`js/export.js`).
+  - [ ] Exporting a whole set (every variant, state and damage, a folder per object). Browsers can't write a folder without asking where; a `.zip` or the folder picker are the choices.
+- [ ] **Texture panel (first version):** look at an object's textures, built so editing can be added later. Basic for now. The texture fields landed on 2026-12-05 in `library/docs/map.md` part 6 (proposed): three textures (color, normal, shiny-and-metal) sized by the size class, and the panel shows regions, tints, label slots, the finish and one wear slider. What can show now: the model's own textures, the label slots, the finish pick, and the tints as the spec lists them today. *Waits on:* regions and wear in the models (probes), and tints as choices once the owner agrees format 7 (specs).
 - [ ] **Shape outline tools:** edit a profile's curve directly on the model. The rules landed on 2026-12-05 in `library/docs/map.md` part 6 (proposed): a point drags only where a spec size moves it, within that size's range; a curve's middle drags between its recipe's limits; no points added or removed; edits saved as settings. *Waits on:* the probes saying which size moves each point (probes).
 - [ ] **Saved thumbnails** in the gallery. *Waits on:* the thumbnail spec (specs).
 

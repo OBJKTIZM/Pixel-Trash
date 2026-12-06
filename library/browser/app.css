@@ -1338,6 +1338,16 @@ a {
   color: var(--ink);
 }
 
+/* Export on the picture: off on the lineup (one version at a time), and lit for a moment once the file is made */
+.icon-tool:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+.icon-tool.done {
+  color: var(--ink);
+}
+
 .icon-tool svg {
   width: 22px;
   height: 22px;
@@ -1904,6 +1914,16 @@ a {
 }
 
 /* The sizes that have no range, listed under the sliders in the same two columns */
+/* Export's format and file name: the note after the format, and a long name that breaks anywhere */
+.facts dd small {
+  font-size: inherit;
+  color: var(--faint);
+}
+
+.facts dd.export-name {
+  overflow-wrap: anywhere;
+}
+
 .facts.fixed-sizes {
   grid-template-columns: clamp(96px, 36%, 132px) 1fr;
   gap: 10px 14px;

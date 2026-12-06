@@ -1,0 +1,83 @@
+// Export, one system (browser backlog phase 2): the Export tab and the picture's export icon both call
+// exportModel here. It follows what an export holds (library/docs/map.md part 6, proposed 2026-12-05):
+// - one glTF binary file (.glb) for the model as shown: its parts, their materials, and its textures as PNG
+//   inside. glTF uses meters, Y up and +Z front, as the models do, so nothing is turned on the way out;
+// - the setting it was made at, in the file's extra data: the object, its spec's draft, the variant, state,
+//   damage and look, and every size, pick and switch (tints, outline edits and the triangle step too, once
+//   they exist), so the model can be opened again at its setting or rebuilt after the spec changes;
+// - named object_variant_state_damage_look, in lower case with hyphens inside words, leaving out a damage
+//   or look that is the first (Whole, New), and a state that isn't chosen. A short code follows when sizes,
+//   picks or switches were moved off the variant's own, so two different models never share a name.
+// Not yet: exporting a whole set (a folder per object), and formats other than .glb (they wait until a game
+// needs one).
+import { state } from './state.js';
+import { specOf, versionNames, shapeOf } from './specs.js';
+import { settingOf } from './shape.js';
+import { loadedViewer } from './models.js';
+
+const words = text => String(text ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
+// The moves off the variant's own sizes, picks and switches, or null
+function changesOf(object) {
+  const shape = shapeOf(object);
+  if (!shape) return null;
+  const changes = {};
+  for (const part of ['sizes', 'picks', 'switches']) if (Object.keys(shape[part] || {}).length) changes[part] = shape[part];
+  return Object.keys(changes).length ? changes : null;
+}
+
+// A short code made from the changes: four hex digits (FNV-1a, folded)
+function codeOf(changes) {
+  const text = JSON.stringify(changes);
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) hash = Math.imul(hash ^ text.charCodeAt(i), 0x01000193);
+  return ((hash ^ (hash >>> 16)) & 0xffff).toString(16).padStart(4, '0');
+}
+
+// The file's name, for the open object at the version chosen: beer-bottle_longneck-12-oz_sealed_snapped.glb
+export function exportName(object = state.object, version = state.version) {
+  const [variant, damage, look] = versionNames(specOf(object), version);
+  const parts = [words(object.id), words(variant)];
+  if (version.state) parts.push(words(version.state));
+  if (version.damage) parts.push(words(damage));
+  if (version.look) parts.push(words(look));
+  const changes = changesOf(object);
+  if (changes) parts.push(codeOf(changes));
+  return parts.filter(Boolean).join('_') + '.glb';
+}
+
+// The setting the model was made at, as it goes in the file
+async function settingFor(object, version) {
+  const spec = specOf(object);
+  const [variant, damage, look] = versionNames(spec, version);
+  const worked = await settingOf(object, version);
+  return {
+    library: 'Pixel Trash',
+    object: object.id,
+    name: object.name,
+    spec: spec.source?.match(/^status:\s*(.+)$/m)?.[1]?.trim() ?? null,
+    variant, state: version.state ?? null, damage, look,
+    sizes: worked?.sizes ?? {},          // every size, in mm, as the model was built
+    picks: worked?.picks ?? {},
+    switches: worked?.switches ?? {},
+    changed: changesOf(object) ?? {},    // what was moved off the variant's own
+    tints: {},                           // not yet: the tints wait on format 7
+    outline: {},                         // not yet: outline editing
+    triangleStep: null,                  // not yet: the triangle slider
+  };
+}
+
+// Exports the model the picture shows. Resolves to the file's name, or a reason there is none.
+export async function exportModel() {
+  const object = state.object, version = { ...state.version };
+  const viewer = loadedViewer();
+  if (!object || !viewer?.canExport()) return { problem: 'No model to export' };
+  const name = exportName(object, version);
+  const glb = await viewer.glbOf(await settingFor(object, version), words(object.id));
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([glb], { type: 'model/gltf-binary' }));
+  link.download = name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  return { name };
+}

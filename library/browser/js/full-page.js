@@ -6,6 +6,7 @@ import { groups, objectById, escapeHtml, editorLink } from './catalog.js';
 import { state, el, searching } from './state.js';
 import { reducedMotion, SLIDE } from './util.js';
 import { specOf, versionText, changedCount, specMarkdown } from './specs.js';
+import { exportName, exportModel } from './export.js';
 import { fillShape, onShapeInput, onShapeClick } from './shape.js';
 import { foldHtml, orderSections } from './sections.js';
 import { addHandle } from './panels.js';
@@ -21,7 +22,6 @@ const page = el.fullPage;
 const part = id => document.getElementById(id);   // the page's frame is built each time it opens
 
 const TABS = [['versions', 'Versions'], ['shape', 'Shape'], ['export', 'Export']];
-const FORMATS = ['GLB', 'FBX', 'OBJ'];
 
 let tab = 'versions';        // the open tab
 let previewOpen = false;     // the spec preview stays open or folded as the version changes
@@ -374,13 +374,13 @@ document.addEventListener('shape-changed', ({ detail }) => {
 });
 
 
-// ---- Export: the model, what you would get and in which format; then the spec, to copy or download for a generator.
+// ---- Export: the model, as one .glb file with its setting inside (js/export.js, the same as the picture's
+// export icon); then the spec, to copy or download for a generator.
 
 export function exportHtml(object, spec) {
   const changed = changedCount(object);
   const triangles = spec.triangleRange ? `${spec.triangleRange[0]} to ${spec.triangleRange[2]}` : null;
   const texture = spec.texture || '—';
-  const formats = FORMATS.map(format => `<button data-format="${format}"${format === state.format ? ' class="on"' : ''}>${format}</button>`).join('');
   const unavailable = spec.isTemplate ? ' disabled' : '';
 
   const model = `<dl class="facts">
@@ -388,15 +388,16 @@ export function exportHtml(object, spec) {
       <dt>Sizes</dt><dd>${changed ? changed + ' changed' : 'Standard'}</dd>
       <dt>Triangles</dt><dd>${triangles ?? '—'}</dd>
       <dt>Texture</dt><dd>${escapeHtml(texture)}</dd>
-      <dt>Format</dt><dd><div class="format-choice">${formats}</div></dd>
+      <dt>Format</dt><dd>GLB <small class="faint">glTF binary</small></dd>
+      <dt>File</dt><dd class="export-name">${escapeHtml(exportName(object))}</dd>
     </dl>
-    <button class="primary-button" disabled>Export model</button>
-    <p class="note">No models are made yet. Once they are, this exports the version and shape chosen here.</p>`;
+    <button class="primary-button" data-export-model${unavailable}>Export model</button>
+    <p class="note export-note">The model as the picture shows it, with its parts, materials and textures, and the setting it was made at inside, so it can be opened again at that setting. Other formats wait until a game needs one.</p>`;
   const specPart = `<p class="note before-actions">${spec.isTemplate ? 'No spec yet: below is the template every spec follows.' : 'What a generator builds from: the spec file, with the version and sizes chosen here on top.'}</p>
     <div class="actions"><button class="primary-button" data-copy-spec${unavailable}>Copy for AI</button><button class="text-link" data-download-spec${unavailable}>Download (.md)</button></div>
     <details class="spec-preview"${previewOpen ? ' open' : ''}><summary>Preview</summary><pre>${escapeHtml(specMarkdown(object, spec))}</pre></details>
     <a class="text-link edit-link" href="${editorLink(object)}">Edit the spec file</a>`;
-  return `<div class="export">${foldHtml('export-model', 'Model', `${state.format} · ${changed ? changed + ' sizes changed' : 'standard sizes'}`, model, { startsOpen: true })}${foldHtml('export-spec', 'Spec', spec.isTemplate ? 'Template' : 'Copy or download', specPart, { startsOpen: true })}</div>`;
+  return `<div class="export">${foldHtml('export-model', 'Model', `GLB · ${changed ? changed + ' sizes changed' : 'standard sizes'}`, model, { startsOpen: true })}${foldHtml('export-spec', 'Spec', spec.isTemplate ? 'Template' : 'Copy or download', specPart, { startsOpen: true })}</div>`;
 }
 
 // Copies text, falling back to the older way where the clipboard is not allowed.
@@ -450,15 +451,18 @@ page.addEventListener('click', e => {
   onExportClick(e, renderTab);
 });
 
-// A click in Export, here or in the peek: a format, Download or Copy for AI. "redraw" draws Export again.
+// A click in Export, here or in the peek: Export model, Download or Copy for AI. "redraw" draws Export again.
 // True if it was one.
 export function onExportClick(e, redraw) {
   const on = selector => e.target.closest(selector);
   const object = state.object;
-  const formatButton = on('[data-format]');
-  if (formatButton) {
-    state.format = formatButton.dataset.format;
-    redraw();
+  const exportButton = on('[data-export-model]');
+  if (exportButton) {
+    exportModel().then(({ name, problem }) => {
+      exportButton.textContent = problem || 'Exported';
+      if (name) exportButton.title = name;
+      setTimeout(() => { exportButton.textContent = 'Export model'; }, 1600);
+    });
     return true;
   }
   if (on('[data-download-spec]')) {
