@@ -175,18 +175,17 @@ function showPeekVersions() {
   box.innerHTML = versionsHtml(spec);
   box.scrollTop = keepScroll;
   pictureTiles(box);
-  const pill = peek.querySelector('.peek-lower > .panel-handle');   // it has no words: pointing at it names the version
+  const pill = peek.querySelector('.peek-picture > .panel-handle.folds');   // it has no words: pointing at it names the version
   if (pill) pill.title = `Versions: ${versionNames(spec, state.version).join(' · ')}. Click to fold or open, drag to size.`;
 }
 
-// The peek's width, on its left edge: from 340 px to all but a column of the gallery. The gallery reflows
-// beside it as it is dragged, keeping its place. And the versions' height, on their top edge: dragged
-// below 70 px they fold to their heading.
-// The width's handle sits beside the peek, not in it (the peek scrolls, and would cut it off), so it is added once.
-let peekEdge = null;
+// The peek's width: from 340 px to all but a column of the gallery, which reflows beside it as it is dragged,
+// keeping its place. And the versions' height: dragged below 70 px, they fold away. Both pills sit on the
+// peek's picture, which every peek draws afresh: the width's on its left edge, the height's on its bottom.
 function addPeekHandles() {
   const room = () => el.app.querySelector('.content').clientWidth;
-  peekEdge ??= addHandle(peek.parentNode, {
+  const picture = peek.querySelector('.peek-picture');
+  addHandle(picture, {
     name: 'peek-width', edge: 'left',
     measure: () => peek.offsetWidth,
     apply: px => (px == null ? document.documentElement.style.removeProperty('--peek-width')
@@ -194,10 +193,9 @@ function addPeekHandles() {
     min: 340, max: () => room() - 240,
     moved: () => { afterRelayout(); fitName(); },
   });
-  peekEdge.classList.add('peek-edge');
   const lower = peek.querySelector('.peek-lower');
-  addHandle(lower, {
-    name: 'peek-lower', edge: 'top',
+  addHandle(picture, {
+    name: 'peek-lower', edge: 'top', at: 'bottom',
     measure: () => lower.offsetHeight,
     apply: px => (px == null ? peek.style.removeProperty('--peek-lower') : peek.style.setProperty('--peek-lower', px + 'px')),
     min: 140, max: () => peek.querySelector('.peek-card').clientHeight - 260,

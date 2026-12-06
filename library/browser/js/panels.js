@@ -1,5 +1,5 @@
-// Panels you can size by hand (backlog, phase 1). A panel's edge carries a handle: a short pill in the gap,
-// that brightens when pointed at (app.css). Drag it to size the panel; double-click it for the size the panel
+// Panels you can size by hand (backlog, phase 1). Every panel that sizes touches the picture, so its handle is a
+// short pill on the picture's edge, shown while the pointer is over the picture (app.css). Drag it to size the panel; double-click it for the size the panel
 // started at. A panel that folds goes away when dragged well below its least size, and opens again when
 // dragged back out. Its handle also folds and opens it on a click (or Enter), so a double-click there does
 // nothing more, and it points the way as an arrow while pointed at (app.css). Sizes are kept for the next visit.
@@ -27,15 +27,16 @@ export function forget(name) {
 
 // A handle on one edge of "host" (which must be positioned). Options:
 //   name        what the size is kept as
-//   edge        'left', 'right' or 'top': the edge of host it sits on, and so which way a drag grows the panel
+//   edge        'left', 'right' or 'top': the panel's edge that moves, and so which way a drag grows it
+//   at          'left', 'right' or 'bottom': where on host the pill sits (by default, the edge)
 //   measure()   the panel's size now, in px
 //   apply(px)   puts a size on the page (null: back to the stylesheet's)
 //   min, max    the least and most size, in px, or functions that give them (the window may have changed)
 //   fold        for a panel that folds: {set(folded)}, and it folds below half its least size
 //   moved()     after each step of a drag, for anything that follows the size
-export function addHandle(host, { name, edge, measure, apply, min, max, fold, moved = () => {} }) {
+export function addHandle(host, { name, edge, at = edge, measure, apply, min, max, fold, moved = () => {} }) {
   const handle = document.createElement('div');
-  handle.className = `panel-handle panel-handle-${edge}`;
+  handle.className = `panel-handle panel-handle-at-${at}`;
   handle.tabIndex = 0;
   handle.setAttribute('role', 'separator');
   handle.setAttribute('aria-orientation', edge === 'top' ? 'horizontal' : 'vertical');

@@ -198,7 +198,6 @@ export function renderFull() {
   const opening = !page.firstChild;
   if (opening) {
     page.innerHTML = frameHtml();
-    addColumnHandles();
     if (smallGallery) {
       part('small-gallery').replaceWith(smallGallery);
     } else {
@@ -217,6 +216,7 @@ export function renderFull() {
   fitName(document.querySelector('#full-title .object-name'));
 
   part('full-view').innerHTML = `<div class="viewport">${pictureHtml()}</div>`;
+  addColumnHandles();   // their pills sit on the picture, drawn afresh here
   showPicture(page.querySelector('.viewport'));
 
   const gallery = part('small-gallery');
@@ -258,8 +258,10 @@ function addColumnHandles() {
     apply: px => (px == null ? page.style.removeProperty(variable) : page.style.setProperty(variable, px + 'px')),
     moved: () => fitName(document.querySelector('#full-title .object-name')),
   });
-  addHandle(page, { ...column('full-left', '--full-left', () => part('small-gallery').offsetWidth), edge: 'right', min: 160, max: 420 });
-  addHandle(page, { ...column('full-right', '--full-right', () => page.querySelector('.full-panel').offsetWidth), edge: 'left', min: 280, max: 640 });
+  // On the picture's two side edges, which every object draws afresh
+  const picture = page.querySelector('.viewport');
+  addHandle(picture, { ...column('full-left', '--full-left', () => part('small-gallery').offsetWidth), edge: 'right', at: 'left', min: 160, max: 420 });
+  addHandle(picture, { ...column('full-right', '--full-right', () => page.querySelector('.full-panel').offsetWidth), edge: 'left', at: 'right', min: 280, max: 640 });
 }
 
 // The small gallery fades at the top once it has been scrolled from where it started. The fade is shallow:
