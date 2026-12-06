@@ -162,8 +162,9 @@ function followGroups() {
   if (performance.now() < holdUntil) return;   // the page is reflowing after a resize: nothing has really been scrolled
   if (list.dragging || (!list.following && Math.abs(list.target - list.position) > .5)) return;   // the list is being moved: it leads, and the gallery will follow it
 
-  // The group whose block is a third of the way down the gallery: once the next fills most of the view, it counts.
-  const y = view.scrollTop + view.clientHeight / 3;
+  // The group whose first heading has taken the top of the gallery: once it has pushed the last group's
+  // heading half out (its words then nearly gone), it counts, so the list and the gallery change together.
+  const y = view.scrollTop + (blocks[0].querySelector('h2')?.offsetHeight || 0) / 2;
   let block = blocks[0];
   for (const each of blocks) if (each.offsetTop <= y) block = each;
   const group = groups.find(g => g.id === block.dataset.group);

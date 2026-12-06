@@ -68,10 +68,10 @@ export function showProgress(section, y) {
   if (!section || !all[i] || !browse.block) return;
   if (linksFor?.id !== browse.block.dataset.group) return;   // the links are for another group, for a moment, while the gallery catches up
 
-  // A category is done when the next one reaches the top; the last one, as the next group comes up.
+  // A category is done when the next one's heading reaches the top; the last one, when the next group's does.
   const nextSection = sections[i + 1], nextBlock = browse.block.nextElementSibling;
   const end = nextSection ? nextSection.offsetTop
-    : nextBlock ? nextBlock.offsetTop - el.gallery.clientHeight * .5
+    : nextBlock ? nextBlock.offsetTop
     : section.offsetTop + section.offsetHeight;
   point = i + clamp((y - section.offsetTop) / Math.max(1, end - section.offsetTop));
 }
