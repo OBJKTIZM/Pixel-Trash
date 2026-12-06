@@ -1,4 +1,1766 @@
 {
+  "ends": {
+    "variant": "standard cart 6.3 cu ft",
+    "anchor": [],
+    "list": [
+      {
+        "size": "length",
+        "end": "low",
+        "value": 800,
+        "problems": [
+          "no room behind the basket for the handle: the basket is nearly as long as the cart, or longer"
+        ],
+        "triangles": 790,
+        "trianglesPass": true
+      },
+      {
+        "size": "length",
+        "end": "high",
+        "value": 1100,
+        "problems": [],
+        "triangles": 790,
+        "trianglesPass": true
+      },
+      {
+        "size": "width",
+        "end": "low",
+        "value": 450,
+        "problems": [],
+        "triangles": 790,
+        "trianglesPass": true
+      },
+      {
+        "size": "width",
+        "end": "high",
+        "value": 620,
+        "problems": [],
+        "triangles": 790,
+        "trianglesPass": true
+      },
+      {
+        "size": "height",
+        "end": "low",
+        "value": 950,
+        "problems": [
+          "no room for the side tubes between the basket floor and the base frame"
+        ],
+        "triangles": 790,
+        "trianglesPass": true
+      },
+      {
+        "size": "height",
+        "end": "high",
+        "value": 1110,
+        "problems": [],
+        "triangles": 790,
+        "trianglesPass": true
+      },
+      {
+        "size": "handle width",
+        "end": "low",
+        "value": 450,
+        "problems": [
+          "the basket is wider than the gap between the side tubes at the handle"
+        ],
+        "triangles": 790,
+        "trianglesPass": true
+      },
+      {
+        "size": "handle width",
+        "end": "high",
+        "value": 640,
+        "problems": [],
+        "triangles": 790,
+        "trianglesPass": true
+      },
+      {
+        "size": "basket length",
+        "end": "low",
+        "value": 600,
+        "problems": [],
+        "triangles": 790,
+        "trianglesPass": true
+      },
+      {
+        "size": "basket length",
+        "end": "high",
+        "value": 1008,
+        "problems": [
+          "no room behind the basket for the handle: the basket is nearly as long as the cart, or longer"
+        ],
+        "triangles": 790,
+        "trianglesPass": true
+      },
+      {
+        "size": "basket width",
+        "end": "low",
+        "value": 330,
+        "problems": [],
+        "triangles": 790,
+        "trianglesPass": true
+      },
+      {
+        "size": "basket width",
+        "end": "high",
+        "value": 579,
+        "problems": [
+          "the basket is wider than the gap between the side tubes at the handle"
+        ],
+        "triangles": 790,
+        "trianglesPass": true
+      },
+      {
+        "size": "basket depth",
+        "end": "low",
+        "value": 400,
+        "problems": [],
+        "triangles": 790,
+        "trianglesPass": true
+      },
+      {
+        "size": "basket depth",
+        "end": "high",
+        "value": 700,
+        "problems": [],
+        "triangles": 790,
+        "trianglesPass": true
+      },
+      {
+        "size": "caster diameter",
+        "end": "low",
+        "value": 100,
+        "problems": [],
+        "triangles": 790,
+        "trianglesPass": true
+      },
+      {
+        "size": "caster diameter",
+        "end": "high",
+        "value": 152,
+        "problems": [],
+        "triangles": 790,
+        "trianglesPass": true
+      },
+      {
+        "size": "tube",
+        "end": "low",
+        "value": 19,
+        "problems": [],
+        "triangles": 790,
+        "trianglesPass": true
+      },
+      {
+        "size": "tube",
+        "end": "high",
+        "value": 32,
+        "problems": [],
+        "triangles": 790,
+        "trianglesPass": true
+      },
+      {
+        "size": "wire",
+        "end": "low",
+        "value": 4,
+        "problems": [],
+        "triangles": 790,
+        "trianglesPass": true
+      },
+      {
+        "size": "wire",
+        "end": "high",
+        "value": 7,
+        "problems": [],
+        "triangles": 790,
+        "trianglesPass": true
+      },
+      {
+        "size": "rim wire",
+        "end": "low",
+        "value": 7,
+        "problems": [],
+        "triangles": 790,
+        "trianglesPass": true
+      },
+      {
+        "size": "rim wire",
+        "end": "high",
+        "value": 10,
+        "problems": [],
+        "triangles": 790,
+        "trianglesPass": true
+      }
+    ]
+  },
+  "picked": [
+    {
+      "pick": "caster wheel",
+      "option": "gray rubber tire",
+      "variant": "standard cart 6.3 cu ft",
+      "state": "seat folded",
+      "material": "steel, hard plastic, rubber",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 790,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 2,
+      "materialNames": [
+        "plated steel, plastic and rubber",
+        "wire panel"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 348.42,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "length",
+            "want": 1008,
+            "got": 1008,
+            "pass": true
+          },
+          {
+            "name": "width",
+            "want": 579,
+            "got": 579,
+            "pass": true,
+            "part": "across the rear casters"
+          },
+          {
+            "name": "overall width",
+            "info": "widest point of the model: 591.0 mm"
+          },
+          {
+            "name": "height",
+            "want": 1016,
+            "got": 1016,
+            "pass": true
+          },
+          {
+            "name": "handle width",
+            "want": 591,
+            "got": 591,
+            "pass": true
+          },
+          {
+            "name": "basket length",
+            "want": 800,
+            "got": 800,
+            "pass": true,
+            "part": "outside the rim wire"
+          },
+          {
+            "name": "basket width",
+            "want": 421,
+            "got": 421.55,
+            "pass": true,
+            "part": "outside the rim wire, at the back"
+          },
+          {
+            "name": "basket depth",
+            "want": 672,
+            "got": 672,
+            "pass": true,
+            "part": "rim top to floor panel"
+          },
+          {
+            "name": "caster diameter",
+            "want": 127,
+            "corners": 127,
+            "flats": 122.67,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "tube",
+            "want": 25,
+            "corners": 25,
+            "flats": 21.65,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "rim wire",
+            "want": 8,
+            "corners": 8,
+            "flats": 6.93,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "wire",
+            "want": 5,
+            "got": 4.76,
+            "pass": true,
+            "part": "texture only"
+          },
+          {
+            "name": "wheelbase",
+            "want": 806.4000000000001,
+            "got": 806.4,
+            "pass": true
+          },
+          {
+            "name": "rim height",
+            "want": 914.4,
+            "got": 914.4,
+            "pass": true
+          },
+          {
+            "name": "rack height",
+            "want": 152.4,
+            "got": 152.4,
+            "pass": true
+          },
+          {
+            "name": "front taper",
+            "want": 315.75,
+            "got": 315.24,
+            "pass": true,
+            "part": "basket width at the front"
+          }
+        ],
+        "notMeasured": [
+          "nest step"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "side tubes 72",
+        "handle bar 20",
+        "handle grip 20",
+        "base frame 48",
+        "rim wire 48",
+        "corner wires 48",
+        "basket sides 4",
+        "basket floor 4",
+        "basket front 2",
+        "back gate 2",
+        "bottom rack 2",
+        "child seat 60",
+        "ad panel 2",
+        "ad panel back 2",
+        "corner bumpers 48",
+        "wheel front left 48",
+        "fork front left 60",
+        "wheel front right 48",
+        "fork front right 60",
+        "wheel rear left 48",
+        "fork rear left 48",
+        "wheel rear right 48",
+        "fork rear right 48"
+      ],
+      "namedParts": {
+        "parts": [
+          "side tubes",
+          "handle",
+          "handle grip",
+          "base frame",
+          "basket edges",
+          "basket",
+          "swinging back gate",
+          "bottom rack",
+          "child seat",
+          "ad panel",
+          "corner bumpers",
+          "caster 1",
+          "caster 2",
+          "caster 3",
+          "caster 4"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "caster wheel",
+      "option": "gray rubber tire",
+      "variant": "standard cart 6.3 cu ft",
+      "state": "seat open",
+      "material": "steel, hard plastic, rubber",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 790,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 2,
+      "materialNames": [
+        "plated steel, plastic and rubber",
+        "wire panel"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 348.42,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "length",
+            "want": 1008,
+            "got": 1008,
+            "pass": true
+          },
+          {
+            "name": "width",
+            "want": 579,
+            "got": 579,
+            "pass": true,
+            "part": "across the rear casters"
+          },
+          {
+            "name": "overall width",
+            "info": "widest point of the model: 591.0 mm"
+          },
+          {
+            "name": "height",
+            "want": 1016,
+            "got": 1016,
+            "pass": true
+          },
+          {
+            "name": "handle width",
+            "want": 591,
+            "got": 591,
+            "pass": true
+          },
+          {
+            "name": "basket length",
+            "want": 800,
+            "got": 800,
+            "pass": true,
+            "part": "outside the rim wire"
+          },
+          {
+            "name": "basket width",
+            "want": 421,
+            "got": 421.55,
+            "pass": true,
+            "part": "outside the rim wire, at the back"
+          },
+          {
+            "name": "basket depth",
+            "want": 672,
+            "got": 672,
+            "pass": true,
+            "part": "rim top to floor panel"
+          },
+          {
+            "name": "caster diameter",
+            "want": 127,
+            "corners": 127,
+            "flats": 122.67,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "tube",
+            "want": 25,
+            "corners": 25,
+            "flats": 21.65,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "rim wire",
+            "want": 8,
+            "corners": 8,
+            "flats": 6.93,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "wire",
+            "want": 5,
+            "got": 4.76,
+            "pass": true,
+            "part": "texture only"
+          },
+          {
+            "name": "wheelbase",
+            "want": 806.4000000000001,
+            "got": 806.4,
+            "pass": true
+          },
+          {
+            "name": "rim height",
+            "want": 914.4,
+            "got": 914.4,
+            "pass": true
+          },
+          {
+            "name": "rack height",
+            "want": 152.4,
+            "got": 152.4,
+            "pass": true
+          },
+          {
+            "name": "front taper",
+            "want": 315.75,
+            "got": 315.24,
+            "pass": true,
+            "part": "basket width at the front"
+          }
+        ],
+        "notMeasured": [
+          "nest step"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "side tubes 72",
+        "handle bar 20",
+        "handle grip 20",
+        "base frame 48",
+        "rim wire 48",
+        "corner wires 48",
+        "basket sides 4",
+        "basket floor 4",
+        "basket front 2",
+        "back gate 2",
+        "bottom rack 2",
+        "child seat 60",
+        "ad panel 2",
+        "ad panel back 2",
+        "corner bumpers 48",
+        "wheel front left 48",
+        "fork front left 60",
+        "wheel front right 48",
+        "fork front right 60",
+        "wheel rear left 48",
+        "fork rear left 48",
+        "wheel rear right 48",
+        "fork rear right 48"
+      ],
+      "namedParts": {
+        "parts": [
+          "side tubes",
+          "handle",
+          "handle grip",
+          "base frame",
+          "basket edges",
+          "basket",
+          "swinging back gate",
+          "bottom rack",
+          "child seat",
+          "ad panel",
+          "corner bumpers",
+          "caster 1",
+          "caster 2",
+          "caster 3",
+          "caster 4"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "caster wheel",
+      "option": "hard plastic wheel",
+      "variant": "standard cart 6.3 cu ft",
+      "state": "seat folded",
+      "material": "steel, hard plastic, rubber",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 790,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 2,
+      "materialNames": [
+        "plated steel, plastic and rubber",
+        "wire panel"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 348.42,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "length",
+            "want": 1008,
+            "got": 1008,
+            "pass": true
+          },
+          {
+            "name": "width",
+            "want": 579,
+            "got": 579,
+            "pass": true,
+            "part": "across the rear casters"
+          },
+          {
+            "name": "overall width",
+            "info": "widest point of the model: 591.0 mm"
+          },
+          {
+            "name": "height",
+            "want": 1016,
+            "got": 1016,
+            "pass": true
+          },
+          {
+            "name": "handle width",
+            "want": 591,
+            "got": 591,
+            "pass": true
+          },
+          {
+            "name": "basket length",
+            "want": 800,
+            "got": 800,
+            "pass": true,
+            "part": "outside the rim wire"
+          },
+          {
+            "name": "basket width",
+            "want": 421,
+            "got": 421.55,
+            "pass": true,
+            "part": "outside the rim wire, at the back"
+          },
+          {
+            "name": "basket depth",
+            "want": 672,
+            "got": 672,
+            "pass": true,
+            "part": "rim top to floor panel"
+          },
+          {
+            "name": "caster diameter",
+            "want": 127,
+            "corners": 127,
+            "flats": 122.67,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "tube",
+            "want": 25,
+            "corners": 25,
+            "flats": 21.65,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "rim wire",
+            "want": 8,
+            "corners": 8,
+            "flats": 6.93,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "wire",
+            "want": 5,
+            "got": 4.76,
+            "pass": true,
+            "part": "texture only"
+          },
+          {
+            "name": "wheelbase",
+            "want": 806.4000000000001,
+            "got": 806.4,
+            "pass": true
+          },
+          {
+            "name": "rim height",
+            "want": 914.4,
+            "got": 914.4,
+            "pass": true
+          },
+          {
+            "name": "rack height",
+            "want": 152.4,
+            "got": 152.4,
+            "pass": true
+          },
+          {
+            "name": "front taper",
+            "want": 315.75,
+            "got": 315.24,
+            "pass": true,
+            "part": "basket width at the front"
+          }
+        ],
+        "notMeasured": [
+          "nest step"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "side tubes 72",
+        "handle bar 20",
+        "handle grip 20",
+        "base frame 48",
+        "rim wire 48",
+        "corner wires 48",
+        "basket sides 4",
+        "basket floor 4",
+        "basket front 2",
+        "back gate 2",
+        "bottom rack 2",
+        "child seat 60",
+        "ad panel 2",
+        "ad panel back 2",
+        "corner bumpers 48",
+        "wheel front left 48",
+        "fork front left 60",
+        "wheel front right 48",
+        "fork front right 60",
+        "wheel rear left 48",
+        "fork rear left 48",
+        "wheel rear right 48",
+        "fork rear right 48"
+      ],
+      "namedParts": {
+        "parts": [
+          "side tubes",
+          "handle",
+          "handle grip",
+          "base frame",
+          "basket edges",
+          "basket",
+          "swinging back gate",
+          "bottom rack",
+          "child seat",
+          "ad panel",
+          "corner bumpers",
+          "caster 1",
+          "caster 2",
+          "caster 3",
+          "caster 4"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "caster wheel",
+      "option": "hard plastic wheel",
+      "variant": "standard cart 6.3 cu ft",
+      "state": "seat open",
+      "material": "steel, hard plastic, rubber",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 790,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 2,
+      "materialNames": [
+        "plated steel, plastic and rubber",
+        "wire panel"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 348.42,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "length",
+            "want": 1008,
+            "got": 1008,
+            "pass": true
+          },
+          {
+            "name": "width",
+            "want": 579,
+            "got": 579,
+            "pass": true,
+            "part": "across the rear casters"
+          },
+          {
+            "name": "overall width",
+            "info": "widest point of the model: 591.0 mm"
+          },
+          {
+            "name": "height",
+            "want": 1016,
+            "got": 1016,
+            "pass": true
+          },
+          {
+            "name": "handle width",
+            "want": 591,
+            "got": 591,
+            "pass": true
+          },
+          {
+            "name": "basket length",
+            "want": 800,
+            "got": 800,
+            "pass": true,
+            "part": "outside the rim wire"
+          },
+          {
+            "name": "basket width",
+            "want": 421,
+            "got": 421.55,
+            "pass": true,
+            "part": "outside the rim wire, at the back"
+          },
+          {
+            "name": "basket depth",
+            "want": 672,
+            "got": 672,
+            "pass": true,
+            "part": "rim top to floor panel"
+          },
+          {
+            "name": "caster diameter",
+            "want": 127,
+            "corners": 127,
+            "flats": 122.67,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "tube",
+            "want": 25,
+            "corners": 25,
+            "flats": 21.65,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "rim wire",
+            "want": 8,
+            "corners": 8,
+            "flats": 6.93,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "wire",
+            "want": 5,
+            "got": 4.76,
+            "pass": true,
+            "part": "texture only"
+          },
+          {
+            "name": "wheelbase",
+            "want": 806.4000000000001,
+            "got": 806.4,
+            "pass": true
+          },
+          {
+            "name": "rim height",
+            "want": 914.4,
+            "got": 914.4,
+            "pass": true
+          },
+          {
+            "name": "rack height",
+            "want": 152.4,
+            "got": 152.4,
+            "pass": true
+          },
+          {
+            "name": "front taper",
+            "want": 315.75,
+            "got": 315.24,
+            "pass": true,
+            "part": "basket width at the front"
+          }
+        ],
+        "notMeasured": [
+          "nest step"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "side tubes 72",
+        "handle bar 20",
+        "handle grip 20",
+        "base frame 48",
+        "rim wire 48",
+        "corner wires 48",
+        "basket sides 4",
+        "basket floor 4",
+        "basket front 2",
+        "back gate 2",
+        "bottom rack 2",
+        "child seat 60",
+        "ad panel 2",
+        "ad panel back 2",
+        "corner bumpers 48",
+        "wheel front left 48",
+        "fork front left 60",
+        "wheel front right 48",
+        "fork front right 60",
+        "wheel rear left 48",
+        "fork rear left 48",
+        "wheel rear right 48",
+        "fork rear right 48"
+      ],
+      "namedParts": {
+        "parts": [
+          "side tubes",
+          "handle",
+          "handle grip",
+          "base frame",
+          "basket edges",
+          "basket",
+          "swinging back gate",
+          "bottom rack",
+          "child seat",
+          "ad panel",
+          "corner bumpers",
+          "caster 1",
+          "caster 2",
+          "caster 3",
+          "caster 4"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "finish",
+      "option": "plated",
+      "variant": "standard cart 6.3 cu ft",
+      "state": "seat folded",
+      "material": "steel, hard plastic, rubber",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 790,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 2,
+      "materialNames": [
+        "plated steel, plastic and rubber",
+        "wire panel"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 348.42,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "length",
+            "want": 1008,
+            "got": 1008,
+            "pass": true
+          },
+          {
+            "name": "width",
+            "want": 579,
+            "got": 579,
+            "pass": true,
+            "part": "across the rear casters"
+          },
+          {
+            "name": "overall width",
+            "info": "widest point of the model: 591.0 mm"
+          },
+          {
+            "name": "height",
+            "want": 1016,
+            "got": 1016,
+            "pass": true
+          },
+          {
+            "name": "handle width",
+            "want": 591,
+            "got": 591,
+            "pass": true
+          },
+          {
+            "name": "basket length",
+            "want": 800,
+            "got": 800,
+            "pass": true,
+            "part": "outside the rim wire"
+          },
+          {
+            "name": "basket width",
+            "want": 421,
+            "got": 421.55,
+            "pass": true,
+            "part": "outside the rim wire, at the back"
+          },
+          {
+            "name": "basket depth",
+            "want": 672,
+            "got": 672,
+            "pass": true,
+            "part": "rim top to floor panel"
+          },
+          {
+            "name": "caster diameter",
+            "want": 127,
+            "corners": 127,
+            "flats": 122.67,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "tube",
+            "want": 25,
+            "corners": 25,
+            "flats": 21.65,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "rim wire",
+            "want": 8,
+            "corners": 8,
+            "flats": 6.93,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "wire",
+            "want": 5,
+            "got": 4.76,
+            "pass": true,
+            "part": "texture only"
+          },
+          {
+            "name": "wheelbase",
+            "want": 806.4000000000001,
+            "got": 806.4,
+            "pass": true
+          },
+          {
+            "name": "rim height",
+            "want": 914.4,
+            "got": 914.4,
+            "pass": true
+          },
+          {
+            "name": "rack height",
+            "want": 152.4,
+            "got": 152.4,
+            "pass": true
+          },
+          {
+            "name": "front taper",
+            "want": 315.75,
+            "got": 315.24,
+            "pass": true,
+            "part": "basket width at the front"
+          }
+        ],
+        "notMeasured": [
+          "nest step"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "side tubes 72",
+        "handle bar 20",
+        "handle grip 20",
+        "base frame 48",
+        "rim wire 48",
+        "corner wires 48",
+        "basket sides 4",
+        "basket floor 4",
+        "basket front 2",
+        "back gate 2",
+        "bottom rack 2",
+        "child seat 60",
+        "ad panel 2",
+        "ad panel back 2",
+        "corner bumpers 48",
+        "wheel front left 48",
+        "fork front left 60",
+        "wheel front right 48",
+        "fork front right 60",
+        "wheel rear left 48",
+        "fork rear left 48",
+        "wheel rear right 48",
+        "fork rear right 48"
+      ],
+      "namedParts": {
+        "parts": [
+          "side tubes",
+          "handle",
+          "handle grip",
+          "base frame",
+          "basket edges",
+          "basket",
+          "swinging back gate",
+          "bottom rack",
+          "child seat",
+          "ad panel",
+          "corner bumpers",
+          "caster 1",
+          "caster 2",
+          "caster 3",
+          "caster 4"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "finish",
+      "option": "plated",
+      "variant": "standard cart 6.3 cu ft",
+      "state": "seat open",
+      "material": "steel, hard plastic, rubber",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 790,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 2,
+      "materialNames": [
+        "plated steel, plastic and rubber",
+        "wire panel"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 348.42,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "length",
+            "want": 1008,
+            "got": 1008,
+            "pass": true
+          },
+          {
+            "name": "width",
+            "want": 579,
+            "got": 579,
+            "pass": true,
+            "part": "across the rear casters"
+          },
+          {
+            "name": "overall width",
+            "info": "widest point of the model: 591.0 mm"
+          },
+          {
+            "name": "height",
+            "want": 1016,
+            "got": 1016,
+            "pass": true
+          },
+          {
+            "name": "handle width",
+            "want": 591,
+            "got": 591,
+            "pass": true
+          },
+          {
+            "name": "basket length",
+            "want": 800,
+            "got": 800,
+            "pass": true,
+            "part": "outside the rim wire"
+          },
+          {
+            "name": "basket width",
+            "want": 421,
+            "got": 421.55,
+            "pass": true,
+            "part": "outside the rim wire, at the back"
+          },
+          {
+            "name": "basket depth",
+            "want": 672,
+            "got": 672,
+            "pass": true,
+            "part": "rim top to floor panel"
+          },
+          {
+            "name": "caster diameter",
+            "want": 127,
+            "corners": 127,
+            "flats": 122.67,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "tube",
+            "want": 25,
+            "corners": 25,
+            "flats": 21.65,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "rim wire",
+            "want": 8,
+            "corners": 8,
+            "flats": 6.93,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "wire",
+            "want": 5,
+            "got": 4.76,
+            "pass": true,
+            "part": "texture only"
+          },
+          {
+            "name": "wheelbase",
+            "want": 806.4000000000001,
+            "got": 806.4,
+            "pass": true
+          },
+          {
+            "name": "rim height",
+            "want": 914.4,
+            "got": 914.4,
+            "pass": true
+          },
+          {
+            "name": "rack height",
+            "want": 152.4,
+            "got": 152.4,
+            "pass": true
+          },
+          {
+            "name": "front taper",
+            "want": 315.75,
+            "got": 315.24,
+            "pass": true,
+            "part": "basket width at the front"
+          }
+        ],
+        "notMeasured": [
+          "nest step"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "side tubes 72",
+        "handle bar 20",
+        "handle grip 20",
+        "base frame 48",
+        "rim wire 48",
+        "corner wires 48",
+        "basket sides 4",
+        "basket floor 4",
+        "basket front 2",
+        "back gate 2",
+        "bottom rack 2",
+        "child seat 60",
+        "ad panel 2",
+        "ad panel back 2",
+        "corner bumpers 48",
+        "wheel front left 48",
+        "fork front left 60",
+        "wheel front right 48",
+        "fork front right 60",
+        "wheel rear left 48",
+        "fork rear left 48",
+        "wheel rear right 48",
+        "fork rear right 48"
+      ],
+      "namedParts": {
+        "parts": [
+          "side tubes",
+          "handle",
+          "handle grip",
+          "base frame",
+          "basket edges",
+          "basket",
+          "swinging back gate",
+          "bottom rack",
+          "child seat",
+          "ad panel",
+          "corner bumpers",
+          "caster 1",
+          "caster 2",
+          "caster 3",
+          "caster 4"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "finish",
+      "option": "painted",
+      "variant": "standard cart 6.3 cu ft",
+      "state": "seat folded",
+      "material": "steel, hard plastic, rubber",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 790,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 2,
+      "materialNames": [
+        "plated steel, plastic and rubber",
+        "wire panel"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 348.42,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "length",
+            "want": 1008,
+            "got": 1008,
+            "pass": true
+          },
+          {
+            "name": "width",
+            "want": 579,
+            "got": 579,
+            "pass": true,
+            "part": "across the rear casters"
+          },
+          {
+            "name": "overall width",
+            "info": "widest point of the model: 591.0 mm"
+          },
+          {
+            "name": "height",
+            "want": 1016,
+            "got": 1016,
+            "pass": true
+          },
+          {
+            "name": "handle width",
+            "want": 591,
+            "got": 591,
+            "pass": true
+          },
+          {
+            "name": "basket length",
+            "want": 800,
+            "got": 800,
+            "pass": true,
+            "part": "outside the rim wire"
+          },
+          {
+            "name": "basket width",
+            "want": 421,
+            "got": 421.55,
+            "pass": true,
+            "part": "outside the rim wire, at the back"
+          },
+          {
+            "name": "basket depth",
+            "want": 672,
+            "got": 672,
+            "pass": true,
+            "part": "rim top to floor panel"
+          },
+          {
+            "name": "caster diameter",
+            "want": 127,
+            "corners": 127,
+            "flats": 122.67,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "tube",
+            "want": 25,
+            "corners": 25,
+            "flats": 21.65,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "rim wire",
+            "want": 8,
+            "corners": 8,
+            "flats": 6.93,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "wire",
+            "want": 5,
+            "got": 4.76,
+            "pass": true,
+            "part": "texture only"
+          },
+          {
+            "name": "wheelbase",
+            "want": 806.4000000000001,
+            "got": 806.4,
+            "pass": true
+          },
+          {
+            "name": "rim height",
+            "want": 914.4,
+            "got": 914.4,
+            "pass": true
+          },
+          {
+            "name": "rack height",
+            "want": 152.4,
+            "got": 152.4,
+            "pass": true
+          },
+          {
+            "name": "front taper",
+            "want": 315.75,
+            "got": 315.24,
+            "pass": true,
+            "part": "basket width at the front"
+          }
+        ],
+        "notMeasured": [
+          "nest step"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "side tubes 72",
+        "handle bar 20",
+        "handle grip 20",
+        "base frame 48",
+        "rim wire 48",
+        "corner wires 48",
+        "basket sides 4",
+        "basket floor 4",
+        "basket front 2",
+        "back gate 2",
+        "bottom rack 2",
+        "child seat 60",
+        "ad panel 2",
+        "ad panel back 2",
+        "corner bumpers 48",
+        "wheel front left 48",
+        "fork front left 60",
+        "wheel front right 48",
+        "fork front right 60",
+        "wheel rear left 48",
+        "fork rear left 48",
+        "wheel rear right 48",
+        "fork rear right 48"
+      ],
+      "namedParts": {
+        "parts": [
+          "side tubes",
+          "handle",
+          "handle grip",
+          "base frame",
+          "basket edges",
+          "basket",
+          "swinging back gate",
+          "bottom rack",
+          "child seat",
+          "ad panel",
+          "corner bumpers",
+          "caster 1",
+          "caster 2",
+          "caster 3",
+          "caster 4"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "finish",
+      "option": "painted",
+      "variant": "standard cart 6.3 cu ft",
+      "state": "seat open",
+      "material": "steel, hard plastic, rubber",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 790,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 2,
+      "materialNames": [
+        "plated steel, plastic and rubber",
+        "wire panel"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 348.42,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "length",
+            "want": 1008,
+            "got": 1008,
+            "pass": true
+          },
+          {
+            "name": "width",
+            "want": 579,
+            "got": 579,
+            "pass": true,
+            "part": "across the rear casters"
+          },
+          {
+            "name": "overall width",
+            "info": "widest point of the model: 591.0 mm"
+          },
+          {
+            "name": "height",
+            "want": 1016,
+            "got": 1016,
+            "pass": true
+          },
+          {
+            "name": "handle width",
+            "want": 591,
+            "got": 591,
+            "pass": true
+          },
+          {
+            "name": "basket length",
+            "want": 800,
+            "got": 800,
+            "pass": true,
+            "part": "outside the rim wire"
+          },
+          {
+            "name": "basket width",
+            "want": 421,
+            "got": 421.55,
+            "pass": true,
+            "part": "outside the rim wire, at the back"
+          },
+          {
+            "name": "basket depth",
+            "want": 672,
+            "got": 672,
+            "pass": true,
+            "part": "rim top to floor panel"
+          },
+          {
+            "name": "caster diameter",
+            "want": 127,
+            "corners": 127,
+            "flats": 122.67,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "tube",
+            "want": 25,
+            "corners": 25,
+            "flats": 21.65,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "rim wire",
+            "want": 8,
+            "corners": 8,
+            "flats": 6.93,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "wire",
+            "want": 5,
+            "got": 4.76,
+            "pass": true,
+            "part": "texture only"
+          },
+          {
+            "name": "wheelbase",
+            "want": 806.4000000000001,
+            "got": 806.4,
+            "pass": true
+          },
+          {
+            "name": "rim height",
+            "want": 914.4,
+            "got": 914.4,
+            "pass": true
+          },
+          {
+            "name": "rack height",
+            "want": 152.4,
+            "got": 152.4,
+            "pass": true
+          },
+          {
+            "name": "front taper",
+            "want": 315.75,
+            "got": 315.24,
+            "pass": true,
+            "part": "basket width at the front"
+          }
+        ],
+        "notMeasured": [
+          "nest step"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "side tubes 72",
+        "handle bar 20",
+        "handle grip 20",
+        "base frame 48",
+        "rim wire 48",
+        "corner wires 48",
+        "basket sides 4",
+        "basket floor 4",
+        "basket front 2",
+        "back gate 2",
+        "bottom rack 2",
+        "child seat 60",
+        "ad panel 2",
+        "ad panel back 2",
+        "corner bumpers 48",
+        "wheel front left 48",
+        "fork front left 60",
+        "wheel front right 48",
+        "fork front right 60",
+        "wheel rear left 48",
+        "fork rear left 48",
+        "wheel rear right 48",
+        "fork rear right 48"
+      ],
+      "namedParts": {
+        "parts": [
+          "side tubes",
+          "handle",
+          "handle grip",
+          "base frame",
+          "basket edges",
+          "basket",
+          "swinging back gate",
+          "bottom rack",
+          "child seat",
+          "ad panel",
+          "corner bumpers",
+          "caster 1",
+          "caster 2",
+          "caster 3",
+          "caster 4"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    }
+  ],
   "spec": {
     "file": "library/docs/specs/shopping-cart.md",
     "status": "draft 0.2, 2026-12-04",
@@ -16,7 +1778,6 @@
       "variant": "standard cart 6.3 cu ft",
       "state": "seat folded",
       "material": "steel, hard plastic, rubber",
-      "triangles": 790,
       "budget": {
         "class": "medium",
         "glass": 1,
@@ -25,6 +1786,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 790,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -181,13 +1943,35 @@
         "fork rear left 48",
         "wheel rear right 48",
         "fork rear right 48"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "side tubes",
+          "handle",
+          "handle grip",
+          "base frame",
+          "basket edges",
+          "basket",
+          "swinging back gate",
+          "bottom rack",
+          "child seat",
+          "ad panel",
+          "corner bumpers",
+          "caster 1",
+          "caster 2",
+          "caster 3",
+          "caster 4"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "standard cart 6.3 cu ft",
       "state": "seat open",
       "material": "steel, hard plastic, rubber",
-      "triangles": 790,
       "budget": {
         "class": "medium",
         "glass": 1,
@@ -196,6 +1980,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 790,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -352,13 +2137,35 @@
         "fork rear left 48",
         "wheel rear right 48",
         "fork rear right 48"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "side tubes",
+          "handle",
+          "handle grip",
+          "base frame",
+          "basket edges",
+          "basket",
+          "swinging back gate",
+          "bottom rack",
+          "child seat",
+          "ad panel",
+          "corner bumpers",
+          "caster 1",
+          "caster 2",
+          "caster 3",
+          "caster 4"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "compact cart 3.5 cu ft",
       "state": "seat folded",
       "material": "steel, hard plastic, rubber",
-      "triangles": 790,
       "budget": {
         "class": "medium",
         "glass": 1,
@@ -367,6 +2174,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 790,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -523,13 +2331,35 @@
         "fork rear left 48",
         "wheel rear right 48",
         "fork rear right 48"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "side tubes",
+          "handle",
+          "handle grip",
+          "base frame",
+          "basket edges",
+          "basket",
+          "swinging back gate",
+          "bottom rack",
+          "child seat",
+          "ad panel",
+          "corner bumpers",
+          "caster 1",
+          "caster 2",
+          "caster 3",
+          "caster 4"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "compact cart 3.5 cu ft",
       "state": "seat open",
       "material": "steel, hard plastic, rubber",
-      "triangles": 790,
       "budget": {
         "class": "medium",
         "glass": 1,
@@ -538,6 +2368,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 790,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -694,13 +2525,35 @@
         "fork rear left 48",
         "wheel rear right 48",
         "fork rear right 48"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "side tubes",
+          "handle",
+          "handle grip",
+          "base frame",
+          "basket edges",
+          "basket",
+          "swinging back gate",
+          "bottom rack",
+          "child seat",
+          "ad panel",
+          "corner bumpers",
+          "caster 1",
+          "caster 2",
+          "caster 3",
+          "caster 4"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "large cart 8.5 cu ft",
       "state": "seat folded",
       "material": "steel, hard plastic, rubber",
-      "triangles": 790,
       "budget": {
         "class": "medium",
         "glass": 1,
@@ -709,6 +2562,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 790,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -865,13 +2719,35 @@
         "fork rear left 48",
         "wheel rear right 48",
         "fork rear right 48"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "side tubes",
+          "handle",
+          "handle grip",
+          "base frame",
+          "basket edges",
+          "basket",
+          "swinging back gate",
+          "bottom rack",
+          "child seat",
+          "ad panel",
+          "corner bumpers",
+          "caster 1",
+          "caster 2",
+          "caster 3",
+          "caster 4"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "large cart 8.5 cu ft",
       "state": "seat open",
       "material": "steel, hard plastic, rubber",
-      "triangles": 790,
       "budget": {
         "class": "medium",
         "glass": 1,
@@ -880,6 +2756,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 790,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -1036,13 +2913,35 @@
         "fork rear left 48",
         "wheel rear right 48",
         "fork rear right 48"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "side tubes",
+          "handle",
+          "handle grip",
+          "base frame",
+          "basket edges",
+          "basket",
+          "swinging back gate",
+          "bottom rack",
+          "child seat",
+          "ad panel",
+          "corner bumpers",
+          "caster 1",
+          "caster 2",
+          "caster 3",
+          "caster 4"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "european trolley 180 l",
       "state": "seat folded",
       "material": "steel, hard plastic, rubber",
-      "triangles": 802,
       "budget": {
         "class": "medium",
         "glass": 1,
@@ -1051,6 +2950,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 802,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -1210,13 +3110,36 @@
         "fork rear left 48",
         "wheel rear right 48",
         "fork rear right 48"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "side tubes",
+          "handle",
+          "handle grip",
+          "base frame",
+          "basket edges",
+          "basket",
+          "swinging back gate",
+          "bottom rack",
+          "child seat",
+          "ad panel",
+          "coin lock",
+          "corner bumpers",
+          "caster 1",
+          "caster 2",
+          "caster 3",
+          "caster 4"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "european trolley 180 l",
       "state": "seat open",
       "material": "steel, hard plastic, rubber",
-      "triangles": 802,
       "budget": {
         "class": "medium",
         "glass": 1,
@@ -1225,6 +3148,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 802,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -1384,14 +3308,37 @@
         "fork rear left 48",
         "wheel rear right 48",
         "fork rear right 48"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "side tubes",
+          "handle",
+          "handle grip",
+          "base frame",
+          "basket edges",
+          "basket",
+          "swinging back gate",
+          "bottom rack",
+          "child seat",
+          "ad panel",
+          "coin lock",
+          "corner bumpers",
+          "caster 1",
+          "caster 2",
+          "caster 3",
+          "caster 4"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
     }
   ],
   "damaged": [
     {
       "damage": "bent",
       "variant": "standard cart 6.3 cu ft",
-      "triangles": 950,
       "budget": {
         "class": "medium",
         "glass": 1,
@@ -1400,18 +3347,42 @@
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 950,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "side tubes",
+          "handle",
+          "handle grip",
+          "base frame",
+          "basket edges",
+          "basket",
+          "swinging back gate",
+          "bottom rack",
+          "child seat",
+          "ad panel",
+          "corner bumpers",
+          "caster 1",
+          "caster 2",
+          "caster 3",
+          "caster 4"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 14294,
         "onlyWhole": 0,
-        "onlyDamaged": 0
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
       },
       "layoutPass": true
     },
     {
       "damage": "bent",
       "variant": "compact cart 3.5 cu ft",
-      "triangles": 950,
       "budget": {
         "class": "medium",
         "glass": 1,
@@ -1420,18 +3391,42 @@
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 950,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "side tubes",
+          "handle",
+          "handle grip",
+          "base frame",
+          "basket edges",
+          "basket",
+          "swinging back gate",
+          "bottom rack",
+          "child seat",
+          "ad panel",
+          "corner bumpers",
+          "caster 1",
+          "caster 2",
+          "caster 3",
+          "caster 4"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 14239,
         "onlyWhole": 0,
-        "onlyDamaged": 0
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
       },
       "layoutPass": true
     },
     {
       "damage": "bent",
       "variant": "large cart 8.5 cu ft",
-      "triangles": 950,
       "budget": {
         "class": "medium",
         "glass": 1,
@@ -1440,18 +3435,42 @@
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 950,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "side tubes",
+          "handle",
+          "handle grip",
+          "base frame",
+          "basket edges",
+          "basket",
+          "swinging back gate",
+          "bottom rack",
+          "child seat",
+          "ad panel",
+          "corner bumpers",
+          "caster 1",
+          "caster 2",
+          "caster 3",
+          "caster 4"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 14188,
         "onlyWhole": 0,
-        "onlyDamaged": 0
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
       },
       "layoutPass": true
     },
     {
       "damage": "bent",
       "variant": "european trolley 180 l",
-      "triangles": 962,
       "budget": {
         "class": "medium",
         "glass": 1,
@@ -1460,18 +3479,43 @@
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 962,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "side tubes",
+          "handle",
+          "handle grip",
+          "base frame",
+          "basket edges",
+          "basket",
+          "swinging back gate",
+          "bottom rack",
+          "child seat",
+          "ad panel",
+          "coin lock",
+          "corner bumpers",
+          "caster 1",
+          "caster 2",
+          "caster 3",
+          "caster 4"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 14256,
         "onlyWhole": 0,
-        "onlyDamaged": 0
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
       },
       "layoutPass": true
     },
     {
       "damage": "snapped",
       "variant": "standard cart 6.3 cu ft",
-      "triangles": 682,
       "budget": {
         "class": "medium",
         "glass": 1,
@@ -1480,18 +3524,41 @@
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 682,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "side tubes",
+          "handle",
+          "handle grip",
+          "base frame",
+          "basket edges",
+          "basket",
+          "swinging back gate",
+          "bottom rack",
+          "child seat",
+          "ad panel",
+          "corner bumpers",
+          "caster 1",
+          "caster 2",
+          "caster 3"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 14294,
         "onlyWhole": 0,
-        "onlyDamaged": 0
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
       },
       "layoutPass": true
     },
     {
       "damage": "snapped",
       "variant": "compact cart 3.5 cu ft",
-      "triangles": 682,
       "budget": {
         "class": "medium",
         "glass": 1,
@@ -1500,18 +3567,41 @@
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 682,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "side tubes",
+          "handle",
+          "handle grip",
+          "base frame",
+          "basket edges",
+          "basket",
+          "swinging back gate",
+          "bottom rack",
+          "child seat",
+          "ad panel",
+          "corner bumpers",
+          "caster 1",
+          "caster 2",
+          "caster 3"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 14239,
         "onlyWhole": 0,
-        "onlyDamaged": 0
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
       },
       "layoutPass": true
     },
     {
       "damage": "snapped",
       "variant": "large cart 8.5 cu ft",
-      "triangles": 682,
       "budget": {
         "class": "medium",
         "glass": 1,
@@ -1520,18 +3610,41 @@
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 682,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "side tubes",
+          "handle",
+          "handle grip",
+          "base frame",
+          "basket edges",
+          "basket",
+          "swinging back gate",
+          "bottom rack",
+          "child seat",
+          "ad panel",
+          "corner bumpers",
+          "caster 1",
+          "caster 2",
+          "caster 3"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 14188,
         "onlyWhole": 0,
-        "onlyDamaged": 0
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
       },
       "layoutPass": true
     },
     {
       "damage": "snapped",
       "variant": "european trolley 180 l",
-      "triangles": 694,
       "budget": {
         "class": "medium",
         "glass": 1,
@@ -1540,11 +3653,36 @@
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 694,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "side tubes",
+          "handle",
+          "handle grip",
+          "base frame",
+          "basket edges",
+          "basket",
+          "swinging back gate",
+          "bottom rack",
+          "child seat",
+          "ad panel",
+          "coin lock",
+          "corner bumpers",
+          "caster 1",
+          "caster 2",
+          "caster 3"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 14256,
         "onlyWhole": 0,
-        "onlyDamaged": 0
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
       },
       "layoutPass": true
     }
@@ -2291,6 +4429,9 @@
     },
     "sheetDamaged": {
       "models": 4
+    },
+    "ends": {
+      "models": 22
     },
     "near": {
       "pixelsTall": 690.5,

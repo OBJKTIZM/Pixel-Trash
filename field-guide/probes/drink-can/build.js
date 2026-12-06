@@ -2,7 +2,7 @@
 // Built only from the spec, the shared lists and the map's rules. Each "guess N" is explained in report.md.
 // A variant's differences are read from resolve(): its sizes, parts, states and picks. Never from its name,
 // except where `named` says so.
-import { THREE, mm, resolve, spin, flat, finish, points, box, canvasTexture, upright } from "../tools/probe.js";
+import { THREE, mm, resolve, spin, flat, finish, points, box, canvasTexture, upright, nameParts } from "../tools/probe.js";
 
 export const damages = ["crushed from the side"];   // the one damage this probe builds
 export const showcase = ["early stay tab", "pull ring", "flat top"];
@@ -79,7 +79,7 @@ function lidPrint(p) {
 
 // ---------- Building ----------
 
-export function build(spec, { variant, state = "sealed", damage = null, sizes = {}, picks = {}, switches = {} }) {   // sizes, picks and switches replace the variant's, e.g. from the browser
+function buildModel(spec, { variant, state = "sealed", damage = null, sizes = {}, picks = {}, switches = {} }) {   // sizes, picks and switches replace the variant's, e.g. from the browser
   const p = plan(spec, { variant, state, sizes, given: { picks, switches } });
   const { r, s, stayTab, pullRing, punched, opened } = p;
   const cls = spec.classes[variant]?.class ?? "small";
@@ -278,4 +278,14 @@ export function fits(spec, sizes) {
   if (!lidPrint(p).scores.every((o) => inLid(o.poly))) problems.push("the opening doesn't fit on the lid");
   if (s["opening length"] > lidR) problems.push("the opening is longer than the room between the rivet and the rim");
   return problems;
+}
+
+// Named parts: the spun shape is the body; the tab and its ring are the stay tab. The lid has no part phrase: it is named by its
+// sizes ("lid below rim") and its pick ("lid design").
+const PART_OF = (n) => ({ lid: "lid", tab: "stay tab", "pull ring": "pull ring" })[n] ?? "body";
+
+export function build(spec, options) {
+  const model = buildModel(spec, options);
+  nameParts(model.group, PART_OF);
+  return model;
 }

@@ -1,4 +1,147 @@
 {
+  "ends": {
+    "variant": "medium moving box",
+    "anchor": [],
+    "list": [
+      {
+        "size": "length",
+        "end": "low",
+        "value": 150,
+        "problems": [
+          "outside length measures 307 mm, not 158"
+        ],
+        "triangles": 52,
+        "trianglesPass": false
+      },
+      {
+        "size": "length",
+        "end": "high",
+        "value": 1000,
+        "problems": [],
+        "triangles": 56,
+        "trianglesPass": false
+      },
+      {
+        "size": "width",
+        "end": "low",
+        "value": 100,
+        "problems": [
+          "tape width measures 28.35 mm, not 48",
+          "handle hole length measures 28.35 mm, not 89"
+        ],
+        "triangles": 56,
+        "trianglesPass": false
+      },
+      {
+        "size": "width",
+        "end": "high",
+        "value": 460,
+        "problems": [],
+        "triangles": 52,
+        "trianglesPass": false
+      },
+      {
+        "size": "height",
+        "end": "low",
+        "value": 50,
+        "problems": [],
+        "triangles": 56,
+        "trianglesPass": false
+      },
+      {
+        "size": "height",
+        "end": "high",
+        "value": 1900,
+        "problems": [],
+        "triangles": 56,
+        "trianglesPass": false
+      },
+      {
+        "size": "board",
+        "end": "low",
+        "value": 2,
+        "problems": [],
+        "triangles": 56,
+        "trianglesPass": false
+      },
+      {
+        "size": "board",
+        "end": "high",
+        "value": 8,
+        "problems": [],
+        "triangles": 56,
+        "trianglesPass": false
+      },
+      {
+        "size": "tape width",
+        "end": "low",
+        "value": 36,
+        "problems": [],
+        "triangles": 56,
+        "trianglesPass": false
+      },
+      {
+        "size": "tape width",
+        "end": "high",
+        "value": 72,
+        "problems": [],
+        "triangles": 56,
+        "trianglesPass": false
+      },
+      {
+        "size": "handle hole length",
+        "end": "low",
+        "value": 76,
+        "problems": [],
+        "triangles": 56,
+        "trianglesPass": false
+      },
+      {
+        "size": "handle hole length",
+        "end": "high",
+        "value": 114,
+        "problems": [],
+        "triangles": 56,
+        "trianglesPass": false
+      },
+      {
+        "size": "handle hole height",
+        "end": "low",
+        "value": 19,
+        "problems": [],
+        "triangles": 56,
+        "trianglesPass": false
+      },
+      {
+        "size": "handle hole height",
+        "end": "high",
+        "value": 38,
+        "problems": [],
+        "triangles": 56,
+        "trianglesPass": false
+      },
+      {
+        "size": "handle hole drop",
+        "end": "low",
+        "value": 51,
+        "problems": [
+          "handle hole height measures 22.72 mm, not 25",
+          "handle hole drop measures 53.46 mm, not 51"
+        ],
+        "triangles": 56,
+        "trianglesPass": false
+      },
+      {
+        "size": "handle hole drop",
+        "end": "high",
+        "value": 76,
+        "problems": [],
+        "triangles": 56,
+        "trianglesPass": false
+      }
+    ]
+  },
+  "picked": [],
   "spec": {
     "file": "library/docs/specs/cardboard-box.md",
     "status": "draft 0.4, 2026-12-04",
@@ -16,14 +159,15 @@
       "variant": "medium moving box",
       "state": "taped shut",
       "material": "cardboard",
-      "triangles": 56,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 1500,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 56,
       "trianglesPass": false,
       "texture": 1024,
       "texturePass": true,
@@ -120,20 +264,30 @@
         "flap right 10",
         "flap back 10",
         "flap left 10"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "medium moving box",
       "state": "flaps open at 110 degrees",
       "material": "cardboard",
-      "triangles": 78,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 1500,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 78,
       "trianglesPass": false,
       "texture": 1024,
       "texturePass": true,
@@ -229,20 +383,31 @@
         "flap right 12",
         "flap back 12",
         "flap left 12"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "medium moving box",
       "state": "broken down flat",
       "material": "cardboard",
-      "triangles": 120,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 1500,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 120,
       "trianglesPass": false,
       "texture": 1024,
       "texturePass": true,
@@ -312,20 +477,31 @@
         "sheet top flap 3 4",
         "sheet bottom flap 3 4",
         "sheet edges back 40"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "small moving box",
       "state": "taped shut",
       "material": "cardboard",
-      "triangles": 56,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 1500,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 56,
       "trianglesPass": false,
       "texture": 1024,
       "texturePass": true,
@@ -422,20 +598,30 @@
         "flap right 10",
         "flap back 10",
         "flap left 10"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "small moving box",
       "state": "flaps open at 110 degrees",
       "material": "cardboard",
-      "triangles": 78,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 1500,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 78,
       "trianglesPass": false,
       "texture": 1024,
       "texturePass": true,
@@ -531,20 +717,31 @@
         "flap right 12",
         "flap back 12",
         "flap left 12"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "small moving box",
       "state": "broken down flat",
       "material": "cardboard",
-      "triangles": 120,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 1500,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 120,
       "trianglesPass": false,
       "texture": 1024,
       "texturePass": true,
@@ -614,20 +811,31 @@
         "sheet top flap 3 4",
         "sheet bottom flap 3 4",
         "sheet edges back 40"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "large moving box",
       "state": "taped shut",
       "material": "cardboard",
-      "triangles": 52,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 1500,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 52,
       "trianglesPass": false,
       "texture": 1024,
       "texturePass": true,
@@ -723,20 +931,30 @@
         "flap right 10",
         "flap back 10",
         "flap left 10"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "large moving box",
       "state": "flaps open at 110 degrees",
       "material": "cardboard",
-      "triangles": 78,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 1500,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 78,
       "trianglesPass": false,
       "texture": 1024,
       "texturePass": true,
@@ -832,20 +1050,31 @@
         "flap right 12",
         "flap back 12",
         "flap left 12"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "large moving box",
       "state": "broken down flat",
       "material": "cardboard",
-      "triangles": 120,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 1500,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 120,
       "trianglesPass": false,
       "texture": 1024,
       "texturePass": true,
@@ -915,20 +1144,31 @@
         "sheet top flap 3 4",
         "sheet bottom flap 3 4",
         "sheet edges back 40"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "extra-large moving box",
       "state": "taped shut",
       "material": "cardboard",
-      "triangles": 56,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 1500,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 56,
       "trianglesPass": false,
       "texture": 1024,
       "texturePass": true,
@@ -1025,20 +1265,30 @@
         "flap right 10",
         "flap back 10",
         "flap left 10"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "extra-large moving box",
       "state": "flaps open at 110 degrees",
       "material": "cardboard",
-      "triangles": 78,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 1500,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 78,
       "trianglesPass": false,
       "texture": 1024,
       "texturePass": true,
@@ -1134,20 +1384,31 @@
         "flap right 12",
         "flap back 12",
         "flap left 12"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "extra-large moving box",
       "state": "broken down flat",
       "material": "cardboard",
-      "triangles": 120,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 1500,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 120,
       "trianglesPass": false,
       "texture": 1024,
       "texturePass": true,
@@ -1217,20 +1478,31 @@
         "sheet top flap 3 4",
         "sheet bottom flap 3 4",
         "sheet edges back 40"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "small shipping box",
       "state": "taped shut",
       "material": "cardboard",
-      "triangles": 56,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 1500,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 56,
       "trianglesPass": false,
       "texture": 1024,
       "texturePass": true,
@@ -1306,20 +1578,30 @@
         "flap right 10",
         "flap back 10",
         "flap left 10"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "small shipping box",
       "state": "flaps open at 110 degrees",
       "material": "cardboard",
-      "triangles": 78,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 1500,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 78,
       "trianglesPass": false,
       "texture": 1024,
       "texturePass": true,
@@ -1394,20 +1676,31 @@
         "flap right 12",
         "flap back 12",
         "flap left 12"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "small shipping box",
       "state": "broken down flat",
       "material": "cardboard",
-      "triangles": 120,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 1500,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 120,
       "trianglesPass": false,
       "texture": 1024,
       "texturePass": true,
@@ -1474,20 +1767,31 @@
         "sheet top flap 3 4",
         "sheet bottom flap 3 4",
         "sheet edges back 40"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "appliance box",
       "state": "taped shut",
       "material": "cardboard",
-      "triangles": 56,
       "budget": {
         "class": "large",
+        "glass": 1,
         "lo": 500,
         "hi": 3000,
         "texture": 2048,
         "judgedAt": 3
       },
+      "triangles": 56,
       "trianglesPass": false,
       "texture": 2048,
       "texturePass": true,
@@ -1584,20 +1888,30 @@
         "flap right 10",
         "flap back 10",
         "flap left 10"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "appliance box",
       "state": "flaps open at 110 degrees",
       "material": "cardboard",
-      "triangles": 78,
       "budget": {
         "class": "large",
+        "glass": 1,
         "lo": 500,
         "hi": 3000,
         "texture": 2048,
         "judgedAt": 3
       },
+      "triangles": 78,
       "trianglesPass": false,
       "texture": 2048,
       "texturePass": true,
@@ -1693,20 +2007,31 @@
         "flap right 12",
         "flap back 12",
         "flap left 12"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "appliance box",
       "state": "broken down flat",
       "material": "cardboard",
-      "triangles": 120,
       "budget": {
         "class": "large",
+        "glass": 1,
         "lo": 500,
         "hi": 3000,
         "texture": 2048,
         "judgedAt": 3
       },
+      "triangles": 120,
       "trianglesPass": false,
       "texture": 2048,
       "texturePass": true,
@@ -1776,121 +2101,197 @@
         "sheet top flap 3 4",
         "sheet bottom flap 3 4",
         "sheet edges back 40"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
     }
   ],
   "damaged": [
     {
       "damage": "sagged",
       "variant": "medium moving box",
-      "triangles": 936,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 3000,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 936,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 6643,
-        "onlyWhole": 0,
-        "onlyDamaged": 0
+        "onlyWhole": 8417,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
       },
       "layoutPass": true
     },
     {
       "damage": "sagged",
       "variant": "small moving box",
-      "triangles": 936,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 3000,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 936,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 6818,
-        "onlyWhole": 0,
-        "onlyDamaged": 0
+        "onlyWhole": 8242,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
       },
       "layoutPass": true
     },
     {
       "damage": "sagged",
       "variant": "large moving box",
-      "triangles": 912,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 3000,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 912,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 6832,
-        "onlyWhole": 0,
-        "onlyDamaged": 0
+        "onlyWhole": 8228,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
       },
       "layoutPass": true
     },
     {
       "damage": "sagged",
       "variant": "extra-large moving box",
-      "triangles": 936,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 3000,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 936,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 6940,
-        "onlyWhole": 0,
-        "onlyDamaged": 0
+        "onlyWhole": 8120,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
       },
       "layoutPass": true
     },
     {
       "damage": "sagged",
       "variant": "small shipping box",
-      "triangles": 936,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 3000,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 936,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 6906,
-        "onlyWhole": 0,
-        "onlyDamaged": 0
+        "onlyWhole": 8096,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
       },
       "layoutPass": true
     },
     {
       "damage": "sagged",
       "variant": "appliance box",
-      "triangles": 936,
       "budget": {
         "class": "large",
+        "glass": 1,
         "lo": 500,
         "hi": 6000,
         "texture": 2048,
         "judgedAt": 3
       },
+      "triangles": 936,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 7021,
-        "onlyWhole": 0,
-        "onlyDamaged": 0
+        "onlyWhole": 8003,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
       },
       "layoutPass": true
     }
@@ -2387,6 +2788,9 @@
     },
     "sheetDamaged": {
       "models": 6
+    },
+    "ends": {
+      "models": 16
     },
     "near": {
       "pixelsTall": 312.3,

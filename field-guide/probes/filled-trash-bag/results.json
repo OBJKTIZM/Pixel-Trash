@@ -1,4 +1,1330 @@
 {
+  "ends": {
+    "variant": "kitchen bag 13 gal",
+    "anchor": [],
+    "list": [
+      {
+        "size": "flat width",
+        "end": "low",
+        "value": 430,
+        "problems": [],
+        "triangles": 442,
+        "trianglesPass": true
+      },
+      {
+        "size": "flat width",
+        "end": "high",
+        "value": 965,
+        "problems": [
+          "not enough film: under the bottom, up the side and the neck take at least 756 mm of a 686 mm flat length",
+          "not a standing bag: 412 mm tall and 724 × 483 mm round"
+        ],
+        "triangles": 442,
+        "trianglesPass": true
+      },
+      {
+        "size": "flat length",
+        "end": "low",
+        "value": 430,
+        "problems": [
+          "not enough film: under the bottom, up the side and the neck take at least 475 mm of a 430 mm flat length",
+          "not a standing bag: 258 mm tall and 458 × 305 mm round"
+        ],
+        "triangles": 442,
+        "trianglesPass": true
+      },
+      {
+        "size": "flat length",
+        "end": "high",
+        "value": 1470,
+        "problems": [],
+        "triangles": 442,
+        "trianglesPass": true
+      }
+    ]
+  },
+  "picked": [
+    {
+      "pick": "lump",
+      "option": "full and round",
+      "variant": "kitchen bag 13 gal",
+      "state": "tied",
+      "material": "plastic film",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 442,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 147.74,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "filled height",
+            "want": 411.59999999999997,
+            "got": 411.6,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled width",
+            "want": 457.5,
+            "got": 457.5,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled depth",
+            "want": 305,
+            "got": 305,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "neck",
+            "want": 102.89999999999999,
+            "got": 102.9,
+            "pass": true,
+            "part": "neck"
+          },
+          {
+            "name": "girth at the widest ring",
+            "info": "1202 mm"
+          }
+        ],
+        "notMeasured": [
+          "flat width",
+          "flat length"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 336",
+        "neck 64",
+        "knot 36",
+        "ears 6"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "knot",
+          "closure (by its pick)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "closure: pick"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "lump",
+      "option": "full and round",
+      "variant": "kitchen bag 13 gal",
+      "state": "open",
+      "material": "plastic film",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 448,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 147.74,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "filled height",
+            "want": 411.59999999999997,
+            "got": 411.6,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled width",
+            "want": 457.5,
+            "got": 457.5,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled depth",
+            "want": 305,
+            "got": 305,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "neck",
+            "want": 102.89999999999999,
+            "got": 102.9,
+            "pass": true,
+            "part": "neck"
+          },
+          {
+            "name": "girth at the widest ring",
+            "info": "1202 mm"
+          }
+        ],
+        "notMeasured": [
+          "flat width",
+          "flat length"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 336",
+        "neck 96",
+        "mouth 16"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "closure (by its pick)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "closure: pick"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "lump",
+      "option": "press out",
+      "variant": "kitchen bag 13 gal",
+      "state": "tied",
+      "material": "plastic film",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 442,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": -12.15,
+        "z": 147.79,
+        "pass": false
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "filled height",
+            "want": 411.59999999999997,
+            "got": 411.6,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled width",
+            "want": 457.5,
+            "got": 502.67,
+            "pass": false,
+            "part": "body"
+          },
+          {
+            "name": "filled depth",
+            "want": 305,
+            "got": 305,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "neck",
+            "want": 102.89999999999999,
+            "got": 102.9,
+            "pass": true,
+            "part": "neck"
+          },
+          {
+            "name": "girth at the widest ring",
+            "info": "1279 mm"
+          }
+        ],
+        "notMeasured": [
+          "flat width",
+          "flat length"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 336",
+        "neck 64",
+        "knot 36",
+        "ears 6"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "knot",
+          "closure (by its pick)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "closure: pick"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "lump",
+      "option": "press out",
+      "variant": "kitchen bag 13 gal",
+      "state": "open",
+      "material": "plastic film",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 448,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": -12.15,
+        "z": 147.79,
+        "pass": false
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "filled height",
+            "want": 411.59999999999997,
+            "got": 411.6,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled width",
+            "want": 457.5,
+            "got": 502.67,
+            "pass": false,
+            "part": "body"
+          },
+          {
+            "name": "filled depth",
+            "want": 305,
+            "got": 305,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "neck",
+            "want": 102.89999999999999,
+            "got": 102.9,
+            "pass": true,
+            "part": "neck"
+          },
+          {
+            "name": "girth at the widest ring",
+            "info": "1279 mm"
+          }
+        ],
+        "notMeasured": [
+          "flat width",
+          "flat length"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 336",
+        "neck 96",
+        "mouth 16"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "closure (by its pick)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "closure: pick"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "lump",
+      "option": "slump",
+      "variant": "kitchen bag 13 gal",
+      "state": "tied",
+      "material": "plastic film",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 442,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0.09,
+        "z": 162.52,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "filled height",
+            "want": 411.59999999999997,
+            "got": 248.97,
+            "pass": false,
+            "part": "body"
+          },
+          {
+            "name": "filled width",
+            "want": 457.5,
+            "got": 503.25,
+            "pass": false,
+            "part": "body"
+          },
+          {
+            "name": "filled depth",
+            "want": 305,
+            "got": 335.5,
+            "pass": false,
+            "part": "body"
+          },
+          {
+            "name": "neck",
+            "want": 102.89999999999999,
+            "got": 97.3,
+            "pass": false,
+            "part": "neck"
+          },
+          {
+            "name": "girth at the widest ring",
+            "info": "1322 mm"
+          }
+        ],
+        "notMeasured": [
+          "flat width",
+          "flat length"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 336",
+        "neck 64",
+        "knot 36",
+        "ears 6"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "knot",
+          "closure (by its pick)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "closure: pick"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "lump",
+      "option": "slump",
+      "variant": "kitchen bag 13 gal",
+      "state": "open",
+      "material": "plastic film",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 448,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": -5.85,
+        "z": 162.52,
+        "pass": false
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "filled height",
+            "want": 411.59999999999997,
+            "got": 248.97,
+            "pass": false,
+            "part": "body"
+          },
+          {
+            "name": "filled width",
+            "want": 457.5,
+            "got": 503.25,
+            "pass": false,
+            "part": "body"
+          },
+          {
+            "name": "filled depth",
+            "want": 305,
+            "got": 335.5,
+            "pass": false,
+            "part": "body"
+          },
+          {
+            "name": "neck",
+            "want": 102.89999999999999,
+            "got": 157.17,
+            "pass": false,
+            "part": "neck"
+          },
+          {
+            "name": "girth at the widest ring",
+            "info": "1322 mm"
+          }
+        ],
+        "notMeasured": [
+          "flat width",
+          "flat length"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 336",
+        "neck 96",
+        "mouth 16"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "closure (by its pick)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "closure: pick"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "lump",
+      "option": "overstuff",
+      "variant": "kitchen bag 13 gal",
+      "state": "tied",
+      "material": "plastic film",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 442,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 160.82,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "filled height",
+            "want": 411.59999999999997,
+            "got": 444.53,
+            "pass": false,
+            "part": "body"
+          },
+          {
+            "name": "filled width",
+            "want": 457.5,
+            "got": 494.1,
+            "pass": false,
+            "part": "body"
+          },
+          {
+            "name": "filled depth",
+            "want": 305,
+            "got": 329.4,
+            "pass": false,
+            "part": "body"
+          },
+          {
+            "name": "neck",
+            "want": 102.89999999999999,
+            "got": 51.45,
+            "pass": false,
+            "part": "neck"
+          },
+          {
+            "name": "girth at the widest ring",
+            "info": "1298 mm"
+          }
+        ],
+        "notMeasured": [
+          "flat width",
+          "flat length"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 336",
+        "neck 64",
+        "knot 36",
+        "ears 6"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "knot",
+          "closure (by its pick)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "closure: pick"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "lump",
+      "option": "overstuff",
+      "variant": "kitchen bag 13 gal",
+      "state": "open",
+      "material": "plastic film",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 448,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 160.82,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "filled height",
+            "want": 411.59999999999997,
+            "got": 444.53,
+            "pass": false,
+            "part": "body"
+          },
+          {
+            "name": "filled width",
+            "want": 457.5,
+            "got": 494.1,
+            "pass": false,
+            "part": "body"
+          },
+          {
+            "name": "filled depth",
+            "want": 305,
+            "got": 329.4,
+            "pass": false,
+            "part": "body"
+          },
+          {
+            "name": "neck",
+            "want": 102.89999999999999,
+            "got": 51.45,
+            "pass": false,
+            "part": "neck"
+          },
+          {
+            "name": "girth at the widest ring",
+            "info": "1298 mm"
+          }
+        ],
+        "notMeasured": [
+          "flat width",
+          "flat length"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 336",
+        "neck 96",
+        "mouth 16"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "closure (by its pick)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "closure: pick"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "closure",
+      "option": "drawstring tied in a bow",
+      "variant": "kitchen bag 13 gal",
+      "state": "tied",
+      "material": "plastic film",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 656,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 147.74,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "filled height",
+            "want": 411.59999999999997,
+            "got": 411.6,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled width",
+            "want": 457.5,
+            "got": 457.5,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled depth",
+            "want": 305,
+            "got": 305,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "neck",
+            "want": 102.89999999999999,
+            "got": 102.9,
+            "pass": true,
+            "part": "neck"
+          },
+          {
+            "name": "girth at the widest ring",
+            "info": "1202 mm"
+          }
+        ],
+        "notMeasured": [
+          "flat width",
+          "flat length"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 336",
+        "neck 192",
+        "drawstring 128"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "closure (by its pick)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "closure: pick"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "closure",
+      "option": "drawstring tied in a bow",
+      "variant": "kitchen bag 13 gal",
+      "state": "open",
+      "material": "plastic film",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 448,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 147.74,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "filled height",
+            "want": 411.59999999999997,
+            "got": 411.6,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled width",
+            "want": 457.5,
+            "got": 457.5,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled depth",
+            "want": 305,
+            "got": 305,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "neck",
+            "want": 102.89999999999999,
+            "got": 102.9,
+            "pass": true,
+            "part": "neck"
+          },
+          {
+            "name": "girth at the widest ring",
+            "info": "1202 mm"
+          }
+        ],
+        "notMeasured": [
+          "flat width",
+          "flat length"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 336",
+        "neck 96",
+        "mouth 16"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "closure (by its pick)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "closure: pick"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "closure",
+      "option": "flaps knotted",
+      "variant": "kitchen bag 13 gal",
+      "state": "tied",
+      "material": "plastic film",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 442,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 147.74,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "filled height",
+            "want": 411.59999999999997,
+            "got": 411.6,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled width",
+            "want": 457.5,
+            "got": 457.5,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled depth",
+            "want": 305,
+            "got": 305,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "neck",
+            "want": 102.89999999999999,
+            "got": 102.9,
+            "pass": true,
+            "part": "neck"
+          },
+          {
+            "name": "girth at the widest ring",
+            "info": "1202 mm"
+          }
+        ],
+        "notMeasured": [
+          "flat width",
+          "flat length"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 336",
+        "neck 64",
+        "knot 36",
+        "ears 6"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "knot",
+          "closure (by its pick)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "closure: pick"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "closure",
+      "option": "flaps knotted",
+      "variant": "kitchen bag 13 gal",
+      "state": "open",
+      "material": "plastic film",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 448,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 147.74,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "filled height",
+            "want": 411.59999999999997,
+            "got": 411.6,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled width",
+            "want": 457.5,
+            "got": 457.5,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled depth",
+            "want": 305,
+            "got": 305,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "neck",
+            "want": 102.89999999999999,
+            "got": 102.9,
+            "pass": true,
+            "part": "neck"
+          },
+          {
+            "name": "girth at the widest ring",
+            "info": "1202 mm"
+          }
+        ],
+        "notMeasured": [
+          "flat width",
+          "flat length"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 336",
+        "neck 96",
+        "mouth 16"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "closure (by its pick)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "closure: pick"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "closure",
+      "option": "twist tie",
+      "variant": "kitchen bag 13 gal",
+      "state": "tied",
+      "material": "plastic film",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 528,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 147.74,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "filled height",
+            "want": 411.59999999999997,
+            "got": 411.6,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled width",
+            "want": 457.5,
+            "got": 457.5,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled depth",
+            "want": 305,
+            "got": 305,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "neck",
+            "want": 102.89999999999999,
+            "got": 102.9,
+            "pass": true,
+            "part": "neck"
+          },
+          {
+            "name": "girth at the widest ring",
+            "info": "1202 mm"
+          }
+        ],
+        "notMeasured": [
+          "flat width",
+          "flat length"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 336",
+        "neck 192"
+      ],
+      "namedParts": {
+        "parts": [
+          "body"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "closure",
+      "option": "twist tie",
+      "variant": "kitchen bag 13 gal",
+      "state": "open",
+      "material": "plastic film",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 448,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 147.74,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "filled height",
+            "want": 411.59999999999997,
+            "got": 411.6,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled width",
+            "want": 457.5,
+            "got": 457.5,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled depth",
+            "want": 305,
+            "got": 305,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "neck",
+            "want": 102.89999999999999,
+            "got": 102.9,
+            "pass": true,
+            "part": "neck"
+          },
+          {
+            "name": "girth at the widest ring",
+            "info": "1202 mm"
+          }
+        ],
+        "notMeasured": [
+          "flat width",
+          "flat length"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 336",
+        "neck 96",
+        "mouth 16"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "closure (by its pick)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "closure: pick"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    }
+  ],
   "spec": {
     "file": "library/docs/specs/filled-trash-bag.md",
     "status": "draft 0.2, 2026-12-04",
@@ -16,14 +1342,15 @@
       "variant": "kitchen bag 13 gal",
       "state": "tied",
       "material": "plastic film",
-      "triangles": 442,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 1500,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 442,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -87,20 +1414,34 @@
         "neck 64",
         "knot 36",
         "ears 6"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "knot",
+          "closure (by its pick)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "closure: pick"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "kitchen bag 13 gal",
       "state": "open",
       "material": "plastic film",
-      "triangles": 448,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 1500,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 448,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -163,20 +1504,33 @@
         "body 336",
         "neck 96",
         "mouth 16"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "closure (by its pick)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "closure: pick"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "large bag 33 gal",
       "state": "tied",
       "material": "plastic film",
-      "triangles": 442,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 1500,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 442,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -240,20 +1594,34 @@
         "neck 64",
         "knot 36",
         "ears 6"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "knot",
+          "closure (by its pick)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "closure: pick"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "large bag 33 gal",
       "state": "open",
       "material": "plastic film",
-      "triangles": 448,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 1500,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 448,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -316,20 +1684,33 @@
         "body 336",
         "neck 96",
         "mouth 16"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "closure (by its pick)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "closure: pick"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "contractor bag 42 gal",
       "state": "tied",
       "material": "plastic film",
-      "triangles": 442,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 1500,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 442,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -393,20 +1774,34 @@
         "neck 64",
         "knot 36",
         "ears 6"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "knot",
+          "closure (by its pick)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "closure: pick"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "contractor bag 42 gal",
       "state": "open",
       "material": "plastic film",
-      "triangles": 448,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 1500,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 448,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -469,178 +1864,325 @@
         "body 336",
         "neck 96",
         "mouth 16"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "closure (by its pick)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "closure: pick"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
     }
   ],
   "damaged": [
     {
       "damage": "torn",
       "variant": "kitchen bag 13 gal",
-      "triangles": 444,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 3000,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 444,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "knot",
+          "closure (by its pick)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "closure: pick"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 11813,
-        "onlyWhole": 445,
-        "onlyDamaged": 496
+        "onlyWhole": 1744,
+        "onlyDamaged": 496,
+        "inBrokenSpot": 0
       },
       "layoutPass": false
     },
     {
       "damage": "torn",
       "variant": "large bag 33 gal",
-      "triangles": 444,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 3000,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 444,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "knot",
+          "closure (by its pick)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "closure: pick"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 11798,
-        "onlyWhole": 460,
-        "onlyDamaged": 496
+        "onlyWhole": 1759,
+        "onlyDamaged": 496,
+        "inBrokenSpot": 0
       },
       "layoutPass": false
     },
     {
       "damage": "torn",
       "variant": "contractor bag 42 gal",
-      "triangles": 444,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 3000,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 444,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "knot",
+          "closure (by its pick)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "closure: pick"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 11781,
-        "onlyWhole": 477,
-        "onlyDamaged": 496
+        "onlyWhole": 1776,
+        "onlyDamaged": 496,
+        "inBrokenSpot": 0
       },
       "layoutPass": false
     },
     {
       "damage": "flattened",
       "variant": "kitchen bag 13 gal",
-      "triangles": 442,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 3000,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 442,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "knot",
+          "closure (by its pick)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "closure: pick"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 12258,
-        "onlyWhole": 0,
-        "onlyDamaged": 0
+        "onlyWhole": 1299,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
       },
       "layoutPass": true
     },
     {
       "damage": "flattened",
       "variant": "large bag 33 gal",
-      "triangles": 442,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 3000,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 442,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "knot",
+          "closure (by its pick)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "closure: pick"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 12258,
-        "onlyWhole": 0,
-        "onlyDamaged": 0
+        "onlyWhole": 1299,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
       },
       "layoutPass": true
     },
     {
       "damage": "flattened",
       "variant": "contractor bag 42 gal",
-      "triangles": 442,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 3000,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 442,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "knot",
+          "closure (by its pick)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "closure: pick"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 12258,
-        "onlyWhole": 0,
-        "onlyDamaged": 0
+        "onlyWhole": 1299,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
       },
       "layoutPass": true
     },
     {
       "damage": "melted",
       "variant": "kitchen bag 13 gal",
-      "triangles": 442,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 3000,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 442,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "knot",
+          "closure (by its pick)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "closure: pick"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 12258,
-        "onlyWhole": 0,
-        "onlyDamaged": 0
+        "onlyWhole": 1299,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
       },
       "layoutPass": true
     },
     {
       "damage": "melted",
       "variant": "large bag 33 gal",
-      "triangles": 442,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 3000,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 442,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "knot",
+          "closure (by its pick)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "closure: pick"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 12258,
-        "onlyWhole": 0,
-        "onlyDamaged": 0
+        "onlyWhole": 1299,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
       },
       "layoutPass": true
     },
     {
       "damage": "melted",
       "variant": "contractor bag 42 gal",
-      "triangles": 442,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 3000,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 442,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "knot",
+          "closure (by its pick)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "closure: pick"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 12258,
-        "onlyWhole": 0,
-        "onlyDamaged": 0
+        "onlyWhole": 1299,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
       },
       "layoutPass": true
     }
@@ -668,6 +2210,9 @@
     },
     "sheetDamaged": {
       "models": 3
+    },
+    "ends": {
+      "models": 4
     },
     "near": {
       "pixelsTall": 312.3,

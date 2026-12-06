@@ -1,4 +1,1022 @@
 {
+  "ends": {
+    "variant": "classic",
+    "anchor": [
+      "depth measures 820.1 mm, not 532.13",
+      "the pivot is off center",
+      "folds 126 mm taller than the folded height",
+      "no room for the arm rests between the two folded layers of tube"
+    ],
+    "list": [
+      {
+        "size": "seat height",
+        "end": "low",
+        "value": 230,
+        "problems": [
+          "the build stops: Cannot read properties of undefined (reading 'clone')"
+        ]
+      },
+      {
+        "size": "seat height",
+        "end": "high",
+        "value": 430,
+        "problems": [
+          "folds 166 mm taller than the folded height"
+        ],
+        "triangles": 348,
+        "trianglesPass": true
+      },
+      {
+        "size": "seat width",
+        "end": "low",
+        "value": 420,
+        "problems": [],
+        "triangles": 348,
+        "trianglesPass": true
+      },
+      {
+        "size": "seat width",
+        "end": "high",
+        "value": 540,
+        "problems": [],
+        "triangles": 348,
+        "trianglesPass": true
+      },
+      {
+        "size": "seat depth",
+        "end": "low",
+        "value": 380,
+        "problems": [
+          "folds 115 mm taller than the folded height"
+        ],
+        "triangles": 348,
+        "trianglesPass": true
+      },
+      {
+        "size": "seat depth",
+        "end": "high",
+        "value": 460,
+        "problems": [
+          "folds 140 mm taller than the folded height",
+          "the folded arm rest reaches below the ground"
+        ],
+        "triangles": 348,
+        "trianglesPass": true
+      },
+      {
+        "size": "back height",
+        "end": "low",
+        "value": 480,
+        "problems": [
+          "folds 82 mm taller than the folded height",
+          "the folded arm rest reaches below the ground",
+          "the back has to lean 47 degrees from upright to be that low"
+        ],
+        "triangles": 348,
+        "trianglesPass": true
+      },
+      {
+        "size": "back height",
+        "end": "high",
+        "value": 650,
+        "problems": [
+          "folds 218 mm taller than the folded height"
+        ],
+        "triangles": 348,
+        "trianglesPass": true
+      },
+      {
+        "size": "folded height",
+        "end": "low",
+        "value": 600,
+        "problems": [
+          "folds 339 mm taller than the folded height"
+        ],
+        "triangles": 348,
+        "trianglesPass": true
+      },
+      {
+        "size": "folded height",
+        "end": "high",
+        "value": 900,
+        "problems": [
+          "folds 39 mm taller than the folded height"
+        ],
+        "triangles": 348,
+        "trianglesPass": true
+      },
+      {
+        "size": "folded thickness",
+        "end": "low",
+        "value": 50,
+        "problems": [],
+        "triangles": 348,
+        "trianglesPass": true
+      },
+      {
+        "size": "folded thickness",
+        "end": "high",
+        "value": 100,
+        "problems": [],
+        "triangles": 348,
+        "trianglesPass": true
+      },
+      {
+        "size": "tube",
+        "end": "low",
+        "value": 19,
+        "problems": [
+          "folds 138 mm taller than the folded height"
+        ],
+        "triangles": 348,
+        "trianglesPass": true
+      },
+      {
+        "size": "tube",
+        "end": "high",
+        "value": 25,
+        "problems": [],
+        "triangles": 348,
+        "trianglesPass": true
+      },
+      {
+        "size": "webbing width",
+        "end": "low",
+        "value": 57,
+        "problems": [],
+        "triangles": 348,
+        "trianglesPass": true
+      },
+      {
+        "size": "webbing width",
+        "end": "high",
+        "value": 76,
+        "problems": [],
+        "triangles": 348,
+        "trianglesPass": true
+      }
+    ]
+  },
+  "picked": [
+    {
+      "pick": "arms",
+      "option": "plastic",
+      "variant": "classic",
+      "state": "open",
+      "material": [
+        "aluminum",
+        "woven plastic",
+        "hard plastic",
+        "wood"
+      ],
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 348,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 2,
+      "materialNames": [
+        "opaque",
+        "webbing"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": -87.226
+      },
+      "front": {
+        "x": 0,
+        "z": 230.32,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "seat width",
+            "want": 470,
+            "got": 470,
+            "pass": true,
+            "part": "seat frame"
+          },
+          {
+            "name": "tube",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "front legs"
+          },
+          {
+            "name": "webbing width",
+            "want": 57,
+            "got": 57,
+            "pass": true,
+            "part": "printed"
+          },
+          {
+            "name": "back height",
+            "want": 546,
+            "got": 546,
+            "pass": true,
+            "part": "back frame"
+          },
+          {
+            "name": "seat height",
+            "want": 394,
+            "got": 394,
+            "pass": true,
+            "part": "seat frame"
+          },
+          {
+            "name": "seat depth",
+            "want": 419,
+            "got": 418.98,
+            "pass": true,
+            "part": "seat frame"
+          },
+          {
+            "name": "height",
+            "want": 786.24,
+            "got": 786.24,
+            "pass": true,
+            "part": "whole"
+          },
+          {
+            "name": "depth",
+            "want": 532.13,
+            "got": 820.1,
+            "pass": false,
+            "part": "whole"
+          },
+          {
+            "name": "footprint, base braces front to back",
+            "info": 645.6
+          },
+          {
+            "name": "back lean from upright, degrees",
+            "info": 38.6
+          },
+          {
+            "name": "arm rest top",
+            "info": 590.1
+          },
+          {
+            "name": "outside width",
+            "info": 520
+          },
+          {
+            "name": "arms",
+            "info": "plastic"
+          },
+          {
+            "name": "straps: front to back, across the seat, across the back",
+            "info": "7, 6, 9"
+          }
+        ],
+        "notMeasured": [
+          "folded height",
+          "folded thickness"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "front brace 60",
+        "front legs 32",
+        "back brace 60",
+        "back legs 32",
+        "seat frame 68",
+        "back frame 68",
+        "arm rests 24",
+        "seat webbing 2",
+        "back webbing 2"
+      ],
+      "namedParts": {
+        "parts": [
+          "base brace 1",
+          "front legs",
+          "base brace 2",
+          "back legs",
+          "seat frame",
+          "back frame",
+          "arm rest",
+          "webbing"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "arms",
+      "option": "plastic",
+      "variant": "classic",
+      "state": "folded flat",
+      "material": [
+        "aluminum",
+        "woven plastic",
+        "hard plastic",
+        "wood"
+      ],
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 348,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 2,
+      "materialNames": [
+        "opaque",
+        "webbing"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 24.67,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "seat width",
+            "want": 470,
+            "got": 470,
+            "pass": true,
+            "part": "seat frame"
+          },
+          {
+            "name": "tube",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "front legs"
+          },
+          {
+            "name": "webbing width",
+            "want": 57,
+            "got": 57,
+            "pass": true,
+            "part": "printed"
+          },
+          {
+            "name": "back height",
+            "want": 546,
+            "got": 546,
+            "pass": true,
+            "part": "back frame"
+          },
+          {
+            "name": "folded height",
+            "want": 813,
+            "got": 939.48,
+            "pass": false,
+            "part": "whole"
+          },
+          {
+            "name": "folded thickness",
+            "want": 71,
+            "got": 71,
+            "pass": true,
+            "part": "whole"
+          },
+          {
+            "name": "outside width",
+            "info": 520
+          },
+          {
+            "name": "arms",
+            "info": "plastic"
+          },
+          {
+            "name": "straps: front to back, across the seat, across the back",
+            "info": "7, 6, 9"
+          }
+        ],
+        "notMeasured": [
+          "seat height",
+          "seat depth",
+          "height",
+          "depth"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "front brace 60",
+        "front legs 32",
+        "back brace 60",
+        "back legs 32",
+        "seat frame 68",
+        "back frame 68",
+        "arm rests 24",
+        "seat webbing 2",
+        "back webbing 2"
+      ],
+      "namedParts": {
+        "parts": [
+          "base brace 1",
+          "front legs",
+          "base brace 2",
+          "back legs",
+          "seat frame",
+          "back frame",
+          "arm rest",
+          "webbing"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "arms",
+      "option": "wood",
+      "variant": "classic",
+      "state": "open",
+      "material": [
+        "aluminum",
+        "woven plastic",
+        "hard plastic",
+        "wood"
+      ],
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 348,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 2,
+      "materialNames": [
+        "opaque",
+        "webbing"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": -87.226
+      },
+      "front": {
+        "x": 0,
+        "z": 230.32,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "seat width",
+            "want": 470,
+            "got": 470,
+            "pass": true,
+            "part": "seat frame"
+          },
+          {
+            "name": "tube",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "front legs"
+          },
+          {
+            "name": "webbing width",
+            "want": 57,
+            "got": 57,
+            "pass": true,
+            "part": "printed"
+          },
+          {
+            "name": "back height",
+            "want": 546,
+            "got": 546,
+            "pass": true,
+            "part": "back frame"
+          },
+          {
+            "name": "seat height",
+            "want": 394,
+            "got": 394,
+            "pass": true,
+            "part": "seat frame"
+          },
+          {
+            "name": "seat depth",
+            "want": 419,
+            "got": 418.98,
+            "pass": true,
+            "part": "seat frame"
+          },
+          {
+            "name": "height",
+            "want": 786.24,
+            "got": 786.24,
+            "pass": true,
+            "part": "whole"
+          },
+          {
+            "name": "depth",
+            "want": 532.13,
+            "got": 820.1,
+            "pass": false,
+            "part": "whole"
+          },
+          {
+            "name": "footprint, base braces front to back",
+            "info": 645.6
+          },
+          {
+            "name": "back lean from upright, degrees",
+            "info": 38.6
+          },
+          {
+            "name": "arm rest top",
+            "info": 590.1
+          },
+          {
+            "name": "outside width",
+            "info": 520
+          },
+          {
+            "name": "arms",
+            "info": "wood"
+          },
+          {
+            "name": "straps: front to back, across the seat, across the back",
+            "info": "7, 6, 9"
+          }
+        ],
+        "notMeasured": [
+          "folded height",
+          "folded thickness"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "front brace 60",
+        "front legs 32",
+        "back brace 60",
+        "back legs 32",
+        "seat frame 68",
+        "back frame 68",
+        "arm rests 24",
+        "seat webbing 2",
+        "back webbing 2"
+      ],
+      "namedParts": {
+        "parts": [
+          "base brace 1",
+          "front legs",
+          "base brace 2",
+          "back legs",
+          "seat frame",
+          "back frame",
+          "arm rest",
+          "webbing"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "arms",
+      "option": "wood",
+      "variant": "classic",
+      "state": "folded flat",
+      "material": [
+        "aluminum",
+        "woven plastic",
+        "hard plastic",
+        "wood"
+      ],
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 348,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 2,
+      "materialNames": [
+        "opaque",
+        "webbing"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 24.67,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "seat width",
+            "want": 470,
+            "got": 470,
+            "pass": true,
+            "part": "seat frame"
+          },
+          {
+            "name": "tube",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "front legs"
+          },
+          {
+            "name": "webbing width",
+            "want": 57,
+            "got": 57,
+            "pass": true,
+            "part": "printed"
+          },
+          {
+            "name": "back height",
+            "want": 546,
+            "got": 546,
+            "pass": true,
+            "part": "back frame"
+          },
+          {
+            "name": "folded height",
+            "want": 813,
+            "got": 939.48,
+            "pass": false,
+            "part": "whole"
+          },
+          {
+            "name": "folded thickness",
+            "want": 71,
+            "got": 71,
+            "pass": true,
+            "part": "whole"
+          },
+          {
+            "name": "outside width",
+            "info": 520
+          },
+          {
+            "name": "arms",
+            "info": "wood"
+          },
+          {
+            "name": "straps: front to back, across the seat, across the back",
+            "info": "7, 6, 9"
+          }
+        ],
+        "notMeasured": [
+          "seat height",
+          "seat depth",
+          "height",
+          "depth"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "front brace 60",
+        "front legs 32",
+        "back brace 60",
+        "back legs 32",
+        "seat frame 68",
+        "back frame 68",
+        "arm rests 24",
+        "seat webbing 2",
+        "back webbing 2"
+      ],
+      "namedParts": {
+        "parts": [
+          "base brace 1",
+          "front legs",
+          "base brace 2",
+          "back legs",
+          "seat frame",
+          "back frame",
+          "arm rest",
+          "webbing"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "arms",
+      "option": "aluminum strip",
+      "variant": "classic",
+      "state": "open",
+      "material": [
+        "aluminum",
+        "woven plastic",
+        "hard plastic",
+        "wood"
+      ],
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 372,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 2,
+      "materialNames": [
+        "opaque",
+        "webbing"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": -91.909
+      },
+      "front": {
+        "x": 0,
+        "z": 225.63,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "seat width",
+            "want": 470,
+            "got": 470,
+            "pass": true,
+            "part": "seat frame"
+          },
+          {
+            "name": "tube",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "front legs"
+          },
+          {
+            "name": "webbing width",
+            "want": 57,
+            "got": 57,
+            "pass": true,
+            "part": "printed"
+          },
+          {
+            "name": "back height",
+            "want": 546,
+            "got": 546,
+            "pass": true,
+            "part": "back frame"
+          },
+          {
+            "name": "seat height",
+            "want": 394,
+            "got": 394,
+            "pass": true,
+            "part": "seat frame"
+          },
+          {
+            "name": "seat depth",
+            "want": 419,
+            "got": 418.98,
+            "pass": true,
+            "part": "seat frame"
+          },
+          {
+            "name": "height",
+            "want": 786.24,
+            "got": 786.24,
+            "pass": true,
+            "part": "whole"
+          },
+          {
+            "name": "depth",
+            "want": 532.13,
+            "got": 820.1,
+            "pass": false,
+            "part": "whole"
+          },
+          {
+            "name": "footprint, base braces front to back",
+            "info": 636.3
+          },
+          {
+            "name": "back lean from upright, degrees",
+            "info": 38.6
+          },
+          {
+            "name": "arm rest top",
+            "info": 590.1
+          },
+          {
+            "name": "outside width",
+            "info": 520
+          },
+          {
+            "name": "arms",
+            "info": "aluminum strip"
+          },
+          {
+            "name": "straps: front to back, across the seat, across the back",
+            "info": "7, 6, 9"
+          }
+        ],
+        "notMeasured": [
+          "folded height",
+          "folded thickness"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "front brace 60",
+        "front legs 32",
+        "back brace 60",
+        "back legs 32",
+        "seat frame 68",
+        "back frame 68",
+        "arm rests 48",
+        "seat webbing 2",
+        "back webbing 2"
+      ],
+      "namedParts": {
+        "parts": [
+          "base brace 1",
+          "front legs",
+          "base brace 2",
+          "back legs",
+          "seat frame",
+          "back frame",
+          "arm rest",
+          "webbing"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "arms",
+      "option": "aluminum strip",
+      "variant": "classic",
+      "state": "folded flat",
+      "material": [
+        "aluminum",
+        "woven plastic",
+        "hard plastic",
+        "wood"
+      ],
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 372,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 2,
+      "materialNames": [
+        "opaque",
+        "webbing"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 24.67,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "seat width",
+            "want": 470,
+            "got": 470,
+            "pass": true,
+            "part": "seat frame"
+          },
+          {
+            "name": "tube",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "front legs"
+          },
+          {
+            "name": "webbing width",
+            "want": 57,
+            "got": 57,
+            "pass": true,
+            "part": "printed"
+          },
+          {
+            "name": "back height",
+            "want": 546,
+            "got": 546,
+            "pass": true,
+            "part": "back frame"
+          },
+          {
+            "name": "folded height",
+            "want": 813,
+            "got": 935.58,
+            "pass": false,
+            "part": "whole"
+          },
+          {
+            "name": "folded thickness",
+            "want": 71,
+            "got": 71,
+            "pass": true,
+            "part": "whole"
+          },
+          {
+            "name": "outside width",
+            "info": 520
+          },
+          {
+            "name": "arms",
+            "info": "aluminum strip"
+          },
+          {
+            "name": "straps: front to back, across the seat, across the back",
+            "info": "7, 6, 9"
+          }
+        ],
+        "notMeasured": [
+          "seat height",
+          "seat depth",
+          "height",
+          "depth"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "front brace 60",
+        "front legs 32",
+        "back brace 60",
+        "back legs 32",
+        "seat frame 68",
+        "back frame 68",
+        "arm rests 48",
+        "seat webbing 2",
+        "back webbing 2"
+      ],
+      "namedParts": {
+        "parts": [
+          "base brace 1",
+          "front legs",
+          "base brace 2",
+          "back legs",
+          "seat frame",
+          "back frame",
+          "arm rest",
+          "webbing"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    }
+  ],
   "spec": {
     "file": "library/docs/specs/lawn-chair.md",
     "status": "draft 0.2, 2026-12-04",
@@ -21,14 +1039,15 @@
         "hard plastic",
         "wood"
       ],
-      "triangles": 348,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 1500,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 348,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -146,7 +1165,23 @@
         "arm rests 24",
         "seat webbing 2",
         "back webbing 2"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "base brace 1",
+          "front legs",
+          "base brace 2",
+          "back legs",
+          "seat frame",
+          "back frame",
+          "arm rest",
+          "webbing"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "classic",
@@ -157,14 +1192,15 @@
         "hard plastic",
         "wood"
       ],
-      "triangles": 348,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 1500,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 348,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -258,7 +1294,23 @@
         "arm rests 24",
         "seat webbing 2",
         "back webbing 2"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "base brace 1",
+          "front legs",
+          "base brace 2",
+          "back legs",
+          "seat frame",
+          "back frame",
+          "arm rest",
+          "webbing"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "wide",
@@ -269,14 +1321,15 @@
         "hard plastic",
         "wood"
       ],
-      "triangles": 348,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 1500,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 348,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -394,7 +1447,23 @@
         "arm rests 24",
         "seat webbing 2",
         "back webbing 2"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "base brace 1",
+          "front legs",
+          "base brace 2",
+          "back legs",
+          "seat frame",
+          "back frame",
+          "arm rest",
+          "webbing"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "wide",
@@ -405,14 +1474,15 @@
         "hard plastic",
         "wood"
       ],
-      "triangles": 348,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 1500,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 348,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -506,7 +1576,23 @@
         "arm rests 24",
         "seat webbing 2",
         "back webbing 2"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "base brace 1",
+          "front legs",
+          "base brace 2",
+          "back legs",
+          "seat frame",
+          "back frame",
+          "arm rest",
+          "webbing"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "low beach",
@@ -517,14 +1603,15 @@
         "hard plastic",
         "wood"
       ],
-      "triangles": 372,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 1500,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 372,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -642,7 +1729,23 @@
         "arm rests 48",
         "seat webbing 2",
         "back webbing 2"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "base brace 1",
+          "front legs",
+          "base brace 2",
+          "back legs",
+          "seat frame",
+          "back frame",
+          "arm rest",
+          "webbing"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "low beach",
@@ -653,14 +1756,15 @@
         "hard plastic",
         "wood"
       ],
-      "triangles": 372,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 1500,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 372,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -754,64 +1858,134 @@
         "arm rests 48",
         "seat webbing 2",
         "back webbing 2"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "base brace 1",
+          "front legs",
+          "base brace 2",
+          "back legs",
+          "seat frame",
+          "back frame",
+          "arm rest",
+          "webbing"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
     }
   ],
   "damaged": [
     {
       "damage": "torn",
       "variant": "classic",
-      "triangles": 358,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 3000,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 358,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "base brace 1",
+          "front legs",
+          "base brace 2",
+          "back legs",
+          "seat frame",
+          "back frame",
+          "arm rest",
+          "webbing"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 11142,
         "onlyWhole": 1800,
-        "onlyDamaged": 0
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
       },
       "layoutPass": true
     },
     {
       "damage": "torn",
       "variant": "wide",
-      "triangles": 358,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 3000,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 358,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "base brace 1",
+          "front legs",
+          "base brace 2",
+          "back legs",
+          "seat frame",
+          "back frame",
+          "arm rest",
+          "webbing"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 11295,
         "onlyWhole": 1647,
-        "onlyDamaged": 0
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
       },
       "layoutPass": true
     },
     {
       "damage": "torn",
       "variant": "low beach",
-      "triangles": 382,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 3000,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 382,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "base brace 1",
+          "front legs",
+          "base brace 2",
+          "back legs",
+          "seat frame",
+          "back frame",
+          "arm rest",
+          "webbing"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 11142,
         "onlyWhole": 1800,
-        "onlyDamaged": 0
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
       },
       "layoutPass": true
     }
@@ -1468,6 +2642,9 @@
     },
     "sheetDamaged": {
       "models": 3
+    },
+    "ends": {
+      "models": 16
     },
     "near": {
       "pixelsTall": 546.5,

@@ -1,6 +1,6 @@
 // Probe: hand truck. Builds every variant, state and two damages from spec.json, and measures them back.
 // Built only from the spec, the shared lists and the map's rules. Each "guess N" is explained in report.md.
-import { THREE, mm, resolve, spin, finish, points, canvasTexture } from "../tools/probe.js";
+import { THREE, mm, resolve, spin, finish, points, canvasTexture, nameParts } from "../tools/probe.js";
 
 export const damages = ["bent", "deflated"];   // the frame's damage, and the one this spec added to the shared lists
 export const showcase = ["standard 50 in", "tall 54 in", "convertible 52 in", "appliance 60 in"];   // all four, so each gets its own shots
@@ -159,7 +159,7 @@ function plan(s, { aluminum }) {
 
 // ---------- Build ----------
 
-export function build(spec, { variant, state = "whole", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {} }) {
+function buildModel(spec, { variant, state = "whole", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {} }) {
   const facts = spec.facts;
   const r = resolve(facts, variant, picks, { picks: chosen, switches: flipped }), s = r.sizes, material = r.material;
   const own = facts.variants?.[variant] || {};
@@ -415,4 +415,27 @@ export function fits(spec, picks) {
   if (s["nose plate width"] / 2 > s.width / 2 - s["tire width"] - q.gap + 1e-9) problems.push("no room for the wheels outside rails set at the nose plate's edges");
   if (q.rx < s.tube) problems.push("the rails would touch each other");
   return problems;
+}
+
+// Named parts, by the layout's lines and the part phrases; repeats numbered from the front left.
+const PART_OF = (n) => {
+  let m;
+  if ((m = /^rail (left|right)$/.exec(n))) return ["rail", m[1]];
+  if (n === "rail") return "rails";
+  if ((m = /^grip (left|right)$/.exec(n))) return ["handle grip", m[1]];
+  if ((m = /^cross strap (\d+)$/.exec(n))) return ["cross strap", m[1]];
+  if (/^bracket /.test(n)) return "axle";
+  if ((m = /^(?:tire|hub|valve) (left|right)$/.exec(n))) return ["wheel", m[1]];
+  if ((m = /^guard (left|right)$/.exec(n))) return ["wheel guard", m[1]];
+  if ((m = /^caster(?: fork)? (left|right)$/.exec(n))) return ["caster", m[1]];
+  if (n === "handle bar" || n === "handle loop") return "handle";   // the p-handle: one layout line, "handle"
+  if (n === "ratchet") return "strap";
+  if ((m = /^stair glide (left|right)$/.exec(n))) return ["stair glide", m[1]];
+  return n;
+};
+
+export function build(spec, options) {
+  const model = buildModel(spec, options);
+  nameParts(model.group, PART_OF);
+  return model;
 }

@@ -1,7 +1,7 @@
 // Probe: shopping cart. Builds every variant, state and two damages from spec.json, and measures them back.
 // Built only from the spec, the shared lists and the map's rules. Each "guess N" is explained in report.md.
 // Axes: +Z is the direction of travel, +Y up. All numbers in this file are mm until a geometry is made.
-import { THREE, mm, resolve, spin, finish, points, box, canvasTexture, upright } from "../tools/probe.js";
+import { THREE, mm, resolve, spin, finish, points, box, canvasTexture, upright, nameParts } from "../tools/probe.js";
 
 export const damages = ["bent", "snapped"];
 export const showcase = ["standard cart 6.3 cu ft", "compact cart 3.5 cu ft", "european trolley 180 l"];
@@ -41,7 +41,7 @@ function plan(s) {
   return { t, rw, L, H, gripD, handleY, handleZ, rim, floor, bl, bw, fw, back, front, casterD, wheelW, casterHalf, baseY, bumperR, frontZ, rearZ, rearX, frontX, underY };
 }
 
-export function build(spec, { variant, state = "seat folded", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {} }) {   // the caster wheel and finish picks look alike here (guess 29)
+function buildModel(spec, { variant, state = "seat folded", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {} }) {   // the caster wheel and finish picks look alike here (guess 29)
   const facts = spec.facts;
   const v = resolve(facts, variant, picks, { picks: chosen, switches: flipped });
   const s = v.sizes, p = plan(s);
@@ -391,4 +391,18 @@ export function fits(spec, picks) {
   const gap = ((p.bw - p.fw) * s["nest step"]) / p.bl / 2;   // how far inside the next cart's side a nested side lands, at one nest step
   if (gap < p.rw) problems.push("a nested basket's rim wire lands in the outer basket's rim wire at one nest step");
   return problems;
+}
+
+// Named parts, by the layout's lines and the part phrases. A wheel and its fork are one caster, numbered from the front left.
+const PART_OF = (n) => {
+  let m;
+  if ((m = /^(?:wheel|fork) (.+)$/.exec(n))) return ["caster", m[1]];
+  return ({ "handle bar": "handle", "rim wire": "basket edges", "corner wires": "basket edges", "basket sides": "basket", "basket floor": "basket",
+    "basket front": "basket", "back gate": "swinging back gate", "ad panel back": "ad panel" })[n] ?? n;
+};
+
+export function build(spec, options) {
+  const model = buildModel(spec, options);
+  nameParts(model.group, PART_OF);
+  return model;
 }

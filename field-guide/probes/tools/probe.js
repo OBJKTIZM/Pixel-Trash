@@ -139,6 +139,33 @@ export function finish(geometries) {
   return geometries;
 }
 
+// Named parts (map part 3, proposed 2026-12-05): every piece carries the name its spec uses. `partOf(meshName, mesh)` gives a
+// mesh's part: a name, or [name, key] for a piece that repeats, where meshes with the same key are one piece. Repeats are
+// numbered from the front left: front (+Z) first, then left (-X) to right. Meshes aren't moved, so hinges and measuring keep
+// working: each mesh gets userData.part, and the group lists every part in userData.parts.
+export function nameParts(group, partOf) {
+  group.updateMatrixWorld(true);
+  const meshes = [];
+  group.traverse((o) => { if (o.isMesh) meshes.push(o); });
+  const pieces = new Map();
+  for (const m of meshes) {
+    const p = partOf(m.name, m) ?? m.name, [base, key] = Array.isArray(p) ? p : [p, null];
+    const k = key == null ? base : `${base}\u0000${key}`;
+    if (!pieces.has(k)) pieces.set(k, { base, key, name: base, meshes: [] });
+    pieces.get(k).meshes.push(m);
+  }
+  const repeats = new Map();
+  for (const v of pieces.values()) if (v.key != null) repeats.set(v.base, [...(repeats.get(v.base) || []), v]);
+  for (const list of repeats.values()) {
+    for (const v of list) { const b = new THREE.Box3(); v.meshes.forEach((m) => b.expandByObject(m)); v.at = b.getCenter(new THREE.Vector3()); }
+    list.sort((a, b) => (Math.abs(a.at.z - b.at.z) > 0.01 ? b.at.z - a.at.z : a.at.x - b.at.x));
+    if (list.length > 1) list.forEach((v, i) => (v.name = `${v.base} ${i + 1}`));
+  }
+  for (const v of pieces.values()) v.meshes.forEach((m) => (m.userData.part = v.name));
+  group.userData.parts = [...pieces.values()].map((v) => v.name);
+  return group;
+}
+
 // ---------- Checking ----------
 
 export function triangles(group, only = () => true) {

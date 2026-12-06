@@ -1,6 +1,6 @@
 // Probe: lawn chair. Builds every variant, open and folded flat, and one damage from spec.json, and measures them back.
 // Built only from the spec, the shared lists and the map's rules. Each "guess N" is explained in report.md.
-import { THREE, resolve, finish, points, canvasTexture } from "../tools/probe.js";
+import { THREE, resolve, finish, points, canvasTexture, nameParts } from "../tools/probe.js";
 
 export const damages = ["torn"];   // the one damage this probe builds
 export const showcase = ["classic", "wide", "low beach"];
@@ -85,7 +85,7 @@ const armThickness = (design, t) => (design === "aluminum strip" ? 6 : t / 2);  
 // guess 17: how many straps. As many as fit side by side between the tubes, the leftover shared out as equal gaps.
 function straps(span, width) { const n = Math.floor(span / width); return { n, gap: (span - n * width) / n, pitch: span / n, width, span }; }
 
-export function build(spec, { variant, state = "open", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {} }) {
+function buildModel(spec, { variant, state = "open", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {} }) {
   const facts = spec.facts;
   const { sizes: s, material, picks: words } = resolve(facts, variant, picks, { picks: chosen, switches: flipped });
   const named = [];
@@ -414,4 +414,18 @@ export function fits(spec, picks) {
   if (f.B.y + f.r - f.armLen < 0) problems.push("the folded arm rest reaches below the ground");
   if (o.theta > rad(45)) problems.push(`the back has to lean ${Math.round(deg(o.theta))} degrees from upright to be that low`);
   return problems;
+}
+
+// Named parts, by the layout's lines and the part phrases. Both seat and back webbing are the webbing.
+const PART_OF = (n) => {
+  if (n === "front brace" || n === "back brace") return ["base brace", n];
+  if (n === "arm rests") return "arm rest";
+  if (/webbing$/.test(n)) return "webbing";
+  return n;
+};
+
+export function build(spec, options) {
+  const model = buildModel(spec, options);
+  nameParts(model.group, PART_OF);
+  return model;
 }

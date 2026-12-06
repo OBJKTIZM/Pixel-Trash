@@ -1,6 +1,6 @@
 // Probe: sandbag. Builds every variant, state and damage from spec.json, and measures them back.
 // Built only from the spec, the shared lists and the map's rules. Each "guess N" is explained in report.md.
-import { THREE, mm, resolve, finish, points, canvasTexture } from "../tools/probe.js";
+import { THREE, mm, resolve, finish, points, canvasTexture, nameParts } from "../tools/probe.js";
 
 export const damages = ["torn", "shot", "melted"];
 
@@ -34,7 +34,7 @@ const FOLDED_END = [[0.87, 0.96, 0, 0.8], [0.95, 0.93, 0, 0.5], [1, 0.9, 0, 0.14
 const rnd = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const lerp = (a, b, t) => a + (b - a) * t;
 
-export function build(spec, { variant, state = "filled", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {}, lump: ownLump = "laid and tamped", closure: ownClosure = "tied with its cord", spill = true }) {
+function buildModel(spec, { variant, state = "filled", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {}, lump: ownLump = "laid and tamped", closure: ownClosure = "tied with its cord", spill = true }) {
   const facts = spec.facts;
   const { sizes: s, material, switches, picks: words } = resolve(facts, variant, picks, { picks: chosen, switches: flipped });
   const lump = words.lump ?? ownLump, closure = words.closure ?? ownClosure;   // picks given win over this probe's defaults
@@ -426,4 +426,13 @@ export function fits(spec, picks) {
   const need = L + N + H;
   if (need > s["flat length"] + 0.5) problems.push(`the cloth runs short: body, neck and both ends need about ${need.toFixed(0)} mm of a ${s["flat length"].toFixed(0)} mm bag`);
   return problems;
+}
+
+// Named parts: the body, and the neck (named by its size). The tie cord and seam are drawn in the texture.
+const PART_OF = (n) => (n === "neck" ? "body" : n);   // the neck is the bag's own cloth: part of the main shape
+
+export function build(spec, options) {
+  const model = buildModel(spec, options);
+  nameParts(model.group, PART_OF);
+  return model;
 }

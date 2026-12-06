@@ -1,6 +1,6 @@
 // Probe: bottle cap. Builds every variant, state and both damages from spec.json, and measures them back.
 // Built only from the spec, the shared lists and the map's rules. Each "guess N" is explained in report.md.
-import { THREE, mm, resolve, spin, finish, points, canvasTexture, along } from "../tools/probe.js";
+import { THREE, mm, resolve, spin, finish, points, canvasTexture, along, nameParts } from "../tools/probe.js";
 
 export const damages = ["bent", "flattened"];   // both damages the block lists
 export const brokenSpot = [0.485, 0.945, 0.515, 0.985];   // the layout's spot for broken edges. Neither damage here uses it.
@@ -33,7 +33,7 @@ function rings(s, state) {
   return { outer, inner };
 }
 
-export function build(spec, { variant, state = "crimped", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {}, fold = FOLD }) {   // fold: only for a comparison shot   // the spec has no picks or switches yet
+function buildModel(spec, { variant, state = "crimped", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {}, fold = FOLD }) {   // fold: only for a comparison shot   // the spec has no picks or switches yet
   const facts = spec.facts;
   const { sizes: s, material, states } = resolve(facts, variant, picks, { picks: chosen, switches: flipped });
   const named = [];   // every place the build had to know a variant by name: none, both variants differ in sizes only
@@ -296,4 +296,13 @@ export function fits(spec, picks) {
     }
   }
   return problems;
+}
+
+// Named parts: the body, the inner face and the liner already carry the spec's words.
+const PART_OF = (n) => n;
+
+export function build(spec, options) {
+  const model = buildModel(spec, options);
+  nameParts(model.group, PART_OF);
+  return model;
 }

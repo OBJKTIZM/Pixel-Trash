@@ -1,6 +1,6 @@
 // Probe: paint can. Builds both variants, both states and one damage from spec.json, and measures them back.
 // Built only from the spec, the shared lists and the map's rules. Each "guess N" is explained in report.md.
-import { THREE, mm, resolve, spin, finish, points, canvasTexture } from "../tools/probe.js";
+import { THREE, mm, resolve, spin, finish, points, canvasTexture, nameParts } from "../tools/probe.js";
 
 export const damages = ["crushed from the side"];   // the one damage this probe builds
 export const showcase = ["gallon", "quart"];
@@ -33,7 +33,7 @@ function layout(s) {
   return { R, H, sw, sh, Rb, rl, ro, lb, topY, earW, earD, earH, earY };
 }
 
-export function build(spec, { variant, state = "sealed", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {} }) {
+function buildModel(spec, { variant, state = "sealed", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {} }) {
   const { sizes: s, material, loose, fixed, switches, picks: words } = sizesOf(spec, variant, picks, { picks: chosen, switches: flipped });
   const o = { ...options, ...words };   // picks given, in the spec's words, win over guess 16
   const named = [];   // every place the build had to know the variant by name
@@ -345,4 +345,13 @@ export function fits(spec, picks) {
   const bailLow = s.height - s["seam height"] - earH / 2 - s.diameter / 2 - s["grip diameter"] / 2;
   if (bailLow < 0) problems.push("a bail lying down reaches below the can's bottom");
   return problems;
+}
+
+// Named parts: the body, the lid (pressed in, or lying loose), the ears, the bail and the grip (its switch's name).
+const PART_OF = (n) => (n === "loose lid" ? "lid" : n);
+
+export function build(spec, options) {
+  const model = buildModel(spec, options);
+  nameParts(model.group, PART_OF);
+  return model;
 }

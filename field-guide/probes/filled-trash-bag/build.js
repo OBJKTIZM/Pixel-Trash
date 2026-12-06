@@ -1,6 +1,6 @@
 // Probe: filled trash bag. Builds every variant, state, damage and pick from spec.json, and measures them back.
 // Built from the spec, the shared lists and the map's rules. Each "guess N" is explained in report.md.
-import { THREE, mm, resolve, finish, points, canvasTexture } from "../tools/probe.js";
+import { THREE, mm, resolve, finish, points, canvasTexture, nameParts } from "../tools/probe.js";
 
 export const damages = ["torn", "flattened", "melted"];
 
@@ -30,7 +30,7 @@ const UV = {
   knot: [0.42, 0.01, 0.61, 0.2], string: [0.63, 0.01, 0.78, 0.2], broken: [0.8, 0.01, 0.99, 0.2],
 };
 
-export function build(spec, { variant, state = "tied", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {}, lump: ownLump = "full and round", closure: ownClosure = "flaps knotted", corner: ownCorner, film = "#1d1f23", string = "#b8291f", mouth = "#030303", dip = 0.58 }) {
+function buildModel(spec, { variant, state = "tied", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {}, lump: ownLump = "full and round", closure: ownClosure = "flaps knotted", corner: ownCorner, film = "#1d1f23", string = "#b8291f", mouth = "#030303", dip = 0.58 }) {
   const { sizes: s, material, picks: words, switches } = resolve(spec.facts, variant, picks, { picks: chosen, switches: flipped });
   // Picks and switches given, in the spec's words, win over this probe's own choices (guesses 13 and 14)
   const lump = words.lump ?? ownLump, closure = words.closure ?? ownClosure;
@@ -411,4 +411,13 @@ export function fits(spec, picks) {
   if (s["filled height"] < s["filled depth"]) problems.push(`not a standing bag: ${s["filled height"].toFixed(0)} mm tall and ${s["filled width"].toFixed(0)} × ${s["filled depth"].toFixed(0)} mm round`);
   if (s.neck < s["filled width"] * 0.1) problems.push(`the knot (about ${(s["filled width"] * 0.1).toFixed(0)} mm across, guess 4) is wider than the neck is tall (${s.neck.toFixed(0)} mm)`);
   return problems;
+}
+
+// Named parts: the body, the neck (named by its size), the knot; the ears, drawstring and open mouth are what the closure pick makes.
+const PART_OF = (n) => ({ body: "body", neck: "body", knot: "knot", ears: "closure", drawstring: "closure", mouth: "closure" })[n];
+
+export function build(spec, options) {
+  const model = buildModel(spec, options);
+  nameParts(model.group, PART_OF);
+  return model;
 }

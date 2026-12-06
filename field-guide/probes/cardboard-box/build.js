@@ -1,6 +1,6 @@
 // Probe: cardboard box, second round. Builds every variant, state and one damage from spec.json, and measures them back.
 // Built only from the spec, the shared lists and the map's rules. Each "guess N" is explained in report.md.
-import { THREE, mm, resolve, points, box, upright } from "../tools/probe.js";
+import { THREE, mm, resolve, points, box, upright, nameParts } from "../tools/probe.js";
 
 export const damages = ["sagged"];   // the one damage this probe builds: it bends every face, so it tests the layout hardest
 export const showcase = ["appliance box", "small shipping box"];   // the large one, and the one without handle holes
@@ -162,7 +162,7 @@ function flatSheet(d, add) {
   }
 }
 
-export function build(spec, { variant, state, damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {} }) {
+function buildModel(spec, { variant, state, damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {} }) {
   const facts = spec.facts;
   const r = resolve(facts, variant, picks, { picks: chosen, switches: flipped }), s = r.sizes;
   state ??= r.states[0];
@@ -403,4 +403,14 @@ export function fits(spec, picks) {
   if (holes && s["handle hole length"] > s.width) problems.push(`the handle hole (${s["handle hole length"]} mm) is longer than the short side is wide inside (${s.width} mm)`);
   if (s["tape width"] > s.width) problems.push(`tape (${s["tape width"]} mm) wider than the short side`);
   return problems;
+}
+
+// Named parts: the box is one folded sheet, so its walls, flaps, bottom and floor are the body. The board's cut edges are the
+// corrugated edges. The tape, the handle holes and the glued corner joint are drawn in the texture.
+const PART_OF = (n) => (/edge/.test(n) ? "corrugated edges" : "body");
+
+export function build(spec, options) {
+  const model = buildModel(spec, options);
+  nameParts(model.group, PART_OF);
+  return model;
 }

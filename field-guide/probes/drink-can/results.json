@@ -142,6 +142,908 @@
       }
     ]
   },
+  "picked": [
+    {
+      "pick": "lid design",
+      "option": "small oval opening",
+      "variant": "standard 12 oz",
+      "state": "sealed",
+      "material": "aluminum",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 244,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "aluminum"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 33,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "height",
+            "want": 122,
+            "got": 122,
+            "pass": true
+          },
+          {
+            "name": "body diameter",
+            "want": 66,
+            "corners": 66,
+            "flats": 63.75,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "neck top diameter",
+            "want": 52,
+            "corners": 52,
+            "flats": 50.23,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "neck height",
+            "want": 18,
+            "got": 18,
+            "pass": true
+          },
+          {
+            "name": "rim width",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "rim, at the corners"
+          },
+          {
+            "name": "lid below rim",
+            "want": 6,
+            "got": 6,
+            "pass": true
+          },
+          {
+            "name": "foot diameter",
+            "want": 48.18,
+            "corners": 48.18,
+            "flats": 46.54,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "foot rise",
+            "want": 9.9,
+            "got": 9.9,
+            "pass": true
+          },
+          {
+            "name": "dome depth",
+            "want": 10.56,
+            "got": 10.56,
+            "pass": true
+          },
+          {
+            "name": "tab length",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "tab"
+          },
+          {
+            "name": "tab width",
+            "want": 16,
+            "got": 16,
+            "pass": true,
+            "part": "tab"
+          },
+          {
+            "name": "opening width",
+            "want": 22,
+            "got": 22,
+            "pass": true,
+            "part": "printed"
+          },
+          {
+            "name": "opening length",
+            "want": 19,
+            "got": 19,
+            "pass": true,
+            "part": "printed"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "bottom 36",
+        "foot 48",
+        "body 24",
+        "shoulder 48",
+        "rim 72",
+        "lid 12",
+        "tab 4"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "lid (by its size)",
+          "stay tab"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "lid: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "lid design",
+      "option": "small oval opening",
+      "variant": "standard 12 oz",
+      "state": "opened",
+      "material": "aluminum",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 244,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "aluminum"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 33,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "height",
+            "want": 122,
+            "got": 122,
+            "pass": true
+          },
+          {
+            "name": "body diameter",
+            "want": 66,
+            "corners": 66,
+            "flats": 63.75,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "neck top diameter",
+            "want": 52,
+            "corners": 52,
+            "flats": 50.23,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "neck height",
+            "want": 18,
+            "got": 18,
+            "pass": true
+          },
+          {
+            "name": "rim width",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "rim, at the corners"
+          },
+          {
+            "name": "lid below rim",
+            "want": 6,
+            "got": 6,
+            "pass": true
+          },
+          {
+            "name": "foot diameter",
+            "want": 48.18,
+            "corners": 48.18,
+            "flats": 46.54,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "foot rise",
+            "want": 9.9,
+            "got": 9.9,
+            "pass": true
+          },
+          {
+            "name": "dome depth",
+            "want": 10.56,
+            "got": 10.56,
+            "pass": true
+          },
+          {
+            "name": "tab length",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "tab"
+          },
+          {
+            "name": "tab width",
+            "want": 16,
+            "got": 16,
+            "pass": true,
+            "part": "tab"
+          },
+          {
+            "name": "opening width",
+            "want": 22,
+            "got": 22,
+            "pass": true,
+            "part": "printed"
+          },
+          {
+            "name": "opening length",
+            "want": 19,
+            "got": 19,
+            "pass": true,
+            "part": "printed"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "bottom 36",
+        "foot 48",
+        "body 24",
+        "shoulder 48",
+        "rim 72",
+        "lid 12",
+        "tab 4"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "lid (by its size)",
+          "stay tab"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "lid: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "lid design",
+      "option": "teardrop opening",
+      "variant": "standard 12 oz",
+      "state": "sealed",
+      "material": "aluminum",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 244,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "aluminum"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 33,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "height",
+            "want": 122,
+            "got": 122,
+            "pass": true
+          },
+          {
+            "name": "body diameter",
+            "want": 66,
+            "corners": 66,
+            "flats": 63.75,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "neck top diameter",
+            "want": 52,
+            "corners": 52,
+            "flats": 50.23,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "neck height",
+            "want": 18,
+            "got": 18,
+            "pass": true
+          },
+          {
+            "name": "rim width",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "rim, at the corners"
+          },
+          {
+            "name": "lid below rim",
+            "want": 6,
+            "got": 6,
+            "pass": true
+          },
+          {
+            "name": "foot diameter",
+            "want": 48.18,
+            "corners": 48.18,
+            "flats": 46.54,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "foot rise",
+            "want": 9.9,
+            "got": 9.9,
+            "pass": true
+          },
+          {
+            "name": "dome depth",
+            "want": 10.56,
+            "got": 10.56,
+            "pass": true
+          },
+          {
+            "name": "tab length",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "tab"
+          },
+          {
+            "name": "tab width",
+            "want": 16,
+            "got": 16,
+            "pass": true,
+            "part": "tab"
+          },
+          {
+            "name": "opening width",
+            "want": 22,
+            "got": 22,
+            "pass": true,
+            "part": "printed"
+          },
+          {
+            "name": "opening length",
+            "want": 19,
+            "got": 19,
+            "pass": true,
+            "part": "printed"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "bottom 36",
+        "foot 48",
+        "body 24",
+        "shoulder 48",
+        "rim 72",
+        "lid 12",
+        "tab 4"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "lid (by its size)",
+          "stay tab"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "lid: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "lid design",
+      "option": "teardrop opening",
+      "variant": "standard 12 oz",
+      "state": "opened",
+      "material": "aluminum",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 244,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "aluminum"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 33,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "height",
+            "want": 122,
+            "got": 122,
+            "pass": true
+          },
+          {
+            "name": "body diameter",
+            "want": 66,
+            "corners": 66,
+            "flats": 63.75,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "neck top diameter",
+            "want": 52,
+            "corners": 52,
+            "flats": 50.23,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "neck height",
+            "want": 18,
+            "got": 18,
+            "pass": true
+          },
+          {
+            "name": "rim width",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "rim, at the corners"
+          },
+          {
+            "name": "lid below rim",
+            "want": 6,
+            "got": 6,
+            "pass": true
+          },
+          {
+            "name": "foot diameter",
+            "want": 48.18,
+            "corners": 48.18,
+            "flats": 46.54,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "foot rise",
+            "want": 9.9,
+            "got": 9.9,
+            "pass": true
+          },
+          {
+            "name": "dome depth",
+            "want": 10.56,
+            "got": 10.56,
+            "pass": true
+          },
+          {
+            "name": "tab length",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "tab"
+          },
+          {
+            "name": "tab width",
+            "want": 16,
+            "got": 16,
+            "pass": true,
+            "part": "tab"
+          },
+          {
+            "name": "opening width",
+            "want": 22,
+            "got": 22,
+            "pass": true,
+            "part": "printed"
+          },
+          {
+            "name": "opening length",
+            "want": 19,
+            "got": 19,
+            "pass": true,
+            "part": "printed"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "bottom 36",
+        "foot 48",
+        "body 24",
+        "shoulder 48",
+        "rim 72",
+        "lid 12",
+        "tab 4"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "lid (by its size)",
+          "stay tab"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "lid: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "lid design",
+      "option": "wide pear-shaped mouth",
+      "variant": "standard 12 oz",
+      "state": "sealed",
+      "material": "aluminum",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 244,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "aluminum"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 33,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "height",
+            "want": 122,
+            "got": 122,
+            "pass": true
+          },
+          {
+            "name": "body diameter",
+            "want": 66,
+            "corners": 66,
+            "flats": 63.75,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "neck top diameter",
+            "want": 52,
+            "corners": 52,
+            "flats": 50.23,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "neck height",
+            "want": 18,
+            "got": 18,
+            "pass": true
+          },
+          {
+            "name": "rim width",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "rim, at the corners"
+          },
+          {
+            "name": "lid below rim",
+            "want": 6,
+            "got": 6,
+            "pass": true
+          },
+          {
+            "name": "foot diameter",
+            "want": 48.18,
+            "corners": 48.18,
+            "flats": 46.54,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "foot rise",
+            "want": 9.9,
+            "got": 9.9,
+            "pass": true
+          },
+          {
+            "name": "dome depth",
+            "want": 10.56,
+            "got": 10.56,
+            "pass": true
+          },
+          {
+            "name": "tab length",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "tab"
+          },
+          {
+            "name": "tab width",
+            "want": 16,
+            "got": 16,
+            "pass": true,
+            "part": "tab"
+          },
+          {
+            "name": "opening width",
+            "want": 22,
+            "got": 22,
+            "pass": true,
+            "part": "printed"
+          },
+          {
+            "name": "opening length",
+            "want": 19,
+            "got": 19,
+            "pass": true,
+            "part": "printed"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "bottom 36",
+        "foot 48",
+        "body 24",
+        "shoulder 48",
+        "rim 72",
+        "lid 12",
+        "tab 4"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "lid (by its size)",
+          "stay tab"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "lid: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "lid design",
+      "option": "wide pear-shaped mouth",
+      "variant": "standard 12 oz",
+      "state": "opened",
+      "material": "aluminum",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 244,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "aluminum"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 33,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "height",
+            "want": 122,
+            "got": 122,
+            "pass": true
+          },
+          {
+            "name": "body diameter",
+            "want": 66,
+            "corners": 66,
+            "flats": 63.75,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "neck top diameter",
+            "want": 52,
+            "corners": 52,
+            "flats": 50.23,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "neck height",
+            "want": 18,
+            "got": 18,
+            "pass": true
+          },
+          {
+            "name": "rim width",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "rim, at the corners"
+          },
+          {
+            "name": "lid below rim",
+            "want": 6,
+            "got": 6,
+            "pass": true
+          },
+          {
+            "name": "foot diameter",
+            "want": 48.18,
+            "corners": 48.18,
+            "flats": 46.54,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "foot rise",
+            "want": 9.9,
+            "got": 9.9,
+            "pass": true
+          },
+          {
+            "name": "dome depth",
+            "want": 10.56,
+            "got": 10.56,
+            "pass": true
+          },
+          {
+            "name": "tab length",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "tab"
+          },
+          {
+            "name": "tab width",
+            "want": 16,
+            "got": 16,
+            "pass": true,
+            "part": "tab"
+          },
+          {
+            "name": "opening width",
+            "want": 22,
+            "got": 22,
+            "pass": true,
+            "part": "printed"
+          },
+          {
+            "name": "opening length",
+            "want": 19,
+            "got": 19,
+            "pass": true,
+            "part": "printed"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "bottom 36",
+        "foot 48",
+        "body 24",
+        "shoulder 48",
+        "rim 72",
+        "lid 12",
+        "tab 4"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "lid (by its size)",
+          "stay tab"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "lid: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    }
+  ],
   "spec": {
     "file": "library/docs/specs/drink-can.md",
     "status": "draft 0.7, 2026-12-04",
@@ -159,7 +1061,6 @@
       "variant": "standard 12 oz",
       "state": "sealed",
       "material": "aluminum",
-      "triangles": 244,
       "budget": {
         "class": "small",
         "glass": 1,
@@ -168,6 +1069,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
+      "triangles": 244,
       "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
@@ -288,13 +1190,25 @@
         "rim 72",
         "lid 12",
         "tab 4"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "lid (by its size)",
+          "stay tab"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "lid: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "standard 12 oz",
       "state": "opened",
       "material": "aluminum",
-      "triangles": 244,
       "budget": {
         "class": "small",
         "glass": 1,
@@ -303,6 +1217,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
+      "triangles": 244,
       "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
@@ -423,13 +1338,25 @@
         "rim 72",
         "lid 12",
         "tab 4"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "lid (by its size)",
+          "stay tab"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "lid: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "330 ml",
       "state": "sealed",
       "material": "aluminum",
-      "triangles": 244,
       "budget": {
         "class": "small",
         "glass": 1,
@@ -438,6 +1365,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
+      "triangles": 244,
       "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
@@ -558,13 +1486,25 @@
         "rim 72",
         "lid 12",
         "tab 4"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "lid (by its size)",
+          "stay tab"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "lid: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "330 ml",
       "state": "opened",
       "material": "aluminum",
-      "triangles": 244,
       "budget": {
         "class": "small",
         "glass": 1,
@@ -573,6 +1513,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
+      "triangles": 244,
       "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
@@ -693,13 +1634,25 @@
         "rim 72",
         "lid 12",
         "tab 4"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "lid (by its size)",
+          "stay tab"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "lid: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "sleek 12 oz",
       "state": "sealed",
       "material": "aluminum",
-      "triangles": 244,
       "budget": {
         "class": "small",
         "glass": 1,
@@ -708,6 +1661,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
+      "triangles": 244,
       "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
@@ -828,13 +1782,25 @@
         "rim 72",
         "lid 12",
         "tab 4"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "lid (by its size)",
+          "stay tab"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "lid: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "sleek 12 oz",
       "state": "opened",
       "material": "aluminum",
-      "triangles": 244,
       "budget": {
         "class": "small",
         "glass": 1,
@@ -843,6 +1809,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
+      "triangles": 244,
       "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
@@ -963,13 +1930,25 @@
         "rim 72",
         "lid 12",
         "tab 4"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "lid (by its size)",
+          "stay tab"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "lid: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "tall 16 oz",
       "state": "sealed",
       "material": "aluminum",
-      "triangles": 244,
       "budget": {
         "class": "small",
         "glass": 1,
@@ -978,6 +1957,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
+      "triangles": 244,
       "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
@@ -1098,13 +2078,25 @@
         "rim 72",
         "lid 12",
         "tab 4"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "lid (by its size)",
+          "stay tab"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "lid: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "tall 16 oz",
       "state": "opened",
       "material": "aluminum",
-      "triangles": 244,
       "budget": {
         "class": "small",
         "glass": 1,
@@ -1113,6 +2105,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
+      "triangles": 244,
       "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
@@ -1233,13 +2226,25 @@
         "rim 72",
         "lid 12",
         "tab 4"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "lid (by its size)",
+          "stay tab"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "lid: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "slim 250 ml",
       "state": "sealed",
       "material": "aluminum",
-      "triangles": 244,
       "budget": {
         "class": "small",
         "glass": 1,
@@ -1248,6 +2253,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
+      "triangles": 244,
       "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
@@ -1368,13 +2374,25 @@
         "rim 72",
         "lid 12",
         "tab 4"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "lid (by its size)",
+          "stay tab"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "lid: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "slim 250 ml",
       "state": "opened",
       "material": "aluminum",
-      "triangles": 244,
       "budget": {
         "class": "small",
         "glass": 1,
@@ -1383,6 +2401,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
+      "triangles": 244,
       "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
@@ -1503,13 +2522,25 @@
         "rim 72",
         "lid 12",
         "tab 4"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "lid (by its size)",
+          "stay tab"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "lid: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "early stay tab",
       "state": "sealed",
       "material": "aluminum",
-      "triangles": 244,
       "budget": {
         "class": "small",
         "glass": 1,
@@ -1518,6 +2549,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
+      "triangles": 244,
       "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
@@ -1640,13 +2672,25 @@
         "rim 72",
         "lid 12",
         "tab 4"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "lid (by its size)",
+          "stay tab"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "lid: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "early stay tab",
       "state": "opened",
       "material": "aluminum",
-      "triangles": 244,
       "budget": {
         "class": "small",
         "glass": 1,
@@ -1655,6 +2699,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
+      "triangles": 244,
       "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
@@ -1777,13 +2822,25 @@
         "rim 72",
         "lid 12",
         "tab 4"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "lid (by its size)",
+          "stay tab"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "lid: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "pull ring",
       "state": "sealed",
       "material": "steel",
-      "triangles": 228,
       "budget": {
         "class": "small",
         "glass": 1,
@@ -1792,6 +2849,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
+      "triangles": 228,
       "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
@@ -1913,13 +2971,25 @@
         "rim 72",
         "lid 12",
         "pull ring 12"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "lid (by its size)",
+          "pull ring"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "lid: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "pull ring",
       "state": "opened",
       "material": "steel",
-      "triangles": 216,
       "budget": {
         "class": "small",
         "glass": 1,
@@ -1928,6 +2998,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
+      "triangles": 216,
       "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
@@ -2032,13 +3103,24 @@
         "shoulder 48",
         "rim 72",
         "lid 12"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "lid (by its size)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "lid: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "flat top",
       "state": "sealed",
       "material": "steel",
-      "triangles": 168,
       "budget": {
         "class": "small",
         "glass": 1,
@@ -2047,6 +3129,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
+      "triangles": 168,
       "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
@@ -2136,13 +3219,24 @@
         "body 24",
         "rim 72",
         "lid 12"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "lid (by its size)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "lid: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "flat top",
       "state": "opened",
       "material": "steel",
-      "triangles": 168,
       "budget": {
         "class": "small",
         "glass": 1,
@@ -2151,6 +3245,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
+      "triangles": 168,
       "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
@@ -2254,14 +3349,25 @@
         "body 24",
         "rim 72",
         "lid 12"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "lid (by its size)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "lid: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
     }
   ],
   "damaged": [
     {
       "damage": "crushed from the side",
       "variant": "standard 12 oz",
-      "triangles": 340,
       "budget": {
         "class": "small",
         "glass": 1,
@@ -2270,18 +3376,32 @@
         "texture": 512,
         "judgedAt": 0.6
       },
+      "triangles": 340,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "lid (by its size)",
+          "stay tab"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "lid: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 12682,
         "onlyWhole": 0,
-        "onlyDamaged": 0
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
       },
       "layoutPass": true
     },
     {
       "damage": "crushed from the side",
       "variant": "330 ml",
-      "triangles": 340,
       "budget": {
         "class": "small",
         "glass": 1,
@@ -2290,18 +3410,32 @@
         "texture": 512,
         "judgedAt": 0.6
       },
+      "triangles": 340,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "lid (by its size)",
+          "stay tab"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "lid: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 12682,
         "onlyWhole": 0,
-        "onlyDamaged": 0
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
       },
       "layoutPass": true
     },
     {
       "damage": "crushed from the side",
       "variant": "sleek 12 oz",
-      "triangles": 340,
       "budget": {
         "class": "small",
         "glass": 1,
@@ -2310,18 +3444,32 @@
         "texture": 512,
         "judgedAt": 0.6
       },
+      "triangles": 340,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "lid (by its size)",
+          "stay tab"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "lid: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 12682,
         "onlyWhole": 0,
-        "onlyDamaged": 0
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
       },
       "layoutPass": true
     },
     {
       "damage": "crushed from the side",
       "variant": "tall 16 oz",
-      "triangles": 340,
       "budget": {
         "class": "small",
         "glass": 1,
@@ -2330,18 +3478,32 @@
         "texture": 512,
         "judgedAt": 0.6
       },
+      "triangles": 340,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "lid (by its size)",
+          "stay tab"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "lid: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 12682,
         "onlyWhole": 0,
-        "onlyDamaged": 0
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
       },
       "layoutPass": true
     },
     {
       "damage": "crushed from the side",
       "variant": "slim 250 ml",
-      "triangles": 340,
       "budget": {
         "class": "small",
         "glass": 1,
@@ -2350,18 +3512,32 @@
         "texture": 512,
         "judgedAt": 0.6
       },
+      "triangles": 340,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "lid (by its size)",
+          "stay tab"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "lid: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 12682,
         "onlyWhole": 0,
-        "onlyDamaged": 0
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
       },
       "layoutPass": true
     },
     {
       "damage": "crushed from the side",
       "variant": "early stay tab",
-      "triangles": 340,
       "budget": {
         "class": "small",
         "glass": 1,
@@ -2370,18 +3546,32 @@
         "texture": 512,
         "judgedAt": 0.6
       },
+      "triangles": 340,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "lid (by its size)",
+          "stay tab"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "lid: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 12682,
         "onlyWhole": 0,
-        "onlyDamaged": 0
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
       },
       "layoutPass": true
     },
     {
       "damage": "crushed from the side",
       "variant": "pull ring",
-      "triangles": 324,
       "budget": {
         "class": "small",
         "glass": 1,
@@ -2390,18 +3580,32 @@
         "texture": 512,
         "judgedAt": 0.6
       },
+      "triangles": 324,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "lid (by its size)",
+          "pull ring"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "lid: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 13120,
         "onlyWhole": 0,
-        "onlyDamaged": 0
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
       },
       "layoutPass": true
     },
     {
       "damage": "crushed from the side",
       "variant": "flat top",
-      "triangles": 264,
       "budget": {
         "class": "small",
         "glass": 1,
@@ -2410,11 +3614,25 @@
         "texture": 512,
         "judgedAt": 0.6
       },
+      "triangles": 264,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "lid (by its size)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "lid: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 10672,
         "onlyWhole": 0,
-        "onlyDamaged": 0
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
       },
       "layoutPass": true
     }

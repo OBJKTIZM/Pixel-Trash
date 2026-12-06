@@ -1,7 +1,7 @@
 // Probe: beer bottle, fifth round. Builds every variant and state, the four closures, and all five damages from spec.json,
 // and measures them back. Built only from the spec, the shared lists, the map's rules, the recipe page, and the bottle cap's
 // spec, which this spec names for its crown cap. Each "guess N" is explained in report.md.
-import { THREE, mm, resolve, spin, along, finish, points, canvasTexture, upright } from "../tools/probe.js";
+import { THREE, mm, resolve, spin, along, finish, points, canvasTexture, upright, nameParts } from "../tools/probe.js";
 
 export const damages = ["snapped", "shattered", "chipped", "cracked", "shot"];   // every damage the block lists
 export const brokenSpot = [0.8, 0.04, 0.86, 0.1];   // the layout's spot for broken edges, which the map lets damage use
@@ -79,7 +79,7 @@ function tintsOf(facts, picks) {
   return out;
 }
 
-export function build(spec, { variant, state = "sealed", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {} }) {
+function buildModel(spec, { variant, state = "sealed", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {} }) {
   const facts = spec.facts;
   const r = resolve(facts, variant, picks, { picks: chosen, switches: flipped }), s = r.sizes;
   const named = [];
@@ -255,7 +255,8 @@ export function build(spec, { variant, state = "sealed", damage = null, sizes: p
   const group = new THREE.Group();
   group.name = "beer bottle";
   const mesh = (name, geos, mat) => { if (!geos.length) return; const m = new THREE.Mesh(merge(geos), mat); m.name = name; group.add(m); };
-  mesh("glass", glass.filter((g) => !g.name.startsWith("inside")), glassMat);
+  mesh("glass", glass.filter((g) => !g.name.startsWith("inside") && g.name !== "lip" && g.name !== "top"), glassMat);
+  mesh("lip", glass.filter((g) => g.name === "lip" || g.name === "top"), glassMat);   // the crown finish, its own named part
   mesh("glass inside", glass.filter((g) => g.name.startsWith("inside")), glassMat);
   for (const name of ["label", "label back", "neck label", "neck label back", "foil", "foil cap", "cap", "cork", "wax"]) mesh(name, opaque.filter((o) => o.name === name), paperMat);
   // The shared lists: a closure counts its triangles apart. guess 31: the foil on the neck is the bottle's own faces, so it counts
@@ -427,7 +428,7 @@ export function measure(model) {
     return [...m].map(([y, rs]) => ({ y, max: Math.max(...rs), min: Math.min(...rs), n: rs.length })).sort((a, b) => a.y - b.y);
   };
   const dia = (name, rad, part) => (out[name] = { corners: rad * 2000, flats: flat(rad * 2000), ...(part ? { part } : {}) });
-  const own = pts("glass", "label", "neck label", "foil"), I = pts("glass inside"), W = pts("wax");
+  const own = pts("glass", "lip", "label", "neck label", "foil"), I = pts("glass inside"), W = pts("wax");
   let rings = ringsOf(own);
   const ownTop = Math.max(...own.map((q) => q.y));
   let H, ledge, finishR;
@@ -508,4 +509,16 @@ export function fits(spec, picks) {
   if (s["foil reach"] <= s["finish height"]) problems.push("with a foil wrap: the foil doesn't reach the neck");
   if (s["wax reach"] <= s["finish height"] + s["wax thickness"]) problems.push("with a wax dip: the wax doesn't reach below the lip");
   return problems;
+}
+
+// Named parts: the main shape is the body; the lip is the crown finish; each label's front and plain back are one label;
+// the closures by their words: the crown cap (the closure pick's word), the cork, the foil wrap (on the neck and over the cap)
+// and the wax dip.
+const PART_OF = (n) => ({ glass: "body", "glass inside": "body", lip: "crown finish", label: "body label", "label back": "body label",
+  "neck label": "neck label", "neck label back": "neck label", cap: "crown cap", cork: "cork", foil: "foil wrap", "foil cap": "foil wrap", wax: "wax dip" })[n];
+
+export function build(spec, options) {
+  const model = buildModel(spec, options);
+  nameParts(model.group, PART_OF);
+  return model;
 }

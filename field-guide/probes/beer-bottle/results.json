@@ -527,14 +527,31 @@
       },
       "named": [],
       "parts": [
-        "glass 204",
+        "glass 180",
+        "lip 24",
         "glass inside 132",
         "label 24",
         "label back 24",
         "neck label 24",
         "neck label back 24",
         "cap 60"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "crown finish",
+          "body label",
+          "neck label (by its switch)",
+          "crown cap (by its pick option)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "neck label: switch",
+          "crown cap: pick option"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "pick": "shoulder",
@@ -658,13 +675,28 @@
       },
       "named": [],
       "parts": [
-        "glass 252",
+        "glass 180",
+        "lip 72",
         "glass inside 156",
         "label 24",
         "label back 24",
         "neck label 24",
         "neck label back 24"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "crown finish",
+          "body label",
+          "neck label (by its switch)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "neck label: switch"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "pick": "shoulder",
@@ -797,14 +829,31 @@
       },
       "named": [],
       "parts": [
-        "glass 204",
+        "glass 180",
+        "lip 24",
         "glass inside 132",
         "label 24",
         "label back 24",
         "neck label 24",
         "neck label back 24",
         "cap 60"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "crown finish",
+          "body label",
+          "neck label (by its switch)",
+          "crown cap (by its pick option)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "neck label: switch",
+          "crown cap: pick option"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "pick": "shoulder",
@@ -928,13 +977,28 @@
       },
       "named": [],
       "parts": [
-        "glass 252",
+        "glass 180",
+        "lip 72",
         "glass inside 156",
         "label 24",
         "label back 24",
         "neck label 24",
         "neck label back 24"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "crown finish",
+          "body label",
+          "neck label (by its switch)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "neck label: switch"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "pick": "closure",
@@ -1067,14 +1131,31 @@
       },
       "named": [],
       "parts": [
-        "glass 204",
+        "glass 180",
+        "lip 24",
         "glass inside 132",
         "label 24",
         "label back 24",
         "neck label 24",
         "neck label back 24",
         "cap 60"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "crown finish",
+          "body label",
+          "neck label (by its switch)",
+          "crown cap (by its pick option)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "neck label: switch",
+          "crown cap: pick option"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "pick": "closure",
@@ -1198,13 +1279,28 @@
       },
       "named": [],
       "parts": [
-        "glass 252",
+        "glass 180",
+        "lip 72",
         "glass inside 156",
         "label 24",
         "label back 24",
         "neck label 24",
         "neck label back 24"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "crown finish",
+          "body label",
+          "neck label (by its switch)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "neck label: switch"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "pick": "closure",
@@ -1359,14 +1455,30 @@
       },
       "named": [],
       "parts": [
-        "glass 252",
+        "glass 180",
+        "lip 72",
         "glass inside 132",
         "label 24",
         "label back 24",
         "neck label 24",
         "neck label back 24",
         "cork 72"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "crown finish",
+          "body label",
+          "neck label (by its switch)",
+          "cork"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "neck label: switch"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "pick": "closure",
@@ -1490,13 +1602,28 @@
       },
       "named": [],
       "parts": [
-        "glass 252",
+        "glass 180",
+        "lip 72",
         "glass inside 156",
         "label 24",
         "label back 24",
         "neck label 24",
         "neck label back 24"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "crown finish",
+          "body label",
+          "neck label (by its switch)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "neck label: switch"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "pick": "closure",
@@ -1632,13 +1759,26 @@
       },
       "named": [],
       "parts": [
-        "glass 180",
+        "glass 156",
+        "lip 24",
         "glass inside 132",
         "label 24",
         "label back 24",
         "foil 24",
         "foil cap 84"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "crown finish",
+          "body label",
+          "foil wrap"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "pick": "closure",
@@ -1765,12 +1905,25 @@
       },
       "named": [],
       "parts": [
-        "glass 228",
+        "glass 156",
+        "lip 72",
         "glass inside 156",
         "label 24",
         "label back 24",
         "foil 24"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "crown finish",
+          "body label",
+          "foil wrap"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "pick": "closure",
@@ -1925,7 +2078,21 @@
         "neck label 24",
         "neck label back 24",
         "wax 84"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "body label",
+          "neck label (by its switch)",
+          "wax dip"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "neck label: switch"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "pick": "closure",
@@ -2079,14 +2246,30 @@
       },
       "named": [],
       "parts": [
-        "glass 252",
+        "glass 180",
+        "lip 72",
         "glass inside 156",
         "label 24",
         "label back 24",
         "neck label 24",
         "neck label back 24",
         "wax 72"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "crown finish",
+          "body label",
+          "neck label (by its switch)",
+          "wax dip"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "neck label: switch"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
     }
   ],
   "spec": {
@@ -2231,14 +2414,31 @@
       },
       "named": [],
       "parts": [
-        "glass 204",
+        "glass 180",
+        "lip 24",
         "glass inside 132",
         "label 24",
         "label back 24",
         "neck label 24",
         "neck label back 24",
         "cap 60"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "crown finish",
+          "body label",
+          "neck label (by its switch)",
+          "crown cap (by its pick option)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "neck label: switch",
+          "crown cap: pick option"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "longneck 12 oz",
@@ -2360,13 +2560,28 @@
       },
       "named": [],
       "parts": [
-        "glass 252",
+        "glass 180",
+        "lip 72",
         "glass inside 156",
         "label 24",
         "label back 24",
         "neck label 24",
         "neck label back 24"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "crown finish",
+          "body label",
+          "neck label (by its switch)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "neck label: switch"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "stubby",
@@ -2497,14 +2712,31 @@
       },
       "named": [],
       "parts": [
-        "glass 204",
+        "glass 180",
+        "lip 24",
         "glass inside 132",
         "label 24",
         "label back 24",
         "neck label 24",
         "neck label back 24",
         "cap 60"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "crown finish",
+          "body label",
+          "neck label (by its switch)",
+          "crown cap (by its pick option)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "neck label: switch",
+          "crown cap: pick option"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "stubby",
@@ -2626,13 +2858,28 @@
       },
       "named": [],
       "parts": [
-        "glass 252",
+        "glass 180",
+        "lip 72",
         "glass inside 156",
         "label 24",
         "label back 24",
         "neck label 24",
         "neck label back 24"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "crown finish",
+          "body label",
+          "neck label (by its switch)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "neck label: switch"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "bomber 22 oz",
@@ -2763,14 +3010,31 @@
       },
       "named": [],
       "parts": [
-        "glass 204",
+        "glass 180",
+        "lip 24",
         "glass inside 132",
         "label 24",
         "label back 24",
         "neck label 24",
         "neck label back 24",
         "cap 60"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "crown finish",
+          "body label",
+          "neck label (by its switch)",
+          "crown cap (by its pick option)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "neck label: switch",
+          "crown cap: pick option"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "bomber 22 oz",
@@ -2892,13 +3156,28 @@
       },
       "named": [],
       "parts": [
-        "glass 252",
+        "glass 180",
+        "lip 72",
         "glass inside 156",
         "label 24",
         "label back 24",
         "neck label 24",
         "neck label back 24"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "crown finish",
+          "body label",
+          "neck label (by its switch)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "neck label: switch"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "forty 40 oz",
@@ -3029,14 +3308,31 @@
       },
       "named": [],
       "parts": [
-        "glass 204",
+        "glass 180",
+        "lip 24",
         "glass inside 132",
         "label 24",
         "label back 24",
         "neck label 24",
         "neck label back 24",
         "cap 60"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "crown finish",
+          "body label",
+          "neck label (by its switch)",
+          "crown cap (by its pick option)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "neck label: switch",
+          "crown cap: pick option"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "forty 40 oz",
@@ -3158,13 +3454,28 @@
       },
       "named": [],
       "parts": [
-        "glass 252",
+        "glass 180",
+        "lip 72",
         "glass inside 156",
         "label 24",
         "label back 24",
         "neck label 24",
         "neck label back 24"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "crown finish",
+          "body label",
+          "neck label (by its switch)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "neck label: switch"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "belgian 750 ml",
@@ -3317,14 +3628,30 @@
       },
       "named": [],
       "parts": [
-        "glass 252",
+        "glass 180",
+        "lip 72",
         "glass inside 132",
         "label 24",
         "label back 24",
         "neck label 24",
         "neck label back 24",
         "cork 72"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "crown finish",
+          "body label",
+          "neck label (by its switch)",
+          "cork"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "neck label: switch"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "belgian 750 ml",
@@ -3446,13 +3773,28 @@
       },
       "named": [],
       "parts": [
-        "glass 252",
+        "glass 180",
+        "lip 72",
         "glass inside 156",
         "label 24",
         "label back 24",
         "neck label 24",
         "neck label back 24"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "crown finish",
+          "body label",
+          "neck label (by its switch)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "neck label: switch"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
     }
   ],
   "damaged": [
@@ -3469,6 +3811,16 @@
       },
       "triangles": 264,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "body label"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 8577,
         "onlyWhole": 3121,
@@ -3490,6 +3842,16 @@
       },
       "triangles": 264,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "body label"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 8739,
         "onlyWhole": 2959,
@@ -3511,6 +3873,16 @@
       },
       "triangles": 264,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "body label"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 8562,
         "onlyWhole": 3136,
@@ -3532,6 +3904,16 @@
       },
       "triangles": 264,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "body label"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 8634,
         "onlyWhole": 3064,
@@ -3553,6 +3935,16 @@
       },
       "triangles": 264,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "body label"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 8655,
         "onlyWhole": 2886,
@@ -3574,6 +3966,16 @@
       },
       "triangles": 192,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "body label"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 1508,
         "onlyWhole": 10190,
@@ -3595,6 +3997,16 @@
       },
       "triangles": 192,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "body label"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 1681,
         "onlyWhole": 10017,
@@ -3616,6 +4028,16 @@
       },
       "triangles": 192,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "body label"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 1518,
         "onlyWhole": 10180,
@@ -3637,6 +4059,16 @@
       },
       "triangles": 192,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "body label"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 1532,
         "onlyWhole": 10166,
@@ -3658,6 +4090,16 @@
       },
       "triangles": 192,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "body label"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 1536,
         "onlyWhole": 10005,
@@ -3679,6 +4121,20 @@
       },
       "triangles": 504,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "crown finish",
+          "body label",
+          "neck label (by its switch)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "neck label: switch"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 11277,
         "onlyWhole": 421,
@@ -3700,6 +4156,20 @@
       },
       "triangles": 504,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "crown finish",
+          "body label",
+          "neck label (by its switch)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "neck label: switch"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 11277,
         "onlyWhole": 421,
@@ -3721,6 +4191,20 @@
       },
       "triangles": 504,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "crown finish",
+          "body label",
+          "neck label (by its switch)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "neck label: switch"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 11277,
         "onlyWhole": 421,
@@ -3742,6 +4226,20 @@
       },
       "triangles": 504,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "crown finish",
+          "body label",
+          "neck label (by its switch)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "neck label: switch"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 11277,
         "onlyWhole": 421,
@@ -3763,6 +4261,20 @@
       },
       "triangles": 504,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "crown finish",
+          "body label",
+          "neck label (by its switch)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "neck label: switch"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 11277,
         "onlyWhole": 264,
@@ -3789,6 +4301,22 @@
         "pass": true
       },
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "crown finish",
+          "body label",
+          "neck label (by its switch)",
+          "crown cap (by its pick option)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "neck label: switch",
+          "crown cap: pick option"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 11058,
         "onlyWhole": 640,
@@ -3815,6 +4343,22 @@
         "pass": true
       },
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "crown finish",
+          "body label",
+          "neck label (by its switch)",
+          "crown cap (by its pick option)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "neck label: switch",
+          "crown cap: pick option"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 11058,
         "onlyWhole": 640,
@@ -3841,6 +4385,22 @@
         "pass": true
       },
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "crown finish",
+          "body label",
+          "neck label (by its switch)",
+          "crown cap (by its pick option)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "neck label: switch",
+          "crown cap: pick option"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 11058,
         "onlyWhole": 640,
@@ -3867,6 +4427,22 @@
         "pass": true
       },
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "crown finish",
+          "body label",
+          "neck label (by its switch)",
+          "crown cap (by its pick option)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "neck label: switch",
+          "crown cap: pick option"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 11058,
         "onlyWhole": 640,
@@ -3893,6 +4469,21 @@
         "pass": true
       },
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "crown finish",
+          "body label",
+          "neck label (by its switch)",
+          "cork"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "neck label: switch"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 11541,
         "onlyWhole": 0,
@@ -3919,6 +4510,22 @@
         "pass": true
       },
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "crown finish",
+          "body label",
+          "neck label (by its switch)",
+          "crown cap (by its pick option)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "neck label: switch",
+          "crown cap: pick option"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 11058,
         "onlyWhole": 640,
@@ -3945,6 +4552,22 @@
         "pass": true
       },
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "crown finish",
+          "body label",
+          "neck label (by its switch)",
+          "crown cap (by its pick option)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "neck label: switch",
+          "crown cap: pick option"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 11058,
         "onlyWhole": 640,
@@ -3971,6 +4594,22 @@
         "pass": true
       },
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "crown finish",
+          "body label",
+          "neck label (by its switch)",
+          "crown cap (by its pick option)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "neck label: switch",
+          "crown cap: pick option"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 11058,
         "onlyWhole": 640,
@@ -3997,6 +4636,22 @@
         "pass": true
       },
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "crown finish",
+          "body label",
+          "neck label (by its switch)",
+          "crown cap (by its pick option)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "neck label: switch",
+          "crown cap: pick option"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 11058,
         "onlyWhole": 640,
@@ -4023,6 +4678,21 @@
         "pass": true
       },
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "crown finish",
+          "body label",
+          "neck label (by its switch)",
+          "cork"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "neck label: switch"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 11541,
         "onlyWhole": 0,

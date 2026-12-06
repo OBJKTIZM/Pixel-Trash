@@ -1,6 +1,6 @@
 // Probe: refrigerator. Builds every variant and state, plus two damages, from spec.json, and measures them back.
 // Built only from the spec, the shared lists and the map's rules. Each "guess N" is explained in report.md.
-import { THREE, mm, resolve, finish, points, box, canvasTexture, upright } from "../tools/probe.js";
+import { THREE, mm, resolve, finish, points, box, canvasTexture, upright, nameParts } from "../tools/probe.js";
 
 export const damages = ["snapped", "crushed from the side"];   // snapped is the fridge's own; crushed bends every face
 export const showcase = ["side by side", "french door", "early single door"];   // which variants get their own shots
@@ -165,7 +165,7 @@ const metres = (g) => { g.scale(0.001, 0.001, 0.001); return g; };
 
 // ---------- The fridge ----------
 
-export function build(spec, { variant, state = "closed", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {} }) {
+function buildModel(spec, { variant, state = "closed", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {} }) {
   const facts = spec.facts;
   const R = resolve(facts, variant, picks, { picks: chosen, switches: flipped });
   const s = R.sizes, named = [];
@@ -496,4 +496,23 @@ export function fits(spec, picks) {
   const body = s.depth - s["door thickness"] - G.seam - G.handleOut - G.coilGap;
   if (body < 2 * s["edge round"]) problems.push(`the body is only ${body} mm deep`);
   return problems;
+}
+
+// Named parts, by the layout's front line and the part phrases; repeats numbered from the front left. Each door's gasket is a door
+// gasket and its handle a handle; the cabinet is the body.
+const PART_OF = (n) => {
+  let m;
+  if (n === "cabinet") return "body";
+  if ((m = /^main door (left|right)$/.exec(n))) return ["main door", m[1]];
+  if ((m = /^(.*door(?: left| right)?) gasket$/.exec(n))) return ["door gasket", m[1]];
+  if ((m = /^(.*door(?: left| right)?) handle$/.exec(n))) return ["handle", m[1]];
+  if (/ bin \d+$/.test(n)) return ["door bin", n];
+  if ((m = /^(crisper drawer|shelf) (\d+)$/.exec(n))) return [m[1], m[2]];
+  return n;
+};
+
+export function build(spec, options) {
+  const model = buildModel(spec, options);
+  nameParts(model.group, PART_OF);
+  return model;
 }

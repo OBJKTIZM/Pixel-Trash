@@ -130,7 +130,18 @@
         "body 40",
         "inner face 32",
         "liner 8"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "inner face",
+          "liner"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "26 mm",
@@ -211,7 +222,18 @@
         "body 40",
         "inner face 32",
         "liner 8"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "inner face",
+          "liner"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "29 mm",
@@ -292,7 +314,18 @@
         "body 40",
         "inner face 32",
         "liner 8"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "inner face",
+          "liner"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "29 mm",
@@ -373,7 +406,18 @@
         "body 40",
         "inner face 32",
         "liner 8"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "inner face",
+          "liner"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
     }
   ],
   "damaged": [
@@ -390,6 +434,17 @@
       },
       "triangles": 128,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "inner face",
+          "liner"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 11300,
         "onlyWhole": 0,
@@ -411,6 +466,17 @@
       },
       "triangles": 128,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "inner face",
+          "liner"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 11300,
         "onlyWhole": 0,
@@ -432,6 +498,17 @@
       },
       "triangles": 168,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "inner face",
+          "liner"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 10483,
         "onlyWhole": 817,
@@ -453,6 +530,17 @@
       },
       "triangles": 168,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "inner face",
+          "liner"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 10482,
         "onlyWhole": 818,

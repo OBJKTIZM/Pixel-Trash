@@ -1,18 +1,152 @@
 {
-  "spec": {
-    "file": "library/docs/specs/hand-truck.md",
-    "status": "draft 0.2, 2026-12-04",
-    "specCommit": "55b9e32",
-    "head": "164d0af",
-    "specSaved": true,
-    "sharedSaved": {
-      "library/docs/shared-lists.md": true,
-      "library/docs/map.md": true,
-      "library/docs/specs/template.md": true
-    }
+  "ends": {
+    "variant": "standard 50 in",
+    "anchor": [],
+    "list": [
+      {
+        "size": "height",
+        "end": "low",
+        "value": 1100,
+        "problems": [],
+        "triangles": 944,
+        "trianglesPass": true
+      },
+      {
+        "size": "height",
+        "end": "high",
+        "value": 1530,
+        "problems": [],
+        "triangles": 944,
+        "trianglesPass": true
+      },
+      {
+        "size": "width",
+        "end": "low",
+        "value": 450,
+        "problems": [
+          "no room for the wheels outside rails set at the nose plate's edges"
+        ],
+        "triangles": 944,
+        "trianglesPass": true
+      },
+      {
+        "size": "width",
+        "end": "high",
+        "value": 620,
+        "problems": [],
+        "triangles": 944,
+        "trianglesPass": true
+      },
+      {
+        "size": "depth",
+        "end": "low",
+        "value": 330,
+        "problems": [
+          "depth measures 432 mm, not 330",
+          "the pivot is off center",
+          "the wheels, behind the nose plate, reach 102 mm past the depth"
+        ],
+        "triangles": 944,
+        "trianglesPass": true
+      },
+      {
+        "size": "depth",
+        "end": "high",
+        "value": 560,
+        "problems": [],
+        "triangles": 944,
+        "trianglesPass": true
+      },
+      {
+        "size": "nose plate width",
+        "end": "low",
+        "value": 300,
+        "problems": [],
+        "triangles": 944,
+        "trianglesPass": true
+      },
+      {
+        "size": "nose plate width",
+        "end": "high",
+        "value": 508,
+        "problems": [
+          "no room for the wheels outside rails set at the nose plate's edges"
+        ],
+        "triangles": 944,
+        "trianglesPass": true
+      },
+      {
+        "size": "nose plate depth",
+        "end": "low",
+        "value": 100,
+        "problems": [],
+        "triangles": 944,
+        "trianglesPass": true
+      },
+      {
+        "size": "nose plate depth",
+        "end": "high",
+        "value": 230,
+        "problems": [],
+        "triangles": 944,
+        "trianglesPass": true
+      },
+      {
+        "size": "wheel diameter",
+        "end": "low",
+        "value": 150,
+        "problems": [],
+        "triangles": 944,
+        "trianglesPass": true
+      },
+      {
+        "size": "wheel diameter",
+        "end": "high",
+        "value": 305,
+        "problems": [],
+        "triangles": 944,
+        "trianglesPass": true
+      },
+      {
+        "size": "tire width",
+        "end": "low",
+        "value": 41,
+        "problems": [],
+        "triangles": 944,
+        "trianglesPass": true
+      },
+      {
+        "size": "tire width",
+        "end": "high",
+        "value": 89,
+        "problems": [
+          "no room for the wheels outside rails set at the nose plate's edges"
+        ],
+        "triangles": 944,
+        "trianglesPass": true
+      },
+      {
+        "size": "tube",
+        "end": "low",
+        "value": 19,
+        "problems": [],
+        "triangles": 944,
+        "trianglesPass": true
+      },
+      {
+        "size": "tube",
+        "end": "high",
+        "value": 32,
+        "problems": [],
+        "triangles": 944,
+        "trianglesPass": true
+      }
+    ]
   },
-  "models": [
+  "picked": [
     {
+      "pick": "handle",
+      "option": "dual handles",
       "variant": "standard 50 in",
       "state": "whole",
       "material": [
@@ -21,14 +155,15 @@
         "rubber",
         "hard plastic"
       ],
-      "triangles": 944,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 1500,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 944,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -138,7 +273,1110 @@
         "valve right 12",
         "guard left 48",
         "guard right 48"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "nose plate",
+          "rail 1",
+          "rail 2",
+          "handle grip 1",
+          "handle grip 2",
+          "cross strap 1",
+          "cross strap 2",
+          "cross strap 3",
+          "axle",
+          "wheel 1",
+          "wheel 2",
+          "wheel guard 1",
+          "wheel guard 2"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "handle",
+      "option": "continuous loop",
+      "variant": "appliance 60 in",
+      "state": "whole",
+      "material": [
+        "steel",
+        "aluminum",
+        "rubber",
+        "hard plastic"
+      ],
+      "budget": {
+        "class": "large",
+        "glass": 1,
+        "lo": 500,
+        "hi": 3000,
+        "texture": 2048,
+        "judgedAt": 3
+      },
+      "triangles": 1216,
+      "trianglesPass": true,
+      "texture": 2048,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "steel, aluminum, rubber, hard plastic"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 127,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "height",
+            "want": 1524,
+            "got": 1524,
+            "pass": true,
+            "part": "ground to the top of the grips"
+          },
+          {
+            "name": "width",
+            "want": 610,
+            "got": 610,
+            "pass": true,
+            "part": "across the wheels"
+          },
+          {
+            "name": "depth",
+            "want": 356,
+            "got": 356,
+            "pass": true,
+            "part": "nose plate's front edge to the back of the handle"
+          },
+          {
+            "name": "nose plate width",
+            "want": 610,
+            "got": 610,
+            "pass": true
+          },
+          {
+            "name": "nose plate depth",
+            "want": 102,
+            "got": 102,
+            "pass": true
+          },
+          {
+            "name": "wheel diameter",
+            "want": 203,
+            "corners": 203,
+            "flats": 199.1,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "tire width",
+            "want": 64,
+            "got": 64,
+            "pass": true
+          },
+          {
+            "name": "tube",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "left rail's foot, side to side"
+          },
+          {
+            "name": "rails, outside to outside",
+            "info": "462.0 mm"
+          },
+          {
+            "name": "wheels behind the handle's end",
+            "info": "the handle reaches 51.0 mm behind the wheels"
+          },
+          {
+            "name": "outline as posed",
+            "info": "610 × 356 × 1524 mm (across × along × tall)"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "nose plate 16",
+        "rail 116",
+        "grip left 20",
+        "grip right 20",
+        "cross strap 1 36",
+        "cross strap 2 36",
+        "cross strap 3 36",
+        "axle 44",
+        "bracket left 12",
+        "bracket right 12",
+        "tire left 224",
+        "hub left 96",
+        "valve left 12",
+        "tire right 224",
+        "hub right 96",
+        "valve right 12",
+        "guard left 48",
+        "guard right 48",
+        "strap 12",
+        "ratchet 24",
+        "stair glide left 36",
+        "stair glide right 36"
+      ],
+      "namedParts": {
+        "parts": [
+          "nose plate",
+          "rails",
+          "handle grip 1",
+          "handle grip 2",
+          "cross strap 1",
+          "cross strap 2",
+          "cross strap 3",
+          "axle",
+          "wheel 1",
+          "wheel 2",
+          "wheel guard 1",
+          "wheel guard 2",
+          "strap",
+          "stair glide 1",
+          "stair glide 2"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "handle",
+      "option": "p-handle",
+      "variant": "standard 50 in",
+      "state": "whole",
+      "material": [
+        "steel",
+        "aluminum",
+        "rubber",
+        "hard plastic"
+      ],
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 984,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "steel, aluminum, rubber, hard plastic"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 165,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "height",
+            "want": 1270,
+            "got": 1270,
+            "pass": true,
+            "part": "ground to the top of the grips"
+          },
+          {
+            "name": "width",
+            "want": 508,
+            "got": 508,
+            "pass": true,
+            "part": "across the wheels"
+          },
+          {
+            "name": "depth",
+            "want": 508,
+            "got": 508,
+            "pass": true,
+            "part": "nose plate's front edge to the back of the handle"
+          },
+          {
+            "name": "nose plate width",
+            "want": 356,
+            "got": 356,
+            "pass": true
+          },
+          {
+            "name": "nose plate depth",
+            "want": 178,
+            "got": 178,
+            "pass": true
+          },
+          {
+            "name": "wheel diameter",
+            "want": 254,
+            "corners": 254,
+            "flats": 245.35,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "tire width",
+            "want": 64,
+            "got": 64,
+            "pass": true
+          },
+          {
+            "name": "tube",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "left rail's foot, side to side"
+          },
+          {
+            "name": "rails, outside to outside",
+            "info": "356.0 mm"
+          },
+          {
+            "name": "wheels behind the handle's end",
+            "info": "the handle reaches 76.0 mm behind the wheels"
+          },
+          {
+            "name": "outline as posed",
+            "info": "508 × 508 × 1270 mm (across × along × tall)"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "nose plate 16",
+        "rail left 20",
+        "rail right 20",
+        "handle bar 20",
+        "handle loop 92",
+        "grip left 20",
+        "grip right 20",
+        "cross strap 1 36",
+        "cross strap 2 36",
+        "cross strap 3 36",
+        "axle 44",
+        "bracket left 12",
+        "bracket right 12",
+        "tire left 168",
+        "hub left 72",
+        "valve left 12",
+        "tire right 168",
+        "hub right 72",
+        "valve right 12",
+        "guard left 48",
+        "guard right 48"
+      ],
+      "namedParts": {
+        "parts": [
+          "nose plate",
+          "rail 1",
+          "rail 2",
+          "handle",
+          "handle grip 1",
+          "handle grip 2",
+          "cross strap 1",
+          "cross strap 2",
+          "cross strap 3",
+          "axle",
+          "wheel 1",
+          "wheel 2",
+          "wheel guard 1",
+          "wheel guard 2"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "tire",
+      "option": "pneumatic tire",
+      "variant": "standard 50 in",
+      "state": "whole",
+      "material": [
+        "steel",
+        "aluminum",
+        "rubber",
+        "hard plastic"
+      ],
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 944,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "steel, aluminum, rubber, hard plastic"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 165,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "height",
+            "want": 1270,
+            "got": 1270,
+            "pass": true,
+            "part": "ground to the top of the grips"
+          },
+          {
+            "name": "width",
+            "want": 508,
+            "got": 508,
+            "pass": true,
+            "part": "across the wheels"
+          },
+          {
+            "name": "depth",
+            "want": 508,
+            "got": 508,
+            "pass": true,
+            "part": "nose plate's front edge to the back of the handle"
+          },
+          {
+            "name": "nose plate width",
+            "want": 356,
+            "got": 356,
+            "pass": true
+          },
+          {
+            "name": "nose plate depth",
+            "want": 178,
+            "got": 178,
+            "pass": true
+          },
+          {
+            "name": "wheel diameter",
+            "want": 254,
+            "corners": 254,
+            "flats": 245.35,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "tire width",
+            "want": 64,
+            "got": 64,
+            "pass": true
+          },
+          {
+            "name": "tube",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "left rail's foot, side to side"
+          },
+          {
+            "name": "rails, outside to outside",
+            "info": "356.0 mm"
+          },
+          {
+            "name": "wheels behind the handle's end",
+            "info": "the handle reaches 76.0 mm behind the wheels"
+          },
+          {
+            "name": "outline as posed",
+            "info": "508 × 508 × 1270 mm (across × along × tall)"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "nose plate 16",
+        "rail left 56",
+        "rail right 56",
+        "grip left 20",
+        "grip right 20",
+        "cross strap 1 36",
+        "cross strap 2 36",
+        "cross strap 3 36",
+        "axle 44",
+        "bracket left 12",
+        "bracket right 12",
+        "tire left 168",
+        "hub left 72",
+        "valve left 12",
+        "tire right 168",
+        "hub right 72",
+        "valve right 12",
+        "guard left 48",
+        "guard right 48"
+      ],
+      "namedParts": {
+        "parts": [
+          "nose plate",
+          "rail 1",
+          "rail 2",
+          "handle grip 1",
+          "handle grip 2",
+          "cross strap 1",
+          "cross strap 2",
+          "cross strap 3",
+          "axle",
+          "wheel 1",
+          "wheel 2",
+          "wheel guard 1",
+          "wheel guard 2"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "tire",
+      "option": "solid rubber",
+      "variant": "standard 50 in",
+      "state": "whole",
+      "material": [
+        "steel",
+        "aluminum",
+        "rubber",
+        "hard plastic"
+      ],
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 824,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "steel, aluminum, rubber, hard plastic"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 165,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "height",
+            "want": 1270,
+            "got": 1270,
+            "pass": true,
+            "part": "ground to the top of the grips"
+          },
+          {
+            "name": "width",
+            "want": 508,
+            "got": 508,
+            "pass": true,
+            "part": "across the wheels"
+          },
+          {
+            "name": "depth",
+            "want": 508,
+            "got": 508,
+            "pass": true,
+            "part": "nose plate's front edge to the back of the handle"
+          },
+          {
+            "name": "nose plate width",
+            "want": 356,
+            "got": 356,
+            "pass": true
+          },
+          {
+            "name": "nose plate depth",
+            "want": 178,
+            "got": 178,
+            "pass": true
+          },
+          {
+            "name": "wheel diameter",
+            "want": 254,
+            "corners": 254,
+            "flats": 245.35,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "tire width",
+            "want": 64,
+            "got": 64,
+            "pass": true
+          },
+          {
+            "name": "tube",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "left rail's foot, side to side"
+          },
+          {
+            "name": "rails, outside to outside",
+            "info": "356.0 mm"
+          },
+          {
+            "name": "wheels behind the handle's end",
+            "info": "the handle reaches 76.0 mm behind the wheels"
+          },
+          {
+            "name": "outline as posed",
+            "info": "508 × 508 × 1270 mm (across × along × tall)"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "nose plate 16",
+        "rail left 56",
+        "rail right 56",
+        "grip left 20",
+        "grip right 20",
+        "cross strap 1 36",
+        "cross strap 2 36",
+        "cross strap 3 36",
+        "axle 44",
+        "bracket left 12",
+        "bracket right 12",
+        "tire left 120",
+        "hub left 72",
+        "tire right 120",
+        "hub right 72",
+        "guard left 48",
+        "guard right 48"
+      ],
+      "namedParts": {
+        "parts": [
+          "nose plate",
+          "rail 1",
+          "rail 2",
+          "handle grip 1",
+          "handle grip 2",
+          "cross strap 1",
+          "cross strap 2",
+          "cross strap 3",
+          "axle",
+          "wheel 1",
+          "wheel 2",
+          "wheel guard 1",
+          "wheel guard 2"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "frame",
+      "option": "painted steel tube",
+      "variant": "standard 50 in",
+      "state": "whole",
+      "material": [
+        "steel",
+        "aluminum",
+        "rubber",
+        "hard plastic"
+      ],
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 944,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "steel, aluminum, rubber, hard plastic"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 165,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "height",
+            "want": 1270,
+            "got": 1270,
+            "pass": true,
+            "part": "ground to the top of the grips"
+          },
+          {
+            "name": "width",
+            "want": 508,
+            "got": 508,
+            "pass": true,
+            "part": "across the wheels"
+          },
+          {
+            "name": "depth",
+            "want": 508,
+            "got": 508,
+            "pass": true,
+            "part": "nose plate's front edge to the back of the handle"
+          },
+          {
+            "name": "nose plate width",
+            "want": 356,
+            "got": 356,
+            "pass": true
+          },
+          {
+            "name": "nose plate depth",
+            "want": 178,
+            "got": 178,
+            "pass": true
+          },
+          {
+            "name": "wheel diameter",
+            "want": 254,
+            "corners": 254,
+            "flats": 245.35,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "tire width",
+            "want": 64,
+            "got": 64,
+            "pass": true
+          },
+          {
+            "name": "tube",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "left rail's foot, side to side"
+          },
+          {
+            "name": "rails, outside to outside",
+            "info": "356.0 mm"
+          },
+          {
+            "name": "wheels behind the handle's end",
+            "info": "the handle reaches 76.0 mm behind the wheels"
+          },
+          {
+            "name": "outline as posed",
+            "info": "508 × 508 × 1270 mm (across × along × tall)"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "nose plate 16",
+        "rail left 56",
+        "rail right 56",
+        "grip left 20",
+        "grip right 20",
+        "cross strap 1 36",
+        "cross strap 2 36",
+        "cross strap 3 36",
+        "axle 44",
+        "bracket left 12",
+        "bracket right 12",
+        "tire left 168",
+        "hub left 72",
+        "valve left 12",
+        "tire right 168",
+        "hub right 72",
+        "valve right 12",
+        "guard left 48",
+        "guard right 48"
+      ],
+      "namedParts": {
+        "parts": [
+          "nose plate",
+          "rail 1",
+          "rail 2",
+          "handle grip 1",
+          "handle grip 2",
+          "cross strap 1",
+          "cross strap 2",
+          "cross strap 3",
+          "axle",
+          "wheel 1",
+          "wheel 2",
+          "wheel guard 1",
+          "wheel guard 2"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "frame",
+      "option": "bare aluminum channel",
+      "variant": "standard 50 in",
+      "state": "whole",
+      "material": [
+        "steel",
+        "aluminum",
+        "rubber",
+        "hard plastic"
+      ],
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 984,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "steel, aluminum, rubber, hard plastic"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 165,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "height",
+            "want": 1270,
+            "got": 1270,
+            "pass": true,
+            "part": "ground to the top of the grips"
+          },
+          {
+            "name": "width",
+            "want": 508,
+            "got": 508,
+            "pass": true,
+            "part": "across the wheels"
+          },
+          {
+            "name": "depth",
+            "want": 508,
+            "got": 508,
+            "pass": true,
+            "part": "nose plate's front edge to the back of the handle"
+          },
+          {
+            "name": "nose plate width",
+            "want": 356,
+            "got": 356,
+            "pass": true
+          },
+          {
+            "name": "nose plate depth",
+            "want": 178,
+            "got": 178,
+            "pass": true
+          },
+          {
+            "name": "wheel diameter",
+            "want": 254,
+            "corners": 254,
+            "flats": 245.35,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "tire width",
+            "want": 64,
+            "got": 64,
+            "pass": true
+          },
+          {
+            "name": "tube",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "left rail's foot, side to side"
+          },
+          {
+            "name": "rails, outside to outside",
+            "info": "356.0 mm"
+          },
+          {
+            "name": "wheels behind the handle's end",
+            "info": "the handle reaches 76.0 mm behind the wheels"
+          },
+          {
+            "name": "outline as posed",
+            "info": "508 × 508 × 1270 mm (across × along × tall)"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "nose plate 16",
+        "rail left 76",
+        "rail right 76",
+        "grip left 20",
+        "grip right 20",
+        "cross strap 1 36",
+        "cross strap 2 36",
+        "cross strap 3 36",
+        "axle 44",
+        "bracket left 12",
+        "bracket right 12",
+        "tire left 168",
+        "hub left 72",
+        "valve left 12",
+        "tire right 168",
+        "hub right 72",
+        "valve right 12",
+        "guard left 48",
+        "guard right 48"
+      ],
+      "namedParts": {
+        "parts": [
+          "nose plate",
+          "rail 1",
+          "rail 2",
+          "handle grip 1",
+          "handle grip 2",
+          "cross strap 1",
+          "cross strap 2",
+          "cross strap 3",
+          "axle",
+          "wheel 1",
+          "wheel 2",
+          "wheel guard 1",
+          "wheel guard 2"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    }
+  ],
+  "spec": {
+    "file": "library/docs/specs/hand-truck.md",
+    "status": "draft 0.2, 2026-12-04",
+    "specCommit": "55b9e32",
+    "head": "164d0af",
+    "specSaved": true,
+    "sharedSaved": {
+      "library/docs/shared-lists.md": true,
+      "library/docs/map.md": true,
+      "library/docs/specs/template.md": true
+    }
+  },
+  "models": [
+    {
+      "variant": "standard 50 in",
+      "state": "whole",
+      "material": [
+        "steel",
+        "aluminum",
+        "rubber",
+        "hard plastic"
+      ],
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 944,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "steel, aluminum, rubber, hard plastic"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 165,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "height",
+            "want": 1270,
+            "got": 1270,
+            "pass": true,
+            "part": "ground to the top of the grips"
+          },
+          {
+            "name": "width",
+            "want": 508,
+            "got": 508,
+            "pass": true,
+            "part": "across the wheels"
+          },
+          {
+            "name": "depth",
+            "want": 508,
+            "got": 508,
+            "pass": true,
+            "part": "nose plate's front edge to the back of the handle"
+          },
+          {
+            "name": "nose plate width",
+            "want": 356,
+            "got": 356,
+            "pass": true
+          },
+          {
+            "name": "nose plate depth",
+            "want": 178,
+            "got": 178,
+            "pass": true
+          },
+          {
+            "name": "wheel diameter",
+            "want": 254,
+            "corners": 254,
+            "flats": 245.35,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "tire width",
+            "want": 64,
+            "got": 64,
+            "pass": true
+          },
+          {
+            "name": "tube",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "left rail's foot, side to side"
+          },
+          {
+            "name": "rails, outside to outside",
+            "info": "356.0 mm"
+          },
+          {
+            "name": "wheels behind the handle's end",
+            "info": "the handle reaches 76.0 mm behind the wheels"
+          },
+          {
+            "name": "outline as posed",
+            "info": "508 × 508 × 1270 mm (across × along × tall)"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "nose plate 16",
+        "rail left 56",
+        "rail right 56",
+        "grip left 20",
+        "grip right 20",
+        "cross strap 1 36",
+        "cross strap 2 36",
+        "cross strap 3 36",
+        "axle 44",
+        "bracket left 12",
+        "bracket right 12",
+        "tire left 168",
+        "hub left 72",
+        "valve left 12",
+        "tire right 168",
+        "hub right 72",
+        "valve right 12",
+        "guard left 48",
+        "guard right 48"
+      ],
+      "namedParts": {
+        "parts": [
+          "nose plate",
+          "rail 1",
+          "rail 2",
+          "handle grip 1",
+          "handle grip 2",
+          "cross strap 1",
+          "cross strap 2",
+          "cross strap 3",
+          "axle",
+          "wheel 1",
+          "wheel 2",
+          "wheel guard 1",
+          "wheel guard 2"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "tall 54 in",
@@ -149,14 +1387,15 @@
         "rubber",
         "hard plastic"
       ],
-      "triangles": 944,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 1500,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 944,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -266,7 +1505,28 @@
         "valve right 12",
         "guard left 48",
         "guard right 48"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "nose plate",
+          "rail 1",
+          "rail 2",
+          "handle grip 1",
+          "handle grip 2",
+          "cross strap 1",
+          "cross strap 2",
+          "cross strap 3",
+          "axle",
+          "wheel 1",
+          "wheel 2",
+          "wheel guard 1",
+          "wheel guard 2"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "convertible 52 in",
@@ -277,14 +1537,15 @@
         "rubber",
         "hard plastic"
       ],
-      "triangles": 1328,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 1500,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 1328,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -403,7 +1664,31 @@
         "caster fork left 36",
         "caster right 96",
         "caster fork right 36"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "nose plate",
+          "rail 1",
+          "rail 2",
+          "handle grip 1",
+          "handle grip 2",
+          "cross strap 1",
+          "cross strap 2",
+          "cross strap 3",
+          "axle",
+          "wheel 1",
+          "wheel 2",
+          "wheel guard 1",
+          "wheel guard 2",
+          "caster bar",
+          "caster 1",
+          "caster 2"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "convertible 52 in",
@@ -414,14 +1699,15 @@
         "rubber",
         "hard plastic"
       ],
-      "triangles": 1328,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 1500,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 1328,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -540,7 +1826,31 @@
         "caster fork left 36",
         "caster right 96",
         "caster fork right 36"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "nose plate",
+          "rail 1",
+          "rail 2",
+          "handle grip 1",
+          "handle grip 2",
+          "cross strap 1",
+          "cross strap 2",
+          "cross strap 3",
+          "axle",
+          "wheel 1",
+          "wheel 2",
+          "wheel guard 1",
+          "wheel guard 2",
+          "caster bar",
+          "caster 1",
+          "caster 2"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "appliance 60 in",
@@ -551,14 +1861,15 @@
         "rubber",
         "hard plastic"
       ],
-      "triangles": 1216,
       "budget": {
         "class": "large",
+        "glass": 1,
         "lo": 500,
         "hi": 3000,
         "texture": 2048,
         "judgedAt": 3
       },
+      "triangles": 1216,
       "trianglesPass": true,
       "texture": 2048,
       "texturePass": true,
@@ -671,159 +1982,376 @@
         "ratchet 24",
         "stair glide left 36",
         "stair glide right 36"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "nose plate",
+          "rails",
+          "handle grip 1",
+          "handle grip 2",
+          "cross strap 1",
+          "cross strap 2",
+          "cross strap 3",
+          "axle",
+          "wheel 1",
+          "wheel 2",
+          "wheel guard 1",
+          "wheel guard 2",
+          "strap",
+          "stair glide 1",
+          "stair glide 2"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
     }
   ],
   "damaged": [
     {
       "damage": "bent",
       "variant": "standard 50 in",
-      "triangles": 1016,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 3000,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 1016,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "nose plate",
+          "rail 1",
+          "rail 2",
+          "handle grip 1",
+          "handle grip 2",
+          "cross strap 1",
+          "cross strap 2",
+          "cross strap 3",
+          "axle",
+          "wheel 1",
+          "wheel 2",
+          "wheel guard 1",
+          "wheel guard 2"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 11467,
         "onlyWhole": 0,
-        "onlyDamaged": 0
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
       },
       "layoutPass": true
     },
     {
       "damage": "bent",
       "variant": "tall 54 in",
-      "triangles": 1016,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 3000,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 1016,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "nose plate",
+          "rail 1",
+          "rail 2",
+          "handle grip 1",
+          "handle grip 2",
+          "cross strap 1",
+          "cross strap 2",
+          "cross strap 3",
+          "axle",
+          "wheel 1",
+          "wheel 2",
+          "wheel guard 1",
+          "wheel guard 2"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 11467,
         "onlyWhole": 0,
-        "onlyDamaged": 0
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
       },
       "layoutPass": true
     },
     {
       "damage": "bent",
       "variant": "convertible 52 in",
-      "triangles": 1400,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 3000,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 1400,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "nose plate",
+          "rail 1",
+          "rail 2",
+          "handle grip 1",
+          "handle grip 2",
+          "cross strap 1",
+          "cross strap 2",
+          "cross strap 3",
+          "axle",
+          "wheel 1",
+          "wheel 2",
+          "wheel guard 1",
+          "wheel guard 2",
+          "caster bar",
+          "caster 1",
+          "caster 2"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 11917,
         "onlyWhole": 0,
-        "onlyDamaged": 0
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
       },
       "layoutPass": true
     },
     {
       "damage": "bent",
       "variant": "appliance 60 in",
-      "triangles": 1288,
       "budget": {
         "class": "large",
+        "glass": 1,
         "lo": 500,
         "hi": 6000,
         "texture": 2048,
         "judgedAt": 3
       },
+      "triangles": 1288,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "nose plate",
+          "rails",
+          "handle grip 1",
+          "handle grip 2",
+          "cross strap 1",
+          "cross strap 2",
+          "cross strap 3",
+          "axle",
+          "wheel 1",
+          "wheel 2",
+          "wheel guard 1",
+          "wheel guard 2",
+          "strap",
+          "stair glide 1",
+          "stair glide 2"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 10109,
         "onlyWhole": 0,
-        "onlyDamaged": 0
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
       },
       "layoutPass": true
     },
     {
       "damage": "deflated",
       "variant": "standard 50 in",
-      "triangles": 944,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 3000,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 944,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "nose plate",
+          "rail 1",
+          "rail 2",
+          "handle grip 1",
+          "handle grip 2",
+          "cross strap 1",
+          "cross strap 2",
+          "cross strap 3",
+          "axle",
+          "wheel 1",
+          "wheel 2",
+          "wheel guard 1",
+          "wheel guard 2"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 11467,
         "onlyWhole": 0,
-        "onlyDamaged": 0
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
       },
       "layoutPass": true
     },
     {
       "damage": "deflated",
       "variant": "tall 54 in",
-      "triangles": 944,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 3000,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 944,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "nose plate",
+          "rail 1",
+          "rail 2",
+          "handle grip 1",
+          "handle grip 2",
+          "cross strap 1",
+          "cross strap 2",
+          "cross strap 3",
+          "axle",
+          "wheel 1",
+          "wheel 2",
+          "wheel guard 1",
+          "wheel guard 2"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 11467,
         "onlyWhole": 0,
-        "onlyDamaged": 0
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
       },
       "layoutPass": true
     },
     {
       "damage": "deflated",
       "variant": "convertible 52 in",
-      "triangles": 1328,
       "budget": {
         "class": "medium",
+        "glass": 1,
         "lo": 300,
         "hi": 3000,
         "texture": 1024,
         "judgedAt": 2
       },
+      "triangles": 1328,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "nose plate",
+          "rail 1",
+          "rail 2",
+          "handle grip 1",
+          "handle grip 2",
+          "cross strap 1",
+          "cross strap 2",
+          "cross strap 3",
+          "axle",
+          "wheel 1",
+          "wheel 2",
+          "wheel guard 1",
+          "wheel guard 2",
+          "caster bar",
+          "caster 1",
+          "caster 2"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 11917,
         "onlyWhole": 0,
-        "onlyDamaged": 0
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
       },
       "layoutPass": true
     },
     {
       "damage": "deflated",
       "variant": "appliance 60 in",
-      "triangles": 1216,
       "budget": {
         "class": "large",
+        "glass": 1,
         "lo": 500,
         "hi": 6000,
         "texture": 2048,
         "judgedAt": 3
       },
+      "triangles": 1216,
       "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "nose plate",
+          "rails",
+          "handle grip 1",
+          "handle grip 2",
+          "cross strap 1",
+          "cross strap 2",
+          "cross strap 3",
+          "axle",
+          "wheel 1",
+          "wheel 2",
+          "wheel guard 1",
+          "wheel guard 2",
+          "strap",
+          "stair glide 1",
+          "stair glide 2"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
       "layout": {
         "both": 10109,
         "onlyWhole": 0,
-        "onlyDamaged": 0
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
       },
       "layoutPass": true
     }
@@ -1452,6 +2980,9 @@
     },
     "sheetDamaged": {
       "models": 4
+    },
+    "ends": {
+      "models": 16
     },
     "near": {
       "pixelsTall": 666.8,

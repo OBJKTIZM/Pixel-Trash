@@ -1,6 +1,6 @@
 // Probe: kitchen range. Builds every variant, state and two damages from spec.json, and measures them back.
 // Built only from the spec, the shared lists and the map's rules. Each "guess N" is explained in report.md.
-import { THREE, mm, resolve, points, box, canvasTexture, upright } from "../tools/probe.js";
+import { THREE, mm, resolve, points, box, canvasTexture, upright, nameParts } from "../tools/probe.js";
 
 export const damages = ["crushed from the side", "shattered"];
 export const showcase = ["wide 40 inch", "early on legs", "european 60 cm"];   // two ovens, two boxes on legs, no backguard
@@ -256,7 +256,7 @@ function meshOf(name, tris, material) {
 
 // ---------- The model ----------
 
-export function build(spec, { variant, state = "closed", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {}, choose = {} }) {
+function buildModel(spec, { variant, state = "closed", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {}, choose = {} }) {
   const facts = spec.facts;
   const r = resolve(facts, variant, picks, { picks: chosen, switches: flipped });
   const s = { ...r.sizes };
@@ -657,4 +657,25 @@ export function fits(spec, picks) {
   const strip = (s["cooktop height"] - s["oven door"] - s.drawer) / 2;
   if (strip - G.gap < r) problems.push(`the edge round (${r}) is bigger than the top strip (${strip.toFixed(0)})`);
   return problems;
+}
+
+// Named parts, by the layout's front line and the part phrases; repeats numbered from the front left. A burner's grate is part of
+// the burner (the phrase: "burners ... with their grates"); a door's hinge part of the door; the oven inside part of the body.
+const PART_OF = (n) => {
+  let m;
+  if ((m = /^oven door (\d+)(?: hinge)?$/.exec(n))) return ["oven door", m[1]];
+  if ((m = /^broiler door (\d+)$/.exec(n))) return ["broiler door", m[1]];
+  if ((m = /^(handle|door window|drawer|knob) (\d+)$/.exec(n))) return [m[1], m[2]];
+  if ((m = /^(?:burner|grate) (\d+)$/.exec(n))) return ["burner", m[1]];
+  if ((m = /^drip pan (\d+)$/.exec(n))) return ["burner", m[1]];   // "burners … with their grates or drip pans"
+  if ((m = /^rack (\d+)$/.exec(n))) return ["oven rack", m[1]];
+  if (n === "glass top") return "cooktop";   // a piece the cooktop pick makes: named by the pick
+  if (n === "cavity") return "body";
+  return n;
+};
+
+export function build(spec, options) {
+  const model = buildModel(spec, options);
+  nameParts(model.group, PART_OF);
+  return model;
 }

@@ -1,29 +1,190 @@
 {
-  "spec": {
-    "file": "library/docs/specs/paint-can.md",
-    "status": "draft 0.2, 2026-12-04",
-    "specCommit": "55b9e32",
-    "head": "164d0af",
-    "specSaved": true,
-    "sharedSaved": {
-      "library/docs/shared-lists.md": true,
-      "library/docs/map.md": true,
-      "library/docs/specs/template.md": true
-    }
+  "ends": {
+    "variant": "gallon",
+    "anchor": [
+      "the pivot is off center"
+    ],
+    "list": [
+      {
+        "size": "diameter",
+        "end": "low",
+        "value": 65,
+        "problems": [
+          "the grip (76 mm) is longer than the can is wide (65 mm)"
+        ],
+        "triangles": 316,
+        "trianglesPass": false
+      },
+      {
+        "size": "diameter",
+        "end": "high",
+        "value": 175,
+        "problems": [],
+        "triangles": 316,
+        "trianglesPass": false
+      },
+      {
+        "size": "height",
+        "end": "low",
+        "value": 168,
+        "problems": [],
+        "triangles": 316,
+        "trianglesPass": false
+      },
+      {
+        "size": "height",
+        "end": "high",
+        "value": 201.6,
+        "problems": [],
+        "triangles": 316,
+        "trianglesPass": false
+      },
+      {
+        "size": "seam width",
+        "end": "low",
+        "value": 1,
+        "problems": [],
+        "triangles": 316,
+        "trianglesPass": false
+      },
+      {
+        "size": "seam width",
+        "end": "high",
+        "value": 3,
+        "problems": [],
+        "triangles": 316,
+        "trianglesPass": false
+      },
+      {
+        "size": "seam height",
+        "end": "low",
+        "value": 2,
+        "problems": [],
+        "triangles": 316,
+        "trianglesPass": false
+      },
+      {
+        "size": "seam height",
+        "end": "high",
+        "value": 4,
+        "problems": [],
+        "triangles": 316,
+        "trianglesPass": false
+      },
+      {
+        "size": "lid below seam",
+        "end": "low",
+        "value": 0,
+        "problems": [],
+        "triangles": 316,
+        "trianglesPass": false
+      },
+      {
+        "size": "lid below seam",
+        "end": "high",
+        "value": 4,
+        "problems": [],
+        "triangles": 316,
+        "trianglesPass": false
+      },
+      {
+        "size": "ear width",
+        "end": "low",
+        "value": 18,
+        "problems": [],
+        "triangles": 316,
+        "trianglesPass": false
+      },
+      {
+        "size": "ear width",
+        "end": "high",
+        "value": 30,
+        "problems": [],
+        "triangles": 316,
+        "trianglesPass": false
+      },
+      {
+        "size": "ear depth",
+        "end": "low",
+        "value": 4,
+        "problems": [],
+        "triangles": 316,
+        "trianglesPass": false
+      },
+      {
+        "size": "ear depth",
+        "end": "high",
+        "value": 8,
+        "problems": [],
+        "triangles": 316,
+        "trianglesPass": false
+      },
+      {
+        "size": "bail wire",
+        "end": "low",
+        "value": 2,
+        "problems": [],
+        "triangles": 316,
+        "trianglesPass": false
+      },
+      {
+        "size": "bail wire",
+        "end": "high",
+        "value": 4,
+        "problems": [],
+        "triangles": 316,
+        "trianglesPass": false
+      },
+      {
+        "size": "grip length",
+        "end": "low",
+        "value": 60,
+        "problems": [],
+        "triangles": 316,
+        "trianglesPass": false
+      },
+      {
+        "size": "grip length",
+        "end": "high",
+        "value": 100,
+        "problems": [],
+        "triangles": 316,
+        "trianglesPass": false
+      },
+      {
+        "size": "grip diameter",
+        "end": "low",
+        "value": 15,
+        "problems": [],
+        "triangles": 316,
+        "trianglesPass": false
+      },
+      {
+        "size": "grip diameter",
+        "end": "high",
+        "value": 25,
+        "problems": [],
+        "triangles": 316,
+        "trianglesPass": false
+      }
+    ]
   },
-  "models": [
+  "picked": [
     {
+      "pick": "finish",
+      "option": "plated",
       "variant": "gallon",
       "state": "sealed",
       "material": "steel",
-      "triangles": 316,
       "budget": {
         "class": "small",
+        "glass": 1,
         "lo": 100,
         "hi": 300,
         "texture": 512,
         "judgedAt": 0.6
       },
+      "triangles": 316,
       "trianglesPass": false,
       "texture": 512,
       "texturePass": true,
@@ -136,20 +297,38 @@
         "ears 32",
         "bail 48",
         "grip 20"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "lid",
+          "ears",
+          "bail",
+          "grip (by its switch)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "grip: switch"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
+      "pick": "finish",
+      "option": "plated",
       "variant": "gallon",
       "state": "opened",
       "material": "steel",
-      "triangles": 340,
       "budget": {
         "class": "small",
+        "glass": 1,
         "lo": 100,
         "hi": 300,
         "texture": 512,
         "judgedAt": 0.6
       },
+      "triangles": 340,
       "trianglesPass": false,
       "texture": 512,
       "texturePass": true,
@@ -261,20 +440,1475 @@
         "ears 32",
         "bail 48",
         "grip 20"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "ears",
+          "bail",
+          "grip (by its switch)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "grip: switch"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
-      "variant": "quart",
+      "pick": "finish",
+      "option": "painted",
+      "variant": "gallon",
       "state": "sealed",
       "material": "steel",
-      "triangles": 216,
       "budget": {
         "class": "small",
+        "glass": 1,
         "lo": 100,
         "hi": 300,
         "texture": 512,
         "judgedAt": 0.6
       },
+      "triangles": 316,
+      "trianglesPass": false,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "steel"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0.021,
+        "centerZ": 7.864
+      },
+      "front": {
+        "x": 0,
+        "z": 82,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "diameter",
+            "want": 168,
+            "corners": 168,
+            "flats": 162.28,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 189.83999999999997,
+            "got": 189.84,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "seam width",
+            "want": 2,
+            "got": 2,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "seam height",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "lid diameter",
+            "want": 157.08,
+            "corners": 157.08,
+            "flats": 151.73,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "lid below seam",
+            "want": 2,
+            "got": 2,
+            "pass": true,
+            "part": "lid"
+          },
+          {
+            "name": "ear width",
+            "want": 22,
+            "got": 22,
+            "pass": true,
+            "part": "ears"
+          },
+          {
+            "name": "ear depth",
+            "want": 6,
+            "got": 6,
+            "pass": true,
+            "part": "ears"
+          },
+          {
+            "name": "bail wire",
+            "want": 3,
+            "corners": 3,
+            "flats": 2.6,
+            "passCorners": true,
+            "passFlats": true
+          },
+          {
+            "name": "grip length",
+            "want": 76,
+            "got": 76,
+            "pass": true,
+            "part": "grip"
+          },
+          {
+            "name": "grip diameter",
+            "want": 19,
+            "corners": 19,
+            "flats": 16.45,
+            "passCorners": true,
+            "passFlats": false
+          }
+        ],
+        "notMeasured": [
+          "opening diameter"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 204",
+        "lid 12",
+        "ears 32",
+        "bail 48",
+        "grip 20"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "lid",
+          "ears",
+          "bail",
+          "grip (by its switch)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "grip: switch"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "finish",
+      "option": "painted",
+      "variant": "gallon",
+      "state": "opened",
+      "material": "steel",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 340,
+      "trianglesPass": false,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "steel"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0.021,
+        "centerZ": 7.864
+      },
+      "front": {
+        "x": 0,
+        "z": 82,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "diameter",
+            "want": 168,
+            "corners": 168,
+            "flats": 162.28,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 189.83999999999997,
+            "got": 189.84,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "seam width",
+            "want": 2,
+            "got": 2,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "seam height",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "lid below seam",
+            "want": 2,
+            "got": 2,
+            "pass": true,
+            "part": "band"
+          },
+          {
+            "name": "opening diameter",
+            "want": 141.12,
+            "corners": 141.12,
+            "flats": 136.31,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "ear width",
+            "want": 22,
+            "got": 22,
+            "pass": true,
+            "part": "ears"
+          },
+          {
+            "name": "ear depth",
+            "want": 6,
+            "got": 6,
+            "pass": true,
+            "part": "ears"
+          },
+          {
+            "name": "bail wire",
+            "want": 3,
+            "corners": 3,
+            "flats": 2.6,
+            "passCorners": true,
+            "passFlats": true
+          },
+          {
+            "name": "grip length",
+            "want": 76,
+            "got": 76,
+            "pass": true,
+            "part": "grip"
+          },
+          {
+            "name": "grip diameter",
+            "want": 19,
+            "corners": 19,
+            "flats": 16.45,
+            "passCorners": true,
+            "passFlats": false
+          }
+        ],
+        "notMeasured": [
+          "lid diameter"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 240",
+        "ears 32",
+        "bail 48",
+        "grip 20"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "ears",
+          "bail",
+          "grip (by its switch)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "grip: switch"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "paint left",
+      "option": "none",
+      "variant": "gallon",
+      "state": "sealed",
+      "material": "steel",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 316,
+      "trianglesPass": false,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "steel"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0.021,
+        "centerZ": 7.864
+      },
+      "front": {
+        "x": 0,
+        "z": 82,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "diameter",
+            "want": 168,
+            "corners": 168,
+            "flats": 162.28,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 189.83999999999997,
+            "got": 189.84,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "seam width",
+            "want": 2,
+            "got": 2,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "seam height",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "lid diameter",
+            "want": 157.08,
+            "corners": 157.08,
+            "flats": 151.73,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "lid below seam",
+            "want": 2,
+            "got": 2,
+            "pass": true,
+            "part": "lid"
+          },
+          {
+            "name": "ear width",
+            "want": 22,
+            "got": 22,
+            "pass": true,
+            "part": "ears"
+          },
+          {
+            "name": "ear depth",
+            "want": 6,
+            "got": 6,
+            "pass": true,
+            "part": "ears"
+          },
+          {
+            "name": "bail wire",
+            "want": 3,
+            "corners": 3,
+            "flats": 2.6,
+            "passCorners": true,
+            "passFlats": true
+          },
+          {
+            "name": "grip length",
+            "want": 76,
+            "got": 76,
+            "pass": true,
+            "part": "grip"
+          },
+          {
+            "name": "grip diameter",
+            "want": 19,
+            "corners": 19,
+            "flats": 16.45,
+            "passCorners": true,
+            "passFlats": false
+          }
+        ],
+        "notMeasured": [
+          "opening diameter"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 204",
+        "lid 12",
+        "ears 32",
+        "bail 48",
+        "grip 20"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "lid",
+          "ears",
+          "bail",
+          "grip (by its switch)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "grip: switch"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "paint left",
+      "option": "none",
+      "variant": "gallon",
+      "state": "opened",
+      "material": "steel",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 340,
+      "trianglesPass": false,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "steel"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0.021,
+        "centerZ": 7.864
+      },
+      "front": {
+        "x": 0,
+        "z": 82,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "diameter",
+            "want": 168,
+            "corners": 168,
+            "flats": 162.28,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 189.83999999999997,
+            "got": 189.84,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "seam width",
+            "want": 2,
+            "got": 2,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "seam height",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "lid below seam",
+            "want": 2,
+            "got": 2,
+            "pass": true,
+            "part": "band"
+          },
+          {
+            "name": "opening diameter",
+            "want": 141.12,
+            "corners": 141.12,
+            "flats": 136.31,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "ear width",
+            "want": 22,
+            "got": 22,
+            "pass": true,
+            "part": "ears"
+          },
+          {
+            "name": "ear depth",
+            "want": 6,
+            "got": 6,
+            "pass": true,
+            "part": "ears"
+          },
+          {
+            "name": "bail wire",
+            "want": 3,
+            "corners": 3,
+            "flats": 2.6,
+            "passCorners": true,
+            "passFlats": true
+          },
+          {
+            "name": "grip length",
+            "want": 76,
+            "got": 76,
+            "pass": true,
+            "part": "grip"
+          },
+          {
+            "name": "grip diameter",
+            "want": 19,
+            "corners": 19,
+            "flats": 16.45,
+            "passCorners": true,
+            "passFlats": false
+          }
+        ],
+        "notMeasured": [
+          "lid diameter"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 240",
+        "ears 32",
+        "bail 48",
+        "grip 20"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "ears",
+          "bail",
+          "grip (by its switch)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "grip: switch"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "paint left",
+      "option": "a dried skin on the bottom",
+      "variant": "gallon",
+      "state": "sealed",
+      "material": "steel",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 316,
+      "trianglesPass": false,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "steel"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0.021,
+        "centerZ": 7.864
+      },
+      "front": {
+        "x": 0,
+        "z": 82,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "diameter",
+            "want": 168,
+            "corners": 168,
+            "flats": 162.28,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 189.83999999999997,
+            "got": 189.84,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "seam width",
+            "want": 2,
+            "got": 2,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "seam height",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "lid diameter",
+            "want": 157.08,
+            "corners": 157.08,
+            "flats": 151.73,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "lid below seam",
+            "want": 2,
+            "got": 2,
+            "pass": true,
+            "part": "lid"
+          },
+          {
+            "name": "ear width",
+            "want": 22,
+            "got": 22,
+            "pass": true,
+            "part": "ears"
+          },
+          {
+            "name": "ear depth",
+            "want": 6,
+            "got": 6,
+            "pass": true,
+            "part": "ears"
+          },
+          {
+            "name": "bail wire",
+            "want": 3,
+            "corners": 3,
+            "flats": 2.6,
+            "passCorners": true,
+            "passFlats": true
+          },
+          {
+            "name": "grip length",
+            "want": 76,
+            "got": 76,
+            "pass": true,
+            "part": "grip"
+          },
+          {
+            "name": "grip diameter",
+            "want": 19,
+            "corners": 19,
+            "flats": 16.45,
+            "passCorners": true,
+            "passFlats": false
+          }
+        ],
+        "notMeasured": [
+          "opening diameter"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 204",
+        "lid 12",
+        "ears 32",
+        "bail 48",
+        "grip 20"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "lid",
+          "ears",
+          "bail",
+          "grip (by its switch)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "grip: switch"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "paint left",
+      "option": "a dried skin on the bottom",
+      "variant": "gallon",
+      "state": "opened",
+      "material": "steel",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 340,
+      "trianglesPass": false,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "steel"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0.021,
+        "centerZ": 7.864
+      },
+      "front": {
+        "x": 0,
+        "z": 82,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "diameter",
+            "want": 168,
+            "corners": 168,
+            "flats": 162.28,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 189.83999999999997,
+            "got": 189.84,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "seam width",
+            "want": 2,
+            "got": 2,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "seam height",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "lid below seam",
+            "want": 2,
+            "got": 2,
+            "pass": true,
+            "part": "band"
+          },
+          {
+            "name": "opening diameter",
+            "want": 141.12,
+            "corners": 141.12,
+            "flats": 136.31,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "ear width",
+            "want": 22,
+            "got": 22,
+            "pass": true,
+            "part": "ears"
+          },
+          {
+            "name": "ear depth",
+            "want": 6,
+            "got": 6,
+            "pass": true,
+            "part": "ears"
+          },
+          {
+            "name": "bail wire",
+            "want": 3,
+            "corners": 3,
+            "flats": 2.6,
+            "passCorners": true,
+            "passFlats": true
+          },
+          {
+            "name": "grip length",
+            "want": 76,
+            "got": 76,
+            "pass": true,
+            "part": "grip"
+          },
+          {
+            "name": "grip diameter",
+            "want": 19,
+            "corners": 19,
+            "flats": 16.45,
+            "passCorners": true,
+            "passFlats": false
+          }
+        ],
+        "notMeasured": [
+          "lid diameter"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 240",
+        "ears 32",
+        "bail 48",
+        "grip 20"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "ears",
+          "bail",
+          "grip (by its switch)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "grip: switch"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "paint left",
+      "option": "dried halfway up",
+      "variant": "gallon",
+      "state": "sealed",
+      "material": "steel",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 316,
+      "trianglesPass": false,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "steel"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0.021,
+        "centerZ": 7.864
+      },
+      "front": {
+        "x": 0,
+        "z": 82,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "diameter",
+            "want": 168,
+            "corners": 168,
+            "flats": 162.28,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 189.83999999999997,
+            "got": 189.84,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "seam width",
+            "want": 2,
+            "got": 2,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "seam height",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "lid diameter",
+            "want": 157.08,
+            "corners": 157.08,
+            "flats": 151.73,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "lid below seam",
+            "want": 2,
+            "got": 2,
+            "pass": true,
+            "part": "lid"
+          },
+          {
+            "name": "ear width",
+            "want": 22,
+            "got": 22,
+            "pass": true,
+            "part": "ears"
+          },
+          {
+            "name": "ear depth",
+            "want": 6,
+            "got": 6,
+            "pass": true,
+            "part": "ears"
+          },
+          {
+            "name": "bail wire",
+            "want": 3,
+            "corners": 3,
+            "flats": 2.6,
+            "passCorners": true,
+            "passFlats": true
+          },
+          {
+            "name": "grip length",
+            "want": 76,
+            "got": 76,
+            "pass": true,
+            "part": "grip"
+          },
+          {
+            "name": "grip diameter",
+            "want": 19,
+            "corners": 19,
+            "flats": 16.45,
+            "passCorners": true,
+            "passFlats": false
+          }
+        ],
+        "notMeasured": [
+          "opening diameter"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 204",
+        "lid 12",
+        "ears 32",
+        "bail 48",
+        "grip 20"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "lid",
+          "ears",
+          "bail",
+          "grip (by its switch)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "grip: switch"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "paint left",
+      "option": "dried halfway up",
+      "variant": "gallon",
+      "state": "opened",
+      "material": "steel",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 340,
+      "trianglesPass": false,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "steel"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0.021,
+        "centerZ": 7.864
+      },
+      "front": {
+        "x": 0,
+        "z": 82,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "diameter",
+            "want": 168,
+            "corners": 168,
+            "flats": 162.28,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 189.83999999999997,
+            "got": 189.84,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "seam width",
+            "want": 2,
+            "got": 2,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "seam height",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "lid below seam",
+            "want": 2,
+            "got": 2,
+            "pass": true,
+            "part": "band"
+          },
+          {
+            "name": "opening diameter",
+            "want": 141.12,
+            "corners": 141.12,
+            "flats": 136.31,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "ear width",
+            "want": 22,
+            "got": 22,
+            "pass": true,
+            "part": "ears"
+          },
+          {
+            "name": "ear depth",
+            "want": 6,
+            "got": 6,
+            "pass": true,
+            "part": "ears"
+          },
+          {
+            "name": "bail wire",
+            "want": 3,
+            "corners": 3,
+            "flats": 2.6,
+            "passCorners": true,
+            "passFlats": true
+          },
+          {
+            "name": "grip length",
+            "want": 76,
+            "got": 76,
+            "pass": true,
+            "part": "grip"
+          },
+          {
+            "name": "grip diameter",
+            "want": 19,
+            "corners": 19,
+            "flats": 16.45,
+            "passCorners": true,
+            "passFlats": false
+          }
+        ],
+        "notMeasured": [
+          "lid diameter"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 240",
+        "ears 32",
+        "bail 48",
+        "grip 20"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "ears",
+          "bail",
+          "grip (by its switch)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "grip: switch"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    }
+  ],
+  "spec": {
+    "file": "library/docs/specs/paint-can.md",
+    "status": "draft 0.2, 2026-12-04",
+    "specCommit": "55b9e32",
+    "head": "164d0af",
+    "specSaved": true,
+    "sharedSaved": {
+      "library/docs/shared-lists.md": true,
+      "library/docs/map.md": true,
+      "library/docs/specs/template.md": true
+    }
+  },
+  "models": [
+    {
+      "variant": "gallon",
+      "state": "sealed",
+      "material": "steel",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 316,
+      "trianglesPass": false,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "steel"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0.021,
+        "centerZ": 7.864
+      },
+      "front": {
+        "x": 0,
+        "z": 82,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "diameter",
+            "want": 168,
+            "corners": 168,
+            "flats": 162.28,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 189.83999999999997,
+            "got": 189.84,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "seam width",
+            "want": 2,
+            "got": 2,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "seam height",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "lid diameter",
+            "want": 157.08,
+            "corners": 157.08,
+            "flats": 151.73,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "lid below seam",
+            "want": 2,
+            "got": 2,
+            "pass": true,
+            "part": "lid"
+          },
+          {
+            "name": "ear width",
+            "want": 22,
+            "got": 22,
+            "pass": true,
+            "part": "ears"
+          },
+          {
+            "name": "ear depth",
+            "want": 6,
+            "got": 6,
+            "pass": true,
+            "part": "ears"
+          },
+          {
+            "name": "bail wire",
+            "want": 3,
+            "corners": 3,
+            "flats": 2.6,
+            "passCorners": true,
+            "passFlats": true
+          },
+          {
+            "name": "grip length",
+            "want": 76,
+            "got": 76,
+            "pass": true,
+            "part": "grip"
+          },
+          {
+            "name": "grip diameter",
+            "want": 19,
+            "corners": 19,
+            "flats": 16.45,
+            "passCorners": true,
+            "passFlats": false
+          }
+        ],
+        "notMeasured": [
+          "opening diameter"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 204",
+        "lid 12",
+        "ears 32",
+        "bail 48",
+        "grip 20"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "lid",
+          "ears",
+          "bail",
+          "grip (by its switch)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "grip: switch"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "variant": "gallon",
+      "state": "opened",
+      "material": "steel",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 340,
+      "trianglesPass": false,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "steel"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0.021,
+        "centerZ": 7.864
+      },
+      "front": {
+        "x": 0,
+        "z": 82,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "diameter",
+            "want": 168,
+            "corners": 168,
+            "flats": 162.28,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 189.83999999999997,
+            "got": 189.84,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "seam width",
+            "want": 2,
+            "got": 2,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "seam height",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "lid below seam",
+            "want": 2,
+            "got": 2,
+            "pass": true,
+            "part": "band"
+          },
+          {
+            "name": "opening diameter",
+            "want": 141.12,
+            "corners": 141.12,
+            "flats": 136.31,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "ear width",
+            "want": 22,
+            "got": 22,
+            "pass": true,
+            "part": "ears"
+          },
+          {
+            "name": "ear depth",
+            "want": 6,
+            "got": 6,
+            "pass": true,
+            "part": "ears"
+          },
+          {
+            "name": "bail wire",
+            "want": 3,
+            "corners": 3,
+            "flats": 2.6,
+            "passCorners": true,
+            "passFlats": true
+          },
+          {
+            "name": "grip length",
+            "want": 76,
+            "got": 76,
+            "pass": true,
+            "part": "grip"
+          },
+          {
+            "name": "grip diameter",
+            "want": 19,
+            "corners": 19,
+            "flats": 16.45,
+            "passCorners": true,
+            "passFlats": false
+          }
+        ],
+        "notMeasured": [
+          "lid diameter"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 240",
+        "ears 32",
+        "bail 48",
+        "grip 20"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "ears",
+          "bail",
+          "grip (by its switch)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "grip: switch"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "variant": "quart",
+      "state": "sealed",
+      "material": "steel",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 216,
       "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
@@ -352,20 +1986,31 @@
       "parts": [
         "body 204",
         "lid 12"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "lid"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
     },
     {
       "variant": "quart",
       "state": "opened",
       "material": "steel",
-      "triangles": 240,
       "budget": {
         "class": "small",
+        "glass": 1,
         "lo": 100,
         "hi": 300,
         "texture": 512,
         "judgedAt": 0.6
       },
+      "triangles": 240,
       "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
@@ -442,47 +2087,83 @@
       "named": [],
       "parts": [
         "body 240"
-      ]
+      ],
+      "namedParts": {
+        "parts": [
+          "body"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
     }
   ],
   "damaged": [
     {
       "damage": "crushed from the side",
       "variant": "gallon",
-      "triangles": 532,
       "budget": {
         "class": "small",
+        "glass": 1,
         "lo": 100,
         "hi": 600,
         "texture": 512,
         "judgedAt": 0.6
       },
+      "triangles": 532,
       "trianglesPass": true,
-      "layout": {
-        "both": 10258,
-        "onlyWhole": 442,
-        "onlyDamaged": 2493
+      "namedParts": {
+        "parts": [
+          "body",
+          "ears",
+          "bail",
+          "grip (by its switch)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "grip: switch"
+        ],
+        "unnamed": [],
+        "pass": true
       },
-      "layoutPass": false
+      "layout": {
+        "both": 12751,
+        "onlyWhole": 442,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
     },
     {
       "damage": "crushed from the side",
       "variant": "quart",
-      "triangles": 432,
       "budget": {
         "class": "small",
+        "glass": 1,
         "lo": 100,
         "hi": 600,
         "texture": 512,
         "judgedAt": 0.6
       },
+      "triangles": 432,
       "trianglesPass": true,
-      "layout": {
-        "both": 9919,
-        "onlyWhole": 442,
-        "onlyDamaged": 2493
+      "namedParts": {
+        "parts": [
+          "body"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
       },
-      "layoutPass": false
+      "layout": {
+        "both": 12412,
+        "onlyWhole": 442,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
     }
   ],
   "ranges": {
@@ -492,7 +2173,7 @@
       {
         "picks": {
           "diameter": 65,
-          "height": 1,
+          "height": 65,
           "seam width": 3,
           "seam height": 2,
           "lid below seam": 0,
@@ -509,7 +2190,7 @@
       {
         "picks": {
           "diameter": 65,
-          "height": 1.2,
+          "height": 78,
           "seam width": 3,
           "seam height": 2,
           "lid below seam": 0,
@@ -526,7 +2207,7 @@
       {
         "picks": {
           "diameter": 65,
-          "height": 1,
+          "height": 65,
           "seam width": 3,
           "seam height": 4,
           "lid below seam": 0,
@@ -543,7 +2224,7 @@
       {
         "picks": {
           "diameter": 65,
-          "height": 1.2,
+          "height": 78,
           "seam width": 3,
           "seam height": 4,
           "lid below seam": 0,
@@ -560,7 +2241,7 @@
       {
         "picks": {
           "diameter": 65,
-          "height": 1,
+          "height": 65,
           "seam width": 3,
           "seam height": 2,
           "lid below seam": 4,
@@ -577,7 +2258,7 @@
       {
         "picks": {
           "diameter": 65,
-          "height": 1.2,
+          "height": 78,
           "seam width": 3,
           "seam height": 2,
           "lid below seam": 4,
@@ -594,7 +2275,7 @@
       {
         "picks": {
           "diameter": 65,
-          "height": 1,
+          "height": 65,
           "seam width": 3,
           "seam height": 4,
           "lid below seam": 4,
@@ -611,7 +2292,7 @@
       {
         "picks": {
           "diameter": 65,
-          "height": 1.2,
+          "height": 78,
           "seam width": 3,
           "seam height": 4,
           "lid below seam": 4,
@@ -628,7 +2309,7 @@
       {
         "picks": {
           "diameter": 65,
-          "height": 1,
+          "height": 65,
           "seam width": 3,
           "seam height": 2,
           "lid below seam": 0,
@@ -645,7 +2326,7 @@
       {
         "picks": {
           "diameter": 65,
-          "height": 1.2,
+          "height": 78,
           "seam width": 3,
           "seam height": 2,
           "lid below seam": 0,
@@ -662,7 +2343,7 @@
       {
         "picks": {
           "diameter": 65,
-          "height": 1,
+          "height": 65,
           "seam width": 3,
           "seam height": 4,
           "lid below seam": 0,
@@ -679,7 +2360,7 @@
       {
         "picks": {
           "diameter": 65,
-          "height": 1.2,
+          "height": 78,
           "seam width": 3,
           "seam height": 4,
           "lid below seam": 0,
@@ -696,7 +2377,7 @@
       {
         "picks": {
           "diameter": 65,
-          "height": 1,
+          "height": 65,
           "seam width": 3,
           "seam height": 2,
           "lid below seam": 4,
@@ -713,7 +2394,7 @@
       {
         "picks": {
           "diameter": 65,
-          "height": 1.2,
+          "height": 78,
           "seam width": 3,
           "seam height": 2,
           "lid below seam": 4,
@@ -730,7 +2411,7 @@
       {
         "picks": {
           "diameter": 65,
-          "height": 1,
+          "height": 65,
           "seam width": 3,
           "seam height": 4,
           "lid below seam": 4,
@@ -747,7 +2428,7 @@
       {
         "picks": {
           "diameter": 65,
-          "height": 1.2,
+          "height": 78,
           "seam width": 3,
           "seam height": 4,
           "lid below seam": 4,
@@ -764,7 +2445,7 @@
       {
         "picks": {
           "diameter": 65,
-          "height": 1,
+          "height": 65,
           "seam width": 3,
           "seam height": 2,
           "lid below seam": 0,
@@ -781,7 +2462,7 @@
       {
         "picks": {
           "diameter": 65,
-          "height": 1.2,
+          "height": 78,
           "seam width": 3,
           "seam height": 2,
           "lid below seam": 0,
@@ -798,7 +2479,7 @@
       {
         "picks": {
           "diameter": 65,
-          "height": 1,
+          "height": 65,
           "seam width": 3,
           "seam height": 4,
           "lid below seam": 0,
@@ -815,7 +2496,7 @@
       {
         "picks": {
           "diameter": 65,
-          "height": 1.2,
+          "height": 78,
           "seam width": 3,
           "seam height": 4,
           "lid below seam": 0,
@@ -832,7 +2513,7 @@
       {
         "picks": {
           "diameter": 65,
-          "height": 1,
+          "height": 65,
           "seam width": 3,
           "seam height": 2,
           "lid below seam": 4,
@@ -849,7 +2530,7 @@
       {
         "picks": {
           "diameter": 65,
-          "height": 1.2,
+          "height": 78,
           "seam width": 3,
           "seam height": 2,
           "lid below seam": 4,
@@ -866,7 +2547,7 @@
       {
         "picks": {
           "diameter": 65,
-          "height": 1,
+          "height": 65,
           "seam width": 3,
           "seam height": 4,
           "lid below seam": 4,
@@ -883,7 +2564,7 @@
       {
         "picks": {
           "diameter": 65,
-          "height": 1.2,
+          "height": 78,
           "seam width": 3,
           "seam height": 4,
           "lid below seam": 4,
@@ -900,7 +2581,7 @@
       {
         "picks": {
           "diameter": 65,
-          "height": 1,
+          "height": 65,
           "seam width": 3,
           "seam height": 2,
           "lid below seam": 0,
@@ -917,7 +2598,7 @@
       {
         "picks": {
           "diameter": 65,
-          "height": 1.2,
+          "height": 78,
           "seam width": 3,
           "seam height": 2,
           "lid below seam": 0,
@@ -934,7 +2615,7 @@
       {
         "picks": {
           "diameter": 65,
-          "height": 1,
+          "height": 65,
           "seam width": 3,
           "seam height": 4,
           "lid below seam": 0,
@@ -951,7 +2632,7 @@
       {
         "picks": {
           "diameter": 65,
-          "height": 1.2,
+          "height": 78,
           "seam width": 3,
           "seam height": 4,
           "lid below seam": 0,
@@ -968,7 +2649,7 @@
       {
         "picks": {
           "diameter": 65,
-          "height": 1,
+          "height": 65,
           "seam width": 3,
           "seam height": 2,
           "lid below seam": 4,
@@ -985,7 +2666,7 @@
       {
         "picks": {
           "diameter": 65,
-          "height": 1.2,
+          "height": 78,
           "seam width": 3,
           "seam height": 2,
           "lid below seam": 4,
@@ -1002,7 +2683,7 @@
       {
         "picks": {
           "diameter": 65,
-          "height": 1,
+          "height": 65,
           "seam width": 3,
           "seam height": 4,
           "lid below seam": 4,
@@ -1019,7 +2700,7 @@
       {
         "picks": {
           "diameter": 65,
-          "height": 1.2,
+          "height": 78,
           "seam width": 3,
           "seam height": 4,
           "lid below seam": 4,
@@ -1036,7 +2717,7 @@
       {
         "picks": {
           "diameter": 65,
-          "height": 1,
+          "height": 65,
           "seam width": 3,
           "seam height": 2,
           "lid below seam": 0,
@@ -1053,7 +2734,7 @@
       {
         "picks": {
           "diameter": 65,
-          "height": 1.2,
+          "height": 78,
           "seam width": 3,
           "seam height": 2,
           "lid below seam": 0,
@@ -1070,7 +2751,7 @@
       {
         "picks": {
           "diameter": 65,
-          "height": 1,
+          "height": 65,
           "seam width": 3,
           "seam height": 4,
           "lid below seam": 0,
@@ -1087,7 +2768,7 @@
       {
         "picks": {
           "diameter": 65,
-          "height": 1.2,
+          "height": 78,
           "seam width": 3,
           "seam height": 4,
           "lid below seam": 0,
@@ -1104,7 +2785,7 @@
       {
         "picks": {
           "diameter": 65,
-          "height": 1,
+          "height": 65,
           "seam width": 3,
           "seam height": 2,
           "lid below seam": 4,
@@ -1121,7 +2802,7 @@
       {
         "picks": {
           "diameter": 65,
-          "height": 1.2,
+          "height": 78,
           "seam width": 3,
           "seam height": 2,
           "lid below seam": 4,
@@ -1138,7 +2819,7 @@
       {
         "picks": {
           "diameter": 65,
-          "height": 1,
+          "height": 65,
           "seam width": 3,
           "seam height": 4,
           "lid below seam": 4,
@@ -1155,7 +2836,7 @@
       {
         "picks": {
           "diameter": 65,
-          "height": 1.2,
+          "height": 78,
           "seam width": 3,
           "seam height": 4,
           "lid below seam": 4,
@@ -1177,6 +2858,9 @@
     },
     "sheetDamaged": {
       "models": 2
+    },
+    "ends": {
+      "models": 20
     },
     "near": {
       "pixelsTall": 442.1,

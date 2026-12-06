@@ -79,6 +79,7 @@ Read a variant's differences from these, not from its name. Where the spec leave
 - `finish`: welds and smooths the geometry.
 - `canvasTexture`, `upright`: draw the texture and its text.
 - `points`, `box`: for measuring.
+- `nameParts(group, partOf)`: gives each mesh its spec name, `userData.part`, by map part 3. Repeats are numbered from the front left, and the group's `userData.parts` lists the names. Each `build()` calls it last, with a small map from its mesh names to the spec's words. See [named-parts.md](named-parts.md).
 
 Write a new helper into the object's own `build.js`. A tool change goes in the report as a suggestion.
 
@@ -96,6 +97,7 @@ Each check gives **pass**, **fail**, or **can't tell** (the spec doesn't say eno
 | Readable | Drawn at the hero angle, at the judging distance and at 10 m. Judged by eye; the shots are kept. |
 | Damage keeps the texture layout | The area each model covers on the texture, drawn at 128 by 128 and compared with what the whole model covers in any of its states, since a damage may show another state's parts, like a chipped bottle's open top. A spot the build names in `brokenSpot` is counted apart. |
 | Picks | Each option of each pick, built on the variant that sets it (or the first variant), in each of its states, and checked like the variants. `run.mjs` takes a hero shot of each, named by the option. |
+| Named parts | Each mesh's `userData.part`, against the words the spec gives the variant (map part 3): the main shape, part phrases, layout lines. A name taken from a pick, switch or size passes, but is listed apart (`linkedOnly`). |
 | Variants from sizes alone | Each variant built from its sizes. Fails where the code needs to know a variant by name. |
 | Range corners | Every corner of the ranges given to `fits`: which combinations leave parts that clash. Not built. |
 | Range ends | Each ranged size built at its low and high end, one at a time, the rest as the first variant has them. Each is measured like the variants and given to `fits`. A problem the first variant already has, with no size moved, is listed once as the anchor's, and each end lists only what it adds. `ends.png` shows them in pairs. |
