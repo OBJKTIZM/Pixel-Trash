@@ -31,7 +31,7 @@
 
   --edge: 24px;                                      /* the page's left margin */
   --gutter: clamp(16px, 2vw, 28px);                  /* space beside the gallery */
-  --split: 16px;                                     /* the gap between the picture and the area beside it, everywhere */
+  --split: 14px;                                     /* the gap between the picture and the area beside it, everywhere: the gallery's own gap between pictures */
   --word-size: clamp(34px, 3.5vw, 54px);             /* the group words */
   --title-size: clamp(28px, 3.4vw, 42px);            /* the search, the headings and an object's name: one size, so the top line reads as one */
   /* Under the title, the peek and the full page use four more sizes and no others */
@@ -444,7 +444,7 @@ a {
 .tile-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(var(--tile-min), 1fr));
-  gap: 14px;
+  gap: var(--split);
 }
 
 .tile {
@@ -617,7 +617,7 @@ a {
   bottom: 0;
   z-index: 5;
   width: var(--peek-width);
-  padding: 0 var(--gutter) 24px 0;   /* on the left, the gallery's gutter beside it is the gap (--split) */
+  padding: 0 var(--gutter) var(--split) 0;   /* on the left, the gallery's gutter beside it is the gap (--split) */
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
@@ -739,7 +739,8 @@ a {
 }
 
 .peek.lower-folded .peek-lower {
-  height: auto;
+  height: 0;
+  margin-top: 0;   /* folded, the picture runs down to the peek's foot */
 }
 
 .peek-versions {
@@ -783,8 +784,8 @@ a {
   position: absolute;
   z-index: 8;
   outline: none;
-  --pill: light-dark(#cdcdcd, #4a4a4a);
-  filter: drop-shadow(0 0 1.5px light-dark(rgb(255 255 255 / .7), rgb(0 0 0 / .5)));
+  --pill: light-dark(#d9d9d9, #3a3a3a);
+  filter: drop-shadow(0 0 1px light-dark(rgb(255 255 255 / .6), rgb(0 0 0 / .4)));
   transition: opacity .2s;
 }
 
@@ -825,8 +826,8 @@ a {
 .panel-handle-at-right {
   top: 50%;
   width: 20px;
-  height: 64px;
-  margin-top: -32px;
+  height: 72px;
+  margin-top: -36px;
   cursor: col-resize;
 }
 
@@ -841,23 +842,23 @@ a {
 
 .panel-handle-at-left::after,
 .panel-handle-at-right::after {
-  width: 4px;
-  height: 36px;
+  width: 3px;
+  height: 44px;
 }
 
 /* On the bottom edge: dragged up and down. The pill lies flat, 10 px up, in the middle */
 .panel-handle-at-bottom {
   bottom: 0;
   left: 50%;
-  width: 64px;
+  width: 72px;
   height: 20px;
-  margin-left: -32px;
+  margin-left: -36px;
   cursor: row-resize;
 }
 
 .panel-handle-at-bottom::after {
-  width: 36px;
-  height: 4px;
+  width: 44px;
+  height: 3px;
 }
 
 /* A pill that folds its panel (a click folds or opens it) is two halves, which bend into an arrow */
@@ -866,23 +867,23 @@ a {
   content: '';
   position: absolute;
   top: 50%;
-  width: 20px;
-  height: 4px;
-  margin-top: -2px;
+  width: 23.5px;
+  height: 3px;
+  margin-top: -1.5px;
   border-radius: 99px;
   background: var(--pill);
   transition: transform .22s var(--ease), background-color .2s;
 }
 
 .panel-handle.folds::before {
-  right: calc(50% - 2px);
-  transform-origin: calc(100% - 2px) 50%;
+  right: calc(50% - 1.5px);
+  transform-origin: calc(100% - 1.5px) 50%;
 }
 
 .panel-handle.folds::after {
-  left: calc(50% - 2px);
+  left: calc(50% - 1.5px);
   transform: none;
-  transform-origin: 2px 50%;
+  transform-origin: 1.5px 50%;
 }
 
 .panel-handle.folds:is(:hover, :focus-visible):not(.dragging)::before {
