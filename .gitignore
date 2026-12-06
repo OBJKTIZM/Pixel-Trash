@@ -14,3 +14,6 @@ __pycache__/
 .env.*
 .claude/settings.local.json
 .claude/worktrees/
+
+# Raw research kept out of git (the grok- files are the record)
+library/research/prop_library.xlsx
