@@ -720,9 +720,9 @@ a {
   color: var(--faint);
 }
 
-/* Under the picture: the versions, as rows of small pictures. Drag its top edge to make it taller or
-   shorter; drag it right down, or click its heading, and it folds to its heading. Folded, the heading
-   names the version. */
+/* Under the picture: the versions, as rows of small pictures. Drag the pill above them to make them taller or
+   shorter; drag it right down, or click the arrow, and they fold away. The arrow has no words: pointing at it
+   names the version chosen. */
 .peek-lower {
   position: relative;
   flex: none;
@@ -730,7 +730,7 @@ a {
   flex-direction: column;
   height: var(--lower);
   min-height: 0;
-  margin-top: 6px;
+  margin-top: 16px;   /* the gap the sizing pill sits in */
 }
 
 .peek.lower-folded .peek-lower {
@@ -739,11 +739,9 @@ a {
 
 .peek-lower .fold-head {
   flex: none;
-  padding: 12px 0 10px;
-}
-
-.peek:not(.lower-folded) .peek-lower .fold-summary {
-  opacity: 0;
+  justify-content: center;   /* no words: the arrow alone, in the middle (the owner's choice, 2026-12-05) */
+  align-items: center;
+  padding: 2px 0 12px;
 }
 
 .peek:not(.lower-folded) .peek-lower .chevron {
@@ -780,66 +778,64 @@ a {
 
 
 /* ---------- Panels you can size (js/panels.js) ----------
-   A handle on a panel's edge, unseen until you point at it: then a thin line shows the edge. No divider
-   lines otherwise. */
+   A handle in the gap between two areas: a short pill, light gray, in the middle of the gap, that brightens
+   when pointed at and while dragged (asked for by the owner on 2026-12-05, in place of a long line that showed
+   on pointing). No divider lines. */
 
 .panel-handle {
   position: absolute;
   z-index: 8;
   outline: none;
+  --pill: light-dark(#d2d2d2, #444);
+}
+
+.panel-handle:hover,
+.panel-handle:focus-visible {
+  --pill: light-dark(#9a9a9a, #8a8a8a);
+}
+
+.panel-handle.dragging {
+  --pill: light-dark(#6e6e6e, #bdbdbd);
 }
 
 .panel-handle::after {
   content: '';
   position: absolute;
-  background: var(--rule);
-  border-radius: 1px;
-  opacity: 0;
-  transition: opacity .2s, background-color .2s;
+  left: 50%;
+  top: 50%;
+  border-radius: 99px;
+  background: var(--pill);
+  transform: translate(-50%, -50%);
+  transition: background-color .2s;
 }
 
-.panel-handle:hover::after,
-.panel-handle:focus-visible::after,
-.panel-handle.dragging::after {
-  opacity: 1;
-}
-
-.panel-handle.dragging::after,
-.panel-handle:focus-visible::after {
-  background: var(--mute);
-}
-
-/* Beside a column: dragged sideways */
+/* Beside a column: dragged sideways. The pill stands upright, halfway down the edge */
 .panel-handle-left,
 .panel-handle-right {
   top: 0;
   bottom: 0;
-  width: 14px;
+  width: 18px;
   cursor: col-resize;
 }
 
 .panel-handle-left::after,
 .panel-handle-right::after {
-  top: 0;
-  bottom: 0;
-  left: 6px;
-  width: 2px;
+  width: 4px;
+  height: 36px;
 }
 
-/* Over a lower panel: dragged up and down */
+/* Over a lower panel: dragged up and down. The pill lies flat, in the gap above the panel */
 .panel-handle-top {
   left: 0;
   right: 0;
-  top: -9px;
-  height: 14px;
+  top: -16px;
+  height: 16px;
   cursor: row-resize;
 }
 
 .panel-handle-top::after {
-  left: 0;
-  right: 0;
-  top: 6px;
-  height: 2px;
+  width: 36px;
+  height: 4px;
 }
 
 /* While a size is dragged, the pointer keeps its shape everywhere and nothing gets selected */
@@ -855,9 +851,20 @@ a {
   user-select: none;
 }
 
-/* The peek's width: its left edge */
-.peek > .panel-handle-left {
-  left: 0;
+/* The peek's width: a handle beside the peek (in it, the peek's scrolling would cut it off), centered in the
+   gap between the gallery's pictures and the peek's: the gallery's gutter on one side, the peek's 14 px on
+   the other. It shows once the peek has slid in. */
+.content > .peek-edge {
+  right: calc(var(--peek-width) + (var(--gutter) - 14px) / 2 - 9px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .15s, visibility 0s .15s;
+}
+
+.peek.open ~ .peek-edge {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .25s .3s;
 }
 
 /* The full page's side columns: on the edge each shares with the picture, below the top row. (Placed in a
@@ -869,12 +876,12 @@ a {
 
 .full-page > .panel-handle-right {
   grid-column: 1 / 2;
-  right: -7px;
+  right: -1px;   /* halfway across the gap between the small pictures and the picture */
 }
 
 .full-page > .panel-handle-left {
   grid-column: 3 / 4;
-  left: 10px;   /* halfway across the gap between the picture and the panel's text */
+  left: 3px;     /* halfway across the gap between the picture and the panel */
 }
 
 

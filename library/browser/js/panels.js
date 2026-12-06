@@ -1,5 +1,5 @@
-// Panels you can size by hand (backlog, phase 1). A panel's edge carries a handle, unseen until you point at
-// it, when a thin line shows where it is. Drag it to size the panel; double-click it for the size the panel
+// Panels you can size by hand (backlog, phase 1). A panel's edge carries a handle: a short pill in the gap,
+// that brightens when pointed at (app.css). Drag it to size the panel; double-click it for the size the panel
 // started at. A panel that folds goes down to its heading when dragged well below its least size, and opens
 // again when dragged back out or when its heading is clicked. Sizes are kept for the next visit.
 //

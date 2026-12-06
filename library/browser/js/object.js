@@ -152,7 +152,7 @@ function peekHtml(object) {
     <div class="title-row peek-top"><div><h2 class="object-name" data-open-full title="${name}">${name}</h2></div><button class="icon-button open-full" data-open-full aria-label="Open the full page" title="Open">${ICON_OPEN}</button></div>
     <div class="peek-picture">${pictureHtml()}</div>
     <div class="peek-lower">
-      <button class="fold-head" data-peek-fold><span class="fold-name">Versions</span><span class="fold-summary" data-peek-summary></span><i class="chevron" aria-hidden="true"></i></button>
+      <button class="fold-head" data-peek-fold aria-label="Versions"><i class="chevron" aria-hidden="true"></i></button>
       <div class="peek-versions"></div>
     </div>
   </div>`;
@@ -176,15 +176,17 @@ function showPeekVersions() {
   box.innerHTML = versionsHtml(spec);
   box.scrollTop = keepScroll;
   pictureTiles(box);
-  peek.querySelector('[data-peek-summary]').textContent = versionNames(spec, state.version).join(' · ');
+  peek.querySelector('[data-peek-fold]').title = 'Versions: ' + versionNames(spec, state.version).join(' · ');   // the arrow has no words
 }
 
 // The peek's width, on its left edge: from 340 px to all but a column of the gallery. The gallery reflows
 // beside it as it is dragged, keeping its place. And the versions' height, on their top edge: dragged
 // below 70 px they fold to their heading.
+// The width's handle sits beside the peek, not in it (the peek scrolls, and would cut it off), so it is added once.
+let peekEdge = null;
 function addPeekHandles() {
   const room = () => el.app.querySelector('.content').clientWidth;
-  addHandle(peek, {
+  peekEdge ??= addHandle(peek.parentNode, {
     name: 'peek-width', edge: 'left',
     measure: () => peek.offsetWidth,
     apply: px => (px == null ? document.documentElement.style.removeProperty('--peek-width')
@@ -192,6 +194,7 @@ function addPeekHandles() {
     min: 340, max: () => room() - 240,
     moved: () => { afterRelayout(); fitName(); },
   });
+  peekEdge.classList.add('peek-edge');
   const lower = peek.querySelector('.peek-lower');
   addHandle(lower, {
     name: 'peek-lower', edge: 'top',
