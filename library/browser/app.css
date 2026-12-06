@@ -31,6 +31,7 @@
 
   --edge: 24px;                                      /* the page's left margin */
   --gutter: clamp(16px, 2vw, 28px);                  /* space beside the gallery */
+  --split: var(--gutter);                            /* the gap between two areas that a pill sizes, everywhere */
   --word-size: clamp(34px, 3.5vw, 54px);             /* the group words */
   --title-size: clamp(28px, 3.4vw, 42px);            /* the search, the headings and an object's name: one size, so the top line reads as one */
   /* Under the title, the peek and the full page use four more sizes and no others */
@@ -611,7 +612,7 @@ a {
   bottom: 0;
   z-index: 5;
   width: var(--peek-width);
-  padding: 0 var(--gutter) 24px 14px;
+  padding: 0 var(--gutter) 24px 0;   /* on the left, the gallery's own gutter is the gap (--split) */
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
@@ -721,8 +722,7 @@ a {
 }
 
 /* Under the picture: the versions, as rows of small pictures. Drag the pill above them to make them taller or
-   shorter; drag it right down, or click the arrow, and they fold away. The arrow has no words: pointing at it
-   names the version chosen. */
+   shorter; drag it right down, or click it, and they fold away. Pointing at it names the version chosen. */
 .peek-lower {
   position: relative;
   flex: none;
@@ -730,22 +730,11 @@ a {
   flex-direction: column;
   height: var(--lower);
   min-height: 0;
-  margin-top: 16px;   /* the gap the sizing pill sits in */
+  margin-top: var(--split);   /* the gap the pill sits in */
 }
 
 .peek.lower-folded .peek-lower {
   height: auto;
-}
-
-.peek-lower .fold-head {
-  flex: none;
-  justify-content: center;   /* no words: the arrow alone, in the middle (the owner's choice, 2026-12-05) */
-  align-items: center;
-  padding: 2px 0 12px;
-}
-
-.peek:not(.lower-folded) .peek-lower .chevron {
-  transform: translateY(1px) rotate(-135deg);
 }
 
 .peek-versions {
@@ -778,24 +767,26 @@ a {
 
 
 /* ---------- Panels you can size (js/panels.js) ----------
-   A handle in the gap between two areas: a short pill, light gray, in the middle of the gap, that brightens
-   when pointed at and while dragged (asked for by the owner on 2026-12-05, in place of a long line that showed
-   on pointing). No divider lines. */
+   Two areas side by side, or one over the other, are always the same gap apart (--split), and the handle
+   between them is a short pill in the middle of that gap: quiet gray, brighter when pointed at and while
+   dragged (the owner's choice, 2026-12-05, in place of a long line). A pill that also folds a panel turns
+   into an arrow when pointed at: down to fold it away, up to open it. No divider lines. */
 
 .panel-handle {
   position: absolute;
   z-index: 8;
   outline: none;
-  --pill: light-dark(#d2d2d2, #444);
+  --pill: light-dark(#e0e0e0, #323232);
+  transition: opacity .25s;
 }
 
 .panel-handle:hover,
 .panel-handle:focus-visible {
-  --pill: light-dark(#9a9a9a, #8a8a8a);
+  --pill: light-dark(#a6a6a6, #7c7c7c);
 }
 
 .panel-handle.dragging {
-  --pill: light-dark(#6e6e6e, #bdbdbd);
+  --pill: light-dark(#7c7c7c, #a6a6a6);
 }
 
 .panel-handle::after {
@@ -809,7 +800,7 @@ a {
   transition: background-color .2s;
 }
 
-/* Beside a column: dragged sideways. The pill stands upright, halfway down the edge */
+/* Beside a column: dragged sideways. The pill stands upright, halfway down the gap */
 .panel-handle-left,
 .panel-handle-right {
   top: 0;
@@ -828,14 +819,56 @@ a {
 .panel-handle-top {
   left: 0;
   right: 0;
-  top: -16px;
-  height: 16px;
+  top: calc(-1 * var(--split));
+  height: var(--split);
   cursor: row-resize;
 }
 
 .panel-handle-top::after {
   width: 36px;
   height: 4px;
+}
+
+/* A pill that folds its panel (a click folds or opens it) is two halves, which bend into an arrow */
+.panel-handle.folds::before,
+.panel-handle.folds::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 20px;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 99px;
+  background: var(--pill);
+  transition: transform .22s var(--ease), background-color .2s;
+}
+
+.panel-handle.folds::before {
+  left: auto;
+  right: calc(50% - 2px);
+  transform-origin: calc(100% - 2px) 50%;
+}
+
+.panel-handle.folds::after {
+  left: calc(50% - 2px);
+  transform: none;
+  transform-origin: 2px 50%;
+}
+
+.panel-handle.folds:is(:hover, :focus-visible):not(.dragging)::before {
+  transform: rotate(20deg);
+}
+
+.panel-handle.folds:is(:hover, :focus-visible):not(.dragging)::after {
+  transform: rotate(-20deg);
+}
+
+.panel-handle.folds.folded:is(:hover, :focus-visible):not(.dragging)::before {
+  transform: rotate(-20deg);
+}
+
+.panel-handle.folds.folded:is(:hover, :focus-visible):not(.dragging)::after {
+  transform: rotate(20deg);
 }
 
 /* While a size is dragged, the pointer keeps its shape everywhere and nothing gets selected */
@@ -851,20 +884,24 @@ a {
   user-select: none;
 }
 
-/* The peek's width: a handle beside the peek (in it, the peek's scrolling would cut it off), centered in the
-   gap between the gallery's pictures and the peek's: the gallery's gutter on one side, the peek's 14 px on
-   the other. It shows once the peek has slid in. */
+/* The peek's width: a handle beside the peek (in it, the peek's scrolling would cut it off), in the middle of
+   the gap between the gallery's pictures and the peek's. It shows once the peek has slid in, and not while
+   the picture flies to or from the full page. */
 .content > .peek-edge {
-  right: calc(var(--peek-width) + (var(--gutter) - 14px) / 2 - 9px);
+  right: calc(var(--peek-width) + var(--split) / 2 - 9px);
   opacity: 0;
   visibility: hidden;
   transition: opacity .15s, visibility 0s .15s;
 }
 
-.peek.open ~ .peek-edge {
+.peek.open:not(.lifted) ~ .peek-edge {
   opacity: 1;
   visibility: visible;
   transition: opacity .25s .3s;
+}
+
+.peek.lifted ~ .peek-edge {
+  transition: none;   /* gone at once as the picture takes off */
 }
 
 /* The full page's side columns: on the edge each shares with the picture, below the top row. (Placed in a
@@ -876,12 +913,18 @@ a {
 
 .full-page > .panel-handle-right {
   grid-column: 1 / 2;
-  right: -1px;   /* halfway across the gap between the small pictures and the picture */
+  right: calc(var(--split) / 2 - 9px);   /* in the middle of the gap between the small pictures and the picture */
 }
 
 .full-page > .panel-handle-left {
   grid-column: 3 / 4;
-  left: 3px;     /* halfway across the gap between the picture and the panel */
+  left: calc(var(--split) / 2 - 9px);    /* in the middle of the gap between the picture and the panel */
+}
+
+/* While the picture flies between the peek and here, the pills wait */
+.full-page.in-flight > .panel-handle {
+  opacity: 0;
+  transition: none;
 }
 
 
@@ -943,7 +986,7 @@ a {
   display: flex;
   align-items: baseline;
   min-width: 0;
-  padding: 22px 24px 18px;
+  padding: 22px 24px 18px var(--split);   /* the tabs line up with the panel */
 }
 
 .full-close::before {
@@ -1001,7 +1044,7 @@ a {
   min-height: 0;
   overflow-y: auto;
   scrollbar-width: none;
-  padding: 4px 16px 40vh var(--edge);
+  padding: 4px var(--split) 40vh var(--edge);
   -webkit-mask-image: linear-gradient(transparent, #000 var(--top-fade, 0px), #000 calc(100% - 20vh), transparent);
   mask-image: linear-gradient(transparent, #000 var(--top-fade, 0px), #000 calc(100% - 20vh), transparent);
 }
@@ -1301,7 +1344,7 @@ a {
   min-height: 0;
   overflow-y: auto;
   scrollbar-width: thin;
-  padding: 0 24px 60px;
+  padding: 0 24px 60px var(--split);
 }
 
 /* In Shape and Export each section sits on its own panel: the ground a picture has, with its round corners.

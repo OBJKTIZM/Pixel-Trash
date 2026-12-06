@@ -11,7 +11,7 @@ import { AXES, specOf, versionNames } from './specs.js';
 import { goToGroup } from './group-list.js';
 import { renderGallery, cancelRender, tileFor, objectsInView, reflowGallery, noteWidth, afterRelayout } from './gallery.js';
 import { pictureTiles } from './tile-pictures.js';
-import { addHandle, keep } from './panels.js';
+import { addHandle } from './panels.js';
 import { openFull, closeFull, renderFull, versionPicked } from './full-page.js';
 import { back, writeAddress, enterObjectStep } from './route.js';
 import { pictureHtml, showPicture, nameVersion } from './picture.js';
@@ -152,7 +152,6 @@ function peekHtml(object) {
     <div class="title-row peek-top"><div><h2 class="object-name" data-open-full title="${name}">${name}</h2></div><button class="icon-button open-full" data-open-full aria-label="Open the full page" title="Open">${ICON_OPEN}</button></div>
     <div class="peek-picture">${pictureHtml()}</div>
     <div class="peek-lower">
-      <button class="fold-head" data-peek-fold aria-label="Versions"><i class="chevron" aria-hidden="true"></i></button>
       <div class="peek-versions"></div>
     </div>
   </div>`;
@@ -176,7 +175,8 @@ function showPeekVersions() {
   box.innerHTML = versionsHtml(spec);
   box.scrollTop = keepScroll;
   pictureTiles(box);
-  peek.querySelector('[data-peek-fold]').title = 'Versions: ' + versionNames(spec, state.version).join(' · ');   // the arrow has no words
+  const pill = peek.querySelector('.peek-lower > .panel-handle');   // it has no words: pointing at it names the version
+  if (pill) pill.title = `Versions: ${versionNames(spec, state.version).join(' · ')}. Click to fold or open, drag to size.`;
 }
 
 // The peek's width, on its left edge: from 340 px to all but a column of the gallery. The gallery reflows
@@ -207,7 +207,6 @@ function addPeekHandles() {
 
 function foldPeekLower(folded) {
   peek.classList.toggle('lower-folded', folded);
-  peek.querySelector('[data-peek-fold]')?.setAttribute('aria-expanded', !folded);
 }
 
 // The versions: variant, damage and look, each a column of pictures under its name, on the full page.
@@ -270,12 +269,6 @@ export function onObjectClick(e) {
   }
   if (e.target.closest('[data-open-full]')) {
     openFull();
-    return true;
-  }
-  if (e.target.closest('[data-peek-fold]')) {
-    const folded = !peek.classList.contains('lower-folded');
-    foldPeekLower(folded);
-    keep('peek-lower', { folded });
     return true;
   }
   return false;
