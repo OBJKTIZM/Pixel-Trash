@@ -27,7 +27,7 @@ How each material breaks and ages. A spec names its materials, and these come wi
 
 Cast iron (from the range) and woven plastic (from the sandbag) were agreed 2026-12-04.
 
-Glass always gets its own material, because it is see-through and drawn differently. Its inner wall shows through, so a glass object is modeled inside as well (from the beer bottle, 2026-12-04). Glass comes on top of the one material, so a labeled bottle has glass plus one opaque material for its labels and cap. A glass object may use 1.5 times its class's triangles, for the inside. A label on glass has a plain back. *Proposed 2026-12-04, from the beer bottle probe.*
+Glass always gets its own material, because it is see-through and drawn differently. Its inner wall shows through, so a glass object is modeled inside as well (from the beer bottle, 2026-12-04). Glass comes on top of the one material, so a labeled bottle has glass plus one opaque material for its labels and cap. A glass object may use 1.75 times its class's triangles, for the inside and its labels' plain backs (agreed 2026-12-05, from the beer bottle probe). A label on glass has a plain back. *Proposed 2026-12-04, from the beer bottle probe.*
 
 ## Size classes
 
@@ -45,7 +45,7 @@ Defaults for every class:
 
 - One material and one texture set. Glass is the exception, and so are see-through panels, like wire mesh or webbing: they take their own material, so the rest of the object isn't drawn see-through (agreed 2026-12-04, from the tube frame recipe).
 - Sides on round parts go by the part's own thickness. The table gives the main round parts; thin tubes and rods take 6 (agreed 2026-12-04, from the shopping cart). A spun profile keeps one side count from foot to top, so its rings join (proposed 2026-12-04, from the beer bottle probe).
-- A part thinner than about 3 mm for each meter of its class's judging distance, about 2 mm at arm's length or 6 mm at 2 m, is drawn in the texture, not the mesh: about three pixels on the shared camera (agreed 2026-12-04, from the tube frame recipe).
+- A part thinner than about 3 mm for each meter of its class's judging distance, about 2 mm at arm's length or 6 mm at 2 m, is drawn in the texture, not the mesh: about three pixels on the shared camera (agreed 2026-12-04, from the tube frame recipe). The rule is for thin things like rods, wire and tabs. A sheet that has its own size, like cardboard, keeps its thickness in the mesh (agreed 2026-12-05, from the cardboard box and drink can probes).
 - Damaged models may use up to twice the top of their class's triangle range. *Proposed 2026-12-04, from the cardboard box probe.*
 - The lower end of a triangle range is a guide, not a rule: a flat or simple object may come in under it. *Proposed 2026-12-04, from the cardboard box probe.*
 - Hero angle: turn 20, tilt 30. A spec stores its own only when another angle reads better. The turn goes toward +X.
@@ -78,9 +78,9 @@ The fixed words for a spec's `recipe` line, `{name: <recipe>, <choice>: <word>}`
 | panel box | joins | none, raised slab, side by side, on legs |
 | tube frame | panels | see-through, solid, both, none |
 | tube frame | rolls on | casters, wheels, both, nothing |
-| folded sheet | style | any: a box style code, like FEFCO 0201, until the recipe has a page |
+| folded sheet | style | regular slotted, half slotted, telescope, tray, mailer, tuck end, gable top, brick, square bottom bag |
 
-A choice takes one word, or a list of them where several hold at once, like an early range's `joins: [side by side, on legs]`. A variant can change a choice: `recipe: {joins: [raised slab]}`.
+The folded sheet's style words were agreed 2026-12-05; their trade codes, like FEFCO 0201, are on its [page](recipes/folded-sheet.md). A choice takes one word, or a list of them where several hold at once, like an early range's `joins: [side by side, on legs]`. A variant can change a choice: `recipe: {joins: [raised slab]}`.
 
 ## Finishes
 
@@ -101,19 +101,19 @@ Agreed 2026-12-04 as a first list, from the refrigerator and shopping cart. Deta
 
 | Detail | Designs |
 |---|---|
-| Handle | Latch (to about 1960), bar, full-length pull, recessed grip |
+| Handle | Latch (to about 1960), bar, full-length pull, recessed grip. A bar or pull is a share of the door it sits on, never longer; default 25 mm thick, standing 50 mm off |
 | Door gasket | A rubber strip round a door's inside edge |
 | Hinge cover | A small cap at a door's top and bottom corners |
 | Toe grille | A slotted strip across the bottom of the front |
-| Condenser coil | A wire grid on the back, or under the body |
-| Caster | A small wheel in a fork, swiveling or fixed, 100 to 152 mm |
-| Wheel | A tire on a hub, on an axle; pneumatic or solid; 150 to 410 mm |
-| Knob | A round or fluted grip on a short shaft, 30 to 65 mm |
+| Condenser coil | A wire grid on the back, or under the body. Drawn as see-through mesh; the spec gives its size as shares of the back. *Proposed 2026-12-05, from the refrigerator revision* |
+| Caster | A small wheel in a fork, swiveling or fixed, 100 to 152 mm. Default 127 mm; the fork's top sits about 1.3 wheel diameters off the ground |
+| Wheel | A tire on a hub, on an axle; pneumatic or solid; 150 to 410 mm. Default 254 mm; the hub is about 40% of the diameter. A pneumatic tire is round in section with a valve; a solid one is squarer and narrower |
+| Knob | A round or fluted grip on a short shaft, 30 to 65 mm. Default 40 mm, about half as deep as wide |
 | Burner | A gas ring under a grate, or a coil element over a drip pan, 120 to 230 mm |
 | Door window | Dark glass over a texture of the inside. The inside is modeled only when the door is open |
 | Oven rack | A wire shelf, drawn as see-through mesh |
 
-Wheel, knob, burner, door window and oven rack were agreed 2026-12-04, from the range and hand truck.
+Wheel, knob, burner, door window and oven rack were agreed 2026-12-04, from the range and hand truck. Default sizes for handles, casters, wheels and knobs were agreed 2026-12-05, from the probe reports, since every build guessed them; the values are unchecked, from general knowledge. A spec gives its own size only when it differs.
 
 ## Colors by era
 
@@ -126,8 +126,25 @@ Proposed 2026-12-04, from the refrigerator and range. Unchecked: general knowled
 
 ## Damage shapes
 
-Names specs pick from, so the same damage has the same name everywhere. The material decides how it looks. Open: one line per shape on how far it goes, and where it falls when it removes a piece, since every build guesses differently (from the drink can probe and the beer bottle revision, 2026-12-04).
+Names specs pick from, so the same damage has the same name everywhere. The material decides how it looks.
 
-Dented, chipped, crushed from the side, crushed end-on, flattened, sagged, bent, torn, cracked, shattered, snapped, shot, melted, deflated.
+How far each one goes, so every build doesn't guess. *Agreed 2026-12-05, from the probe reports.* Damage has to read as damage from the hero angle: a sharp kink or a torn edge reads, while a smooth, even bend looks like a design. A spec gives its own numbers only when its object differs, and says which part takes the damage when there is a choice. Where a piece comes off, it is left out of the model; where it falls is the scene builder's. The numbers come from what the probes built and judged readable; shapes no probe built yet are marked guesses.
+
+| Damage | How far it goes |
+|---|---|
+| Dented | One to three dents, each about a fifth of the face across, pressed in about a tenth of that. *Guess* |
+| Chipped | A lip or corner knocked off, up to a third of its ring or edge, with a flat break across the material's thickness |
+| Crushed from the side | The middle squeezed to 40 to 60% across, bulging 15 to 20% the other way, with extra rings to bend; seams and rims stay stiff |
+| Crushed end-on | The height down to about half, the wall folded into two or three rings of creases. *Guess* |
+| Flattened | Down to about a fifth of the height, about 1.3 times as wide; a neck or handle lies out to one side |
+| Sagged | The top bows in by about 8% of its width, the sides belly out by about 4% |
+| Bent | One sharp kink in one part, about 30°, where it shows from the hero angle and isn't edge-on to it; not both sides of a frame together |
+| Torn | Holes with ragged edges, a few pieces hanging by one end; on mesh or webbing, a few straps gone and some hanging |
+| Cracked | One to three cracks in the texture and normal map, running from an edge; the outline is whole |
+| Shattered | Glass only: the top or a side gone to the break, jagged, with a few shards in the model |
+| Snapped | A part broken off at its join or one hinge, hanging or gone; the break face is flat across |
+| Shot | A few round holes, dented in on the way in; on steel, torn out on the far side. *Guess* |
+| Melted | Down to under half the height, the base spreading into an uneven skirt. Thin film gets a few holes with beaded edges; a sack of something that holds its shape, like sand, sinks only a little. *Proposed 2026-12-05, from the soft lump revision: the trash bag probe built no holes, while the recipe gives beaded holes* |
+| Deflated | One tire: the rim drops about 20 mm, the tire's bottom goes flat and about 60% wider; the object stays upright |
 
 Chipped (a lip or corner knocked off) came from the beer bottle, and sagged (bent by wet) from the cardboard box, both 2026-12-04. Deflated (a tire gone flat), from the hand truck, was agreed the same day. A door hanging off one hinge is damage, snapped at the other hinge, not a state or a pose (agreed 2026-12-04, from the panel box recipe).

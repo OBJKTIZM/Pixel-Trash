@@ -55,6 +55,8 @@ Proposed, 2026-12-04, from the drink can, beer bottle and cardboard box. A spec 
 ## Done when
 
 - [ ] The check reports 0 problems.
+- [ ] Once probed, the probe's range test passes: every size at either end of its range still fits (agreed 2026-12-05).
+- [ ] Each must-have shows from the hero angle at the judging distance, or the spec stores a hero angle that shows it (agreed 2026-12-05). Check it at the ends of the ranges too: the beer bottle's lip nearly vanished at one end while every size fit. *Proposed 2026-12-05.*
 - [ ] The facts block is about 80 lines at most, with no line written twice, and the prose is a short page.
 - [ ] Every size has a source or is marked unchecked, and says where it is measured.
 - [ ] The reference file has What writing this taught us.

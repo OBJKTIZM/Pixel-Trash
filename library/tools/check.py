@@ -24,7 +24,8 @@ DOCS = HERE.parent / "docs"
 SPECS = DOCS / "specs"
 SHARED = DOCS / "shared-lists.md"
 
-FORMAT = 5
+FORMAT = 6
+OLDER = {5}   # still read, with a note to revise: format 6 only adds to format 5
 VARIANT_LISTS = {"loose parts", "fixed details", "switches", "each variant"}   # a variant adds to the first three; its states replace the object's
 DERIVED = {"size class", "form", "broad material", "burnable", "rusts", "floats", "recyclable"}
 OBJECTS = DOCS / "objects.md"
@@ -50,6 +51,7 @@ class Size(Facts):
     ratio: Optional[float] = None
     of: Optional[str] = None
     outline: Optional[bool] = None   # false: a longer size that isn't the outline, skipped for the size class
+    unit: Optional[str] = None       # 'degrees' for an angle; otherwise mm
 
 
 class Shape(Facts):
@@ -100,10 +102,7 @@ def shared_lists():
     text = SHARED.read_text(encoding="utf-8")
     materials = {m.lower() for m in first_column(section(text, "Materials"))}
     complexity = {c.lower() for c in first_column(section(text, "Complexity"))}
-    # the list is the first paragraph after the "Names ..." line; notes below it are not names
-    paras = [p.strip() for p in section(text, "Damage shapes").split("\n\n") if p.strip()]
-    dmg_list = next((p for p in paras if not p.startswith("Names")), "")
-    damage = {d.strip().rstrip(".").lower() for d in dmg_list.split(",") if d.strip()}
+    damage = {d.lower() for d in first_column(section(text, "Damage shapes"))}
     classes = []
     for row in [l for l in section(text, "Size classes").splitlines() if l.startswith("|")][2:]:
         cells = [c.strip() for c in row.split("|")[1:-1]]
@@ -147,7 +146,8 @@ def recipe_problems(recipe, recipes, where, partial=False):
 def outline_longest(sizes, merged):
     """The longest outline size, in mm: ratios worked out, sizes marked outline: false skipped."""
     values = dict(merged)
-    pending = {n: s for n, s in sizes.items() if s.ratio is not None}
+    values = {n: v for n, v in values.items() if not (n in sizes and sizes[n].unit == "degrees")}   # angles aren't lengths
+    pending = {n: s for n, s in sizes.items() if s.ratio is not None and s.unit != "degrees"}
     while pending:
         ready = {n: s for n, s in pending.items() if s.of in values}
         if not ready:
@@ -233,7 +233,9 @@ def check(path, lists, groups):
             problems.append(f"{where}: {err['msg']}")
         return problems, notes
 
-    if spec.format != FORMAT:
+    if spec.format in OLDER:
+        notes.append(f"format {spec.format}: still read; revise to format {FORMAT}")
+    elif spec.format != FORMAT:
         problems.append(f"format is {spec.format}; this check knows format {FORMAT}")
 
     # group and category
@@ -276,6 +278,11 @@ def check(path, lists, groups):
 
     anchors = {n: s.anchor for n, s in sizes.items() if s.anchor is not None}
     for name, s in sizes.items():
+        if s.unit is not None and s.unit != "degrees":
+            problems.append(f"size '{name}': unit '{s.unit}' should be 'degrees', or left out for mm")
+        if s.unit == "degrees" and (s.ratio is not None or s.outline is not None):
+            problems.append(f"size '{name}': an angle has an anchor and a range in degrees, not a share or an outline mark")
+            continue
         if s.ratio is not None:
             if s.of not in sizes:
                 problems.append(f"size '{name}' is a share of '{s.of}', which is not a size")
@@ -334,9 +341,17 @@ def check(path, lists, groups):
                 elif key == "without":
                     names = {x.split(",")[0].strip().lower()
                              for x in spec.shape.loose_parts + spec.shape.fixed_details + spec.switches}
+                    by_lower = {k.lower(): k for k in sizes}
                     for x in val:
-                        if x.strip().lower() not in names:
-                            problems.append(f"variant '{vname}': without '{x}', which is not a part, detail or switch of the object")
+                        size = by_lower.get(x.strip().lower())
+                        if size:   # a variant can drop a size it doesn't have (format 6)
+                            leaning = [n for n, s in sizes.items() if n != size and (s.of == size or size in (s.range or []))]
+                            if leaning:
+                                problems.append(f"variant '{vname}': without '{x}', but {', '.join(leaning)} depends on it")
+                            vsizes.pop(size, None)
+                            merged.pop(size, None)
+                        elif x.strip().lower() not in names:
+                            problems.append(f"variant '{vname}': without '{x}', which is not a size, part, detail or switch of the object")
                 continue
             if isinstance(val, dict):   # a size written out: a changed ratio, or a size only this variant has
                 base = sizes.get(key)
@@ -372,14 +387,21 @@ def check(path, lists, groups):
                                 "(a size only this variant has is written {anchor: mm})")
                 continue
             if not isinstance(val, (int, float)):
-                problems.append(f"variant '{vname}': '{key}' should be a number in mm")
+                problems.append(f"variant '{vname}': '{key}' should be a number ({'degrees' if sizes[key].unit == 'degrees' else 'mm'})")
                 continue
             if anchors.get(key) == val:
                 problems.append(f"variant '{vname}': {key} {val:g} is the object's own anchor; leave it out")
             merged[key] = val
         for key in v:
             s = sizes.get(key)
-            if s and s.range and key in merged:
+            if s and s.range and key in merged and s.ratio is not None:   # a share's range is in shares of its parent
+                parent = merged.get(s.of)
+                if parent is None:
+                    continue
+                lo, hi = (x * parent for x in s.range)
+                if not lo <= merged[key] <= hi:
+                    problems.append(f"variant '{vname}': {key} {merged[key]:g} is outside {lo:g} to {hi:g} ({s.range[0]:g} to {s.range[1]:g} of {s.of})")
+            elif s and s.range and key in merged:
                 lo, hi = (x if isinstance(x, (int, float)) else merged.get(x) for x in s.range)
                 if lo is not None and hi is not None and not lo <= merged[key] <= hi:
                     problems.append(f"variant '{vname}': {key} {merged[key]:g} is outside {lo:g} to {hi:g}")

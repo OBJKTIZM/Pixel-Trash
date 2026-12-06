@@ -1,7 +1,7 @@
 ---
-format: 5
+format: 6
 name: Lawn chair
-status: draft 0.2, 2026-12-04
+status: draft 0.3, 2026-12-05
 reference: lawn-chair-reference.md
 also called: [folding lawn chair, webbed lawn chair, web chair, aluminum lawn chair, folding web chair, patio chair, beach chair]
 group: Furniture
@@ -17,46 +17,52 @@ tags:
 shape:
   complexity: assembly
   recipe: {name: tube frame, panels: see-through, rolls on: nothing}
-  sizes:                     # mm. Seat height to the front of the seat, open. Height and depth are outside sizes, open, height to the top of the back. Folded sizes are the chair folded flat
-    seat height:      {anchor: 394, range: [230, 430]}
-    seat width:       {anchor: 470, range: [420, 540]}
-    seat depth:       {anchor: 419, range: [380, 460]}
-    back height:      {anchor: 546, range: [480, 650]}
-    height:           {ratio: 1.44, of: back height}
-    depth:            {ratio: 1.27, of: seat depth}
-    folded height:    {anchor: 813, range: [600, 900], outline: false}
-    folded thickness: {anchor: 71, range: [50, 100]}
-    tube:             {anchor: 25, range: [19, 25]}
-    webbing width:    {anchor: 57, range: [57, 76]}
+  sizes:                     # mm, open. Seat height to the top of the seat's front tube; seat width across the outside of the seat frame; seat depth from the front of that tube back along the seat to the back pivot; back length from the back pivot to the top of the back's top tube; folded height from the ground to the bundle's top
+    seat depth:        {anchor: 419, range: [380, 460]}
+    seat width:        {anchor: 470, range: [420, 540]}
+    seat height:       {ratio: 0.94, of: seat depth}
+    back length:       {ratio: 1.3, of: seat depth}
+    folded height:     {ratio: 1.94, of: seat depth, outline: false}
+    front pivot:       {ratio: 0.21, of: seat depth}   # from the seat's front edge back along the seat to the front legs' pivot
+    seat slope:        {anchor: 20, unit: degrees}     # the seat's sides, down from level toward the back
+    back lean:         {anchor: 22, range: [15, 30], unit: degrees}   # the back frame, back from upright
+    folded thickness:  {ratio: 2.8, of: tube}
+    arm rest width:    {ratio: 3, of: tube}
+    arm cap thickness: {ratio: 0.5, of: tube}
+    tube:              {anchor: 25, range: [19, 25]}
+    webbing width:     {anchor: 57, range: [57, 76]}
   loose parts:
-    - arm rest, along the top of each side frame, from the front leg to the back
+    - arm cap, a molded plastic cap or a wood slat screwed on top of each arm rest, by the arms pick
   fixed details:
-    - webbing, straps woven over and under, side by side across the seat frame and the back frame, wrapped round the tubes and screwed underneath
-    - pivots, riveted where the legs, seat frame and back frame of each side meet
-    - base braces, a U-shaped tube across the front legs and another across the back legs, resting on the ground
+    - arm rests, a flat aluminum strip along the top of each side, part of the frame
+    - webbing, straps woven over and under across the seat frame and the back frame, wrapped round their tubes and screwed underneath
+    - pivots, riveted, as the pivots line says
+    - base braces, a U-shaped tube across the front legs' feet and another across the back legs' feet, resting on the ground
   layout:
-    front legs: one each side, from the front base brace up to the front end of the arm rest
-    back legs: one each side, from the back base brace up and forward to the middle of the arm rest
-    seat frame: a U of tube, open at the back, its sides from the middle of the front legs back to the middle of the back legs, sloping down a little toward the back
-    back frame: an upside-down U, its feet at the back of the seat frame, rising and leaning back past the back end of the arm rests
-    pivots: arm rest to front leg, back leg and back frame; seat frame to front leg; seat frame, back frame and back leg together at the back of the seat
-    folding: each side folds in its own plane, so the width stays; the seat swings up against the back and the front legs close onto the back legs, into one flat bundle
+    seat frame: a loop of tube, its front tube across at the seat height, its sides sloping down toward the back by the seat slope to the back pivots, its back tube hung under them just ahead of the pivots
+    front legs: one each side, straight, from the front base brace up through the seat side at the front pivot to the arm rest's front end; above the seat as long as the arm rest between its two pivots
+    back legs: one each side, straight, from the back base brace up and forward through the back pivot to its pivot under the arm rest; above the back pivot as long as the seat between its two pivots; below it as long as the folded height less the back length, which sets its lean
+    arm rests: level, from the front leg's top back past the back leg's top to the back frame
+    back frame: an upside-down U with a tube across its foot on its back face, its feet on the back pivots, leaning back by the back lean until it rests on a stop at the arm rest's back end; not pinned to the arm rest
+    across: from outside in on each side, front leg, seat frame, back leg, back frame; the arm rest lies on the front and back legs
+    pivots: front leg to arm rest; back leg to arm rest; front leg to seat side; seat side, back leg and back frame together at the back pivot. Front leg, arm rest, back leg and seat side make a loop of four that folds; the back frame swings on its own pivot
+    folding: each side folds in its own plane, so the width stays; the seat swings up on the back pivot until its front pivot meets the back leg's top, the front leg closing onto the back leg and the arm rest turning upright above them; the back frame swings up behind the seat; the bundle stands on the back brace, the back frame's top highest, the folded thickness deep
 
 variants:                    # each one writes only what differs from the object
   classic:     {}
   wide:        {seat width: 527}
   low beach:
-    seat height: 254
-    folded height: 635
-    height: {ratio: 1.23}
+    seat height: {ratio: 0.61}
+    folded height: {ratio: 1.52}
+    seat slope: 24
 each variant: [open, folded flat]
 
 picks:
-  arms: plastic, wood, or aluminum strip
+  arms: plastic cap, wood slat, or bare strip
 switches: []
 
 damage: [torn, bent, snapped, flattened, melted]
-tints: [webbing, arm rests]
+tints: [down straps, cross straps, stripes, arm caps]
 labels: false
 
 exceptions: {}
@@ -70,25 +76,30 @@ The light folding chair of aluminum tube and woven plastic straps, in every back
 
 ## Must-haves
 
-1. A thin bare-metal tube frame, with arm rests on top of the sides.
-2. A seat and back of wide straps woven over and under in a checked pattern, usually striped in two or three colors.
-3. Thin enough to fold flat.
+1. A thin bare-metal tube frame, with arm rests along the top of the sides.
+2. A seat and back of wide straps woven over and under in a checked pattern, in two or three colors.
+3. Folded flat, one thin bundle as wide as the open chair.
+
+The first two show from the hero angle at 2 m on the open chair, and the third on the folded one, as the probe found.
 
 ## Shape
 
 An assembly on the tube frame recipe, the third after the [shopping cart](shopping-cart.md) and the [hand truck](hand-truck.md).
 
-The paths and pivots are in the layout. The chair stands on its two base braces, not on four feet. The webbing straps lie side by side, so their count follows the seat width and the webbing width; the wide variant gets one more strap down. They are offset on each neighbor so the checks alternate.
+The paths, pivots and fold are in the layout. The chair stands on its two base braces, not on four feet, and its pivot is the middle of the ground between them, by the map's rule for objects that overhang their feet.
 
-**Which sizes drive the others.** The seat height, seat width and seat depth set the seat frame. The back height and how far the back leans set the height, which is why the height is a share of the back height. The outside width is the seat width plus the two side frames, with the arm rests on top; it isn't written, as a sum. The legs spread a little past the seat at front and back, which is why the depth is a share of the seat depth.
+**Which sizes drive the others.** Everything seen from the side is a share of the seat depth, so a bigger or smaller chair keeps its shape and still folds. The seat width moves on its own, since the chair folds in the side's plane. Build each side in this order: the seat side from its front edge, at the seat height and slope; the back leg through the back pivot, as long below it as the folded height less the back length, which sets its lean; the back leg's top and the front pivot, each as far from the back pivot as the other; then the arm rest's front end, level with the back leg's top and as far from it as from the front pivot. That makes the loop of four a kite, two pairs of equal sides, and a kite folds flat. The open height and depth follow, and aren't written: they would be sums.
 
-**Folded flat.** Folding keeps the width: the frames scissor shut front to back, as the layout says, and nothing moves sideways. The chair only gets narrower if it is taken apart, with the base braces pulled out of the legs so the two sides can lie together, as its first patent packed it for shipping. That isn't a state of a chair found in the open.
+**Folded flat.** The kite closes until the front pivot meets the back leg's top. The seat's front edge, the arm rest's front end and the back frame's top then all point up, and the back frame's top is highest, so the folded height is the back leg below the pivot plus the back length. The width stays: the chair only gets narrower if it is taken apart, as its first patent packed it for shipping, and that isn't a state of a chair found in the open.
+
+**Webbing.** The straps lie side by side, so their count follows the panel's width and the webbing width; the wide chair gets one more strap down. They are offset on each neighbor so the checks alternate. The seat's straps end on its front and back tubes, the back's on its top and foot tubes, so no strap crosses a pivot.
 
 ## Goes together
 
-- The arms pick decides the arm rests. Aluminum strip is a flat bar bent at a right angle, seen on the first chairs. Plastic is a molded cap in a color, the usual arm today. Wood is a flat hardwood slat, seen on chairs of about the 1970s. Without arm rests the side frames end in bare tube at the top of the front legs.
-- The low beach chair has the same seat and back as the classic, set lower, so it is shorter open and folded.
-- Torn is the look most found in ruins: straps snapped and hanging, or gone, leaving bare frame. Bent folds a leg sideways or kinks the back. Snapped breaks a tube at a pivot, where aluminum cracks. Flattened is stepped on or run over, folded or open. Melted burns the webbing away and slumps the frame.
+- The arms pick decides the arm caps: a molded plastic cap in a color, the usual arm; a flat wood slat, seen on chairs of about the 1970s; or the bare strip, as on the first chairs. Any variant takes any. A missing cap leaves the bare strip, and the frame still holds.
+- The low beach chair has the same seat and back as the classic, set lower, its seat sloping a little more, so it is shorter open and folded.
+- Each strap is one color with a stripe along it. The down straps and the cross straps take different colors, so the weave reads as checks. Common sets: green, white and yellow; blue, white and red; brown, orange and cream.
+- Torn is the look most found in ruins: three down straps gone from the seat, two of them hanging by one end, and two cross straps gone from the back. Bent puts one sharp kink in the front leg on the hero side, bending it out sideways. Snapped breaks the back frame off at the back pivot on the hero side, so the back hangs askew. Flattened is stepped on or run over, folded or open. Melted burns the webbing away and slumps the frame.
 - The aluminum frame never rusts; it dulls and takes a gray bloom, as the shared lists say. The webbing fades in the sun and shreds into threads.
 
 ## References
@@ -101,4 +112,4 @@ None.
 
 ## Open
 
-The height, depth and folded thickness are unchecked: the height and depth come from one vintage listing that doesn't say where it measured, and the thickness from a search summary. The low beach chair's height is unchecked, from another maker's low chair seen only in a search summary; how far its legs spread is not known. The tube is an estimate: no source gives it. The fold is unchecked: the patent gives the pivots and a search summary says the chair folds to a slim flat rectangle, but no source was read that shows the motion step by step. Wood arms in the 1970s are unchecked. Vinyl tube chairs, with flat vinyl straps wrapped round the frame instead of woven webbing, aren't covered: vinyl has no row in the shared lists. Whether the folding chaise lounge and the web rocker are variants or objects of their own; neither is in the objects list.
+The folding layout is unchecked: the patent's pivots, as read, lock the chair, so the back frame is taken off the arm rest and rests on a stop; the kite's equal lengths, the front pivot and the seat slope were chosen so the maker's sizes fold, not measured. The back lean is an estimate. The open height and depth that follow are shorter and deeper than the one vintage listing, which doesn't say where it measured. The folded thickness is from a search summary, and the tube is an estimate. The color sets are general knowledge. Vinyl tube chairs, with flat vinyl straps wrapped round the frame instead of woven webbing, aren't covered: vinyl has no row in the shared lists. Whether the folding chaise lounge and the web rocker are variants or objects of their own; neither is in the objects list.

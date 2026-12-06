@@ -318,9 +318,9 @@ The recipe is the [spun profile](../recipes/spun-profile.md), proposed 2026-12-0
 |---|---|---|
 | Diameter | 50 to 70 mm | 66.1 |
 | Height | 85 to 160 mm | 122.2 |
-| Neck top diameter | 48 mm to the body diameter | 52.4 |
-| Neck height | 0 to 20 mm | 18.3 |
-| Rim width | Fixed | About 3 |
+| Neck top diameter | 0.74 to 0.88 of the body diameter (draft 0.8) | 52.4, 0.79 |
+| Neck height | 8 to 20 mm; the flat top has none | 18.3 |
+| Rim width and height | Fixed | About 3 each |
 | Foot rise, dome depth | 0.15 and 0.16 of the body diameter | About 10, and 10.7 |
 | Lid depth below rim | 3 to 7 mm | 6 |
 
@@ -441,3 +441,46 @@ Also from the new proposed rules: rings counted on the outside from the foot's e
 7. **Ratio 0 and ratio 1 do work.** "As wide as the body" and "doesn't rise" are clearer as `{ratio: 1}` and `{ratio: 0}` than as numbers that only fit the anchor. Goes to: the template's sizes rule, as an example.
 
 Format 5, 2026-12-04: recipe line in fixed words.
+
+## 18. Revision from the second probe, 2026-12-05
+
+The probe's second round built draft 0.7 (`field-guide/probes/drink-can/report.md`): 8 variants, sealed and opened, crushed from the side. Draft 0.8 answers it under the rules agreed 2026-12-05: format 6, ranges that fit at every corner, must-haves seen from the hero angle.
+
+**The range corners, one by one.** The probe found 224 of 256 corners broken: 192 put the rim past the body, 64 left a flat ledge for a neck.
+
+| Corner | Why it broke | Now |
+|---|---|---|
+| Neck top at the body diameter | The rim adds 3 mm each side outside the neck top, so it stood 3 mm past the body | The neck top is a share of the body, 0.74 to 0.88. The rim's outside is the neck top plus 6 mm; at 0.88 that is at most the body (50 mm: 44 + 6 = 50; 70 mm: 61.6 + 6 = 67.6) |
+| Body diameter 50 | The neck top's fixed 48 to 52 was wider than the body allowed | Follows the body as a share, as above |
+| Neck height 0 | No neck to narrow in, so the body stepped in on a flat ledge | The range is 8 to 20. The flat top, the only can with no neck, drops the size with `without` and has a neck top as wide as the body |
+| Sleek and slim | They inherited the standard 52 mm neck top: rim 0.5 and 2.5 mm past the body | Their own shares, 0.88 and 0.86: rims 56 on 57 and 52 on 53 |
+| Pull ring | A 62 mm neck top put the rim 1 mm past the body | 0.88: a 58 mm neck top, rim 64. A 209 lid on a 211 body was necked in so the seam didn't stand out; the old 62 was an unchecked estimate |
+| Flat top | Rim 3 mm past the body | Kept on purpose: a 211 lid on a 211 body, like a food can, has its seam standing out. Said in the block and the prose |
+| Tab and opening on a small lid | Fixed sizes on a lid that now shrinks with the body | Shares of the neck top, from the standard can's 25, 16, 22 and 19 mm on its 52 mm neck top. Their top shares (0.48) are below what the probe fitted on a 48 mm lid (25 mm, 0.52) |
+| Pull ring's ring on the smallest lid | A 44 mm lid at body 50 | The ring lies behind the rivet with its front edge just over it, so it reaches about 19 mm back on a lid of 22 mm radius |
+| Pull ring's tear strip | The inherited 19 mm opening against a strip from the middle to the rim (31 mm) | Opening length 0.45 and width 0.38 of its neck top: 26 by 22 mm, ending near the rim. Its widest point stays inside the lid at every corner |
+| Lid below rim at 7 | Could it reach below the neck? | The neck is at least 8 mm and the rim 3 mm, so 7 mm stays inside the neck |
+| Height 85 with every size at its top | Foot rise up to 10.5, neck 20 and rim 3 leave a straight body of about 51 mm | Fine |
+
+**The other report items.**
+
+| # | Suggestion | Done |
+|---|---|---|
+| 1 | Rim inside the body | Done, above |
+| 2 | Narrow the ranges | Done with shares, so no sum is needed |
+| 3 | Early stay tab's lid design | `lid design: small oval opening` in its block. Format 6: the first choice is the default, so the pick now starts with the teardrop |
+| 4 | Rim height | 3 mm, the probe's guess, unchecked. The neck height's comment says it runs from the body's top to the neck's top |
+| 5 | Pull ring's opening and ring side | Done, above. The ring lies over the back half, opposite the strip, so it is pulled up and forward: unchecked, from memory of photos |
+| 6 | Steel bottom | Set up inside the bottom seam by the dome depth; the seam is as wide and tall as the rim. Said in the sizes' comments |
+| 7 | `without` takes a part's sizes | Format 6 lets `without` drop a size: the pull ring and flat top drop the stay tab's sizes, the flat top the opening's and the neck height |
+| 8 | Prose into the block | Opening place and what opening does to each lid are in the parts' phrases; tint zones in the tints list |
+| 9 | Opening and hole outlines | The punched holes are triangles in the block. The lid designs' outlines are the recipe page's: skipped |
+| 10, 11, 12 | Thin-part rule, recipe page for probes, damage reach | Shared lists, probe rules and the damage table: not this spec's. 12 is settled in the shared lists |
+
+**What the revision taught us** (proposed; the manager moves them):
+
+8. **A rim on a share keeps itself inside.** A seam that stands out by a fixed width fits only if what it sits on is a share of the body, with the share's top end at (smallest body − two seam widths) ÷ smallest body. Worth one line in the spun profile recipe, step 1. Goes to: the recipe page.
+9. **A pick can't be dropped.** The lid design means nothing on the pull ring and flat top, but `without` takes only sizes, parts and switches, so a YAML comment says "stay-tab lids only". Goes to: the template, `without` dropping a pick too.
+10. **Two variants can't share a change.** The pull ring and flat top write the same steel foot three times each, and the bottom seam went into comments rather than be written twice. A variant based on another variant, or a named group of changes, would fix it. Goes to: the template, when a third spec meets it.
+11. **Tints need their zones.** Naming a tint isn't enough for a builder; a phrase per tint saying what it covers, like a part's, moved the zones out of the prose. Goes to: the template, the tints line.
+12. **The block grows past 80 lines on a can with eight variants.** Draft 0.8's block is about 90 lines, from the steel variants' repeated foot and the parts' longer phrases. Goes to: the template's 80-line aim, as a note that variant-heavy specs run over.

@@ -113,3 +113,32 @@ No probe has built a fridge yet. This revision brings the spec to format 5, from
 14. **When a gap closes, look for its workaround.** The "freezer side" size existed only because a variant couldn't change a ratio. It became the side by side's own freezer door share. Goes to: the playbook, Revising a spec.
 15. **A tint zone needn't be a part.** The liner left the fixed details, since the recipe builds the inside, but it is still a tint. Goes to: the template, next to tints, if a second spec meets it.
 16. **Which door a damage takes is the spec's.** Snapped is a shared shape, but which door hangs depends on the object: the fridge's main door, the heaviest. Goes to: nowhere; Goes together already holds it.
+
+## Revision to format 6, 2026-12-05
+
+From the first probe (`field-guide/probes/refrigerator/report.md`) and the rules the owner agreed on 2026-12-05. Draft 0.3.
+
+| Change | What the spec now says |
+|---|---|
+| Handle length (report 1) | A share of the height, 0.227 (380 mm on the top freezer), from 0.1 to 0.25. The doors have no size of their own besides the freezer door's share, and the main door is what is left, so the handle can't be a share of the door it sits on. A share of the height moves with the doors, and staying under the freezer door's 0.3 keeps it inside the shortest door. The full-length pull takes its door's length |
+| Edge round (report 2) | Says which edges: the body's top edges and upright corners. The doors follow it in their outline and round their own front edge by at most half their thickness, so a 100 mm round on a 60 mm door builds |
+| Ice dispenser (report 4, 6) | In the block now: a share of the width (0.25) and height (0.2), a switch on the side by side (in the freezer door) and the French door (in the left main door), its middle at chest height. The other three variants drop its sizes with `without` |
+| Early single door (report 4, 5) | Fixes `handle: latch handle`, `shelves: wire` and `coil: on the back`, and drops `freezer door` with `without`. Its freezer box got a size in its phrase |
+| Picks | The first choice is the default (format 6): the bar handle now comes first, the latch only by era or the early single door |
+| Door open (report 6, 8) | `main door open at door angle`, with `door angle: {anchor: 90, range: [45, 130], unit: degrees}`; the French door's state opens both main doors |
+| Coil (report 8, 10) | A fixed detail, a see-through grid where the coil pick puts it, 0.7 of the width by 0.6 of the height on the back, inside the depth. The depth now says it runs from the back of the coil to the front of the handles |
+| Inside (report 7, 9) | Two crisper drawers side by side, three bins on each side door. Walls, shelves and the door backs are the panel box recipe's |
+| Snapped (report 16) | The main door's bottom hinge breaks and the door hangs from the top one |
+| Must-have 2 (report 3) | Stays: the recipe now darkens each door's edges, so the seam between stacked doors reads from the hero angle |
+
+Corner by corner. The probe broke 96 of 128 corners, from two sizes. Handle length at 1,000 mm passed the freezer door (360 to 609 mm): now at most 0.25 of the height against the freezer door's 0.3, it fits at every height, 300 to 508 mm on a 1,200 to 2,030 mm fridge. On the bottom freezer the freezer door is 0.4 and the main door about 0.5, so both fit; on the side by side both doors run nearly full height; on the French door's drawer the handle runs across, at most 508 mm on a drawer at least 550 mm wide. Edge round at 120 mm passed a 40 mm door's thickness: now the door's outline follows the round and its own front edge rounds by at most 20 mm, so every corner builds. 120 mm also fits under the shortest freezer door (360 mm) and half the narrowest width (275 mm). The ice dispenser, at most 0.3 of the width, fits the side by side's freezer door (0.42) and the French door's left door (0.5). Only the top freezer layout was range-tested by the probe; the others were reasoned here.
+
+Skipped report items: 3 (seam) and 12 (doors in one row hinge on the outer sides) are settled by the panel box recipe. 4 (handle stand-off and thickness), 11 (hinge covers) and 13 (toe grille) belong to the shared details, and handles now have defaults there; the handle's place is the recipe's. 7 (`without` for a size) and 14 (layout pattern) are the template's, and 7 is done in format 6. 15 is map part 3's, 17 the probe rules'.
+
+**What the revision taught us** (proposed; the manager moves them):
+
+17. **A part on a door with no size can't be a share of it.** The handle should be a share of its door, but only the freezer door has a size; the main door is what's left. A share of the height, held under the smallest door's share, does the same job. Goes to: the template's sizes rule, as the way to write it, or the panel box recipe, if it gave each door a worked-out size a share could name.
+18. **A size only some variants have repeats `without`.** The ice dispenser's sizes are shares, so they sit on the object, and three of five variants drop them. Letting a variant add a share of its own, not only an anchor in mm, would put them on the two variants that have it. Goes to: the template's variants rule and `tools/check.py`.
+19. **The edge round needs its edges named.** One round for the body's corners and another for the door's front edge are different things; the larger only fits the body. Goes to: the panel box recipe, step 3, since the range meets it too.
+20. **The coil wants a default size.** Every fridge, freezer and air conditioner will need one. A share of the back, like the handle's defaults, would save each spec two lines. Goes to: shared details, Condenser coil.
+21. **Variants that write sizes one per line make the block long.** The block is about 100 lines, over the aim of 80, mostly from five variants with sizes, layouts, picks and `without`. Nothing is written twice except the two variants' `without`. Goes to: the template, either a higher aim for a body with details, or variants allowed as one flow line when no phrase has a comma.

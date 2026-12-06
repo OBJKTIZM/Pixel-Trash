@@ -74,3 +74,44 @@ Paint cans come two ways. Plain cans are bare tinplate (B), with a paper label. 
 9. **The template shows no example of a budget exception.** The spec writes `triangles: [100, 400]`; the check accepts any exception. For the template: one example line, so specs write it the same way.
 
 Format 5, 2026-12-04: recipe line in fixed words.
+
+## Revision from the probe, 2026-12-05
+
+The Field Guide's probe built draft 0.2 (`field-guide/probes/paint-can/report.md`): gallon and quart, sealed and opened, crushed from the side. 384 of its 1,024 range corners couldn't be built, the paint left didn't show, and the bail was mostly guessed. Draft 0.3 moves to format 6 and takes the report's items aimed at the spec.
+
+**The range corners, one by one.**
+
+| Corner | Why it broke | Now |
+|---|---|---|
+| Lid on a narrow can (256 corners) | The lid was a share (0.935) but the seams fixed millimetres: under about 92 mm with a 3 mm seam, the seams took more than the lid left | Seam width is a share, 0.006 to 0.018 (1 to 3 mm on the gallon, the old range). The space inside the top seam is at least 0.964 of the diameter, always wider than the lid |
+| Grip on a small can (256) | A 100 mm grip on a 65 mm can | Grip length 0.36 to 0.55 of the diameter (60 to 92 mm on the gallon), always shorter than the bail's run across the front. Grip diameter is a share too, 0.09 to 0.15, so the smallest grip (6 mm) is still thicker than the thickest wire (4 mm) |
+| Ears on a small can | 30 mm ears on a 65 mm can | Ear width, height and depth are shares. Depth, from the body wall, is at least 0.024 against a seam of at most 0.018, so the ears always stand past the seams |
+| Bail's rest | Not given | Bail drop, 0.5 of the diameter. With the ears just under the top seam (about 0.85 of the diameter up on the squattest, smallest can), the bail's middle rests about 0.35 up, well above the bottom seam |
+| The band | 3.5 mm on the gallon, 1.5 on the quart | Half of (0.065 less two seam widths) of the diameter: 1.4 to 2.7% of the diameter. Under 2 mm on cans under about 100 mm, where it goes in the texture by the shared thin-part rule. Not a corner failure, so no size: a sum would be needed to hold it at 2 mm |
+| Lid groove depth | New | 4 to 8 mm, in a can at least 65 mm tall |
+| Paint left at every height | Hidden at tilt 30 | At tilt 60 the view reaches 1.73 × 0.84 = 1.45 times the diameter down, past the tallest can's floor (1.2) |
+
+Seam height (2 to 4), lid below seam (0 to 4) and bail wire (2 to 4) stay in millimetres: a rolled seam and a wire don't grow with the can. None of them meets another size at any corner.
+
+**The other report items.**
+
+| # | Suggestion | Done |
+|---|---|---|
+| 1 | Seam and grip as shares | Done, above |
+| 2 | The bail | Bent to follow the can, lying across the front, its middle resting on the body at the bail drop. The probe's five straight pieces were its guess; the spec doesn't fix the pieces |
+| 3 | Ears and diameter | Six-sided plates, the probe's guess; height a share; depth from the body wall. The diameter's comment says ears and bail stand past it |
+| 4 | Grip on the quart | The quart's `without` drops the grip and every bail, ear and grip size (format 6) |
+| 5 | Hero angle | Stored: turn 20, tilt 60, like the drink can. Checked above for the paint left, and in the prose for the must-haves |
+| 6 | The opened lid | Gone from the model; a lid nearby is the scene's, as with the bottle's cap. Its groove depth is a size |
+| 7 | Band, groove, inside wall | The band is a fixed detail, level with the lid; the groove is printed; the inside wall drops from the opening's edge, the ledge under the band left out (the probe's count shows it would break 400) |
+| 8 | Plated against painted, clean | In the label background's tint: a paper label stopping short of each seam, or print up to the seams |
+| 9 | The triangle reason | The probe's count: about 100 for bail, grip and ears on a can of about 216 |
+| 10, 11, 12 | Pivot, defaults, recipe page for probes | Settled in map part 3 (pivot measured at rest) and the template (format 6); the probe rules are not this spec's |
+
+**What the revision taught us** (proposed; the manager moves them):
+
+10. **On a can, almost every size is a share of the diameter.** Only what is made of the same sheet or wire at any size, the seam's height and the wire, stays in millimetres. Goes to: the spun profile recipe, step 1, as a note beside the drink can's rim lesson.
+11. **A minimum width can't be held by shares alone.** The band stays over 2 mm only if a sum is allowed; instead the thin-part rule takes over on small cans. Fine, as long as the must-have still reads as a printed ring. Goes to: this file only, unless a third spec meets it.
+12. **A stored hero angle can serve a pick, not only a must-have.** The paint left is a pick, yet it was invisible at the default angle; tilt 60 shows it and keeps the must-haves. Goes to: the template's exceptions line, as an example reason.
+13. **A loose part's own sizes matter once it is off.** The lid's groove only shows when the lid lies apart, so it needed a size the sealed can never shows. Goes to: this file only.
+

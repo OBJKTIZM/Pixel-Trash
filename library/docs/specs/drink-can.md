@@ -1,7 +1,7 @@
 ---
-format: 5
+format: 6
 name: Drink can
-status: draft 0.7, 2026-12-04
+status: draft 0.8, 2026-12-05
 reference: drink-can-reference.md
 also called: [soda can, pop can, beer can, tin can, tallboy]
 group: Packaging
@@ -20,62 +20,70 @@ shape:
   rings: 7
   sizes:                     # mm. The anchor is real, rounded to 1 mm. The range is where the generator may go
     body diameter:     {anchor: 66, range: [50, 70]}
-    height:            {anchor: 122, range: [85, 160]}
-    neck height:       {anchor: 18, range: [0, 20]}
-    neck top diameter: {anchor: 52, range: [48, body diameter]}
-    rim width:         {anchor: 3}
+    height:            {anchor: 122, range: [85, 160]}      # the base to the rim's top
+    neck height:       {anchor: 18, range: [8, 20]}         # the body's top to the neck's top, under the rim
+    neck top diameter: {ratio: 0.79, range: [0.74, 0.88], of: body diameter}   # just under the rim; the rim adds its width each side and stays inside the body
+    rim width:         {anchor: 3}                          # the rim, and the steel variants' bottom seam, stand out this far
+    rim height:        {anchor: 3}                          # both seams are this tall
     lid below rim:     {anchor: 6, range: [3, 7]}
-    tab length:        {anchor: 25, range: [22, 25]}
-    tab width:         {anchor: 16, range: [15, 19]}
-    opening width:     {anchor: 22, range: [20, 25]}
-    opening length:    {anchor: 19}
+    tab length:        {ratio: 0.48, range: [0.42, 0.48], of: neck top diameter}
+    tab width:         {ratio: 0.31, range: [0.29, 0.37], of: neck top diameter}
+    opening width:     {ratio: 0.42, range: [0.38, 0.48], of: neck top diameter}
+    opening length:    {ratio: 0.37, of: neck top diameter}
     foot diameter:     {ratio: 0.73, of: body diameter}
     foot rise:         {ratio: 0.15, of: body diameter}
-    dome depth:        {ratio: 0.16, of: body diameter}
+    dome depth:        {ratio: 0.16, of: body diameter}     # how far the bottom is set up inside the foot, or inside the bottom seam on steel
   loose parts: []
   fixed details:
-    - stay tab, riveted at the lid's middle, its nose over the opening
+    - stay tab, riveted at the lid's middle, long side front to back, nose to the front; opened, it lies back down nearly flat
+    - opening, printed on the lid's front half, from under the tab's nose to near the rim; sealed a score line, opened pushed in
 
 variants:                    # each one writes only what differs from the object
   standard 12 oz: {era: late 1990s to now}
   330 ml:         {height: 115, era: late 1990s to now}
-  sleek 12 oz:    {body diameter: 57, height: 155, era: 2000s to now}
+  sleek 12 oz:    {body diameter: 57, height: 155, neck top diameter: {ratio: 0.88}, era: 2000s to now}
   tall 16 oz:     {height: 157, era: 1980s to now}
-  slim 250 ml:    {body diameter: 53, height: 134, era: 1990s to now}
-  early stay tab: {neck top diameter: 57, era: about 1975 to 2000}
+  slim 250 ml:    {body diameter: 53, height: 134, neck top diameter: {ratio: 0.86}, era: 1990s to now}
+  early stay tab: {neck top diameter: {ratio: 0.86}, lid design: small oval opening, era: about 1975 to 2000}
   pull ring:
     era: about 1965 to late 1970s
     material: steel
-    neck top diameter: 62
+    neck top diameter: {ratio: 0.88}
+    opening width: {ratio: 0.38}
+    opening length: {ratio: 0.45}
     foot diameter: {ratio: 1}
     foot rise: {ratio: 0}
     dome depth: {ratio: 0.09}
     ring diameter: {anchor: 22}
     ring hole: {anchor: 16}
-    without: [stay tab]
+    without: [stay tab, opening, tab length, tab width]
     loose parts:
-      - pull ring, riveted to the nose of the tear strip at the lid's middle
+      - pull ring, riveted at the lid's middle, lying flat over the back half, its front edge just over the rivet; gone when opened
+    fixed details:
+      - tear strip, scored on the lid's front half from the rivet to near the rim; opened, it is gone and leaves the opening
   flat top:
     era: about 1935 to early 1960s
     material: steel
-    neck height: 0
-    neck top diameter: {ratio: 1, of: body diameter}
+    neck top diameter: {ratio: 1}   # the top seam stands past the body by the rim width, as on a food can
     foot diameter: {ratio: 1}
     foot rise: {ratio: 0}
     dome depth: {ratio: 0.09}
     punched hole width: {anchor: 15}
     punched hole length: {anchor: 12}
-    without: [stay tab]
+    without: [stay tab, opening, neck height, tab length, tab width, opening width, opening length]
     fixed details:
-      - punched holes, two, at the front and back of the lid against the rim, only when opened
+      - punched holes, two triangles pointing in, at the front and back of the lid against the rim, only when opened
 each variant: [sealed, opened]
 
 picks:
-  lid design: small oval opening, teardrop opening, or wide pear-shaped mouth
+  lid design: teardrop opening, wide pear-shaped mouth, or small oval opening   # stay-tab lids only
 switches: []
 
 damage: [dented, crushed from the side, crushed end-on, flattened, torn, shot]
-tints: [label background, lid, tab]
+tints:
+  - label background, the label's ground, the shoulder and the neck
+  - lid, the rim and the lid
+  - tab, the stay tab or pull ring
 labels: true
 
 exceptions:
@@ -94,28 +102,26 @@ A sealed metal cylinder for one serving of soda or beer, printed all the way rou
 2. A rim at the top with the lid set below it. Modern cans narrow before the rim.
 3. A tab or ring on the lid, and its opening.
 
-The flat top overrides 2 and 3: a flat lid as wide as the body, and two punched holes when opened.
+All three show from the stored hero angle at arm's length; the probe saw the tab and opening over the rim at that tilt. The flat top overrides 2 and 3: a flat lid as wide as the body, and two punched holes when opened. The back hole shows whole from the hero angle; the front rim hides part of the front one.
 
 ## Shape
 
 The seven rings, from the bottom: the foot's edge, the top of the foot's curve, the body's bottom, the body's top, the shoulder's curve, the neck's top and the rim's top. The foot rises and widens from the foot's edge to the body. Inside the foot, the bottom is domed up.
 
-The neck top diameter is measured at the top of the neck, just under the rim. The rim stands out from it by the rim width all round, and from above it reads as a flat ring of that width. The lid sits below the rim's top, inside the neck top.
+The rim sits on the neck's top. It stands out from the neck top by the rim width all round and is as tall as its rim height, so from above it reads as a flat ring. The neck top is a share of the body, and its range keeps the rim's outside no wider than the body at every size. The lid sits below the rim's top, inside the neck top. The tab and the opening are shares of the neck top, so they always fit on the lid.
 
-The stay tab lies flat on the lid, its long side front to back. The opening sits between the rivet and the rim, on the front side. Front is the label's middle, so the tab's nose and the opening face it too. The pull ring's tear strip starts at the lid's middle and runs to the rim, on the same side.
+The stay tab's nose covers the near end of the opening, as on a real can; the rest of the opening shows.
 
-The two steel variants have a seamed bottom, like their lid: the foot is as wide as the body and doesn't rise, and the bottom sits a little below the bottom seam instead of domed up.
+The steel variants have no foot: the bottom is a seam like the rim, and the bottom is set up inside it. The flat top has no neck, so its top seam stands out past the body by the rim width, as a food can's does; it is the only can whose rim is wider than its body. The pull ring's neck top keeps its rim inside the body.
 
-The label covers the straight body only, from the body's bottom to its top. The shoulder and neck take the label background's tint. The rim and lid take the lid's tint, and the tab its own. The foot and bottom are bare metal and take no tint.
+The label covers the straight body only, from the body's bottom to its top. The foot and bottom are bare metal and take no tint.
 
-The lid design sets the opening's shape and the beads pressed into the lid. It doesn't change sizes.
+The lid design sets the opening's shape and the beads pressed into the lid, on stay-tab lids. It doesn't change sizes.
 
 ## Goes together
 
-- The small oval opening is the early stay tab's lid design. Cans from the late 1990s on pick the teardrop opening or the wide mouth.
-- An opened stay-tab can keeps its tab. It lies back down nearly flat, and the opening is pushed in under its nose.
-- An opened pull ring can has lost its ring and strip. An opened flat top has its two punched holes; a sealed one has none.
-- A flattened can looks the same sealed or opened.
+- Cans from the late 1990s on pick the teardrop opening or the wide mouth. The early stay tab takes the small oval.
+- An opened pull ring can has lost its ring and strip. A flattened can looks the same sealed or opened.
 
 ## References
 
@@ -127,4 +133,4 @@ Hero angle. At the default tilt, the front of the rim hides the near side of the
 
 ## Open
 
-Dates of the old variants. Which era is "now" in the setting. Whether a twisted-off tab is its own find. Labels as their own axis. Unchecked estimates: the early stay tab's neck top, the foot rise, the rim width, the steel variants' bottom, the pull ring's size and the punched holes.
+Dates of the old variants. Which era is "now" in the setting. Whether a twisted-off tab is its own find. Labels as their own axis. Unchecked estimates: the neck top shares of the sleek, slim, early stay tab and pull ring, the rim width and height, the tab and opening as shares of the neck top, the shortest neck, the foot rise, the steel variants' bottom, the pull ring's ring, strip and where the ring lies, and the punched holes.

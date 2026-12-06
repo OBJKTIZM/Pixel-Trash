@@ -33,7 +33,7 @@ Box sizes are measured inside the box, length by width by height, as the trade d
 
 ## Sources
 
-- A. FEFCO Codes of Designs: https://www.fefco.org/sites/default/files/documents/FEFCO_Codes_of_Designs.pdf
+- A. FEFCO Codes of Designs (FEFCO 0201 is the style the spec calls regular slotted): https://www.fefco.org/sites/default/files/documents/FEFCO_Codes_of_Designs.pdf
 - B. Fibre Box Association, box styles basics: https://www.iopp.org/files/Fibrebox_Association_Box-Styles_Basics.pdf
 - C. U-Haul, "Buying Boxes for Moving: A Complete Guide": https://www.uhaul.com/Tips/Packing/Buying-Boxes-for-Moving-A-Complete-Guide-26929
 - D. A retailer listing of a single-wall B-flute 0201 box: https://www.renubox.com/p/0201-305x215x200mm-b-bruin-nieuw/
@@ -62,3 +62,28 @@ The Field Guide built 18 boxes from draft 0.1 and listed 15 guesses. Draft 0.2 a
 
 
 Format 5, 2026-12-04: recipe line in fixed words.
+
+## Revision to format 6, 2026-12-05
+
+From the second probe (`field-guide/probes/cardboard-box/report.md`) and the rules the owner agreed on 2026-12-05. Draft 0.5.
+
+| Change | What the spec now says |
+|---|---|
+| Recipe line | `{name: folded sheet, style: regular slotted}`, in the style words agreed 2026-12-05. The trade code, FEFCO 0201, stays here and on the recipe page |
+| Handle holes (report 1, the 32 broken corners) | The hole's length is a share of the width, 0.195 (89 mm on the medium box), and its height a share of its length, 0.28 (25 mm). A hole can't outgrow its wall: its length plus twice its height is at most 0.45 of the width, inside the recipe's fit rule at every corner. The small moving box sets 0.25 (80 mm) and the appliance box 0.12 (104 mm), so their holes stay hand-sized, inside the old 76 to 114 mm. The drop stays in mm, 51 to 76, so the hole sits under the tape's 50 mm run on every box; a wall too low for drop plus hole leaves the hole out, by the recipe |
+| Handle holes as a detail | Format 6 starts switches off, so the holes moved from the switches to the fixed details, and the small shipping box keeps `without: [handle holes]` |
+| Tape (report 5 and 7) | The tape switch went: the taped shut state brings the tape, and the recipe says it is printed, runs 50 mm down each wall and stays off open and flat states. Tape is a fixed detail, across each shut end's seam |
+| Flap angle | `flap angle: {anchor: 110, range: [95, 160], unit: degrees}`, from shut, and the state is `flaps open at flap angle` |
+| Must-haves (report 6) | The glued strip, on a back corner, didn't show from the hero angle, so it is a detail. Must-haves are now the plain brown box with sharp folds, and the seam with its tape or the flaps standing open. The handle hole is a third on the variants that have it |
+| Left to the recipe | The long walls one board taller under the long flaps (report 2), the flat sheet's sizes, faces and slots (3, 4), the tape run (5), the glued strip's width and corner (6) and the label frame (8) are on the folded sheet page now, so the spec's prose about the flat sheet and flap length went |
+
+Corner by corner (report: a box 100 mm wide can't take a 114 mm hole): at the narrowest box, 100 mm, the hole is 12 to 25 mm long and 2 to 10 mm tall, a finger slot, so it fits. At the widest, 1,000 mm, it is 120 to 250 mm long and at most 100 mm tall, well inside the wall. At the lowest height, 50 mm, the drop alone (51 mm) passes the wall, so the recipe leaves the hole out, as the probe guessed (guess 7). The other sizes broke no corners in the probe.
+
+Skipped report items: 9 (the thin-part rule) and 11 (how far sagged goes) are settled in the shared lists; 10 (texture layout, wave, fold lines) is on the recipe page.
+
+**What the revision taught us** (proposed; the manager moves them):
+
+13. **A share keeps a hole on its wall, but not hand-sized.** As a share of the width, a handle hole never outgrows its wall, but on a narrow box it shrinks to a finger slot, and on a wide one it grows past a hand. Variants with real sizes set their own share. Goes to: the template's sizes rule, as a note that a share can need a variant's own share where the real part has a fixed size, like a hand hole or a handle grip. Proposed.
+14. **Switches starting off turn a common feature into a fixed detail.** Under format 5 the holes were an object switch that one variant took away. With switches off by default, a feature most variants have is a fixed detail, and the variants without it use `without`. Lesson 6 still holds, in the new form. Goes to: the template's Switches rule, as an example. Proposed.
+15. **A state can bring a detail.** The tape belongs to the taped shut state, so a tape switch either repeated the state or contradicted it. Goes to: the template's Switches rule: a switch is never what a state already says. Proposed.
+16. **Once the recipe page exists, the spec's prose shrinks.** The flat sheet, the flap length and the closing of the long sides were three paragraphs of the spec; the folded sheet page holds them for every style. Goes to: nowhere; the playbook already says not to repeat the recipe.

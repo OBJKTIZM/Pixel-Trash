@@ -77,3 +77,47 @@ Draft 0.2. No probe report; the owner approved four changes: the format 5 recipe
 10. **Loosen undoes tamp.** From a tamped first lump, the recipe's loosen move gives exactly what the spec called loose and rounded: thicker, shorter, the sand settled at the closed end. The moves work in both directions, so a spec can start from whichever lump is most common. Reference only.
 11. **The first lump's name can sound like a move.** "Laid and tamped" is the filled sizes, not the tamp move applied to them; a builder that reads "tamped" as a move would flatten the bag twice. The trash bag has the same question with no clash in the words (its lesson 9). Proposed for the soft lump page, step 3: the first lump is never a move, whatever its name says.
 12. **A lying, tied bag's outline is body plus neck too.** The tied neck lies on the ground beyond the end, so the hessian bag is about 671 mm long (503 plus 168), while the check reads 503. Medium either way. Same proposal as the trash bag's lesson 10.
+
+## Revision 0.3, 2026-12-05: probe report and format 6
+
+Draft 0.3. From the probe report (`field-guide/probes/sandbag/report.md`, built from draft 0.2) and the rules the owner agreed on 2026-12-05: format 6, ranges that fit at every corner, must-haves that show from the hero angle, and facts in the block.
+
+**The girth** (report suggestion 2, one of the top two). The prose said the bag's girth, twice the flat width, wraps the filled block: 712 mm for the 14 in bag. Built to the filled width and height with the recipe's edges rounded by half the height, the probe measured 637 mm. Worked by hand: a block 249 wide and 117 mm high with fully rounded sides goes round 2 × 249 + (π − 2) × 117 ≈ 633 mm, about 0.9 of the cloth. Reaching 712 needs corners of about 12 mm, a hard brick. The sentence gave, not the sizes: the filled width and height still agree with the flood guide (F), and the cloth is now said to wrap the block a little loose, the slack gathering in creases along the top edges. That also gives must-have 3 something that can show at 2 m.
+
+**The range corner** (suggestion 3; the corner that failed). Flat width 460 with flat length 560 gave a nearly square bag with too little cloth. Bags keep about the same width (14 in on both the woven and the hessian bag) and differ in length, so the flat length is now a share of the flat width, from 1.7 to 2.4. Worked by hand with the probe's own fit rules (guess 20): the cloth must cover the filled length, the neck and the height for both ends, 0.6 + 0.2 of the length plus 0.33 of the width, which fits whenever the length is at least 1.65 widths; a long side, filled length at least 1.2 filled widths, needs only 1.4. The width's top came down from 460 to 432 (17 in), the largest common size (B); 460 was a guess.
+
+| Flat width | Length share | Flat length | Filled length × width × height | Neck | Cloth needed |
+|---|---|---|---|---|---|
+| 300 | 1.7 | 510 | 306 × 210 × 99 | 102 | 507 |
+| 300 | 2.4 | 720 | 432 × 210 × 99 | 144 | 675 |
+| 432 | 1.7 | 734 | 441 × 302 × 143 | 147 | 730 |
+| 432 | 2.4 | 1037 | 622 × 302 × 143 | 207 | 972 |
+
+The shares come from the sources: 660 / 356 = 1.854 for the woven bag (A) and 838 / 356 = 2.354 for the hessian bag (D, unchecked). 17 × 32 in (B) is 1.88. The top, 2.4, leaves out the one surviving bag of about 13 × 35 in (2.69), which would make a long sausage at the widest; the bottom keeps a margin over the fit limit. The flat length now runs 510 to 1037 mm, against 560 to 900 before; the long end is the price of tying it to the width, and is unchecked.
+
+**The seam** (suggestion 4). The neck is at +X so the hero angle shows it, which turns the seamed end away; no single angle shows both ends well. The seam is now a printed detail, and must-have 2 asks only for the square end, which shows in the outline.
+
+**Cord, spill and sand** (suggestion 5). `tie cord thickness` is 4 mm (2 to 6), unchecked, general knowledge of built-in poly ties and hessian twine; under the shared lists' 6 mm at 2 m, so it is printed, as the probe did. The spill is two shares of the filled body, at the probe's guesses (13): about half the filled length and a third of the filled height; ranges unchecked. `sand` joined the tints, and the cord's colors are named (the probe guessed green and pale, guess 16).
+
+**Torn and shot** (suggestion 6). One line each: torn splits the weave along the top near the front edge, over about half the body; shot makes three to five small holes in the front face, each with a sand streak printed below, since the probe's 15 mm holes read mainly through the sand.
+
+**The weave and must-have 3** (suggestion 8). One screen pixel is about 2 mm at 2 m, so a real weave can't read, and threads drawn 9 mm apart nearly vanished on white. Rather than draw the weave coarser than life, must-have 3 is now matte cloth with creases, and the weave is a detail.
+
+**Lying flat** (suggestion 9). Must-have 1 now says lying flat, a long side to the front, as the recipe's step 2 builds it.
+
+**Melted.** The shared table's melted goes under half the height with no holes. A sack of sand keeps its shape, so the spec gives its own: it sinks only a little, with fused, beaded holes, as the probe built it (93 from 117 mm). Woven plastic only, since fabric burns; the block can't drop a damage from one variant, so the materials table decides.
+
+**Into the block.** Filled takes the picks and empty takes neither: now in the empty state's phrase. The colors by variant moved into the tints.
+
+**Format 6 defaults.** The first lump, laid and tamped, and the first closure, tied with its cord, are the defaults, as before. The sand spill starts off. No angle sizes and no `without` were needed.
+
+**Dropped from Open:** the empty state's outline (the template's known limit, settled) and woven plastic as a proposed material (agreed 2026-12-04).
+
+**Skipped from the report:** suggestion 1, whether probes read recipe pages, for the probe rules; 7, how crumpled the empty sack is, which the recipe now answers (step 7); 10, a damage that fits only some materials, for the template (lesson 16 below); 11 and 12, for the probe tools; and 13, whether the pivot includes the neck, for the recipe and map part 3, whose pivot rule (closed and at rest) now covers the bag, though not by name.
+
+13. **A girth worked out for a square block doesn't fit a rounded one.** Once the recipe rounds a lying bag's edges by half its height, a cloth of twice the flat width is about a tenth too long for the source's filled sizes. Keep the sizes from the source and let the slack become creases. Proposed for the soft lump page, step 2: the cloth needn't be taut; slack goes into creases at the top edges.
+14. **Both bags keep their width and vary in length.** The flat length as a share of the flat width fixed both bags' corners. Proposed for the soft lump page, step 1, the same as the trash bag's lesson 13: standing, at least about 1; lying, at least about 1.7.
+15. **A lying sack shows only one end from the hero angle.** Whatever sits on the far end is a detail. Reference only: the map's must-have rule already says so.
+16. **A variant can't drop a damage.** `without` takes sizes, parts, details and switches, so melted stays listed for the hessian bag and the materials table keeps it unmelted. Proposed for the template: `without` may name a damage too.
+17. **Melted depends on what's inside.** Trash slumps when its bag melts; sand holds its shape. The shared table's "under half the height, no holes" fits only the first. Proposed for the shared lists: say melted on a filled sack keeps the contents' shape, or leave it to each spec. It also meets the recipe's step 7 "beaded holes" against the table's "no holes" (the trash bag's lesson 15).
+18. **A must-have that can't read at the judging distance is a detail,** even when it is what the object is made of. Drawing the weave coarser than life was the other choice; creases read better and stay true. Reference only.

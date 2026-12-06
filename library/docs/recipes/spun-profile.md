@@ -28,7 +28,7 @@ The recipe reads only the spec's facts block, the [shared lists](../shared-lists
 
 ## Steps
 
-1. **Sizes.** Take the variant's sizes, work out the shares, and check that the parts fit, as the template asks of ranges. The outline's longest side gives the size class, and the class gives the number of sides, the triangle budget and the texture size.
+1. **Sizes.** Take the variant's sizes, work out the shares, and check that the parts fit, as the template asks of ranges. The outline's longest side gives the size class, and the class gives the number of sides, the triangle budget and the texture size. On a can almost every size is a share of the body's diameter. A seam or rim of fixed width fits only where the share it sits on is capped: at most the smallest body less two seams, over the smallest body. *Proposed 2026-12-05, from the spec revisions.*
 2. **Profile.** Lay the rings from the bottom edge to the top, each at its height and radius, as the spec's Shape prose names them. Where a ring marks a curve, like a shoulder or a foot, and the spec doesn't place it, it sits halfway up the curve and three quarters of the way out from the narrow end to the wide end, so the curve bulges out a little (a proposed default, from the probes' guesses). A spec overrides it only when it must, as the bottle's long and sloped shoulder does: nearly a straight cone. The bottom comes from the sizes: a domed foot, a flat seamed bottom, a rounded foot, or nothing at all on an open shell.
 3. **Spin.** Turn the profile round the axis with one number of sides from bottom to top, so every ring joins. Where an inside is seen, spin it too, one wall in: glass, a shell open at the bottom, an opened can with a wide mouth.
 4. **Top.** One of four, named in the spec's `recipe` line:
@@ -44,7 +44,7 @@ The recipe reads only the spec's facts block, the [shared lists](../shared-lists
    - **Teardrop opening:** narrow at the rivet end, widening toward the rim.
    - **Wide pear-shaped mouth:** a large opening, narrow by the rivet and broad along the rim, for drinking straight from the can.
 5. **Details.** Build each part and detail as its own small piece, where its phrase puts it: a tab, a pull ring, labels on glass, a bail through two ears. Flutes, seams' grooves and beads go in the normal map, not the mesh. A thin wire, like the bail, is bent along a path rather than spun: the one step this recipe borrows, from the tube frame.
-6. **Texture layout.** Unwrap the straight body into a strip whose middle faces the front, and give it the top half of the sheet, where the label goes. Everything else, rings, top, bottom and small parts, shares the bottom half. Every damage keeps this layout.
+6. **Texture layout.** Unwrap the straight body into a strip whose middle faces the front, and give it the top half of the sheet, where the label goes. Everything else, rings, top, bottom and small parts, shares the bottom half. Where the label faces up, like a bottle cap's, the top takes the top half instead and the body shares the rest (agreed 2026-12-05, from the probe reports). Every damage keeps this layout.
 7. **Damage.** Only after the whole model is built: move its points, adding rings where a bend needs them, and keep every piece on its spot of the sheet. A damage that breaks a piece off, like a snapped neck, shows its broken faces on the spot kept for broken edges. How far each damage goes is in the spec's Goes together.
 
 ## Measurements
@@ -70,4 +70,4 @@ The rules in [map part 3](../map.md#3-specs) and the [shared lists](../shared-li
 - **The lid designs' shapes,** until a source or a photo checks them.
 - **How a generator picks a version** inside the ranges.
 - **How a prompt is put together** from a spec and this page.
-- Liquid in a bottle, looks, and how far each damage goes, all open where they live.
+- Liquid in a bottle and looks, open where they live. How far each damage goes is in the shared lists.

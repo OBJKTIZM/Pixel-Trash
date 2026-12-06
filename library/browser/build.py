@@ -104,12 +104,15 @@ def for_browser(spec, text, check, shared):
             size_rows.append([capital(name), standard, f"{number(size.ratio)} of {size.of}"])
         else:
             span = f"{number(end(size.range[0]))} to {number(end(size.range[1]))}" if size.range else ""
-            size_rows.append([capital(name), number(size.anchor), span])
+            label = capital(name) + (", degrees" if size.unit == "degrees" else "")   # an angle (format 6)
+            size_rows.append([label, number(size.anchor), span])
 
     # Variants: each is the object's sizes with its own changes on top. It shows its longest side.
     variant_rows = []
     for name, changes in (spec.variants or {"standard": {}}).items():
         merged = {**anchors, **{key: value for key, value in changes.items() if key in sizes and isinstance(value, (int, float))}}
+        for dropped in changes.get("without", []):   # a variant can drop a size (format 6)
+            merged.pop(dropped, None)
         longest = round(check.outline_longest(sizes, merged))   # the outline only, as the check works it out
         era = changes.get("era", spec.tags.era) or ""
         variant_rows.append([capital(name), f"{number(longest)} mm" if longest else "", capital(era)])

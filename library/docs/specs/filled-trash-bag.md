@@ -1,7 +1,7 @@
 ---
-format: 5
+format: 6
 name: Filled trash bag
-status: draft 0.2, 2026-12-04
+status: draft 0.3, 2026-12-05
 reference: filled-trash-bag-reference.md
 also called: [garbage bag, trash sack, garbage sack, bin bag, bin liner, refuse sack, kitchen bag, contractor bag]
 group: Debris
@@ -19,28 +19,33 @@ shape:
   recipe: {name: soft lump, rests: standing}
   sizes:                     # mm. Flat sizes are the empty bag laid flat, as sold. Filled sizes are the full bag standing, body only, and are estimates
     flat width:    {anchor: 610, range: [430, 965], outline: false}
-    flat length:   {anchor: 686, range: [430, 1470], outline: false}
+    flat length:   {ratio: 1.125, range: [1.05, 1.55], of: flat width, outline: false}   # never shorter than the width, so the film reaches under the bottom and up to the neck
     filled height: {ratio: 0.6, of: flat length}
     filled width:  {ratio: 0.75, of: flat width}
     filled depth:  {ratio: 0.5, of: flat width}
     neck:          {ratio: 0.15, of: flat length}
+    corner reach:  {ratio: 0.125, range: [0.08, 0.2], of: filled width}   # how far the corner pressing out pokes past the body
   loose parts: []
-  fixed details:
-    - knot, closing the top of the neck
+  fixed details: []
 
 variants:                    # each one writes only what differs from the object
   kitchen bag 13 gal:    {}
-  large bag 33 gal:      {flat width: 838, flat length: 991}
-  contractor bag 42 gal: {flat width: 838, flat length: 1219}
-each variant: [tied, open]
+  large bag 33 gal:      {flat width: 838, flat length: {ratio: 1.183}}
+  contractor bag 42 gal: {flat width: 838, flat length: {ratio: 1.455}, closure: knotted}
+each variant:
+  - tied
+  - open, with no closure and no knot
 
 picks:
   lump: full and round, press out, slump, or overstuff
-  closure: drawstring tied in a bow, flaps knotted, or twist tie
-switches: [corner pressing out]
+  closure: drawstring tied in a bow, knotted, or twist tie
+switches:
+  - corner pressing out, with press out only; one sharp point on the right side (+X) at the widest point, out by the corner reach, so it may pass the filled width
 
 damage: [torn, flattened, melted]
-tints: [film, drawstring]
+tints:
+  - film, black; also white or gray on kitchen bags, and dark green on large bags
+  - tie, the drawstring or twist tie, red, white, yellow or green
 labels: false
 
 exceptions: {}
@@ -55,23 +60,30 @@ A thin plastic bag stuffed with household trash and tied at the top. When collec
 ## Must-haves
 
 1. A soft, rounded lump that sits slumped on the ground.
-2. A gathered neck at the top, closed by a knot or a tied drawstring.
-3. Thin, shiny film pulled into folds and creases, with the shapes of what's inside pressing through.
+2. A gathered neck at the top, closed by a drawstring bow, a knot or a twist tie.
+3. Thin, shiny film drawn into folds that run down from the neck.
+
+All three show from the default hero angle at 2 m on the tied bag, as the probe found. The open state overrides the second: no closure, and the neck folded down round a wide, shallow mouth with a dark inside. The recipe builds that mouth shallow and opened toward the camera, so its floor shows from the default hero angle; the probe's deeper mouth hid behind its own front edge.
+
+The shapes of what's inside pressing through are not a must-have. The first lump is smooth, and those shapes belong to the press out lump.
 
 ## Shape
 
-This is an irregular object: it varies by a few lumps, not by many sizes. It stands, neck up. The flat sizes are the real ones, the bag as sold. The filled sizes follow from them and measure the body only; the neck stands above it. A full bag's girth is about twice its flat width, so it ends up a little wider than deep. The length loses the rounding under the bottom and the neck at the top.
+This is an irregular object: it varies by a few lumps, not by many sizes. It stands, neck up. The flat sizes are the real ones, the bag as sold. The flat length is a share of the flat width and never shorter than it: a bag wider than it is long has too little film to reach under the bottom, up the side and into the neck. The filled sizes follow from the flat ones and measure the body only; the neck stands above it. A full bag ends up a little wider than deep.
 
-The lump pick says how full and how even the bag is. Full and round is the first lump, the one the filled sizes measure, so it is not a move: a smooth, heavy teardrop. The others are the recipe's moves from it: press out for boxes and bottles pushing on the film, slump for a bag half full, overstuff for one stretched tight and shiny and only just tied.
+The lump pick says how full and how even the bag is. Full and round is the first lump, the one the filled sizes measure, so it is not a move: a smooth, heavy teardrop with folds but no shapes showing. The others are the recipe's moves from it: press out for boxes and bottles pushing on the film, slump for a bag half full, overstuff for one stretched tight and shiny and only just tied.
+
+The corner pressing out is one hard thing inside, like a box's corner, poking the film out into a sharp point. It sits on the side the hero angle turns toward, so it shows in the outline, and it may reach past the filled width.
 
 Contents are not modeled. Spilled trash round a torn bag is made by the pile builder from library objects.
 
 ## Goes together
 
-- Tied takes the closure pick. Open takes none.
-- Drawstring is a kitchen or large bag. Contractor bags close with knotted flaps or a twist tie.
-- Contractor bags are usually black; kitchen bags are white, gray or black; large bags black or dark green. A drawstring tint is often red, white or yellow.
-- Corner pressing out goes with press out.
+- The closure pick alone decides what closes the neck, so a bag has a knot only when it is knotted, and an open bag has no closure at all.
+- Drawstring bags are kitchen and large bags. The contractor bag is knotted: a twist tie is real on it too, but a variant can't yet narrow a pick to two choices.
+- Torn is a ragged split, not a clean cut, low on the front right where the load pulls, with a flap of film hanging by one end and the dark inside behind it.
+- Flattened lays the neck and its closure out toward the front, so the bag still reads as a bag and not a puddle.
+- Melted keeps the neck and its closure, shrunk, standing above the spread skirt, for the same reason.
 
 ## References
 
@@ -79,8 +91,8 @@ To add: a row of full bags on a curb, a slumped half-full bag, and a bag torn op
 
 ## Exceptions
 
-None. Every variant is medium; the class comes from the filled sizes, since the flat sizes are not the outline.
+None. Every variant is medium.
 
 ## Open
 
-The filled sizes and the neck are estimates, unchecked. Whether the drawstring pick needs its own era. Whether the "filled clear bag" in the catalog is its own object, or a see-through look on this one, since its contents show. Whether the "leaf bag" is a variant here, when it is plastic, or another object, when it is a paper sack with a flat bottom. Whether the open state's printed mouth reads from above, where you can look into it; a probe should check.
+The filled sizes, the neck, the flat length's shares and the corner reach are estimates, unchecked. Whether the drawstring needs its own era. A twist tie on the contractor bag, once a variant can narrow a pick to two choices. Whether the "filled clear bag" in the catalog is its own object, or a see-through look on this one, since its contents show. Whether the "leaf bag" is a variant here, when it is plastic, or another object, when it is a paper sack with a flat bottom. On black film the open mouth's printed floor is only a little darker than the film round it, so the folded-down rim's shape has to tell it from a tied bag; the re-probe should check.

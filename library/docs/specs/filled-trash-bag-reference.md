@@ -69,3 +69,41 @@ A rough volume check for the kitchen bag: a body 412 high, 458 wide and 305 mm d
 10. **The outline of a standing bag is body plus neck, but the check takes the longest single size.** With the neck outside the filled sizes, a standing contractor bag is about 914 mm tall (731 plus 183), while the check reads 731. It stays medium either way, but a bag near a class edge would be judged short. Proposed for the soft lump page, step 1, and the check: standing, the outline height is the filled height plus the neck.
 11. **The knot is written twice, in a way.** The closure pick decides the knot (bow, knotted flaps or twist tie), and the fixed details also list a knot, because the recipe page reads the knot from the parts and details. Kept both. Proposed for the soft lump page: say whether the closure pick makes the knot, so a spec needn't list it.
 12. **Dropping what the recipe holds cut the prose by about a tenth; the block stayed the same length.** Most of the shrinking was in the lump descriptions. Reference only.
+
+## Revision 0.3, 2026-12-05: probe report and format 6
+
+Draft 0.3. From the probe report (`field-guide/probes/filled-trash-bag/report.md`, built from draft 0.2) and the rules the owner agreed on 2026-12-05: format 6, ranges that fit at every corner, must-haves that show from the hero angle, and facts in the block.
+
+**The open state** (report suggestion 1, one of the top two). The probe stood the open neck at its full length, with the mouth's floor a bit over halfway down. From the hero angle the front edge hid the floor (29 px seen), and the bag looked like a tied one with a frill. A shallower mouth showed about 16 times as much (475 px). The recipe now builds the open neck folded down round a shallow mouth that shows from the hero angle, so the spec only names the state and says it has no closure. The Open item on whether the mouth reads left. One catch stays open: on black film the printed floor is only a little darker than the film round it (61 against 75 on the probe's 0 to 255 scale, shallow mouth), so on a black bag the rim's shape does most of the work.
+
+**The knot** (suggestion 2, the other top one). The fixed detail `knot` is gone. The closure pick alone decides what closes the neck, and the open state says it has no closure and no knot. This also settles lesson 11.
+
+**Goes together, into the block** (suggestions 3 and 4 of What failed). The contractor bag fixes its closure to knotted, so a builder can't give it a drawstring. The tints now carry the colors, by variant where they differ. The corner switch's phrase says it goes with press out only. Lost on the way: a twist tie on a contractor bag, since a variant can fix a pick to one choice but not narrow it to two. The template half of suggestion 3 is the manager's.
+
+**The corner** (suggestion 6). A new size, `corner reach`, a share of the filled width, at the probe's 0.125 (guess 10); its range is a guess, unchecked. The switch's phrase says where: on the right side (+X) at the widest point, the side the hero angle turns toward, so it shows in the outline. It may pass the filled width. The point is one hard thing inside, like a box corner.
+
+**The range corner** (suggestion 4; the one corner that failed). A bag 965 mm wide and 430 mm long had too little film. Now the flat length is a share of the flat width, from 1.05 to 1.55, so a bag is never wider than it is long. Worked by hand with the probe's own fit rules: from the middle of the bottom to the top of the neck the film needs half the filled depth (0.25 of the width) plus the filled height and the neck (0.75 of the length), so it fits whenever the length is at least the width. The probe's two other rules, a bag taller than deep and a knot narrower than the neck is tall, need only 0.83 and 0.5 of the width, so they hold too.
+
+| Flat width | Length share | Flat length | Filled height × width × depth | Neck | Film needed |
+|---|---|---|---|---|---|
+| 430 | 1.05 | 452 | 271 × 322 × 215 | 68 | 446 |
+| 430 | 1.55 | 666 | 400 × 322 × 215 | 100 | 607 |
+| 965 | 1.05 | 1013 | 608 × 724 × 482 | 152 | 1001 |
+| 965 | 1.55 | 1496 | 897 × 724 × 482 | 224 | 1363 |
+
+The shares come from the sources: 686 / 610 = 1.125 for the kitchen bag (A), 991 / 838 = 1.183 for the large bag (B) and 1219 / 838 = 1.455 for the contractor bag (D). The top, 1.55, keeps the old longest bag: a 38 × 58 in drum liner is about 1.53 (unchecked, general knowledge). The bottom, 1.05, is a small wastebasket liner of about 17 × 18 in (unchecked) and leaves a margin over the fit limit of 1.0. The flat length's reach is about what it was, 452 to 1496 mm against 430 to 1470.
+
+**Smooth against the third must-have** (suggestion 7). The default bag showed folds and no shapes, and press out read only as lumpy. Decided: the first lump stays smooth, the shapes of what's inside belong to press out, and must-have 3 is now the folds, which read on black film in the probe.
+
+**Format 6 defaults.** The first lump is full and round, as before. The closure's first choice is now the drawstring bow: the probe found a red bow on black film the clearest detail of all. Knotted, the probe's own default (guess 14), comes second and is the contractor bag's only one. The corner switch starts off, so the default bag has none. Black film is the first color named (guess 13). No angle sizes and no `without` were needed.
+
+**Damage.** How far each goes is now in the shared lists, so the spec says only where and what keeps each readable: torn low on the front right, ragged rather than cut; flattened with the neck lying toward the front; melted with the neck still standing. The probe found flattened and melted read as dark puddles.
+
+**Skipped from the report:** suggestion 5, where the neck starts and what it includes, which the recipe now answers (step 4); 8, how far flattened and melted go, now in the shared lists' damage table; 9 and 10, whether probes read recipe pages, for the probe rules; and every item under For the probe tools.
+
+13. **A range that ends at another size can still allow a bag nobody makes.** The report offered "the width's top is the length". That fixes the film, but lets a 1470 mm square bag through. A share with a range keeps both the fit and the real proportions. Proposed for the soft lump page, step 1: the flat length is a share of the flat width, at least about 1 for a standing bag and about 1.7 for a lying one (the sandbag's numbers), so the film reaches.
+14. **A variant can fix a pick to one choice, but not narrow it to two.** The contractor bag lost its twist tie for it. Proposed for the template: a variant may list the choices it allows, like `closure: knotted or twist tie`.
+15. **The recipe and the shared lists disagree on melted.** The recipe's step 7 gives melted "beaded holes"; the shared damage table says "no holes". This spec doesn't need holes, so it stays out of the clash, but the sandbag needs them. Proposed for the soft lump page: drop the holes there, or let the table say a filled sack differs.
+16. **Tints can say their colors, by variant where they differ,** as phrases like the bottle cap's. Probes 13 and 16 guessed colors because the old block named only the zones. Proposed for the template: a tint's phrase names its usual colors.
+17. **A switch that works with one pick choice only** says so in its phrase. It could have been a lump choice instead ("press out with a corner"), but the recipe reads a corner as a switch. Reference only.
+18. **On black film, printing an opening adds little.** The inside of a black bag is already dark, so the mouth reads by its shape, the folded-down rim. On light film the print makes it. Proposed for the soft lump page, step 4: the open neck's rim must read on its own.

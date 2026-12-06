@@ -29,7 +29,7 @@ The recipe reads only the spec's facts block, the [shared lists](../shared-lists
 
 ## Steps
 
-1. **Sizes.** Take the variant's flat sizes and work out the filled sizes and the neck from their shares. The outline's longest side gives the size class, and the class gives the number of sides, the triangle budget and the texture size. The flat sizes are marked `outline: false`, so they don't decide the class.
+1. **Sizes.** Take the variant's flat sizes and work out the filled sizes and the neck from their shares. The outline's longest side gives the size class, and the class gives the number of sides, the triangle budget and the texture size. The flat sizes are marked `outline: false`, so they don't decide the class. The flat length is a share of the flat width, at least about 1 for a standing bag and about 1.7 for a lying one, so the film or cloth never runs short at a range corner. The cloth needn't be taut: slack goes into creases. *Proposed 2026-12-05, from the spec revisions.*
 2. **Standing or lying.** One of two, named in the spec's `recipe` line. The bag is built resting on the ground, already sagged, so turning a standing bag on its side does not make a lying one.
    - **Standing, neck up** (trash bag): a rounded lump, wider at the bottom than the top, its widest point about a quarter of the way up. Its widest side faces the front. The neck rises from the middle of the top.
    - **Lying, neck at one end** (sandbag): a squashed pillow, its long side to the front, top and bottom flatter than the sides, its edges rounded by about half its height. The neck comes out of the end on the right (+X), so the hero angle shows it.
@@ -43,19 +43,19 @@ The recipe reads only the spec's facts block, the [shared lists](../shared-lists
    - **Press out:** the same sizes, with three to six bulges and flat spots where hard things push on the bag. A corner pressing out is one sharp point stretching the surface.
 
    A lump that changes only the surface, like a sandbag set hard with cement, keeps its shape and differs in the texture. Fill level is not a number of its own: the filled sizes are the usual fill, and slump and overstuff are the emptier and fuller ones.
-4. **Neck.** Gather the top of the bag into a short cone, from about a third of the body's width where the folds start, down to a pinch about 0.08 of the flat width across. Then close it as the `closure` pick says:
+4. **Neck.** The neck starts where the body has narrowed to about a quarter of its width, and its length runs from there to the tip, knot, flaps and bow included (agreed 2026-12-05, from the probe reports). Gather the top of the bag into a short cone, from about a third of the body's width where the folds start, down to a pinch about 0.08 of the flat width across. Then close it as the `closure` pick says:
    - **Tied:** a band round the pinch (a drawstring bow, a twist tie or a cord), with a short frill of loose ends above it, about a third of the neck long.
    - **Knotted:** the bag's own ends tied over in a knot, two short ears sticking up.
    - **Folded under:** no tie; the neck lies flat under the bag and adds nothing to its length.
-   - **Open** (a state, not a closure): the neck loose and folded down round the mouth. The mouth is a shallow dip with a dark inside printed on it, not a cut hole.
+   - **Open** (a state, not a closure): the neck loose and folded down round the mouth. The mouth is a shallow, wide dip with a dark inside printed on it, not a cut hole: shallow enough, and opened toward the camera, that its dark floor shows from the hero angle at the judging distance, where a deep mouth hides (agreed 2026-12-05, from the probe reports). The folded-down rim has to read on its own, since on black film the printed floor is hardly darker than the film. *Proposed 2026-12-05, from the spec revisions.*
 
    Standing, the neck stands up or flops to one side. Lying, a tied neck lies on the ground beyond the end. The neck takes 6 sides, like thin tubes.
 5. **Details.** Seams, the tie cord and the knot go where their phrases put them. Everything finer goes in the normal map: folds running out from the neck, creases pulled between bulges, wrinkles just above the ground, and the weave on woven plastic or hessian. Contents are never modeled inside.
 6. **Texture layout.** Unwrap the bag as it was made: front and back halves side by side, each with the flat bag's proportions and its neck end up, so print lands where it would on the real sack. They take most of the sheet; the bottom, the knot and the ties share the rest. Every damage and state keeps this layout, the empty bag included.
 7. **States and damage.** Only after the whole model is built, keeping every piece on its spot of the sheet:
-   - **Empty:** built from the flat sizes, not the lump: the flat bag crumpled into a low sheet, a few centimeters high at its folds, with any tie hanging loose.
+   - **Empty:** built from the flat sizes, not the lump: the flat bag crumpled into a low sheet, with any tie hanging loose. It is clearly crumpled, not flat: folds standing up to about a tenth of the flat width, in three or four big ridges, since a timid 4 cm reads as a flat sheet (agreed 2026-12-05, from the probe reports).
    - **Torn:** a split where the load pulls, at the side or bottom standing, or along a seam or the weave lying. The gap shows its ragged edges on the spot kept for broken edges, with a dark inside behind. Contents that pour, like sand, spill as a low heap built as its own piece, when the spec's switch says so; contents that are library objects are the pile builder's.
-   - **Flattened, shot, melted:** pressed down and spread, small holes printed with a dark ring, or the surface sagged and fused with beaded holes. How far each goes is open in the shared lists.
+   - **Flattened, shot, melted:** pressed down and spread, small holes printed with a dark ring, or the surface sagged and fused with beaded holes. How far each goes is in the [shared lists](../shared-lists.md#damage-shapes).
 
 ## Measurements
 
@@ -83,4 +83,4 @@ The rules in [map part 3](../map.md#3-specs) and the [shared lists](../shared-li
 - **A see-through bag,** like the filled clear bag in the catalog, whose contents would show.
 - **A sack with a square bottom,** like a paper leaf bag, which may be a soft lump or a folded sheet.
 - **How a generator picks a version** inside the ranges, and **how a prompt is put together** from a spec and this page.
-- Looks, and how far each damage goes, both open where they live.
+- Looks, open where they live.

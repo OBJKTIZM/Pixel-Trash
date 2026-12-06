@@ -93,3 +93,64 @@ So: folding keeps the width. The seat swings up against the back and the front l
 8. **Check how a fold moves before writing it.** "Fold toward each other" was true of the patent's knock-down and wrong for the everyday fold. Only about this object. Goes nowhere.
 9. **A state's motion needs a layout line.** Angles still wait for a field, but a builder needs to know what turns where between open and folded flat; a `folding` line says it in words. Goes to the template's layout rule, with the hand truck's lesson 15, proposed: a part that moves between states says in a layout line what it turns on and where it ends up.
 10. **The facing rule fixed a wrong front.** The lawn chair would have faced its side forward under the long-side rule. Goes nowhere: map part 3 now says it.
+
+## Revision 0.3, 2026-12-05: probe report and format 6
+
+From the probe report (`field-guide/probes/lawn-chair/report.md`, probed 2026-12-04) and the rules agreed 2026-12-05. The probe found the sizes couldn't all be true at once, every range corner broken, and the listed pivots locking the chair. This revision makes the side of the chair one shape that scales, and gives it a linkage that folds.
+
+### What changed
+
+- **Format 6.** The back lean is an angle size, and so is the seat slope. The first pick is the default: plastic caps.
+- **Sizes that agree.** Everything seen from the side is now a share of the seat depth: seat height, back length, folded height and the front pivot. The shares and the two angles are fixed, so any seat depth gives the same chair larger or smaller, and every corner of the ranges is a scaled copy. Only the seat width, back lean, tube and webbing width vary on their own; the width doesn't touch the fold, since each side folds in its own plane. The low beach chair changes two shares and the seat slope. Height and depth are gone from the block: with an angle and a slope they are sums, so the prose explains them.
+- **Back length** replaces back height, and says where it is measured: from the back pivot to the top of the back's top tube. The maker's "height of back" (A) is read this way, as the probe did. Seat height, width and depth now say which face of which tube they reach.
+- **A linkage that folds.** The arm rest is now pinned only to the two legs, and the back frame rests on a stop at its back end. The four bars of each side (front leg, arm rest, back leg, seat side) form a loop of four, and its lengths make it a kite: the back leg above the back pivot is as long as the seat between its pivots, and the front leg above the seat as long as the arm rest between its pivots. A kite folds flat. The back frame swings on its own pivot.
+- **The arm rest is a fixed detail.** It is part of the folding loop, so it can't be a loose part: without it the frame would fall apart (report, "Without arm rests"). The arms pick now chooses an arm cap on the strip, a loose part. Its width and the cap's thickness are shares of the tube.
+- **Strap ends.** The seat frame is now a loop with a back tube hung under its back end, and the back frame has a tube across its foot on its back face. Each panel ends on its own frame. Folded, the hung tubes face away from each other, which is where the folded thickness comes from.
+- **Tubes across.** From outside in: front leg, seat frame, back leg, back frame. That is the one order where each pivot's tubes sit side by side, the front leg stays outside the seat's webbing, and the arm rest spans only three tubes.
+- **Damage, colors, arms.** One line each on how far torn, bent and snapped go; strap color sets as tints; any arm on any variant.
+
+### The numbers, worked by hand
+
+Worked in a scratch script, not built. The classic chair, back lean 22°:
+
+| Result | Value | Against |
+|---|---|---|
+| Back pivot height | 251 | |
+| Back leg below the pivot, and its lean | 268, about 21° back | |
+| Front leg | upright, its foot 88 behind the seat's front edge | probe guess 7 spread it 57 in front |
+| Arm rest height | 560, 166 above the seat front | probe guess 6: 590 |
+| Open height | 756 | vintage listing (F): 787, unchecked |
+| Open depth, seat front to the back's top | 598 | vintage listing (F): 533, unchecked |
+| Folded height | 813, the back frame's top highest | maker (A): 813 |
+| Low beach folded height | 637, the back leg below the pivot only 92 | maker (A): 635 |
+
+Corners: seat depth 380 and 460, back lean 15° and 30°, both variants, 18 cases. In every one the folded bundle equals the folded height, the back frame's top is highest, the arm rest's front end and the front feet stay above the ground when folded, and the back frame meets the arm rest well behind the back leg's top. The open height runs 655 to 853, the depth 485 to 731.
+
+The maker's sizes alone force the seat slope: a back pivot low enough for the back leg below it plus the back to make the folded height leaves the seat sloping about 20°, and the low beach chair about 24°. That is steep, but a sagging webbed seat does sit low at the back. It is unchecked until a chair is measured.
+
+### Report items
+
+| # | Item | Done |
+|---|---|---|
+| 1 | Where back height is measured; height, depth and folded height together | Back length defined; the side is one scaled shape; folded height comes out of the fold and matches the maker on both variants. No real chair was measured, so the linkage stays unchecked. |
+| 2 | Pivots that let it fold | The back frame is taken off the arm rest; a kite loop of four folds |
+| 3 | Arm rest height, length, width, thickness | Height and length follow from the kite; width and cap thickness are shares of the tube |
+| 4 | How the straps end | A tube at the seat's back and the back's foot |
+| 5 | Ranges that hold together | Shares of the seat depth; the low beach chair by its own shares |
+| 6 | The back's lean | An angle size, now that format 6 has them |
+| 7 | Where seat sizes are measured, tube order | In the sizes comment and the across line |
+| 8 | What holds the frame without arm rests | The arm rest is a fixed detail; only its cap comes off |
+| 9 | Leg spread and seat slope | The slope is an angle; the legs follow from the kite |
+| 10 | Strap color sets | Goes together, and the tints |
+| 11 | Which arms go with which variant | Any; the era of each is in Goes together |
+| 12 | How far torn goes | Goes together |
+| 13 to 15 | Recipe folding step, center of the base, texture sets | Skipped: aimed at the recipe, map and shared lists, and settled there on 2026-12-05 |
+
+### What the revision taught us
+
+11. **A fold has to be checked as a linkage, not as a list of pivots.** Five bars pinned in pairs held two triangles, so nothing moved; the patent read as it was couldn't fold. Taking one pin off (the back frame from the arm rest) left a loop of four. Goes nowhere: the tube frame recipe, step 4, now says it.
+12. **A kite is the easy loop of four to fold flat.** Two pairs of equal sides, meeting at opposite corners, always fold flat, and a builder can lay it out with a compass: no solving. Goes to the [tube frame](../recipes/tube-frame.md) page, step 4, proposed: a folding side that must close flat is laid out as a kite, each pair of equal bars named in the layout.
+13. **One driving size keeps a folding object whole at every corner.** When the side's lengths are shares of one size and its angles fixed, every range corner is a scaled copy and still folds. Independent ranges on bars of one loop break it. Goes to the template's sizes rule, proposed: the sizes of one folding loop are shares of one size, and proportions change between variants.
+14. **A folding chair's folded height checks its side.** Back leg below the pivot plus the back is the folded height; that one sum tied the maker's four sizes together and showed the seat must slope. Only about this object. Goes nowhere.
+15. **A part that holds a loop together isn't loose.** The arm rest was a loose part but closed the frame. Goes nowhere: the recipe page now says it.
+16. **Which tube sits outside which decides whether a fold collides.** Pivot tubes must be side by side, a leg must stay outside the webbing, and a part crossing others when folded needs a free layer. Goes to the tube frame page, step 4, proposed: an assembly that folds names its tubes across, from outside in, in one layout line.

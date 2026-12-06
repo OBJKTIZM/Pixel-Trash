@@ -1,6 +1,6 @@
 # Spec template
 
-Proposed, 2026-12-03. Copy the block below into a new `<object>.md` to start a spec. The [drink can](drink-can.md) is the first example.
+Proposed, 2026-12-03; format 6 since 2026-12-05. Copy the block below into a new `<object>.md` to start a spec. The [drink can](drink-can.md) is the first example.
 
 A spec has two halves. **The facts** sit in a YAML block at the top, between the `---` lines, so a script can check them and the browser and an AI builder can read them. **The prose** below explains the facts, and holds what can't be a value: what the object is, must-haves, how things go together, references, exceptions and open questions. A fact is written once, in the block. The prose never repeats a number.
 
@@ -11,7 +11,8 @@ After editing a spec, run `python3 library/tools/check.py`.
 ## How to write the facts
 
 - **Words.** Values are plain words, in lower case. Materials, complexity and damage must match the [shared lists](../shared-lists.md); the check says when one doesn't.
-- **Sizes** are in mm. `anchor` is a real size rounded to 1 mm. `range` is where the generator may go, and its ends can name another size (`[48, body diameter]`). A size can be a share of another instead: `{ratio: 0.73, of: body diameter}`. A share can take a range, also in shares: `{ratio: 1.13, range: [1.0, 1.3], of: diameter}` (agreed 2026-12-04, from the beer bottle and paint can; format 4). Ranges must fit together at every corner: where one size can't reach its top while another is at its bottom, write one as a share of the other. *Proposed 2026-12-04, from the beer bottle probe.*
+- **Sizes** are in mm. `anchor` is a real size rounded to 1 mm. `range` is where the generator may go, and its ends can name another size (`[48, body diameter]`). A size can be a share of another instead: `{ratio: 0.73, of: body diameter}`. A share can take a range, also in shares: `{ratio: 1.13, range: [1.0, 1.3], of: diameter}` (agreed 2026-12-04, from the beer bottle and paint can; format 4). Ranges must fit together at every corner: every size at either end of its range, in any mix, still gives a believable object, and the probe's range test checks it. A size that sits on or inside another part, like a handle on its door, a hole in its panel or a rim on its body, is a share of that part, so they move together. Where two sizes still can't reach their ends together, write one as a share of the other. *Agreed 2026-12-05, from the probe reports, where 10 of 12 specs broke at a corner.*
+- **Angles** are sizes in degrees: `back lean: {anchor: 110, range: [100, 125], unit: degrees}`, for a chair's lean, how far a door or flap opens, or a frame's fold. An angle says what it is measured from in its name or the reference file, and isn't part of the outline. A state that opens names its angle size instead of a number in its name. *Agreed 2026-12-05 (format 6).*
 - **Sizes that aren't the outline.** *Agreed 2026-12-04, from the filled trash bag.* The size class comes from the outline only. Mark a size that is longer than the outline but isn't part of it with `outline: false`, like a bag's flat length: `{anchor: 686, range: [430, 1470], outline: false}`. The check skips it and works out the class from the other sizes, ratios included. When the only real sizes are of something else, anchor those, mark them, and give the outline as ratios of them. Inside sizes close to the outside, like a box's, count as the outline. Known limit: a state can't change which sizes are the outline, like an empty sandbag lying flat, an unused bottle cap or a folded lawn chair. Mark the state's size `outline: false` and leave it, unless a state would move the object into another size class (agreed 2026-12-04, from the bottle cap, paint can and lawn chair).
 - **Irregular objects** describe their few hand-made shapes as a pick (like `lump`), one short phrase each, and explain each in the prose under Shape. *Agreed 2026-12-04, from the filled trash bag and the sandbag.*
 - **Rings** count the rings along the outside of a spun profile, from the foot's edge to the rim's top, edges included, and the Shape prose names each one. *Proposed 2026-12-04, from the drink can probe; naming them agreed 2026-12-04, from the spun profile recipe.*
@@ -21,17 +22,19 @@ After editing a spec, run `python3 library/tools/check.py`.
 - **Parts and details** are one phrase each: the name, then where it sits or what it joins, like `toe grille, across the bottom of the front`. Write them as a `-` list, one per line: inside `[...]` a comma splits a phrase in two (from the sandbag, 2026-12-04). Shared details take their names from the [shared lists](../shared-lists.md). Which sizes drive the others is said under Shape. *Agreed 2026-12-04, from the refrigerator and shopping cart.*
 - **Recipe** names the recipe and its main choices in the fixed words of the [shared lists](../shared-lists.md#recipes): `{name: spun profile, top: crown finish}`. The check says when a word isn't there. *Agreed 2026-12-04, from the recipe pages (format 5).*
 - **Layout** says where the main pieces sit and how they join, one named line each, a phrase like a part's: a panel box's front, row by row from the top, with each panel's kind (`front: freezer side door over fresh food side door, hinged right`); a tube frame's paths, where each tube starts, bends and ends and what it joins (`handle: across the back at the top, joining both side rails`). A part's own place stays in its phrase, so layout holds only what no one part says. The recipe page says which lines it needs; a spun profile or soft lump needs none. *Agreed 2026-12-04, from the panel box and tube frame recipes (format 5).*
-- **Switches** list only what else can be present or missing. Every loose part can already be missing, so it isn't listed again. *Agreed 2026-12-04, from the refrigerator and shopping cart.*
+- **Switches** list only what else can be present or missing. Every loose part can already be missing, so it isn't listed again. *Agreed 2026-12-04, from the refrigerator and shopping cart.* A switch starts off, so write it as the thing that is added or changed, like `neck label`. *Agreed 2026-12-05 (format 6).* So a feature most versions have is a fixed detail, dropped with `without` where it's missing, not a switch; and a switch never repeats what a state already brings, like tape on a box taped shut. *Proposed 2026-12-05, from the spec revisions.*
+- **Picks** list their choices with the default first: `shelves: wire or glass` is wire unless picked. *Agreed 2026-12-05 (format 6).*
 - **Materials** list every material any version can have, even one only a pick brings, like glass shelves. The prose says which pick brings it. *Agreed 2026-12-04, from the refrigerator and shopping cart.*
 - **Variants** write only what differs from the object. *Agreed 2026-12-04, from the range, hand truck and sandbag.* A variant can change anything on its object:
   - A size in mm replaces the anchor: `{height: 1850}`. A size written out changes a ratio, `{freezer door: {ratio: 0.4}}`, or adds a size only this variant has, `{leg height: {anchor: 502}}`. A size equal to the object's anchor is left out; the check flags it.
   - A layout line or a recipe choice is changed by naming it: `layout: {front: ...}`, `recipe: {joins: [side by side, on legs]}`. A new layout line adds one.
-  - `loose parts`, `fixed details` and `switches` add to the object's lists, and `without: [stay tab]` takes one away by its name. `each variant` replaces the object's states. (`without` from the drink can probe.)
+  - `loose parts`, `fixed details` and `switches` add to the object's lists, and `without: [stay tab]` takes one away by its name. `without` also drops a size the variant doesn't have, like a fridge with no ice dispenser height, unless another size depends on it (agreed 2026-12-05, format 6). `each variant` replaces the object's states. (`without` from the drink can probe.)
   - A variant with parts or states is written as a block, one change per line, so commas in phrases stay inside them.
   - A variant can fix one of its object's picks to one choice: `shoulder: rounded`. *Proposed 2026-12-04, from the probe revisions of the drink can, beer bottle and cardboard box.*
   - Anything that decides what a variant gets goes in the block. A builder reads the block, so a fact only in the prose doesn't get built. *Proposed 2026-12-04, from the probe revisions of the drink can, beer bottle and cardboard box.*
   - A variant needs at least one size, part, material or pick of its own; otherwise it's a pick of another variant. The default variant, written `{}`, is the object itself and is exempt. *Proposed 2026-12-04, from the probe revisions of the drink can, beer bottle and cardboard box.*
   - Picks stay plain words: a pick that would change sizes is a variant. Sizes made by adding other sizes aren't written; the prose explains them. Leave out "variants" when there are no standard sizes, and the ranges do the work.
+- **Tints** are phrases naming what each covers and its usual colors, like `body, white or harvest gold`. *Proposed 2026-12-05, from the spec revisions.*
 - **Leave out derived tags**, like size class, form, burnable or rusts. The check works them out.
 - **Group and category** must match [objects.md](../objects.md). The check says when they don't.
 - **Empty is fine.** `[]` for none, `null` for not known yet.
@@ -40,7 +43,7 @@ After editing a spec, run `python3 library/tools/check.py`.
 
 ```markdown
 ---
-format: 5
+format: 6
 name: <Object name>
 status: draft 0.1, <date>
 reference: <object>-reference.md
@@ -61,6 +64,8 @@ shape:
   rings: <how many along a spun profile; leave out for other recipes>
   sizes:                     # mm. The anchor is real, rounded to 1 mm. The range is where the generator may go. outline: false marks a longer size that isn't the outline
     <size name>: {anchor: <mm>, range: [<min>, <max>]}
+    <part size>: {ratio: <share>, range: [<min share>, <max share>], of: <the size it sits on>}
+    <angle name>: {anchor: <degrees>, range: [<min>, <max>], unit: degrees}
   loose parts: []            # a - list, one per line: name, then what it joins
   fixed details: []          # a - list, one per line: name, then where it sits
   layout: {}                 # panel box and tube frame: <line name>: <where the main pieces sit and join>
@@ -74,8 +79,8 @@ variants:                    # each one writes only what differs from the object
 each variant: [sealed, opened]   # the states every variant comes in, like sealed and opened, or taped shut and broken down flat. Leave out if none
 
 picks:                       # one from a short list, like a handle design
-  <pick>: <the choices>
-switches: []                 # other things that can be present or missing; loose parts already can
+  <pick>: <the default> or <the others>
+switches: []                 # other things that can be present or missing, off unless switched; loose parts already can
 
 damage: [<from the shared damage shapes>]
 tints: [<zones that take a color>]
@@ -92,7 +97,7 @@ The facts are in the block above, and this page explains them. Sources and reaso
 
 ## Must-haves
 
-1. <2 or 3 features that make it recognizable>
+1. <2 or 3 features that make it recognizable. Each must show from the hero angle at the judging distance>
 
 <Any variant that overrides them.>
 

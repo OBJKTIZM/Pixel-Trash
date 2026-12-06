@@ -84,3 +84,73 @@ Which casters swivel moved from the prose into the caster's phrase, for the same
 11. **The layout list held every path in short lines.** Five lines replaced the "How the parts connect" list, and nothing that a part's phrase already said had to be written twice. Goes nowhere: the template's layout rule holds.
 12. **The thin-part limit can take a part out of the mesh that the outline needs.** The basket's edges were one wire with the grid; under the limit the whole basket would be texture only. A see-through panel needs an edge in the mesh, a tube or a thicker wire. Goes to the [tube frame](../recipes/tube-frame.md) page, step 5: a see-through panel's edges are a tube or a wire above the limit; a spec names that wire's size.
 13. **Anything a builder needs from the prose goes in the block.** Which casters swivel was prose only. Goes nowhere new: the template's variants rule already says it; this was a miss in writing.
+
+## Revision 0.3, 2026-12-05: probe report and format 6
+
+From the probe report (`field-guide/probes/shopping-cart/report.md`, probed 2026-12-04) and the rules agreed 2026-12-05. The probe's cart looked right but couldn't nest, its back frame hung in the air, three variants had one basket, and about 4 in 5 range corners didn't fit.
+
+### What changed
+
+- **A frame that nests, and holds its back up.** Each side tube is now one bent tube: a bottom run from the front corner back over the casters, turning up above the back casters into an upright to the handle. The back casters sit under the bends, so the uprights hold the back. Nothing joins the two sides low at the back, so the next cart rolls in. The basket and the bottom rack are held only at the back, from the uprights and the bends, with nothing under their fronts. This is how real nesting carts are built, as far as photos and general knowledge go; unchecked.
+- **Nesting rules.** Every part below the rim gets narrower or higher toward the front by more than a tube over one nest step: the bottom runs close in to the base front width, the basket's sides to the front width, and the floor and rack rise toward the front by the floor rise. The gate swings up by the gate swing, a new angle size, and rests above the next basket's rim. The child seat moved to the gate's inside face, so it ends up on top when the gate swings. A `nesting` layout line says what passes where.
+- **Sizes tied together.** Basket length, width and depth are now shares of the length, the width and the rim height; the front taper is renamed front width; the handle width is a share of the width with a range, since it is a little wider on two variants. The caster diameter is gone: the cart uses the shared caster's default. The rack height is gone too: the rack sits a tube above the bottom runs, which sit on the casters.
+- **Where the outline reaches.** Length from the back of the handle grip to the front of the corner bumpers, which now stick forward past the swiveling caster wheels and no wider than the tube, so they don't catch the next cart. Width across the side tubes at the back. The wheelbase runs from the front corners to the bends.
+- **Variants.** The capacities left the names, since the basket shares don't give them exactly (see below). The coin lock is in the European trolley's own loose parts, with a size, and that variant fixes the ad panel to the basket front. The compact cart's handle and basket width are shares.
+- **Readable gate.** The gate has its own rim wire frame, and the spec stores a hero angle from behind, which shows the gate, the handle and the ad panel and makes the taper read more.
+- **Format 6.** Gate swing and seat swing are angle sizes; the first pick is the default; the bottom rack switch starts off. Picks: the ad panel's place.
+- **Child seat, damage, tints.** The seat's hinge drop and flap depth are shares; the leg holes are a fixed detail in the gate. One line each on how far bent, crushed and snapped go. The frame tint covers the basket.
+
+### Corners, worked by hand
+
+Not built: worked from the shares, at the worst ends of each range. The nest step is a quarter of the length and the basket length 0.79 of it, so the clearances below don't depend on the length.
+
+| What must clear | Clearance at the worst corner | Needs |
+|---|---|---|
+| Basket side inside the next basket's side, each side | 0.035 of the width: 15.6 at 450 | a rim wire, 10, and a gap |
+| Bottom run inside the next cart's run, each side | 0.086 of the width: 38.7 at 450 | a tube, 32, and a gap |
+| Floor above the next floor, rack above the next rack | 0.019 of the height: 17.9 at 950 | the rack's rim wire, 10, and a gap |
+| Rack under the floor, at the back | 49 at height 950, tube 32 | the rise over one step, 18, plus a rim wire |
+| Basket between the uprights | 17 each side at width 450, handle 0.95 | a bracket |
+| Gate above the next rim | 17.5 at gate swing 95 and the shortest cart | the gate's frame wire and the rim wire |
+
+So every corner nests, on these rules. The probe's four range failures:
+
+| Probe failure | Corners | Now |
+|---|---|---|
+| No room for the handle behind the basket | 1,024 | The basket length is 0.79 of the length; the handle is on the uprights behind it |
+| Basket wider than the side tubes at the handle | 768 | The basket is 0.73 of the width; the uprights are at least 0.95 of it apart |
+| Bottom rack lower than the top of the casters | 512 | The rack sits a tube above the bottom runs, which sit on the casters |
+| No room between the basket floor and the base | 384 | The depth is 0.66 of the rim height, so the floor clears the rack at every corner |
+
+The basket depth share is lower than the maker's "basket height" (672 mm on the standard cart; the share gives 603). Either that size is measured to something below the floor or the cart sits higher than the shared caster; it is unchecked either way.
+
+### Capacities
+
+Worked from the shares, with the taper and the floor rise: standard about 164 l (5.8 cu ft, named 6.3), compact about 108 l (3.8, named 3.5), large about 191 l (6.7, named 8.5), European about 183 l (named 180). The order is right and three are close, but the large cart falls short, so the names no longer carry capacities; a large basket that holds its name would need its own shares, unchecked.
+
+### Report items
+
+| # | Item | Done |
+|---|---|---|
+| 1 | What lets carts nest | The frame and nesting rules above, and the gate swing |
+| 2 | Basket sizes per variant | Shares of each variant's outline; capacities out of the names |
+| 3 | Side tubes' bends, the back of the base, the rack's ends | Side tubes and bottom rack layout lines |
+| 4 | What width and length reach; where the wheelbase sits | Sizes comment and the side tubes line |
+| 5 | Ranges tied together | All basket sizes are shares; the rack follows the caster |
+| 6 | Coin lock in the European trolley | Done, with a size |
+| 7 | Front taper's name | Now front width |
+| 8 | Gate readable at 2 m | Its own rim wire frame, and a stored hero angle |
+| 9 | Child seat | Hinge drop, flap depth, seat swing, leg holes in the gate |
+| 10 | Ad panel place, bumper and coin lock sizes | A pick, a size by share; the bumper's reach in its phrase; the coin lock width |
+| 12 | Basket tint | The frame tint covers it |
+| 13 | How far bent and snapped go | Goes together |
+| 11 | Wire spacing | Skipped: the recipe's eight wires across stands |
+| 14 to 16 | Caster height against the rack, see-through at a distance, a shine map | Skipped: aimed at the recipe and shared docs. The recipe's caster row is followed here: the rack sits above the caster's top plate. |
+
+### What the revision taught us
+
+14. **An object that nests needs every part below its rim to narrow or rise toward the front.** A cart is mostly inside the cart ahead, so each part meets its own twin; a taper or a rise over one nest step must beat that part's thickness. Goes to map part 3, proposed, beside the pile rule: an object that nests names its nest step, and its spec checks each part against its twin one step on. Chairs, buckets and cups will need it.
+15. **Whatever must let the next object in is held from one end only.** The basket and the rack hang from the back, and nothing low joins the sides at the back. Only about this object. Goes nowhere.
+16. **A hero angle from behind can show more than the front.** The gate, handle and ad panel are all on the back, and the taper reads more when the narrow end is farther away. Goes nowhere: the map's hero angle rule allows it.
+17. **A shared default can replace a spec's size.** The caster diameter matched the shared default, so it left the block, and the rack's height follows the caster row in the recipe. Goes nowhere: the shared lists say it.
+18. **A part on a moving piece goes on the side that ends up out of the way.** The child seat on the gate's inside ends up on top when the gate swings in. Only about this object. Goes nowhere.

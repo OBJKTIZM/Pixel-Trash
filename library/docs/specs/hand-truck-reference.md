@@ -88,3 +88,49 @@ Two facts that lived only in the prose moved into the block. The appliance truck
 13. **A layout line can depend on a pick.** The handle's path is one of three, by the handle pick, so its layout line names all three. It is the longest line in the block. Goes to the template's layout rule, proposed: a line whose path depends on a pick names each choice's path, so the pick itself stays plain words.
 14. **A variant can fix a pick, and should when the prose says "always".** The appliance truck's continuous loop was prose only. Goes nowhere new: the template already allows it.
 15. **A state that moves a part needs its motion in the block.** The convertible's two states were named, but what turns between them wasn't written anywhere a builder reads. Goes to the template's layout rule, with the lawn chair's lesson 9: a part that moves between states says in its layout line what it turns on and where it ends up in each state.
+
+## Revision 0.3, 2026-12-05: probe report and format 6
+
+From the probe report (`field-guide/probes/hand-truck/report.md`, probed 2026-12-04) and the rules agreed 2026-12-05. Every size measured right, but only because the probe moved the rails: on the convertible and appliance the nose plate, the width and "wheels outside the rails" couldn't all hold, and 196 of 256 range corners couldn't be built.
+
+### What changed
+
+- **Rails set by the wheels.** The width is across the wheels' outer faces, so the wheels are the widest part. The rails stand at the nose plate's edges, or just inside the wheels where the plate is wider than that, and the plate may reach past the rails. The plate sits in front of the wheels, so however wide it is it never meets them. The nose plate width is now a share of the width with a range, up to the whole width; the convertible and appliance write their own shares.
+- **Depth is no longer a size.** It is the nose plate depth, one rail and one wheel: the wheels' fronts stand just behind the rails, and every handle stops a tube short of the wheels' backs. The old depth (508, another maker's, from a search summary) and the appliance's (356) were sums that broke at the corners. The appliance's works out to about 330.
+- **The handle.** A bend height share says where the rails start bending back. The p-handle and the grips on a continuous loop are described. The cross strap count is a pick, three by default, with a strap bow share.
+- **The convertible.** Its caster bar pivots just below the bend, folds flat up the rails' back, and swings out by a new angle size, the caster bar swing, so its arms stand straight off the rails. Lying back, the arms are as long as it takes the casters to hold the rails level; since nothing reaches behind the wheels, nothing goes into the ground. The casters are the shared caster at its default.
+- **Format 6.** The first pick is the default (dual handles, pneumatic tire, painted steel tube, three straps). Wheel guards are a switch, off unless switched, and no longer also a fixed detail; they now stop halfway down the wheel's back so they clear the ground when the truck lies back.
+- **The appliance truck's details** have their heights in their phrases. A maker's label sits on the front of the top cross strap. The hard plastic hub moved from the prose into the wheel's phrase.
+- **Damage.** Bent is one sharp kink in the rail on the hero side; snapped says what breaks. Deflated follows the shared lists, which now say how far it goes.
+- **Open.** "Whether lying on its back is a pose" left: map part 3 says a pose is the scene builder's.
+
+### Corners, worked by hand
+
+| Probe failure | Corners | Now |
+|---|---|---|
+| Nose plate too wide for wheels outside its edges | 160 | The rails move inside the wheels when the plate is wider; the plate may stick out past them. At the tightest corner, width 450 and tire 89, the rails are about 250 apart outside, room for two tubes and the straps. |
+| Nose plate depth plus wheel more than the depth | 96 | Depth isn't written; it follows from the two |
+
+The convertible's lying level and the wheel guards' clearance are rules, so they hold at every wheel size.
+
+### Report items
+
+| # | Item | Done |
+|---|---|---|
+| 1 | Rail spacing apart from the plate | Rails set by the wheels or the plate, whichever is narrower |
+| 2 | How the depth is made up; where the bend starts | Wheels and handle layout lines; bend height |
+| 4 | Convertible's casters, pivot, arms, lying level, state angle | Caster bar layout line and the caster bar swing |
+| 5 | Cross strap count, width, bow | A pick and the strap bow; width from the recipe's flat bar |
+| 7 | What bent bends | Goes together |
+| 9 | Appliance strap, ratchet, stair glides | In their phrases, with heights |
+| 10 | Grips on a continuous loop | In the grip's phrase |
+| 11 | The p-handle | In the handle line |
+| 12 | Where a label goes | A maker's label on the top cross strap |
+| 13 | Pose in Open | Dropped |
+| 3, 6, 8, 14 | Shared wheel and caster, deflated, defaults, probes reading recipes | Skipped: aimed at the shared lists, template and probe rules, and settled there on 2026-12-05 |
+
+### What the revision taught us
+
+16. **Measure the width at the part that is really widest, and set the others from it.** The wheels stick out, so the width is theirs and the rails follow; the nose plate became a share that may reach past the rails. Only about this object. Goes nowhere.
+17. **A size that is a sum of parts in a row breaks at the corners.** The depth was nose plate, rail and wheel; written as its own size, short depths couldn't hold a deep plate and a big wheel. Goes nowhere: the template already says sums aren't written. This was a miss in writing.
+18. **A state that turns the object needs its far end to clear.** Lying back turns "behind" into "below"; anything that reached past the wheels went into the ground. Goes to the tube frame page, step 7, proposed: a state that lays the object on another face checks that nothing reaches past what it rests on.

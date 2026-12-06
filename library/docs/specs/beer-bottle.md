@@ -1,7 +1,7 @@
 ---
-format: 5
+format: 6
 name: Beer bottle
-status: draft 0.5, 2026-12-04
+status: draft 0.6, 2026-12-05
 reference: beer-bottle-reference.md
 also called: [longneck, stubby, bomber, forty, brown bottle, beer]
 group: Packaging
@@ -20,17 +20,18 @@ shape:
   rings: 8                   # along the profile, where it curves
   sizes:                     # mm. The anchor is real, rounded to 1 mm. The range is where the generator may go
     body diameter:   {anchor: 61, range: [55, 96]}
-    height:          {anchor: 229, range: [150, 305]}
+    height:          {anchor: 229, range: [150, 300]}
     body height:     {ratio: 0.52, range: [0.5, 0.65], of: height}
     shoulder length: {ratio: 0.11, range: [0.09, 0.16], of: height}
     neck base width: {anchor: 32, range: [28, 45]}
-    neck top width:  {anchor: 23, range: [21, 25]}
+    neck top width:  {anchor: 23, range: [21, 23]}      # under the lip; at most 23, so the lip stands out 1.5 mm each side
     finish diameter: {anchor: 26}
     finish height:   {anchor: 6, range: [5, 8]}
+    foot radius:     {ratio: 0.07, range: [0.05, 0.1], of: body diameter}   # how far the rounded foot reaches up and in
     glass wall:      {anchor: 3, range: [2, 5]}
   loose parts: []
   fixed details:
-    - crown finish, a thick lip ring at the top
+    - crown finish, a thick lip ring at the top, its underside a flat ledge out from the neck's top
     - body label, a band round the middle two thirds of the body
 
 variants:                    # each one writes only what differs from the object
@@ -80,21 +81,25 @@ A glass bottle with a crown cap, for one or two servings of beer. Brown, green o
 2. A shoulder that narrows into a neck. The neck is long on the longneck and short on the stubby.
 3. A crown finish at the top: a thick lip ring that the cap crimps onto.
 
+All three show from the default hero angle at arm's length, as the probe found.
+
 ## Shape
 
 From the base up: the body, the shoulder, the neck, then the finish. The rings, from the foot's edge up: the foot's edge, the body's bottom where the rounded foot meets the straight side, the body's top where the shoulder starts, the shoulder's middle, the neck's base, the neck's top, the lip's underside and the lip's top. Height runs from the base to the top of the finish, on the glass. Body height runs from the base to where the shoulder starts. Body height and shoulder length are shares of the height, so every height leaves room for a neck, and their ranges keep one at every corner. The neck is what is left: it starts at the neck base width where the shoulder ends and tapers to the neck top width under the finish.
 
-The finish height is the lip alone, from its underside, where the cap's skirt crimps, to the top. Its diameter is the same on every variant, because every crown cap fits it.
+The finish height is the lip alone, from its underside, where the cap's skirt crimps, to the top. Its diameter is the same on every variant, because every crown cap fits it. The neck's top and the lip's underside are two rings at one height: the lip steps straight out from the neck on a flat ledge. The neck top width stops at 23 mm, so the lip always stands out enough to read.
 
-A rounded shoulder bulges out before it turns in to the neck. A long and sloped one is nearly a straight cone.
+The foot radius is a share of the body: the rounded foot reaches that far up the side and that far in under the base, as one curve.
 
-The labels are paper, just proud of the glass, centered on the front. The body label sits on the straight part of the body. The neck label, when present, sits on the neck: many bottles, stubbies most of all, have none.
+A rounded shoulder takes the recipe's curve default: it bulges out before it turns in to the neck. A long and sloped one is nearly a straight cone: its middle ring sits only a little outside the straight line from the body's top to the neck's base.
+
+The labels are paper, just proud of the glass, centered on the front. The body label sits on the straight part of the body. The neck label, when switched on, sits on the neck. Many bottles, stubbies most of all, have none.
 
 ## Goes together
 
 - A sealed bottle's model includes its cap, crimped over the lip. Height doesn't include the cap, so sealed and opened share one height. The cap is its own object, the [bottle cap](bottle-cap.md): the sealed bottle takes its 26 mm variant, crimped, with its size and look.
 - An opened bottle has no cap. A cap lying nearby is placed by the scene, not the bottle.
-- Snapped breaks round the middle of the shoulder. The edge is jagged: points rise and fall on alternate sides, by up to a third of the shoulder's length. The broken-off neck is not in the model. The labels stay. Shattered leaves only the base; the pieces are glass shards, their own object.
+- Snapped breaks round the middle of the shoulder. The edge is jagged: points alternate above and below the shoulder's middle, each between a sixth and a third of the shoulder's length from it, no two the same. The broken-off neck is not in the model, and the neck label goes with it; the body label stays. Shattered leaves only the base; the pieces are glass shards, their own object.
 - Each named variant carries its own shoulder. The pick is for bottles the generator makes between them.
 
 ## References
@@ -107,4 +112,4 @@ None.
 
 ## Open
 
-Unchecked estimates: the body height and shoulder length shares, both neck widths, the finish height, the glass wall, and where the labels sit. Dates of each variant. Whether a bottle can hold liquid, and if so whether the fill level is a variant, a switch or a look.
+Unchecked estimates: the body height and shoulder length shares, both neck widths, the finish height, the foot radius, the glass wall, the long shoulder's curve, and where the labels sit. Dates of each variant. Whether a bottle can hold liquid, and if so whether the fill level is a variant, a switch or a look.

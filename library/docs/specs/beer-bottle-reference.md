@@ -63,3 +63,28 @@ The probe built all four variants, sealed, opened and snapped. Six changes came 
 13. **A label can be a switch.** Many stubbies have no neck label, so the neck label is a switch, not a fixed detail. Agreed by the owner, 2026-12-04 (draft 0.3).
 
 Format 5, 2026-12-04: recipe line in fixed words.
+
+### From the second probe, revision 0.6 (2026-12-05)
+
+The probe's second round built draft 0.5 (`field-guide/probes/beer-bottle/report.md`): four variants, sealed, opened and snapped. Its range test passed all 256 corners. Draft 0.6 moves to format 6 and takes the report's items aimed at the spec.
+
+| # | Suggestion | Done |
+|---|---|---|
+| 1 | Glass at 1.75 times the triangles | Settled in the shared lists (agreed 2026-12-05). The sealed bottle, 492 by the probe's count, fits 525 with room for the cap, so the triangle failure leaves this spec |
+| 2 | Snapped and the labels | The neck label goes with the neck; the body label stays |
+| 3 | How far the snapped points go | Each point between a sixth and a third of the shoulder's length from its middle, alternating, no two the same, so the break isn't an even crown |
+| 4 | The neck label's default | Format 6: a switch starts off, so every named variant is plain unless switched. No variant forces it, since many stubbies and some longnecks have none |
+| 5 | The inside follows the outside | The shared lists' and the recipe's: skipped |
+| 6 | Foot, shoulder bulge, lip underside | A foot radius, 0.07 of the body (4 mm on the longneck, the probe's guess), range 0.05 to 0.1. The rounded shoulder takes the recipe's curve default; the long one sits a little outside a straight cone. The lip's underside is a flat ledge, in the finish's phrase |
+| 7 | Neck top width | The range ends at 23 mm: the lip stands out at least 1.5 mm each side, which read in the probe |
+| 8 | Height over 300 | The range ends at 300, the forty, so every bottle stays small |
+| 9 | How far "just proud" is | Map part 3: skipped |
+
+**The range corners, again.** Nothing broke last time, and the new sizes were reasoned through by hand. The foot radius at its top, 0.1 of a 96 mm body, is under 10 mm, against a body height of at least 75 mm (0.5 of 150). The neck top's new top end, 23, is still under the narrowest neck base, 28. The height's new top end only removes corners.
+
+**What the revision taught us** (proposed; the manager moves them):
+
+14. **A curve's size belongs to what it rounds.** The foot's round is a share of the body diameter, so it shrinks on a narrow bottle instead of eating its side. Same rule as a rim on its body; nothing new to move.
+15. **A switch that starts off answers "which variants have it" by itself.** Format 6 settled the neck label's default with no change in the block. A variant can add a switch but not turn one on; a variant that always has the part would list it as a detail instead. Goes to: the template, beside the switches rule, if a second spec needs a variant with a switch on.
+16. **A probe that passes still finds gaps.** Every corner fit, yet the lip could shrink to half a millimetre: a range can fit and still lose a must-have. Goes to: the playbook's Done when, as a note on the range test: check each must-have at its range ends too.
+

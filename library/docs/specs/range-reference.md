@@ -125,3 +125,33 @@ No probe has built a range yet. This revision brings the spec to format 5, from 
 18. **A share of the whole width breaks when the front splits into columns.** The oven window is a share of the range's width, so two ovens side by side needed their own share. A door window's width as a share of its own door would hold for any column count. Goes to: the panel box recipe page, Measurements, next to the door window height.
 19. **The leftover strip replaces the control strip.** With every panel sized, the recipe's plain strip at the top of the front takes the knobs, so the spec no longer names a control strip. Confirms the recipe. Goes to: nowhere.
 20. **The box split has no source.** Museum listings give the outside of an early range, not how its two boxes split. The recipe's equal halves stand in. Goes to: the spec's Open; a probe or photo can test it.
+
+## Revision to format 6, 2026-12-05
+
+From the first probe (`field-guide/probes/range/report.md`) and the rules the owner agreed on 2026-12-05. Draft 0.3.
+
+| Change | What the spec now says |
+|---|---|
+| Height (report 2, the 8 worst corners) | A share of the cooktop height: 1.313 (1,200 mm on the 30 inch), from 1.08 to 1.35. The backguard is what is left above the cooktop, so it never goes below zero: at least about 66 mm (a low strip) and at most about 330 mm, which keeps the old 1,270 mm top. The apartment writes 1.126 (1,029 mm) and the wide 40 inch 1.278 (1,168 mm), both within 1 mm of their sources. The European 60 cm writes 1.0, no backguard; the early range 1.508 (1,264 mm), its taller oven box |
+| Backguard pick | Gone. Tall or low is now the height's share, and a pick may not set a size. The backguard is a fixed detail, and the European 60 cm and early range drop it with `without` |
+| Variants' own choices (report 1) | In the block: the apartment's knobs along the front (its low backguard is its height share), the wide 40 inch's `burner count: six in two rows`, the early range's `without: [backguard, clock, door window, window width]`. A pick a variant doesn't fix takes its first choice (format 6) |
+| Oven window (report 3, failure 1) | The door window is a fixed detail, so it is on by default; the old switch went, since switches now start off. Its width is `window width`, a share of the width from 0.4 to 0.7; the early range drops both |
+| Clock (report 6) | A switch, off by default: a round face printed in the middle of the backguard, half the backguard's height across, so it fits the lowest strip |
+| Knobs and vent (report 6) | One knob for each burner and one for the oven. The vent is a printed slot 0.4 of the width across |
+| Grates (report 4) | Stand on the cooktop, up to about 30 mm, and aren't counted in the height, as makers list it |
+| Legs (report 8) | The early range's legs are cast iron, a fixed detail of that variant, and crush by cracking or snapping, like the grates |
+| Shattered (report 10) | Needs glass; a broken window shows the dark oven inside behind a few shards |
+| Door angle | `door angle: {anchor: 90, range: [30, 90], unit: degrees}`, from shut, and the state is `oven door open at door angle` |
+| Edge round | Says which edges: the body's top edges and upright corners. The backguard and doors round by at most half their own thickness |
+
+Corner by corner. The probe broke 24 of 32. **The cooktop above the height (8):** the height is now at least 1.08 times the cooktop height, so this can't happen; with no backguard the height equals the cooktop height on the European variant only. **A 70 mm backguard too low for a 90 mm clock:** the clock is now half the backguard's height, 33 mm at the lowest, so it always fits; the probe's 90 mm was its own guess. **A 50 mm edge round round a 60 mm backguard:** the recipe makes the backguard 0.1 of the depth, 53 to 76 mm, and it now rounds by at most half that. **The early window wider than its door:** the early range has no window; on single-door variants the window is at most 0.7 of the width, inside the door, and the wide 40 inch's 0.3 fits each half. The other sizes fit: oven door and drawer take 0.72 of the cooktop height, leaving at least 232 mm for the 80 mm toe kick and the knob strip, and six burners in two rows of three fit even a 500 mm top at 167 mm each, inside the shared 120 to 230 mm.
+
+Skipped report items: 5 (probes reading the recipe page) is the build manager's. 7 and 9 (burner measure, grates as see-through, knob and handle sizes) are the shared details', and knobs and handles have defaults there now. 11 (pivot with the door shut) is settled in map part 3, 12 (darkened door edges) on the recipe page, 13 (how far damage goes) in the shared lists. 14 to 18 are probe tools.
+
+**What the revision taught us** (proposed; the manager moves them):
+
+21. **A raised slab's size is the height's share of the box under it.** Writing the height as a share of the cooktop height, with a range above 1.0, keeps the backguard from going negative at any corner and drops the backguard pick, which was setting a size. Goes to: the panel box recipe, step 2, as the way to size a raised slab.
+22. **A detail on a sized slab is a share of it, even when the slab is a sum.** The clock is half the backguard's height, and the backguard is the height less the cooktop. The share can name the leftover in words when no size does. Goes to: the template's sizes rule, if a second spec needs it.
+23. **Switches starting off turned the oven window into a fixed detail.** Most ranges have one, so it is on the object and the early range drops it. Same lesson as the cardboard box's handle holes. Goes to: the template's Switches rule, as an example.
+24. **A variant that anchors a size the object writes as a share is judged against the share's range.** The early range's 1,264 mm height failed the check against 1.08 to 1.35, so it is written as a share too, 1.508. Goes to: `tools/check.py`, a small fix: drop the object's range when a variant anchors a share size, as it already does for a share over an anchor.
+25. **A damage that needs a material a variant lacks.** Shattered needs glass, and a gas-top early range has none. `without` can't drop a damage. Goes to: the template, if a second spec meets it; for now the prose says so.

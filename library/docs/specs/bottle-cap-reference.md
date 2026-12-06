@@ -19,7 +19,8 @@ Measured on a new 26 mm crown, before crimping, unless the row says otherwise.
 | Uncrimped diameter | 32.05 mm (1.262 in, ±0.012), rounded to 32 | Outside of the skirt, a new cap before crimping | proposed | A; B gives 32.1 mm, search summary only |
 | Height | 5.99 mm (0.236 in, ±0.005), rounded to 6 | Top to the skirt's edge, a new cap | proposed. That crimping leaves it the same is unchecked | A; B gives 6 mm in its title |
 | Inside diameter | 26.80 mm (1.055 in, ±0.005), rounded to 27 | "Internal crown diameter" in the sheet's table. Taken as the inside of the shell just under the top; the sheet's drawing, which would show the point, was not read | unchecked | A |
-| Crimped diameter | 29 mm | Outside, across the flute tips, after crimping onto a bottle | unchecked: estimate. It must clear the 26 mm finish plus the sheet and the flute depth. The beer bottle probe guessed 28 | None found |
+| Crimped diameter | 29 mm; in the spec 1.07 times the inside diameter, 28.9 | Outside, across the flute tips, at the skirt's edge, after crimping onto a bottle | unchecked: estimate. It must clear the 26 mm finish plus the sheet and the flute depth. The beer bottle probe guessed 28 | None found |
+| Skirt top diameter | 29.7 mm, 1.1 times the inside diameter (draft 0.3) | Outside, across the flutes, at the skirt's top, the same crimped or unused | unchecked: estimate. The inside plus the sheet and about 1 mm of flute depth each side, so that a crimped edge (28.9) is narrower and an unused edge (32) wider | None |
 | Shoulder radius | 2 mm | Outside, where the top turns down into the skirt | unchecked: estimate from photos | None |
 | Flutes | 21 | Count round the skirt | proposed | A, C |
 | Steel | 0.24 mm standard, 0.18 thin, down to 0.14 | The sheet | proposed. Not in the block: under 1 mm | C |
@@ -66,3 +67,32 @@ The spec covers the shallow, plastic-lined, 21-flute crown, so its era starts in
 8. **A tiny round object may be all outline.** At arm's length the cap is about 45 pixels wide on the judging frame, and the whole object is one round part. Whether the tiny class's 8 sides read round is open, for the probe. Goes to: the shared lists, Size classes, only if a probe shows 8 sides fail.
 
 Format 5, 2026-12-04: recipe line in fixed words.
+
+## Revision from the probe, 2026-12-05
+
+The Field Guide's probe built draft 0.2 (`field-guide/probes/bottle-cap/report.md`): both variants, crimped and unused, bent and flattened. Its range test passed all four corners. Its main findings: the toothed skirt didn't read at arm's length, the crimped skirt leaned out instead of in, and the bent fold was edge-on to the hero angle. Draft 0.3 moves to format 6 and takes the report's items aimed at the spec.
+
+| # | Suggestion | Done |
+|---|---|---|
+| 1 | Must-have 2 to what reads | "A short skirt striped light and dark all round by its even flutes". The flutes are shaded in the color texture as well as the normal map, in the skirt's phrase. On a tiny object print and stripes read as color and shape (agreed 2026-12-05), so the teeth stay out of the outline |
+| 2 | The skirt's profile | A skirt top diameter, 1.1 of the inside diameter, the same in both states. Crimped, the edge (1.07) is narrower, so the skirt leans in; unused, it flares out to the uncrimped diameter. The inside diameter is measured at the skirt's top, as the probe guessed |
+| 3 | Bent | The back lifts, the side the print's top points to. Seen from the hero angle (tilt 30), a flap lifted at the front faces the camera at sin(30° − fold), edge-on at 30°; at the back it faces it at sin(30° + fold), better than the flat top. Fold angle from the shared lists' bent line (about 30°), splay to the uncrimped diameter |
+| 4 | How flat flattened is | The shared lists' numbers: about a fifth of the height and 1.3 times as wide. They fit a cap: a 27 mm top plus a 6 mm skirt laid flat each side is about 39 mm, 1.35 times the crimped 28.9. The frill is in the outline, a point per flute: about 150 triangles by estimate, under the damaged 200. Not built |
+| 5 | Sheet thickness | About 0.2 mm, in the inner face's phrase |
+| 6 | What the shoulder radius measures | One slanted band, that far down and that far in. A fourth ring would add about 24 triangles outside and inside and push a whole cap past the tiny class's 100 |
+| 7 | The liner | Drawn only as its color, usually off-white or pale gray, in the tints list |
+| 8 | "Unused is never bent" in the block | The template's: no field ties a damage to a state. Kept in the prose and the Open list |
+| 9 | Eight sides | Enough for crimped and unused; the flattened cap's frill in the outline answers its corners. Dropped from Open |
+| 10 to 13 | Brand rule, recipe texture layout, tools | Map, recipe and probe tools. The recipe's texture step now gives a label facing up the top half (agreed 2026-12-05) |
+
+**The range corners.** Height 5 to 7 and shoulder radius 1 to 3, on both variants. At height 5 and radius 3 the skirt is 2 mm tall and the top's edge 23.7 mm across on the 26 mm cap: a squat cap, but a cap. The new diameters are shares of the fixed inside diameter, so they have no corners of their own.
+
+**Not checked:** the cap crimped on the beer bottle. Its slanted shoulder brings the inside of the top's edge to about 23 mm, inside the 26 mm lip, and the bottle's lip has no round to meet it. The probe tested neither object with the other.
+
+**What the revision taught us** (proposed; the manager moves them):
+
+9. **A tiny object's teeth read as stripes, not outline.** At 42 pixels across, 21 teeth in the outline would cost about 70 more triangles; shading the flutes in the color texture costs none and reads as a ribbed edge. Goes to: the shared lists, Size classes, as the tiny class's note: detail on a tiny object is color first.
+10. **Which way a fold faces decides whether it shows.** A flap folded toward the camera by the hero angle's tilt goes edge-on; one folded away from it opens up. A damage that lifts or folds a part names the side, away from the front. Goes to: the shared lists, the bent line, as one clause: "fold away from the front".
+11. **The state that flares and the state that tucks share a ring.** Giving the crimped and unused skirts one fixed top made the two states differ only at the edge, which is how real caps differ. Goes to: this file only.
+12. **One object's fit on another isn't tested.** The cap and the bottle each pass, but nothing checks the cap on the bottle. Goes to: the probe rules, a check when a state includes another object.
+
