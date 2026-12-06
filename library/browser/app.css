@@ -421,9 +421,18 @@ a {
 /* At the top of the gallery, a category's heading sits on the search's line. It stays there while its
    pictures scroll under it, until the next category's heading comes up and pushes it out (the owner's
    test, 2026-12-05), so you always know which category you're in. The heading's own ground hides the
-   pictures going under it, and fades out below it rather than ending in an edge. */
+   pictures going under it, with a clean edge and no fade, and its last row is fully under it by the time it
+   leaves. As it is pushed out it fades, timed by its category's own scrolling (a browser that can't keep
+   that time only pushes it). */
 .category {
+  --heading: calc(22px + var(--title-size) * 1.15 + 18px);   /* the heading's height */
   padding: 0 var(--gutter) 26px;
+  view-timeline: --category block;
+}
+
+/* Only the words fade: the heading's ground stays, so nothing shows through it */
+@keyframes heading-out {
+  to { color: transparent; }
 }
 
 .category h2 {
@@ -433,23 +442,21 @@ a {
   display: flex;
   align-items: baseline;
   gap: 10px;
-  margin: 0 0 14px;   /* the fade below fills this gap, so at rest it lies over nothing */
-  padding: 22px 0 4px;
+  margin: 0;
+  padding: 22px 0 18px;
   background: var(--bg);
   font: 200 var(--title-size)/1.15 var(--head);   /* light, like its count: the bold words are the group and the open object */
   letter-spacing: -.02em;
   color: color-mix(in srgb, var(--ink) 70%, var(--mute));   /* a little gray, still brighter than the count */
 }
 
-.category h2::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 100%;
-  height: 14px;
-  background: linear-gradient(var(--bg), transparent);
-  pointer-events: none;
+/* The heading's words fade from when the category's end reaches the heading's foot (the push starts) until
+   it has gone two thirds of the way up */
+.category h2,
+.category h2 small {
+  animation: heading-out linear both;
+  animation-timeline: --category;
+  animation-range: cover calc(100% - 26px - var(--heading)) cover calc(100% - 26px - var(--heading) / 3);
 }
 
 /* The count sits at the right, as big and as light as the title, in the quieter gray */
