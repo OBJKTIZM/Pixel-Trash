@@ -1,9 +1,9 @@
 {
   "spec": "library/docs/specs/bottle-cap.md",
-  "status": "draft 0.4, 2026-12-05",
+  "status": "draft 0.5, 2026-12-06",
   "read": "2026-12-06",
-  "head": "cc7e282",
-  "specCommit": "f19dff8",
+  "head": "d056ccd",
+  "specCommit": "d056ccd",
   "specSaved": true,
   "sharedSaved": {
     "library/docs/shared-lists.md": true,
@@ -116,7 +116,7 @@
   "facts": {
     "format": 7,
     "name": "Bottle cap",
-    "status": "draft 0.4, 2026-12-05",
+    "status": "draft 0.5, 2026-12-06",
     "reference": "bottle-cap-reference.md",
     "also called": [
       "crown cap",

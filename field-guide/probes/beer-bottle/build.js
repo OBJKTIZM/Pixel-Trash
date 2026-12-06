@@ -1,4 +1,4 @@
-// Probe: beer bottle, fourth round. Builds every variant and state, the four closures, and all five damages from spec.json,
+// Probe: beer bottle, fifth round. Builds every variant and state, the four closures, and all five damages from spec.json,
 // and measures them back. Built only from the spec, the shared lists, the map's rules, the recipe page, and the bottle cap's
 // spec, which this spec names for its crown cap. Each "guess N" is explained in report.md.
 import { THREE, mm, resolve, spin, along, finish, points, canvasTexture, upright } from "../tools/probe.js";
@@ -12,7 +12,9 @@ const capSpec = await fetch(new URL("../bottle-cap/spec.json", import.meta.url))
 
 const MID_UP = 0.5;  // guess 2: the shoulder's middle ring sits halfway up the shoulder
 const BULGE = { "rounded": 0.8, "long and sloped": 0.55 };   // guess 2: how far out that ring sits, from neck base (0) to body (1)
-const DRIPS = [[2, 0.6], [6, 1], [8, 0.45], [11, 0.8]];   // guess 21: four drips (3 to 6), by side and share of the drip length; the longest on the front
+// The spec: drips one side wide. guess 21: four drips (3 to 6), each on the side after the column given, a side apart,
+// at a share of the drip length; the longest just right of the front.
+const DRIPS = [[0, 0.6], [3, 0.8], [6, 1], [9, 0.45]];
 const inset = ([u0, v0, u1, v1], by = 0.01) => [u0 + by, v0 + by, u1 - by, v1 - by];   // the small plain spots keep paint round their faces, so no gap bleeds in
 
 // The profiles' rings, in mm. The spec lists them: foot's edge, body's bottom, body's top, shoulder's middle,
@@ -61,11 +63,12 @@ function capFor(finishD) {
   return { variant: fits[0].v, ...fits[0].s, sheet, flutes };
 }
 
-// The crown cap's outside on the bottle, crimped: skirt's edge, skirt's top, top's edge, centre (its spec's 3 rings).
+// The crown cap's outside on the bottle: skirt's edge, skirt's top, top's edge, centre (its spec's 3 rings). The cap's spec, on a
+// bottle: the height is its anchor, and the skirt's edge tucks in under the lip to the finish diameter.
 // The cap's inside rests on the lip's top, so its outside top is one sheet above it.
-function capProfile(cap, H) {
+function capProfile(cap, H, finishD) {
   const topY = H + cap.sheet, edgeY = topY - cap.height, rs = cap["shoulder radius"];
-  return { topY, edgeY, side: [[cap["crimped diameter"] / 2, edgeY], [cap["skirt top diameter"] / 2, topY - rs], [cap["skirt top diameter"] / 2 - rs, topY]] };
+  return { topY, edgeY, side: [[finishD / 2, edgeY], [cap["skirt top diameter"] / 2, topY - rs], [cap["skirt top diameter"] / 2 - rs, topY]] };
 }
 
 // Tints, written like picks (format 7): the first is the default; a pick given replaces it.
@@ -95,18 +98,18 @@ export function build(spec, { variant, state = "sealed", damage = null, sizes: p
   const foil = closure === "foil wrap" && how !== "gone", wax = closure === "wax dip" && how !== "gone";
   const fixed = (name) => facts.shape["fixed details"].find((d) => d.startsWith(name));
   // The labels: the spec gives each band. A foil wrap is the neck's dress, so it comes without the neck label.
-  const bodyBand = r.fixed.includes("body label") ? bandOf(fixed("body label")).map((t) => p.bodyTop * t) : null;   // guess 15: shattered keeps the label's bottom, up to the break
+  const bodyBand = r.fixed.includes("body label") ? bandOf(fixed("body label")).map((t) => p.bodyTop * t) : null;   // the spec: shattered keeps the label's bottom, up to the break
   const neckPhrase = (facts.switches || []).find((x) => x.startsWith("neck label"));
   const neckBand = r.switches.includes("neck label") && !broken && !foil ? bandOf(neckPhrase).map((t) => p.neckBaseY + (p.lipY - p.neckBaseY) * t) : null;   // guess 7: on unless turned off
-  // Foil and wax reach down from the top, never past the neck's base. guess 22: they never reach above the lip's underside less 1 mm.
-  // The spec: a wax dip with the neck label stops at the label's top edge.
+  // Foil and wax reach down from the top, never past the neck's base (the spec's ranges keep them under the lip; the last
+  // clamp only guards). The spec: a wax dip with the neck label stops at the label's top edge.
   const foilY = foil ? Math.min(Math.max(p.H - s["foil reach"], p.neckBaseY), p.lipY - 1) : null;
   const waxY = wax ? Math.min(Math.max(p.H - s["wax reach"], p.neckBaseY, neckBand ? neckBand[1] : -Infinity), p.lipY - 1) : null;
   const t = s["wax thickness"];
 
   // ---- Glass ----
   const glass = [], opaque = [];
-  const add = (list, name, prof, uv, opts, smooth) => { const g = spin(M(prof), sides, uv, opts); g.name = name; g.userData.smooth = smooth; list.push(g); return g; };
+  const add = (list, name, prof, uv, opts, smooth, n = sides) => { const g = spin(M(prof), n, uv, opts); g.name = name; g.userData.smooth = smooth; list.push(g); return g; };
   add(glass, "base", [[0, 0], p.wall[0]], { polar: L.base });
   // The outer wall, with a ring put in at every edge: the labels' (the shared lists: their top and bottom edges are rings added
   // for the label), the foil's and wax's, and a break's. Rings on straight stretches keep every point's place on the texture.
@@ -141,20 +144,19 @@ export function build(spec, { variant, state = "sealed", damage = null, sizes: p
     // Glass keeps the whole wall's places on the texture; a label or foil fills its own spot from bottom to top.
     const fr = Array.from({ length: pc.to - pc.from + 1 }, (_, i) => frOf(pc.skin, pc.from + i));
     const g = add(pc.skin === "glass" ? glass : opaque, pc.skin === "glass" ? "wall" : pc.skin, prof, { rect: skinUV[pc.skin] }, { fractions: fr }, "outside");
-    // guess 6: a label's plain back is its own faces again, turned inward, on a plain spot. guess 23: foil wraps all the way round, so it has no back.
+    // guess 6: a label's plain back is its own faces again, turned inward, on a plain spot. guess 23: foil wraps all the way round, so it has no back (the shared lists: faces it hides are left out).
     const back = pc.skin === "label" || pc.skin === "neck label" ? add(opaque, `${pc.skin} back`, [...prof].reverse(), { rect: inset(L.back) }) : null;
     if (pc.to === top && cutY != null) breakPiece = { g, ring: pc.to - pc.from, skin: pc.skin, back };
   }
   let lipG = null, topG = null;
-  // guess 29: a crown cap, with or without foil, hides the lip's side, the top and the bore inside the lip; they are left out,
-  // as the spec does under the wax. The lip's underside, the ledge, still shows under the cap's skirt.
+  // The shared lists: faces wholly hidden by a closure are left out. A crown cap, with or without foil, hides the lip's side, the
+  // top and the bore inside the lip. The lip's underside, the ledge, still shows under the cap's skirt.
   const capped = how === "sealed" && (closure === "crown cap" || foil) && !!capFor(s["finish diameter"]);
   if (!broken && !(wax && how === "sealed")) {
     lipG = add(glass, "lip", capped ? p.lip.slice(0, 2) : p.lip, { rect: L.lip }, { fractions: capped ? along(p.lip).slice(0, 2) : undefined });
     if (!capped) topG = add(glass, "top", [p.lip.at(-1), p.inner[0]], { rect: L.top });
   }
-  // The inside. The spec leaves out the glass's inside under the wax; guess 23: under the foil too, since it wraps all round.
-  // guess 29: under a cap, the bore inside the lip; guess 25: the cork fills the bore inside the lip, so that goes too.
+  // The inside, by the same rule: under the wax, the foil (it wraps all round) and a cap; and the bore the cork fills (the spec).
   const coverY = how === "sealed" && (wax || foil) ? (wax ? waxY : foilY) : capped || (closure === "cork" && how === "sealed") ? p.lipY : null;
   let innerP = p.inner;
   for (const y of [cutY, coverY]) if (y != null) innerP = withRing(innerP, y);
@@ -190,32 +192,36 @@ export function build(spec, { variant, state = "sealed", damage = null, sizes: p
   // ---- The closure ----
   const cap = capFor(s["finish diameter"]);
   if (!cap && how === "sealed" && (closure === "crown cap" || foil)) named.push(`no bottle cap variant fits a ${s["finish diameter"]} mm finish`);
-  // guess 8: on the bottle the cap takes the bottle's side count, so its corners meet the lip's.
+  // The cap's spec: on a bottle it takes the bottle's side count, so its corners meet the lip's.
   if (cap && how === "sealed" && closure === "crown cap") {
-    const c = capProfile(cap, p.H);
+    const c = capProfile(cap, p.H, s["finish diameter"]);
     add(opaque, "cap", c.side, { rect: L.capSide });
     add(opaque, "cap", [c.side.at(-1), [0, c.topY]], { polar: L.capTop });
   }
   if (cap && how === "sealed" && foil) {
     // The spec: over the top the foil is the cap's faces, and it covers the lip. guess 24: from the neck's top it runs flat out
     // under the cap's skirt edge, then over the cap.
-    const c = capProfile(cap, p.H);
+    const c = capProfile(cap, p.H, s["finish diameter"]);
     add(opaque, "foil cap", [[p.rTop, p.lipY], ...c.side, [0, c.topY]], { rect: L.foilCap });
   }
   if (closure === "cork" && how === "sealed") {
-    // The spec: in the bore, its mushroomed top on the lip, the cage printed on it. guess 25: it goes as deep into the bore as it
-    // stands proud; the top sits flat on the lip, is widest a little under half way up, and rounds over to the top.
+    // The spec: in the bore to the cork depth, its top flat on the lip and rounded over, widest a little under halfway up, the cage
+    // printed on it. guess 25: widest at 0.45 of the way up, rounding over through 0.85 of its width at 0.9 of the way up.
+    // guess 32: a closure counts as a tiny object, so the cork takes a tiny object's 8 sides (the cap is tied to the bottle's; the
+    // cork isn't), and keeps its rounded top in 72 triangles. At 12 it would take 108, over a closure's 100.
     const bore = p.rTop - w, proud = s["cork proud"], tr = s["cork top width"] / 2, H = p.H;
-    add(opaque, "cork", [[bore, H - proud], [bore, H], [tr * 0.92, H], [tr, H + proud * 0.45], [tr * 0.85, H + proud * 0.9], [0, H + proud]], { rect: L.corkSide });
+    const tinySides = spec.shared.classTable.tiny.sides.at(-1);
+    add(opaque, "cork", [[bore, H - s["cork depth"]], [bore, H], [tr * 0.92, H], [tr, H + proud * 0.45], [tr * 0.85, H + proud * 0.9], [0, H + proud]], { rect: L.corkSide }, undefined, undefined, tinySides);
   }
   let waxG = null;
   if (wax) {
     // The spec: the neck's own faces pushed out by the wax thickness, down to the wax reach, with drips in the outline.
     const rN = (y) => radiusAt(p.wall, y);
-    if (how === "sealed") waxG = add(opaque, "wax", [[rN(waxY), waxY], [rN(waxY) + t, waxY], [p.rTop + t, p.lipY - t], [p.rFin + t, p.lipY - t], [p.rFin + t, p.H + t], [0, p.H + t]], { rect: L.wax });
+    // guess 30: to stay under a closure's 100 triangles the wax runs from the neck straight out to the lip's underside, with no
+    // ring at the neck's top; the lip still shows as a ring (84 triangles).
+    if (how === "sealed") waxG = add(opaque, "wax", [[rN(waxY), waxY], [rN(waxY) + t, waxY], [p.rFin + t, p.lipY - t], [p.rFin + t, p.H + t], [0, p.H + t]], { rect: L.wax });
     else {
-      // The spec: cracked off above the lip, with a jagged top edge in the outline. guess 26: the top edge is 1 to 4 mm under the
-      // lip's underside, alternating. The glass under it stays whole.
+      // The spec: cracked off 1 to 4 mm under the lip's underside, with a jagged top edge in the outline, the glass kept under it.
       const topW = p.lipY;
       waxG = add(opaque, "wax", [[rN(waxY), waxY], [rN(waxY) + t, waxY], [p.rTop + t, topW], [p.rTop, topW]], { rect: L.wax });
       const pos = waxG.attributes.position;
@@ -226,9 +232,9 @@ export function build(spec, { variant, state = "sealed", damage = null, sizes: p
     }
     // The drips: the wax's bottom edge pulled down the neck at a few sides, never past the neck's base or the neck label's top.
     const floor = Math.max(p.neckBaseY, neckBand ? neckBand[1] : -Infinity), pos = waxG.attributes.position;
-    for (const [j, share] of DRIPS) {
+    for (const [j0, share] of DRIPS) for (const j of [j0, j0 + 1]) {   // both corners of one side
       const y = Math.max(waxY - s["drip length"] * share, floor), a = (j / sides - 0.5) * Math.PI * 2;
-      for (const jj of j === 0 ? [0, sides] : [j]) [[0, 0], [1, t]].forEach(([ring, out]) => { const rad = rN(y) + out; pos.setXYZ(ring * (sides + 1) + jj, mm(rad * Math.sin(a)), mm(y), mm(rad * Math.cos(a))); });
+      for (const jj of j % sides === 0 ? [0, sides] : [j]) [[0, 0], [1, t]].forEach(([ring, out]) => { const rad = rN(y) + out; pos.setXYZ(ring * (sides + 1) + jj, mm(rad * Math.sin(a)), mm(y), mm(rad * Math.cos(a))); });
     }
   }
   finish(opaque);
@@ -252,14 +258,17 @@ export function build(spec, { variant, state = "sealed", damage = null, sizes: p
   mesh("glass", glass.filter((g) => !g.name.startsWith("inside")), glassMat);
   mesh("glass inside", glass.filter((g) => g.name.startsWith("inside")), glassMat);
   for (const name of ["label", "label back", "neck label", "neck label back", "foil", "foil cap", "cap", "cork", "wax"]) mesh(name, opaque.filter((o) => o.name === name), paperMat);
+  // The shared lists: a closure counts its triangles apart. guess 31: the foil on the neck is the bottle's own faces, so it counts
+  // with the bottle; the foil over the cap, the cap, the cork and the wax count as the closure.
+  for (const name of ["foil cap", "cap", "cork", "wax"]) { const m = group.getObjectByName(name); if (m) m.userData.closure = true; }
 
   // The sizes the model should have: a closure's sizes only with that closure, foil and wax as far as the neck lets them reach.
   const want = { ...s };
-  if (!(closure === "cork" && how === "sealed")) { delete want["cork proud"]; delete want["cork top width"]; }
+  if (!(closure === "cork" && how === "sealed")) { delete want["cork proud"]; delete want["cork top width"]; delete want["cork depth"]; }
   if (foil) want["foil reach"] = p.H - foilY; else delete want["foil reach"];
   if (wax) { want["wax reach"] = p.H - waxY; want["drip length"] = Math.min(s["drip length"], waxY - Math.max(p.neckBaseY, neckBand ? neckBand[1] : -Infinity)); }
   else for (const k of ["wax reach", "wax thickness", "drip length"]) delete want[k];
-  return { group, canvas, texSize, named, sides, capSheet: cap?.sheet, material: r.material, sizes: want, frontUV: [0.5, 0.78], frontMesh: "label", shoulder, closure };
+  return { group, canvas, texSize, named, sides, corkSides: spec.shared.classTable.tiny.sides.at(-1), capSheet: cap?.sheet, material: r.material, sizes: want, frontUV: [0.5, 0.78], frontMesh: "label", shoulder, closure };
 }
 
 // A profile with a ring at height y, put in on whichever segment crosses it (none if one is already there).
@@ -422,15 +431,16 @@ export function measure(model) {
   let rings = ringsOf(own);
   const ownTop = Math.max(...own.map((q) => q.y));
   let H, ledge, finishR;
-  const wr = ringsOf(W), waxBottom = wr.find((x) => x.n >= sides);
+  const wr = ringsOf(W), waxBottom = wr.find((x) => x.n > 6);   // the wax's edge: the lowest ring with more points than one drip's (at most 6)
   if (W.length) {
     const tw = waxBottom.max - waxBottom.min;
     out["wax thickness"] = { value: tw * 1000, part: "the wax's step at its edge" };
     out["drip length"] = { value: (waxBottom.y - wr[0].y) * 1000, part: "the wax's edge to the longest drip" };
     if (wr.at(-1).y > ownTop + E) {   // sealed: the glass stops under the wax
       H = wr.at(-1).y - tw;
-      const l = wr.filter((x) => x.y < wr.at(-1).y - E && x.y > waxBottom.y + E && x.max - x.min > E).at(-1);
-      ledge = { y: l.y + tw, min: l.min - tw };
+      // The wax runs from the neck straight out to the lip's underside, so the neck's top is hidden: not measured here.
+      const l = wr.find((x) => x.y > waxBottom.y + E);
+      ledge = { y: l.y + tw, min: null };
       finishR = Math.max(...W.map((q) => q.r)) - tw;
     }
   }
@@ -450,19 +460,19 @@ export function measure(model) {
   const bodyTop = Math.max(...rings.filter((x) => Math.abs(x.max - rMax) < E).map((x) => x.y));
   // The neck's base: the second ring above the body's top where the outline bends (the shoulder's middle is the first).
   // Rings put in for labels, foil or wax lie on straight stretches, so they don't bend it.
-  const prof = [...rings.filter((x) => x.y >= bodyTop - E && x.y < ledge.y - E).map((x) => [x.max, x.y]), [ledge.min, ledge.y]];
+  const prof = [...rings.filter((x) => x.y >= bodyTop - E && x.y < ledge.y - E).map((x) => [x.max, x.y]), ...(ledge.min != null ? [[ledge.min, ledge.y]] : [])];
   const bends = [];
   for (let i = 1; i < prof.length - 1; i++) {
     const a = [prof[i][0] - prof[i - 1][0], prof[i][1] - prof[i - 1][1]], b = [prof[i + 1][0] - prof[i][0], prof[i + 1][1] - prof[i][1]];
     if (Math.abs(a[0] * b[1] - a[1] * b[0]) / (Math.hypot(...a) * Math.hypot(...b)) > 0.005) bends.push(prof[i]);
   }
-  const neckBase = bends[1] ?? prof.at(-2);
+  const neckBase = bends[1] ?? prof.at(ledge.min != null ? -2 : -1);
   dia("body diameter", rMax);
   out.height = { value: H * 1000, part: W.length && wr.at(-1).y > ownTop + E ? "the wax's top, less its thickness" : capTop > ownTop ? "the cap's top, less one sheet" : "glass, without the closure" };
   out["body height"] = { value: bodyTop * 1000, part: "base to the shoulder's start" };
   out["shoulder length"] = { value: (neckBase[1] - bodyTop) * 1000, part: "up to the neck's base ring" };
   dia("neck base width", neckBase[0]);
-  dia("neck top width", ledge.min);
+  if (ledge.min != null) dia("neck top width", ledge.min);
   dia("finish diameter", finishR);
   out["finish height"] = { value: (H - ledge.y) * 1000, part: "lip's underside to the top" };
   out["foot radius"] = { value: (rMax - rings[0].max) * 1000, part: "how far the foot reaches in under the base" };
@@ -473,7 +483,7 @@ export function measure(model) {
   const F = pts("foil");
   if (F.length) out["foil reach"] = { value: (H - Math.min(...F.map((q) => q.y))) * 1000, part: "the top to the foil's edge" };
   const C = pts("cork");
-  if (C.length) { out["cork proud"] = { value: (Math.max(...C.map((q) => q.y)) - H) * 1000, part: "the cork's top above the lip" }; dia("cork top width", Math.max(...C.map((q) => q.r)), "the cork's widest"); }
+  if (C.length) { out["cork depth"] = { value: (H - Math.min(...C.map((q) => q.y))) * 1000, part: "the lip's top to the cork's bottom" }; out["cork proud"] = { value: (Math.max(...C.map((q) => q.y)) - H) * 1000, part: "the cork's top above the lip" }; const cr = Math.max(...C.map((q) => q.r)); out["cork top width"] = { corners: cr * 2000, flats: cr * 2000 * Math.cos(Math.PI / model.corkSides), part: "the cork's widest" }; }
   const all = points(group);
   if (group.getObjectByName("cap") || group.getObjectByName("foil cap") || C.length || W.length) out["height with the closure"] = { value: Math.max(...all.map((q) => q.y)) * 1000, part: "not a spec size" };
   return out;

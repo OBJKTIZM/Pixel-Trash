@@ -141,11 +141,16 @@ export function finish(geometries) {
 
 // ---------- Checking ----------
 
-export function triangles(group) {
+export function triangles(group, only = () => true) {
   let t = 0;
-  group.traverse((o) => { if (o.isMesh) t += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; });
+  group.traverse((o) => { if (o.isMesh && only(o)) t += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; });
   return t;
 }
+
+// The shared lists: a closure (a cap, cork, foil or wax) counts its triangles apart from its object's, up to a tiny object's top.
+// A build marks a closure's meshes with userData.closure.
+export const closureTriangles = (group) => triangles(group, (o) => o.userData.closure);
+export const objectTriangles = (group) => triangles(group, (o) => !o.userData.closure);
 
 export function materials(group) {
   const set = new Set();

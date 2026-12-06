@@ -88,7 +88,7 @@ Each check gives **pass**, **fail**, or **can't tell** (the spec doesn't say eno
 
 | Check | How it is measured |
 |---|---|
-| Triangles | Counted in every model, against the size class range. Damaged models may use twice the top. |
+| Triangles | Counted in every model, against the size class range. Damaged models may use twice the top. A closure (a cap, cork, foil or wax) counts apart, up to a tiny object's top (shared lists, 2026-12-06): the build marks its meshes with `userData.closure`. |
 | Texture | The texture size the build asks for, against the class; one texture set. |
 | Sizes within 1 mm | Each size measured from the mesh, against the spec's value for that variant. |
 | Pivot and orientation | Base at y = 0, centered on x and z, front facing +Z. |

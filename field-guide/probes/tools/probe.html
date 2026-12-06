@@ -40,6 +40,12 @@ function budget(variant, damaged) {
   const [lo, hi] = c.triangles.map((t) => t * glass);
   return { class: spec.classes[variant].class, glass, lo, hi: damaged ? hi * spec.shared.damageFactor : hi, texture: c.texture, judgedAt: c.judgedAt };
 }
+// Triangles, the object's against its budget and any closure's apart, against a tiny object's top (shared lists, 2026-12-06).
+function count(group, bud, damaged) {
+  const tris = P.objectTriangles(group), closure = P.closureTriangles(group), top = spec.shared.classTable.tiny.triangles[1];
+  const objectPass = damaged ? tris <= bud.hi : tris >= bud.lo && tris <= bud.hi, closurePass = closure <= top;
+  return { triangles: tris, ...(closure ? { closure: { triangles: closure, top, pass: closurePass } } : {}), trianglesPass: objectPass && closurePass };
+}
 
 function sizeCheck(measured, expected) {
   const rows = [];
@@ -96,14 +102,14 @@ function ends() {
     if (Math.abs(b.min.x + b.max.x) > 0.001 || Math.abs(b.min.z + b.max.z) > 0.001) out.push({ key: "pivot", text: "the pivot is off center" });
     if (kit.fits) for (const t of kit.fits(spec, sizes)) out.push({ key: t, text: t });
     const bud = budget(variant, false), tris = P.triangles(m.group);
-    return { problems: out, triangles: tris, trianglesPass: tris >= bud.lo && tris <= bud.hi };
+    return { problems: out, ...count(m.group, bud, false) };
   };
   const anchor = check({}), known = new Set(anchor.problems.map((p) => p.key)), list = [];
   for (const name of ranged()) {
     const r = P.rangeOf(facts, name, base);
     ["low", "high"].forEach((end, i) => {
       const value = +r[i].toFixed(2), got = check({ [name]: value });
-      list.push({ size: name, end, value, problems: got.problems.filter((p) => !known.has(p.key)).map((p) => p.text), triangles: got.triangles, trianglesPass: got.trianglesPass });
+      list.push({ size: name, end, value, problems: got.problems.filter((p) => !known.has(p.key)).map((p) => p.text), triangles: got.triangles, closure: got.closure, trianglesPass: got.trianglesPass });
     });
   }
   return { variant, anchor: anchor.problems.map((p) => p.text), list };
@@ -132,7 +138,7 @@ function results() {
   const row = (m, variant, state) => {
     const b = P.box(m.group), bud = budget(variant, false), tris = P.triangles(m.group);
     return {
-      variant, state, material: m.material, triangles: tris, budget: bud, trianglesPass: tris >= bud.lo && tris <= bud.hi,
+      variant, state, material: m.material, budget: bud, ...count(m.group, bud, false),
       texture: m.texSize, texturePass: m.texSize <= bud.texture, materials: P.materials(m.group).length, materialNames: P.materials(m.group).map((x) => x.name),
       pivot: { minY: +(b.min.y * 1000).toFixed(3), centerX: +((b.min.x + b.max.x) * 500).toFixed(3), centerZ: +((b.min.z + b.max.z) * 500).toFixed(3) },
       front: frontCheck(m.group, m.frontUV, m.frontMesh), sizes: sizeCheck(kit.measure(m), m.sizes), named: m.named,
@@ -152,7 +158,7 @@ function results() {
     // The whole model's layout is what any of its states uses: a damage may show a state's parts, like a chipped bottle's open top.
     const whole = statesOf(variant).map((x) => P.uvMask(kit.build(spec, { variant, state: x }).group)).reduce((a, b) => a.map((v, i) => v || b[i]));
     const tris = P.triangles(hurt.group), bud = budget(variant, true), layout = P.maskDiff(whole, P.uvMask(hurt.group), kit.brokenSpot);   // a build may name its broken-edge spot
-    damaged.push({ damage, variant, triangles: tris, budget: bud, trianglesPass: tris <= bud.hi, layout, layoutPass: layout.onlyDamaged === 0 });   // pass: the damage uses no texels the whole model doesn't
+    damaged.push({ damage, variant, budget: bud, ...count(hurt.group, bud, true), layout, layoutPass: layout.onlyDamaged === 0 });   // pass: the damage uses no texels the whole model doesn't
   }
   const ranges = [];
   if (kit.fits) {   // every corner of the ranges that have them

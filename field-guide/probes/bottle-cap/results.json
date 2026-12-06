@@ -40,9 +40,9 @@
   "picked": [],
   "spec": {
     "file": "library/docs/specs/bottle-cap.md",
-    "status": "draft 0.4, 2026-12-05",
-    "specCommit": "f19dff8",
-    "head": "cc7e282",
+    "status": "draft 0.5, 2026-12-06",
+    "specCommit": "d056ccd",
+    "head": "d056ccd",
     "specSaved": true,
     "sharedSaved": {
       "library/docs/shared-lists.md": true,
@@ -58,7 +58,6 @@
         "steel",
         "hard plastic"
       ],
-      "triangles": 80,
       "budget": {
         "class": "tiny",
         "glass": 1,
@@ -67,6 +66,7 @@
         "texture": 128,
         "judgedAt": 0.6
       },
+      "triangles": 80,
       "trianglesPass": true,
       "texture": 128,
       "texturePass": true,
@@ -139,7 +139,6 @@
         "steel",
         "hard plastic"
       ],
-      "triangles": 80,
       "budget": {
         "class": "tiny",
         "glass": 1,
@@ -148,6 +147,7 @@
         "texture": 128,
         "judgedAt": 0.6
       },
+      "triangles": 80,
       "trianglesPass": true,
       "texture": 128,
       "texturePass": true,
@@ -220,7 +220,6 @@
         "steel",
         "hard plastic"
       ],
-      "triangles": 80,
       "budget": {
         "class": "tiny",
         "glass": 1,
@@ -229,6 +228,7 @@
         "texture": 128,
         "judgedAt": 0.6
       },
+      "triangles": 80,
       "trianglesPass": true,
       "texture": 128,
       "texturePass": true,
@@ -301,7 +301,6 @@
         "steel",
         "hard plastic"
       ],
-      "triangles": 80,
       "budget": {
         "class": "tiny",
         "glass": 1,
@@ -310,6 +309,7 @@
         "texture": 128,
         "judgedAt": 0.6
       },
+      "triangles": 80,
       "trianglesPass": true,
       "texture": 128,
       "texturePass": true,
@@ -380,7 +380,6 @@
     {
       "damage": "bent",
       "variant": "26 mm",
-      "triangles": 128,
       "budget": {
         "class": "tiny",
         "glass": 1,
@@ -389,6 +388,7 @@
         "texture": 128,
         "judgedAt": 0.6
       },
+      "triangles": 128,
       "trianglesPass": true,
       "layout": {
         "both": 11300,
@@ -401,7 +401,6 @@
     {
       "damage": "bent",
       "variant": "29 mm",
-      "triangles": 128,
       "budget": {
         "class": "tiny",
         "glass": 1,
@@ -410,6 +409,7 @@
         "texture": 128,
         "judgedAt": 0.6
       },
+      "triangles": 128,
       "trianglesPass": true,
       "layout": {
         "both": 11300,
@@ -422,7 +422,6 @@
     {
       "damage": "flattened",
       "variant": "26 mm",
-      "triangles": 168,
       "budget": {
         "class": "tiny",
         "glass": 1,
@@ -431,6 +430,7 @@
         "texture": 128,
         "judgedAt": 0.6
       },
+      "triangles": 168,
       "trianglesPass": true,
       "layout": {
         "both": 10483,
@@ -443,7 +443,6 @@
     {
       "damage": "flattened",
       "variant": "29 mm",
-      "triangles": 168,
       "budget": {
         "class": "tiny",
         "glass": 1,
@@ -452,6 +451,7 @@
         "texture": 128,
         "judgedAt": 0.6
       },
+      "triangles": 168,
       "trianglesPass": true,
       "layout": {
         "both": 10482,

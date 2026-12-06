@@ -1,9 +1,9 @@
 {
   "spec": "library/docs/specs/beer-bottle.md",
-  "status": "draft 0.7, 2026-12-05",
+  "status": "draft 0.8, 2026-12-06",
   "read": "2026-12-06",
-  "head": "cc7e282",
-  "specCommit": "f19dff8",
+  "head": "d056ccd",
+  "specCommit": "d056ccd",
   "specSaved": true,
   "sharedSaved": {
     "library/docs/shared-lists.md": true,
@@ -128,7 +128,7 @@
   "facts": {
     "format": 7,
     "name": "Beer bottle",
-    "status": "draft 0.7, 2026-12-05",
+    "status": "draft 0.8, 2026-12-06",
     "reference": "beer-bottle-reference.md",
     "also called": [
       "longneck",
@@ -220,7 +220,7 @@
           "anchor": 6,
           "range": [
             5,
-            8
+            6
           ]
         },
         "foot radius": {
@@ -253,6 +253,10 @@
           ],
           "of": "finish diameter"
         },
+        "cork depth": {
+          "ratio": 1,
+          "of": "cork proud"
+        },
         "foil reach": {
           "ratio": 0.2,
           "range": [
@@ -264,7 +268,7 @@
         "wax reach": {
           "ratio": 0.08,
           "range": [
-            0.05,
+            0.08,
             0.15
           ],
           "of": "height"
@@ -286,13 +290,13 @@
         }
       },
       "loose parts": [
-        "cork, only with a cork closure; in the bore, its mushroomed top on the lip, the wire cage printed on it; gone when opened"
+        "cork, only with a cork closure; in the bore, its top flat on the lip and rounded over, the wire cage printed on it, the bore it fills left out; gone when opened"
       ],
       "fixed details": [
         "crown finish, a thick lip ring at the top, its underside a flat ledge out from the neck's top",
         "body label, from 0.17 to 0.83 of the body height, 360 degrees round",
         "foil wrap, only with a foil wrap closure; the cap's faces and the neck's own down to the foil reach, opaque; opened, torn off above the lip",
-        "wax dip, only with a wax dip closure; the neck's own faces down to the wax reach, pushed out by the wax thickness, opaque, three to six drips in the outline, the cap left out; opened, cracked off above the lip"
+        "wax dip, only with a wax dip closure; the neck's own faces down to the wax reach, pushed out by the wax thickness, opaque, three to six drips in the outline, each one side wide, the cap left out; opened, cracked off 1 to 4 mm under the lip's underside, the glass kept under it"
       ]
     },
     "variants": {
