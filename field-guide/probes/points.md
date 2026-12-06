@@ -1,0 +1,73 @@
+# Outline points in the probes
+
+- **Rule:** [map part 6](../../library/docs/map.md), outline editing (proposed 2026-12-05), and the [spun profile](../../library/docs/recipes/spun-profile.md) recipe's step 2 for the curve middles.
+- **Done:** 2026-12-06, for the backlog's "Which size moves each point" (the owner's go-ahead).
+- **Built:** the nine probes whose recipe the rule names points for, every whole model. Evidence: `outline` on each model in `results.json`, and `shots/curve-*.png` for the curves.
+- **Result:** every whole model of the nine passes: 73 of 73. Nothing else in the results changed.
+
+## How a build gives the points
+
+| Where | What it holds |
+|---|---|
+| `group.userData.points` | Every point a drag may move: `{ id, mesh, kind, at }`, with `at` in metres in the model's own space. A ring's point is its front point (+Z). A bend or end is the tube's middle line there. A row line's point is its middle, on the front face, with `span`, its left and right ends in x. |
+| `kind` | `ring` (a spun profile), `bend` or `end` (a tube frame), `row` (a panel box) |
+| `curve` | On a curve's middle ring only: `{ out, up }`, each 0 to 1. `out` runs from a straight line between the two rings round it (0) to the wider ring's radius (1); `up` runs from the lower ring (0) to the upper (1). Those are the recipe's limits. |
+| `build(spec, { curves })` | Moves a curve's middle ring: `{ "shoulder middle": { out: 0.6, up: 0.5 } }`. Left out, the ring sits where the probe's guess puts it, and its `curve` reports that guess as a setting. |
+
+**Which size moves each point** comes from `pointSizes(build, spec, options)` in `tools/probe.js`. It's worked out rather than written by hand, so it always matches the build:
+1. It builds the model with every size the variant has passed in, so shares stop following their parents.
+2. It nudges each size alone by a tenth of a mm and rebuilds.
+3. Each point that moves gets that size in its `sizes` list, as `{ size, move, range, of }`:
+   - `move` is how far the point goes, in mm per mm of the size, as [x, y, z].
+   - `range` is the size's range in mm. It is `null` when the size has none: then the point only follows that size's parent, `of`, or stays fixed.
+4. The size that moves the point most comes first. A point with an empty list stays put.
+
+The browser can call `pointSizes` itself after each change: it takes the same options as `build()`. A drag then becomes size changes. Use `move` to find the size, or two sizes, that carry the point where it was dragged, and stop each at its `range`.
+
+The pivot stays at the base's middle. So a size that grows one side also shifts the rest by half, and `move` includes that shift.
+
+## The points
+
+| Probe | Recipe | Points on the first variant | Draggable through a ranged size | Curves |
+|---|---|---|---|---|
+| Beer bottle | spun profile | 8 rings | 8 | shoulder middle |
+| Bottle cap | spun profile | 3 rings | 2 | none |
+| Drink can | spun profile | 7 rings | 6 | foot curve, shoulder curve |
+| Paint can | spun profile | 6 rings | 6 | none |
+| Hand truck | tube frame | 27 bends and ends | 27 | none |
+| Lawn chair | tube frame | 16 bends and ends | 16 | none |
+| Shopping cart | tube frame | 26 bends and ends | 26 | none |
+| Range | panel box | 5 row lines | 5 | none |
+| Refrigerator | panel box | 5 row lines | 5 | none |
+
+The soft lump (the filled trash bag, the sandbag) and the folded sheet (the cardboard box) give no points. The rule names none for them, so the check reads "none (recipe)".
+
+What the probes chose where the rule leaves room:
+- **Tube frames:** a path's two ends and every corner where it turns more than a degree. The lawn chair builds each corner as two short angled joints, so its points come from the layout's own corners instead: a brace's bend at the foot, a leg's top, the seat and back frames' ends and bends, each on both sides. The hand truck's cross straps bow, so their middle points count as bends.
+- **Panel boxes:** each row's top and bottom edge, and the toe kick's or toe grille's top. A row split into two doors is one row line.
+- **The paint can's six rings:** the spec gives only their count, so the probe named them after the seams: "bottom seam bottom" up to "top seam top".
+- **Damage:** damaged models carry no points. Outline editing works on the whole model, and damage comes after it.
+
+## What the spec or rule could add
+
+These are suggestions for the owner. The probes changed nothing in the library.
+
+| # | What the probes met | Suggestion |
+|---|---|---|
+| 1 | **Row lines can't be dragged on their own.** The range's oven door and drawer, and the fridge's freezer door, are sizes with no range. So the line between two rows moves only with the box's overall height. | Give those sizes ranges, or say that a panel box's row lines only scale with the box |
+| 2 | **A curve at its outer limit reads as a corner.** "All the way out" with one middle ring makes a step in the outline, not a round (`shots/curve-longneck-12-oz-shoulder-middle-round.png`) | Stop the outer limit at about 0.8, or say that a full round needs more rings |
+| 3 | **Some rings move only with sizes that have no range:** the drink can's foot edge (foot diameter), the bottle cap's skirt edge (crimped diameter), and the bottle's lip width (finish diameter). They follow their parent and can't be dragged themselves. For the lip, that is right: the finish is a standard size. | Nothing, unless one of them should be draggable |
+| 4 | **No points for soft lumps or folded sheets** | Say whether a bag's or box's outline is editable at all, and with which points |
+| 5 | **The paint can's rings have no names** | Name the six rings in the spec, as the bottle and can do |
+
+## Changes to the probe tools
+
+- **`probe.js`:** `point`, `pathPoints`, `curveMiddle`, `curveOf` and `pointSizes`.
+- **`probe.html`:** `pointCheck`, saved as `outline` on each whole model. It also checks that each curve middle lands where `curves` asks, at both ends of its limits.
+- **`run.mjs`:**
+  - the summary line gives "outline points pass X of Y";
+  - two shots per curve, at its straight and round ends.
+- **Builds:**
+  - the nine builds mark their points;
+  - the bottle and the drink can take `curves`;
+  - the drink can's foot and shoulder middles now come from `curveMiddle`, at the same place as before.

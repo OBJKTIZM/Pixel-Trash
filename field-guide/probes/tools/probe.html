@@ -67,6 +67,25 @@ function specWords(variant) {
   for (const k of Object.keys(r.sizes)) { const ws = k.split(" "); for (let i = 1; i < ws.length; i++) put(ws.slice(0, i).join(" "), "size"); }
   return words;
 }
+// Outline points (map part 6): which size moves each point the build marks. The rule names points for three recipes only.
+const POINT_RECIPES = new Set(["spun profile", "tube frame", "panel box"]);
+function pointCheck(variant, state) {
+  if (!POINT_RECIPES.has(facts.shape.recipe?.name)) return { pass: null, note: `the rule names no points for a ${facts.shape.recipe?.name}` };
+  const { points, same, lost } = P.pointSizes(kit.build, spec, { variant, state });
+  const dragged = points.filter((p) => p.sizes.some((x) => x.range)), fixed = points.filter((p) => !p.sizes.length);
+  // A curve's middle ring, set to each end of its limits through `curves`, must come back where it was asked to go.
+  const curveMiss = [];
+  for (const c of points.filter((p) => p.curve)) for (const want of [{ out: 0, up: 0.3 }, { out: 1, up: 0.7 }]) {
+    const got = kit.build(spec, { variant, state, curves: { [c.id]: want } }).group.userData.points.find((p) => p.id === c.id)?.curve;
+    if (!got || Math.abs(got.out - want.out) > 0.01 || Math.abs(got.up - want.up) > 0.01) curveMiss.push(`${c.id}: asked ${JSON.stringify(want)}, got ${JSON.stringify(got)}`);
+  }
+  return {
+    points: points.length, dragged: dragged.length, follows: points.length - dragged.length - fixed.length, fixed: fixed.map((p) => p.id),
+    curves: points.filter((p) => p.curve).map((p) => p.id), curveMiss, same, lost,
+    list: points.map((p) => `${p.id}: ${p.sizes.map((x) => `${x.size}${x.range ? "" : " (no range)"}`).join(", ") || "fixed"}`),
+    pass: points.length > 0 && same && !lost.length && !curveMiss.length,
+  };
+}
 function partCheck(group, variant) {
   const words = specWords(variant), meshes = [];
   group.traverse((o) => { if (o.isMesh) meshes.push(o); });
@@ -177,7 +196,7 @@ function results() {
       namedParts: partCheck(m.group, variant),
     };
   };
-  for (const variant of variants) for (const state of statesOf(variant)) models.push(row(kit.build(spec, { variant, state }), variant, state));
+  for (const variant of variants) for (const state of statesOf(variant)) models.push({ ...row(kit.build(spec, { variant, state }), variant, state), outline: pointCheck(variant, state) });
   // Each option of each pick, built on the variant that sets it (or the first variant), in each of its states, checked like the variants.
   const picked = [];
   for (const name of Object.keys(facts.picks || {})) for (const option of P.optionsOf(facts, name)) {

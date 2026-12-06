@@ -141,6 +141,22 @@
         "linkedOnly": [],
         "unnamed": [],
         "pass": true
+      },
+      "outline": {
+        "points": 3,
+        "dragged": 2,
+        "follows": 1,
+        "fixed": [],
+        "curves": [],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "skirt edge: crimped diameter (no range)",
+          "skirt top: height, shoulder radius, skirt top diameter (no range)",
+          "top edge: height, shoulder radius, skirt top diameter (no range)"
+        ],
+        "pass": true
       }
     },
     {
@@ -232,6 +248,22 @@
         "unknown": [],
         "linkedOnly": [],
         "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "points": 3,
+        "dragged": 2,
+        "follows": 1,
+        "fixed": [],
+        "curves": [],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "skirt edge: uncrimped diameter (no range)",
+          "skirt top: height, shoulder radius, skirt top diameter (no range)",
+          "top edge: height, shoulder radius, skirt top diameter (no range)"
+        ],
         "pass": true
       }
     },
@@ -325,6 +357,22 @@
         "linkedOnly": [],
         "unnamed": [],
         "pass": true
+      },
+      "outline": {
+        "points": 3,
+        "dragged": 2,
+        "follows": 1,
+        "fixed": [],
+        "curves": [],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "skirt edge: crimped diameter (no range)",
+          "skirt top: height, shoulder radius, skirt top diameter (no range)",
+          "top edge: height, shoulder radius, skirt top diameter (no range)"
+        ],
+        "pass": true
       }
     },
     {
@@ -416,6 +464,22 @@
         "unknown": [],
         "linkedOnly": [],
         "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "points": 3,
+        "dragged": 2,
+        "follows": 1,
+        "fixed": [],
+        "curves": [],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "skirt edge: uncrimped diameter (no range)",
+          "skirt top: height, shoulder radius, skirt top diameter (no range)",
+          "top edge: height, shoulder radius, skirt top diameter (no range)"
+        ],
         "pass": true
       }
     }

@@ -1754,6 +1754,25 @@
         ],
         "unnamed": [],
         "pass": true
+      },
+      "outline": {
+        "points": 6,
+        "dragged": 6,
+        "follows": 0,
+        "fixed": [],
+        "curves": [],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "bottom seam bottom: diameter",
+          "bottom seam top: seam height, diameter",
+          "body bottom: seam width, seam height, diameter",
+          "body top: seam width, seam height, height, diameter",
+          "top seam bottom: seam height, height, diameter",
+          "top seam top: height, diameter"
+        ],
+        "pass": true
       }
     },
     {
@@ -1894,6 +1913,25 @@
         ],
         "unnamed": [],
         "pass": true
+      },
+      "outline": {
+        "points": 6,
+        "dragged": 6,
+        "follows": 0,
+        "fixed": [],
+        "curves": [],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "bottom seam bottom: diameter",
+          "bottom seam top: seam height, diameter",
+          "body bottom: seam width, seam height, diameter",
+          "body top: seam width, seam height, height, diameter",
+          "top seam bottom: seam height, height, diameter",
+          "top seam top: height, diameter"
+        ],
+        "pass": true
       }
     },
     {
@@ -1996,6 +2034,25 @@
         "linkedOnly": [],
         "unnamed": [],
         "pass": true
+      },
+      "outline": {
+        "points": 6,
+        "dragged": 6,
+        "follows": 0,
+        "fixed": [],
+        "curves": [],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "bottom seam bottom: diameter",
+          "bottom seam top: seam height, diameter",
+          "body bottom: seam width, seam height, diameter",
+          "body top: seam width, seam height, height, diameter",
+          "top seam bottom: seam height, height, diameter",
+          "top seam top: height, diameter"
+        ],
+        "pass": true
       }
     },
     {
@@ -2095,6 +2152,25 @@
         "unknown": [],
         "linkedOnly": [],
         "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "points": 6,
+        "dragged": 6,
+        "follows": 0,
+        "fixed": [],
+        "curves": [],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "bottom seam bottom: diameter",
+          "bottom seam top: seam height, diameter",
+          "body bottom: seam width, seam height, diameter",
+          "body top: seam width, seam height, height, diameter",
+          "top seam bottom: seam height, height, diameter",
+          "top seam top: height, diameter"
+        ],
         "pass": true
       }
     }

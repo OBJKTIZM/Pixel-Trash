@@ -1,6 +1,6 @@
 // Probe: kitchen range. Builds every variant, state and two damages from spec.json, and measures them back.
 // Built only from the spec, the shared lists and the map's rules. Each "guess N" is explained in report.md.
-import { THREE, mm, resolve, points, box, canvasTexture, upright, nameParts } from "../tools/probe.js";
+import { THREE, mm, resolve, points, box, canvasTexture, upright, nameParts, point } from "../tools/probe.js";
 
 export const damages = ["crushed from the side", "shattered"];
 export const showcase = ["wide 40 inch", "early on legs", "european 60 cm"];   // two ovens, two boxes on legs, no backguard
@@ -294,6 +294,8 @@ function buildModel(spec, { variant, state = "closed", damage = null, sizes: pic
     return rowsOf(part.slice(`on the ${b.id} box, `.length));
   };
   const panels = [];   // doors and drawers: {name, kind, x, y}
+  const rowLines = [];   // the front's row lines, for outline editing (map part 6): [id, y, box]
+  const lineAt = (id, y, b) => rowLines.push([rowLines.some(([d]) => d === id) ? `${id} ${rowLines.filter(([d]) => d.startsWith(id)).length + 1}` : id, y, b]);
   for (const b of boxes) {
     const rows = frontOf(b), [by0, by1] = b.y, re1 = round(b.x[1] - b.x[0], zf - zb, by1 - by0);
     const toeRow = rows.find((w) => w.kind.startsWith("fixed panel") && w.kind.includes("recessed"));
@@ -312,10 +314,12 @@ function buildModel(spec, { variant, state = "closed", damage = null, sizes: pic
       top = by1 - m;
     } else top = by0 + g + used + g * (rows.length - 1);   // all sized: the rest is the plain strip at the top
     b.panelTop = top;
+    if (toeRow) lineAt(`${toeRow.name} top`, by0 + toeRow.h, b);
     let y = top;
     for (const w of rows) {
       if (w === toeRow) continue;
       const h = w.h ?? mm(s[w.name]);
+      lineAt(`${w.name} top`, y, b); lineAt(`${w.name} bottom`, y - h, b);
       const left = b.x[0] + (b.soft.left ? Math.max(re1, g) : g), right = b.x[1] - (b.soft.right ? Math.max(re1, g) : g);
       const wEach = (right - left - g * (w.count - 1)) / w.count;
       for (let i = 0; i < w.count; i++) {
@@ -520,6 +524,8 @@ function buildModel(spec, { variant, state = "closed", damage = null, sizes: pic
 
   const group = new THREE.Group();
   group.name = "range";
+  // Each row line at its middle, on the box's front face.
+  if (!damage) group.userData.points = rowLines.map(([id, y, b]) => point(id, "body", "row", [(b.x[0] + b.x[1]) / 2, y, zf], { span: [+b.x[0].toFixed(4), +b.x[1].toFixed(4)] }));
   const hingeGroups = new Map();
   for (const [name, soup, mat, hinge] of meshes) {
     if (!hinge) { group.add(meshOf(name, soup, mats[mat])); continue; }

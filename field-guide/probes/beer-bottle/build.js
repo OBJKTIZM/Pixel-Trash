@@ -1,7 +1,7 @@
 // Probe: beer bottle, fifth round. Builds every variant and state, the four closures, and all five damages from spec.json,
 // and measures them back. Built only from the spec, the shared lists, the map's rules, the recipe page, and the bottle cap's
 // spec, which this spec names for its crown cap. Each "guess N" is explained in report.md.
-import { THREE, mm, resolve, spin, along, finish, points, canvasTexture, upright, nameParts } from "../tools/probe.js";
+import { THREE, mm, resolve, spin, along, finish, points, canvasTexture, upright, nameParts, point } from "../tools/probe.js";
 
 export const damages = ["snapped", "shattered", "chipped", "cracked", "shot"];   // every damage the block lists
 export const brokenSpot = [0.8, 0.04, 0.86, 0.1];   // the layout's spot for broken edges, which the map lets damage use
@@ -19,16 +19,20 @@ const inset = ([u0, v0, u1, v1], by = 0.01) => [u0 + by, v0 + by, u1 - by, v1 - 
 
 // The profiles' rings, in mm. The spec lists them: foot's edge, body's bottom, body's top, shoulder's middle,
 // neck's base, neck's top, lip's underside, lip's top.
-function profile(s, shoulder) {
+// `curve` places the shoulder's middle ring by the recipe's step 2, for outline editing: out from a straight cone (0) to the
+// body's radius (1), up from the body's top (0) to the neck's base (1). Left out, it sits where guess 2 puts it.
+function profile(s, shoulder, curve) {
   const R = s["body diameter"] / 2, H = s.height, w = s["glass wall"], FOOT = s["foot radius"];   // the spec: the foot reaches this far up and in
   const bodyTop = s["body height"], neckBaseY = bodyTop + s["shoulder length"], lipY = H - s["finish height"];
   const rBase = s["neck base width"] / 2, rTop = s["neck top width"] / 2, rFin = s["finish diameter"] / 2;
-  const midY = bodyTop + s["shoulder length"] * MID_UP, rMid = rBase + (R - rBase) * BULGE[shoulder];
+  const up = Math.min(Math.max(curve?.up ?? MID_UP, 0.05), 0.95), rLine = R + (rBase - R) * up;   // stays between its neighbors' heights
+  const out = Math.min(Math.max(curve?.out ?? (rBase + (R - rBase) * BULGE[shoulder] - rLine) / (R - rLine), 0), 1);
+  const midY = bodyTop + s["shoulder length"] * up, rMid = rLine + (R - rLine) * out;
   const wall = [[R - FOOT, 0], [R, FOOT], [R, bodyTop], [rMid, midY], [rBase, neckBaseY], [rTop, lipY]];   // guess 1: the foot's curve is one slanted band, smooth shaded
   const lip = [[rTop, lipY], [rFin, lipY], [rFin, H]];   // the spec: the lip's underside is a flat ledge out from the neck's top
   // guess 4: the inside is the same rings one wall in, measured sideways. The base is one wall thick, with the same round. The bore runs straight up through the lip.
   const inner = [[rTop - w, H], [rTop - w, lipY], [rBase - w, neckBaseY], [rMid - w, midY], [R - w, bodyTop], [R - w, w + FOOT], [R - w - FOOT, w]];
-  return { R, H, w, FOOT, rBase, rTop, rFin, bodyTop, neckBaseY, midY, lipY, wall, lip, inner };
+  return { R, H, w, FOOT, rBase, rTop, rFin, bodyTop, neckBaseY, midY, rMid, lipY, wall, lip, inner, out, up };
 }
 
 // The radius of a profile at height y, on whichever segment crosses it.
@@ -79,7 +83,7 @@ function tintsOf(facts, picks) {
   return out;
 }
 
-function buildModel(spec, { variant, state = "sealed", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {} }) {
+function buildModel(spec, { variant, state = "sealed", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {}, curves = {} }) {
   const facts = spec.facts;
   const r = resolve(facts, variant, picks, { picks: chosen, switches: flipped }), s = r.sizes;
   const named = [];
@@ -87,7 +91,7 @@ function buildModel(spec, { variant, state = "sealed", damage = null, sizes: pic
   const sides = spec.shared.classTable[cls].sides[0];   // one side count from foot to top (shared lists)
   const shoulder = r.picks.shoulder;
   if (!shoulder) named.push(`${variant}: no shoulder pick in its block`);
-  const p = profile(s, shoulder ?? "rounded"), w = p.w, L = LAYOUT;
+  const p = profile(s, shoulder ?? "rounded", curves["shoulder middle"]), w = p.w, L = LAYOUT;
   const M = (pts) => pts.map(([rad, y]) => [mm(rad), mm(y)]);
   const snapped = damage === "snapped", shattered = damage === "shattered", chipped = damage === "chipped";
   const broken = snapped || shattered;   // the two that take a piece away
@@ -254,6 +258,14 @@ function buildModel(spec, { variant, state = "sealed", damage = null, sizes: pic
   const paperMat = new THREE.MeshStandardMaterial({ name: "labels and closure", map: texture, ...nm, roughness: 0.6, metalness: 0.15 });   // guess 10
   const group = new THREE.Group();
   group.name = "beer bottle";
+  // The spec's eight rings, for outline editing (map part 6): each at its front point.
+  const ring = (id, mesh, [rad, y], extra) => point(id, mesh, "ring", [0, mm(y), mm(rad)], extra);
+  group.userData.points = [
+    ring("foot edge", "glass", [p.R - p.FOOT, 0]), ring("body bottom", "glass", [p.R, p.FOOT]), ring("body top", "glass", [p.R, p.bodyTop]),
+    ring("shoulder middle", "glass", [p.rMid, p.midY], { curve: { out: +p.out.toFixed(3), up: +p.up.toFixed(3) } }),
+    ring("neck base", "glass", [p.rBase, p.neckBaseY]), ring("neck top", "glass", [p.rTop, p.lipY]),
+    ring("lip underside", "lip", [p.rFin, p.lipY]), ring("lip top", "lip", [p.rFin, p.H]),
+  ];
   const mesh = (name, geos, mat) => { if (!geos.length) return; const m = new THREE.Mesh(merge(geos), mat); m.name = name; group.add(m); };
   mesh("glass", glass.filter((g) => !g.name.startsWith("inside") && g.name !== "lip" && g.name !== "top"), glassMat);
   mesh("lip", glass.filter((g) => g.name === "lip" || g.name === "top"), glassMat);   // the crown finish, its own named part

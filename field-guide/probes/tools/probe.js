@@ -168,6 +168,71 @@ export function nameParts(group, partOf) {
 
 // ---------- Checking ----------
 
+// ---------- Outline points (map part 6) ----------
+
+// A point a drag may move, for group.userData.points: a spun profile's ring (its front point, on +Z), a tube frame's bend
+// or end, or a panel box's row line (its middle, on the front face). `at` is in metres; `mesh` is the probe's mesh it sits on.
+// A curve's middle ring adds `curve`: { out, up } from 0 to 1, out from a straight line (0) to the wide end's radius (1), up from
+// the lower ring (0) to the upper (1), as the spun profile recipe's step 2 allows. A build takes the same as `curves: {id: {out, up}}`.
+export const point = (id, mesh, kind, at, extra = {}) => ({ id, mesh, kind, at: at.map((v) => +v.toFixed(7)), ...extra });
+
+// A curve's middle ring between its two neighbors [radius, height], placed by { out, up } as `point` describes. Gives [radius, height].
+export function curveMiddle([r0, y0], [r1, y1], { out, up }) {
+  up = Math.min(Math.max(up, 0.05), 0.95); out = Math.min(Math.max(out, 0), 1);
+  const line = r0 + (r1 - r0) * up;
+  return [line + (Math.max(r0, r1) - line) * out, y0 + (y1 - y0) * up];
+}
+// The { out, up } of a ring at [radius, height] between the same neighbors: how a build gives its own guess as a setting.
+export function curveOf([r0, y0], [r1, y1], [r, y]) {
+  const up = (y - y0) / (y1 - y0), line = r0 + (r1 - r0) * up, wide = Math.max(r0, r1);
+  return { out: +(wide - line > 1e-12 ? (r - line) / (wide - line) : 0).toFixed(3), up: +up.toFixed(3) };
+}
+
+// A tube's path as points: its two ends, unless it is a closed loop, and each bend, where the path turns by more than a degree.
+// `path` is a list of [x, y, z] or vectors, in metres. Ids are "<id> end 1", "<id> bend 1" and so on, along the path.
+export function pathPoints(id, mesh, path, { closed = false } = {}) {
+  const p = path.map((v) => (Array.isArray(v) ? v : [v.x, v.y, v.z])), n = p.length, out = [];
+  const dir = (a, b) => { const d = b.map((v, i) => v - a[i]), l = Math.hypot(...d) || 1; return d.map((v) => v / l); };
+  let k = 0;
+  for (let i = 0; i < n; i++) {
+    if (!closed && (i === 0 || i === n - 1)) { out.push(point(`${id} end ${i ? 2 : 1}`, mesh, "end", p[i])); continue; }
+    const u = dir(p[(i - 1 + n) % n], p[i]), v = dir(p[i], p[(i + 1) % n]);
+    if (u.reduce((s, x, j) => s + x * v[j], 0) < Math.cos(Math.PI / 180)) out.push(point(`${id} bend ${++k}`, mesh, "bend", p[i]));
+  }
+  return out;
+}
+
+// Which size moves each point. Every size the variant has is passed in, so shares no longer follow their parents; then each
+// size alone is nudged by a tenth of a mm and the model rebuilt. `move` is how far the point goes, in mm per mm of the size.
+// A size with a range can be dragged within it; one with none (`range: null`) only follows `of`, its parent, or is fixed.
+// Also returns `same` (the build gives the same points with every size passed in) and `lost` (ids a nudge loses).
+const STEP = 0.1;
+export function pointSizes(build, spec, options = {}) {
+  const facts = spec.facts, given = options.sizes || {};
+  const r = resolve(facts, options.variant, given, { picks: options.picks, switches: options.switches });
+  const all = { ...r.sizes };
+  const make = (sizes) => { try { return build(spec, { ...options, sizes }); } catch { return null; } };
+  const byId = (m) => new Map((m?.group.userData.points || []).map((p) => [p.id, p]));
+  const first = make(all), base = byId(first), plain = byId(make(given));
+  const same = base.size === plain.size && [...base].every(([id, p]) => plain.get(id)?.at.every((v, i) => Math.abs(v - p.at[i]) < 1e-6));
+  const out = [...base.values()].map((p) => ({ ...p, part: first.group.getObjectByName(p.mesh)?.userData.part ?? null, sizes: [] }));
+  const lost = new Set();
+  for (const name of Object.keys(all)) {
+    const def = r.defs[name] || {}, range = facts.shape.sizes[name]?.range ? rangeOf(facts, name, all) : null;
+    const step = range && all[name] + STEP > range[1] ? -STEP : STEP;
+    const moved = byId(make({ ...all, [name]: all[name] + step }));
+    if (!moved.size) continue;
+    for (const p of out) {
+      const q = moved.get(p.id);
+      if (!q) { lost.add(p.id); continue; }
+      const move = q.at.map((v, i) => +(((v - p.at[i]) * 1000) / step).toFixed(3));
+      if (move.some((v) => Math.abs(v) > 1e-3)) p.sizes.push({ size: name, move, range: range && range.map((v) => +v.toFixed(2)), ...(def.ratio != null ? { of: def.of } : {}) });
+    }
+  }
+  for (const p of out) p.sizes.sort((a, b) => Math.hypot(...b.move) - Math.hypot(...a.move));   // the size that moves it most first
+  return { points: out, same, lost: [...lost] };
+}
+
 export function triangles(group, only = () => true) {
   let t = 0;
   group.traverse((o) => { if (o.isMesh && only(o)) t += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; });

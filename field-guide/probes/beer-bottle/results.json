@@ -2438,6 +2438,29 @@
         ],
         "unnamed": [],
         "pass": true
+      },
+      "outline": {
+        "points": 8,
+        "dragged": 8,
+        "follows": 0,
+        "fixed": [],
+        "curves": [
+          "shoulder middle"
+        ],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "foot edge: foot radius, body diameter",
+          "body bottom: foot radius, body diameter",
+          "body top: body height, body diameter",
+          "shoulder middle: body height, shoulder length, body diameter, neck base width",
+          "neck base: body height, shoulder length, neck base width",
+          "neck top: height, finish height, neck top width",
+          "lip underside: height, finish height, finish diameter (no range)",
+          "lip top: height, finish diameter (no range)"
+        ],
+        "pass": true
       }
     },
     {
@@ -2581,6 +2604,29 @@
         ],
         "unnamed": [],
         "pass": true
+      },
+      "outline": {
+        "points": 8,
+        "dragged": 8,
+        "follows": 0,
+        "fixed": [],
+        "curves": [
+          "shoulder middle"
+        ],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "foot edge: foot radius, body diameter",
+          "body bottom: foot radius, body diameter",
+          "body top: body height, body diameter",
+          "shoulder middle: body height, shoulder length, body diameter, neck base width",
+          "neck base: body height, shoulder length, neck base width",
+          "neck top: height, finish height, neck top width",
+          "lip underside: height, finish height, finish diameter (no range)",
+          "lip top: height, finish diameter (no range)"
+        ],
+        "pass": true
       }
     },
     {
@@ -2736,6 +2782,29 @@
         ],
         "unnamed": [],
         "pass": true
+      },
+      "outline": {
+        "points": 8,
+        "dragged": 8,
+        "follows": 0,
+        "fixed": [],
+        "curves": [
+          "shoulder middle"
+        ],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "foot edge: foot radius, body diameter",
+          "body bottom: foot radius, body diameter",
+          "body top: body height, body diameter",
+          "shoulder middle: body height, shoulder length, body diameter, neck base width",
+          "neck base: body height, shoulder length, neck base width",
+          "neck top: height, finish height, neck top width",
+          "lip underside: height, finish height, finish diameter (no range)",
+          "lip top: height, finish diameter (no range)"
+        ],
+        "pass": true
       }
     },
     {
@@ -2878,6 +2947,29 @@
           "neck label: switch"
         ],
         "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "points": 8,
+        "dragged": 8,
+        "follows": 0,
+        "fixed": [],
+        "curves": [
+          "shoulder middle"
+        ],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "foot edge: foot radius, body diameter",
+          "body bottom: foot radius, body diameter",
+          "body top: body height, body diameter",
+          "shoulder middle: body height, shoulder length, body diameter, neck base width",
+          "neck base: body height, shoulder length, neck base width",
+          "neck top: height, finish height, neck top width",
+          "lip underside: height, finish height, finish diameter (no range)",
+          "lip top: height, finish diameter (no range)"
+        ],
         "pass": true
       }
     },
@@ -3034,6 +3126,29 @@
         ],
         "unnamed": [],
         "pass": true
+      },
+      "outline": {
+        "points": 8,
+        "dragged": 8,
+        "follows": 0,
+        "fixed": [],
+        "curves": [
+          "shoulder middle"
+        ],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "foot edge: foot radius, body diameter",
+          "body bottom: foot radius, body diameter",
+          "body top: body height, body diameter",
+          "shoulder middle: body height, shoulder length, body diameter, neck base width",
+          "neck base: body height, shoulder length, neck base width",
+          "neck top: height, finish height, neck top width",
+          "lip underside: height, finish height, finish diameter (no range)",
+          "lip top: height, finish diameter (no range)"
+        ],
+        "pass": true
       }
     },
     {
@@ -3176,6 +3291,29 @@
           "neck label: switch"
         ],
         "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "points": 8,
+        "dragged": 8,
+        "follows": 0,
+        "fixed": [],
+        "curves": [
+          "shoulder middle"
+        ],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "foot edge: foot radius, body diameter",
+          "body bottom: foot radius, body diameter",
+          "body top: body height, body diameter",
+          "shoulder middle: body height, shoulder length, body diameter, neck base width",
+          "neck base: body height, shoulder length, neck base width",
+          "neck top: height, finish height, neck top width",
+          "lip underside: height, finish height, finish diameter (no range)",
+          "lip top: height, finish diameter (no range)"
+        ],
         "pass": true
       }
     },
@@ -3332,6 +3470,29 @@
         ],
         "unnamed": [],
         "pass": true
+      },
+      "outline": {
+        "points": 8,
+        "dragged": 8,
+        "follows": 0,
+        "fixed": [],
+        "curves": [
+          "shoulder middle"
+        ],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "foot edge: foot radius, body diameter",
+          "body bottom: foot radius, body diameter",
+          "body top: body height, body diameter",
+          "shoulder middle: body height, shoulder length, body diameter, neck base width",
+          "neck base: body height, shoulder length, neck base width",
+          "neck top: height, finish height, neck top width",
+          "lip underside: height, finish height, finish diameter (no range)",
+          "lip top: height, finish diameter (no range)"
+        ],
+        "pass": true
       }
     },
     {
@@ -3474,6 +3635,29 @@
           "neck label: switch"
         ],
         "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "points": 8,
+        "dragged": 8,
+        "follows": 0,
+        "fixed": [],
+        "curves": [
+          "shoulder middle"
+        ],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "foot edge: foot radius, body diameter",
+          "body bottom: foot radius, body diameter",
+          "body top: body height, body diameter",
+          "shoulder middle: body height, shoulder length, body diameter, neck base width",
+          "neck base: body height, shoulder length, neck base width",
+          "neck top: height, finish height, neck top width",
+          "lip underside: height, finish height, finish diameter (no range)",
+          "lip top: height, finish diameter (no range)"
+        ],
         "pass": true
       }
     },
@@ -3651,6 +3835,29 @@
         ],
         "unnamed": [],
         "pass": true
+      },
+      "outline": {
+        "points": 8,
+        "dragged": 8,
+        "follows": 0,
+        "fixed": [],
+        "curves": [
+          "shoulder middle"
+        ],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "foot edge: foot radius, body diameter",
+          "body bottom: foot radius, body diameter",
+          "body top: body height, body diameter",
+          "shoulder middle: body height, shoulder length, body diameter, neck base width",
+          "neck base: body height, shoulder length, neck base width",
+          "neck top: height, finish height, neck top width",
+          "lip underside: height, finish height, finish diameter (no range)",
+          "lip top: height, finish diameter (no range)"
+        ],
+        "pass": true
       }
     },
     {
@@ -3793,6 +4000,29 @@
           "neck label: switch"
         ],
         "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "points": 8,
+        "dragged": 8,
+        "follows": 0,
+        "fixed": [],
+        "curves": [
+          "shoulder middle"
+        ],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "foot edge: foot radius, body diameter",
+          "body bottom: foot radius, body diameter",
+          "body top: body height, body diameter",
+          "shoulder middle: body height, shoulder length, body diameter, neck base width",
+          "neck base: body height, shoulder length, neck base width",
+          "neck top: height, finish height, neck top width",
+          "lip underside: height, finish height, finish diameter (no range)",
+          "lip top: height, finish diameter (no range)"
+        ],
         "pass": true
       }
     }

@@ -2,7 +2,7 @@
 // Built only from the spec, the shared lists and the map's rules. Each "guess N" is explained in report.md.
 // A variant's differences are read from resolve(): its sizes, parts, states and picks. Never from its name,
 // except where `named` says so.
-import { THREE, mm, resolve, spin, flat, finish, points, box, canvasTexture, upright, nameParts } from "../tools/probe.js";
+import { THREE, mm, resolve, spin, flat, finish, points, box, canvasTexture, upright, nameParts, point, curveMiddle, curveOf } from "../tools/probe.js";
 
 export const damages = ["crushed from the side"];   // the one damage this probe builds
 export const showcase = ["early stay tab", "pull ring", "flat top"];
@@ -79,7 +79,7 @@ function lidPrint(p) {
 
 // ---------- Building ----------
 
-function buildModel(spec, { variant, state = "sealed", damage = null, sizes = {}, picks = {}, switches = {} }) {   // sizes, picks and switches replace the variant's, e.g. from the browser
+function buildModel(spec, { variant, state = "sealed", damage = null, sizes = {}, picks = {}, switches = {}, curves = {} }) {   // sizes, picks and switches replace the variant's, e.g. from the browser
   const p = plan(spec, { variant, state, sizes, given: { picks, switches } });
   const { r, s, stayTab, pullRing, punched, opened } = p;
   const cls = spec.classes[variant]?.class ?? "small";
@@ -102,12 +102,16 @@ function buildModel(spec, { variant, state = "sealed", damage = null, sizes = {}
 
   // The seven rings: foot edge, top of foot curve, body bottom, body top, shoulder curve, neck top, rim top.
   // Rings that fall on top of each other (no foot, no neck) are left out, so no triangle has zero area.
-  if (!p.seamed) add("foot", [[rf, 0], [rf + (R - rf) * 0.75, rise * 0.4], [R, rise]], { rect: UV.foot }, "wall");   // guess 3
+  // The two curves' middle rings, where guess 3 and guess 4 put them unless a setting moves them (recipe step 2).
+  const footLo = [rf, 0], footHi = [R, rise], shLo = [R, bodyTop], shHi = [rn, neckTopY];
+  const footMid = curveMiddle(footLo, footHi, curves["foot curve"] ?? curveOf(footLo, footHi, [rf + (R - rf) * 0.75, rise * 0.4]));
+  const shMid = curveMiddle(shLo, shHi, curves["shoulder curve"] ?? curveOf(shLo, shHi, [rn + (R - rn) * 0.75, bodyTop + (neckTopY - bodyTop) * 0.5]));
+  if (!p.seamed) add("foot", [footLo, footMid, footHi], { rect: UV.foot }, "wall");   // guess 3
   const body = [[R, rise]];
   for (let i = 1; i <= extra; i++) body.push([R, rise + ((bodyTop - rise) * i) / (extra + 1)]);
   body.push([R, bodyTop]);
   add("body", body, { rect: UV.label }, "wall");
-  if (p.neckTopY - p.bodyTop > 1e-6) add("shoulder", [[R, bodyTop], [rn + (R - rn) * 0.75, bodyTop + (neckTopY - bodyTop) * 0.5], [rn, neckTopY]], { rect: UV.shoulder }, "wall");   // guess 4
+  if (p.neckTopY - p.bodyTop > 1e-6) add("shoulder", [shLo, shMid, shHi], { rect: UV.shoulder }, "wall");   // guess 4
   add("rim", [[rn, neckTopY], [rn + rimW, H]], { rect: UV.rimOuter });         // guess 2: the rim flares out in one face
   add("rim", [[rn + rimW, H], [rn, H]], { rect: UV.rimTop });
   add("rim", [[rn, H], [rn, lidY]], { rect: UV.rimInner });
@@ -149,6 +153,16 @@ function buildModel(spec, { variant, state = "sealed", damage = null, sizes = {}
   const mat = new THREE.MeshStandardMaterial({ map: texture, metalness: 0.55, roughness: 0.38, name: r.material });
   const group = new THREE.Group();
   group.name = "drink can";
+  // The spec's seven rings, for outline editing (map part 6), each at its front point. Rings that fall together are left out.
+  const ring = (id, mesh, [rad, y], extra) => point(id, mesh, "ring", [0, y, rad], extra);
+  const curve = (lo, hi, at) => ({ curve: curveOf(lo, hi, at) });
+  const neck = p.neckTopY - p.bodyTop > 1e-6;
+  group.userData.points = [
+    ...(p.seamed ? [] : [ring("foot edge", "foot", footLo), ring("foot curve", "foot", footMid, curve(footLo, footHi, footMid))]),
+    ring("body bottom", "body", footHi), ring("body top", "body", shLo),
+    ...(neck ? [ring("shoulder curve", "shoulder", shMid, curve(shLo, shHi, shMid)), ring("neck top", "shoulder", shHi)] : []),
+    ring("rim top", "rim", [rn + rimW, H]),
+  ];
   for (const name of [...new Set(geos.map((g) => g.userData.mesh))]) group.add(Object.assign(new THREE.Mesh(mergeAll(geos.filter((g) => g.userData.mesh === name)), mat), { name }));
   for (const [name, g] of extraParts) group.add(Object.assign(new THREE.Mesh(g, mat), { name }));
 

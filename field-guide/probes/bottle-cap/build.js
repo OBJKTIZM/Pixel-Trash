@@ -1,6 +1,6 @@
 // Probe: bottle cap. Builds every variant, state and both damages from spec.json, and measures them back.
 // Built only from the spec, the shared lists and the map's rules. Each "guess N" is explained in report.md.
-import { THREE, mm, resolve, spin, finish, points, canvasTexture, along, nameParts } from "../tools/probe.js";
+import { THREE, mm, resolve, spin, finish, points, canvasTexture, along, nameParts, point } from "../tools/probe.js";
 
 export const damages = ["bent", "flattened"];   // both damages the block lists
 export const brokenSpot = [0.485, 0.945, 0.515, 0.985];   // the layout's spot for broken edges. Neither damage here uses it.
@@ -90,6 +90,9 @@ function buildModel(spec, { variant, state = "crimped", damage = null, sizes: pi
   // The pivot sits at the center of the base, also after a damage moves things.
   const b = new THREE.Box3().setFromObject(group), c = b.getCenter(new THREE.Vector3());
   group.children.forEach((o) => o.geometry.translate(-c.x, -b.min.y, -c.z));
+  // The spec's three rings, for outline editing (map part 6), each at its front point, moved with the pivot.
+  if (!damage) group.userData.points = [["skirt edge", outer[0]], ["skirt top", outer[1]], ["top edge", outer[2]]]
+    .map(([id, [rad, y]]) => point(id, "body", "ring", [-c.x, mm(y) - b.min.y, mm(rad) - c.z]));
 
   const sizes = { ...s };
   delete sizes[state === "unused" ? "crimped diameter" : "uncrimped diameter"];   // each state shows one of the two

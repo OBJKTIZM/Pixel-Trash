@@ -1427,6 +1427,10 @@
         ],
         "unnamed": [],
         "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a soft lump"
       }
     },
     {
@@ -1516,6 +1520,10 @@
         ],
         "unnamed": [],
         "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a soft lump"
       }
     },
     {
@@ -1607,6 +1615,10 @@
         ],
         "unnamed": [],
         "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a soft lump"
       }
     },
     {
@@ -1696,6 +1708,10 @@
         ],
         "unnamed": [],
         "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a soft lump"
       }
     },
     {
@@ -1787,6 +1803,10 @@
         ],
         "unnamed": [],
         "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a soft lump"
       }
     },
     {
@@ -1876,6 +1896,10 @@
         ],
         "unnamed": [],
         "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a soft lump"
       }
     }
   ],

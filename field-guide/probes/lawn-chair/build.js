@@ -1,6 +1,6 @@
 // Probe: lawn chair. Builds every variant, open and folded flat, and one damage from spec.json, and measures them back.
 // Built only from the spec, the shared lists and the map's rules. Each "guess N" is explained in report.md.
-import { THREE, resolve, finish, points, canvasTexture, nameParts } from "../tools/probe.js";
+import { THREE, resolve, finish, points, canvasTexture, nameParts, point } from "../tools/probe.js";
 
 export const damages = ["torn"];   // the one damage this probe builds
 export const showcase = ["classic", "wide", "low beach"];
@@ -191,6 +191,18 @@ function buildModel(spec, { variant, state = "open", damage = null, sizes: picks
 
   const group = new THREE.Group();
   group.name = "lawn chair";
+  // The frame's bends and ends (map part 6), from the layout's own corners, each on both sides: a brace's bend at the foot, a leg's top
+  // end, the seat frame's ends at the back pivot and bends at the front, the back frame's ends at the pivot and bends at the top.
+  const mPt = (p, x) => [x / 1000, p.y / 1000, (p.z - zMid) / 1000];
+  if (!damage) group.userData.points = [-1, 1].flatMap((k) => {
+    const side = k < 0 ? "left" : "right";
+    return [
+      point(`front brace bend ${side}`, "front brace", "bend", mPt(o.A, k * Xo)), point(`back brace bend ${side}`, "back brace", "bend", mPt(o.C, k * Xo)),
+      point(`front leg end ${side}`, "front legs", "end", mPt(o.B, k * Xo)), point(`back leg end ${side}`, "back legs", "end", mPt(o.D, k * Xo)),
+      point(`seat frame end ${side}`, "seat frame", "end", mPt(seatRoot, k * Xi)), point(`seat frame bend ${side}`, "seat frame", "bend", mPt(o.S1, k * Xi)),
+      point(`back frame end ${side}`, "back frame", "end", mPt(o.S2, k * Xi)), point(`back frame bend ${side}`, "back frame", "bend", mPt(o.T, k * Xi)),
+    ];
+  });
   for (const [name, geos] of Object.entries(parts)) {
     const g = merge(geos);
     g.translate(0, 0, -zMid); g.scale(0.001, 0.001, 0.001);

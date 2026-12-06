@@ -1,7 +1,7 @@
 // Probe: shopping cart. Builds every variant, state and two damages from spec.json, and measures them back.
 // Built only from the spec, the shared lists and the map's rules. Each "guess N" is explained in report.md.
 // Axes: +Z is the direction of travel, +Y up. All numbers in this file are mm until a geometry is made.
-import { THREE, mm, resolve, spin, finish, points, box, canvasTexture, upright, nameParts } from "../tools/probe.js";
+import { THREE, mm, resolve, spin, finish, points, box, canvasTexture, upright, nameParts, pathPoints } from "../tools/probe.js";
 
 export const damages = ["bent", "snapped"];
 export const showcase = ["standard cart 6.3 cu ft", "compact cart 3.5 cu ft", "european trolley 180 l"];
@@ -63,7 +63,7 @@ function buildModel(spec, { variant, state = "seat folded", damage = null, sizes
   const between = (a, b, n) => Array.from({ length: n - 1 }, (_, i) => a.clone().lerp(b, (i + 1) / n));
 
   // --- Side tubes, handle and base frame (the layout lines) ---
-  const side = [];
+  const side = [], paths = [];   // the frame's tube paths, for outline editing (map part 6): [id, mesh, path in mm, closed]
   for (const k of [-1, 1]) {   // guess 2: each side tube has two bends: down the back, forward under the floor, then down to the front corner
     const path = [
       V(k * (s["handle width"] / 2 - p.t / 2), p.handleY, p.handleZ),
@@ -71,6 +71,7 @@ function buildModel(spec, { variant, state = "seat folded", damage = null, sizes
       V(k * (p.fw / 2 - p.t / 2), p.underY, Math.min(p.front - p.t, p.frontZ - 60)),
       V(k * p.frontX, p.baseY, p.frontZ),
     ];
+    paths.push([`side tube ${k < 0 ? "left" : "right"}`, "side tubes", path]);
     side.push(...tube(path, p.t / 2, UV.frame, { corner: "side" }));   // guess 16: bends are sharp mitres
   }
   add("side tubes", side);
@@ -81,6 +82,7 @@ function buildModel(spec, { variant, state = "seat folded", damage = null, sizes
     add("handle grip", tube([V(-gx, p.handleY, p.handleZ), V(gx, p.handleY, p.handleZ)], p.gripD / 2, UV.grip, { corner: "up", caps: true }));
   }
   const loop = [V(-p.rearX, p.baseY, p.rearZ), V(p.rearX, p.baseY, p.rearZ), V(p.frontX, p.baseY, p.frontZ), V(-p.frontX, p.baseY, p.frontZ)];
+  paths.push(["handle bar", "handle bar", [V(-hx, p.handleY, p.handleZ), V(hx, p.handleY, p.handleZ)]], ["base frame", "base frame", loop, true]);
   add("base frame", tube(loop, p.t / 2, UV.frame, { closed: true, corner: "up" }));   // guess 1: nothing but the front corners joins it to the side tubes
 
   // --- Basket ---
@@ -88,6 +90,7 @@ function buildModel(spec, { variant, state = "seat folded", damage = null, sizes
   const bx = p.bw / 2 - r, fx = p.fw / 2 - r, bz = p.back + r, fz = p.front - r;
   const corners = [V(-bx, rimY, bz), V(bx, rimY, bz), V(fx, rimY, fz), V(-fx, rimY, fz)];
   const rimPath = [corners[0], corners[1], ...between(corners[1], corners[2], cuts), corners[2], corners[3], ...between(corners[3], corners[0], cuts)];
+  paths.push(["rim wire", "rim wire", rimPath, true], ...corners.map((c, i) => [`corner wire ${i + 1}`, "corner wires", [V(c.x, p.floor, c.z), c]]));
   add("rim wire", tube(rimPath, r, UV.frame, { closed: true, corner: "side" }));
   add("corner wires", corners.flatMap((c) => tube([V(c.x, p.floor, c.z), c], r, UV.frame, { corner: "side", caps: false })));
 
@@ -179,6 +182,7 @@ function buildModel(spec, { variant, state = "seat folded", damage = null, sizes
   for (const [name, geos, kind] of meshes) group.add(Object.assign(new THREE.Mesh(mergeAll(geos), kind === "wire" ? wire : solid), { name }));
 
   if (damage === "snapped") tip(group, p);
+  if (!damage) group.userData.points = paths.flatMap(([id, mesh, path, closed]) => pathPoints(id, mesh, path.map((v) => v.clone().multiplyScalar(0.001)), { closed }));
 
   return { group, canvas, texSize, named, material: [].concat(v.material).join(", "), sizes: s, frontUV, frontMesh: "ad panel", plan: p, wire: { pitch, px }, wheelSides };
 }

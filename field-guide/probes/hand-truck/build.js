@@ -1,6 +1,6 @@
 // Probe: hand truck. Builds every variant, state and two damages from spec.json, and measures them back.
 // Built only from the spec, the shared lists and the map's rules. Each "guess N" is explained in report.md.
-import { THREE, mm, resolve, spin, finish, points, canvasTexture, nameParts } from "../tools/probe.js";
+import { THREE, mm, resolve, spin, finish, points, canvasTexture, nameParts, pathPoints } from "../tools/probe.js";
 
 export const damages = ["bent", "deflated"];   // the frame's damage, and the one this spec added to the shared lists
 export const showcase = ["standard 50 in", "tall 54 in", "convertible 52 in", "appliance 60 in"];   // all four, so each gets its own shots
@@ -177,6 +177,8 @@ function buildModel(spec, { variant, state = "whole", damage = null, sizes: pick
   const { H, D, R, tw, t, npw, npd, hz, plateT, back, zr, axle, rx, wx, gripR, topY, reach } = q;
   const at = (x, y, z) => V(mm(x), mm(y), mm(z));
   const tubeShape = (scale = 1) => hex(mm((t / 2) * scale));
+  const paths = [];   // the frame's tube paths, for outline editing (map part 6): [id, mesh, path]
+  const framed = (name, path) => { paths.push([name, name, path]); return path; };
   const rail = (path, rect) => sweep(path, aluminum ? channel(mm(t / 2), mm(5)) : tubeShape(), X, rect, { round: !aluminum });   // guess 8
   const tube = (path, rect, side = X) => sweep(path, tubeShape(), side, rect, { round: true });
   const parts = [];   // [name, geometry]
@@ -194,17 +196,17 @@ function buildModel(spec, { variant, state = "whole", damage = null, sizes: pick
   const rear = -D / 2;
   let gripLegs;   // [x, from z, to z]
   if (handle === "dual handles") {
-    for (const [name, x, rect] of [["rail left", -rx, T.railL], ["rail right", rx, T.railR]]) add(name, rail(side(x, [...lower, ...bend, [topY, rear]]), rect));
+    for (const [name, x, rect] of [["rail left", -rx, T.railL], ["rail right", rx, T.railR]]) add(name, rail(framed(name, side(x, [...lower, ...bend, [topY, rear]])), rect));
     gripLegs = [-rx, rx].map((x) => [x, zr - 0.6 * reach - 8, rear]);
   } else if (handle === "continuous loop") {   // guess 16: both rails bend back and one run crosses at the rearmost point
     const cross = rear + t / 2;
-    add("rail", rail([...side(-rx, [...lower, ...bend, [topY, cross]]), ...side(rx, [...lower, ...bend, [topY, cross]]).reverse()], T.railL));
+    add("rail", rail(framed("rail", [...side(-rx, [...lower, ...bend, [topY, cross]]), ...side(rx, [...lower, ...bend, [topY, cross]]).reverse()]), T.railL));
     gripLegs = [-rx, rx].map((x) => [x, zr - 0.6 * reach - 8, cross + t]);
   } else {   // p-handle. guess 15: a bar across the rails at 72%, and one loop half as wide rising from its middle
-    for (const [name, x, rect] of [["rail left", -rx, T.railL], ["rail right", rx, T.railR]]) add(name, rail(side(x, [...lower, [yb, zr]]), rect));
-    add("handle bar", tube([at(-rx - t / 2, yb, zr), at(rx + t / 2, yb, zr)], T.railR, Y));
+    for (const [name, x, rect] of [["rail left", -rx, T.railL], ["rail right", rx, T.railR]]) add(name, rail(framed(name, side(x, [...lower, [yb, zr]])), rect));
+    add("handle bar", tube(framed("handle bar", [at(-rx - t / 2, yb, zr), at(rx + t / 2, yb, zr)]), T.railR, Y));
     const lx = rx / 2, cross = rear + t / 2, up = [[yb, zr], [0.88 * H, zr - 0.35 * reach], [topY, zr - 0.6 * reach], [topY, cross]];
-    add("handle loop", rail([...side(-lx, up), ...side(lx, up).reverse()], T.railR));
+    add("handle loop", rail(framed("handle loop", [...side(-lx, up), ...side(lx, up).reverse()]), T.railR));
     gripLegs = [-lx, lx].map((x) => [x, zr - 0.6 * reach - 8, cross + t]);
   }
   // guess 14: grips are sleeves over the level run at the top
@@ -214,12 +216,12 @@ function buildModel(spec, { variant, state = "whole", damage = null, sizes: pick
   const bowAt = (x) => 60 * (1 - (x / rx) ** 2);
   if (r.fixed.includes("cross straps")) [0.15, 0.4, 0.65].forEach((f, i) => {
     const path = [-1, -0.5, 0, 0.5, 1].map((k) => at(k * rx, f * H, back - 3 - bowAt(k * rx)));
-    add(`cross strap ${i + 1}`, sweep(path, bar(mm(40), mm(6)), Y, T.strap));
+    add(`cross strap ${i + 1}`, sweep(framed(`cross strap ${i + 1}`, path), bar(mm(40), mm(6)), Y, T.strap));
   });
 
   // Axle and brackets. guess 10: a 16 mm rod; each bracket a 6 mm plate from the foot of the rail back to the axle.
   const flatDrop = damage === "deflated" ? 20 : 0;   // guess 22: how far the right wheel's rim drops
-  add("axle", tube([at(-wx, R, axle), at(-rx, R, axle), at(rx, R, axle), at(wx, R - flatDrop, axle)], T.axle, Y));
+  add("axle", tube(framed("axle", [at(-wx, R, axle), at(-rx, R, axle), at(rx, R, axle), at(wx, R - flatDrop, axle)]), T.axle, Y));
   const ax = parts.at(-1)[1].attributes.position;   // thin the axle from tube size to 16 mm round its own line
   for (let i = 0; i < ax.count; i++) {
     const x = ax.getX(i) * 1000, line = mm(R - (x > rx ? (flatDrop * (x - rx)) / (wx - rx) : 0));
@@ -351,6 +353,8 @@ function buildModel(spec, { variant, state = "whole", damage = null, sizes: pick
   const mat = new THREE.MeshStandardMaterial({ name: [].concat(material).join(", "), map: texture, roughness: 0.55, metalness: 0.2 });   // guess 25
   const group = new THREE.Group();
   group.name = "hand truck";
+  // The frame's bends and ends, posed like the parts (lying back turns them too).
+  if (!damage) group.userData.points = paths.flatMap(([id, mesh, path]) => pathPoints(id, mesh, path.map((v) => v.clone().applyMatrix4(pose))));
   for (const [name, g] of parts) { g.computeBoundingBox(); g.computeBoundingSphere(); const m = new THREE.Mesh(g, mat); m.name = name; group.add(m); }
   const mid = (T.noseTop[0] + T.noseTop[2]) / 2;
   return { group, canvas, texSize, named, material, sizes: s, state, sides, frontUV: [mid, (T.noseTop[1] + T.noseTop[3]) / 2], frontMesh: "nose plate", unpose: pose.clone().invert(), plan: q, casterInfo };

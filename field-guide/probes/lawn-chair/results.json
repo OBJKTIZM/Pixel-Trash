@@ -1181,6 +1181,35 @@
         "linkedOnly": [],
         "unnamed": [],
         "pass": true
+      },
+      "outline": {
+        "points": 16,
+        "dragged": 16,
+        "follows": 0,
+        "fixed": [],
+        "curves": [],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "front brace bend left: tube, seat depth, seat width, back height, seat height, depth (no range), height (no range)",
+          "back brace bend left: tube, seat depth, seat width, back height, seat height, depth (no range), height (no range)",
+          "front leg end left: seat depth, tube, depth (no range), seat height, height (no range), seat width, back height",
+          "back leg end left: seat depth, tube, back height, height (no range), seat height, seat width, depth (no range)",
+          "seat frame end left: tube, seat height, seat width, depth (no range), back height, seat depth, height (no range)",
+          "seat frame bend left: seat depth, tube, seat height, seat width, depth (no range), back height, height (no range)",
+          "back frame end left: tube, seat height, seat width, depth (no range), back height, seat depth, height (no range)",
+          "back frame bend left: back height, tube, height (no range), seat height, seat width, depth (no range), seat depth",
+          "front brace bend right: tube, seat depth, seat width, back height, seat height, depth (no range), height (no range)",
+          "back brace bend right: tube, seat depth, seat width, back height, seat height, depth (no range), height (no range)",
+          "front leg end right: seat depth, tube, depth (no range), seat height, height (no range), seat width, back height",
+          "back leg end right: seat depth, tube, back height, height (no range), seat height, seat width, depth (no range)",
+          "seat frame end right: tube, seat height, seat width, depth (no range), back height, seat depth, height (no range)",
+          "seat frame bend right: seat depth, tube, seat height, seat width, depth (no range), back height, height (no range)",
+          "back frame end right: tube, seat height, seat width, depth (no range), back height, seat depth, height (no range)",
+          "back frame bend right: back height, tube, height (no range), seat height, seat width, depth (no range), seat depth"
+        ],
+        "pass": true
       }
     },
     {
@@ -1309,6 +1338,35 @@
         "unknown": [],
         "linkedOnly": [],
         "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "points": 16,
+        "dragged": 16,
+        "follows": 0,
+        "fixed": [],
+        "curves": [],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "front brace bend left: tube, seat width, folded thickness",
+          "back brace bend left: tube, seat width, folded thickness",
+          "front leg end left: tube, height (no range), seat width, folded thickness, seat height, seat depth, depth (no range)",
+          "back leg end left: tube, seat depth, height (no range), seat height, seat width, folded thickness, back height, depth (no range)",
+          "seat frame end left: tube, seat height, seat width, folded thickness, seat depth, back height, depth (no range), height (no range)",
+          "seat frame bend left: tube, seat depth, seat height, seat width, folded thickness, back height, depth (no range), height (no range)",
+          "back frame end left: tube, seat height, seat width, folded thickness, seat depth, back height, depth (no range), height (no range)",
+          "back frame bend left: tube, seat height, back height, seat width, folded thickness, seat depth, depth (no range), height (no range)",
+          "front brace bend right: tube, seat width, folded thickness",
+          "back brace bend right: tube, seat width, folded thickness",
+          "front leg end right: tube, height (no range), seat width, folded thickness, seat height, seat depth, depth (no range)",
+          "back leg end right: tube, seat depth, height (no range), seat height, seat width, folded thickness, back height, depth (no range)",
+          "seat frame end right: tube, seat height, seat width, folded thickness, seat depth, back height, depth (no range), height (no range)",
+          "seat frame bend right: tube, seat depth, seat height, seat width, folded thickness, back height, depth (no range), height (no range)",
+          "back frame end right: tube, seat height, seat width, folded thickness, seat depth, back height, depth (no range), height (no range)",
+          "back frame bend right: tube, seat height, back height, seat width, folded thickness, seat depth, depth (no range), height (no range)"
+        ],
         "pass": true
       }
     },
@@ -1463,6 +1521,35 @@
         "linkedOnly": [],
         "unnamed": [],
         "pass": true
+      },
+      "outline": {
+        "points": 16,
+        "dragged": 16,
+        "follows": 0,
+        "fixed": [],
+        "curves": [],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "front brace bend left: tube, seat depth, seat width, back height, seat height, depth (no range), height (no range)",
+          "back brace bend left: tube, seat depth, seat width, back height, seat height, depth (no range), height (no range)",
+          "front leg end left: seat depth, tube, depth (no range), seat height, height (no range), seat width, back height",
+          "back leg end left: seat depth, tube, back height, height (no range), seat height, seat width, depth (no range)",
+          "seat frame end left: tube, seat height, seat width, depth (no range), back height, seat depth, height (no range)",
+          "seat frame bend left: seat depth, tube, seat height, seat width, depth (no range), back height, height (no range)",
+          "back frame end left: tube, seat height, seat width, depth (no range), back height, seat depth, height (no range)",
+          "back frame bend left: back height, tube, height (no range), seat height, seat width, depth (no range), seat depth",
+          "front brace bend right: tube, seat depth, seat width, back height, seat height, depth (no range), height (no range)",
+          "back brace bend right: tube, seat depth, seat width, back height, seat height, depth (no range), height (no range)",
+          "front leg end right: seat depth, tube, depth (no range), seat height, height (no range), seat width, back height",
+          "back leg end right: seat depth, tube, back height, height (no range), seat height, seat width, depth (no range)",
+          "seat frame end right: tube, seat height, seat width, depth (no range), back height, seat depth, height (no range)",
+          "seat frame bend right: seat depth, tube, seat height, seat width, depth (no range), back height, height (no range)",
+          "back frame end right: tube, seat height, seat width, depth (no range), back height, seat depth, height (no range)",
+          "back frame bend right: back height, tube, height (no range), seat height, seat width, depth (no range), seat depth"
+        ],
+        "pass": true
       }
     },
     {
@@ -1591,6 +1678,35 @@
         "unknown": [],
         "linkedOnly": [],
         "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "points": 16,
+        "dragged": 16,
+        "follows": 0,
+        "fixed": [],
+        "curves": [],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "front brace bend left: tube, seat width, folded thickness",
+          "back brace bend left: tube, seat width, folded thickness",
+          "front leg end left: tube, height (no range), seat width, folded thickness, seat height, seat depth, depth (no range)",
+          "back leg end left: tube, seat depth, height (no range), seat height, seat width, folded thickness, back height, depth (no range)",
+          "seat frame end left: tube, seat height, seat width, folded thickness, seat depth, back height, depth (no range), height (no range)",
+          "seat frame bend left: tube, seat depth, seat height, seat width, folded thickness, back height, depth (no range), height (no range)",
+          "back frame end left: tube, seat height, seat width, folded thickness, seat depth, back height, depth (no range), height (no range)",
+          "back frame bend left: tube, seat height, back height, seat width, folded thickness, seat depth, depth (no range), height (no range)",
+          "front brace bend right: tube, seat width, folded thickness",
+          "back brace bend right: tube, seat width, folded thickness",
+          "front leg end right: tube, height (no range), seat width, folded thickness, seat height, seat depth, depth (no range)",
+          "back leg end right: tube, seat depth, height (no range), seat height, seat width, folded thickness, back height, depth (no range)",
+          "seat frame end right: tube, seat height, seat width, folded thickness, seat depth, back height, depth (no range), height (no range)",
+          "seat frame bend right: tube, seat depth, seat height, seat width, folded thickness, back height, depth (no range), height (no range)",
+          "back frame end right: tube, seat height, seat width, folded thickness, seat depth, back height, depth (no range), height (no range)",
+          "back frame bend right: tube, seat height, back height, seat width, folded thickness, seat depth, depth (no range), height (no range)"
+        ],
         "pass": true
       }
     },
@@ -1745,6 +1861,35 @@
         "linkedOnly": [],
         "unnamed": [],
         "pass": true
+      },
+      "outline": {
+        "points": 16,
+        "dragged": 16,
+        "follows": 0,
+        "fixed": [],
+        "curves": [],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "front brace bend left: tube, seat depth, seat width, back height, seat height, depth (no range), height (no range)",
+          "back brace bend left: tube, seat depth, seat width, back height, seat height, depth (no range), height (no range)",
+          "front leg end left: seat depth, tube, depth (no range), seat height, height (no range), seat width, back height",
+          "back leg end left: seat depth, back height, tube, height (no range), depth (no range), seat height, seat width",
+          "seat frame end left: tube, seat height, seat width, depth (no range), back height, seat depth, height (no range)",
+          "seat frame bend left: tube, seat depth, seat height, seat width, depth (no range), back height, height (no range)",
+          "back frame end left: tube, seat height, seat width, depth (no range), back height, seat depth, height (no range)",
+          "back frame bend left: tube, back height, height (no range), seat height, seat width, depth (no range), seat depth",
+          "front brace bend right: tube, seat depth, seat width, back height, seat height, depth (no range), height (no range)",
+          "back brace bend right: tube, seat depth, seat width, back height, seat height, depth (no range), height (no range)",
+          "front leg end right: seat depth, tube, depth (no range), seat height, height (no range), seat width, back height",
+          "back leg end right: seat depth, back height, tube, height (no range), depth (no range), seat height, seat width",
+          "seat frame end right: tube, seat height, seat width, depth (no range), back height, seat depth, height (no range)",
+          "seat frame bend right: tube, seat depth, seat height, seat width, depth (no range), back height, height (no range)",
+          "back frame end right: tube, seat height, seat width, depth (no range), back height, seat depth, height (no range)",
+          "back frame bend right: tube, back height, height (no range), seat height, seat width, depth (no range), seat depth"
+        ],
+        "pass": true
       }
     },
     {
@@ -1873,6 +2018,35 @@
         "unknown": [],
         "linkedOnly": [],
         "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "points": 16,
+        "dragged": 16,
+        "follows": 0,
+        "fixed": [],
+        "curves": [],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "front brace bend left: tube, seat width, folded thickness",
+          "back brace bend left: tube, seat width, folded thickness",
+          "front leg end left: tube, height (no range), seat width, folded thickness, seat height, seat depth, depth (no range)",
+          "back leg end left: tube, height (no range), seat depth, seat height, seat width, folded thickness, back height, depth (no range)",
+          "seat frame end left: tube, seat height, seat width, folded thickness, seat depth, back height, depth (no range), height (no range)",
+          "seat frame bend left: tube, seat depth, seat height, seat width, folded thickness, back height, depth (no range), height (no range)",
+          "back frame end left: tube, seat height, seat width, folded thickness, seat depth, back height, depth (no range), height (no range)",
+          "back frame bend left: tube, seat height, back height, seat width, folded thickness, seat depth, depth (no range), height (no range)",
+          "front brace bend right: tube, seat width, folded thickness",
+          "back brace bend right: tube, seat width, folded thickness",
+          "front leg end right: tube, height (no range), seat width, folded thickness, seat height, seat depth, depth (no range)",
+          "back leg end right: tube, height (no range), seat depth, seat height, seat width, folded thickness, back height, depth (no range)",
+          "seat frame end right: tube, seat height, seat width, folded thickness, seat depth, back height, depth (no range), height (no range)",
+          "seat frame bend right: tube, seat depth, seat height, seat width, folded thickness, back height, depth (no range), height (no range)",
+          "back frame end right: tube, seat height, seat width, folded thickness, seat depth, back height, depth (no range), height (no range)",
+          "back frame bend right: tube, seat height, back height, seat width, folded thickness, seat depth, depth (no range), height (no range)"
+        ],
         "pass": true
       }
     }

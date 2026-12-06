@@ -1,6 +1,6 @@
 // Probe: paint can. Builds both variants, both states and one damage from spec.json, and measures them back.
 // Built only from the spec, the shared lists and the map's rules. Each "guess N" is explained in report.md.
-import { THREE, mm, resolve, spin, finish, points, canvasTexture, nameParts } from "../tools/probe.js";
+import { THREE, mm, resolve, spin, finish, points, canvasTexture, nameParts, point } from "../tools/probe.js";
 
 export const damages = ["crushed from the side"];   // the one damage this probe builds
 export const showcase = ["gallon", "quart"];
@@ -136,6 +136,12 @@ function buildModel(spec, { variant, state = "sealed", damage = null, sizes: pic
   const mat = new THREE.MeshStandardMaterial({ map: texture, metalness: 0.35, roughness: 0.45, name: material });
   const group = new THREE.Group();
   group.name = "paint can";
+  // The spec's six rings, for outline editing (map part 6), each at its front point. The spec gives only their count;
+  // the names follow the seams (a probe guess, in named-parts terms: see points.md).
+  group.userData.points = [
+    ["bottom seam bottom", [R, 0]], ["bottom seam top", [R, sh]], ["body bottom", [Rb, sh]],
+    ["body top", [Rb, H - sh]], ["top seam bottom", [R, H - sh]], ["top seam top", [R, H]],
+  ].map(([id, [rad, y]]) => point(id, "body", "ring", [0, y, rad]));
   const add = (name, list) => { if (!list.length) return; finish(list); group.add(Object.assign(new THREE.Mesh(mergeAll(list), mat), { name })); };
   add("body", geos); add("lid", lidGeos); add("ears", earGeos); add("bail", bailGeos); add("grip", gripGeos);
   if (looseGeos.length) { add("loose lid", looseGeos); group.getObjectByName("loose lid").position.set(R + rl + mm(15), 0, mm(20)); }

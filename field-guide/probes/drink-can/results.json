@@ -1203,6 +1203,29 @@
         ],
         "unnamed": [],
         "pass": true
+      },
+      "outline": {
+        "points": 7,
+        "dragged": 6,
+        "follows": 1,
+        "fixed": [],
+        "curves": [
+          "foot curve",
+          "shoulder curve"
+        ],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "foot edge: foot diameter (no range)",
+          "foot curve: foot rise (no range), body diameter, foot diameter (no range)",
+          "body bottom: foot rise (no range), body diameter",
+          "body top: height, neck height, rim width (no range), body diameter",
+          "shoulder curve: height, rim width (no range), neck height, body diameter, neck top diameter",
+          "neck top: height, rim width (no range), neck top diameter",
+          "rim top: height, rim width (no range), neck top diameter"
+        ],
+        "pass": true
       }
     },
     {
@@ -1351,6 +1374,29 @@
         ],
         "unnamed": [],
         "pass": true
+      },
+      "outline": {
+        "points": 7,
+        "dragged": 6,
+        "follows": 1,
+        "fixed": [],
+        "curves": [
+          "foot curve",
+          "shoulder curve"
+        ],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "foot edge: foot diameter (no range)",
+          "foot curve: foot rise (no range), body diameter, foot diameter (no range)",
+          "body bottom: foot rise (no range), body diameter",
+          "body top: height, neck height, rim width (no range), body diameter",
+          "shoulder curve: height, rim width (no range), neck height, body diameter, neck top diameter",
+          "neck top: height, rim width (no range), neck top diameter",
+          "rim top: height, rim width (no range), neck top diameter"
+        ],
+        "pass": true
       }
     },
     {
@@ -1499,6 +1545,29 @@
         ],
         "unnamed": [],
         "pass": true
+      },
+      "outline": {
+        "points": 7,
+        "dragged": 6,
+        "follows": 1,
+        "fixed": [],
+        "curves": [
+          "foot curve",
+          "shoulder curve"
+        ],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "foot edge: foot diameter (no range)",
+          "foot curve: foot rise (no range), body diameter, foot diameter (no range)",
+          "body bottom: foot rise (no range), body diameter",
+          "body top: height, neck height, rim width (no range), body diameter",
+          "shoulder curve: height, rim width (no range), neck height, body diameter, neck top diameter",
+          "neck top: height, rim width (no range), neck top diameter",
+          "rim top: height, rim width (no range), neck top diameter"
+        ],
+        "pass": true
       }
     },
     {
@@ -1646,6 +1715,29 @@
           "lid: size"
         ],
         "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "points": 7,
+        "dragged": 6,
+        "follows": 1,
+        "fixed": [],
+        "curves": [
+          "foot curve",
+          "shoulder curve"
+        ],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "foot edge: foot diameter (no range)",
+          "foot curve: foot rise (no range), body diameter, foot diameter (no range)",
+          "body bottom: foot rise (no range), body diameter",
+          "body top: height, neck height, rim width (no range), body diameter",
+          "shoulder curve: height, rim width (no range), neck height, body diameter, neck top diameter",
+          "neck top: height, rim width (no range), neck top diameter",
+          "rim top: height, rim width (no range), neck top diameter"
+        ],
         "pass": true
       }
     },
@@ -1795,6 +1887,29 @@
         ],
         "unnamed": [],
         "pass": true
+      },
+      "outline": {
+        "points": 7,
+        "dragged": 6,
+        "follows": 1,
+        "fixed": [],
+        "curves": [
+          "foot curve",
+          "shoulder curve"
+        ],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "foot edge: foot diameter (no range)",
+          "foot curve: foot rise (no range), body diameter, foot diameter (no range)",
+          "body bottom: foot rise (no range), body diameter",
+          "body top: height, neck height, rim width (no range), body diameter",
+          "shoulder curve: height, rim width (no range), neck height, body diameter, neck top diameter",
+          "neck top: height, rim width (no range), neck top diameter",
+          "rim top: height, rim width (no range), neck top diameter"
+        ],
+        "pass": true
       }
     },
     {
@@ -1943,6 +2058,29 @@
         ],
         "unnamed": [],
         "pass": true
+      },
+      "outline": {
+        "points": 7,
+        "dragged": 6,
+        "follows": 1,
+        "fixed": [],
+        "curves": [
+          "foot curve",
+          "shoulder curve"
+        ],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "foot edge: foot diameter (no range)",
+          "foot curve: foot rise (no range), body diameter, foot diameter (no range)",
+          "body bottom: foot rise (no range), body diameter",
+          "body top: height, neck height, rim width (no range), body diameter",
+          "shoulder curve: height, rim width (no range), neck height, body diameter, neck top diameter",
+          "neck top: height, rim width (no range), neck top diameter",
+          "rim top: height, rim width (no range), neck top diameter"
+        ],
+        "pass": true
       }
     },
     {
@@ -2090,6 +2228,29 @@
           "lid: size"
         ],
         "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "points": 7,
+        "dragged": 6,
+        "follows": 1,
+        "fixed": [],
+        "curves": [
+          "foot curve",
+          "shoulder curve"
+        ],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "foot edge: foot diameter (no range)",
+          "foot curve: foot rise (no range), body diameter, foot diameter (no range)",
+          "body bottom: foot rise (no range), body diameter",
+          "body top: height, neck height, rim width (no range), body diameter",
+          "shoulder curve: height, rim width (no range), neck height, body diameter, neck top diameter",
+          "neck top: height, rim width (no range), neck top diameter",
+          "rim top: height, rim width (no range), neck top diameter"
+        ],
         "pass": true
       }
     },
@@ -2239,6 +2400,29 @@
         ],
         "unnamed": [],
         "pass": true
+      },
+      "outline": {
+        "points": 7,
+        "dragged": 6,
+        "follows": 1,
+        "fixed": [],
+        "curves": [
+          "foot curve",
+          "shoulder curve"
+        ],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "foot edge: foot diameter (no range)",
+          "foot curve: foot rise (no range), body diameter, foot diameter (no range)",
+          "body bottom: foot rise (no range), body diameter",
+          "body top: height, neck height, rim width (no range), body diameter",
+          "shoulder curve: height, rim width (no range), neck height, body diameter, neck top diameter",
+          "neck top: height, rim width (no range), neck top diameter",
+          "rim top: height, rim width (no range), neck top diameter"
+        ],
+        "pass": true
       }
     },
     {
@@ -2387,6 +2571,29 @@
         ],
         "unnamed": [],
         "pass": true
+      },
+      "outline": {
+        "points": 7,
+        "dragged": 6,
+        "follows": 1,
+        "fixed": [],
+        "curves": [
+          "foot curve",
+          "shoulder curve"
+        ],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "foot edge: foot diameter (no range)",
+          "foot curve: foot rise (no range), body diameter, foot diameter (no range)",
+          "body bottom: foot rise (no range), body diameter",
+          "body top: height, neck height, rim width (no range), body diameter",
+          "shoulder curve: height, rim width (no range), neck height, body diameter, neck top diameter",
+          "neck top: height, rim width (no range), neck top diameter",
+          "rim top: height, rim width (no range), neck top diameter"
+        ],
+        "pass": true
       }
     },
     {
@@ -2534,6 +2741,29 @@
           "lid: size"
         ],
         "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "points": 7,
+        "dragged": 6,
+        "follows": 1,
+        "fixed": [],
+        "curves": [
+          "foot curve",
+          "shoulder curve"
+        ],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "foot edge: foot diameter (no range)",
+          "foot curve: foot rise (no range), body diameter, foot diameter (no range)",
+          "body bottom: foot rise (no range), body diameter",
+          "body top: height, neck height, rim width (no range), body diameter",
+          "shoulder curve: height, rim width (no range), neck height, body diameter, neck top diameter",
+          "neck top: height, rim width (no range), neck top diameter",
+          "rim top: height, rim width (no range), neck top diameter"
+        ],
         "pass": true
       }
     },
@@ -2685,6 +2915,29 @@
         ],
         "unnamed": [],
         "pass": true
+      },
+      "outline": {
+        "points": 7,
+        "dragged": 6,
+        "follows": 1,
+        "fixed": [],
+        "curves": [
+          "foot curve",
+          "shoulder curve"
+        ],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "foot edge: foot diameter (no range)",
+          "foot curve: foot rise (no range), body diameter, foot diameter (no range)",
+          "body bottom: foot rise (no range), body diameter",
+          "body top: height, neck height, rim width (no range), body diameter",
+          "shoulder curve: height, rim width (no range), neck height, body diameter, neck top diameter",
+          "neck top: height, rim width (no range), neck top diameter",
+          "rim top: height, rim width (no range), neck top diameter"
+        ],
+        "pass": true
       }
     },
     {
@@ -2834,6 +3087,29 @@
           "lid: size"
         ],
         "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "points": 7,
+        "dragged": 6,
+        "follows": 1,
+        "fixed": [],
+        "curves": [
+          "foot curve",
+          "shoulder curve"
+        ],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "foot edge: foot diameter (no range)",
+          "foot curve: foot rise (no range), body diameter, foot diameter (no range)",
+          "body bottom: foot rise (no range), body diameter",
+          "body top: height, neck height, rim width (no range), body diameter",
+          "shoulder curve: height, rim width (no range), neck height, body diameter, neck top diameter",
+          "neck top: height, rim width (no range), neck top diameter",
+          "rim top: height, rim width (no range), neck top diameter"
+        ],
         "pass": true
       }
     },
@@ -2984,6 +3260,26 @@
         ],
         "unnamed": [],
         "pass": true
+      },
+      "outline": {
+        "points": 5,
+        "dragged": 5,
+        "follows": 0,
+        "fixed": [],
+        "curves": [
+          "shoulder curve"
+        ],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "body bottom: foot rise (no range), body diameter",
+          "body top: height, neck height, rim width (no range), body diameter",
+          "shoulder curve: height, rim width (no range), neck height, body diameter, neck top diameter",
+          "neck top: height, rim width (no range), neck top diameter",
+          "rim top: height, rim width (no range), neck top diameter"
+        ],
+        "pass": true
       }
     },
     {
@@ -3115,6 +3411,26 @@
         ],
         "unnamed": [],
         "pass": true
+      },
+      "outline": {
+        "points": 5,
+        "dragged": 5,
+        "follows": 0,
+        "fixed": [],
+        "curves": [
+          "shoulder curve"
+        ],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "body bottom: foot rise (no range), body diameter",
+          "body top: height, neck height, rim width (no range), body diameter",
+          "shoulder curve: height, rim width (no range), neck height, body diameter, neck top diameter",
+          "neck top: height, rim width (no range), neck top diameter",
+          "rim top: height, rim width (no range), neck top diameter"
+        ],
+        "pass": true
       }
     },
     {
@@ -3230,6 +3546,22 @@
           "lid: size"
         ],
         "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "points": 3,
+        "dragged": 3,
+        "follows": 0,
+        "fixed": [],
+        "curves": [],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "body bottom: foot rise (no range), body diameter",
+          "body top: height, neck height, rim width (no range), body diameter",
+          "rim top: height, rim width (no range), neck top diameter"
+        ],
         "pass": true
       }
     },
@@ -3360,6 +3692,22 @@
           "lid: size"
         ],
         "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "points": 3,
+        "dragged": 3,
+        "follows": 0,
+        "fixed": [],
+        "curves": [],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "body bottom: foot rise (no range), body diameter",
+          "body top: height, neck height, rim width (no range), body diameter",
+          "rim top: height, rim width (no range), neck top diameter"
+        ],
         "pass": true
       }
     }

@@ -3396,6 +3396,24 @@
         ],
         "unnamed": [],
         "pass": true
+      },
+      "outline": {
+        "points": 5,
+        "dragged": 5,
+        "follows": 0,
+        "fixed": [],
+        "curves": [],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "freezer door top: height, depth",
+          "freezer door bottom: height, freezer door (no range), depth",
+          "main door top: height, freezer door (no range), depth",
+          "main door bottom: toe grille height, depth",
+          "toe grille top: door thickness, toe grille height, depth"
+        ],
+        "pass": true
       }
     },
     {
@@ -3520,6 +3538,24 @@
           "coil: pick"
         ],
         "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "points": 5,
+        "dragged": 5,
+        "follows": 0,
+        "fixed": [],
+        "curves": [],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "freezer door top: height, depth",
+          "freezer door bottom: height, freezer door (no range), depth",
+          "main door top: height, freezer door (no range), depth",
+          "main door bottom: toe grille height, depth",
+          "toe grille top: door thickness, toe grille height, depth"
+        ],
         "pass": true
       }
     },
@@ -3653,6 +3689,24 @@
         ],
         "unnamed": [],
         "pass": true
+      },
+      "outline": {
+        "points": 5,
+        "dragged": 5,
+        "follows": 0,
+        "fixed": [],
+        "curves": [],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "main door top: height, depth",
+          "main door bottom: toe grille height, freezer door (no range), depth",
+          "freezer door top: toe grille height, freezer door (no range), depth",
+          "freezer door bottom: toe grille height, depth",
+          "toe grille top: door thickness, toe grille height, depth"
+        ],
+        "pass": true
       }
     },
     {
@@ -3777,6 +3831,24 @@
           "coil: pick"
         ],
         "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "points": 5,
+        "dragged": 5,
+        "follows": 0,
+        "fixed": [],
+        "curves": [],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "main door top: height, depth",
+          "main door bottom: toe grille height, freezer door (no range), depth",
+          "freezer door top: toe grille height, freezer door (no range), depth",
+          "freezer door bottom: toe grille height, depth",
+          "toe grille top: door thickness, toe grille height, depth"
+        ],
         "pass": true
       }
     },
@@ -3910,6 +3982,22 @@
         ],
         "unnamed": [],
         "pass": true
+      },
+      "outline": {
+        "points": 3,
+        "dragged": 3,
+        "follows": 0,
+        "fixed": [],
+        "curves": [],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "freezer door top: height, depth",
+          "freezer door bottom: toe grille height, depth",
+          "toe grille top: door thickness, toe grille height, depth"
+        ],
+        "pass": true
       }
     },
     {
@@ -4034,6 +4122,22 @@
           "coil: pick"
         ],
         "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "points": 3,
+        "dragged": 3,
+        "follows": 0,
+        "fixed": [],
+        "curves": [],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "freezer door top: height, depth",
+          "freezer door bottom: toe grille height, depth",
+          "toe grille top: door thickness, toe grille height, depth"
+        ],
         "pass": true
       }
     },
@@ -4174,6 +4278,24 @@
         ],
         "unnamed": [],
         "pass": true
+      },
+      "outline": {
+        "points": 5,
+        "dragged": 5,
+        "follows": 0,
+        "fixed": [],
+        "curves": [],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "main door top: height, depth",
+          "main door bottom: toe grille height, freezer door (no range), depth",
+          "freezer door top: toe grille height, freezer door (no range), depth",
+          "freezer door bottom: toe grille height, depth",
+          "toe grille top: door thickness, toe grille height, depth"
+        ],
+        "pass": true
       }
     },
     {
@@ -4306,6 +4428,24 @@
         ],
         "unnamed": [],
         "pass": true
+      },
+      "outline": {
+        "points": 5,
+        "dragged": 5,
+        "follows": 0,
+        "fixed": [],
+        "curves": [],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "main door top: height, depth",
+          "main door bottom: toe grille height, freezer door (no range), depth",
+          "freezer door top: toe grille height, freezer door (no range), depth",
+          "freezer door bottom: toe grille height, depth",
+          "toe grille top: door thickness, toe grille height, depth"
+        ],
+        "pass": true
       }
     },
     {
@@ -4426,6 +4566,22 @@
         ],
         "unnamed": [],
         "pass": true
+      },
+      "outline": {
+        "points": 3,
+        "dragged": 3,
+        "follows": 0,
+        "fixed": [],
+        "curves": [],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "main door top: height, depth",
+          "main door bottom: toe grille height, depth",
+          "toe grille top: door thickness, toe grille height, depth"
+        ],
+        "pass": true
       }
     },
     {
@@ -4545,6 +4701,22 @@
           "coil: pick"
         ],
         "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "points": 3,
+        "dragged": 3,
+        "follows": 0,
+        "fixed": [],
+        "curves": [],
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "main door top: height, depth",
+          "main door bottom: toe grille height, depth",
+          "toe grille top: door thickness, toe grille height, depth"
+        ],
         "pass": true
       }
     }

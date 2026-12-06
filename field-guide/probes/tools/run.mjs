@@ -42,6 +42,9 @@ try {
   // Each pick option that isn't the variant's own: a hero shot, named by the option
   for (const x of results.picked.filter((x, i, all) => all.findIndex((y) => y.pick === x.pick && y.option === x.option && y.state === x.state) === i))
     await shot(`hero-${slug(x.variant)}-${slug(x.state)}-${slug(x.option)}`, { variant: x.variant, state: x.state, options: { picks: { [x.pick]: x.option } } }, centre(900, 900));
+  // Each curve a drag can move (map part 6), at both ends of its limits: straight, then full round
+  for (const id of results.models[0].outline?.curves || []) for (const [end, out] of [["straight", 0], ["round", 1]])
+    await shot(`curve-${slug(first)}-${slug(id)}-${end}`, { variant: first, options: { curves: { [id]: { out, up: 0.5 } } } }, centre(900, 900));
   for (const d of [...new Set(results.damaged.map((x) => x.damage))]) await shot(`hero-${slug(first)}-${slug(d)}`, { variant: first, damage: d }, centre(900, 900));   // every damage the probe builds
   // The judging distance and 10 m: a crop of the full 1920 by 1080 frame, at its real pixel size.
   results.views.near = await shot("near", { variant: first, view: "near" }, centre(480, 360));
@@ -52,5 +55,5 @@ try {
   results.errors = c.errors;
   writeFileSync(join(dir, "results.json"), JSON.stringify(results, null, 2) + "\n");
   const pass = (k) => results.models.filter((m) => m[k]).length;
-  console.log(`${object}: ${results.models.length} models, range ends broken ${results.ends.list.filter((e) => e.problems.length).length} of ${results.ends.list.length}${results.ends.anchor.length ? ` (and ${results.ends.anchor.length} problems with no size moved)` : ""}, triangles pass ${pass("trianglesPass")}, ${results.damaged.length} damaged, ${results.picked.length} pick builds (triangles pass ${results.picked.filter((m) => m.trianglesPass).length}), ranges broken ${results.ranges.broken} of ${results.ranges.tested}, named parts pass ${[...results.models, ...results.picked, ...results.damaged].filter((m) => m.namedParts?.pass).length} of ${results.models.length + results.picked.length + results.damaged.length}, errors ${c.errors.length}`);
+  console.log(`${object}: ${results.models.length} models, range ends broken ${results.ends.list.filter((e) => e.problems.length).length} of ${results.ends.list.length}${results.ends.anchor.length ? ` (and ${results.ends.anchor.length} problems with no size moved)` : ""}, triangles pass ${pass("trianglesPass")}, ${results.damaged.length} damaged, ${results.picked.length} pick builds (triangles pass ${results.picked.filter((m) => m.trianglesPass).length}), ranges broken ${results.ranges.broken} of ${results.ranges.tested}, named parts pass ${[...results.models, ...results.picked, ...results.damaged].filter((m) => m.namedParts?.pass).length} of ${results.models.length + results.picked.length + results.damaged.length}, outline points ${(() => { const o = results.models.map((m) => m.outline); return o[0]?.pass === null ? "none (recipe)" : `pass ${o.filter((x) => x.pass).length} of ${o.length}, ${o[0].points} points, ${o[0].dragged} dragged`; })()}, errors ${c.errors.length}`);
 } finally { c.stop(); }

@@ -1,6 +1,6 @@
 // Probe: refrigerator. Builds every variant and state, plus two damages, from spec.json, and measures them back.
 // Built only from the spec, the shared lists and the map's rules. Each "guess N" is explained in report.md.
-import { THREE, mm, resolve, finish, points, box, canvasTexture, upright, nameParts } from "../tools/probe.js";
+import { THREE, mm, resolve, finish, points, box, canvasTexture, upright, nameParts, point } from "../tools/probe.js";
 
 export const damages = ["snapped", "crushed from the side"];   // snapped is the fridge's own; crushed bends every face
 export const showcase = ["side by side", "french door", "early single door"];   // which variants get their own shots
@@ -345,6 +345,18 @@ function buildModel(spec, { variant, state = "closed", damage = null, sizes: pic
   const mesh = new THREE.MeshStandardMaterial({ name: "see-through panels", map: texture, roughness: 0.6, metalness: 0.2, alphaTest: 0.35, side: THREE.DoubleSide });
   const group = new THREE.Group();
   group.name = "refrigerator";
+  // The front's row lines, for outline editing (map part 6): each row's top and bottom edge at its middle, on the doors' face,
+  // and the toe grille's top on the cabinet's.
+  if (!damage) {
+    const rowsAt = [...new Set(doors.map((d) => d.row))].map((i) => doors.filter((d) => d.row === i));
+    group.userData.points = [
+      ...rowsAt.flatMap((row) => {
+        const d = row[0], x = (row[0].x0 + row.at(-1).x1) / 2, span = [row[0].x0 / 1000, row.at(-1).x1 / 1000];
+        return [point(`${d.role} top`, "cabinet", "row", [x / 1000, d.y1 / 1000, zFace / 1000], { span }), point(`${d.role} bottom`, "cabinet", "row", [x / 1000, d.y0 / 1000, zFace / 1000], { span })];
+      }),
+      point("toe grille top", "cabinet", "row", [0, s["toe grille height"] / 1000, zFront / 1000], { span: [-W / 2000, W / 2000] }),
+    ];
+  }
   for (const p of parts) {
     if (!p.geos.length) continue;
     p.geos.forEach(metres);
