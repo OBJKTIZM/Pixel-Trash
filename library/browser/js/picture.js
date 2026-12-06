@@ -7,7 +7,7 @@
 // three groups (the version, the model's numbers, where it comes from). The icon opens and closes that area
 // (js/object.js, js/full-page.js).
 import { state } from './state.js';
-import { specOf, versionNames, shapeOf, AXES } from './specs.js';
+import { specOf, versionNames, shapeOf, AXES, damageGone } from './specs.js';
 import { escapeHtml } from './catalog.js';
 import { modelFor, loadedViewer, withViewer } from './models.js';
 import { exportModel } from './export.js';
@@ -154,7 +154,8 @@ export function showPicture(picture, info) {
 async function lineupModel(object) {
   const spec = specOf(object);
   const versions = spec.variants.flatMap((_, variant) => spec.damage.map((_, damage) =>
-    ({ object, variant, damage, look: state.version.look, state: state.version.state })));
+    ({ object, variant, damage, look: state.version.look, state: state.version.state })))
+    .filter(version => !damageGone(spec, version.variant, version.damage));   // a damage the variant can't take
   const found = await Promise.all(versions.map(version => modelFor(object, version).catch(() => ({}))));
   const entries = versions.map((version, i) => {
     const [variant, damage] = versionNames(spec, version);

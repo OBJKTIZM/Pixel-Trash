@@ -8,7 +8,7 @@
 import { escapeHtml } from './catalog.js';
 import { state, el, searching } from './state.js';
 import { mod, glide, reducedMotion, SLIDE } from './util.js';
-import { AXES, specOf } from './specs.js';
+import { AXES, specOf, damageGone } from './specs.js';
 import { goToGroup } from './group-list.js';
 import { renderGallery, cancelRender, tileFor, objectsInView, reflowGallery, noteWidth, afterRelayout } from './gallery.js';
 import { pictureTiles } from './tile-pictures.js';
@@ -256,7 +256,8 @@ export function versionsHtml(spec) {
       const [name, size] = Array.isArray(choice) ? choice : [choice];
       const chosen = state.version[axis.key] === i ? ' on' : '';
       const sizeLine = size && !spec.isTemplate ? `<small>${escapeHtml(size)}</small>` : '';
-      return `<button class="version-tile${chosen}" data-axis="${axis.key}" data-choice="${i}" aria-label="${escapeHtml(axis.title + ': ' + name)}"><span class="version-caption">${escapeHtml(name)}${sizeLine}</span></button>`;
+      const gone = axis.key === 'damage' && damageGone(spec, state.version.variant, i) ? ' hidden' : '';   // one the variant can't take
+      return `<button class="version-tile${chosen}"${gone} data-axis="${axis.key}" data-choice="${i}" aria-label="${escapeHtml(axis.title + ': ' + name)}"><span class="version-caption">${escapeHtml(name)}${sizeLine}</span></button>`;
     });
     return `<section class="version-column"><div class="section-head">${axis.title}</div><div class="version-grid">${tiles.join('')}</div></section>`;
   };
@@ -267,6 +268,15 @@ export function versionsHtml(spec) {
 function pickVersion(axis, choice) {
   if (!state.object) return;
   state.version[axis] = choice;
+  if (axis === 'variant') {
+    // Its damages: one it can't take is hidden, and if it was chosen, the version goes back to whole
+    const spec = specOf(state.object);
+    if (damageGone(spec, choice, state.version.damage)) state.version.damage = 0;
+    document.querySelectorAll('[data-axis="damage"]').forEach(tile => {
+      tile.hidden = damageGone(spec, choice, +tile.dataset.choice);
+      tile.classList.toggle('on', +tile.dataset.choice === state.version.damage);
+    });
+  }
   document.querySelectorAll(`[data-axis="${axis}"]`).forEach(tile => tile.classList.toggle('on', +tile.dataset.choice === choice));
   nameVersion();
   versionPicked();

@@ -23,6 +23,28 @@ export function versionText(spec, version = state.version) {
 // The same, as a list: the variant, the damage and the look.
 export const versionNames = (spec, version = state.version) => AXES.map(axis => nameOf(spec[axis.list][version[axis.key]]));
 
+// What a variant goes without (format 7, agreed 2026-12-05): the names in its block's "without", in lower
+// case. Besides parts and sizes, these can be a damage it can't take (the early range isn't shattered) or one
+// choice of a pick (a contractor bag has no drawstring), which the browser hides for that variant.
+export function withoutOf(spec, variant = state.version.variant) {
+  const blocks = spec?.facts?.variants;
+  if (!blocks) return new Set();
+  const name = String(nameOf(spec.variants[variant]) ?? '').toLowerCase();
+  const key = Object.keys(blocks).find(each => each.toLowerCase() === name);
+  const list = key && blocks[key]?.without;
+  return new Set((Array.isArray(list) ? list : []).map(each => String(each).toLowerCase().trim()));
+}
+
+// Whether a variant can't take a damage, by the damage's place in the spec's list
+export const damageGone = (spec, variant, damage) => damage > 0 && withoutOf(spec, variant).has(String(nameOf(spec.damage[damage])).toLowerCase());
+
+// Each zone's default tint, the first of its choices (format 7): {glass: "brown", ...}. Tints aren't picked
+// in the browser yet.
+export function defaultTints(spec) {
+  return Object.fromEntries(Object.entries(spec?.facts?.tints || {}).map(([zone, words]) =>
+    [zone, String(words).split(/,\s*(?:or\s+)?|\s+or\s+/)[0].trim()]));
+}
+
 const firstNumber = text => {
   const found = String(text).match(/\d+(\.\d+)?/);
   return found ? +found[0] : null;

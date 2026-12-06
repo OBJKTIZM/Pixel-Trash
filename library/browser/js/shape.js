@@ -55,9 +55,10 @@ function resolve(facts, variant, changes = {}) {
     return sizes;
   };
   const partNames = list => (Array.isArray(list) ? list : []).map(part => String(part).split(',')[0].trim());
-  const without = new Set(partNames(own.without));
+  const without = new Set(partNames(own.without).map(name => name.toLowerCase()));
   return {
     defs,
+    without,
     standard: work({}),
     sizes: work(changes),
     states: own['each variant'] ?? facts['each variant'] ?? [],
@@ -76,7 +77,7 @@ export async function settingOf(object, version = state.version) {
   const shape = shapeOf(object) || {};
   const worked = resolve(facts, variant, shape.sizes);
   const sizes = Object.fromEntries(Object.entries(worked.sizes).map(([name, value]) => [name, round(value)]));
-  const picks = Object.fromEntries(Object.entries(facts.picks || {}).map(([name, words]) => [name, pickOn(name, optionsOf(words), worked, shape)]));
+  const picks = Object.fromEntries(Object.entries(facts.picks || {}).map(([name, words]) => [name, pickOn(name, optionsOf(words, worked.without), worked, shape)]));
   const switches = Object.fromEntries(worked.switches.map(name => [name, shape.switches?.[name] !== false]));
   return { sizes, picks, switches };
 }
@@ -84,8 +85,10 @@ export async function settingOf(object, version = state.version) {
 // A range's ends, with an end that names another size worked out.
 const rangeOf = (def, sizes) => def.range?.map(end => (typeof end === 'number' ? end : sizes[end])) ?? null;
 
-// A pick's options, from its words: "plated or painted", "small, medium, or large".
-const optionsOf = text => String(text).split(/,\s*(?:or\s+)?|\s+or\s+/).map(option => option.trim()).filter(Boolean);
+// A pick's options, from its words: "plated or painted", "small, medium, or large". Given what a variant
+// goes without (resolve's "without"), the choices it never has are left out (format 7).
+const optionsOf = (text, without) => String(text).split(/,\s*(?:or\s+)?|\s+or\s+/).map(option => option.trim())
+  .filter(option => option && !without?.has(option.toLowerCase()));
 
 // ---- Drawing the panel
 
@@ -177,7 +180,7 @@ function panelHtml(spec, { facts, from }, probe) {
   if (picks.length || worked.switches.length) {
     const rows = [
       ...picks.map(([name, words]) => {
-        const options = optionsOf(words);
+        const options = optionsOf(words, worked.without);
         return choiceRow(upper(name), options, pickOn(name, options, worked, shape), option => `data-pick="${escapeHtml(name)}" data-option="${escapeHtml(option)}"`, !live);
       }),
       ...worked.switches.map(name => choiceRow(upper(name), ['on', 'off'], shape.switches?.[name] === false ? 'off' : 'on',
@@ -200,7 +203,7 @@ const pickOn = (name, options, worked, shape = {}) =>
 
 // The picks and switches as one line, for when the section is folded: "Rounded · neck label on".
 function picksSummary(facts, worked, shape = {}) {
-  const picks = Object.entries(facts.picks || {}).map(([name, words]) => upper(pickOn(name, optionsOf(words), worked, shape)));
+  const picks = Object.entries(facts.picks || {}).map(([name, words]) => upper(pickOn(name, optionsOf(words, worked.without), worked, shape)));
   const switches = worked.switches.map(name => `${name} ${shape.switches?.[name] === false ? 'off' : 'on'}`);
   return [...picks, ...switches].join(' · ');
 }
@@ -337,7 +340,7 @@ export function onShapeClick(e) {
     const worked = resolve(drawn.facts, drawn.variant, shape.sizes);
     if (choice.dataset.pick) {
       const name = choice.dataset.pick;
-      const standard = pickOn(name, optionsOf(drawn.facts.picks[name]), worked);
+      const standard = pickOn(name, optionsOf(drawn.facts.picks[name], worked.without), worked);
       if (option === standard) delete shape.picks[name];
       else shape.picks[name] = option;
     } else if (option === 'on') {
