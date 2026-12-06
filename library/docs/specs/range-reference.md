@@ -39,8 +39,8 @@ US makers list the outside in inches, height to the top of the backguard. The he
 | Oven inside, 20 in range | 14 7/8 × 16 × 19 1/2 in (378 × 406 × 495 mm), W × H × D | Inside the oven | proposed, for the door open state | C |
 | Large burner | 8 in (203 mm) | Outside diameter of the coil, as the part is named | unchecked, from a search summary | None opened |
 | Small burner | 6 in (152 mm) | Outside diameter of the coil, as the part is named; the part page lists 6 W × 8 D, the 8 taking in the plug | proposed | K |
-| Oven door | About 0.55 of the cooktop height | Front, door edge to door edge | unchecked, estimate from photos | None found |
-| Drawer | About 0.17 of the cooktop height | Front | unchecked, estimate | None found |
+| Oven door | About 0.6 of the cooktop height, from 0.52 to 0.64 (0.55 until draft 0.4) | Front, door edge to door edge | unchecked, estimate; replacement outer door glass for 30 in ranges is listed at about 20 to 21 in tall, read from search summaries | L |
+| Drawer | About 0.17 of the cooktop height, from 0.13 to 0.19 | Front | unchecked, estimate from general knowledge: storage and broiler drawers of about 5 to 7 in | None found |
 | Oven window | About 0.6 of the width | Front, glass edge to glass edge | unchecked, estimate | None found |
 | Oven window, wide 40 in with two ovens | About 0.3 of the width, so each fits its own door | Front, glass edge to glass edge | unchecked, estimate, added in draft 0.2 | None found |
 | Early range's front | Oven door over broiler door on the oven box, a drawer on the cooktop box | Front | unchecked, general knowledge, added in draft 0.2 | None checked |
@@ -157,3 +157,20 @@ Skipped report items: 5 (probes reading the recipe page) is the build manager's.
 25. **A damage that needs a material a variant lacks.** Shattered needs glass, and a gas-top early range has none. `without` can't drop a damage. Goes to: the template, if a second spec meets it; for now the prose says so.
 
 Format 7, 2026-12-05: tints as picks. Body from the shared lists' Colors by era, white first; cooktop white or black, the black for glass tops. Unchecked, guessed: the trim chrome, the knobs black, the white cooktop. The early range adds `without: [shattered]`, which settles lesson 25.
+
+## Revision for outline editing and named parts, 2026-12-06
+
+From `field-guide/probes/points.md` (item 1) and `named-parts.md` (item 3), and the owner's go-ahead on 2026-12-06. Draft 0.4.
+
+| Change | What the spec now says |
+|---|---|
+| Oven door | `{ratio: 0.6, range: [0.52, 0.64], of: cooktop height}`. Before, 0.55 with no range, so the row line above the door moved only with the cooktop height. Replacement outer door glass for 30 in ranges is listed at about 20 to 21 in (513 to 533 mm) tall, more than 0.55 of 914 mm (503 mm) on its own, and the door is a little taller than its glass. So the anchor rose to 0.6 (548 mm, about 21.6 in) |
+| Drawer | `{ratio: 0.17, range: [0.13, 0.19], of: cooktop height}`: about 119 to 174 mm on the 30 inch, the 5 to 7 in of storage and broiler drawers |
+| Legs | Already a fixed detail of the early range on legs since draft 0.3, `legs, cast iron, where the on legs join puts them`; the probe read draft 0.2. Repeats are numbered in the model (`leg 1` to `leg 4`), and `leg height` belongs to them by name. The Shape prose now says so. No block change |
+
+Corner by corner, using the probe's own reading of the leftover (split evenly between the toe kick and the strip at the top). **Both high (0.64 + 0.19), lowest cooktop (830 mm):** 141 mm left, about 70 mm each, over the 40 mm default knob and the 50 mm largest edge round; the recipe's own reading, an 80 mm toe kick and the rest as strip, leaves 61 mm for the knobs. **Both low (0.52 + 0.13), tallest cooktop (940 mm):** the door is 489 mm, still the biggest panel; the strip is the plain band left over. **Early range:** its oven box runs from the 502 mm legs to the top, 750 to 916 mm, and takes a 431 to 602 mm oven door with at least 219 mm left for the broiler door; its cooktop box, 328 to 438 mm under the cooktop, takes a 108 to 179 mm drawer. **Wide 40 inch:** the doors and drawers sit side by side at the same heights, so the same corners hold.
+
+Sources added: **L.** Replacement outer oven door glass listings for 30 in ranges (a Whirlpool exterior door glass, about 21 × 30 in; a Frigidaire-fit panel, 29.3 × 20.2 in), read only from search summaries, so unchecked. The best next source is a maker's parts diagram that gives the door's own height.
+
+26. **A share with no range pins a row line.** The oven door and drawer had shares but no ranges, so the line between them moved only with the box. Every panel in a front line that should be dragged needs a share with a range. Goes to: the panel box recipe, Measurements, as a note beside the panel shares.
+27. **Two shares stacked in one face need their sum checked.** The door and drawer each fit alone; together at their high ends they must still leave the toe kick and a knob strip. Goes to: the panel box recipe, step 4, the leftover rule.

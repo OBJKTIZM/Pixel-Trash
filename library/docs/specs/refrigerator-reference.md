@@ -28,9 +28,9 @@ Spec sheets list the outside of the appliance. Depth is the hardest: some makers
 | Early single door, a 1950s model | 58 × 26 × 24 in (1473 × 660 × 610 mm) | Outside, as a dealer lists it | proposed, one listing | G |
 | 1960 two-door | 63 × 32 × 27 in (1600 × 813 × 686 mm) | Outside, as a museum lists it | proposed, a check on the era | H |
 | Usual ranges, US | 30 to 36 in wide, 67 to 70 in tall, 29 to 35 in deep (side by side) | Outside | proposed | I |
-| Freezer door | About 0.3 of the height | Front, door edge to door edge | unchecked, estimate from photos | None found |
-| Side-by-side freezer | About 0.42 of the width | Front | unchecked, estimate | None found |
-| Bottom freezer's freezer | About 0.4 of the height | Front, door edge to door edge | unchecked, estimate from photos, added in draft 0.2 | None found |
+| Freezer door | About 0.3 of the height, from 0.27 to 0.36 | Front, door edge to door edge | unchecked, estimate from photos and the freezer's usual share of a top freezer's capacity, about a quarter | None found |
+| Side-by-side freezer | About 0.42 of the width, from 0.38 to 0.46 | Front | unchecked, estimate | None found |
+| Bottom freezer's freezer | About 0.4 of the height, from 0.33 to 0.42 | Front, door edge to door edge | unchecked, estimate from photos, added in draft 0.2 | None found |
 | Door thickness | About 60 mm | Front face to the gasket | unchecked, estimate | None found |
 | Edge round | About 15 mm now, up to about 120 mm on 1950s tops | Radius of the body's edges | unchecked, estimate | None found |
 | Handle length | About 380 mm | Along the handle | unchecked, estimate | None found |
@@ -144,3 +144,19 @@ Skipped report items: 3 (seam) and 12 (doors in one row hinge on the outer sides
 21. **Variants that write sizes one per line make the block long.** The block is about 100 lines, over the aim of 80, mostly from five variants with sizes, layouts, picks and `without`. Nothing is written twice except the two variants' `without`. Goes to: the template, either a higher aim for a body with details, or variants allowed as one flow line when no phrase has a comma.
 
 Format 7, 2026-12-05: tints as picks. Body from the shared lists' Colors by era, white first; liner white, as the spec says. Unchecked, guessed: the handles and trim chrome. The block is about 105 lines, within the 100-line aim for many variants or doors (agreed 2026-12-05).
+
+## Revision for outline editing, 2026-12-06
+
+From `field-guide/probes/points.md` (item 1) and the owner's go-ahead on 2026-12-06. Draft 0.4. No source gives a freezer door's own height; makers list the outside and the capacity. The ranges are estimates, unchecked, kept tight enough that every corner reads as the variant.
+
+| Variant | Freezer door | Why the ends are there |
+|---|---|---|
+| Top freezer, and the French door's drawer | `{ratio: 0.3, range: [0.27, 0.36], of: height}` | The low end stays over the handle's 0.25, so a bar handle still fits the freezer door. The high end keeps the main door well the bigger: at 1,200 mm with a 150 mm toe grille, 432 mm of freezer against about 618 mm of main door. On the French door, a 0.36 drawer still leaves its main doors over half the height, room for the 0.25 ice dispenser |
+| Bottom freezer | `{ratio: 0.4, range: [0.33, 0.42]}` | A variant that changes a share drops the object's range, so it writes its own. The high end keeps the main door, at eye height, the taller: at 1,200 mm, 504 mm of freezer against about 546 mm |
+| Side by side | `{ratio: 0.42, range: [0.38, 0.46], of: width}` | Under half the width, so the freezer is always the narrower door; over the ice dispenser's 0.3 of the width, so the dispenser fits in the freezer door |
+| Early single door | None | It drops the freezer door |
+
+The handle's comment now says it stays under the freezer door's lowest share, not its 0.3. The block is still about 105 lines: the ranges went onto existing lines.
+
+22. **A variant's own share needs its own range.** The check drops the object's range when a variant changes a share, so the bottom freezer and side by side would have had none. Goes to: the template's Variants rule, as a note beside `{freezer door: {ratio: 0.4}}`.
+23. **A must-have can set a range's end.** The bottom freezer's freezer can't outgrow its main door, and the side by side's can't pass half the width, or the variant stops reading as itself. Goes to: this file only.

@@ -1,7 +1,7 @@
 ---
 format: 7
 name: Paint can
-status: draft 0.3, 2026-12-05
+status: draft 0.4, 2026-12-06
 reference: paint-can-reference.md
 also called: [paint tin, gallon can, quart can, friction lid can, tin of paint]
 group: Containers
@@ -84,7 +84,7 @@ The quart overrides 3: it has no bail and no ears. All three show from the store
 
 ## Shape
 
-The six rings, from the bottom: the bottom seam's lower edge, its upper edge, the body's bottom just inside it, the body's top, the top seam's lower edge and the top seam's top. The seams stand out from the body by the seam width all round, so the body's own diameter is the diameter less two seam widths. The body's bottom is level with the bottom seam's upper edge, a flat step in.
+The six rings, from the bottom, each named after the seam or body edge it marks: the bottom seam's bottom, at the floor; the bottom seam's top; the body's bottom, just inside it at the same height, a flat step in; the body's top; the top seam's bottom, a flat step out at the same height; and the top seam's top. The seams stand out from the body by the seam width all round, so the body's own diameter is the diameter less two seam widths. The diameter places the four seam rings out from the middle and the seam width the two body rings; the seam height places the bottom seam's top and the top seam's bottom, and the height the top seam's top.
 
 Every size on the can is a share of the diameter, except the seam height, the lid's below-seam and groove depth and the bail wire, which don't grow with the can. So the lid always fits inside the top seam, and the ears, bail and grip keep to the can's size. On cans under about 100 mm the band is under 2 mm and goes in the texture, as the shared lists say of thin parts; it still reads as a ring of bare metal between the seam and the lid's printed groove.
 

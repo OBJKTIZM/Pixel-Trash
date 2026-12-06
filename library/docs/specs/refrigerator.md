@@ -1,7 +1,7 @@
 ---
 format: 7
 name: Refrigerator
-status: draft 0.3, 2026-12-05
+status: draft 0.4, 2026-12-06
 reference: refrigerator-reference.md
 also called: [fridge, fridge-freezer, fridge freezer, refrigerator-freezer, icebox, top-freezer fridge, side-by-side fridge, french door fridge]
 group: Appliances
@@ -21,10 +21,10 @@ shape:
     width:             {anchor: 756, range: [550, 920]}
     height:            {anchor: 1673, range: [1200, 2030]}
     depth:             {anchor: 797, range: [550, 950]}
-    freezer door:      {ratio: 0.3, of: height}
+    freezer door:      {ratio: 0.3, range: [0.27, 0.36], of: height}   # door edge to door edge; on the French door, the drawer's front
     door thickness:    {anchor: 60, range: [40, 100]}
     edge round:        {anchor: 15, range: [5, 120]}     # the body's top edges and upright corners; the doors' outlines follow it, their own front edges round by at most half their thickness
-    handle length:     {ratio: 0.227, range: [0.1, 0.25], of: height}   # a bar on any door; under the freezer door's 0.3, so it fits the shortest door
+    handle length:     {ratio: 0.227, range: [0.1, 0.25], of: height}   # a bar on any door; under the freezer door's lowest share, so it fits the shortest door
     toe grille height: {anchor: 100, range: [60, 150]}
     ice dispenser width:  {ratio: 0.25, range: [0.2, 0.3], of: width}
     ice dispenser height: {ratio: 0.2, range: [0.15, 0.25], of: height}
@@ -51,14 +51,14 @@ variants:                    # each one writes only what differs from the object
     width: 600
     height: 1850
     depth: 665
-    freezer door: {ratio: 0.4}
+    freezer door: {ratio: 0.4, range: [0.33, 0.42]}
     layout: {front: main door (side door) over freezer door (side door) over toe grille (fixed panel)}
     era: about 1990 to now
   side by side:
     width: 911
     height: 1791
     depth: 922
-    freezer door: {ratio: 0.42, of: width}
+    freezer door: {ratio: 0.42, range: [0.38, 0.46], of: width}
     layout: {front: freezer door (side door) on the left beside main door (side door) over toe grille (fixed panel)}
     switches:
       - ice dispenser, a dark recess in the freezer door, its middle at chest height
@@ -130,7 +130,7 @@ The body is a box with rounded edges. The edge round is the radius of the body's
 - **French door:** two narrow doors swing less far into a kitchen than one wide door. The freezer is opened least, so it is a drawer at the bottom.
 - **Early single door:** before two-door fridges, the freezer was only a small box inside for ice trays, so it has no freezer door.
 
-The handle's length is a share of the height, kept under the freezer door's share, so a bar handle fits the shortest door at every size; the full-length pull takes its door's whole length instead. The ice dispenser is a share of the width and height for the same reason, and only the side by side and French door have its sizes. The coil sits inside the depth, which runs from the back of the coil to the front of the handles. Under the body, the coil pick hides it behind the toe grille and its sizes go unused.
+The freezer door is a share with a range on every variant that has one, so the row line between the freezer and the main door can be dragged on its own. A variant that changes the share gives its own range: the bottom freezer's stops short of the main door's height, so the main part always stays the bigger, and the side by side's stays under half the width, so the freezer is always the narrower. The handle's length is a share of the height, kept under the freezer door's lowest share, so a bar handle fits the shortest door at every size; the full-length pull takes its door's whole length instead. The ice dispenser is a share of the width and height for the same reason, and only the side by side and French door have its sizes. The coil sits inside the depth, which runs from the back of the coil to the front of the handles. Under the body, the coil pick hides it behind the toe grille and its sizes go unused.
 
 The doors are separate pieces, so they can open, come off, or hang off one hinge when snapped. Like every loose part, they can be missing. Feet and rollers are hidden and left out. The liner is the inside's white plastic, a tint of its own.
 
@@ -155,4 +155,4 @@ None. Every variant takes its size class's defaults: the early single door is me
 
 ## Open
 
-Unchecked: the freezer door ratio and the bottom freezer's and side by side's own ratios, door thickness, edge round, the handle, ice dispenser and coil shares, the door angle, toe grille height, the energy sticker's start, and the eras of the top freezer, bottom freezer, side by side and French door. The early single door's sizes come from one dealer listing, and its freezer box from general knowledge. Whether the upright freezer is a variant here, and the 1930s monitor-top fridge, with its round machine on top, a variant or its own object.
+Unchecked: the freezer door ratio, the bottom freezer's and side by side's own ratios, and all three ranges, door thickness, edge round, the handle, ice dispenser and coil shares, the door angle, toe grille height, the energy sticker's start, and the eras of the top freezer, bottom freezer, side by side and French door. The early single door's sizes come from one dealer listing, and its freezer box from general knowledge. Whether the upright freezer is a variant here, and the 1930s monitor-top fridge, with its round machine on top, a variant or its own object.

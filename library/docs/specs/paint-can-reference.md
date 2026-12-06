@@ -116,3 +116,11 @@ Seam height (2 to 4), lid below seam (0 to 4) and bail wire (2 to 4) stay in mil
 13. **A loose part's own sizes matter once it is off.** The lid's groove only shows when the lid lies apart, so it needed a size the sealed can never shows. Goes to: this file only.
 
 Format 7, 2026-12-05: tints as picks. Unchecked, guessed: the label background white and the paint white.
+
+## Revision for outline editing, 2026-12-06
+
+From `field-guide/probes/points.md` (item 5) and the owner's go-ahead on 2026-12-06. Draft 0.4.
+
+The Shape prose listed the six rings since draft 0.1, but as edges described in passing ("its upper edge", "the body's bottom just inside it"), so the probe gave them its own names, after the seams. The prose now names each ring the way the drink can and beer bottle do, part then edge, with the probe's names kept: the bottom seam's bottom, the bottom seam's top, the body's bottom, the body's top, the top seam's bottom and the top seam's top. `bottom seam`, `top seam` and `body` are the spec's own words, the first two its fixed details. It also says which size places each ring, so the outline editor's drag follows a named size: the diameter for the four seam rings, the seam width for the two body rings, the seam height and the height for the heights. All four have ranges, so every ring can be dragged. No block change.
+
+14. **A ring's name should read as a name.** A list like "its upper edge, the body's bottom just inside it" places each ring but gives a builder no name to carry. Writing each as part then edge, the same way every spun profile does, gives the outline points their ids. Goes to: the spun profile recipe, Which fields it reads, beside `rings`.

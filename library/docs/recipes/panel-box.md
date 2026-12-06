@@ -34,7 +34,7 @@ The recipe reads only the spec's facts block, the [shared lists](../shared-lists
    - **Side by side** (the early range on legs): boxes standing next to each other, flush at the back, splitting the width equally unless the spec gives a share. The taller one takes the height.
    - **On legs** (the early range): the boxes stand on four straight legs at the corners of their footprint, flush with its outside edges, as tall as the spec's leg height.
 3. **Edges.** Round the edges round the top face and the upright corners by the edge round. The bottom edges stay sharp, since they meet the floor. A round gets a quarter of the class's side count, like any round part. A round under the chamfer size in Measurements is one flat bevel, its softness in the normal map. Doors and slabs round their own front edges by at most half their thickness, whatever the body's round (the refrigerator and range both broke on this). *Proposed 2026-12-05, from the spec revisions.*
-4. **Faces.** Cut the front into rows, top to bottom, as the spec's `layout` front line says, and a row into columns where it splits it, like a side by side's two doors. A panel with a size takes it, and a fixed panel without one takes the default in Measurements; doors and drawers without one share what is left equally. Where every panel has a size, what is left becomes a plain strip at the top of the front, which carries the knobs when they sit along the front. Each panel is one of five:
+4. **Faces.** Cut the front into rows, top to bottom, as the spec's `layout` front line says, and a row into columns where it splits it, like a side by side's two doors. A panel with a size takes it, and a fixed panel without one takes the default in Measurements; doors and drawers without one share what is left equally. Where every panel has a size, what is left becomes a plain strip at the top of the front, which carries the knobs when they sit along the front. Where two or more panels in one face are shares with ranges, the spec checks them together: at their high ends they must still leave the toe kick and a strip deep enough for the knobs. *Proposed 2026-12-06, from the range's revision for outline editing.* Each panel is one of five:
    - **Side door:** hinged on its back edge, on the side the hinge pick names, or on the outside edge when two doors meet in the middle.
    - **Drop-down door:** hinged along its bottom edge, like an oven door.
    - **Lift-up lid:** hinged along its back edge, on a top face.
@@ -56,7 +56,7 @@ The recipe reads only the spec's facts block, the [shared lists](../shared-lists
 |---|---|
 | Width, height and depth | The spec's anchors and ranges, outside, legs and raised boxes included |
 | Edge round | The spec |
-| Each panel's height or width | The spec, as shares of a size; doors and drawers without one share what is left |
+| Each panel's height or width | The spec, as shares of a size; doors and drawers without one share what is left. A panel whose line should be dragged on the model needs a share with a range: one without a range moves only with the box (proposed 2026-12-06, from the range and refrigerator revisions) |
 | A fixed panel's height, when the spec has none | 80 mm, like a toe kick |
 | Door thickness | The spec; 40 mm when it has none, 20 mm for a drawer front |
 | Leg height | The spec; a variant adds it as its own size |

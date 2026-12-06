@@ -486,3 +486,13 @@ The probe's second round built draft 0.7 (`field-guide/probes/drink-can/report.m
 12. **The block grows past 80 lines on a can with eight variants.** Draft 0.8's block is about 90 lines, from the steel variants' repeated foot and the parts' longer phrases. Goes to: the template's 80-line aim, as a note that variant-heavy specs run over.
 
 Format 7, 2026-12-05: tints as picks. Lid and tab from section 8's colors. Unchecked, guessed: the label background red. `without` adds the three lid design choices on the pull ring and flat top, which settles lesson 9; the "stay-tab lids only" comment went. The flat top's seam standing past the body is agreed (2026-12-05).
+
+## 19. Revision from the probes' named parts and outline points, 2026-12-06
+
+From `field-guide/probes/named-parts.md` (item 3) and the owner's go-ahead on 2026-12-06. Draft 0.9.
+
+| Change | What the spec now says |
+|---|---|
+| Lid | A fixed detail, `lid, the flat end sunk inside the rim, below the rim's top`, so the model has a piece named `lid` and a click finds it. The size `lid below rim` names the lid first, so it belongs to it by name (map part 3). No size changed |
+
+13. **A part known only through a size can't be clicked.** The lid was built, measured and must-have, but only a size named it, so the named-parts rule had no phrase to take its name from. A part that a must-have names needs its own phrase. Goes to: the template's Parts and details rule, as an example, if a second spec meets it (the range's legs did, in its own variant).

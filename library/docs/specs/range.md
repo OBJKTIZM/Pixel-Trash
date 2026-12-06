@@ -1,7 +1,7 @@
 ---
 format: 7
 name: Range
-status: draft 0.3, 2026-12-05
+status: draft 0.4, 2026-12-06
 reference: range-reference.md
 also called: [stove, cooker, cookstove, oven, kitchen stove, gas stove, electric stove, gas range, electric range, cooking range, stove and oven]
 group: Appliances
@@ -22,8 +22,8 @@ shape:
     height:         {ratio: 1.313, range: [1.08, 1.35], of: cooktop height}   # 1200 mm on the 30 inch; the backguard is what is above the cooktop
     depth:          {anchor: 730, range: [530, 760]}
     cooktop height: {anchor: 914, range: [830, 940]}
-    oven door:      {ratio: 0.55, of: cooktop height}
-    drawer:         {ratio: 0.17, of: cooktop height}
+    oven door:      {ratio: 0.6, range: [0.52, 0.64], of: cooktop height}   # door edge to door edge
+    drawer:         {ratio: 0.17, range: [0.13, 0.19], of: cooktop height}
     window width:   {ratio: 0.6, range: [0.4, 0.7], of: width}
     edge round:     {anchor: 6, range: [2, 50]}       # the body's top edges and upright corners; the backguard and doors round by at most half their own thickness
     door angle:     {anchor: 90, range: [30, 90], unit: degrees}   # how far the oven door drops, from shut; 90 is flat
@@ -123,7 +123,7 @@ The body is a panel box as tall as the cooktop, with the backguard raised on its
 - **European 60 cm:** made to sit under a worktop that runs on over it, so it has no backguard. Often a grill drawer instead of a storage drawer.
 - **Early on legs:** from before fitted kitchens. The oven stands beside the burners and higher, so the cook doesn't stoop, and the legs let the floor show underneath. It has no oven window.
 
-Grates, rings and drip pans stand on the cooktop, up to about 30 mm, and the height doesn't count them, as makers list it. The handle, knobs, burners, door window and oven racks are shared details, with their designs and sizes in the [shared lists](../shared-lists.md). The oven door and drawer are separate pieces, so they can open, come off or be missing. Like every loose part, so can the knobs, burners with their grates or drip pans, and racks. A coil element is a flat ring with its turns in the normal map.
+Grates, rings and drip pans stand on the cooktop, up to about 30 mm, and the height doesn't count them, as makers list it. The handle, knobs, burners, door window and oven racks are shared details, with their designs and sizes in the [shared lists](../shared-lists.md). The oven door and drawer are separate pieces, so they can open, come off or be missing. Like every loose part, so can the knobs, burners with their grates or drip pans, and racks. Each is a share of the cooktop height with a range of its own, so the row line between them, and the one above the door, can each be dragged on the model. Both at their high ends still leave the toe kick and a strip at the top deep enough for a row of knobs; both at their low ends, the door is still the biggest panel on the front. On the early range, the legs are a fixed detail, so a click finds them, and the leg height is theirs. A coil element is a flat ring with its turns in the normal map.
 
 ## Goes together
 
@@ -148,4 +148,4 @@ None. Every variant is medium, and takes its size class's defaults.
 
 ## Open
 
-Unchecked: depth, and whether makers' depth takes in the handle; the height's share range, the oven door, drawer and window shares, the wide 40 inch's own window share, the edge round, the door angle, the clock and vent, the grates' height, the cast iron legs, the European 60 cm sizes, the early range's front, and the eras of every variant but the early one's 1930s end. The early range's boxes take the recipe's equal halves of the width, which no source gives. Whether the wide 40 inch's second oven should be a pick, since some have a storage cupboard there instead. Whether the slide-in range is a variant, and whether the old wood or coal kitchen stove is its own object.
+Unchecked: depth, and whether makers' depth takes in the handle; the height's share range, the oven door share and its range (from replacement door glass sizes read in search summaries), the drawer and window shares, the wide 40 inch's own window share, the edge round, the door angle, the clock and vent, the grates' height, the cast iron legs, the European 60 cm sizes, the early range's front, and the eras of every variant but the early one's 1930s end. The early range's boxes take the recipe's equal halves of the width, which no source gives. Whether the wide 40 inch's second oven should be a pick, since some have a storage cupboard there instead. Whether the slide-in range is a variant, and whether the old wood or coal kitchen stove is its own object.

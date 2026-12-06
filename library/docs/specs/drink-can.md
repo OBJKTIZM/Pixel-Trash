@@ -1,7 +1,7 @@
 ---
 format: 7
 name: Drink can
-status: draft 0.8, 2026-12-05
+status: draft 0.9, 2026-12-06
 reference: drink-can-reference.md
 also called: [soda can, pop can, beer can, tin can, tallboy]
 group: Packaging
@@ -25,7 +25,7 @@ shape:
     neck top diameter: {ratio: 0.79, range: [0.74, 0.88], of: body diameter}   # just under the rim; the rim adds its width each side and stays inside the body
     rim width:         {anchor: 3}                          # the rim, and the steel variants' bottom seam, stand out this far
     rim height:        {anchor: 3}                          # both seams are this tall
-    lid below rim:     {anchor: 6, range: [3, 7]}
+    lid below rim:     {anchor: 6, range: [3, 7]}           # how far the lid's top sits under the rim's top
     tab length:        {ratio: 0.48, range: [0.42, 0.48], of: neck top diameter}
     tab width:         {ratio: 0.31, range: [0.29, 0.37], of: neck top diameter}
     opening width:     {ratio: 0.42, range: [0.38, 0.48], of: neck top diameter}
@@ -35,6 +35,7 @@ shape:
     dome depth:        {ratio: 0.16, of: body diameter}     # how far the bottom is set up inside the foot, or inside the bottom seam on steel
   loose parts: []
   fixed details:
+    - lid, the flat end sunk inside the rim, below the rim's top
     - stay tab, riveted at the lid's middle, long side front to back, nose to the front; opened, it lies back down nearly flat
     - opening, printed on the lid's front half, from under the tab's nose to near the rim; sealed a score line, opened pushed in
 
@@ -108,7 +109,7 @@ All three show from the stored hero angle at arm's length; the probe saw the tab
 
 The seven rings, from the bottom: the foot's edge, the top of the foot's curve, the body's bottom, the body's top, the shoulder's curve, the neck's top and the rim's top. The foot rises and widens from the foot's edge to the body. Inside the foot, the bottom is domed up.
 
-The rim sits on the neck's top. It stands out from the neck top by the rim width all round and is as tall as its rim height, so from above it reads as a flat ring. The neck top is a share of the body, and its range keeps the rim's outside no wider than the body at every size. The lid sits below the rim's top, inside the neck top. The tab and the opening are shares of the neck top, so they always fit on the lid.
+The rim sits on the neck's top. It stands out from the neck top by the rim width all round and is as tall as its rim height, so from above it reads as a flat ring. The neck top is a share of the body, and its range keeps the rim's outside no wider than the body at every size. The lid is a fixed detail of its own, so a click on the model finds it, and the lid below rim is its size. It sits below the rim's top, inside the neck top. The tab and the opening are shares of the neck top, so they always fit on the lid.
 
 The stay tab's nose covers the near end of the opening, as on a real can; the rest of the opening shows.
 

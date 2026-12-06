@@ -38,7 +38,7 @@ Defaults by the longest side. A spec takes its class's defaults unless it lists 
 | Class | Longest side | Triangles | Texture | Sides on round parts | Judged at |
 |---|---|---|---|---|---|
 | Tiny | Up to 5 cm | 20 to 100 | 128 | 6 to 8 | Arm's length, 0.6 m |
-| Small | Up to 30 cm | 100 to 300 | 512 | 12 | Arm's length, 0.6 m |
+| Small | Up to 30 cm | 100 to 300 | 512 | 10 to 16 | Arm's length, 0.6 m |
 | Medium | Up to 1.5 m | 300 to 1,500 | 1024 | 12 to 16 | 2 m |
 | Large | Up to 3 m | 500 to 3,000 | 2048 | 16 to 24 | 3 m |
 | Huge | Over 3 m | Open | Open | Open | Open |
@@ -55,26 +55,35 @@ Defaults for every class:
 - Camera for the judging distances: 60° vertical field of view, on a 1920 by 1080 frame. *Proposed 2026-12-04, from the drink can probe.*
 - A round part's diameter is measured at the corners of its polygon, so the model's widest point matches the real size. *Proposed 2026-12-04, from the drink can probe.*
 
-All of these are working guesses. The class limits come from a Field Guide guess, and the triangle ranges are set lower than the Field Guide's (tiny 50 to 150, small 150 to 500), because the drink can came out at about 150 and measured packs put small props near 100. Large objects are in the library at any size ([catalog.md](catalog.md)). The large budget and the split at 3 m came from the refrigerator, and were agreed as working guesses on 2026-12-04: one budget from 1.5 m to any size was too wide. Huge objects, like a car shell or an aircraft wing piece, are still open.
+All of these are working guesses. The class limits come from a Field Guide guess, and the triangle ranges are set lower than the Field Guide's (tiny 50 to 150, small 150 to 500), because the drink can came out at about 150 and measured packs put small props near 100. Large objects are in the library at any size ([catalog.md](catalog.md)). The large budget and the split at 3 m came from the refrigerator, and were agreed as working guesses on 2026-12-04: one budget from 1.5 m to any size was too wide. Huge objects, like a car shell or an aircraft wing piece, are still open. Small objects take 10 to 16 sides, not a fixed 12, so they have room for triangle steps (agreed 2026-12-06, from the probes' triangle steps).
 
 ## Triangle steps
 
 *Proposed 2026-12-05, from the specs backlog, for the browser's triangle slider.* How a model gets fewer or more triangles and still reads as the same object. The recipe builds the model again at the new count, one step at a time; it never thins a finished mesh automatically, since a model made for a low count beats a reduced one at the same count (the Field Guide's lessons: why not auto-decimate, silhouette first, drop small parts first).
 
-The slider runs from the bottom of the size class's triangle range to the top, starting in the middle. A spec's triangle exception moves both ends. Each step is a whole change, so the model never shows a half-made state.
+The slider starts at the model as built, which is the spec's default, and runs across the size class's triangle range. A spec's triangle exception moves both ends. The bottom of a range is a guide, not a rule, so the slider may go below it, marked as under the range, but never past what can't go. *Agreed 2026-12-06, from the probes' triangle steps.* Each step is a whole change, so the model never shows a half-made state.
 
 **Going down, in this order:**
 
-1. Small parts and fixed details that aren't must-haves move into the texture and normal map: rivets, screws, valves, small knobs.
+1. Small parts and fixed details that aren't must-haves move into the texture and normal map: rivets, screws, valves, small knobs. A moved piece is printed over the part it sits on, like a valve on its tire, so the texture layout never changes for it. *Agreed 2026-12-06, from the probes' triangle steps.*
 2. Rings that only smooth a curve drop. Rings that make the outline, are named in the spec, or hold a seam, a label edge or a fold stay.
-3. Small round parts, like tubes, wheels and handles, drop to the fewest sides that still look round: 6.
-4. Insides that show through glass or an opening drop to their fewest rings.
+3. Small round parts, like tubes, wheels and handles, drop to the fewest sides that still look round: 6. A wheel that is a must-have, like a cart's caster, counts as a main round part instead, under step 6. *Agreed 2026-12-06, from the probes' triangle steps.*
+4. Insides that show through glass or an opening drop to their fewest rings. A label's plain back, seen through the glass, counts as part of the inside: it loses rings with it, but never goes. *Agreed 2026-12-06, from the probes' triangle steps.*
 5. Rounded edges become one flat bevel, then a hard edge with the round in the normal map.
 6. The main round parts drop sides, never below the class's lowest count (6 for tiny objects).
 
 **Never goes:** the outline, the must-haves, each named part (one that moves into the texture keeps its name, so a click still finds it), the texture layout, and what a label, seam or fold needs to sit on.
 
 **Going up** runs the same steps backwards: more sides on the main round parts up to the class's top count, rounded edges, smoother curves, and small parts modeled. It stops at the top of the class's range, or at twice the top for damaged models.
+
+How far each step up goes: *Agreed 2026-12-06, from the probes' triangle steps.*
+- The main round parts go to the class's top side count in one step.
+- Small round parts go back to 12 sides.
+- A smoother curve gets one ring on each side of its middle.
+
+**Two limits:** *Agreed 2026-12-06, from the probes' triangle steps.*
+- A closure, like a cap or cork, takes no steps. It is built once, within its own budget.
+- Where a spec's exception puts something in the texture, like the paint can's lid groove, it stays there at every step: a step up never models it.
 
 A recipe page lists its own order only where it differs from this one.
 
