@@ -24,10 +24,10 @@ Do these in this order. The panel system and the controls are built once and use
 
 - [x] **Try slider and tool designs.** Make a few side by side, and let the owner pick one before more panels are built on today's.
   - A trial page (`trials/controls.html`, in commit 1141ad4) set four sliders (Line, today's; Stacked; Bar; Scrub) beside three layouts (All open, today's; Folding; One at a time). The owner picked **Bar** and **Folding** on 2026-12-05, and both are built into Shape and Export. The trial page was then removed.
-- [ ] **One panel system:** drag to resize, collapse and expand, panels that stack and open out. Built 2026-12-05 as `js/panels.js` (edges that drag, fold and reset) and `js/sections.js` (sections that fold). Then move these onto it:
+- [x] **One panel system:** drag to resize, collapse and expand, panels that stack and open out. Built 2026-12-05 as `js/panels.js` (edges that drag, fold and reset) and `js/sections.js` (sections that fold). Then move these onto it:
   - [x] panel widths on the full page
   - [x] the peek: drag its width; drag the height of its details section; a lower section that folds away (it holds the versions, the owner's choice)
-  - [ ] the right panel's tools, as modules that open out (the sections fold now; resizing and stacking are still to do)
+  - [x] the right panel's tools, as modules that open out: the sections fold, and move by dragging their heading, the order kept (2026-12-05). The owner chose moving and not sizing them.
 - [x] **Info panel:** more facts and a better layout. Built 2026-12-05: a small panel beside the info icon, in three groups (version; the model's triangles, vertices, parts, materials, textures, measured size, size class and grid; where it comes from), each number against the size class where the spec gives one.
 
 ## Phase 2: features on the foundations

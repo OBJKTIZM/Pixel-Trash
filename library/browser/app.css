@@ -1602,6 +1602,46 @@ a {
   transition: opacity .2s;
 }
 
+/* A section moves by its heading (js/sections.js): a grip shows in the heading's margin on pointing, and the
+   section lifts a little while it is carried */
+.fold[data-section] > .fold-head {
+  position: relative;
+}
+
+.fold[data-section] > .fold-head::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 50%;
+  width: 5px;
+  height: 11px;
+  margin-top: -5.5px;
+  background: radial-gradient(circle, var(--mute) 1px, transparent 1.3px) 0 0 / 5px 3.7px;
+  opacity: 0;
+  transition: opacity .2s;
+}
+
+.fold[data-section]:only-of-type > .fold-head::before {
+  display: none;
+}
+
+.fold[data-section] > .fold-head:hover::before,
+.fold.moving > .fold-head::before {
+  opacity: 1;
+}
+
+.fold.moving {
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 8px 24px rgb(0 0 0 / .14);
+}
+
+.moving-section,
+.moving-section * {
+  cursor: grabbing !important;
+  user-select: none;
+}
+
 .fold.open .fold-summary {
   opacity: 0;
 }

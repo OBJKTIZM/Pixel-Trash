@@ -7,7 +7,7 @@ import { state, el, searching } from './state.js';
 import { reducedMotion, SLIDE } from './util.js';
 import { specOf, versionText, changedCount, specMarkdown } from './specs.js';
 import { fillShape, onShapeInput, onShapeClick } from './shape.js';
-import { foldHtml } from './sections.js';
+import { foldHtml, orderSections } from './sections.js';
 import { addHandle } from './panels.js';
 import { tileFor } from './gallery.js';
 import { matchedObjects, fitQuery } from './results.js';
@@ -311,6 +311,7 @@ function renderTab() {
   body.innerHTML = tab === 'versions' ? versionsHtml(spec) : tab === 'shape' ? '' : exportHtml(object, spec);
   if (tab === 'shape') fillShape(body);
   if (tab === 'versions') pictureTiles(body);
+  if (tab === 'export') orderSections(body.querySelector('.export'));
 }
 
 // A version was picked: the Export tab names it, so it is drawn again.

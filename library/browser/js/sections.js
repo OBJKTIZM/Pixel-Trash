@@ -2,6 +2,10 @@
 // from a trial page: see backlog.md). The heading is a row on the panel, with a chevron. Folded, the row says on one
 // line what the section holds, so the panel stays short and any section can be open beside another.
 // Which sections are open is kept while the page is open, so it holds from object to object.
+//
+// A section moves by its heading: drag it up or down, past the others, and let go (the owner asked for this,
+// and not for sizing sections, on 2026-12-05). Alt with the up or down arrow moves it from the keyboard.
+// The order is kept for the next visit, and every panel drawn later puts its sections in it (orderSections).
 
 const open = new Map();   // section id → open or not, once someone has folded or opened it
 
@@ -18,10 +22,116 @@ export function foldHtml(id, name, summary, body, { startsOpen = false } = {}) {
 // A click on a section's heading folds or opens it, in place: nothing is drawn again.
 document.addEventListener('click', e => {
   const head = e.target.closest('[data-fold]');
-  if (!head) return;
+  if (!head || moved) return;
   const section = head.closest('.fold');
   const isOpen = !section.classList.contains('open');
   section.classList.toggle('open', isOpen);
   head.setAttribute('aria-expanded', isOpen);
   open.set(head.dataset.fold, isOpen);
+});
+
+
+// ---- The order
+
+const KEY = 'pixel-trash-sections';
+let order = [];   // section ids, in the order last left; those of every panel, since no two panels share an id
+try { order = JSON.parse(localStorage.getItem(KEY))?.order || []; } catch {}
+
+const foldsIn = parent => [...parent.children].filter(child => child.matches('.fold[data-section]'));
+const rank = section => {
+  const at = order.indexOf(section.dataset.section);
+  return at < 0 ? Infinity : at;
+};
+
+// Puts a panel's sections in the order kept. Anything else in the panel (a note) stays where it is.
+// Called by whoever draws a panel, once it is on the page.
+export function orderSections(parent) {
+  const folds = foldsIn(parent);
+  if (folds.length < 2) return;
+  const sorted = [...folds].sort((a, b) => rank(a) - rank(b));   // a stable sort: unknown sections keep their place at the end
+  if (sorted.every((fold, i) => fold === folds[i])) return;
+  const marks = folds.map(fold => {
+    const mark = document.createComment('');
+    fold.replaceWith(mark);
+    return mark;
+  });
+  marks.forEach((mark, i) => mark.replaceWith(sorted[i]));
+}
+
+function keepOrder(parent) {
+  const ids = foldsIn(parent).map(fold => fold.dataset.section);
+  order = [...ids, ...order.filter(id => !ids.includes(id))];
+  try { localStorage.setItem(KEY, JSON.stringify({ order })); } catch {}
+}
+
+// Moves a section before or after its neighbour, sliding the neighbour to its new place.
+// Places are measured in the layout (offsetTop), so a neighbour still sliding doesn't count where it is drawn.
+function swap(section, neighbour, before) {
+  const from = neighbour.offsetTop;
+  neighbour.parentNode.insertBefore(section, before ? neighbour : neighbour.nextSibling);
+  neighbour.animate([{ transform: `translateY(${from - neighbour.offsetTop}px)` }, { transform: 'none' }], { duration: 200, easing: 'cubic-bezier(.2, .7, .2, 1)' });
+}
+
+// ---- Dragging a heading
+
+let drag = null;     // {section, from: the pointer's y, start: the section's top, dragging}
+let moved = false;   // a drag just ended: the click that follows it doesn't fold the section
+
+document.addEventListener('pointerdown', e => {
+  const head = e.button === 0 && e.target.closest('.fold[data-section] > [data-fold]');
+  if (!head || foldsIn(head.parentNode.parentNode).length < 2) return;
+  drag = { head, section: head.parentNode, from: e.clientY, start: head.parentNode.offsetTop, dragging: false, pointer: e.pointerId };
+});
+
+document.addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.pointer) return;
+  const { section, head } = drag;
+  if (!drag.dragging) {
+    if (Math.abs(e.clientY - drag.from) < 5) return;   // a click, so far
+    drag.dragging = true;
+    head.setPointerCapture(e.pointerId);
+    section.classList.add('moving');
+    document.documentElement.classList.add('moving-section');
+  }
+  // The section follows the pointer; past the middle of a neighbour, it takes the neighbour's place
+  const top = drag.start + e.clientY - drag.from, bottom = top + section.offsetHeight;
+  const folds = foldsIn(section.parentNode), at = folds.indexOf(section);
+  const above = folds[at - 1], below = folds[at + 1];
+  if (above && top < above.offsetTop + above.offsetHeight / 2) swap(section, above, true);
+  else if (below && bottom > below.offsetTop + below.offsetHeight / 2) swap(section, below, false);
+  section.style.transform = `translateY(${top - section.offsetTop}px)`;
+});
+
+// How far the section is drawn from its place on the page now
+const currentShift = section => new DOMMatrixReadOnly(getComputedStyle(section).transform).m42;
+
+function drop(e) {
+  if (!drag || e.pointerId !== drag.pointer) return;
+  const { section, dragging: dragged } = drag;
+  drag = null;
+  if (!dragged) return;
+  moved = true;
+  setTimeout(() => { moved = false; });
+  const by = currentShift(section);
+  section.style.transform = '';
+  section.classList.remove('moving');
+  document.documentElement.classList.remove('moving-section');
+  section.animate([{ transform: `translateY(${by}px)` }, { transform: 'none' }], { duration: 180, easing: 'cubic-bezier(.2, .7, .2, 1)' });
+  keepOrder(section.parentNode);
+}
+document.addEventListener('pointerup', drop);
+document.addEventListener('pointercancel', drop);
+
+// Alt with an arrow moves the section whose heading has the keyboard
+document.addEventListener('keydown', e => {
+  if (!e.altKey || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
+  const head = e.target.closest?.('.fold[data-section] > [data-fold]');
+  if (!head) return;
+  const section = head.parentNode, folds = foldsIn(section.parentNode), at = folds.indexOf(section);
+  const neighbour = folds[at + (e.key === 'ArrowUp' ? -1 : 1)];
+  e.preventDefault();
+  if (!neighbour) return;
+  swap(section, neighbour, e.key === 'ArrowUp');
+  head.focus();
+  keepOrder(section.parentNode);
 });

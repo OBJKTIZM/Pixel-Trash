@@ -16,7 +16,7 @@ import { escapeHtml } from './catalog.js';
 import { state } from './state.js';
 import { specOf, sizesOf, changedCount, shapeOf } from './specs.js';
 import { probeOf, matching, takesSizes, loadedViewer } from './models.js';
-import { foldHtml } from './sections.js';
+import { foldHtml, orderSections } from './sections.js';
 
 const NOT_SIZES = new Set(['era', 'material', 'without', 'loose parts', 'fixed details', 'switches', 'each variant']);
 const nameOf = choice => (Array.isArray(choice) ? choice[0] : choice);
@@ -119,6 +119,7 @@ export async function fillShape(body) {
   const variant = facts.variants ? matching(nameOf(spec.variants[state.version.variant]), Object.keys(facts.variants)) ?? null : null;
   drawn = { object, facts, variant, probe, live: takesSizes(probe) };
   body.innerHTML = panelHtml(spec, found, probe);
+  orderSections(body);   // in the order the sections were last left
   showTriangles();
 }
 
