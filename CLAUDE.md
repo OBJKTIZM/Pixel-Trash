@@ -4,6 +4,7 @@ One repo, two related projects. Read the `CLAUDE.md` of the one you are working 
 
 - `library/` — the library of specs.
 - `field-guide/` — live demos and index of low-poly modeling strategies. Its lessons inform the library's specs.
+- `experiments/` — tests that question how the projects work, kept apart from both. Each folder has a README with its question and rules. Nothing in them changes either project without the owner's go-ahead.
 - `docs/` — only what both share. `docs/words.md` holds the agreed words: use one word for one thing.
 - `archive/` — old material, reference only. Don't follow its rules.
 
@@ -22,6 +23,7 @@ Several sessions often run at the same time in this one folder, and they share o
 | specs | the spec manager | `library/docs/`, `library/tools/`, `library/research/`, and the browser data the build writes |
 | probes | the model builder | `field-guide/probes/` |
 | field-guide | the field guide's demos | the rest of `field-guide/` |
+| experiments | an experiment's session | `experiments/` |
 
 - Edit only your own lane. Files in no lane (`docs/`, READMEs, `CLAUDE.md` files, `.claude/`) are shared. Change them only when no other session is working on them.
 - Commit in one command and name your folders: `git commit -m "..." -- library/browser`. Never run `git add` on its own first: another session's commit would take whatever you staged. New files need `git add` in the same command: `git add library/browser && git commit -m "..." -- library/browser`.

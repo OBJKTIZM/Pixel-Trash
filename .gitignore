@@ -17,3 +17,6 @@ __pycache__/
 
 # Raw research kept out of git (the grok- files are the record)
 library/research/prop_library.xlsx
+
+# Experiment models: remade from code, and the Trailer Park pieces are all rights reserved
+experiments/*/models/

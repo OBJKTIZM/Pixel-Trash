@@ -1,0 +1,567 @@
+{
+  "traffic cone": {
+    "level": "card",
+    "object": "traffic cone",
+    "from": "src/props/trash/traffic-cone.js",
+    "lie": "flat",
+    "class": "medium",
+    "triangles": 612,
+    "meshes": 1,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      732,
+      358,
+      360
+    ],
+    "errors": []
+  },
+  "car tire": {
+    "level": "card",
+    "object": "car tire",
+    "from": "src/props/junk.js makeTyre",
+    "lie": "flat",
+    "class": "medium",
+    "triangles": 960,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          256
+        ]
+      }
+    ],
+    "sizeMm": [
+      806,
+      289,
+      821
+    ],
+    "errors": []
+  },
+  "oil drum": {
+    "level": "card",
+    "object": "oil drum",
+    "from": "src/props/junk/oil-drum.js",
+    "lie": "flat",
+    "class": "medium",
+    "triangles": 3244,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          256
+        ]
+      },
+      {
+        "slot": "roughnessMap",
+        "size": [
+          512,
+          256
+        ]
+      },
+      {
+        "slot": "map",
+        "size": [
+          128,
+          128
+        ]
+      },
+      {
+        "slot": "roughnessMap",
+        "size": [
+          128,
+          128
+        ]
+      }
+    ],
+    "sizeMm": [
+      1119,
+      733,
+      1124
+    ],
+    "errors": []
+  },
+  "office chair": {
+    "level": "card",
+    "object": "office chair",
+    "from": "src/props/junk/office-chair.js",
+    "lie": "flat",
+    "class": "medium",
+    "triangles": 2072,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1,
+          1
+        ]
+      },
+      {
+        "slot": "map",
+        "size": [
+          64,
+          64
+        ]
+      },
+      {
+        "slot": "roughnessMap",
+        "size": [
+          64,
+          64
+        ]
+      },
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      1250,
+      633,
+      1195
+    ],
+    "errors": []
+  },
+  "paint can": {
+    "level": "card",
+    "object": "paint can",
+    "from": "src/props/trash/paint-tin.js",
+    "lie": "side",
+    "class": "small",
+    "triangles": 1458,
+    "meshes": 1,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          256
+        ]
+      }
+    ],
+    "sizeMm": [
+      122,
+      133,
+      118
+    ],
+    "errors": []
+  },
+  "plastic shopping bag": {
+    "level": "card",
+    "object": "plastic shopping bag",
+    "from": "src/props/trash/carrier-bag.js",
+    "lie": "any",
+    "class": "small",
+    "triangles": 1332,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          256
+        ]
+      }
+    ],
+    "sizeMm": [
+      160,
+      120,
+      140
+    ],
+    "errors": []
+  },
+  "shopping cart": {
+    "level": "card",
+    "object": "shopping cart",
+    "from": "src/props/junk.js makeTrolley",
+    "lie": "flat",
+    "class": "medium",
+    "triangles": 2164,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          128,
+          128
+        ]
+      },
+      {
+        "slot": "roughnessMap",
+        "size": [
+          128,
+          128
+        ]
+      }
+    ],
+    "sizeMm": [
+      1076,
+      610,
+      1139
+    ],
+    "errors": []
+  },
+  "pizza box": {
+    "level": "card",
+    "object": "pizza box",
+    "from": "src/props/trash.js TRASH_KINDS[\"pizza box\"]",
+    "lie": "flat",
+    "class": "medium",
+    "triangles": 12,
+    "meshes": 1,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1,
+          1
+        ]
+      },
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      270,
+      35,
+      270
+    ],
+    "errors": []
+  },
+  "drink can": {
+    "level": "card",
+    "object": "drink can",
+    "from": "src/props/trash.js TRASH_KINDS[\"drinks can\"]",
+    "lie": "side",
+    "class": "small",
+    "triangles": 80,
+    "meshes": 1,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          256,
+          128
+        ]
+      },
+      {
+        "slot": "map",
+        "size": [
+          1,
+          1
+        ]
+      }
+    ],
+    "sizeMm": [
+      66,
+      118,
+      66
+    ],
+    "errors": []
+  },
+  "filled trash bag": {
+    "level": "card",
+    "object": "filled trash bag",
+    "from": "src/props/bags.js makeBag",
+    "lie": "flat",
+    "class": "medium",
+    "triangles": 3360,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          256,
+          256
+        ]
+      },
+      {
+        "slot": "roughnessMap",
+        "size": [
+          256,
+          256
+        ]
+      }
+    ],
+    "sizeMm": [
+      625,
+      555,
+      635
+    ],
+    "errors": []
+  },
+  "lawn chair": {
+    "level": "card",
+    "object": "lawn chair",
+    "from": "src/props/junk/garden-chair.js",
+    "lie": "flat",
+    "class": "medium",
+    "triangles": 544,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          256,
+          256
+        ]
+      }
+    ],
+    "sizeMm": [
+      1146,
+      697,
+      1184
+    ],
+    "errors": []
+  },
+  "frying pan": {
+    "level": "card",
+    "object": "frying pan",
+    "from": "src/props/trash/frying-pan.js",
+    "lie": "flat",
+    "class": "medium",
+    "triangles": 580,
+    "meshes": 1,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          256
+        ]
+      }
+    ],
+    "sizeMm": [
+      294,
+      69,
+      265
+    ],
+    "errors": []
+  },
+  "claw hammer": {
+    "level": "card",
+    "object": "claw hammer",
+    "from": "src/props/trash/claw-hammer.js",
+    "lie": "flat",
+    "class": "medium",
+    "triangles": 486,
+    "meshes": 1,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      337,
+      30,
+      133
+    ],
+    "errors": []
+  },
+  "flip-flop": {
+    "level": "card",
+    "object": "flip-flop",
+    "from": "src/props/trash/flip-flop.js",
+    "lie": "flat",
+    "class": "small",
+    "triangles": 370,
+    "meshes": 1,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      },
+      {
+        "slot": "map",
+        "size": [
+          512,
+          128
+        ]
+      }
+    ],
+    "sizeMm": [
+      261,
+      63,
+      98
+    ],
+    "errors": []
+  },
+  "work glove": {
+    "level": "card",
+    "object": "work glove",
+    "from": "src/props/trash/work-glove.js",
+    "lie": "flat",
+    "class": "small",
+    "triangles": 862,
+    "meshes": 1,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      },
+      {
+        "slot": "map",
+        "size": [
+          512,
+          256
+        ]
+      }
+    ],
+    "sizeMm": [
+      222,
+      66,
+      126
+    ],
+    "errors": []
+  },
+  "TV remote": {
+    "level": "card",
+    "object": "TV remote",
+    "from": "src/props/trash/tv-remote.js",
+    "lie": "flat",
+    "class": "small",
+    "triangles": 580,
+    "meshes": 1,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      },
+      {
+        "slot": "map",
+        "size": [
+          512,
+          256
+        ]
+      },
+      {
+        "slot": "map",
+        "size": [
+          256,
+          256
+        ]
+      }
+    ],
+    "sizeMm": [
+      201,
+      29,
+      51
+    ],
+    "errors": []
+  }
+}

@@ -1,0 +1,440 @@
+{
+  "oil drum": {
+    "level": "bare",
+    "object": "oil drum",
+    "from": "bare/oil-drum/model.js",
+    "class": "medium",
+    "triangles": 1404,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      608,
+      878,
+      612
+    ],
+    "errors": []
+  },
+  "office chair": {
+    "level": "bare",
+    "object": "office chair",
+    "from": "bare/office-chair/model.js",
+    "class": "medium",
+    "triangles": 1212,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      712,
+      922,
+      684
+    ],
+    "errors": []
+  },
+  "paint can": {
+    "level": "bare",
+    "object": "paint can",
+    "from": "bare/paint-can/model.js",
+    "class": "small",
+    "triangles": 284,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      183,
+      234,
+      168
+    ],
+    "errors": []
+  },
+  "plastic shopping bag": {
+    "level": "bare",
+    "object": "plastic shopping bag",
+    "from": "bare/plastic-shopping-bag/model.js",
+    "class": "small",
+    "triangles": 220,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      424,
+      645,
+      262
+    ],
+    "errors": []
+  },
+  "car tire": {
+    "level": "bare",
+    "object": "car tire",
+    "from": "bare/car-tire/model.js",
+    "class": "medium",
+    "triangles": 1344,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      660,
+      630,
+      230
+    ],
+    "errors": []
+  },
+  "shopping cart": {
+    "level": "bare",
+    "object": "shopping cart",
+    "from": "bare/shopping-cart/model.js",
+    "class": "medium",
+    "triangles": 868,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      605,
+      1006,
+      964
+    ],
+    "errors": []
+  },
+  "pizza box": {
+    "level": "bare",
+    "object": "pizza box",
+    "from": "bare/pizza-box/model.js",
+    "class": "medium",
+    "triangles": 554,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      423,
+      447,
+      523
+    ],
+    "errors": []
+  },
+  "drink can": {
+    "level": "bare",
+    "object": "drink can",
+    "from": "bare/drink-can/model.js",
+    "class": "small",
+    "triangles": 272,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      69,
+      119,
+      63
+    ],
+    "errors": []
+  },
+  "filled trash bag": {
+    "level": "bare",
+    "object": "filled trash bag",
+    "from": "bare/filled-trash-bag/model.js",
+    "class": "medium",
+    "triangles": 1442,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      833,
+      807,
+      794
+    ],
+    "errors": []
+  },
+  "lawn chair": {
+    "level": "bare",
+    "object": "lawn chair",
+    "from": "bare/lawn-chair/model.js",
+    "class": "medium",
+    "triangles": 926,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      634,
+      992,
+      844
+    ],
+    "errors": []
+  },
+  "traffic cone": {
+    "level": "bare",
+    "object": "traffic cone",
+    "from": "bare/traffic-cone/model.js",
+    "class": "medium",
+    "triangles": 1200,
+    "meshes": 8,
+    "draws": 8,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      399,
+      716,
+      399
+    ],
+    "errors": []
+  },
+  "frying pan": {
+    "level": "bare",
+    "object": "frying pan",
+    "from": "bare/frying-pan/model.js",
+    "class": "medium",
+    "triangles": 948,
+    "meshes": 6,
+    "draws": 6,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      285,
+      63,
+      483
+    ],
+    "errors": []
+  },
+  "claw hammer": {
+    "level": "bare",
+    "object": "claw hammer",
+    "from": "bare/claw-hammer/model.js",
+    "class": "medium",
+    "triangles": 814,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      341,
+      37,
+      140
+    ],
+    "errors": []
+  },
+  "flip-flop": {
+    "level": "bare",
+    "object": "flip-flop",
+    "from": "bare/flip-flop/model.js",
+    "class": "small",
+    "triangles": 264,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      141,
+      54,
+      273
+    ],
+    "errors": []
+  },
+  "work glove": {
+    "level": "bare",
+    "object": "work glove",
+    "from": "bare/work-glove/model.js",
+    "class": "small",
+    "triangles": 246,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      157,
+      39,
+      261
+    ],
+    "errors": []
+  },
+  "TV remote": {
+    "level": "bare",
+    "object": "TV remote",
+    "from": "bare/tv-remote/model.js",
+    "class": "small",
+    "triangles": 278,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      46,
+      24,
+      188
+    ],
+    "errors": []
+  }
+}

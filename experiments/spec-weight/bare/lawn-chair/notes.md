@@ -1,0 +1,3 @@
+A folding-style aluminium lawn chair, 0.63 x 0.99 x 0.84 m, 926 triangles, one 512 px texture and one MeshStandardMaterial. Rusted grey tube frame with bolted joints and rubber feet, two worn wooden armrests, and sun-faded green and cream webbing that sags in the seat and back. Junk details: one seat strap is torn with its loose end hanging, one seat strap is missing, one back strap has snapped and dangles, and the right front leg is knocked outward.
+
+With more time: the webbing reads a little tube-like in the lighting, so I'd give the straps thickness and frayed ends; I'd add the folding pivots and a cross-brace so it reads as a real folder, bend the frame slightly out of true, and add a vertex-colour or second-pass grime layer where the seat meets the ground.

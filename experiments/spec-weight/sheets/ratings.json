@@ -1,0 +1,21 @@
+{
+  "started": "2026-12-07T19:54:41.743Z",
+  "models": {
+    "oil drum|card": {},
+    "oil drum|full": {},
+    "oil drum|bare": {},
+    "oil drum|full-damaged": {},
+    "office chair|full": {},
+    "office chair|bare": {},
+    "office chair|full-damaged": {},
+    "office chair|card": {},
+    "paint can|card": {
+      "charm": 1
+    },
+    "paint can|full": {},
+    "paint can|full-damaged": {},
+    "paint can|bare": {}
+  },
+  "sets": {},
+  "revealed": null
+}

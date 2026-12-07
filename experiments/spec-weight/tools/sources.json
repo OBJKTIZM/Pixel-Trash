@@ -1,0 +1,18 @@
+{
+  "oil drum":             { "class": "medium", "full": "oil-drum",             "card": { "path": "src/props/junk/oil-drum.js" } },
+  "office chair":         { "class": "medium", "full": "office-chair",         "card": { "path": "src/props/junk/office-chair.js" } },
+  "paint can":            { "class": "small",  "full": "paint-can",            "card": { "path": "src/props/trash/paint-tin.js" } },
+  "plastic shopping bag": { "class": "small",  "full": "plastic-shopping-bag", "card": { "path": "src/props/trash/carrier-bag.js" } },
+  "car tire":             { "class": "medium", "full": "car-tire",             "card": { "path": "src/props/junk.js", "export": "makeTyre" } },
+  "shopping cart":        { "class": "medium", "full": "shopping-cart",        "card": { "path": "src/props/junk.js", "export": "makeTrolley" } },
+  "pizza box":            { "class": "medium", "full": "pizza-box",            "card": { "path": "src/props/trash.js", "export": "TRASH_KINDS", "key": "pizza box" } },
+  "drink can":            { "class": "small",  "full": "drink-can",            "card": { "path": "src/props/trash.js", "export": "TRASH_KINDS", "key": "drinks can" } },
+  "filled trash bag":     { "class": "medium", "full": "filled-trash-bag",     "card": { "path": "src/props/bags.js", "export": "makeBag" } },
+  "lawn chair":           { "class": "medium", "full": "lawn-chair",           "card": { "path": "src/props/junk/garden-chair.js" } },
+  "traffic cone":         { "class": "medium", "card": { "path": "src/props/trash/traffic-cone.js" } },
+  "frying pan":           { "class": "medium", "card": { "path": "src/props/trash/frying-pan.js" } },
+  "claw hammer":          { "class": "medium", "card": { "path": "src/props/trash/claw-hammer.js" } },
+  "flip-flop":            { "class": "small",  "card": { "path": "src/props/trash/flip-flop.js" } },
+  "work glove":           { "class": "small",  "card": { "path": "src/props/trash/work-glove.js" } },
+  "TV remote":            { "class": "small",  "card": { "path": "src/props/trash/tv-remote.js" } }
+}

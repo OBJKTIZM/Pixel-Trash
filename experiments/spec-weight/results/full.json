@@ -1,0 +1,329 @@
+{
+  "oil drum": {
+    "level": "full",
+    "object": "oil drum",
+    "from": "probes/oil-drum",
+    "variant": "55 gallon",
+    "state": "whole",
+    "class": "medium",
+    "triangles": 712,
+    "meshes": 9,
+    "draws": 9,
+    "materials": [
+      "steel"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      595,
+      876,
+      595
+    ],
+    "errors": []
+  },
+  "office chair": {
+    "level": "full",
+    "object": "office chair",
+    "from": "probes/office-chair",
+    "variant": "task chair",
+    "state": "lowered",
+    "class": "medium",
+    "triangles": 1324,
+    "meshes": 30,
+    "draws": 30,
+    "materials": [
+      "fabric, foam, vinyl, hard plastic, steel, aluminum"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      688,
+      991,
+      676
+    ],
+    "errors": []
+  },
+  "paint can": {
+    "level": "full",
+    "object": "paint can",
+    "from": "probes/paint-can",
+    "variant": "gallon",
+    "state": "sealed",
+    "class": "small",
+    "triangles": 308,
+    "meshes": 8,
+    "draws": 8,
+    "materials": [
+      "steel"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      179,
+      190,
+      169
+    ],
+    "errors": []
+  },
+  "plastic shopping bag": {
+    "level": "full",
+    "object": "plastic shopping bag",
+    "from": "probes/plastic-shopping-bag",
+    "variant": "standard bag",
+    "state": "filled, the mouth open between the handles",
+    "class": "small",
+    "triangles": 180,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "plastic film"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      },
+      {
+        "slot": "normalMap",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      347,
+      325,
+      190
+    ],
+    "errors": []
+  },
+  "car tire": {
+    "level": "full",
+    "object": "car tire",
+    "from": "probes/car-tire",
+    "variant": "passenger",
+    "state": "whole",
+    "class": "medium",
+    "triangles": 864,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "rubber"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "slot": "normalMap",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      635,
+      216,
+      635
+    ],
+    "errors": []
+  },
+  "shopping cart": {
+    "level": "full",
+    "object": "shopping cart",
+    "from": "probes/shopping-cart",
+    "variant": "standard cart",
+    "state": "seat folded",
+    "class": "medium",
+    "triangles": 1246,
+    "meshes": 27,
+    "draws": 27,
+    "materials": [
+      "steel, hard plastic, rubber",
+      "wire panels"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      619,
+      1016,
+      1016
+    ],
+    "errors": []
+  },
+  "pizza box": {
+    "level": "full",
+    "object": "pizza box",
+    "from": "probes/pizza-box",
+    "variant": "14 inch",
+    "state": "shut",
+    "class": "medium",
+    "triangles": 82,
+    "meshes": 12,
+    "draws": 12,
+    "materials": [
+      "cardboard"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "slot": "normalMap",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      368,
+      57,
+      365
+    ],
+    "errors": []
+  },
+  "drink can": {
+    "level": "full",
+    "object": "drink can",
+    "from": "probes/drink-can",
+    "variant": "standard 12 oz",
+    "state": "sealed",
+    "class": "small",
+    "triangles": 244,
+    "meshes": 7,
+    "draws": 7,
+    "materials": [
+      "aluminum"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      66,
+      122,
+      66
+    ],
+    "errors": []
+  },
+  "filled trash bag": {
+    "level": "full",
+    "object": "filled trash bag",
+    "from": "probes/filled-trash-bag",
+    "variant": "kitchen bag 13 gal",
+    "state": "tied",
+    "class": "medium",
+    "triangles": 416,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "plastic film"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "slot": "normalMap",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      458,
+      515,
+      305
+    ],
+    "errors": []
+  },
+  "lawn chair": {
+    "level": "full",
+    "object": "lawn chair",
+    "from": "probes/lawn-chair",
+    "variant": "classic",
+    "state": "open",
+    "class": "medium",
+    "triangles": 628,
+    "meshes": 12,
+    "draws": 12,
+    "materials": [
+      "opaque",
+      "webbing"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "slot": "roughnessMap",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      520,
+      748,
+      605
+    ],
+    "errors": []
+  }
+}
