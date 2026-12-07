@@ -1,6 +1,6 @@
 # Named parts in the probes
 
-- **Rule:** [map part 3](../../library/docs/map.md), "Named parts" (proposed 2026-12-05).
+- **Rule:** [builder notes](../../library/docs/builder-notes.md#naming-and-markers), "Naming and markers" (proposed 2026-12-05 in map part 3; moved to the builder notes 2026-12-07).
 - **Done:** 2026-12-06, for backlog phase 3, "Named parts" (the owner's go-ahead).
 - **Built:** all 12 probes, each whole model, each pick build and each damage. Evidence: `namedParts` in each `results.json`.
 - **Result:** every model of all 12 probes gives every mesh a name the rule allows.

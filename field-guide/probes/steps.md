@@ -1,6 +1,6 @@
 # Triangle steps in the probes
 
-- **Rule:** [shared lists](../../library/docs/shared-lists.md), "Triangle steps" (proposed 2026-12-05).
+- **Rule:** [builder notes](../../library/docs/builder-notes.md#triangle-steps), "Triangle steps" (proposed 2026-12-05 in the shared lists; moved to the builder notes 2026-12-07, the shared lists keep a short version).
 - **Done:** 2026-12-06, for the backlog's "A triangle target" (the owner's go-ahead). The drink can was the worked example. Three helper agents then built the other ladders, and the results were checked here.
 - **Built:** every whole model of all 12 probes, at every step of its ladder. Evidence: `steps` on each model in `results.json`.
 - **Result:** 11 of 12 probes have a ladder, and every whole model passes at every step: 83 of 83. Nothing else in the results changed, apart from the paint can's triangle verdicts, which the tool fix below turned from fail to pass.

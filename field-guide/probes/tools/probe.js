@@ -141,7 +141,7 @@ export function finish(geometries) {
   return geometries;
 }
 
-// Named parts (map part 3, proposed 2026-12-05): every piece carries the name its spec uses. `partOf(meshName, mesh)` gives a
+// Named parts (builder notes, "Naming and markers"; proposed 2026-12-05): every piece carries the name its spec uses. `partOf(meshName, mesh)` gives a
 // mesh's part: a name, or [name, key] for a piece that repeats, where meshes with the same key are one piece. Repeats are
 // numbered from the front left: front (+Z) first, then left (-X) to right. Meshes aren't moved, so hinges and measuring keep
 // working: each mesh gets userData.part, and the group lists every part in userData.parts.
@@ -168,7 +168,7 @@ export function nameParts(group, partOf) {
   return group;
 }
 
-// ---------- Triangle steps (shared lists, "Triangle steps") ----------
+// ---------- Triangle steps (builder notes, "Triangle steps") ----------
 
 // A build's `ladder` lists the steps it can take, in the shared lists' order: `down` from the model as built, each step applied
 // on top of the ones before it, and `up` the same way. A step is { rule, what, set }: `rule` is the shared lists' number on the
@@ -193,7 +193,7 @@ export function smoother(lo, mid, hi) {
 }
 
 // A piece moved into the texture keeps an empty marker with its name, where it was, so a click still finds it. It is printed over
-// the part it sits on (shared lists, triangle steps rule 1, agreed 2026-12-06): `on` names that part as the spec does, like "body",
+// the part it sits on (builder notes, triangle steps rule 1, agreed 2026-12-06): `on` names that part as the spec does, like "body",
 // so the browser can light it.
 export function marker(name, at, on) {
   const o = new THREE.Object3D();

@@ -44,7 +44,7 @@ const glassText = sharedText.match(/glass object may use ([\d.]+) times its clas
 const glassFactor = glassText ? Number(glassText[1]) : 1;
 
 const clean = (path) => run("git", ["status", "--porcelain", "--", path]).trim() === "";
-const shared = ["library/docs/shared-lists.md", "library/docs/map.md", "library/docs/specs/template.md"];
+const shared = ["library/docs/shared-lists.md", "library/docs/builder-notes.md", "library/docs/map.md", "library/docs/specs/template.md"];
 const out = {
   spec: specPath,
   status: facts.status,
