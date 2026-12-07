@@ -75,8 +75,9 @@ export const takesSizes = probe => !!probe;
 //   skip      the up steps the chosen step leaves out, each one that would pass the range's top (the probes' triangleSteps)
 // Each holds only what was changed. Every probe reads the first three (field-guide/probes/README.md, 2026-12-04); a
 // few options are taken but change nothing, where the probe never modeled them. Tints are written like picks
-// (format 7), and the one build that reads them so far looks for them among the picks, so a tint goes in both,
-// unless a pick has the zone's name (the range's cooktop is both).
+// (format 7): every probe's build reads them (from 2026-12-06, b4627f6), from `tints` first, then among the picks by
+// zone name, so a tint goes in both, unless a pick has the zone's name (the range's cooktop is both: its color comes
+// only in `tints`).
 const built = new Map();
 const tintsChosen = (object, version) => buildTints(object, version.variant);   // chosen, or the variant's own; here as the build's own "state" is the version's
 const changesOf = (shape, tints, pickNames) => {
