@@ -63,6 +63,10 @@ function resolve(facts, variant, changes = {}) {
     sizes: work(changes),
     states: own['each variant'] ?? facts['each variant'] ?? [],
     picks: chosen,
+    // The picks the variant fixes to its own choice (the template: "A variant can fix one of its object's picks to one
+    // choice"): the probes keep that choice whatever is sent (resolve and optionsFor in field-guide/probes/tools/probe.js,
+    // 2026-12-07), so the panel offers no other
+    fixed: new Set(Object.keys(chosen).filter(name => name in (facts.picks || {}))),
     switches: [...partNames(facts.switches), ...partNames(own.switches)].filter(name => !without.has(name)),
   };
 }
@@ -77,7 +81,7 @@ export async function settingOf(object, version = state.version) {
   const shape = shapeOf(object) || {};
   const worked = resolve(facts, variant, shape.sizes);
   const sizes = Object.fromEntries(Object.entries(worked.sizes).map(([name, value]) => [name, round(value)]));
-  const picks = Object.fromEntries(Object.entries(facts.picks || {}).map(([name, words]) => [name, pickOn(name, optionsOf(words, worked.without), worked, shape)]));
+  const picks = Object.fromEntries(Object.entries(facts.picks || {}).map(([name, words]) => [name, pickOn(name, pickOptions(name, words, worked), worked, shape)]));
   const switches = Object.fromEntries(worked.switches.map(name => [name, shape.switches?.[name] !== false]));
   return { sizes, picks, switches };
 }
@@ -92,8 +96,8 @@ export async function picksOf(object, version = state.version) {
   const shape = shapeOf(object) || {};
   const worked = resolve(facts, variant, shape.sizes);
   return Object.fromEntries(Object.entries(facts.picks || {}).map(([name, words]) => {
-    const options = optionsOf(words, worked.without);
-    return [name, { options, on: pickOn(name, options, worked, shape) }];
+    const options = pickOptions(name, words, worked);
+    return [name, { options, on: pickOn(name, options, worked, shape), fixed: worked.fixed.has(name) }];
   }));
 }
 
@@ -105,7 +109,8 @@ export async function choosePick(object, name, option) {
   const variant = facts.variants ? matching(nameOf(spec.variants[state.version.variant]), Object.keys(facts.variants)) ?? null : null;
   const shape = shapeToChange(object);
   const worked = resolve(facts, variant, shape.sizes);
-  const standard = pickOn(name, optionsOf(facts.picks[name], worked.without), worked);
+  if (worked.fixed.has(name)) return;   // the variant fixes it
+  const standard = pickOn(name, pickOptions(name, facts.picks[name], worked), worked);
   if (option === standard) delete shape.picks[name];
   else shape.picks[name] = option;
   told({ picks: true });
@@ -141,8 +146,11 @@ export function sliderHtml(key, label, value, low, high, standard, { off = false
     <input type="range" data-shape-size="${escapeHtml(key)}" min="${low}" max="${high}" step="${step}" value="${value}"${off ? ' disabled' : ''} aria-label="${escapeHtml(label)}"></label>`;
 }
 
-const choiceRow = (label, options, on, attributes, off) => `<div class="choice-row${off ? ' off' : ''}"><span class="slider-name">${escapeHtml(label)}</span><div class="format-choice">${options.map(option =>
-  `<button ${attributes(option)}${option === on ? ' class="on"' : ''}${off ? ' disabled' : ''}>${escapeHtml(upper(option))}</button>`).join('')}</div></div>`;
+// fixed: the variant fixes the pick, so only its own choice shows lit and the rest can't be picked
+const choiceRow = (label, options, on, attributes, off, fixed = null) => `<div class="choice-row${off ? ' off' : ''}${fixed ? ' fixed' : ''}"${fixed ? ` title="${escapeHtml(fixed)}"` : ''}><span class="slider-name">${escapeHtml(label)}</span><div class="format-choice">${options.map(option =>
+  `<button ${attributes(option)}${option === on ? ' class="on"' : ''}${off || (fixed && option !== on) ? ' disabled' : ''}>${escapeHtml(upper(option))}</button>`).join('')}</div></div>`;
+// What a fixed pick's row says on pointing
+const fixedBy = variant => `Fixed by the ${variant ? variant + ' ' : ''}variant`;
 
 // Back to standard sits at the foot of the sizes, in a slot filled while any size is changed.
 const resetButton = count => (count ? `<button data-shape-reset>Back to standard (${count})</button>` : '');
@@ -217,8 +225,9 @@ function panelHtml(spec, { facts, from }, probe) {
   if (picks.length || worked.switches.length) {
     const rows = [
       ...picks.map(([name, words]) => {
-        const options = optionsOf(words, worked.without);
-        return choiceRow(upper(name), options, pickOn(name, options, worked, shape), option => `data-pick="${escapeHtml(name)}" data-option="${escapeHtml(option)}"`, !live);
+        const options = pickOptions(name, words, worked);
+        return choiceRow(upper(name), options, pickOn(name, options, worked, shape), option => `data-pick="${escapeHtml(name)}" data-option="${escapeHtml(option)}"`, !live,
+          worked.fixed.has(name) ? fixedBy(nameOf(spec.variants?.[state.version.variant]) ?? variant) : null);
       }),
       ...worked.switches.map(name => choiceRow(upper(name), ['on', 'off'], shape.switches?.[name] === false ? 'off' : 'on',
         option => `data-switch="${escapeHtml(name)}" data-option="${option}"`, !live)),
@@ -234,13 +243,25 @@ function panelHtml(spec, { facts, from }, probe) {
   return parts.join('');
 }
 
-// The option a pick shows: the one chosen here, else the variant's own, else the first listed.
-const pickOn = (name, options, worked, shape = {}) =>
-  shape.picks?.[name] ?? ((worked.picks[name] && matching(worked.picks[name], options)) || options[0]);
+// The option a pick shows: the variant's own where it fixes the pick, else the one chosen here (while the variant
+// offers it), else the variant's own, else the first listed.
+const pickOn = (name, options, worked, shape = {}) => {
+  const own = worked.picks[name] && (matching(worked.picks[name], options) || worked.picks[name]);
+  if (worked.fixed?.has(name)) return own;
+  return (options.includes(shape.picks?.[name]) ? shape.picks[name] : null) ?? own ?? options[0];
+};
+
+// A pick's options as the panel shows them: every option the variant doesn't drop, with a fixed pick's own choice
+// among them even where the object's words don't list it
+const pickOptions = (name, words, worked) => {
+  const options = optionsOf(words, worked.without);
+  const own = worked.fixed.has(name) ? pickOn(name, options, worked) : null;
+  return own && !options.includes(own) ? [...options, own] : options;
+};
 
 // The picks and switches as one line, for when the section is folded: "Rounded · neck label on".
 function picksSummary(facts, worked, shape = {}) {
-  const picks = Object.entries(facts.picks || {}).map(([name, words]) => upper(pickOn(name, optionsOf(words, worked.without), worked, shape)));
+  const picks = Object.entries(facts.picks || {}).map(([name, words]) => upper(pickOn(name, pickOptions(name, words, worked), worked, shape)));
   const switches = worked.switches.map(name => `${name} ${shape.switches?.[name] === false ? 'off' : 'on'}`);
   return [...picks, ...switches].join(' · ');
 }
@@ -599,7 +620,7 @@ export function onShapeClick(e) {
     const worked = resolve(drawn.facts, drawn.variant, shape.sizes);
     if (choice.dataset.pick) {
       const name = choice.dataset.pick;
-      const standard = pickOn(name, optionsOf(drawn.facts.picks[name], worked.without), worked);
+      const standard = pickOn(name, pickOptions(name, drawn.facts.picks[name], worked), worked);
       if (option === standard) delete shape.picks[name];
       else shape.picks[name] = option;
     } else if (option === 'on') {

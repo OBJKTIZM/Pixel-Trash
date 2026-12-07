@@ -108,9 +108,9 @@ export async function fillTexture(body) {
 
   // Finish
   if (picks.finish) {
-    const { options, on: chosen } = picks.finish;
-    parts.push(foldHtml('finish', 'Finish', escapeHtml(upper(chosen)), `<div class="choice-row"><span class="slider-name">Finish</span><div class="format-choice">${options.map(option =>
-      `<button data-texture-pick="finish" data-option="${escapeHtml(option)}"${option === chosen ? ' class="on"' : ''}${probe ? '' : ' disabled'}>${escapeHtml(upper(option))}</button>`).join('')}</div></div>
+    const { options, on: chosen, fixed } = picks.finish;   // a variant may fix it, as in Shape
+    parts.push(foldHtml('finish', 'Finish', escapeHtml(upper(chosen)), `<div class="choice-row${fixed ? ' fixed" title="Fixed by this variant' : ''}"><span class="slider-name">Finish</span><div class="format-choice">${options.map(option =>
+      `<button data-texture-pick="finish" data-option="${escapeHtml(option)}"${option === chosen ? ' class="on"' : ''}${probe && !(fixed && option !== chosen) ? '' : ' disabled'}>${escapeHtml(upper(option))}</button>`).join('')}</div></div>
       <p class="note">The same pick as in Shape. How it ages comes from the shared lists’ finishes.</p>`));
   }
 

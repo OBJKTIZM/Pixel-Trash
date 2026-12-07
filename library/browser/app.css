@@ -1985,6 +1985,12 @@ a {
   color: var(--mute);
 }
 
+/* A pick the variant fixes: its own choice lit, the others faint and not clickable */
+.choice-row.fixed .format-choice button:disabled {
+  color: var(--faint);
+  cursor: default;
+}
+
 .stand-ins .slider-mark {
   display: none;
 }
