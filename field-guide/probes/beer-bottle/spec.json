@@ -2,7 +2,7 @@
   "spec": "library/docs/specs/beer-bottle.md",
   "status": "draft 0.8, 2026-12-06",
   "read": "2026-12-06",
-  "head": "d056ccd",
+  "head": "73a45ac",
   "specCommit": "d056ccd",
   "specSaved": true,
   "sharedSaved": {
@@ -59,13 +59,14 @@
         ],
         "texture": 512,
         "sides": [
-          12
+          10,
+          16
         ],
         "judgedAt": 0.6,
         "text": {
           "tris": "100 to 300",
           "tex": "512",
-          "sides": "12",
+          "sides": "10 to 16",
           "judged": "Arm's length, 0.6 m"
         }
       },

@@ -1,131 +1,198 @@
-# Probe: Range
+# Probe: Range, second round
 
-- **Spec:** `library/docs/specs/range.md`, status "draft 0.2, 2026-12-04"
-- **Spec commit:** `55b9e32`, repo at `164d0af`. The spec, shared lists, map and template had no unsaved changes. The probe tools did have unsaved changes.
-- **Built:** 5 variants × closed and oven door open (10 models), plus "crushed from the side" and "shattered" on all 5. Probed 2026-12-04.
-- **Evidence:** `results.json` (every measurement), `shots/`. To redo: `node field-guide/probes/tools/run.mjs range`, then `node field-guide/probes/range/views.mjs` for the extra shots and per-variant numbers. To look by hand: `http://localhost:4173/probes/tools/probe.html?object=range` with the Field Guide's server running.
-- **One thing to know:** while reading around I also opened the panel box recipe page. A probe may not use it, and no number in `build.js` is taken from it. See [The recipe page](#the-recipe-page).
+- **Spec:** `library/docs/specs/range.md`, status "draft 0.4, 2026-12-06", format 7
+- **Spec commit:** `abc3d6e`, repo at `73a45ac`. The spec, shared lists, map and template had no unsaved changes. The probe tools had this round's own changes, not yet committed: `curveAt`, the marker's `on`, steps marked under or over, and `rangeOf` taking a variant's own share and range.
+- **Why:** a re-probe on the current draft, after the owner agreed the spec manager's answers to the named parts, outline points and triangle steps findings (the owner's go-ahead, 2026-12-06).
+- **Built:** 5 variants × closed and "oven door open at door angle" (10 models), 20 pick builds, and "crushed from the side" and "shattered" on all 5. Each whole model at every step of its ladder. Probed 2026-12-06.
+- **Evidence:** `results.json`, `shots/`. To redo: `node field-guide/probes/tools/run.mjs range`, then `node field-guide/probes/range/views.mjs` for the spaced sheet, the picks, the clock, the door angles and the damage shots.
+- **Pages read** beyond the spec, shared lists and map (parts 3 and 6): the [panel box](../../../library/docs/recipes/panel-box.md) recipe page (the spec's recipe line, a source since 2026-12-04) and the [template](../../../library/docs/specs/template.md). The recipe settles most of the first round's guesses 3 to 15.
+- **First round:** [report-1.md](report-1.md), on draft 0.2. Its screenshots are in git history.
 
 ## Result
 
+Every check passes but one pick build, which is under the class's bottom, a guide. The range corners still break, now for a new reason: the strip at the top of the front.
+
 | Check | Result | Measured |
 |---|---|---|
-| Triangles (medium: 300 to 1,500) | pass | 720 to 1,192. Damaged 726 to 1,744, under the 3,000 allowed. `results.json` allows damaged models only 1,500, which is a tool fault (suggestion 14). |
-| Texture (medium: 1024, one set) | pass | 1024, one texture set |
-| Sizes within 1 mm | pass, but two lean on guesses | Width, height, depth, cooktop height, edge round, oven door, drawer, oven window and leg height all match. Depth passes because I counted the handle in it (guess 5). The European height passes because the burners are sunk into the top (guess 17). |
-| Pivot at base center, front +Z | pass closed, fail open | Closed: base at y = 0, centered. With the oven door down the center moves 188 to 209 mm forward. Nothing says whether an open door counts. |
-| One material | pass | 3 on most models: steel, glass and see-through (grates and racks). 2 on the early range, which has no glass. The shared lists allow both extras. |
-| Readable at 2 m | pass | 710 px tall. All three must-haves read, and the early range on legs reads as its own shape (`at-2m.png`). The pale handle is faint on white enamel. |
-| At 10 m | pass | 142 px: a white box, a dark window, four dark burners and knob dots. The handle is gone. |
-| Damage keeps the texture layout | pass | All 10 damaged models use no texels the whole model doesn't |
-| Variants from sizes alone | fail for 2 of 5 | Apartment 20 inch and wide 40 inch need facts that are only in the prose |
-| Range corners | fail: 24 of 32 | 8 have a cooktop higher than the whole range. The other 16 depend on my guessed clock and backguard sizes. |
+| Triangles (medium: 300 to 1,500) | pass | 478 to 812. Damaged 484 to 1,044, under 3,000. |
+| Texture (medium: 1024, one set) | pass | 1024, one set |
+| Sizes within 1 mm | pass | Every size on every model and pick build, door angle too (`views.mjs`: 30, 60 and 90 asked, 30.00, 60.00 and 90.00 measured) |
+| Pivot at base center, front +Z | pass | Closed: base at y = 0, centered. Map part 3 now says pivot and outline are measured closed; open, the center moves 206 to 229 mm forward. |
+| One material | pass | 3: steel, glass, see-through (grates and racks). 2 on the early range, which has no glass. |
+| Readable at 2 m | pass | 710 px tall. Backguard with knobs, burners and the oven door with its window read; the early range reads as its own shape (`at-2m.png`). |
+| At 10 m | pass | 142 px: a white box, a dark window, burners and knob dots |
+| Damage keeps the texture layout | pass | All 10 damaged models use no new texel |
+| Picks | pass 19 of 20 | The glass top, closed, is 284 triangles, under 300 (a guide). Coils 534 to 858. |
+| Named parts | pass, 40 of 40 | `body`, `cooktop` (by its pick), `backguard`, `oven door`, `handle`, `door window`, `drawer`, `burner 1` to `4` (or `6`), `knob 1` to `5` (or `8`), `oven vent`; `broiler door` and `leg 1` to `leg 4` on the early range; `oven rack` when open |
+| Outline points | pass, 10 of 10 | 5 row lines (6 on the early range) |
+| Triangle steps | pass, 10 of 10 | No step goes the wrong way, loses a part or size, or uses a new texel. The wide range, open, is 1,520 at its top step, over 1,500. |
+| Range ends | pass | 0 of 18 |
+| Range corners | **fail: 64 of 512** | All the strip at the top of the front (failure 1) |
 
-Shots: `sheet-spaced.png` (all variants, closed and open), `at-2m.png`, `picks-cooktop.png` (gas, coil, glass top), `damage-crushed.png`, `damage-shattered.png`, `far-10m.png`, `hero-*` and `top-*`, `texture.png`. The runner's own `sheet.png`, `sheet-damaged.png` and `near.png` don't work for an object this big (suggestions 15 and 16).
+Shots: `sheet-spaced.png` (all variants, closed and open), `at-2m.png`, `far-10m.png`, `hero-*` and `top-*` for every variant and pick, `picks-cooktop.png`, `clock-on.png`, `door-angles.png`, `damage-crushed.png`, `damage-shattered.png`, `ends.png`, `texture.png`. The runner's own `sheet.png` and `near.png` are still cramped for an object this big.
 
 ## What the numbers mean
 
-**Triangles are not the problem for a range.** A whole range uses about half to four fifths of its budget. The top takes the most: a round well and a ring per burner. A glass top drops the model to 330 to 568 triangles, coils sit at 808 to 1,286.
+**The range got cheaper.** 514 triangles for the freestanding range, against 852 last round. The burners now stand on the top instead of sitting in round wells (the spec), and the edge round of 6 mm is one bevel (the recipe). Per variant, closed and open: freestanding and apartment 514 and 534, wide 774 and 812, European 478 and 498, early 534 and 552.
 
-**Damage is where the cost is.** A flat panel can't bend until it is cut into smaller pieces. How small decides everything: cutting to 26 cm pieces put the crushed early range at 3,038, over the limit; 30 cm pieces put it at 882.
+**Burners** came out 230, 197, 224 (six), 186 and 179 mm, inside the shared 120 to 230.
 
-**Range corners.** A generator picks sizes anywhere inside the ranges, so every corner should build. Height may be as low as 900 while the cooktop may be as high as 940, which leaves less than no room for the backguard. The template says ranges must fit together at every corner. The other failures are softer: a 70 mm backguard (height 900, cooktop 830) is too low for the 90 mm clock I guessed, and a 50 mm edge round can't go round a backguard I guessed at 60 mm thick.
+**Knobs:** one for each burner and one for each oven door (guess 9), in one row of equal cells: 5 on four-burner ranges, 8 on the wide range.
 
-**Burner sizes** came out inside the shared 120 to 230 mm on all five variants: 230, 201, 230 (six burners), 188 and 181.
+**The ladder**, freestanding closed:
+
+| Step | What | Triangles |
+|---|---|---|
+| −2 | the doors' and drawers' front edges go hard, the round left to the normal map (rule 5) | 468 |
+| −1 | the knobs drop from 8 sides to 6 (rule 3) | 484 |
+| **0** | as built | **514** |
+| +1 | the burners go from 12 sides to 16 (rule 6) | 578 |
+| +2 | every round edge gets 4 steps (rule 5) | 998 |
+| +3 | the knobs and the handle bar go back to 12 sides (rule 3) | 1,082 |
+
+Every step is in range on every variant but one: wide open +3 is 1,520, *over*. Wide closed goes 694, 726, **774**, 870, 1,338, 1,482; European 432, 448, **478**, 542, 794, 878; early 480, 504, **534**, 598, 862, 946. Nothing is under 300.
+
+**The row lines.** Oven door top moves with the oven door and drawer; oven door bottom and drawer top with the drawer; toe kick top and drawer bottom stay, since the toe kick is a fixed 80 mm. On the early range the broiler door and drawer lines follow the leg height, which has no range. Its oven door top follows the height, whose 1.508 share has no range of its own, so it can't be dragged (finding: variant shares).
+
+## Range ends
+
+Each ranged size at both ends, one at a time, the rest as the freestanding range. Shares follow their base.
+
+| Size | Low | High |
+|---|---|---|
+| width | 500: fine | 1,020: fine |
+| height | 987: fine | 1,234: fine |
+| depth | 530: fine | 760: fine |
+| cooktop height | 830: fine | 940: fine |
+| oven door | 475: fine | 585: fine |
+| drawer | 119: fine | 174: fine |
+| window width | 305: fine | 533: fine |
+| edge round | 2: fine | 50: fine, 762 triangles |
+| door angle | 30: fine | 90: fine |
+
+The tool builds only the closed state at each end, so the door angle's ends change nothing there. `views.mjs` opened the door at 30, 60 and 90 (`door-angles.png`); each measures exactly.
 
 ## Guesses
 
-Each guess is the smallest one that let the build go on. The code marks them (`// guess 3`).
+Numbers carry over from the first round; settled ones are gone. The code marks each (`// guess 9`); step guesses are marked `// step guess:`.
 
 | # | What the spec didn't say | The guess |
 |---|---|---|
-| 1 | Which choice of a pick a variant gets when it fixes none | The first one listed: gas burners, four of them, knobs and a tall backguard, enameled |
-| 2 | The apartment's backguard and knobs, and the wide 40 inch's burner count. Only the prose says. | Apartment: low backguard, knobs along the front. Wide 40: six burners, no griddle. Both go by variant name. |
-| 3 | The gap round doors and drawers, and how the seam shows | 6 mm, with dark print on the face behind. The door edges are dark too, or the print is hidden behind the door below. |
-| 4 | Door and drawer thickness | 30 mm, laid on the front of the body |
-| 5 | The handle, and whether depth takes it in | A 6-sided bar 25 mm thick, 80% of the door's width, 30 mm off the door, 45 mm below its top, on two square posts. Depth includes it. Only oven doors get one: the drawer and broiler door have none. |
-| 6 | Whether the early range has an oven window. The block leaves the switch on. | No window when the era ends before 1950, from the prose's "early and cheap ones don't" |
-| 7 | The window's height | 45% of the door's height, one window on each oven door |
-| 8 | Which edges the edge round rounds, and how finely | Top and upright edges, three steps to a quarter circle. Bottom edges, doors and the inner sides of the early range's boxes stay sharp. |
-| 9 | How many knobs, their size and shape | One per burner, 45 mm across, 30 mm out, 8 sides. None for the oven. |
-| 10 | The backguard's thickness | 60 mm, the full width, flush with the back |
-| 11 | How the early range's boxes split the width, and whose left | Equal halves (the spec's Open line says so), oven box on the left as seen from the front |
-| 12 | The clock | A 90 mm face in the middle of the backguard, printed |
-| 13 | Heights of the parts the layout gives no size: toe kick, top strip, broiler door | What the oven door and drawer leave is split evenly between toe kick and top strip (about 122 mm each). The broiler door takes all that is left of the oven box (283 mm). |
-| 14 | How far the toe kick is recessed | 50 mm |
-| 15 | The legs | Four straight 50 mm square posts, flush with the outside of the whole range |
-| 16 | How big the burners are and where they sit | Two rows of equal cells on the box that cooks. Each burner 85% of its cell, at most 230 mm. |
-| 17 | What "set into the top" means, and what the cooktop height measures | The cooktop height is the flat top. Gas and coil burners sit in round wells 25 mm deep, with the grate or coil flush with the top. The glass top is one flat pane just above it. |
-| 18 | The burner designs, and which part "120 to 230 mm" measures | The whole burner: a square grate or round drip pan that wide. Gas ring half that, 18 mm tall. Coil a flat ring 84% of it. |
-| 19 | The grate's pattern | A see-through square with a frame and a cross, bars 14 mm wide |
-| 20 | The oven vent's size and place | A printed slot 300 mm long at the foot of the backguard, or at the back of the oven's own top |
-| 21 | The oven inside | A box 40 mm in from the door's edges, stopping 100 mm short of the back |
-| 22 | The racks | Two per oven, evenly spaced, see-through with thin bars. Built only when the door is open. |
-| 23 | The texture layout | Door fronts, body front and door insides across the top half; backguard, cooktop and oven inside below; sides, glass, small colors, grate and rack at the bottom, with gaps |
-| 24 | How far "oven door open" opens, and which doors | Flat, 90°. Both oven doors on the wide 40 inch. The broiler door stays shut. |
-| 25 | How far "crushed from the side" goes | The right side pushed in 20% of the width at mid height, the top corner dropped 4%, every grate and every other knob gone |
-| 26 | What "shattered" leaves | The window pane gone but for eight shards round its edge, showing the printed inside |
-| 27 | How glass is drawn | Dark and 55% solid over a printed inside |
-| 28 | Tints, art and where the badge goes | White enamel, black knobs and grates, pale metal handle. 25 mm letters on the backguard, or on the oven door when there is none. No model plate: the drawer never opens. |
+| 5 | The handle's posts, length and place | The shared 25 mm bar, 50 mm off (recipe), on two 20 mm posts, 80% of the door's width, its middle 45 mm below the door's top |
+| 9 | "One for the oven" when there are two ovens; the knobs' sides | One knob per oven door. 8 sides, between a thin rod's 6 and a main round part's 12. |
+| 11 | Whose left "oven box on the left" means | The viewer's, from the front |
+| 12 | The clock's face | Two printed hands |
+| 13 | Height of a door with no size (the early range's broiler door) | Doors with no size share what is left equally; the top keeps only the edge round's margin |
+| 16 | How big the burners are | 85% of their cell, at most 230 mm, 12 sides |
+| 17 | Heights within "up to about 30 mm" | Gas ring 18 mm, grate 25 mm; drip pan 8 mm, coil 12 mm |
+| 18 | The burner designs | Gas: a ring with a grate over it. Coil: a raised drip pan with the coil's flat ring just over it. Glass top: one pane with the rings printed. |
+| 19 | The grate's shape | An open see-through box standing on the top, its sides showing frame and cross as feet |
+| 20 | The vent slot's height, and the clear strip behind the burners on a top with no backguard | 16 mm tall; a 60 mm strip |
+| 21 | The oven's opening | One door thickness in from the door's edges (the recipe puts the inside one door thickness in from the outside) |
+| 23 | The texture's spots | In the recipe's order: door, front and backguard in the top half; shell and top next; inside, cavity, window and glass top below; small spots at the bottom |
+| 25 | How far "crushed from the side" goes | The right side pushed in, its edges cut to 30 cm or less so it can bend; every grate and every other knob gone. The early range's cast iron legs stay straight and move whole with the dented body. |
+| 26 | What "shattered" leaves | The pane gone but for eight shards round its edge; the printed inside shows |
+| 27 | How glass is drawn | Dark and partly see-through over a printed inside |
+| 28 | Brand letters | 25 mm tall, on the backguard, or on the oven door when there is none. Colors are the spec's first tints. |
+| 29 | Whether a printed fixed detail has a piece a click can find | Each leaves a marker: `oven vent` on the backguard, the cooktop or the body; `clock` on the backguard |
+
+Step guesses: the burners are the range's main round parts (rule 6); the knobs and the handle bar its small ones (rule 3). Going up, every round gets 4 steps, a quarter of the class's top count.
 
 ## What failed
 
-1. **The early range's oven window is wider than its oven door.** The window is 0.6 of the whole width, 610 mm. The oven box is half the width, so its door is 496 mm. The window is gone from my model only because of guess 6. The wide 40 inch lowers the ratio for its two doors; the early range doesn't.
-2. **The ranges don't fit together.** 8 of 32 corners have the cooktop above the top of the range. A backguard of none also drops the height to the cooktop height, which goes down to 830, below the height's own range.
-3. **Two variants go by name.** The apartment's low backguard and front knobs, and the wide 40 inch's six burners, are in "Why they differ" and not in the block. The early range's missing window and the clock rule are in the prose too; the build could work those out from the era and the backguard.
-4. **Nothing may stand above the European cooktop.** Its height equals its cooktop height, so grates that sit on top of it would break the height. I sank them into the top. They read well from above (`top-european-60-cm-closed.png`), but flat from a low angle.
-5. **Broken glass reads weakly.** The shards over the printed inside look like a pattern in the glass, not a hole (`damage-shattered.png`). On the early range "shattered" changes nothing at all, since it has no glass.
-6. **The early range's legs bend like rubber when crushed.** Nothing says what the legs are made of, and cast iron, one of the range's materials, doesn't bend (`damage-crushed.png`).
-7. **The open door moves the pivot.** The same range has a different center when its door is down.
+1. **The front strip has no room for knobs at 64 of 512 corners.** With the oven door and drawer at the top of their ranges and the edge round at 50, the strip left at the top of the front is 49 mm (cooktop 830) to 68 mm (cooktop 940). Less the 50 mm round, that is −1 to 18 mm, and a knob is 40. Only variants with knobs along the front need the strip, but the corners try every size.
+2. **The glass top is 284 triangles, under 300.** A guide, so not a real failure. Open, it is 304.
 
-Not tested: normal maps, looks, the painted and stainless finishes, colors by era, the griddle, a freestanding range with its backguard picked as none or low, six burners on the early range, and the other four damages.
+Smaller points:
+- **The clock and the knobs collide** (`clock-on.png`). On the freestanding range 5 knobs in equal cells put the middle one on the clock. On the wide range 8 knobs crowd a 127 mm clock. The apartment's clock, on a 115 mm backguard, sits apart.
+- **The drawer seam is faint** from the hero angle: the 40 mm oven door stands 20 mm proud of the 20 mm drawer front and hides the gap's dark print.
+- **The early range's height share, 1.508, is outside the height's range** [1.08, 1.35], and so is the European's 1.0. Neither has a range of its own.
+- **"Shattered" is built on the early range** though its block says `without: shattered`. It changes nothing there: no glass.
+- Broken glass reads better than last round: the shards make a star on the dark inside (`damage-shattered.png`).
 
-## The spec's open question about grates
+Not tested: normal maps, looks, the painted and stainless finishes as more than a tint, colors by era, the griddle, and the other four damages.
 
-"Whether see-through grates look too thin from above": with 14 mm bars (my guess) they don't. They read from above, at the hero angle and at 2 m, and as dark squares at 10 m. Narrower bars were not tried.
+## Since the first probe
 
-## The recipe page
+### Old guesses
 
-The [panel box recipe page](../../../library/docs/recipes/panel-box.md) is not one of the sources the probe rules list, so `build.js` doesn't use its numbers. It already answers many of the guesses above, with other values:
-
-| Guess | Mine | The recipe page |
+| Old # | About | Now |
 |---|---|---|
-| 3 gap | 6 mm | 4 mm |
-| 4 door thickness | 30 mm | 40 mm, drawer front 20 mm |
-| 5 handle stand-off | 30 mm of air behind a 25 mm bar | stands 50 mm off its door |
-| 7 window height | 45% of the door | half the door |
-| 10 backguard thickness | 60 mm | 0.1 of the depth (73 mm) |
-| 13 and 14 toe kick | about 122 mm, 50 mm back | 80 mm, back half its height, at most 50 mm |
-| 15 legs | 50 mm | 40 mm |
-| 22 racks | two | about one every 300 mm |
+| 1 | Which pick a variant gets | **Settled:** the first listed (template) |
+| 2 | The apartment's and wide range's choices | **Settled:** in their blocks |
+| 3 | Gap round doors, seam print | **Settled:** 4 mm, dark print behind, door edges darkened (recipe) |
+| 4 | Door and drawer thickness | **Settled:** 40 and 20 (recipe) |
+| 5 | The handle | **Partly:** 50 mm off, 25 mm bar. Posts, length and place open (5). |
+| 6 | The early range's window | **Settled:** `without: door window` |
+| 7 | Window height | **Settled:** half the door (recipe) |
+| 8 | Which edges round, how finely | **Settled:** recipe step 3 |
+| 9 | Knobs | **Partly:** one per burner and one for the oven, 40 mm (shared). Two ovens and sides open (9). |
+| 10 | Backguard thickness | **Settled:** 0.1 of the depth (recipe) |
+| 11 | The early range's boxes | **Partly:** oven box on the left, the taller. Whose left is open (11). |
+| 12 | The clock | **Mostly:** a switch, half the backguard's height across. Hands open (12). |
+| 13 | Toe kick, top strip, broiler door | **Mostly:** toe kick 80 mm (recipe). The broiler door's height open (13). |
+| 14 | Toe kick recess | **Settled:** half its height, at most 50 (recipe) |
+| 15 | Legs | **Settled:** 40 mm square where the join puts them (recipe); named `leg 1` to `leg 4` |
+| 16 | Burner size and place | **Partly:** equal cells (recipe). Size open (16). |
+| 17 | "Set into the top", what the cooktop height measures | **Mostly:** burners stand on the top, up to about 30 mm, and the height doesn't count them. Heights open (17). |
+| 18, 19 | Burner designs, grate | **Open** (18, 19) |
+| 20 | The vent | **Mostly:** a printed slot 0.4 of the width. Its height open (20). |
+| 21 | The oven inside | **Mostly:** one door thickness in (recipe). The opening open (21). |
+| 22 | The racks | **Settled:** one per 300 mm (recipe) |
+| 23 | Texture layout | **Partly:** the recipe's order. Spots open (23). |
+| 24 | How far the door opens | **Settled:** door angle, 30 to 90 degrees |
+| 25 to 28 | Crushed, shattered, glass, tints | **Partly:** cast iron legs don't bend; tints have defaults (25 to 28) |
 
-It matches mine on: depth taking in the handle, the handle across the top of a drop-down door, which edges are rounded and in how many steps, equal cells for burners, dark print behind the gaps, and drop-down doors falling flat. I had seen the page, so don't count those as independent guesses.
+### Old failures
 
-It doesn't answer burner and grate designs, which picks a variant gets, knob count and size, the clock, the vent or how far damage goes. The spec itself leans on it once, for "the plain strip the recipe leaves at the top of the front".
+| Old # | Failure | Now |
+|---|---|---|
+| 1 | Early window wider than its door | **Fixed:** no window |
+| 2 | Cooktop above the height at 8 corners | **Fixed:** height is a share of the cooktop height. A new strip failure took its place (failure 1). |
+| 3 | Two variants by name | **Fixed:** their choices are in their blocks |
+| 4 | Nothing may stand above the European cooktop | **Fixed:** the height doesn't count grates |
+| 5 | Broken glass reads weakly | **Better** with 4 mm gaps and the shards on a darker inside |
+| 6 | Legs bend like rubber | **Fixed:** cast iron doesn't bend (spec); they move whole |
+| 7 | The open door moves the pivot | **Settled:** measured closed (map part 3) |
+
+### New with the revision, and the agreed answers
+
+| Change | How it landed |
+|---|---|
+| Row lines drag with the new ranges | Oven door top moves with oven door and drawer; oven door bottom and drawer top with drawer. See "The row lines" above. |
+| The legs are `leg 1` to `leg 4` | Four meshes, found through the size `leg height` |
+| Rounds at step 0 follow the recipe | The 6 mm edge round is one bevel. 10 mm and up take 3 steps, a quarter of 12; the 50 mm end is 762 triangles. |
+| A moved piece prints over its part | No step moves a piece. The printed vent and clock leave markers on their parts (guess 29). |
+| Counts going up and down by part | Burners are main round parts, 12 to 16. Knobs and the bar are small: knobs down to 6, both back up to 12. |
+| Small objects take 10 to 16 sides | Nothing on the range is a small object |
+| "In the texture" at every step | 0 new texels on every step of every model |
+| Named parts for picks and switches | The glass top takes its option's words, `a smooth glass top`; the clock its switch's, `clock`; the legs keep their names through their size |
+| Door angle in degrees | Read as degrees, measured back as the angle of the oven door's up vector |
+| Clock is a switch | Off unless asked; turned on in `views.mjs` |
+| `without` drops sizes | `window width` and `clock` are deleted on the early range; `resolve` keeps them |
 
 ## What the spec could add
 
-Each says where it belongs, using the map's "How we keep it clean" table. These are suggestions for the owner; the probe changed nothing in the library or the tools.
+Suggestions for the owner; the probe changed nothing in the library.
 
 | # | Suggestion | Goes to |
 |---|---|---|
-| 1 | Put the variants' own choices in the block: apartment `backguard: low strip` and `knobs: along the front`; wide 40 inch `burner count: six in two rows`; early `without: [oven window, clock]`. Say what a variant gets when it fixes no pick. | The spec; the default rule in the template |
-| 2 | Make the height's range start at the cooktop height, like `[cooktop height, 1270]`, and give the least height of a backguard, with and without a clock | The spec |
-| 3 | Give the early range its own window size, or drop its window | The spec |
-| 4 | Say whether grates stand above the cooktop height or sit in the top, and whether a range's height counts them | The spec |
-| 5 | Let probes read the spec's recipe page, since the map says a spec and its recipe are the generator. It would settle most of guesses 3 to 15. | The probes README (build manager) |
-| 6 | How many knobs, and whether the oven has one; the clock's and vent's sizes | The spec |
-| 7 | Say which part of a burner "120 to 230 mm" measures, and add grates to the see-through panels | Shared lists, shared details; map part 3 |
-| 8 | Say what the early range's legs are made of, and which parts are cast iron | The spec |
-| 9 | A knob size and a handle's size in the shared details (the knob's 30 to 65 mm is a range with no default) | Shared lists |
-| 10 | Say what shows behind a broken window, and that shattered needs glass | Shared lists, damage shapes; the spec's Goes together |
-| 11 | Say that pivot and outline sizes are measured with doors shut | Map part 3 |
-| 12 | The seam round a door needs more than dark print behind the gap when the door stands proud: darken the door's edges too | The panel box recipe |
-| 13 | One line per damage shape on how far it goes | Shared lists, damage shapes |
-| 14 | `read-spec.mjs` looks for the words "twice the triangles" and the shared lists now say "twice the top of their class's triangle range", so every `spec.json` gets a damage factor of 1 | Probe tools |
-| 15 | The sheets put rows 0.16 m apart, so big objects overlap. Space rows by the models' depth. | Probe tools |
-| 16 | `near.png` is a 480 × 360 crop, but a range is 710 px tall at 2 m. Size the crop to the object. | Probe tools |
-| 17 | `resolve` doesn't return a variant's changes to `layout` or the `recipe` line, so each build merges them itself | Probe tools |
-| 18 | Let a view pass picks like the cooktop to `build`, so every pick can be shot. `views.mjs` here does it by hand. | Probe tools |
+| 1 | Give each variant's changed height share its own range, as the template asks. 1.0 and 1.508 are outside the object's [1.08, 1.35]. | The spec |
+| 2 | Give the wide range's window share 0.3 its own range; it is under the object's 0.4 | The spec |
+| 3 | Make room for front knobs: cap the edge round where knobs go along the front, or say the strip's least height, or let the knobs sit lower | The spec |
+| 4 | Say where the knobs go round the clock: split either side, or the clock above the row | The spec |
+| 5 | Say "one for each oven" or "one for the oven" on the wide range | The spec |
+| 6 | Drop the "a" from "a smooth glass top", since the option's words become the part's name | The spec |
+| 7 | Give the grate's shape and the burner parts' heights within "up to about 30 mm", and the vent slot's height | The spec, or shared details |
+| 8 | Write the crushed numbers in the shared lists for large boxes too: they read as written for cans | Shared lists, damage shapes |
+| 9 | Say what a glass top that falls under 300 should do, or accept it | The spec |
 
-The first two would fix the failed variants and the worst range corners.
+## Tool suggestions
+
+1. Range ends and corners build only the first state, so the door angle's ends never open a door. `views.mjs` does it.
+2. A switch starts off, so no tool build ever turns on the clock. `views.mjs` does it.
+3. `resolve` keeps a variant's `without` sizes and lists its switches as on; the build deletes and checks them itself.
+4. `run.mjs` builds every damage on every variant, even one the block takes away (`without: shattered` on the early range).
+5. The summary line's "in range" counts the first variant only. The wide range open is over at +3.
+
+Fixed in this round: `rangeOf` read only the object's size, so a variant's own share and range were lost. It now takes the variant's.

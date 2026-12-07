@@ -1,19 +1,26 @@
 // Probe: beer bottle, fifth round. Builds every variant and state, the four closures, and all five damages from spec.json,
 // and measures them back. Built only from the spec, the shared lists, the map's rules, the recipe page, and the bottle cap's
 // spec, which this spec names for its crown cap. Each "guess N" is explained in report.md.
-import { THREE, mm, resolve, spin, along, finish, points, canvasTexture, upright, nameParts, point, detailAt, smoother } from "../tools/probe.js";
+import { THREE, mm, resolve, spin, along, finish, points, canvasTexture, upright, nameParts, point, detailAt, smoother, curveAt } from "../tools/probe.js";
 
 export const damages = ["snapped", "shattered", "chipped", "cracked", "shot"];   // every damage the block lists
 export const brokenSpot = [0.8, 0.04, 0.86, 0.1];   // the layout's spot for broken edges, which the map lets damage use
 export const showcase = ["longneck 12 oz", "stubby", "bomber 22 oz", "forty 40 oz", "belgian 750 ml"];   // single views of all five
 
-// Triangle steps, in the shared lists' order. A small object has one side count, 12, so rule 6 has nothing to take or give. The 8
-// outer rings are named in the spec and the label rings hold label edges, so rule 2 drops none of them. Rule 1 and rule 3 would
-// only touch the closures (cap, cork), which count apart, so they change no count here. The foot is already one bevel, between
-// two named rings, so rule 5 can't take it to a hard edge.
+// Triangle steps, in the shared lists' order. The 8 outer rings are named in the spec and the label rings hold label edges, so
+// rule 2 drops none of them. Rule 1 and rule 3 would only touch the closures (cap, cork, wax), which take no steps (shared lists,
+// agreed 2026-12-06). The foot is already one bevel, between two named rings, so rule 5 can't take it to a hard edge. The labels'
+// plain backs count as inside (agreed 2026-12-06), but each has only its two edge rings, so rule 4 has none of theirs to drop.
+// Small objects take 10 to 16 sides (shared lists, agreed 2026-12-06), so rule 6 takes the bottle to 10 and, going up, to 16 in
+// one step.
+export const AS_BUILT_SIDES = 12;   // guess 33: the model as built keeps 12 sides, the count before the class had a range
 export const ladder = {
-  down: [{ rule: 4, what: "the inside drops its shoulder middle ring, running straight from the body's top to the neck's base", set: { innerMid: false } }],
+  down: [
+    { rule: 4, what: "the inside drops its shoulder middle ring, running straight from the body's top to the neck's base", set: { innerMid: false } },
+    { rule: 6, what: "the bottle drops from 12 sides to 10, the small class's lowest", set: { sides: 10 } },
+  ],
   up: [
+    { rule: 6, what: "the bottle goes from 12 sides to 16, the small class's top", set: { sides: 16 } },
     { rule: 5, what: "the foot's round gets a ring at its middle", set: { roundFoot: true } },
     { rule: 2, what: "the shoulder's curve gets a ring each side of its middle", set: { smoothShoulder: true } },
   ],
@@ -32,19 +39,19 @@ const inset = ([u0, v0, u1, v1], by = 0.01) => [u0 + by, v0 + by, u1 - by, v1 - 
 // The profiles' rings, in mm. The spec lists them: foot's edge, body's bottom, body's top, shoulder's middle,
 // neck's base, neck's top, lip's underside, lip's top.
 // `curve` places the shoulder's middle ring by the recipe's step 2, for outline editing: out from a straight cone (0) to the
-// body's radius (1), up from the body's top (0) to the neck's base (1). Left out, it sits where guess 2 puts it.
+// body's radius (1), up from the body's top (0) to the neck's base (1). Left out, it sits where guess 2 puts it. A drag stops at
+// about 0.8 out, or at guess 2's place when that is further out (the recipe, agreed 2026-12-06).
 function profile(s, shoulder, curve) {
   const R = s["body diameter"] / 2, H = s.height, w = s["glass wall"], FOOT = s["foot radius"];   // the spec: the foot reaches this far up and in
   const bodyTop = s["body height"], neckBaseY = bodyTop + s["shoulder length"], lipY = H - s["finish height"];
   const rBase = s["neck base width"] / 2, rTop = s["neck top width"] / 2, rFin = s["finish diameter"] / 2;
-  const up = Math.min(Math.max(curve?.up ?? MID_UP, 0.05), 0.95), rLine = R + (rBase - R) * up;   // stays between its neighbors' heights
-  const out = Math.min(Math.max(curve?.out ?? (rBase + (R - rBase) * BULGE[shoulder] - rLine) / (R - rLine), 0), 1);
-  const midY = bodyTop + s["shoulder length"] * up, rMid = rLine + (R - rLine) * out;
+  const mid = curveAt([R, bodyTop], [rBase, neckBaseY], curve, [rBase + (R - rBase) * BULGE[shoulder], bodyTop + s["shoulder length"] * MID_UP]);
+  const [rMid, midY] = mid.at;   // stays between its neighbors' heights
   const wall = [[R - FOOT, 0], [R, FOOT], [R, bodyTop], [rMid, midY], [rBase, neckBaseY], [rTop, lipY]];   // guess 1: the foot's curve is one slanted band, smooth shaded
   const lip = [[rTop, lipY], [rFin, lipY], [rFin, H]];   // the spec: the lip's underside is a flat ledge out from the neck's top
   // guess 4: the inside is the same rings one wall in, measured sideways. The base is one wall thick, with the same round. The bore runs straight up through the lip.
   const inner = [[rTop - w, H], [rTop - w, lipY], [rBase - w, neckBaseY], [rMid - w, midY], [R - w, bodyTop], [R - w, w + FOOT], [R - w - FOOT, w]];
-  return { R, H, w, FOOT, rBase, rTop, rFin, bodyTop, neckBaseY, midY, rMid, lipY, wall, lip, inner, out, up };
+  return { R, H, w, FOOT, rBase, rTop, rFin, bodyTop, neckBaseY, midY, rMid, lipY, wall, lip, inner, curve: mid.curve };
 }
 
 // The radius of a profile at height y, on whichever segment crosses it.
@@ -101,7 +108,11 @@ function buildModel(spec, { variant, state = "sealed", damage = null, sizes: pic
   const r = resolve(facts, variant, picks, { picks: chosen, switches: flipped }), s = r.sizes;
   const named = [];
   const cls = spec.classes[variant]?.class ?? "small";
-  const sides = spec.shared.classTable[cls].sides[0];   // one side count from foot to top (shared lists)
+  // One side count from foot to top (shared lists), 10 to 16 for a small object. A closure takes no steps (shared lists, agreed
+  // 2026-12-06), so the cap, the foil over it and the wax keep the count as built. guess 34: the cap's spec says it takes the
+  // bottle's side count so its corners meet the lip's; under a step they no longer do, by under half a mm.
+  const [loSides, hiSides] = [spec.shared.classTable[cls].sides[0], spec.shared.classTable[cls].sides.at(-1)];
+  const sides = Math.min(Math.max(detail.sides ?? AS_BUILT_SIDES, loSides), hiSides), closureSides = AS_BUILT_SIDES;
   const shoulder = r.picks.shoulder;
   if (!shoulder) named.push(`${variant}: no shoulder pick in its block`);
   const p = profile(s, shoulder ?? "rounded", curves["shoulder middle"]), w = p.w, L = LAYOUT;
@@ -127,7 +138,10 @@ function buildModel(spec, { variant, state = "sealed", damage = null, sizes: pic
   // ---- Glass ----
   const glass = [], opaque = [];
   const add = (list, name, prof, uv, opts, smooth, n = sides) => { const g = spin(M(prof), n, uv, opts); g.name = name; g.userData.smooth = smooth; list.push(g); return g; };
-  add(glass, "base", [[0, 0], p.wall[0]], { polar: L.base });
+  // A flat disc's print is laid out for the 12-sided model. At another side count its corners would reach other texels, so its
+  // print shrinks to fit inside the 12-sided outline: the texture layout never changes for a step (shared lists).
+  const disc = ([cu, cv, rad]) => ({ polar: [cu, cv, sides === AS_BUILT_SIDES ? rad : rad * Math.cos(Math.PI / AS_BUILT_SIDES)] });
+  add(glass, "base", [[0, 0], p.wall[0]], disc(L.base));
   // The outer wall, with a ring put in at every edge: the labels' (the shared lists: their top and bottom edges are rings added
   // for the label), the foil's and wax's, and a break's. Rings on straight stretches keep every point's place on the texture.
   // Snapped: the spec breaks it round the shoulder's middle. Shattered: guess 13: the base is the body up to a quarter of its height.
@@ -192,7 +206,7 @@ function buildModel(spec, { variant, state = "sealed", damage = null, sizes: pic
   const inFr = fractionsLike(innerP, innerP0);
   const ki = cutY != null ? innerP.findIndex(([, y]) => y === cutY) : coverY != null ? innerP.findIndex(([, y]) => y === coverY) : 0;
   const innerG = add(glass, "inside", innerP.slice(ki), { rect: L.inner }, { fractions: inFr.slice(ki) }, "inside");
-  add(glass, "inside base", [p.inner.at(-1), [0, p.inner.at(-1)[1]]], { polar: L.innerBase });
+  add(glass, "inside base", [p.inner.at(-1), [0, p.inner.at(-1)[1]]], disc(L.innerBase));
   if (broken) {
     // The spec, for snapped: points alternate above and below the ring, each between a sixth and a third of the shoulder's length
     // from it, no two the same. guess 13: shattered follows the same rule, on the base's height in place of the shoulder's length.
@@ -224,14 +238,14 @@ function buildModel(spec, { variant, state = "sealed", damage = null, sizes: pic
   // The cap's spec: on a bottle it takes the bottle's side count, so its corners meet the lip's.
   if (cap && how === "sealed" && closure === "crown cap") {
     const c = capProfile(cap, p.H, s["finish diameter"]);
-    add(opaque, "cap", c.side, { rect: L.capSide });
-    add(opaque, "cap", [c.side.at(-1), [0, c.topY]], { polar: L.capTop });
+    add(opaque, "cap", c.side, { rect: L.capSide }, undefined, undefined, closureSides);
+    add(opaque, "cap", [c.side.at(-1), [0, c.topY]], { polar: L.capTop }, undefined, undefined, closureSides);
   }
   if (cap && how === "sealed" && foil) {
     // The spec: over the top the foil is the cap's faces, and it covers the lip. guess 24: from the neck's top it runs flat out
     // under the cap's skirt edge, then over the cap.
     const c = capProfile(cap, p.H, s["finish diameter"]);
-    add(opaque, "foil cap", [[p.rTop, p.lipY], ...c.side, [0, c.topY]], { rect: L.foilCap });
+    add(opaque, "foil cap", [[p.rTop, p.lipY], ...c.side, [0, c.topY]], { rect: L.foilCap }, undefined, undefined, closureSides);
   }
   if (closure === "cork" && how === "sealed") {
     // The spec: in the bore to the cork depth, its top flat on the lip and rounded over, widest a little under halfway up, the cage
@@ -245,25 +259,25 @@ function buildModel(spec, { variant, state = "sealed", damage = null, sizes: pic
   let waxG = null;
   if (wax) {
     // The spec: the neck's own faces pushed out by the wax thickness, down to the wax reach, with drips in the outline.
-    const rN = (y) => radiusAt(p.wall, y);
+    const rN = (y) => radiusAt(p.wall, y), cs = closureSides;   // a closure takes no steps
     // guess 30: to stay under a closure's 100 triangles the wax runs from the neck straight out to the lip's underside, with no
     // ring at the neck's top; the lip still shows as a ring (84 triangles).
-    if (how === "sealed") waxG = add(opaque, "wax", [[rN(waxY), waxY], [rN(waxY) + t, waxY], [p.rFin + t, p.lipY - t], [p.rFin + t, p.H + t], [0, p.H + t]], { rect: L.wax });
+    if (how === "sealed") waxG = add(opaque, "wax", [[rN(waxY), waxY], [rN(waxY) + t, waxY], [p.rFin + t, p.lipY - t], [p.rFin + t, p.H + t], [0, p.H + t]], { rect: L.wax }, undefined, undefined, cs);
     else {
       // The spec: cracked off 1 to 4 mm under the lip's underside, with a jagged top edge in the outline, the glass kept under it.
       const topW = p.lipY;
-      waxG = add(opaque, "wax", [[rN(waxY), waxY], [rN(waxY) + t, waxY], [p.rTop + t, topW], [p.rTop, topW]], { rect: L.wax });
+      waxG = add(opaque, "wax", [[rN(waxY), waxY], [rN(waxY) + t, waxY], [p.rTop + t, topW], [p.rTop, topW]], { rect: L.wax }, undefined, undefined, cs);
       const pos = waxG.attributes.position;
-      for (let j = 0; j <= sides; j++) {
-        const y = topW - (1 + 3 * spread(j % sides, sides) * (j % 2 ? 1 : 0.5)), a = (j / sides - 0.5) * Math.PI * 2;
-        [[2, t], [3, 0]].forEach(([ring, out]) => { const rad = rN(y) + out; pos.setXYZ(ring * (sides + 1) + j, mm(rad * Math.sin(a)), mm(y), mm(rad * Math.cos(a))); });
+      for (let j = 0; j <= cs; j++) {
+        const y = topW - (1 + 3 * spread(j % cs, cs) * (j % 2 ? 1 : 0.5)), a = (j / cs - 0.5) * Math.PI * 2;
+        [[2, t], [3, 0]].forEach(([ring, out]) => { const rad = rN(y) + out; pos.setXYZ(ring * (cs + 1) + j, mm(rad * Math.sin(a)), mm(y), mm(rad * Math.cos(a))); });
       }
     }
     // The drips: the wax's bottom edge pulled down the neck at a few sides, never past the neck's base or the neck label's top.
     const floor = Math.max(p.neckBaseY, neckBand ? neckBand[1] : -Infinity), pos = waxG.attributes.position;
     for (const [j0, share] of DRIPS) for (const j of [j0, j0 + 1]) {   // both corners of one side
-      const y = Math.max(waxY - s["drip length"] * share, floor), a = (j / sides - 0.5) * Math.PI * 2;
-      for (const jj of j % sides === 0 ? [0, sides] : [j]) [[0, 0], [1, t]].forEach(([ring, out]) => { const rad = rN(y) + out; pos.setXYZ(ring * (sides + 1) + jj, mm(rad * Math.sin(a)), mm(y), mm(rad * Math.cos(a))); });
+      const y = Math.max(waxY - s["drip length"] * share, floor), a = (j / cs - 0.5) * Math.PI * 2;
+      for (const jj of j % cs === 0 ? [0, cs] : [j]) [[0, 0], [1, t]].forEach(([ring, out]) => { const rad = rN(y) + out; pos.setXYZ(ring * (cs + 1) + jj, mm(rad * Math.sin(a)), mm(y), mm(rad * Math.cos(a))); });
     }
   }
   finish(opaque);
@@ -287,7 +301,7 @@ function buildModel(spec, { variant, state = "sealed", damage = null, sizes: pic
   const ring = (id, mesh, [rad, y], extra) => point(id, mesh, "ring", [0, mm(y), mm(rad)], extra);
   group.userData.points = [
     ring("foot edge", "glass", [p.R - p.FOOT, 0]), ring("body bottom", "glass", [p.R, p.FOOT]), ring("body top", "glass", [p.R, p.bodyTop]),
-    ring("shoulder middle", "glass", [p.rMid, p.midY], { curve: { out: +p.out.toFixed(3), up: +p.up.toFixed(3) } }),
+    ring("shoulder middle", "glass", [p.rMid, p.midY], { curve: p.curve }),
     ring("neck base", "glass", [p.rBase, p.neckBaseY]), ring("neck top", "glass", [p.rTop, p.lipY]),
     ring("lip underside", "lip", [p.rFin, p.lipY]), ring("lip top", "lip", [p.rFin, p.H]),
   ];
@@ -306,7 +320,7 @@ function buildModel(spec, { variant, state = "sealed", damage = null, sizes: pic
   if (foil) want["foil reach"] = p.H - foilY; else delete want["foil reach"];
   if (wax) { want["wax reach"] = p.H - waxY; want["drip length"] = Math.min(s["drip length"], waxY - Math.max(p.neckBaseY, neckBand ? neckBand[1] : -Infinity)); }
   else for (const k of ["wax reach", "wax thickness", "drip length"]) delete want[k];
-  return { group, canvas, texSize, named, sides, shoulderRings: detail.smoothShoulder ? 3 : 1, corkSides: spec.shared.classTable.tiny.sides.at(-1), capSheet: cap?.sheet, material: r.material, sizes: want, frontUV: [0.5, 0.78], frontMesh: "label", shoulder, closure };
+  return { group, canvas, texSize, named, sides, closureSides, shoulderRings: detail.smoothShoulder ? 3 : 1, corkSides: spec.shared.classTable.tiny.sides.at(-1), capSheet: cap?.sheet, material: r.material, sizes: want, frontUV: [0.5, 0.78], frontMesh: "label", shoulder, closure };
 }
 
 // A profile with a ring at height y, put in on whichever segment crosses it (none if one is already there).

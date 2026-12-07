@@ -7,10 +7,7 @@
         "size": "body diameter",
         "end": "low",
         "value": 50,
-        "problems": [
-          "the neck top is wider than the body",
-          "the rim stands out past the body, so the body is not the widest point"
-        ],
+        "problems": [],
         "triangles": 244,
         "trianglesPass": true
       },
@@ -41,13 +38,9 @@
       {
         "size": "neck height",
         "end": "low",
-        "value": 0,
-        "problems": [
-          "neck top diameter measures 66 mm at the corners, not 52",
-          "rim width measures -4 mm, not 3",
-          "no neck height to narrow in: the can steps in on a flat ledge"
-        ],
-        "triangles": 196,
+        "value": 8,
+        "problems": [],
+        "triangles": 244,
         "trianglesPass": true
       },
       {
@@ -61,7 +54,7 @@
       {
         "size": "neck top diameter",
         "end": "low",
-        "value": 48,
+        "value": 48.84,
         "problems": [],
         "triangles": 244,
         "trianglesPass": true
@@ -69,10 +62,8 @@
       {
         "size": "neck top diameter",
         "end": "high",
-        "value": 66,
-        "problems": [
-          "the rim stands out past the body, so the body is not the widest point"
-        ],
+        "value": 58.08,
+        "problems": [],
         "triangles": 244,
         "trianglesPass": true
       },
@@ -95,7 +86,7 @@
       {
         "size": "tab length",
         "end": "low",
-        "value": 22,
+        "value": 21.9,
         "problems": [],
         "triangles": 244,
         "trianglesPass": true
@@ -103,7 +94,7 @@
       {
         "size": "tab length",
         "end": "high",
-        "value": 25,
+        "value": 25.03,
         "problems": [],
         "triangles": 244,
         "trianglesPass": true
@@ -111,7 +102,7 @@
       {
         "size": "tab width",
         "end": "low",
-        "value": 15,
+        "value": 15.12,
         "problems": [],
         "triangles": 244,
         "trianglesPass": true
@@ -119,7 +110,7 @@
       {
         "size": "tab width",
         "end": "high",
-        "value": 19,
+        "value": 19.29,
         "problems": [],
         "triangles": 244,
         "trianglesPass": true
@@ -127,7 +118,7 @@
       {
         "size": "opening width",
         "end": "low",
-        "value": 20,
+        "value": 19.81,
         "problems": [],
         "triangles": 244,
         "trianglesPass": true
@@ -135,7 +126,7 @@
       {
         "size": "opening width",
         "end": "high",
-        "value": 25,
+        "value": 25.03,
         "problems": [],
         "triangles": 244,
         "trianglesPass": true
@@ -145,306 +136,6 @@
   "picked": [
     {
       "pick": "lid design",
-      "option": "small oval opening",
-      "variant": "standard 12 oz",
-      "state": "sealed",
-      "material": "aluminum",
-      "budget": {
-        "class": "small",
-        "glass": 1,
-        "lo": 100,
-        "hi": 300,
-        "texture": 512,
-        "judgedAt": 0.6
-      },
-      "triangles": 244,
-      "trianglesPass": true,
-      "texture": 512,
-      "texturePass": true,
-      "materials": 1,
-      "materialNames": [
-        "aluminum"
-      ],
-      "pivot": {
-        "minY": 0,
-        "centerX": 0,
-        "centerZ": 0
-      },
-      "front": {
-        "x": 0,
-        "z": 33,
-        "pass": true
-      },
-      "sizes": {
-        "rows": [
-          {
-            "name": "height",
-            "want": 122,
-            "got": 122,
-            "pass": true
-          },
-          {
-            "name": "body diameter",
-            "want": 66,
-            "corners": 66,
-            "flats": 63.75,
-            "passCorners": true,
-            "passFlats": false
-          },
-          {
-            "name": "neck top diameter",
-            "want": 52,
-            "corners": 52,
-            "flats": 50.23,
-            "passCorners": true,
-            "passFlats": false
-          },
-          {
-            "name": "neck height",
-            "want": 18,
-            "got": 18,
-            "pass": true
-          },
-          {
-            "name": "rim width",
-            "want": 3,
-            "got": 3,
-            "pass": true,
-            "part": "rim, at the corners"
-          },
-          {
-            "name": "lid below rim",
-            "want": 6,
-            "got": 6,
-            "pass": true
-          },
-          {
-            "name": "foot diameter",
-            "want": 48.18,
-            "corners": 48.18,
-            "flats": 46.54,
-            "passCorners": true,
-            "passFlats": false
-          },
-          {
-            "name": "foot rise",
-            "want": 9.9,
-            "got": 9.9,
-            "pass": true
-          },
-          {
-            "name": "dome depth",
-            "want": 10.56,
-            "got": 10.56,
-            "pass": true
-          },
-          {
-            "name": "tab length",
-            "want": 25,
-            "got": 25,
-            "pass": true,
-            "part": "tab"
-          },
-          {
-            "name": "tab width",
-            "want": 16,
-            "got": 16,
-            "pass": true,
-            "part": "tab"
-          },
-          {
-            "name": "opening width",
-            "want": 22,
-            "got": 22,
-            "pass": true,
-            "part": "printed"
-          },
-          {
-            "name": "opening length",
-            "want": 19,
-            "got": 19,
-            "pass": true,
-            "part": "printed"
-          }
-        ],
-        "notMeasured": []
-      },
-      "named": [],
-      "parts": [
-        "bottom 36",
-        "foot 48",
-        "body 24",
-        "shoulder 48",
-        "rim 72",
-        "lid 12",
-        "tab 4"
-      ],
-      "namedParts": {
-        "parts": [
-          "body",
-          "lid (by its size)",
-          "stay tab"
-        ],
-        "unknown": [],
-        "linkedOnly": [
-          "lid: size"
-        ],
-        "unnamed": [],
-        "pass": true
-      }
-    },
-    {
-      "pick": "lid design",
-      "option": "small oval opening",
-      "variant": "standard 12 oz",
-      "state": "opened",
-      "material": "aluminum",
-      "budget": {
-        "class": "small",
-        "glass": 1,
-        "lo": 100,
-        "hi": 300,
-        "texture": 512,
-        "judgedAt": 0.6
-      },
-      "triangles": 244,
-      "trianglesPass": true,
-      "texture": 512,
-      "texturePass": true,
-      "materials": 1,
-      "materialNames": [
-        "aluminum"
-      ],
-      "pivot": {
-        "minY": 0,
-        "centerX": 0,
-        "centerZ": 0
-      },
-      "front": {
-        "x": 0,
-        "z": 33,
-        "pass": true
-      },
-      "sizes": {
-        "rows": [
-          {
-            "name": "height",
-            "want": 122,
-            "got": 122,
-            "pass": true
-          },
-          {
-            "name": "body diameter",
-            "want": 66,
-            "corners": 66,
-            "flats": 63.75,
-            "passCorners": true,
-            "passFlats": false
-          },
-          {
-            "name": "neck top diameter",
-            "want": 52,
-            "corners": 52,
-            "flats": 50.23,
-            "passCorners": true,
-            "passFlats": false
-          },
-          {
-            "name": "neck height",
-            "want": 18,
-            "got": 18,
-            "pass": true
-          },
-          {
-            "name": "rim width",
-            "want": 3,
-            "got": 3,
-            "pass": true,
-            "part": "rim, at the corners"
-          },
-          {
-            "name": "lid below rim",
-            "want": 6,
-            "got": 6,
-            "pass": true
-          },
-          {
-            "name": "foot diameter",
-            "want": 48.18,
-            "corners": 48.18,
-            "flats": 46.54,
-            "passCorners": true,
-            "passFlats": false
-          },
-          {
-            "name": "foot rise",
-            "want": 9.9,
-            "got": 9.9,
-            "pass": true
-          },
-          {
-            "name": "dome depth",
-            "want": 10.56,
-            "got": 10.56,
-            "pass": true
-          },
-          {
-            "name": "tab length",
-            "want": 25,
-            "got": 25,
-            "pass": true,
-            "part": "tab"
-          },
-          {
-            "name": "tab width",
-            "want": 16,
-            "got": 16,
-            "pass": true,
-            "part": "tab"
-          },
-          {
-            "name": "opening width",
-            "want": 22,
-            "got": 22,
-            "pass": true,
-            "part": "printed"
-          },
-          {
-            "name": "opening length",
-            "want": 19,
-            "got": 19,
-            "pass": true,
-            "part": "printed"
-          }
-        ],
-        "notMeasured": []
-      },
-      "named": [],
-      "parts": [
-        "bottom 36",
-        "foot 48",
-        "body 24",
-        "shoulder 48",
-        "rim 72",
-        "lid 12",
-        "tab 4"
-      ],
-      "namedParts": {
-        "parts": [
-          "body",
-          "lid (by its size)",
-          "stay tab"
-        ],
-        "unknown": [],
-        "linkedOnly": [
-          "lid: size"
-        ],
-        "unnamed": [],
-        "pass": true
-      }
-    },
-    {
-      "pick": "lid design",
       "option": "teardrop opening",
       "variant": "standard 12 oz",
       "state": "sealed",
@@ -493,9 +184,9 @@
           },
           {
             "name": "neck top diameter",
-            "want": 52,
-            "corners": 52,
-            "flats": 50.23,
+            "want": 52.14,
+            "corners": 52.14,
+            "flats": 50.36,
             "passCorners": true,
             "passFlats": false
           },
@@ -511,6 +202,13 @@
             "got": 3,
             "pass": true,
             "part": "rim, at the corners"
+          },
+          {
+            "name": "rim height",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "rim"
           },
           {
             "name": "lid below rim",
@@ -540,29 +238,29 @@
           },
           {
             "name": "tab length",
-            "want": 25,
-            "got": 25,
+            "want": 25.0272,
+            "got": 25.03,
             "pass": true,
             "part": "tab"
           },
           {
             "name": "tab width",
-            "want": 16,
-            "got": 16,
+            "want": 16.1634,
+            "got": 16.16,
             "pass": true,
             "part": "tab"
           },
           {
             "name": "opening width",
-            "want": 22,
-            "got": 22,
+            "want": 21.898799999999998,
+            "got": 21.9,
             "pass": true,
             "part": "printed"
           },
           {
             "name": "opening length",
-            "want": 19,
-            "got": 19,
+            "want": 19.2918,
+            "got": 19.29,
             "pass": true,
             "part": "printed"
           }
@@ -577,18 +275,18 @@
         "shoulder 48",
         "rim 72",
         "lid 12",
-        "tab 4"
+        "tab 4",
+        "opening 0"
       ],
       "namedParts": {
         "parts": [
           "body",
-          "lid (by its size)",
-          "stay tab"
+          "lid",
+          "stay tab",
+          "opening"
         ],
         "unknown": [],
-        "linkedOnly": [
-          "lid: size"
-        ],
+        "linkedOnly": [],
         "unnamed": [],
         "pass": true
       }
@@ -643,9 +341,9 @@
           },
           {
             "name": "neck top diameter",
-            "want": 52,
-            "corners": 52,
-            "flats": 50.23,
+            "want": 52.14,
+            "corners": 52.14,
+            "flats": 50.36,
             "passCorners": true,
             "passFlats": false
           },
@@ -661,6 +359,13 @@
             "got": 3,
             "pass": true,
             "part": "rim, at the corners"
+          },
+          {
+            "name": "rim height",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "rim"
           },
           {
             "name": "lid below rim",
@@ -690,29 +395,29 @@
           },
           {
             "name": "tab length",
-            "want": 25,
-            "got": 25,
+            "want": 25.0272,
+            "got": 25.03,
             "pass": true,
             "part": "tab"
           },
           {
             "name": "tab width",
-            "want": 16,
-            "got": 16,
+            "want": 16.1634,
+            "got": 16.16,
             "pass": true,
             "part": "tab"
           },
           {
             "name": "opening width",
-            "want": 22,
-            "got": 22,
+            "want": 21.898799999999998,
+            "got": 21.9,
             "pass": true,
             "part": "printed"
           },
           {
             "name": "opening length",
-            "want": 19,
-            "got": 19,
+            "want": 19.2918,
+            "got": 19.29,
             "pass": true,
             "part": "printed"
           }
@@ -727,18 +432,18 @@
         "shoulder 48",
         "rim 72",
         "lid 12",
-        "tab 4"
+        "tab 4",
+        "opening 0"
       ],
       "namedParts": {
         "parts": [
           "body",
-          "lid (by its size)",
-          "stay tab"
+          "lid",
+          "stay tab",
+          "opening"
         ],
         "unknown": [],
-        "linkedOnly": [
-          "lid: size"
-        ],
+        "linkedOnly": [],
         "unnamed": [],
         "pass": true
       }
@@ -793,9 +498,9 @@
           },
           {
             "name": "neck top diameter",
-            "want": 52,
-            "corners": 52,
-            "flats": 50.23,
+            "want": 52.14,
+            "corners": 52.14,
+            "flats": 50.36,
             "passCorners": true,
             "passFlats": false
           },
@@ -811,6 +516,13 @@
             "got": 3,
             "pass": true,
             "part": "rim, at the corners"
+          },
+          {
+            "name": "rim height",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "rim"
           },
           {
             "name": "lid below rim",
@@ -840,29 +552,29 @@
           },
           {
             "name": "tab length",
-            "want": 25,
-            "got": 25,
+            "want": 25.0272,
+            "got": 25.03,
             "pass": true,
             "part": "tab"
           },
           {
             "name": "tab width",
-            "want": 16,
-            "got": 16,
+            "want": 16.1634,
+            "got": 16.16,
             "pass": true,
             "part": "tab"
           },
           {
             "name": "opening width",
-            "want": 22,
-            "got": 22,
+            "want": 21.898799999999998,
+            "got": 21.9,
             "pass": true,
             "part": "printed"
           },
           {
             "name": "opening length",
-            "want": 19,
-            "got": 19,
+            "want": 19.2918,
+            "got": 19.29,
             "pass": true,
             "part": "printed"
           }
@@ -877,18 +589,18 @@
         "shoulder 48",
         "rim 72",
         "lid 12",
-        "tab 4"
+        "tab 4",
+        "opening 0"
       ],
       "namedParts": {
         "parts": [
           "body",
-          "lid (by its size)",
-          "stay tab"
+          "lid",
+          "stay tab",
+          "opening"
         ],
         "unknown": [],
-        "linkedOnly": [
-          "lid: size"
-        ],
+        "linkedOnly": [],
         "unnamed": [],
         "pass": true
       }
@@ -943,9 +655,9 @@
           },
           {
             "name": "neck top diameter",
-            "want": 52,
-            "corners": 52,
-            "flats": 50.23,
+            "want": 52.14,
+            "corners": 52.14,
+            "flats": 50.36,
             "passCorners": true,
             "passFlats": false
           },
@@ -961,6 +673,13 @@
             "got": 3,
             "pass": true,
             "part": "rim, at the corners"
+          },
+          {
+            "name": "rim height",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "rim"
           },
           {
             "name": "lid below rim",
@@ -990,29 +709,29 @@
           },
           {
             "name": "tab length",
-            "want": 25,
-            "got": 25,
+            "want": 25.0272,
+            "got": 25.03,
             "pass": true,
             "part": "tab"
           },
           {
             "name": "tab width",
-            "want": 16,
-            "got": 16,
+            "want": 16.1634,
+            "got": 16.16,
             "pass": true,
             "part": "tab"
           },
           {
             "name": "opening width",
-            "want": 22,
-            "got": 22,
+            "want": 21.898799999999998,
+            "got": 21.9,
             "pass": true,
             "part": "printed"
           },
           {
             "name": "opening length",
-            "want": 19,
-            "got": 19,
+            "want": 19.2918,
+            "got": 19.29,
             "pass": true,
             "part": "printed"
           }
@@ -1027,18 +746,332 @@
         "shoulder 48",
         "rim 72",
         "lid 12",
-        "tab 4"
+        "tab 4",
+        "opening 0"
       ],
       "namedParts": {
         "parts": [
           "body",
-          "lid (by its size)",
-          "stay tab"
+          "lid",
+          "stay tab",
+          "opening"
         ],
         "unknown": [],
-        "linkedOnly": [
-          "lid: size"
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "lid design",
+      "option": "small oval opening",
+      "variant": "early stay tab",
+      "state": "sealed",
+      "material": "aluminum",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 244,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "aluminum"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 33,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "height",
+            "want": 122,
+            "got": 122,
+            "pass": true
+          },
+          {
+            "name": "body diameter",
+            "want": 66,
+            "corners": 66,
+            "flats": 63.75,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "neck top diameter",
+            "want": 56.76,
+            "corners": 56.76,
+            "flats": 54.83,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "neck height",
+            "want": 18,
+            "got": 18,
+            "pass": true
+          },
+          {
+            "name": "rim width",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "rim, at the corners"
+          },
+          {
+            "name": "rim height",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "rim"
+          },
+          {
+            "name": "lid below rim",
+            "want": 6,
+            "got": 6,
+            "pass": true
+          },
+          {
+            "name": "foot diameter",
+            "want": 48.18,
+            "corners": 48.18,
+            "flats": 46.54,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "foot rise",
+            "want": 9.9,
+            "got": 9.9,
+            "pass": true
+          },
+          {
+            "name": "dome depth",
+            "want": 10.56,
+            "got": 10.56,
+            "pass": true
+          },
+          {
+            "name": "tab length",
+            "want": 27.244799999999998,
+            "got": 27.24,
+            "pass": true,
+            "part": "tab"
+          },
+          {
+            "name": "tab width",
+            "want": 17.5956,
+            "got": 17.6,
+            "pass": true,
+            "part": "tab"
+          },
+          {
+            "name": "opening width",
+            "want": 23.839199999999998,
+            "got": 23.84,
+            "pass": true,
+            "part": "printed"
+          },
+          {
+            "name": "opening length",
+            "want": 21.0012,
+            "got": 21,
+            "pass": true,
+            "part": "printed"
+          }
         ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "bottom 36",
+        "foot 48",
+        "body 24",
+        "shoulder 48",
+        "rim 72",
+        "lid 12",
+        "tab 4",
+        "opening 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "lid",
+          "stay tab",
+          "opening"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "lid design",
+      "option": "small oval opening",
+      "variant": "early stay tab",
+      "state": "opened",
+      "material": "aluminum",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 244,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "aluminum"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 33,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "height",
+            "want": 122,
+            "got": 122,
+            "pass": true
+          },
+          {
+            "name": "body diameter",
+            "want": 66,
+            "corners": 66,
+            "flats": 63.75,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "neck top diameter",
+            "want": 56.76,
+            "corners": 56.76,
+            "flats": 54.83,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "neck height",
+            "want": 18,
+            "got": 18,
+            "pass": true
+          },
+          {
+            "name": "rim width",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "rim, at the corners"
+          },
+          {
+            "name": "rim height",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "rim"
+          },
+          {
+            "name": "lid below rim",
+            "want": 6,
+            "got": 6,
+            "pass": true
+          },
+          {
+            "name": "foot diameter",
+            "want": 48.18,
+            "corners": 48.18,
+            "flats": 46.54,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "foot rise",
+            "want": 9.9,
+            "got": 9.9,
+            "pass": true
+          },
+          {
+            "name": "dome depth",
+            "want": 10.56,
+            "got": 10.56,
+            "pass": true
+          },
+          {
+            "name": "tab length",
+            "want": 27.244799999999998,
+            "got": 27.24,
+            "pass": true,
+            "part": "tab"
+          },
+          {
+            "name": "tab width",
+            "want": 17.5956,
+            "got": 17.6,
+            "pass": true,
+            "part": "tab"
+          },
+          {
+            "name": "opening width",
+            "want": 23.839199999999998,
+            "got": 23.84,
+            "pass": true,
+            "part": "printed"
+          },
+          {
+            "name": "opening length",
+            "want": 21.0012,
+            "got": 21,
+            "pass": true,
+            "part": "printed"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "bottom 36",
+        "foot 48",
+        "body 24",
+        "shoulder 48",
+        "rim 72",
+        "lid 12",
+        "tab 4",
+        "opening 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "lid",
+          "stay tab",
+          "opening"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
         "unnamed": [],
         "pass": true
       }
@@ -1046,9 +1079,9 @@
   ],
   "spec": {
     "file": "library/docs/specs/drink-can.md",
-    "status": "draft 0.7, 2026-12-04",
-    "specCommit": "55b9e32",
-    "head": "164d0af",
+    "status": "draft 0.9, 2026-12-06",
+    "specCommit": "abc3d6e",
+    "head": "73a45ac",
     "specSaved": true,
     "sharedSaved": {
       "library/docs/shared-lists.md": true,
@@ -1105,9 +1138,9 @@
           },
           {
             "name": "neck top diameter",
-            "want": 52,
-            "corners": 52,
-            "flats": 50.23,
+            "want": 52.14,
+            "corners": 52.14,
+            "flats": 50.36,
             "passCorners": true,
             "passFlats": false
           },
@@ -1123,6 +1156,13 @@
             "got": 3,
             "pass": true,
             "part": "rim, at the corners"
+          },
+          {
+            "name": "rim height",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "rim"
           },
           {
             "name": "lid below rim",
@@ -1152,29 +1192,29 @@
           },
           {
             "name": "tab length",
-            "want": 25,
-            "got": 25,
+            "want": 25.0272,
+            "got": 25.03,
             "pass": true,
             "part": "tab"
           },
           {
             "name": "tab width",
-            "want": 16,
-            "got": 16,
+            "want": 16.1634,
+            "got": 16.16,
             "pass": true,
             "part": "tab"
           },
           {
             "name": "opening width",
-            "want": 22,
-            "got": 22,
+            "want": 21.898799999999998,
+            "got": 21.9,
             "pass": true,
             "part": "printed"
           },
           {
             "name": "opening length",
-            "want": 19,
-            "got": 19,
+            "want": 19.2918,
+            "got": 19.29,
             "pass": true,
             "part": "printed"
           }
@@ -1189,18 +1229,18 @@
         "shoulder 48",
         "rim 72",
         "lid 12",
-        "tab 4"
+        "tab 4",
+        "opening 0"
       ],
       "namedParts": {
         "parts": [
           "body",
-          "lid (by its size)",
-          "stay tab"
+          "lid",
+          "stay tab",
+          "opening"
         ],
         "unknown": [],
-        "linkedOnly": [
-          "lid: size"
-        ],
+        "linkedOnly": [],
         "unnamed": [],
         "pass": true
       },
@@ -1213,6 +1253,10 @@
           "foot curve",
           "shoulder curve"
         ],
+        "curveMax": {
+          "foot curve": 0.8,
+          "shoulder curve": 0.8
+        },
         "curveMiss": [],
         "same": true,
         "lost": [],
@@ -1220,9 +1264,9 @@
           "foot edge: foot diameter (no range)",
           "foot curve: foot rise (no range), body diameter, foot diameter (no range)",
           "body bottom: foot rise (no range), body diameter",
-          "body top: height, neck height, rim width (no range), body diameter",
-          "shoulder curve: height, rim width (no range), neck height, body diameter, neck top diameter",
-          "neck top: height, rim width (no range), neck top diameter",
+          "body top: height, neck height, rim height (no range), body diameter",
+          "shoulder curve: height, rim height (no range), neck height, body diameter, neck top diameter",
+          "neck top: height, rim height (no range), neck top diameter",
           "rim top: height, rim width (no range), neck top diameter"
         ],
         "pass": true
@@ -1230,16 +1274,38 @@
       "steps": {
         "steps": [
           {
+            "step": -2,
+            "rule": 6,
+            "what": "the can drops from 12 sides to 10, the small class's lowest",
+            "triangles": 184,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
+          },
+          {
             "step": -1,
             "rule": 2,
             "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
             "triangles": 220,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           },
           {
             "step": 0,
@@ -1247,35 +1313,84 @@
             "what": "as built",
             "triangles": 244,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           },
           {
             "step": 1,
-            "rule": 2,
-            "what": "the shoulder's curve gets a ring each side of its middle",
-            "triangles": 292,
-            "inRange": true,
+            "rule": 6,
+            "what": "the can goes from 12 sides to 16, the small class's top",
+            "triangles": 324,
+            "inRange": false,
+            "under": false,
+            "over": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           },
           {
             "step": 2,
-            "rule": 2,
-            "what": "the foot's curve gets a ring each side of its middle",
-            "triangles": 340,
+            "rule": 3,
+            "what": "the pull ring goes from 6 sides to 12",
+            "triangles": 324,
             "inRange": false,
+            "under": false,
+            "over": true,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 3,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 388,
+            "inRange": false,
+            "under": false,
+            "over": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 4,
+            "rule": 2,
+            "what": "the foot's curve gets a ring each side of its middle",
+            "triangles": 452,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           }
         ],
         "range": [
@@ -1283,8 +1398,10 @@
           300
         ],
         "inRange": 3,
-        "lowest": 220,
-        "highest": 340,
+        "under": 0,
+        "over": 3,
+        "lowest": 184,
+        "highest": 452,
         "asBuilt": 244,
         "order": true,
         "pass": true
@@ -1338,9 +1455,9 @@
           },
           {
             "name": "neck top diameter",
-            "want": 52,
-            "corners": 52,
-            "flats": 50.23,
+            "want": 52.14,
+            "corners": 52.14,
+            "flats": 50.36,
             "passCorners": true,
             "passFlats": false
           },
@@ -1356,6 +1473,13 @@
             "got": 3,
             "pass": true,
             "part": "rim, at the corners"
+          },
+          {
+            "name": "rim height",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "rim"
           },
           {
             "name": "lid below rim",
@@ -1385,29 +1509,29 @@
           },
           {
             "name": "tab length",
-            "want": 25,
-            "got": 25,
+            "want": 25.0272,
+            "got": 25.03,
             "pass": true,
             "part": "tab"
           },
           {
             "name": "tab width",
-            "want": 16,
-            "got": 16,
+            "want": 16.1634,
+            "got": 16.16,
             "pass": true,
             "part": "tab"
           },
           {
             "name": "opening width",
-            "want": 22,
-            "got": 22,
+            "want": 21.898799999999998,
+            "got": 21.9,
             "pass": true,
             "part": "printed"
           },
           {
             "name": "opening length",
-            "want": 19,
-            "got": 19,
+            "want": 19.2918,
+            "got": 19.29,
             "pass": true,
             "part": "printed"
           }
@@ -1422,18 +1546,18 @@
         "shoulder 48",
         "rim 72",
         "lid 12",
-        "tab 4"
+        "tab 4",
+        "opening 0"
       ],
       "namedParts": {
         "parts": [
           "body",
-          "lid (by its size)",
-          "stay tab"
+          "lid",
+          "stay tab",
+          "opening"
         ],
         "unknown": [],
-        "linkedOnly": [
-          "lid: size"
-        ],
+        "linkedOnly": [],
         "unnamed": [],
         "pass": true
       },
@@ -1446,6 +1570,10 @@
           "foot curve",
           "shoulder curve"
         ],
+        "curveMax": {
+          "foot curve": 0.8,
+          "shoulder curve": 0.8
+        },
         "curveMiss": [],
         "same": true,
         "lost": [],
@@ -1453,9 +1581,9 @@
           "foot edge: foot diameter (no range)",
           "foot curve: foot rise (no range), body diameter, foot diameter (no range)",
           "body bottom: foot rise (no range), body diameter",
-          "body top: height, neck height, rim width (no range), body diameter",
-          "shoulder curve: height, rim width (no range), neck height, body diameter, neck top diameter",
-          "neck top: height, rim width (no range), neck top diameter",
+          "body top: height, neck height, rim height (no range), body diameter",
+          "shoulder curve: height, rim height (no range), neck height, body diameter, neck top diameter",
+          "neck top: height, rim height (no range), neck top diameter",
           "rim top: height, rim width (no range), neck top diameter"
         ],
         "pass": true
@@ -1463,16 +1591,38 @@
       "steps": {
         "steps": [
           {
+            "step": -2,
+            "rule": 6,
+            "what": "the can drops from 12 sides to 10, the small class's lowest",
+            "triangles": 184,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
+          },
+          {
             "step": -1,
             "rule": 2,
             "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
             "triangles": 220,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           },
           {
             "step": 0,
@@ -1480,35 +1630,84 @@
             "what": "as built",
             "triangles": 244,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           },
           {
             "step": 1,
-            "rule": 2,
-            "what": "the shoulder's curve gets a ring each side of its middle",
-            "triangles": 292,
-            "inRange": true,
+            "rule": 6,
+            "what": "the can goes from 12 sides to 16, the small class's top",
+            "triangles": 324,
+            "inRange": false,
+            "under": false,
+            "over": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           },
           {
             "step": 2,
-            "rule": 2,
-            "what": "the foot's curve gets a ring each side of its middle",
-            "triangles": 340,
+            "rule": 3,
+            "what": "the pull ring goes from 6 sides to 12",
+            "triangles": 324,
             "inRange": false,
+            "under": false,
+            "over": true,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 3,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 388,
+            "inRange": false,
+            "under": false,
+            "over": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 4,
+            "rule": 2,
+            "what": "the foot's curve gets a ring each side of its middle",
+            "triangles": 452,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           }
         ],
         "range": [
@@ -1516,8 +1715,10 @@
           300
         ],
         "inRange": 3,
-        "lowest": 220,
-        "highest": 340,
+        "under": 0,
+        "over": 3,
+        "lowest": 184,
+        "highest": 452,
         "asBuilt": 244,
         "order": true,
         "pass": true
@@ -1571,9 +1772,9 @@
           },
           {
             "name": "neck top diameter",
-            "want": 52,
-            "corners": 52,
-            "flats": 50.23,
+            "want": 52.14,
+            "corners": 52.14,
+            "flats": 50.36,
             "passCorners": true,
             "passFlats": false
           },
@@ -1589,6 +1790,13 @@
             "got": 3,
             "pass": true,
             "part": "rim, at the corners"
+          },
+          {
+            "name": "rim height",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "rim"
           },
           {
             "name": "lid below rim",
@@ -1618,29 +1826,29 @@
           },
           {
             "name": "tab length",
-            "want": 25,
-            "got": 25,
+            "want": 25.0272,
+            "got": 25.03,
             "pass": true,
             "part": "tab"
           },
           {
             "name": "tab width",
-            "want": 16,
-            "got": 16,
+            "want": 16.1634,
+            "got": 16.16,
             "pass": true,
             "part": "tab"
           },
           {
             "name": "opening width",
-            "want": 22,
-            "got": 22,
+            "want": 21.898799999999998,
+            "got": 21.9,
             "pass": true,
             "part": "printed"
           },
           {
             "name": "opening length",
-            "want": 19,
-            "got": 19,
+            "want": 19.2918,
+            "got": 19.29,
             "pass": true,
             "part": "printed"
           }
@@ -1655,18 +1863,18 @@
         "shoulder 48",
         "rim 72",
         "lid 12",
-        "tab 4"
+        "tab 4",
+        "opening 0"
       ],
       "namedParts": {
         "parts": [
           "body",
-          "lid (by its size)",
-          "stay tab"
+          "lid",
+          "stay tab",
+          "opening"
         ],
         "unknown": [],
-        "linkedOnly": [
-          "lid: size"
-        ],
+        "linkedOnly": [],
         "unnamed": [],
         "pass": true
       },
@@ -1679,6 +1887,10 @@
           "foot curve",
           "shoulder curve"
         ],
+        "curveMax": {
+          "foot curve": 0.8,
+          "shoulder curve": 0.8
+        },
         "curveMiss": [],
         "same": true,
         "lost": [],
@@ -1686,9 +1898,9 @@
           "foot edge: foot diameter (no range)",
           "foot curve: foot rise (no range), body diameter, foot diameter (no range)",
           "body bottom: foot rise (no range), body diameter",
-          "body top: height, neck height, rim width (no range), body diameter",
-          "shoulder curve: height, rim width (no range), neck height, body diameter, neck top diameter",
-          "neck top: height, rim width (no range), neck top diameter",
+          "body top: height, neck height, rim height (no range), body diameter",
+          "shoulder curve: height, rim height (no range), neck height, body diameter, neck top diameter",
+          "neck top: height, rim height (no range), neck top diameter",
           "rim top: height, rim width (no range), neck top diameter"
         ],
         "pass": true
@@ -1696,16 +1908,38 @@
       "steps": {
         "steps": [
           {
+            "step": -2,
+            "rule": 6,
+            "what": "the can drops from 12 sides to 10, the small class's lowest",
+            "triangles": 184,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
+          },
+          {
             "step": -1,
             "rule": 2,
             "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
             "triangles": 220,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           },
           {
             "step": 0,
@@ -1713,35 +1947,84 @@
             "what": "as built",
             "triangles": 244,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           },
           {
             "step": 1,
-            "rule": 2,
-            "what": "the shoulder's curve gets a ring each side of its middle",
-            "triangles": 292,
-            "inRange": true,
+            "rule": 6,
+            "what": "the can goes from 12 sides to 16, the small class's top",
+            "triangles": 324,
+            "inRange": false,
+            "under": false,
+            "over": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           },
           {
             "step": 2,
-            "rule": 2,
-            "what": "the foot's curve gets a ring each side of its middle",
-            "triangles": 340,
+            "rule": 3,
+            "what": "the pull ring goes from 6 sides to 12",
+            "triangles": 324,
             "inRange": false,
+            "under": false,
+            "over": true,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 3,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 388,
+            "inRange": false,
+            "under": false,
+            "over": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 4,
+            "rule": 2,
+            "what": "the foot's curve gets a ring each side of its middle",
+            "triangles": 452,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           }
         ],
         "range": [
@@ -1749,8 +2032,10 @@
           300
         ],
         "inRange": 3,
-        "lowest": 220,
-        "highest": 340,
+        "under": 0,
+        "over": 3,
+        "lowest": 184,
+        "highest": 452,
         "asBuilt": 244,
         "order": true,
         "pass": true
@@ -1804,9 +2089,9 @@
           },
           {
             "name": "neck top diameter",
-            "want": 52,
-            "corners": 52,
-            "flats": 50.23,
+            "want": 52.14,
+            "corners": 52.14,
+            "flats": 50.36,
             "passCorners": true,
             "passFlats": false
           },
@@ -1822,6 +2107,13 @@
             "got": 3,
             "pass": true,
             "part": "rim, at the corners"
+          },
+          {
+            "name": "rim height",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "rim"
           },
           {
             "name": "lid below rim",
@@ -1851,29 +2143,29 @@
           },
           {
             "name": "tab length",
-            "want": 25,
-            "got": 25,
+            "want": 25.0272,
+            "got": 25.03,
             "pass": true,
             "part": "tab"
           },
           {
             "name": "tab width",
-            "want": 16,
-            "got": 16,
+            "want": 16.1634,
+            "got": 16.16,
             "pass": true,
             "part": "tab"
           },
           {
             "name": "opening width",
-            "want": 22,
-            "got": 22,
+            "want": 21.898799999999998,
+            "got": 21.9,
             "pass": true,
             "part": "printed"
           },
           {
             "name": "opening length",
-            "want": 19,
-            "got": 19,
+            "want": 19.2918,
+            "got": 19.29,
             "pass": true,
             "part": "printed"
           }
@@ -1888,18 +2180,18 @@
         "shoulder 48",
         "rim 72",
         "lid 12",
-        "tab 4"
+        "tab 4",
+        "opening 0"
       ],
       "namedParts": {
         "parts": [
           "body",
-          "lid (by its size)",
-          "stay tab"
+          "lid",
+          "stay tab",
+          "opening"
         ],
         "unknown": [],
-        "linkedOnly": [
-          "lid: size"
-        ],
+        "linkedOnly": [],
         "unnamed": [],
         "pass": true
       },
@@ -1912,6 +2204,10 @@
           "foot curve",
           "shoulder curve"
         ],
+        "curveMax": {
+          "foot curve": 0.8,
+          "shoulder curve": 0.8
+        },
         "curveMiss": [],
         "same": true,
         "lost": [],
@@ -1919,9 +2215,9 @@
           "foot edge: foot diameter (no range)",
           "foot curve: foot rise (no range), body diameter, foot diameter (no range)",
           "body bottom: foot rise (no range), body diameter",
-          "body top: height, neck height, rim width (no range), body diameter",
-          "shoulder curve: height, rim width (no range), neck height, body diameter, neck top diameter",
-          "neck top: height, rim width (no range), neck top diameter",
+          "body top: height, neck height, rim height (no range), body diameter",
+          "shoulder curve: height, rim height (no range), neck height, body diameter, neck top diameter",
+          "neck top: height, rim height (no range), neck top diameter",
           "rim top: height, rim width (no range), neck top diameter"
         ],
         "pass": true
@@ -1929,16 +2225,38 @@
       "steps": {
         "steps": [
           {
+            "step": -2,
+            "rule": 6,
+            "what": "the can drops from 12 sides to 10, the small class's lowest",
+            "triangles": 184,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
+          },
+          {
             "step": -1,
             "rule": 2,
             "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
             "triangles": 220,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           },
           {
             "step": 0,
@@ -1946,35 +2264,84 @@
             "what": "as built",
             "triangles": 244,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           },
           {
             "step": 1,
-            "rule": 2,
-            "what": "the shoulder's curve gets a ring each side of its middle",
-            "triangles": 292,
-            "inRange": true,
+            "rule": 6,
+            "what": "the can goes from 12 sides to 16, the small class's top",
+            "triangles": 324,
+            "inRange": false,
+            "under": false,
+            "over": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           },
           {
             "step": 2,
-            "rule": 2,
-            "what": "the foot's curve gets a ring each side of its middle",
-            "triangles": 340,
+            "rule": 3,
+            "what": "the pull ring goes from 6 sides to 12",
+            "triangles": 324,
             "inRange": false,
+            "under": false,
+            "over": true,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 3,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 388,
+            "inRange": false,
+            "under": false,
+            "over": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 4,
+            "rule": 2,
+            "what": "the foot's curve gets a ring each side of its middle",
+            "triangles": 452,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           }
         ],
         "range": [
@@ -1982,8 +2349,10 @@
           300
         ],
         "inRange": 3,
-        "lowest": 220,
-        "highest": 340,
+        "under": 0,
+        "over": 3,
+        "lowest": 184,
+        "highest": 452,
         "asBuilt": 244,
         "order": true,
         "pass": true
@@ -2037,9 +2406,9 @@
           },
           {
             "name": "neck top diameter",
-            "want": 52,
-            "corners": 52,
-            "flats": 50.23,
+            "want": 50.160000000000004,
+            "corners": 50.16,
+            "flats": 48.45,
             "passCorners": true,
             "passFlats": false
           },
@@ -2055,6 +2424,13 @@
             "got": 3,
             "pass": true,
             "part": "rim, at the corners"
+          },
+          {
+            "name": "rim height",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "rim"
           },
           {
             "name": "lid below rim",
@@ -2084,29 +2460,29 @@
           },
           {
             "name": "tab length",
-            "want": 25,
-            "got": 25,
+            "want": 24.076800000000002,
+            "got": 24.08,
             "pass": true,
             "part": "tab"
           },
           {
             "name": "tab width",
-            "want": 16,
-            "got": 16,
+            "want": 15.549600000000002,
+            "got": 15.55,
             "pass": true,
             "part": "tab"
           },
           {
             "name": "opening width",
-            "want": 22,
-            "got": 22,
+            "want": 21.0672,
+            "got": 21.07,
             "pass": true,
             "part": "printed"
           },
           {
             "name": "opening length",
-            "want": 19,
-            "got": 19,
+            "want": 18.5592,
+            "got": 18.56,
             "pass": true,
             "part": "printed"
           }
@@ -2121,18 +2497,18 @@
         "shoulder 48",
         "rim 72",
         "lid 12",
-        "tab 4"
+        "tab 4",
+        "opening 0"
       ],
       "namedParts": {
         "parts": [
           "body",
-          "lid (by its size)",
-          "stay tab"
+          "lid",
+          "stay tab",
+          "opening"
         ],
         "unknown": [],
-        "linkedOnly": [
-          "lid: size"
-        ],
+        "linkedOnly": [],
         "unnamed": [],
         "pass": true
       },
@@ -2145,6 +2521,10 @@
           "foot curve",
           "shoulder curve"
         ],
+        "curveMax": {
+          "foot curve": 0.8,
+          "shoulder curve": 0.8
+        },
         "curveMiss": [],
         "same": true,
         "lost": [],
@@ -2152,26 +2532,48 @@
           "foot edge: foot diameter (no range)",
           "foot curve: foot rise (no range), body diameter, foot diameter (no range)",
           "body bottom: foot rise (no range), body diameter",
-          "body top: height, neck height, rim width (no range), body diameter",
-          "shoulder curve: height, rim width (no range), neck height, body diameter, neck top diameter",
-          "neck top: height, rim width (no range), neck top diameter",
-          "rim top: height, rim width (no range), neck top diameter"
+          "body top: height, neck height, rim height (no range), body diameter",
+          "shoulder curve: height, rim height (no range), neck height, body diameter, neck top diameter (no range)",
+          "neck top: height, rim height (no range), neck top diameter (no range)",
+          "rim top: height, rim width (no range), neck top diameter (no range)"
         ],
         "pass": true
       },
       "steps": {
         "steps": [
           {
+            "step": -2,
+            "rule": 6,
+            "what": "the can drops from 12 sides to 10, the small class's lowest",
+            "triangles": 184,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
+          },
+          {
             "step": -1,
             "rule": 2,
             "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
             "triangles": 220,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           },
           {
             "step": 0,
@@ -2179,35 +2581,84 @@
             "what": "as built",
             "triangles": 244,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           },
           {
             "step": 1,
-            "rule": 2,
-            "what": "the shoulder's curve gets a ring each side of its middle",
-            "triangles": 292,
-            "inRange": true,
+            "rule": 6,
+            "what": "the can goes from 12 sides to 16, the small class's top",
+            "triangles": 324,
+            "inRange": false,
+            "under": false,
+            "over": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           },
           {
             "step": 2,
-            "rule": 2,
-            "what": "the foot's curve gets a ring each side of its middle",
-            "triangles": 340,
+            "rule": 3,
+            "what": "the pull ring goes from 6 sides to 12",
+            "triangles": 324,
             "inRange": false,
+            "under": false,
+            "over": true,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 3,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 388,
+            "inRange": false,
+            "under": false,
+            "over": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 4,
+            "rule": 2,
+            "what": "the foot's curve gets a ring each side of its middle",
+            "triangles": 452,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           }
         ],
         "range": [
@@ -2215,8 +2666,10 @@
           300
         ],
         "inRange": 3,
-        "lowest": 220,
-        "highest": 340,
+        "under": 0,
+        "over": 3,
+        "lowest": 184,
+        "highest": 452,
         "asBuilt": 244,
         "order": true,
         "pass": true
@@ -2270,9 +2723,9 @@
           },
           {
             "name": "neck top diameter",
-            "want": 52,
-            "corners": 52,
-            "flats": 50.23,
+            "want": 50.160000000000004,
+            "corners": 50.16,
+            "flats": 48.45,
             "passCorners": true,
             "passFlats": false
           },
@@ -2288,6 +2741,13 @@
             "got": 3,
             "pass": true,
             "part": "rim, at the corners"
+          },
+          {
+            "name": "rim height",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "rim"
           },
           {
             "name": "lid below rim",
@@ -2317,29 +2777,29 @@
           },
           {
             "name": "tab length",
-            "want": 25,
-            "got": 25,
+            "want": 24.076800000000002,
+            "got": 24.08,
             "pass": true,
             "part": "tab"
           },
           {
             "name": "tab width",
-            "want": 16,
-            "got": 16,
+            "want": 15.549600000000002,
+            "got": 15.55,
             "pass": true,
             "part": "tab"
           },
           {
             "name": "opening width",
-            "want": 22,
-            "got": 22,
+            "want": 21.0672,
+            "got": 21.07,
             "pass": true,
             "part": "printed"
           },
           {
             "name": "opening length",
-            "want": 19,
-            "got": 19,
+            "want": 18.5592,
+            "got": 18.56,
             "pass": true,
             "part": "printed"
           }
@@ -2354,18 +2814,18 @@
         "shoulder 48",
         "rim 72",
         "lid 12",
-        "tab 4"
+        "tab 4",
+        "opening 0"
       ],
       "namedParts": {
         "parts": [
           "body",
-          "lid (by its size)",
-          "stay tab"
+          "lid",
+          "stay tab",
+          "opening"
         ],
         "unknown": [],
-        "linkedOnly": [
-          "lid: size"
-        ],
+        "linkedOnly": [],
         "unnamed": [],
         "pass": true
       },
@@ -2378,6 +2838,10 @@
           "foot curve",
           "shoulder curve"
         ],
+        "curveMax": {
+          "foot curve": 0.8,
+          "shoulder curve": 0.8
+        },
         "curveMiss": [],
         "same": true,
         "lost": [],
@@ -2385,26 +2849,48 @@
           "foot edge: foot diameter (no range)",
           "foot curve: foot rise (no range), body diameter, foot diameter (no range)",
           "body bottom: foot rise (no range), body diameter",
-          "body top: height, neck height, rim width (no range), body diameter",
-          "shoulder curve: height, rim width (no range), neck height, body diameter, neck top diameter",
-          "neck top: height, rim width (no range), neck top diameter",
-          "rim top: height, rim width (no range), neck top diameter"
+          "body top: height, neck height, rim height (no range), body diameter",
+          "shoulder curve: height, rim height (no range), neck height, body diameter, neck top diameter (no range)",
+          "neck top: height, rim height (no range), neck top diameter (no range)",
+          "rim top: height, rim width (no range), neck top diameter (no range)"
         ],
         "pass": true
       },
       "steps": {
         "steps": [
           {
+            "step": -2,
+            "rule": 6,
+            "what": "the can drops from 12 sides to 10, the small class's lowest",
+            "triangles": 184,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
+          },
+          {
             "step": -1,
             "rule": 2,
             "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
             "triangles": 220,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           },
           {
             "step": 0,
@@ -2412,35 +2898,84 @@
             "what": "as built",
             "triangles": 244,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           },
           {
             "step": 1,
-            "rule": 2,
-            "what": "the shoulder's curve gets a ring each side of its middle",
-            "triangles": 292,
-            "inRange": true,
+            "rule": 6,
+            "what": "the can goes from 12 sides to 16, the small class's top",
+            "triangles": 324,
+            "inRange": false,
+            "under": false,
+            "over": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           },
           {
             "step": 2,
-            "rule": 2,
-            "what": "the foot's curve gets a ring each side of its middle",
-            "triangles": 340,
+            "rule": 3,
+            "what": "the pull ring goes from 6 sides to 12",
+            "triangles": 324,
             "inRange": false,
+            "under": false,
+            "over": true,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 3,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 388,
+            "inRange": false,
+            "under": false,
+            "over": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 4,
+            "rule": 2,
+            "what": "the foot's curve gets a ring each side of its middle",
+            "triangles": 452,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           }
         ],
         "range": [
@@ -2448,8 +2983,10 @@
           300
         ],
         "inRange": 3,
-        "lowest": 220,
-        "highest": 340,
+        "under": 0,
+        "over": 3,
+        "lowest": 184,
+        "highest": 452,
         "asBuilt": 244,
         "order": true,
         "pass": true
@@ -2503,9 +3040,9 @@
           },
           {
             "name": "neck top diameter",
-            "want": 52,
-            "corners": 52,
-            "flats": 50.23,
+            "want": 52.14,
+            "corners": 52.14,
+            "flats": 50.36,
             "passCorners": true,
             "passFlats": false
           },
@@ -2521,6 +3058,13 @@
             "got": 3,
             "pass": true,
             "part": "rim, at the corners"
+          },
+          {
+            "name": "rim height",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "rim"
           },
           {
             "name": "lid below rim",
@@ -2550,29 +3094,29 @@
           },
           {
             "name": "tab length",
-            "want": 25,
-            "got": 25,
+            "want": 25.0272,
+            "got": 25.03,
             "pass": true,
             "part": "tab"
           },
           {
             "name": "tab width",
-            "want": 16,
-            "got": 16,
+            "want": 16.1634,
+            "got": 16.16,
             "pass": true,
             "part": "tab"
           },
           {
             "name": "opening width",
-            "want": 22,
-            "got": 22,
+            "want": 21.898799999999998,
+            "got": 21.9,
             "pass": true,
             "part": "printed"
           },
           {
             "name": "opening length",
-            "want": 19,
-            "got": 19,
+            "want": 19.2918,
+            "got": 19.29,
             "pass": true,
             "part": "printed"
           }
@@ -2587,18 +3131,18 @@
         "shoulder 48",
         "rim 72",
         "lid 12",
-        "tab 4"
+        "tab 4",
+        "opening 0"
       ],
       "namedParts": {
         "parts": [
           "body",
-          "lid (by its size)",
-          "stay tab"
+          "lid",
+          "stay tab",
+          "opening"
         ],
         "unknown": [],
-        "linkedOnly": [
-          "lid: size"
-        ],
+        "linkedOnly": [],
         "unnamed": [],
         "pass": true
       },
@@ -2611,6 +3155,10 @@
           "foot curve",
           "shoulder curve"
         ],
+        "curveMax": {
+          "foot curve": 0.8,
+          "shoulder curve": 0.8
+        },
         "curveMiss": [],
         "same": true,
         "lost": [],
@@ -2618,9 +3166,9 @@
           "foot edge: foot diameter (no range)",
           "foot curve: foot rise (no range), body diameter, foot diameter (no range)",
           "body bottom: foot rise (no range), body diameter",
-          "body top: height, neck height, rim width (no range), body diameter",
-          "shoulder curve: height, rim width (no range), neck height, body diameter, neck top diameter",
-          "neck top: height, rim width (no range), neck top diameter",
+          "body top: height, neck height, rim height (no range), body diameter",
+          "shoulder curve: height, rim height (no range), neck height, body diameter, neck top diameter",
+          "neck top: height, rim height (no range), neck top diameter",
           "rim top: height, rim width (no range), neck top diameter"
         ],
         "pass": true
@@ -2628,16 +3176,38 @@
       "steps": {
         "steps": [
           {
+            "step": -2,
+            "rule": 6,
+            "what": "the can drops from 12 sides to 10, the small class's lowest",
+            "triangles": 184,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
+          },
+          {
             "step": -1,
             "rule": 2,
             "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
             "triangles": 220,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           },
           {
             "step": 0,
@@ -2645,35 +3215,84 @@
             "what": "as built",
             "triangles": 244,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           },
           {
             "step": 1,
-            "rule": 2,
-            "what": "the shoulder's curve gets a ring each side of its middle",
-            "triangles": 292,
-            "inRange": true,
+            "rule": 6,
+            "what": "the can goes from 12 sides to 16, the small class's top",
+            "triangles": 324,
+            "inRange": false,
+            "under": false,
+            "over": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           },
           {
             "step": 2,
-            "rule": 2,
-            "what": "the foot's curve gets a ring each side of its middle",
-            "triangles": 340,
+            "rule": 3,
+            "what": "the pull ring goes from 6 sides to 12",
+            "triangles": 324,
             "inRange": false,
+            "under": false,
+            "over": true,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 3,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 388,
+            "inRange": false,
+            "under": false,
+            "over": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 4,
+            "rule": 2,
+            "what": "the foot's curve gets a ring each side of its middle",
+            "triangles": 452,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           }
         ],
         "range": [
@@ -2681,8 +3300,10 @@
           300
         ],
         "inRange": 3,
-        "lowest": 220,
-        "highest": 340,
+        "under": 0,
+        "over": 3,
+        "lowest": 184,
+        "highest": 452,
         "asBuilt": 244,
         "order": true,
         "pass": true
@@ -2736,9 +3357,9 @@
           },
           {
             "name": "neck top diameter",
-            "want": 52,
-            "corners": 52,
-            "flats": 50.23,
+            "want": 52.14,
+            "corners": 52.14,
+            "flats": 50.36,
             "passCorners": true,
             "passFlats": false
           },
@@ -2754,6 +3375,13 @@
             "got": 3,
             "pass": true,
             "part": "rim, at the corners"
+          },
+          {
+            "name": "rim height",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "rim"
           },
           {
             "name": "lid below rim",
@@ -2783,29 +3411,29 @@
           },
           {
             "name": "tab length",
-            "want": 25,
-            "got": 25,
+            "want": 25.0272,
+            "got": 25.03,
             "pass": true,
             "part": "tab"
           },
           {
             "name": "tab width",
-            "want": 16,
-            "got": 16,
+            "want": 16.1634,
+            "got": 16.16,
             "pass": true,
             "part": "tab"
           },
           {
             "name": "opening width",
-            "want": 22,
-            "got": 22,
+            "want": 21.898799999999998,
+            "got": 21.9,
             "pass": true,
             "part": "printed"
           },
           {
             "name": "opening length",
-            "want": 19,
-            "got": 19,
+            "want": 19.2918,
+            "got": 19.29,
             "pass": true,
             "part": "printed"
           }
@@ -2820,18 +3448,18 @@
         "shoulder 48",
         "rim 72",
         "lid 12",
-        "tab 4"
+        "tab 4",
+        "opening 0"
       ],
       "namedParts": {
         "parts": [
           "body",
-          "lid (by its size)",
-          "stay tab"
+          "lid",
+          "stay tab",
+          "opening"
         ],
         "unknown": [],
-        "linkedOnly": [
-          "lid: size"
-        ],
+        "linkedOnly": [],
         "unnamed": [],
         "pass": true
       },
@@ -2844,6 +3472,10 @@
           "foot curve",
           "shoulder curve"
         ],
+        "curveMax": {
+          "foot curve": 0.8,
+          "shoulder curve": 0.8
+        },
         "curveMiss": [],
         "same": true,
         "lost": [],
@@ -2851,9 +3483,9 @@
           "foot edge: foot diameter (no range)",
           "foot curve: foot rise (no range), body diameter, foot diameter (no range)",
           "body bottom: foot rise (no range), body diameter",
-          "body top: height, neck height, rim width (no range), body diameter",
-          "shoulder curve: height, rim width (no range), neck height, body diameter, neck top diameter",
-          "neck top: height, rim width (no range), neck top diameter",
+          "body top: height, neck height, rim height (no range), body diameter",
+          "shoulder curve: height, rim height (no range), neck height, body diameter, neck top diameter",
+          "neck top: height, rim height (no range), neck top diameter",
           "rim top: height, rim width (no range), neck top diameter"
         ],
         "pass": true
@@ -2861,16 +3493,38 @@
       "steps": {
         "steps": [
           {
+            "step": -2,
+            "rule": 6,
+            "what": "the can drops from 12 sides to 10, the small class's lowest",
+            "triangles": 184,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
+          },
+          {
             "step": -1,
             "rule": 2,
             "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
             "triangles": 220,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           },
           {
             "step": 0,
@@ -2878,35 +3532,84 @@
             "what": "as built",
             "triangles": 244,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           },
           {
             "step": 1,
-            "rule": 2,
-            "what": "the shoulder's curve gets a ring each side of its middle",
-            "triangles": 292,
-            "inRange": true,
+            "rule": 6,
+            "what": "the can goes from 12 sides to 16, the small class's top",
+            "triangles": 324,
+            "inRange": false,
+            "under": false,
+            "over": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           },
           {
             "step": 2,
-            "rule": 2,
-            "what": "the foot's curve gets a ring each side of its middle",
-            "triangles": 340,
+            "rule": 3,
+            "what": "the pull ring goes from 6 sides to 12",
+            "triangles": 324,
             "inRange": false,
+            "under": false,
+            "over": true,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 3,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 388,
+            "inRange": false,
+            "under": false,
+            "over": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 4,
+            "rule": 2,
+            "what": "the foot's curve gets a ring each side of its middle",
+            "triangles": 452,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           }
         ],
         "range": [
@@ -2914,8 +3617,10 @@
           300
         ],
         "inRange": 3,
-        "lowest": 220,
-        "highest": 340,
+        "under": 0,
+        "over": 3,
+        "lowest": 184,
+        "highest": 452,
         "asBuilt": 244,
         "order": true,
         "pass": true
@@ -2969,9 +3674,9 @@
           },
           {
             "name": "neck top diameter",
-            "want": 52,
-            "corners": 52,
-            "flats": 50.23,
+            "want": 45.58,
+            "corners": 45.58,
+            "flats": 44.03,
             "passCorners": true,
             "passFlats": false
           },
@@ -2987,6 +3692,13 @@
             "got": 3,
             "pass": true,
             "part": "rim, at the corners"
+          },
+          {
+            "name": "rim height",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "rim"
           },
           {
             "name": "lid below rim",
@@ -3016,29 +3728,29 @@
           },
           {
             "name": "tab length",
-            "want": 25,
-            "got": 25,
+            "want": 21.8784,
+            "got": 21.88,
             "pass": true,
             "part": "tab"
           },
           {
             "name": "tab width",
-            "want": 16,
-            "got": 16,
+            "want": 14.1298,
+            "got": 14.13,
             "pass": true,
             "part": "tab"
           },
           {
             "name": "opening width",
-            "want": 22,
-            "got": 22,
+            "want": 19.1436,
+            "got": 19.14,
             "pass": true,
             "part": "printed"
           },
           {
             "name": "opening length",
-            "want": 19,
-            "got": 19,
+            "want": 16.8646,
+            "got": 16.86,
             "pass": true,
             "part": "printed"
           }
@@ -3053,18 +3765,18 @@
         "shoulder 48",
         "rim 72",
         "lid 12",
-        "tab 4"
+        "tab 4",
+        "opening 0"
       ],
       "namedParts": {
         "parts": [
           "body",
-          "lid (by its size)",
-          "stay tab"
+          "lid",
+          "stay tab",
+          "opening"
         ],
         "unknown": [],
-        "linkedOnly": [
-          "lid: size"
-        ],
+        "linkedOnly": [],
         "unnamed": [],
         "pass": true
       },
@@ -3077,6 +3789,10 @@
           "foot curve",
           "shoulder curve"
         ],
+        "curveMax": {
+          "foot curve": 0.8,
+          "shoulder curve": 0.8
+        },
         "curveMiss": [],
         "same": true,
         "lost": [],
@@ -3084,26 +3800,48 @@
           "foot edge: foot diameter (no range)",
           "foot curve: foot rise (no range), body diameter, foot diameter (no range)",
           "body bottom: foot rise (no range), body diameter",
-          "body top: height, neck height, rim width (no range), body diameter",
-          "shoulder curve: height, rim width (no range), neck height, body diameter, neck top diameter",
-          "neck top: height, rim width (no range), neck top diameter",
-          "rim top: height, rim width (no range), neck top diameter"
+          "body top: height, neck height, rim height (no range), body diameter",
+          "shoulder curve: height, rim height (no range), neck height, body diameter, neck top diameter (no range)",
+          "neck top: height, rim height (no range), neck top diameter (no range)",
+          "rim top: height, rim width (no range), neck top diameter (no range)"
         ],
         "pass": true
       },
       "steps": {
         "steps": [
           {
+            "step": -2,
+            "rule": 6,
+            "what": "the can drops from 12 sides to 10, the small class's lowest",
+            "triangles": 184,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
+          },
+          {
             "step": -1,
             "rule": 2,
             "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
             "triangles": 220,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           },
           {
             "step": 0,
@@ -3111,35 +3849,84 @@
             "what": "as built",
             "triangles": 244,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           },
           {
             "step": 1,
-            "rule": 2,
-            "what": "the shoulder's curve gets a ring each side of its middle",
-            "triangles": 292,
-            "inRange": true,
+            "rule": 6,
+            "what": "the can goes from 12 sides to 16, the small class's top",
+            "triangles": 324,
+            "inRange": false,
+            "under": false,
+            "over": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           },
           {
             "step": 2,
-            "rule": 2,
-            "what": "the foot's curve gets a ring each side of its middle",
-            "triangles": 340,
+            "rule": 3,
+            "what": "the pull ring goes from 6 sides to 12",
+            "triangles": 324,
             "inRange": false,
+            "under": false,
+            "over": true,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 3,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 388,
+            "inRange": false,
+            "under": false,
+            "over": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 4,
+            "rule": 2,
+            "what": "the foot's curve gets a ring each side of its middle",
+            "triangles": 452,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           }
         ],
         "range": [
@@ -3147,8 +3934,10 @@
           300
         ],
         "inRange": 3,
-        "lowest": 220,
-        "highest": 340,
+        "under": 0,
+        "over": 3,
+        "lowest": 184,
+        "highest": 452,
         "asBuilt": 244,
         "order": true,
         "pass": true
@@ -3202,9 +3991,9 @@
           },
           {
             "name": "neck top diameter",
-            "want": 52,
-            "corners": 52,
-            "flats": 50.23,
+            "want": 45.58,
+            "corners": 45.58,
+            "flats": 44.03,
             "passCorners": true,
             "passFlats": false
           },
@@ -3220,6 +4009,13 @@
             "got": 3,
             "pass": true,
             "part": "rim, at the corners"
+          },
+          {
+            "name": "rim height",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "rim"
           },
           {
             "name": "lid below rim",
@@ -3249,29 +4045,29 @@
           },
           {
             "name": "tab length",
-            "want": 25,
-            "got": 25,
+            "want": 21.8784,
+            "got": 21.88,
             "pass": true,
             "part": "tab"
           },
           {
             "name": "tab width",
-            "want": 16,
-            "got": 16,
+            "want": 14.1298,
+            "got": 14.13,
             "pass": true,
             "part": "tab"
           },
           {
             "name": "opening width",
-            "want": 22,
-            "got": 22,
+            "want": 19.1436,
+            "got": 19.14,
             "pass": true,
             "part": "printed"
           },
           {
             "name": "opening length",
-            "want": 19,
-            "got": 19,
+            "want": 16.8646,
+            "got": 16.86,
             "pass": true,
             "part": "printed"
           }
@@ -3286,18 +4082,18 @@
         "shoulder 48",
         "rim 72",
         "lid 12",
-        "tab 4"
+        "tab 4",
+        "opening 0"
       ],
       "namedParts": {
         "parts": [
           "body",
-          "lid (by its size)",
-          "stay tab"
+          "lid",
+          "stay tab",
+          "opening"
         ],
         "unknown": [],
-        "linkedOnly": [
-          "lid: size"
-        ],
+        "linkedOnly": [],
         "unnamed": [],
         "pass": true
       },
@@ -3310,6 +4106,10 @@
           "foot curve",
           "shoulder curve"
         ],
+        "curveMax": {
+          "foot curve": 0.8,
+          "shoulder curve": 0.8
+        },
         "curveMiss": [],
         "same": true,
         "lost": [],
@@ -3317,26 +4117,48 @@
           "foot edge: foot diameter (no range)",
           "foot curve: foot rise (no range), body diameter, foot diameter (no range)",
           "body bottom: foot rise (no range), body diameter",
-          "body top: height, neck height, rim width (no range), body diameter",
-          "shoulder curve: height, rim width (no range), neck height, body diameter, neck top diameter",
-          "neck top: height, rim width (no range), neck top diameter",
-          "rim top: height, rim width (no range), neck top diameter"
+          "body top: height, neck height, rim height (no range), body diameter",
+          "shoulder curve: height, rim height (no range), neck height, body diameter, neck top diameter (no range)",
+          "neck top: height, rim height (no range), neck top diameter (no range)",
+          "rim top: height, rim width (no range), neck top diameter (no range)"
         ],
         "pass": true
       },
       "steps": {
         "steps": [
           {
+            "step": -2,
+            "rule": 6,
+            "what": "the can drops from 12 sides to 10, the small class's lowest",
+            "triangles": 184,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
+          },
+          {
             "step": -1,
             "rule": 2,
             "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
             "triangles": 220,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           },
           {
             "step": 0,
@@ -3344,35 +4166,84 @@
             "what": "as built",
             "triangles": 244,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           },
           {
             "step": 1,
-            "rule": 2,
-            "what": "the shoulder's curve gets a ring each side of its middle",
-            "triangles": 292,
-            "inRange": true,
+            "rule": 6,
+            "what": "the can goes from 12 sides to 16, the small class's top",
+            "triangles": 324,
+            "inRange": false,
+            "under": false,
+            "over": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           },
           {
             "step": 2,
-            "rule": 2,
-            "what": "the foot's curve gets a ring each side of its middle",
-            "triangles": 340,
+            "rule": 3,
+            "what": "the pull ring goes from 6 sides to 12",
+            "triangles": 324,
             "inRange": false,
+            "under": false,
+            "over": true,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 3,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 388,
+            "inRange": false,
+            "under": false,
+            "over": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 4,
+            "rule": 2,
+            "what": "the foot's curve gets a ring each side of its middle",
+            "triangles": 452,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           }
         ],
         "range": [
@@ -3380,8 +4251,10 @@
           300
         ],
         "inRange": 3,
-        "lowest": 220,
-        "highest": 340,
+        "under": 0,
+        "over": 3,
+        "lowest": 184,
+        "highest": 452,
         "asBuilt": 244,
         "order": true,
         "pass": true
@@ -3435,9 +4308,9 @@
           },
           {
             "name": "neck top diameter",
-            "want": 57,
-            "corners": 57,
-            "flats": 55.06,
+            "want": 56.76,
+            "corners": 56.76,
+            "flats": 54.83,
             "passCorners": true,
             "passFlats": false
           },
@@ -3453,6 +4326,13 @@
             "got": 3,
             "pass": true,
             "part": "rim, at the corners"
+          },
+          {
+            "name": "rim height",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "rim"
           },
           {
             "name": "lid below rim",
@@ -3482,38 +4362,36 @@
           },
           {
             "name": "tab length",
-            "want": 25,
-            "got": 25,
+            "want": 27.244799999999998,
+            "got": 27.24,
             "pass": true,
             "part": "tab"
           },
           {
             "name": "tab width",
-            "want": 16,
-            "got": 16,
+            "want": 17.5956,
+            "got": 17.6,
             "pass": true,
             "part": "tab"
           },
           {
             "name": "opening width",
-            "want": 22,
-            "got": 22,
+            "want": 23.839199999999998,
+            "got": 23.84,
             "pass": true,
             "part": "printed"
           },
           {
             "name": "opening length",
-            "want": 19,
-            "got": 19,
+            "want": 21.0012,
+            "got": 21,
             "pass": true,
             "part": "printed"
           }
         ],
         "notMeasured": []
       },
-      "named": [
-        "early stay tab: its lid design (small oval) is only in the prose; the block doesn't set the pick"
-      ],
+      "named": [],
       "parts": [
         "bottom 36",
         "foot 48",
@@ -3521,18 +4399,18 @@
         "shoulder 48",
         "rim 72",
         "lid 12",
-        "tab 4"
+        "tab 4",
+        "opening 0"
       ],
       "namedParts": {
         "parts": [
           "body",
-          "lid (by its size)",
-          "stay tab"
+          "lid",
+          "stay tab",
+          "opening"
         ],
         "unknown": [],
-        "linkedOnly": [
-          "lid: size"
-        ],
+        "linkedOnly": [],
         "unnamed": [],
         "pass": true
       },
@@ -3545,6 +4423,10 @@
           "foot curve",
           "shoulder curve"
         ],
+        "curveMax": {
+          "foot curve": 0.8,
+          "shoulder curve": 0.8
+        },
         "curveMiss": [],
         "same": true,
         "lost": [],
@@ -3552,26 +4434,48 @@
           "foot edge: foot diameter (no range)",
           "foot curve: foot rise (no range), body diameter, foot diameter (no range)",
           "body bottom: foot rise (no range), body diameter",
-          "body top: height, neck height, rim width (no range), body diameter",
-          "shoulder curve: height, rim width (no range), neck height, body diameter, neck top diameter",
-          "neck top: height, rim width (no range), neck top diameter",
-          "rim top: height, rim width (no range), neck top diameter"
+          "body top: height, neck height, rim height (no range), body diameter",
+          "shoulder curve: height, rim height (no range), neck height, body diameter, neck top diameter (no range)",
+          "neck top: height, rim height (no range), neck top diameter (no range)",
+          "rim top: height, rim width (no range), neck top diameter (no range)"
         ],
         "pass": true
       },
       "steps": {
         "steps": [
           {
+            "step": -2,
+            "rule": 6,
+            "what": "the can drops from 12 sides to 10, the small class's lowest",
+            "triangles": 184,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
+          },
+          {
             "step": -1,
             "rule": 2,
             "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
             "triangles": 220,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           },
           {
             "step": 0,
@@ -3579,35 +4483,84 @@
             "what": "as built",
             "triangles": 244,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           },
           {
             "step": 1,
-            "rule": 2,
-            "what": "the shoulder's curve gets a ring each side of its middle",
-            "triangles": 292,
-            "inRange": true,
+            "rule": 6,
+            "what": "the can goes from 12 sides to 16, the small class's top",
+            "triangles": 324,
+            "inRange": false,
+            "under": false,
+            "over": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           },
           {
             "step": 2,
-            "rule": 2,
-            "what": "the foot's curve gets a ring each side of its middle",
-            "triangles": 340,
+            "rule": 3,
+            "what": "the pull ring goes from 6 sides to 12",
+            "triangles": 324,
             "inRange": false,
+            "under": false,
+            "over": true,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 3,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 388,
+            "inRange": false,
+            "under": false,
+            "over": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 4,
+            "rule": 2,
+            "what": "the foot's curve gets a ring each side of its middle",
+            "triangles": 452,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           }
         ],
         "range": [
@@ -3615,8 +4568,10 @@
           300
         ],
         "inRange": 3,
-        "lowest": 220,
-        "highest": 340,
+        "under": 0,
+        "over": 3,
+        "lowest": 184,
+        "highest": 452,
         "asBuilt": 244,
         "order": true,
         "pass": true
@@ -3670,9 +4625,9 @@
           },
           {
             "name": "neck top diameter",
-            "want": 57,
-            "corners": 57,
-            "flats": 55.06,
+            "want": 56.76,
+            "corners": 56.76,
+            "flats": 54.83,
             "passCorners": true,
             "passFlats": false
           },
@@ -3688,6 +4643,13 @@
             "got": 3,
             "pass": true,
             "part": "rim, at the corners"
+          },
+          {
+            "name": "rim height",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "rim"
           },
           {
             "name": "lid below rim",
@@ -3717,38 +4679,36 @@
           },
           {
             "name": "tab length",
-            "want": 25,
-            "got": 25,
+            "want": 27.244799999999998,
+            "got": 27.24,
             "pass": true,
             "part": "tab"
           },
           {
             "name": "tab width",
-            "want": 16,
-            "got": 16,
+            "want": 17.5956,
+            "got": 17.6,
             "pass": true,
             "part": "tab"
           },
           {
             "name": "opening width",
-            "want": 22,
-            "got": 22,
+            "want": 23.839199999999998,
+            "got": 23.84,
             "pass": true,
             "part": "printed"
           },
           {
             "name": "opening length",
-            "want": 19,
-            "got": 19,
+            "want": 21.0012,
+            "got": 21,
             "pass": true,
             "part": "printed"
           }
         ],
         "notMeasured": []
       },
-      "named": [
-        "early stay tab: its lid design (small oval) is only in the prose; the block doesn't set the pick"
-      ],
+      "named": [],
       "parts": [
         "bottom 36",
         "foot 48",
@@ -3756,18 +4716,18 @@
         "shoulder 48",
         "rim 72",
         "lid 12",
-        "tab 4"
+        "tab 4",
+        "opening 0"
       ],
       "namedParts": {
         "parts": [
           "body",
-          "lid (by its size)",
-          "stay tab"
+          "lid",
+          "stay tab",
+          "opening"
         ],
         "unknown": [],
-        "linkedOnly": [
-          "lid: size"
-        ],
+        "linkedOnly": [],
         "unnamed": [],
         "pass": true
       },
@@ -3780,6 +4740,10 @@
           "foot curve",
           "shoulder curve"
         ],
+        "curveMax": {
+          "foot curve": 0.8,
+          "shoulder curve": 0.8
+        },
         "curveMiss": [],
         "same": true,
         "lost": [],
@@ -3787,26 +4751,48 @@
           "foot edge: foot diameter (no range)",
           "foot curve: foot rise (no range), body diameter, foot diameter (no range)",
           "body bottom: foot rise (no range), body diameter",
-          "body top: height, neck height, rim width (no range), body diameter",
-          "shoulder curve: height, rim width (no range), neck height, body diameter, neck top diameter",
-          "neck top: height, rim width (no range), neck top diameter",
-          "rim top: height, rim width (no range), neck top diameter"
+          "body top: height, neck height, rim height (no range), body diameter",
+          "shoulder curve: height, rim height (no range), neck height, body diameter, neck top diameter (no range)",
+          "neck top: height, rim height (no range), neck top diameter (no range)",
+          "rim top: height, rim width (no range), neck top diameter (no range)"
         ],
         "pass": true
       },
       "steps": {
         "steps": [
           {
+            "step": -2,
+            "rule": 6,
+            "what": "the can drops from 12 sides to 10, the small class's lowest",
+            "triangles": 184,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
+          },
+          {
             "step": -1,
             "rule": 2,
             "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
             "triangles": 220,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           },
           {
             "step": 0,
@@ -3814,35 +4800,84 @@
             "what": "as built",
             "triangles": 244,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           },
           {
             "step": 1,
-            "rule": 2,
-            "what": "the shoulder's curve gets a ring each side of its middle",
-            "triangles": 292,
-            "inRange": true,
+            "rule": 6,
+            "what": "the can goes from 12 sides to 16, the small class's top",
+            "triangles": 324,
+            "inRange": false,
+            "under": false,
+            "over": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           },
           {
             "step": 2,
-            "rule": 2,
-            "what": "the foot's curve gets a ring each side of its middle",
-            "triangles": 340,
+            "rule": 3,
+            "what": "the pull ring goes from 6 sides to 12",
+            "triangles": 324,
             "inRange": false,
+            "under": false,
+            "over": true,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 3,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 388,
+            "inRange": false,
+            "under": false,
+            "over": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 4,
+            "rule": 2,
+            "what": "the foot's curve gets a ring each side of its middle",
+            "triangles": 452,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           }
         ],
         "range": [
@@ -3850,8 +4885,10 @@
           300
         ],
         "inRange": 3,
-        "lowest": 220,
-        "highest": 340,
+        "under": 0,
+        "over": 3,
+        "lowest": 184,
+        "highest": 452,
         "asBuilt": 244,
         "order": true,
         "pass": true
@@ -3905,9 +4942,9 @@
           },
           {
             "name": "neck top diameter",
-            "want": 62,
-            "corners": 62,
-            "flats": 59.89,
+            "want": 58.08,
+            "corners": 58.08,
+            "flats": 56.1,
             "passCorners": true,
             "passFlats": false
           },
@@ -3923,6 +4960,13 @@
             "got": 3,
             "pass": true,
             "part": "rim, at the corners"
+          },
+          {
+            "name": "rim height",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "rim"
           },
           {
             "name": "lid below rim",
@@ -3968,16 +5012,16 @@
           },
           {
             "name": "opening width",
-            "want": 22,
-            "got": 22,
+            "want": 22.0704,
+            "got": 22.07,
             "pass": true,
             "part": "printed"
           },
           {
             "name": "opening length",
-            "want": 19,
-            "got": 31,
-            "pass": false,
+            "want": 26.136,
+            "got": 26.14,
+            "pass": true,
             "part": "printed"
           }
         ],
@@ -3990,18 +5034,18 @@
         "shoulder 48",
         "rim 72",
         "lid 12",
-        "pull ring 12"
+        "pull ring 12",
+        "tear strip 0"
       ],
       "namedParts": {
         "parts": [
           "body",
-          "lid (by its size)",
-          "pull ring"
+          "lid",
+          "pull ring",
+          "tear strip"
         ],
         "unknown": [],
-        "linkedOnly": [
-          "lid: size"
-        ],
+        "linkedOnly": [],
         "unnamed": [],
         "pass": true
       },
@@ -4013,31 +5057,56 @@
         "curves": [
           "shoulder curve"
         ],
+        "curveMax": {
+          "shoulder curve": 0.8
+        },
         "curveMiss": [],
         "same": true,
         "lost": [],
         "list": [
           "body bottom: foot rise (no range), body diameter",
-          "body top: height, neck height, rim width (no range), body diameter",
-          "shoulder curve: height, rim width (no range), neck height, body diameter, neck top diameter",
-          "neck top: height, rim width (no range), neck top diameter",
-          "rim top: height, rim width (no range), neck top diameter"
+          "body top: height, neck height, rim height (no range), body diameter",
+          "shoulder curve: height, rim height (no range), neck height, body diameter, neck top diameter (no range)",
+          "neck top: height, rim height (no range), neck top diameter (no range)",
+          "rim top: height, rim width (no range), neck top diameter (no range)"
         ],
         "pass": true
       },
       "steps": {
         "steps": [
           {
+            "step": -2,
+            "rule": 6,
+            "what": "the can drops from 12 sides to 10, the small class's lowest",
+            "triangles": 192,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "tear strip on lid"
+            ],
+            "markersOn": true
+          },
+          {
             "step": -1,
             "rule": 2,
             "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
             "triangles": 228,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": false,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "tear strip on lid"
+            ],
+            "markersOn": true
           },
           {
             "step": 0,
@@ -4045,44 +5114,95 @@
             "what": "as built",
             "triangles": 228,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "tear strip on lid"
+            ],
+            "markersOn": true
           },
           {
             "step": 1,
-            "rule": 2,
-            "what": "the shoulder's curve gets a ring each side of its middle",
-            "triangles": 276,
+            "rule": 6,
+            "what": "the can goes from 12 sides to 16, the small class's top",
+            "triangles": 300,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "tear strip on lid"
+            ],
+            "markersOn": true
           },
           {
             "step": 2,
+            "rule": 3,
+            "what": "the pull ring goes from 6 sides to 12",
+            "triangles": 312,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "tear strip on lid"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 3,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 376,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "tear strip on lid"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 4,
             "rule": 2,
             "what": "the foot's curve gets a ring each side of its middle",
-            "triangles": 276,
-            "inRange": true,
+            "triangles": 376,
+            "inRange": false,
+            "under": false,
+            "over": true,
             "changes": false,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "tear strip on lid"
+            ],
+            "markersOn": true
           }
         ],
         "range": [
           100,
           300
         ],
-        "inRange": 2,
-        "lowest": 228,
-        "highest": 276,
+        "inRange": 3,
+        "under": 0,
+        "over": 2,
+        "lowest": 192,
+        "highest": 376,
         "asBuilt": 228,
         "order": true,
         "pass": true
@@ -4136,9 +5256,9 @@
           },
           {
             "name": "neck top diameter",
-            "want": 62,
-            "corners": 62,
-            "flats": 59.89,
+            "want": 58.08,
+            "corners": 58.08,
+            "flats": 56.1,
             "passCorners": true,
             "passFlats": false
           },
@@ -4154,6 +5274,13 @@
             "got": 3,
             "pass": true,
             "part": "rim, at the corners"
+          },
+          {
+            "name": "rim height",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "rim"
           },
           {
             "name": "lid below rim",
@@ -4183,16 +5310,16 @@
           },
           {
             "name": "opening width",
-            "want": 22,
-            "got": 22,
+            "want": 22.0704,
+            "got": 22.07,
             "pass": true,
             "part": "printed"
           },
           {
             "name": "opening length",
-            "want": 19,
-            "got": 31,
-            "pass": false,
+            "want": 26.136,
+            "got": 26.14,
+            "pass": true,
             "part": "printed"
           }
         ],
@@ -4204,16 +5331,18 @@
         "body 24",
         "shoulder 48",
         "rim 72",
-        "lid 12"
+        "lid 12",
+        "opening 0"
       ],
       "namedParts": {
         "parts": [
           "body",
-          "lid (by its size)"
+          "lid",
+          "opening (by its size)"
         ],
         "unknown": [],
         "linkedOnly": [
-          "lid: size"
+          "opening: size"
         ],
         "unnamed": [],
         "pass": true
@@ -4226,31 +5355,56 @@
         "curves": [
           "shoulder curve"
         ],
+        "curveMax": {
+          "shoulder curve": 0.8
+        },
         "curveMiss": [],
         "same": true,
         "lost": [],
         "list": [
           "body bottom: foot rise (no range), body diameter",
-          "body top: height, neck height, rim width (no range), body diameter",
-          "shoulder curve: height, rim width (no range), neck height, body diameter, neck top diameter",
-          "neck top: height, rim width (no range), neck top diameter",
-          "rim top: height, rim width (no range), neck top diameter"
+          "body top: height, neck height, rim height (no range), body diameter",
+          "shoulder curve: height, rim height (no range), neck height, body diameter, neck top diameter (no range)",
+          "neck top: height, rim height (no range), neck top diameter (no range)",
+          "rim top: height, rim width (no range), neck top diameter (no range)"
         ],
         "pass": true
       },
       "steps": {
         "steps": [
           {
+            "step": -2,
+            "rule": 6,
+            "what": "the can drops from 12 sides to 10, the small class's lowest",
+            "triangles": 180,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
+          },
+          {
             "step": -1,
             "rule": 2,
             "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
             "triangles": 216,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": false,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           },
           {
             "step": 0,
@@ -4258,44 +5412,95 @@
             "what": "as built",
             "triangles": 216,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           },
           {
             "step": 1,
-            "rule": 2,
-            "what": "the shoulder's curve gets a ring each side of its middle",
-            "triangles": 264,
+            "rule": 6,
+            "what": "the can goes from 12 sides to 16, the small class's top",
+            "triangles": 288,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           },
           {
             "step": 2,
-            "rule": 2,
-            "what": "the foot's curve gets a ring each side of its middle",
-            "triangles": 264,
+            "rule": 3,
+            "what": "the pull ring goes from 6 sides to 12",
+            "triangles": 288,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": false,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 3,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 352,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 4,
+            "rule": 2,
+            "what": "the foot's curve gets a ring each side of its middle",
+            "triangles": 352,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "opening on lid"
+            ],
+            "markersOn": true
           }
         ],
         "range": [
           100,
           300
         ],
-        "inRange": 2,
-        "lowest": 216,
-        "highest": 264,
+        "inRange": 3,
+        "under": 0,
+        "over": 1,
+        "lowest": 180,
+        "highest": 352,
         "asBuilt": 216,
         "order": true,
         "pass": true
@@ -4357,9 +5562,7 @@
           },
           {
             "name": "neck height",
-            "want": 0,
-            "got": 0,
-            "pass": true
+            "info": 0
           },
           {
             "name": "rim width",
@@ -4367,6 +5570,13 @@
             "got": 3,
             "pass": true,
             "part": "rim, at the corners"
+          },
+          {
+            "name": "rim height",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "rim"
           },
           {
             "name": "lid below rim",
@@ -4407,12 +5617,10 @@
       "namedParts": {
         "parts": [
           "body",
-          "lid (by its size)"
+          "lid"
         ],
         "unknown": [],
-        "linkedOnly": [
-          "lid: size"
-        ],
+        "linkedOnly": [],
         "unnamed": [],
         "pass": true
       },
@@ -4422,29 +5630,48 @@
         "follows": 0,
         "fixed": [],
         "curves": [],
+        "curveMax": {},
         "curveMiss": [],
         "same": true,
         "lost": [],
         "list": [
           "body bottom: foot rise (no range), body diameter",
-          "body top: height, neck height, rim width (no range), body diameter",
-          "rim top: height, rim width (no range), neck top diameter"
+          "body top: height, rim height (no range), body diameter",
+          "rim top: height, rim width (no range), neck top diameter (no range)"
         ],
         "pass": true
       },
       "steps": {
         "steps": [
           {
+            "step": -2,
+            "rule": 6,
+            "what": "the can drops from 12 sides to 10, the small class's lowest",
+            "triangles": 140,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [],
+            "markersOn": true
+          },
+          {
             "step": -1,
             "rule": 2,
             "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
             "triangles": 168,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": false,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 0,
@@ -4452,44 +5679,85 @@
             "what": "as built",
             "triangles": 168,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 1,
-            "rule": 2,
-            "what": "the shoulder's curve gets a ring each side of its middle",
-            "triangles": 168,
+            "rule": 6,
+            "what": "the can goes from 12 sides to 16, the small class's top",
+            "triangles": 224,
             "inRange": true,
-            "changes": false,
+            "under": false,
+            "over": false,
+            "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 2,
-            "rule": 2,
-            "what": "the foot's curve gets a ring each side of its middle",
-            "triangles": 168,
+            "rule": 3,
+            "what": "the pull ring goes from 6 sides to 12",
+            "triangles": 224,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": false,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
+          },
+          {
+            "step": 3,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 224,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [],
+            "markersOn": true
+          },
+          {
+            "step": 4,
+            "rule": 2,
+            "what": "the foot's curve gets a ring each side of its middle",
+            "triangles": 224,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [],
+            "markersOn": true
           }
         ],
         "range": [
           100,
           300
         ],
-        "inRange": 1,
-        "lowest": 168,
-        "highest": 168,
+        "inRange": 3,
+        "under": 0,
+        "over": 0,
+        "lowest": 140,
+        "highest": 224,
         "asBuilt": 168,
         "order": true,
         "pass": true
@@ -4551,9 +5819,7 @@
           },
           {
             "name": "neck height",
-            "want": 0,
-            "got": 0,
-            "pass": true
+            "info": 0
           },
           {
             "name": "rim width",
@@ -4561,6 +5827,13 @@
             "got": 3,
             "pass": true,
             "part": "rim, at the corners"
+          },
+          {
+            "name": "rim height",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "rim"
           },
           {
             "name": "lid below rim",
@@ -4610,17 +5883,19 @@
         "bottom 60",
         "body 24",
         "rim 72",
-        "lid 12"
+        "lid 12",
+        "punched holes front 0",
+        "punched holes back 0"
       ],
       "namedParts": {
         "parts": [
           "body",
-          "lid (by its size)"
+          "lid",
+          "punched holes 1",
+          "punched holes 2"
         ],
         "unknown": [],
-        "linkedOnly": [
-          "lid: size"
-        ],
+        "linkedOnly": [],
         "unnamed": [],
         "pass": true
       },
@@ -4630,29 +5905,54 @@
         "follows": 0,
         "fixed": [],
         "curves": [],
+        "curveMax": {},
         "curveMiss": [],
         "same": true,
         "lost": [],
         "list": [
           "body bottom: foot rise (no range), body diameter",
-          "body top: height, neck height, rim width (no range), body diameter",
-          "rim top: height, rim width (no range), neck top diameter"
+          "body top: height, rim height (no range), body diameter",
+          "rim top: height, rim width (no range), neck top diameter (no range)"
         ],
         "pass": true
       },
       "steps": {
         "steps": [
           {
+            "step": -2,
+            "rule": 6,
+            "what": "the can drops from 12 sides to 10, the small class's lowest",
+            "triangles": 140,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "punched holes 1 on lid",
+              "punched holes 2 on lid"
+            ],
+            "markersOn": true
+          },
+          {
             "step": -1,
             "rule": 2,
             "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
             "triangles": 168,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": false,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "punched holes 1 on lid",
+              "punched holes 2 on lid"
+            ],
+            "markersOn": true
           },
           {
             "step": 0,
@@ -4660,44 +5960,100 @@
             "what": "as built",
             "triangles": 168,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "punched holes 1 on lid",
+              "punched holes 2 on lid"
+            ],
+            "markersOn": true
           },
           {
             "step": 1,
-            "rule": 2,
-            "what": "the shoulder's curve gets a ring each side of its middle",
-            "triangles": 168,
+            "rule": 6,
+            "what": "the can goes from 12 sides to 16, the small class's top",
+            "triangles": 224,
             "inRange": true,
-            "changes": false,
+            "under": false,
+            "over": false,
+            "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "punched holes 1 on lid",
+              "punched holes 2 on lid"
+            ],
+            "markersOn": true
           },
           {
             "step": 2,
-            "rule": 2,
-            "what": "the foot's curve gets a ring each side of its middle",
-            "triangles": 168,
+            "rule": 3,
+            "what": "the pull ring goes from 6 sides to 12",
+            "triangles": 224,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": false,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "punched holes 1 on lid",
+              "punched holes 2 on lid"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 3,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 224,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "punched holes 1 on lid",
+              "punched holes 2 on lid"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 4,
+            "rule": 2,
+            "what": "the foot's curve gets a ring each side of its middle",
+            "triangles": 224,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "punched holes 1 on lid",
+              "punched holes 2 on lid"
+            ],
+            "markersOn": true
           }
         ],
         "range": [
           100,
           300
         ],
-        "inRange": 1,
-        "lowest": 168,
-        "highest": 168,
+        "inRange": 3,
+        "under": 0,
+        "over": 0,
+        "lowest": 140,
+        "highest": 224,
         "asBuilt": 168,
         "order": true,
         "pass": true
@@ -4721,13 +6077,12 @@
       "namedParts": {
         "parts": [
           "body",
-          "lid (by its size)",
-          "stay tab"
+          "lid",
+          "stay tab",
+          "opening"
         ],
         "unknown": [],
-        "linkedOnly": [
-          "lid: size"
-        ],
+        "linkedOnly": [],
         "unnamed": [],
         "pass": true
       },
@@ -4755,13 +6110,12 @@
       "namedParts": {
         "parts": [
           "body",
-          "lid (by its size)",
-          "stay tab"
+          "lid",
+          "stay tab",
+          "opening"
         ],
         "unknown": [],
-        "linkedOnly": [
-          "lid: size"
-        ],
+        "linkedOnly": [],
         "unnamed": [],
         "pass": true
       },
@@ -4789,13 +6143,12 @@
       "namedParts": {
         "parts": [
           "body",
-          "lid (by its size)",
-          "stay tab"
+          "lid",
+          "stay tab",
+          "opening"
         ],
         "unknown": [],
-        "linkedOnly": [
-          "lid: size"
-        ],
+        "linkedOnly": [],
         "unnamed": [],
         "pass": true
       },
@@ -4823,13 +6176,12 @@
       "namedParts": {
         "parts": [
           "body",
-          "lid (by its size)",
-          "stay tab"
+          "lid",
+          "stay tab",
+          "opening"
         ],
         "unknown": [],
-        "linkedOnly": [
-          "lid: size"
-        ],
+        "linkedOnly": [],
         "unnamed": [],
         "pass": true
       },
@@ -4857,13 +6209,12 @@
       "namedParts": {
         "parts": [
           "body",
-          "lid (by its size)",
-          "stay tab"
+          "lid",
+          "stay tab",
+          "opening"
         ],
         "unknown": [],
-        "linkedOnly": [
-          "lid: size"
-        ],
+        "linkedOnly": [],
         "unnamed": [],
         "pass": true
       },
@@ -4891,13 +6242,12 @@
       "namedParts": {
         "parts": [
           "body",
-          "lid (by its size)",
-          "stay tab"
+          "lid",
+          "stay tab",
+          "opening"
         ],
         "unknown": [],
-        "linkedOnly": [
-          "lid: size"
-        ],
+        "linkedOnly": [],
         "unnamed": [],
         "pass": true
       },
@@ -4925,13 +6275,12 @@
       "namedParts": {
         "parts": [
           "body",
-          "lid (by its size)",
-          "pull ring"
+          "lid",
+          "pull ring",
+          "tear strip"
         ],
         "unknown": [],
-        "linkedOnly": [
-          "lid: size"
-        ],
+        "linkedOnly": [],
         "unnamed": [],
         "pass": true
       },
@@ -4959,12 +6308,10 @@
       "namedParts": {
         "parts": [
           "body",
-          "lid (by its size)"
+          "lid"
         ],
         "unknown": [],
-        "linkedOnly": [
-          "lid: size"
-        ],
+        "linkedOnly": [],
         "unnamed": [],
         "pass": true
       },
@@ -4979,615 +6326,8 @@
   ],
   "ranges": {
     "tested": 256,
-    "broken": 224,
-    "examples": [
-      {
-        "picks": {
-          "body diameter": 50,
-          "height": 85,
-          "neck height": 0,
-          "neck top diameter": 48,
-          "lid below rim": 3,
-          "tab length": 22,
-          "tab width": 15,
-          "opening width": 20
-        },
-        "problems": [
-          "the rim stands out past the body, so the body is not the widest point",
-          "no neck height to narrow in: the can steps in on a flat ledge"
-        ]
-      },
-      {
-        "picks": {
-          "body diameter": 70,
-          "height": 85,
-          "neck height": 0,
-          "neck top diameter": 48,
-          "lid below rim": 3,
-          "tab length": 22,
-          "tab width": 15,
-          "opening width": 20
-        },
-        "problems": [
-          "no neck height to narrow in: the can steps in on a flat ledge"
-        ]
-      },
-      {
-        "picks": {
-          "body diameter": 50,
-          "height": 160,
-          "neck height": 0,
-          "neck top diameter": 48,
-          "lid below rim": 3,
-          "tab length": 22,
-          "tab width": 15,
-          "opening width": 20
-        },
-        "problems": [
-          "the rim stands out past the body, so the body is not the widest point",
-          "no neck height to narrow in: the can steps in on a flat ledge"
-        ]
-      },
-      {
-        "picks": {
-          "body diameter": 70,
-          "height": 160,
-          "neck height": 0,
-          "neck top diameter": 48,
-          "lid below rim": 3,
-          "tab length": 22,
-          "tab width": 15,
-          "opening width": 20
-        },
-        "problems": [
-          "no neck height to narrow in: the can steps in on a flat ledge"
-        ]
-      },
-      {
-        "picks": {
-          "body diameter": 50,
-          "height": 85,
-          "neck height": 20,
-          "neck top diameter": 48,
-          "lid below rim": 3,
-          "tab length": 22,
-          "tab width": 15,
-          "opening width": 20
-        },
-        "problems": [
-          "the rim stands out past the body, so the body is not the widest point"
-        ]
-      },
-      {
-        "picks": {
-          "body diameter": 50,
-          "height": 160,
-          "neck height": 20,
-          "neck top diameter": 48,
-          "lid below rim": 3,
-          "tab length": 22,
-          "tab width": 15,
-          "opening width": 20
-        },
-        "problems": [
-          "the rim stands out past the body, so the body is not the widest point"
-        ]
-      },
-      {
-        "picks": {
-          "body diameter": 50,
-          "height": 85,
-          "neck height": 0,
-          "neck top diameter": 50,
-          "lid below rim": 3,
-          "tab length": 22,
-          "tab width": 15,
-          "opening width": 20
-        },
-        "problems": [
-          "the rim stands out past the body, so the body is not the widest point"
-        ]
-      },
-      {
-        "picks": {
-          "body diameter": 70,
-          "height": 85,
-          "neck height": 0,
-          "neck top diameter": 70,
-          "lid below rim": 3,
-          "tab length": 22,
-          "tab width": 15,
-          "opening width": 20
-        },
-        "problems": [
-          "the rim stands out past the body, so the body is not the widest point"
-        ]
-      },
-      {
-        "picks": {
-          "body diameter": 50,
-          "height": 160,
-          "neck height": 0,
-          "neck top diameter": 50,
-          "lid below rim": 3,
-          "tab length": 22,
-          "tab width": 15,
-          "opening width": 20
-        },
-        "problems": [
-          "the rim stands out past the body, so the body is not the widest point"
-        ]
-      },
-      {
-        "picks": {
-          "body diameter": 70,
-          "height": 160,
-          "neck height": 0,
-          "neck top diameter": 70,
-          "lid below rim": 3,
-          "tab length": 22,
-          "tab width": 15,
-          "opening width": 20
-        },
-        "problems": [
-          "the rim stands out past the body, so the body is not the widest point"
-        ]
-      },
-      {
-        "picks": {
-          "body diameter": 50,
-          "height": 85,
-          "neck height": 20,
-          "neck top diameter": 50,
-          "lid below rim": 3,
-          "tab length": 22,
-          "tab width": 15,
-          "opening width": 20
-        },
-        "problems": [
-          "the rim stands out past the body, so the body is not the widest point"
-        ]
-      },
-      {
-        "picks": {
-          "body diameter": 70,
-          "height": 85,
-          "neck height": 20,
-          "neck top diameter": 70,
-          "lid below rim": 3,
-          "tab length": 22,
-          "tab width": 15,
-          "opening width": 20
-        },
-        "problems": [
-          "the rim stands out past the body, so the body is not the widest point"
-        ]
-      },
-      {
-        "picks": {
-          "body diameter": 50,
-          "height": 160,
-          "neck height": 20,
-          "neck top diameter": 50,
-          "lid below rim": 3,
-          "tab length": 22,
-          "tab width": 15,
-          "opening width": 20
-        },
-        "problems": [
-          "the rim stands out past the body, so the body is not the widest point"
-        ]
-      },
-      {
-        "picks": {
-          "body diameter": 70,
-          "height": 160,
-          "neck height": 20,
-          "neck top diameter": 70,
-          "lid below rim": 3,
-          "tab length": 22,
-          "tab width": 15,
-          "opening width": 20
-        },
-        "problems": [
-          "the rim stands out past the body, so the body is not the widest point"
-        ]
-      },
-      {
-        "picks": {
-          "body diameter": 50,
-          "height": 85,
-          "neck height": 0,
-          "neck top diameter": 48,
-          "lid below rim": 7,
-          "tab length": 22,
-          "tab width": 15,
-          "opening width": 20
-        },
-        "problems": [
-          "the rim stands out past the body, so the body is not the widest point",
-          "no neck height to narrow in: the can steps in on a flat ledge"
-        ]
-      },
-      {
-        "picks": {
-          "body diameter": 70,
-          "height": 85,
-          "neck height": 0,
-          "neck top diameter": 48,
-          "lid below rim": 7,
-          "tab length": 22,
-          "tab width": 15,
-          "opening width": 20
-        },
-        "problems": [
-          "no neck height to narrow in: the can steps in on a flat ledge"
-        ]
-      },
-      {
-        "picks": {
-          "body diameter": 50,
-          "height": 160,
-          "neck height": 0,
-          "neck top diameter": 48,
-          "lid below rim": 7,
-          "tab length": 22,
-          "tab width": 15,
-          "opening width": 20
-        },
-        "problems": [
-          "the rim stands out past the body, so the body is not the widest point",
-          "no neck height to narrow in: the can steps in on a flat ledge"
-        ]
-      },
-      {
-        "picks": {
-          "body diameter": 70,
-          "height": 160,
-          "neck height": 0,
-          "neck top diameter": 48,
-          "lid below rim": 7,
-          "tab length": 22,
-          "tab width": 15,
-          "opening width": 20
-        },
-        "problems": [
-          "no neck height to narrow in: the can steps in on a flat ledge"
-        ]
-      },
-      {
-        "picks": {
-          "body diameter": 50,
-          "height": 85,
-          "neck height": 20,
-          "neck top diameter": 48,
-          "lid below rim": 7,
-          "tab length": 22,
-          "tab width": 15,
-          "opening width": 20
-        },
-        "problems": [
-          "the rim stands out past the body, so the body is not the widest point"
-        ]
-      },
-      {
-        "picks": {
-          "body diameter": 50,
-          "height": 160,
-          "neck height": 20,
-          "neck top diameter": 48,
-          "lid below rim": 7,
-          "tab length": 22,
-          "tab width": 15,
-          "opening width": 20
-        },
-        "problems": [
-          "the rim stands out past the body, so the body is not the widest point"
-        ]
-      },
-      {
-        "picks": {
-          "body diameter": 50,
-          "height": 85,
-          "neck height": 0,
-          "neck top diameter": 50,
-          "lid below rim": 7,
-          "tab length": 22,
-          "tab width": 15,
-          "opening width": 20
-        },
-        "problems": [
-          "the rim stands out past the body, so the body is not the widest point"
-        ]
-      },
-      {
-        "picks": {
-          "body diameter": 70,
-          "height": 85,
-          "neck height": 0,
-          "neck top diameter": 70,
-          "lid below rim": 7,
-          "tab length": 22,
-          "tab width": 15,
-          "opening width": 20
-        },
-        "problems": [
-          "the rim stands out past the body, so the body is not the widest point"
-        ]
-      },
-      {
-        "picks": {
-          "body diameter": 50,
-          "height": 160,
-          "neck height": 0,
-          "neck top diameter": 50,
-          "lid below rim": 7,
-          "tab length": 22,
-          "tab width": 15,
-          "opening width": 20
-        },
-        "problems": [
-          "the rim stands out past the body, so the body is not the widest point"
-        ]
-      },
-      {
-        "picks": {
-          "body diameter": 70,
-          "height": 160,
-          "neck height": 0,
-          "neck top diameter": 70,
-          "lid below rim": 7,
-          "tab length": 22,
-          "tab width": 15,
-          "opening width": 20
-        },
-        "problems": [
-          "the rim stands out past the body, so the body is not the widest point"
-        ]
-      },
-      {
-        "picks": {
-          "body diameter": 50,
-          "height": 85,
-          "neck height": 20,
-          "neck top diameter": 50,
-          "lid below rim": 7,
-          "tab length": 22,
-          "tab width": 15,
-          "opening width": 20
-        },
-        "problems": [
-          "the rim stands out past the body, so the body is not the widest point"
-        ]
-      },
-      {
-        "picks": {
-          "body diameter": 70,
-          "height": 85,
-          "neck height": 20,
-          "neck top diameter": 70,
-          "lid below rim": 7,
-          "tab length": 22,
-          "tab width": 15,
-          "opening width": 20
-        },
-        "problems": [
-          "the rim stands out past the body, so the body is not the widest point"
-        ]
-      },
-      {
-        "picks": {
-          "body diameter": 50,
-          "height": 160,
-          "neck height": 20,
-          "neck top diameter": 50,
-          "lid below rim": 7,
-          "tab length": 22,
-          "tab width": 15,
-          "opening width": 20
-        },
-        "problems": [
-          "the rim stands out past the body, so the body is not the widest point"
-        ]
-      },
-      {
-        "picks": {
-          "body diameter": 70,
-          "height": 160,
-          "neck height": 20,
-          "neck top diameter": 70,
-          "lid below rim": 7,
-          "tab length": 22,
-          "tab width": 15,
-          "opening width": 20
-        },
-        "problems": [
-          "the rim stands out past the body, so the body is not the widest point"
-        ]
-      },
-      {
-        "picks": {
-          "body diameter": 50,
-          "height": 85,
-          "neck height": 0,
-          "neck top diameter": 48,
-          "lid below rim": 3,
-          "tab length": 25,
-          "tab width": 15,
-          "opening width": 20
-        },
-        "problems": [
-          "the rim stands out past the body, so the body is not the widest point",
-          "no neck height to narrow in: the can steps in on a flat ledge"
-        ]
-      },
-      {
-        "picks": {
-          "body diameter": 70,
-          "height": 85,
-          "neck height": 0,
-          "neck top diameter": 48,
-          "lid below rim": 3,
-          "tab length": 25,
-          "tab width": 15,
-          "opening width": 20
-        },
-        "problems": [
-          "no neck height to narrow in: the can steps in on a flat ledge"
-        ]
-      },
-      {
-        "picks": {
-          "body diameter": 50,
-          "height": 160,
-          "neck height": 0,
-          "neck top diameter": 48,
-          "lid below rim": 3,
-          "tab length": 25,
-          "tab width": 15,
-          "opening width": 20
-        },
-        "problems": [
-          "the rim stands out past the body, so the body is not the widest point",
-          "no neck height to narrow in: the can steps in on a flat ledge"
-        ]
-      },
-      {
-        "picks": {
-          "body diameter": 70,
-          "height": 160,
-          "neck height": 0,
-          "neck top diameter": 48,
-          "lid below rim": 3,
-          "tab length": 25,
-          "tab width": 15,
-          "opening width": 20
-        },
-        "problems": [
-          "no neck height to narrow in: the can steps in on a flat ledge"
-        ]
-      },
-      {
-        "picks": {
-          "body diameter": 50,
-          "height": 85,
-          "neck height": 20,
-          "neck top diameter": 48,
-          "lid below rim": 3,
-          "tab length": 25,
-          "tab width": 15,
-          "opening width": 20
-        },
-        "problems": [
-          "the rim stands out past the body, so the body is not the widest point"
-        ]
-      },
-      {
-        "picks": {
-          "body diameter": 50,
-          "height": 160,
-          "neck height": 20,
-          "neck top diameter": 48,
-          "lid below rim": 3,
-          "tab length": 25,
-          "tab width": 15,
-          "opening width": 20
-        },
-        "problems": [
-          "the rim stands out past the body, so the body is not the widest point"
-        ]
-      },
-      {
-        "picks": {
-          "body diameter": 50,
-          "height": 85,
-          "neck height": 0,
-          "neck top diameter": 50,
-          "lid below rim": 3,
-          "tab length": 25,
-          "tab width": 15,
-          "opening width": 20
-        },
-        "problems": [
-          "the rim stands out past the body, so the body is not the widest point"
-        ]
-      },
-      {
-        "picks": {
-          "body diameter": 70,
-          "height": 85,
-          "neck height": 0,
-          "neck top diameter": 70,
-          "lid below rim": 3,
-          "tab length": 25,
-          "tab width": 15,
-          "opening width": 20
-        },
-        "problems": [
-          "the rim stands out past the body, so the body is not the widest point"
-        ]
-      },
-      {
-        "picks": {
-          "body diameter": 50,
-          "height": 160,
-          "neck height": 0,
-          "neck top diameter": 50,
-          "lid below rim": 3,
-          "tab length": 25,
-          "tab width": 15,
-          "opening width": 20
-        },
-        "problems": [
-          "the rim stands out past the body, so the body is not the widest point"
-        ]
-      },
-      {
-        "picks": {
-          "body diameter": 70,
-          "height": 160,
-          "neck height": 0,
-          "neck top diameter": 70,
-          "lid below rim": 3,
-          "tab length": 25,
-          "tab width": 15,
-          "opening width": 20
-        },
-        "problems": [
-          "the rim stands out past the body, so the body is not the widest point"
-        ]
-      },
-      {
-        "picks": {
-          "body diameter": 50,
-          "height": 85,
-          "neck height": 20,
-          "neck top diameter": 50,
-          "lid below rim": 3,
-          "tab length": 25,
-          "tab width": 15,
-          "opening width": 20
-        },
-        "problems": [
-          "the rim stands out past the body, so the body is not the widest point"
-        ]
-      },
-      {
-        "picks": {
-          "body diameter": 70,
-          "height": 85,
-          "neck height": 20,
-          "neck top diameter": 70,
-          "lid below rim": 3,
-          "tab length": 25,
-          "tab width": 15,
-          "opening width": 20
-        },
-        "problems": [
-          "the rim stands out past the body, so the body is not the widest point"
-        ]
-      }
-    ]
+    "broken": 0,
+    "examples": []
   },
   "views": {
     "sheet": {

@@ -98,3 +98,44 @@ These are suggestions for the owner. The probes changed nothing in the library.
   - **a fix:** the triangle range now takes a spec's own triangle exception. The paint can's [100, 400] was ignored before, so its gallon failed the triangle check at 316 and 340. It now passes.
 - **`run.mjs`:** the summary line gives "triangle steps pass X of Y".
 - **Builds:** all but the cardboard box have a `ladder` and take `step`. Step 0 is the model as before. Two builds also changed how they measure, so that a step's added rings don't confuse the measuring code: the bottle's neck base and the cap's skirt top.
+
+## After the agreed answers (2026-12-06)
+
+The owner agreed answers to the findings above. The bottle and cap were rerun on their drafts. The drink can, paint can, range and refrigerator were re-probed on their new drafts, which carried the spec fixes. The other six probes still run on older drafts and keep the ladders above until they are next probed.
+
+**What changed in the tools:**
+- `triangleSteps` marks each step `under` or `over` the range.
+- `stepFor` picks any step that changes something and isn't over the top. The slider starts as built and may go under, marked under.
+- `marker(name, at, on)` names the part a moved piece is printed over. The check asks that it be a part the model has.
+
+**The ladders now,** first variant and state (as built is bold):
+
+| Probe | Range | Down | As built | Up |
+|---|---|---|---|---|
+| Beer bottle | 175 to 525 | 340, 408 | **432** | 576 *over*, 608 *over*, 672 *over* |
+| Bottle cap | 20 to 100 | 60 | **80** | 96 |
+| Drink can | 100 to 300 | 184, 220 | **244** | 324 *over*, 324 *over*, 388 *over*, 452 *over* |
+| Paint can | 100 to 400 | 252, 284 | **308** | 380, 440 *over* |
+| Range | 300 to 1500 | 468, 484 | **514** | 578, 998, 1082 |
+| Refrigerator | 500 to 3000 | 216 *under*, 248 *under*, 896, 896 | **916** | 1076, 1588 |
+
+How each answer landed:
+
+| Answer | In the builds |
+|---|---|
+| Small objects take 10 to 16 sides | The bottle, can and paint can step down to 10 and up to 16. Each is still built at 12: the rule gives no count to start at. |
+| Going up has counts | Main round parts to the top count in one step; small round parts back to 12; a smoother curve gets a ring each side of its middle |
+| A must-have wheel is a main round part | Not met in this round: the cart and hand truck wait for their re-probe |
+| A moved piece prints over its part | The fridge's hinge covers leave a marker printed over `body`. Printed fixed details leave markers too: the can's opening, the range's vent and clock. |
+| A label's back counts as inside | The bottle's label backs have only their two edge rings, so there is nothing to drop |
+| Closures take no steps | The bottle's cap, foil over it and wax stay at 12 sides at every step |
+| "In the texture" holds at every step | The paint can's groove stays printed; its old up step is gone |
+| Step 0 follows the recipe | The range's 6 mm round is one bevel as built, so the range got cheaper: 514, not 852 |
+
+**What this round found for the rule:**
+1. **Going up overshoots on small objects.** 12 to 16 sides in one step puts the bottle and four of the can's variants over the top, and every smaller up step after it is over too. The bottle used to have two up steps in range. Suggestion: going up, skip a step that would pass the top and still take the smaller ones after it, or take rule 6 last. Or give the small class a count to build at, such as 10.
+2. **One bevel is a big jump on a fridge.** Rounds to one bevel take about 650 triangles at once, from 896 to 248, under 500. Suggestion: let rule 5 go down in two steps, a quarter of the class's count, then 2, then 1.
+3. **Closures against the cap's own spec.** "Closures take no steps" keeps the cap at 12 sides. The cap's spec says it takes the bottle's side count, so their corners meet. At 10 or 16 sides they miss by under half a mm.
+4. **Printed fixed details.** The map gives markers only to pieces a step moves. The builds also gave them to details the spec prints, so a click can find those too. The map could say so.
+
+Each probe's report lists its own spec findings.

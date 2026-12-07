@@ -54,8 +54,10 @@ export function resolve(facts, variant, picks = {}, given = {}) {
 
 // A size's range, with ends that name other sizes worked out. Null when the spec gives no range.
 // A share's range is in shares too ({ratio: 1.13, range: [1.0, 1.2], of: diameter}), so its ends are times its parent.
-export function rangeOf(facts, name, sizes) {
-  const d = facts.shape.sizes[name], r = d?.range;
+// `def` is the size as a variant has it (resolve's `defs`): a variant's own share brings its own range and parent, and a share
+// the variant changes without a range has none. Left out, the object's size is used.
+export function rangeOf(facts, name, sizes, def = facts.shape.sizes[name]) {
+  const d = def, r = d?.range;
   if (!r) return null;
   const share = d.ratio != null && d.of != null ? sizes[d.of] : 1;
   return r.map((e) => (typeof e === "number" ? e * share : sizes[e]));
@@ -188,10 +190,12 @@ export function smoother(lo, mid, hi) {
   return [lo, at(0.25), mid, at(0.75), hi];
 }
 
-// A piece moved into the texture keeps an empty marker with its name, where it was, so a click still finds it.
-export function marker(name, at) {
+// A piece moved into the texture keeps an empty marker with its name, where it was, so a click still finds it. It is printed over
+// the part it sits on (shared lists, triangle steps rule 1, agreed 2026-12-06): `on` names that part as the spec does, like "body",
+// so the browser can light it.
+export function marker(name, at, on) {
   const o = new THREE.Object3D();
-  o.name = name; o.userData.marker = true; o.position.set(...at);
+  o.name = name; o.userData.marker = true; o.userData.on = on; o.position.set(...at);
   return o;
 }
 
@@ -203,16 +207,18 @@ export function triangleSteps(build, spec, ladder, options = {}, [lo, hi] = [0, 
   for (let k = -(ladder?.down?.length || 0); k <= (ladder?.up?.length || 0); k++) {
     const s = k < 0 ? ladder.down[-k - 1] : k > 0 ? ladder.up[k - 1] : null;
     const triangles = objectTriangles(build(spec, { ...options, step: k }).group);
-    out.push({ step: k, rule: s?.rule ?? null, what: s?.what ?? "as built", triangles, inRange: triangles >= lo && triangles <= hi });
+    out.push({ step: k, rule: s?.rule ?? null, what: s?.what ?? "as built", triangles, inRange: triangles >= lo && triangles <= hi, under: triangles < lo, over: triangles > hi });
   }
   const at0 = out.findIndex((x) => x.step === 0);
   out.forEach((x, i) => (x.changes = i === at0 || x.triangles !== out[i < at0 ? i + 1 : i - 1].triangles));
   return out;
 }
 
-// The step whose count is nearest a triangle target, among the steps inside the range; the lower one on a tie.
+// The step whose count is nearest a triangle target; the lower one on a tie. The slider starts at the model as built (step 0) and
+// may go under the range, marked under, but never over its top (shared lists, agreed 2026-12-06): so any step that changes
+// something and isn't over.
 export function stepFor(steps, target) {
-  const ok = steps.filter((s) => s.inRange && s.changes);
+  const ok = steps.filter((s) => !s.over && s.changes);
   return (ok.length ? ok : steps).reduce((a, b) => (Math.abs(b.triangles - target) < Math.abs(a.triangles - target) ? b : a)).step;
 }
 
@@ -236,6 +242,18 @@ export function curveMiddle([r0, y0], [r1, y1], { out, up }) {
 export function curveOf([r0, y0], [r1, y1], [r, y]) {
   const up = (y - y0) / (y1 - y0), line = r0 + (r1 - r0) * up, wide = Math.max(r0, r1);
   return { out: +(wide - line > 1e-12 ? (r - line) / (wide - line) : 0).toFixed(3), up: +up.toFixed(3) };
+}
+// How far out a drag takes a curve's middle ring: about 0.8 (spun profile recipe, step 2, agreed 2026-12-06). All the way out
+// makes a corner, not a round. A spec's or build's own curve further out is kept, and is then the limit.
+export const CURVE_OUT = 0.8;
+// A curve's middle ring from a drag's setting, or the build's own place when there is none. Gives { at: [radius, height],
+// curve: { out, up, max } }, `curve` ready for the point, `max` the furthest out a drag may go.
+export function curveAt(lo, hi, given, ownAt) {
+  const own = curveOf(lo, hi, ownAt), max = Math.max(CURVE_OUT, own.out);
+  if (!given) return { at: ownAt, curve: { ...own, max } };
+  const set = { out: Math.min(Math.max(given.out, 0), max), up: given.up };
+  const at = curveMiddle(lo, hi, set);
+  return { at, curve: { ...curveOf(lo, hi, at), max } };
 }
 
 // A tube's path as points: its two ends, unless it is a closed loop, and each bend, where the path turns by more than a degree.
@@ -268,7 +286,7 @@ export function pointSizes(build, spec, options = {}) {
   const out = [...base.values()].map((p) => ({ ...p, part: first.group.getObjectByName(p.mesh)?.userData.part ?? null, sizes: [] }));
   const lost = new Set();
   for (const name of Object.keys(all)) {
-    const def = r.defs[name] || {}, range = facts.shape.sizes[name]?.range ? rangeOf(facts, name, all) : null;
+    const def = r.defs[name] || {}, range = rangeOf(facts, name, all, def);   // the variant's own share and range
     const step = range && all[name] + STEP > range[1] ? -STEP : STEP;
     const moved = byId(make({ ...all, [name]: all[name] + step }));
     if (!moved.size) continue;

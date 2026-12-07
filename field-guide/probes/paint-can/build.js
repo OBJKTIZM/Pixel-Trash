@@ -1,144 +1,140 @@
-// Probe: paint can. Builds both variants, both states and one damage from spec.json, and measures them back.
-// Built only from the spec, the shared lists and the map's rules. Each "guess N" is explained in report.md.
-import { THREE, mm, resolve, spin, finish, points, canvasTexture, nameParts, point, detailAt } from "../tools/probe.js";
+// Probe: paint can, second round. Builds both variants, both states and one damage from spec.json, and measures them back.
+// Built only from the spec, the shared lists, the map's rules (parts 3 and 6) and the spun profile recipe page. Each "guess N" is
+// explained in report.md. A variant's differences are read from resolve() and its `without`, never from its name.
+import { THREE, mm, resolve, spin, finish, points, canvasTexture, nameParts, point, detailAt, marker } from "../tools/probe.js";
 
 export const damages = ["crushed from the side"];   // the one damage this probe builds
 export const showcase = ["gallon", "quart"];
 
+// guess 21: the model as built keeps 12 sides, the count the probes used before the small class became 10 to 16. The rule gives
+// no default count; the slider starts at the model as built.
+export const AS_BUILT_SIDES = 12;
+const THIN = 6;   // the shared lists: thin tubes and rods, like the bail wire and its grip, take 6 sides
+
 // Triangle steps, in the shared lists' order. Rule 1: the ears and bail are must-haves on the gallon, and the grip has its own sizes
-// and stands out of the outline, so nothing small goes into the texture (the lid's groove already is). Rule 2: the can has no curves.
-// Rule 3: the bail, grip and ears are already 6-sided. Rule 4: the opened inside is already one band and a floor. Rule 6: a small
-// object has one side count, 12. Going up, the small round parts and the inside aren't in the rule's list.
+// and stands out of the outline, so nothing small goes into the texture. Rule 2: the can has no curves. Rule 3: the bail and grip are
+// already 6-sided. Rule 4: the opened inside is already one band and a floor. Rule 5: the top seam's flat top and inner drop become
+// one bevel. Rule 6: the can goes to the class's lowest count, 10.
+// Going up runs backwards (agreed 2026-12-06): the class's top count in one step, then small round parts back to 12 sides. The
+// spec's exception keeps the lid's groove in the texture, so no step models it (agreed 2026-12-06).
 export const ladder = {
-  // step guess: the rolled top seam's flat top and inner drop (guess 3) are its rounded inner edge, so rule 5 makes them one bevel
-  down: [{ rule: 5, what: "the top seam's flat top and inner drop become one bevel, from the seam's top edge to the band", set: { seamBevel: true } }],
-  up: [{ rule: 1, what: "the lid's groove, printed as built, is modeled", set: { groove: "modeled" } }],
+  down: [
+    // step guess: the rolled top seam's flat top and its drop to the band are its rounded inner edge, so rule 5 makes them one bevel
+    { rule: 5, what: "the top seam's flat top and inner drop become one bevel, from the seam's top edge to the band", set: { seamBevel: true } },
+    { rule: 6, what: "the can drops from 12 sides to 10, the small class's lowest", set: { sides: 10 } },
+  ],
+  up: [
+    { rule: 6, what: "the can goes from 12 sides to 16, the small class's top", set: { sides: 16 } },
+    { rule: 3, what: "the bail wire and the grip go from 6 sides to 12", set: { thin: 12 } },
+  ],
 };
 
-// Picks, switches and open choices. The standard run uses these; extra.mjs changes them for the other shots and counts.
-export const options = {
-  finish: "plated",          // guess 16: the first word of each pick is the default
-  "paint left": "none",      // guess 16
-  grip: true,                // guess 17: the spec gives switches no default; both are on, the costlier case
-  drips: true,               // guess 17
-  lid: "gone",               // guess 12: an opened can's lid is gone ("lies beside it or is gone"). Or "beside".
-  bail: "front",             // guess 10: the bail lies against the front. Or "back".
-  inside: "straight",        // guess 13: the inside wall drops from the opening's edge. Or "at the body".
-  groove: "printed",         // guess 6: the lid's groove is printed. Or "modeled".
-};
+// Picks and switches when the browser sends none. The template: a pick's default is its first option, and a switch starts off.
+// extra.mjs changes these for its shots and counts.
+export const options = { finish: "plated", "paint left": "none", grip: false, drips: false };
 
-// Sizes for one variant, in mm (the range tests and the browser's sliders give mm, shares too), with any picks and switches given.
-function sizesOf(spec, variant, picks, given = {}) {
-  return resolve(spec.facts, variant, picks, given);
-}
+// The sizes a variant's `without` drops (format 6): read from its block, not its name.
+const withoutOf = (spec, variant) => new Set((spec.facts.variants?.[variant]?.without || []).map((w) => String(w).split(",")[0].trim()));
 
-// Everything the spec doesn't give, worked out from what it does.
+// Everything the spec doesn't give in one number, worked out from what it does. Metres.
 function layout(s) {
   const R = mm(s.diameter / 2), H = mm(s.height), sw = mm(s["seam width"]), sh = mm(s["seam height"]);
-  const Rb = R - sw;                                   // the body's own radius, from the spec's Shape
+  const Rb = R - sw;                                   // the spec's Shape: the body's diameter is the diameter less two seam widths
   const rl = mm(s["lid diameter"] / 2), ro = mm(s["opening diameter"] / 2), lb = mm(s["lid below seam"]);
-  const topY = H - lb;                                 // guess 4: the band lies level with the lid's top
-  const earW = mm(s["ear width"]), earD = mm(s["ear depth"]), earH = earW * Math.sin(Math.PI / 3);   // guess 7: six-sided ear
-  const earY = H - sh - earH / 2;                      // guess 8: the ear's top touches the top seam
-  return { R, H, sw, sh, Rb, rl, ro, lb, topY, earW, earD, earH, earY };
+  const topY = H - lb;                                 // the spec: the band is level with the lid's top
+  const earW = mm(s["ear width"] ?? 0), earH = mm(s["ear height"] ?? 0), earD = mm(s["ear depth"] ?? 0);
+  const earY = H - sh - earH / 2;                      // the spec: the ears' tops touch the top seam
+  return { R, H, sw, sh, Rb, rl, ro, lb, topY, earW, earH, earD, earY };
 }
 
-function buildModel(spec, { variant, state = "sealed", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {}, step = 0 }) {
-  const { sizes: s, material, loose, fixed, switches, picks: words } = sizesOf(spec, variant, picks, { picks: chosen, switches: flipped });
+function buildModel(spec, { variant, state = "sealed", damage = null, sizes = {}, picks = {}, switches: flipped = {}, step = 0 }) {
+  const r = resolve(spec.facts, variant, sizes, { picks, switches: flipped });
+  const without = withoutOf(spec, variant);
+  const s = Object.fromEntries(Object.entries(r.sizes).filter(([k]) => !without.has(k)));
+  const { material, loose, fixed } = r;
   const detail = damage ? {} : detailAt(ladder, step);   // damaged builds stay as built
-  const o = { ...options, ...words };   // picks given, in the spec's words, win over guess 16
-  if (detail.groove) o.groove = detail.groove;            // step guess: the modeled groove is guess 6's other reading, 1.5 mm deep and 4 mm wide
+  const o = { ...options, ...r.picks };                   // picks given, in the spec's words
+  const on = (name) => r.switches.includes(name) && (flipped[name] ?? options[name]) === true;   // a switch starts off
   const named = [];   // every place the build had to know the variant by name
   const cls = spec.classes[variant]?.class ?? "small";
-  const sides = spec.shared.classTable[cls].sides[0];     // 12, with diameters at the corners (shared lists)
-  const thin = 6;                                         // guess 11: the bail wire and its grip are thin tubes
+  const [loSides, hiSides] = [spec.shared.classTable[cls].sides[0], spec.shared.classTable[cls].sides.at(-1)];
+  const sides = Math.min(Math.max(detail.sides ?? AS_BUILT_SIDES, loSides), hiSides);   // guess 21
+  const thin = detail.thin ?? THIN;
+  // step guess: a flat disc's UVs shrink inside the 12-sided one at any other count, so no step uses a texel the model as built doesn't
+  const k = sides === AS_BUILT_SIDES ? 1 : Math.cos(Math.PI / AS_BUILT_SIDES);
   if (damage) state = "opened";                           // the spec: crushed cans are opened
   const L = layout(s);
-  const { R, H, sh, Rb, rl, ro, lb, topY } = L;
-  // guess 19: crushed from the side squeezes the body's middle to 60% across X and bulges it 15% along Z. Seams hold their shape.
+  const { R, H, sh, Rb, rl, ro, topY } = L;
+  // guess 19: crushed from the side squeezes the body's middle to 60% across X and bulges it 15% along Z, inside the shared lists'
+  // range. Seams hold their shape.
   const dent = (y) => Math.sin(Math.PI * THREE.MathUtils.clamp((y - sh) / (H - 2 * sh), 0, 1));
   const squeeze = (y) => 1 - 0.4 * dent(y), bulge = (y) => 1 + 0.15 * dent(y);
-  const hasBail = loose.includes("bail"), hasEars = fixed.includes("ears"), hasLid = loose.includes("lid");
-  const grip = o.grip && switches.includes("grip") && hasBail;   // the spec's "Goes together": the grip comes only with the bail
-  const drips = o.drips && switches.includes("drips");
+  const hasBail = loose.includes("bail"), hasEars = fixed.includes("ears"), hasLid = loose.includes("lid") && state !== "opened";   // the lid: "gone when opened"
+  const grip = on("grip") && hasBail;
+  const drips = on("drips");
   const extra = damage ? 4 : 0;                           // guess 19: damage adds 4 body rings to bend
+  // The spec: on cans under about 100 mm the band is under 2 mm and goes in the texture (shared lists: thin parts).
+  const bandMM = (s.diameter - 2 * s["seam width"] - s["lid diameter"]) / 2, bandPrinted = hasLid && bandMM < 2;
 
-  // ---------- The can's walls, one section per face band so edges stay hard ----------
-  const geos = [];
-  const sec = (profile, uv, opts) => { const g = spin(profile, sides, uv, opts); geos.push(g); return g; };
+  // ---------- The can's walls, one section per face band so edges stay hard. Each named part is its own mesh ----------
+  const meshes = new Map();   // name -> geometries
+  const sec = (name, profile, uv, opts) => { const g = spin(profile, sides, uv, opts); meshes.set(name, [...(meshes.get(name) || []), g]); return g; };
   const strip = (v0, v1) => ({ rect: [0, v0, 1, v1] });
+  const disc = ([u, v, rad]) => ({ polar: [u, v, rad * k] });
 
-  sec([[0, 0], [R, 0]], { polar: UV.bottom });                              // guess 2: one flat disc at y = 0, out to the seam
-  sec([[R, 0], [R, sh]], strip(0.452, 0.468));                              // bottom seam: ring 1 to ring 2
-  sec([[R, sh], [Rb, sh]], strip(0.476, 0.486));                            // ring 3 is level with ring 2 (guess 1)
+  sec("body", [[0, 0], [R, 0]], disc(UV.bottom));                               // the spec: the flat bottom is level with the seam's lower edge
+  sec("bottom seam", [[R, 0], [R, sh]], strip(0.452, 0.468));                   // ring 1 to ring 2
+  sec("bottom seam", [[R, sh], [Rb, sh]], strip(0.476, 0.486));                 // ring 3, a flat step in, at the same height
   const wall = [];
   for (let i = 0; i <= extra + 1; i++) wall.push([Rb, sh + ((H - 2 * sh) * i) / (extra + 1)]);
-  sec(wall, strip(0.502, 0.998), { fractions: wall.map((_, i) => i / (extra + 1)) });   // ring 3 to ring 4: the label
-  sec([[Rb, H - sh], [R, H - sh]], strip(0.436, 0.446));                    // ring 4 to ring 5
-  sec([[R, H - sh], [R, H]], strip(0.418, 0.432));                          // ring 5 to ring 6
-  if (detail.seamBevel) sec([[R, H], [Rb, topY]], strip(0.404, 0.412));     // a triangle step: one bevel, on the seam top's own spot
+  sec("body", wall, strip(0.502, 0.998), { fractions: wall.map((_, i) => i / (extra + 1)) });   // ring 3 to ring 4: the label
+  sec("top seam", [[Rb, H - sh], [R, H - sh]], strip(0.436, 0.446));            // ring 4 to ring 5, a flat step out
+  sec("top seam", [[R, H - sh], [R, H]], strip(0.418, 0.432));                  // ring 5 to ring 6
+  if (detail.seamBevel) sec("top seam", [[R, H], [Rb, topY]], strip(0.404, 0.412));   // a triangle step: one bevel, on the seam top's own spot
   else {
-    sec([[R, H], [Rb, H]], strip(0.404, 0.412));                            // guess 3: the seam's top is as wide as the seam stands out
-    sec([[Rb, H], [Rb, topY]], strip(0.390, 0.398));                        // guess 3: its inner face drops to the band
+    sec("top seam", [[R, H], [Rb, H]], strip(0.404, 0.412));                    // the spec: its top a flat ring as wide as the seam stands out
+    sec("top seam", [[Rb, H], [Rb, topY]], strip(0.390, 0.398));                // guess 3: an upright inner face down to the band
   }
-  const inner = state === "opened" || !hasLid ? ro : rl;                    // guess 5: sealed, the band under the lid is left out
-  sec([[Rb, topY], [inner, topY]], strip(0.356, 0.382));
+  // guess 5: sealed, the band runs out to the lid's edge and the part under the lid is left out; opened, to the opening's edge
+  const inner = hasLid ? rl : ro;
+  if (!bandPrinted) sec("band", [[Rb, topY], [inner, topY]], strip(0.356, 0.382));
 
-  const floorY = o["paint left"] === "dried halfway up" ? H / 2 : sh;       // guess 14
+  const floorY = o["paint left"] === "dried halfway up" ? H / 2 : sh;           // guess 14
   if (state === "opened") {
-    if (o.inside === "at the body") {                                       // the other reading: a ledge under the band
-      sec([[ro, topY], [ro, topY - mm(2)]], strip(0.346, 0.350));
-      sec([[ro, topY - mm(2)], [Rb - mm(0.3), topY - mm(2)]], strip(0.336, 0.342));
-      sec([[Rb - mm(0.3), topY - mm(2)], [Rb - mm(0.3), floorY]], strip(0.222, 0.330));
-      sec([[Rb - mm(0.3), floorY], [0, floorY]], { polar: UV.floor });
-    } else {
-      // guess 19: the inside wall bends with the outside one, so damage rings go in both, at the same heights
-      const inWall = [[ro, topY], ...wall.map((p) => p[1]).filter((y) => damage && y < H - sh - 1e-9 && y > floorY + 1e-9).reverse().map((y) => [ro, y]), [ro, floorY]];
-      sec(inWall, strip(0.222, 0.346));
-      sec([[ro, floorY], [0, floorY]], { polar: UV.floor });
-    }
+    // The spec: the inside wall drops straight from the opening's edge to the floor; the ledge under the band is left out.
+    // guess 19: the inside wall bends with the outside one, so damage rings go in both, at the same heights
+    const inWall = [[ro, topY], ...wall.map((p) => p[1]).filter((y) => damage && y < H - sh - 1e-9 && y > floorY + 1e-9).reverse().map((y) => [ro, y]), [ro, floorY]];
+    sec("body", inWall, strip(0.222, 0.346));
+    sec("body", [[ro, floorY], [0, floorY]], disc(UV.floor));
   }
 
-  // ---------- Loose lid ----------
-  const lidGeos = [], looseGeos = [];
-  const lidFace = (r1, r2, y1, y2, into) => into.push(spin([[r1, y1], [r2, y2]], sides, { polar: [UV.lid[0], UV.lid[1], UV.lid[2] * (Math.max(r1, r2) / rl)] }));
-  const lidTop = (into, y) => {
-    if (o.groove === "modeled") {                       // guess 6, the other reading: a 1.5 mm deep groove, 4 mm wide, at the opening
-      const g = mm(4), d = mm(1.5);
-      lidFace(rl, ro, y, y, into); lidFace(ro, ro - g / 2, y, y - d, into); lidFace(ro - g / 2, ro - g, y - d, y, into); lidFace(ro - g, 0, y, y, into);
-    } else lidFace(rl, 0, y, y, into);
-  };
-  if (state === "sealed" && hasLid) lidTop(lidGeos, topY);
-  if (state === "opened" && hasLid && o.lid === "beside" && !damage) {      // guess 12: flat on the ground to the right, 3 mm thick
-    const t = mm(3);
-    lidTop(looseGeos, t);
-    looseGeos.push(spin([[rl, 0], [rl, t]], sides, { rect: [0.82, 0.19, 0.99, 0.2] }));
-    looseGeos.push(spin([[0, 0], [rl, 0]], sides, { polar: UV.under }));
-  }
+  // ---------- The lid, pressed in: its top level with the band ----------
+  if (hasLid) sec("lid", [[bandPrinted ? Rb : rl, topY], [0, topY]], { polar: [UV.lid[0], UV.lid[1], UV.lid[2] * k * (bandPrinted ? Rb / rl : 1)] });   // the groove is printed (the spec's exception)
 
   // ---------- Ears and bail ----------
-  const earGeos = [], bailGeos = [], gripGeos = [];
-  if (hasEars) for (const side of [-1, 1]) earGeos.push(...ear(side, Rb - mm(3), Rb + L.earD, L.earY, L.earW / 2, UV.metal));   // guess 7
-  let bailPath = null;
+  const parts = [];   // [name, geometries]
+  if (hasEars) for (const side of [-1, 1]) parts.push([side < 0 ? "ear left" : "ear right", ear(side, Rb - mm(3), Rb + L.earD, L.earY, L.earW / 2, L.earH / 2, UV.metal)]);   // guess 7
   if (hasBail) {
-    const w = mm(s["bail wire"] / 2), gl = mm(s["grip length"] / 2), gr = mm(s["grip diameter"] / 2);
-    const front = Rb + (grip ? gr : w);                 // guess 9: the middle rests on the body, on the grip if there is one
-    const hug = Rb + w, drop = R;                       // guess 9: the bail is as deep as half the can's width
-    const pivot = Rb + L.earD, f = o.bail === "back" ? -1 : 1;
-    const at = (x, y, z) => new THREE.Vector3(x, y, z * f);
+    const w = mm(s["bail wire"] / 2), gl = mm(s["grip length"] / 2), gr = mm(s["grip diameter"] / 2), drop = mm(s["bail drop"]);
+    const front = Rb + (grip ? gr : w);                 // the spec: its middle rests on the body (on the grip, where there is one)
+    const hug = Rb + w;                                 // guess 9: bent in five straight pieces that follow the can
+    const pivot = Rb + L.earD;
+    const at = (x, y, z) => new THREE.Vector3(x, y, z);
     const p60 = (side) => at(side * hug * Math.sin(Math.PI / 3), L.earY - drop * 0.5, hug * Math.cos(Math.PI / 3));
-    bailPath = [at(-pivot, L.earY, 0), p60(-1), at(-gl, L.earY - drop, front), at(gl, L.earY - drop, front), p60(1), at(pivot, L.earY, 0)];
+    // guess 9: the bail drop runs from the ears' middle, where the wire hooks, down to the wire's middle line; the straight middle
+    // piece is the grip's length, with or without the grip
+    const path = [at(-pivot, L.earY, 0), p60(-1), at(-gl, L.earY - drop, front), at(gl, L.earY - drop, front), p60(1), at(pivot, L.earY, 0)];
     if (damage) {                                       // guess 19: the bail isn't bent: its ends move in with the ears, its middle out with the bulge
-      bailPath[0].x *= squeeze(L.earY); bailPath[5].x *= squeeze(L.earY);
-      for (const p of bailPath) p.z *= bulge(p.y);
+      path[0].x *= squeeze(L.earY); path[5].x *= squeeze(L.earY);
+      for (const p of path) p.z *= bulge(p.y);
     }
     if (grip) {                                         // guess 9: the wire under the grip is left out
-      bailGeos.push(tube(bailPath.slice(0, 3), w, thin, UV.wire), tube(bailPath.slice(3), w, thin, UV.wire));
-      gripGeos.push(...[tube(bailPath.slice(2, 4), gr, thin, UV.grip), cap(bailPath[2], bailPath[3], gr, thin, UV.grip), cap(bailPath[3], bailPath[2], gr, thin, UV.grip)]);
-    } else bailGeos.push(tube(bailPath, w, thin, UV.wire));
+      parts.push(["bail", [tube(path.slice(0, 3), w, thin, UV.wire), tube(path.slice(3), w, thin, UV.wire)]]);
+      parts.push(["grip", [tube(path.slice(2, 4), gr, thin, UV.grip), cap(path[2], path[3], gr, thin, UV.grip), cap(path[3], path[2], gr, thin, UV.grip)]]);
+    } else parts.push(["bail", [tube(path, w, thin, UV.wire)]]);
   }
 
-  if (damage) for (const g of [...geos, ...earGeos]) {
+  if (damage) for (const g of [...[...meshes.values()].flat(), ...parts.filter(([n]) => n.startsWith("ear")).flatMap(([, list]) => list)]) {
     const p = g.attributes.position;
     for (let i = 0; i < p.count; i++) { const y = p.getY(i); p.setX(i, p.getX(i) * squeeze(y)); p.setZ(i, p.getZ(i) * bulge(y)); }
   }
@@ -146,34 +142,41 @@ function buildModel(spec, { variant, state = "sealed", damage = null, sizes: pic
   // ---------- Texture and material ----------
   // guess 20: one material, one roughness and metalness for paper, paint and bare tin alike
   const texSize = spec.shared.classTable[cls].texture;
-  const art = { s, L, o, drips, state, wallMM: s.height - 2 * s["seam height"], roundMM: Math.PI * (s.diameter - 2 * s["seam width"]) };
+  const art = { s, L, o, drips, state, k, wallMM: s.height - 2 * s["seam height"], roundMM: Math.PI * (s.diameter - 2 * s["seam width"]), bandPrinted };
   const { texture, canvas } = canvasTexture(texSize, (ctx, n) => paint(ctx, n, art));
   const mat = new THREE.MeshStandardMaterial({ map: texture, metalness: 0.35, roughness: 0.45, name: material });
   const group = new THREE.Group();
   group.name = "paint can";
-  // The spec's six rings, for outline editing (map part 6), each at its front point. The spec gives only their count;
-  // the names follow the seams (a probe guess, in named-parts terms: see points.md).
+  // The spec's six rings, for outline editing (map part 6), each at its front point, named as the spec's Shape names them
+  // (without "the" and "'s", as every probe writes ring ids).
   group.userData.points = [
-    ["bottom seam bottom", [R, 0]], ["bottom seam top", [R, sh]], ["body bottom", [Rb, sh]],
-    ["body top", [Rb, H - sh]], ["top seam bottom", [R, H - sh]], ["top seam top", [R, H]],
-  ].map(([id, [rad, y]]) => point(id, "body", "ring", [0, y, rad]));
+    ["bottom seam bottom", "bottom seam", [R, 0]], ["bottom seam top", "bottom seam", [R, sh]], ["body bottom", "body", [Rb, sh]],
+    ["body top", "body", [Rb, H - sh]], ["top seam bottom", "top seam", [R, H - sh]], ["top seam top", "top seam", [R, H]],
+  ].map(([id, mesh, [rad, y]]) => point(id, mesh, "ring", [0, y, rad]));
   const add = (name, list) => { if (!list.length) return; finish(list); group.add(Object.assign(new THREE.Mesh(mergeAll(list), mat), { name })); };
-  add("body", geos); add("lid", lidGeos); add("ears", earGeos); add("bail", bailGeos); add("grip", gripGeos);
-  if (looseGeos.length) { add("loose lid", looseGeos); group.getObjectByName("loose lid").position.set(R + rl + mm(15), 0, mm(20)); }
-  return { group, canvas, texSize, named, sides, thin, material, sizes: s, state, L, frontUV: [0.5, 0.75], frontMesh: "body" };
+  for (const [name, list] of meshes) add(name, list);
+  for (const [name, list] of parts) add(name, list);
+  if (bandPrinted) group.add(marker("band", [0, topY, (Rb + rl) / 2], "lid"));   // the spec: under 2 mm the band is printed, here on the lid's edge
+  // The sizes this model should have. The lid's sizes go with the lid when opened; the opening shows only then.
+  const want = { ...s };
+  if (state === "opened") { delete want["lid diameter"]; delete want["lid below seam"]; delete want["lid groove depth"]; }
+  else delete want["opening diameter"];
+  if (!grip) { delete want["grip length"]; delete want["grip diameter"]; }
+  return { group, canvas, texSize, named, sides, thin, material, sizes: want, state, L, frontUV: [0.5, 0.75], frontMesh: "body" };
 }
 
 // Where each part sits on the one texture (v = 0 at the bottom). The label has the top half; gaps keep colors apart.
 const UV = {
-  bottom: [0.1, 0.1, 0.095], floor: [0.31, 0.1, 0.095], lid: [0.52, 0.1, 0.095], under: [0.72, 0.1, 0.095],
+  bottom: [0.1, 0.1, 0.095], floor: [0.31, 0.1, 0.095], lid: [0.52, 0.1, 0.095],
   metal: [0.83, 0.13, 0.9, 0.18], wire: [0.92, 0.13, 0.99, 0.18], grip: [0.83, 0.02, 0.99, 0.11],
 };
 
 // ---------- Helpers ----------
 
-// A six-sided ear on the left (-1) or right (+1): a disc of half width a, running out along x from x0 to x1.
-function ear(side, x0, x1, y, a, uv) {
-  const ring = [...Array(6).keys()].map((k) => [a * Math.cos((k * Math.PI) / 3), a * Math.sin((k * Math.PI) / 3)]);   // [z, dy]
+// guess 7: a six-sided ear on the left (-1) or right (+1), corners front and back, flat top and bottom: a plate of half width a and
+// half height b, running out along x from x0 (inside the wall) to x1 (the ear depth out from the body wall).
+function ear(side, x0, x1, y, a, b, uv) {
+  const ring = [[a, 0], [a / 2, b], [-a / 2, b], [-a, 0], [-a / 2, -b], [a / 2, -b]];   // [z, dy]
   const make = (pos, uvs, idx) => {
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
@@ -181,7 +184,7 @@ function ear(side, x0, x1, y, a, uv) {
     g.setIndex(idx);
     return g;
   };
-  const [u0, v0, u1, v1] = uv, tuv = (z, dy) => [u0 + (u1 - u0) * (0.5 + z / (2 * a)), v0 + (v1 - v0) * (0.5 + dy / (2 * a))];
+  const [u0, v0, u1, v1] = uv, tuv = (z, dy) => [u0 + (u1 - u0) * (0.5 + z / (2 * a)), v0 + (v1 - v0) * (0.5 + dy / (2 * b))];
   const face = make(ring.flatMap(([z, dy]) => [side * x1, y + dy, z]), ring.flatMap(([z, dy]) => tuv(z, dy)),
     [1, 2, 3, 4].flatMap((i) => (side > 0 ? [0, i + 1, i] : [0, i, i + 1])));
   const walls = ring.map((p, i) => {
@@ -227,14 +230,15 @@ function tube(path, r, sides, [u0, v0, u1, v1]) {
   return g;
 }
 
-// The flat end of a rod at `end`, facing away from `other`.
+// The flat end of a rod at `end`, facing away from `other`. Its UVs keep to the inscribed circle of the 6-sided cap, so more sides
+// use no new texels.
 function cap(end, other, r, sides, [u0, v0, u1, v1]) {
   const t = end.clone().sub(other).normalize();
   const a = new THREE.Vector3(0, 1, 0); a.addScaledVector(t, -a.dot(t)).normalize();
-  const b = t.clone().cross(a), pos = [], uvs = [], idx = [];
+  const b = t.clone().cross(a), pos = [], uvs = [], idx = [], f = sides === THIN ? 0.5 : 0.5 * Math.cos(Math.PI / THIN);
   for (let j = 0; j < sides; j++) {
     const k = (j / sides) * Math.PI * 2, q = end.clone().addScaledVector(a, r * Math.cos(k)).addScaledVector(b, r * Math.sin(k));
-    pos.push(q.x, q.y, q.z); uvs.push(u0 + (u1 - u0) * (0.5 + 0.5 * Math.cos(k)), v0 + (v1 - v0) * (0.5 + 0.5 * Math.sin(k)));
+    pos.push(q.x, q.y, q.z); uvs.push(u0 + (u1 - u0) * (0.5 + f * Math.cos(k)), v0 + (v1 - v0) * (0.5 + f * Math.sin(k)));
   }
   for (let i = 1; i < sides - 1; i++) idx.push(0, i, i + 1);
   const g = new THREE.BufferGeometry();
@@ -259,13 +263,14 @@ function mergeAll(geos) {
   return m;
 }
 
-// guess 15 and 18: tints, label art and drips are placeholders. Brand letters 25 mm tall (the map's rule for reading at 2 m).
-function paint(ctx, n, { L, o, drips, state, wallMM, roundMM }) {
-  const tint = { "label background": "#d8a421", paint: "#2b7a8c" };
-  const tin = "#c3c6c8", band = "#a9acae", insideTin = "#8e9092";
+// The tints' defaults (white label background, white paint). guess 18: label art, the grip's color and the drips are placeholders.
+// Brand letters 25 mm tall (the map's rule for reading at 2 m). The spec: the lid and seams are bare tin on both finishes.
+function paint(ctx, n, { L, o, drips, state, k, wallMM, roundMM, bandPrinted }) {
+  const tint = { "label background": "#f2f0ea", paint: "#f4f4f0" };
+  const tin = "#c3c6c8", band = "#a9acae", insideTin = "#8e9092", ink = "#23201b", accent = "#b8322a";
   const box = (u0, v0, u1, v1, c) => { ctx.fillStyle = c; ctx.fillRect(u0 * n, v0 * n, (u1 - u0) * n, (v1 - v0) * n); };
-  const disc = ([u, v, r], c, k = 1) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(u * n, v * n, r * k * n + (k === 1 ? 3 : 0), 0, 7); ctx.fill(); };
-  const ring = ([u, v, r], k, c, w) => { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.arc(u * n, v * n, r * k * n, 0, 7); ctx.stroke(); };
+  const disc = ([u, v, r], c, f = 1) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(u * n, v * n, r * f * n + (f === 1 ? 3 : 0), 0, 7); ctx.fill(); };
+  const ring = ([u, v, r], f, c, w) => { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.arc(u * n, v * n, r * f * n, 0, 7); ctx.stroke(); };
 
   box(0, 0, 1, 1, tin);
   box(0, 0.354, 1, 0.384, band);                                   // the flat band round the lid
@@ -274,37 +279,36 @@ function paint(ctx, n, { L, o, drips, state, wallMM, roundMM }) {
   disc(UV.floor, o["paint left"] === "none" ? insideTin : tint.paint);
   if (o["paint left"] === "dried halfway up") box(0, 0.332, 1, 0.346, tint.paint);
   disc(UV.bottom, "#aeb1b3");
-  for (const d of [UV.lid, UV.under]) {
-    disc(d, tin);
-    ring(d, L.ro / L.rl, "#6f7274", 5);                            // guess 6: the groove, at the opening's width
-    ring(d, 0.985, "#808385", 2);                                  // the lid's edge
-  }
-  if (state === "opened" && o["paint left"] !== "none") disc(UV.under, tint.paint, 0.8);
+  const lid = [UV.lid[0], UV.lid[1], UV.lid[2] * k];
+  disc(UV.lid, tin);
+  if (bandPrinted) ring(lid, 0.985, band, 0.03 * n);                // the band, printed round the lid's edge
+  ring(lid, bandPrinted ? 0.93 : 0.96, "#6f7274", 4);   // guess 6: the groove, printed just inside the lid's edge
+  ring(lid, 0.985, "#808385", 2);                                   // the lid's edge
 
-  // The label: paper on a plated can, print on a painted one. Both cover the wall between the seams (guess 15).
-  box(0, 0.5, 1, 1, tint["label background"]);
+  // The label (the spec's tint note): on plated, a paper label between the seams, stopping short of each; on painted, print up to
+  // the seams. guess 15: "short of each" is 6 mm.
   const vpx = (0.496 * n) / wallMM, upx = n / roundMM;             // pixels per mm up the can and round it
+  const gap = o.finish === "painted" ? 0 : 6 * vpx / n;
+  box(0, 0.502 + gap, 1, 0.998 - gap, tint["label background"]);
   const text = (t, u, v, tall, color) => {
     ctx.save(); ctx.translate(u * n, v * n); ctx.scale(upx / vpx, -1);
     ctx.font = `700 ${Math.round(tall * vpx * 1.35)}px sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = color; ctx.fillText(t, 0, 0); ctx.restore();
   };
-  box(0, 0.56, 1, 0.575, "#f3eee0"); box(0, 0.925, 1, 0.94, "#f3eee0");
-  text("PROBE", 0.5, 0.84, 25, "#23201b");
-  text("PAINT", 0.5, 0.65, 16, "#f3eee0");
+  box(0, 0.6, 1, 0.62, accent); box(0, 0.9, 1, 0.915, accent);
+  text("PROBE", 0.5, 0.78, 25, ink);
+  text("PAINT", 0.5, 0.66, 16, accent);
 
-  box(0.82, 0.12, 0.99, 0.185, "#8b8e91");                          // ears
+  box(0.82, 0.12, 0.905, 0.185, "#8b8e91");                         // ears
   box(0.915, 0.12, 0.995, 0.185, "#6e7174");                        // bail wire
   box(0.82, 0.01, 0.995, 0.115, "#7a4a28");                         // grip: guess 18, wood brown
-  box(0.82, 0.187, 0.995, 0.203, band);                             // loose lid's edge
 
   if (drips) {   // guess 18: runs from the top seam down the body, wider at the foot, mostly on the front
     const runs = [[0.385, 0.34, 10], [0.41, 0.17, 6], [0.58, 0.26, 8], [0.665, 0.45, 12], [0.12, 0.2, 9], [0.86, 0.12, 14]];
-    ctx.fillStyle = tint.paint;
+    ctx.fillStyle = "#d9d6cc";   // the white paint, a shade darker so it reads on the white label
     for (const [u, len, w] of runs) {
       const y = 0.998 - len * 0.496;
       ctx.fillRect(u * n - w / 2, y * n, w, (0.998 - y) * n);
       ctx.beginPath(); ctx.ellipse(u * n, y * n, w * 0.65, w * 0.9, 0, 0, 7); ctx.fill();
-      ctx.beginPath(); ctx.ellipse(u * n, 0.998 * n, w * 2, 6, 0, 0, 7); ctx.fill();
       ctx.fillRect(u * n - w, 0.356 * n, w * 2, 0.08 * n);          // and over the seam and band above it
     }
   }
@@ -312,40 +316,54 @@ function paint(ctx, n, { L, o, drips, state, wallMM, roundMM }) {
 
 // ---------- Measuring ----------
 
+const CAN = new Set(["body", "bottom seam", "top seam", "band"]);
 // Measures the sizes the spec names, from the mesh alone. Round parts both at the corners and across the flats.
 export function measure(model) {
   const { group, sides, thin, state } = model;
-  const P = points(group, (o) => o.name === "body");
+  const P = points(group, (o) => CAN.has(o.name));
   const H = Math.max(...P.map((p) => p.y)), R = Math.max(...P.map((p) => p.r));
   const out = {};
   const round = (name, diameter, n, part) => (out[name] = { corners: diameter * 1000, flats: diameter * Math.cos(Math.PI / n) * 1000, part });
   const val = (name, v, part) => (out[name] = { value: v * 1000, part });
-  round("diameter", 2 * R, sides, "body");
+  round("diameter", 2 * R, sides, "seams");
   val("height", H, "body");
-  const lower = P.filter((p) => p.y < H / 2);
-  const Rb = Math.max(...lower.filter((p) => p.r < R - 1e-5).map((p) => p.r));
-  val("seam width", R - Rb, "body");
-  const outer = (list) => list.filter((p) => p.r > R - 1e-5).map((p) => p.y);
-  val("seam height", H - Math.min(...outer(P.filter((p) => p.y > H / 2))), "body");
+  const wall = points(group, (o) => o.name === "body").filter((p) => p.y > 1e-6 && p.r > R * 0.9);
+  const Rb = Math.max(...wall.map((p) => p.r));
+  val("seam width", R - Rb, "seams");
+  const top = points(group, (o) => o.name === "top seam").filter((p) => p.r > R - 1e-5);
+  val("seam height", H - Math.min(...top.map((p) => p.y)), "top seam");
   const lid = group.getObjectByName("lid") ? points(group, (o) => o.name === "lid") : null;
-  const bandY = Math.max(...P.filter((p) => p.r < Rb - 1e-5 && p.y > H / 2).map((p) => p.y));
-  const band = P.filter((p) => Math.abs(p.y - bandY) < 1e-6);
-  if (lid) { round("lid diameter", 2 * Math.max(...lid.map((p) => p.r)), sides, "lid"); val("lid below seam", H - Math.max(...lid.map((p) => p.y)), "lid"); }
-  else val("lid below seam", H - bandY, "band");
-  if (state === "opened") round("opening diameter", 2 * Math.min(...band.filter((p) => p.r > 1e-5).map((p) => p.r)), sides, "band");
-  if (group.getObjectByName("ears")) {
-    const e = points(group, (o) => o.name === "ears").filter((p) => p.x > 0);
-    val("ear width", Math.max(...e.map((p) => p.z)) - Math.min(...e.map((p) => p.z)), "ears");
-    val("ear depth", Math.max(...e.map((p) => p.x)) - Rb, "ears");
+  const band = points(group, (o) => o.name === "band");   // empty when the band is printed
+  const printedBand = model.group.getObjectByName("band")?.userData.marker;
+  if (lid && printedBand) { round("lid diameter", 2 * model.L.rl, sides, "printed"); val("lid below seam", H - Math.max(...lid.map((p) => p.y)), "lid"); }   // its edge is a printed line
+  else if (lid) { round("lid diameter", 2 * Math.max(...lid.map((p) => p.r)), sides, "lid"); val("lid below seam", H - Math.max(...lid.map((p) => p.y)), "lid"); }
+  else if (band.length) val("lid below seam", H - Math.max(...band.map((p) => p.y)), "band");
+  if (state === "opened" && band.length) round("opening diameter", 2 * Math.min(...band.map((p) => p.r)), sides, "band");
+  const ears = points(group, (o) => o.name === "ear right");
+  if (ears.length) {
+    val("ear width", Math.max(...ears.map((p) => p.z)) - Math.min(...ears.map((p) => p.z)), "ears");
+    val("ear height", Math.max(...ears.map((p) => p.y)) - Math.min(...ears.map((p) => p.y)), "ears");
+    val("ear depth", Math.max(...ears.map((p) => p.x)) - Rb, "ears");
   }
   // A rod's thickness comes from the ring of corners at its first end.
   const ringAt = (name) => {
     const m = group.getObjectByName(name); if (!m) return null;
-    const p = m.geometry.attributes.position, v = [...Array(thin).keys()].map((i) => new THREE.Vector3().fromBufferAttribute(p, i));
-    const c = v.reduce((a, b) => a.add(b), new THREE.Vector3()).multiplyScalar(1 / thin);
-    return 2 * Math.max(...[...Array(thin).keys()].map((i) => new THREE.Vector3().fromBufferAttribute(p, i).distanceTo(c)));
+    const p = m.geometry.attributes.position, n = m.geometry.userData.ringSides ?? thin;
+    const v = [...Array(n).keys()].map((i) => new THREE.Vector3().fromBufferAttribute(p, i));
+    const c = v.reduce((a, b) => a.clone().add(b), new THREE.Vector3()).multiplyScalar(1 / n);
+    return 2 * Math.max(...v.map((q) => q.distanceTo(c)));
   };
-  if (group.getObjectByName("bail")) round("bail wire", ringAt("bail"), thin, "bail");
+  const bail = group.getObjectByName("bail");
+  if (bail) {
+    round("bail wire", ringAt("bail"), thin, "bail");
+    // The bail drop: from the ears' middle down to the wire's middle line, where it rests
+    const e = points(group, (o) => o.name.startsWith("ear"));
+    const earMid = (Math.max(...e.map((p) => p.y)) + Math.min(...e.map((p) => p.y))) / 2;
+    const wire = points(group, (o) => o.name === "bail"), lowest = Math.min(...wire.map((p) => p.y));
+    const r = (out["bail wire"].corners / 2000);
+    if (!group.getObjectByName("grip")) val("bail drop", earMid - (lowest + r), "bail");
+    else { const g = points(group, (o) => o.name === "grip"); val("bail drop", earMid - (Math.max(...g.map((p) => p.y)) + Math.min(...g.map((p) => p.y))) / 2, "grip"); }
+  }
   if (group.getObjectByName("grip")) {
     const g = points(group, (o) => o.name === "grip");
     val("grip length", Math.max(...g.map((p) => p.x)) - Math.min(...g.map((p) => p.x)), "grip");
@@ -355,21 +373,24 @@ export function measure(model) {
 }
 
 // Checks one corner of the ranges for parts that can't fit together.
-export function fits(spec, picks) {
-  const { sizes: s } = sizesOf(spec, null, picks);
+export function fits(spec, sizes) {
+  const { sizes: s } = resolve(spec.facts, null, sizes);
   const problems = [];
   const inside = s.diameter - 2 * s["seam width"], band = (inside - s["lid diameter"]) / 2;
   if (band <= 0) problems.push(`the lid (${s["lid diameter"].toFixed(1)} mm) is wider than the space inside the top seam (${inside.toFixed(1)} mm)`);
-  const earH = s["ear width"] * Math.sin(Math.PI / 3);
-  if (earH > s.height - 2 * s["seam height"]) problems.push("the ears don't fit between the seams");
+  if (s["opening diameter"] >= s["lid diameter"]) problems.push("the opening is as wide as the lid, so the lid has nothing to sit on");
+  if (s["ear height"] > s.height - 2 * s["seam height"]) problems.push("the ears don't fit between the seams");
   if (s["grip length"] > s.diameter) problems.push(`the grip (${s["grip length"]} mm) is longer than the can is wide (${s.diameter} mm)`);
-  const bailLow = s.height - s["seam height"] - earH / 2 - s.diameter / 2 - s["grip diameter"] / 2;
+  const bailLow = s.height - s["seam height"] - s["ear height"] / 2 - s["bail drop"] - s["grip diameter"] / 2;
   if (bailLow < 0) problems.push("a bail lying down reaches below the can's bottom");
+  if (s["grip diameter"] / 2 + s["bail drop"] > s.height) problems.push("the grip stands below the can");
+  if (s["lid groove depth"] > s.height - s["seam height"] - s["lid below seam"]) problems.push("the lid's groove reaches past the bottom");
   return problems;
 }
 
-// Named parts: the body, the lid (pressed in, or lying loose), the ears, the bail and the grip (its switch's name).
-const PART_OF = (n) => (n === "loose lid" ? "lid" : n);
+// Named parts (map part 3): the main shape is the body; the seams, band and ears are fixed details; the lid and bail loose parts;
+// the grip its switch's name. The two ears are numbered from the front left.
+const PART_OF = (n) => (n.startsWith("ear ") ? ["ears", n] : n);
 
 export function build(spec, options) {
   const model = buildModel(spec, options);

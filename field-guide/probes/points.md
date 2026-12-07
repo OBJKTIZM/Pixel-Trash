@@ -71,3 +71,17 @@ These are suggestions for the owner. The probes changed nothing in the library.
   - the nine builds mark their points;
   - the bottle and the drink can take `curves`;
   - the drink can's foot and shoulder middles now come from `curveMiddle`, at the same place as before.
+
+## After the agreed answers (2026-12-06)
+
+The owner agreed answers to the findings above. The bottle was rerun, and the drink can, paint can, range and refrigerator were re-probed on their new drafts. The other probes wait for their next round.
+
+- **Curves stop at about 0.8 out.** `curveAt` in `tools/probe.js` places a curve's middle ring and gives the point's `curve` a `max`: 0.8, or the build's own place when that is further out. The check asks for `max`, and expects a request for all the way out to stop there. The curve shots now show the straight end and the `max` end. The bottle and the drink can use it.
+- **Row lines drag with the new ranges.** The range's oven door and drawer lines move with their own sizes now. The fridge's freezer door lines move with each variant's own share and range.
+- **A tool fix.** `rangeOf` used to read only the object's size. A variant's own share and range were lost, so the bottom freezer's line showed the wrong range. It now takes the variant's. A variant share with no range of its own has none, like the early range's height: its line only follows.
+- **The paint can's rings** take the spec's names. Written as the probes write ring ids, they are the same ids as before: `bottom seam bottom` to `top seam top`.
+- **No points on soft lumps or folded sheets:** the check already read "none (recipe)".
+
+What this round found:
+1. **A line between columns,** like the one between a side by side fridge's two doors, moves with a ranged size. The probe marks it as a point. Map part 6 names only row lines.
+2. **Variant shares with no range.** The early range's height share (1.508) and the European's (1.0) lie outside the object's range and have none of their own, so their lines can't be dragged.

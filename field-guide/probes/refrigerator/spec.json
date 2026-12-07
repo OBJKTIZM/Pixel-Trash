@@ -1,9 +1,9 @@
 {
   "spec": "library/docs/specs/refrigerator.md",
-  "status": "draft 0.2, 2026-12-04",
-  "read": "2026-12-04",
-  "head": "164d0af",
-  "specCommit": "55b9e32",
+  "status": "draft 0.4, 2026-12-06",
+  "read": "2026-12-06",
+  "head": "73a45ac",
+  "specCommit": "abc3d6e",
   "specSaved": true,
   "sharedSaved": {
     "library/docs/shared-lists.md": true,
@@ -59,13 +59,14 @@
         ],
         "texture": 512,
         "sides": [
-          12
+          10,
+          16
         ],
         "judgedAt": 0.6,
         "text": {
           "tris": "100 to 300",
           "tex": "512",
-          "sides": "12",
+          "sides": "10 to 16",
           "judged": "Arm's length, 0.6 m"
         }
       },
@@ -123,12 +124,12 @@
       "tilt": 30
     },
     "damageFactor": 2,
-    "glassFactor": 1.5
+    "glassFactor": 1.75
   },
   "facts": {
-    "format": 5,
+    "format": 7,
     "name": "Refrigerator",
-    "status": "draft 0.2, 2026-12-04",
+    "status": "draft 0.4, 2026-12-06",
     "reference": "refrigerator-reference.md",
     "also called": [
       "fridge",
@@ -198,6 +199,10 @@
         },
         "freezer door": {
           "ratio": 0.3,
+          "range": [
+            0.27,
+            0.36
+          ],
           "of": "height"
         },
         "door thickness": {
@@ -215,11 +220,12 @@
           ]
         },
         "handle length": {
-          "anchor": 380,
+          "ratio": 0.227,
           "range": [
-            150,
-            1000
-          ]
+            0.1,
+            0.25
+          ],
+          "of": "height"
         },
         "toe grille height": {
           "anchor": 100,
@@ -227,18 +233,51 @@
             60,
             150
           ]
+        },
+        "ice dispenser width": {
+          "ratio": 0.25,
+          "range": [
+            0.2,
+            0.3
+          ],
+          "of": "width"
+        },
+        "ice dispenser height": {
+          "ratio": 0.2,
+          "range": [
+            0.15,
+            0.25
+          ],
+          "of": "height"
+        },
+        "coil width": {
+          "ratio": 0.7,
+          "of": "width"
+        },
+        "coil height": {
+          "ratio": 0.6,
+          "of": "height"
+        },
+        "door angle": {
+          "anchor": 90,
+          "range": [
+            45,
+            130
+          ],
+          "unit": "degrees"
         }
       },
       "loose parts": [
         "doors",
         "handles",
         "shelves",
-        "crisper drawers, at the bottom of the inside",
-        "door bins"
+        "crisper drawers, two side by side at the bottom of the inside",
+        "door bins, three on the back of each side door"
       ],
       "fixed details": [
         "door gasket, a rubber strip round the inside edge of each door",
-        "hinge covers, at the top and bottom corners on the hinge side"
+        "hinge covers, at the top and bottom corners on the hinge side",
+        "condenser coil, a see-through grid where the coil pick puts it, inside the depth"
       ],
       "layout": {
         "front": "freezer door (side door) over main door (side door) over toe grille (fixed panel)"
@@ -246,14 +285,26 @@
     },
     "variants": {
       "top freezer": {
+        "without": [
+          "ice dispenser width",
+          "ice dispenser height"
+        ],
         "era": "about 1955 to now"
       },
       "bottom freezer": {
+        "without": [
+          "ice dispenser width",
+          "ice dispenser height"
+        ],
         "width": 600,
         "height": 1850,
         "depth": 665,
         "freezer door": {
-          "ratio": 0.4
+          "ratio": 0.4,
+          "range": [
+            0.33,
+            0.42
+          ]
         },
         "layout": {
           "front": "main door (side door) over freezer door (side door) over toe grille (fixed panel)"
@@ -266,11 +317,18 @@
         "depth": 922,
         "freezer door": {
           "ratio": 0.42,
+          "range": [
+            0.38,
+            0.46
+          ],
           "of": "width"
         },
         "layout": {
-          "front": "freezer door (side door) on the left beside main door (side door) on the right, both over toe grille (fixed panel)"
+          "front": "freezer door (side door) on the left beside main door (side door) over toe grille (fixed panel)"
         },
+        "switches": [
+          "ice dispenser, a dark recess in the freezer door, its middle at chest height"
+        ],
         "era": "about 1965 to now"
       },
       "french door": {
@@ -280,6 +338,13 @@
         "layout": {
           "front": "two main doors (side doors) side by side over freezer door (drawer) over toe grille (fixed panel)"
         },
+        "switches": [
+          "ice dispenser, a dark recess in the left main door, its middle at chest height"
+        ],
+        "each variant": [
+          "closed",
+          "main doors open at door angle"
+        ],
         "era": "about 2005 to now"
       },
       "early single door": {
@@ -287,29 +352,35 @@
         "height": 1473,
         "depth": 610,
         "edge round": 100,
+        "without": [
+          "freezer door",
+          "ice dispenser width",
+          "ice dispenser height"
+        ],
         "layout": {
           "front": "main door (side door) over toe grille (fixed panel)"
         },
         "fixed details": [
-          "freezer box, a small box inside at the top, with its own small door"
+          "freezer box, a small box across the top of the inside, about half its width and a sixth of its height, with its own small door"
         ],
+        "handle": "latch handle",
+        "shelves": "wire",
+        "coil": "on the back",
         "era": "about 1935 to late 1950s"
       }
     },
     "each variant": [
       "closed",
-      "door open"
+      "main door open at door angle"
     ],
     "picks": {
-      "handle": "latch handle, bar handle, full-length pull, or recessed grip",
+      "handle": "bar handle, latch handle, full-length pull or recessed grip",
       "hinge side": "right or left",
       "shelves": "wire or glass",
       "finish": "painted or stainless",
       "coil": "on the back, or under the body behind the toe grille"
     },
-    "switches": [
-      "ice dispenser"
-    ],
+    "switches": [],
     "damage": [
       "dented",
       "bent",
@@ -318,12 +389,12 @@
       "shot",
       "melted"
     ],
-    "tints": [
-      "body",
-      "handles",
-      "trim",
-      "liner"
-    ],
+    "tints": {
+      "body": "white or pastel or coppertone or harvest gold or avocado or almond or black",
+      "handles": "chrome",
+      "trim": "chrome",
+      "liner": "white"
+    },
     "labels": true,
     "exceptions": {}
   }

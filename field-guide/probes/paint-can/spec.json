@@ -1,9 +1,9 @@
 {
   "spec": "library/docs/specs/paint-can.md",
-  "status": "draft 0.2, 2026-12-04",
-  "read": "2026-12-04",
-  "head": "164d0af",
-  "specCommit": "55b9e32",
+  "status": "draft 0.4, 2026-12-06",
+  "read": "2026-12-06",
+  "head": "73a45ac",
+  "specCommit": "abc3d6e",
   "specSaved": true,
   "sharedSaved": {
     "library/docs/shared-lists.md": true,
@@ -47,13 +47,14 @@
         ],
         "texture": 512,
         "sides": [
-          12
+          10,
+          16
         ],
         "judgedAt": 0.6,
         "text": {
           "tris": "100 to 300",
           "tex": "512",
-          "sides": "12",
+          "sides": "10 to 16",
           "judged": "Arm's length, 0.6 m"
         }
       },
@@ -111,12 +112,12 @@
       "tilt": 30
     },
     "damageFactor": 2,
-    "glassFactor": 1.5
+    "glassFactor": 1.75
   },
   "facts": {
-    "format": 5,
+    "format": 7,
     "name": "Paint can",
-    "status": "draft 0.2, 2026-12-04",
+    "status": "draft 0.4, 2026-12-06",
     "reference": "paint-can-reference.md",
     "also called": [
       "paint tin",
@@ -171,11 +172,12 @@
           "of": "diameter"
         },
         "seam width": {
-          "anchor": 2,
+          "ratio": 0.012,
           "range": [
-            1,
-            3
-          ]
+            0.006,
+            0.018
+          ],
+          "of": "diameter"
         },
         "seam height": {
           "anchor": 3,
@@ -199,19 +201,36 @@
             4
           ]
         },
-        "ear width": {
-          "anchor": 22,
-          "range": [
-            18,
-            30
-          ]
-        },
-        "ear depth": {
+        "lid groove depth": {
           "anchor": 6,
           "range": [
             4,
             8
           ]
+        },
+        "ear width": {
+          "ratio": 0.13,
+          "range": [
+            0.11,
+            0.18
+          ],
+          "of": "diameter"
+        },
+        "ear height": {
+          "ratio": 0.11,
+          "range": [
+            0.09,
+            0.14
+          ],
+          "of": "diameter"
+        },
+        "ear depth": {
+          "ratio": 0.036,
+          "range": [
+            0.024,
+            0.048
+          ],
+          "of": "diameter"
         },
         "bail wire": {
           "anchor": 3,
@@ -220,29 +239,36 @@
             4
           ]
         },
+        "bail drop": {
+          "ratio": 0.5,
+          "of": "diameter"
+        },
         "grip length": {
-          "anchor": 76,
+          "ratio": 0.45,
           "range": [
-            60,
-            100
-          ]
+            0.36,
+            0.55
+          ],
+          "of": "diameter"
         },
         "grip diameter": {
-          "anchor": 19,
+          "ratio": 0.113,
           "range": [
-            15,
-            25
-          ]
+            0.09,
+            0.15
+          ],
+          "of": "diameter"
         }
       },
       "loose parts": [
-        "lid, pressed into the ring's channel at the top",
-        "bail, a wire handle hooked through the two ears, lying down against the body"
+        "lid, pressed into the ring's channel at the top, its groove printed just inside its edge; gone when opened",
+        "bail, a wire hooked through the two ears, bent to follow the can, lying down across the front of the body"
       ],
       "fixed details": [
-        "ears, two, on the left and right sides just under the top seam",
-        "top seam, a rolled ring at the top of the body",
-        "bottom seam, a rolled ring at the bottom of the body"
+        "ears, two six-sided plates, on the left and right sides, their tops touching the top seam",
+        "top seam, a rolled ring at the top of the body, its top a flat ring as wide as the seam stands out",
+        "bottom seam, a rolled ring at the bottom of the body, the flat bottom level with its lower edge",
+        "band, the flat ring between the top seam and the lid's edge, level with the lid's top"
       ]
     },
     "variants": {
@@ -251,7 +277,15 @@
         "diameter": 108,
         "without": [
           "bail",
-          "ears"
+          "ears",
+          "grip",
+          "ear width",
+          "ear height",
+          "ear depth",
+          "bail wire",
+          "bail drop",
+          "grip length",
+          "grip diameter"
         ]
       }
     },
@@ -264,7 +298,7 @@
       "paint left": "none, a dried skin on the bottom, or dried halfway up"
     },
     "switches": [
-      "grip, a plastic or wooden tube round the middle of the bail",
+      "grip, a plastic or wooden tube round the middle of the bail, where it rests on the body",
       "drips, dried paint run down from the top seam over the body"
     ],
     "damage": [
@@ -273,16 +307,20 @@
       "crushed end-on",
       "shot"
     ],
-    "tints": [
-      "label background",
-      "paint"
-    ],
+    "tints": {
+      "label background": "white",
+      "paint": "white"
+    },
     "labels": true,
     "exceptions": {
       "triangles": [
         100,
         400
-      ]
+      ],
+      "hero angle": {
+        "turn": 20,
+        "tilt": 60
+      }
     }
   }
 }

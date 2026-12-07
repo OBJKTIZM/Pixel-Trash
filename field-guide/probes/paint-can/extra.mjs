@@ -19,13 +19,10 @@ try {
     const size = (g) => { const b = P.box(g); return { x: +((b.max.x - b.min.x) * 1000).toFixed(1), y: +((b.max.y - b.min.y) * 1000).toFixed(1), z: +((b.max.z - b.min.z) * 1000).toFixed(1), centerX: +((b.max.x + b.min.x) * 500).toFixed(1), centerZ: +((b.max.z + b.min.z) * 500).toFixed(1) }; };
     const cases = {
       "sealed": ["sealed", {}],
-      "sealed, no grip": ["sealed", { grip: false }],
-      "sealed, bail at the back": ["sealed", { bail: "back" }],
-      "opened, lid gone": ["opened", {}],
-      "opened, lid beside": ["opened", { lid: "beside" }],
-      "opened, lid beside, groove modeled": ["opened", { lid: "beside", groove: "modeled" }],
-      "opened, lid beside, inside wall at the body": ["opened", { lid: "beside", inside: "at the body" }],
-      "opened, lid beside, both": ["opened", { lid: "beside", groove: "modeled", inside: "at the body" }],
+      "sealed, grip": ["sealed", { grip: true }],
+      "sealed, grip and drips": ["sealed", { grip: true, drips: true }],
+      "opened": ["opened", {}],
+      "opened, grip": ["opened", { grip: true }],
       "opened, paint halfway": ["opened", { "paint left": "dried halfway up" }],
     };
     const counts = {};
@@ -34,7 +31,7 @@ try {
       counts[v + ": " + name] = { triangles: P.triangles(m.group), box: size(m.group), parts: m.group.children.map((k) => k.name + " " + P.triangles(k)) };
     }
     const same = (a, b) => a.canvas.toDataURL() === b.canvas.toDataURL() && P.triangles(a.group) === P.triangles(b.group);
-    const finishSame = same(make("gallon", "sealed"), make("gallon", "sealed", { finish: "painted" }));
+    const finishSame = same(make("gallon", "sealed"), make("gallon", "sealed", { finish: "painted" }));   // the label stops short of the seams on plated only
     const layouts = {};
     for (const v of ["gallon", "quart"]) for (const st of ["sealed", "opened"]) {
       const hurt = make(v, "sealed", {}, "crushed from the side");
@@ -58,17 +55,20 @@ try {
     await c.ev(`(async () => { const kit = await import("/probes/paint-can/build.js"); window.base ??= { ...kit.options }; Object.assign(kit.options, window.base, ${JSON.stringify(change)}); window.probe.show(${JSON.stringify(opts)}); })()`);
     await c.shot(join(shots, `extra-${name}.png`), { clip: { x: (1920 - w) / 2, y: (1080 - h) / 2, width: w, height: h, scale: 1 } });
   };
-  await shot("bail-at-back", { bail: "back" }, { variant: "gallon", state: "sealed" });
-  await shot("side", { drips: false }, { variant: "gallon", state: "sealed", turn: 90, tilt: 0 });
-  await shot("from-above", { drips: false }, { variant: "gallon", state: "sealed", turn: 0, tilt: 89 });
-  await shot("lid-beside-paint-halfway", { lid: "beside", "paint left": "dried halfway up" }, { variant: "gallon", state: "opened", tilt: 45 });
-  await shot("paint-skin", { "paint left": "a dried skin on the bottom" }, { variant: "quart", state: "opened", tilt: 60 });
-  await shot("near-quart-plain", { drips: false }, { variant: "quart", state: "sealed", view: "near" }, 320, 240);
-  await shot("near-gallon-plain-back", { drips: false, grip: false, bail: "back" }, { variant: "gallon", state: "sealed", view: "near" }, 480, 360);
+  await shot("grip", { grip: true }, { variant: "gallon", state: "sealed" });
+  await shot("grip-and-drips", { grip: true, drips: true }, { variant: "gallon", state: "sealed" });
+  await shot("side", {}, { variant: "gallon", state: "sealed", turn: 90, tilt: 0 });
+  await shot("front", {}, { variant: "gallon", state: "sealed", turn: 0, tilt: 0 });
+  await shot("from-above", {}, { variant: "gallon", state: "sealed", turn: 0, tilt: 89 });
+  await shot("painted", { finish: "painted" }, { variant: "gallon", state: "sealed", turn: 0, tilt: 10 });
+  await shot("plated", {}, { variant: "gallon", state: "sealed", turn: 0, tilt: 10 });
+  await shot("near-quart", {}, { variant: "quart", state: "sealed", view: "near" }, 320, 240);
+  await shot("near-gallon-opened-halfway", { "paint left": "dried halfway up" }, { variant: "gallon", state: "opened", view: "near" }, 480, 360);
 
-  // What's left in an opened can, seen at the hero angle, and how tall the quart stands at the judging distance.
-  await shot("paint-halfway-hero", { "paint left": "dried halfway up", drips: false }, { variant: "gallon", state: "opened" });
-  await shot("paint-skin-hero", { "paint left": "a dried skin on the bottom", drips: false }, { variant: "gallon", state: "opened" });
+  // What's left in an opened can, seen at the spec's hero angle (tilt 60), and how tall the quart stands at the judging distance.
+  await shot("paint-halfway-hero", { "paint left": "dried halfway up" }, { variant: "gallon", state: "opened" });
+  await shot("paint-skin-hero", { "paint left": "a dried skin on the bottom" }, { variant: "gallon", state: "opened" });
+  await shot("paint-skin-hero-quart", { "paint left": "a dried skin on the bottom" }, { variant: "quart", state: "opened" });
   out.quartNear = await c.ev(`window.probe.show({ variant: "quart", state: "sealed", view: "near" })`);
 
   out.errors = c.errors;

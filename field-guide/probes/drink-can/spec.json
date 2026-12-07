@@ -1,9 +1,9 @@
 {
   "spec": "library/docs/specs/drink-can.md",
-  "status": "draft 0.7, 2026-12-04",
-  "read": "2026-12-04",
-  "head": "164d0af",
-  "specCommit": "55b9e32",
+  "status": "draft 0.9, 2026-12-06",
+  "read": "2026-12-06",
+  "head": "73a45ac",
+  "specCommit": "abc3d6e",
   "specSaved": true,
   "sharedSaved": {
     "library/docs/shared-lists.md": true,
@@ -71,13 +71,14 @@
         ],
         "texture": 512,
         "sides": [
-          12
+          10,
+          16
         ],
         "judgedAt": 0.6,
         "text": {
           "tris": "100 to 300",
           "tex": "512",
-          "sides": "12",
+          "sides": "10 to 16",
           "judged": "Arm's length, 0.6 m"
         }
       },
@@ -135,12 +136,12 @@
       "tilt": 30
     },
     "damageFactor": 2,
-    "glassFactor": 1.5
+    "glassFactor": 1.75
   },
   "facts": {
-    "format": 5,
+    "format": 7,
     "name": "Drink can",
-    "status": "draft 0.7, 2026-12-04",
+    "status": "draft 0.9, 2026-12-06",
     "reference": "drink-can-reference.md",
     "also called": [
       "soda can",
@@ -195,18 +196,22 @@
         "neck height": {
           "anchor": 18,
           "range": [
-            0,
+            8,
             20
           ]
         },
         "neck top diameter": {
-          "anchor": 52,
+          "ratio": 0.79,
           "range": [
-            48,
-            "body diameter"
-          ]
+            0.74,
+            0.88
+          ],
+          "of": "body diameter"
         },
         "rim width": {
+          "anchor": 3
+        },
+        "rim height": {
           "anchor": 3
         },
         "lid below rim": {
@@ -217,28 +222,32 @@
           ]
         },
         "tab length": {
-          "anchor": 25,
+          "ratio": 0.48,
           "range": [
-            22,
-            25
-          ]
+            0.42,
+            0.48
+          ],
+          "of": "neck top diameter"
         },
         "tab width": {
-          "anchor": 16,
+          "ratio": 0.31,
           "range": [
-            15,
-            19
-          ]
+            0.29,
+            0.37
+          ],
+          "of": "neck top diameter"
         },
         "opening width": {
-          "anchor": 22,
+          "ratio": 0.42,
           "range": [
-            20,
-            25
-          ]
+            0.38,
+            0.48
+          ],
+          "of": "neck top diameter"
         },
         "opening length": {
-          "anchor": 19
+          "ratio": 0.37,
+          "of": "neck top diameter"
         },
         "foot diameter": {
           "ratio": 0.73,
@@ -255,7 +264,9 @@
       },
       "loose parts": [],
       "fixed details": [
-        "stay tab, riveted at the lid's middle, its nose over the opening"
+        "lid, the flat end sunk inside the rim, below the rim's top",
+        "stay tab, riveted at the lid's middle, long side front to back, nose to the front; opened, it lies back down nearly flat",
+        "opening, printed on the lid's front half, from under the tab's nose to near the rim; sealed a score line, opened pushed in"
       ]
     },
     "variants": {
@@ -269,6 +280,9 @@
       "sleek 12 oz": {
         "body diameter": 57,
         "height": 155,
+        "neck top diameter": {
+          "ratio": 0.88
+        },
         "era": "2000s to now"
       },
       "tall 16 oz": {
@@ -278,16 +292,30 @@
       "slim 250 ml": {
         "body diameter": 53,
         "height": 134,
+        "neck top diameter": {
+          "ratio": 0.86
+        },
         "era": "1990s to now"
       },
       "early stay tab": {
-        "neck top diameter": 57,
+        "neck top diameter": {
+          "ratio": 0.86
+        },
+        "lid design": "small oval opening",
         "era": "about 1975 to 2000"
       },
       "pull ring": {
         "era": "about 1965 to late 1970s",
         "material": "steel",
-        "neck top diameter": 62,
+        "neck top diameter": {
+          "ratio": 0.88
+        },
+        "opening width": {
+          "ratio": 0.38
+        },
+        "opening length": {
+          "ratio": 0.45
+        },
         "foot diameter": {
           "ratio": 1
         },
@@ -304,19 +332,26 @@
           "anchor": 16
         },
         "without": [
-          "stay tab"
+          "stay tab",
+          "opening",
+          "tab length",
+          "tab width",
+          "teardrop opening",
+          "wide pear-shaped mouth",
+          "small oval opening"
         ],
         "loose parts": [
-          "pull ring, riveted to the nose of the tear strip at the lid's middle"
+          "pull ring, riveted at the lid's middle, lying flat over the back half, its front edge just over the rivet; gone when opened"
+        ],
+        "fixed details": [
+          "tear strip, scored on the lid's front half from the rivet to near the rim; opened, it is gone and leaves the opening"
         ]
       },
       "flat top": {
         "era": "about 1935 to early 1960s",
         "material": "steel",
-        "neck height": 0,
         "neck top diameter": {
-          "ratio": 1,
-          "of": "body diameter"
+          "ratio": 1
         },
         "foot diameter": {
           "ratio": 1
@@ -334,10 +369,19 @@
           "anchor": 12
         },
         "without": [
-          "stay tab"
+          "stay tab",
+          "opening",
+          "neck height",
+          "tab length",
+          "tab width",
+          "opening width",
+          "opening length",
+          "teardrop opening",
+          "wide pear-shaped mouth",
+          "small oval opening"
         ],
         "fixed details": [
-          "punched holes, two, at the front and back of the lid against the rim, only when opened"
+          "punched holes, two triangles pointing in, at the front and back of the lid against the rim, only when opened"
         ]
       }
     },
@@ -346,7 +390,7 @@
       "opened"
     ],
     "picks": {
-      "lid design": "small oval opening, teardrop opening, or wide pear-shaped mouth"
+      "lid design": "teardrop opening, wide pear-shaped mouth, or small oval opening"
     },
     "switches": [],
     "damage": [
@@ -357,11 +401,11 @@
       "torn",
       "shot"
     ],
-    "tints": [
-      "label background",
-      "lid",
-      "tab"
-    ],
+    "tints": {
+      "label background": "red",
+      "lid": "plain metal or black",
+      "tab": "plain metal or gold or black"
+    },
     "labels": true,
     "exceptions": {
       "hero angle": {

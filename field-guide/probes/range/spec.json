@@ -1,9 +1,9 @@
 {
   "spec": "library/docs/specs/range.md",
-  "status": "draft 0.2, 2026-12-04",
-  "read": "2026-12-04",
-  "head": "164d0af",
-  "specCommit": "55b9e32",
+  "status": "draft 0.4, 2026-12-06",
+  "read": "2026-12-06",
+  "head": "73a45ac",
+  "specCommit": "abc3d6e",
   "specSaved": true,
   "sharedSaved": {
     "library/docs/shared-lists.md": true,
@@ -59,13 +59,14 @@
         ],
         "texture": 512,
         "sides": [
-          12
+          10,
+          16
         ],
         "judgedAt": 0.6,
         "text": {
           "tris": "100 to 300",
           "tex": "512",
-          "sides": "12",
+          "sides": "10 to 16",
           "judged": "Arm's length, 0.6 m"
         }
       },
@@ -123,12 +124,12 @@
       "tilt": 30
     },
     "damageFactor": 2,
-    "glassFactor": 1.5
+    "glassFactor": 1.75
   },
   "facts": {
-    "format": 5,
+    "format": 7,
     "name": "Range",
-    "status": "draft 0.2, 2026-12-04",
+    "status": "draft 0.4, 2026-12-06",
     "reference": "range-reference.md",
     "also called": [
       "stove",
@@ -187,11 +188,12 @@
           ]
         },
         "height": {
-          "anchor": 1200,
+          "ratio": 1.313,
           "range": [
-            900,
-            1270
-          ]
+            1.08,
+            1.35
+          ],
+          "of": "cooktop height"
         },
         "depth": {
           "anchor": 730,
@@ -208,15 +210,27 @@
           ]
         },
         "oven door": {
-          "ratio": 0.55,
+          "ratio": 0.6,
+          "range": [
+            0.52,
+            0.64
+          ],
           "of": "cooktop height"
         },
         "drawer": {
           "ratio": 0.17,
+          "range": [
+            0.13,
+            0.19
+          ],
           "of": "cooktop height"
         },
-        "oven window": {
+        "window width": {
           "ratio": 0.6,
+          "range": [
+            0.4,
+            0.7
+          ],
           "of": "width"
         },
         "edge round": {
@@ -225,20 +239,28 @@
             2,
             50
           ]
+        },
+        "door angle": {
+          "anchor": 90,
+          "range": [
+            30,
+            90
+          ],
+          "unit": "degrees"
         }
       },
       "loose parts": [
         "oven door",
         "drawer",
         "handle, a bar handle on the oven door",
-        "knobs, where the knobs pick puts them",
-        "burners, set into the top, with their grates or drip pans",
+        "knobs, one for each burner and one for the oven, where the knobs pick puts them",
+        "burners, on the cooktop, with their grates or drip pans standing on it",
         "oven racks, inside the oven"
       ],
       "fixed details": [
-        "backguard, a raised panel along the back of the top, holding knobs and a clock",
+        "backguard, a raised panel along the back of the top",
         "door window, in the middle of the oven door",
-        "oven vent, a slot at the back of the top or in the backguard"
+        "oven vent, a printed slot 0.4 of the width across, at the foot of the backguard or the back of the top"
       ],
       "layout": {
         "boxes": "one body, as tall as the cooktop height",
@@ -251,17 +273,23 @@
       },
       "apartment 20 inch": {
         "width": 508,
-        "height": 1029,
+        "height": {
+          "ratio": 1.126
+        },
         "depth": 629,
+        "knobs": "along the front",
         "era": "about 1950 to now"
       },
       "wide 40 inch": {
         "width": 1003,
-        "height": 1168,
+        "height": {
+          "ratio": 1.278
+        },
         "depth": 699,
-        "oven window": {
+        "window width": {
           "ratio": 0.3
         },
+        "burner count": "six in two rows",
         "layout": {
           "front": "two oven doors (drop-down doors) side by side over two drawers (drawers) side by side over toe kick (fixed panel, recessed)"
         },
@@ -269,19 +297,26 @@
       },
       "european 60 cm": {
         "width": 600,
-        "height": 900,
+        "height": {
+          "ratio": 1
+        },
         "depth": 600,
         "cooktop height": 900,
         "recipe": {
           "joins": "none"
         },
-        "backguard": "none",
+        "without": [
+          "backguard",
+          "clock"
+        ],
         "knobs": "along the front",
         "era": "about 1970 to now"
       },
       "early on legs": {
         "width": 1016,
-        "height": 1264,
+        "height": {
+          "ratio": 1.508
+        },
         "depth": 533,
         "cooktop height": 838,
         "leg height": {
@@ -293,8 +328,17 @@
             "on legs"
           ]
         },
-        "backguard": "none",
+        "without": [
+          "backguard",
+          "clock",
+          "door window",
+          "window width",
+          "shattered"
+        ],
         "knobs": "along the front",
+        "fixed details": [
+          "legs, cast iron, where the on legs join puts them"
+        ],
         "layout": {
           "boxes": "oven box on the left, the taller; cooktop box on the right, as tall as the cooktop height",
           "front": "on the oven box, oven door (drop-down door) over broiler door (drop-down door); on the cooktop box, drawer (drawer)"
@@ -304,18 +348,16 @@
     },
     "each variant": [
       "closed",
-      "oven door open"
+      "oven door open at door angle"
     ],
     "picks": {
       "cooktop": "gas burners under grates, coil elements over drip pans, or a smooth glass top",
       "burner count": "four in a square, or six in two rows",
       "knobs": "on the backguard, or along the front",
-      "backguard": "tall panel with a clock, low strip, or none",
       "finish": "enameled, painted or stainless"
     },
     "switches": [
-      "oven window",
-      "clock"
+      "clock, a round face printed in the middle of the backguard, half its height across"
     ],
     "damage": [
       "dented",
@@ -325,12 +367,12 @@
       "shot",
       "melted"
     ],
-    "tints": [
-      "body",
-      "trim",
-      "knobs",
-      "cooktop"
-    ],
+    "tints": {
+      "body": "white or pastel or coppertone or harvest gold or avocado or almond or black",
+      "trim": "chrome",
+      "knobs": "black",
+      "cooktop": "white or black"
+    },
     "labels": true,
     "exceptions": {}
   }

@@ -1,18 +1,16 @@
 {
   "ends": {
     "variant": "gallon",
-    "anchor": [
-      "the pivot is off center"
-    ],
+    "anchor": [],
     "list": [
       {
         "size": "diameter",
         "end": "low",
         "value": 65,
         "problems": [
-          "the grip (76 mm) is longer than the can is wide (65 mm)"
+          "the pivot is off center"
         ],
-        "triangles": 316,
+        "triangles": 284,
         "trianglesPass": true
       },
       {
@@ -20,7 +18,7 @@
         "end": "high",
         "value": 175,
         "problems": [],
-        "triangles": 316,
+        "triangles": 308,
         "trianglesPass": true
       },
       {
@@ -28,7 +26,7 @@
         "end": "low",
         "value": 168,
         "problems": [],
-        "triangles": 316,
+        "triangles": 308,
         "trianglesPass": true
       },
       {
@@ -36,23 +34,25 @@
         "end": "high",
         "value": 201.6,
         "problems": [],
-        "triangles": 316,
+        "triangles": 308,
         "trianglesPass": true
       },
       {
         "size": "seam width",
         "end": "low",
-        "value": 1,
-        "problems": [],
-        "triangles": 316,
+        "value": 1.01,
+        "problems": [
+          "the pivot is off center"
+        ],
+        "triangles": 308,
         "trianglesPass": true
       },
       {
         "size": "seam width",
         "end": "high",
-        "value": 3,
+        "value": 3.02,
         "problems": [],
-        "triangles": 316,
+        "triangles": 308,
         "trianglesPass": true
       },
       {
@@ -60,7 +60,7 @@
         "end": "low",
         "value": 2,
         "problems": [],
-        "triangles": 316,
+        "triangles": 308,
         "trianglesPass": true
       },
       {
@@ -68,7 +68,7 @@
         "end": "high",
         "value": 4,
         "problems": [],
-        "triangles": 316,
+        "triangles": 308,
         "trianglesPass": true
       },
       {
@@ -76,7 +76,7 @@
         "end": "low",
         "value": 0,
         "problems": [],
-        "triangles": 316,
+        "triangles": 308,
         "trianglesPass": true
       },
       {
@@ -84,39 +84,71 @@
         "end": "high",
         "value": 4,
         "problems": [],
-        "triangles": 316,
+        "triangles": 308,
         "trianglesPass": true
       },
       {
-        "size": "ear width",
-        "end": "low",
-        "value": 18,
-        "problems": [],
-        "triangles": 316,
-        "trianglesPass": true
-      },
-      {
-        "size": "ear width",
-        "end": "high",
-        "value": 30,
-        "problems": [],
-        "triangles": 316,
-        "trianglesPass": true
-      },
-      {
-        "size": "ear depth",
+        "size": "lid groove depth",
         "end": "low",
         "value": 4,
         "problems": [],
-        "triangles": 316,
+        "triangles": 308,
+        "trianglesPass": true
+      },
+      {
+        "size": "lid groove depth",
+        "end": "high",
+        "value": 8,
+        "problems": [],
+        "triangles": 308,
+        "trianglesPass": true
+      },
+      {
+        "size": "ear width",
+        "end": "low",
+        "value": 18.48,
+        "problems": [],
+        "triangles": 308,
+        "trianglesPass": true
+      },
+      {
+        "size": "ear width",
+        "end": "high",
+        "value": 30.24,
+        "problems": [],
+        "triangles": 308,
+        "trianglesPass": true
+      },
+      {
+        "size": "ear height",
+        "end": "low",
+        "value": 15.12,
+        "problems": [],
+        "triangles": 308,
+        "trianglesPass": true
+      },
+      {
+        "size": "ear height",
+        "end": "high",
+        "value": 23.52,
+        "problems": [],
+        "triangles": 308,
+        "trianglesPass": true
+      },
+      {
+        "size": "ear depth",
+        "end": "low",
+        "value": 4.03,
+        "problems": [],
+        "triangles": 308,
         "trianglesPass": true
       },
       {
         "size": "ear depth",
         "end": "high",
-        "value": 8,
+        "value": 8.06,
         "problems": [],
-        "triangles": 316,
+        "triangles": 308,
         "trianglesPass": true
       },
       {
@@ -124,47 +156,49 @@
         "end": "low",
         "value": 2,
         "problems": [],
-        "triangles": 316,
+        "triangles": 308,
         "trianglesPass": true
       },
       {
         "size": "bail wire",
         "end": "high",
         "value": 4,
-        "problems": [],
-        "triangles": 316,
+        "problems": [
+          "the pivot is off center"
+        ],
+        "triangles": 308,
         "trianglesPass": true
       },
       {
         "size": "grip length",
         "end": "low",
-        "value": 60,
+        "value": 60.48,
         "problems": [],
-        "triangles": 316,
+        "triangles": 308,
         "trianglesPass": true
       },
       {
         "size": "grip length",
         "end": "high",
-        "value": 100,
+        "value": 92.4,
         "problems": [],
-        "triangles": 316,
+        "triangles": 308,
         "trianglesPass": true
       },
       {
         "size": "grip diameter",
         "end": "low",
-        "value": 15,
+        "value": 15.12,
         "problems": [],
-        "triangles": 316,
+        "triangles": 308,
         "trianglesPass": true
       },
       {
         "size": "grip diameter",
         "end": "high",
-        "value": 25,
+        "value": 25.2,
         "problems": [],
-        "triangles": 316,
+        "triangles": 308,
         "trianglesPass": true
       }
     ]
@@ -184,7 +218,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 316,
+      "triangles": 308,
       "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
@@ -194,12 +228,12 @@
       ],
       "pivot": {
         "minY": 0,
-        "centerX": 0.021,
-        "centerZ": 7.864
+        "centerX": -0.044,
+        "centerZ": 0.438
       },
       "front": {
         "x": 0,
-        "z": 82,
+        "z": 81.98,
         "pass": true
       },
       "sizes": {
@@ -221,17 +255,17 @@
           },
           {
             "name": "seam width",
-            "want": 2,
-            "got": 2,
+            "want": 2.016,
+            "got": 2.02,
             "pass": true,
-            "part": "body"
+            "part": "seams"
           },
           {
             "name": "seam height",
             "want": 3,
             "got": 3,
             "pass": true,
-            "part": "body"
+            "part": "top seam"
           },
           {
             "name": "lid diameter",
@@ -250,15 +284,22 @@
           },
           {
             "name": "ear width",
-            "want": 22,
-            "got": 22,
+            "want": 21.84,
+            "got": 21.84,
+            "pass": true,
+            "part": "ears"
+          },
+          {
+            "name": "ear height",
+            "want": 18.48,
+            "got": 18.48,
             "pass": true,
             "part": "ears"
           },
           {
             "name": "ear depth",
-            "want": 6,
-            "got": 6,
+            "want": 6.047999999999999,
+            "got": 6.05,
             "pass": true,
             "part": "ears"
           },
@@ -271,45 +312,41 @@
             "passFlats": true
           },
           {
-            "name": "grip length",
-            "want": 76,
-            "got": 76,
+            "name": "bail drop",
+            "want": 84,
+            "got": 83.77,
             "pass": true,
-            "part": "grip"
-          },
-          {
-            "name": "grip diameter",
-            "want": 19,
-            "corners": 19,
-            "flats": 16.45,
-            "passCorners": true,
-            "passFlats": false
+            "part": "bail"
           }
         ],
         "notMeasured": [
-          "opening diameter"
+          "lid groove depth"
         ]
       },
       "named": [],
       "parts": [
-        "body 204",
+        "body 36",
+        "bottom seam 48",
+        "top seam 96",
+        "band 24",
         "lid 12",
-        "ears 32",
-        "bail 48",
-        "grip 20"
+        "ear left 16",
+        "ear right 16",
+        "bail 60"
       ],
       "namedParts": {
         "parts": [
           "body",
+          "bottom seam",
+          "top seam",
+          "band",
           "lid",
-          "ears",
-          "bail",
-          "grip (by its switch)"
+          "ears 1",
+          "ears 2",
+          "bail"
         ],
         "unknown": [],
-        "linkedOnly": [
-          "grip: switch"
-        ],
+        "linkedOnly": [],
         "unnamed": [],
         "pass": true
       }
@@ -328,7 +365,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 340,
+      "triangles": 332,
       "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
@@ -338,12 +375,12 @@
       ],
       "pivot": {
         "minY": 0,
-        "centerX": 0.021,
-        "centerZ": 7.864
+        "centerX": -0.044,
+        "centerZ": 0.438
       },
       "front": {
         "x": 0,
-        "z": 82,
+        "z": 81.98,
         "pass": true
       },
       "sizes": {
@@ -365,24 +402,21 @@
           },
           {
             "name": "seam width",
-            "want": 2,
-            "got": 2,
+            "want": 2.016,
+            "got": 2.02,
             "pass": true,
-            "part": "body"
+            "part": "seams"
           },
           {
             "name": "seam height",
             "want": 3,
             "got": 3,
             "pass": true,
-            "part": "body"
+            "part": "top seam"
           },
           {
             "name": "lid below seam",
-            "want": 2,
-            "got": 2,
-            "pass": true,
-            "part": "band"
+            "info": "band"
           },
           {
             "name": "opening diameter",
@@ -394,15 +428,22 @@
           },
           {
             "name": "ear width",
-            "want": 22,
-            "got": 22,
+            "want": 21.84,
+            "got": 21.84,
+            "pass": true,
+            "part": "ears"
+          },
+          {
+            "name": "ear height",
+            "want": 18.48,
+            "got": 18.48,
             "pass": true,
             "part": "ears"
           },
           {
             "name": "ear depth",
-            "want": 6,
-            "got": 6,
+            "want": 6.047999999999999,
+            "got": 6.05,
             "pass": true,
             "part": "ears"
           },
@@ -415,43 +456,37 @@
             "passFlats": true
           },
           {
-            "name": "grip length",
-            "want": 76,
-            "got": 76,
+            "name": "bail drop",
+            "want": 84,
+            "got": 83.77,
             "pass": true,
-            "part": "grip"
-          },
-          {
-            "name": "grip diameter",
-            "want": 19,
-            "corners": 19,
-            "flats": 16.45,
-            "passCorners": true,
-            "passFlats": false
+            "part": "bail"
           }
         ],
-        "notMeasured": [
-          "lid diameter"
-        ]
+        "notMeasured": []
       },
       "named": [],
       "parts": [
-        "body 240",
-        "ears 32",
-        "bail 48",
-        "grip 20"
+        "body 72",
+        "bottom seam 48",
+        "top seam 96",
+        "band 24",
+        "ear left 16",
+        "ear right 16",
+        "bail 60"
       ],
       "namedParts": {
         "parts": [
           "body",
-          "ears",
-          "bail",
-          "grip (by its switch)"
+          "bottom seam",
+          "top seam",
+          "band",
+          "ears 1",
+          "ears 2",
+          "bail"
         ],
         "unknown": [],
-        "linkedOnly": [
-          "grip: switch"
-        ],
+        "linkedOnly": [],
         "unnamed": [],
         "pass": true
       }
@@ -470,7 +505,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 316,
+      "triangles": 308,
       "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
@@ -480,12 +515,12 @@
       ],
       "pivot": {
         "minY": 0,
-        "centerX": 0.021,
-        "centerZ": 7.864
+        "centerX": -0.044,
+        "centerZ": 0.438
       },
       "front": {
         "x": 0,
-        "z": 82,
+        "z": 81.98,
         "pass": true
       },
       "sizes": {
@@ -507,17 +542,17 @@
           },
           {
             "name": "seam width",
-            "want": 2,
-            "got": 2,
+            "want": 2.016,
+            "got": 2.02,
             "pass": true,
-            "part": "body"
+            "part": "seams"
           },
           {
             "name": "seam height",
             "want": 3,
             "got": 3,
             "pass": true,
-            "part": "body"
+            "part": "top seam"
           },
           {
             "name": "lid diameter",
@@ -536,15 +571,22 @@
           },
           {
             "name": "ear width",
-            "want": 22,
-            "got": 22,
+            "want": 21.84,
+            "got": 21.84,
+            "pass": true,
+            "part": "ears"
+          },
+          {
+            "name": "ear height",
+            "want": 18.48,
+            "got": 18.48,
             "pass": true,
             "part": "ears"
           },
           {
             "name": "ear depth",
-            "want": 6,
-            "got": 6,
+            "want": 6.047999999999999,
+            "got": 6.05,
             "pass": true,
             "part": "ears"
           },
@@ -557,45 +599,41 @@
             "passFlats": true
           },
           {
-            "name": "grip length",
-            "want": 76,
-            "got": 76,
+            "name": "bail drop",
+            "want": 84,
+            "got": 83.77,
             "pass": true,
-            "part": "grip"
-          },
-          {
-            "name": "grip diameter",
-            "want": 19,
-            "corners": 19,
-            "flats": 16.45,
-            "passCorners": true,
-            "passFlats": false
+            "part": "bail"
           }
         ],
         "notMeasured": [
-          "opening diameter"
+          "lid groove depth"
         ]
       },
       "named": [],
       "parts": [
-        "body 204",
+        "body 36",
+        "bottom seam 48",
+        "top seam 96",
+        "band 24",
         "lid 12",
-        "ears 32",
-        "bail 48",
-        "grip 20"
+        "ear left 16",
+        "ear right 16",
+        "bail 60"
       ],
       "namedParts": {
         "parts": [
           "body",
+          "bottom seam",
+          "top seam",
+          "band",
           "lid",
-          "ears",
-          "bail",
-          "grip (by its switch)"
+          "ears 1",
+          "ears 2",
+          "bail"
         ],
         "unknown": [],
-        "linkedOnly": [
-          "grip: switch"
-        ],
+        "linkedOnly": [],
         "unnamed": [],
         "pass": true
       }
@@ -614,7 +652,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 340,
+      "triangles": 332,
       "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
@@ -624,12 +662,12 @@
       ],
       "pivot": {
         "minY": 0,
-        "centerX": 0.021,
-        "centerZ": 7.864
+        "centerX": -0.044,
+        "centerZ": 0.438
       },
       "front": {
         "x": 0,
-        "z": 82,
+        "z": 81.98,
         "pass": true
       },
       "sizes": {
@@ -651,24 +689,21 @@
           },
           {
             "name": "seam width",
-            "want": 2,
-            "got": 2,
+            "want": 2.016,
+            "got": 2.02,
             "pass": true,
-            "part": "body"
+            "part": "seams"
           },
           {
             "name": "seam height",
             "want": 3,
             "got": 3,
             "pass": true,
-            "part": "body"
+            "part": "top seam"
           },
           {
             "name": "lid below seam",
-            "want": 2,
-            "got": 2,
-            "pass": true,
-            "part": "band"
+            "info": "band"
           },
           {
             "name": "opening diameter",
@@ -680,15 +715,22 @@
           },
           {
             "name": "ear width",
-            "want": 22,
-            "got": 22,
+            "want": 21.84,
+            "got": 21.84,
+            "pass": true,
+            "part": "ears"
+          },
+          {
+            "name": "ear height",
+            "want": 18.48,
+            "got": 18.48,
             "pass": true,
             "part": "ears"
           },
           {
             "name": "ear depth",
-            "want": 6,
-            "got": 6,
+            "want": 6.047999999999999,
+            "got": 6.05,
             "pass": true,
             "part": "ears"
           },
@@ -701,43 +743,37 @@
             "passFlats": true
           },
           {
-            "name": "grip length",
-            "want": 76,
-            "got": 76,
+            "name": "bail drop",
+            "want": 84,
+            "got": 83.77,
             "pass": true,
-            "part": "grip"
-          },
-          {
-            "name": "grip diameter",
-            "want": 19,
-            "corners": 19,
-            "flats": 16.45,
-            "passCorners": true,
-            "passFlats": false
+            "part": "bail"
           }
         ],
-        "notMeasured": [
-          "lid diameter"
-        ]
+        "notMeasured": []
       },
       "named": [],
       "parts": [
-        "body 240",
-        "ears 32",
-        "bail 48",
-        "grip 20"
+        "body 72",
+        "bottom seam 48",
+        "top seam 96",
+        "band 24",
+        "ear left 16",
+        "ear right 16",
+        "bail 60"
       ],
       "namedParts": {
         "parts": [
           "body",
-          "ears",
-          "bail",
-          "grip (by its switch)"
+          "bottom seam",
+          "top seam",
+          "band",
+          "ears 1",
+          "ears 2",
+          "bail"
         ],
         "unknown": [],
-        "linkedOnly": [
-          "grip: switch"
-        ],
+        "linkedOnly": [],
         "unnamed": [],
         "pass": true
       }
@@ -756,7 +792,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 316,
+      "triangles": 308,
       "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
@@ -766,12 +802,12 @@
       ],
       "pivot": {
         "minY": 0,
-        "centerX": 0.021,
-        "centerZ": 7.864
+        "centerX": -0.044,
+        "centerZ": 0.438
       },
       "front": {
         "x": 0,
-        "z": 82,
+        "z": 81.98,
         "pass": true
       },
       "sizes": {
@@ -793,17 +829,17 @@
           },
           {
             "name": "seam width",
-            "want": 2,
-            "got": 2,
+            "want": 2.016,
+            "got": 2.02,
             "pass": true,
-            "part": "body"
+            "part": "seams"
           },
           {
             "name": "seam height",
             "want": 3,
             "got": 3,
             "pass": true,
-            "part": "body"
+            "part": "top seam"
           },
           {
             "name": "lid diameter",
@@ -822,15 +858,22 @@
           },
           {
             "name": "ear width",
-            "want": 22,
-            "got": 22,
+            "want": 21.84,
+            "got": 21.84,
+            "pass": true,
+            "part": "ears"
+          },
+          {
+            "name": "ear height",
+            "want": 18.48,
+            "got": 18.48,
             "pass": true,
             "part": "ears"
           },
           {
             "name": "ear depth",
-            "want": 6,
-            "got": 6,
+            "want": 6.047999999999999,
+            "got": 6.05,
             "pass": true,
             "part": "ears"
           },
@@ -843,45 +886,41 @@
             "passFlats": true
           },
           {
-            "name": "grip length",
-            "want": 76,
-            "got": 76,
+            "name": "bail drop",
+            "want": 84,
+            "got": 83.77,
             "pass": true,
-            "part": "grip"
-          },
-          {
-            "name": "grip diameter",
-            "want": 19,
-            "corners": 19,
-            "flats": 16.45,
-            "passCorners": true,
-            "passFlats": false
+            "part": "bail"
           }
         ],
         "notMeasured": [
-          "opening diameter"
+          "lid groove depth"
         ]
       },
       "named": [],
       "parts": [
-        "body 204",
+        "body 36",
+        "bottom seam 48",
+        "top seam 96",
+        "band 24",
         "lid 12",
-        "ears 32",
-        "bail 48",
-        "grip 20"
+        "ear left 16",
+        "ear right 16",
+        "bail 60"
       ],
       "namedParts": {
         "parts": [
           "body",
+          "bottom seam",
+          "top seam",
+          "band",
           "lid",
-          "ears",
-          "bail",
-          "grip (by its switch)"
+          "ears 1",
+          "ears 2",
+          "bail"
         ],
         "unknown": [],
-        "linkedOnly": [
-          "grip: switch"
-        ],
+        "linkedOnly": [],
         "unnamed": [],
         "pass": true
       }
@@ -900,7 +939,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 340,
+      "triangles": 332,
       "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
@@ -910,12 +949,12 @@
       ],
       "pivot": {
         "minY": 0,
-        "centerX": 0.021,
-        "centerZ": 7.864
+        "centerX": -0.044,
+        "centerZ": 0.438
       },
       "front": {
         "x": 0,
-        "z": 82,
+        "z": 81.98,
         "pass": true
       },
       "sizes": {
@@ -937,24 +976,21 @@
           },
           {
             "name": "seam width",
-            "want": 2,
-            "got": 2,
+            "want": 2.016,
+            "got": 2.02,
             "pass": true,
-            "part": "body"
+            "part": "seams"
           },
           {
             "name": "seam height",
             "want": 3,
             "got": 3,
             "pass": true,
-            "part": "body"
+            "part": "top seam"
           },
           {
             "name": "lid below seam",
-            "want": 2,
-            "got": 2,
-            "pass": true,
-            "part": "band"
+            "info": "band"
           },
           {
             "name": "opening diameter",
@@ -966,15 +1002,22 @@
           },
           {
             "name": "ear width",
-            "want": 22,
-            "got": 22,
+            "want": 21.84,
+            "got": 21.84,
+            "pass": true,
+            "part": "ears"
+          },
+          {
+            "name": "ear height",
+            "want": 18.48,
+            "got": 18.48,
             "pass": true,
             "part": "ears"
           },
           {
             "name": "ear depth",
-            "want": 6,
-            "got": 6,
+            "want": 6.047999999999999,
+            "got": 6.05,
             "pass": true,
             "part": "ears"
           },
@@ -987,43 +1030,37 @@
             "passFlats": true
           },
           {
-            "name": "grip length",
-            "want": 76,
-            "got": 76,
+            "name": "bail drop",
+            "want": 84,
+            "got": 83.77,
             "pass": true,
-            "part": "grip"
-          },
-          {
-            "name": "grip diameter",
-            "want": 19,
-            "corners": 19,
-            "flats": 16.45,
-            "passCorners": true,
-            "passFlats": false
+            "part": "bail"
           }
         ],
-        "notMeasured": [
-          "lid diameter"
-        ]
+        "notMeasured": []
       },
       "named": [],
       "parts": [
-        "body 240",
-        "ears 32",
-        "bail 48",
-        "grip 20"
+        "body 72",
+        "bottom seam 48",
+        "top seam 96",
+        "band 24",
+        "ear left 16",
+        "ear right 16",
+        "bail 60"
       ],
       "namedParts": {
         "parts": [
           "body",
-          "ears",
-          "bail",
-          "grip (by its switch)"
+          "bottom seam",
+          "top seam",
+          "band",
+          "ears 1",
+          "ears 2",
+          "bail"
         ],
         "unknown": [],
-        "linkedOnly": [
-          "grip: switch"
-        ],
+        "linkedOnly": [],
         "unnamed": [],
         "pass": true
       }
@@ -1042,7 +1079,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 316,
+      "triangles": 308,
       "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
@@ -1052,12 +1089,12 @@
       ],
       "pivot": {
         "minY": 0,
-        "centerX": 0.021,
-        "centerZ": 7.864
+        "centerX": -0.044,
+        "centerZ": 0.438
       },
       "front": {
         "x": 0,
-        "z": 82,
+        "z": 81.98,
         "pass": true
       },
       "sizes": {
@@ -1079,17 +1116,17 @@
           },
           {
             "name": "seam width",
-            "want": 2,
-            "got": 2,
+            "want": 2.016,
+            "got": 2.02,
             "pass": true,
-            "part": "body"
+            "part": "seams"
           },
           {
             "name": "seam height",
             "want": 3,
             "got": 3,
             "pass": true,
-            "part": "body"
+            "part": "top seam"
           },
           {
             "name": "lid diameter",
@@ -1108,15 +1145,22 @@
           },
           {
             "name": "ear width",
-            "want": 22,
-            "got": 22,
+            "want": 21.84,
+            "got": 21.84,
+            "pass": true,
+            "part": "ears"
+          },
+          {
+            "name": "ear height",
+            "want": 18.48,
+            "got": 18.48,
             "pass": true,
             "part": "ears"
           },
           {
             "name": "ear depth",
-            "want": 6,
-            "got": 6,
+            "want": 6.047999999999999,
+            "got": 6.05,
             "pass": true,
             "part": "ears"
           },
@@ -1129,45 +1173,41 @@
             "passFlats": true
           },
           {
-            "name": "grip length",
-            "want": 76,
-            "got": 76,
+            "name": "bail drop",
+            "want": 84,
+            "got": 83.77,
             "pass": true,
-            "part": "grip"
-          },
-          {
-            "name": "grip diameter",
-            "want": 19,
-            "corners": 19,
-            "flats": 16.45,
-            "passCorners": true,
-            "passFlats": false
+            "part": "bail"
           }
         ],
         "notMeasured": [
-          "opening diameter"
+          "lid groove depth"
         ]
       },
       "named": [],
       "parts": [
-        "body 204",
+        "body 36",
+        "bottom seam 48",
+        "top seam 96",
+        "band 24",
         "lid 12",
-        "ears 32",
-        "bail 48",
-        "grip 20"
+        "ear left 16",
+        "ear right 16",
+        "bail 60"
       ],
       "namedParts": {
         "parts": [
           "body",
+          "bottom seam",
+          "top seam",
+          "band",
           "lid",
-          "ears",
-          "bail",
-          "grip (by its switch)"
+          "ears 1",
+          "ears 2",
+          "bail"
         ],
         "unknown": [],
-        "linkedOnly": [
-          "grip: switch"
-        ],
+        "linkedOnly": [],
         "unnamed": [],
         "pass": true
       }
@@ -1186,7 +1226,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 340,
+      "triangles": 332,
       "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
@@ -1196,12 +1236,12 @@
       ],
       "pivot": {
         "minY": 0,
-        "centerX": 0.021,
-        "centerZ": 7.864
+        "centerX": -0.044,
+        "centerZ": 0.438
       },
       "front": {
         "x": 0,
-        "z": 82,
+        "z": 81.98,
         "pass": true
       },
       "sizes": {
@@ -1223,24 +1263,21 @@
           },
           {
             "name": "seam width",
-            "want": 2,
-            "got": 2,
+            "want": 2.016,
+            "got": 2.02,
             "pass": true,
-            "part": "body"
+            "part": "seams"
           },
           {
             "name": "seam height",
             "want": 3,
             "got": 3,
             "pass": true,
-            "part": "body"
+            "part": "top seam"
           },
           {
             "name": "lid below seam",
-            "want": 2,
-            "got": 2,
-            "pass": true,
-            "part": "band"
+            "info": "band"
           },
           {
             "name": "opening diameter",
@@ -1252,15 +1289,22 @@
           },
           {
             "name": "ear width",
-            "want": 22,
-            "got": 22,
+            "want": 21.84,
+            "got": 21.84,
+            "pass": true,
+            "part": "ears"
+          },
+          {
+            "name": "ear height",
+            "want": 18.48,
+            "got": 18.48,
             "pass": true,
             "part": "ears"
           },
           {
             "name": "ear depth",
-            "want": 6,
-            "got": 6,
+            "want": 6.047999999999999,
+            "got": 6.05,
             "pass": true,
             "part": "ears"
           },
@@ -1273,43 +1317,37 @@
             "passFlats": true
           },
           {
-            "name": "grip length",
-            "want": 76,
-            "got": 76,
+            "name": "bail drop",
+            "want": 84,
+            "got": 83.77,
             "pass": true,
-            "part": "grip"
-          },
-          {
-            "name": "grip diameter",
-            "want": 19,
-            "corners": 19,
-            "flats": 16.45,
-            "passCorners": true,
-            "passFlats": false
+            "part": "bail"
           }
         ],
-        "notMeasured": [
-          "lid diameter"
-        ]
+        "notMeasured": []
       },
       "named": [],
       "parts": [
-        "body 240",
-        "ears 32",
-        "bail 48",
-        "grip 20"
+        "body 72",
+        "bottom seam 48",
+        "top seam 96",
+        "band 24",
+        "ear left 16",
+        "ear right 16",
+        "bail 60"
       ],
       "namedParts": {
         "parts": [
           "body",
-          "ears",
-          "bail",
-          "grip (by its switch)"
+          "bottom seam",
+          "top seam",
+          "band",
+          "ears 1",
+          "ears 2",
+          "bail"
         ],
         "unknown": [],
-        "linkedOnly": [
-          "grip: switch"
-        ],
+        "linkedOnly": [],
         "unnamed": [],
         "pass": true
       }
@@ -1328,7 +1366,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 316,
+      "triangles": 308,
       "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
@@ -1338,12 +1376,12 @@
       ],
       "pivot": {
         "minY": 0,
-        "centerX": 0.021,
-        "centerZ": 7.864
+        "centerX": -0.044,
+        "centerZ": 0.438
       },
       "front": {
         "x": 0,
-        "z": 82,
+        "z": 81.98,
         "pass": true
       },
       "sizes": {
@@ -1365,17 +1403,17 @@
           },
           {
             "name": "seam width",
-            "want": 2,
-            "got": 2,
+            "want": 2.016,
+            "got": 2.02,
             "pass": true,
-            "part": "body"
+            "part": "seams"
           },
           {
             "name": "seam height",
             "want": 3,
             "got": 3,
             "pass": true,
-            "part": "body"
+            "part": "top seam"
           },
           {
             "name": "lid diameter",
@@ -1394,15 +1432,22 @@
           },
           {
             "name": "ear width",
-            "want": 22,
-            "got": 22,
+            "want": 21.84,
+            "got": 21.84,
+            "pass": true,
+            "part": "ears"
+          },
+          {
+            "name": "ear height",
+            "want": 18.48,
+            "got": 18.48,
             "pass": true,
             "part": "ears"
           },
           {
             "name": "ear depth",
-            "want": 6,
-            "got": 6,
+            "want": 6.047999999999999,
+            "got": 6.05,
             "pass": true,
             "part": "ears"
           },
@@ -1415,45 +1460,41 @@
             "passFlats": true
           },
           {
-            "name": "grip length",
-            "want": 76,
-            "got": 76,
+            "name": "bail drop",
+            "want": 84,
+            "got": 83.77,
             "pass": true,
-            "part": "grip"
-          },
-          {
-            "name": "grip diameter",
-            "want": 19,
-            "corners": 19,
-            "flats": 16.45,
-            "passCorners": true,
-            "passFlats": false
+            "part": "bail"
           }
         ],
         "notMeasured": [
-          "opening diameter"
+          "lid groove depth"
         ]
       },
       "named": [],
       "parts": [
-        "body 204",
+        "body 36",
+        "bottom seam 48",
+        "top seam 96",
+        "band 24",
         "lid 12",
-        "ears 32",
-        "bail 48",
-        "grip 20"
+        "ear left 16",
+        "ear right 16",
+        "bail 60"
       ],
       "namedParts": {
         "parts": [
           "body",
+          "bottom seam",
+          "top seam",
+          "band",
           "lid",
-          "ears",
-          "bail",
-          "grip (by its switch)"
+          "ears 1",
+          "ears 2",
+          "bail"
         ],
         "unknown": [],
-        "linkedOnly": [
-          "grip: switch"
-        ],
+        "linkedOnly": [],
         "unnamed": [],
         "pass": true
       }
@@ -1472,7 +1513,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 340,
+      "triangles": 332,
       "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
@@ -1482,12 +1523,12 @@
       ],
       "pivot": {
         "minY": 0,
-        "centerX": 0.021,
-        "centerZ": 7.864
+        "centerX": -0.044,
+        "centerZ": 0.438
       },
       "front": {
         "x": 0,
-        "z": 82,
+        "z": 81.98,
         "pass": true
       },
       "sizes": {
@@ -1509,24 +1550,21 @@
           },
           {
             "name": "seam width",
-            "want": 2,
-            "got": 2,
+            "want": 2.016,
+            "got": 2.02,
             "pass": true,
-            "part": "body"
+            "part": "seams"
           },
           {
             "name": "seam height",
             "want": 3,
             "got": 3,
             "pass": true,
-            "part": "body"
+            "part": "top seam"
           },
           {
             "name": "lid below seam",
-            "want": 2,
-            "got": 2,
-            "pass": true,
-            "part": "band"
+            "info": "band"
           },
           {
             "name": "opening diameter",
@@ -1538,15 +1576,22 @@
           },
           {
             "name": "ear width",
-            "want": 22,
-            "got": 22,
+            "want": 21.84,
+            "got": 21.84,
+            "pass": true,
+            "part": "ears"
+          },
+          {
+            "name": "ear height",
+            "want": 18.48,
+            "got": 18.48,
             "pass": true,
             "part": "ears"
           },
           {
             "name": "ear depth",
-            "want": 6,
-            "got": 6,
+            "want": 6.047999999999999,
+            "got": 6.05,
             "pass": true,
             "part": "ears"
           },
@@ -1559,43 +1604,37 @@
             "passFlats": true
           },
           {
-            "name": "grip length",
-            "want": 76,
-            "got": 76,
+            "name": "bail drop",
+            "want": 84,
+            "got": 83.77,
             "pass": true,
-            "part": "grip"
-          },
-          {
-            "name": "grip diameter",
-            "want": 19,
-            "corners": 19,
-            "flats": 16.45,
-            "passCorners": true,
-            "passFlats": false
+            "part": "bail"
           }
         ],
-        "notMeasured": [
-          "lid diameter"
-        ]
+        "notMeasured": []
       },
       "named": [],
       "parts": [
-        "body 240",
-        "ears 32",
-        "bail 48",
-        "grip 20"
+        "body 72",
+        "bottom seam 48",
+        "top seam 96",
+        "band 24",
+        "ear left 16",
+        "ear right 16",
+        "bail 60"
       ],
       "namedParts": {
         "parts": [
           "body",
-          "ears",
-          "bail",
-          "grip (by its switch)"
+          "bottom seam",
+          "top seam",
+          "band",
+          "ears 1",
+          "ears 2",
+          "bail"
         ],
         "unknown": [],
-        "linkedOnly": [
-          "grip: switch"
-        ],
+        "linkedOnly": [],
         "unnamed": [],
         "pass": true
       }
@@ -1603,9 +1642,9 @@
   ],
   "spec": {
     "file": "library/docs/specs/paint-can.md",
-    "status": "draft 0.2, 2026-12-04",
-    "specCommit": "55b9e32",
-    "head": "164d0af",
+    "status": "draft 0.4, 2026-12-06",
+    "specCommit": "abc3d6e",
+    "head": "73a45ac",
     "specSaved": true,
     "sharedSaved": {
       "library/docs/shared-lists.md": true,
@@ -1626,7 +1665,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 316,
+      "triangles": 308,
       "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
@@ -1636,12 +1675,12 @@
       ],
       "pivot": {
         "minY": 0,
-        "centerX": 0.021,
-        "centerZ": 7.864
+        "centerX": -0.044,
+        "centerZ": 0.438
       },
       "front": {
         "x": 0,
-        "z": 82,
+        "z": 81.98,
         "pass": true
       },
       "sizes": {
@@ -1663,17 +1702,17 @@
           },
           {
             "name": "seam width",
-            "want": 2,
-            "got": 2,
+            "want": 2.016,
+            "got": 2.02,
             "pass": true,
-            "part": "body"
+            "part": "seams"
           },
           {
             "name": "seam height",
             "want": 3,
             "got": 3,
             "pass": true,
-            "part": "body"
+            "part": "top seam"
           },
           {
             "name": "lid diameter",
@@ -1692,15 +1731,22 @@
           },
           {
             "name": "ear width",
-            "want": 22,
-            "got": 22,
+            "want": 21.84,
+            "got": 21.84,
+            "pass": true,
+            "part": "ears"
+          },
+          {
+            "name": "ear height",
+            "want": 18.48,
+            "got": 18.48,
             "pass": true,
             "part": "ears"
           },
           {
             "name": "ear depth",
-            "want": 6,
-            "got": 6,
+            "want": 6.047999999999999,
+            "got": 6.05,
             "pass": true,
             "part": "ears"
           },
@@ -1713,45 +1759,41 @@
             "passFlats": true
           },
           {
-            "name": "grip length",
-            "want": 76,
-            "got": 76,
+            "name": "bail drop",
+            "want": 84,
+            "got": 83.77,
             "pass": true,
-            "part": "grip"
-          },
-          {
-            "name": "grip diameter",
-            "want": 19,
-            "corners": 19,
-            "flats": 16.45,
-            "passCorners": true,
-            "passFlats": false
+            "part": "bail"
           }
         ],
         "notMeasured": [
-          "opening diameter"
+          "lid groove depth"
         ]
       },
       "named": [],
       "parts": [
-        "body 204",
+        "body 36",
+        "bottom seam 48",
+        "top seam 96",
+        "band 24",
         "lid 12",
-        "ears 32",
-        "bail 48",
-        "grip 20"
+        "ear left 16",
+        "ear right 16",
+        "bail 60"
       ],
       "namedParts": {
         "parts": [
           "body",
+          "bottom seam",
+          "top seam",
+          "band",
           "lid",
-          "ears",
-          "bail",
-          "grip (by its switch)"
+          "ears 1",
+          "ears 2",
+          "bail"
         ],
         "unknown": [],
-        "linkedOnly": [
-          "grip: switch"
-        ],
+        "linkedOnly": [],
         "unnamed": [],
         "pass": true
       },
@@ -1761,14 +1803,15 @@
         "follows": 0,
         "fixed": [],
         "curves": [],
+        "curveMax": {},
         "curveMiss": [],
         "same": true,
         "lost": [],
         "list": [
           "bottom seam bottom: diameter",
           "bottom seam top: seam height, diameter",
-          "body bottom: seam width, seam height, diameter",
-          "body top: seam width, seam height, height, diameter",
+          "body bottom: seam height, seam width, diameter",
+          "body top: seam height, height, seam width, diameter",
           "top seam bottom: seam height, height, diameter",
           "top seam top: height, diameter"
         ],
@@ -1777,50 +1820,91 @@
       "steps": {
         "steps": [
           {
-            "step": -1,
-            "rule": 5,
-            "what": "the top seam's flat top and inner drop become one bevel, from the seam's top edge to the band",
-            "triangles": 292,
+            "step": -2,
+            "rule": 6,
+            "what": "the can drops from 12 sides to 10, the small class's lowest",
+            "triangles": 252,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
+          },
+          {
+            "step": -1,
+            "rule": 5,
+            "what": "the top seam's flat top and inner drop become one bevel, from the seam's top edge to the band",
+            "triangles": 284,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 0,
             "rule": null,
             "what": "as built",
-            "triangles": 316,
+            "triangles": 308,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 1,
-            "rule": 1,
-            "what": "the lid's groove, printed as built, is modeled",
-            "triangles": 388,
+            "rule": 6,
+            "what": "the can goes from 12 sides to 16, the small class's top",
+            "triangles": 380,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
+          },
+          {
+            "step": 2,
+            "rule": 3,
+            "what": "the bail wire and the grip go from 6 sides to 12",
+            "triangles": 440,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [],
+            "markersOn": true
           }
         ],
         "range": [
           100,
           400
         ],
-        "inRange": 3,
-        "lowest": 292,
-        "highest": 388,
-        "asBuilt": 316,
+        "inRange": 4,
+        "under": 0,
+        "over": 1,
+        "lowest": 252,
+        "highest": 440,
+        "asBuilt": 308,
         "order": true,
         "pass": true
       }
@@ -1837,7 +1921,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 340,
+      "triangles": 332,
       "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
@@ -1847,12 +1931,12 @@
       ],
       "pivot": {
         "minY": 0,
-        "centerX": 0.021,
-        "centerZ": 7.864
+        "centerX": -0.044,
+        "centerZ": 0.438
       },
       "front": {
         "x": 0,
-        "z": 82,
+        "z": 81.98,
         "pass": true
       },
       "sizes": {
@@ -1874,24 +1958,21 @@
           },
           {
             "name": "seam width",
-            "want": 2,
-            "got": 2,
+            "want": 2.016,
+            "got": 2.02,
             "pass": true,
-            "part": "body"
+            "part": "seams"
           },
           {
             "name": "seam height",
             "want": 3,
             "got": 3,
             "pass": true,
-            "part": "body"
+            "part": "top seam"
           },
           {
             "name": "lid below seam",
-            "want": 2,
-            "got": 2,
-            "pass": true,
-            "part": "band"
+            "info": "band"
           },
           {
             "name": "opening diameter",
@@ -1903,15 +1984,22 @@
           },
           {
             "name": "ear width",
-            "want": 22,
-            "got": 22,
+            "want": 21.84,
+            "got": 21.84,
+            "pass": true,
+            "part": "ears"
+          },
+          {
+            "name": "ear height",
+            "want": 18.48,
+            "got": 18.48,
             "pass": true,
             "part": "ears"
           },
           {
             "name": "ear depth",
-            "want": 6,
-            "got": 6,
+            "want": 6.047999999999999,
+            "got": 6.05,
             "pass": true,
             "part": "ears"
           },
@@ -1924,43 +2012,37 @@
             "passFlats": true
           },
           {
-            "name": "grip length",
-            "want": 76,
-            "got": 76,
+            "name": "bail drop",
+            "want": 84,
+            "got": 83.77,
             "pass": true,
-            "part": "grip"
-          },
-          {
-            "name": "grip diameter",
-            "want": 19,
-            "corners": 19,
-            "flats": 16.45,
-            "passCorners": true,
-            "passFlats": false
+            "part": "bail"
           }
         ],
-        "notMeasured": [
-          "lid diameter"
-        ]
+        "notMeasured": []
       },
       "named": [],
       "parts": [
-        "body 240",
-        "ears 32",
-        "bail 48",
-        "grip 20"
+        "body 72",
+        "bottom seam 48",
+        "top seam 96",
+        "band 24",
+        "ear left 16",
+        "ear right 16",
+        "bail 60"
       ],
       "namedParts": {
         "parts": [
           "body",
-          "ears",
-          "bail",
-          "grip (by its switch)"
+          "bottom seam",
+          "top seam",
+          "band",
+          "ears 1",
+          "ears 2",
+          "bail"
         ],
         "unknown": [],
-        "linkedOnly": [
-          "grip: switch"
-        ],
+        "linkedOnly": [],
         "unnamed": [],
         "pass": true
       },
@@ -1970,14 +2052,15 @@
         "follows": 0,
         "fixed": [],
         "curves": [],
+        "curveMax": {},
         "curveMiss": [],
         "same": true,
         "lost": [],
         "list": [
           "bottom seam bottom: diameter",
           "bottom seam top: seam height, diameter",
-          "body bottom: seam width, seam height, diameter",
-          "body top: seam width, seam height, height, diameter",
+          "body bottom: seam height, seam width, diameter",
+          "body top: seam height, height, seam width, diameter",
           "top seam bottom: seam height, height, diameter",
           "top seam top: height, diameter"
         ],
@@ -1986,50 +2069,91 @@
       "steps": {
         "steps": [
           {
-            "step": -1,
-            "rule": 5,
-            "what": "the top seam's flat top and inner drop become one bevel, from the seam's top edge to the band",
-            "triangles": 316,
+            "step": -2,
+            "rule": 6,
+            "what": "the can drops from 12 sides to 10, the small class's lowest",
+            "triangles": 272,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
+          },
+          {
+            "step": -1,
+            "rule": 5,
+            "what": "the top seam's flat top and inner drop become one bevel, from the seam's top edge to the band",
+            "triangles": 308,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 0,
             "rule": null,
             "what": "as built",
-            "triangles": 340,
+            "triangles": 332,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 1,
-            "rule": 1,
-            "what": "the lid's groove, printed as built, is modeled",
-            "triangles": 340,
-            "inRange": true,
-            "changes": false,
+            "rule": 6,
+            "what": "the can goes from 12 sides to 16, the small class's top",
+            "triangles": 412,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
+          },
+          {
+            "step": 2,
+            "rule": 3,
+            "what": "the bail wire and the grip go from 6 sides to 12",
+            "triangles": 472,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [],
+            "markersOn": true
           }
         ],
         "range": [
           100,
           400
         ],
-        "inRange": 2,
-        "lowest": 316,
-        "highest": 340,
-        "asBuilt": 340,
+        "inRange": 3,
+        "under": 0,
+        "over": 2,
+        "lowest": 272,
+        "highest": 472,
+        "asBuilt": 332,
         "order": true,
         "pass": true
       }
@@ -2061,7 +2185,7 @@
       },
       "front": {
         "x": 0,
-        "z": 52,
+        "z": 52.7,
         "pass": true
       },
       "sizes": {
@@ -2083,17 +2207,17 @@
           },
           {
             "name": "seam width",
-            "want": 2,
-            "got": 2,
+            "want": 1.296,
+            "got": 1.3,
             "pass": true,
-            "part": "body"
+            "part": "seams"
           },
           {
             "name": "seam height",
             "want": 3,
             "got": 3,
             "pass": true,
-            "part": "body"
+            "part": "top seam"
           },
           {
             "name": "lid diameter",
@@ -2112,22 +2236,23 @@
           }
         ],
         "notMeasured": [
-          "ear width",
-          "ear depth",
-          "bail wire",
-          "grip length",
-          "grip diameter",
-          "opening diameter"
+          "lid groove depth"
         ]
       },
       "named": [],
       "parts": [
-        "body 204",
+        "body 36",
+        "bottom seam 48",
+        "top seam 96",
+        "band 24",
         "lid 12"
       ],
       "namedParts": {
         "parts": [
           "body",
+          "bottom seam",
+          "top seam",
+          "band",
           "lid"
         ],
         "unknown": [],
@@ -2141,14 +2266,15 @@
         "follows": 0,
         "fixed": [],
         "curves": [],
+        "curveMax": {},
         "curveMiss": [],
         "same": true,
         "lost": [],
         "list": [
           "bottom seam bottom: diameter",
           "bottom seam top: seam height, diameter",
-          "body bottom: seam width, seam height, diameter",
-          "body top: seam width, seam height, height, diameter",
+          "body bottom: seam height, seam width, diameter",
+          "body top: seam height, height, seam width, diameter",
           "top seam bottom: seam height, height, diameter",
           "top seam top: height, diameter"
         ],
@@ -2157,16 +2283,34 @@
       "steps": {
         "steps": [
           {
+            "step": -2,
+            "rule": 6,
+            "what": "the can drops from 12 sides to 10, the small class's lowest",
+            "triangles": 160,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [],
+            "markersOn": true
+          },
+          {
             "step": -1,
             "rule": 5,
             "what": "the top seam's flat top and inner drop become one bevel, from the seam's top edge to the band",
             "triangles": 192,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 0,
@@ -2174,31 +2318,54 @@
             "what": "as built",
             "triangles": 216,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 1,
-            "rule": 1,
-            "what": "the lid's groove, printed as built, is modeled",
+            "rule": 6,
+            "what": "the can goes from 12 sides to 16, the small class's top",
             "triangles": 288,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
+          },
+          {
+            "step": 2,
+            "rule": 3,
+            "what": "the bail wire and the grip go from 6 sides to 12",
+            "triangles": 288,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [],
+            "markersOn": true
           }
         ],
         "range": [
           100,
           400
         ],
-        "inRange": 3,
-        "lowest": 192,
+        "inRange": 4,
+        "under": 0,
+        "over": 0,
+        "lowest": 160,
         "highest": 288,
         "asBuilt": 216,
         "order": true,
@@ -2232,7 +2399,7 @@
       },
       "front": {
         "x": 0,
-        "z": 52,
+        "z": 52.7,
         "pass": true
       },
       "sizes": {
@@ -2254,24 +2421,21 @@
           },
           {
             "name": "seam width",
-            "want": 2,
-            "got": 2,
+            "want": 1.296,
+            "got": 1.3,
             "pass": true,
-            "part": "body"
+            "part": "seams"
           },
           {
             "name": "seam height",
             "want": 3,
             "got": 3,
             "pass": true,
-            "part": "body"
+            "part": "top seam"
           },
           {
             "name": "lid below seam",
-            "want": 2,
-            "got": 2,
-            "pass": true,
-            "part": "band"
+            "info": "band"
           },
           {
             "name": "opening diameter",
@@ -2282,22 +2446,21 @@
             "passFlats": false
           }
         ],
-        "notMeasured": [
-          "ear width",
-          "ear depth",
-          "bail wire",
-          "grip length",
-          "grip diameter",
-          "lid diameter"
-        ]
+        "notMeasured": []
       },
       "named": [],
       "parts": [
-        "body 240"
+        "body 72",
+        "bottom seam 48",
+        "top seam 96",
+        "band 24"
       ],
       "namedParts": {
         "parts": [
-          "body"
+          "body",
+          "bottom seam",
+          "top seam",
+          "band"
         ],
         "unknown": [],
         "linkedOnly": [],
@@ -2310,14 +2473,15 @@
         "follows": 0,
         "fixed": [],
         "curves": [],
+        "curveMax": {},
         "curveMiss": [],
         "same": true,
         "lost": [],
         "list": [
           "bottom seam bottom: diameter",
           "bottom seam top: seam height, diameter",
-          "body bottom: seam width, seam height, diameter",
-          "body top: seam width, seam height, height, diameter",
+          "body bottom: seam height, seam width, diameter",
+          "body top: seam height, height, seam width, diameter",
           "top seam bottom: seam height, height, diameter",
           "top seam top: height, diameter"
         ],
@@ -2326,16 +2490,34 @@
       "steps": {
         "steps": [
           {
+            "step": -2,
+            "rule": 6,
+            "what": "the can drops from 12 sides to 10, the small class's lowest",
+            "triangles": 180,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [],
+            "markersOn": true
+          },
+          {
             "step": -1,
             "rule": 5,
             "what": "the top seam's flat top and inner drop become one bevel, from the seam's top edge to the band",
             "triangles": 216,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 0,
@@ -2343,32 +2525,55 @@
             "what": "as built",
             "triangles": 240,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 1,
-            "rule": 1,
-            "what": "the lid's groove, printed as built, is modeled",
-            "triangles": 240,
+            "rule": 6,
+            "what": "the can goes from 12 sides to 16, the small class's top",
+            "triangles": 320,
             "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [],
+            "markersOn": true
+          },
+          {
+            "step": 2,
+            "rule": 3,
+            "what": "the bail wire and the grip go from 6 sides to 12",
+            "triangles": 320,
+            "inRange": true,
+            "under": false,
+            "over": false,
             "changes": false,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           }
         ],
         "range": [
           100,
           400
         ],
-        "inRange": 2,
-        "lowest": 216,
-        "highest": 240,
+        "inRange": 4,
+        "under": 0,
+        "over": 0,
+        "lowest": 180,
+        "highest": 320,
         "asBuilt": 240,
         "order": true,
         "pass": true
@@ -2387,24 +2592,25 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 532,
+      "triangles": 524,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
           "body",
-          "ears",
-          "bail",
-          "grip (by its switch)"
+          "bottom seam",
+          "top seam",
+          "band",
+          "ears 1",
+          "ears 2",
+          "bail"
         ],
         "unknown": [],
-        "linkedOnly": [
-          "grip: switch"
-        ],
+        "linkedOnly": [],
         "unnamed": [],
         "pass": true
       },
       "layout": {
-        "both": 12751,
+        "both": 12520,
         "onlyWhole": 442,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
@@ -2426,7 +2632,10 @@
       "trianglesPass": true,
       "namedParts": {
         "parts": [
-          "body"
+          "body",
+          "bottom seam",
+          "top seam",
+          "band"
         ],
         "unknown": [],
         "linkedOnly": [],
@@ -2443,690 +2652,9 @@
     }
   ],
   "ranges": {
-    "tested": 1024,
-    "broken": 384,
-    "examples": [
-      {
-        "picks": {
-          "diameter": 65,
-          "height": 65,
-          "seam width": 3,
-          "seam height": 2,
-          "lid below seam": 0,
-          "ear width": 18,
-          "ear depth": 4,
-          "bail wire": 2,
-          "grip length": 60,
-          "grip diameter": 15
-        },
-        "problems": [
-          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "diameter": 65,
-          "height": 78,
-          "seam width": 3,
-          "seam height": 2,
-          "lid below seam": 0,
-          "ear width": 18,
-          "ear depth": 4,
-          "bail wire": 2,
-          "grip length": 60,
-          "grip diameter": 15
-        },
-        "problems": [
-          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "diameter": 65,
-          "height": 65,
-          "seam width": 3,
-          "seam height": 4,
-          "lid below seam": 0,
-          "ear width": 18,
-          "ear depth": 4,
-          "bail wire": 2,
-          "grip length": 60,
-          "grip diameter": 15
-        },
-        "problems": [
-          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "diameter": 65,
-          "height": 78,
-          "seam width": 3,
-          "seam height": 4,
-          "lid below seam": 0,
-          "ear width": 18,
-          "ear depth": 4,
-          "bail wire": 2,
-          "grip length": 60,
-          "grip diameter": 15
-        },
-        "problems": [
-          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "diameter": 65,
-          "height": 65,
-          "seam width": 3,
-          "seam height": 2,
-          "lid below seam": 4,
-          "ear width": 18,
-          "ear depth": 4,
-          "bail wire": 2,
-          "grip length": 60,
-          "grip diameter": 15
-        },
-        "problems": [
-          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "diameter": 65,
-          "height": 78,
-          "seam width": 3,
-          "seam height": 2,
-          "lid below seam": 4,
-          "ear width": 18,
-          "ear depth": 4,
-          "bail wire": 2,
-          "grip length": 60,
-          "grip diameter": 15
-        },
-        "problems": [
-          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "diameter": 65,
-          "height": 65,
-          "seam width": 3,
-          "seam height": 4,
-          "lid below seam": 4,
-          "ear width": 18,
-          "ear depth": 4,
-          "bail wire": 2,
-          "grip length": 60,
-          "grip diameter": 15
-        },
-        "problems": [
-          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "diameter": 65,
-          "height": 78,
-          "seam width": 3,
-          "seam height": 4,
-          "lid below seam": 4,
-          "ear width": 18,
-          "ear depth": 4,
-          "bail wire": 2,
-          "grip length": 60,
-          "grip diameter": 15
-        },
-        "problems": [
-          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "diameter": 65,
-          "height": 65,
-          "seam width": 3,
-          "seam height": 2,
-          "lid below seam": 0,
-          "ear width": 30,
-          "ear depth": 4,
-          "bail wire": 2,
-          "grip length": 60,
-          "grip diameter": 15
-        },
-        "problems": [
-          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "diameter": 65,
-          "height": 78,
-          "seam width": 3,
-          "seam height": 2,
-          "lid below seam": 0,
-          "ear width": 30,
-          "ear depth": 4,
-          "bail wire": 2,
-          "grip length": 60,
-          "grip diameter": 15
-        },
-        "problems": [
-          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "diameter": 65,
-          "height": 65,
-          "seam width": 3,
-          "seam height": 4,
-          "lid below seam": 0,
-          "ear width": 30,
-          "ear depth": 4,
-          "bail wire": 2,
-          "grip length": 60,
-          "grip diameter": 15
-        },
-        "problems": [
-          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "diameter": 65,
-          "height": 78,
-          "seam width": 3,
-          "seam height": 4,
-          "lid below seam": 0,
-          "ear width": 30,
-          "ear depth": 4,
-          "bail wire": 2,
-          "grip length": 60,
-          "grip diameter": 15
-        },
-        "problems": [
-          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "diameter": 65,
-          "height": 65,
-          "seam width": 3,
-          "seam height": 2,
-          "lid below seam": 4,
-          "ear width": 30,
-          "ear depth": 4,
-          "bail wire": 2,
-          "grip length": 60,
-          "grip diameter": 15
-        },
-        "problems": [
-          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "diameter": 65,
-          "height": 78,
-          "seam width": 3,
-          "seam height": 2,
-          "lid below seam": 4,
-          "ear width": 30,
-          "ear depth": 4,
-          "bail wire": 2,
-          "grip length": 60,
-          "grip diameter": 15
-        },
-        "problems": [
-          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "diameter": 65,
-          "height": 65,
-          "seam width": 3,
-          "seam height": 4,
-          "lid below seam": 4,
-          "ear width": 30,
-          "ear depth": 4,
-          "bail wire": 2,
-          "grip length": 60,
-          "grip diameter": 15
-        },
-        "problems": [
-          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "diameter": 65,
-          "height": 78,
-          "seam width": 3,
-          "seam height": 4,
-          "lid below seam": 4,
-          "ear width": 30,
-          "ear depth": 4,
-          "bail wire": 2,
-          "grip length": 60,
-          "grip diameter": 15
-        },
-        "problems": [
-          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "diameter": 65,
-          "height": 65,
-          "seam width": 3,
-          "seam height": 2,
-          "lid below seam": 0,
-          "ear width": 18,
-          "ear depth": 8,
-          "bail wire": 2,
-          "grip length": 60,
-          "grip diameter": 15
-        },
-        "problems": [
-          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "diameter": 65,
-          "height": 78,
-          "seam width": 3,
-          "seam height": 2,
-          "lid below seam": 0,
-          "ear width": 18,
-          "ear depth": 8,
-          "bail wire": 2,
-          "grip length": 60,
-          "grip diameter": 15
-        },
-        "problems": [
-          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "diameter": 65,
-          "height": 65,
-          "seam width": 3,
-          "seam height": 4,
-          "lid below seam": 0,
-          "ear width": 18,
-          "ear depth": 8,
-          "bail wire": 2,
-          "grip length": 60,
-          "grip diameter": 15
-        },
-        "problems": [
-          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "diameter": 65,
-          "height": 78,
-          "seam width": 3,
-          "seam height": 4,
-          "lid below seam": 0,
-          "ear width": 18,
-          "ear depth": 8,
-          "bail wire": 2,
-          "grip length": 60,
-          "grip diameter": 15
-        },
-        "problems": [
-          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "diameter": 65,
-          "height": 65,
-          "seam width": 3,
-          "seam height": 2,
-          "lid below seam": 4,
-          "ear width": 18,
-          "ear depth": 8,
-          "bail wire": 2,
-          "grip length": 60,
-          "grip diameter": 15
-        },
-        "problems": [
-          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "diameter": 65,
-          "height": 78,
-          "seam width": 3,
-          "seam height": 2,
-          "lid below seam": 4,
-          "ear width": 18,
-          "ear depth": 8,
-          "bail wire": 2,
-          "grip length": 60,
-          "grip diameter": 15
-        },
-        "problems": [
-          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "diameter": 65,
-          "height": 65,
-          "seam width": 3,
-          "seam height": 4,
-          "lid below seam": 4,
-          "ear width": 18,
-          "ear depth": 8,
-          "bail wire": 2,
-          "grip length": 60,
-          "grip diameter": 15
-        },
-        "problems": [
-          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "diameter": 65,
-          "height": 78,
-          "seam width": 3,
-          "seam height": 4,
-          "lid below seam": 4,
-          "ear width": 18,
-          "ear depth": 8,
-          "bail wire": 2,
-          "grip length": 60,
-          "grip diameter": 15
-        },
-        "problems": [
-          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "diameter": 65,
-          "height": 65,
-          "seam width": 3,
-          "seam height": 2,
-          "lid below seam": 0,
-          "ear width": 30,
-          "ear depth": 8,
-          "bail wire": 2,
-          "grip length": 60,
-          "grip diameter": 15
-        },
-        "problems": [
-          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "diameter": 65,
-          "height": 78,
-          "seam width": 3,
-          "seam height": 2,
-          "lid below seam": 0,
-          "ear width": 30,
-          "ear depth": 8,
-          "bail wire": 2,
-          "grip length": 60,
-          "grip diameter": 15
-        },
-        "problems": [
-          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "diameter": 65,
-          "height": 65,
-          "seam width": 3,
-          "seam height": 4,
-          "lid below seam": 0,
-          "ear width": 30,
-          "ear depth": 8,
-          "bail wire": 2,
-          "grip length": 60,
-          "grip diameter": 15
-        },
-        "problems": [
-          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "diameter": 65,
-          "height": 78,
-          "seam width": 3,
-          "seam height": 4,
-          "lid below seam": 0,
-          "ear width": 30,
-          "ear depth": 8,
-          "bail wire": 2,
-          "grip length": 60,
-          "grip diameter": 15
-        },
-        "problems": [
-          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "diameter": 65,
-          "height": 65,
-          "seam width": 3,
-          "seam height": 2,
-          "lid below seam": 4,
-          "ear width": 30,
-          "ear depth": 8,
-          "bail wire": 2,
-          "grip length": 60,
-          "grip diameter": 15
-        },
-        "problems": [
-          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "diameter": 65,
-          "height": 78,
-          "seam width": 3,
-          "seam height": 2,
-          "lid below seam": 4,
-          "ear width": 30,
-          "ear depth": 8,
-          "bail wire": 2,
-          "grip length": 60,
-          "grip diameter": 15
-        },
-        "problems": [
-          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "diameter": 65,
-          "height": 65,
-          "seam width": 3,
-          "seam height": 4,
-          "lid below seam": 4,
-          "ear width": 30,
-          "ear depth": 8,
-          "bail wire": 2,
-          "grip length": 60,
-          "grip diameter": 15
-        },
-        "problems": [
-          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "diameter": 65,
-          "height": 78,
-          "seam width": 3,
-          "seam height": 4,
-          "lid below seam": 4,
-          "ear width": 30,
-          "ear depth": 8,
-          "bail wire": 2,
-          "grip length": 60,
-          "grip diameter": 15
-        },
-        "problems": [
-          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "diameter": 65,
-          "height": 65,
-          "seam width": 3,
-          "seam height": 2,
-          "lid below seam": 0,
-          "ear width": 18,
-          "ear depth": 4,
-          "bail wire": 4,
-          "grip length": 60,
-          "grip diameter": 15
-        },
-        "problems": [
-          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "diameter": 65,
-          "height": 78,
-          "seam width": 3,
-          "seam height": 2,
-          "lid below seam": 0,
-          "ear width": 18,
-          "ear depth": 4,
-          "bail wire": 4,
-          "grip length": 60,
-          "grip diameter": 15
-        },
-        "problems": [
-          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "diameter": 65,
-          "height": 65,
-          "seam width": 3,
-          "seam height": 4,
-          "lid below seam": 0,
-          "ear width": 18,
-          "ear depth": 4,
-          "bail wire": 4,
-          "grip length": 60,
-          "grip diameter": 15
-        },
-        "problems": [
-          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "diameter": 65,
-          "height": 78,
-          "seam width": 3,
-          "seam height": 4,
-          "lid below seam": 0,
-          "ear width": 18,
-          "ear depth": 4,
-          "bail wire": 4,
-          "grip length": 60,
-          "grip diameter": 15
-        },
-        "problems": [
-          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "diameter": 65,
-          "height": 65,
-          "seam width": 3,
-          "seam height": 2,
-          "lid below seam": 4,
-          "ear width": 18,
-          "ear depth": 4,
-          "bail wire": 4,
-          "grip length": 60,
-          "grip diameter": 15
-        },
-        "problems": [
-          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "diameter": 65,
-          "height": 78,
-          "seam width": 3,
-          "seam height": 2,
-          "lid below seam": 4,
-          "ear width": 18,
-          "ear depth": 4,
-          "bail wire": 4,
-          "grip length": 60,
-          "grip diameter": 15
-        },
-        "problems": [
-          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "diameter": 65,
-          "height": 65,
-          "seam width": 3,
-          "seam height": 4,
-          "lid below seam": 4,
-          "ear width": 18,
-          "ear depth": 4,
-          "bail wire": 4,
-          "grip length": 60,
-          "grip diameter": 15
-        },
-        "problems": [
-          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "diameter": 65,
-          "height": 78,
-          "seam width": 3,
-          "seam height": 4,
-          "lid below seam": 4,
-          "ear width": 18,
-          "ear depth": 4,
-          "bail wire": 4,
-          "grip length": 60,
-          "grip diameter": 15
-        },
-        "problems": [
-          "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
-        ]
-      }
-    ]
+    "tested": 4096,
+    "broken": 0,
+    "examples": []
   },
   "views": {
     "sheet": {
@@ -3136,15 +2664,15 @@
       "models": 2
     },
     "ends": {
-      "models": 20
+      "models": 24
     },
     "near": {
-      "pixelsTall": 442.1,
+      "pixelsTall": 445.7,
       "distance": 0.6,
       "judgedAt": 0.6
     },
     "far": {
-      "pixelsTall": 26.3,
+      "pixelsTall": 26.7,
       "distance": 10,
       "judgedAt": 0.6
     }

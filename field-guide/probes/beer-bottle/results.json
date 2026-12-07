@@ -2276,7 +2276,7 @@
     "file": "library/docs/specs/beer-bottle.md",
     "status": "draft 0.8, 2026-12-06",
     "specCommit": "d056ccd",
-    "head": "d056ccd",
+    "head": "73a45ac",
     "specSaved": true,
     "sharedSaved": {
       "library/docs/shared-lists.md": true,
@@ -2447,6 +2447,9 @@
         "curves": [
           "shoulder middle"
         ],
+        "curveMax": {
+          "shoulder middle": 0.8
+        },
         "curveMiss": [],
         "same": true,
         "lost": [],
@@ -2465,16 +2468,34 @@
       "steps": {
         "steps": [
           {
+            "step": -2,
+            "rule": 6,
+            "what": "the bottle drops from 12 sides to 10, the small class's lowest",
+            "triangles": 340,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [],
+            "markersOn": true
+          },
+          {
             "step": -1,
             "rule": 4,
             "what": "the inside drops its shoulder middle ring, running straight from the body's top to the neck's base",
             "triangles": 408,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 0,
@@ -2482,44 +2503,70 @@
             "what": "as built",
             "triangles": 432,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 1,
-            "rule": 5,
-            "what": "the foot's round gets a ring at its middle",
-            "triangles": 456,
-            "inRange": true,
+            "rule": 6,
+            "what": "the bottle goes from 12 sides to 16, the small class's top",
+            "triangles": 576,
+            "inRange": false,
+            "under": false,
+            "over": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 2,
-            "rule": 2,
-            "what": "the shoulder's curve gets a ring each side of its middle",
-            "triangles": 504,
-            "inRange": true,
+            "rule": 5,
+            "what": "the foot's round gets a ring at its middle",
+            "triangles": 608,
+            "inRange": false,
+            "under": false,
+            "over": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
+          },
+          {
+            "step": 3,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 672,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [],
+            "markersOn": true
           }
         ],
         "range": [
           175,
           525
         ],
-        "inRange": 4,
-        "lowest": 408,
-        "highest": 504,
+        "inRange": 3,
+        "under": 0,
+        "over": 3,
+        "lowest": 340,
+        "highest": 672,
         "asBuilt": 432,
         "order": true,
         "pass": true
@@ -2675,6 +2722,9 @@
         "curves": [
           "shoulder middle"
         ],
+        "curveMax": {
+          "shoulder middle": 0.8
+        },
         "curveMiss": [],
         "same": true,
         "lost": [],
@@ -2693,16 +2743,34 @@
       "steps": {
         "steps": [
           {
+            "step": -2,
+            "rule": 6,
+            "what": "the bottle drops from 12 sides to 10, the small class's lowest",
+            "triangles": 400,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [],
+            "markersOn": true
+          },
+          {
             "step": -1,
             "rule": 4,
             "what": "the inside drops its shoulder middle ring, running straight from the body's top to the neck's base",
             "triangles": 480,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 0,
@@ -2710,44 +2778,70 @@
             "what": "as built",
             "triangles": 504,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 1,
-            "rule": 5,
-            "what": "the foot's round gets a ring at its middle",
-            "triangles": 528,
+            "rule": 6,
+            "what": "the bottle goes from 12 sides to 16, the small class's top",
+            "triangles": 672,
             "inRange": false,
+            "under": false,
+            "over": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 2,
-            "rule": 2,
-            "what": "the shoulder's curve gets a ring each side of its middle",
-            "triangles": 576,
+            "rule": 5,
+            "what": "the foot's round gets a ring at its middle",
+            "triangles": 704,
             "inRange": false,
+            "under": false,
+            "over": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
+          },
+          {
+            "step": 3,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 768,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [],
+            "markersOn": true
           }
         ],
         "range": [
           175,
           525
         ],
-        "inRange": 2,
-        "lowest": 480,
-        "highest": 576,
+        "inRange": 3,
+        "under": 0,
+        "over": 3,
+        "lowest": 400,
+        "highest": 768,
         "asBuilt": 504,
         "order": true,
         "pass": true
@@ -2915,15 +3009,18 @@
         "curves": [
           "shoulder middle"
         ],
+        "curveMax": {
+          "shoulder middle": 0.8
+        },
         "curveMiss": [],
         "same": true,
         "lost": [],
         "list": [
           "foot edge: foot radius, body diameter",
           "body bottom: foot radius, body diameter",
-          "body top: body height, body diameter",
-          "shoulder middle: body height, shoulder length, body diameter, neck base width",
-          "neck base: body height, shoulder length, neck base width",
+          "body top: body height (no range), body diameter",
+          "shoulder middle: body height (no range), shoulder length (no range), body diameter, neck base width",
+          "neck base: body height (no range), shoulder length (no range), neck base width",
           "neck top: height, finish height, neck top width",
           "lip underside: height, finish height, finish diameter (no range)",
           "lip top: height, finish diameter (no range)"
@@ -2933,16 +3030,34 @@
       "steps": {
         "steps": [
           {
+            "step": -2,
+            "rule": 6,
+            "what": "the bottle drops from 12 sides to 10, the small class's lowest",
+            "triangles": 340,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [],
+            "markersOn": true
+          },
+          {
             "step": -1,
             "rule": 4,
             "what": "the inside drops its shoulder middle ring, running straight from the body's top to the neck's base",
             "triangles": 408,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 0,
@@ -2950,44 +3065,70 @@
             "what": "as built",
             "triangles": 432,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 1,
-            "rule": 5,
-            "what": "the foot's round gets a ring at its middle",
-            "triangles": 456,
-            "inRange": true,
+            "rule": 6,
+            "what": "the bottle goes from 12 sides to 16, the small class's top",
+            "triangles": 576,
+            "inRange": false,
+            "under": false,
+            "over": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 2,
-            "rule": 2,
-            "what": "the shoulder's curve gets a ring each side of its middle",
-            "triangles": 504,
-            "inRange": true,
+            "rule": 5,
+            "what": "the foot's round gets a ring at its middle",
+            "triangles": 608,
+            "inRange": false,
+            "under": false,
+            "over": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
+          },
+          {
+            "step": 3,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 672,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [],
+            "markersOn": true
           }
         ],
         "range": [
           175,
           525
         ],
-        "inRange": 4,
-        "lowest": 408,
-        "highest": 504,
+        "inRange": 3,
+        "under": 0,
+        "over": 3,
+        "lowest": 340,
+        "highest": 672,
         "asBuilt": 432,
         "order": true,
         "pass": true
@@ -3143,15 +3284,18 @@
         "curves": [
           "shoulder middle"
         ],
+        "curveMax": {
+          "shoulder middle": 0.8
+        },
         "curveMiss": [],
         "same": true,
         "lost": [],
         "list": [
           "foot edge: foot radius, body diameter",
           "body bottom: foot radius, body diameter",
-          "body top: body height, body diameter",
-          "shoulder middle: body height, shoulder length, body diameter, neck base width",
-          "neck base: body height, shoulder length, neck base width",
+          "body top: body height (no range), body diameter",
+          "shoulder middle: body height (no range), shoulder length (no range), body diameter, neck base width",
+          "neck base: body height (no range), shoulder length (no range), neck base width",
           "neck top: height, finish height, neck top width",
           "lip underside: height, finish height, finish diameter (no range)",
           "lip top: height, finish diameter (no range)"
@@ -3161,16 +3305,34 @@
       "steps": {
         "steps": [
           {
+            "step": -2,
+            "rule": 6,
+            "what": "the bottle drops from 12 sides to 10, the small class's lowest",
+            "triangles": 400,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [],
+            "markersOn": true
+          },
+          {
             "step": -1,
             "rule": 4,
             "what": "the inside drops its shoulder middle ring, running straight from the body's top to the neck's base",
             "triangles": 480,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 0,
@@ -3178,44 +3340,70 @@
             "what": "as built",
             "triangles": 504,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 1,
-            "rule": 5,
-            "what": "the foot's round gets a ring at its middle",
-            "triangles": 528,
+            "rule": 6,
+            "what": "the bottle goes from 12 sides to 16, the small class's top",
+            "triangles": 672,
             "inRange": false,
+            "under": false,
+            "over": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 2,
-            "rule": 2,
-            "what": "the shoulder's curve gets a ring each side of its middle",
-            "triangles": 576,
+            "rule": 5,
+            "what": "the foot's round gets a ring at its middle",
+            "triangles": 704,
             "inRange": false,
+            "under": false,
+            "over": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
+          },
+          {
+            "step": 3,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 768,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [],
+            "markersOn": true
           }
         ],
         "range": [
           175,
           525
         ],
-        "inRange": 2,
-        "lowest": 480,
-        "highest": 576,
+        "inRange": 3,
+        "under": 0,
+        "over": 3,
+        "lowest": 400,
+        "highest": 768,
         "asBuilt": 504,
         "order": true,
         "pass": true
@@ -3383,15 +3571,18 @@
         "curves": [
           "shoulder middle"
         ],
+        "curveMax": {
+          "shoulder middle": 0.8
+        },
         "curveMiss": [],
         "same": true,
         "lost": [],
         "list": [
           "foot edge: foot radius, body diameter",
           "body bottom: foot radius, body diameter",
-          "body top: body height, body diameter",
-          "shoulder middle: body height, shoulder length, body diameter, neck base width",
-          "neck base: body height, shoulder length, neck base width",
+          "body top: body height (no range), body diameter",
+          "shoulder middle: body height (no range), shoulder length (no range), body diameter, neck base width",
+          "neck base: body height (no range), shoulder length (no range), neck base width",
           "neck top: height, finish height, neck top width",
           "lip underside: height, finish height, finish diameter (no range)",
           "lip top: height, finish diameter (no range)"
@@ -3401,16 +3592,34 @@
       "steps": {
         "steps": [
           {
+            "step": -2,
+            "rule": 6,
+            "what": "the bottle drops from 12 sides to 10, the small class's lowest",
+            "triangles": 340,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [],
+            "markersOn": true
+          },
+          {
             "step": -1,
             "rule": 4,
             "what": "the inside drops its shoulder middle ring, running straight from the body's top to the neck's base",
             "triangles": 408,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 0,
@@ -3418,44 +3627,70 @@
             "what": "as built",
             "triangles": 432,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 1,
-            "rule": 5,
-            "what": "the foot's round gets a ring at its middle",
-            "triangles": 456,
-            "inRange": true,
+            "rule": 6,
+            "what": "the bottle goes from 12 sides to 16, the small class's top",
+            "triangles": 576,
+            "inRange": false,
+            "under": false,
+            "over": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 2,
-            "rule": 2,
-            "what": "the shoulder's curve gets a ring each side of its middle",
-            "triangles": 504,
-            "inRange": true,
+            "rule": 5,
+            "what": "the foot's round gets a ring at its middle",
+            "triangles": 608,
+            "inRange": false,
+            "under": false,
+            "over": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
+          },
+          {
+            "step": 3,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 672,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [],
+            "markersOn": true
           }
         ],
         "range": [
           175,
           525
         ],
-        "inRange": 4,
-        "lowest": 408,
-        "highest": 504,
+        "inRange": 3,
+        "under": 0,
+        "over": 3,
+        "lowest": 340,
+        "highest": 672,
         "asBuilt": 432,
         "order": true,
         "pass": true
@@ -3611,15 +3846,18 @@
         "curves": [
           "shoulder middle"
         ],
+        "curveMax": {
+          "shoulder middle": 0.8
+        },
         "curveMiss": [],
         "same": true,
         "lost": [],
         "list": [
           "foot edge: foot radius, body diameter",
           "body bottom: foot radius, body diameter",
-          "body top: body height, body diameter",
-          "shoulder middle: body height, shoulder length, body diameter, neck base width",
-          "neck base: body height, shoulder length, neck base width",
+          "body top: body height (no range), body diameter",
+          "shoulder middle: body height (no range), shoulder length (no range), body diameter, neck base width",
+          "neck base: body height (no range), shoulder length (no range), neck base width",
           "neck top: height, finish height, neck top width",
           "lip underside: height, finish height, finish diameter (no range)",
           "lip top: height, finish diameter (no range)"
@@ -3629,16 +3867,34 @@
       "steps": {
         "steps": [
           {
+            "step": -2,
+            "rule": 6,
+            "what": "the bottle drops from 12 sides to 10, the small class's lowest",
+            "triangles": 400,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [],
+            "markersOn": true
+          },
+          {
             "step": -1,
             "rule": 4,
             "what": "the inside drops its shoulder middle ring, running straight from the body's top to the neck's base",
             "triangles": 480,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 0,
@@ -3646,44 +3902,70 @@
             "what": "as built",
             "triangles": 504,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 1,
-            "rule": 5,
-            "what": "the foot's round gets a ring at its middle",
-            "triangles": 528,
+            "rule": 6,
+            "what": "the bottle goes from 12 sides to 16, the small class's top",
+            "triangles": 672,
             "inRange": false,
+            "under": false,
+            "over": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 2,
-            "rule": 2,
-            "what": "the shoulder's curve gets a ring each side of its middle",
-            "triangles": 576,
+            "rule": 5,
+            "what": "the foot's round gets a ring at its middle",
+            "triangles": 704,
             "inRange": false,
+            "under": false,
+            "over": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
+          },
+          {
+            "step": 3,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 768,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [],
+            "markersOn": true
           }
         ],
         "range": [
           175,
           525
         ],
-        "inRange": 2,
-        "lowest": 480,
-        "highest": 576,
+        "inRange": 3,
+        "under": 0,
+        "over": 3,
+        "lowest": 400,
+        "highest": 768,
         "asBuilt": 504,
         "order": true,
         "pass": true
@@ -3851,15 +4133,18 @@
         "curves": [
           "shoulder middle"
         ],
+        "curveMax": {
+          "shoulder middle": 0.8
+        },
         "curveMiss": [],
         "same": true,
         "lost": [],
         "list": [
           "foot edge: foot radius, body diameter",
           "body bottom: foot radius, body diameter",
-          "body top: body height, body diameter",
-          "shoulder middle: body height, shoulder length, body diameter, neck base width",
-          "neck base: body height, shoulder length, neck base width",
+          "body top: body height (no range), body diameter",
+          "shoulder middle: body height (no range), shoulder length (no range), body diameter, neck base width",
+          "neck base: body height (no range), shoulder length (no range), neck base width",
           "neck top: height, finish height, neck top width",
           "lip underside: height, finish height, finish diameter (no range)",
           "lip top: height, finish diameter (no range)"
@@ -3869,16 +4154,34 @@
       "steps": {
         "steps": [
           {
+            "step": -2,
+            "rule": 6,
+            "what": "the bottle drops from 12 sides to 10, the small class's lowest",
+            "triangles": 340,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [],
+            "markersOn": true
+          },
+          {
             "step": -1,
             "rule": 4,
             "what": "the inside drops its shoulder middle ring, running straight from the body's top to the neck's base",
             "triangles": 408,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 0,
@@ -3886,44 +4189,70 @@
             "what": "as built",
             "triangles": 432,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 1,
-            "rule": 5,
-            "what": "the foot's round gets a ring at its middle",
-            "triangles": 456,
-            "inRange": true,
+            "rule": 6,
+            "what": "the bottle goes from 12 sides to 16, the small class's top",
+            "triangles": 576,
+            "inRange": false,
+            "under": false,
+            "over": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 2,
-            "rule": 2,
-            "what": "the shoulder's curve gets a ring each side of its middle",
-            "triangles": 504,
-            "inRange": true,
+            "rule": 5,
+            "what": "the foot's round gets a ring at its middle",
+            "triangles": 608,
+            "inRange": false,
+            "under": false,
+            "over": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
+          },
+          {
+            "step": 3,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 672,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [],
+            "markersOn": true
           }
         ],
         "range": [
           175,
           525
         ],
-        "inRange": 4,
-        "lowest": 408,
-        "highest": 504,
+        "inRange": 3,
+        "under": 0,
+        "over": 3,
+        "lowest": 340,
+        "highest": 672,
         "asBuilt": 432,
         "order": true,
         "pass": true
@@ -4079,15 +4408,18 @@
         "curves": [
           "shoulder middle"
         ],
+        "curveMax": {
+          "shoulder middle": 0.8
+        },
         "curveMiss": [],
         "same": true,
         "lost": [],
         "list": [
           "foot edge: foot radius, body diameter",
           "body bottom: foot radius, body diameter",
-          "body top: body height, body diameter",
-          "shoulder middle: body height, shoulder length, body diameter, neck base width",
-          "neck base: body height, shoulder length, neck base width",
+          "body top: body height (no range), body diameter",
+          "shoulder middle: body height (no range), shoulder length (no range), body diameter, neck base width",
+          "neck base: body height (no range), shoulder length (no range), neck base width",
           "neck top: height, finish height, neck top width",
           "lip underside: height, finish height, finish diameter (no range)",
           "lip top: height, finish diameter (no range)"
@@ -4097,16 +4429,34 @@
       "steps": {
         "steps": [
           {
+            "step": -2,
+            "rule": 6,
+            "what": "the bottle drops from 12 sides to 10, the small class's lowest",
+            "triangles": 400,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [],
+            "markersOn": true
+          },
+          {
             "step": -1,
             "rule": 4,
             "what": "the inside drops its shoulder middle ring, running straight from the body's top to the neck's base",
             "triangles": 480,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 0,
@@ -4114,44 +4464,70 @@
             "what": "as built",
             "triangles": 504,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 1,
-            "rule": 5,
-            "what": "the foot's round gets a ring at its middle",
-            "triangles": 528,
+            "rule": 6,
+            "what": "the bottle goes from 12 sides to 16, the small class's top",
+            "triangles": 672,
             "inRange": false,
+            "under": false,
+            "over": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 2,
-            "rule": 2,
-            "what": "the shoulder's curve gets a ring each side of its middle",
-            "triangles": 576,
+            "rule": 5,
+            "what": "the foot's round gets a ring at its middle",
+            "triangles": 704,
             "inRange": false,
+            "under": false,
+            "over": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
+          },
+          {
+            "step": 3,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 768,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [],
+            "markersOn": true
           }
         ],
         "range": [
           175,
           525
         ],
-        "inRange": 2,
-        "lowest": 480,
-        "highest": 576,
+        "inRange": 3,
+        "under": 0,
+        "over": 3,
+        "lowest": 400,
+        "highest": 768,
         "asBuilt": 504,
         "order": true,
         "pass": true
@@ -4340,15 +4716,18 @@
         "curves": [
           "shoulder middle"
         ],
+        "curveMax": {
+          "shoulder middle": 0.8
+        },
         "curveMiss": [],
         "same": true,
         "lost": [],
         "list": [
           "foot edge: foot radius, body diameter",
           "body bottom: foot radius, body diameter",
-          "body top: body height, body diameter",
-          "shoulder middle: body height, shoulder length, body diameter, neck base width",
-          "neck base: body height, shoulder length, neck base width",
+          "body top: body height (no range), body diameter",
+          "shoulder middle: body height (no range), shoulder length (no range), body diameter, neck base width",
+          "neck base: body height (no range), shoulder length (no range), neck base width",
           "neck top: height, finish height, neck top width",
           "lip underside: height, finish height, finish diameter (no range)",
           "lip top: height, finish diameter (no range)"
@@ -4358,16 +4737,34 @@
       "steps": {
         "steps": [
           {
+            "step": -2,
+            "rule": 6,
+            "what": "the bottle drops from 12 sides to 10, the small class's lowest",
+            "triangles": 380,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [],
+            "markersOn": true
+          },
+          {
             "step": -1,
             "rule": 4,
             "what": "the inside drops its shoulder middle ring, running straight from the body's top to the neck's base",
             "triangles": 456,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 0,
@@ -4375,35 +4772,59 @@
             "what": "as built",
             "triangles": 480,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 1,
-            "rule": 5,
-            "what": "the foot's round gets a ring at its middle",
-            "triangles": 504,
-            "inRange": true,
+            "rule": 6,
+            "what": "the bottle goes from 12 sides to 16, the small class's top",
+            "triangles": 640,
+            "inRange": false,
+            "under": false,
+            "over": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 2,
-            "rule": 2,
-            "what": "the shoulder's curve gets a ring each side of its middle",
-            "triangles": 552,
+            "rule": 5,
+            "what": "the foot's round gets a ring at its middle",
+            "triangles": 672,
             "inRange": false,
+            "under": false,
+            "over": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
+          },
+          {
+            "step": 3,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 736,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [],
+            "markersOn": true
           }
         ],
         "range": [
@@ -4411,8 +4832,10 @@
           525
         ],
         "inRange": 3,
-        "lowest": 456,
-        "highest": 552,
+        "under": 0,
+        "over": 3,
+        "lowest": 380,
+        "highest": 736,
         "asBuilt": 480,
         "order": true,
         "pass": true
@@ -4568,15 +4991,18 @@
         "curves": [
           "shoulder middle"
         ],
+        "curveMax": {
+          "shoulder middle": 0.8
+        },
         "curveMiss": [],
         "same": true,
         "lost": [],
         "list": [
           "foot edge: foot radius, body diameter",
           "body bottom: foot radius, body diameter",
-          "body top: body height, body diameter",
-          "shoulder middle: body height, shoulder length, body diameter, neck base width",
-          "neck base: body height, shoulder length, neck base width",
+          "body top: body height (no range), body diameter",
+          "shoulder middle: body height (no range), shoulder length (no range), body diameter, neck base width",
+          "neck base: body height (no range), shoulder length (no range), neck base width",
           "neck top: height, finish height, neck top width",
           "lip underside: height, finish height, finish diameter (no range)",
           "lip top: height, finish diameter (no range)"
@@ -4586,16 +5012,34 @@
       "steps": {
         "steps": [
           {
+            "step": -2,
+            "rule": 6,
+            "what": "the bottle drops from 12 sides to 10, the small class's lowest",
+            "triangles": 400,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [],
+            "markersOn": true
+          },
+          {
             "step": -1,
             "rule": 4,
             "what": "the inside drops its shoulder middle ring, running straight from the body's top to the neck's base",
             "triangles": 480,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 0,
@@ -4603,44 +5047,70 @@
             "what": "as built",
             "triangles": 504,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 1,
-            "rule": 5,
-            "what": "the foot's round gets a ring at its middle",
-            "triangles": 528,
+            "rule": 6,
+            "what": "the bottle goes from 12 sides to 16, the small class's top",
+            "triangles": 672,
             "inRange": false,
+            "under": false,
+            "over": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 2,
-            "rule": 2,
-            "what": "the shoulder's curve gets a ring each side of its middle",
-            "triangles": 576,
+            "rule": 5,
+            "what": "the foot's round gets a ring at its middle",
+            "triangles": 704,
             "inRange": false,
+            "under": false,
+            "over": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
+          },
+          {
+            "step": 3,
+            "rule": 2,
+            "what": "the shoulder's curve gets a ring each side of its middle",
+            "triangles": 768,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [],
+            "markersOn": true
           }
         ],
         "range": [
           175,
           525
         ],
-        "inRange": 2,
-        "lowest": 480,
-        "highest": 576,
+        "inRange": 3,
+        "under": 0,
+        "over": 3,
+        "lowest": 400,
+        "highest": 768,
         "asBuilt": 504,
         "order": true,
         "pass": true

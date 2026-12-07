@@ -73,15 +73,20 @@ function pointCheck(variant, state) {
   if (!POINT_RECIPES.has(facts.shape.recipe?.name)) return { pass: null, note: `the rule names no points for a ${facts.shape.recipe?.name}` };
   const { points, same, lost } = P.pointSizes(kit.build, spec, { variant, state });
   const dragged = points.filter((p) => p.sizes.some((x) => x.range)), fixed = points.filter((p) => !p.sizes.length);
-  // A curve's middle ring, set to each end of its limits through `curves`, must come back where it was asked to go.
+  // A curve's middle ring, set to each end of its limits through `curves`, must come back where it was asked to go. Asked all the
+  // way out, it stops at its `max`: about 0.8, or the build's own place when that is further out (spun profile recipe, step 2).
   const curveMiss = [];
-  for (const c of points.filter((p) => p.curve)) for (const want of [{ out: 0, up: 0.3 }, { out: 1, up: 0.7 }]) {
-    const got = kit.build(spec, { variant, state, curves: { [c.id]: want } }).group.userData.points.find((p) => p.id === c.id)?.curve;
-    if (!got || Math.abs(got.out - want.out) > 0.01 || Math.abs(got.up - want.up) > 0.01) curveMiss.push(`${c.id}: asked ${JSON.stringify(want)}, got ${JSON.stringify(got)}`);
+  for (const c of points.filter((p) => p.curve)) {
+    const max = c.curve.max ?? 1;
+    if (c.curve.max == null) curveMiss.push(`${c.id}: gives no max`);
+    for (const [ask, want] of [[{ out: 0, up: 0.3 }, { out: 0, up: 0.3 }], [{ out: max, up: 0.7 }, { out: max, up: 0.7 }], [{ out: 1, up: 0.5 }, { out: max, up: 0.5 }]]) {
+      const got = kit.build(spec, { variant, state, curves: { [c.id]: ask } }).group.userData.points.find((p) => p.id === c.id)?.curve;
+      if (!got || Math.abs(got.out - want.out) > 0.01 || Math.abs(got.up - want.up) > 0.01) curveMiss.push(`${c.id}: asked ${JSON.stringify(ask)}, got ${JSON.stringify(got)}`);
+    }
   }
   return {
     points: points.length, dragged: dragged.length, follows: points.length - dragged.length - fixed.length, fixed: fixed.map((p) => p.id),
-    curves: points.filter((p) => p.curve).map((p) => p.id), curveMiss, same, lost,
+    curves: points.filter((p) => p.curve).map((p) => p.id), curveMax: Object.fromEntries(points.filter((p) => p.curve).map((p) => [p.id, p.curve.max])), curveMiss, same, lost,
     list: points.map((p) => `${p.id}: ${p.sizes.map((x) => `${x.size}${x.range ? "" : " (no range)"}`).join(", ") || "fixed"}`),
     pass: points.length > 0 && same && !lost.length && !curveMiss.length,
   };
@@ -104,13 +109,15 @@ function stepCheck(variant, state) {
     st.sizesKept = !rows.some(broke);
     if (!st.sizesKept) st.sizes = rows.filter(broke).map((r) => `${r.name} ${r.got ?? r.corners} not ${r.want}`);
     st.newTexels = P.maskDiff(baseMask, P.uvMask(m.group)).onlyDamaged;
-    st.markers = []; m.group.traverse((o) => { if (o.userData.marker) st.markers.push(o.userData.part); });
+    st.markers = []; m.group.traverse((o) => { if (o.userData.marker) st.markers.push(`${o.userData.part} on ${o.userData.on}`); });
+    st.markersOn = st.markers.every((x) => m.group.userData.parts.includes(x.split(" on ")[1]));   // each prints over a part the model has
   }
   const order = steps.every((st, i) => i === 0 || st.triangles >= steps[i - 1].triangles);   // a step that doesn't apply changes nothing
   const atBase = steps.find((st) => st.step === 0);
   return {
-    steps: steps.map((st) => ({ ...st })), range: [bud.lo, bud.hi], inRange: steps.filter((st) => st.inRange && st.changes).length, lowest: steps[0].triangles, highest: steps.at(-1).triangles, asBuilt: atBase.triangles,
-    order, pass: order && steps.every((st) => st.partsKept && st.sizesKept && st.newTexels === 0),
+    steps: steps.map((st) => ({ ...st })), range: [bud.lo, bud.hi], inRange: steps.filter((st) => st.inRange && st.changes).length,
+    under: steps.filter((st) => st.under && st.changes).length, over: steps.filter((st) => st.over && st.changes).length, lowest: steps[0].triangles, highest: steps.at(-1).triangles, asBuilt: atBase.triangles,
+    order, pass: order && steps.every((st) => st.partsKept && st.sizesKept && st.newTexels === 0 && st.markersOn),
   };
 }
 function partCheck(group, variant) {

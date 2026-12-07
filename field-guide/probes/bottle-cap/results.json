@@ -42,7 +42,7 @@
     "file": "library/docs/specs/bottle-cap.md",
     "status": "draft 0.5, 2026-12-06",
     "specCommit": "d056ccd",
-    "head": "d056ccd",
+    "head": "73a45ac",
     "specSaved": true,
     "sharedSaved": {
       "library/docs/shared-lists.md": true,
@@ -148,6 +148,7 @@
         "follows": 1,
         "fixed": [],
         "curves": [],
+        "curveMax": {},
         "curveMiss": [],
         "same": true,
         "lost": [],
@@ -166,11 +167,14 @@
             "what": "the cap drops from 8 sides to 6, the tiny class's lowest",
             "triangles": 60,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 0,
@@ -178,11 +182,14 @@
             "what": "as built",
             "triangles": 80,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 1,
@@ -190,11 +197,14 @@
             "what": "the shoulder's slant becomes a round, with a ring at its middle",
             "triangles": 96,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           }
         ],
         "range": [
@@ -202,6 +212,8 @@
           100
         ],
         "inRange": 3,
+        "under": 0,
+        "over": 0,
         "lowest": 60,
         "highest": 96,
         "asBuilt": 80,
@@ -306,6 +318,7 @@
         "follows": 1,
         "fixed": [],
         "curves": [],
+        "curveMax": {},
         "curveMiss": [],
         "same": true,
         "lost": [],
@@ -324,11 +337,14 @@
             "what": "the cap drops from 8 sides to 6, the tiny class's lowest",
             "triangles": 60,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 0,
@@ -336,11 +352,14 @@
             "what": "as built",
             "triangles": 80,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 1,
@@ -348,11 +367,14 @@
             "what": "the shoulder's slant becomes a round, with a ring at its middle",
             "triangles": 96,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           }
         ],
         "range": [
@@ -360,6 +382,8 @@
           100
         ],
         "inRange": 3,
+        "under": 0,
+        "over": 0,
         "lowest": 60,
         "highest": 96,
         "asBuilt": 80,
@@ -464,6 +488,7 @@
         "follows": 1,
         "fixed": [],
         "curves": [],
+        "curveMax": {},
         "curveMiss": [],
         "same": true,
         "lost": [],
@@ -482,11 +507,14 @@
             "what": "the cap drops from 8 sides to 6, the tiny class's lowest",
             "triangles": 60,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 0,
@@ -494,11 +522,14 @@
             "what": "as built",
             "triangles": 80,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 1,
@@ -506,11 +537,14 @@
             "what": "the shoulder's slant becomes a round, with a ring at its middle",
             "triangles": 96,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           }
         ],
         "range": [
@@ -518,6 +552,8 @@
           100
         ],
         "inRange": 3,
+        "under": 0,
+        "over": 0,
         "lowest": 60,
         "highest": 96,
         "asBuilt": 80,
@@ -622,6 +658,7 @@
         "follows": 1,
         "fixed": [],
         "curves": [],
+        "curveMax": {},
         "curveMiss": [],
         "same": true,
         "lost": [],
@@ -640,11 +677,14 @@
             "what": "the cap drops from 8 sides to 6, the tiny class's lowest",
             "triangles": 60,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 0,
@@ -652,11 +692,14 @@
             "what": "as built",
             "triangles": 80,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 1,
@@ -664,11 +707,14 @@
             "what": "the shoulder's slant becomes a round, with a ring at its middle",
             "triangles": 96,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           }
         ],
         "range": [
@@ -676,6 +722,8 @@
           100
         ],
         "inRange": 3,
+        "under": 0,
+        "over": 0,
         "lowest": 60,
         "highest": 96,
         "asBuilt": 80,

@@ -1,186 +1,187 @@
-# Probe: Drink can, second round
+# Probe: Drink can, third round
 
-- **Spec:** `library/docs/specs/drink-can.md`, status "draft 0.7, 2026-12-04", format 5
-- **Spec commit:** `55b9e32`, repo at `164d0af`. The spec, shared lists, map and template had no unsaved changes. The probe tools had unsaved changes from another session and were used as they were.
-- **Rerun** later on 2026-12-04, against the same spec, with the tools' new range ends check, sizes that override a variant's, and the two tool fixes this report asked for. The build changed only to take sizes.
-- **Built:** 8 variants × sealed and opened (16 models), plus "crushed from the side" on all 8. Probed 2026-12-04.
-- **Evidence:** `results.json` (every measurement), `shots/`. To redo: `node field-guide/probes/tools/run.mjs drink-can`, then `node field-guide/probes/drink-can/extra-shots.mjs`.
-- **Not read:** the spun profile recipe page. The spec names it, but a probe may only use the spec, the shared lists and the map's rules.
-- **First probe:** [report-1.md](report-1.md). Its screenshots are in git history; `shots/` now holds this round's.
+- **Spec:** `library/docs/specs/drink-can.md`, status "draft 0.9, 2026-12-06", format 7
+- **Spec commit:** `abc3d6e`, repo at `73a45ac`. The spec, shared lists, map and template had no unsaved changes. The probe tools had this round's own changes, not yet committed: `curveAt`, the curve's `max`, the marker's `on`, and steps marked under or over.
+- **Why:** a re-probe on the current draft, after the owner agreed the spec manager's answers to the named parts, outline points and triangle steps findings (the owner's go-ahead, 2026-12-06).
+- **Built:** 8 variants × sealed and opened (16 models), 6 pick builds, and "crushed from the side" on all 8. Each whole model at every step of its ladder. Probed 2026-12-06.
+- **Evidence:** `results.json`, `shots/`. To redo: `node field-guide/probes/tools/run.mjs drink-can`, then `node field-guide/probes/drink-can/extra-shots.mjs`.
+- **Pages read** beyond the spec, shared lists and map (parts 3 and 6): the [spun profile](../../../library/docs/recipes/spun-profile.md) recipe page (the spec's recipe line) and the [template](../../../library/docs/specs/template.md) (the spec is built on it). The recipe settles old guesses 3 and 4; the template settles the lid design's default.
+- **Earlier rounds:** [report-1.md](report-1.md), [report-2.md](report-2.md). Their screenshots are in git history.
 
 ## Result
 
-The revision closed most of the gaps. The biggest new problem: on four of the eight variants the rim is now wider than the can's body.
+Every check passes. The shares fixed all four of the last round's failures: no rim stands past its body, except the flat top's, as the spec intends.
 
 | Check | Result | Measured |
 |---|---|---|
-| Triangles (small: 100 to 300) | pass | 168 to 244. Damaged 264 to 340, under the 600 allowed. |
-| Texture (small: 512, one set) | pass | 512, one texture set |
-| Sizes within 1 mm | fail for pull ring | Every measured size passes at the polygon's corners, except the pull ring's opening length: 31 mm against 19 (failure 2) |
-| Pivot at base center, front +Z | pass | Base at y = 0, centered. The label's middle faces +Z. |
+| Triangles (small: 100 to 300) | pass | 168 to 244. Damaged 264 to 340, under 600. |
+| Texture (small: 512, one set) | pass | 512, one set |
+| Sizes within 1 mm | pass | Every size on every model and pick build, at the polygon's corners |
+| Pivot at base center, front +Z | pass | Base at y = 0, centered; the label's middle faces +Z |
 | One material | pass | 1 on every model |
-| Readable at 0.6 m | pass at the spec's hero angle | 210 px tall at tilt 60. Brand, color, tab and opening read (`near-spec-hero-opened.png`). The sealed can's score line is faint but there. |
-| At 10 m | pass | 13 px: only the red and the outline read, as the map's rule expects |
-| Damage keeps the texture layout | pass | All 8 damaged models cover the same texels as their whole models (0 differ) |
-| Variants from sizes alone | fail for 1 of 8 | Seven build from their facts. The early stay tab needs its name for its lid design (failure 3). |
-| Range corners | fail | The tab and opening fit on the lid at all 256 corners. 224 corners have a shape problem: 192 put the rim past the body, 64 have a flat ledge where the neck should be (32 have both). |
-| Range ends | fail for 3 of 16 | Each ranged size built at its low and high end, the rest as the standard can has them, and measured. Body diameter 50, neck height 0 and neck top diameter 66 break. See "Range ends". |
+| Readable at 0.6 m | pass | 210 px tall at the spec's hero angle (turn 20, tilt 60). Brand, color, tab and opening read (`near-spec-hero-opened.png`). |
+| At 10 m | pass | 13 px: the red and the outline |
+| Damage keeps the texture layout | pass | All 8 damaged models use no new texel |
+| Picks | pass | All three lid designs, sealed and opened |
+| Named parts | pass, 30 of 30 | `body`, `lid`, `stay tab` or `pull ring`, and the printed `opening`, `tear strip` or `punched holes 1` and `2`. The opened pull ring's hole passes only through its size's name (finding 1). |
+| Outline points | pass, 16 of 16 | 7 rings, 6 draggable. Both curve middles stop at 0.8. |
+| Triangle steps | pass, 16 of 16 | No step goes the wrong way, loses a part or size, or uses a new texel. But every up step is over 300 on the six stay-tab cans (finding 2). |
+| Variants from sizes alone | pass, 8 of 8 | The early stay tab's lid design is in its block now |
+| Range corners | pass | 0 of 256 |
+| Range ends | pass | 0 of 16 |
 
-Shots:
-- `sheet.png` (all variants; sealed in front, opened behind), `sheet-damaged.png`, `side.png` (all sealed, from the side).
-- `top-*` are the spec's hero angle (turn 20, tilt 60). `near-spec-hero-*` and `far-spec-hero.png` are that angle at 0.6 m and 10 m.
-- `hero-*`, `near.png` and `far-10m.png` are now at the spec's hero angle too, since the tool reads it.
-- `ends.png`: each ranged size at its low end, then its high end, in the spec's order, from low down.
-- `bottom-*`, `texture.png`.
+Shots: `sheet.png`, `sheet-damaged.png`, `side.png`; `hero-*`, `top-*`, `near-spec-hero-*`, `far-spec-hero.png` at the spec's hero angle; `hero-*-<lid design>` for the picks; `curve-*` at straight and round (0.8); `ends.png`; `bottom-*`; `texture.png`.
 
 ## What the numbers mean
 
-**The rim stands outside the neck.** The spec now measures the neck top diameter just under the rim, and adds a 3 mm rim width all round it. So the rim is 6 mm wider than the neck top. Variants that keep a wide neck, or have a narrow body, end up with a rim wider than the body:
+**The rims sit inside the bodies now.** The rim's outside is the neck top plus 3 mm each side:
 
-| Variant | Body | Rim, outside | Rim past the body, each side |
-|---|---|---|---|
-| standard 12 oz, 330 ml, tall 16 oz | 66 | 58 | none (4 mm inside) |
-| early stay tab | 66 | 63 | none (1.5 mm inside) |
-| sleek 12 oz | 57 | 58 | 0.5 mm |
-| pull ring | 66 | 68 | 1 mm |
-| slim 250 ml | 53 | 58 | 2.5 mm |
-| flat top | 66 | 72 | 3 mm |
+| Variant | Body | Rim, outside |
+|---|---|---|
+| standard 12 oz, 330 ml, tall 16 oz | 66 | 58.1 |
+| sleek 12 oz | 57 | 56.2 |
+| slim 250 ml | 53 | 51.6 |
+| early stay tab | 66 | 62.8 |
+| pull ring | 66 | 64.1 |
+| flat top | 66 | 72 (by the spec: a food can's seam) |
 
-On those four, the widest point of the model is the rim, not the body diameter. The slim can narrows by only 0.5 mm a side and then flares out, so must-have 2 ("modern cans narrow before the rim") doesn't read (`side.png`, fifth can). Sleek and slim inherit the standard neck top of 52.
+At body 50 and the widest neck share (0.88) the rim is exactly as wide as the body, so every corner fits.
 
-**Triangles.** A standard can is 244: bottom 36, foot 48, body 24, shoulder and neck 48, rim 72, lid 12, tab 4. Comfortably inside the small budget.
+**Triangles.** A standard can is 244: bottom 36, foot 48, body 24, shoulder and neck 48, rim 72, lid 12, tab 4. Pull ring 228 sealed, 216 opened; flat top 168.
+
+**The ladder** on the standard can and the five other stay-tab cans:
+
+| Step | What | Triangles |
+|---|---|---|
+| −2 | 10 sides (rule 6) | 184 |
+| −1 | the dome drops its middle ring (rule 2) | 220 |
+| **0** | as built, 12 sides | **244** |
+| +1 | 16 sides (rule 6) | 324, *over* |
+| +2 | the pull ring to 12 sides (rule 3): nothing here | 324, *over* |
+| +3 | the shoulder's curve gets two rings (rule 2) | 388, *over* |
+| +4 | the foot's curve gets two rings (rule 2) | 452, *over* |
+
+The pull ring goes 192, 228, **228**, 300, 312 *over*, 376 *over*. The flat top has no foot or neck: 140, **168**, 224.
 
 ## Range ends
 
-The specs promise that sizes fit together across their ranges. This builds each ranged size at both ends, one at a time, with every other size as the standard can has it. Shares follow: at body diameter 50 the foot, foot rise and dome shrink with it. Each model is then measured like the variants, and checked for parts that clash. A problem the standard can already has would be listed once, not at every end; it has none.
+Each ranged size at both ends, one at a time, the rest as the standard can. Shares follow.
 
-| Size | Low end | High end |
+| Size | Low | High |
 |---|---|---|
-| body diameter | **50: breaks.** The neck top (52) is wider than the body, so the can flares out to its rim like a cup, and the rim stands 4 mm past the body each side. | 70: fine |
+| body diameter | 50: fine | 70: fine |
 | height | 85: fine | 160: fine |
-| neck height | **0: breaks.** No neck to narrow in, so the body steps in to the 52 mm neck top on a flat ledge under the rim. Measured, the ring under the rim is the body (66 mm), not the neck top. | 20: fine |
-| neck top diameter | 48: fine | **66 (the body): breaks.** The rim stands 3 mm past the body all round. |
+| neck height | 8: fine | 20: fine |
+| neck top diameter | 48.8: fine | 58.1: fine |
 | lid below rim | 3: fine | 7: fine |
-| tab length | 22: fine | 25: fine |
-| tab width | 15: fine | 19: fine |
-| opening width | 20: fine | 25: fine |
+| tab length | 21.9: fine | 25.0: fine |
+| tab width | 15.1: fine | 19.3: fine |
+| opening width | 19.8: fine | 25.0: fine |
 
-All three are the corners' problems, met one size at a time: the neck top's range doesn't follow the body, and a neck height of 0 only works with a neck as wide as the body (as the flat top sets it). Suggestion 2 below covers both. In `ends.png` the first pair shows the cup shape; the third and fourth pairs show the ledge and the rim past the body.
-
-Every end stays inside the small class's triangles (196 to 244). The neck height 0 can drops to 196, since it has no neck rings.
+Every end is 244 triangles.
 
 ## Guesses
 
-Each guess is the smallest one that let the build go on. The code marks each one (`// guess 3`). Numbering starts afresh.
+Numbers carry over from the last round; settled ones are gone. The code marks each (`// guess 8`); step guesses are marked `// step guess:`.
 
 | # | What the spec didn't say | The guess |
 |---|---|---|
-| 1 | How tall the rim is, and whether neck height includes it | The rim is 3 mm tall (as tall as wide). Neck height runs from the body's top to the neck's top, so the rim sits above it. This also lets "neck height: 0" work on the flat top. |
-| 2 | The rim's outer shape between the neck's top and the rim's top | One face flaring outward, then a flat ring, then a straight inner wall down to the lid |
-| 3 | Where the "top of the foot's curve" ring sits, and whether foot rise is measured to it or to the body's bottom | Foot rise is to the body's bottom. The curve ring is three quarters of the way out and two fifths of the way up. |
-| 4 | Where the shoulder's curve ring sits | Halfway up the neck height, bulging outward |
-| 5 | The dome's shape inside the foot (rings only count the outside) | One ring between the middle and the foot's edge |
-| 6 | The steel bottom: "sits a little below the bottom seam" can mean set up inside the can or hanging under it, and the seam has no width | Set up inside, like the lid. A 3 mm flat seam (the rim width), then a flat disc raised by the dome depth. |
-| 7 | The stay tab's outline, where the rivet sits along it, and its thickness | Six-sided, centered on the rivet, a single flat face 0.8 mm above the lid. No side walls: they would be thinner than the 2 mm rule allows in the mesh. |
-| 8 | Exactly where the opening sits between the rivet and the rim | Halfway between |
-| 9 | The shapes of the three lid designs, which one the other stay-tab variants get, and what a sealed lid shows | A 12-point oval and a teardrop with its narrow end at the rivet. All but the early stay tab get the teardrop. A sealed lid shows the outline as a score line. |
-| 10 | How far "lies back down nearly flat" leaves an opened tab raised | Not at all: the same tab sealed and opened |
-| 11 | The tear strip's shape and width | A narrow nose at the lid's middle widening to the opening width (22) near the rim, so it is 31 mm long |
-| 12 | Where the pull ring lies from its rivet, and its thickness | Behind the rivet, front edge over it, 0.8 mm above the lid, flat. 6 sides, as the shared lists give thin parts. |
-| 13 | The punched holes' shape and which way the 15 × 12 runs | Six-sided, 15 across and 12 front to back, tips touching the rim |
-| 14 | How far "crushed from the side" goes | The body's middle squeezed to 40% across, bulging 20% front to back, with 4 extra rings to bend |
-| 15 | How big the texture gap and the broken-edge spot are | At least 6 px between parts; a 30 px spot |
-| 16 | Tint colors and label art | Placeholders: red label, gray lid, light tab, brand letters 25 mm tall |
-| 17 | Aluminum and steel looks | Drawn the same. Looks aren't written yet. |
-| 18 | The wide pear-shaped mouth's outline (added when the browser began sending picks) | Rounder than the teardrop, blunt at the rivet, square to the rim, at the same opening width and length. No variant picks it, so only the browser shows it. |
+| 2 | The rim's outer shape between the neck's top and the rim's top | One face flaring out, then the spec's flat ring, then a straight inner wall down to the lid |
+| 5 | The dome's shape inside the foot | One ring between the middle and the foot's edge |
+| 6 | The steel bottom seam: `rim width` says it "stands out", `foot diameter: {ratio: 1}` puts the foot's edge at the body | Its outside is the body wall: a flat ring the rim width across, the bottom set up inside it by the dome depth. Its rim height is printed as a bare band at the foot of the wall. |
+| 7 | The tab's outline, where the rivet sits along it, its thickness | Six-sided, centered on the rivet, one flat face 0.8 mm above the lid |
+| 8 | How near "near the rim" is | The opening's far end 2 mm inside the lid's edge. It then starts under the tab's nose on every variant and corner. |
+| 9 | The small oval's and teardrop's outlines | A 12-point oval; a teardrop narrow at the rivet |
+| 10 | How far "nearly flat" leaves an opened tab raised | Not at all |
+| 11 | The tear strip's outline | A narrow nose at the rivet widening to the opening width, ending near the rim |
+| 12 | The pull ring's height and sides | 0.8 mm above the lid, flat, 6 sides |
+| 13 | Where the punched holes' triangles meet the rim | Each base's ends on the lid's edge, the tip 12 mm in |
+| 14 | Where in the shared lists' range "crushed from the side" goes | The ends: 40% across, 20% bulge, 4 extra rings |
+| 15 | Texture gap and broken-edge spot | 6 px or more; a 30 px spot |
+| 16 | What "plain metal" looks like; label art | A light gray; red label, "PROBE" in 25 mm letters |
+| 17 | Aluminum and steel looks | Drawn the same |
+| 18 | The wide pear-shaped mouth's outline | Rounder than the teardrop, blunt at the rivet, square to the rim |
+| 19 | The side count as built: the small class now says 10 to 16 | 12, as before. The slider starts there. |
+| 20 | Whether a printed fixed detail has a piece a click can find | Each leaves an empty marker over the lid: `opening`, `tear strip`, `punched holes 1` and `2` |
+
+Step guesses: the pull ring is a small round part, so going up takes it to 12 sides. A flat disc's texture spot shrinks inside the 12-sided one at 10 or 16 sides, so no step uses a new texel.
 
 ## What failed
 
-1. **The rim is wider than the body on four variants** (sleek, slim, pull ring, flat top). See the table above. Built exactly as written.
-2. **The pull ring's opening length contradicts its tear strip.** The block gives every variant an opening 19 mm long. The prose says the strip runs from the lid's middle to the rim, which on this lid is 31 mm, and an opened can has lost the strip.
-3. **The early stay tab's lid design is only in the prose.** "The small oval opening is the early stay tab's lid design", but its block doesn't say `lid design: small oval opening`. Without the name, the build can't tell it should differ.
-4. **Range corners.** Neck top diameter may go up to the body diameter, which always pushes the rim 3 mm past the body. At body 50 even the smallest neck top (48) does. Neck height 0 with a neck top narrower than the body leaves a flat ledge. The first probe passed all 256 corners only because its guesses kept the rim inside the neck top and widened the rim to the body when there was no neck.
+No check fails. Two findings:
+
+1. **The opened pull ring's hole has no name of its own.** The tear strip "is gone and leaves the opening", but the pull ring's `without` drops "opening". The probe calls the hole `opening`, which passes only through the size `opening width`.
+2. **Going up overshoots on the stay-tab cans.** From 12 to 16 sides in one step puts the standard can at 324, over 300, so the slider can only go down on six of eight variants. Built at 10 sides instead (guess 19), the first two up steps would be in range.
 
 Smaller points:
-- At tilt 60 the whole stay-tab opening shows over the rim, but the tab's nose covers about half of it, on the rivet's side (guesses 7 and 8). About a third of the flat top's front hole stays hidden behind the rim.
-- Variants without a stay tab still inherit its sizes: the pull ring keeps tab length and width, and the flat top keeps those and the opening's size. The build drops them by looking at which parts the variant has.
-- Several facts a builder needs are only in the prose: what opening does to each lid, which zone takes which tint, the steel bottom, and where the opening sits. The template says a builder reads only the block.
+- At tilt 60 the `curve-*` shots look down the can, so a curve's bulge can't be seen.
+- With the lid's default tint, plain metal, lid and rim are one color. The lid still reads by its shading and a printed edge line.
+- The flat top's front punched hole is half hidden by the rim at the hero angle, as the spec says.
 
-Not tested: normal maps (so no lid beads), looks, labels as their own axis, the other five damages, the wide pear-shaped mouth (no variant forces it), and a loose twisted-off tab.
+Not tested: normal maps (no lid beads), looks, labels as an axis, the other five damages, a loose twisted-off tab.
 
-## Since the first probe
+## Since the last probe
 
 ### Old guesses
 
 | Old # | About | Now |
 |---|---|---|
-| 1 | Where a diameter is measured | **Settled:** at the corners (shared lists) |
-| 2 | What `rings` counts | **Settled:** seven rings, each named |
-| 3 | Foot taper height | **Settled:** foot rise 0.15. The curve ring's place is still guessed (new 3). |
-| 4 | Shoulder curve | **Open:** the ring is named but not placed (new 4) |
-| 5 | Where the neck top is measured, rim width | **Settled:** under the rim, rim 3 mm. Brought in new problems (rim height, rim past body). |
-| 6 | Dome depth | **Settled:** 0.16. The ring inside it is still guessed (new 5). |
-| 7 | What the label covers, where the rest goes | **Settled:** the straight body, and a tint for every other zone |
-| 8 | Tab place, shape, thickness | **Partly:** riveted at the middle, nose over the opening, long side front to back. Outline and thickness open (new 7). |
-| 9 | Opening place, shape, cut or printed | **Partly:** printed (map rule), between rivet and rim, on the front. Exact place and shape open (new 8, 9). |
-| 10 | Opened stay tab | **Settled:** kept, nearly flat, opening pushed in |
-| 11 | Pull ring size, replaces the tab | **Mostly:** ring 22 with a 16 hole, no stay tab, gone when opened. Placement and strip open (new 11, 12). |
-| 12 | Flat top rim width | **Settled** as a number: neck top equals the body. The rim now stands outside it. |
-| 13 | Punched holes | **Mostly:** size, place, only when opened. Shape open (new 13). |
-| 14 | Lid designs | **Partly:** three are named and the old one tied to a variant, in prose. None are drawn (new 9). |
-| 15 | Crushed from the side | **Open** (new 14). The shared lists mark it open too. |
-| 16 | Tint colors, label art | **Partly:** which zone takes which tint is settled. Colors are still placeholders (new 16). |
-| 17 | Aluminum and steel looks | **Open** (new 17) |
-| 18 | Camera and turn direction | **Settled** (shared lists) |
-| 19 | Which side is the front | **Settled** (map rule and spec) |
+| 1 | Rim height; what neck height runs between | **Settled:** rim height 3; body's top to neck's top |
+| 2 | The rim's outer shape | **Partly:** a flat ring from above. The flaring face is still guessed (2). |
+| 3 | The foot curve ring's place | **Settled** by the recipe's step 2: halfway up, three quarters out. It moved from 0.4 to 0.5 of the foot rise. |
+| 4 | The shoulder curve ring's place | **Settled** by the recipe, at the same place |
+| 5 | The dome's shape | **Open** (5) |
+| 6 | The steel bottom | **Partly:** set up inside the seam by the dome depth. Which way the seam stands out is open (6). |
+| 7 | The tab's outline | **Partly:** long side front to back, nose front. Outline open (7). |
+| 8 | Where the opening sits | **Partly:** from under the nose to near the rim. How near is open (8). |
+| 9 | Lid design shapes, default, sealed look | **Partly:** default first (template), sealed a score line. Outlines open (9). |
+| 10 | How flat an opened tab lies | **Open** (10) |
+| 11 | The tear strip | **Partly:** its own opening sizes, from the rivet. Outline open (11). |
+| 12 | Where the pull ring lies | **Mostly:** over the back half, front edge over the rivet (12) |
+| 13 | Punched holes' shape | **Mostly:** triangles pointing in (13) |
+| 14 | Crushed from the side | **Mostly:** the shared lists give the range (14) |
+| 15 to 18 | Texture gap, tints, looks, pear outline | **Partly:** tints have defaults (16) |
 
 ### Old failures
 
 | Old # | Failure | Now |
 |---|---|---|
-| 1 | Tab and opening hidden at the hero angle | **Fixed:** the spec's own hero angle, tilt 60 |
-| 2 | Pull ring and flat top couldn't be built from sizes | **Fixed:** `without`, ring sizes, hole sizes |
-| 3 | Stay tab was the same model as standard | **Fixed:** now "early stay tab", with a neck top of 57 |
-| 4 | Flat top's neck top diameter | **Fixed:** equals the body diameter |
-| 5 | Diameters 2.2 mm short across the flats | **Fixed:** the rule says corners |
-| 6 | Label color bled onto the rim | **Fixed:** the map asks for a gap |
+| 1 | Rim wider than the body on four variants | **Fixed:** the neck top is a share, with its own share where needed |
+| 2 | Pull ring's opening length against its tear strip | **Fixed:** its own opening sizes |
+| 3 | Early stay tab's lid design only in prose | **Fixed:** in its block |
+| 4 | 224 of 256 corners broke | **Fixed:** 0 of 256 |
 
-Also gone: the "about 150 triangles" line. Of the 16 old suggestions, still open are the damage shapes (12), whether a twisted-off tab can be missing (14, now in the spec's Open list), and the lid design shapes (half of 5).
+Also gone: variants inheriting sizes they lack. `without` now lists the sizes.
 
 ### New with the revision
 
-- The rim wider than the body (failures 1 and 4). From the new rim width, added outside a neck top that several variants inherit.
-- The rim now has its own ring but no height (guess 1).
-- The tear strip against the inherited opening length (failure 2).
-- The steel bottom is now described, but can be read two ways (guess 6).
-- The lid design tie sits in prose only (failure 3).
-- The new rule that very thin parts go in the texture doesn't say whether it means thickness. A tab is wide but very thin. This probe kept the tab in the mesh and dropped its side walls.
-- The spec's recipe line now points to a recipe page. The map says recipes hold defaults like how far a curve bulges, so guesses 2 to 5 and 9 may be answered there. This probe didn't look.
+| Change | How it landed |
+|---|---|
+| Sizes as shares | Built from `resolve()`; each measured within 1 mm |
+| The lid is a fixed detail (agreed answer) | The lid's mesh is named `lid`, not `body` |
+| The opening and tear strip are fixed details | Printed, so each leaves a marker in the spec's words (guess 20) |
+| `without` lists sizes | Read from the block |
+| Tints with defaults | Red label, plain metal lid and tab |
+| Curves stop at about 0.8 (agreed answer) | Both curves use `curveAt`; each point's `curve` carries `{out, up, max}`; a drag of out 1 stops at 0.8 |
+| Small objects take 10 to 16 sides (agreed answer) | Built at 12 (guess 19). Down to 10, up to 16 in one step; the pull ring to 12; one ring each side of each curve's middle. |
+| A moved piece prints over its part (agreed answer) | No step moves a piece (the tab and ring are must-haves). The printed details' markers name `lid`. |
+| Closures take no steps (agreed answer) | No closure |
 
 ## What the spec could add
 
-Each says where it belongs, using the map's "How we keep it clean" table. These are suggestions for the owner; the probe changed nothing in the library.
+Suggestions for the owner; the probe changed nothing in the library.
 
 | # | Suggestion | Goes to |
 |---|---|---|
-| 1 | Keep the rim inside the body: give sleek and slim their own neck top diameter, and decide whether the pull ring's and flat top's rims should stand out | The spec |
-| 2 | Narrow the ranges so no corner pushes the rim past the body or leaves a ledge: tie the neck top's top end to the body less the rim, and allow neck height 0 only with a neck as wide as the body. The first needs a sum, which the template doesn't allow. | The spec and the template |
-| 3 | Add `lid design: small oval opening` to the early stay tab's block, and say which design the others default to | The spec |
-| 4 | Add a rim height, and say what neck height runs between | The spec |
-| 5 | For the pull ring, override the opening length (or give the strip its own sizes), and say which side of the rivet the ring lies | The spec |
-| 6 | Say the steel bottom is set up inside the can, and give the seam's width | The spec |
-| 7 | A way for `without` to take a part's sizes with it | The template |
-| 8 | Move what a builder needs from prose to the block: states per lid, tint zones, opening place | The spec and the template |
-| 9 | Outlines for the opening designs and the punched holes | The recipe page and the spec |
-| 10 | Say whether the thin-part rule is about thickness or visible width | Shared lists |
-| 11 | Decide whether probes read the recipe page. A real builder would. | The probe rules and map part 5 |
-| 12 | One line per damage shape on how far it goes | Shared lists, damage shapes (already open) |
-
-Numbers 1 and 3 would fix the most visible problems.
+| 1 | Say which way the steel bottom seam stands out: past the body like the flat top's top seam, or not, as `foot diameter: 1` says | The spec |
+| 2 | Name the opened pull ring's hole: keep "opening" off its `without`, or say the opened tear strip keeps its name | The spec |
+| 3 | Say how near "near the rim" is | The spec |
+| 4 | Give the small class a default side count | Shared lists, size classes |
+| 5 | Let going up take sides in smaller steps when the top count would go over, or accept no up step for a can built at 12 | Shared lists, triangle steps |
+| 6 | Say whether a printed fixed detail leaves a marker | Map part 3 |
+| 7 | "both seams are this tall" reads oddly on aluminum cans, which have one | The spec |
 
 ## Tool suggestions
 
-For whoever owns `field-guide/probes/tools/`; this probe changed none of them.
-
-1. **Fixed.** `read-spec.mjs` looked for the words "twice the triangles" to find the damage budget. The shared lists now say "twice the top of their class's triangle range", so damaged models were judged against the undamaged budget.
-2. **Fixed.** `probe.html` drew every shot from the shared hero angle and ignored a spec's `exceptions: {hero angle: ...}`. `extra-shots.mjs` in this folder worked around it, and is no longer needed for that.
+1. `run.mjs` takes the `curve-*` shots from the spec's hero angle. At tilt 60 a bulge doesn't show; a side view would.
+2. The summary line's "N in range" counts the first variant only.

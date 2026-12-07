@@ -1,129 +1,173 @@
-# Probe: Paint can
+# Probe: Paint can, second round
 
-- **Spec:** `library/docs/specs/paint-can.md`, status "draft 0.2, 2026-12-04"
-- **Spec commit:** `55b9e32`, repo at `164d0af`. The spec, shared lists, map and template had no unsaved changes. The shared probe tools did.
-- **Built:** 2 variants × sealed and opened (4 models), plus "crushed from the side" on both. Probed 2026-12-04.
-- **Not read:** the reference file, and the spun profile recipe page. The probe rules allow neither, so some gaps below may already be answered on the recipe page (see suggestion 12).
-- **Evidence:** `results.json` (the standard run), `extra.json` (picks, switches and other readings), `shots/`. To redo: `node field-guide/probes/tools/run.mjs paint-can`, then `node field-guide/probes/paint-can/extra.mjs`.
+- **Spec:** `library/docs/specs/paint-can.md`, status "draft 0.4, 2026-12-06", format 7
+- **Spec commit:** `abc3d6e`, repo at `73a45ac`. The spec, shared lists, map and template had no unsaved changes. The probe tools had this round's own changes, not yet committed: `curveAt`, the curve's `max`, the marker's `on`, and steps marked under or over.
+- **Why:** a re-probe on the current draft, after the owner agreed the spec manager's answers to the named parts, outline points and triangle steps findings (the owner's go-ahead, 2026-12-06).
+- **Built:** 2 variants × sealed and opened (4 models), 10 pick builds, and "crushed from the side" on both. Each whole model at every step of its ladder. Probed 2026-12-06.
+- **Evidence:** `results.json` (the standard run), `extra.json` (switches, finish and paint left), `shots/`. To redo: `node field-guide/probes/tools/run.mjs paint-can`, then `node field-guide/probes/paint-can/extra.mjs`.
+- **Pages read** beyond the spec, shared lists and map (parts 3 and 6): the [spun profile](../../../library/docs/recipes/spun-profile.md) recipe page and the [template](../../../library/docs/specs/template.md). The template settles the pick and switch defaults.
+- **First probe:** [report-1.md](report-1.md). Its screenshots are in git history.
 
 ## Result
 
+Every check passes. The revision settled most of the first round's guesses, and the stored hero angle now shows the paint left.
+
 | Check | Result | Measured |
 |---|---|---|
-| Triangles (small, raised by the spec to 100 to 400) | pass | Gallon 316 sealed, 340 opened. Quart 216 and 240. With a loose lid beside it, the opened gallon is 388. The standard run marks the gallon as failing because it ignores the spec's exception. |
-| Damaged triangles (up to twice the top) | pass | Gallon 532, quart 432, under 600 (twice the class's top) and 800 (twice the spec's). The standard run says fail because of a tool bug. |
-| Texture (small: 512, one set) | pass | 512, one texture set |
-| Sizes within 1 mm | pass | Every size the spec gives, measured at the polygon's corners as the shared lists now say |
-| "Diameter is the widest point" | fail on the gallon | The seams measure 168 mm. Across the ears and wire the gallon is 178.8 mm. |
-| Pivot at base center, front +Z | can't tell | The quart passes. The gallon's can is centered, but the bail hanging in front moves the middle of the whole outline 7.9 mm forward. |
-| One material | pass | 1 on every model |
-| Readable at 0.6 m, must-haves | pass, only with the bail in front | Gallon 442 px tall, quart 273 px. Shape, seams, lid, bail and ears read. With the bail at the back, only one ear shows. |
-| Readable at 0.6 m, what's left inside | fail at the hero angle | Neither "dried skin" nor "dried halfway up" can be seen. The opened can looks empty. |
-| At 10 m | pass | 26 px: yellow body, pale top, outline |
-| Damage keeps the texture layout | pass | Compared with the opened can, no texture spot differs. The standard run compares with the sealed can and says fail. |
-| Variants from sizes alone | pass | No variant is known by name. The grip needed a rule from the prose (failure 6). |
-| Range corners | fail | 384 of 1,024 corners can't be built: the lid doesn't fit (256), or the grip is longer than the can is wide (256). Some have both. |
+| Triangles (the spec's 100 to 400) | pass | Gallon 308 sealed, 332 opened; with the grip 316 and 340. Quart 216 and 240. |
+| Damaged triangles (up to 800) | pass | Gallon 524, quart 432 |
+| Texture (small: 512, one set) | pass | 512, one set |
+| Sizes within 1 mm | pass | Every measured size. The lid's groove depth can't be measured: the groove is printed. |
+| Pivot at base center, front +Z | pass | Centered on the can. The bail and grip move the outline's middle 0.4 mm forward, 7.8 mm with the grip; map part 3 says a hanging handle doesn't move the pivot. |
+| One material | pass | 1 |
+| Readable at 0.6 m | pass | Gallon 446 px, quart 282 px, at the spec's tilt 60. Seams, lid, ears and bail read. |
+| What's left inside | pass | At tilt 60 both "dried halfway up" and "a dried skin on the bottom" show (`extra-paint-halfway-hero.png`, `extra-paint-skin-hero.png`). |
+| At 10 m | pass | 27 px: the pale can and its outline |
+| Damage keeps the texture layout | pass | 0 new texels against the opened can |
+| Picks | pass | Each finish and paint-left option, sealed and opened |
+| Named parts | pass, 16 of 16 | `body`, `bottom seam`, `top seam`, `band`, `lid`, `ears 1`, `ears 2`, `bail`, and `grip` when switched on |
+| Outline points | pass, 4 of 4 | 6 rings, all draggable |
+| Triangle steps | pass, 4 of 4 | No step goes the wrong way, loses a part or size, or uses a new texel |
+| Variants from sizes alone | pass | The quart comes from its diameter and its `without` |
+| Range corners | pass | 0 of 4,096 |
+| Range ends | 3 of 24 flagged, all one tool point | At diameter 65, seam width 1.01 and bail wire 4 the bail stands past the seams, and the ends check centers the whole box, bail included. The can itself is centered. |
 
-Shots: `sheet.png` (both variants, sealed and opened), `sheet-damaged.png`, `near.png` (0.6 m), `far-10m.png`, `hero-*` and `top-*` (from tilt 60), `texture.png`. From the second script: `extra-bail-at-back`, `extra-side`, `extra-from-above`, `extra-lid-beside-paint-halfway`, `extra-paint-halfway-hero`, `extra-paint-skin-hero`, `extra-paint-skin`, `extra-near-quart-plain`, `extra-near-gallon-plain-back`.
+Shots: `sheet.png`, `sheet-damaged.png`, `hero-*` and `top-*` at tilt 60, `near.png`, `far-10m.png`, `ends.png`, `texture.png`. From `extra.mjs`: `extra-grip`, `extra-grip-and-drips`, `extra-side`, `extra-front`, `extra-from-above`, `extra-painted`, `extra-plated`, `extra-near-quart`, `extra-near-gallon-opened-halfway`, `extra-paint-halfway-hero`, `extra-paint-skin-hero`, `extra-paint-skin-hero-quart`.
 
 ## What the numbers mean
 
-**The lid doesn't always fit.** The lid's width is a share of the diameter (0.935). The space inside the top seam is the diameter less two seam widths, which are fixed millimetres. On a small can the seams take more than the lid leaves. With a 3 mm seam, any can under about 92 mm breaks. The flat band between lid and seam is 3.5 mm on the gallon but 1.5 mm on the quart, thinner than the 2 mm the shared lists say belongs in the texture.
+**Every size moves with the can.** The seam width, ears, bail drop and grip are shares of the diameter, so the lid always fits inside the top seam. The band is 3.4 mm on the gallon and 2.2 mm on the quart, both modeled. At the smallest diameter (65) it is 1.3 mm, so the build prints it on the lid's edge and leaves a `band` marker, as the spec says.
 
-**The bail can't lie flat as a plain half hoop.** A stiff half circle of wire, hung from two ears and as wide as the can, hits the can only about 20° below level. To lie down against the body, as the spec says, the wire has to be bent to follow the can. The probe bent it into five straight pieces (guess 9). The spec gives the wire's thickness and nothing about its shape.
+**Triangles, gallon sealed (308):**
 
-**What's inside hides below the rim.** Looking down at 30°, you see about 81 mm down into the gallon's 141 mm opening. Paint "halfway up" is about 93 mm down, and a skin on the bottom about 185 mm. Halfway starts to show at about 35° and the bottom at about 53°.
-
-**The raised triangle budget is right, with little room.** The sealed gallon (316) is over the small class's 300, so the exception is needed. The spec's reason overstates the bail: bail, grip and ears add 100 triangles to a 216-triangle can, about half, not "about as much as the can". The worst case built, an opened gallon with grip and loose lid, is 388 of 400. Modelling the lid's groove (460), or putting a ledge under the band with the inside wall at the body's width (436), would break it. Both together: 508.
-
-| Gallon | Triangles |
+| Part | Triangles |
 |---|---|
-| Walls, seams, band and bottom, sealed | 204 |
+| Bottom and wall | 36 |
+| Bottom seam | 48 |
+| Top seam | 96 |
+| Band | 24 |
 | Lid | 12 |
 | Two ears | 32 |
-| Bail wire | 48 |
-| Grip | 20 |
-| **Sealed** | **316** |
-| Opened, lid gone (inside wall and floor added) | 340 |
-| Opened, lid beside | 388 |
+| Bail wire | 60 |
+
+Opened adds the inside wall and floor and loses the lid: 332. With the grip the wire splits round it: 316 sealed, 340 opened.
+
+**The ladder:**
+
+| Model | 10 sides (rule 6) | Seam bevel (rule 5) | **As built, 12** | 16 sides (rule 6) | Bail and grip at 12 (rule 3) |
+|---|---|---|---|---|---|
+| Gallon sealed | 252 | 284 | **308** | 380 | 440 *over* |
+| Gallon opened | 272 | 308 | **332** | 412 *over* | 472 *over* |
+| Quart sealed | 160 | 192 | **216** | 288 | 288 (no bail) |
+| Quart opened | 180 | 216 | **240** | 320 | 320 (no bail) |
+
+Nothing goes under 100. The lid's groove stays printed at every step, as the spec's exception now says.
+
+**The finish shows on a clean can.** Plated: a white paper label stopping short of each seam, bare tin between. Painted: print up to the seams. With the default white tints the difference is a thin band of tin (`extra-plated.png`, `extra-painted.png`).
+
+## Range ends
+
+All 24 ends build and measure within 1 mm. Three flag "the pivot is off center": the bail's wire rests on the body wall and stands past the seams when the seam is thin or the wire thick (diameter 65, seam width 1.01, bail wire 4). The map's rule leaves hanging handles out of the pivot, so the check should too (tool suggestion 1). Every end is 284 to 308 triangles.
 
 ## Guesses
 
-Each guess is the smallest one that let the build go on. The code marks each one (`// guess 3`).
+Numbers carry over; settled ones are gone. The code marks each (`// guess 9`); step guesses are marked `// step guess:`.
 
 | # | What the spec didn't say | The guess |
 |---|---|---|
-| 1 | How far "just inside" ring 3 is from ring 2 | Level with it: a flat step as wide as the seam stands out |
-| 2 | Where the flat bottom sits | One flat disc on the ground, out to the seam |
-| 3 | How wide the top seam's top is, and what is inside it | As wide as the seam stands out (2 mm), with an upright face down to the band |
-| 4 | How high the flat band sits | Level with the lid's top, so the lid's edge is only a printed line |
-| 5 | Where the band ends | At the opening's diameter. Sealed, the part under the lid is left out. |
-| 6 | The lid's groove: width, depth, and mesh or print | Printed as a dark ring at the opening's width |
-| 7 | The ears' shape and height, and what "depth" is measured from | A six-sided plate, 22 mm front to back and 19 mm tall, standing 6 mm out from the body wall |
-| 8 | How far under the top seam the ears sit | Their tops touch it |
-| 9 | The bail's shape and how far it hangs | Five straight pieces following the can. It hangs half the can's width below the ears. The middle is straight and rests on the body, on the grip. No wire is built inside the grip. |
-| 10 | Whether the bail lies to the front or the back | The front |
-| 11 | Sides on the wire and grip | 6, as thin tubes |
-| 12 | Whether an opened can's lid lies beside it or is gone, and its thickness | Gone. Where built beside it: flat on the ground to the right, 3 mm thick. |
-| 13 | How the inside of an opened can is shaped | The wall drops straight from the opening's edge to a floor at seam height |
-| 14 | Heights for the paint left | A skin colors the floor. "Halfway up" is a floor at half the can's height, with a paint ring on the wall. |
-| 15 | What the label covers, and how plated and painted differ on a clean can | Both color the whole wall between the seams. The probe draws them the same. |
-| 16 | Which pick is the default | The first word listed: plated, no paint left |
-| 17 | Whether switches start on | Grip and drips both on |
-| 18 | Colors, label art and drips | Placeholders: yellow label, blue-green paint, brown grip, 25 mm brand letters, six drips |
-| 19 | How far "crushed from the side" goes | The middle squeezed to 60% side to side, bulging 15% front to back, seams unbent, lid gone. The bail keeps its shape and moves with the wall. |
-| 20 | How paper, paint and bare steel differ in shine | One setting for all |
+| 3 | What lies between the top seam's flat top and the band | An upright inner face at the body wall, down to the band |
+| 5 | Where the sealed band ends under the lid | At the lid's edge; the part under the lid is left out |
+| 6 | How wide the printed groove is | A dark ring just inside the lid's edge |
+| 7 | Which way the six-sided ears point | Corners front and back, flat top and bottom |
+| 9 | The bail's bends, where the drop is measured from, its straight middle without a grip | Five straight pieces following the can. The drop runs from the ears' middle, where the wire hooks, to the wire's middle line. The straight middle is the grip's length, with or without the grip. No wire is built inside the grip. |
+| 14 | The level of "dried halfway up" | A floor at half the can's height, with a paint ring on the wall. A skin colors the floor at the bottom seam's height. |
+| 15 | How far a plated label stops short of the seams | 6 mm |
+| 18 | Label art, the grip's color, the drips | Placeholders: red stripes and "PROBE" in 25 mm letters, a wood-brown grip, six drips a shade darker than the paint |
+| 19 | Where in the shared lists' range "crushed from the side" goes | 60% across, 15% bulge, 4 extra rings, seams unbent; the bail keeps its shape and moves with the wall |
+| 20 | How paper, paint and bare tin differ in shine | One setting |
+| 21 | The side count as built: the small class now says 10 to 16 | 12, as before. The slider starts there. |
+
+Step guesses: the top seam's flat top and inner drop are its rounded edge, so rule 5 makes them one bevel. The bail wire and grip are small round parts, back to 12 going up. Flat discs' texture spots shrink at 10 or 16 sides, so no step uses a new texel.
 
 ## What failed
 
-1. **The size ranges allow cans that can't be built.** The lid overlaps the top seam on narrow cans, and a 100 mm grip sticks out past a 65 mm can.
-2. **The paint left can't be seen at the hero angle.** `extra-paint-halfway-hero.png` and `extra-paint-skin-hero.png` are two different picks that look the same, both empty. At tilt 45 halfway shows (`extra-lid-beside-paint-halfway.png`).
-3. **The bail and ears are mostly guesses.** No ear height, no bail shape, no resting side. Yet it is a must-have, and one of the two allowed sides hides it at the hero angle. In front, it crosses the label.
-4. **"Diameter is the widest point" isn't true of the gallon.** Ears 6 mm deep on a wall set 2 mm inside the seam stick out 4 mm each side, and the wire a little more. If depth is meant from the seam's face, they stick out even further.
-5. **The finish pick changes nothing on a clean can.** The two differ in how they age, and in paper against print. The spec doesn't give a clean model anything that looks different, and looks aren't written yet.
-6. **The quart keeps the grip switch.** Its `without` drops the bail and ears only. "The grip comes only with the bail" is in the prose, so a builder reading the block alone would hang a grip on nothing.
-7. **The narrow flat band barely reads.** It shows because the probe prints a darker groove beside it (`extra-from-above.png`). On the quart it is 1.5 mm.
-8. **Crushed reads as pinched.** The waisted shape in `hero-gallon-crushed-from-the-side.png` is the probe's guess; creases would need a rule. A dent must bend the inside wall too: the first run missed that and the inside poked through.
+No check fails on the can. Findings:
 
-Weak in the probe itself: the lid gets only about 0.6 texture pixels per mm, so its printed rings look soft up close.
+1. **The lid's groove depth has nothing to show.** It has a range (4 to 8), but the groove is printed, it plugs down where nobody sees it, and an opened can's lid is gone. A slider for it would change nothing.
+2. **The default tints make a white can.** White label, white paint and bare tin are close in tone. The paint left still reads at tilt 60, but the plated label's tin margin and the printed groove are faint.
+3. **The gallon's up steps run out fast.** 16 sides takes an opened gallon to 412, over 400. Only the sealed gallon has one up step in range.
 
-Not tested: aging and looks, normal maps, the other three damages, plastic grips, and the pint sizes inside the range.
+Not tested: aging and looks, normal maps, the other three damages, plastic grips, pint sizes.
 
-## What worked
+## Since the first probe
 
-- The six rings are spelled out one by one, so the outline needed almost no guessing.
-- The quart came out right from one number and its `without` list.
-- The seam rule gives the body's diameter without a guess.
-- Diameters, the camera, and openings and damage layout are now settled by the shared rules.
+### Old guesses
+
+| Old # | About | Now |
+|---|---|---|
+| 1 | Ring 3's place | **Settled:** a flat step in, at the same height |
+| 2 | The flat bottom | **Settled:** level with the bottom seam's lower edge |
+| 3 | The top seam's top and inside | **Partly:** a flat ring as wide as the seam stands out. The drop inside is guessed (3). |
+| 4 | The band's height | **Settled:** level with the lid's top |
+| 5 | Where the band ends | **Partly:** opened, at the opening's edge. Sealed is still guessed (5). |
+| 6 | The groove, printed or modeled | **Settled:** printed, just inside the lid's edge, at every step. Its drawn width is guessed (6). |
+| 7 | The ears' shape, height, depth | **Mostly:** six-sided plates, ear height, depth from the body wall. Which way they point is guessed (7). |
+| 8 | The ears' height on the can | **Settled:** their tops touch the top seam |
+| 9 | The bail's shape and drop | **Partly:** bent to follow the can; bail drop 0.5 of the diameter (9) |
+| 10 | Bail front or back | **Settled:** across the front |
+| 11 | Sides on the wire and grip | **Settled:** the shared lists give thin tubes 6 |
+| 12 | Opened lid gone or beside | **Settled:** gone when opened |
+| 13 | The inside of an opened can | **Settled:** straight down from the opening's edge; no ledge |
+| 14 | Paint left heights | **Partly:** the floor at the bottom seam's height or the paint left (14) |
+| 15 | What the label covers; plated against painted | **Mostly:** paper between the seams, short of each, on plated; print to the seams on painted (15) |
+| 16 | Pick defaults | **Settled** by the template: the first option |
+| 17 | Switches on or off | **Settled** by the template: off |
+| 18 | Colors, art, drips | **Partly:** the tints have defaults (18) |
+| 19 | Crushed from the side | **Mostly:** the shared lists give the range (19) |
+| 20 | Shine | **Open** (20) |
+
+### Old failures
+
+| Old # | Failure | Now |
+|---|---|---|
+| 1 | 384 of 1,024 range corners broke | **Fixed:** shares for the seam width and grip. 0 of 4,096. |
+| 2 | Paint left hidden at the hero angle | **Fixed:** the spec's hero angle, tilt 60 |
+| 3 | The bail and ears mostly guesses | **Mostly fixed:** shape, sizes, side and drop given |
+| 4 | "Diameter is the widest point" false on the gallon | **Settled:** the spec says ears and bail stand out past it |
+| 5 | The finish pick changed nothing | **Fixed:** paper short of the seams against print to the seams |
+| 6 | The quart kept the grip | **Fixed:** in its `without` |
+| 7 | The narrow band barely read | **Settled:** under 2 mm it is printed; the gallon's and quart's are modeled |
+| 8 | Crushed reads as pinched | **Partly:** the shared lists set the range; the shape is still the probe's |
+
+The first report's tool fixes 1 to 5 are all in the tools now. Number 6, the pivot with hanging parts, is still open: it is the three flagged range ends.
+
+### New with the revision
+
+| Change | How it landed |
+|---|---|
+| Shares of the diameter | Built from `resolve()`; each measured within 1 mm |
+| The ring names in the spec (agreed answer) | The spec's six names, written as every probe writes ring ids, without "the" and "'s": `bottom seam bottom` to `top seam top`. These match the first round's ids; the spec now names them. Each point sits on its own mesh. |
+| Fixed details top seam, bottom seam, band, ears | Each is its own named mesh; the ears are numbered |
+| Template defaults | First option for picks; switches start off, so the standard run has no grip or drips; `extra.mjs` builds them |
+| The exception's hero angle, tilt 60 | Used by every shot; the paint left shows |
+| Small objects take 10 to 16 sides (agreed answer) | Built at 12 (guess 21). Down to 10, up to 16 in one step; the bail and grip back to 12 |
+| The groove stays printed at every step (agreed answer) | The old up step that modeled it is gone |
+| A moved piece prints over its part (agreed answer) | No step moves a piece. The printed band at small diameters leaves a marker on `lid`. |
 
 ## What the spec could add
 
-Each says where it belongs, using the map's "How we keep it clean" table. These are suggestions for the owner; the probe changed nothing in the library.
+Suggestions for the owner; the probe changed nothing in the library.
 
 | # | Suggestion | Goes to |
 |---|---|---|
-| 1 | Make the sizes that must fit together move together: seam width as a share of the diameter (about 0.012 gives 2 mm on the gallon), and grip length as a share too (about 0.45 gives 76 mm) | The spec |
-| 2 | Describe the bail: bent to follow the can, how far it hangs, and which side it rests on by default. In front reads; behind doesn't. | The spec |
-| 3 | Give the ears a height and a shape, say depth is measured from the body wall, and say "diameter" leaves ears and bail out | The spec |
-| 4 | Add `grip` to the quart's `without` | The spec |
-| 5 | Store a hero angle with a tilt of 55 to 60 so the paint left shows, or say it is a close-up detail only | The spec |
-| 6 | Say whether an opened can's lid is gone or beside it, perhaps as a pick, and how thick it is | The spec |
-| 7 | Give the band a width that stays at least 2 mm, say whether the groove is printed, and say how the inside wall runs under the band | The spec, or the spun profile recipe page |
-| 8 | Say what a clean plated can and a clean painted one show differently, or leave the whole difference to looks | The spec, or shared lists, Finishes |
-| 9 | Replace "about as much as the can" with the measured count: bail, grip and ears add about 100. 400 holds, with the lid's groove in the texture. | The spec |
-| 10 | The pivot is centered on the object's body. Handles that hang and loose parts don't move it. | Map part 3 |
-| 11 | Say how switches start, and which pick is the default | The template |
-| 12 | Decide whether a probe reads the spec's recipe page. The map says a spec and its recipe together make the generator, and the shared lists say the recipe words are explained there, but the probe rules leave the page out. | Probes README |
+| 1 | Drop the lid's groove depth's range, or say what it shows | The spec |
+| 2 | Say how far a plated label stops short of the seams | The spec |
+| 3 | Say where the bail drop is measured from, and how long the bail's straight middle is with no grip | The spec |
+| 4 | Say which way the six-sided ears point | The spec |
+| 5 | Consider a default label tint that stands apart from bare tin and white paint | The spec's tints |
+| 6 | Give the small class a default side count, or let going up take smaller steps near the top | Shared lists |
 
-## Probe tool fixes
+## Tool suggestions
 
-For the build manager. The probe changed nothing in `tools/`.
-
-1. **Damaged budget.** `read-spec.mjs` looks for the words "twice the triangles". The shared lists now say "up to twice the top", so `damageFactor` comes out 1 and damaged models are held to the whole model's budget. Other probes read on this version are likely affected.
-2. **Spec exceptions.** The page's budget reads the class table only, not the spec's `exceptions: triangles`.
-3. **Ranged shares (format 4).** The range test picks a share's range as millimetres, so height came out as 1 or 1.2 mm. `build.js` turns it back (`sizesOf`).
-4. **Damage that forces a state.** The layout check compares with the first state. Crushed cans are opened, so it should compare with the opened can.
-5. **Picks and switches.** The standard run has no way to set them. `extra.mjs` does it by changing `options` in `build.js`.
-6. **Pivot with hanging parts.** The check centers the whole outline, bail included (see suggestion 10).
-
-Suggestions 1 and 2 would fix the most: 1 removes every broken range corner, and 2 settles a must-have that is now mostly guessed.
+1. **Pivot in the ends check.** `ends()` centers the whole box, so a bail standing past the seams flags "the pivot is off center". Map part 3 leaves hanging handles out. Center on the body, or on what touches the ground.
+2. **Switches in the standard run.** Picks get their own builds; switches don't. The grip and drips are checked only by `extra.mjs`.

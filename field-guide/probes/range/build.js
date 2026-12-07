@@ -1,55 +1,62 @@
 // Probe: kitchen range. Builds every variant, state and two damages from spec.json, and measures them back.
-// Built only from the spec, the shared lists and the map's rules. Each "guess N" is explained in report.md.
-import { THREE, mm, resolve, points, box, canvasTexture, upright, nameParts, point, detailAt } from "../tools/probe.js";
+// Built only from the spec, the shared lists, the map's rules and the panel box recipe page. Each "guess N" is explained in report.md.
+import { THREE, mm, resolve, points, box, canvasTexture, upright, nameParts, point, detailAt, marker } from "../tools/probe.js";
 
 export const damages = ["crushed from the side", "shattered"];
 export const showcase = ["wide 40 inch", "early on legs", "european 60 cm"];   // two ovens, two boxes on legs, no backguard
 
-// Triangle steps, in the shared lists' order. Rule 1 has nothing to take: the knobs, handle, burners and legs are must-haves, and the
-// racks and door window are already single faces. Rule 2 has no curve: the only rings are the edge round's, which rule 5 takes.
-// Rule 4 has nothing: the oven inside is already five flat faces. Rule 6 can't go down: the burners are at the class's lowest count.
-// Rule 5 stops at the bevel: a hard edge would lose the spec's edge round, which is a size the mesh carries.
+// Triangle steps, in the shared lists' order. Rule 1 has nothing to take: the knobs, handle, burners and legs are must-haves or
+// named parts the spec models, and the vent and clock are printed already. Rule 2 has no curve. Rule 4 has nothing: the oven inside
+// is five flat faces. Rule 6 can't go down: the burners are at the class's lowest count, 12.
+// Rule 5 leaves the body's and backguard's bevel alone: a hard edge would lose the spec's edge round, a size the mesh carries.
+// The doors' own front edges aren't a size, so they may go hard.
 export const ladder = {
   down: [
     { rule: 3, what: "the knobs drop from 8 sides to 6", set: { knobSides: 6 } },
-    { rule: 5, what: "the rounded edges and corners become one flat bevel each", set: { roundSteps: 1 } },
+    { rule: 5, what: "the doors' and drawers' front edges become hard edges, their round left to the normal map", set: { doorSteps: 0 } },
   ],
   up: [
-    { rule: 6, what: "the burners and their wells go from 12 sides to the class's top count, 16", set: { burnerSides: 16 } },
-    { rule: 5, what: "the rounded edges and corners get 4 steps, a quarter of 16 sides", set: { roundSteps: 4 } },
-    // step guess: the rule names no count for small round parts going up; 12 is the class's lowest count for round parts
-    { rule: 3, what: "the knobs and the handle bar go to 12 sides, the class's lowest count", set: { knobSides: 12, barSides: 12 } },
+    { rule: 6, what: "the burners go from 12 sides to the class's top count, 16", set: { burnerSides: 16 } },
+    { rule: 5, what: "every rounded edge gets 4 steps, a quarter of the class's top count", set: { roundSteps: 4, doorSteps: 4 } },
+    { rule: 3, what: "the knobs and the handle bar go back to 12 sides", set: { knobSides: 12, barSides: 12 } },
   ],
 };
 
-// ---------- Guessed numbers, in mm. None of these is in the spec or the shared lists. ----------
+// ---------- Numbers, in mm ----------
+// From the panel box recipe's Measurements (a source since 2026-12-04) and the shared details: not guesses.
+const R = {
+  gap: 4,              // gap round a door or drawer
+  door: 40,            // door thickness
+  drawer: 20,          // drawer front thickness
+  handleOff: 50,       // a handle stands 50 mm off its door (recipe and shared details)
+  bar: 25,             // handle thickness (shared details)
+  toe: 80,             // a fixed panel with no size, like a toe kick
+  toeStepMax: 50,      // a recessed panel steps back half its height, at most 50
+  slab: 0.1,           // a raised slab is 0.1 of the depth
+  leg: 40,             // legs, square
+  knob: 40,            // knob default, about half as deep as wide (shared details)
+  chamfer: 10,         // a round under this is one bevel
+  rackEvery: 300,      // about one shelf or rack every 300 mm of inside height
+};
+// Guessed numbers, in mm. None of these is in the spec, the recipe or the shared lists.
 const G = {
-  gap: 6,              // guess 3: gap round a door or drawer; the thinnest thing the 2 m rule lets into the mesh
-  door: 30,            // guess 4: door and drawer thickness
-  handleOff: 30,       // guess 5: air between door and handle bar
-  bar: 25,             // guess 5: handle bar thickness
   post: 20,            // guess 5: handle post
   barShare: 0.8,       // guess 5: bar length as a share of the door's width
   barDown: 45,         // guess 5: bar's middle below the door's top
-  windowShare: 0.45,   // guess 7: window height as a share of the door's height
-  knob: 45, knobOut: 30, knobSides: 8,   // guess 9: one size in the shared 30 to 65, and how far it stands out
-  backguard: 60,       // guess 10: backguard thickness
-  clock: 90,           // guess 12: clock face, printed
-  toeBack: 50,         // guess 14: how far the toe kick is recessed
-  leg: 50,             // guess 15: square legs
-  burnerMax: 230, burnerFill: 0.85, well: 25, burnerSides: 12,   // guess 16 and 17
+  knobSides: 8,        // guess 9: a 40 mm knob is between a thin rod (6) and a main round part (12)
+  burnerMax: 230, burnerFill: 0.85, burnerSides: 12,   // guess 16
+  ring: 18, grate: 25, pan: 8, coil: 12,               // guess 17: heights standing on the cooktop, under the spec's "up to about 30 mm"
   ventBand: 60,        // guess 20: clear strip at the back of a top with no backguard
-  cavityIn: 40, cavityBack: 100,   // guess 21: oven inside, in from the door's edges and short of the back
-  racks: 2,            // guess 22
+  ventTall: 16,        // guess 20: the vent slot's height
   crushMax: 0.3,       // guess 25: longest edge on the side that crushes, in metres
 };
 
-// ---------- Texture layout (guess 23): [u0, v0, u1, v1] ----------
+// ---------- Texture layout (recipe step 7; the spots are guess 23): [u0, v0, u1, v1] ----------
+// The front's panels in the top half; sides, back and top in the next quarter; door backs, inside, glass and small parts last.
 const T = {
-  door: [0.0, 0.5, 0.495, 1.0], front: [0.5, 0.5, 0.745, 1.0], inner: [0.75, 0.5, 1.0, 1.0],
-  backguard: [0.0, 0.3, 0.5, 0.48], top: [0.52, 0.3, 0.74, 0.48], cavity: [0.76, 0.3, 0.99, 0.48],
-  shell: [0.0, 0.13, 0.74, 0.28],
-  window: [0.76, 0.21, 0.87, 0.28], broken: [0.88, 0.21, 0.99, 0.28], glassTop: [0.76, 0.13, 0.99, 0.2],
+  door: [0.0, 0.5, 0.495, 1.0], front: [0.5, 0.5, 0.745, 1.0], backguard: [0.75, 0.5, 1.0, 0.74],
+  shell: [0.0, 0.26, 0.6, 0.49], top: [0.62, 0.26, 0.99, 0.49],
+  inner: [0.0, 0.13, 0.24, 0.24], cavity: [0.25, 0.13, 0.49, 0.24], window: [0.5, 0.13, 0.62, 0.24], glassTop: [0.75, 0.13, 0.99, 0.24],
   knob: [0.0, 0.0, 0.1, 0.11], chrome: [0.11, 0.0, 0.21, 0.11], iron: [0.22, 0.0, 0.32, 0.11], coil: [0.33, 0.0, 0.43, 0.11],
   pan: [0.44, 0.0, 0.54, 0.11], leg: [0.55, 0.0, 0.65, 0.11], edge: [0.66, 0.0, 0.74, 0.11],
   grate: [0.76, 0.0, 0.87, 0.11], rack: [0.88, 0.0, 0.99, 0.11],
@@ -64,15 +71,8 @@ function shapeOf(facts, variant) {
   return {
     layout: { ...facts.shape.layout, ...(own.layout || {}) },
     joins: [].concat(own.recipe?.joins ?? facts.shape.recipe.joins),
+    without: (own.without || []).map((w) => String(w)),
   };
-}
-
-// The last year an era reaches: "now", or a decade or year, so the prose's era rules can be applied from the facts.
-function eraEnd(era) {
-  const end = String(era).split(" to ").at(-1);
-  if (end === "now") return 2026;
-  const y = Number(end.match(/\d{4}/)?.[0] ?? 2026);
-  return end.includes("late") ? y + 9 : y;
 }
 
 // "two oven doors (drop-down doors) side by side over drawer (drawer) over toe kick (fixed panel, recessed)"
@@ -84,37 +84,22 @@ function rowsOf(line) {
   });
 }
 
-// Picks given in the spec's words, such as the browser sends, in this probe's own short words.
-function fromWords(words) {
-  const p = {}, w = (k) => words[k] ?? "";
-  if (w("cooktop")) p.cooktop = /gas/.test(w("cooktop")) ? "gas" : /coil/.test(w("cooktop")) ? "coil" : "glass";
-  if (w("burner count")) p.burners = /six/.test(w("burner count")) ? 6 : 4;
-  if (w("knobs")) p.knobs = /front/.test(w("knobs")) ? "front" : "backguard";
-  if (w("backguard")) p.backguard = /tall/.test(w("backguard")) ? "tall" : /low/.test(w("backguard")) ? "low" : "none";
-  if (w("finish")) p.finish = w("finish");
-  return p;
-}
-
-// Picks nobody fixed take the first choice listed (guess 1). Two variants say otherwise only in prose, so they go by name.
-function picksOf(variant, r, s, chosen) {
-  const named = [];
-  const p = { cooktop: "gas", burners: 4, knobs: "backguard", backguard: "tall", finish: "enameled" };
-  if (r.picks.backguard === "none") p.backguard = "none";
-  if (r.picks.knobs === "along the front") p.knobs = "front";
-  if (variant === "apartment 20 inch") {   // guess 2
-    p.backguard = "low"; p.knobs = "front";
-    named.push("apartment 20 inch: low backguard and knobs along the front, said only in the prose");
-  }
-  if (variant === "wide 40 inch") {   // guess 2
-    p.burners = 6;
-    named.push("wide 40 inch: six burners (or four with a griddle), said only in the prose");
-  }
-  Object.assign(p, chosen);
-  if (p.backguard === "none") p.knobs = "front";   // Goes together
-  const has = (n) => r.switches.includes(n);
-  const window = has("oven window") && eraEnd(r.era) >= 1950;   // guess 6: "early and cheap ones don't" read from the era
-  const clock = has("clock") && p.backguard === "tall";          // Goes together: only with a tall backguard
-  return { ...p, window, clock, named };
+// Picks in the spec's words, as resolve() gives them (the variant's own, then any given), in this probe's short words.
+// A pick nobody fixes takes its first option: the template says picks list the default first.
+function picksOf(r, slab, flipped) {
+  const w = (k) => r.picks[k] ?? "";
+  const p = {
+    cooktop: /coil/.test(w("cooktop")) ? "coil" : /glass/.test(w("cooktop")) ? "glass" : "gas",
+    burners: /six/.test(w("burner count")) ? 6 : 4,
+    knobs: /front/.test(w("knobs")) ? "front" : "backguard",
+    finish: w("finish") || "enameled",
+  };
+  const notes = [];
+  if (p.knobs === "backguard" && !slab) { p.knobs = "front"; notes.push("knobs on the backguard picked, but this variant has no backguard: put along the front"); }
+  // A switch starts off (template, format 6): the clock is built only when it is turned on. It needs a backguard (Goes together).
+  const clock = flipped?.clock === true && slab;
+  const window = r.fixed.includes("door window");
+  return { ...p, clock, window, notes };
 }
 
 // ---------- Triangle soup: every face is a list of [x, y, z, u, v] corners ----------
@@ -155,6 +140,23 @@ function block(out, [x0, x1], [y0, y1], [z0, z1], uvOf, skip = []) {
   for (const [k, f] of Object.entries(sides)) if (!skip.includes(k)) f();
 }
 
+// A door or drawer slab whose front edges round by `b` in `steps` (0 is a hard edge). The front's UV is placed as if it were inset
+// by `b0`, the round as built, so a step that changes the round never reaches texels the model as built doesn't use.
+function slab(out, [x0, x1], [y0, y1], [z0, z1], b, steps, b0, frontUV, backUV, edgeUV) {
+  rect(out, [x0, x1], [y0, y1], (x, y) => [x, y, z0, ...backUV(x, y)], [0, 0, -1]);
+  const zs = steps ? z1 - b : z1, E = [...edgeUV];
+  const ringAt = (inset, z) => [[x0 + inset, y0 + inset, z], [x1 - inset, y0 + inset, z], [x1 - inset, y1 - inset, z], [x0 + inset, y1 - inset, z]];
+  const rings = [ringAt(0, z0), ringAt(0, zs)];
+  for (let i = 1; i <= steps; i++) { const a = (i / steps) * Math.PI / 2; rings.push(ringAt(b * (1 - Math.cos(a)), z1 - b + b * Math.sin(a))); }
+  const wants = [[0, -1, 1], [1, 0, 1], [0, 1, 1], [-1, 0, 1]];   // bottom, right, top, left sides: out and forward
+  for (let j = 0; j < rings.length - 1; j++) for (let k = 0; k < 4; k++) {
+    const A = rings[j], B = rings[j + 1], n = (k + 1) % 4, want = j === 0 ? [wants[k][0], wants[k][1], 0] : wants[k];
+    quad(out, [...A[k], ...E], [...A[n], ...E], [...B[n], ...E], [...B[k], ...E], want);
+  }
+  const f = rings.at(-1), cx = (x) => Math.min(Math.max(x, x0 + b0), x1 - b0), cy = (y) => Math.min(Math.max(y, y0 + b0), y1 - b0);
+  quad(out, ...f.map(([x, y, z]) => [x, y, z, ...frontUV(cx(x), cy(y))]), [0, 0, 1]);
+}
+
 // Many-sided tube along an axis ("y" or "z" or "x"), from a0 to a1, centered on (c0, c1). Corner 0 points to the second cross axis.
 function ringPoints(axis, at, c0, c1, r, sides) {
   return Array.from({ length: sides }, (_, i) => {
@@ -180,17 +182,20 @@ function tube(out, axis, [a0, a1], c0, c1, r, sides, uv, { caps = [true, true], 
   });
 }
 
-// A flat ring lying level, facing up.
+// A flat ring lying level, facing up. Its UV runs round the spot (u) and out from the inner edge (v), so it covers the whole
+// spot at any side count: a step that adds sides uses no new texels.
 function annulus(out, y, cx, cz, ro, ri, sides, uv) {
   const o = ringPoints("y", y, cx, cz, ro, sides), n = ringPoints("y", y, cx, cz, ri, sides);
-  const at = (p) => [...p, ...inRect(uv, 0.5 + (0.5 * (p[0] - cx)) / ro, 0.5 - (0.5 * (p[2] - cz)) / ro)];
-  for (let i = 0; i < sides; i++) { const k = (i + 1) % sides; quad(out, at(o[i]), at(o[k]), at(n[k]), at(n[i]), [0, 1, 0]); }
+  for (let i = 0; i < sides; i++) {
+    const k = (i + 1) % sides;
+    quad(out, [...o[i], ...inRect(uv, i / sides, 1)], [...o[k], ...inRect(uv, (i + 1) / sides, 1)], [...n[k], ...inRect(uv, (i + 1) / sides, 0)], [...n[i], ...inRect(uv, i / sides, 0)], [0, 1, 0]);
+  }
 }
 
-// A box with rounded upright and top edges (guess 8: bottom edges sharp, 3 steps to a quarter round, a quarter of 12 sides).
-// `soft` says which sides are rounded. A box that stands against another keeps that side sharp.
+// A box with rounded upright and top edges (recipe step 3: the bottom edges stay sharp; a round under 10 mm is one bevel, else a
+// quarter of the class's side count). `soft` says which sides are rounded. A box that stands against another keeps that side sharp.
 // `toe` recesses the front below a height. Returns the shell, and the top cap's outline for the caller to fill.
-function roundedBox({ x: [x0, x1], y: [y0, y1], z: [zb, zf], r, soft, toe, H, steps = 3 }) {
+function roundedBox({ x: [x0, x1], y: [y0, y1], z: [zb, zf], r, soft, toe, H, steps }) {
   const STEPS = steps;
   const ring = (inset, y, front) => {
     const bx0 = x0 + (soft.left ? inset : 0), bx1 = x1 - (soft.right ? inset : 0);
@@ -273,33 +278,38 @@ function meshOf(name, tris, material) {
 
 // ---------- The model ----------
 
-function buildModel(spec, { variant, state = "closed", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {}, choose = {}, step = 0 }) {
+function buildModel(spec, { variant, state = "closed", damage = null, sizes: given = {}, picks: chosen = {}, switches: flipped = {}, step = 0 }) {
   const facts = spec.facts;
   const detail = detailAt(ladder, step);
   // step guess: the burners are the range's main round parts (rule 6); the knobs and handle bar its small ones (rule 3)
   const burnerSides = detail.burnerSides ?? G.burnerSides, knobSides = detail.knobSides ?? G.knobSides, barSides = detail.barSides ?? 6;
-  const roundSteps = detail.roundSteps ?? 3;   // step guess: going up, a quarter of the class's top count, as the recipe gives a quarter of its count
-  const r = resolve(facts, variant, picks, { picks: chosen, switches: flipped });
+  const r = resolve(facts, variant, given, { picks: chosen, switches: flipped });
   const s = { ...r.sizes };
-  const { layout, joins } = shapeOf(facts, variant);
-  const P = picksOf(variant, r, s, { ...fromWords(chosen), ...choose });   // `choose` is only used by this probe's own extra views
-  const named = P.named, problems = [];
+  const { layout, joins, without } = shapeOf(facts, variant);
+  for (const w of without) delete s[w];   // the template: `without` also drops a size the variant doesn't have. resolve() keeps it.
+  const slabOn = joins.includes("raised slab") && r.fixed.includes("backguard");
+  const P = picksOf(r, slabOn, flipped);
+  const named = [], problems = [...P.notes];
   const cls = spec.classes[variant]?.class ?? "medium";
-  const open = state === "oven door open";
+  const sides0 = spec.shared.classTable[cls].sides[0];
+  // "oven door open at door angle": the state names the oven door, so every oven door opens, and nothing else (recipe step 5)
+  const open = /^oven doors? open/.test(state);
+  const angle = THREE.MathUtils.degToRad(s["door angle"] ?? 90);
 
   const W = mm(s.width), H = mm(s.height), D = mm(s.depth), ct = mm(s["cooktop height"]);
-  const g = mm(G.gap), dt = mm(G.door), handleReach = mm(G.handleOff + G.bar);
-  const zb = -D / 2, zf = D / 2 - dt - handleReach;   // guess 5: the spec's depth takes in the handle
+  const g = mm(R.gap), dt = mm(R.door), handleReach = mm(R.handleOff);
+  const zb = -D / 2, zf = D / 2 - dt - handleReach;   // the spec: depth takes in the handle
   const onLegs = joins.includes("on legs"), legH = onLegs ? mm(s["leg height"]) : 0;
   const sideBySide = joins.includes("side by side");
-  const slab = joins.includes("raised slab") && P.backguard !== "none";
-  const bgT = mm(G.backguard);
+  const bgT = mm(R.slab * s.depth);
   const round = (w, d, h) => Math.min(mm(s["edge round"]), w / 2 - mm(1), d / 2 - mm(1), h / 2 - mm(1));
-  const re = round(W, zf - zb, ct - legH);
+  // Recipe step 3: a round under the chamfer size is one bevel, else a quarter of the class's side count. Going up, 4 (guess: a
+  // quarter of the class's top count, 16).
+  const stepsFor = (rad) => detail.roundSteps ?? (rad < mm(R.chamfer) ? 1 : Math.round(sides0 / 4));
 
   // The boxes, from the layout's own lines.
   let boxes;
-  if (sideBySide) {   // guess 11: equal halves (the spec's Open says so), left and right as seen from the front
+  if (sideBySide) {   // the recipe: equal halves unless the spec gives a share; guess 11: left and right as seen from the front
     boxes = layout.boxes.split(";").map((part) => {
       const m = part.trim().match(/^(\w+) box on the (left|right)/);
       const left = m[2] === "left", taller = part.includes("the taller");
@@ -307,7 +317,7 @@ function buildModel(spec, { variant, state = "closed", damage = null, sizes: pic
     });
   } else boxes = [{ id: "body", x: [-W / 2, W / 2], y: [legH, ct], soft: { left: true, right: true, front: true, back: true }, cooks: true }];
 
-  // The front, cut as the layout's front line says.
+  // The front, cut as the layout's front line says (recipe step 4).
   const frontText = layout.front;
   const frontOf = (b) => {
     if (!sideBySide) return rowsOf(frontText);
@@ -319,48 +329,50 @@ function buildModel(spec, { variant, state = "closed", damage = null, sizes: pic
   const lineAt = (id, y, b) => rowLines.push([rowLines.some(([d]) => d === id) ? `${id} ${rowLines.filter(([d]) => d.startsWith(id)).length + 1}` : id, y, b]);
   for (const b of boxes) {
     const rows = frontOf(b), [by0, by1] = b.y, re1 = round(b.x[1] - b.x[0], zf - zb, by1 - by0);
-    const toeRow = rows.find((w) => w.kind.startsWith("fixed panel") && w.kind.includes("recessed"));
-    const sized = rows.filter((w) => w !== toeRow && s[w.name] != null);
-    const free = rows.filter((w) => w !== toeRow && s[w.name] == null);
-    const used = sized.reduce((a, w) => a + mm(s[w.name]), 0);
-    let top;
-    if (toeRow) {   // guess 13: what the sized rows leave is split evenly between the toe kick and a plain strip at the top
-      const share = (by1 - by0 - used) / 2 - g;
-      b.toe = { h: share, back: mm(G.toeBack) };
-      toeRow.h = share;
-      top = by1 - share;
-    } else if (free.length) {   // a door with no size takes all that is left (guess 13)
-      const m = Math.max(re1, g);
-      free.forEach((w) => (w.h = (by1 - by0 - used - m - g * rows.length) / free.length));
-      top = by1 - m;
-    } else top = by0 + g + used + g * (rows.length - 1);   // all sized: the rest is the plain strip at the top
-    b.panelTop = top;
-    if (toeRow) lineAt(`${toeRow.name} top`, by0 + toeRow.h, b);
-    let y = top;
-    for (const w of rows) {
-      if (w === toeRow) continue;
-      const h = w.h ?? mm(s[w.name]);
-      lineAt(`${w.name} top`, y, b); lineAt(`${w.name} bottom`, y - h, b);
+    const toeRow = rows.find((w) => w.kind.startsWith("fixed panel"));
+    const panelRows = rows.filter((w) => w !== toeRow);
+    const free = panelRows.filter((w) => s[w.name] == null);
+    if (toeRow) {   // a fixed panel with no size takes 80 mm; recessed, it steps back half its height, at most 50 (recipe)
+      const h = mm(R.toe);
+      b.toe = { h, back: toeRow.kind.includes("recessed") ? Math.min(h / 2, mm(R.toeStepMax)) : 0 };
+      lineAt(`${toeRow.name} top`, by0 + h, b);
+    }
+    const floor = by0 + (b.toe ? b.toe.h : 0) + g;
+    if (!free.length) {   // every panel has a size: they stack up from the bottom, and what is left is a plain strip at the top
+      let y = floor;
+      for (const w of [...panelRows].reverse()) {
+        const h = mm(s[w.name]);
+        w.y = [y, y + h]; y += h + g;
+      }
+      b.panelTop = y - g;
+    } else {   // doors and drawers with no size share what is left equally; guess 13: the top keeps only the edge round's margin
+      const top = by1 - Math.max(re1, g);
+      const used = panelRows.filter((w) => !free.includes(w)).reduce((a, w) => a + mm(s[w.name]), 0);
+      const each = (top - floor - used - g * (panelRows.length - 1)) / free.length;
+      let y = top;
+      for (const w of panelRows) { const h = w.name in s ? mm(s[w.name]) : each; w.y = [y - h, y]; y -= h + g; }
+      b.panelTop = top;
+    }
+    for (const w of panelRows) {
+      lineAt(`${w.name} top`, w.y[1], b); lineAt(`${w.name} bottom`, w.y[0], b);
       const left = b.x[0] + (b.soft.left ? Math.max(re1, g) : g), right = b.x[1] - (b.soft.right ? Math.max(re1, g) : g);
       const wEach = (right - left - g * (w.count - 1)) / w.count;
       for (let i = 0; i < w.count; i++) {
         const x0 = left + i * (wEach + g);
-        panels.push({ name: w.name, kind: w.kind, x: [x0, x0 + wEach], y: [y - h, y], box: b });
+        panels.push({ name: w.name, kind: w.kind, x: [x0, x0 + wEach], y: [...w.y], box: b });
       }
-      y -= h + g;
     }
   }
   const ovenDoors = panels.filter((p) => p.name === "oven door");
-  const winW = mm(s["oven window"] ?? 0);
-  if (P.window) for (const p of ovenDoors) {
-    const room = p.x[1] - p.x[0];
-    p.window = { w: winW, h: (p.y[1] - p.y[0]) * G.windowShare, x: (p.x[0] + p.x[1]) / 2, y: (p.y[0] + p.y[1]) / 2 };
-    if (winW > room) problems.push(`oven window ${s["oven window"].toFixed(0)} mm wide on a door ${(room * 1000).toFixed(0)} mm wide`);
-  } else delete s["oven window"];
+  if (P.window && s["window width"] != null) for (const p of ovenDoors) {
+    const room = p.x[1] - p.x[0], winW = mm(s["window width"]);
+    p.window = { w: winW, h: (p.y[1] - p.y[0]) / 2, x: (p.x[0] + p.x[1]) / 2, y: (p.y[0] + p.y[1]) / 2 };   // the recipe: half the door's height
+    if (winW > room) problems.push(`window ${s["window width"].toFixed(0)} mm wide on a door ${(room * 1000).toFixed(0)} mm wide`);
+  } else delete s["window width"];
 
-  // Burners (guess 16): equal cells in two rows, on the box that cooks.
+  // Burners (recipe step 6: equal cells, four in a square or six in two rows of three; guess 16: their size), on the box that cooks.
   const cook = boxes.find((b) => b.cooks);
-  const backBand = slab ? bgT : sideBySide ? mm(10) : mm(G.ventBand);
+  const backBand = slabOn ? bgT : sideBySide ? mm(10) : mm(G.ventBand);
   const reC = round(cook.x[1] - cook.x[0], zf - zb, cook.y[1] - cook.y[0]);
   const area = { x: [cook.x[0] + (cook.soft.left ? reC : 0), cook.x[1] - (cook.soft.right ? reC : 0)], z: [zb + backBand, zf - reC - mm(5)] };
   const cols = P.burners / 2, cw = (area.x[1] - area.x[0]) / cols, cd = (area.z[1] - area.z[0]) / 2;
@@ -379,11 +391,12 @@ function buildModel(spec, { variant, state = "closed", damage = null, sizes: pic
   const meshes = [];   // [name, soup, material key, hinge]
   for (const b of boxes) {
     const reB = round(b.x[1] - b.x[0], zf - zb, b.y[1] - b.y[0]);
-    const rb = roundedBox({ x: b.x, y: b.y, z: [zb, zf], r: reB, soft: b.soft, toe: b.toe, H, steps: roundSteps });
+    const rb = roundedBox({ x: b.x, y: b.y, z: [zb, zf], r: reB, soft: b.soft, toe: b.toe, H, steps: stepsFor(reB) });
     body.push(...rb.shell);
     const holes = [];
     if (open) for (const p of ovenDoors.filter((p) => p.box === b)) {
-      const h = { x: [p.x[0] + mm(G.cavityIn), p.x[1] - mm(G.cavityIn)], y: [p.y[0] + mm(G.cavityIn), p.y[1] - mm(G.cavityIn)], z: [zb + mm(G.cavityBack), zf] };
+      // the recipe: the inside is a box one door thickness in from the outside. guess 21: its opening one door thickness in from the door's edges
+      const t = dt, h = { x: [p.x[0] + t, p.x[1] - t], y: [p.y[0] + t, p.y[1] - t], z: [zb + t, zf] };
       holes.push([[h.x[0], h.y[0]], [h.x[1], h.y[0]], [h.x[1], h.y[1]], [h.x[0], h.y[1]]]);
       const uv = (a, c) => inRect(T.cavity, a, c);
       const nx = (x) => (x - h.x[0]) / (h.x[1] - h.x[0]), ny = (y) => (y - h.y[0]) / (h.y[1] - h.y[0]), nz = (z) => (z - h.z[0]) / (h.z[1] - h.z[0]);
@@ -392,8 +405,9 @@ function buildModel(spec, { variant, state = "closed", damage = null, sizes: pic
       rect(cavity, h.x, h.z, (x, z) => [x, h.y[1], z, ...uv(nx(x), nz(z))], [0, -1, 0]);
       rect(cavity, h.z, h.y, (z, y) => [h.x[0], y, z, ...uv(nz(z), ny(y))], [1, 0, 0]);
       rect(cavity, h.z, h.y, (z, y) => [h.x[1], y, z, ...uv(nz(z), ny(y))], [-1, 0, 0]);
-      for (let k = 1; k <= G.racks; k++) {   // guess 22
-        const y = h.y[0] + ((h.y[1] - h.y[0]) * k) / (G.racks + 1), rack = [];
+      const racks = Math.max(1, Math.round((h.y[1] - h.y[0]) / mm(R.rackEvery)));   // the recipe: about one every 300 mm
+      for (let k = 1; k <= racks; k++) {
+        const y = h.y[0] + ((h.y[1] - h.y[0]) * k) / (racks + 1), rack = [];
         rect(rack, [h.x[0], h.x[1]], [h.z[0], h.z[1] - mm(10)], (x, z) => [x, y, z, ...inRect(T.rack, nx(x), nz(z))], [0, 1, 0]);
         meshes.push([`rack ${meshes.filter((m) => m[0].startsWith("rack")).length + 1}`, rack, "mesh"]);
       }
@@ -401,30 +415,19 @@ function buildModel(spec, { variant, state = "closed", damage = null, sizes: pic
     const yFrom = b.toe ? b.y[0] + b.toe.h : b.y[0];
     face(body, [[rb.flatX[0], yFrom], [rb.flatX[1], yFrom], [rb.flatX[1], b.y[1] - reB], [rb.flatX[0], b.y[1] - reB]], holes, (x, y) => [x, y, zf, ...frontUV(x, y)], [0, 0, 1]);
     if (b.toe) rect(body, rb.flatX, [b.y[0], b.y[0] + b.toe.h], (x, y) => [x, y, zf - b.toe.back, ...frontUV(x, y)], [0, 0, 1]);
-
-    // The top. A box that cooks gets a round well under each gas or coil burner (guess 17); a glass top lies flat over it.
-    const wells = b.cooks && P.cooktop !== "glass" ? burners : [];
-    // step guess: a well with more sides is cut just round the 12-sided one, its flats at the old corners, so the top's printed
-    // spot loses no texel it had; its floor's print is spread to match.
-    const wr = burnerSides === G.burnerSides ? bs / 2 : bs / 2 / Math.cos(Math.PI / burnerSides);
-    const top = b.cooks ? cooktop : body;
-    face(top, rb.capRing, wells.map((q) => ringPoints("y", 0, q.x, q.z, wr, burnerSides).map((p) => [p[0], p[2]])), (x, z) => [x, b.y[1], z, ...topUV(x, z)], [0, 1, 0]);
-    for (const q of wells) {
-      tube(top, "y", [b.y[1] - mm(G.well), b.y[1]], q.x, q.z, wr, burnerSides, T.pan, { caps: [false, false], inward: true });
-      const floor = ringPoints("y", b.y[1] - mm(G.well), q.x, q.z, wr, burnerSides);
-      for (let i = 1; i < floor.length - 1; i++) tri(top, ...[floor[0], floor[i], floor[i + 1]].map((p) => [...p, ...inRect(T.iron, 0.5 + (p[0] - q.x) / (2 * wr), 0.5 + (p[2] - q.z) / (2 * wr))]), [0, 1, 0]);
-    }
+    // The top: flat. Burners, grates and drip pans stand on it (the spec).
+    face(b.cooks ? cooktop : body, rb.capRing, [], (x, z) => [x, b.y[1], z, ...topUV(x, z)], [0, 1, 0]);
   }
   meshes.push(["body", body, "steel"], ["cooktop", cooktop, "steel"]);
   if (cavity.length) meshes.push(["cavity", cavity, "steel"]);
 
-  // The backguard: a second, thin box on the top. Its height is what the outside height leaves above the cooktop.
+  // The backguard: a raised slab, 0.1 of the depth (recipe). Its height is what the outside height leaves above the cooktop.
   const bgH = H - ct;
-  if (slab) {
+  if (slabOn) {
     if (bgH <= mm(1)) problems.push(`no height left for a backguard (height ${s.height}, cooktop ${s["cooktop height"]})`);
     else {
-      const rg = round(W, bgT, bgH);
-      const rb = roundedBox({ x: [-W / 2, W / 2], y: [ct, H], z: [zb, zb + bgT], r: rg, soft: { left: true, right: true, front: true, back: true }, H, steps: roundSteps });
+      const rg = Math.min(round(W, bgT, bgH), bgT / 2);   // the spec: the backguard rounds by at most half its own thickness
+      const rb = roundedBox({ x: [-W / 2, W / 2], y: [ct, H], z: [zb, zb + bgT], r: rg, soft: { left: true, right: true, front: true, back: true }, H, steps: stepsFor(rg) });
       const uv = (x, y) => inRect(T.backguard, (x + W / 2) / W, (y - ct) / bgH);
       const soup = [...rb.shell];
       rect(soup, rb.flatX, [ct, H - rg], (x, y) => [x, y, zb + bgT, ...uv(x, y)], [0, 0, 1]);
@@ -433,29 +436,32 @@ function buildModel(spec, { variant, state = "closed", damage = null, sizes: pic
     }
   }
 
-  if (onLegs) {   // guess 15: four straight square legs, flush with the outside of the whole footprint
-    const soup = [], w = mm(G.leg);
+  if (onLegs) {   // the recipe: four straight square legs, 40 mm, at the corners of the footprint, flush with its outside edges
+    const w = mm(R.leg);
+    let k = 0;
     for (const sx of [-1, 1]) for (const [z0, z1] of [[zb, zb + w], [zf - w, zf]]) {
-      const x = sx < 0 ? [-W / 2, -W / 2 + w] : [W / 2 - w, W / 2];
+      const soup = [], x = sx < 0 ? [-W / 2, -W / 2 + w] : [W / 2 - w, W / 2];
       block(soup, x, [0, legH], [z0, z1], (side, px, py) => inRect(T.leg, 0.5, py / legH), ["top"]);
+      meshes.push([`leg ${++k}`, soup, "steel"]);
     }
-    meshes.push(["legs", soup, "steel"]);
   }
 
-  // Doors, drawers, handles and windows. An open oven door swings flat about its bottom edge (guess 24).
+  // Doors, drawers, handles and windows. An open oven door drops about its bottom edge by the door angle.
   const counts = {};
-  const hinges = [];
   for (const p of panels) {
     const id = `${p.name} ${(counts[p.name] = (counts[p.name] || 0) + 1)}`;
     const hinge = open && p.name === "oven door" ? { y: p.y[0], z: zf, name: `${id} hinge` } : null;
-    if (hinge) hinges.push(hinge);
+    const thick = p.kind.startsWith("drawer") ? mm(R.drawer) : dt;
+    // The spec: doors round their own front edges by at most half their thickness. As built, at that round's own steps.
+    const b0 = Math.min(mm(s["edge round"]), thick / 2), steps = detail.doorSteps ?? stepsFor(b0);
     const soup = [];
-    block(soup, p.x, p.y, [zf, zf + dt], (side, x, y) => (side === "front" ? doorUV(x, y) : side === "back" ? innerUV(x, y) : inRect(T.edge, 0.5, 0.5)));
+    slab(soup, p.x, p.y, [zf, zf + thick], b0, steps, b0, doorUV, innerUV, inRect(T.edge, 0.5, 0.5));
     meshes.push([id, soup, "steel", hinge]);
-    if (p.name !== "oven door") continue;   // guess 5: only the oven door gets a handle
+    if (p.name !== "oven door") continue;   // the spec: "a bar handle on the oven door"
     const k = counts[p.name], hy = p.y[1] - mm(G.barDown), mid = (p.x[0] + p.x[1]) / 2, len = (p.x[1] - p.x[0]) * G.barShare;
-    const handle = [], zc = zf + dt + mm(G.handleOff + G.bar / 2);
-    tube(handle, "x", [mid - len / 2, mid + len / 2], hy, zc, mm(G.bar / 2), barSides, T.chrome);
+    // guess 5: "stands 50 mm off" is to the bar's front, so 25 mm of air behind a 25 mm bar
+    const handle = [], zc = zf + dt + mm(R.handleOff - R.bar / 2);
+    tube(handle, "x", [mid - len / 2, mid + len / 2], hy, zc, mm(R.bar / 2), barSides, T.chrome);
     for (const side of [-1, 1]) {
       const x = mid + side * (len / 2 - mm(25));
       block(handle, [x - mm(G.post / 2), x + mm(G.post / 2)], [hy - mm(G.post / 2), hy + mm(G.post / 2)], [zf + dt, zc], () => inRect(T.chrome, 0.5, 0.5), ["front", "back"]);
@@ -476,53 +482,58 @@ function buildModel(spec, { variant, state = "closed", damage = null, sizes: pic
     }
   }
 
-  // Burners (guess 17 and 18).
+  // Burners stand on the cooktop (the spec), up to about 30 mm (guess 17 and 18).
   const crushed = damage === "crushed from the side";
   burners.forEach((q, i) => {
     const n = i + 1;
     if (P.cooktop === "gas") {
-      const ring = [], ro = bs * 0.25, y0 = ct - mm(G.well);
-      tube(ring, "y", [y0, y0 + mm(18)], q.x, q.z, ro, burnerSides, T.iron, { caps: [false, false] });
-      annulus(ring, y0 + mm(18), q.x, q.z, ro, ro * 0.5, burnerSides, T.pan);
+      const ring = [], ro = bs * 0.25;
+      tube(ring, "y", [ct, ct + mm(G.ring)], q.x, q.z, ro, burnerSides, T.iron, { caps: [false, false] });
+      annulus(ring, ct + mm(G.ring), q.x, q.z, ro, ro * 0.5, burnerSides, T.pan);
       meshes.push([`burner ${n}`, ring, "steel"]);
-      if (!crushed) {   // guess 25: a damaged dumped range has lost its grates
-        const grate = [], h = bs / 2;
-        rect(grate, [q.x - h, q.x + h], [q.z - h, q.z + h], (x, z) => [x, ct + mm(0.5), z, ...inRect(T.grate, (x - q.x) / bs + 0.5, (q.z - z) / bs + 0.5)], [0, 1, 0]);
+      if (!crushed) {   // guess 25: the spec's "missing grates go with any damage"
+        // guess 19: a grate is an open see-through box standing on the top, its sides showing its frame and cross as feet
+        const grate = [], h = bs / 2, y1 = ct + mm(G.grate);
+        const gu = (a, b) => inRect(T.grate, a, b);
+        rect(grate, [q.x - h, q.x + h], [q.z - h, q.z + h], (x, z) => [x, y1, z, ...gu((x - q.x) / bs + 0.5, (q.z - z) / bs + 0.5)], [0, 1, 0]);
+        for (const [x0, z0, x1, z1] of [[q.x - h, q.z + h, q.x + h, q.z + h], [q.x + h, q.z + h, q.x + h, q.z - h], [q.x + h, q.z - h, q.x - h, q.z - h], [q.x - h, q.z - h, q.x - h, q.z + h]])
+          quad(grate, [x0, ct, z0, ...gu(0, 0)], [x1, ct, z1, ...gu(1, 0)], [x1, y1, z1, ...gu(1, 1)], [x0, y1, z0, ...gu(0, 1)], [(x0 + x1) / 2 - q.x, 0, (z0 + z1) / 2 - q.z]);
         meshes.push([`grate ${n}`, grate, "mesh"]);
       }
-    } else if (P.cooktop === "coil") {
+    } else if (P.cooktop === "coil") {   // guess 18: a raised drip pan, flat on top, with the coil's flat ring just over it
       const pan = [], ro = bs / 2 - mm(1);
-      tube(pan, "y", [ct - mm(20), ct], q.x, q.z, ro, burnerSides, T.pan, { caps: [false, false], inward: true });
-      annulus(pan, ct - mm(20), q.x, q.z, ro, mm(8), burnerSides, T.pan);
+      tube(pan, "y", [ct, ct + mm(G.pan)], q.x, q.z, ro, burnerSides, T.pan, { caps: [false, false] });
+      annulus(pan, ct + mm(G.pan), q.x, q.z, ro, mm(8), burnerSides, T.pan);
       meshes.push([`drip pan ${n}`, pan, "steel"]);
       const coil = [];
-      annulus(coil, ct + mm(0.5), q.x, q.z, bs * 0.42, bs * 0.1, burnerSides, T.coil);
+      annulus(coil, ct + mm(G.coil), q.x, q.z, bs * 0.42, bs * 0.1, burnerSides, T.coil);
       meshes.push([`burner ${n}`, coil, "steel"]);
     }
   });
-  if (P.cooktop === "glass") {   // the rings are printed on the glass
+  if (P.cooktop === "glass") {   // the rings are printed on the glass, a pane lying on the top
     const soup = [], ax = rangeOfPoints(cooktop, 0), az = [zb + backBand, rangeOfPoints(cooktop, 2)[1]];
     rect(soup, ax, az, (x, z) => [x, ct + mm(0.8), z, ...inRect(T.glassTop, (x - ax[0]) / (ax[1] - ax[0]), (az[1] - z) / (az[1] - az[0]))], [0, 1, 0]);
     meshes.push(["glass top", soup, "glass"]);
     P.glassArea = { x: ax, z: az };
   }
 
-  // Knobs (guess 9: one for each burner).
+  // Knobs: one for each burner and one for the oven (the spec; guess 9: one for each oven door), in one row of equal cells (recipe).
   const knobs = [];
-  const nk = burners.length;
-  if (P.knobs === "backguard" && slab) {
-    const half = nk / 2, from = mm(100), to = W / 2 - mm(60), y = ct + bgH * 0.5;
-    for (const side of [-1, 1]) for (let i = 0; i < half; i++) knobs.push({ x: side * (from + ((to - from) * (i + 0.5)) / half), y, z: zb + bgT });
-    if (bgH < mm(G.knob)) problems.push(`the knobs (${G.knob} mm) don't fit a ${(bgH * 1000).toFixed(0)} mm backguard`);
+  const nk = burners.length + ovenDoors.length;
+  if (P.knobs === "backguard" && slabOn) {
+    const y = ct + bgH * 0.5;
+    for (let i = 0; i < nk; i++) knobs.push({ x: -W / 2 + (W * (i + 0.5)) / nk, y, z: zb + bgT });
+    if (bgH < mm(R.knob)) problems.push(`the knobs (${R.knob} mm) don't fit a ${(bgH * 1000).toFixed(0)} mm backguard`);
+    if (P.clock && nk % 2) problems.push("the middle knob sits on the clock: an odd number of knobs in equal cells puts one in the middle of the backguard");
   } else {
     const stripY = (cook.panelTop + cook.y[1] - reC) / 2, strip = cook.y[1] - reC - cook.panelTop;
     for (let i = 0; i < nk; i++) knobs.push({ x: cook.x[0] + ((cook.x[1] - cook.x[0]) * (i + 0.5)) / nk, y: stripY, z: zf });
-    if (strip < mm(G.knob)) problems.push(`the knobs (${G.knob} mm) don't fit a ${(strip * 1000).toFixed(0)} mm strip`);
+    if (strip < mm(R.knob)) problems.push(`the knobs (${R.knob} mm) don't fit a ${(strip * 1000).toFixed(0)} mm strip`);
   }
   knobs.forEach((k, i) => {
     if (crushed && i % 2 === 0) return;   // guess 25: and every other knob
     const soup = [];
-    tube(soup, "z", [k.z, k.z + mm(G.knobOut)], k.x, k.y, mm(G.knob / 2), knobSides, T.knob, { caps: [false, true] });
+    tube(soup, "z", [k.z, k.z + mm(R.knob / 2)], k.x, k.y, mm(R.knob / 2), knobSides, T.knob, { caps: [false, true] });
     meshes.push([`knob ${i + 1}`, soup, "steel"]);
   });
 
@@ -533,12 +544,20 @@ function buildModel(spec, { variant, state = "closed", damage = null, sizes: pic
       const across = (p[0] / (W / 2)) ** 1.5, up = Math.max(0, 1 - ((p[1] - 0.55 * H) / (0.5 * H)) ** 2), deep = Math.max(0.3, 1 - ((p[2] - 0.05 * D) / (0.75 * D)) ** 2);
       return [p[0] - 0.2 * W * across * up * deep, p[1] - 0.04 * H * across * (p[1] / H) ** 3, p[2], p[3], p[4]];
     };
-    for (const m of meshes) m[1] = subdivide(m[1], G.crushMax).map((t) => t.map(dent));
+    // the spec: the cast iron legs and the grates crack or snap instead of bending. guess 25: each leg stays straight and moves
+    // whole with the body above it, cracked at its top.
+    for (const m of meshes) {
+      if (!m[0].startsWith("leg")) { m[1] = subdivide(m[1], G.crushMax).map((t) => t.map(dent)); continue; }
+      const xs = m[1].flat().map((p) => p[0]), zs = m[1].flat().map((p) => p[2]);
+      const mid = [(Math.min(...xs) + Math.max(...xs)) / 2, legH, (Math.min(...zs) + Math.max(...zs)) / 2, 0, 0], moved = dent(mid);
+      m[1] = m[1].map((t) => t.map((p) => [p[0] + moved[0] - mid[0], p[1], p[2], p[3], p[4]]));
+    }
   }
 
   // ---------- Texture and materials (guess 27) ----------
   const texSize = spec.shared.classTable[cls].texture;
-  const info = { s, W, H, D, ct, g, boxes, panels, slab, bgH, P, burners, bs, zb, zf, backBand, onLegs, legH };
+  const vent = slabOn ? { on: "backguard", x: 0, w: 0.4 * W } : (() => { const ob = boxes.find((b) => !b.cooks) || boxes[0]; return { on: ob.cooks ? "cooktop" : "body", x: (ob.x[0] + ob.x[1]) / 2, w: 0.4 * W, box: ob }; })();
+  const info = { s, W, H, D, ct, g, boxes, panels, slabOn, bgH, P, burners, bs, zb, zf, backBand, onLegs, legH, vent };
   const { texture, canvas } = canvasTexture(texSize, (ctx, n) => paint(ctx, n, info));
   const mats = {
     steel: new THREE.MeshStandardMaterial({ map: texture, metalness: 0.15, roughness: 0.32, name: "steel" }),
@@ -554,23 +573,28 @@ function buildModel(spec, { variant, state = "closed", damage = null, sizes: pic
   for (const [name, soup, mat, hinge] of meshes) {
     if (!hinge) { group.add(meshOf(name, soup, mats[mat])); continue; }
     let h = hingeGroups.get(hinge.name);
-    if (!h) { h = Object.assign(new THREE.Group(), { name: hinge.name }); h.position.set(0, hinge.y, hinge.z); h.rotation.x = Math.PI / 2; hingeGroups.set(hinge.name, h); group.add(h); }
+    if (!h) { h = Object.assign(new THREE.Group(), { name: hinge.name }); h.position.set(0, hinge.y, hinge.z); h.rotation.x = angle; hingeGroups.set(hinge.name, h); group.add(h); }
     h.add(meshOf(name, soup.map((t) => t.map((p) => [p[0], p[1] - hinge.y, p[2] - hinge.z, p[3], p[4]])), mats[mat]));
   }
+  // guess 29: details the spec prints (the vent; the clock, when its switch is on) leave a marker where they are, like a piece a
+  // step moves into the texture, so a click still finds them. Each names the part it is printed over.
+  if (slabOn) group.add(marker("oven vent", [0, ct + mm(20), zb + bgT], "backguard"));
+  else group.add(marker("oven vent", [vent.x, vent.box.y[1], zb + mm(30)], vent.on));
+  if (P.clock) group.add(marker("clock", [0, ct + bgH / 2, zb + bgT], "backguard"));
 
   const material = [].concat(r.material)[0];
-  return { group, canvas, texSize, material, sizes: s, named, problems, choices: { cooktop: P.cooktop, burners: P.burners, burnerSize: +(bs * 1000).toFixed(1), knobs: P.knobs, backguard: P.backguard, window: P.window, clock: P.clock },
+  return { group, canvas, texSize, material, sizes: s, named, problems, choices: { cooktop: P.cooktop, burners: P.burners, burnerSize: +(bs * 1000).toFixed(1), knobs: P.knobs, knobCount: nk, backguard: slabOn ? +(bgH * 1000).toFixed(0) : "none", window: P.window, clock: P.clock },
     frontUV: frontUV(0, ct - Math.max(reC, mm(10)) - mm(5)), frontMesh: "body", sideBySide };
 }
 
 function rangeOfPoints(soup, axis) { const v = soup.flatMap((t) => t.map((p) => p[axis])); return [Math.min(...v), Math.max(...v)]; }
 
-// guess 28: tints are placeholders: white enamel, black knobs and grates, chrome trim. Brand letters 25 mm tall.
-function paint(ctx, n, { s, W, H, D, ct, g, boxes, panels, slab, bgH, P, burners, bs, zb, backBand }) {
+// guess 28: tints are the spec's first colors (white body, chrome trim, black knobs, white cooktop); grates iron. Brand letters 25 mm tall.
+function paint(ctx, n, { s, W, H, D, ct, g, boxes, panels, slabOn, bgH, P, burners, bs, zb, vent }) {
   const tint = { body: "#e6e3d8", side: "#d9d6ca", cooktop: "#e2dfd4", trim: "#b9bdc2", knobs: "#1d1c1b", iron: "#2c2a28", gap: "#23211e" };
-  const R = (rc, color, a = 0, b = 0, c = 1, d = 1) => { const [u0, v0] = inRect(rc, a, b), [u1, v1] = inRect(rc, c, d); ctx.fillStyle = color; ctx.fillRect(u0 * n, v0 * n, (u1 - u0) * n, (v1 - v0) * n); };
+  const R2 = (rc, color, a = 0, b = 0, c = 1, d = 1) => { const [u0, v0] = inRect(rc, a, b), [u1, v1] = inRect(rc, c, d); ctx.fillStyle = color; ctx.fillRect(u0 * n, v0 * n, (u1 - u0) * n, (v1 - v0) * n); };
   // a rectangle given in metres on a rect that maps [x0, x0 + w] by [y0, y0 + h]
-  const M = (rc, x0, w, y0, h, color, x, y, dx, dy) => R(rc, color, (x - x0) / w, (y - y0) / h, (x + dx - x0) / w, (y + dy - y0) / h);
+  const M = (rc, x0, w, y0, h, color, x, y, dx, dy) => R2(rc, color, (x - x0) / w, (y - y0) / h, (x + dx - x0) / w, (y + dy - y0) / h);
   const front = (color, x, y, dx, dy) => M(T.front, -W / 2, W, 0, H, color, x, y, dx, dy);
   const door = (color, x, y, dx, dy) => M(T.door, -W / 2, W, 0, H, color, x, y, dx, dy);
   const inner = (color, x, y, dx, dy) => M(T.inner, -W / 2, W, 0, H, color, x, y, dx, dy);
@@ -583,11 +607,11 @@ function paint(ctx, n, { s, W, H, D, ct, g, boxes, panels, slab, bgH, P, burners
   };
 
   ctx.fillStyle = tint.body; ctx.fillRect(0, 0, n, n);
-  R(T.shell, tint.side);
-  R(T.front, tint.body); R(T.door, tint.body);
+  R2(T.shell, tint.side);
+  R2(T.front, tint.body); R2(T.door, tint.body);
   for (const b of boxes) if (b.toe) front("#77746b", b.x[0], 0, b.x[1] - b.x[0], b.toe.h);
-  for (const p of panels) front(tint.gap, p.x[0] - g, p.y[0] - g, p.x[1] - p.x[0] + 2 * g, p.y[1] - p.y[0] + 2 * g);
-  R(T.inner, "#8a877d");
+  for (const p of panels) front(tint.gap, p.x[0] - g, p.y[0] - g, p.x[1] - p.x[0] + 2 * g, p.y[1] - p.y[0] + 2 * g);   // the recipe: the face behind each gap printed dark
+  R2(T.inner, "#8a877d");
   for (const p of panels) if (p.window) {
     const w = p.window, x = w.x - w.w / 2, y = w.y - w.h / 2, rim = 0.014;
     door(tint.trim, x - rim, y - rim, w.w + 2 * rim, w.h + 2 * rim);
@@ -596,75 +620,83 @@ function paint(ctx, n, { s, W, H, D, ct, g, boxes, panels, slab, bgH, P, burners
     inner(tint.trim, x - rim, y - rim, w.w + 2 * rim, w.h + 2 * rim);
     inner("#26282c", x, y, w.w, w.h);
   }
-  const badgeDoor = !slab && panels.find((p) => p.name === "oven door");
+  const badgeDoor = !slabOn && panels.find((p) => p.name === "oven door");   // the spec: on the backguard, or the oven door where there is none
   if (badgeDoor) letters(T.door, -W / 2, W, 0, H, (badgeDoor.x[0] + badgeDoor.x[1]) / 2, badgeDoor.y[1] - 0.115, 25, "#5b5d62");
 
   // the top: planar, v up toward the back
-  R(T.top, P.cooktop === "glass" ? "#15161a" : tint.cooktop);
-  const top = (color, x, z, dx, dz) => R(T.top, color, (x + W / 2) / W, (D / 2 - z - dz) / D, (x + dx + W / 2) / W, (D / 2 - z) / D);
-  if (!slab) {   // guess 20: the vent, printed at the back of the oven's own top
-    const oven = boxes.find((b) => !b.cooks) || boxes[0], w = Math.min(0.3, (oven.x[1] - oven.x[0]) * 0.6);
-    top("#201f1d", (oven.x[0] + oven.x[1]) / 2 - w / 2, zb + 0.02, w, 0.018);
-  }
+  R2(T.top, P.cooktop === "glass" ? "#15161a" : tint.cooktop);
+  const top = (color, x, z, dx, dz) => R2(T.top, color, (x + W / 2) / W, (D / 2 - z - dz) / D, (x + dx + W / 2) / W, (D / 2 - z) / D);
+  if (!slabOn) top("#201f1d", vent.x - vent.w / 2, zb + 0.02, vent.w, mm(G.ventTall));   // the spec: a printed slot 0.4 of the width across, at the back of the top
 
-  if (slab && bgH > 0) {
+  if (slabOn && bgH > 0) {
     const bg = (color, x, y, dx, dy) => M(T.backguard, -W / 2, W, ct, bgH, color, x, y, dx, dy);
-    R(T.backguard, tint.body);
-    bg("#201f1d", -0.15, ct + Math.min(0.012, bgH * 0.1), 0.3, Math.min(0.016, bgH * 0.15));   // guess 20: the vent
+    R2(T.backguard, tint.body);
+    bg("#201f1d", -vent.w / 2, ct + Math.min(0.012, bgH * 0.1), vent.w, Math.min(mm(G.ventTall), bgH * 0.15));   // the vent, at the foot of the backguard
     const cy = ct + bgH * 0.5;
-    if (P.clock) {   // guess 12: a printed face and two hands
-      const disc = (rad, color) => { const [u, v] = inRect(T.backguard, 0.5, (cy - ct) / bgH); ctx.fillStyle = color; ctx.beginPath(); ctx.ellipse(u * n, v * n, (rad / W) * (T.backguard[2] - T.backguard[0]) * n, (rad / bgH) * (T.backguard[3] - T.backguard[1]) * n, 0, 0, 7); ctx.fill(); };
-      disc(G.clock / 2000, tint.knobs); disc(G.clock / 2000 - 0.007, "#f4f1e6");
-      bg(tint.knobs, -0.003, cy, 0.006, 0.03); bg(tint.knobs, -0.022, cy - 0.003, 0.022, 0.006);
+    if (P.clock) {   // the spec: a round face in the middle of the backguard, half its height across; guess 12: two hands
+      const rad = bgH / 4;
+      const disc = (rr, color) => { const [u, v] = inRect(T.backguard, 0.5, (cy - ct) / bgH); ctx.fillStyle = color; ctx.beginPath(); ctx.ellipse(u * n, v * n, (rr / W) * (T.backguard[2] - T.backguard[0]) * n, (rr / bgH) * (T.backguard[3] - T.backguard[1]) * n, 0, 0, 7); ctx.fill(); };
+      disc(rad, tint.knobs); disc(rad * 0.88, "#f4f1e6");
+      bg(tint.knobs, -0.003, cy, 0.006, rad * 0.7); bg(tint.knobs, -rad * 0.5, cy - 0.003, rad * 0.5, 0.006);
     }
-    if (bgH > 0.17) letters(T.backguard, -W / 2, W, ct, bgH, 0, ct + bgH * 0.82, 25, "#5b5d62");
-    else letters(T.backguard, -W / 2, W, ct, bgH, 0, cy + 0.01, 25, "#5b5d62");
+    if (bgH > 0.17) letters(T.backguard, -W / 2, W, ct, bgH, 0, ct + bgH * 0.86, 25, "#5b5d62");
+    else letters(T.backguard, -W / 2, W, ct, bgH, W * 0.3, ct + bgH * 0.8, 25, "#5b5d62");
   }
 
-  R(T.cavity, "#2d2f36"); R(T.cavity, "#3c3f47", 0.05, 0.05, 0.95, 0.95);
-  R(T.knob, tint.knobs); R(T.chrome, tint.trim); R(T.iron, tint.iron); R(T.pan, "#9a9c9b"); R(T.leg, "#c9c6bb"); R(T.edge, "#55524b");   // guess 3: dark door edges, or the printed seam hides behind the door below R(T.broken, "#6a6258");
-  R(T.window, "#0d1216");
-
+  R2(T.cavity, "#2d2f36"); R2(T.cavity, "#3c3f47", 0.05, 0.05, 0.95, 0.95);
+  R2(T.knob, tint.knobs); R2(T.chrome, tint.trim); R2(T.iron, tint.iron); R2(T.pan, "#9a9c9b"); R2(T.leg, "#2f2d2a");
+  R2(T.edge, "#2b2925");   // the recipe: each door's own edges darkened, so the seam reads from above and the side
+  R2(T.window, "#0d1216");
+  R2(T.coil, "#2a2828");
+  for (const v of [0.15, 0.45, 0.75]) R2(T.coil, "#77736e", 0, v, 1, v + 0.12);   // the coil's turns, round the ring: its shape is a normal map
+  R2(T.glassTop, "#121317");
   const circle = (rc, a, b, ra, rb, color, width) => { const [u, v] = inRect(rc, a, b); ctx.strokeStyle = color; ctx.lineWidth = width; ctx.beginPath(); ctx.ellipse(u * n, v * n, ra * (rc[2] - rc[0]) * n, rb * (rc[3] - rc[1]) * n, 0, 0, 7); ctx.stroke(); };
-  R(T.coil, "#2a2828");
-  for (const k of [0.47, 0.36, 0.25]) circle(T.coil, 0.5, 0.5, k, k, "#77736e", 3);   // a coil's turns would be a normal map
-  R(T.glassTop, "#121317");
   if (P.glassArea) {
     const { x, z } = P.glassArea;
     for (const q of burners) circle(T.glassTop, (q.x - x[0]) / (x[1] - x[0]), (z[1] - q.z) / (z[1] - z[0]), (bs * 0.42) / (x[1] - x[0]), (bs * 0.42) / (z[1] - z[0]), "#c9c5bd", 3);
   }
 
   // see-through panels: nothing but bars (guess 19 and 22)
-  const bars = (rc, list) => { const [u0, v0] = inRect(rc, 0, 0), [u1, v1] = inRect(rc, 1, 1); ctx.clearRect(u0 * n - 1, v0 * n - 1, (u1 - u0) * n + 2, (v1 - v0) * n + 2); for (const [a, b, c, d] of list) R(rc, tint.iron, a, b, c, d); };
+  const bars = (rc, list) => { const [u0, v0] = inRect(rc, 0, 0), [u1, v1] = inRect(rc, 1, 1); ctx.clearRect(u0 * n - 1, v0 * n - 1, (u1 - u0) * n + 2, (v1 - v0) * n + 2); for (const [a, b, c, d] of list) R2(rc, tint.iron, a, b, c, d); };
   const t = 14 / (bs * 1000);   // 14 mm bars
   bars(T.grate, [[0, 0, 1, t], [0, 1 - t, 1, 1], [0, 0, t, 1], [1 - t, 0, 1, 1], [0, 0.5 - t / 2, 0.38, 0.5 + t / 2], [0.62, 0.5 - t / 2, 1, 0.5 + t / 2], [0.5 - t / 2, 0, 0.5 + t / 2, 0.38], [0.5 - t / 2, 0.62, 0.5 + t / 2, 1]]);
   bars(T.rack, [[0, 0, 1, 0.05], [0, 0.95, 1, 1], [0, 0, 0.03, 1], [0.97, 0, 1, 1], ...[1, 2, 3, 4, 5, 6, 7].map((i) => [i / 8 - 0.01, 0, i / 8 + 0.01, 1])]);
-  R(T.rack, "#b9bdc2", 0, 0.48, 1, 0.52);
+  R2(T.rack, "#b9bdc2", 0, 0.48, 1, 0.52);
 }
 
 // ---------- Measuring, from the mesh alone ----------
 
-// The outline is measured with every door shut, so open doors are swung back first.
+// Pivot and outline are measured shut (map part 3), so open doors are swung back first. The door angle is read before that, from
+// the first oven door's tilt: degrees, not mm, so it is checked within 1 degree.
 export function measure(model) {
-  const { group, sideBySide } = model;
+  const { group } = model;
   const swung = group.children.filter((c) => c.name.endsWith("hinge"));
+  const out = {};
+  const set = (name, value, part) => (out[name] = { value: value * 1000, part });
+  const door = group.getObjectByName("oven door 1");
+  if (swung.length && door) {
+    group.updateMatrixWorld(true);
+    const up = new THREE.Vector3(0, 1, 0).transformDirection(door.matrixWorld);
+    out["door angle"] = { value: THREE.MathUtils.radToDeg(Math.acos(Math.min(1, Math.max(-1, up.y)))), part: "oven door 1, its tilt from upright, in degrees" };
+  }
   const was = swung.map((h) => h.rotation.x);
   swung.forEach((h) => (h.rotation.x = 0));
-  const all = box(group), out = {};
+  const all = box(group);
   const of = (name) => { const m = group.getObjectByName(name); return m ? box(m) : null; };
-  const set = (name, value, part) => (out[name] = { value: value * 1000, part });
-  set("width", all.max.x - all.min.x); set("height", all.max.y); set("depth", all.max.z - all.min.z);
+  set("width", all.max.x - all.min.x); set("depth", all.max.z - all.min.z);
+  // the spec: height is to the top of the backguard or the body; grates stand on the cooktop and aren't counted
+  set("height", Math.max(...["body", "backguard", "cooktop"].map(of).filter(Boolean).map((b) => b.max.y)), "body or backguard");
   const top = of("cooktop");
   set("cooktop height", top.max.y, "cooktop");
   // the edge round: how far the flat of the top stops short of the outside, at the right-hand side
   const bodyRight = Math.max(...points(group, (o) => o.name === "body").map((p) => p.x));
   set("edge round", bodyRight - Math.max(...points(group, (o) => o.name === "cooktop").map((p) => p.x)), "body");
-  for (const [size, mesh, axis] of [["oven door", "oven door 1", "y"], ["drawer", "drawer 1", "y"], ["oven window", "door window 1", "x"]]) {
+  for (const [size, mesh, axis] of [["oven door", "oven door 1", "y"], ["drawer", "drawer 1", "y"], ["window width", "door window 1", "x"]]) {
     const b = of(mesh);
     if (b) set(size, b.max[axis] - b.min[axis], mesh);
   }
-  const legs = of("legs");
-  if (legs) set("leg height", legs.max.y, "legs");
+  const leg = of("leg 1");
+  if (leg) set("leg height", leg.max.y, "leg 1");
   swung.forEach((h, i) => (h.rotation.x = was[i]));
   group.updateMatrixWorld(true);
   return out;
@@ -672,34 +704,35 @@ export function measure(model) {
 
 // ---------- The ranges ----------
 
-export function fits(spec, picks) {
-  const { sizes: s } = resolve(spec.facts, null, picks);
+// Given sizes at one corner of the ranges, on the object's own layout: toe kick, drawer, oven door, and the strip left at the top.
+export function fits(spec, given) {
+  const { sizes: s } = resolve(spec.facts, null, given);
   const problems = [];
-  const bgH = s.height - s["cooktop height"], r = s["edge round"];
-  if (bgH <= 0) problems.push(`the cooktop (${s["cooktop height"]}) is higher than the range (${s.height}): no backguard`);
-  else if (bgH < G.clock) problems.push(`the backguard is ${bgH.toFixed(0)} mm tall, too low for the ${G.clock} mm clock the tall backguard needs`);
-  if (2 * r > G.backguard) problems.push(`an edge round of ${r} mm can't go round a ${G.backguard} mm thick backguard (thickness guessed)`);
-  const doorW = s.width - 2 * Math.max(r, G.gap);
-  if (s["oven window"] > doorW) problems.push(`the window (${s["oven window"].toFixed(0)}) is wider than the door (${doorW.toFixed(0)})`);
-  const bodyD = s.depth - G.door - G.handleOff - G.bar;
-  const bs = Math.min(G.burnerMax, 0.85 * Math.min((s.width - 2 * r) / 2, (bodyD - G.backguard - r - 5) / 2));
+  const ct = s["cooktop height"], r = s["edge round"], bgH = s.height - ct;
+  if (bgH < R.knob) problems.push(`the backguard is ${bgH.toFixed(0)} mm tall, under a ${R.knob} mm knob`);
+  const strip = ct - R.toe - s["oven door"] - s.drawer - 3 * R.gap;
+  if (strip - Math.min(r, ct) < R.knob) problems.push(`the strip at the top of the front is ${strip.toFixed(0)} mm, ${(strip - r).toFixed(0)} mm under the edge round: no room for a ${R.knob} mm knob`);
+  if (s["oven door"] <= Math.max(s.drawer, strip)) problems.push("the oven door isn't the biggest panel on the front");
+  const doorW = s.width - 2 * Math.max(r, R.gap);
+  if (s["window width"] > doorW) problems.push(`the window (${s["window width"].toFixed(0)}) is wider than the door (${doorW.toFixed(0)})`);
+  if (s["window width"] > s["oven door"] * 2) problems.push("the window is more than twice as wide as it is tall");
+  const bodyD = s.depth - R.door - R.handleOff;
+  const bs = Math.min(G.burnerMax, 0.85 * Math.min((s.width - 2 * r) / 2, (bodyD - R.slab * s.depth - r - 5) / 2));
   if (bs < 120) problems.push(`burners come out ${bs.toFixed(0)} mm, under 120`);
-  const strip = (s["cooktop height"] - s["oven door"] - s.drawer) / 2;
-  if (strip - G.gap < r) problems.push(`the edge round (${r}) is bigger than the top strip (${strip.toFixed(0)})`);
   return problems;
 }
 
-// Named parts, by the layout's front line and the part phrases; repeats numbered from the front left. A burner's grate is part of
-// the burner (the phrase: "burners ... with their grates"); a door's hinge part of the door; the oven inside part of the body.
+// Named parts, by the layout's front line and the part phrases; repeats numbered from the front left. A burner's grate or drip pan
+// is part of the burner (the phrase: "burners ... with their grates or drip pans"); a door's hinge part of the door; the oven inside
+// part of the body. The glass top is a piece the cooktop pick makes, so it takes the option's words (map part 3, agreed 2026-12-06).
 const PART_OF = (n) => {
   let m;
   if ((m = /^oven door (\d+)(?: hinge)?$/.exec(n))) return ["oven door", m[1]];
   if ((m = /^broiler door (\d+)$/.exec(n))) return ["broiler door", m[1]];
-  if ((m = /^(handle|door window|drawer|knob) (\d+)$/.exec(n))) return [m[1], m[2]];
-  if ((m = /^(?:burner|grate) (\d+)$/.exec(n))) return ["burner", m[1]];
-  if ((m = /^drip pan (\d+)$/.exec(n))) return ["burner", m[1]];   // "burners … with their grates or drip pans"
+  if ((m = /^(handle|door window|drawer|knob|leg) (\d+)$/.exec(n))) return [m[1], m[2]];
+  if ((m = /^(?:burner|grate|drip pan) (\d+)$/.exec(n))) return ["burner", m[1]];
   if ((m = /^rack (\d+)$/.exec(n))) return ["oven rack", m[1]];
-  if (n === "glass top") return "cooktop";   // a piece the cooktop pick makes: named by the pick
+  if (n === "glass top") return "a smooth glass top";
   if (n === "cavity") return "body";
   return n;
 };

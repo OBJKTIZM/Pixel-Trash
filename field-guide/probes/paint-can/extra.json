@@ -1,153 +1,123 @@
 {
   "counts": {
     "gallon: sealed": {
-      "triangles": 316,
-      "box": {
-        "x": 178.8,
-        "y": 189.8,
-        "z": 183.7,
-        "centerX": 0,
-        "centerZ": 7.9
-      },
-      "parts": [
-        "body 204",
-        "lid 12",
-        "ears 32",
-        "bail 48",
-        "grip 20"
-      ]
-    },
-    "gallon: sealed, no grip": {
       "triangles": 308,
       "box": {
-        "x": 178.7,
+        "x": 178.8,
         "y": 189.8,
         "z": 168.9,
         "centerX": 0,
         "centerZ": 0.4
       },
       "parts": [
-        "body 204",
+        "body 36",
+        "bottom seam 48",
+        "top seam 96",
+        "band 24",
         "lid 12",
-        "ears 32",
+        "ear left 16",
+        "ear right 16",
         "bail 60"
       ]
     },
-    "gallon: sealed, bail at the back": {
+    "gallon: sealed, grip": {
       "triangles": 316,
       "box": {
-        "x": 178.8,
+        "x": 178.9,
         "y": 189.8,
         "z": 183.7,
         "centerX": 0,
-        "centerZ": -7.9
+        "centerZ": 7.8
       },
       "parts": [
-        "body 204",
+        "body 36",
+        "bottom seam 48",
+        "top seam 96",
+        "band 24",
         "lid 12",
-        "ears 32",
+        "ear left 16",
+        "ear right 16",
         "bail 48",
         "grip 20"
       ]
     },
-    "gallon: opened, lid gone": {
+    "gallon: sealed, grip and drips": {
+      "triangles": 316,
+      "box": {
+        "x": 178.9,
+        "y": 189.8,
+        "z": 183.7,
+        "centerX": 0,
+        "centerZ": 7.8
+      },
+      "parts": [
+        "body 36",
+        "bottom seam 48",
+        "top seam 96",
+        "band 24",
+        "lid 12",
+        "ear left 16",
+        "ear right 16",
+        "bail 48",
+        "grip 20"
+      ]
+    },
+    "gallon: opened": {
+      "triangles": 332,
+      "box": {
+        "x": 178.8,
+        "y": 189.8,
+        "z": 168.9,
+        "centerX": 0,
+        "centerZ": 0.4
+      },
+      "parts": [
+        "body 72",
+        "bottom seam 48",
+        "top seam 96",
+        "band 24",
+        "ear left 16",
+        "ear right 16",
+        "bail 60"
+      ]
+    },
+    "gallon: opened, grip": {
       "triangles": 340,
       "box": {
-        "x": 178.8,
+        "x": 178.9,
         "y": 189.8,
         "z": 183.7,
         "centerX": 0,
-        "centerZ": 7.9
+        "centerZ": 7.8
       },
       "parts": [
-        "body 240",
-        "ears 32",
+        "body 72",
+        "bottom seam 48",
+        "top seam 96",
+        "band 24",
+        "ear left 16",
+        "ear right 16",
         "bail 48",
         "grip 20"
-      ]
-    },
-    "gallon: opened, lid beside": {
-      "triangles": 388,
-      "box": {
-        "x": 345.5,
-        "y": 189.8,
-        "z": 183.7,
-        "centerX": 83.3,
-        "centerZ": 7.9
-      },
-      "parts": [
-        "body 240",
-        "ears 32",
-        "bail 48",
-        "grip 20",
-        "loose lid 48"
-      ]
-    },
-    "gallon: opened, lid beside, groove modeled": {
-      "triangles": 460,
-      "box": {
-        "x": 345.5,
-        "y": 189.8,
-        "z": 183.7,
-        "centerX": 83.3,
-        "centerZ": 7.9
-      },
-      "parts": [
-        "body 240",
-        "ears 32",
-        "bail 48",
-        "grip 20",
-        "loose lid 120"
-      ]
-    },
-    "gallon: opened, lid beside, inside wall at the body": {
-      "triangles": 436,
-      "box": {
-        "x": 345.5,
-        "y": 189.8,
-        "z": 183.7,
-        "centerX": 83.3,
-        "centerZ": 7.9
-      },
-      "parts": [
-        "body 288",
-        "ears 32",
-        "bail 48",
-        "grip 20",
-        "loose lid 48"
-      ]
-    },
-    "gallon: opened, lid beside, both": {
-      "triangles": 508,
-      "box": {
-        "x": 345.5,
-        "y": 189.8,
-        "z": 183.7,
-        "centerX": 83.3,
-        "centerZ": 7.9
-      },
-      "parts": [
-        "body 288",
-        "ears 32",
-        "bail 48",
-        "grip 20",
-        "loose lid 120"
       ]
     },
     "gallon: opened, paint halfway": {
-      "triangles": 340,
+      "triangles": 332,
       "box": {
         "x": 178.8,
         "y": 189.8,
-        "z": 183.7,
+        "z": 168.9,
         "centerX": 0,
-        "centerZ": 7.9
+        "centerZ": 0.4
       },
       "parts": [
-        "body 240",
-        "ears 32",
-        "bail 48",
-        "grip 20"
+        "body 72",
+        "bottom seam 48",
+        "top seam 96",
+        "band 24",
+        "ear left 16",
+        "ear right 16",
+        "bail 60"
       ]
     },
     "quart: sealed": {
@@ -160,11 +130,14 @@
         "centerZ": 0
       },
       "parts": [
-        "body 204",
+        "body 36",
+        "bottom seam 48",
+        "top seam 96",
+        "band 24",
         "lid 12"
       ]
     },
-    "quart: sealed, no grip": {
+    "quart: sealed, grip": {
       "triangles": 216,
       "box": {
         "x": 108,
@@ -174,11 +147,14 @@
         "centerZ": 0
       },
       "parts": [
-        "body 204",
+        "body 36",
+        "bottom seam 48",
+        "top seam 96",
+        "band 24",
         "lid 12"
       ]
     },
-    "quart: sealed, bail at the back": {
+    "quart: sealed, grip and drips": {
       "triangles": 216,
       "box": {
         "x": 108,
@@ -188,11 +164,14 @@
         "centerZ": 0
       },
       "parts": [
-        "body 204",
+        "body 36",
+        "bottom seam 48",
+        "top seam 96",
+        "band 24",
         "lid 12"
       ]
     },
-    "quart: opened, lid gone": {
+    "quart: opened": {
       "triangles": 240,
       "box": {
         "x": 108,
@@ -202,63 +181,26 @@
         "centerZ": 0
       },
       "parts": [
-        "body 240"
+        "body 72",
+        "bottom seam 48",
+        "top seam 96",
+        "band 24"
       ]
     },
-    "quart: opened, lid beside": {
-      "triangles": 288,
+    "quart: opened, grip": {
+      "triangles": 240,
       "box": {
-        "x": 224,
+        "x": 108,
         "y": 122,
-        "z": 124.5,
-        "centerX": 58,
-        "centerZ": 8.2
+        "z": 108,
+        "centerX": 0,
+        "centerZ": 0
       },
       "parts": [
-        "body 240",
-        "loose lid 48"
-      ]
-    },
-    "quart: opened, lid beside, groove modeled": {
-      "triangles": 360,
-      "box": {
-        "x": 224,
-        "y": 122,
-        "z": 124.5,
-        "centerX": 58,
-        "centerZ": 8.2
-      },
-      "parts": [
-        "body 240",
-        "loose lid 120"
-      ]
-    },
-    "quart: opened, lid beside, inside wall at the body": {
-      "triangles": 336,
-      "box": {
-        "x": 224,
-        "y": 122,
-        "z": 124.5,
-        "centerX": 58,
-        "centerZ": 8.2
-      },
-      "parts": [
-        "body 288",
-        "loose lid 48"
-      ]
-    },
-    "quart: opened, lid beside, both": {
-      "triangles": 408,
-      "box": {
-        "x": 224,
-        "y": 122,
-        "z": 124.5,
-        "centerX": 58,
-        "centerZ": 8.2
-      },
-      "parts": [
-        "body 288",
-        "loose lid 120"
+        "body 72",
+        "bottom seam 48",
+        "top seam 96",
+        "band 24"
       ]
     },
     "quart: opened, paint halfway": {
@@ -271,50 +213,48 @@
         "centerZ": 0
       },
       "parts": [
-        "body 240"
+        "body 72",
+        "bottom seam 48",
+        "top seam 96",
+        "band 24"
       ]
     }
   },
-  "finishSame": true,
+  "finishSame": false,
   "layouts": {
     "gallon crushed against whole sealed": {
-      "triangles": 532,
-      "both": 10258,
+      "triangles": 524,
+      "both": 10027,
       "onlyWhole": 442,
-      "onlyDamaged": 2493
+      "onlyDamaged": 2493,
+      "inBrokenSpot": 0
     },
     "gallon crushed against whole opened": {
-      "triangles": 532,
-      "both": 12751,
+      "triangles": 524,
+      "both": 12520,
       "onlyWhole": 0,
-      "onlyDamaged": 0
+      "onlyDamaged": 0,
+      "inBrokenSpot": 0
     },
     "quart crushed against whole sealed": {
       "triangles": 432,
       "both": 9919,
       "onlyWhole": 442,
-      "onlyDamaged": 2493
+      "onlyDamaged": 2493,
+      "inBrokenSpot": 0
     },
     "quart crushed against whole opened": {
       "triangles": 432,
       "both": 12412,
       "onlyWhole": 0,
-      "onlyDamaged": 0
+      "onlyDamaged": 0,
+      "inBrokenSpot": 0
     }
   },
   "ranges": {
-    "tested": 1024,
-    "broken": 384,
-    "problems": {
-      "the lid is wider than the space inside the top seam": {
-        "corners": 256,
-        "example": "the lid (60.8 mm) is wider than the space inside the top seam (59.0 mm)"
-      },
-      "the grip is longer than the can is wide": {
-        "corners": 256,
-        "example": "the grip (100 mm) is longer than the can is wide (65 mm)"
-      }
-    }
+    "tested": 4096,
+    "broken": 0,
+    "problems": {}
   },
   "resolved": {
     "gallon": {
@@ -325,7 +265,8 @@
       "fixed": [
         "ears",
         "top seam",
-        "bottom seam"
+        "bottom seam",
+        "band"
       ],
       "switches": [
         "grip",
@@ -333,17 +274,20 @@
       ],
       "sizes": {
         "diameter": 168,
-        "seam width": 2,
         "seam height": 3,
         "lid below seam": 2,
-        "ear width": 22,
-        "ear depth": 6,
+        "lid groove depth": 6,
         "bail wire": 3,
-        "grip length": 76,
-        "grip diameter": 19,
         "height": 189.83999999999997,
+        "seam width": 2.016,
         "lid diameter": 157.08,
-        "opening diameter": 141.12
+        "opening diameter": 141.12,
+        "ear width": 21.84,
+        "ear height": 18.48,
+        "ear depth": 6.047999999999999,
+        "bail drop": 84,
+        "grip length": 75.60000000000001,
+        "grip diameter": 18.984
       }
     },
     "quart": {
@@ -352,37 +296,44 @@
       ],
       "fixed": [
         "top seam",
-        "bottom seam"
+        "bottom seam",
+        "band"
       ],
       "switches": [
-        "grip",
         "drips"
       ],
       "sizes": {
         "diameter": 108,
-        "seam width": 2,
         "seam height": 3,
         "lid below seam": 2,
-        "ear width": 22,
-        "ear depth": 6,
+        "lid groove depth": 6,
         "bail wire": 3,
-        "grip length": 76,
-        "grip diameter": 19,
         "height": 122.03999999999999,
+        "seam width": 1.296,
         "lid diameter": 100.98,
-        "opening diameter": 90.72
+        "opening diameter": 90.72,
+        "ear width": 14.040000000000001,
+        "ear height": 11.88,
+        "ear depth": 3.888,
+        "bail drop": 54,
+        "grip length": 48.6,
+        "grip diameter": 12.204
       }
     }
   },
-  "budgetFromSharedTool": 1,
+  "budgetFromSharedTool": 2,
   "exception": {
     "triangles": [
       100,
       400
-    ]
+    ],
+    "hero angle": {
+      "turn": 20,
+      "tilt": 60
+    }
   },
   "quartNear": {
-    "pixelsTall": 273.3,
+    "pixelsTall": 282.3,
     "distance": 0.6,
     "judgedAt": 0.6
   },
