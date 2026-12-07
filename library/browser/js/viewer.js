@@ -595,18 +595,21 @@ function partAt(e) {
 // Lit parts are drawn over again, in the page's ink, faint: a copy of each mesh's shape in the root, beside
 // the model, so the model itself (and an export of it) is never touched.
 let lit = { pointed: null, chosen: null, shownOn: null, marks: [] };
-const LIT = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 });
+// The tint that lights a part goes against its surface, not the page: dark over a light piece (a white fridge),
+// light over a dark one (a black tire), so it shows by day and by night alike
+const litMaterial = shade => new THREE.MeshBasicMaterial({ color: shade, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 });
+const LIT = { dark: litMaterial(0x000000), light: litMaterial(0xffffff) };
 function lightPart() {
   lit.marks.forEach(mark => mark.removeFromParent());
   lit.marks = [];
   const name = lit.pointed ?? lit.shownOn ?? lit.chosen;
   if (!model || model.lineup || name == null) return wake();
-  LIT.color.set(inkColor());
-  LIT.opacity = lit.pointed != null ? .26 : .16;
+  LIT.dark.opacity = lit.pointed != null ? .3 : .2;
+  LIT.light.opacity = lit.pointed != null ? .4 : .28;
   model.object.updateMatrixWorld(true);
   for (const mesh of model.meshes) {
     if (partOf(mesh) !== name) continue;
-    const mark = new THREE.Mesh(mesh.geometry, LIT);
+    const mark = new THREE.Mesh(mesh.geometry, lightnessOf(mesh) > .45 ? LIT.dark : LIT.light);
     mark.matrixAutoUpdate = false;
     mark.matrix.copy(mesh.matrixWorld);
     mark.renderOrder = 2;
@@ -616,16 +619,30 @@ function lightPart() {
   wake();
 }
 
-// The page's ink as a color three.js reads: --ink is light-dark(...), so it is resolved by an element
-function inkColor() {
-  if (!host) return '#111';
-  const probe = document.createElement('span');
-  probe.style.color = 'var(--ink)';
-  host.append(probe);
-  const color = getComputedStyle(probe).color;
-  probe.remove();
-  const [r, g, b] = (color.match(/[\d.]+/g) || [17, 17, 17]).map(Number);
-  return new THREE.Color(r / 255, g / 255, b / 255);
+// How light a piece looks, 0 to 1: its material's color, times its color texture's average where it has one
+const averages = new WeakMap();
+function lightnessOf(mesh) {
+  const material = Array.isArray(mesh.material) ? mesh.material[0] : mesh.material;
+  if (!material?.color) return .5;
+  let { r, g, b } = material.color;
+  const image = material.map?.image;
+  if (image && (image.width || image.videoWidth)) {
+    if (!averages.has(image)) {
+      let average = [1, 1, 1];
+      try {
+        const canvas = Object.assign(document.createElement('canvas'), { width: 8, height: 8 });
+        const context = canvas.getContext('2d', { willReadFrequently: true });
+        context.drawImage(image, 0, 0, 8, 8);
+        const data = context.getImageData(0, 0, 8, 8).data, sum = [0, 0, 0];
+        for (let i = 0; i < data.length; i += 4) for (let c = 0; c < 3; c++) sum[c] += data[i + c] / 255;
+        average = sum.map(value => value / 64);
+      } catch {}
+      averages.set(image, average);
+    }
+    const [ar, ag, ab] = averages.get(image);
+    r *= ar; g *= ag; b *= ab;
+  }
+  return .2126 * r + .7152 * g + .0722 * b;
 }
 
 // The part picked, lit faintly while nothing is pointed at; null for none.
