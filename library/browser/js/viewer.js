@@ -230,7 +230,8 @@ export const markedParts = () => {
   model?.object.traverse(piece => {
     if (!piece.userData.marker || piece.userData.part == null) return;
     const part = piece.userData.part, on = piece.userData.on ?? null, own = piece.name || part;
-    const name = on != null || own === part ? part : own.endsWith(' ' + part) ? `${own.slice(0, -part.length - 1)} on ${part}` : own;
+    // Its own name: the part's, unless that is only the part it is printed on (a valve's wheel), then the marker's
+    const name = on != null && part !== on ? part : own === part ? part : own.endsWith(' ' + part) ? `${own.slice(0, -part.length - 1)} on ${part}` : own;
     found.set(name, { name, part, on });
   });
   return [...found.values()];

@@ -22,6 +22,7 @@ function changesOf(object) {
   const shape = shapeOf(object), changes = {};
   for (const part of ['sizes', 'picks', 'switches', 'curves']) if (Object.keys(shape?.[part] || {}).length) changes[part] = shape[part];
   if (shape?.step) changes.step = shape.step;
+  if (shape?.step && shape.skip?.length) changes.skip = shape.skip;
   if (Object.keys(state.tints[object.id] || {}).length) changes.tints = state.tints[object.id];
   return Object.keys(changes).length ? changes : null;
 }
@@ -63,6 +64,7 @@ async function settingFor(object, version) {
     changed: changesOf(object) ?? {},    // what was moved off the variant's own
     tints: tintsOf(object),              // each zone's, as chosen, else its default
     outline: { curves: shapeOf(object)?.curves ?? {} },   // a curve's middle dragged on the model; points dragged are sizes, above
+    triangleSkip: version.damage ? [] : shapeOf(object)?.skip ?? [],   // the up steps over the top it left out
     triangleStep: version.damage ? 0 : shapeOf(object)?.step ?? 0,   // the triangle slider’s step on the build’s ladder: 0 as built, and always on a damaged model
   };
 }

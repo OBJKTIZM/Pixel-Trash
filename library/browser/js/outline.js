@@ -53,7 +53,8 @@ function mark() {
     const element = viewer.outlineDot(point.id);
     if (!element) continue;
     const found = known?.object === state.object ? known.points.get(point.id) : null;
-    const ranged = found ? found.sizes.filter(size => movable(size) && lineWay(found, size.move)) : [];   // as a drag would use them
+    const ranged = found ? found.sizes.filter(size => movable(size) && lineWay(found, size.move))   // as a drag would use them
+      .sort((a, b) => reach(b) - reach(a)) : [];   // named by how far each can move it
     const free = ranged.length || found?.curveMoves;
     element.classList.toggle('held', !!found && !free);
     element.classList.toggle('waiting', !found);
@@ -80,6 +81,9 @@ function screenStep(point, metres) {
 
 // The share a held point follows, if any: a size with no range of its own, moved by its parent
 const follower = found => found.sizes.find(size => !size.range && lineWay(found, size.move));
+
+// How far a size can move a point, across its whole range
+const reach = size => Math.hypot(...size.move) * (size.range[1] - size.range[0]);
 
 // A size a drag can change: one with a range that has room (a range of 1.0 to 1.0 has none)
 const movable = size => size.range && size.range[1] > size.range[0];

@@ -258,7 +258,8 @@ const shareText = (def, value) => `${value == null ? '—' : round(value)}, ${de
 const stepWords = step => (step ? `step ${step > 0 ? '+' : '−'}${Math.abs(step)}` : 'as built');
 // The steps offered: those that change something and stay under the range's top. The bottom of a range is a
 // guide, not a rule, so a step may go under it, marked so (shared lists, "Triangle steps", agreed 2026-12-06).
-const offeredOf = (steps, range) => steps.filter(each => (each.changes && !(each.over ?? each.triangles > range.hi)) || each.step === 0);
+// A step the build skips (an up step over the top) is never offered; the others are built with their own skip list.
+const offeredOf = (steps, range) => steps.filter(each => !each.skipped && ((each.changes && !(each.over ?? each.triangles > range.hi)) || each.step === 0));
 let stepsAsked = 0;
 
 export function showTriangles() {
@@ -344,6 +345,8 @@ function onStepInput(input) {
   const was = shape.step ?? 0;
   if (on.step) shape.step = on.step;
   else delete shape.step;
+  if (on.step && on.skip?.length) shape.skip = on.skip;
+  else delete shape.skip;
   markStep(card, on, alongOf(...card.scale));
   if (on.step === was) return;
   refresh();

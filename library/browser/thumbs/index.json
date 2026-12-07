@@ -3,51 +3,51 @@
   "objects": {
     "beer_bottle": {
       "file": "beer-bottle_longneck-12-oz.webp",
-      "from": "c1bc6d399eec"
+      "from": "345fc595a243"
     },
     "bottle_cap": {
       "file": "bottle-cap_26-mm.webp",
-      "from": "14fdd6721423"
+      "from": "bf46d6413324"
     },
     "cardboard_box": {
       "file": "cardboard-box_medium-moving-box.webp",
-      "from": "c4bdd98dfb31"
+      "from": "4ff8f9bdfc15"
     },
     "drink_can": {
       "file": "drink-can_standard-12-oz.webp",
-      "from": "0ff6a643a15f"
+      "from": "e3cf46a58271"
     },
     "filled_trash_bag": {
       "file": "filled-trash-bag_kitchen-bag-13-gal.webp",
-      "from": "5c332efd073e"
+      "from": "fc4272531099"
     },
     "hand_truck": {
       "file": "hand-truck_standard-50-in.webp",
-      "from": "ab36cce84d99"
+      "from": "9475b12d9fa6"
     },
     "lawn_chair": {
       "file": "lawn-chair_classic.webp",
-      "from": "e57b2ff83ad7"
+      "from": "6e240f98ad5f"
     },
     "paint_can": {
       "file": "paint-can_gallon.webp",
-      "from": "be3075f57719"
+      "from": "1d6e57f9849e"
     },
     "range": {
       "file": "range_freestanding-30-inch.webp",
-      "from": "53b568ec2f3e"
+      "from": "2614bca08bc1"
     },
     "refrigerator": {
       "file": "refrigerator_top-freezer.webp",
-      "from": "b18b1e27abb3"
+      "from": "2e81b352b735"
     },
     "sandbag": {
       "file": "sandbag_woven-plastic-bag.webp",
-      "from": "0f4f5efbf39f"
+      "from": "b9ce21645c38"
     },
     "shopping_cart": {
       "file": "shopping-cart_standard-cart.webp",
-      "from": "8146f045684b"
+      "from": "705f7a261bf1"
     }
   }
 }

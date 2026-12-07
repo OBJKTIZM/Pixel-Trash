@@ -72,6 +72,7 @@ export const takesSizes = probe => !!probe;
 //   tints     {zone: color word}, chosen in the Texture tab, for a build that reads the spec's tints
 //   curves    {point id: {out, up}}, a spun profile's curve middles dragged on the model (the outline tools)
 //   step      a whole number, the triangle slider's step on the build's ladder: 0 as built, -1 one down, +1 one up
+//   skip      the up steps the chosen step leaves out, each one that would pass the range's top (the probes' triangleSteps)
 // Each holds only what was changed. Every probe reads the first three (field-guide/probes/README.md, 2026-12-04); a
 // few options are taken but change nothing, where the probe never modeled them. Tints are written like picks
 // (format 7), and the one build that reads them so far looks for them among the picks, so a tint goes in both,
@@ -82,6 +83,7 @@ const changesOf = (shape, tints, pickNames) => {
   const changes = {};
   for (const part of ['sizes', 'picks', 'switches', 'curves']) if (shape?.[part] && Object.keys(shape[part]).length) changes[part] = shape[part];
   if (shape?.step) changes.step = shape.step;
+  if (shape?.step && shape.skip?.length) changes.skip = shape.skip;   // the up steps over the top that this step leaves out
   if (tints && Object.keys(tints).length) {
     changes.tints = tints;
     const asPicks = Object.fromEntries(Object.entries(tints).filter(([zone]) => !pickNames.includes(zone)));
@@ -187,7 +189,7 @@ export async function stepsOf(object, version = state.version, shape = null) {
   const options = buildOptions(probe, object, version, shape);
   if (options.missing) return null;
   const { variant, state: chosen, damage, changes } = options;
-  const { step, ...rest } = changes || {};
+  const { step, skip, ...rest } = changes || {};
   const given = { variant, state: chosen, damage, ...rest };
   const key = `${probe.name}:${JSON.stringify(given)}`;
   if (!ladders.has(key)) {
