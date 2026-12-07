@@ -1,6 +1,6 @@
 # Probe: Shopping cart, third round
 
-- **Spec:** `library/docs/specs/shopping-cart.md`, status "draft 0.5, 2026-12-06", format 7
+- **Spec:** `library/docs/specs/shopping-cart.md`, status "draft 0.6, 2026-12-06", format 7. See the quick check at the end; the rest of this report is on draft 0.5.
 - **Spec commit:** `f3ce093` (draft 0.4), repo at `0e3e90c`. Draft 0.5 and a change to the template are in the working tree, not yet committed; the probe built from them as they stand. The probe tools had this round's own change, not yet committed: a model under its triangle range's bottom passes, marked under.
 - **Why:** a re-probe on the revision that answered the second round. The back gate now owns the basket's back top wire and swings up and in on a hinge rod above the rim. The caster plates are as wide as the tube, the tube is a share of the width, and the shares were reset so carts nest at every corner.
 - **Built:** 4 variants × seat folded and seat open (8 models), 12 pick builds, and "bent" and "snapped" on all 4. Each whole model at every step of its ladder. In `extra.mjs`: rows of three nested carts, with real triangles tested between every pair, on every variant with the rack on and off, and at 64 range corners. Probed 2026-12-06.
@@ -194,3 +194,29 @@ Suggestions for the owner; the probe changed nothing in the library.
 5. The summary line's "N in range" counts the first variant only.
 6. The range ends check calls a problem new when only its millimetres differ from the anchor's, so ends that only shift the anchor's problem count as broken.
 7. `resolve()` drops a variant's `tints`; each build reads them from the spec itself.
+
+## Quick check on draft 0.6 (2026-12-06)
+
+Rebuilt what 0.6 changed: each gate in a nest rests on what is under it (no fixed swing), the fork-wide caster plate, the coin lock's new height, and "just" at 5 mm. Then re-ran `run.mjs` and `extra.mjs`. Spec commit `47c87ed`.
+
+| Change | Landed? |
+|---|---|
+| In a row, a gate swings until it rests on the grip ahead, or the ad panel behind it | Yes. It always rests on the grip: 100.5° on the standard cart (compact 101.9°, large 100.8°, European 100.2°), 99° to 104.5° over 64 corners. The ad panel sits lower and never holds it. |
+| At the front of a row, the gate lies back down on the next basket's side rims | Lies down at 85.7° (85.6° to 85.8° over the corners), but not on the next basket's rims (finding 1) |
+| Rows of three, every pair tested with real triangles | Clear on all 4 variants with the rack on and off, and at all 64 corners (was failing on every variant) |
+| Caster plate as wide as its fork | Yes: 43.7 mm plate, 43.7 mm fork (standard). Guess 13a is settled. |
+| Ad panel 8 mm thick; the length comment says it passes the length | Yes: 8.0 thick, 1,016 mm overall against a length of 1,008. Guess 25 is settled. |
+| Width comment names the bends | Yes: the bends (598), the handle (590.6) and the back forks (619.2) all pass 579 |
+| Grip at least 5 mm clear of the hinge rod, edge to edge | 17.2 mm (17.4 to 20.8 mm on the other variants), at least 7.6 mm over 128 corners. The grip is 4.7 mm behind the rod, middle to middle. |
+| Hinge rise to the rod's middle; the rod joins the uprights at their middles | Yes: 50.8 mm. Guess 32 is settled. |
+| European: the coin lock's bottom 25 mm above the rod's middle | 25.0 mm; the lock is 27 mm tall and 40 mm deep. It clears its own swung gate by 12.5 mm (resting on the cart ahead) and 26.2 mm (front of a row), at least 6.6 mm over 128 corners. |
+| A swiveling caster trails | Already so: it trails a quarter of its diameter, behind the stem |
+| The triangle range's top is a ceiling | Nothing to change: the ladder already stops below it |
+
+Summary: `shopping-cart: 8 models, range ends broken 0 of 14, triangles pass 8, 8 damaged, 12 pick builds (triangles pass 12), ranges broken 0 of 128, named parts pass 28 of 28, outline points pass 8 of 8, 30 points, 30 dragged, triangle steps pass 8 of 8, 910 to 1518 in 6 steps (4 in range), errors 0`. The ladder hasn't changed.
+
+**New**
+1. The front cart's gate is longer than the reach to the next basket's front. It ends 125 mm past it (114 to 175 mm on the other variants), so it lies on its own basket's side rims. They are level with the next basket's, so the angle is the same. But its basket is narrower there than the gate, so the gate's frame sticks out about 52 mm past each side (47 to 55 mm; `nested-back.png`). The spec could let it rest on whatever rims are under it, keep it inside the basket, or make it shorter.
+2. To rest on top of the grip ahead, the middle gate must be lifted over it: swinging up from hanging, it would meet the grip's underside first. That's fine for a still pile.
+
+**Guesses:** 13a, 25 and 32 are settled and dropped. 7 changes: "just" is the recipe's 5 mm, edge to edge (was 10), so the bumpers reach 5 mm past the front plates, and the rack's ends (22) and the leg holes (23a) are 5 mm off too. New 34: a gate resting on something sits 0.5 mm off it, so the triangle test can tell resting from crossing.

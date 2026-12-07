@@ -1,6 +1,6 @@
 # Probe: Hand truck, third round
 
-- **Spec:** `library/docs/specs/hand-truck.md`, status "draft 0.4, 2026-12-06", format 7
+- **Spec:** `library/docs/specs/hand-truck.md`, status "draft 0.5, 2026-12-06", format 7. See the quick check at the end; the rest of this report is on draft 0.4.
 - **Spec commit:** `f3ce093`, repo at `0e3e90c`. The spec, shared lists and map had no unsaved changes. The template had one (a variant's share given without a range is fixed on that variant); nothing in this spec uses it. The probe tools had this round's own change, not yet committed: a model under its triangle range's bottom passes, marked under.
 - **Why:** a re-probe on the revision made from the second round's findings: the convertible's wheels now start at 250 mm and its caster bar was laid out again, and the strap, ratchet, stair glide and wheel guard sizes are given. The tube frame recipe now gives the grip's length and the tire's section.
 - **Built:** 4 variants (5 models: the convertible stands upright or lies back as a cart), 9 pick builds, and "bent" and "deflated" on all 4. Each whole model at every step of its ladder. Probed 2026-12-06.
@@ -200,3 +200,30 @@ Suggestions for the owner; the probe changed nothing in the library.
 4. No check looks for parts that pass through each other. The probe found the casters in the rails by working it out. A test of each named part's box against the others, leaving out the joins the recipe allows, would catch it.
 5. `sheet-damaged.png` shows only the first damage; deflated needs the extra shots.
 6. The summary line's "N in range" counts the first variant only.
+
+## Quick check on draft 0.5 (2026-12-06)
+
+Rebuilt on spec commit `47c87ed`: the casters' plates, arms and trail, the ratchet's place, and the newly agreed "just" (5 mm), rule 5's stages and the triangle ceiling. Every view, then the extra shots.
+
+| Change | Landed? |
+|---|---|
+| Caster plate no wider than its fork; arms out so the plates just clear the rails | Yes. Plate 43.8 mm (was 89). Folded, plate to rail 5.0 mm at the defaults and at all 128 corners (all 128 failed last round). |
+| Narrow tires: a folded caster may stand past the wheels | Measured: 20.3 mm inside the wheels' outer face at the defaults. With 41 mm tires it stands out 2.7 mm at the default tube (0.3 to 5.5 from the thinnest tube to the thickest); it stops standing out at about 44 mm (46 at the thickest tube). 32 of 128 corners, all with 41 mm tires. |
+| Casters trail as if pushed nose plate first, and keep that turn folded | Yes. Lying back, the wheel trails 31.75 mm behind its stem toward the handle. Folded, it keeps that turn on the arm. |
+| "A tube's thickness below" is edge to edge | Yes. The top strap is 25 mm under the cross tube. |
+| Ratchet on the belt's front, just right of middle from the front, 90 × 60 × 30 | Yes. 90 × 60 × 30, its left edge 5 mm right of the middle (+X). |
+| "Just" is about 5 mm edge to edge (agreed) | Yes. Wheels 5.0 mm behind the rails, rails 5 mm inside the wheels (convertible rails 370 apart), straps and cross tube 5.0 mm off the plate and bend. Lying level still holds at every corner: arms 76 to 137 mm (83 at the default), the rest of the truck 19 to 32 mm off the ground. |
+| Rule 5: four, three, two, one piece (agreed) | The tire shoulders: two pieces as built, down to one bevel and hard, up to three, then four |
+| A range's top is a ceiling (agreed) | Nothing to change. The appliance stops at 2,004 of 3,000. |
+| Shared caster: plate no wider than its fork; a still swiveling caster trails (proposed) | Built so |
+
+`hand-truck: 5 models, range ends broken 0 of 14, triangles pass 5, 8 damaged, 9 pick builds (triangles pass 9), ranges broken 0 of 128, named parts pass 22 of 22, outline points pass 5 of 5, 23 points, 23 dragged, triangle steps pass 5 of 5, 560 to 1336 in 9 steps (8 in range), errors 0`
+
+**The ladder:** standard and tall 560, 656, 752, 824, **824**, 984, 1,112, 1,240, 1,336. Convertible 812, 1,004, 1,100, 1,172, **1,172**, 1,396, 1,524 *over, skipped*, 1,652 *over, skipped*, 1,492: it now loses both shoulder steps up. Appliance 768, 896, 1,024, 1,144, **1,156**, 1,476, 1,668, 1,860, 2,004. None under.
+
+**New:**
+1. With tires under about 45 mm, the folded casters make the truck up to 11 mm wider than its width across the wheels (`fits` measures it and doesn't fail it). No check sees this, because the range test only builds the first variant. The spec could say whether the folded casters count in the width.
+2. The spec's arms, "about 80 to 140, about 87 at the default", now come out 76 to 137 and 83, since "just" went from 10 to 5 mm.
+3. The tube frame recipe's table still gives the caster's top plate as 0.7 of its diameter across, against the proposed shared-lists line.
+
+**Guesses:** dropped 4 and 9 (the recipe's "just"), 9a (edge to edge), 17 (which way the casters trail), 18 (the cross tube, by "just"), 20 (the ratchet). Changed 17a: the plate is as wide as the fork and runs from the stem over the fork's bars; how far it runs along the wheel isn't given. No new guesses.

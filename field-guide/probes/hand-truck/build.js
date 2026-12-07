@@ -1,4 +1,4 @@
-// Probe: hand truck, third round. Builds every variant, state and two damages from spec.json (draft 0.4, format 7), and measures
+// Probe: hand truck, third round and its quick check on draft 0.5. Builds every variant, state and two damages from spec.json (format 7), and measures
 // them back. Built only from the spec, the shared lists, the map (parts 3 and 6), the template and the tube frame recipe page.
 // Each "guess N" is explained in report.md; step guesses are marked "step guess:".
 import { THREE, mm, resolve, rangeOf, spin, finish, points, canvasTexture, nameParts, pathPoints, detailAt, marker } from "../tools/probe.js";
@@ -23,7 +23,8 @@ export const ladder = {
   ],
   up: [
     { rule: 6, what: "the wheels and casters get the class's top count of sides", set: { wheelSides: "top" } },
-    { rule: 5, what: "the pneumatic tires' shoulders get four pieces", set: { shoulder: 1 } },
+    { rule: 5, what: "the pneumatic tires' shoulders get three pieces", set: { shoulder: 1 } },
+    { rule: 5, what: "the pneumatic tires' shoulders get four pieces", set: { shoulder: 2 } },
     { rule: 2, what: "each bend of the rails and handle, and each cross strap's bow, gets a ring each side of its middle", set: { bends: "more", bowRings: 7 } },
   ],
 };
@@ -193,7 +194,7 @@ function rounded(path, R, bends) {
 
 // ---------- The layout ----------
 
-const GAP = 10;          // guess 4: "just behind" the rails, "just inside" the wheels and "just outside" the rails: 10 mm
+const GAP = 5;           // the recipe (agreed): "just" in a tube frame is about 5 mm, edge to edge
 const GRIP = 120;        // the recipe: a grip sleeve is 120 mm long, from the tube's end
 const CASTER = 127;      // the shared caster's default (shared lists)
 
@@ -211,15 +212,16 @@ function plan(s, { aluminum = false } = {}) {
   const gripR = 1.2 * (t / 2);                     // the recipe: a grip is a fifth thicker than its tube
   const yb = s["bend height"], bow = s["strap bow"];
   const handleBack = wheelBack + t;                // the layout: every handle ends a tube short of the wheels' backs. guess 5: to its outside
-  // The caster bar (the convertible). The layout: its cross tube against the back of the rails just below the bend, its arms just
-  // outside the rails. guess 18: "just below the bend" is one tube, the bend height to the cross tube's middle, as guess 9 reads "just".
-  const pivotY = yb - t, pivotZ = railBack - (t / 2) * HEX;   // the 6-sided cross tube has its flats front and back, so it touches there
-  const armX = railOuter + GAP + t / 2;            // guess 4: "just outside the rails", 10 mm from the rail's outer side to the arm's
+  // The caster bar (the convertible). The layout: its cross tube against the back of the rails just below the bend, its arms outside
+  // the rails, the casters' plates just clear of them. "Just below the bend": the cross tube's top edge 5 mm under the bend height.
+  const pivotY = yb - GAP - t / 2, pivotZ = railBack - (t / 2) * HEX;   // the 6-sided cross tube has its flats front and back, so it touches there
+  // The spec: each caster's top plate is no wider than its fork (two flat bars either side of a wheel a quarter of its diameter wide).
+  const plateHalf = CASTER / 8 + 1 + barT;         // guess 17a: the plate exactly as wide as the fork, the fork's bars 1 mm off the wheel
+  const armX = railOuter + GAP + plateHalf;        // the plates just clear of the rails: 5 mm from the rail's outer side to the plate's edge
   const casterTall = 1.3 * CASTER;                 // the shared lists and recipe: ground to the caster's top plate
   // The spec: lying back, the arms are as long as it takes the casters to meet the ground where the main wheels do: the wheel diameter
   // and the gap, less half a tube (to the cross tube's middle) and the caster's height. The top plate sits on the arm's end.
   const arm = pivotZ - wheelBack - casterTall;
-  const plateHalf = 0.35 * CASTER;                 // the recipe: the caster's top plate is 0.7 of its diameter across
   return { H, W, R, tw, t, npw, npd, hz, plateT, barT, depth, front, railFront, zr, railBack, axle, wheelBack, railOuter, rx, wx, gripR, yb, bow, handleBack, pivotY, pivotZ, armX, casterTall, arm, plateHalf };
 }
 
@@ -297,13 +299,13 @@ function buildModel(spec, { variant, state, damage = null, sizes: given = {}, pi
   for (const [name, g, path] of built.geos) { add(name, g); if (path) framed(name, path.filter((_, i) => !(bent && path[i].y === mm(yk)))); }
 
   // Cross straps, by the pick. The layout: spread evenly from just above the nose plate to just below the bend, each bowing back at
-  // its middle by the strap bow. guess 9: "just" is one tube width, from the plate's top and below the bend, to each strap's middle.
-  // The convertible's own layout line stops them "a tube's thickness below the caster bar's cross tube". guess 9a: a tube's gap from
-  // the cross tube's underside to the top strap's top edge.
+  // its middle by the strap bow. "Just" (the recipe): 5 mm edge to edge, from the plate's top to the bottom strap's bottom edge, and
+  // from the top strap's top edge to the bend height. The convertible's own layout line stops them "a tube's thickness below the caster
+  // bar's cross tube, edge to edge": a tube's gap from the cross tube's underside to the top strap's top edge.
   const bowAt = (k) => bow * (1 - k * k);
   const across = { 3: [-1, 0, 1], 5: [-1, -0.5, 0, 0.5, 1], 7: [-1, -0.5, -0.25, 0, 0.25, 0.5, 1] };
-  const strapTop = r.fixed.includes("caster bar") ? q.pivotY - t / 2 - t - t / 2 : yb - t;
-  const strapY = Array.from({ length: strapCount }, (_, i) => plateT + t + ((strapTop - plateT - t) * i) / (strapCount - 1));
+  const strapTop = r.fixed.includes("caster bar") ? q.pivotY - t / 2 - t - t / 2 : yb - GAP - t / 2, strapLow = plateT + GAP + t / 2;
+  const strapY = Array.from({ length: strapCount }, (_, i) => strapLow + ((strapTop - strapLow) * i) / (strapCount - 1));
   const zs = railBack - barT / 2;
   if (r.fixed.includes("cross straps")) strapY.forEach((y, i) => {
     const line = (ks) => ks.map((k) => at(k * rx, y, zs - bowAt(k)));
@@ -328,8 +330,8 @@ function buildModel(spec, { variant, state, damage = null, sizes: given = {}, pi
   // width. guess 12: the side walls; a pneumatic one narrows to 0.64 of its width at the hub, a solid one's are straight. Rule 5 steps
   // the shoulders.
   const hr = 0.4 * R;
-  const level = THREE.MathUtils.clamp((pneumatic ? 2 : 1) + (detail.shoulder ?? 0), 0, pneumatic ? 3 : 1);   // 0 hard, 1 bevel, 2 two pieces, 3 four
-  const pieces = [0, 1, 2, 4][level];
+  const level = THREE.MathUtils.clamp((pneumatic ? 2 : 1) + (detail.shoulder ?? 0), 0, pneumatic ? 4 : 1);   // rule 5's stages: 0 hard, 1 bevel, 2, 3, 4 pieces
+  const pieces = level;
   const rs = pneumatic ? 0.35 * tw : 0.1 * tw, h = tw / 2, inner = pneumatic ? 0.32 * tw : h;
   const shoulder = (sx) => {   // from the side wall to the tread, on the −x side (sx = -1) or +x side (sx = 1)
     if (!pieces) return [[R, sx * h]];
@@ -378,9 +380,9 @@ function buildModel(spec, { variant, state, damage = null, sizes: given = {}, pi
 
   // The caster bar and casters (the convertible). The parts: a cross tube with an arm fixed to each end, turning in lugs on the back of
   // the rails; a swiveling shared caster on the end of each arm, in line with it. The layout: the cross tube against the back of the
-  // rails just below the bend, the arms just outside the rails; upright, the arms hang down beside the rails; lying back, swung out by
-  // the caster bar swing so the arms stand straight off the rails, long enough that the casters hold the rails level. guess 18 and
-  // guess 4 place the cross tube and the arms (in plan).
+  // rails just below the bend, its arms outside the rails, the casters' plates just clear of them; upright, the arms hang down beside
+  // the rails; lying back, swung out by the caster bar swing so the arms stand straight off the rails, long enough that the casters
+  // hold the rails level. The plan places the cross tube and the arms by the recipe's "just" (5 mm).
   const lying = /lying/.test(state);
   const swing = lying ? s["caster bar swing"] ?? 90 : 0;   // degrees: 0 hanging down beside the rails, 90 straight off their back
   const casterInfo = {};
@@ -403,10 +405,10 @@ function buildModel(spec, { variant, state, damage = null, sizes: given = {}, pi
     }
     if (r.loose.includes("caster")) for (const [name, x] of [["left", -armX], ["right", armX]]) {
       // Built pointing down from its top plate, then turned with the arm: the recipe's caster, a quarter of its diameter wide,
-      // 1.3 diameters from the ground to the top plate, the plate 0.7 diameters across, a swiveling wheel trailing a quarter of its
-      // diameter behind its stem. The stem is the arm's line (the spec: "in line with it"). guess 17: lying back it trails toward the handle,
-      // so it faces straight ahead, the nose plate's way (the recipe: casters are built facing straight ahead); folded, it keeps that
-      // turn on its arm, its wheel behind the stem. guess 17a: plate and fork 5 mm, a 4 mm bevel on the wheel.
+      // 1.3 diameters from the ground to the top plate, a swiveling wheel trailing a quarter of its diameter behind its stem. The spec:
+      // the plate no wider than its fork; the stem on the arm's line ("in line with it"); on a still model it faces as if last pushed nose
+      // plate first, its wheel trailing toward the handle, and keeps that turn when folded (on its arm, its wheel behind the stem).
+      // guess 17a: plate and fork 5 mm, a 4 mm bevel on the wheel; the plate as wide as the fork, running from the stem over the fork's bars.
       const wr = CASTER / 2, half = CASTER / 8, tall = q.casterTall, b = level === 0 ? 0 : 4, trail = CASTER / 4;
       const prof = b ? [[0, -half], [wr - b, -half], [wr, -half + b], [wr, half - b], [wr - b, half], [0, half]] : [[0, -half], [wr, -half], [wr, half], [0, half]];
       // the faces print the hub's disc (polar, shrunk with more sides like the main wheels'), the tread the tire strip, so a step up
@@ -415,7 +417,7 @@ function buildModel(spec, { variant, state, damage = null, sizes: given = {}, pi
       const wheel = merge([spunX(m2(prof.slice(0, 2)), sides, hubUV, c0), spunX(m2(prof.slice(1, n - 1)), sides, { rect: T.casterTire }, c0), spunX(m2(prof.slice(n - 2)), sides, hubUV, c0)]);
       const forkH = tall - wr + 15 - 5;
       const fork = merge([
-        slab(mm(2 * q.plateHalf), mm(5), mm(2 * q.plateHalf), at(0, -2.5, 0), T.casterMetal),
+        slab(mm(2 * q.plateHalf), mm(5), mm(trail + t), at(0, -2.5, (t / 2 - trail - t / 2) / 2), T.casterMetal),
         ...[-1, 1].map((k) => slab(mm(barT), mm(forkH), mm(t), at(k * (half + 1 + barT / 2), -5 - forkH / 2, -trail), T.casterMetal)),
       ]);
       const place = (g) => { g.rotateX(a); g.translate(mm(x), mm(end[0]), mm(end[1])); return g; };
@@ -424,10 +426,10 @@ function buildModel(spec, { variant, state, damage = null, sizes: given = {}, pi
   }
 
   // The appliance strap. The spec: a belt 50 mm wide and 3 thick straight across the front of the rails at half the height, its
-  // ratchet a box 90 mm long, 60 wide and 30 deep just right of the middle. guess 20: "right" as seen from the front (+X), its middle a
-  // third of the way out to the rail; the box lies along the belt, 60 up the truck and 30 out from the belt.
+  // ratchet a box on the belt's front, 90 mm along the belt, 60 across it and 30 out from it, just right of the middle as seen from the
+  // front (+X: the front is +Z). "Just" (the recipe): its left edge 5 mm right of the middle.
   if (r.fixed.includes("strap")) {
-    const y = 0.5 * H, z = zr + hz + 1.5, w = rx + t / 2, ratchetAt = at(rx * 0.35, y, z + 1.5 + 15);
+    const y = 0.5 * H, z = zr + hz + 1.5, w = rx + t / 2, ratchetAt = at(GAP + 45, y, z + 1.5 + 15);
     add("strap", sweep([at(-w, y, z), at(w, y, z)], bar(mm(50), mm(3)), Y, T.belt));
     // step guess: the ratchet, a 90 mm box on a 1.5 m truck, counts as a small part for rule 1
     if (detail.smallParts === false) markers.push(["ratchet", ratchetAt, "strap"]);
@@ -564,11 +566,20 @@ export function measure(model) {
     if (/lying/.test(model.state)) out["caster bar swing"] = { value: angle, part: "degrees, from hanging down beside the rails" };
     else out["caster bar, folded"] = { value: 0, part: `${angle.toFixed(1)} degrees` };
     out["caster bar arm"] = { value: 0, part: `${model.casterInfo.arm.toFixed(1)} mm from the cross tube's middle to the caster's top plate` };
-    // Folded, how far each caster's top plate reaches in past its rail's outer side, where the two overlap up and down and front to back
-    // (the rail is straight below the bend, so its foot gives its sides)
-    const fork = of(/^caster fork left$/), railL = of(/^rail/).filter((p) => p.x < 0 && p.y < 30);
-    const into = max(fork, "y") < q.yb && max(fork, "z") > min(railL, "z") && min(fork, "z") < max(railL, "z") ? max(fork, "x") - min(railL, "x") : 0;
-    out["caster plate in the rail"] = { value: 0, part: into > 0 ? `${into.toFixed(1)} mm` : "clear" };
+    // Folded: the gap from each caster's plate and fork to its rail's outer side (negative: into it), where the two overlap up and down
+    // and front to back (the rail is straight below the bend, so its foot gives its sides); and how far the caster stands past the
+    // wheels' outer face (negative: inside it)
+    if (!/lying/.test(model.state)) {
+      const clear = [];
+      for (const [side, sx] of [["left", -1], ["right", 1]]) {
+        const fork = of(new RegExp(`^caster fork ${side}$`)), rail = of(/^rail/).filter((p) => sx * p.x > 0 && p.y < 30);
+        const meet = max(fork, "y") < q.yb && max(fork, "z") > min(rail, "z") && min(fork, "z") < max(rail, "z");
+        clear.push(meet ? (sx < 0 ? min(rail, "x") - max(fork, "x") : min(fork, "x") - max(rail, "x")) : Infinity);
+      }
+      out["caster plate to the rail, folded"] = { value: 0, part: `${Math.min(...clear).toFixed(1)} mm` };
+      const casters = of(/^caster (fork )?(left|right)$/);
+      out["caster past the wheels, folded"] = { value: 0, part: `${Math.max(max(casters, "x") - max(tires, "x"), min(tires, "x") - min(casters, "x")).toFixed(1)} mm` };
+    }
   }
   const ratchet = of(/^ratchet$/);
   if (ratchet.length) out["ratchet, worked out"] = { value: 0, part: `${span(ratchet, "x").toFixed(1)} × ${span(ratchet, "y").toFixed(1)} × ${span(ratchet, "z").toFixed(1)} mm (long × wide × deep)` };
@@ -602,6 +613,7 @@ export function fits(spec, given) {
     if (Math.hypot(rise, reach) - 2 * q.t < GRIP) problems.push("no room for a grip on the handle's run after the bend");
     if (fixed.includes("caster bar") && q.arm < 0) problems.push(`lying back, the shared casters stand ${(-q.arm).toFixed(0)} mm too tall for the rails to lie level: the wheels are too small`);
     if (fixed.includes("caster bar") && loose.includes("caster") && q.armX - q.plateHalf < q.railOuter) problems.push("folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail");
+    // The spec's Open line: with the narrowest tires a folded caster may stand a few mm past the wheels' outer face. Measured, not failed.
   };
   check(null);
   for (const [v, block] of Object.entries(spec.facts.variants || {})) if ((block["fixed details"] || []).some((p) => p.startsWith("caster bar"))) check(v);

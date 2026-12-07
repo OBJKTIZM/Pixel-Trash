@@ -1,19 +1,13 @@
 {
   "ends": {
     "variant": "standard cart",
-    "anchor": [
-      "nesting, three in a row: the next cart's swung gate meets this handle grip (4.6 mm)",
-      "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (3.5 mm)"
-    ],
+    "anchor": [],
     "list": [
       {
         "size": "length",
         "end": "low",
         "value": 800,
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (15.3 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (14.2 mm)"
-        ],
+        "problems": [],
         "triangles": 1246,
         "trianglesPass": true
       },
@@ -29,10 +23,7 @@
         "size": "width",
         "end": "low",
         "value": 450,
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (4.2 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (3.7 mm)"
-        ],
+        "problems": [],
         "triangles": 1246,
         "trianglesPass": true
       },
@@ -40,9 +31,7 @@
         "size": "width",
         "end": "high",
         "value": 620,
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (4.7 mm)"
-        ],
+        "problems": [],
         "triangles": 1246,
         "trianglesPass": true
       },
@@ -50,10 +39,7 @@
         "size": "height",
         "end": "low",
         "value": 950,
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (1.3 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (0.2 mm)"
-        ],
+        "problems": [],
         "triangles": 1246,
         "trianglesPass": true
       },
@@ -61,10 +47,7 @@
         "size": "height",
         "end": "high",
         "value": 1110,
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (9.3 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (8.2 mm)"
-        ],
+        "problems": [],
         "triangles": 1246,
         "trianglesPass": true
       },
@@ -88,10 +71,7 @@
         "size": "tube",
         "end": "low",
         "value": 20.27,
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (4.3 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (3.6 mm)"
-        ],
+        "problems": [],
         "triangles": 1246,
         "trianglesPass": true
       },
@@ -99,9 +79,7 @@
         "size": "tube",
         "end": "high",
         "value": 27.21,
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (4.8 mm)"
-        ],
+        "problems": [],
         "triangles": 1246,
         "trianglesPass": true
       },
@@ -125,10 +103,7 @@
         "size": "rim wire",
         "end": "low",
         "value": 7,
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (4.1 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (3.0 mm)"
-        ],
+        "problems": [],
         "triangles": 1246,
         "trianglesPass": true
       },
@@ -136,28 +111,6 @@
         "size": "rim wire",
         "end": "high",
         "value": 10,
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (5.6 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (4.5 mm)"
-        ],
-        "triangles": 1246,
-        "trianglesPass": true
-      },
-      {
-        "size": "gate swing",
-        "end": "low",
-        "value": 95,
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (29.9 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (28.1 mm)"
-        ],
-        "triangles": 1246,
-        "trianglesPass": true
-      },
-      {
-        "size": "gate swing",
-        "end": "high",
-        "value": 105,
         "problems": [],
         "triangles": 1246,
         "trianglesPass": true
@@ -195,7 +148,7 @@
       },
       "front": {
         "x": 0,
-        "z": 306.79,
+        "z": 307.01,
         "pass": true
       },
       "sizes": {
@@ -220,7 +173,7 @@
           },
           {
             "name": "overall width",
-            "info": "619.3 mm, the widest point"
+            "info": "619.2 mm, the widest point"
           },
           {
             "name": "height",
@@ -313,6 +266,14 @@
             "part": "rim top to the hinge rod's middle"
           },
           {
+            "name": "grip over the hinge rod",
+            "info": "17.2 mm edge to edge; the grip 4.7 mm behind the rod, middle to middle"
+          },
+          {
+            "name": "caster plate",
+            "info": "43.7 mm across; the fork 43.7 mm across its outsides"
+          },
+          {
             "name": "wire",
             "want": 5,
             "got": 5,
@@ -338,15 +299,14 @@
           },
           {
             "name": "ad panel",
-            "info": "135.3 by 74.2 mm; 24.9 mm over the rim"
+            "info": "135.3 by 74.2 mm, 8.0 thick; 24.9 mm over the rim"
           },
           {
-            "name": "nest step, gate swing",
+            "name": "nest step, gate rest",
             "info": "not on one model: see fits() and extra.mjs"
           }
         ],
         "notMeasured": [
-          "gate swing",
           "seat swing",
           "nest step"
         ]
@@ -441,7 +401,7 @@
       },
       "front": {
         "x": 0,
-        "z": 306.79,
+        "z": 307.01,
         "pass": true
       },
       "sizes": {
@@ -466,7 +426,7 @@
           },
           {
             "name": "overall width",
-            "info": "619.3 mm, the widest point"
+            "info": "619.2 mm, the widest point"
           },
           {
             "name": "height",
@@ -559,6 +519,14 @@
             "part": "rim top to the hinge rod's middle"
           },
           {
+            "name": "grip over the hinge rod",
+            "info": "17.2 mm edge to edge; the grip 4.7 mm behind the rod, middle to middle"
+          },
+          {
+            "name": "caster plate",
+            "info": "43.7 mm across; the fork 43.7 mm across its outsides"
+          },
+          {
             "name": "wire",
             "want": 5,
             "got": 5,
@@ -587,15 +555,14 @@
           },
           {
             "name": "ad panel",
-            "info": "135.3 by 74.2 mm; 24.9 mm over the rim"
+            "info": "135.3 by 74.2 mm, 8.0 thick; 24.9 mm over the rim"
           },
           {
-            "name": "nest step, gate swing",
+            "name": "nest step, gate rest",
             "info": "not on one model: see fits() and extra.mjs"
           }
         ],
         "notMeasured": [
-          "gate swing",
           "nest step"
         ]
       },
@@ -689,7 +656,7 @@
       },
       "front": {
         "x": 0,
-        "z": 306.79,
+        "z": 307.01,
         "pass": true
       },
       "sizes": {
@@ -714,7 +681,7 @@
           },
           {
             "name": "overall width",
-            "info": "619.3 mm, the widest point"
+            "info": "619.2 mm, the widest point"
           },
           {
             "name": "height",
@@ -807,6 +774,14 @@
             "part": "rim top to the hinge rod's middle"
           },
           {
+            "name": "grip over the hinge rod",
+            "info": "17.2 mm edge to edge; the grip 4.7 mm behind the rod, middle to middle"
+          },
+          {
+            "name": "caster plate",
+            "info": "43.7 mm across; the fork 43.7 mm across its outsides"
+          },
+          {
             "name": "wire",
             "want": 5,
             "got": 5,
@@ -832,15 +807,14 @@
           },
           {
             "name": "ad panel",
-            "info": "135.3 by 74.2 mm; 24.9 mm over the rim"
+            "info": "135.3 by 74.2 mm, 8.0 thick; 24.9 mm over the rim"
           },
           {
-            "name": "nest step, gate swing",
+            "name": "nest step, gate rest",
             "info": "not on one model: see fits() and extra.mjs"
           }
         ],
         "notMeasured": [
-          "gate swing",
           "seat swing",
           "nest step"
         ]
@@ -935,7 +909,7 @@
       },
       "front": {
         "x": 0,
-        "z": 306.79,
+        "z": 307.01,
         "pass": true
       },
       "sizes": {
@@ -960,7 +934,7 @@
           },
           {
             "name": "overall width",
-            "info": "619.3 mm, the widest point"
+            "info": "619.2 mm, the widest point"
           },
           {
             "name": "height",
@@ -1053,6 +1027,14 @@
             "part": "rim top to the hinge rod's middle"
           },
           {
+            "name": "grip over the hinge rod",
+            "info": "17.2 mm edge to edge; the grip 4.7 mm behind the rod, middle to middle"
+          },
+          {
+            "name": "caster plate",
+            "info": "43.7 mm across; the fork 43.7 mm across its outsides"
+          },
+          {
             "name": "wire",
             "want": 5,
             "got": 5,
@@ -1081,15 +1063,14 @@
           },
           {
             "name": "ad panel",
-            "info": "135.3 by 74.2 mm; 24.9 mm over the rim"
+            "info": "135.3 by 74.2 mm, 8.0 thick; 24.9 mm over the rim"
           },
           {
-            "name": "nest step, gate swing",
+            "name": "nest step, gate rest",
             "info": "not on one model: see fits() and extra.mjs"
           }
         ],
         "notMeasured": [
-          "gate swing",
           "nest step"
         ]
       },
@@ -1183,7 +1164,7 @@
       },
       "front": {
         "x": 0,
-        "z": 306.79,
+        "z": 307.01,
         "pass": true
       },
       "sizes": {
@@ -1208,7 +1189,7 @@
           },
           {
             "name": "overall width",
-            "info": "619.3 mm, the widest point"
+            "info": "619.2 mm, the widest point"
           },
           {
             "name": "height",
@@ -1301,6 +1282,14 @@
             "part": "rim top to the hinge rod's middle"
           },
           {
+            "name": "grip over the hinge rod",
+            "info": "17.2 mm edge to edge; the grip 4.7 mm behind the rod, middle to middle"
+          },
+          {
+            "name": "caster plate",
+            "info": "43.7 mm across; the fork 43.7 mm across its outsides"
+          },
+          {
             "name": "wire",
             "want": 5,
             "got": 5,
@@ -1326,15 +1315,14 @@
           },
           {
             "name": "ad panel",
-            "info": "135.3 by 74.2 mm; 24.9 mm over the rim"
+            "info": "135.3 by 74.2 mm, 8.0 thick; 24.9 mm over the rim"
           },
           {
-            "name": "nest step, gate swing",
+            "name": "nest step, gate rest",
             "info": "not on one model: see fits() and extra.mjs"
           }
         ],
         "notMeasured": [
-          "gate swing",
           "seat swing",
           "nest step"
         ]
@@ -1429,7 +1417,7 @@
       },
       "front": {
         "x": 0,
-        "z": 306.79,
+        "z": 307.01,
         "pass": true
       },
       "sizes": {
@@ -1454,7 +1442,7 @@
           },
           {
             "name": "overall width",
-            "info": "619.3 mm, the widest point"
+            "info": "619.2 mm, the widest point"
           },
           {
             "name": "height",
@@ -1547,6 +1535,14 @@
             "part": "rim top to the hinge rod's middle"
           },
           {
+            "name": "grip over the hinge rod",
+            "info": "17.2 mm edge to edge; the grip 4.7 mm behind the rod, middle to middle"
+          },
+          {
+            "name": "caster plate",
+            "info": "43.7 mm across; the fork 43.7 mm across its outsides"
+          },
+          {
             "name": "wire",
             "want": 5,
             "got": 5,
@@ -1575,15 +1571,14 @@
           },
           {
             "name": "ad panel",
-            "info": "135.3 by 74.2 mm; 24.9 mm over the rim"
+            "info": "135.3 by 74.2 mm, 8.0 thick; 24.9 mm over the rim"
           },
           {
-            "name": "nest step, gate swing",
+            "name": "nest step, gate rest",
             "info": "not on one model: see fits() and extra.mjs"
           }
         ],
         "notMeasured": [
-          "gate swing",
           "nest step"
         ]
       },
@@ -1677,7 +1672,7 @@
       },
       "front": {
         "x": 0,
-        "z": 306.79,
+        "z": 307.01,
         "pass": true
       },
       "sizes": {
@@ -1702,7 +1697,7 @@
           },
           {
             "name": "overall width",
-            "info": "619.3 mm, the widest point"
+            "info": "619.2 mm, the widest point"
           },
           {
             "name": "height",
@@ -1795,6 +1790,14 @@
             "part": "rim top to the hinge rod's middle"
           },
           {
+            "name": "grip over the hinge rod",
+            "info": "17.2 mm edge to edge; the grip 4.7 mm behind the rod, middle to middle"
+          },
+          {
+            "name": "caster plate",
+            "info": "43.7 mm across; the fork 43.7 mm across its outsides"
+          },
+          {
             "name": "wire",
             "want": 5,
             "got": 5,
@@ -1820,15 +1823,14 @@
           },
           {
             "name": "ad panel",
-            "info": "135.3 by 74.2 mm; 24.9 mm over the rim"
+            "info": "135.3 by 74.2 mm, 8.0 thick; 24.9 mm over the rim"
           },
           {
-            "name": "nest step, gate swing",
+            "name": "nest step, gate rest",
             "info": "not on one model: see fits() and extra.mjs"
           }
         ],
         "notMeasured": [
-          "gate swing",
           "seat swing",
           "nest step"
         ]
@@ -1923,7 +1925,7 @@
       },
       "front": {
         "x": 0,
-        "z": 306.79,
+        "z": 307.01,
         "pass": true
       },
       "sizes": {
@@ -1948,7 +1950,7 @@
           },
           {
             "name": "overall width",
-            "info": "619.3 mm, the widest point"
+            "info": "619.2 mm, the widest point"
           },
           {
             "name": "height",
@@ -2041,6 +2043,14 @@
             "part": "rim top to the hinge rod's middle"
           },
           {
+            "name": "grip over the hinge rod",
+            "info": "17.2 mm edge to edge; the grip 4.7 mm behind the rod, middle to middle"
+          },
+          {
+            "name": "caster plate",
+            "info": "43.7 mm across; the fork 43.7 mm across its outsides"
+          },
+          {
             "name": "wire",
             "want": 5,
             "got": 5,
@@ -2069,15 +2079,14 @@
           },
           {
             "name": "ad panel",
-            "info": "135.3 by 74.2 mm; 24.9 mm over the rim"
+            "info": "135.3 by 74.2 mm, 8.0 thick; 24.9 mm over the rim"
           },
           {
-            "name": "nest step, gate swing",
+            "name": "nest step, gate rest",
             "info": "not on one model: see fits() and extra.mjs"
           }
         ],
         "notMeasured": [
-          "gate swing",
           "nest step"
         ]
       },
@@ -2171,7 +2180,7 @@
       },
       "front": {
         "x": 0,
-        "z": 306.79,
+        "z": 307.01,
         "pass": true
       },
       "sizes": {
@@ -2196,7 +2205,7 @@
           },
           {
             "name": "overall width",
-            "info": "619.3 mm, the widest point"
+            "info": "619.2 mm, the widest point"
           },
           {
             "name": "height",
@@ -2289,6 +2298,14 @@
             "part": "rim top to the hinge rod's middle"
           },
           {
+            "name": "grip over the hinge rod",
+            "info": "17.2 mm edge to edge; the grip 4.7 mm behind the rod, middle to middle"
+          },
+          {
+            "name": "caster plate",
+            "info": "43.7 mm across; the fork 43.7 mm across its outsides"
+          },
+          {
             "name": "wire",
             "want": 5,
             "got": 5,
@@ -2314,15 +2331,14 @@
           },
           {
             "name": "ad panel",
-            "info": "135.3 by 74.2 mm; 24.9 mm over the rim"
+            "info": "135.3 by 74.2 mm, 8.0 thick; 24.9 mm over the rim"
           },
           {
-            "name": "nest step, gate swing",
+            "name": "nest step, gate rest",
             "info": "not on one model: see fits() and extra.mjs"
           }
         ],
         "notMeasured": [
-          "gate swing",
           "seat swing",
           "nest step"
         ]
@@ -2417,7 +2433,7 @@
       },
       "front": {
         "x": 0,
-        "z": 306.79,
+        "z": 307.01,
         "pass": true
       },
       "sizes": {
@@ -2442,7 +2458,7 @@
           },
           {
             "name": "overall width",
-            "info": "619.3 mm, the widest point"
+            "info": "619.2 mm, the widest point"
           },
           {
             "name": "height",
@@ -2535,6 +2551,14 @@
             "part": "rim top to the hinge rod's middle"
           },
           {
+            "name": "grip over the hinge rod",
+            "info": "17.2 mm edge to edge; the grip 4.7 mm behind the rod, middle to middle"
+          },
+          {
+            "name": "caster plate",
+            "info": "43.7 mm across; the fork 43.7 mm across its outsides"
+          },
+          {
             "name": "wire",
             "want": 5,
             "got": 5,
@@ -2563,15 +2587,14 @@
           },
           {
             "name": "ad panel",
-            "info": "135.3 by 74.2 mm; 24.9 mm over the rim"
+            "info": "135.3 by 74.2 mm, 8.0 thick; 24.9 mm over the rim"
           },
           {
-            "name": "nest step, gate swing",
+            "name": "nest step, gate rest",
             "info": "not on one model: see fits() and extra.mjs"
           }
         ],
         "notMeasured": [
-          "gate swing",
           "nest step"
         ]
       },
@@ -2665,7 +2688,7 @@
       },
       "front": {
         "x": 0,
-        "z": 318.73,
+        "z": 318.94,
         "pass": true
       },
       "sizes": {
@@ -2686,7 +2709,7 @@
           },
           {
             "name": "overall width",
-            "info": "640.2 mm, the widest point"
+            "info": "640.1 mm, the widest point"
           },
           {
             "name": "height",
@@ -2779,6 +2802,14 @@
             "part": "rim top to the hinge rod's middle"
           },
           {
+            "name": "grip over the hinge rod",
+            "info": "17.4 mm edge to edge; the grip 5.1 mm behind the rod, middle to middle"
+          },
+          {
+            "name": "caster plate",
+            "info": "44.1 mm across; the fork 44.1 mm across its outsides"
+          },
+          {
             "name": "wire",
             "want": 5,
             "got": 5,
@@ -2810,19 +2841,22 @@
           },
           {
             "name": "coin lock top",
-            "info": "0.0 mm from the grip's top"
+            "info": "0.0 mm from the grip's top; 40.0 deep, 27.0 tall"
+          },
+          {
+            "name": "coin lock bottom",
+            "info": "25.0 mm above the hinge rod's middle"
           },
           {
             "name": "ad panel",
-            "info": "140.2 by 75.6 mm; -75.6 mm over the rim"
+            "info": "140.2 by 75.6 mm, 8.0 thick; -75.6 mm over the rim"
           },
           {
-            "name": "nest step, gate swing",
+            "name": "nest step, gate rest",
             "info": "not on one model: see fits() and extra.mjs"
           }
         ],
         "notMeasured": [
-          "gate swing",
           "seat swing",
           "nest step"
         ]
@@ -2919,7 +2953,7 @@
       },
       "front": {
         "x": 0,
-        "z": 318.73,
+        "z": 318.94,
         "pass": true
       },
       "sizes": {
@@ -2940,7 +2974,7 @@
           },
           {
             "name": "overall width",
-            "info": "640.2 mm, the widest point"
+            "info": "640.1 mm, the widest point"
           },
           {
             "name": "height",
@@ -3033,6 +3067,14 @@
             "part": "rim top to the hinge rod's middle"
           },
           {
+            "name": "grip over the hinge rod",
+            "info": "17.4 mm edge to edge; the grip 5.1 mm behind the rod, middle to middle"
+          },
+          {
+            "name": "caster plate",
+            "info": "44.1 mm across; the fork 44.1 mm across its outsides"
+          },
+          {
             "name": "wire",
             "want": 5,
             "got": 5,
@@ -3067,19 +3109,22 @@
           },
           {
             "name": "coin lock top",
-            "info": "0.0 mm from the grip's top"
+            "info": "0.0 mm from the grip's top; 40.0 deep, 27.0 tall"
+          },
+          {
+            "name": "coin lock bottom",
+            "info": "25.0 mm above the hinge rod's middle"
           },
           {
             "name": "ad panel",
-            "info": "140.2 by 75.6 mm; -75.6 mm over the rim"
+            "info": "140.2 by 75.6 mm, 8.0 thick; -75.6 mm over the rim"
           },
           {
-            "name": "nest step, gate swing",
+            "name": "nest step, gate rest",
             "info": "not on one model: see fits() and extra.mjs"
           }
         ],
         "notMeasured": [
-          "gate swing",
           "nest step"
         ]
       },
@@ -3148,14 +3193,14 @@
   ],
   "spec": {
     "file": "library/docs/specs/shopping-cart.md",
-    "status": "draft 0.5, 2026-12-06",
-    "specCommit": "f3ce093",
-    "head": "0e3e90c",
-    "specSaved": false,
+    "status": "draft 0.6, 2026-12-06",
+    "specCommit": "47c87ed",
+    "head": "47c87ed",
+    "specSaved": true,
     "sharedSaved": {
       "library/docs/shared-lists.md": true,
       "library/docs/map.md": true,
-      "library/docs/specs/template.md": false
+      "library/docs/specs/template.md": true
     }
   },
   "models": [
@@ -3187,7 +3232,7 @@
       },
       "front": {
         "x": 0,
-        "z": 306.79,
+        "z": 307.01,
         "pass": true
       },
       "sizes": {
@@ -3212,7 +3257,7 @@
           },
           {
             "name": "overall width",
-            "info": "619.3 mm, the widest point"
+            "info": "619.2 mm, the widest point"
           },
           {
             "name": "height",
@@ -3305,6 +3350,14 @@
             "part": "rim top to the hinge rod's middle"
           },
           {
+            "name": "grip over the hinge rod",
+            "info": "17.2 mm edge to edge; the grip 4.7 mm behind the rod, middle to middle"
+          },
+          {
+            "name": "caster plate",
+            "info": "43.7 mm across; the fork 43.7 mm across its outsides"
+          },
+          {
             "name": "wire",
             "want": 5,
             "got": 5,
@@ -3330,15 +3383,14 @@
           },
           {
             "name": "ad panel",
-            "info": "135.3 by 74.2 mm; 24.9 mm over the rim"
+            "info": "135.3 by 74.2 mm, 8.0 thick; 24.9 mm over the rim"
           },
           {
-            "name": "nest step, gate swing",
+            "name": "nest step, gate rest",
             "info": "not on one model: see fits() and extra.mjs"
           }
         ],
         "notMeasured": [
-          "gate swing",
           "seat swing",
           "nest step"
         ]
@@ -3414,10 +3466,10 @@
         "lost": [],
         "list": [
           "side tube left end 1: length, base front width (no range), tube",
-          "side tube left bend 1: wheelbase (no range), width, tube, length, base front width (no range), height",
+          "side tube left bend 1: wheelbase (no range), width, tube, length, base front width (no range)",
           "side tube left end 2: height, tube, length, handle width",
           "side tube right end 1: length, base front width (no range), tube",
-          "side tube right bend 1: wheelbase (no range), width, tube, length, base front width (no range), height",
+          "side tube right bend 1: wheelbase (no range), width, tube, length, base front width (no range)",
           "side tube right end 2: height, tube, length, handle width",
           "base front end 1: length, base front width (no range), tube",
           "base front end 2: length, base front width (no range), tube",
@@ -3609,7 +3661,7 @@
       },
       "front": {
         "x": 0,
-        "z": 306.79,
+        "z": 307.01,
         "pass": true
       },
       "sizes": {
@@ -3634,7 +3686,7 @@
           },
           {
             "name": "overall width",
-            "info": "619.3 mm, the widest point"
+            "info": "619.2 mm, the widest point"
           },
           {
             "name": "height",
@@ -3727,6 +3779,14 @@
             "part": "rim top to the hinge rod's middle"
           },
           {
+            "name": "grip over the hinge rod",
+            "info": "17.2 mm edge to edge; the grip 4.7 mm behind the rod, middle to middle"
+          },
+          {
+            "name": "caster plate",
+            "info": "43.7 mm across; the fork 43.7 mm across its outsides"
+          },
+          {
             "name": "wire",
             "want": 5,
             "got": 5,
@@ -3755,15 +3815,14 @@
           },
           {
             "name": "ad panel",
-            "info": "135.3 by 74.2 mm; 24.9 mm over the rim"
+            "info": "135.3 by 74.2 mm, 8.0 thick; 24.9 mm over the rim"
           },
           {
-            "name": "nest step, gate swing",
+            "name": "nest step, gate rest",
             "info": "not on one model: see fits() and extra.mjs"
           }
         ],
         "notMeasured": [
-          "gate swing",
           "nest step"
         ]
       },
@@ -3838,10 +3897,10 @@
         "lost": [],
         "list": [
           "side tube left end 1: length, base front width (no range), tube",
-          "side tube left bend 1: wheelbase (no range), width, tube, length, base front width (no range), height",
+          "side tube left bend 1: wheelbase (no range), width, tube, length, base front width (no range)",
           "side tube left end 2: height, tube, length, handle width",
           "side tube right end 1: length, base front width (no range), tube",
-          "side tube right bend 1: wheelbase (no range), width, tube, length, base front width (no range), height",
+          "side tube right bend 1: wheelbase (no range), width, tube, length, base front width (no range)",
           "side tube right end 2: height, tube, length, handle width",
           "base front end 1: length, base front width (no range), tube",
           "base front end 2: length, base front width (no range), tube",
@@ -4033,7 +4092,7 @@
       },
       "front": {
         "x": 0,
-        "z": 257.35,
+        "z": 257.58,
         "pass": true
       },
       "sizes": {
@@ -4149,6 +4208,14 @@
             "got": 48.5,
             "pass": true,
             "part": "rim top to the hinge rod's middle"
+          },
+          {
+            "name": "grip over the hinge rod",
+            "info": "20.0 mm edge to edge; the grip 3.6 mm behind the rod, middle to middle"
+          },
+          {
+            "name": "caster plate",
+            "info": "42.0 mm across; the fork 42.0 mm across its outsides"
           },
           {
             "name": "wire",
@@ -4176,15 +4243,14 @@
           },
           {
             "name": "ad panel",
-            "info": "110.4 by 74.3 mm; 20.6 mm over the rim"
+            "info": "110.4 by 74.3 mm, 8.0 thick; 20.6 mm over the rim"
           },
           {
-            "name": "nest step, gate swing",
+            "name": "nest step, gate rest",
             "info": "not on one model: see fits() and extra.mjs"
           }
         ],
         "notMeasured": [
-          "gate swing",
           "seat swing",
           "nest step"
         ]
@@ -4455,7 +4521,7 @@
       },
       "front": {
         "x": 0,
-        "z": 257.35,
+        "z": 257.58,
         "pass": true
       },
       "sizes": {
@@ -4573,6 +4639,14 @@
             "part": "rim top to the hinge rod's middle"
           },
           {
+            "name": "grip over the hinge rod",
+            "info": "20.0 mm edge to edge; the grip 3.6 mm behind the rod, middle to middle"
+          },
+          {
+            "name": "caster plate",
+            "info": "42.0 mm across; the fork 42.0 mm across its outsides"
+          },
+          {
             "name": "wire",
             "want": 5,
             "got": 5,
@@ -4601,15 +4675,14 @@
           },
           {
             "name": "ad panel",
-            "info": "110.4 by 74.3 mm; 20.6 mm over the rim"
+            "info": "110.4 by 74.3 mm, 8.0 thick; 20.6 mm over the rim"
           },
           {
-            "name": "nest step, gate swing",
+            "name": "nest step, gate rest",
             "info": "not on one model: see fits() and extra.mjs"
           }
         ],
         "notMeasured": [
-          "gate swing",
           "nest step"
         ]
       },
@@ -4879,7 +4952,7 @@
       },
       "front": {
         "x": 0,
-        "z": 322.61,
+        "z": 322.83,
         "pass": true
       },
       "sizes": {
@@ -4904,7 +4977,7 @@
           },
           {
             "name": "overall width",
-            "info": "630.9 mm, the widest point"
+            "info": "630.8 mm, the widest point"
           },
           {
             "name": "height",
@@ -4997,6 +5070,14 @@
             "part": "rim top to the hinge rod's middle"
           },
           {
+            "name": "grip over the hinge rod",
+            "info": "20.8 mm edge to edge; the grip 5.2 mm behind the rod, middle to middle"
+          },
+          {
+            "name": "caster plate",
+            "info": "43.9 mm across; the fork 43.9 mm across its outsides"
+          },
+          {
             "name": "wire",
             "want": 5,
             "got": 5,
@@ -5022,15 +5103,14 @@
           },
           {
             "name": "ad panel",
-            "info": "138.1 by 82.0 mm; 25.4 mm over the rim"
+            "info": "138.1 by 82.0 mm, 8.0 thick; 25.4 mm over the rim"
           },
           {
-            "name": "nest step, gate swing",
+            "name": "nest step, gate rest",
             "info": "not on one model: see fits() and extra.mjs"
           }
         ],
         "notMeasured": [
-          "gate swing",
           "seat swing",
           "nest step"
         ]
@@ -5301,7 +5381,7 @@
       },
       "front": {
         "x": 0,
-        "z": 322.61,
+        "z": 322.83,
         "pass": true
       },
       "sizes": {
@@ -5326,7 +5406,7 @@
           },
           {
             "name": "overall width",
-            "info": "630.9 mm, the widest point"
+            "info": "630.8 mm, the widest point"
           },
           {
             "name": "height",
@@ -5419,6 +5499,14 @@
             "part": "rim top to the hinge rod's middle"
           },
           {
+            "name": "grip over the hinge rod",
+            "info": "20.8 mm edge to edge; the grip 5.2 mm behind the rod, middle to middle"
+          },
+          {
+            "name": "caster plate",
+            "info": "43.9 mm across; the fork 43.9 mm across its outsides"
+          },
+          {
             "name": "wire",
             "want": 5,
             "got": 5,
@@ -5447,15 +5535,14 @@
           },
           {
             "name": "ad panel",
-            "info": "138.1 by 82.0 mm; 25.4 mm over the rim"
+            "info": "138.1 by 82.0 mm, 8.0 thick; 25.4 mm over the rim"
           },
           {
-            "name": "nest step, gate swing",
+            "name": "nest step, gate rest",
             "info": "not on one model: see fits() and extra.mjs"
           }
         ],
         "notMeasured": [
-          "gate swing",
           "nest step"
         ]
       },
@@ -5725,7 +5812,7 @@
       },
       "front": {
         "x": 0,
-        "z": 318.73,
+        "z": 318.94,
         "pass": true
       },
       "sizes": {
@@ -5746,7 +5833,7 @@
           },
           {
             "name": "overall width",
-            "info": "640.2 mm, the widest point"
+            "info": "640.1 mm, the widest point"
           },
           {
             "name": "height",
@@ -5839,6 +5926,14 @@
             "part": "rim top to the hinge rod's middle"
           },
           {
+            "name": "grip over the hinge rod",
+            "info": "17.4 mm edge to edge; the grip 5.1 mm behind the rod, middle to middle"
+          },
+          {
+            "name": "caster plate",
+            "info": "44.1 mm across; the fork 44.1 mm across its outsides"
+          },
+          {
             "name": "wire",
             "want": 5,
             "got": 5,
@@ -5870,19 +5965,22 @@
           },
           {
             "name": "coin lock top",
-            "info": "0.0 mm from the grip's top"
+            "info": "0.0 mm from the grip's top; 40.0 deep, 27.0 tall"
+          },
+          {
+            "name": "coin lock bottom",
+            "info": "25.0 mm above the hinge rod's middle"
           },
           {
             "name": "ad panel",
-            "info": "140.2 by 75.6 mm; -75.6 mm over the rim"
+            "info": "140.2 by 75.6 mm, 8.0 thick; -75.6 mm over the rim"
           },
           {
-            "name": "nest step, gate swing",
+            "name": "nest step, gate rest",
             "info": "not on one model: see fits() and extra.mjs"
           }
         ],
         "notMeasured": [
-          "gate swing",
           "seat swing",
           "nest step"
         ]
@@ -5981,8 +6079,8 @@
           "corner wire 3 end 2: rim wire, rim height (no range), basket length (no range), front width (no range), length, tube, gate hinge rise (no range), height, wheelbase (no range)",
           "corner wire 4 end 1: rim height (no range), basket length (no range), basket depth (no range), floor rise (no range), rim wire, front width (no range), length, tube, gate hinge rise (no range), height, wheelbase (no range)",
           "corner wire 4 end 2: rim wire, rim height (no range), basket length (no range), front width (no range), length, tube, gate hinge rise (no range), height, wheelbase (no range)",
-          "hinge rod end 1: rim height (no range), gate hinge rise (no range), tube, handle width, length, height, wheelbase (no range), width",
-          "hinge rod end 2: rim height (no range), gate hinge rise (no range), tube, handle width, length, height, wheelbase (no range), width",
+          "hinge rod end 1: rim height (no range), gate hinge rise (no range), tube, handle width, length, height, wheelbase (no range), width, base front width (no range)",
+          "hinge rod end 2: rim height (no range), gate hinge rise (no range), tube, handle width, length, height, wheelbase (no range), width, base front width (no range)",
           "back gate end 1: rim wire, rim height (no range), gate hinge rise (no range), basket width (no range), length, tube, height, wheelbase (no range)",
           "back gate bend 1: rim wire, rim height (no range), basket depth (no range), basket width (no range), length, tube, gate hinge rise (no range), height, wheelbase (no range)",
           "back gate bend 2: rim wire, rim height (no range), basket depth (no range), basket width (no range), length, tube, gate hinge rise (no range), height, wheelbase (no range)",
@@ -6158,7 +6256,7 @@
       },
       "front": {
         "x": 0,
-        "z": 318.73,
+        "z": 318.94,
         "pass": true
       },
       "sizes": {
@@ -6179,7 +6277,7 @@
           },
           {
             "name": "overall width",
-            "info": "640.2 mm, the widest point"
+            "info": "640.1 mm, the widest point"
           },
           {
             "name": "height",
@@ -6272,6 +6370,14 @@
             "part": "rim top to the hinge rod's middle"
           },
           {
+            "name": "grip over the hinge rod",
+            "info": "17.4 mm edge to edge; the grip 5.1 mm behind the rod, middle to middle"
+          },
+          {
+            "name": "caster plate",
+            "info": "44.1 mm across; the fork 44.1 mm across its outsides"
+          },
+          {
             "name": "wire",
             "want": 5,
             "got": 5,
@@ -6306,19 +6412,22 @@
           },
           {
             "name": "coin lock top",
-            "info": "0.0 mm from the grip's top"
+            "info": "0.0 mm from the grip's top; 40.0 deep, 27.0 tall"
+          },
+          {
+            "name": "coin lock bottom",
+            "info": "25.0 mm above the hinge rod's middle"
           },
           {
             "name": "ad panel",
-            "info": "140.2 by 75.6 mm; -75.6 mm over the rim"
+            "info": "140.2 by 75.6 mm, 8.0 thick; -75.6 mm over the rim"
           },
           {
-            "name": "nest step, gate swing",
+            "name": "nest step, gate rest",
             "info": "not on one model: see fits() and extra.mjs"
           }
         ],
         "notMeasured": [
-          "gate swing",
           "nest step"
         ]
       },
@@ -6416,8 +6525,8 @@
           "corner wire 3 end 2: rim wire, rim height (no range), basket length (no range), front width (no range), length, tube, gate hinge rise (no range), height, wheelbase (no range)",
           "corner wire 4 end 1: rim height (no range), basket length (no range), basket depth (no range), floor rise (no range), rim wire, front width (no range), length, tube, gate hinge rise (no range), height, wheelbase (no range)",
           "corner wire 4 end 2: rim wire, rim height (no range), basket length (no range), front width (no range), length, tube, gate hinge rise (no range), height, wheelbase (no range)",
-          "hinge rod end 1: rim height (no range), gate hinge rise (no range), tube, handle width, length, height, wheelbase (no range), width",
-          "hinge rod end 2: rim height (no range), gate hinge rise (no range), tube, handle width, length, height, wheelbase (no range), width",
+          "hinge rod end 1: rim height (no range), gate hinge rise (no range), tube, handle width, length, height, wheelbase (no range), width, base front width (no range)",
+          "hinge rod end 2: rim height (no range), gate hinge rise (no range), tube, handle width, length, height, wheelbase (no range), width, base front width (no range)",
           "back gate end 1: rim wire, rim height (no range), gate hinge rise (no range), basket width (no range), length, tube, height, wheelbase (no range)",
           "back gate bend 1: rim wire, rim height (no range), basket depth (no range), basket width (no range), length, tube, gate hinge rise (no range), height, wheelbase (no range)",
           "back gate bend 2: rim wire, rim height (no range), basket depth (no range), basket width (no range), length, tube, gate hinge rise (no range), height, wheelbase (no range)",
@@ -6951,650 +7060,9 @@
     }
   ],
   "ranges": {
-    "tested": 256,
-    "broken": 144,
-    "examples": [
-      {
-        "picks": {
-          "length": 800,
-          "width": 450,
-          "height": 950,
-          "handle width": 427.5,
-          "tube": 15.750000000000002,
-          "wire": 4,
-          "rim wire": 7,
-          "gate swing": 95
-        },
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (31.0 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (30.1 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "length": 1100,
-          "width": 450,
-          "height": 950,
-          "handle width": 427.5,
-          "tube": 15.750000000000002,
-          "wire": 4,
-          "rim wire": 7,
-          "gate swing": 95
-        },
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (23.4 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (22.5 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "length": 800,
-          "width": 620,
-          "height": 950,
-          "handle width": 589,
-          "tube": 21.700000000000003,
-          "wire": 4,
-          "rim wire": 7,
-          "gate swing": 95
-        },
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (31.3 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (29.8 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "length": 1100,
-          "width": 620,
-          "height": 950,
-          "handle width": 589,
-          "tube": 21.700000000000003,
-          "wire": 4,
-          "rim wire": 7,
-          "gate swing": 95
-        },
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (23.6 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (22.1 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "length": 800,
-          "width": 450,
-          "height": 1110,
-          "handle width": 427.5,
-          "tube": 15.750000000000002,
-          "wire": 4,
-          "rim wire": 7,
-          "gate swing": 95
-        },
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (39.0 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (38.1 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "length": 1100,
-          "width": 450,
-          "height": 1110,
-          "handle width": 427.5,
-          "tube": 15.750000000000002,
-          "wire": 4,
-          "rim wire": 7,
-          "gate swing": 95
-        },
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (31.4 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (30.5 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "length": 800,
-          "width": 620,
-          "height": 1110,
-          "handle width": 589,
-          "tube": 21.700000000000003,
-          "wire": 4,
-          "rim wire": 7,
-          "gate swing": 95
-        },
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (39.3 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (37.8 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "length": 1100,
-          "width": 620,
-          "height": 1110,
-          "handle width": 589,
-          "tube": 21.700000000000003,
-          "wire": 4,
-          "rim wire": 7,
-          "gate swing": 95
-        },
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (31.6 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (30.2 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "length": 800,
-          "width": 450,
-          "height": 950,
-          "handle width": 495.00000000000006,
-          "tube": 15.750000000000002,
-          "wire": 4,
-          "rim wire": 7,
-          "gate swing": 95
-        },
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (31.0 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (30.1 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "length": 1100,
-          "width": 450,
-          "height": 950,
-          "handle width": 495.00000000000006,
-          "tube": 15.750000000000002,
-          "wire": 4,
-          "rim wire": 7,
-          "gate swing": 95
-        },
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (23.4 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (22.5 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "length": 800,
-          "width": 620,
-          "height": 950,
-          "handle width": 682,
-          "tube": 21.700000000000003,
-          "wire": 4,
-          "rim wire": 7,
-          "gate swing": 95
-        },
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (31.3 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (29.8 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "length": 1100,
-          "width": 620,
-          "height": 950,
-          "handle width": 682,
-          "tube": 21.700000000000003,
-          "wire": 4,
-          "rim wire": 7,
-          "gate swing": 95
-        },
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (23.6 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (22.1 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "length": 800,
-          "width": 450,
-          "height": 1110,
-          "handle width": 495.00000000000006,
-          "tube": 15.750000000000002,
-          "wire": 4,
-          "rim wire": 7,
-          "gate swing": 95
-        },
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (39.0 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (38.1 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "length": 1100,
-          "width": 450,
-          "height": 1110,
-          "handle width": 495.00000000000006,
-          "tube": 15.750000000000002,
-          "wire": 4,
-          "rim wire": 7,
-          "gate swing": 95
-        },
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (31.4 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (30.5 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "length": 800,
-          "width": 620,
-          "height": 1110,
-          "handle width": 682,
-          "tube": 21.700000000000003,
-          "wire": 4,
-          "rim wire": 7,
-          "gate swing": 95
-        },
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (39.3 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (37.8 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "length": 1100,
-          "width": 620,
-          "height": 1110,
-          "handle width": 682,
-          "tube": 21.700000000000003,
-          "wire": 4,
-          "rim wire": 7,
-          "gate swing": 95
-        },
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (31.6 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (30.2 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "length": 800,
-          "width": 450,
-          "height": 950,
-          "handle width": 427.5,
-          "tube": 21.15,
-          "wire": 4,
-          "rim wire": 7,
-          "gate swing": 95
-        },
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (31.2 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (29.8 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "length": 1100,
-          "width": 450,
-          "height": 950,
-          "handle width": 427.5,
-          "tube": 21.15,
-          "wire": 4,
-          "rim wire": 7,
-          "gate swing": 95
-        },
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (23.6 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (22.2 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "length": 800,
-          "width": 620,
-          "height": 950,
-          "handle width": 589,
-          "tube": 29.14,
-          "wire": 4,
-          "rim wire": 7,
-          "gate swing": 95
-        },
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (31.5 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (29.3 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "length": 1100,
-          "width": 620,
-          "height": 950,
-          "handle width": 589,
-          "tube": 29.14,
-          "wire": 4,
-          "rim wire": 7,
-          "gate swing": 95
-        },
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (23.9 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (21.7 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "length": 800,
-          "width": 450,
-          "height": 1110,
-          "handle width": 427.5,
-          "tube": 21.15,
-          "wire": 4,
-          "rim wire": 7,
-          "gate swing": 95
-        },
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (39.2 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (37.8 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "length": 1100,
-          "width": 450,
-          "height": 1110,
-          "handle width": 427.5,
-          "tube": 21.15,
-          "wire": 4,
-          "rim wire": 7,
-          "gate swing": 95
-        },
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (31.6 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (30.2 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "length": 800,
-          "width": 620,
-          "height": 1110,
-          "handle width": 589,
-          "tube": 29.14,
-          "wire": 4,
-          "rim wire": 7,
-          "gate swing": 95
-        },
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (39.6 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (37.3 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "length": 1100,
-          "width": 620,
-          "height": 1110,
-          "handle width": 589,
-          "tube": 29.14,
-          "wire": 4,
-          "rim wire": 7,
-          "gate swing": 95
-        },
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (31.9 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (29.7 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "length": 800,
-          "width": 450,
-          "height": 950,
-          "handle width": 495.00000000000006,
-          "tube": 21.15,
-          "wire": 4,
-          "rim wire": 7,
-          "gate swing": 95
-        },
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (31.2 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (29.8 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "length": 1100,
-          "width": 450,
-          "height": 950,
-          "handle width": 495.00000000000006,
-          "tube": 21.15,
-          "wire": 4,
-          "rim wire": 7,
-          "gate swing": 95
-        },
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (23.6 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (22.2 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "length": 800,
-          "width": 620,
-          "height": 950,
-          "handle width": 682,
-          "tube": 29.14,
-          "wire": 4,
-          "rim wire": 7,
-          "gate swing": 95
-        },
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (31.5 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (29.3 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "length": 1100,
-          "width": 620,
-          "height": 950,
-          "handle width": 682,
-          "tube": 29.14,
-          "wire": 4,
-          "rim wire": 7,
-          "gate swing": 95
-        },
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (23.9 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (21.7 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "length": 800,
-          "width": 450,
-          "height": 1110,
-          "handle width": 495.00000000000006,
-          "tube": 21.15,
-          "wire": 4,
-          "rim wire": 7,
-          "gate swing": 95
-        },
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (39.2 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (37.8 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "length": 1100,
-          "width": 450,
-          "height": 1110,
-          "handle width": 495.00000000000006,
-          "tube": 21.15,
-          "wire": 4,
-          "rim wire": 7,
-          "gate swing": 95
-        },
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (31.6 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (30.2 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "length": 800,
-          "width": 620,
-          "height": 1110,
-          "handle width": 682,
-          "tube": 29.14,
-          "wire": 4,
-          "rim wire": 7,
-          "gate swing": 95
-        },
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (39.6 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (37.3 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "length": 1100,
-          "width": 620,
-          "height": 1110,
-          "handle width": 682,
-          "tube": 29.14,
-          "wire": 4,
-          "rim wire": 7,
-          "gate swing": 95
-        },
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (31.9 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (29.7 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "length": 800,
-          "width": 450,
-          "height": 950,
-          "handle width": 427.5,
-          "tube": 15.750000000000002,
-          "wire": 7,
-          "rim wire": 7,
-          "gate swing": 95
-        },
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (31.0 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (30.1 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "length": 1100,
-          "width": 450,
-          "height": 950,
-          "handle width": 427.5,
-          "tube": 15.750000000000002,
-          "wire": 7,
-          "rim wire": 7,
-          "gate swing": 95
-        },
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (23.4 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (22.5 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "length": 800,
-          "width": 620,
-          "height": 950,
-          "handle width": 589,
-          "tube": 21.700000000000003,
-          "wire": 7,
-          "rim wire": 7,
-          "gate swing": 95
-        },
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (31.3 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (29.8 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "length": 1100,
-          "width": 620,
-          "height": 950,
-          "handle width": 589,
-          "tube": 21.700000000000003,
-          "wire": 7,
-          "rim wire": 7,
-          "gate swing": 95
-        },
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (23.6 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (22.1 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "length": 800,
-          "width": 450,
-          "height": 1110,
-          "handle width": 427.5,
-          "tube": 15.750000000000002,
-          "wire": 7,
-          "rim wire": 7,
-          "gate swing": 95
-        },
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (39.0 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (38.1 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "length": 1100,
-          "width": 450,
-          "height": 1110,
-          "handle width": 427.5,
-          "tube": 15.750000000000002,
-          "wire": 7,
-          "rim wire": 7,
-          "gate swing": 95
-        },
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (31.4 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (30.5 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "length": 800,
-          "width": 620,
-          "height": 1110,
-          "handle width": 589,
-          "tube": 21.700000000000003,
-          "wire": 7,
-          "rim wire": 7,
-          "gate swing": 95
-        },
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (39.3 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (37.8 mm)"
-        ]
-      },
-      {
-        "picks": {
-          "length": 1100,
-          "width": 620,
-          "height": 1110,
-          "handle width": 589,
-          "tube": 21.700000000000003,
-          "wire": 7,
-          "rim wire": 7,
-          "gate swing": 95
-        },
-        "problems": [
-          "nesting, three in a row: the next cart's swung gate meets this handle grip (31.6 mm)",
-          "nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (30.2 mm)"
-        ]
-      }
-    ]
+    "tested": 128,
+    "broken": 0,
+    "examples": []
   },
   "views": {
     "sheet": {
@@ -7604,7 +7072,7 @@
       "models": 4
     },
     "ends": {
-      "models": 16
+      "models": 14
     },
     "near": {
       "pixelsTall": 695.2,

@@ -16,8 +16,9 @@ try {
     window.P = await import('/probes/tools/probe.js'); window.K = await import('/probes/shopping-cart/build.js');
     window.S = await (await fetch('/probes/shopping-cart/spec.json')).json(); document.getElementById('note').textContent = '';
     window.frame = (objects, turn, tilt, distance) => { const all = new P.THREE.Group(); objects.forEach((o) => all.add(o)); const b = P.box(all); P.look(b.getCenter(new P.THREE.Vector3()), { turn, tilt, fit: b, distance, width: 1920, height: 1080 }); P.draw([all]); };
-    // A row: each cart one nest step behind the one ahead; every cart with one behind it has its gate swung up (the build's nested option)
-    window.row = (n, opts = {}) => Array.from({ length: n }, (_, i) => { const m = K.build(S, { variant: 'standard cart', ...opts, nested: i < n - 1 }); m.group.position.z = -i * m.sizes['nest step'] / 1000; return m; });
+    // A row: each cart one nest step behind the one ahead. Every cart with one behind it has its gate swung (the build's nested
+    // option, spec 0.6): the front cart's back down on the next basket's rims, the others' up onto the cart ahead.
+    window.row = (n, opts = {}) => Array.from({ length: n }, (_, i) => { const m = K.build(S, { variant: 'standard cart', ...opts, nested: i < n - 1 ? (i === 0 ? 'front' : 'middle') : false }); m.group.position.z = -i * m.sizes['nest step'] / 1000; return m; });
     const T = P.THREE, ray = new T.Ray(), hit = new T.Vector3();
     const tris = (g) => { g.updateMatrixWorld(true); return g.children.filter((o) => o.isMesh).map((o) => { const p = o.geometry.attributes.position, i = o.geometry.index.array, out = []; for (let t = 0; t < i.length; t += 3) out.push([0, 1, 2].map((k) => new T.Vector3().fromBufferAttribute(p, i[t + k]).applyMatrix4(o.matrixWorld))); return { name: o.name, out, box: new T.Box3().setFromObject(o).expandByScalar(0.0005) }; }); };
     const crosses = (A, B) => A.some((t) => [0, 1, 2].some((k) => { const p = t[k], q = t[(k + 1) % 3], d = q.clone().sub(p), len = d.length(); if (len < 1e-6) return false; ray.set(p, d.divideScalar(len)); return B.some((u) => ray.intersectTriangle(u[0], u[1], u[2], false, hit) && hit.distanceTo(p) > 1e-4 && hit.distanceTo(p) < len - 1e-4); }));
@@ -30,7 +31,8 @@ try {
       const gate = /^(back gate|gate top wire|child seat)/, between = [], ownGate = [];
       for (let i = 0; i < 3; i++) for (let j = i + 1; j < 3; j++) for (const [x, y] of clash(all[i], all[j])) between.push(name[i] + ' ' + x + ' / ' + name[j] + ' ' + y);
       for (let i = 0; i < 2; i++) for (const [x, y] of clash(all[i].filter((m) => gate.test(m.name)), all[i].filter((m) => !gate.test(m.name) && m.name !== 'hinge rod'))) ownGate.push(name[i] + ' ' + x + ' / ' + y);
-      return { step: +carts[1].sizes['nest step'].toFixed(1), between, ownGate };
+      const rest = (m) => m.rest && { swing: +m.rest.swing.toFixed(1), on: m.rest.on, reaches: m.rest.reaches };
+      return { step: +carts[1].sizes['nest step'].toFixed(1), front: rest(carts[0]), middle: rest(carts[1]), between, ownGate };
     };
     return true;
   })()`);
@@ -50,40 +52,50 @@ try {
   const variants = await c.ev(`Object.keys(S.facts.variants)`);
   const nesting = {};
   for (const v of variants) for (const rack of [true, false]) nesting[`${v}, rack ${rack ? "on" : "off"}`] = await c.ev(`nestTest({ variant: ${JSON.stringify(v)}, switches: { 'bottom rack': ${rack} } })`);
-  // The least gate swing, in whole degrees, at which a row of three clears, for each variant (rack on)
-  const leastSwing = {};
-  for (const v of variants) for (let sw = 95; sw <= 130; sw++) {
-    const t = await c.ev(`nestTest({ variant: ${JSON.stringify(v)}, sizes: { 'gate swing': ${sw} }, switches: { 'bottom rack': true } })`);
-    if (!t.between.length && !t.ownGate.length) { leastSwing[v] = sw; break; }
-  }
-  // ... and at range corners: length, width, height, handle width, tube and gate swing at each end, the rim wire at its thickest
-  // (10, the tightest), the rack on. The other sizes follow as shares.
+  // ... and at range corners: length, width, height, handle width, tube and rim wire at each end (the gate swing is gone in 0.6:
+  // each gate finds its own rest), the rack on. The other sizes follow as shares.
   const corners = await c.ev(`(() => {
-    const f = S.facts, base = P.resolve(f, null).sizes, names = ['length', 'width', 'height', 'handle width', 'tube', 'gate swing'], out = [];
+    const f = S.facts, base = P.resolve(f, null).sizes, names = ['length', 'width', 'height', 'handle width', 'tube', 'rim wire'], out = [];
     for (let mask = 0; mask < 1 << names.length; mask++) {
-      const sizes = { 'rim wire': 10 };
+      const sizes = {};
       names.forEach((n, i) => { sizes[n] = P.rangeOf(f, n, { ...base, ...sizes })[(mask >> i) & 1]; });
       const t = nestTest({ variant: 'standard cart', sizes, switches: { 'bottom rack': true } });
-      out.push({ sizes: Object.fromEntries(Object.entries(sizes).map(([k, v]) => [k, +v.toFixed(1)])), between: t.between, ownGate: t.ownGate });
+      out.push({ sizes: Object.fromEntries(Object.entries(sizes).map(([k, v]) => [k, +v.toFixed(1)])), front: t.front, middle: t.middle, between: t.between, ownGate: t.ownGate });
     }
-    return { tested: out.length, clashing: out.filter((x) => x.between.length || x.ownGate.length) };
+    const span = (key) => { const xs = out.map((x) => x[key].swing); return [Math.min(...xs), Math.max(...xs)]; };
+    const restsOn = (key) => out.reduce((a, x) => ((a[x[key].on] = (a[x[key].on] || 0) + 1), a), {});
+    return { tested: out.length, clashing: out.filter((x) => x.between.length || x.ownGate.length), notReaching: out.filter((x) => !x.front.reaches || !x.middle.reaches).length,
+      frontSwing: span('front'), middleSwing: span('middle'), frontOn: restsOn('front'), middleOn: restsOn('middle') };
   })()`);
   // The nesting room per nest step, middle to middle (the spec's nesting line): each variant, and the least over all 256 corners
   const room = await c.ev(`(() => {
     const f = S.facts, variants = {};
-    for (const v of Object.keys(f.variants)) { const n = K.nestFor(S, {}, v); variants[v] = Object.fromEntries(Object.entries(n).map(([k, x]) => [k, x == null ? x : +x.toFixed(1)])); }
+    for (const v of Object.keys(f.variants)) { const n = K.nestFor(S, {}, v); variants[v] = Object.fromEntries(Object.entries(n).map(([k, x]) => [k, typeof x === 'number' ? +x.toFixed(1) : x])); }
     const names = Object.keys(f.shape.sizes).filter((k) => f.shape.sizes[k].range), base = P.resolve(f, null).sizes, least = {};
     for (let mask = 0; mask < 1 << names.length; mask++) {
       const sizes = {};
       names.forEach((n, i) => { sizes[n] = P.rangeOf(f, n, { ...base, ...sizes })[(mask >> i) & 1]; });
       const n = K.nestFor(S, sizes);
       const margins = { 'runs and plates, less two tubes': n.runsCloseIn - 2 * n.tube, 'sides, less a tube': n.sidesCloseIn - n.tube, 'floor and rack, less a tube': n.floorRises - n.tube,
-        'rack over the next base': n.rackOverBase, 'floor over the next rack': n.rackUnderFloor, 'rod over the next rim': n.rodOverRim, 'grip over the next rim': n.handleOverRim };
+        'rack over the next base': n.rackOverBase, 'floor over the next rack': n.rackUnderFloor, 'rod over the next rim': n.rodOverRim, 'grip over the next rim': n.handleOverRim,
+        'grip over the hinge rod, edge to edge': n.gripOverRod };
       for (const [k, x] of Object.entries(margins)) if (!(k in least) || x < least[k].mm) least[k] = { mm: +x.toFixed(1), at: Object.fromEntries(Object.entries(sizes).map(([a, b]) => [a, +b.toFixed(1)])) };
     }
     return { variants, leastOverCorners: least };
   })()`);
-  const result = { snappedTipDegrees: snapped, nesting, leastSwing, corners, room };
-  console.log(JSON.stringify({ ...result, corners: { tested: corners.tested, clashing: corners.clashing.length }, errors: c.errors }, null, 1));
+  // The European's coin lock against its own swung gate, over all range corners (its own sizes)
+  const lockCorners = await c.ev(`(() => {
+    const f = S.facts, v = 'european trolley', r = P.resolve(f, v), names = Object.keys(f.shape.sizes).filter((k) => f.shape.sizes[k].range);
+    let least = Infinity;
+    for (let mask = 0; mask < 1 << names.length; mask++) {
+      const sizes = {};
+      names.forEach((n, i) => { sizes[n] = P.rangeOf(f, n, { ...r.sizes, ...sizes }, r.defs[n])?.[(mask >> i) & 1] ?? r.sizes[n]; });
+      const n = K.nestFor(S, sizes, v);
+      least = Math.min(least, n.lockOverFrontGate, n.lockOverMiddleGate);
+    }
+    return +least.toFixed(1);
+  })()`);
+  const result = { snappedTipDegrees: snapped, nesting, corners, room, lockCorners };
+  console.log(JSON.stringify({ ...result, corners: { ...corners, clashing: corners.clashing.length }, errors: c.errors }, null, 1));
   writeFileSync(join(here, "extra.json"), JSON.stringify({ note: "measured by extra.mjs, outside run.mjs", ...result }, null, 2) + "\n");
 } finally { c.stop(); }

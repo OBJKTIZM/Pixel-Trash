@@ -1,9 +1,7 @@
 {
   "ends": {
     "variant": "standard 50 in",
-    "anchor": [
-      "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
-    ],
+    "anchor": [],
     "list": [
       {
         "size": "height",
@@ -154,7 +152,7 @@
       },
       "front": {
         "x": 0,
-        "z": 132,
+        "z": 129.5,
         "pass": true
       },
       "sizes": {
@@ -175,7 +173,7 @@
           },
           {
             "name": "depth, worked out",
-            "info": "463.7 mm, the nose plate's front to the wheels' backs"
+            "info": "458.7 mm, the nose plate's front to the wheels' backs"
           },
           {
             "name": "nose plate width",
@@ -231,7 +229,7 @@
           },
           {
             "name": "wheels behind the rails",
-            "info": "the wheels' fronts 10.0 mm behind the rails' back"
+            "info": "the wheels' fronts 5.0 mm behind the rails' back"
           },
           {
             "name": "handle short of the wheels' backs",
@@ -239,7 +237,7 @@
           },
           {
             "name": "outline as posed",
-            "info": "508 × 464 × 1270 mm (across × along × tall)"
+            "info": "508 × 459 × 1270 mm (across × along × tall)"
           }
         ],
         "notMeasured": []
@@ -320,7 +318,7 @@
       },
       "front": {
         "x": 0,
-        "z": 106.5,
+        "z": 104,
         "pass": true
       },
       "sizes": {
@@ -341,7 +339,7 @@
           },
           {
             "name": "depth, worked out",
-            "info": "336.7 mm, the nose plate's front to the wheels' backs"
+            "info": "331.7 mm, the nose plate's front to the wheels' backs"
           },
           {
             "name": "nose plate width",
@@ -387,17 +385,17 @@
           {
             "name": "strap bow",
             "want": 73.2,
-            "got": 72.97,
+            "got": 72.98,
             "pass": true,
             "part": "the bottom cross strap's bow, its middle line"
           },
           {
             "name": "rails, outside to outside",
-            "info": "462.0 mm; the plate 610.0"
+            "info": "472.0 mm; the plate 610.0"
           },
           {
             "name": "wheels behind the rails",
-            "info": "the wheels' fronts 10.0 mm behind the rails' back"
+            "info": "the wheels' fronts 5.0 mm behind the rails' back"
           },
           {
             "name": "handle short of the wheels' backs",
@@ -413,7 +411,7 @@
           },
           {
             "name": "outline as posed",
-            "info": "610 × 337 × 1524 mm (across × along × tall)"
+            "info": "610 × 332 × 1524 mm (across × along × tall)"
           }
         ],
         "notMeasured": []
@@ -499,7 +497,7 @@
       },
       "front": {
         "x": 0,
-        "z": 132,
+        "z": 129.5,
         "pass": true
       },
       "sizes": {
@@ -520,7 +518,7 @@
           },
           {
             "name": "depth, worked out",
-            "info": "463.7 mm, the nose plate's front to the wheels' backs"
+            "info": "458.7 mm, the nose plate's front to the wheels' backs"
           },
           {
             "name": "nose plate width",
@@ -576,7 +574,7 @@
           },
           {
             "name": "wheels behind the rails",
-            "info": "the wheels' fronts 10.0 mm behind the rails' back"
+            "info": "the wheels' fronts 5.0 mm behind the rails' back"
           },
           {
             "name": "handle short of the wheels' backs",
@@ -584,7 +582,7 @@
           },
           {
             "name": "outline as posed",
-            "info": "508 × 464 × 1270 mm (across × along × tall)"
+            "info": "508 × 459 × 1270 mm (across × along × tall)"
           }
         ],
         "notMeasured": []
@@ -666,7 +664,7 @@
       },
       "front": {
         "x": 0,
-        "z": 132,
+        "z": 129.5,
         "pass": true
       },
       "sizes": {
@@ -687,7 +685,7 @@
           },
           {
             "name": "depth, worked out",
-            "info": "463.7 mm, the nose plate's front to the wheels' backs"
+            "info": "458.7 mm, the nose plate's front to the wheels' backs"
           },
           {
             "name": "nose plate width",
@@ -743,7 +741,7 @@
           },
           {
             "name": "wheels behind the rails",
-            "info": "the wheels' fronts 10.0 mm behind the rails' back"
+            "info": "the wheels' fronts 5.0 mm behind the rails' back"
           },
           {
             "name": "handle short of the wheels' backs",
@@ -751,7 +749,7 @@
           },
           {
             "name": "outline as posed",
-            "info": "508 × 464 × 1270 mm (across × along × tall)"
+            "info": "508 × 459 × 1270 mm (across × along × tall)"
           }
         ],
         "notMeasured": []
@@ -832,7 +830,7 @@
       },
       "front": {
         "x": 0,
-        "z": 132,
+        "z": 129.5,
         "pass": true
       },
       "sizes": {
@@ -853,7 +851,7 @@
           },
           {
             "name": "depth, worked out",
-            "info": "463.7 mm, the nose plate's front to the wheels' backs"
+            "info": "458.7 mm, the nose plate's front to the wheels' backs"
           },
           {
             "name": "nose plate width",
@@ -909,7 +907,7 @@
           },
           {
             "name": "wheels behind the rails",
-            "info": "the wheels' fronts 10.0 mm behind the rails' back"
+            "info": "the wheels' fronts 5.0 mm behind the rails' back"
           },
           {
             "name": "handle short of the wheels' backs",
@@ -917,7 +915,7 @@
           },
           {
             "name": "outline as posed",
-            "info": "508 × 464 × 1270 mm (across × along × tall)"
+            "info": "508 × 459 × 1270 mm (across × along × tall)"
           }
         ],
         "notMeasured": []
@@ -996,7 +994,7 @@
       },
       "front": {
         "x": 0,
-        "z": 132,
+        "z": 129.5,
         "pass": true
       },
       "sizes": {
@@ -1017,7 +1015,7 @@
           },
           {
             "name": "depth, worked out",
-            "info": "463.7 mm, the nose plate's front to the wheels' backs"
+            "info": "458.7 mm, the nose plate's front to the wheels' backs"
           },
           {
             "name": "nose plate width",
@@ -1073,7 +1071,7 @@
           },
           {
             "name": "wheels behind the rails",
-            "info": "the wheels' fronts 10.0 mm behind the rails' back"
+            "info": "the wheels' fronts 5.0 mm behind the rails' back"
           },
           {
             "name": "handle short of the wheels' backs",
@@ -1081,7 +1079,7 @@
           },
           {
             "name": "outline as posed",
-            "info": "508 × 464 × 1270 mm (across × along × tall)"
+            "info": "508 × 459 × 1270 mm (across × along × tall)"
           }
         ],
         "notMeasured": []
@@ -1162,7 +1160,7 @@
       },
       "front": {
         "x": 0,
-        "z": 132,
+        "z": 129.5,
         "pass": true
       },
       "sizes": {
@@ -1183,7 +1181,7 @@
           },
           {
             "name": "depth, worked out",
-            "info": "467.0 mm, the nose plate's front to the wheels' backs"
+            "info": "462.0 mm, the nose plate's front to the wheels' backs"
           },
           {
             "name": "nose plate width",
@@ -1239,7 +1237,7 @@
           },
           {
             "name": "wheels behind the rails",
-            "info": "the wheels' fronts 10.0 mm behind the rails' back"
+            "info": "the wheels' fronts 5.0 mm behind the rails' back"
           },
           {
             "name": "handle short of the wheels' backs",
@@ -1247,7 +1245,7 @@
           },
           {
             "name": "outline as posed",
-            "info": "508 × 467 × 1270 mm (across × along × tall)"
+            "info": "508 × 462 × 1270 mm (across × along × tall)"
           }
         ],
         "notMeasured": []
@@ -1328,7 +1326,7 @@
       },
       "front": {
         "x": 0,
-        "z": 132,
+        "z": 129.5,
         "pass": true
       },
       "sizes": {
@@ -1349,7 +1347,7 @@
           },
           {
             "name": "depth, worked out",
-            "info": "463.7 mm, the nose plate's front to the wheels' backs"
+            "info": "458.7 mm, the nose plate's front to the wheels' backs"
           },
           {
             "name": "nose plate width",
@@ -1405,7 +1403,7 @@
           },
           {
             "name": "wheels behind the rails",
-            "info": "the wheels' fronts 10.0 mm behind the rails' back"
+            "info": "the wheels' fronts 5.0 mm behind the rails' back"
           },
           {
             "name": "handle short of the wheels' backs",
@@ -1413,7 +1411,7 @@
           },
           {
             "name": "outline as posed",
-            "info": "508 × 464 × 1270 mm (across × along × tall)"
+            "info": "508 × 459 × 1270 mm (across × along × tall)"
           }
         ],
         "notMeasured": []
@@ -1494,7 +1492,7 @@
       },
       "front": {
         "x": 0,
-        "z": 132,
+        "z": 129.5,
         "pass": true
       },
       "sizes": {
@@ -1515,7 +1513,7 @@
           },
           {
             "name": "depth, worked out",
-            "info": "463.7 mm, the nose plate's front to the wheels' backs"
+            "info": "458.7 mm, the nose plate's front to the wheels' backs"
           },
           {
             "name": "nose plate width",
@@ -1571,7 +1569,7 @@
           },
           {
             "name": "wheels behind the rails",
-            "info": "the wheels' fronts 10.0 mm behind the rails' back"
+            "info": "the wheels' fronts 5.0 mm behind the rails' back"
           },
           {
             "name": "handle short of the wheels' backs",
@@ -1579,7 +1577,7 @@
           },
           {
             "name": "outline as posed",
-            "info": "508 × 464 × 1270 mm (across × along × tall)"
+            "info": "508 × 459 × 1270 mm (across × along × tall)"
           }
         ],
         "notMeasured": []
@@ -1631,14 +1629,14 @@
   ],
   "spec": {
     "file": "library/docs/specs/hand-truck.md",
-    "status": "draft 0.4, 2026-12-06",
-    "specCommit": "f3ce093",
-    "head": "0e3e90c",
+    "status": "draft 0.5, 2026-12-06",
+    "specCommit": "47c87ed",
+    "head": "47c87ed",
     "specSaved": true,
     "sharedSaved": {
       "library/docs/shared-lists.md": true,
       "library/docs/map.md": true,
-      "library/docs/specs/template.md": false
+      "library/docs/specs/template.md": true
     }
   },
   "models": [
@@ -1674,7 +1672,7 @@
       },
       "front": {
         "x": 0,
-        "z": 132,
+        "z": 129.5,
         "pass": true
       },
       "sizes": {
@@ -1695,7 +1693,7 @@
           },
           {
             "name": "depth, worked out",
-            "info": "463.7 mm, the nose plate's front to the wheels' backs"
+            "info": "458.7 mm, the nose plate's front to the wheels' backs"
           },
           {
             "name": "nose plate width",
@@ -1751,7 +1749,7 @@
           },
           {
             "name": "wheels behind the rails",
-            "info": "the wheels' fronts 10.0 mm behind the rails' back"
+            "info": "the wheels' fronts 5.0 mm behind the rails' back"
           },
           {
             "name": "handle short of the wheels' backs",
@@ -1759,7 +1757,7 @@
           },
           {
             "name": "outline as posed",
-            "info": "508 × 464 × 1270 mm (across × along × tall)"
+            "info": "508 × 459 × 1270 mm (across × along × tall)"
           }
         ],
         "notMeasured": []
@@ -1824,7 +1822,7 @@
           "rail right end 2: tube, height, wheel diameter, nose plate depth, nose plate width, bend height (no range)",
           "cross strap 1 end 1: tube, nose plate depth, wheel diameter, nose plate width",
           "cross strap 1 bend 1: tube, strap bow (no range), nose plate depth, wheel diameter, nose plate width",
-          "cross strap 1 bend 2: tube, strap bow (no range), nose plate depth, wheel diameter",
+          "cross strap 1 bend 2: strap bow (no range), tube, nose plate depth, wheel diameter",
           "cross strap 1 bend 3: tube, strap bow (no range), nose plate depth, wheel diameter, nose plate width",
           "cross strap 1 end 2: tube, nose plate depth, wheel diameter, nose plate width",
           "cross strap 2 end 1: tube, nose plate depth, wheel diameter, nose plate width, bend height (no range)",
@@ -1832,11 +1830,11 @@
           "cross strap 2 bend 2: strap bow (no range), tube, nose plate depth, wheel diameter, bend height (no range)",
           "cross strap 2 bend 3: strap bow (no range), tube, nose plate depth, wheel diameter, bend height (no range), nose plate width",
           "cross strap 2 end 2: tube, nose plate depth, wheel diameter, nose plate width, bend height (no range)",
-          "cross strap 3 end 1: tube, bend height (no range), nose plate depth, wheel diameter, nose plate width",
-          "cross strap 3 bend 1: tube, bend height (no range), strap bow (no range), nose plate depth, wheel diameter, nose plate width",
-          "cross strap 3 bend 2: tube, bend height (no range), strap bow (no range), nose plate depth, wheel diameter",
-          "cross strap 3 bend 3: tube, bend height (no range), strap bow (no range), nose plate depth, wheel diameter, nose plate width",
-          "cross strap 3 end 2: tube, bend height (no range), nose plate depth, wheel diameter, nose plate width",
+          "cross strap 3 end 1: bend height (no range), tube, nose plate depth, wheel diameter, nose plate width",
+          "cross strap 3 bend 1: bend height (no range), tube, strap bow (no range), nose plate depth, wheel diameter, nose plate width",
+          "cross strap 3 bend 2: bend height (no range), strap bow (no range), tube, nose plate depth, wheel diameter",
+          "cross strap 3 bend 3: bend height (no range), tube, strap bow (no range), nose plate depth, wheel diameter, nose plate width",
+          "cross strap 3 end 2: bend height (no range), tube, nose plate depth, wheel diameter, nose plate width",
           "axle end 1: width, nose plate depth, wheel diameter, tire width, tube",
           "axle end 2: width, nose plate depth, wheel diameter, tire width, tube"
         ],
@@ -1968,6 +1966,26 @@
             "step": 2,
             "skip": [],
             "rule": 5,
+            "what": "the pneumatic tires' shoulders get three pieces",
+            "triangles": 1112,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "maker's label on cross strap 3",
+              "wheel 1 on wheel 1",
+              "wheel 2 on wheel 2"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 3,
+            "skip": [],
+            "rule": 5,
             "what": "the pneumatic tires' shoulders get four pieces",
             "triangles": 1240,
             "inRange": true,
@@ -1985,7 +2003,7 @@
             "markersOn": true
           },
           {
-            "step": 3,
+            "step": 4,
             "skip": [],
             "rule": 2,
             "what": "each bend of the rails and handle, and each cross strap's bow, gets a ring each side of its middle",
@@ -2009,7 +2027,7 @@
           300,
           1500
         ],
-        "inRange": 7,
+        "inRange": 8,
         "under": 0,
         "over": 0,
         "skipped": [],
@@ -2052,7 +2070,7 @@
       },
       "front": {
         "x": 0,
-        "z": 132,
+        "z": 129.5,
         "pass": true
       },
       "sizes": {
@@ -2073,7 +2091,7 @@
           },
           {
             "name": "depth, worked out",
-            "info": "488.7 mm, the nose plate's front to the wheels' backs"
+            "info": "483.7 mm, the nose plate's front to the wheels' backs"
           },
           {
             "name": "nose plate width",
@@ -2129,7 +2147,7 @@
           },
           {
             "name": "wheels behind the rails",
-            "info": "the wheels' fronts 10.0 mm behind the rails' back"
+            "info": "the wheels' fronts 5.0 mm behind the rails' back"
           },
           {
             "name": "handle short of the wheels' backs",
@@ -2137,7 +2155,7 @@
           },
           {
             "name": "outline as posed",
-            "info": "502 × 489 × 1378 mm (across × along × tall)"
+            "info": "502 × 484 × 1378 mm (across × along × tall)"
           }
         ],
         "notMeasured": []
@@ -2202,7 +2220,7 @@
           "rail right end 2: tube, height, wheel diameter, nose plate depth, nose plate width, bend height (no range)",
           "cross strap 1 end 1: tube, nose plate depth, wheel diameter, nose plate width",
           "cross strap 1 bend 1: tube, strap bow (no range), nose plate depth, wheel diameter, nose plate width",
-          "cross strap 1 bend 2: tube, strap bow (no range), nose plate depth, wheel diameter",
+          "cross strap 1 bend 2: strap bow (no range), tube, nose plate depth, wheel diameter",
           "cross strap 1 bend 3: tube, strap bow (no range), nose plate depth, wheel diameter, nose plate width",
           "cross strap 1 end 2: tube, nose plate depth, wheel diameter, nose plate width",
           "cross strap 2 end 1: tube, nose plate depth, wheel diameter, nose plate width, bend height (no range)",
@@ -2210,11 +2228,11 @@
           "cross strap 2 bend 2: strap bow (no range), tube, nose plate depth, wheel diameter, bend height (no range)",
           "cross strap 2 bend 3: strap bow (no range), tube, nose plate depth, wheel diameter, bend height (no range), nose plate width",
           "cross strap 2 end 2: tube, nose plate depth, wheel diameter, nose plate width, bend height (no range)",
-          "cross strap 3 end 1: tube, bend height (no range), nose plate depth, wheel diameter, nose plate width",
-          "cross strap 3 bend 1: tube, bend height (no range), strap bow (no range), nose plate depth, wheel diameter, nose plate width",
-          "cross strap 3 bend 2: tube, bend height (no range), strap bow (no range), nose plate depth, wheel diameter",
-          "cross strap 3 bend 3: tube, bend height (no range), strap bow (no range), nose plate depth, wheel diameter, nose plate width",
-          "cross strap 3 end 2: tube, bend height (no range), nose plate depth, wheel diameter, nose plate width",
+          "cross strap 3 end 1: bend height (no range), tube, nose plate depth, wheel diameter, nose plate width",
+          "cross strap 3 bend 1: bend height (no range), tube, strap bow (no range), nose plate depth, wheel diameter, nose plate width",
+          "cross strap 3 bend 2: bend height (no range), strap bow (no range), tube, nose plate depth, wheel diameter",
+          "cross strap 3 bend 3: bend height (no range), tube, strap bow (no range), nose plate depth, wheel diameter, nose plate width",
+          "cross strap 3 end 2: bend height (no range), tube, nose plate depth, wheel diameter, nose plate width",
           "axle end 1: width, nose plate depth, wheel diameter, tire width, tube",
           "axle end 2: width, nose plate depth, wheel diameter, tire width, tube"
         ],
@@ -2346,6 +2364,26 @@
             "step": 2,
             "skip": [],
             "rule": 5,
+            "what": "the pneumatic tires' shoulders get three pieces",
+            "triangles": 1112,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "maker's label on cross strap 3",
+              "wheel 1 on wheel 1",
+              "wheel 2 on wheel 2"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 3,
+            "skip": [],
+            "rule": 5,
             "what": "the pneumatic tires' shoulders get four pieces",
             "triangles": 1240,
             "inRange": true,
@@ -2363,7 +2401,7 @@
             "markersOn": true
           },
           {
-            "step": 3,
+            "step": 4,
             "skip": [],
             "rule": 2,
             "what": "each bend of the rails and handle, and each cross strap's bow, gets a ring each side of its middle",
@@ -2387,7 +2425,7 @@
           300,
           1500
         ],
-        "inRange": 7,
+        "inRange": 8,
         "under": 0,
         "over": 0,
         "skipped": [],
@@ -2430,7 +2468,7 @@
       },
       "front": {
         "x": 0,
-        "z": 132,
+        "z": 129.5,
         "pass": true
       },
       "sizes": {
@@ -2451,7 +2489,7 @@
           },
           {
             "name": "depth, worked out",
-            "info": "476.7 mm, the nose plate's front to the wheels' backs"
+            "info": "471.7 mm, the nose plate's front to the wheels' backs"
           },
           {
             "name": "nose plate width",
@@ -2497,17 +2535,17 @@
           {
             "name": "strap bow",
             "want": 60.96,
-            "got": 60.7,
+            "got": 60.71,
             "pass": true,
             "part": "the bottom cross strap's bow, its middle line"
           },
           {
             "name": "rails, outside to outside",
-            "info": "360.0 mm; the plate 457.2"
+            "info": "370.0 mm; the plate 457.2"
           },
           {
             "name": "wheels behind the rails",
-            "info": "the wheels' fronts 10.0 mm behind the rails' back"
+            "info": "the wheels' fronts 5.0 mm behind the rails' back"
           },
           {
             "name": "handle short of the wheels' backs",
@@ -2515,19 +2553,23 @@
           },
           {
             "name": "caster bar, folded",
-            "info": "0.0 degrees"
+            "info": "-0.0 degrees"
           },
           {
             "name": "caster bar arm",
-            "info": "88.1 mm from the cross tube's middle to the caster's top plate"
+            "info": "83.1 mm from the cross tube's middle to the caster's top plate"
           },
           {
-            "name": "caster plate in the rail",
-            "info": "22.0 mm"
+            "name": "caster plate to the rail, folded",
+            "info": "5.0 mm"
+          },
+          {
+            "name": "caster past the wheels, folded",
+            "info": "-20.3 mm"
           },
           {
             "name": "outline as posed",
-            "info": "508 × 477 × 1334 mm (across × along × tall)"
+            "info": "508 × 472 × 1334 mm (across × along × tall)"
           }
         ],
         "notMeasured": [
@@ -2604,7 +2646,7 @@
           "rail right end 2: tube, height, tire width, wheel diameter, width, nose plate depth, bend height (no range)",
           "cross strap 1 end 1: tube, tire width, width, nose plate depth, wheel diameter",
           "cross strap 1 bend 1: tube, strap bow (no range), nose plate depth, wheel diameter, tire width, width",
-          "cross strap 1 bend 2: tube, strap bow (no range), nose plate depth, wheel diameter",
+          "cross strap 1 bend 2: strap bow (no range), tube, nose plate depth, wheel diameter",
           "cross strap 1 bend 3: tube, strap bow (no range), nose plate depth, wheel diameter, tire width, width",
           "cross strap 1 end 2: tube, tire width, width, nose plate depth, wheel diameter",
           "cross strap 2 end 1: tube, tire width, width, nose plate depth, wheel diameter, bend height (no range)",
@@ -2622,9 +2664,9 @@
           "caster bar cross tube end 1: tube, tire width, bend height (no range), width, nose plate depth, wheel diameter",
           "caster bar cross tube end 2: tube, tire width, bend height (no range), width, nose plate depth, wheel diameter",
           "caster bar arm left end 1: tube, tire width, bend height (no range), width, nose plate depth, wheel diameter",
-          "caster bar arm left end 2: tube, wheel diameter, tire width, bend height (no range), width, nose plate depth",
+          "caster bar arm left end 2: wheel diameter, tire width, bend height (no range), tube, width, nose plate depth",
           "caster bar arm right end 1: tube, tire width, bend height (no range), width, nose plate depth, wheel diameter",
-          "caster bar arm right end 2: tube, wheel diameter, tire width, bend height (no range), width, nose plate depth"
+          "caster bar arm right end 2: wheel diameter, tire width, bend height (no range), tube, width, nose plate depth"
         ],
         "pass": true
       },
@@ -2754,8 +2796,8 @@
             "step": 2,
             "skip": [],
             "rule": 5,
-            "what": "the pneumatic tires' shoulders get four pieces",
-            "triangles": 1652,
+            "what": "the pneumatic tires' shoulders get three pieces",
+            "triangles": 1524,
             "inRange": false,
             "under": false,
             "over": true,
@@ -2775,6 +2817,30 @@
             "step": 3,
             "skip": [
               2
+            ],
+            "rule": 5,
+            "what": "the pneumatic tires' shoulders get four pieces",
+            "triangles": 1652,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "skipped": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "maker's label on cross strap 3",
+              "wheel 1 on wheel 1",
+              "wheel 2 on wheel 2"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 4,
+            "skip": [
+              2,
+              3
             ],
             "rule": 2,
             "what": "each bend of the rails and handle, and each cross strap's bow, gets a ring each side of its middle",
@@ -2800,9 +2866,10 @@
         ],
         "inRange": 6,
         "under": 0,
-        "over": 1,
+        "over": 2,
         "skipped": [
-          2
+          2,
+          3
         ],
         "lowest": 812,
         "highest": 1492,
@@ -2864,7 +2931,7 @@
           },
           {
             "name": "depth, worked out",
-            "info": "476.7 mm, the nose plate's front to the wheels' backs"
+            "info": "471.7 mm, the nose plate's front to the wheels' backs"
           },
           {
             "name": "nose plate width",
@@ -2910,17 +2977,17 @@
           {
             "name": "strap bow",
             "want": 60.96,
-            "got": 60.7,
+            "got": 60.71,
             "pass": true,
             "part": "the bottom cross strap's bow, its middle line"
           },
           {
             "name": "rails, outside to outside",
-            "info": "360.0 mm; the plate 457.2"
+            "info": "370.0 mm; the plate 457.2"
           },
           {
             "name": "wheels behind the rails",
-            "info": "the wheels' fronts 10.0 mm behind the rails' back"
+            "info": "the wheels' fronts 5.0 mm behind the rails' back"
           },
           {
             "name": "handle short of the wheels' backs",
@@ -2935,11 +3002,7 @@
           },
           {
             "name": "caster bar arm",
-            "info": "88.1 mm from the cross tube's middle to the caster's top plate"
-          },
-          {
-            "name": "caster plate in the rail",
-            "info": "clear"
+            "info": "83.1 mm from the cross tube's middle to the caster's top plate"
           },
           {
             "name": "lying back, lowest part off the wheels",
@@ -2947,7 +3010,7 @@
           },
           {
             "name": "outline as posed",
-            "info": "508 × 1334 × 477 mm (across × along × tall)"
+            "info": "508 × 1334 × 472 mm (across × along × tall)"
           }
         ],
         "notMeasured": []
@@ -3020,11 +3083,11 @@
           "rail right end 1: wheel diameter, tire width, tube, height, width",
           "rail right bend 1: tube, bend height (no range), wheel diameter, tire width, height, width",
           "rail right end 2: tube, tire width, height, width, bend height (no range), wheel diameter",
-          "cross strap 1 end 1: tube, wheel diameter, tire width, height, width",
-          "cross strap 1 bend 1: tube, wheel diameter, strap bow (no range), height, tire width, width",
-          "cross strap 1 bend 2: tube, wheel diameter, strap bow (no range), height",
-          "cross strap 1 bend 3: tube, wheel diameter, strap bow (no range), height, tire width, width",
-          "cross strap 1 end 2: tube, wheel diameter, tire width, height, width",
+          "cross strap 1 end 1: wheel diameter, tire width, tube, height, width",
+          "cross strap 1 bend 1: wheel diameter, strap bow (no range), tube, height, tire width, width",
+          "cross strap 1 bend 2: wheel diameter, strap bow (no range), tube, height",
+          "cross strap 1 bend 3: wheel diameter, strap bow (no range), tube, height, tire width, width",
+          "cross strap 1 end 2: wheel diameter, tire width, tube, height, width",
           "cross strap 2 end 1: tube, wheel diameter, tire width, height, width, bend height (no range)",
           "cross strap 2 bend 1: wheel diameter, tube, strap bow (no range), height, tire width, bend height (no range), width",
           "cross strap 2 bend 2: wheel diameter, strap bow (no range), tube, height, bend height (no range)",
@@ -3037,12 +3100,12 @@
           "cross strap 3 end 2: tube, wheel diameter, tire width, bend height (no range), height, width",
           "axle end 1: wheel diameter, height, width, tire width",
           "axle end 2: wheel diameter, height, width, tire width",
-          "caster bar cross tube end 1: tube, wheel diameter, tire width, bend height (no range), height, width",
-          "caster bar cross tube end 2: tube, wheel diameter, tire width, bend height (no range), height, width",
-          "caster bar arm left end 1: tube, wheel diameter, tire width, bend height (no range), height, width",
-          "caster bar arm left end 2: caster bar swing (no range), tube, tire width, bend height (no range), height, width",
-          "caster bar arm right end 1: tube, wheel diameter, tire width, bend height (no range), height, width",
-          "caster bar arm right end 2: caster bar swing (no range), tube, tire width, bend height (no range), height, width"
+          "caster bar cross tube end 1: wheel diameter, tire width, bend height (no range), tube, height, width",
+          "caster bar cross tube end 2: wheel diameter, tire width, bend height (no range), tube, height, width",
+          "caster bar arm left end 1: wheel diameter, tire width, bend height (no range), tube, height, width",
+          "caster bar arm left end 2: caster bar swing (no range), tire width, bend height (no range), tube, height, width",
+          "caster bar arm right end 1: wheel diameter, tire width, bend height (no range), tube, height, width",
+          "caster bar arm right end 2: caster bar swing (no range), tire width, bend height (no range), tube, height, width"
         ],
         "pass": true
       },
@@ -3172,8 +3235,8 @@
             "step": 2,
             "skip": [],
             "rule": 5,
-            "what": "the pneumatic tires' shoulders get four pieces",
-            "triangles": 1652,
+            "what": "the pneumatic tires' shoulders get three pieces",
+            "triangles": 1524,
             "inRange": false,
             "under": false,
             "over": true,
@@ -3193,6 +3256,30 @@
             "step": 3,
             "skip": [
               2
+            ],
+            "rule": 5,
+            "what": "the pneumatic tires' shoulders get four pieces",
+            "triangles": 1652,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "skipped": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "maker's label on cross strap 3",
+              "wheel 1 on wheel 1",
+              "wheel 2 on wheel 2"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 4,
+            "skip": [
+              2,
+              3
             ],
             "rule": 2,
             "what": "each bend of the rails and handle, and each cross strap's bow, gets a ring each side of its middle",
@@ -3218,9 +3305,10 @@
         ],
         "inRange": 6,
         "under": 0,
-        "over": 1,
+        "over": 2,
         "skipped": [
-          2
+          2,
+          3
         ],
         "lowest": 812,
         "highest": 1492,
@@ -3261,7 +3349,7 @@
       },
       "front": {
         "x": 0,
-        "z": 106.5,
+        "z": 104,
         "pass": true
       },
       "sizes": {
@@ -3282,7 +3370,7 @@
           },
           {
             "name": "depth, worked out",
-            "info": "336.7 mm, the nose plate's front to the wheels' backs"
+            "info": "331.7 mm, the nose plate's front to the wheels' backs"
           },
           {
             "name": "nose plate width",
@@ -3328,17 +3416,17 @@
           {
             "name": "strap bow",
             "want": 73.2,
-            "got": 72.97,
+            "got": 72.98,
             "pass": true,
             "part": "the bottom cross strap's bow, its middle line"
           },
           {
             "name": "rails, outside to outside",
-            "info": "462.0 mm; the plate 610.0"
+            "info": "472.0 mm; the plate 610.0"
           },
           {
             "name": "wheels behind the rails",
-            "info": "the wheels' fronts 10.0 mm behind the rails' back"
+            "info": "the wheels' fronts 5.0 mm behind the rails' back"
           },
           {
             "name": "handle short of the wheels' backs",
@@ -3354,7 +3442,7 @@
           },
           {
             "name": "outline as posed",
-            "info": "610 × 337 × 1524 mm (across × along × tall)"
+            "info": "610 × 332 × 1524 mm (across × along × tall)"
           }
         ],
         "notMeasured": []
@@ -3424,7 +3512,7 @@
           "rail end 2: tire width, tube, width, nose plate depth, wheel diameter",
           "cross strap 1 end 1: tube, tire width, width, nose plate depth, wheel diameter",
           "cross strap 1 bend 1: tube, strap bow (no range), nose plate depth, wheel diameter, tire width, width",
-          "cross strap 1 bend 2: tube, strap bow (no range), nose plate depth, wheel diameter",
+          "cross strap 1 bend 2: strap bow (no range), tube, nose plate depth, wheel diameter",
           "cross strap 1 bend 3: tube, strap bow (no range), nose plate depth, wheel diameter, tire width, width",
           "cross strap 1 end 2: tube, tire width, width, nose plate depth, wheel diameter",
           "cross strap 2 end 1: tire width, tube, width, nose plate depth, wheel diameter, bend height (no range)",
@@ -3432,11 +3520,11 @@
           "cross strap 2 bend 2: strap bow (no range), tube, nose plate depth, wheel diameter, bend height (no range)",
           "cross strap 2 bend 3: strap bow (no range), tube, nose plate depth, wheel diameter, tire width, bend height (no range), width",
           "cross strap 2 end 2: tire width, tube, width, nose plate depth, wheel diameter, bend height (no range)",
-          "cross strap 3 end 1: tube, tire width, bend height (no range), width, nose plate depth, wheel diameter",
-          "cross strap 3 bend 1: tube, bend height (no range), strap bow (no range), nose plate depth, wheel diameter, tire width, width",
-          "cross strap 3 bend 2: tube, bend height (no range), strap bow (no range), nose plate depth, wheel diameter",
-          "cross strap 3 bend 3: tube, bend height (no range), strap bow (no range), nose plate depth, wheel diameter, tire width, width",
-          "cross strap 3 end 2: tube, tire width, bend height (no range), width, nose plate depth, wheel diameter",
+          "cross strap 3 end 1: tire width, bend height (no range), tube, width, nose plate depth, wheel diameter",
+          "cross strap 3 bend 1: bend height (no range), tube, strap bow (no range), nose plate depth, wheel diameter, tire width, width",
+          "cross strap 3 bend 2: bend height (no range), strap bow (no range), tube, nose plate depth, wheel diameter",
+          "cross strap 3 bend 3: bend height (no range), tube, strap bow (no range), nose plate depth, wheel diameter, tire width, width",
+          "cross strap 3 end 2: tire width, bend height (no range), tube, width, nose plate depth, wheel diameter",
           "axle end 1: width, nose plate depth, wheel diameter, tire width, tube",
           "axle end 2: width, nose plate depth, wheel diameter, tire width, tube"
         ],
@@ -3572,6 +3660,26 @@
             "step": 2,
             "skip": [],
             "rule": 5,
+            "what": "the pneumatic tires' shoulders get three pieces",
+            "triangles": 1668,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "maker's label on cross strap 3",
+              "wheel 1 on wheel 1",
+              "wheel 2 on wheel 2"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 3,
+            "skip": [],
+            "rule": 5,
             "what": "the pneumatic tires' shoulders get four pieces",
             "triangles": 1860,
             "inRange": true,
@@ -3589,7 +3697,7 @@
             "markersOn": true
           },
           {
-            "step": 3,
+            "step": 4,
             "skip": [],
             "rule": 2,
             "what": "each bend of the rails and handle, and each cross strap's bow, gets a ring each side of its middle",
@@ -3613,7 +3721,7 @@
           500,
           3000
         ],
-        "inRange": 8,
+        "inRange": 9,
         "under": 0,
         "over": 0,
         "skipped": [],
@@ -3967,569 +4075,8 @@
   ],
   "ranges": {
     "tested": 128,
-    "broken": 128,
-    "examples": [
-      {
-        "picks": {
-          "height": 1100,
-          "width": 450,
-          "nose plate width": 270,
-          "nose plate depth": 100,
-          "wheel diameter": 150,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1530,
-          "width": 450,
-          "nose plate width": 270,
-          "nose plate depth": 100,
-          "wheel diameter": 150,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1100,
-          "width": 620,
-          "nose plate width": 372,
-          "nose plate depth": 100,
-          "wheel diameter": 150,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1530,
-          "width": 620,
-          "nose plate width": 372,
-          "nose plate depth": 100,
-          "wheel diameter": 150,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1100,
-          "width": 450,
-          "nose plate width": 450,
-          "nose plate depth": 100,
-          "wheel diameter": 150,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1530,
-          "width": 450,
-          "nose plate width": 450,
-          "nose plate depth": 100,
-          "wheel diameter": 150,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1100,
-          "width": 620,
-          "nose plate width": 620,
-          "nose plate depth": 100,
-          "wheel diameter": 150,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1530,
-          "width": 620,
-          "nose plate width": 620,
-          "nose plate depth": 100,
-          "wheel diameter": 150,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1100,
-          "width": 450,
-          "nose plate width": 270,
-          "nose plate depth": 230,
-          "wheel diameter": 150,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1530,
-          "width": 450,
-          "nose plate width": 270,
-          "nose plate depth": 230,
-          "wheel diameter": 150,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1100,
-          "width": 620,
-          "nose plate width": 372,
-          "nose plate depth": 230,
-          "wheel diameter": 150,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1530,
-          "width": 620,
-          "nose plate width": 372,
-          "nose plate depth": 230,
-          "wheel diameter": 150,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1100,
-          "width": 450,
-          "nose plate width": 450,
-          "nose plate depth": 230,
-          "wheel diameter": 150,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1530,
-          "width": 450,
-          "nose plate width": 450,
-          "nose plate depth": 230,
-          "wheel diameter": 150,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1100,
-          "width": 620,
-          "nose plate width": 620,
-          "nose plate depth": 230,
-          "wheel diameter": 150,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1530,
-          "width": 620,
-          "nose plate width": 620,
-          "nose plate depth": 230,
-          "wheel diameter": 150,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1100,
-          "width": 450,
-          "nose plate width": 270,
-          "nose plate depth": 100,
-          "wheel diameter": 305,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1530,
-          "width": 450,
-          "nose plate width": 270,
-          "nose plate depth": 100,
-          "wheel diameter": 305,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1100,
-          "width": 620,
-          "nose plate width": 372,
-          "nose plate depth": 100,
-          "wheel diameter": 305,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1530,
-          "width": 620,
-          "nose plate width": 372,
-          "nose plate depth": 100,
-          "wheel diameter": 305,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1100,
-          "width": 450,
-          "nose plate width": 450,
-          "nose plate depth": 100,
-          "wheel diameter": 305,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1530,
-          "width": 450,
-          "nose plate width": 450,
-          "nose plate depth": 100,
-          "wheel diameter": 305,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1100,
-          "width": 620,
-          "nose plate width": 620,
-          "nose plate depth": 100,
-          "wheel diameter": 305,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1530,
-          "width": 620,
-          "nose plate width": 620,
-          "nose plate depth": 100,
-          "wheel diameter": 305,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1100,
-          "width": 450,
-          "nose plate width": 270,
-          "nose plate depth": 230,
-          "wheel diameter": 305,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1530,
-          "width": 450,
-          "nose plate width": 270,
-          "nose plate depth": 230,
-          "wheel diameter": 305,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1100,
-          "width": 620,
-          "nose plate width": 372,
-          "nose plate depth": 230,
-          "wheel diameter": 305,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1530,
-          "width": 620,
-          "nose plate width": 372,
-          "nose plate depth": 230,
-          "wheel diameter": 305,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1100,
-          "width": 450,
-          "nose plate width": 450,
-          "nose plate depth": 230,
-          "wheel diameter": 305,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1530,
-          "width": 450,
-          "nose plate width": 450,
-          "nose plate depth": 230,
-          "wheel diameter": 305,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1100,
-          "width": 620,
-          "nose plate width": 620,
-          "nose plate depth": 230,
-          "wheel diameter": 305,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1530,
-          "width": 620,
-          "nose plate width": 620,
-          "nose plate depth": 230,
-          "wheel diameter": 305,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1100,
-          "width": 450,
-          "nose plate width": 270,
-          "nose plate depth": 100,
-          "wheel diameter": 150,
-          "tire width": 89,
-          "tube": 19
-        },
-        "problems": [
-          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1530,
-          "width": 450,
-          "nose plate width": 270,
-          "nose plate depth": 100,
-          "wheel diameter": 150,
-          "tire width": 89,
-          "tube": 19
-        },
-        "problems": [
-          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1100,
-          "width": 620,
-          "nose plate width": 372,
-          "nose plate depth": 100,
-          "wheel diameter": 150,
-          "tire width": 89,
-          "tube": 19
-        },
-        "problems": [
-          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1530,
-          "width": 620,
-          "nose plate width": 372,
-          "nose plate depth": 100,
-          "wheel diameter": 150,
-          "tire width": 89,
-          "tube": 19
-        },
-        "problems": [
-          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1100,
-          "width": 450,
-          "nose plate width": 450,
-          "nose plate depth": 100,
-          "wheel diameter": 150,
-          "tire width": 89,
-          "tube": 19
-        },
-        "problems": [
-          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1530,
-          "width": 450,
-          "nose plate width": 450,
-          "nose plate depth": 100,
-          "wheel diameter": 150,
-          "tire width": 89,
-          "tube": 19
-        },
-        "problems": [
-          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1100,
-          "width": 620,
-          "nose plate width": 620,
-          "nose plate depth": 100,
-          "wheel diameter": 150,
-          "tire width": 89,
-          "tube": 19
-        },
-        "problems": [
-          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1530,
-          "width": 620,
-          "nose plate width": 620,
-          "nose plate depth": 100,
-          "wheel diameter": 150,
-          "tire width": 89,
-          "tube": 19
-        },
-        "problems": [
-          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
-        ]
-      }
-    ]
+    "broken": 0,
+    "examples": []
   },
   "views": {
     "sheet": {
@@ -4542,12 +4089,12 @@
       "models": 14
     },
     "near": {
-      "pixelsTall": 657.3,
+      "pixelsTall": 656.3,
       "distance": 2,
       "judgedAt": 2
     },
     "far": {
-      "pixelsTall": 131.4,
+      "pixelsTall": 131.2,
       "distance": 10,
       "judgedAt": 2
     }

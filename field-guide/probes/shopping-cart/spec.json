@@ -1,14 +1,14 @@
 {
   "spec": "library/docs/specs/shopping-cart.md",
-  "status": "draft 0.5, 2026-12-06",
+  "status": "draft 0.6, 2026-12-06",
   "read": "2026-12-07",
-  "head": "0e3e90c",
-  "specCommit": "f3ce093",
-  "specSaved": false,
+  "head": "47c87ed",
+  "specCommit": "47c87ed",
+  "specSaved": true,
   "sharedSaved": {
     "library/docs/shared-lists.md": true,
     "library/docs/map.md": true,
-    "library/docs/specs/template.md": false
+    "library/docs/specs/template.md": true
   },
   "classes": {
     "standard cart": {
@@ -125,7 +125,7 @@
   "facts": {
     "format": 7,
     "name": "Shopping cart",
-    "status": "draft 0.5, 2026-12-06",
+    "status": "draft 0.6, 2026-12-06",
     "reference": "shopping-cart-reference.md",
     "also called": [
       "grocery cart",
@@ -270,39 +270,31 @@
             10
           ]
         },
-        "gate swing": {
-          "anchor": 100,
-          "range": [
-            95,
-            105
-          ],
-          "unit": "degrees"
-        },
         "seat swing": {
           "anchor": 90,
           "unit": "degrees"
         }
       },
       "loose parts": [
-        "caster, the shared caster with its top plate only as wide as the tube, under each end of the side tubes' bottom runs; the front pair swivel, the back pair are fixed",
+        "caster, the shared caster with its top plate as wide as its fork, under each end of the side tubes' bottom runs; the front pair swivel, the back pair are fixed",
         "child seat, a plastic flap hinged across the back gate's inside face, covering the leg holes when folded up",
         "handle grip, a plastic sleeve over the handle bar",
-        "ad panel, a flat plastic frame half the front width across, as tall as from the handle bar's top down to a tube's thickness above the rim; on the handle it hangs from the back of the bar's middle, facing the person pushing; on the basket front it hangs from the rim wire, facing forward"
+        "ad panel, a flat plastic frame 8 mm thick and half the front width across, as tall as from the handle bar's top down to a tube's thickness above the rim; on the handle it hangs from the back of the bar's middle, facing the person pushing; on the basket front it hangs from the rim wire, facing forward, the same size"
       ],
       "fixed details": [
         "back gate, the basket's back, a wire panel in its own rim wire frame, whose top wire is the back of the rim and whose sides reach on up to the hinge rod, hanging shut",
-        "hinge rod, a rim wire across between the uprights, the gate hinge rise above the rim",
+        "hinge rod, a rim wire across between the uprights, joining them at their middles, the gate hinge rise above the rim",
         "leg holes, two openings in the back gate's wire just above the child seat's hinge",
         "corner bumpers, a plastic cap on the front of each front corner, no wider than the tube, reaching just past the front caster plates"
       ],
       "layout": {
         "side tubes": "one each side, from a front corner back along the bottom over the casters, turning up above the back casters into an upright that leans back to an end of the handle; nothing joins them low at the back, so the next cart can roll in",
         "base front": "a cross tube joining the side tubes' front ends; the bottom runs close in toward it, the base front width apart",
-        "handle": "across the top ends of the uprights, just above and behind the basket's rim",
+        "handle": "across the top ends of the uprights, above and a little behind the hinge rod, its grip at least 5 mm clear of the rod, edge to edge",
         "basket": "held only at its back, on brackets from the uprights, reaching forward over the base with nothing under its front; floor, sides and front see-through; the sides closing in to the front width; the floor rising toward the front by the floor rise; the rim level",
         "basket edges": "the rim wire round the top of the sides and front and down each corner, the panels' edges just inside it; the back's top wire is the gate's",
         "bottom rack": "a see-through tray in its own rim wire, held only at its back on brackets from the bends, reaching forward with nothing under it to just behind the front casters; a tube's thickness above the bottom runs at its back, closing in with them and rising toward the front parallel to the basket floor",
-        "nesting": "the next cart rolls in from behind by the nest step; its base passes inside this one's bottom runs and under its rack, its rack above this rack and below this floor, its basket inside this basket and above this floor, its rim under this hinge rod, handle and ad panel; this gate swings up and in on its hinge rod by the gate swing and lies over the next basket; over one nest step each part moves in or up from its twin by at least a tube's thickness, middle to middle, and the bottom runs and caster plates by two; only with the seat folded, with or without the rack"
+        "nesting": "the next cart rolls in from behind by the nest step; its base passes inside this one's bottom runs and under its rack, its rack above this rack and below this floor, its basket inside this basket and above this floor, its rim under this hinge rod, handle and ad panel; this gate swings up and in on its hinge rod until it rests on the cart ahead, on the top of its handle grip or the ad panel hung behind it, or, at the front of a row, back down on the next basket's side rims; over one nest step each part moves in or up from its twin by at least a tube's thickness, middle to middle, and the bottom runs and caster plates by two; only with the seat folded, with or without the rack"
       }
     },
     "variants": {
@@ -332,7 +324,7 @@
         },
         "ad panel": "on the basket front",
         "loose parts": [
-          "coin lock, a box on the front of the handle's middle, half as tall and as deep as it is wide, its top level with the grip's"
+          "coin lock, a box on the front of the handle's middle, half as deep as it is wide, its top level with the grip's and its bottom 25 mm above the hinge rod's middle, so the cart's own swung gate passes under it"
         ]
       }
     },
