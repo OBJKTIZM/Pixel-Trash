@@ -166,8 +166,9 @@ export function showPicture(picture, info) {
   });
 }
 
-// Every version with a model, as one lineup: a row for each variant, a column for each damage, in the look
-// and state chosen (probes build one look only). Built from the same models as the single picture.
+// Every version, as one lineup: a row for each variant, a column for each damage, in the look and state
+// chosen (probes build one look only). Built from the same models as the single picture; a version with no
+// model yet keeps its place, empty.
 async function lineupModel(object) {
   const spec = specOf(object);
   const versions = spec.variants.flatMap((_, variant) => spec.damage.map((_, damage) =>
@@ -177,13 +178,14 @@ async function lineupModel(object) {
   const entries = versions.map((version, i) => {
     const [variant, damage] = versionNames(spec, version);
     return { version, source: found[i].source, names: { variant, damage } };
-  }).filter(each => each.source);
-  if (!entries.length) return { missing: 'No version has a model yet' };
+  });
+  const shown = entries.filter(each => each.source).length;
+  if (!shown) return { missing: 'No version has a model yet' };
   const source = await withViewer(viewer => viewer.lineupOf(entries));
   return {
     source,
-    lineup: { shown: entries.length, total: versions.length },
-    notes: ['All versions with a model, a row for each variant and a column for each damage', 'Point at one to name it; click it to pick it'],
+    lineup: { shown, total: versions.length },
+    notes: ['All versions, a row for each variant and a column for each damage; a dashed place has no model yet', 'Point at one to name it; click it to pick it'],
   };
 }
 

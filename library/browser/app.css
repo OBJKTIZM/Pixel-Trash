@@ -1381,6 +1381,10 @@ a {
 
 .lineup-column {
   padding-top: 6px;
+  width: max-content;        /* one line where it fits; wrapped within its column where it doesn't (js/viewer.js) */
+  white-space: normal;
+  text-align: center;
+  line-height: 1.25;
 }
 
 .full-page.in-flight .lineup-name,
@@ -1750,6 +1754,33 @@ a {
   margin: 0 6px 2px 0;
   border-radius: 50%;
   background: var(--ink);
+}
+
+/* On a moved slider, pointing at the bar turns the dot into a small arrow back to the standard */
+.slider-reset {
+  display: none;
+  position: relative;
+  z-index: 1;
+  flex: none;
+  margin: 0 -6px 0 auto;
+  padding: 4px;
+  border: 0;
+  background: none;
+  color: var(--mute);
+  cursor: pointer;
+  line-height: 0;
+}
+
+.slider-reset:hover {
+  color: var(--ink);
+}
+
+.slider:not(.off):hover:has(b.changed) .slider-reset {
+  display: block;
+}
+
+.slider:not(.off):hover b.changed::before {
+  display: none;
 }
 
 /* The control itself is the whole bar, unseen */

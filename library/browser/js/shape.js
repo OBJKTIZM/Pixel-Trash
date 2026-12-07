@@ -126,6 +126,10 @@ const optionsOf = (text, without) => String(text).split(/,\s*(?:or\s+)?|\s+or\s+
 // standard. --at is where the standard's tick sits and --v how far it is filled, both from 0 to 1. The range
 // shows on hover, as the row's title.
 const rangeTitle = (low, high, standard) => `${round(low)} to ${round(high)} · standard ${round(standard)} · double-click for standard`;
+// On a moved slider, pointing at the bar turns the dot before its value into a small arrow: a click puts that
+// one slider back (the owner's pick 6b, 2026-12-06), as a double-click does
+const RESET_ICON = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3.5 6.5a5 5 0 1 1 .9 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M3 2.8v4h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const resetHtml = title => `<button class="slider-reset" data-slider-reset tabindex="-1" title="${title}" aria-label="${title}">${RESET_ICON}</button>`;
 
 export function sliderHtml(key, label, value, low, high, standard, { off = false } = {}) {
   const step = high - low <= 20 ? .5 : 1;
@@ -133,7 +137,7 @@ export function sliderHtml(key, label, value, low, high, standard, { off = false
   return `<label class="slider${off ? ' off' : ''}" style="--at:${along(standard)};--v:${along(value)}" title="${rangeTitle(low, high, standard)}" data-standard="${standard}">
     <span class="slider-fill"></span><i class="slider-mark"></i>
     <span class="slider-name">${escapeHtml(label)}</span>
-    <b${value !== standard ? ' class="changed"' : ''} data-value-of="${escapeHtml(key)}">${round(value)}</b>
+    ${off ? '' : resetHtml(`Back to ${escapeHtml(round(standard))}`)}<b${value !== standard ? ' class="changed"' : ''} data-value-of="${escapeHtml(key)}">${round(value)}</b>
     <input type="range" data-shape-size="${escapeHtml(key)}" min="${low}" max="${high}" step="${step}" value="${value}"${off ? ' disabled' : ''} aria-label="${escapeHtml(label)}"></label>`;
 }
 
@@ -307,7 +311,7 @@ function drawSteps(card, found) {
     card.innerHTML = `<label class="slider step-slider" style="--at:${along(asBuilt.triangles)};--v:${along(on.triangles)}" title="${range.lo} to ${range.hi} allowed · as built ${asBuilt.triangles} · double-click for as built">
       <span class="slider-fill"></span><i class="slider-mark"></i>
       ${offered.map(each => `<i class="step-dot" style="--t:${along(each.triangles)}"></i>`).join('')}
-      <span class="slider-name">This model</span><b data-step-count></b>
+      <span class="slider-name">This model</span>${resetHtml('Back to as built')}<b data-step-count></b>
       <input type="range" data-step-slider min="${low}" max="${high}" step="1" value="${on.triangles}" aria-label="Triangles"></label>
       <p class="note step-what" data-step-what></p>
       <p class="note budget-note">${rangeWords(range, range.lo, range.hi)}. Each dot is a step the build can make, in the shared lists’ order.${state.object && loadedViewer()?.closureTriangles?.() ? ` Its closure adds ${loadedViewer().closureTriangles()}, counted apart.` : ''}</p>`;
@@ -541,8 +545,10 @@ function refresh() {
 
 // A double-click on a slider puts its size back to the standard, as a drag back there would; on the
 // triangles, back to the model as built.
-document.addEventListener('dblclick', e => {
-  const step = e.target.closest('.step-slider')?.querySelector('input[data-step-slider]');
+document.addEventListener('dblclick', e => resetSlider(e.target.closest('.slider')));
+
+function resetSlider(row) {
+  const step = row?.classList.contains('step-slider') && row.querySelector('input[data-step-slider]');
   if (step) {
     const asBuilt = step.closest('[data-triangles]')?.found?.steps.find(each => each.step === 0);
     if (asBuilt) {
@@ -551,17 +557,23 @@ document.addEventListener('dblclick', e => {
     }
     return;
   }
-  const input = e.target.closest('.slider')?.querySelector('input[data-shape-size]');
+  const input = row?.querySelector('input[data-shape-size]');
   if (!input || input.disabled || !drawn || drawn.object !== state.object) return;
   input.value = resolve(drawn.facts, drawn.variant).standard[input.dataset.shapeSize];
   input.dispatchEvent(new Event('input', { bubbles: true }));
-});
+}
 
 // A click in the panel: a preset, a state, or back to standard. True if it was one.
 export function onShapeClick(e) {
   const on = selector => e.target.closest(selector);
   const object = state.object;
   if (!object) return false;
+  const reset = on('[data-slider-reset]');
+  if (reset) {
+    e.preventDefault();   // inside the slider's label: not a click on its control
+    resetSlider(reset.closest('.slider'));
+    return true;
+  }
   const preset = on('[data-preset]');
   if (preset) {
     state.version.variant = +preset.dataset.preset;

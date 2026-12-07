@@ -19,7 +19,8 @@ const GRAY = new THREE.MeshStandardMaterial({ color: 0x9c9c9c, roughness: .85, m
 const HIDDEN = new THREE.MeshBasicMaterial({ visible: false });   // Wireframe: the faces aren't drawn, only their edges
 const WIRE_ON_GRAY = new THREE.LineBasicMaterial({ color: 0x1a1a1a });
 const WIRE_ALONE = new THREE.LineBasicMaterial();                 // in the page's ink, so it shows by day and by night
-const SHARED = new Set([GRAY, HIDDEN, WIRE_ON_GRAY, WIRE_ALONE]); // never freed with a model
+const PLACE = new THREE.LineDashedMaterial({ transparent: true, opacity: .75, dashSize: 1, gapSize: 1 });   // a lineup's empty place, faint
+const SHARED = new Set([GRAY, HIDDEN, WIRE_ON_GRAY, WIRE_ALONE, PLACE]); // never freed with a model
 const SPIN = 18;          // degrees a second, turning by itself
 
 let renderer, scene, camera, loader, root, shadow, grid, sizeLines;
@@ -80,6 +81,7 @@ function setUp() {
 // The lines drawn in the page's own colors: dark by day, light by night.
 function inkColors() {
   WIRE_ALONE.color.set(isDark() ? 0xe8e8e8 : 0x1a1a1a);
+  PLACE.color.set(isDark() ? 0x8a8a8a : 0x8a8a8a);
 }
 
 // ---- Showing a model
@@ -474,22 +476,25 @@ function drawGrid() {
 // Each stands on its own spot, far enough from the next that none touch. It is shown like any model: the
 // surfaces, the grid and the turning all work on it. Pointing at one names it; a click picks it (js/picture.js).
 
-// "entries": [{version, source}], in the order to lay out. Each source is loaded as for one model, and copied,
-// since the same model may be in the picture too.
+// "entries": [{version, source, names}], in the order to lay out, every version the spec allows. Each source
+// is loaded as for one model, and copied, since the same model may be in the picture too. A version with no
+// model (no source, or one that doesn't load) keeps its place, as a faint dashed outline on the ground, so the
+// grid shows what is still to build (the owner's pick 9c, 2026-12-06); it can't be picked.
 export function lineupOf(entries) {
-  const keyOf = source => (typeof source === 'string' ? source : source.key);
+  const keyOf = ({ source, version }) => (!source ? `empty ${version.variant}-${version.damage}` : typeof source === 'string' ? source : source.key);
   return {
-    key: 'lineup:' + entries.map(each => keyOf(each.source)).join('|'),
+    key: 'lineup:' + entries.map(keyOf).join('|'),
     lineup: true,
     make: async () => {
-      const loaded = await Promise.all(entries.map(each => load(each.source).then(copyOf, () => null)));
+      const loaded = await Promise.all(entries.map(each => (each.source ? load(each.source).then(copyOf, () => null) : null)));
       const placed = entries.map((each, i) => ({ ...each, copy: loaded[i] })).filter(each => each.copy);
+      const empty = entries.filter((each, i) => !loaded[i]);
       const boxes = placed.map(each => new THREE.Box3().setFromObject(each.copy));
       const widest = Math.max(...boxes.map(box => box.max.x - box.min.x), .01);
       const deepest = Math.max(...boxes.map(box => box.max.z - box.min.z), .01);
       const tallest = Math.max(...boxes.map(box => box.max.y - box.min.y), .01);
-      const columns = [...new Set(placed.map(each => each.version.damage))].sort((a, b) => a - b);
-      const rows = [...new Set(placed.map(each => each.version.variant))].sort((a, b) => a - b);
+      const columns = [...new Set(entries.map(each => each.version.damage))].sort((a, b) => a - b);
+      const rows = [...new Set(entries.map(each => each.version.variant))].sort((a, b) => a - b);
       // Seen from a little above, a row stands far enough behind the one in front to clear its tallest model.
       // The first variant stands at the back, so the rows read top to bottom in the list's order.
       const across = widest * 1.6, back = Math.max(deepest * 2, tallest * 1.5);
@@ -502,8 +507,18 @@ export function lineupOf(entries) {
         each.copy.userData.version = each.version;
         group.add(each.copy);
       });
+      // The empty places: a dashed outline of the widest and deepest model's footprint, on the ground
+      const half = [widest * .45, deepest * .45], dash = Math.max(widest, deepest) / 14;
+      for (const each of empty) {
+        const [w, d] = half, x = xOf(each.version.damage), z = zOf(each.version.variant);
+        const outline = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints([[-w, -d], [w, -d], [w, d], [-w, d]].map(([dx, dz]) => new THREE.Vector3(x + dx, .001, z + dz))), PLACE);
+        outline.computeLineDistances();
+        outline.userData.place = true;
+        group.add(outline);
+      }
+      PLACE.dashSize = PLACE.gapSize = dash;
       // The names: each damage under its column, at the front; each variant beside its row, on the left
-      const nameOf = (kind, index) => placed.find(each => each.version[kind] === index)?.names?.[kind] ?? '';
+      const nameOf = (kind, index) => entries.find(each => each.version[kind] === index)?.names?.[kind] ?? '';
       const front = zOf(rows.at(-1)) + deepest * .5 + back * .25, left = xOf(columns[0]) - widest * .5 - across * .15;
       group.userData.names = [
         ...columns.map(column => ({ kind: 'column', text: nameOf('damage', column), point: [xOf(column), 0, front] })),
@@ -531,9 +546,16 @@ function drawNames() {
 function namesOnScreen() {
   if (!names.length) return;
   const { clientWidth: width, clientHeight: height } = renderer.domElement;
-  for (const name of names) {
+  const screen = names.map(name => {
     const p = name.point.clone().project(camera);
-    const x = (p.x + 1) / 2 * width, y = (1 - p.y) / 2 * height;
+    return [(p.x + 1) / 2 * width, (1 - p.y) / 2 * height];
+  });
+  // A column's name wraps within its column, so long damage names beside narrow models don't run together
+  const columns = screen.filter((_, i) => names[i].kind === 'column').map(([x]) => x);
+  const room = columns.length > 1 ? Math.min(...columns.slice(1).map((x, i) => Math.abs(x - columns[i]))) * .92 : Infinity;
+  for (const [i, name] of names.entries()) {
+    const [x, y] = screen[i];
+    if (name.kind === 'column') name.element.style.maxWidth = room === Infinity ? '' : `${Math.max(room, 40).toFixed(0)}px`;
     name.element.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) ${name.kind === 'row' ? 'translate(-100%, -50%)' : 'translate(-50%, 0)'}`;
   }
 }
