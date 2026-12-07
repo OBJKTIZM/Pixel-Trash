@@ -1,13 +1,13 @@
 {
   "spec": "library/docs/specs/car-tire.md",
-  "status": "draft 0.2, 2026-12-07",
+  "status": "draft 0.3, 2026-12-07",
   "read": "2026-12-07",
-  "head": "253aa54",
+  "head": "499a09b",
   "specCommit": "",
   "specSaved": false,
   "sharedSaved": {
     "library/docs/shared-lists.md": false,
-    "library/docs/builder-notes.md": true,
+    "library/docs/builder-notes.md": false,
     "library/docs/map.md": false,
     "library/docs/specs/template.md": false
   },
@@ -131,7 +131,7 @@
   "facts": {
     "format": 7,
     "name": "Car tire",
-    "status": "draft 0.2, 2026-12-07",
+    "status": "draft 0.3, 2026-12-07",
     "reference": "car-tire-reference.md",
     "also called": [
       "tyre",
@@ -225,8 +225,8 @@
       "fixed details": [
         "tread, round the tread band, its pattern by the tread pick",
         "beads, the two edges of the hole, each a flat face 20 mm across along the axle, where it seats on a rim",
-        "inner liner, the inside, one wall in, 10 mm thick at the sidewalls and 20 mm under the tread; seen through the hole",
-        "sidewall lettering, molded on the upper sidewall from 0.3 to 0.7 of the way out from the hole to the tread, the brand 70 degrees round centered on the front, the size code 40 degrees round at the back"
+        "inner liner, the inside, one wall in, from one bead's toe to the other's, 10 mm thick at the sidewalls and 20 mm under the tread; open between the toes and seen through the hole",
+        "sidewall lettering, molded 1 mm proud on each sidewall from 0.3 to 0.7 of the way out from the hole to the tread, the letters' tops toward the tread; the brand 70 degrees round centered on the back, the size code 40 degrees round centered a quarter turn from it toward +X"
       ]
     },
     "variants": {
@@ -355,7 +355,7 @@
       "tread": "all season or highway ribs or all terrain"
     },
     "switches": [
-      "whitewall, a white band on the upper sidewall, from 0.4 to 0.8 of the way out from the hole to the tread"
+      "whitewall, a white band on each sidewall, from 0.4 to 0.8 of the way out from the hole to the tread"
     ],
     "damage": [
       "torn",

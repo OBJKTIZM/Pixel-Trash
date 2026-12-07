@@ -1,6 +1,6 @@
 # Probe: Pizza box, first round
 
-- **Spec:** `library/docs/specs/pizza-box.md`, status "draft 0.2, 2026-12-07", format 7.
+- **Spec:** `library/docs/specs/pizza-box.md`, status "draft 0.3, 2026-12-07", format 7 (the first round was on draft 0.2; see "Quick check on draft 0.3" at the end).
 - **Spec commit:** none yet, the spec is new and not committed. Repo at `253aa54`. The probe built from the working tree as it stands, with the folded sheet recipe's mailer steps marked *(proposed)*. The probe tools were committed (cdddf5f).
 - **Why:** the first probe of the pizza box. It is the folded sheet recipe's second object and its first mailer style: a lid on a hinge, with a tuck flap and side flaps. The mailer steps are new, so this round also tests whether they are enough to build from.
 - **Built:** 6 variants × 3 states (shut, lid open at lid angle, unfolded flat): 18 models. "Flattened", "torn" and "sagged" on all 6. Each whole model at every step of its ladder. In `extra-shots.mjs`: the lid at 45° and 180°, the open box from the side, the 10 inch box at 0.6 m, the open box and the step-down box at 2 m, the notch from the front as built and printed, brown board with black print, and the flat sheet from the front. Probed 2026-12-07.
@@ -116,3 +116,60 @@ Nothing else failed.
 - **Pivot:** an open state's outline moves by design. Show the shut box's base center as the pivot, rather than only the box center numbers.
 - **Shots:** in `sheet.png` the large flat sheets crowd into their neighbors' rows; in `ends.png` the 178 mm box overlaps its 610 mm pair.
 - **Triangle steps:** list which mesh a step's new texels come from, to tell a filled cut from a layout that grew.
+
+## Quick check on draft 0.3 (2026-12-07)
+
+Checked what draft 0.3 changed: the notch cut through both front layers, the tuck flap printed dark behind it, the lid print placed "across" and "back from the front edge", the three damages as now written, and the folded sheet recipe's new mailer fit (lid on the walls, as wide as the box, flaps folding down inside; front and back walls the whole outside length). Spec status "draft 0.3, 2026-12-07", spec not committed yet. Repo at `499a09b`. The tools are as in the working tree (fixed picks, holes measured at their flats, slides), not committed.
+
+Summary: `pizza-box: 18 models, range ends broken 0 of 10, triangles pass 18 (16 under), 18 damaged, 0 pick builds (triangles pass 0), ranges broken 0 of 32, named parts pass 36 of 36, outline points none (recipe), triangle steps pass 18 of 18, 82 to 82 in 1 steps (0 in range, 1 under), errors 0`
+
+| Fix | Holds? | Measured or seen |
+|---|---|---|
+| Thumb notch cut down through both front layers, as wide as the inside height | Yes | Both layers are cut, as they were in round one. The cut is half of a 12-sided shape. Its flats sit on the notch's size, as the builder notes now ask for holes: 51.0 mm at the flats, 52.8 mm at the corners. Every model passes. |
+| Tuck flap printed dark where it shows through | Yes | Shut, the notch now reads at 2 m as a dark half circle under the lid's front edge (`near-notch-hero.png`, `near-notch-front.png`, `notch-front.png`). In round one it was a thin white curve. Open, the dark spot is on the flap's outside face, which faces away (`notch-open.png`). Flat, it shows as a dark half circle on the tuck flap (`flat-from-front.png`). |
+| Lid print "across along the hinge" and "back from the front edge" | Yes | Read back from the texture on the 14 inch: 220.8 across (0.6 of the lid's 368), from 127.7 back (0.35 of 365), 109.5 deep (0.3). Every model passes. Guess 5 is settled. |
+| Mailer fit: lid on the walls, as wide as the box, flaps folding down inside; front and back walls the whole outside length | Yes | Shut 14 inch: outside 368 × 365 × 57. Lid 368 across and 365 deep, so must-have 2 holds exactly. The lid's underside rests on the walls' tops (gap 0.0). Every wall stands 51. The side walls are 356 long, between the back wall and the front wall's inner layer. Each side flap is 350 long (the inside width less one board at each end). The tuck flap and side flaps hang two boards in, against the walls' inside faces. Guesses 1, 2 and 4 are settled. |
+| Flattened: front and side walls fall outward; the back wall and the lid's flaps fold under the lid | Yes | 14 inch: 470 × 416 × 18.5 mm, 1.28 times as long and 1.14 as deep (`hero-14-inch-flattened.png`, `near-flattened.png`). Reads as flattened at 2 m. Guess 14 is settled. |
+| Torn: the lid and all its flaps gone; a ragged strip up to 0.4 of the height stays on the back wall's top | Yes | The strip is at most 19.3 mm deep on the 14 inch (the cap is 20.4). It shows its broken edge, and the inside shows (`hero-14-inch-torn.png`, `near-torn.png`). |
+| Sagged: the lid bows in by 8% of the width, at most half the height; the walls don't belly | Holds, reads faintly | The lid bows 25.5 mm on the 14 inch (capped), 20.3 mm on the 10 inch and 24.2 mm on the 17 by 12 inch. The walls stay straight. The outline doesn't change, so it reads only by the bent print frame (`hero-14-inch-sagged.png`, `sagged-front.png`); at 2 m hardly at all (`near-sagged.png`). Guess 18 is settled. |
+| Builder notes: a cut that shapes the outline stays modeled, and cuts get markers | Yes | The ladder has no step down now. The model as built is its only step, so triangle steps pass 18 of 18 (were 0 of 18). The notch keeps its mesh, `thumb notch`, and now also has a marker of the same name on the body in every model. |
+
+**Triangles.** The lid now covers the walls' tops, so the shut box leaves out the edges it hides: the walls' tops under the lid, their feet on the floor, and the side walls' ends against the front and back walls (builder notes, hidden faces). The side walls' inner layers vanish shut. Their inside is measured from the outside faces, less four boards.
+
+| | Round one | Now |
+|---|---|---|
+| Shut | 136 | 82: under on every box, the 10 inch included (it was in range) |
+| Open, flat | 228 | 224 |
+| Flattened | 408 | 404 |
+| Torn | 258 | 254 |
+| Sagged | 532 | 192 (only the lid is split now) |
+
+**Guesses.**
+- **Settled and dropped:** 1 and 2 (recipe Defaults), 3 (the spec says the inside height), 4 (Defaults), 5 (the spec's new words), 7 (recipe step 4: the lid toward the front), 8 (recipe step 6: a fold strip), 14 (the spec's flattened) and 18 (the spec's sagged).
+- **Changed:**
+  - 6: still 12 sides, but the flats now sit on the notch's size.
+  - 11: no step at all now.
+  - 12: only the lid is split for sagging.
+  - 13: only the strip's shallowest depth (0.12 of the height) and its 12 ragged steps are still a guess.
+- **New:**
+  - 19: the flaps fold "two boards in" from the lid's edges, but on the sheet they join the lid's edge, so the fold takes up those two boards. Each flap hangs from the lid's underside, and nothing stretches.
+  - 20: the tuck flap is the inside length long.
+  - 21: the dark behind the notch is the notch's own shape run two boards deeper, so a view from above doesn't show a white sliver.
+  - 22: sagged's "the box's width" is the width size, inside.
+
+**Still fails, or is weak**
+- Every shut box is under its floor (82), and the open and flat medium boxes too (224). This is expected for a box of flat panels: the floor is a guide, as the spec's Exceptions say. The 10 inch shut box is new under, because the hidden edges are left out.
+- Sagged doesn't read at 2 m. The spec's Open already says so.
+- Open at 180° shows a one-board slit at the hinge. The lid turns on the outside corner, which leaves the fold's board unbridged (`open-180.png`). It is small, and not seen at 100°.
+
+### What the spec could add
+
+| # | What the probe met | Suggestion | Goes to |
+|---|---|---|---|
+| 1 | "Fold lines two boards in from its edges" can't happen on one flat sheet if the lid is the full outside size: the flap would have to join 2 boards inside the lid's edge | Say the fold takes up those two boards (the flap joins the lid's edge on the sheet and hangs two boards in when shut), or make the lid two boards smaller at the flap's fold | Folded sheet recipe, step 3 (mailer) |
+| 2 | The tuck flap's length isn't given | Give it, like "the inside length" | Folded sheet recipe, Defaults (Mailer flaps) |
+| 3 | How far the dark behind the notch reaches | Say it is the notch's shape, run a little deeper for a view from above | Pizza box spec, fixed details |
+| 4 | Sagged still hardly reads: the walls are stiff, so the outline never changes | A deeper bow, or a dark wet stain with it, as the spec's Open says | Pizza box spec, Goes together |
+| 5 | Torn: "up to 0.4 of the height" gives no lowest depth | Give a range, like 0.1 to 0.4 of the height | Pizza box spec, Goes together |
+| 6 | No rule gives a cut's number of sides | Say a cut takes the small round parts' count, or its own | Builder notes |
+| 7 | The 10 inch shut box now comes in at 82, under the small floor of 100 | Nothing to add: the spec's Exceptions already cover a flat box under its floor | (none) |

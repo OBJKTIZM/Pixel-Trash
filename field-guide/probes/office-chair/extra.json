@@ -2,24 +2,15 @@
   "corners": [
     {
       "variant": null,
-      "tested": 131072,
-      "broken": 65024,
-      "kinds": {
-        "the lift (#) is longer than the column and its cover (#), so raised it would leave the cover": 40960,
-        "the cushion round (#) is taller than the back cushion's side (#): the round is a share of the seat's thickness, not the back's": 32768,
-        "a t#arm's pad runs # mm into the back's side": 3072
-      }
+      "tested": 262144,
+      "broken": 0,
+      "kinds": {}
     },
     {
       "variant": "high-back executive",
-      "tested": 131072,
-      "broken": 98816,
-      "kinds": {
-        "the lift (#) is longer than the column and its cover (#), so raised it would leave the cover": 40960,
-        "the cushion round (#) is taller than the back cushion's side (#): the round is a share of the seat's thickness, not the back's": 32768,
-        "the back is wider than the arms' spread, so a loop arm meets its front, not its side": 65536,
-        "a t#arm's pad runs # mm into the back's side": 6144
-      }
+      "tested": 262144,
+      "broken": 0,
+      "kinds": {}
     }
   ],
   "combos": [
@@ -27,163 +18,442 @@
       "variant": "task chair",
       "arms": "t-arms",
       "base": "black plastic",
-      "triangles": 1374
-    },
-    {
-      "variant": "task chair",
-      "arms": "t-arms",
-      "base": "polished aluminum",
-      "triangles": 1444
-    },
-    {
-      "variant": "task chair",
-      "arms": "t-arms",
-      "base": "chromed steel",
-      "triangles": 1444
-    },
-    {
-      "variant": "task chair",
-      "arms": "loop arms",
-      "base": "black plastic",
-      "triangles": 1438
-    },
-    {
-      "variant": "task chair",
-      "arms": "loop arms",
-      "base": "polished aluminum",
-      "triangles": 1508
-    },
-    {
-      "variant": "task chair",
-      "arms": "loop arms",
-      "base": "chromed steel",
-      "triangles": 1508
-    },
-    {
-      "variant": "task chair",
-      "arms": "none",
-      "base": "black plastic",
-      "triangles": 1262
-    },
-    {
-      "variant": "task chair",
-      "arms": "none",
-      "base": "polished aluminum",
-      "triangles": 1332
-    },
-    {
-      "variant": "task chair",
-      "arms": "none",
-      "base": "chromed steel",
-      "triangles": 1332
-    },
-    {
-      "variant": "high-back executive",
-      "arms": "t-arms",
-      "base": "black plastic",
-      "triangles": 1390
-    },
-    {
-      "variant": "high-back executive",
-      "arms": "t-arms",
-      "base": "polished aluminum",
-      "triangles": 1460
-    },
-    {
-      "variant": "high-back executive",
-      "arms": "t-arms",
-      "base": "chromed steel",
-      "triangles": 1460
-    },
-    {
-      "variant": "high-back executive",
-      "arms": "loop arms",
-      "base": "black plastic",
-      "triangles": 1454
-    },
-    {
-      "variant": "high-back executive",
-      "arms": "loop arms",
-      "base": "polished aluminum",
-      "triangles": 1524
-    },
-    {
-      "variant": "high-back executive",
-      "arms": "loop arms",
-      "base": "chromed steel",
-      "triangles": 1524
-    },
-    {
-      "variant": "high-back executive",
-      "arms": "none",
-      "base": "black plastic",
-      "triangles": 1278
-    },
-    {
-      "variant": "high-back executive",
-      "arms": "none",
-      "base": "polished aluminum",
-      "triangles": 1348
-    },
-    {
-      "variant": "high-back executive",
-      "arms": "none",
-      "base": "chromed steel",
-      "triangles": 1348
-    },
-    {
-      "variant": "mesh back",
-      "arms": "t-arms",
-      "base": "black plastic",
-      "triangles": 1366
-    },
-    {
-      "variant": "mesh back",
-      "arms": "t-arms",
-      "base": "polished aluminum",
-      "triangles": 1436
-    },
-    {
-      "variant": "mesh back",
-      "arms": "t-arms",
-      "base": "chromed steel",
-      "triangles": 1436
-    },
-    {
-      "variant": "mesh back",
-      "arms": "loop arms",
-      "base": "black plastic",
-      "triangles": 1430
-    },
-    {
-      "variant": "mesh back",
-      "arms": "loop arms",
-      "base": "polished aluminum",
-      "triangles": 1500
-    },
-    {
-      "variant": "mesh back",
-      "arms": "loop arms",
-      "base": "chromed steel",
-      "triangles": 1500
-    },
-    {
-      "variant": "mesh back",
-      "arms": "none",
-      "base": "black plastic",
-      "triangles": 1254
-    },
-    {
-      "variant": "mesh back",
-      "arms": "none",
-      "base": "polished aluminum",
+      "state": "lowered",
       "triangles": 1324
     },
     {
+      "variant": "task chair",
+      "arms": "t-arms",
+      "base": "black plastic",
+      "state": "raised",
+      "triangles": 1324
+    },
+    {
+      "variant": "task chair",
+      "arms": "t-arms",
+      "base": "black plastic",
+      "state": "tilted back",
+      "triangles": 1324
+    },
+    {
+      "variant": "task chair",
+      "arms": "t-arms",
+      "base": "polished aluminum",
+      "state": "lowered",
+      "triangles": 1324
+    },
+    {
+      "variant": "task chair",
+      "arms": "t-arms",
+      "base": "polished aluminum",
+      "state": "raised",
+      "triangles": 1324
+    },
+    {
+      "variant": "task chair",
+      "arms": "t-arms",
+      "base": "polished aluminum",
+      "state": "tilted back",
+      "triangles": 1324
+    },
+    {
+      "variant": "task chair",
+      "arms": "t-arms",
+      "base": "chromed steel",
+      "state": "lowered",
+      "triangles": 1324
+    },
+    {
+      "variant": "task chair",
+      "arms": "t-arms",
+      "base": "chromed steel",
+      "state": "raised",
+      "triangles": 1324
+    },
+    {
+      "variant": "task chair",
+      "arms": "t-arms",
+      "base": "chromed steel",
+      "state": "tilted back",
+      "triangles": 1324
+    },
+    {
+      "variant": "task chair",
+      "arms": "loop arms",
+      "base": "black plastic",
+      "state": "lowered",
+      "triangles": 1436
+    },
+    {
+      "variant": "task chair",
+      "arms": "loop arms",
+      "base": "black plastic",
+      "state": "raised",
+      "triangles": 1436
+    },
+    {
+      "variant": "task chair",
+      "arms": "loop arms",
+      "base": "black plastic",
+      "state": "tilted back",
+      "triangles": 1436
+    },
+    {
+      "variant": "task chair",
+      "arms": "loop arms",
+      "base": "polished aluminum",
+      "state": "lowered",
+      "triangles": 1436
+    },
+    {
+      "variant": "task chair",
+      "arms": "loop arms",
+      "base": "polished aluminum",
+      "state": "raised",
+      "triangles": 1436
+    },
+    {
+      "variant": "task chair",
+      "arms": "loop arms",
+      "base": "polished aluminum",
+      "state": "tilted back",
+      "triangles": 1436
+    },
+    {
+      "variant": "task chair",
+      "arms": "loop arms",
+      "base": "chromed steel",
+      "state": "lowered",
+      "triangles": 1436
+    },
+    {
+      "variant": "task chair",
+      "arms": "loop arms",
+      "base": "chromed steel",
+      "state": "raised",
+      "triangles": 1436
+    },
+    {
+      "variant": "task chair",
+      "arms": "loop arms",
+      "base": "chromed steel",
+      "state": "tilted back",
+      "triangles": 1436
+    },
+    {
+      "variant": "task chair",
+      "arms": "none",
+      "base": "black plastic",
+      "state": "lowered",
+      "triangles": 1212
+    },
+    {
+      "variant": "task chair",
+      "arms": "none",
+      "base": "black plastic",
+      "state": "raised",
+      "triangles": 1212
+    },
+    {
+      "variant": "task chair",
+      "arms": "none",
+      "base": "black plastic",
+      "state": "tilted back",
+      "triangles": 1212
+    },
+    {
+      "variant": "task chair",
+      "arms": "none",
+      "base": "polished aluminum",
+      "state": "lowered",
+      "triangles": 1212
+    },
+    {
+      "variant": "task chair",
+      "arms": "none",
+      "base": "polished aluminum",
+      "state": "raised",
+      "triangles": 1212
+    },
+    {
+      "variant": "task chair",
+      "arms": "none",
+      "base": "polished aluminum",
+      "state": "tilted back",
+      "triangles": 1212
+    },
+    {
+      "variant": "task chair",
+      "arms": "none",
+      "base": "chromed steel",
+      "state": "lowered",
+      "triangles": 1212
+    },
+    {
+      "variant": "task chair",
+      "arms": "none",
+      "base": "chromed steel",
+      "state": "raised",
+      "triangles": 1212
+    },
+    {
+      "variant": "task chair",
+      "arms": "none",
+      "base": "chromed steel",
+      "state": "tilted back",
+      "triangles": 1212
+    },
+    {
+      "variant": "high-back executive",
+      "arms": "loop arms",
+      "base": "black plastic",
+      "state": "lowered",
+      "triangles": 1420
+    },
+    {
+      "variant": "high-back executive",
+      "arms": "loop arms",
+      "base": "black plastic",
+      "state": "raised",
+      "triangles": 1420
+    },
+    {
+      "variant": "high-back executive",
+      "arms": "loop arms",
+      "base": "black plastic",
+      "state": "tilted back",
+      "triangles": 1420
+    },
+    {
+      "variant": "high-back executive",
+      "arms": "loop arms",
+      "base": "polished aluminum",
+      "state": "lowered",
+      "triangles": 1420
+    },
+    {
+      "variant": "high-back executive",
+      "arms": "loop arms",
+      "base": "polished aluminum",
+      "state": "raised",
+      "triangles": 1420
+    },
+    {
+      "variant": "high-back executive",
+      "arms": "loop arms",
+      "base": "polished aluminum",
+      "state": "tilted back",
+      "triangles": 1420
+    },
+    {
+      "variant": "high-back executive",
+      "arms": "loop arms",
+      "base": "chromed steel",
+      "state": "lowered",
+      "triangles": 1420
+    },
+    {
+      "variant": "high-back executive",
+      "arms": "loop arms",
+      "base": "chromed steel",
+      "state": "raised",
+      "triangles": 1420
+    },
+    {
+      "variant": "high-back executive",
+      "arms": "loop arms",
+      "base": "chromed steel",
+      "state": "tilted back",
+      "triangles": 1420
+    },
+    {
+      "variant": "mesh back",
+      "arms": "t-arms",
+      "base": "black plastic",
+      "state": "lowered",
+      "triangles": 1344
+    },
+    {
+      "variant": "mesh back",
+      "arms": "t-arms",
+      "base": "black plastic",
+      "state": "raised",
+      "triangles": 1344
+    },
+    {
+      "variant": "mesh back",
+      "arms": "t-arms",
+      "base": "black plastic",
+      "state": "tilted back",
+      "triangles": 1344
+    },
+    {
+      "variant": "mesh back",
+      "arms": "t-arms",
+      "base": "polished aluminum",
+      "state": "lowered",
+      "triangles": 1344
+    },
+    {
+      "variant": "mesh back",
+      "arms": "t-arms",
+      "base": "polished aluminum",
+      "state": "raised",
+      "triangles": 1344
+    },
+    {
+      "variant": "mesh back",
+      "arms": "t-arms",
+      "base": "polished aluminum",
+      "state": "tilted back",
+      "triangles": 1344
+    },
+    {
+      "variant": "mesh back",
+      "arms": "t-arms",
+      "base": "chromed steel",
+      "state": "lowered",
+      "triangles": 1344
+    },
+    {
+      "variant": "mesh back",
+      "arms": "t-arms",
+      "base": "chromed steel",
+      "state": "raised",
+      "triangles": 1344
+    },
+    {
+      "variant": "mesh back",
+      "arms": "t-arms",
+      "base": "chromed steel",
+      "state": "tilted back",
+      "triangles": 1344
+    },
+    {
+      "variant": "mesh back",
+      "arms": "loop arms",
+      "base": "black plastic",
+      "state": "lowered",
+      "triangles": 1472
+    },
+    {
+      "variant": "mesh back",
+      "arms": "loop arms",
+      "base": "black plastic",
+      "state": "raised",
+      "triangles": 1472
+    },
+    {
+      "variant": "mesh back",
+      "arms": "loop arms",
+      "base": "black plastic",
+      "state": "tilted back",
+      "triangles": 1472
+    },
+    {
+      "variant": "mesh back",
+      "arms": "loop arms",
+      "base": "polished aluminum",
+      "state": "lowered",
+      "triangles": 1472
+    },
+    {
+      "variant": "mesh back",
+      "arms": "loop arms",
+      "base": "polished aluminum",
+      "state": "raised",
+      "triangles": 1472
+    },
+    {
+      "variant": "mesh back",
+      "arms": "loop arms",
+      "base": "polished aluminum",
+      "state": "tilted back",
+      "triangles": 1472
+    },
+    {
+      "variant": "mesh back",
+      "arms": "loop arms",
+      "base": "chromed steel",
+      "state": "lowered",
+      "triangles": 1472
+    },
+    {
+      "variant": "mesh back",
+      "arms": "loop arms",
+      "base": "chromed steel",
+      "state": "raised",
+      "triangles": 1472
+    },
+    {
+      "variant": "mesh back",
+      "arms": "loop arms",
+      "base": "chromed steel",
+      "state": "tilted back",
+      "triangles": 1472
+    },
+    {
+      "variant": "mesh back",
+      "arms": "none",
+      "base": "black plastic",
+      "state": "lowered",
+      "triangles": 1232
+    },
+    {
+      "variant": "mesh back",
+      "arms": "none",
+      "base": "black plastic",
+      "state": "raised",
+      "triangles": 1232
+    },
+    {
+      "variant": "mesh back",
+      "arms": "none",
+      "base": "black plastic",
+      "state": "tilted back",
+      "triangles": 1232
+    },
+    {
+      "variant": "mesh back",
+      "arms": "none",
+      "base": "polished aluminum",
+      "state": "lowered",
+      "triangles": 1232
+    },
+    {
+      "variant": "mesh back",
+      "arms": "none",
+      "base": "polished aluminum",
+      "state": "raised",
+      "triangles": 1232
+    },
+    {
+      "variant": "mesh back",
+      "arms": "none",
+      "base": "polished aluminum",
+      "state": "tilted back",
+      "triangles": 1232
+    },
+    {
       "variant": "mesh back",
       "arms": "none",
       "base": "chromed steel",
-      "triangles": 1324
+      "state": "lowered",
+      "triangles": 1232
+    },
+    {
+      "variant": "mesh back",
+      "arms": "none",
+      "base": "chromed steel",
+      "state": "raised",
+      "triangles": 1232
+    },
+    {
+      "variant": "mesh back",
+      "arms": "none",
+      "base": "chromed steel",
+      "state": "tilted back",
+      "triangles": 1232
     }
   ]
 }

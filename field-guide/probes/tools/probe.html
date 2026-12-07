@@ -51,7 +51,7 @@ function count(group, bud, damaged) {
 // Named parts (builder notes, "Naming and markers"): each mesh's userData.part, against the words its spec gives the variant. A name is the main shape
 // ("body"), a part phrase's words before the first comma, a layout line, or a piece in the layout's front line. A pick's or
 // switch's name, a pick's option, or the start of a size's name only links to controls, so such names are listed apart.
-const singular = (w) => w.replace(/ves$/, "f").replace(/ies$/, "y").replace(/s$/, "");
+const singular = (w) => w.replace(/ves$/, "f").replace(/ies$/, "y").replace(/(ch|sh|x|ss)es$/, "$1").replace(/([^s])s$/, "$1");   // notches → notch, glasses → glass
 function specWords(variant) {
   const r = P.resolve(facts, variant), own = facts.variants?.[variant] || {}, words = new Map();
   const put = (w, how) => { w = String(w).trim().toLowerCase(); if (w && !words.has(w)) words.set(w, how); };
@@ -141,7 +141,9 @@ function sizeCheck(measured, expected) {
   for (const [name, m] of Object.entries(measured)) {
     const want = expected[name];
     if (want == null) { rows.push({ name, info: m.part ?? m.value }); continue; }
-    if ("corners" in m) rows.push({ name, want, corners: +m.corners.toFixed(2), flats: +m.flats.toFixed(2), passCorners: Math.abs(m.corners - want) <= within, passFlats: Math.abs(m.flats - want) <= within });
+    // A round part is measured at its corners; a hole at its flats (builder notes, Measuring), which the build marks with at: "flats".
+    if ("corners" in m && m.at === "flats") rows.push({ name, want, corners: +m.corners.toFixed(2), flats: +m.flats.toFixed(2), at: "flats", passFlats: Math.abs(m.flats - want) <= within, pass: Math.abs(m.flats - want) <= within });
+    else if ("corners" in m) rows.push({ name, want, corners: +m.corners.toFixed(2), flats: +m.flats.toFixed(2), passCorners: Math.abs(m.corners - want) <= within, passFlats: Math.abs(m.flats - want) <= within });
     else rows.push({ name, want, got: +m.value.toFixed(2), pass: Math.abs(m.value - want) <= within, part: m.part });
   }
   const missing = Object.keys(expected).filter((k) => !(k in measured));
@@ -173,6 +175,11 @@ const ranged = () => Object.keys(facts.shape.sizes).filter((k) => facts.shape.si
 
 // Each size at both ends of its range, the rest as the first variant has them: built for real, then measured.
 // What already breaks with no size moved is listed once, as the anchor's; each end lists only what it adds.
+// A part that slides in another, like a gas lift's tube in its column: the build lists each in group.userData.slides as
+// { name, stroke, tube, keep } in mm. The stroke and what must stay inside (keep) have to fit in the tube's length.
+const slideProblems = (group) => (group.userData.slides || []).filter((s) => s.stroke + (s.keep || 0) > s.tube + 0.5)
+  .map((s) => ({ key: `slide ${s.name}`, text: `${s.name}: the stroke (${s.stroke.toFixed(1)}) and ${(s.keep || 0).toFixed(1)} kept inside pass its tube (${s.tube.toFixed(1)})` }));
+
 function ends() {
   const variant = variants[0], state = statesOf(variant)[0], base = P.resolve(facts, variant).sizes;
   const check = (sizes) => {   // problems as {key, text}: the key stays the same when only a measured number changes
@@ -183,12 +190,14 @@ function ends() {
     m.group.traverse((o) => { if (o.isMesh) pos.push(...o.geometry.attributes.position.array); });
     if (pos.some((x) => !Number.isFinite(x))) out.push({ key: "nan", text: "some points aren't numbers, so the shape breaks" });
     for (const row of sizeCheck(kit.measure(m), m.sizes).rows) {
-      if (row.pass === false) out.push({ key: `size ${row.name}`, text: `${row.name} measures ${row.got} mm, not ${row.want}` });
+      if (row.pass === false) out.push({ key: `size ${row.name}`, text: `${row.name} measures ${row.got ?? row.flats} mm${row.at ? " at the flats" : ""}, not ${row.want}` });
       if (row.passCorners === false) out.push({ key: `size ${row.name}`, text: `${row.name} measures ${row.corners} mm at the corners, not ${row.want}` });
     }
     const b = P.box(m.group);
     if (Math.abs(b.min.y) > 0.0005) out.push({ key: "ground", text: `the base is ${(b.min.y * 1000).toFixed(1)} mm off the ground` });
-    if (Math.abs(b.min.x + b.max.x) > 0.001 || Math.abs(b.min.z + b.max.z) > 0.001) out.push({ key: "pivot", text: "the pivot is off center" });
+    const pb = P.pivotBox(m.group);
+    if (Math.abs(pb.min.x + pb.max.x) > 0.001 || Math.abs(pb.min.z + pb.max.z) > 0.001) out.push({ key: "pivot", text: "the pivot is off center" });
+    out.push(...slideProblems(m.group));
     if (kit.fits) for (const t of kit.fits(spec, sizes)) out.push({ key: t, text: t });
     const bud = budget(variant, false), tris = P.triangles(m.group);
     return { problems: out, ...count(m.group, bud, false) };
@@ -229,17 +238,20 @@ function results() {
     return {
       variant, state, material: m.material, budget: bud, ...count(m.group, bud, false),
       texture: m.texSize, texturePass: m.texSize <= bud.texture, materials: P.materials(m.group).length, materialNames: P.materials(m.group).map((x) => x.name),
-      pivot: { minY: +(b.min.y * 1000).toFixed(3), centerX: +((b.min.x + b.max.x) * 500).toFixed(3), centerZ: +((b.min.z + b.max.z) * 500).toFixed(3) },
+      pivot: (() => { const pb = P.pivotBox(m.group); return { minY: +(b.min.y * 1000).toFixed(3), centerX: +((pb.min.x + pb.max.x) * 500).toFixed(3), centerZ: +((pb.min.z + pb.max.z) * 500).toFixed(3), ...(m.group.userData.pivot ? { from: m.group.userData.pivot } : {}) }; })(),
       front: frontCheck(m.group, m.frontUV, m.frontMesh), sizes: sizeCheck(kit.measure(m), m.sizes), named: m.named,
       parts: m.group.children.map((c) => `${c.name} ${P.triangles(c)}`),
       namedParts: partCheck(m.group, variant),
+      ...(m.group.userData.slides ? { slides: { count: m.group.userData.slides.length, problems: slideProblems(m.group).map((p) => p.text) } } : {}),
     };
   };
   for (const variant of variants) for (const state of statesOf(variant)) models.push({ ...row(kit.build(spec, { variant, state }), variant, state), outline: pointCheck(variant, state), steps: stepCheck(variant, state) });
-  // Each option of each pick, built on the variant that sets it (or the first variant), in each of its states, checked like the variants.
-  const picked = [];
+  // Each option of each pick, built on the variant that sets it (or the first variant that offers it), in each of its states,
+  // checked like the variants. A variant that fixes a pick offers no other choice (template, Variants).
+  const picked = [], notOffered = [];
   for (const name of Object.keys(facts.picks || {})) for (const option of P.optionsOf(facts, name)) {
-    const variant = variants.find((v) => facts.variants?.[v]?.[name] === option) ?? variants[0];
+    const variant = variants.find((v) => facts.variants?.[v]?.[name] === option) ?? variants.find((v) => P.optionsFor(facts, v, name).includes(option));
+    if (!variant) { notOffered.push({ pick: name, option }); continue; }
     for (const state of statesOf(variant)) picked.push({ pick: name, option, ...row(kit.build(spec, { variant, state, picks: { [name]: option } }), variant, state) });
   }
   const damaged = [];
@@ -263,7 +275,7 @@ function results() {
     }
     ranges.total = 1 << names.length;
   }
-  return { ends: ends(), picked, spec: { file: spec.spec, status: spec.status, specCommit: spec.specCommit, head: spec.head, specSaved: spec.specSaved, sharedSaved: spec.sharedSaved }, models, damaged, ranges: { tested: 1 << Object.keys(facts.shape.sizes).filter((k) => facts.shape.sizes[k].range).length, broken: ranges.length, examples: ranges.slice(0, 40) } };
+  return { ends: ends(), picked, notOffered, spec: { file: spec.spec, status: spec.status, specCommit: spec.specCommit, head: spec.head, specSaved: spec.specSaved, sharedSaved: spec.sharedSaved }, models, damaged, ranges: { tested: 1 << Object.keys(facts.shape.sizes).filter((k) => facts.shape.sizes[k].range).length, broken: ranges.length, examples: ranges.slice(0, 40) } };
 }
 
 // view: "hero" fills the frame; "near" is the judging distance; "far" is 10 m; "sheet" lays out every variant in rows;

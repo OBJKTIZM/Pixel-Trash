@@ -1,42 +1,52 @@
-// Probe: wood pallet, first round. Builds both variants, the picks and three damages from spec.json, and measures them back.
-// Built only from the spec, the shared lists, the builder notes, the map and the boards recipe page. Each "guess N" is explained
-// in the report. The whole boards recipe is (proposed): this is the first object built on it.
+// Probe: wood pallet, first round and a quick check on draft 0.3. Builds both variants, the picks and three damages from
+// spec.json, and measures them back. Built only from the spec, the shared lists, the builder notes, the map and the boards recipe
+// page. Each "guess N" is explained in the report. The whole boards recipe is (proposed): this is the first object built on it.
 import { THREE, mm, resolve, optionsOf, box, points, canvasTexture, upright, nameParts, detailAt, marker } from "../tools/probe.js";
 
 export const damages = ["snapped", "cracked", "burned"];
 export const showcase = ["gma 48 by 40", "eur 1200 by 800"];
-// guess 14: the texture layout keeps a tall strip at the right of the bottom half for broken edges (builder notes, "Damage").
+// Boards recipe step 7: the spot for broken edges is a tall strip at the right of the bottom half (was guess 14).
 export const brokenSpot = [0.905, 0.005, 0.995, 0.495];
 
-// Triangle steps: the boards recipe's own (step 9), since "a boards model has little to step". It names one step down and two
-// up. Their numbers in `rule` are the recipe's step, not the builder notes' list, which has no rule for any of them.
-// step guess: a bevel of 3 mm; three tooth gaps at each end, 6 to 14 mm deep; the bevel comes before the splinters, as the
-// recipe lists them.
+// Triangle steps. The boards recipe's own (step 9): going down, the bottom deck's undersides drop first, "before the builder
+// notes' step 1"; going up, the top deck's top edges take a bevel (as step 5), then splinter teeth (as step 1). Its Defaults give
+// the bevel (3 mm) and the teeth (four at each end, the gaps 6 to 14 mm deep). Draft 0.3 rounds the notches' top corners, so the
+// builder notes' rule 5 joins: rounded edges lose pieces a step at a time, four, three, two, one flat bevel, hard. The notch
+// itself stays at every step (builder notes, "Never goes": a cut that shapes the outline stays modeled).
+// guess 17: a notch corner is built at three pieces: a quarter of the medium class's 12 sides on round parts, its lowest, since
+// the corner is a small round. Going up it takes four, rule 5's top.
 export const ladder = {
   down: [
     { rule: "boards 9", what: "the bottom deck's undersides drop: faces nobody sees", set: { dropUnder: true } },
+    { rule: 5, what: "the notches' rounded corners: two pieces", set: { notchPieces: 2 } },
+    { rule: 5, what: "the notches' rounded corners: one flat bevel", set: { notchPieces: 1 } },
+    { rule: 5, what: "the notches' corners: hard, the round only in the normal map", set: { notchPieces: 0 } },
   ],
   up: [
+    { rule: 5, what: "the notches' rounded corners: four pieces", set: { notchPieces: 4 } },
     { rule: "boards 9", what: "the top deck's top edges take one flat bevel, 3 mm", set: { bevel: 3 } },
     { rule: "boards 9", what: "splinters at the top deck's board ends: each end cut into four teeth", set: { splinters: true } },
   ],
 };
 
 // ---------- Numbers ----------
-// From the boards recipe's Defaults: not guesses.
-const R = { nail: 8, twoNailsUpTo: 133, shadeMax: 0.1 };
+// From the boards recipe's Defaults: not guesses. Draft 0.3's recipe page took most of the first round's guesses into Defaults.
+const R = {
+  nail: 8, twoNailsUpTo: 133, shadeMin: 0.03, shadeMax: 0.1,
+  seed: 7,            // "Shading seed" (was guess 10)
+  inner: 0.6,         // "Inside faces, for dark gaps: about 0.6 of the tint's brightness" (was guess 11, 0.62)
+  bevel: 3,           // "Bevel, going up" (was a step guess)
+  teeth: [6, 14],     // "Splinters, going up": the gaps between the four teeth (was a step guess)
+  jag: [12, 38],      // "Snapped": how far the teeth reach past the break (was guess 12)
+  burnReach: 0.75,    // "Burned": the fire's reach in metres from the top deck's front right corner (was guess 13)
+};
 // From the shared lists: a part thinner than about 6 mm at 2 m is drawn in the texture, not the mesh. Used to flag gaps.
 const THIN = 6;
-// Guessed numbers, in mm or shares. None is in the spec, the recipe or the shared lists.
+// Guessed numbers. None is in the spec, the recipe or the shared lists.
 const G = {
-  seed: 7,            // guess 10: the model's seed, which the recipe's shading step picks from
-  shadeMin: 0.03,     // guess 10: neighbors alternate lighter and darker, by 0.03 to the recipe's 0.1
-  inner: 0.62,        // guess 11: faces inside the pallet (stringer tops, the decks' inner faces) printed darker, so the gaps read dark
-  bottomChamfer: 6,   // guess 7: the block pallet's bottom boards' top edges, chamfered 6 mm
-  bevel: 3,           // step guess: the top deck's bevel going up
-  teeth: [6, 14],     // step guess: how deep the splinter teeth's gaps cut in
-  jag: [12, 38],      // guess 12: how far a snapped board's teeth reach past the break
-  burnReach: 0.75,    // guess 13: burned, the fire's reach in metres from the front right corner of the top deck
+  notchPieces: 3,     // guess 17: pieces in each rounded notch corner as built (see the ladder)
+  notchRadius: 0.5,   // guess 18: where the notch corners' radius sits in the phrase's "0.5 to 1 times the notch depth": its middle, 0.75
+  tangentBelow: true, // guess 19: going down, a rounded corner's fewer pieces sit outside the round, touching it (see the ladder)
 };
 const WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12 };
 const countIn = (text) => WORDS[String(text).trim().split(/\s+/)[0]] ?? null;
@@ -136,9 +146,9 @@ function facesOf(pc) {
 const rectMap = (rc, f, s) => { f = clamp01(f); s = clamp01(s); return rc.rot ? [rc.u0 + (rc.u1 - rc.u0) * s, rc.v0 + (rc.v1 - rc.v0) * f] : [rc.u0 + (rc.u1 - rc.u0) * f, rc.v0 + (rc.v1 - rc.v0) * s]; };
 const uvOn = (face, p) => rectMap(face.rect, (p[face.first] - face.fr[0]) / (face.fr[1] - face.fr[0]), (p[face.second] - face.sr[0]) / (face.sr[1] - face.sr[0]));
 
-// Every face of the whole model gets its own spot (guess 9), so each board can take its own shade.
-// Recipe step 7: the top deck's top faces take the top half, a strip each. guess 9: each strip runs the sheet's whole width, so
-// a strip stretches more along than across. Everything else is packed in rows into the bottom half at one scale, gaps of 2 texels.
+// Recipe step 7 (was guess 9): every face has its own spot, so each board can take its own shade. The top deck's top faces take
+// the top half, each board a strip across its whole width. Everything else is packed in rows into the bottom half at one scale,
+// the largest that fits, with gaps of 2 texels (builder notes, "Gaps": a small gap).
 function layoutOf(pieces, n) {
   const faces = pieces.flatMap((pc) => Object.values(pc.faces));
   const tops = faces.filter((f) => f.piece.role === "top" && f.key === "capHi").sort((a, b) => a.piece.order - b.piece.order);
@@ -173,8 +183,8 @@ function layoutOf(pieces, n) {
 // Makes a piece's faces as triangles: [x, y, z, u, v] corners. `poly` is its outline now (a step or damage may change it);
 // a wall on the as-built outline's side takes that side's spot; any other wall takes the side it faces most (going up), or the
 // spot kept for broken edges (damage). `skip` leaves faces out; `bevel` cuts the top cap's edges.
-// guess 1: recipe step 5 leaves out only a face pressed flat all over (the block pallet's block tops and bottoms). A face only
-// partly pressed, like a deck board's underside over the stringers, is kept whole rather than cut round the joint.
+// Recipe step 5 (was guess 1): a face pressed flat all over is left out (the block pallet's block tops and bottoms); a face
+// pressed only in part, like a deck board's underside over the stringers, is kept whole, not cut round the joint.
 function emit(out, pc, poly, { skip = new Set(), bevel = 0, odd = "project" } = {}) {
   poly = ccw(poly);
   const faces = pc.faces, [a0, a1, b0, b1] = pc.box0, [c0, c1] = pc.c, cTop = c1 - bevel, eps = 1e-7;
@@ -196,6 +206,9 @@ function emit(out, pc, poly, { skip = new Set(), bevel = 0, odd = "project" } = 
     const n2 = [e[1] / len, -e[0] / len];
     const on = (k, v) => Math.abs(p[k] - v) < eps && Math.abs(q[k] - v) < eps;
     let key = on(0, a0) ? "a0" : on(0, a1) ? "a1" : on(1, b0) ? "b0" : on(1, b1) ? "b1" : null, broken = false;
+    // A notch's rounded corner, any piece of it facing down at all, takes the stringer's bottom spot like the notch's flat top, so
+    // the corner's texels stay the same from four pieces down to a hard corner (builder notes: the texture layout never goes).
+    if (!key && pc.role === "stringer" && n2[1] < -1e-9) key = "b0";
     if (!key) { if (odd === "broken") broken = true; else key = Math.abs(n2[0]) >= Math.abs(n2[1]) ? (n2[0] < 0 ? "a0" : "a1") : (n2[1] < 0 ? "b0" : "b1"); }
     if (!broken && (skip.has(key) || !faces[key])) continue;
     const P = [at(pc, p[0], p[1], c0), at(pc, q[0], q[1], c0), at(pc, q[0], q[1], cTop), at(pc, p[0], p[1], cTop)];
@@ -251,37 +264,58 @@ function spread([s0, s1], widths) {
 // ---------- The two ways of holding the decks apart ----------
 
 // nailed to stringers: three stringers on edge along the length (x), the deck boards across them (along z).
-function stringerPallet(facts, s, r, layout, nTop) {
+function stringerPallet(facts, s, r, layout, nTop, detail = {}) {
   const L = mm(s.length), W = mm(s.width), t = mm(s["board thickness"]), bw = mm(s["board width"]), lw = mm(s["lead board width"]);
   const st = mm(s["stringer thickness"]), sh = mm(s["stringer height"]), bm = mm(s["bottom middle"]), nd = mm(s["notch depth"]);
   const H = 2 * t + sh, yS = [t, t + sh], notes = [];
   if (countIn(layout.stringers) !== 3) notes.push(`the stringers line asks for ${layout.stringers.split(" ")[0]}: built three`);
   if (countIn(layout["bottom deck"]) !== 5) notes.push(`the bottom deck asks for ${layout["bottom deck"].split(" ")[0]} boards: built five`);
   const pieces = [];
-  // Notches: "centered over the opening between a bottom lead board and the middle bottom boards, 12 mm shorter than that opening".
+  // Notches: "centered over the opening between a bottom lead board and the middle bottom boards, 12 mm shorter than that opening
+  // along the bottom edge; its top flat, its two top corners rounded to a radius of 0.5 to 1 times the notch depth" (draft 0.3;
+  // settles guess 3, a plain rectangle). Recipe step 3: drawn in the stringer's side outline and pushed out.
   const notchText = phrase(facts.shape["fixed details"], "notches");
   const shortfall = mm(numberIn(notchText, /([\d.]+) mm shorter/) ?? 0);
   const open = [-L / 2 + lw, -bm / 2], nl = open[1] - open[0] - shortfall, xc = (open[0] + open[1]) / 2;
   const notches = r.fixed.includes("notches") && nl > 0 && nd > 0 ? [[xc - nl / 2, xc + nl / 2], [-xc - nl / 2, -xc + nl / 2]] : [];
-  // guess 3: each notch is a plain rectangle, square at the top corners: the spec gives its length and depth only.
+  // guess 18: the radius, which the phrase gives as a range with no anchor, is its middle. It never passes the notch depth or
+  // half the notch's length, so the top stays flat.
+  const rr = /radius of ([\d.]+) to ([\d.]+) times the notch depth/.exec(String(notchText));
+  const share = rr ? +rr[1] + (+rr[2] - +rr[1]) * G.notchRadius : 0;
+  const rad = Math.min(share * nd, nd, nl / 2 - mm(1));
+  const k = detail.notchPieces ?? G.notchPieces;   // rule 5: 4, 3, 2 pieces, 1 a flat bevel, 0 a hard corner
+  // A corner's points, from the notch's side wall to its top flat: `cx` is the round's middle along the length, `dir` -1 for the
+  // left corner (the round runs from 180 to 90 degrees) and +1 for the right (90 to 0). As built and going up, the points sit on
+  // the round. guess 19: going down, the pieces sit outside the round, each touching it at its middle. The notch's corner is a
+  // hollow one, so pieces on the round would fill the corner in a little more at each step down, onto texels of the stringer's
+  // side that the model as built leaves empty; pieces touching the round from outside leave a little more of it open instead.
+  const corner = (cx, dir) => {
+    const cy = yS[0] + nd - rad, a0 = dir < 0 ? Math.PI : Math.PI / 2, a1 = dir < 0 ? Math.PI / 2 : 0;   // in the walk's order
+    if (!k || rad <= 0) return [[cx + dir * rad, yS[0] + nd]];
+    const on = (a, d = rad) => [cx + d * Math.cos(a), cy + d * Math.sin(a)];
+    if (k >= G.notchPieces || !G.tangentBelow) return Array.from({ length: k + 1 }, (_, j) => on(a0 + ((a1 - a0) * j) / k));
+    // Lines touching the round where it starts (a0), at each piece's middle, and where it ends (a1); the points are where they meet.
+    const touch = [a0, ...Array.from({ length: k }, (_, j) => a0 + ((a1 - a0) * (j + 0.5)) / k), a1];
+    return touch.slice(1).map((b, j) => { const a = touch[j]; return on((a + b) / 2, rad / Math.cos((b - a) / 2)); });
+  };
   const zs = [W / 2 - st / 2, 0, -(W / 2 - st / 2)];
   zs.forEach((z, i) => {
     const poly = [[-L / 2, yS[0]]];
-    for (const [n0, n1] of notches) poly.push([n0, yS[0]], [n0, yS[0] + nd], [n1, yS[0] + nd], [n1, yS[0]]);
+    for (const [n0, n1] of notches) poly.push([n0, yS[0]], ...corner(n0 + rad, -1), ...corner(n1 - rad, 1), [n1, yS[0]]);
     poly.push([L / 2, yS[0]], [L / 2, yS[1]], [-L / 2, yS[1]]);
     pieces.push({ name: `stringer ${i}`, role: "stringer", A: 0, B: 1, C: 2, len: 0, c: [z - st / 2, z + st / 2], poly0: poly, notches, z, order: i });
   });
   // Top deck: as many as the top boards pick; a lead board at each end, flush with the stringers' ends; the rest spread evenly.
   const topW = [lw, ...Array(Math.max(0, nTop - 2)).fill(bw), lw], top = spread([-L / 2, L / 2], topW);
   top.at.forEach(([x0, x1], i) => pieces.push(plainBoard(`top ${i}`, "top", [x0, x1], [H - t, H], [-W / 2, W / 2], 2, { lead: i === 0 || i === topW.length - 1, order: i })));
-  // Bottom deck: a lead board at each end, and three board-width boards spread evenly over the bottom middle, the outer two at its ends.
-  // guess 2: "the outer two at its ends" puts their outer edges at the bottom middle's ends, so the span covers all three.
+  // Bottom deck: a lead board at each end, and three board-width boards spread evenly over the bottom middle, "the outer two's
+  // outer edges at its ends" (draft 0.3; settles guess 2, which read it the same way).
   const mid = spread([-bm / 2, bm / 2], [bw, bw, bw]);
   const bottoms = [[-L / 2, -L / 2 + lw, true], ...mid.at.map(([a, b]) => [a, b, false]), [L / 2 - lw, L / 2, true]];
   bottoms.forEach(([x0, x1, lead], i) => pieces.push(plainBoard(`bottom ${i}`, "bottom", [x0, x1], [0, t], [-W / 2, W / 2], 2, { lead, middle: !lead, under: "capLo", order: i })));
   const supports = pieces.filter((p) => p.role === "stringer");
   return {
-    pieces, H, L, W, t, notes, gaps: { top: top.gap, bottom: mid.gap, notch: nl },
+    pieces, H, L, W, t, notes, gaps: { top: top.gap, bottom: mid.gap, notch: nl, notchRadius: rad, notchFlat: nl - 2 * rad },
     nailedOn: (pc) => supports,                 // every deck board is nailed to the three stringers
     front: { piece: "stringer 0", key: "capHi", at: [0, (yS[0] + yS[1]) / 2, W / 2] },
   };
@@ -291,7 +325,8 @@ function stringerPallet(facts, s, r, layout, nTop) {
 function blockPallet(facts, s, r, layout, nTop, own) {
   const L = mm(s.length), W = mm(s.width), t = mm(s["board thickness"]), bw = mm(s["board width"]), lw = mm(s["lead board width"]);
   const bh = mm(s["block height"]);
-  // guess 6: the stringer boards are as thick as the deck boards: the spec gives them a width (lead board wide) but no thickness.
+  // The stringer boards: "as thick as the deck boards" (draft 0.3; settles guess 6, which read it the same way).
+  if (!/as thick as the deck boards/.test(layout.stringers)) notes.push("the stringers line gives the stringer boards no thickness: built as thick as the deck boards");
   const sbT = t;
   const yB = [t, t + bh], ySB = [t + bh, t + bh + sbT], H = 2 * t + bh + sbT, notes = [];
   if (countIn(layout.blocks) !== 9) notes.push(`the blocks line asks for ${layout.blocks.split(",")[0]}: built nine`);
@@ -301,8 +336,8 @@ function blockPallet(facts, s, r, layout, nTop, own) {
   const rows = [[W / 2 - bw, W / 2], [-lw / 2, lw / 2], [-W / 2, -W / 2 + bw]];
   const cols = [[-L / 2, -L / 2 + lw], [-lw / 2, lw / 2], [L / 2 - lw, L / 2]];
   let k = 0;
-  // guess 8: a block's grain runs along its longest side. Its top and bottom are pressed flat under a stringer board and on a
-  // bottom board, so they are left out (recipe step 5).
+  // Recipe step 6 (was guess 8): a block's grain runs along its longest side. Its top and bottom are pressed flat under a
+  // stringer board and on a bottom board, so they are left out (recipe step 5).
   rows.forEach((z, ri) => cols.forEach((x, ci) => {
     const longest = x[1] - x[0] >= z[1] - z[0] ? 0 : 2;
     pieces.push({ ...plainBoard(`block ${k++}`, "block", x, yB, z, longest), hidden: new Set(["capLo", "capHi"]), row: ri, col: ci, order: k });
@@ -322,9 +357,10 @@ function blockPallet(facts, s, r, layout, nTop, own) {
     if (ch && Math.abs(z0 + W / 2) < 1e-9) Object.assign(chamfer, { l0w0: ch, l1w0: ch });
     pieces.push(plainBoard(`top ${i}`, "top", [-L / 2, L / 2], [H - t, H], [z0, z1], 0, { lead: topZ[i][2], chamfer, order: i }));
   });
-  // Bottom deck: three boards along the length under the block rows, each as wide as its row's blocks; each bottom board's top
-  // edges chamfered along its length (guess 7: by 6 mm). Seen end on, its outline is pushed out along x.
-  const c = mm(G.bottomChamfer);
+  // Bottom deck: three boards along the length under the block rows, each as wide as its row's blocks; "each bottom board's two
+  // top edges chamfered along its length, 7 mm at 45 degrees" (draft 0.3; settles guess 7, 6 mm). Read as 7 mm along each side,
+  // as the corner chamfers' phrase words it. Seen end on, its outline is pushed out along x.
+  const c = mm(numberIn(layout["bottom deck"], /([\d.]+) mm at 45 degrees/) ?? 0);
   rows.forEach(([z0, z1], i) => {
     const poly = [[z0, 0], [z1, 0], [z1, t - c], [z1 - c, t], [z0 + c, t], [z0, t - c]];
     pieces.push({ name: `bottom ${i}`, role: "bottom", A: 2, B: 1, C: 0, len: 0, c: [-L / 2, L / 2], poly0: poly, board: { l: [-L / 2, L / 2], w: [z0, z1] }, alongX: true, lead: i === 1, middle: i === 1, under: "b0", order: i });
@@ -341,7 +377,7 @@ function blockPallet(facts, s, r, layout, nTop, own) {
 
 // ---------- The model ----------
 
-function buildModel(spec, { variant, state = "whole", damage = null, sizes: given = {}, picks: chosen = {}, switches: flipped = {}, tints: tinted = {}, step = 0, skip = [], seed = G.seed }) {
+function buildModel(spec, { variant, state = "whole", damage = null, sizes: given = {}, picks: chosen = {}, switches: flipped = {}, tints: tinted = {}, step = 0, skip = [], seed = R.seed, only = null }) {
   const facts = spec.facts, own = facts.variants?.[variant] || {};
   const detail = damage ? {} : detailAt(ladder, step, skip);
   const r = resolve(facts, variant, given, { picks: chosen, switches: flipped });
@@ -352,7 +388,7 @@ function buildModel(spec, { variant, state = "whole", damage = null, sizes: give
   const topPick = r.picks["top boards"] ?? optionsOf(facts, "top boards")[0];   // a pick's first option is its default
   const nTop = WORDS[topPick] ?? 7;
   const finish = r.picks.finish ?? optionsOf(facts, "finish")[0];
-  const plan = nailedTo === "blocks" ? blockPallet(facts, s, r, layout, nTop, own) : stringerPallet(facts, s, r, layout, nTop);
+  const plan = nailedTo === "blocks" ? blockPallet(facts, s, r, layout, nTop, own) : stringerPallet(facts, s, r, layout, nTop, detail);
   const { pieces, H, L, W } = plan;
   const cls = spec.classes[variant]?.class ?? "medium";
   const texSize = spec.shared.classTable[cls].texture;
@@ -365,10 +401,10 @@ function buildModel(spec, { variant, state = "whole", damage = null, sizes: give
   }
   const lay = layoutOf(pieces, texSize);
   const random = rng(seed);
-  // Recipe step 6: each board a little lighter or darker than its neighbors (guess 10: neighbors in a row alternate).
+  // Recipe step 6 (was guess 10): neighbors in a row alternate a little lighter and darker, by amounts from the seed (Defaults: 7).
   const byRole = {};
   for (const pc of pieces) (byRole[pc.role] ||= []).push(pc);
-  for (const list of Object.values(byRole)) list.sort((a, b) => a.order - b.order).forEach((pc, i) => (pc.shade = 1 + (i % 2 ? 1 : -1) * (G.shadeMin + random() * (R.shadeMax - G.shadeMin))));
+  for (const list of Object.values(byRole)) list.sort((a, b) => a.order - b.order).forEach((pc, i) => (pc.shade = 1 + (i % 2 ? 1 : -1) * (R.shadeMin + random() * (R.shadeMax - R.shadeMin))));
   const bounds = [[-L / 2, L / 2], [0, H], [-W / 2, W / 2]];
   for (const f of lay.faces) f.outer = bounds[f.fixed[0]].some((v) => Math.abs(v - f.fixed[1]) < 1e-6);
 
@@ -377,7 +413,7 @@ function buildModel(spec, { variant, state = "whole", damage = null, sizes: give
   const shapes = new Map(pieces.map((pc) => [pc.name, { poly: pc.poly0, odd: "project" }]));
   const gone = new Set(), paintNotes = { stripes: [], cracks: [], heat: null };
   if (detail.splinters) for (const pc of tops) {
-    const rand = rng(seed * 31 + pc.order), gaps = () => [0, 1, 2].map(() => mm(G.teeth[0] + rand() * (G.teeth[1] - G.teeth[0])));
+    const rand = rng(seed * 31 + pc.order), gaps = () => [0, 1, 2].map(() => mm(R.teeth[0] + rand() * (R.teeth[1] - R.teeth[0])));
     shapes.get(pc.name).poly = toAB(pc, outline(pc.board, { chamfer: pc.chamfer, teeth: { l0: gaps(), l1: gaps() } }));
   }
   const supportsOf = (pc) => plan.nailedOn(pc).map((sp) => {   // where a board crosses what it is nailed to, along its length
@@ -386,12 +422,13 @@ function buildModel(spec, { variant, state = "whole", damage = null, sizes: give
   }).filter((x) => x.to > x.from).sort((a, b) => a.from - b.from);
   let broken = null;
   if (damage === "snapped") {
-    // guess 12: the second top deck board from the hero side (+X on a stringer pallet, the front on a block pallet) breaks at
-    // the middle support, and its part toward the front (+Z) or the right (+X) is gone. Its teeth reach past the break.
+    // Recipe Defaults, "Snapped" (was guess 12): the second top board from the hero side (+X on a stringer pallet, the front on a
+    // block pallet) breaks at its middle support, the part toward the hero gone; its teeth reach 12 to 38 mm past the break.
+    // The spec's prose ("most often a lead board, where forks hit") leans another way; the Default is built (see the report).
     const across = (pc) => (pc.board.w[0] + pc.board.w[1]) / 2;
     const pc = [...tops].sort((a, b) => across(b) - across(a))[1];
     const sup = supportsOf(pc), mid = sup[Math.floor(sup.length / 2)], rand = rng(seed * 17);
-    const lb = mid.to, jag = [0, 1, 2, 3].map(() => mm(G.jag[0] + rand() * (G.jag[1] - G.jag[0])));
+    const lb = mid.to, jag = [0, 1, 2, 3].map(() => mm(R.jag[0] + rand() * (R.jag[1] - R.jag[0])));
     shapes.set(pc.name, { poly: toAB(pc, outline({ l: [pc.board.l[0], lb], w: pc.board.w }, { chamfer: { l0w0: pc.chamfer?.l0w0, l0w1: pc.chamfer?.l0w1 }, jag: { l1: jag } })), odd: "broken" });
     broken = { pc, at: lb };
     // Recipe step 8: a board that is gone leaves its nail heads and a cleaner stripe printed on what it lay on.
@@ -399,23 +436,25 @@ function buildModel(spec, { variant, state = "whole", damage = null, sizes: give
   }
   if (damage === "cracked") {
     // Shared lists: one to three cracks in the texture, from an edge. Recipe step 8: along the grain from a board's end, through
-    // the nails. guess 12: three cracks, on the first, middle and last top deck boards, from the end at +Z or +X.
+    // the nails. Recipe Defaults, "Cracked" (was guess 12): three cracks, on the first, middle and last top boards, 0.4 of the
+    // length, through the first row of nails, from the end at +Z or +X.
     const list = [...tops].sort((a, b) => a.order - b.order);
     for (const pc of [list[0], list[Math.floor(list.length / 2)], list.at(-1)]) paintNotes.cracks.push(pc);
   }
   if (damage === "burned") {
     // Shared lists: thin parts burn through in places and some are gone, edges eaten in by up to a third of their width; thick
-    // parts keep their outline. Recipe step 8: thin boards go first, stringers and blocks last. guess 13: the fire starts at
-    // the top deck's front right corner and reaches 0.75 m; the deck board nearest that corner is gone, the other deck boards
-    // are eaten in by a third of their width times the heat, the bottom deck at 0.6 of it; stringers and blocks only char.
-    const heat = (x, z, k = 1) => k * clamp01(1 - Math.hypot(x - L / 2, z - W / 2) / G.burnReach);
+    // parts keep their outline. Recipe step 8: thin boards go first, stringers and blocks last. Recipe Defaults, "Burned" (was
+    // guess 13): the fire starts at the top deck's front right corner and reaches about 0.75 m; the nearest top board is gone,
+    // the other deck boards eaten in by a third of their width times the heat, the bottom deck 0.6 as far; stringers and blocks
+    // only char.
+    const heat = (x, z, k = 1) => k * clamp01(1 - Math.hypot(x - L / 2, z - W / 2) / R.burnReach);
     paintNotes.heat = heat;
     const deck = pieces.filter((p) => p.role === "top" || p.role === "bottom");
     const nearest = (pc) => { const b = box3(pc); return Math.hypot(Math.max(0, L / 2 - b[0][1]), Math.max(0, W / 2 - b[2][1])); };
     const first = tops.reduce((a, b) => (nearest(b) < nearest(a) ? b : a));
     gone.add(first.name);
     for (const pc of deck) {
-      if (gone.has(pc.name) || pc.C !== 1) continue;   // guess 13: a board seen end on (the block pallet's bottom boards) only chars
+      if (gone.has(pc.name) || pc.C !== 1) continue;   // guess 13, what's left of it: a board drawn end on (the block pallet's bottom boards) only chars
       const k = pc.role === "top" ? 1 : 0.6, rand = rng(seed * 13 + pc.order * 7 + (pc.role === "top" ? 0 : 100));
       const [l0, l1] = pc.board.l, [w0, w1] = pc.board.w, third = (w1 - w0) / 3, n = Math.max(2, Math.round((l1 - l0) / 0.05));
       const side = (w) => Array.from({ length: n + 1 }, (_, j) => { const a = l0 + ((l1 - l0) * j) / n; const [x, z] = pc.alongX ? [a, w] : [w, a]; return [a, third * heat(x, z, k) * (0.55 + 0.45 * rand())]; });
@@ -433,7 +472,10 @@ function buildModel(spec, { variant, state = "whole", damage = null, sizes: give
   // ---------- Texture and material ----------
   const tint = tintsOf(facts, variant, chosen, tinted, finish);
   // A switch starts off (template): the stamp is printed only when it is turned on. resolve() lists every switch as on.
-  const stamp = flipped["heat-treatment stamp"] === true ? bandOf(phrase(facts.switches, "heat-treatment stamp")) : null;
+  // Draft 0.3: the block pallet drops the stamp with `without`, so it can't be turned on there. resolve() still lets a switch
+  // turned on past a variant's `without`, so the build checks it itself.
+  const dropped = (own.without || []).includes("heat-treatment stamp");
+  const stamp = flipped["heat-treatment stamp"] === true && !dropped ? bandOf(phrase(facts.switches, "heat-treatment stamp")) : null;
   const brand = r.fixed.includes("brand marks") ? bandOf(phrase(own["fixed details"], "brand marks")) : null;
   const nails = [];
   for (const pc of pieces.filter((p) => p.role === "top" || p.role === "bottom")) for (const x of supportsOf(pc)) nails.push({ pc, ...x });
@@ -445,15 +487,16 @@ function buildModel(spec, { variant, state = "whole", damage = null, sizes: give
   const group = new THREE.Group();
   group.name = "wood pallet";
   for (const pc of pieces) {
-    if (gone.has(pc.name)) continue;
+    if (gone.has(pc.name) || (only && !only.includes(pc.name))) continue;   // `only`: some pieces alone, for a close-up shot
     const soup = [], sh = shapes.get(pc.name);
     const skipFaces = new Set(detail.dropUnder && pc.under ? [pc.under] : []);
     emit(soup, pc, sh.poly, { skip: skipFaces, bevel: pc.role === "top" && detail.bevel ? mm(detail.bevel) : 0, odd: sh.odd });
     group.add(meshOf(pc.name, soup, material));
   }
   nameParts(group, PART_OF);
-  // Markers (builder notes): printed fixed details, and guess 15: the cut details too (notches, corner chamfers), which have no
-  // piece of their own, so a click still finds them. Each names the part it is printed or cut on.
+  // Markers (builder notes): printed fixed details, and, since draft 0.3's builder notes, cuts too, "named by the cut, so a click
+  // finds its size" (settles guess 15): the notches and corner chamfers. A fixed detail takes its phrase's words (`notches 1`);
+  // only a layout line's row is made singular (`stringer 1`). Each names the part it is printed or cut on.
   const partOfPiece = (name) => group.getObjectByName(name)?.userData.part;
   const marks = [];
   for (const pc of pieces.filter((p) => p.role === "stringer")) for (const [n0, n1] of pc.notches) marks.push(["notches", [(n0 + n1) / 2, mm(s["board thickness"]) + mm(s["notch depth"]) / 2, pc.z], pc.name]);
@@ -530,7 +573,7 @@ function paint(ctx, n, { pieces, lay, tint, finish, nails, stamp, brand, plan, d
   const cellRect = (f, a0, a1, b0, b1) => { const p = uvOn(f, world(f, a0, b0)), q = uvOn(f, world(f, a1, b1)); return { u0: Math.min(p[0], q[0]), v0: Math.min(p[1], q[1]), u1: Math.max(p[0], q[0]), v1: Math.max(p[1], q[1]) }; };
   for (const f of lay.faces) {
     const rand = rng(seed * 101 + f.piece.order * 13 + f.key.length * 7 + f.piece.role.length);
-    let base = scale(wood, f.piece.shade * (f.outer ? 1 : G.inner));
+    let base = scale(wood, f.piece.shade * (f.outer ? 1 : R.inner));
     if (damage === "burned") base = scale(base, 0.78);   // smoke over everything
     R2(f.rect, base);
     // Grain along the board's length (recipe step 6); end grain as rings.
@@ -664,10 +707,21 @@ export function measure(model) {
   }
   const st = of("stringer 1");
   if (st) {
-    set("stringer thickness", st.max.z - st.min.z, "stringer 1");
-    set("stringer height", st.max.y - st.min.y, "stringer 1");
-    const ys = [...new Set(points(group, (o) => o.name === "stringer 1").map((p) => Math.round(p.y * 1e6)))].sort((a, b) => a - b);
-    if (ys.length === 3) set("notch depth", (ys[1] - ys[0]) / 1e6, "stringer 1, from its bottom to a notch's top");
+    set("stringer thickness", st.max.z - st.min.z, "the middle stringer");
+    set("stringer height", st.max.y - st.min.y, "the middle stringer");
+    const pts = points(group, (o) => o.name === "stringer 1"), r6 = (v) => Math.round(v * 1e6);
+    const ys = [...new Set(pts.map((p) => r6(p.y)))].sort((a, b) => a - b);
+    if (ys.length >= 3) {   // the notch's flat top is the highest line under the stringer's top
+      set("notch depth", (ys.at(-2) - ys[0]) / 1e6, "the middle stringer, from its bottom to a notch's flat top");
+      const xsAt = (y) => [...new Set(pts.filter((p) => r6(p.y) === y).map((p) => r6(p.x)))].sort((a, b) => a - b);
+      const bottom = xsAt(ys[0]), flat = xsAt(ys.at(-2));
+      if (bottom.length >= 4 && flat.length >= 2) {
+        const len = (bottom[2] - bottom[1]) / 1e3, rad = (flat[0] - bottom[1]) / 1e3, open = (bottom[1] - bottom[0]) / 1e3;
+        // Not sizes the spec names, so listed for the report: the length along the bottom edge, the corners' round.
+        out["notch length"] = { value: len, part: `the first notch, along the bottom edge: ${len.toFixed(2)} mm, starting ${open.toFixed(2)} mm in from the stringer's end` };
+        out["notch radius"] = { value: rad, part: `the first notch's corners: ${rad.toFixed(2)} mm, ${(rad / ((ys.at(-2) - ys[0]) / 1e3)).toFixed(2)} of its depth; flat top ${(len - 2 * rad).toFixed(2)} mm` };
+      }
+    }
     const mids = meshes.filter((m) => /^bottom \d+$/.test(m.name)).map((m) => box(m)).filter((b) => b.min.x > all.min.x + 1e-6 && b.max.x < all.max.x - 1e-6);
     if (mids.length) set("bottom middle", Math.max(...mids.map((b) => b.max.x)) - Math.min(...mids.map((b) => b.min.x)), "the middle bottom boards' span");
   }
@@ -694,19 +748,23 @@ export function fits(spec, given) {
   else if (gapB < THIN) out.push(`the middle bottom boards leave gaps of ${gapB.toFixed(1)} mm`);
   const notch = (L - bm) / 2 - lw - 12;
   if (notch <= 0) out.push(`no room for a notch: the opening is ${(notch + 12).toFixed(1)} mm`);
+  // Draft 0.3: the notch's top stays flat between its two rounded corners, at any radius the phrase allows (up to 1 times the depth).
+  const nd = s["notch depth"];
+  if (notch > 0 && nd != null && notch - 2 * nd <= 0) out.push(`the notch's top isn't flat at a radius of 1 times its depth: ${notch.toFixed(1)} mm long, ${nd.toFixed(1)} mm deep`);
   if (s.width > s.length + 1e-9) out.push("the width is more than the length");
   return out;
 }
 
 // ---------- Names ----------
 
-// Pieces take their layout line's name and a number (recipe: `top deck 1`); the cut and printed details take their phrase's.
+// Pieces take their layout line's name and a number (recipe: `top deck 1`), the row's name made singular (builder notes, draft
+// 0.3: `stringer 1` from `stringers`; the first round had `stringers 1`). The cut and printed details take their phrase's words.
 const PART_OF = (n) => {
   let m;
-  if ((m = /^stringer (?:board )?(\d+)$/.exec(n))) return ["stringers", m[1]];
+  if ((m = /^stringer (?:board )?(\d+)$/.exec(n))) return ["stringer", m[1]];
   if ((m = /^top (\d+)$/.exec(n))) return ["top deck", m[1]];
   if ((m = /^bottom (\d+)$/.exec(n))) return ["bottom deck", m[1]];
-  if ((m = /^block (\d+)$/.exec(n))) return ["blocks", m[1]];
+  if ((m = /^block (\d+)$/.exec(n))) return ["block", m[1]];
   if ((m = /^(notches|corner chamfers|brand marks|heat-treatment stamp) (\d+)$/.exec(n))) return [m[1], m[2]];
   return n;
 };

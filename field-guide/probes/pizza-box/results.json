@@ -8,7 +8,7 @@
         "end": "low",
         "value": 178,
         "problems": [],
-        "triangles": 136,
+        "triangles": 82,
         "trianglesPass": true
       },
       {
@@ -16,7 +16,7 @@
         "end": "high",
         "value": 610,
         "problems": [],
-        "triangles": 136,
+        "triangles": 82,
         "trianglesPass": true
       },
       {
@@ -24,7 +24,7 @@
         "end": "low",
         "value": 249.2,
         "problems": [],
-        "triangles": 136,
+        "triangles": 82,
         "trianglesPass": true
       },
       {
@@ -32,7 +32,7 @@
         "end": "high",
         "value": 356,
         "problems": [],
-        "triangles": 136,
+        "triangles": 82,
         "trianglesPass": true
       },
       {
@@ -40,7 +40,7 @@
         "end": "low",
         "value": 38,
         "problems": [],
-        "triangles": 136,
+        "triangles": 82,
         "trianglesPass": true
       },
       {
@@ -48,7 +48,7 @@
         "end": "high",
         "value": 64,
         "problems": [],
-        "triangles": 136,
+        "triangles": 82,
         "trianglesPass": true
       },
       {
@@ -56,7 +56,7 @@
         "end": "low",
         "value": 1.5,
         "problems": [],
-        "triangles": 136,
+        "triangles": 82,
         "trianglesPass": true
       },
       {
@@ -64,7 +64,7 @@
         "end": "high",
         "value": 4,
         "problems": [],
-        "triangles": 136,
+        "triangles": 82,
         "trianglesPass": true
       },
       {
@@ -72,7 +72,7 @@
         "end": "low",
         "value": 45,
         "problems": [],
-        "triangles": 136,
+        "triangles": 82,
         "trianglesPass": true
       },
       {
@@ -80,21 +80,22 @@
         "end": "high",
         "value": 180,
         "problems": [],
-        "triangles": 136,
+        "triangles": 82,
         "trianglesPass": true
       }
     ]
   },
   "picked": [],
+  "notOffered": [],
   "spec": {
     "file": "library/docs/specs/pizza-box.md",
-    "status": "draft 0.2, 2026-12-07",
+    "status": "draft 0.3, 2026-12-07",
     "specCommit": "",
-    "head": "253aa54",
+    "head": "499a09b",
     "specSaved": false,
     "sharedSaved": {
       "library/docs/shared-lists.md": false,
-      "library/docs/builder-notes.md": true,
+      "library/docs/builder-notes.md": false,
       "library/docs/map.md": false,
       "library/docs/specs/template.md": false
     }
@@ -112,7 +113,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 136,
+      "triangles": 82,
       "under": true,
       "trianglesPass": true,
       "texture": 1024,
@@ -138,7 +139,7 @@
             "want": 356,
             "got": 356,
             "pass": true,
-            "part": "inside, between the side walls"
+            "part": "inside, between the side walls' outside faces less four boards"
           },
           {
             "name": "width",
@@ -180,32 +181,55 @@
             "pass": true
           },
           {
+            "name": "lid underside to walls' tops",
+            "want": 0,
+            "got": 0,
+            "pass": true,
+            "part": "the lid's lowest point less the walls' highest"
+          },
+          {
+            "name": "lid across",
+            "want": 368,
+            "got": 368,
+            "pass": true,
+            "part": "the lid"
+          },
+          {
+            "name": "lid deep",
+            "want": 365,
+            "got": 365,
+            "pass": true,
+            "part": "the lid"
+          },
+          {
             "name": "lid print across",
-            "want": 213.6,
-            "got": 213.62,
+            "want": 220.79999999999998,
+            "got": 220.75,
             "pass": true,
             "part": "from the texture, across the lid"
           },
           {
             "name": "lid print from front",
-            "want": 125.64999999999999,
-            "got": 125.64,
+            "want": 127.74999999999999,
+            "got": 127.74,
             "pass": true,
             "part": "from the texture, the lid's front edge to the band"
           },
           {
             "name": "lid print deep",
-            "want": 107.7,
-            "got": 107.71,
+            "want": 109.5,
+            "got": 109.51,
             "pass": true,
             "part": "from the texture, front to back"
           },
           {
             "name": "thumb notch width",
             "want": 51,
-            "got": 51,
-            "pass": true,
-            "part": "the notch's cut edge, across"
+            "corners": 52.8,
+            "flats": 51,
+            "at": "flats",
+            "passFlats": true,
+            "pass": true
           }
         ],
         "notMeasured": []
@@ -213,26 +237,19 @@
       "named": [],
       "parts": [
         "floor 10",
-        "front outer 22",
+        "front outer 14",
         "front outer cut edges 4",
-        "front outer notch 12",
-        "front inner 4",
-        "front inner cut edges 6",
-        "front inner notch 12",
-        "back wall 6",
+        "front outer notch 14",
+        "front inner cut edges 4",
+        "front inner notch 14",
+        "back wall 2",
         "back wall cut edges 4",
         "lid 10",
-        "tuck flap 4",
-        "tuck flap cut edges 6",
-        "side outer left 6",
-        "side outer left cut edges 4",
-        "side inner left 2",
-        "side inner left cut edges 6",
-        "side outer right 6",
-        "side outer right cut edges 4",
-        "side inner right 2",
-        "side inner right cut edges 6",
-        "lid print 0"
+        "tuck flap 2",
+        "side outer left 2",
+        "side outer right 2",
+        "lid print 0",
+        "thumb notch 0"
       ],
       "namedParts": {
         "parts": [
@@ -253,30 +270,11 @@
       "steps": {
         "steps": [
           {
-            "step": -1,
-            "skip": [],
-            "rule": 1,
-            "what": "the thumb notch moves into the texture, printed dark on the front wall",
-            "triangles": 94,
-            "inRange": false,
-            "under": true,
-            "over": false,
-            "changes": true,
-            "partsKept": true,
-            "sizesKept": true,
-            "newTexels": 10,
-            "markers": [
-              "lid print on body",
-              "thumb notch on body"
-            ],
-            "markersOn": true
-          },
-          {
             "step": 0,
             "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 136,
+            "triangles": 82,
             "inRange": false,
             "under": true,
             "over": false,
@@ -285,7 +283,8 @@
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "lid print on body"
+              "lid print on body",
+              "thumb notch on body"
             ],
             "markersOn": true
           }
@@ -295,14 +294,14 @@
           1500
         ],
         "inRange": 0,
-        "under": 2,
+        "under": 1,
         "over": 0,
         "skipped": [],
-        "lowest": 94,
-        "highest": 136,
-        "asBuilt": 136,
+        "lowest": 82,
+        "highest": 82,
+        "asBuilt": 82,
         "order": true,
-        "pass": false
+        "pass": true
       }
     },
     {
@@ -317,7 +316,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 228,
+      "triangles": 224,
       "under": true,
       "trianglesPass": true,
       "texture": 1024,
@@ -329,7 +328,7 @@
       "pivot": {
         "minY": 0,
         "centerX": 0,
-        "centerZ": -31.17
+        "centerZ": -31.691
       },
       "front": {
         "x": 0,
@@ -375,31 +374,33 @@
           },
           {
             "name": "lid print across",
-            "want": 213.6,
-            "got": 213.62,
+            "want": 220.79999999999998,
+            "got": 220.75,
             "pass": true,
             "part": "from the texture, across the lid"
           },
           {
             "name": "lid print from front",
-            "want": 125.64999999999999,
-            "got": 125.64,
+            "want": 127.74999999999999,
+            "got": 127.74,
             "pass": true,
             "part": "from the texture, the lid's front edge to the band"
           },
           {
             "name": "lid print deep",
-            "want": 107.7,
-            "got": 107.71,
+            "want": 109.5,
+            "got": 109.51,
             "pass": true,
             "part": "from the texture, front to back"
           },
           {
             "name": "thumb notch width",
             "want": 51,
-            "got": 51,
-            "pass": true,
-            "part": "the notch's cut edge, across"
+            "corners": 52.8,
+            "flats": 51,
+            "at": "flats",
+            "passFlats": true,
+            "pass": true
           }
         ],
         "notMeasured": []
@@ -407,12 +408,12 @@
       "named": [],
       "parts": [
         "floor 12",
-        "front outer 38",
+        "front outer 34",
         "front outer cut edges 4",
-        "front outer notch 12",
-        "front inner 36",
+        "front outer notch 14",
+        "front inner 32",
         "front inner cut edges 6",
-        "front inner notch 12",
+        "front inner notch 14",
         "back wall 8",
         "back wall cut edges 4",
         "lid 12",
@@ -430,7 +431,8 @@
         "side outer right cut edges 4",
         "side inner right 6",
         "side inner right cut edges 6",
-        "lid print 0"
+        "lid print 0",
+        "thumb notch 0"
       ],
       "namedParts": {
         "parts": [
@@ -451,30 +453,11 @@
       "steps": {
         "steps": [
           {
-            "step": -1,
-            "skip": [],
-            "rule": 1,
-            "what": "the thumb notch moves into the texture, printed dark on the front wall",
-            "triangles": 144,
-            "inRange": false,
-            "under": true,
-            "over": false,
-            "changes": true,
-            "partsKept": true,
-            "sizesKept": true,
-            "newTexels": 39,
-            "markers": [
-              "lid print on body",
-              "thumb notch on body"
-            ],
-            "markersOn": true
-          },
-          {
             "step": 0,
             "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 228,
+            "triangles": 224,
             "inRange": false,
             "under": true,
             "over": false,
@@ -483,7 +466,8 @@
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "lid print on body"
+              "lid print on body",
+              "thumb notch on body"
             ],
             "markersOn": true
           }
@@ -493,14 +477,14 @@
           1500
         ],
         "inRange": 0,
-        "under": 2,
+        "under": 1,
         "over": 0,
         "skipped": [],
-        "lowest": 144,
-        "highest": 228,
-        "asBuilt": 228,
+        "lowest": 224,
+        "highest": 224,
+        "asBuilt": 224,
         "order": true,
-        "pass": false
+        "pass": true
       }
     },
     {
@@ -515,7 +499,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 228,
+      "triangles": 224,
       "under": true,
       "trianglesPass": true,
       "texture": 1024,
@@ -531,7 +515,7 @@
       },
       "front": {
         "x": 0,
-        "z": 241.6,
+        "z": 238.6,
         "pass": true
       },
       "sizes": {
@@ -541,7 +525,7 @@
             "want": 356,
             "got": 356,
             "pass": true,
-            "part": "the lid, across"
+            "part": "the lid across, less four boards (recipe step 1)"
           },
           {
             "name": "width",
@@ -566,35 +550,58 @@
           },
           {
             "name": "flat sheet",
-            "info": "584.0 × 923.8 × 3.0 mm"
+            "info": "572.0 × 923.8 × 3.0 mm"
+          },
+          {
+            "name": "side flap length",
+            "want": 350,
+            "got": 350,
+            "pass": true,
+            "part": "the left side flap, on the sheet"
+          },
+          {
+            "name": "lid across",
+            "want": 368,
+            "got": 368,
+            "pass": true,
+            "part": "the lid"
+          },
+          {
+            "name": "lid deep",
+            "want": 365,
+            "got": 365,
+            "pass": true,
+            "part": "the lid"
           },
           {
             "name": "lid print across",
-            "want": 213.6,
-            "got": 213.62,
+            "want": 220.79999999999998,
+            "got": 220.75,
             "pass": true,
             "part": "from the texture, across the lid"
           },
           {
             "name": "lid print from front",
-            "want": 125.64999999999999,
-            "got": 125.64,
+            "want": 127.74999999999999,
+            "got": 127.74,
             "pass": true,
             "part": "from the texture, the lid's front edge to the band"
           },
           {
             "name": "lid print deep",
-            "want": 107.7,
-            "got": 107.71,
+            "want": 109.5,
+            "got": 109.51,
             "pass": true,
             "part": "from the texture, front to back"
           },
           {
             "name": "thumb notch width",
             "want": 51,
-            "got": 51,
-            "pass": true,
-            "part": "the notch's cut edge, across"
+            "corners": 52.8,
+            "flats": 51,
+            "at": "flats",
+            "passFlats": true,
+            "pass": true
           }
         ],
         "notMeasured": []
@@ -602,12 +609,12 @@
       "named": [],
       "parts": [
         "floor 12",
-        "front outer 38",
+        "front outer 34",
         "front outer cut edges 4",
-        "front outer notch 12",
-        "front inner 36",
+        "front outer notch 14",
+        "front inner 32",
         "front inner cut edges 6",
-        "front inner notch 12",
+        "front inner notch 14",
         "back wall 8",
         "back wall cut edges 4",
         "lid 12",
@@ -625,7 +632,8 @@
         "side outer right cut edges 4",
         "side inner right 6",
         "side inner right cut edges 6",
-        "lid print 0"
+        "lid print 0",
+        "thumb notch 0"
       ],
       "namedParts": {
         "parts": [
@@ -646,30 +654,11 @@
       "steps": {
         "steps": [
           {
-            "step": -1,
-            "skip": [],
-            "rule": 1,
-            "what": "the thumb notch moves into the texture, printed dark on the front wall",
-            "triangles": 144,
-            "inRange": false,
-            "under": true,
-            "over": false,
-            "changes": true,
-            "partsKept": true,
-            "sizesKept": true,
-            "newTexels": 39,
-            "markers": [
-              "lid print on body",
-              "thumb notch on body"
-            ],
-            "markersOn": true
-          },
-          {
             "step": 0,
             "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 228,
+            "triangles": 224,
             "inRange": false,
             "under": true,
             "over": false,
@@ -678,7 +667,8 @@
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "lid print on body"
+              "lid print on body",
+              "thumb notch on body"
             ],
             "markersOn": true
           }
@@ -688,14 +678,14 @@
           1500
         ],
         "inRange": 0,
-        "under": 2,
+        "under": 1,
         "over": 0,
         "skipped": [],
-        "lowest": 144,
-        "highest": 228,
-        "asBuilt": 228,
+        "lowest": 224,
+        "highest": 224,
+        "asBuilt": 224,
         "order": true,
-        "pass": false
+        "pass": true
       }
     },
     {
@@ -710,7 +700,8 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 136,
+      "triangles": 82,
+      "under": true,
       "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
@@ -735,7 +726,7 @@
             "want": 254,
             "got": 254,
             "pass": true,
-            "part": "inside, between the side walls"
+            "part": "inside, between the side walls' outside faces less four boards"
           },
           {
             "name": "width",
@@ -777,32 +768,55 @@
             "pass": true
           },
           {
+            "name": "lid underside to walls' tops",
+            "want": 0,
+            "got": 0,
+            "pass": true,
+            "part": "the lid's lowest point less the walls' highest"
+          },
+          {
+            "name": "lid across",
+            "want": 266,
+            "got": 266,
+            "pass": true,
+            "part": "the lid"
+          },
+          {
+            "name": "lid deep",
+            "want": 263,
+            "got": 263,
+            "pass": true,
+            "part": "the lid"
+          },
+          {
             "name": "lid print across",
-            "want": 152.4,
-            "got": 152.41,
+            "want": 159.6,
+            "got": 159.62,
             "pass": true,
             "part": "from the texture, across the lid"
           },
           {
             "name": "lid print from front",
-            "want": 89.94999999999999,
-            "got": 89.93,
+            "want": 92.05,
+            "got": 92.03,
             "pass": true,
             "part": "from the texture, the lid's front edge to the band"
           },
           {
             "name": "lid print deep",
-            "want": 77.1,
-            "got": 77.13,
+            "want": 78.89999999999999,
+            "got": 78.93,
             "pass": true,
             "part": "from the texture, front to back"
           },
           {
             "name": "thumb notch width",
             "want": 51,
-            "got": 51,
-            "pass": true,
-            "part": "the notch's cut edge, across"
+            "corners": 52.8,
+            "flats": 51,
+            "at": "flats",
+            "passFlats": true,
+            "pass": true
           }
         ],
         "notMeasured": []
@@ -810,26 +824,19 @@
       "named": [],
       "parts": [
         "floor 10",
-        "front outer 22",
+        "front outer 14",
         "front outer cut edges 4",
-        "front outer notch 12",
-        "front inner 4",
-        "front inner cut edges 6",
-        "front inner notch 12",
-        "back wall 6",
+        "front outer notch 14",
+        "front inner cut edges 4",
+        "front inner notch 14",
+        "back wall 2",
         "back wall cut edges 4",
         "lid 10",
-        "tuck flap 4",
-        "tuck flap cut edges 6",
-        "side outer left 6",
-        "side outer left cut edges 4",
-        "side inner left 2",
-        "side inner left cut edges 6",
-        "side outer right 6",
-        "side outer right cut edges 4",
-        "side inner right 2",
-        "side inner right cut edges 6",
-        "lid print 0"
+        "tuck flap 2",
+        "side outer left 2",
+        "side outer right 2",
+        "lid print 0",
+        "thumb notch 0"
       ],
       "namedParts": {
         "parts": [
@@ -850,39 +857,21 @@
       "steps": {
         "steps": [
           {
-            "step": -1,
+            "step": 0,
             "skip": [],
-            "rule": 1,
-            "what": "the thumb notch moves into the texture, printed dark on the front wall",
-            "triangles": 94,
+            "rule": null,
+            "what": "as built",
+            "triangles": 82,
             "inRange": false,
             "under": true,
             "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
-            "newTexels": 17,
+            "newTexels": 0,
             "markers": [
               "lid print on body",
               "thumb notch on body"
-            ],
-            "markersOn": true
-          },
-          {
-            "step": 0,
-            "skip": [],
-            "rule": null,
-            "what": "as built",
-            "triangles": 136,
-            "inRange": true,
-            "under": false,
-            "over": false,
-            "changes": true,
-            "partsKept": true,
-            "sizesKept": true,
-            "newTexels": 0,
-            "markers": [
-              "lid print on body"
             ],
             "markersOn": true
           }
@@ -891,15 +880,15 @@
           100,
           300
         ],
-        "inRange": 1,
+        "inRange": 0,
         "under": 1,
         "over": 0,
         "skipped": [],
-        "lowest": 94,
-        "highest": 136,
-        "asBuilt": 136,
+        "lowest": 82,
+        "highest": 82,
+        "asBuilt": 82,
         "order": true,
-        "pass": false
+        "pass": true
       }
     },
     {
@@ -914,7 +903,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 228,
+      "triangles": 224,
       "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
@@ -925,7 +914,7 @@
       "pivot": {
         "minY": 0,
         "centerX": 0,
-        "centerZ": -22.314
+        "centerZ": -22.835
       },
       "front": {
         "x": 0,
@@ -971,31 +960,33 @@
           },
           {
             "name": "lid print across",
-            "want": 152.4,
-            "got": 152.41,
+            "want": 159.6,
+            "got": 159.62,
             "pass": true,
             "part": "from the texture, across the lid"
           },
           {
             "name": "lid print from front",
-            "want": 89.94999999999999,
-            "got": 89.93,
+            "want": 92.05,
+            "got": 92.03,
             "pass": true,
             "part": "from the texture, the lid's front edge to the band"
           },
           {
             "name": "lid print deep",
-            "want": 77.1,
-            "got": 77.13,
+            "want": 78.89999999999999,
+            "got": 78.93,
             "pass": true,
             "part": "from the texture, front to back"
           },
           {
             "name": "thumb notch width",
             "want": 51,
-            "got": 51,
-            "pass": true,
-            "part": "the notch's cut edge, across"
+            "corners": 52.8,
+            "flats": 51,
+            "at": "flats",
+            "passFlats": true,
+            "pass": true
           }
         ],
         "notMeasured": []
@@ -1003,12 +994,12 @@
       "named": [],
       "parts": [
         "floor 12",
-        "front outer 38",
+        "front outer 34",
         "front outer cut edges 4",
-        "front outer notch 12",
-        "front inner 36",
+        "front outer notch 14",
+        "front inner 32",
         "front inner cut edges 6",
-        "front inner notch 12",
+        "front inner notch 14",
         "back wall 8",
         "back wall cut edges 4",
         "lid 12",
@@ -1026,7 +1017,8 @@
         "side outer right cut edges 4",
         "side inner right 6",
         "side inner right cut edges 6",
-        "lid print 0"
+        "lid print 0",
+        "thumb notch 0"
       ],
       "namedParts": {
         "parts": [
@@ -1047,30 +1039,11 @@
       "steps": {
         "steps": [
           {
-            "step": -1,
-            "skip": [],
-            "rule": 1,
-            "what": "the thumb notch moves into the texture, printed dark on the front wall",
-            "triangles": 144,
-            "inRange": true,
-            "under": false,
-            "over": false,
-            "changes": true,
-            "partsKept": true,
-            "sizesKept": true,
-            "newTexels": 59,
-            "markers": [
-              "lid print on body",
-              "thumb notch on body"
-            ],
-            "markersOn": true
-          },
-          {
             "step": 0,
             "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 228,
+            "triangles": 224,
             "inRange": true,
             "under": false,
             "over": false,
@@ -1079,7 +1052,8 @@
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "lid print on body"
+              "lid print on body",
+              "thumb notch on body"
             ],
             "markersOn": true
           }
@@ -1088,15 +1062,15 @@
           100,
           300
         ],
-        "inRange": 2,
+        "inRange": 1,
         "under": 0,
         "over": 0,
         "skipped": [],
-        "lowest": 144,
-        "highest": 228,
-        "asBuilt": 228,
+        "lowest": 224,
+        "highest": 224,
+        "asBuilt": 224,
         "order": true,
-        "pass": false
+        "pass": true
       }
     },
     {
@@ -1111,7 +1085,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 228,
+      "triangles": 224,
       "trianglesPass": true,
       "texture": 512,
       "texturePass": true,
@@ -1126,7 +1100,7 @@
       },
       "front": {
         "x": 0,
-        "z": 190.6,
+        "z": 187.6,
         "pass": true
       },
       "sizes": {
@@ -1136,7 +1110,7 @@
             "want": 254,
             "got": 254,
             "pass": true,
-            "part": "the lid, across"
+            "part": "the lid across, less four boards (recipe step 1)"
           },
           {
             "name": "width",
@@ -1161,35 +1135,58 @@
           },
           {
             "name": "flat sheet",
-            "info": "482.0 × 719.8 × 3.0 mm"
+            "info": "470.0 × 719.8 × 3.0 mm"
+          },
+          {
+            "name": "side flap length",
+            "want": 248,
+            "got": 248,
+            "pass": true,
+            "part": "the left side flap, on the sheet"
+          },
+          {
+            "name": "lid across",
+            "want": 266,
+            "got": 266,
+            "pass": true,
+            "part": "the lid"
+          },
+          {
+            "name": "lid deep",
+            "want": 263,
+            "got": 263,
+            "pass": true,
+            "part": "the lid"
           },
           {
             "name": "lid print across",
-            "want": 152.4,
-            "got": 152.41,
+            "want": 159.6,
+            "got": 159.62,
             "pass": true,
             "part": "from the texture, across the lid"
           },
           {
             "name": "lid print from front",
-            "want": 89.94999999999999,
-            "got": 89.93,
+            "want": 92.05,
+            "got": 92.03,
             "pass": true,
             "part": "from the texture, the lid's front edge to the band"
           },
           {
             "name": "lid print deep",
-            "want": 77.1,
-            "got": 77.13,
+            "want": 78.89999999999999,
+            "got": 78.93,
             "pass": true,
             "part": "from the texture, front to back"
           },
           {
             "name": "thumb notch width",
             "want": 51,
-            "got": 51,
-            "pass": true,
-            "part": "the notch's cut edge, across"
+            "corners": 52.8,
+            "flats": 51,
+            "at": "flats",
+            "passFlats": true,
+            "pass": true
           }
         ],
         "notMeasured": []
@@ -1197,12 +1194,12 @@
       "named": [],
       "parts": [
         "floor 12",
-        "front outer 38",
+        "front outer 34",
         "front outer cut edges 4",
-        "front outer notch 12",
-        "front inner 36",
+        "front outer notch 14",
+        "front inner 32",
         "front inner cut edges 6",
-        "front inner notch 12",
+        "front inner notch 14",
         "back wall 8",
         "back wall cut edges 4",
         "lid 12",
@@ -1220,7 +1217,8 @@
         "side outer right cut edges 4",
         "side inner right 6",
         "side inner right cut edges 6",
-        "lid print 0"
+        "lid print 0",
+        "thumb notch 0"
       ],
       "namedParts": {
         "parts": [
@@ -1241,30 +1239,11 @@
       "steps": {
         "steps": [
           {
-            "step": -1,
-            "skip": [],
-            "rule": 1,
-            "what": "the thumb notch moves into the texture, printed dark on the front wall",
-            "triangles": 144,
-            "inRange": true,
-            "under": false,
-            "over": false,
-            "changes": true,
-            "partsKept": true,
-            "sizesKept": true,
-            "newTexels": 59,
-            "markers": [
-              "lid print on body",
-              "thumb notch on body"
-            ],
-            "markersOn": true
-          },
-          {
             "step": 0,
             "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 228,
+            "triangles": 224,
             "inRange": true,
             "under": false,
             "over": false,
@@ -1273,7 +1252,8 @@
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "lid print on body"
+              "lid print on body",
+              "thumb notch on body"
             ],
             "markersOn": true
           }
@@ -1282,15 +1262,15 @@
           100,
           300
         ],
-        "inRange": 2,
+        "inRange": 1,
         "under": 0,
         "over": 0,
         "skipped": [],
-        "lowest": 144,
-        "highest": 228,
-        "asBuilt": 228,
+        "lowest": 224,
+        "highest": 224,
+        "asBuilt": 224,
         "order": true,
-        "pass": false
+        "pass": true
       }
     },
     {
@@ -1305,7 +1285,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 136,
+      "triangles": 82,
       "under": true,
       "trianglesPass": true,
       "texture": 1024,
@@ -1331,7 +1311,7 @@
             "want": 305,
             "got": 305,
             "pass": true,
-            "part": "inside, between the side walls"
+            "part": "inside, between the side walls' outside faces less four boards"
           },
           {
             "name": "width",
@@ -1373,32 +1353,55 @@
             "pass": true
           },
           {
+            "name": "lid underside to walls' tops",
+            "want": 0,
+            "got": 0,
+            "pass": true,
+            "part": "the lid's lowest point less the walls' highest"
+          },
+          {
+            "name": "lid across",
+            "want": 317,
+            "got": 317,
+            "pass": true,
+            "part": "the lid"
+          },
+          {
+            "name": "lid deep",
+            "want": 314,
+            "got": 314,
+            "pass": true,
+            "part": "the lid"
+          },
+          {
             "name": "lid print across",
-            "want": 183,
-            "got": 183.02,
+            "want": 190.2,
+            "got": 190.21,
             "pass": true,
             "part": "from the texture, across the lid"
           },
           {
             "name": "lid print from front",
-            "want": 107.8,
-            "got": 107.79,
+            "want": 109.89999999999999,
+            "got": 109.89,
             "pass": true,
             "part": "from the texture, the lid's front edge to the band"
           },
           {
             "name": "lid print deep",
-            "want": 92.39999999999999,
-            "got": 92.41,
+            "want": 94.2,
+            "got": 94.21,
             "pass": true,
             "part": "from the texture, front to back"
           },
           {
             "name": "thumb notch width",
             "want": 51,
-            "got": 51,
-            "pass": true,
-            "part": "the notch's cut edge, across"
+            "corners": 52.8,
+            "flats": 51,
+            "at": "flats",
+            "passFlats": true,
+            "pass": true
           }
         ],
         "notMeasured": []
@@ -1406,26 +1409,19 @@
       "named": [],
       "parts": [
         "floor 10",
-        "front outer 22",
+        "front outer 14",
         "front outer cut edges 4",
-        "front outer notch 12",
-        "front inner 4",
-        "front inner cut edges 6",
-        "front inner notch 12",
-        "back wall 6",
+        "front outer notch 14",
+        "front inner cut edges 4",
+        "front inner notch 14",
+        "back wall 2",
         "back wall cut edges 4",
         "lid 10",
-        "tuck flap 4",
-        "tuck flap cut edges 6",
-        "side outer left 6",
-        "side outer left cut edges 4",
-        "side inner left 2",
-        "side inner left cut edges 6",
-        "side outer right 6",
-        "side outer right cut edges 4",
-        "side inner right 2",
-        "side inner right cut edges 6",
-        "lid print 0"
+        "tuck flap 2",
+        "side outer left 2",
+        "side outer right 2",
+        "lid print 0",
+        "thumb notch 0"
       ],
       "namedParts": {
         "parts": [
@@ -1446,30 +1442,11 @@
       "steps": {
         "steps": [
           {
-            "step": -1,
-            "skip": [],
-            "rule": 1,
-            "what": "the thumb notch moves into the texture, printed dark on the front wall",
-            "triangles": 94,
-            "inRange": false,
-            "under": true,
-            "over": false,
-            "changes": true,
-            "partsKept": true,
-            "sizesKept": true,
-            "newTexels": 12,
-            "markers": [
-              "lid print on body",
-              "thumb notch on body"
-            ],
-            "markersOn": true
-          },
-          {
             "step": 0,
             "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 136,
+            "triangles": 82,
             "inRange": false,
             "under": true,
             "over": false,
@@ -1478,7 +1455,8 @@
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "lid print on body"
+              "lid print on body",
+              "thumb notch on body"
             ],
             "markersOn": true
           }
@@ -1488,14 +1466,14 @@
           1500
         ],
         "inRange": 0,
-        "under": 2,
+        "under": 1,
         "over": 0,
         "skipped": [],
-        "lowest": 94,
-        "highest": 136,
-        "asBuilt": 136,
+        "lowest": 82,
+        "highest": 82,
+        "asBuilt": 82,
         "order": true,
-        "pass": false
+        "pass": true
       }
     },
     {
@@ -1510,7 +1488,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 228,
+      "triangles": 224,
       "under": true,
       "trianglesPass": true,
       "texture": 1024,
@@ -1522,7 +1500,7 @@
       "pivot": {
         "minY": 0,
         "centerX": 0,
-        "centerZ": -26.742
+        "centerZ": -27.263
       },
       "front": {
         "x": 0,
@@ -1568,31 +1546,33 @@
           },
           {
             "name": "lid print across",
-            "want": 183,
-            "got": 183.02,
+            "want": 190.2,
+            "got": 190.21,
             "pass": true,
             "part": "from the texture, across the lid"
           },
           {
             "name": "lid print from front",
-            "want": 107.8,
-            "got": 107.79,
+            "want": 109.89999999999999,
+            "got": 109.89,
             "pass": true,
             "part": "from the texture, the lid's front edge to the band"
           },
           {
             "name": "lid print deep",
-            "want": 92.39999999999999,
-            "got": 92.41,
+            "want": 94.2,
+            "got": 94.21,
             "pass": true,
             "part": "from the texture, front to back"
           },
           {
             "name": "thumb notch width",
             "want": 51,
-            "got": 51,
-            "pass": true,
-            "part": "the notch's cut edge, across"
+            "corners": 52.8,
+            "flats": 51,
+            "at": "flats",
+            "passFlats": true,
+            "pass": true
           }
         ],
         "notMeasured": []
@@ -1600,12 +1580,12 @@
       "named": [],
       "parts": [
         "floor 12",
-        "front outer 38",
+        "front outer 34",
         "front outer cut edges 4",
-        "front outer notch 12",
-        "front inner 36",
+        "front outer notch 14",
+        "front inner 32",
         "front inner cut edges 6",
-        "front inner notch 12",
+        "front inner notch 14",
         "back wall 8",
         "back wall cut edges 4",
         "lid 12",
@@ -1623,7 +1603,8 @@
         "side outer right cut edges 4",
         "side inner right 6",
         "side inner right cut edges 6",
-        "lid print 0"
+        "lid print 0",
+        "thumb notch 0"
       ],
       "namedParts": {
         "parts": [
@@ -1644,30 +1625,11 @@
       "steps": {
         "steps": [
           {
-            "step": -1,
-            "skip": [],
-            "rule": 1,
-            "what": "the thumb notch moves into the texture, printed dark on the front wall",
-            "triangles": 144,
-            "inRange": false,
-            "under": true,
-            "over": false,
-            "changes": true,
-            "partsKept": true,
-            "sizesKept": true,
-            "newTexels": 51,
-            "markers": [
-              "lid print on body",
-              "thumb notch on body"
-            ],
-            "markersOn": true
-          },
-          {
             "step": 0,
             "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 228,
+            "triangles": 224,
             "inRange": false,
             "under": true,
             "over": false,
@@ -1676,7 +1638,8 @@
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "lid print on body"
+              "lid print on body",
+              "thumb notch on body"
             ],
             "markersOn": true
           }
@@ -1686,14 +1649,14 @@
           1500
         ],
         "inRange": 0,
-        "under": 2,
+        "under": 1,
         "over": 0,
         "skipped": [],
-        "lowest": 144,
-        "highest": 228,
-        "asBuilt": 228,
+        "lowest": 224,
+        "highest": 224,
+        "asBuilt": 224,
         "order": true,
-        "pass": false
+        "pass": true
       }
     },
     {
@@ -1708,7 +1671,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 228,
+      "triangles": 224,
       "under": true,
       "trianglesPass": true,
       "texture": 1024,
@@ -1724,7 +1687,7 @@
       },
       "front": {
         "x": 0,
-        "z": 216.1,
+        "z": 213.1,
         "pass": true
       },
       "sizes": {
@@ -1734,7 +1697,7 @@
             "want": 305,
             "got": 305,
             "pass": true,
-            "part": "the lid, across"
+            "part": "the lid across, less four boards (recipe step 1)"
           },
           {
             "name": "width",
@@ -1759,35 +1722,58 @@
           },
           {
             "name": "flat sheet",
-            "info": "533.0 × 821.8 × 3.0 mm"
+            "info": "521.0 × 821.8 × 3.0 mm"
+          },
+          {
+            "name": "side flap length",
+            "want": 299,
+            "got": 299,
+            "pass": true,
+            "part": "the left side flap, on the sheet"
+          },
+          {
+            "name": "lid across",
+            "want": 317,
+            "got": 317,
+            "pass": true,
+            "part": "the lid"
+          },
+          {
+            "name": "lid deep",
+            "want": 314,
+            "got": 314,
+            "pass": true,
+            "part": "the lid"
           },
           {
             "name": "lid print across",
-            "want": 183,
-            "got": 183.02,
+            "want": 190.2,
+            "got": 190.21,
             "pass": true,
             "part": "from the texture, across the lid"
           },
           {
             "name": "lid print from front",
-            "want": 107.8,
-            "got": 107.79,
+            "want": 109.89999999999999,
+            "got": 109.89,
             "pass": true,
             "part": "from the texture, the lid's front edge to the band"
           },
           {
             "name": "lid print deep",
-            "want": 92.39999999999999,
-            "got": 92.41,
+            "want": 94.2,
+            "got": 94.21,
             "pass": true,
             "part": "from the texture, front to back"
           },
           {
             "name": "thumb notch width",
             "want": 51,
-            "got": 51,
-            "pass": true,
-            "part": "the notch's cut edge, across"
+            "corners": 52.8,
+            "flats": 51,
+            "at": "flats",
+            "passFlats": true,
+            "pass": true
           }
         ],
         "notMeasured": []
@@ -1795,12 +1781,12 @@
       "named": [],
       "parts": [
         "floor 12",
-        "front outer 38",
+        "front outer 34",
         "front outer cut edges 4",
-        "front outer notch 12",
-        "front inner 36",
+        "front outer notch 14",
+        "front inner 32",
         "front inner cut edges 6",
-        "front inner notch 12",
+        "front inner notch 14",
         "back wall 8",
         "back wall cut edges 4",
         "lid 12",
@@ -1818,7 +1804,8 @@
         "side outer right cut edges 4",
         "side inner right 6",
         "side inner right cut edges 6",
-        "lid print 0"
+        "lid print 0",
+        "thumb notch 0"
       ],
       "namedParts": {
         "parts": [
@@ -1839,30 +1826,11 @@
       "steps": {
         "steps": [
           {
-            "step": -1,
-            "skip": [],
-            "rule": 1,
-            "what": "the thumb notch moves into the texture, printed dark on the front wall",
-            "triangles": 144,
-            "inRange": false,
-            "under": true,
-            "over": false,
-            "changes": true,
-            "partsKept": true,
-            "sizesKept": true,
-            "newTexels": 51,
-            "markers": [
-              "lid print on body",
-              "thumb notch on body"
-            ],
-            "markersOn": true
-          },
-          {
             "step": 0,
             "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 228,
+            "triangles": 224,
             "inRange": false,
             "under": true,
             "over": false,
@@ -1871,7 +1839,8 @@
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "lid print on body"
+              "lid print on body",
+              "thumb notch on body"
             ],
             "markersOn": true
           }
@@ -1881,14 +1850,14 @@
           1500
         ],
         "inRange": 0,
-        "under": 2,
+        "under": 1,
         "over": 0,
         "skipped": [],
-        "lowest": 144,
-        "highest": 228,
-        "asBuilt": 228,
+        "lowest": 224,
+        "highest": 224,
+        "asBuilt": 224,
         "order": true,
-        "pass": false
+        "pass": true
       }
     },
     {
@@ -1903,7 +1872,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 136,
+      "triangles": 82,
       "under": true,
       "trianglesPass": true,
       "texture": 1024,
@@ -1929,7 +1898,7 @@
             "want": 406,
             "got": 406,
             "pass": true,
-            "part": "inside, between the side walls"
+            "part": "inside, between the side walls' outside faces less four boards"
           },
           {
             "name": "width",
@@ -1971,32 +1940,55 @@
             "pass": true
           },
           {
+            "name": "lid underside to walls' tops",
+            "want": 0,
+            "got": 0,
+            "pass": true,
+            "part": "the lid's lowest point less the walls' highest"
+          },
+          {
+            "name": "lid across",
+            "want": 418,
+            "got": 418,
+            "pass": true,
+            "part": "the lid"
+          },
+          {
+            "name": "lid deep",
+            "want": 415,
+            "got": 415,
+            "pass": true,
+            "part": "the lid"
+          },
+          {
             "name": "lid print across",
-            "want": 243.6,
-            "got": 243.61,
+            "want": 250.79999999999998,
+            "got": 250.81,
             "pass": true,
             "part": "from the texture, across the lid"
           },
           {
             "name": "lid print from front",
-            "want": 143.14999999999998,
-            "got": 143.14,
+            "want": 145.25,
+            "got": 145.24,
             "pass": true,
             "part": "from the texture, the lid's front edge to the band"
           },
           {
             "name": "lid print deep",
-            "want": 122.69999999999999,
-            "got": 122.72,
+            "want": 124.5,
+            "got": 124.51,
             "pass": true,
             "part": "from the texture, front to back"
           },
           {
             "name": "thumb notch width",
             "want": 51,
-            "got": 51,
-            "pass": true,
-            "part": "the notch's cut edge, across"
+            "corners": 52.8,
+            "flats": 51,
+            "at": "flats",
+            "passFlats": true,
+            "pass": true
           }
         ],
         "notMeasured": []
@@ -2004,26 +1996,19 @@
       "named": [],
       "parts": [
         "floor 10",
-        "front outer 22",
+        "front outer 14",
         "front outer cut edges 4",
-        "front outer notch 12",
-        "front inner 4",
-        "front inner cut edges 6",
-        "front inner notch 12",
-        "back wall 6",
+        "front outer notch 14",
+        "front inner cut edges 4",
+        "front inner notch 14",
+        "back wall 2",
         "back wall cut edges 4",
         "lid 10",
-        "tuck flap 4",
-        "tuck flap cut edges 6",
-        "side outer left 6",
-        "side outer left cut edges 4",
-        "side inner left 2",
-        "side inner left cut edges 6",
-        "side outer right 6",
-        "side outer right cut edges 4",
-        "side inner right 2",
-        "side inner right cut edges 6",
-        "lid print 0"
+        "tuck flap 2",
+        "side outer left 2",
+        "side outer right 2",
+        "lid print 0",
+        "thumb notch 0"
       ],
       "namedParts": {
         "parts": [
@@ -2044,30 +2029,11 @@
       "steps": {
         "steps": [
           {
-            "step": -1,
-            "skip": [],
-            "rule": 1,
-            "what": "the thumb notch moves into the texture, printed dark on the front wall",
-            "triangles": 94,
-            "inRange": false,
-            "under": true,
-            "over": false,
-            "changes": true,
-            "partsKept": true,
-            "sizesKept": true,
-            "newTexels": 7,
-            "markers": [
-              "lid print on body",
-              "thumb notch on body"
-            ],
-            "markersOn": true
-          },
-          {
             "step": 0,
             "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 136,
+            "triangles": 82,
             "inRange": false,
             "under": true,
             "over": false,
@@ -2076,7 +2042,8 @@
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "lid print on body"
+              "lid print on body",
+              "thumb notch on body"
             ],
             "markersOn": true
           }
@@ -2086,14 +2053,14 @@
           1500
         ],
         "inRange": 0,
-        "under": 2,
+        "under": 1,
         "over": 0,
         "skipped": [],
-        "lowest": 94,
-        "highest": 136,
-        "asBuilt": 136,
+        "lowest": 82,
+        "highest": 82,
+        "asBuilt": 82,
         "order": true,
-        "pass": false
+        "pass": true
       }
     },
     {
@@ -2108,7 +2075,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 228,
+      "triangles": 224,
       "under": true,
       "trianglesPass": true,
       "texture": 1024,
@@ -2120,7 +2087,7 @@
       "pivot": {
         "minY": 0,
         "centerX": 0,
-        "centerZ": -35.511
+        "centerZ": -36.032
       },
       "front": {
         "x": 0,
@@ -2166,31 +2133,33 @@
           },
           {
             "name": "lid print across",
-            "want": 243.6,
-            "got": 243.61,
+            "want": 250.79999999999998,
+            "got": 250.81,
             "pass": true,
             "part": "from the texture, across the lid"
           },
           {
             "name": "lid print from front",
-            "want": 143.14999999999998,
-            "got": 143.14,
+            "want": 145.25,
+            "got": 145.24,
             "pass": true,
             "part": "from the texture, the lid's front edge to the band"
           },
           {
             "name": "lid print deep",
-            "want": 122.69999999999999,
-            "got": 122.72,
+            "want": 124.5,
+            "got": 124.51,
             "pass": true,
             "part": "from the texture, front to back"
           },
           {
             "name": "thumb notch width",
             "want": 51,
-            "got": 51,
-            "pass": true,
-            "part": "the notch's cut edge, across"
+            "corners": 52.8,
+            "flats": 51,
+            "at": "flats",
+            "passFlats": true,
+            "pass": true
           }
         ],
         "notMeasured": []
@@ -2198,12 +2167,12 @@
       "named": [],
       "parts": [
         "floor 12",
-        "front outer 38",
+        "front outer 34",
         "front outer cut edges 4",
-        "front outer notch 12",
-        "front inner 36",
+        "front outer notch 14",
+        "front inner 32",
         "front inner cut edges 6",
-        "front inner notch 12",
+        "front inner notch 14",
         "back wall 8",
         "back wall cut edges 4",
         "lid 12",
@@ -2221,7 +2190,8 @@
         "side outer right cut edges 4",
         "side inner right 6",
         "side inner right cut edges 6",
-        "lid print 0"
+        "lid print 0",
+        "thumb notch 0"
       ],
       "namedParts": {
         "parts": [
@@ -2242,30 +2212,11 @@
       "steps": {
         "steps": [
           {
-            "step": -1,
-            "skip": [],
-            "rule": 1,
-            "what": "the thumb notch moves into the texture, printed dark on the front wall",
-            "triangles": 144,
-            "inRange": false,
-            "under": true,
-            "over": false,
-            "changes": true,
-            "partsKept": true,
-            "sizesKept": true,
-            "newTexels": 37,
-            "markers": [
-              "lid print on body",
-              "thumb notch on body"
-            ],
-            "markersOn": true
-          },
-          {
             "step": 0,
             "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 228,
+            "triangles": 224,
             "inRange": false,
             "under": true,
             "over": false,
@@ -2274,7 +2225,8 @@
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "lid print on body"
+              "lid print on body",
+              "thumb notch on body"
             ],
             "markersOn": true
           }
@@ -2284,14 +2236,14 @@
           1500
         ],
         "inRange": 0,
-        "under": 2,
+        "under": 1,
         "over": 0,
         "skipped": [],
-        "lowest": 144,
-        "highest": 228,
-        "asBuilt": 228,
+        "lowest": 224,
+        "highest": 224,
+        "asBuilt": 224,
         "order": true,
-        "pass": false
+        "pass": true
       }
     },
     {
@@ -2306,7 +2258,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 228,
+      "triangles": 224,
       "under": true,
       "trianglesPass": true,
       "texture": 1024,
@@ -2322,7 +2274,7 @@
       },
       "front": {
         "x": 0,
-        "z": 266.6,
+        "z": 263.6,
         "pass": true
       },
       "sizes": {
@@ -2332,7 +2284,7 @@
             "want": 406,
             "got": 406,
             "pass": true,
-            "part": "the lid, across"
+            "part": "the lid across, less four boards (recipe step 1)"
           },
           {
             "name": "width",
@@ -2357,35 +2309,58 @@
           },
           {
             "name": "flat sheet",
-            "info": "634.0 × 1023.8 × 3.0 mm"
+            "info": "622.0 × 1023.8 × 3.0 mm"
+          },
+          {
+            "name": "side flap length",
+            "want": 400,
+            "got": 400,
+            "pass": true,
+            "part": "the left side flap, on the sheet"
+          },
+          {
+            "name": "lid across",
+            "want": 418,
+            "got": 418,
+            "pass": true,
+            "part": "the lid"
+          },
+          {
+            "name": "lid deep",
+            "want": 415,
+            "got": 415,
+            "pass": true,
+            "part": "the lid"
           },
           {
             "name": "lid print across",
-            "want": 243.6,
-            "got": 243.61,
+            "want": 250.79999999999998,
+            "got": 250.81,
             "pass": true,
             "part": "from the texture, across the lid"
           },
           {
             "name": "lid print from front",
-            "want": 143.14999999999998,
-            "got": 143.14,
+            "want": 145.25,
+            "got": 145.24,
             "pass": true,
             "part": "from the texture, the lid's front edge to the band"
           },
           {
             "name": "lid print deep",
-            "want": 122.69999999999999,
-            "got": 122.72,
+            "want": 124.5,
+            "got": 124.51,
             "pass": true,
             "part": "from the texture, front to back"
           },
           {
             "name": "thumb notch width",
             "want": 51,
-            "got": 51,
-            "pass": true,
-            "part": "the notch's cut edge, across"
+            "corners": 52.8,
+            "flats": 51,
+            "at": "flats",
+            "passFlats": true,
+            "pass": true
           }
         ],
         "notMeasured": []
@@ -2393,12 +2368,12 @@
       "named": [],
       "parts": [
         "floor 12",
-        "front outer 38",
+        "front outer 34",
         "front outer cut edges 4",
-        "front outer notch 12",
-        "front inner 36",
+        "front outer notch 14",
+        "front inner 32",
         "front inner cut edges 6",
-        "front inner notch 12",
+        "front inner notch 14",
         "back wall 8",
         "back wall cut edges 4",
         "lid 12",
@@ -2416,7 +2391,8 @@
         "side outer right cut edges 4",
         "side inner right 6",
         "side inner right cut edges 6",
-        "lid print 0"
+        "lid print 0",
+        "thumb notch 0"
       ],
       "namedParts": {
         "parts": [
@@ -2437,30 +2413,11 @@
       "steps": {
         "steps": [
           {
-            "step": -1,
-            "skip": [],
-            "rule": 1,
-            "what": "the thumb notch moves into the texture, printed dark on the front wall",
-            "triangles": 144,
-            "inRange": false,
-            "under": true,
-            "over": false,
-            "changes": true,
-            "partsKept": true,
-            "sizesKept": true,
-            "newTexels": 37,
-            "markers": [
-              "lid print on body",
-              "thumb notch on body"
-            ],
-            "markersOn": true
-          },
-          {
             "step": 0,
             "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 228,
+            "triangles": 224,
             "inRange": false,
             "under": true,
             "over": false,
@@ -2469,7 +2426,8 @@
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "lid print on body"
+              "lid print on body",
+              "thumb notch on body"
             ],
             "markersOn": true
           }
@@ -2479,14 +2437,14 @@
           1500
         ],
         "inRange": 0,
-        "under": 2,
+        "under": 1,
         "over": 0,
         "skipped": [],
-        "lowest": 144,
-        "highest": 228,
-        "asBuilt": 228,
+        "lowest": 224,
+        "highest": 224,
+        "asBuilt": 224,
         "order": true,
-        "pass": false
+        "pass": true
       }
     },
     {
@@ -2501,7 +2459,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 136,
+      "triangles": 82,
       "under": true,
       "trianglesPass": true,
       "texture": 1024,
@@ -2527,7 +2485,7 @@
             "want": 457,
             "got": 457,
             "pass": true,
-            "part": "inside, between the side walls"
+            "part": "inside, between the side walls' outside faces less four boards"
           },
           {
             "name": "width",
@@ -2569,32 +2527,55 @@
             "pass": true
           },
           {
+            "name": "lid underside to walls' tops",
+            "want": 0,
+            "got": 0,
+            "pass": true,
+            "part": "the lid's lowest point less the walls' highest"
+          },
+          {
+            "name": "lid across",
+            "want": 469,
+            "got": 469,
+            "pass": true,
+            "part": "the lid"
+          },
+          {
+            "name": "lid deep",
+            "want": 466,
+            "got": 466,
+            "pass": true,
+            "part": "the lid"
+          },
+          {
             "name": "lid print across",
-            "want": 274.2,
-            "got": 274.21,
+            "want": 281.4,
+            "got": 281.41,
             "pass": true,
             "part": "from the texture, across the lid"
           },
           {
             "name": "lid print from front",
-            "want": 161,
-            "got": 160.99,
+            "want": 163.1,
+            "got": 163.09,
             "pass": true,
             "part": "from the texture, the lid's front edge to the band"
           },
           {
             "name": "lid print deep",
-            "want": 138,
-            "got": 138.01,
+            "want": 139.79999999999998,
+            "got": 139.81,
             "pass": true,
             "part": "from the texture, front to back"
           },
           {
             "name": "thumb notch width",
             "want": 51,
-            "got": 51,
-            "pass": true,
-            "part": "the notch's cut edge, across"
+            "corners": 52.8,
+            "flats": 51,
+            "at": "flats",
+            "passFlats": true,
+            "pass": true
           }
         ],
         "notMeasured": []
@@ -2602,26 +2583,19 @@
       "named": [],
       "parts": [
         "floor 10",
-        "front outer 22",
+        "front outer 14",
         "front outer cut edges 4",
-        "front outer notch 12",
-        "front inner 4",
-        "front inner cut edges 6",
-        "front inner notch 12",
-        "back wall 6",
+        "front outer notch 14",
+        "front inner cut edges 4",
+        "front inner notch 14",
+        "back wall 2",
         "back wall cut edges 4",
         "lid 10",
-        "tuck flap 4",
-        "tuck flap cut edges 6",
-        "side outer left 6",
-        "side outer left cut edges 4",
-        "side inner left 2",
-        "side inner left cut edges 6",
-        "side outer right 6",
-        "side outer right cut edges 4",
-        "side inner right 2",
-        "side inner right cut edges 6",
-        "lid print 0"
+        "tuck flap 2",
+        "side outer left 2",
+        "side outer right 2",
+        "lid print 0",
+        "thumb notch 0"
       ],
       "namedParts": {
         "parts": [
@@ -2642,30 +2616,11 @@
       "steps": {
         "steps": [
           {
-            "step": -1,
-            "skip": [],
-            "rule": 1,
-            "what": "the thumb notch moves into the texture, printed dark on the front wall",
-            "triangles": 94,
-            "inRange": false,
-            "under": true,
-            "over": false,
-            "changes": true,
-            "partsKept": true,
-            "sizesKept": true,
-            "newTexels": 6,
-            "markers": [
-              "lid print on body",
-              "thumb notch on body"
-            ],
-            "markersOn": true
-          },
-          {
             "step": 0,
             "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 136,
+            "triangles": 82,
             "inRange": false,
             "under": true,
             "over": false,
@@ -2674,7 +2629,8 @@
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "lid print on body"
+              "lid print on body",
+              "thumb notch on body"
             ],
             "markersOn": true
           }
@@ -2684,14 +2640,14 @@
           1500
         ],
         "inRange": 0,
-        "under": 2,
+        "under": 1,
         "over": 0,
         "skipped": [],
-        "lowest": 94,
-        "highest": 136,
-        "asBuilt": 136,
+        "lowest": 82,
+        "highest": 82,
+        "asBuilt": 82,
         "order": true,
-        "pass": false
+        "pass": true
       }
     },
     {
@@ -2706,7 +2662,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 228,
+      "triangles": 224,
       "under": true,
       "trianglesPass": true,
       "texture": 1024,
@@ -2718,7 +2674,7 @@
       "pivot": {
         "minY": 0,
         "centerX": 0,
-        "centerZ": -39.939
+        "centerZ": -40.46
       },
       "front": {
         "x": 0,
@@ -2764,31 +2720,33 @@
           },
           {
             "name": "lid print across",
-            "want": 274.2,
-            "got": 274.21,
+            "want": 281.4,
+            "got": 281.41,
             "pass": true,
             "part": "from the texture, across the lid"
           },
           {
             "name": "lid print from front",
-            "want": 161,
-            "got": 160.99,
+            "want": 163.1,
+            "got": 163.09,
             "pass": true,
             "part": "from the texture, the lid's front edge to the band"
           },
           {
             "name": "lid print deep",
-            "want": 138,
-            "got": 138.01,
+            "want": 139.79999999999998,
+            "got": 139.81,
             "pass": true,
             "part": "from the texture, front to back"
           },
           {
             "name": "thumb notch width",
             "want": 51,
-            "got": 51,
-            "pass": true,
-            "part": "the notch's cut edge, across"
+            "corners": 52.8,
+            "flats": 51,
+            "at": "flats",
+            "passFlats": true,
+            "pass": true
           }
         ],
         "notMeasured": []
@@ -2796,12 +2754,12 @@
       "named": [],
       "parts": [
         "floor 12",
-        "front outer 38",
+        "front outer 34",
         "front outer cut edges 4",
-        "front outer notch 12",
-        "front inner 36",
+        "front outer notch 14",
+        "front inner 32",
         "front inner cut edges 6",
-        "front inner notch 12",
+        "front inner notch 14",
         "back wall 8",
         "back wall cut edges 4",
         "lid 12",
@@ -2819,7 +2777,8 @@
         "side outer right cut edges 4",
         "side inner right 6",
         "side inner right cut edges 6",
-        "lid print 0"
+        "lid print 0",
+        "thumb notch 0"
       ],
       "namedParts": {
         "parts": [
@@ -2840,30 +2799,11 @@
       "steps": {
         "steps": [
           {
-            "step": -1,
-            "skip": [],
-            "rule": 1,
-            "what": "the thumb notch moves into the texture, printed dark on the front wall",
-            "triangles": 144,
-            "inRange": false,
-            "under": true,
-            "over": false,
-            "changes": true,
-            "partsKept": true,
-            "sizesKept": true,
-            "newTexels": 31,
-            "markers": [
-              "lid print on body",
-              "thumb notch on body"
-            ],
-            "markersOn": true
-          },
-          {
             "step": 0,
             "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 228,
+            "triangles": 224,
             "inRange": false,
             "under": true,
             "over": false,
@@ -2872,7 +2812,8 @@
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "lid print on body"
+              "lid print on body",
+              "thumb notch on body"
             ],
             "markersOn": true
           }
@@ -2882,14 +2823,14 @@
           1500
         ],
         "inRange": 0,
-        "under": 2,
+        "under": 1,
         "over": 0,
         "skipped": [],
-        "lowest": 144,
-        "highest": 228,
-        "asBuilt": 228,
+        "lowest": 224,
+        "highest": 224,
+        "asBuilt": 224,
         "order": true,
-        "pass": false
+        "pass": true
       }
     },
     {
@@ -2904,7 +2845,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 228,
+      "triangles": 224,
       "under": true,
       "trianglesPass": true,
       "texture": 1024,
@@ -2920,7 +2861,7 @@
       },
       "front": {
         "x": 0,
-        "z": 292.1,
+        "z": 289.1,
         "pass": true
       },
       "sizes": {
@@ -2930,7 +2871,7 @@
             "want": 457,
             "got": 457,
             "pass": true,
-            "part": "the lid, across"
+            "part": "the lid across, less four boards (recipe step 1)"
           },
           {
             "name": "width",
@@ -2955,35 +2896,58 @@
           },
           {
             "name": "flat sheet",
-            "info": "685.0 × 1125.8 × 3.0 mm"
+            "info": "673.0 × 1125.8 × 3.0 mm"
+          },
+          {
+            "name": "side flap length",
+            "want": 451,
+            "got": 451,
+            "pass": true,
+            "part": "the left side flap, on the sheet"
+          },
+          {
+            "name": "lid across",
+            "want": 469,
+            "got": 469,
+            "pass": true,
+            "part": "the lid"
+          },
+          {
+            "name": "lid deep",
+            "want": 466,
+            "got": 466,
+            "pass": true,
+            "part": "the lid"
           },
           {
             "name": "lid print across",
-            "want": 274.2,
-            "got": 274.21,
+            "want": 281.4,
+            "got": 281.41,
             "pass": true,
             "part": "from the texture, across the lid"
           },
           {
             "name": "lid print from front",
-            "want": 161,
-            "got": 160.99,
+            "want": 163.1,
+            "got": 163.09,
             "pass": true,
             "part": "from the texture, the lid's front edge to the band"
           },
           {
             "name": "lid print deep",
-            "want": 138,
-            "got": 138.01,
+            "want": 139.79999999999998,
+            "got": 139.81,
             "pass": true,
             "part": "from the texture, front to back"
           },
           {
             "name": "thumb notch width",
             "want": 51,
-            "got": 51,
-            "pass": true,
-            "part": "the notch's cut edge, across"
+            "corners": 52.8,
+            "flats": 51,
+            "at": "flats",
+            "passFlats": true,
+            "pass": true
           }
         ],
         "notMeasured": []
@@ -2991,12 +2955,12 @@
       "named": [],
       "parts": [
         "floor 12",
-        "front outer 38",
+        "front outer 34",
         "front outer cut edges 4",
-        "front outer notch 12",
-        "front inner 36",
+        "front outer notch 14",
+        "front inner 32",
         "front inner cut edges 6",
-        "front inner notch 12",
+        "front inner notch 14",
         "back wall 8",
         "back wall cut edges 4",
         "lid 12",
@@ -3014,7 +2978,8 @@
         "side outer right cut edges 4",
         "side inner right 6",
         "side inner right cut edges 6",
-        "lid print 0"
+        "lid print 0",
+        "thumb notch 0"
       ],
       "namedParts": {
         "parts": [
@@ -3035,30 +3000,11 @@
       "steps": {
         "steps": [
           {
-            "step": -1,
-            "skip": [],
-            "rule": 1,
-            "what": "the thumb notch moves into the texture, printed dark on the front wall",
-            "triangles": 144,
-            "inRange": false,
-            "under": true,
-            "over": false,
-            "changes": true,
-            "partsKept": true,
-            "sizesKept": true,
-            "newTexels": 31,
-            "markers": [
-              "lid print on body",
-              "thumb notch on body"
-            ],
-            "markersOn": true
-          },
-          {
             "step": 0,
             "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 228,
+            "triangles": 224,
             "inRange": false,
             "under": true,
             "over": false,
@@ -3067,7 +3013,8 @@
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "lid print on body"
+              "lid print on body",
+              "thumb notch on body"
             ],
             "markersOn": true
           }
@@ -3077,14 +3024,14 @@
           1500
         ],
         "inRange": 0,
-        "under": 2,
+        "under": 1,
         "over": 0,
         "skipped": [],
-        "lowest": 144,
-        "highest": 228,
-        "asBuilt": 228,
+        "lowest": 224,
+        "highest": 224,
+        "asBuilt": 224,
         "order": true,
-        "pass": false
+        "pass": true
       }
     },
     {
@@ -3099,7 +3046,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 136,
+      "triangles": 82,
       "under": true,
       "trianglesPass": true,
       "texture": 1024,
@@ -3125,7 +3072,7 @@
             "want": 432,
             "got": 432,
             "pass": true,
-            "part": "inside, between the side walls"
+            "part": "inside, between the side walls' outside faces less four boards"
           },
           {
             "name": "width",
@@ -3167,32 +3114,55 @@
             "pass": true
           },
           {
+            "name": "lid underside to walls' tops",
+            "want": 0,
+            "got": 0,
+            "pass": true,
+            "part": "the lid's lowest point less the walls' highest"
+          },
+          {
+            "name": "lid across",
+            "want": 444,
+            "got": 444,
+            "pass": true,
+            "part": "the lid"
+          },
+          {
+            "name": "lid deep",
+            "want": 311.4,
+            "got": 311.4,
+            "pass": true,
+            "part": "the lid"
+          },
+          {
             "name": "lid print across",
-            "want": 259.2,
-            "got": 259.21,
+            "want": 266.4,
+            "got": 266.4,
             "pass": true,
             "part": "from the texture, across the lid"
           },
           {
             "name": "lid print from front",
-            "want": 106.88999999999999,
-            "got": 106.88,
+            "want": 108.98999999999998,
+            "got": 108.98,
             "pass": true,
             "part": "from the texture, the lid's front edge to the band"
           },
           {
             "name": "lid print deep",
-            "want": 91.61999999999999,
-            "got": 91.63,
+            "want": 93.41999999999999,
+            "got": 93.44,
             "pass": true,
             "part": "from the texture, front to back"
           },
           {
             "name": "thumb notch width",
             "want": 51,
-            "got": 51,
-            "pass": true,
-            "part": "the notch's cut edge, across"
+            "corners": 52.8,
+            "flats": 51,
+            "at": "flats",
+            "passFlats": true,
+            "pass": true
           }
         ],
         "notMeasured": []
@@ -3200,26 +3170,19 @@
       "named": [],
       "parts": [
         "floor 10",
-        "front outer 22",
+        "front outer 14",
         "front outer cut edges 4",
-        "front outer notch 12",
-        "front inner 4",
-        "front inner cut edges 6",
-        "front inner notch 12",
-        "back wall 6",
+        "front outer notch 14",
+        "front inner cut edges 4",
+        "front inner notch 14",
+        "back wall 2",
         "back wall cut edges 4",
         "lid 10",
-        "tuck flap 4",
-        "tuck flap cut edges 6",
-        "side outer left 6",
-        "side outer left cut edges 4",
-        "side inner left 2",
-        "side inner left cut edges 6",
-        "side outer right 6",
-        "side outer right cut edges 4",
-        "side inner right 2",
-        "side inner right cut edges 6",
-        "lid print 0"
+        "tuck flap 2",
+        "side outer left 2",
+        "side outer right 2",
+        "lid print 0",
+        "thumb notch 0"
       ],
       "namedParts": {
         "parts": [
@@ -3240,30 +3203,11 @@
       "steps": {
         "steps": [
           {
-            "step": -1,
-            "skip": [],
-            "rule": 1,
-            "what": "the thumb notch moves into the texture, printed dark on the front wall",
-            "triangles": 94,
-            "inRange": false,
-            "under": true,
-            "over": false,
-            "changes": true,
-            "partsKept": true,
-            "sizesKept": true,
-            "newTexels": 7,
-            "markers": [
-              "lid print on body",
-              "thumb notch on body"
-            ],
-            "markersOn": true
-          },
-          {
             "step": 0,
             "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 136,
+            "triangles": 82,
             "inRange": false,
             "under": true,
             "over": false,
@@ -3272,7 +3216,8 @@
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "lid print on body"
+              "lid print on body",
+              "thumb notch on body"
             ],
             "markersOn": true
           }
@@ -3282,14 +3227,14 @@
           1500
         ],
         "inRange": 0,
-        "under": 2,
+        "under": 1,
         "over": 0,
         "skipped": [],
-        "lowest": 94,
-        "highest": 136,
-        "asBuilt": 136,
+        "lowest": 82,
+        "highest": 82,
+        "asBuilt": 82,
         "order": true,
-        "pass": false
+        "pass": true
       }
     },
     {
@@ -3304,7 +3249,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 228,
+      "triangles": 224,
       "under": true,
       "trianglesPass": true,
       "texture": 1024,
@@ -3316,7 +3261,7 @@
       "pivot": {
         "minY": 0,
         "centerX": 0,
-        "centerZ": -26.516
+        "centerZ": -27.037
       },
       "front": {
         "x": 0,
@@ -3362,31 +3307,33 @@
           },
           {
             "name": "lid print across",
-            "want": 259.2,
-            "got": 259.21,
+            "want": 266.4,
+            "got": 266.4,
             "pass": true,
             "part": "from the texture, across the lid"
           },
           {
             "name": "lid print from front",
-            "want": 106.88999999999999,
-            "got": 106.88,
+            "want": 108.98999999999998,
+            "got": 108.98,
             "pass": true,
             "part": "from the texture, the lid's front edge to the band"
           },
           {
             "name": "lid print deep",
-            "want": 91.61999999999999,
-            "got": 91.63,
+            "want": 93.41999999999999,
+            "got": 93.44,
             "pass": true,
             "part": "from the texture, front to back"
           },
           {
             "name": "thumb notch width",
             "want": 51,
-            "got": 51,
-            "pass": true,
-            "part": "the notch's cut edge, across"
+            "corners": 52.8,
+            "flats": 51,
+            "at": "flats",
+            "passFlats": true,
+            "pass": true
           }
         ],
         "notMeasured": []
@@ -3394,12 +3341,12 @@
       "named": [],
       "parts": [
         "floor 12",
-        "front outer 38",
+        "front outer 34",
         "front outer cut edges 4",
-        "front outer notch 12",
-        "front inner 36",
+        "front outer notch 14",
+        "front inner 32",
         "front inner cut edges 6",
-        "front inner notch 12",
+        "front inner notch 14",
         "back wall 8",
         "back wall cut edges 4",
         "lid 12",
@@ -3417,7 +3364,8 @@
         "side outer right cut edges 4",
         "side inner right 6",
         "side inner right cut edges 6",
-        "lid print 0"
+        "lid print 0",
+        "thumb notch 0"
       ],
       "namedParts": {
         "parts": [
@@ -3438,30 +3386,11 @@
       "steps": {
         "steps": [
           {
-            "step": -1,
-            "skip": [],
-            "rule": 1,
-            "what": "the thumb notch moves into the texture, printed dark on the front wall",
-            "triangles": 144,
-            "inRange": false,
-            "under": true,
-            "over": false,
-            "changes": true,
-            "partsKept": true,
-            "sizesKept": true,
-            "newTexels": 30,
-            "markers": [
-              "lid print on body",
-              "thumb notch on body"
-            ],
-            "markersOn": true
-          },
-          {
             "step": 0,
             "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 228,
+            "triangles": 224,
             "inRange": false,
             "under": true,
             "over": false,
@@ -3470,7 +3399,8 @@
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "lid print on body"
+              "lid print on body",
+              "thumb notch on body"
             ],
             "markersOn": true
           }
@@ -3480,14 +3410,14 @@
           1500
         ],
         "inRange": 0,
-        "under": 2,
+        "under": 1,
         "over": 0,
         "skipped": [],
-        "lowest": 144,
-        "highest": 228,
-        "asBuilt": 228,
+        "lowest": 224,
+        "highest": 224,
+        "asBuilt": 224,
         "order": true,
-        "pass": false
+        "pass": true
       }
     },
     {
@@ -3502,7 +3432,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 228,
+      "triangles": 224,
       "under": true,
       "trianglesPass": true,
       "texture": 1024,
@@ -3518,7 +3448,7 @@
       },
       "front": {
         "x": 0,
-        "z": 214.8,
+        "z": 211.8,
         "pass": true
       },
       "sizes": {
@@ -3528,7 +3458,7 @@
             "want": 432,
             "got": 432,
             "pass": true,
-            "part": "the lid, across"
+            "part": "the lid across, less four boards (recipe step 1)"
           },
           {
             "name": "width",
@@ -3553,35 +3483,58 @@
           },
           {
             "name": "flat sheet",
-            "info": "660.0 × 816.6 × 3.0 mm"
+            "info": "648.0 × 816.6 × 3.0 mm"
+          },
+          {
+            "name": "side flap length",
+            "want": 296.4,
+            "got": 296.4,
+            "pass": true,
+            "part": "the left side flap, on the sheet"
+          },
+          {
+            "name": "lid across",
+            "want": 444,
+            "got": 444,
+            "pass": true,
+            "part": "the lid"
+          },
+          {
+            "name": "lid deep",
+            "want": 311.4,
+            "got": 311.4,
+            "pass": true,
+            "part": "the lid"
           },
           {
             "name": "lid print across",
-            "want": 259.2,
-            "got": 259.21,
+            "want": 266.4,
+            "got": 266.4,
             "pass": true,
             "part": "from the texture, across the lid"
           },
           {
             "name": "lid print from front",
-            "want": 106.88999999999999,
-            "got": 106.88,
+            "want": 108.98999999999998,
+            "got": 108.98,
             "pass": true,
             "part": "from the texture, the lid's front edge to the band"
           },
           {
             "name": "lid print deep",
-            "want": 91.61999999999999,
-            "got": 91.63,
+            "want": 93.41999999999999,
+            "got": 93.44,
             "pass": true,
             "part": "from the texture, front to back"
           },
           {
             "name": "thumb notch width",
             "want": 51,
-            "got": 51,
-            "pass": true,
-            "part": "the notch's cut edge, across"
+            "corners": 52.8,
+            "flats": 51,
+            "at": "flats",
+            "passFlats": true,
+            "pass": true
           }
         ],
         "notMeasured": []
@@ -3589,12 +3542,12 @@
       "named": [],
       "parts": [
         "floor 12",
-        "front outer 38",
+        "front outer 34",
         "front outer cut edges 4",
-        "front outer notch 12",
-        "front inner 36",
+        "front outer notch 14",
+        "front inner 32",
         "front inner cut edges 6",
-        "front inner notch 12",
+        "front inner notch 14",
         "back wall 8",
         "back wall cut edges 4",
         "lid 12",
@@ -3612,7 +3565,8 @@
         "side outer right cut edges 4",
         "side inner right 6",
         "side inner right cut edges 6",
-        "lid print 0"
+        "lid print 0",
+        "thumb notch 0"
       ],
       "namedParts": {
         "parts": [
@@ -3633,30 +3587,11 @@
       "steps": {
         "steps": [
           {
-            "step": -1,
-            "skip": [],
-            "rule": 1,
-            "what": "the thumb notch moves into the texture, printed dark on the front wall",
-            "triangles": 144,
-            "inRange": false,
-            "under": true,
-            "over": false,
-            "changes": true,
-            "partsKept": true,
-            "sizesKept": true,
-            "newTexels": 30,
-            "markers": [
-              "lid print on body",
-              "thumb notch on body"
-            ],
-            "markersOn": true
-          },
-          {
             "step": 0,
             "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 228,
+            "triangles": 224,
             "inRange": false,
             "under": true,
             "over": false,
@@ -3665,7 +3600,8 @@
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "lid print on body"
+              "lid print on body",
+              "thumb notch on body"
             ],
             "markersOn": true
           }
@@ -3675,14 +3611,14 @@
           1500
         ],
         "inRange": 0,
-        "under": 2,
+        "under": 1,
         "over": 0,
         "skipped": [],
-        "lowest": 144,
-        "highest": 228,
-        "asBuilt": 228,
+        "lowest": 224,
+        "highest": 224,
+        "asBuilt": 224,
         "order": true,
-        "pass": false
+        "pass": true
       }
     }
   ],
@@ -3698,7 +3634,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 408,
+      "triangles": 404,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -3713,7 +3649,7 @@
         "pass": true
       },
       "layout": {
-        "both": 9082,
+        "both": 9417,
         "onlyWhole": 0,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
@@ -3731,7 +3667,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 408,
+      "triangles": 404,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -3746,7 +3682,7 @@
         "pass": true
       },
       "layout": {
-        "both": 7933,
+        "both": 8244,
         "onlyWhole": 0,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
@@ -3764,7 +3700,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 408,
+      "triangles": 404,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -3779,7 +3715,7 @@
         "pass": true
       },
       "layout": {
-        "both": 8549,
+        "both": 8935,
         "onlyWhole": 0,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
@@ -3797,7 +3733,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 408,
+      "triangles": 404,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -3812,7 +3748,7 @@
         "pass": true
       },
       "layout": {
-        "both": 9519,
+        "both": 9887,
         "onlyWhole": 0,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
@@ -3830,7 +3766,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 408,
+      "triangles": 404,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -3845,7 +3781,7 @@
         "pass": true
       },
       "layout": {
-        "both": 9902,
+        "both": 10248,
         "onlyWhole": 0,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
@@ -3863,7 +3799,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 408,
+      "triangles": 404,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -3878,7 +3814,7 @@
         "pass": true
       },
       "layout": {
-        "both": 7335,
+        "both": 7531,
         "onlyWhole": 0,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
@@ -3896,7 +3832,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 258,
+      "triangles": 254,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -3910,8 +3846,8 @@
         "pass": true
       },
       "layout": {
-        "both": 5817,
-        "onlyWhole": 3265,
+        "both": 5906,
+        "onlyWhole": 3511,
         "onlyDamaged": 0,
         "inBrokenSpot": 150
       },
@@ -3928,7 +3864,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 258,
+      "triangles": 254,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -3942,8 +3878,8 @@
         "pass": true
       },
       "layout": {
-        "both": 5303,
-        "onlyWhole": 2630,
+        "both": 5371,
+        "onlyWhole": 2873,
         "onlyDamaged": 0,
         "inBrokenSpot": 150
       },
@@ -3960,7 +3896,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 258,
+      "triangles": 254,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -3974,8 +3910,8 @@
         "pass": true
       },
       "layout": {
-        "both": 5561,
-        "onlyWhole": 2988,
+        "both": 5713,
+        "onlyWhole": 3222,
         "onlyDamaged": 0,
         "inBrokenSpot": 150
       },
@@ -3992,7 +3928,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 258,
+      "triangles": 254,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -4006,8 +3942,8 @@
         "pass": true
       },
       "layout": {
-        "both": 6015,
-        "onlyWhole": 3504,
+        "both": 6096,
+        "onlyWhole": 3791,
         "onlyDamaged": 0,
         "inBrokenSpot": 150
       },
@@ -4024,7 +3960,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 258,
+      "triangles": 254,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -4038,8 +3974,8 @@
         "pass": true
       },
       "layout": {
-        "both": 6155,
-        "onlyWhole": 3747,
+        "both": 6243,
+        "onlyWhole": 4005,
         "onlyDamaged": 0,
         "inBrokenSpot": 150
       },
@@ -4056,7 +3992,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 258,
+      "triangles": 254,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -4070,8 +4006,8 @@
         "pass": true
       },
       "layout": {
-        "both": 4752,
-        "onlyWhole": 2583,
+        "both": 4753,
+        "onlyWhole": 2778,
         "onlyDamaged": 0,
         "inBrokenSpot": 150
       },
@@ -4088,7 +4024,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 532,
+      "triangles": 192,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -4103,8 +4039,8 @@
         "pass": true
       },
       "layout": {
-        "both": 3836,
-        "onlyWhole": 5246,
+        "both": 3950,
+        "onlyWhole": 5467,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
       },
@@ -4121,7 +4057,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 532,
+      "triangles": 192,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -4136,8 +4072,8 @@
         "pass": true
       },
       "layout": {
-        "both": 3213,
-        "onlyWhole": 4720,
+        "both": 3343,
+        "onlyWhole": 4901,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
       },
@@ -4154,7 +4090,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 532,
+      "triangles": 192,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -4169,8 +4105,8 @@
         "pass": true
       },
       "layout": {
-        "both": 3537,
-        "onlyWhole": 5012,
+        "both": 3671,
+        "onlyWhole": 5264,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
       },
@@ -4187,7 +4123,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 532,
+      "triangles": 192,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -4202,8 +4138,8 @@
         "pass": true
       },
       "layout": {
-        "both": 4081,
-        "onlyWhole": 5438,
+        "both": 4198,
+        "onlyWhole": 5689,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
       },
@@ -4220,7 +4156,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 532,
+      "triangles": 192,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -4235,8 +4171,8 @@
         "pass": true
       },
       "layout": {
-        "both": 4319,
-        "onlyWhole": 5583,
+        "both": 4349,
+        "onlyWhole": 5899,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
       },
@@ -4253,7 +4189,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 532,
+      "triangles": 192,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -4268,8 +4204,8 @@
         "pass": true
       },
       "layout": {
-        "both": 3192,
-        "onlyWhole": 4143,
+        "both": 3240,
+        "onlyWhole": 4291,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
       },

@@ -1,13 +1,13 @@
 {
   "spec": "library/docs/specs/pizza-box.md",
-  "status": "draft 0.2, 2026-12-07",
+  "status": "draft 0.3, 2026-12-07",
   "read": "2026-12-07",
-  "head": "253aa54",
+  "head": "499a09b",
   "specCommit": "",
   "specSaved": false,
   "sharedSaved": {
     "library/docs/shared-lists.md": false,
-    "library/docs/builder-notes.md": true,
+    "library/docs/builder-notes.md": false,
     "library/docs/map.md": false,
     "library/docs/specs/template.md": false
   },
@@ -135,7 +135,7 @@
   "facts": {
     "format": 7,
     "name": "Pizza box",
-    "status": "draft 0.2, 2026-12-07",
+    "status": "draft 0.3, 2026-12-07",
     "reference": "pizza-box-reference.md",
     "also called": [
       "pizza carton",
@@ -211,8 +211,8 @@
       },
       "loose parts": [],
       "fixed details": [
-        "thumb notch, a half circle cut down from the middle of the front wall's top edge, as wide as the box is tall",
-        "lid print, on the lid's top, from 0.2 to 0.8 of its width and from 0.35 to 0.65 of its height from the front edge, reading from the front",
+        "thumb notch, a half circle cut down through both layers from the middle of the front wall's top edge, as wide as the inside height, with the tuck flap printed dark where it shows through",
+        "lid print, on the lid's top, from 0.2 to 0.8 of the way across along the hinge and from 0.35 to 0.65 of the way back from the front edge, reading from the front",
         "corrugated edges, the wavy board seen at every cut edge"
       ]
     },

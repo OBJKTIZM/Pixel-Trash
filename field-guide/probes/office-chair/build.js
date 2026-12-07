@@ -1,5 +1,5 @@
-// Probe: office chair, first round on draft 0.2. Builds every variant, state and two damages from spec.json (format 7), and
-// measures them back. Built only from the spec, the shared lists, the builder notes, the map (parts 3, 5 and 6), the template,
+// Probe: office chair, first round on draft 0.2, quick check on draft 0.3. Builds every variant, state and two damages from
+// spec.json (format 7), and measures them back. Built only from the spec, the shared lists, the builder notes, the map (parts 3, 5 and 6), the template,
 // the tube frame recipe (the spec's recipe line) and the panel box recipe's steps 1 and 2 (borrowed by the cushions, map part 5).
 // Each "guess N" is explained in the report; step guesses are marked "step guess:".
 // Axes: +Z is where you sit down (map part 3), +Y up. All numbers in this file are mm until a mesh is made.
@@ -13,7 +13,7 @@ export const options = { arms: "t-arms", upholstery: "fabric", base: "black plas
 
 // Triangle steps, in the builder notes' order. Rule 3 has no small round part but the tilt knob, which rule 1 takes first.
 // Rule 4 has no inside. Rule 6 can't go down: the wheels (a must-have, so a main round part), hub, column and cover are on the
-// class's lowest count, 12. The cushion round is a size the mesh carries, so rule 5 stops at one bevel and never goes hard.
+// class's lowest count, 12. The seat and back rounds are sizes the mesh carries, so rule 5 stops at one bevel and never goes hard.
 export const ladder = {
   down: [
     { rule: 1, what: "the tilt knob and lift lever move into the texture, printed over the mechanism", set: { small: false } },   // step guess: both are small fixed details, not must-haves
@@ -24,7 +24,7 @@ export const ladder = {
   up: [
     { rule: 6, what: "the wheels, hub, column and cover go to the class's top count, 16", set: { sides: "top" } },
     { rule: 5, what: "the cushions' rounded edges and corners go to four pieces", set: { roundSteps: 4 } },
-    { rule: 2, what: "each crown gets a ring each side of its middle, and each bend of the legs, spine and arms a ring each side of its middle", set: { crownMore: true, bends: "more" } },
+    { rule: 2, what: "each bend of the legs, spine and arms gets a ring each side of its middle", set: { bends: "more" } },
     { rule: 3, what: "the tilt knob goes from 8 sides to 12", set: { knobSides: 12 } },
   ],
 };
@@ -35,8 +35,9 @@ const GAP = 5;         // the tube frame recipe: "just" is about 5 mm, edge to e
 const SHELL = 12;      // the spec: each shell about 12 mm thick
 const MECH = 60;       // the spec: the mechanism 60 mm tall
 const KNOB = 65;       // the spec: the shared knob at 65 mm, about half as deep as wide (shared lists)
-const PAD = { len: 250, wide: 75, thick: 25 };   // the spec: a t-arm's pad about 250 by 75. guess 12: 25 mm thick
-const LUMBAR = { tall: 80, thick: 12 };          // guess 15: the lumbar pad 80 mm tall and 12 thick
+const PAD = { len: 250, wide: 75, thick: 25 };   // the spec (draft 0.3): a t-arm's pad 250 long, 75 wide and 25 thick
+const LUMBAR = { tall: 80, thick: 12 };          // the spec (draft 0.3): the lumbar pad 80 mm tall and 12 thick
+const KEEP = 30;       // the spec (draft 0.3): raised, the column keeps at least 30 mm inside the cover and hub
 
 // ---------- The texture layout (guess 17): upholstery tops in the top half, the rest below ----------
 const T = {
@@ -70,28 +71,29 @@ function tintsOf(facts, variant, picks = {}, tints = {}) {
 // ---------- Everything the sizes decide, without geometry. Used by the build and by fits(). ----------
 const rad = (d) => (d * Math.PI) / 180;
 function plan(s) {
-  const t = s.tube, barT = t / 5, w = s["leg width"], Dc = CASTER, cTop = 1.2 * Dc;   // the recipe: a flat bar a fifth as thick as the tube
-  const Rtip = s["base diameter"] / 2;            // guess 1: the base diameter is the circle through the legs' outer ends
+  const t = s.tube, barT = s["bar thickness"], w = s["leg width"], Dc = CASTER, cTop = 1.2 * Dc;   // draft 0.3: the flat bars' own thickness
+  const Rtip = s["base diameter"] / 2;            // the spec (draft 0.3): twice the reach from the middle to a leg tip's outer end
   const hubTop = cTop + s["hub height"];          // the spec: the hub height is from the tips' undersides; the casters' tops meet them
-  const hubR = 1.2 * w, hubBot = hubTop - 1.3 * w;   // guess 2: the hub 2.4 leg widths across, 1.3 leg widths deep
+  const hubR = 1.2 * w, hubBot = cTop;            // the spec (draft 0.3): the hub 2.4 leg widths across, from the tips' undersides up
   const T0 = s["seat thickness"], W = s["seat width"], D = s["seat depth"];
   const colTop = s["seat height"] - MECH - T0;    // the spec: the column is what the seat height leaves
   const shellTop = colTop + MECH + SHELL;
-  // guess 3: the seat thickness is measured at the middle, through the crown, so the edges are a fifth thinner
-  const crown = T0 / 5, H = 0.8 * T0 - SHELL, yE = shellTop + H;
-  const seatR = Math.min(s["cushion round"], H);  // guess 4: a round taller than the cushion's side stops at the side
-  const BT = s["back thickness"], bcrown = BT / 5, BH = 0.8 * BT - SHELL, backR = Math.min(s["cushion round"], BH);
+  const H = T0 - SHELL, yE = shellTop + H;        // draft 0.3: a plain slab, its top flat, so the seat thickness is the same everywhere
+  const seatR = Math.min(s["seat round"], H);     // a round taller than the cushion's side would stop at the side; draft 0.3 never asks it
+  const BT = s["back thickness"], BH = BT - SHELL, backR = Math.min(s["back round"], BH);
   const BW = s["back width"], L = rad(s["back lean"]), cL = Math.cos(L), sL = Math.sin(L);
   const U = [0, cL, -sL], N = [0, sL, cL];
-  // guess 5: the seat's top at its back edge is where the round meets the top, at the edge's height (no crown)
+  // The seat's top at its back edge is its flat top (draft 0.3); the back gap runs up to the back's lowest point
   const footY = yE + s["back gap"], topY = s["seat height"] + s["back height"];
   const ySp = colTop + MECH - barT / 2;           // the spine runs back under the shell, its top on the shell's underside
   const C = [0, ySp, -D / 2 - GAP - barT / 2];    // where it turns up: just behind the seat's back edge, edge to edge
   const uf = (footY - C[1] - (barT / 2) * sL) / cL;
   const O = [0, C[1] + (barT / 2) * N[1] + uf * U[1], C[2] + (barT / 2) * N[2] + uf * U[2]];   // the back's foot, on its back face
   const armTop = s["seat height"] + s["arm height"], xa = W / 2 + GAP + barT / 2;
-  return { t, barT, w, Dc, cTop, Rtip, hubTop, hubR, hubBot, T: T0, W, D, colTop, shellTop, crown, H, yE, seatR, BT, bcrown, BH, backR, BW, L, cL, sL, U, N,
-    footY, topY, ySp, C, uf, O, armTop, xa, colLen: colTop - hubTop };
+  // The column runs from the hub's bottom, through the hub, to the mechanism (draft 0.3): as built, all of it is inside the cover
+  // and hub, and raised it slides up by the lift.
+  return { t, barT, w, Dc, cTop, Rtip, hubTop, hubR, hubBot, T: T0, W, D, colTop, shellTop, H, yE, seatR, BT, BH, backR, BW, L, cL, sL, U, N,
+    footY, topY, ySp, C, uf, O, armTop, xa, colLen: colTop - hubBot };
 }
 
 // ---------- Triangle soup: each corner is [x, y, z, u, v] in mm ----------
@@ -206,9 +208,10 @@ const bar = (w, t) => [[-w / 2, -t / 2], [w / 2, -t / 2], [w / 2, t / 2], [-w / 
 // Local frame: x across (middle 0), y up from where the cushion sits on its shell (0), z from z0 to z1 (seat: back to front;
 // back: foot to top), its crown's peak at zm. Step 1, the box; step 2, the edges round the top face and the upright corners round
 // by r, the bottom edges sharp where it sits on its shell. A round gets a quarter of the class's side count (3 pieces), or one
-// bevel under the chamfer size. `rf` is the front edge's own round {h, v}: the seat's front rolled down (its layout line).
-// The cap is a grid: `cols` and `rows` are its inside lines, and `disp(x, z)` lifts it (the crown). The rings carry the same
-// `cols` on their front and back runs, so the cap meets them with no crack. Returns the cushion and its shell, local.
+// bevel under the chamfer size. `rf` is the front edge's own round {h, v}; draft 0.3's plain slabs give it the same round.
+// The cap is a grid: `cols` and `rows` are its inside lines, and `disp(x, z)` lifts it (no lift on a plain slab). The rings carry
+// the same `cols` on their front and back runs, so the cap meets them with no crack. A plain slab has none. Returns the cushion
+// and its shell, local, and where the front's middle falls on the side band (for the front check, map part 3).
 function slab({ W, z0, z1, zm, H, r, rf, steps, cols, rows, disp, rects }) {
   const cx = W / 2 - r;
   const ringAt = (iS, iF, yS, yF) => {
@@ -253,14 +256,15 @@ function slab({ W, z0, z1, zm, H, r, rf, steps, cols, rows, disp, rects }) {
     const P = (p) => [p[0], -SHELL, p[2], ...inRect(rects.shellBottom, (p[3] + W / 2) / W, (p[4] - z0) / (z1 - z0))];
     tri(shell, P(foot[a]), P(foot[b]), P(foot[c]), [0, -1, 0]);
   }
-  // The front's middle on the shell's side band, for the front check (map part 3)
-  const fi = rings[0].findIndex((p) => Math.abs(p[0]) < 1e-9 && p[2] > zc);
-  return { cushion, shell, frontU: per[fi] / per[N], frontAt: rings[0][fi] };
+  // The front's middle on the shell's side band, for the front check (map part 3): halfway along the front's straight run, which
+  // runs from the end of the front right corner to the start of the front left one
+  const f0 = steps + 1, f1 = f0 + 1 + cols.length;
+  return { cushion, shell, frontU: (per[f0] + per[f1]) / 2 / per[N] };
 }
 
 // ---------- The model ----------
 
-function buildModel(spec, { variant, state, damage = null, sizes: given = {}, picks: chosen = {}, switches: flipped = {}, tints: tinted = {}, step = 0, skip = [] }) {
+function buildModel(spec, { variant, state, damage = null, sizes: given = {}, picks: chosen = {}, switches: flipped = {}, tints: tinted = {}, step = 0, skip = [], keep = null }) {
   const facts = spec.facts;
   const detail = damage ? {} : detailAt(ladder, step, skip);
   const v = resolve(facts, variant, given, { picks: chosen, switches: flipped });
@@ -272,7 +276,6 @@ function buildModel(spec, { variant, state, damage = null, sizes: given = {}, pi
   const own = facts.variants?.[variant] || {};
   // The mesh back is told by its layout line and recipe choice, not its name
   const meshBack = /see-through/.test(String(own.layout?.back ?? facts.shape.layout.back));
-  const rolls = has("back rolls") ? 3 : 0;   // guess 13: "three or four rolls": three
   const sides = detail.sides === "top" ? table.sides.at(-1) : table.sides[0];   // the wheels are a must-have: main round parts (shared lists)
   const roundSteps = (r) => (r < 10 ? 1 : detail.roundSteps ?? Math.round(table.sides[0] / 4));   // panel box step 2 and its chamfer default
   const knobSides = detail.knobSides ?? 8;   // guess 14: a 65 mm knob is between a thin rod (6) and a main round part (12)
@@ -282,23 +285,26 @@ function buildModel(spec, { variant, state, damage = null, sizes: given = {}, pi
   const markers = [];  // [name, at, on, upper]
   const X3 = [1, 0, 0], Y3 = [0, 1, 0];
 
-  // --- The base: five legs 72 degrees apart, one straight back; each a channel (drawn as a square tube, tube frame recipe),
-  // swept from the hub out and down to its socket, narrowing to 0.8 of the leg width. The hub, a round boss. ---
+  // --- The base: five legs 72 degrees apart, one straight back; each a channel (drawn as a square tube, tube frame recipe), the
+  // same on every base pick (draft 0.3), swept from the hub's top out and down, then level over its socket for its last 1.2 tip
+  // widths, narrowing to 0.8 of the leg width at the tip. The hub, a round boss. ---
   const metal = !/plastic/.test(o.base);
-  // guess 6: on the metal picks "rounder on top" is a section with its top corners cut off
-  const legProfile = (metal ? [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.2], [0.3, 0.5], [-0.3, 0.5], [-0.5, 0.2]] : [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]]).map(([a, b]) => [a * p.w, b * p.w]);
-  const yh = p.hubTop - p.w / 2, yt = p.cTop + 0.4 * p.w;   // the leg's top level with the hub's top (guess 2); its tip's underside on the caster
+  const legProfile = [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]].map(([a, b]) => [a * p.w, b * p.w]);
+  const yh = p.hubTop - p.w / 2, yt = p.cTop + 0.4 * p.w;   // the leg's top level with the hub's top; its tip's underside on the caster
+  // guess 26: the level run, 1.2 tip widths, is counted from where the bend ends, so the corner sits that far plus the bend's reach in
+  const r0 = 0.5 * p.hubR, level = 1.2 * 0.8 * p.w;
+  let rk = p.Rtip - level;
+  for (let it = 0; it < 4; it++) { const turn = Math.atan2(yh - yt, rk - r0); rk = p.Rtip - level - 2 * p.w * Math.tan(turn / 2); }
   const sockets = [];
   for (let k = 0; k < 5; k++) {
     const th = Math.PI + (k * 2 * Math.PI) / 5, d = [Math.sin(th), 0, Math.cos(th)], at = (r, y) => [d[0] * r, y, d[2] * r];
-    // guess 7: the leg runs straight from inside the hub down to 1.2 tip widths short of its end, then level to the end (the socket)
-    const r0 = 0.5 * p.hubR, rk = p.Rtip - 1.5 * 0.8 * p.w, raw = [at(r0, yh), at(rk, yt), at(p.Rtip, yt)];
+    const raw = [at(r0, yh), at(rk, yt), at(p.Rtip, yt)];
     const path = rounded(raw, 2 * p.w, detail.bends === "more" ? "more" : undefined);   // the recipe: bends round twice the thickness
     const scales = path.map((q) => 1 - 0.2 * THREE.MathUtils.clamp((Math.hypot(q[0], q[2]) - r0) / (rk - r0), 0, 1));
     const side = cross(Y3, sub(path[1], path[0])), ls = Math.hypot(...side);
     sweepSoup(put(`leg ${k + 1}`, []), path, legProfile, side.map((x) => x / ls), T.legs, { scales, caps: [false, true] });
     paths.push([`leg ${k + 1}`, `leg ${k + 1}`, raw, false]);
-    sockets.push(at(p.Rtip - 0.4 * p.w, 0));   // guess 8: the socket half a tip's width in from the end
+    sockets.push(at(p.Rtip - 0.4 * p.w, 0));   // the spec (draft 0.3): the socket half a tip's width in from the end
   }
   // Caps are laid flat (polar), so a step that adds sides keeps inside the texels the model as built uses (step guess)
   const capShrink = (n0, n1) => (n1 > n0 ? Math.cos(Math.PI / n0) : 1);
@@ -309,8 +315,9 @@ function buildModel(spec, { variant, state, damage = null, sizes: given = {}, pi
 
   // --- Casters: the shared twin-wheel caster at its default 50 mm. Two wheels side by side under a rounded hood, on a stem in the
   // leg's socket; the hood's top 1.2 diameters up. Swiveling, so each trails a quarter of its diameter behind its stem, toward the
-  // back, as if last pushed toward the front (the spec). guess 9: each wheel a quarter of its diameter wide (the recipe's caster
-  // width), the two touching, so their inner faces are hidden and left out; the hood a half round over both, open below. ---
+  // back, as if last pushed toward the front (the spec). The spec (draft 0.3): each wheel a quarter of its diameter wide, the two
+  // touching, so their inner faces are hidden and left out; the hood a half round over both, open below. guess 9: the hood 2 mm
+  // wider than the wheels each side, and a 10 mm stem. ---
   const R = p.Dc / 2, ww = p.Dc / 4, trail = p.Dc / 4, Rh = p.cTop - R;
   const shrink = sides > table.sides[0] ? Math.cos(Math.PI / table.sides[0]) : 1;   // step guess: more sides keep inside the face print
   sockets.forEach(([xs, , zs], k) => {
@@ -327,22 +334,24 @@ function buildModel(spec, { variant, state, damage = null, sizes: given = {}, pi
     spinSoup(hood, [[5, p.cTop - 10], [5, p.cTop + 10]], 6, [xs, 0, zs], "y", { rect: T.stem });   // the stem, a thin rod: 6 sides
   });
 
-  // --- The column and its cover. Raised, the bare tube shows above the cover by the lift. ---
+  // --- The column and its cover. The column runs from the hub's bottom, through the hub, to the mechanism (draft 0.3); raised, it
+  // slides up by the lift, its bare tube showing above the cover, and keeps at least 30 mm inside the cover and hub. ---
   const raised = /raised/.test(state), tilted = /tilt/.test(state);
   const colTopNow = p.colTop + (raised ? s.lift : 0), colR = s.column / 2, coverR = (1.4 * s.column) / 2;
-  spinSoup(put("column", []), [[colR, p.hubTop], [colR, colTopNow]], sides, [0, 0, 0], "y", { rect: T.column });
+  spinSoup(put("column", []), [[colR, p.hubBot + (raised ? s.lift : 0)], [colR, colTopNow]], sides, [0, 0, 0], "y", { rect: T.column });
   spinSoup(put("column cover", []), [[coverR, p.hubTop], [coverR, p.colTop], [colR, p.colTop]], sides, [0, 0, 0], "y", { rect: T.cover });
   paths.push(["column", "column", [[0, p.hubTop, 0], [0, colTopNow, 0]], false]);
 
   // --- Under the seat: the mechanism, the lift lever and the tilt knob ---
   boxSoup(put("mechanism", [], true), [-0.225 * p.W, 0.225 * p.W], [p.colTop, p.colTop + MECH], [-p.D / 4, p.D / 4], T.steel, ["top"]);
-  // guess 10: "right" as you face the chair's front (+X, the probes' left-to-right); a sitter would call it left. The paddle is a
-  // flat bar (as wide as the tube, a fifth as thick), level, at the mechanism's middle height, a quarter of the way to the front.
-  const lever = [[0.225 * p.W, p.W / 2 + GAP], [p.colTop + MECH / 2 - p.barT / 2, p.colTop + MECH / 2 + p.barT / 2], [p.D / 8 - p.t / 2, p.D / 8 + p.t / 2]];
-  // guess 11: the knob hangs under the mechanism's front, its axis upright, its front flush with the mechanism's
+  // The spec (draft 0.3): the lever on the sitter's right, -X; a flat bar paddle (as wide as the tube, the bar thickness thick),
+  // level, from the mechanism's side out to just past the seat's edge, at the mechanism's middle height, an eighth of the seat depth
+  // forward of its middle.
+  const lever = [[-(p.W / 2 + GAP), -0.225 * p.W], [p.colTop + MECH / 2 - p.barT / 2, p.colTop + MECH / 2 + p.barT / 2], [p.D / 8 - p.t / 2, p.D / 8 + p.t / 2]];
+  // The spec (draft 0.3): the knob hangs under the mechanism's front, its axis upright. guess 11: its front flush with the mechanism's
   const knobAt = [0, p.colTop - KNOB / 4, p.D / 4 - KNOB / 2];
   if (detail.small === false) {
-    if (has("lift lever")) markers.push(["lift lever", [p.W / 2 * 0.45, p.colTop + MECH / 2, p.D / 8], "mechanism", true]);
+    if (has("lift lever")) markers.push(["lift lever", [-(p.W / 2) * 0.45, p.colTop + MECH / 2, p.D / 8], "mechanism", true]);
     if (has("tilt knob")) markers.push(["tilt knob", knobAt, "mechanism", true]);
   } else {
     if (has("lift lever")) boxSoup(put("lift lever", [], true), ...lever, T.lever);
@@ -354,14 +363,10 @@ function buildModel(spec, { variant, state, damage = null, sizes: given = {}, pi
   }
 
   // --- The seat: the cushion on its shell, flat on the mechanism, its middle over the column ---
-  const seatSteps = roundSteps(p.seatR), crownMore = !!detail.crownMore;
-  const seatCx = p.W / 2 - p.seatR, czB = p.D / 2 - p.seatR, czF = p.D / 2 - p.D / 6;
-  const crownDisp = (c) => (x, z, cx, zb, zf) => Math.max(0, c * (1 - (x / cx) ** 2) * (1 - (z < 0 ? z / zb : z / zf) ** 2));
-  // The seat's front edge rolls down over the shell's front along the front sixth of the depth. guess 3a: as one round, a sixth of
-  // the depth across and the cushion's whole side down, so it ends on the shell's top front edge.
-  const seat = slab({ W: p.W, z0: -p.D / 2, z1: p.D / 2, zm: 0, H: p.H, r: p.seatR, rf: { h: p.D / 6, v: p.H }, steps: seatSteps,
-    cols: crownMore ? [-seatCx / 2, 0, seatCx / 2] : [0], rows: crownMore ? [-czB / 2, 0, czF / 2] : [0],
-    disp: (x, z, cx, zb, zf) => crownDisp(p.crown)(x, z, cx, zb, zf), rects: { top: T.seatTop, side: T.seatSide, shellSide: T.seatShellSide, shellBottom: T.seatShellBottom } });
+  // Draft 0.3: a plain padded slab, by the seat round. No crown and no front rolled down until the padded slab recipe.
+  const flat = () => 0;
+  const seat = slab({ W: p.W, z0: -p.D / 2, z1: p.D / 2, zm: 0, H: p.H, r: p.seatR, rf: { h: p.seatR, v: p.seatR }, steps: roundSteps(p.seatR),
+    cols: [], rows: [], disp: flat, rects: { top: T.seatTop, side: T.seatSide, shellSide: T.seatShellSide, shellBottom: T.seatShellBottom } });
   const seatY = (q) => [q[0], q[1] + p.shellTop, q[2], q[3], q[4]];
   put("seat cushion", seat.cushion.map((t) => t.map(seatY)), true);
   put("seat shell", seat.shell.map((t) => t.map(seatY)), true);
@@ -374,20 +379,14 @@ function buildModel(spec, { variant, state, damage = null, sizes: given = {}, pi
     const at = (x, n, u) => [O[0] - x, O[1] + u * p.U[1] + n * p.N[1], O[2] + u * p.U[2] + n * p.N[2]];
     const out = [];
     if (!meshBack) {
-      const steps = roundSteps(p.backR), cx = p.BW / 2 - p.backR, czb = BL / 2 - p.backR;
-      const rowList = rolls ? [1, 2, 3, 4, 5].map((k) => p.backR + ((BL - 2 * p.backR) * k) / 6) : crownMore ? [BL / 2 - czb / 2, BL / 2, BL / 2 + czb / 2] : [BL / 2];
-      // The back rolls: bulges across, each roll's middle up by the crown, the seams between them at 0.4 of it (guess 13)
-      const rollDisp = (x, dz, cxx, zb, zf, z) => { const f = (z - p.backR) / (BL - 2 * p.backR); return Math.max(0, p.bcrown * (1 - (x / cxx) ** 2) * (f <= 0 || f >= 1 ? 0 : 0.4 + 0.6 * Math.abs(Math.sin(3 * Math.PI * f)))); };
-      // guess 16: the back's crown, like the seat's, a fifth of its thickness, measured through it at the middle
-      const back = slab({ W: p.BW, z0: 0, z1: BL, zm: BL / 2, H: p.BH, r: p.backR, rf: { h: p.backR, v: p.backR }, steps,
-        cols: crownMore ? [-cx / 2, 0, cx / 2] : [0], rows: rowList, disp: rolls ? rollDisp : crownDisp(p.bcrown),
-        rects: { top: T.backTop, side: T.backSide, shellSide: T.backShellSide, shellBottom: T.backShellBottom } });
-      // The sides curve forward by a tenth of the width (the back's layout line). guess 16a: as a curve across, x squared.
-      const place = (q) => [...at(q[0], q[1] + SHELL + 0.1 * p.BW * ((2 * q[0]) / p.BW) ** 2, q[2]), q[3], q[4]];
+      // Draft 0.3: a plain padded slab like the seat, by its own back round. No crown, curve or rolls until the padded slab recipe.
+      const back = slab({ W: p.BW, z0: 0, z1: BL, zm: BL / 2, H: p.BH, r: p.backR, rf: { h: p.backR, v: p.backR }, steps: roundSteps(p.backR),
+        cols: [], rows: [], disp: flat, rects: { top: T.backTop, side: T.backSide, shellSide: T.backShellSide, shellBottom: T.backShellBottom } });
+      const place = (q) => [...at(q[0], q[1] + SHELL, q[2]), q[3], q[4]];
       out.push(["back cushion", back.cushion.map((t) => t.map(place))], ["back shell", back.shell.map((t) => t.map(place))]);
     } else {
-      // The mesh back: a loop of tube round the back's outline, the mesh across it. guess 19: the back width and height are the
-      // loop's outside; the loop's corners bend round twice the tube; the mesh in the tubes' middle plane, just inside them.
+      // The mesh back: a loop of tube, the mesh across it. The spec (draft 0.3): the back width and height are the loop's outside,
+      // its corners bent round twice the tube. The recipe: the mesh in the tubes' middle plane, just inside them.
       const tr = p.t / 2, ex = p.BW / 2 - tr, loop = [[ex, tr], [ex, BL - tr], [-ex, BL - tr], [-ex, tr]].map(([x, u]) => at(x, tr, u));
       const frame = [];
       sweepSoup(frame, rounded(loop, 2 * p.t, detail.bends, true), hex(tr), X3, T.frame, { closed: true });   // corners out to the sides, so the width is outside them
@@ -405,7 +404,7 @@ function buildModel(spec, { variant, state, damage = null, sizes: given = {}, pi
     return out;
   };
   // The back's foot and length: its lowest point the back gap above the seat's edge, its top the back height above the seat.
-  // Worked out by building it and correcting, since the crown, the curve and the tilt of its corners decide its ends.
+  // Worked out by building it and correcting, since the lean decides which corner is lowest.
   let uf = p.uf, BL = (p.topY - p.footY) / p.cL;
   const pathsBefore = paths.length, Oat = (u) => add3(add3(p.C, p.N, p.barT / 2), p.U, u);
   for (let it = 0; it < 6; it++) {
@@ -420,38 +419,63 @@ function buildModel(spec, { variant, state, damage = null, sizes: given = {}, pi
 
   // --- The spine: a flat bar twice the tube wide, from the mechanism's back under the seat to just behind its back edge, bending up
   // behind the back to its middle. guess 20: it bends round twice its own thickness. ---
+  const arms = has("arm") ? o.arms : "none", loop = /loop/.test(arms);
+  // Bent kinks the spine just above the seat, unless loop arms hold the back: then it kinks the +X loop arm (the spec, draft 0.3)
+  const spineBent = damage === "bent" && !loop, armBent = damage === "bent" && loop;
   const spineEnd = add3(p.C, p.U, uf + BL / 2), uk = (p.yE + GAP - p.C[1]) / p.cL, kink = add3(p.C, p.U, uk);   // bent and snapped: just above the seat
-  const spineRaw = [[0, p.ySp, -p.D / 4], p.C, ...(damage === "bent" ? [kink] : []), damage === "snapped" ? add3(p.C, p.U, uk + 30) : spineEnd];
+  const spineRaw = [[0, p.ySp, -p.D / 4], p.C, ...(spineBent ? [kink] : []), damage === "snapped" ? add3(p.C, p.U, uk + 30) : spineEnd];
   sweepSoup(put("spine", [], true), rounded(spineRaw, 2 * p.barT, detail.bends), bar(2 * p.t, p.barT), X3, T.steel, damage === "snapped" ? { endRect: T.broken } : {});
   paths.push(["spine", "spine", [[0, p.ySp, -p.D / 4], p.C, spineEnd], true]);
   if (damage !== "snapped") for (const [name, tris, kind] of back.parts) put(name, tris, true, kind);
 
-  // --- The arms, by the arms pick (the arms line) ---
-  const arms = has("arm") ? o.arms : "none";
+  // A turn of `deg` about the line through `at` along `axis`, for the damages
+  const turnAbout = (at, axis, deg) => { const qn = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(...axis).normalize(), rad(deg)); return (q) => [...new THREE.Vector3(...sub(q, at)).applyQuaternion(qn).toArray().map((x, k) => x + at[k]), ...q.slice(3)]; };
+  // Turning back about a line across (x): up goes toward the back (-z), back goes down
+  const backAbout = (at, deg) => turnAbout(at, [-1, 0, 0], deg);
+
+  // --- The arms, by the arms pick (the arms line, draft 0.3) ---
   const padBot = p.armTop - PAD.thick;
   for (const [hand, sx] of [["left", -1], ["right", 1]]) {
     if (/^t/.test(arms)) {
-      // guess 12a: each post bolted under the shell 60 mm in from its side, at the seat's middle front to back; the pad centred on it
+      // The spec (draft 0.3): each post bolted under the shell 60 mm in from its side, at the seat's middle front to back; the pad
+      // centred over the post
       const raw = [[sx * (p.W / 2 - 60), p.ySp, 0], [sx * p.xa, p.ySp, 0], [sx * p.xa, padBot, 0]];
       sweepSoup(put(`arm bar ${hand}`, [], true), rounded(raw, 2 * p.barT, detail.bends), bar(p.t, p.barT), [0, 0, 1], T.armBar);
       boxSoup(put(`arm pad ${hand}`, [], true), [sx * p.xa - PAD.wide / 2, sx * p.xa + PAD.wide / 2], [padBot, p.armTop], [-PAD.len / 2, PAD.len / 2], T.armPad);
       paths.push([`arm ${hand}`, `arm bar ${hand}`, raw, true]);
-    } else if (/loop/.test(arms)) {
-      // From under the seat's front third (guess 12b: its middle, 60 mm in from the side), up outside the seat, level back to the
-      // back's side, bolted to the back shell (or the mesh back's loop). Bent round the up bend, the bar lies on edge going back.
+    } else if (loop) {
+      // The spec (draft 0.3): from under the seat's front third, 60 mm in from its side (guess 12b: the front third's middle), out
+      // and up just outside the seat to the arm height, level back to just past the back's front, where a tab bends in to bolt it
+      // to the back shell's side. guess 24: the tab is the same bar run on from the level run's end, straight in and back to the
+      // middle of the shell's side (on the mesh back, the frame's side), its end stopping at that side. Bent round the up bend, the
+      // bar lies on edge going back.
       const zl = p.D / 2 - p.D / 6, yl = padBot - p.t / 2;
-      const n = meshBack ? p.t / 2 : SHELL / 2 + 0.1 * p.BW, u = (yl - O[1] - n * p.sL) / p.cL, zEnd = O[2] - u * p.sL + n * p.cL;
-      const raw = [[sx * (p.W / 2 - 60), p.ySp, zl], [sx * p.xa, p.ySp, zl], [sx * p.xa, yl, zl], [sx * p.xa, yl, zEnd]];
+      const zAt = (n) => { const u = (yl - O[1] - n * p.sL) / p.cL; return O[2] - u * p.sL + n * p.cL; };
+      const nFront = meshBack ? p.t : SHELL + p.BH, nSide = meshBack ? p.t / 2 : SHELL / 2;
+      const zEnd = zAt(nFront) - GAP, tabEnd = [sx * (p.BW / 2), yl, zAt(nSide)];
+      let raw = [[sx * (p.W / 2 - 60), p.ySp, zl], [sx * p.xa, p.ySp, zl], [sx * p.xa, yl, zl], [sx * p.xa, yl, zEnd], ...(damage === "snapped" ? [] : [tabEnd])];
+      let padTurn = (q) => q;
+      if (armBent && sx > 0) {
+        // Bent (the spec, draft 0.3): the +X loop arm kinks down at its front upright, its tab torn off the back shell.
+        // guess 25: the kink at the upright's middle height, 30 degrees (the shared bend), the arm's back end swinging down and back.
+        const at = [sx * p.xa, (p.ySp + yl) / 2, zl];
+        padTurn = backAbout(at, 30);
+        raw = [raw[0], raw[1], at, ...raw.slice(2).map((q) => padTurn(q))];
+      }
       sweepSoup(put(`arm bar ${hand}`, [], true), rounded(raw, 2 * p.barT, detail.bends), bar(p.t, p.barT), [0, 0, 1], T.armBar);
-      boxSoup(put(`arm pad ${hand}`, [], true), [sx * p.xa - PAD.wide / 2, sx * p.xa + PAD.wide / 2], [padBot, p.armTop], [zEnd, zl], T.armPad);   // guess 12c: the t-arm's pad width, along the level run
+      // The spec (draft 0.3): the level run padded the t-arm pad's width and thickness, along the whole run
+      const pad = put(`arm pad ${hand}`, [], true);
+      boxSoup(pad, [sx * p.xa - PAD.wide / 2, sx * p.xa + PAD.wide / 2], [padBot, p.armTop], [zEnd, zl], T.armPad);
+      pieces.at(-1).tris = pad.map((t) => t.map(padTurn));
       paths.push([`arm ${hand}`, `arm bar ${hand}`, raw, true]);
     }
   }
 
-  // --- Damage: bent kinks the spine just above the seat, 30 degrees (shared lists), so the back hangs back; snapped breaks the
-  // back off at the spine, leaving a stub (guess 21: 30 mm of bar above the kink). ---
-  if (damage === "bent") {
-    const a = -rad(30), turn = (q) => { const dy = q[1] - kink[1], dz = q[2] - kink[2]; return [q[0], kink[1] + dy * Math.cos(a) - dz * Math.sin(a), kink[2] + dy * Math.sin(a) + dz * Math.cos(a), q[3], q[4]]; };
+  // --- Damage: bent kinks the spine just above the seat, 30 degrees (shared lists), sideways toward +X and back, so the back hangs
+  // askew (the spec, draft 0.3). guess 21: the back's top swings half toward +X, half toward the back. Snapped breaks the back off
+  // at the spine, leaving a stub (guess 21: 30 mm of bar above the kink); loop arms lose their tabs with it. ---
+  if (spineBent) {
+    const toward = add3([1, 0, 0], p.N, -1), turn = turnAbout(kink, cross(p.U, toward), 30);
     const beyond = (q) => (q[1] - kink[1]) * p.U[1] + (q[2] - kink[2]) * p.U[2] > 1e-6;
     for (const pc of pieces) {
       if (/^back|lumbar/.test(pc.name)) pc.tris = pc.tris.map((t) => t.map(turn));
@@ -460,7 +484,7 @@ function buildModel(spec, { variant, state, damage = null, sizes: given = {}, pi
   }
 
   // --- States: raised lifts everything above the column by the lift; tilted back turns it back by the tilt about a line across the
-  // top of the column. guess 22: the mechanism, lever and knob go with the seat (else the seat's back would sink into the box). ---
+  // top of the column. The spec (draft 0.3): the mechanism, lever and knob turn with the seat. ---
   const tl = tilted ? rad(s.tilt) : 0, lift = raised ? s.lift : 0;
   const xf = (q) => {
     let y = q[1] + lift, z = q[2];
@@ -477,14 +501,19 @@ function buildModel(spec, { variant, state, damage = null, sizes: given = {}, pi
   // --- Texture and materials ---
   const texSize = table.texture;
   const tint = tintsOf(facts, variant, chosen, tinted);
-  const { texture, canvas } = canvasTexture(texSize, (ctx, n) => paint(ctx, n, { tint, o, meshBack, rolls, s }));
-  const vinyl = /vinyl/.test(o.upholstery);   // guess 23: one material; the upholstery and base picks change only the print
+  const { texture, canvas } = canvasTexture(texSize, (ctx, n) => paint(ctx, n, { tint, o, meshBack, s }));
+  const vinyl = /vinyl/.test(o.upholstery);   // the spec (draft 0.3): the base picks change only the surface. guess 23: one material, so the upholstery pick changes only the print and shine
   const solid = new THREE.MeshStandardMaterial({ map: texture, metalness: metal ? 0.25 : 0.05, roughness: vinyl ? 0.5 : 0.75, name: [].concat(v.material).join(", ") });
   const see = new THREE.MeshStandardMaterial({ map: texture, metalness: 0, roughness: 0.8, alphaTest: 0.5, side: THREE.DoubleSide, name: "see-through mesh" });
   const group = new THREE.Group();
   group.name = "office chair";
-  for (const pc of pieces) if (pc.tris.length) group.add(meshOf(pc.name, pc.tris.map((t) => t.map((q) => [...sh(q), q[3], q[4]])), pc.kind === "mesh" ? see : solid));
+  // `keep` (a probe's own extra, for close-up shots only): build only the parts whose names match
+  const keepRe = keep ? new RegExp(keep) : null;
+  for (const pc of pieces) if (pc.tris.length && (!keepRe || keepRe.test(pc.name))) group.add(meshOf(pc.name, pc.tris.map((t) => t.map((q) => [...sh(q), q[3], q[4]])), pc.kind === "mesh" ? see : solid));
   for (const [name, at, on, upper] of markers) group.add(marker(name, sh(upper ? xf(at) : at).map((x) => x / 1000), on));
+  // The gas lift (the spec, draft 0.3): the column slides up in its cover and hub by the lift and keeps at least 30 mm inside them
+  group.userData.pivot = "ground";   // map part 3: a chair that overhangs its feet pivots on the middle of its wheels
+  group.userData.slides = [{ name: "gas lift", stroke: s.lift, tube: p.colLen, keep: KEEP }];
   if (!damage) group.userData.points = paths.flatMap(([id, mesh, path, upper, closed]) => pathPoints(id, mesh, path.map((q) => sh(upper ? xf(q) : q).map((x) => x / 1000)), { closed: !!closed }));
   return { group, canvas, texSize, named, material: [].concat(v.material).join(", "), sizes: s, state, frontUV, frontMesh: "seat shell", plan: p, tints: tint, arms };
 }
@@ -512,7 +541,7 @@ function meshOf(name, tris, material) {
 
 // ---------- Texture (guess 17, 18) ----------
 const shade = (hex, f) => "#" + [1, 3, 5].map((i) => Math.min(255, Math.round(parseInt(hex.slice(i, i + 2), 16) * f)).toString(16).padStart(2, "0")).join("");
-function paint(ctx, n, { tint, o, meshBack, rolls }) {
+function paint(ctx, n, { tint, o, meshBack }) {
   const R = (rect, color, pad = 0.004) => { ctx.fillStyle = color; ctx.fillRect((rect[0] - pad) * n, (rect[1] - pad) * n, (rect[2] - rect[0] + 2 * pad) * n, (rect[3] - rect[1] + 2 * pad) * n); };
   const up = tint.upholstery, plastic = tint.plastic, vinyl = /vinyl/.test(o.upholstery);
   const base = /aluminum/.test(o.base) ? "#b9bdc1" : /chrome/.test(o.base) ? "#d9dde2" : plastic;
@@ -531,7 +560,6 @@ function paint(ctx, n, { tint, o, meshBack, rolls }) {
     for (let y = v0 * n; y <= v1 * n; y += 4) ctx.fillRect(u0 * n, y, (u1 - u0) * n, 2);
   } else {
     top(T.backTop);
-    if (rolls) { ctx.fillStyle = shade(up, 0.55); for (let k = 1; k < rolls; k++) ctx.fillRect(T.backTop[0] * n, (T.backTop[1] + ((T.backTop[3] - T.backTop[1]) * k) / rolls) * n - 2, (T.backTop[2] - T.backTop[0]) * n, 4); }
   }
   R(T.backSide, shade(up, 0.85));
   for (const k of ["seatShellSide", "backShellSide", "seatShellBottom", "backShellBottom", "cover", "armBar", "knob", "lever", "hood", "lumbar", "frame"]) R(T[k], plastic);
@@ -587,9 +615,9 @@ export function measure(model) {
   const seatTop = hi(seat, 1);
   out["seat height"] = { value: seatTop, part: "floor to the top of the seat's middle, lowered" };
   out["seat thickness"] = { value: seatTop - lo(shell, 1), part: "the shell's underside to the cushion's top" };
-  const W = span(shell, 0), sideMid = seat.filter((q) => q[0] - ax > W / 4 && Math.abs(q[2] - az) < 0.05);
-  out["cushion round"] = { value: hi(shell, 0) - lo(sideMid, 0), part: "the seat's round, across, at the side's middle" };
-  const D = span(shell, 2), yE = hi(seat.filter((q) => Math.abs(q[0] - ax) < 0.05 && q[2] < az - D / 4), 1);
+  const seatFlat = seat.filter((q) => q[1] > seatTop - 0.05);
+  out["seat round"] = { value: (span(shell, 0) - span(seatFlat, 0)) / 2, part: "the seat shell's width less its cushion's flat top, halved" };
+  const D = span(shell, 2), yE = hi(seat.filter((q) => q[2] < az - D / 4), 1);
   const backShell = U(/^back shell$/), backCushion = U(/^back cushion$/), frame = U(/^back frame$/), mesh = U(/^back mesh$/);
   const backAll = [...backShell, ...backCushion, ...frame];
   if (backAll.length) {
@@ -597,10 +625,8 @@ export function measure(model) {
     out["back width"] = { value: span(backShell.length ? backShell : frame, 0), part: backShell.length ? "the back shell" : "the frame, outside" };
     out["back gap"] = { value: lo(backAll, 1) - yE, part: "the seat's top at its back edge to the back's lowest point" };
     let bot, topP;
-    if (backShell.length) {   // the shell's back face, down its middle
-      const mids = backShell.filter((q) => Math.abs(q[0] - ax) < 0.05).sort((a, b) => a[1] - b[1]);
-      const lowPair = mids.filter((q) => q[1] < (lo(mids, 1) + hi(mids, 1)) / 2), highPair = mids.filter((q) => q[1] >= (lo(mids, 1) + hi(mids, 1)) / 2);
-      bot = lowPair.reduce((a, q) => (q[2] < a[2] ? q : a)); topP = highPair.reduce((a, q) => (q[2] < a[2] ? q : a));
+    if (backShell.length) {   // the shell's back face: its lowest point is its bottom edge, its farthest back its top edge
+      bot = backShell.reduce((a, q) => (q[1] < a[1] ? q : a)); topP = backShell.reduce((a, q) => (q[2] < a[2] ? q : a));
     } else {   // the mesh's middle line
       const yMid = (lo(mesh, 1) + hi(mesh, 1)) / 2, low = mesh.filter((q) => q[1] < yMid), high = mesh.filter((q) => q[1] >= yMid);
       const avg = (l) => l.reduce((a, q) => a.map((x, k) => x + q[k] / l.length), [0, 0, 0]);
@@ -610,13 +636,17 @@ export function measure(model) {
     out["back lean"] = { value: (lean * 180) / Math.PI, part: "degrees back from upright" };
     if (backCushion.length) {
       const Nv = [0, Math.sin(lean), Math.cos(lean)];
-      out["back thickness"] = { value: Math.max(...backCushion.filter((q) => Math.abs(q[0] - ax) < 0.05).map((q) => dot(sub(q, bot), Nv))), part: "the shell's back face to the cushion's crown" };
+      const nOf = (q) => dot(sub(q, bot), Nv), nMax = Math.max(...backCushion.map(nOf));
+      out["back thickness"] = { value: nMax, part: "the shell's back face to the cushion's front" };
+      out["back round"] = { value: (span(backShell, 0) - span(backCushion.filter((q) => nOf(q) > nMax - 0.05), 0)) / 2, part: "the back shell's width less its cushion's flat front, halved" };
     }
   }
   const pad = U(/^arm pad/);
   if (pad.length) out["arm height"] = { value: hi(pad, 1) - seatTop, part: `${arms}: the seat's top to the pads' top` };
   const spine = U(/^spine$/);
   out.tube = { value: span(spine, 0) / 2, part: "half the spine's width" };
+  const spineFront = spine.filter((q) => q[2] > hi(spine, 2) - 0.05);
+  out["bar thickness"] = { value: span(spineFront, 1), part: "the spine's front end, under the seat" };
   out["triangles by part"] = { value: 0, part: (() => { const c = {}; group.traverse((m) => { if (m.isMesh) { const k = m.name.replace(/ \d+$| (left|right)$/, ""); c[k] = (c[k] || 0) + m.geometry.index.count / 3; } }); return Object.entries(c).map(([k, x]) => `${k} ${x}`).join(", "); })() };
   return out;
 }
@@ -625,16 +655,16 @@ export function measure(model) {
 export function fits(spec, given) {
   const { sizes: s } = resolve(spec.facts, null, given), p = plan(s), out = [], f1 = (x) => x.toFixed(1);
   if (p.colLen <= 0) out.push(`no room for the column: the seat height leaves ${f1(p.colLen)} mm between the hub and the mechanism`);
-  if (s.lift > p.colLen) out.push(`the lift (${f1(s.lift)}) is longer than the column and its cover (${f1(p.colLen)}), so raised it would leave the cover`);
-  if (s["cushion round"] > p.H) out.push(`the cushion round (${f1(s["cushion round"])}) is taller than the seat cushion's side (${f1(p.H)})`);
-  if (s["cushion round"] > p.BH) out.push(`the cushion round (${f1(s["cushion round"])}) is taller than the back cushion's side (${f1(p.BH)}): the round is a share of the seat's thickness, not the back's`);
-  // The back's foot over the seat: its front bottom edge, round by round, against the seat's top under it
+  if (s.lift + KEEP > p.colLen) out.push(`the lift (${f1(s.lift)}) and the ${KEEP} mm kept inside pass the column's length inside the cover and hub (${f1(p.colLen)})`);
+  if (s["seat round"] > p.H) out.push(`the seat round (${f1(s["seat round"])}) is taller than the seat cushion's side (${f1(p.H)})`);
+  if (s["back round"] > p.BH) out.push(`the back round (${f1(s["back round"])}) is taller than the back cushion's side (${f1(p.BH)})`);
+  if (p.BW > p.W + 1e-6) out.push(`the back (${f1(p.BW)}) is wider than the seat (${f1(p.W)})`);
+  // The back's foot over the seat: its front bottom edge, round by round, against the seat's flat top under it
   const seatAt = (z) => {
     const zb = -p.D / 2;
     if (z < zb) return -Infinity;
     if (z < zb + p.seatR) return p.yE - p.seatR + Math.sqrt(Math.max(0, p.seatR ** 2 - (zb + p.seatR - z) ** 2));
-    const czb = p.D / 2 - p.seatR;
-    return p.yE + Math.max(0, p.crown * (1 - (Math.min(0, z) / czb) ** 2));
+    return p.yE;
   };
   let worst = Infinity;
   for (const a of [0, 15, 30, 45, 60, 75, 90].map(rad)) {
@@ -646,10 +676,9 @@ export function fits(spec, given) {
   // The default t-arms: a pad against the back's sides
   const xIn = p.xa - PAD.wide / 2;
   if (xIn < p.BW / 2) {
-    const n = SHELL + p.BH + 0.1 * p.BW * ((2 * xIn) / p.BW) ** 2, y = p.armTop - PAD.thick, u = (y - p.O[1] - n * p.sL) / p.cL, z = p.O[2] - u * p.sL + n * p.cL;
+    const n = SHELL + p.BH, y = p.armTop - PAD.thick, u = (y - p.O[1] - n * p.sL) / p.cL, z = p.O[2] - u * p.sL + n * p.cL;
     if (z > -PAD.len / 2) out.push(`a t-arm's pad runs ${f1(z + PAD.len / 2)} mm into the back's side`);
   }
-  if (p.BW / 2 > p.xa - p.barT / 2) out.push("the back is wider than the arms' spread, so a loop arm meets its front, not its side");
   return out;
 }
 

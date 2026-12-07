@@ -1,0 +1,270 @@
+{
+  "spec": "library/docs/specs/plastic-shopping-bag.md",
+  "status": "draft 0.2, 2026-12-07",
+  "read": "2026-12-07",
+  "head": "499a09b",
+  "specCommit": "",
+  "specSaved": false,
+  "sharedSaved": {
+    "library/docs/shared-lists.md": false,
+    "library/docs/builder-notes.md": false,
+    "library/docs/map.md": false,
+    "library/docs/specs/template.md": false
+  },
+  "classes": {
+    "standard bag": {
+      "class": "small",
+      "longest": 277
+    },
+    "small bag": {
+      "class": "small",
+      "longest": 193
+    }
+  },
+  "shared": {
+    "classTable": {
+      "tiny": {
+        "triangles": [
+          20,
+          100
+        ],
+        "texture": 128,
+        "sides": [
+          6,
+          8
+        ],
+        "judgedAt": 0.6,
+        "text": {
+          "tris": "20 to 100",
+          "tex": "128",
+          "sides": "6 to 8",
+          "judged": "Arm's length, 0.6 m"
+        }
+      },
+      "small": {
+        "triangles": [
+          100,
+          300
+        ],
+        "texture": 512,
+        "sides": [
+          10,
+          16,
+          12
+        ],
+        "judgedAt": 0.6,
+        "text": {
+          "tris": "100 to 300",
+          "tex": "512",
+          "sides": "10 to 16, built at 12",
+          "judged": "Arm's length, 0.6 m"
+        }
+      },
+      "medium": {
+        "triangles": [
+          300,
+          1500
+        ],
+        "texture": 1024,
+        "sides": [
+          12,
+          16
+        ],
+        "judgedAt": 2,
+        "text": {
+          "tris": "300 to 1,500",
+          "tex": "1024",
+          "sides": "12 to 16",
+          "judged": "2 m"
+        }
+      },
+      "large": {
+        "triangles": [
+          500,
+          3000
+        ],
+        "texture": 2048,
+        "sides": [
+          16,
+          24
+        ],
+        "judgedAt": 3,
+        "text": {
+          "tris": "500 to 3,000",
+          "tex": "2048",
+          "sides": "16 to 24",
+          "judged": "3 m"
+        }
+      },
+      "huge": {
+        "triangles": [],
+        "texture": null,
+        "sides": [],
+        "judgedAt": null,
+        "text": {
+          "tris": "Open",
+          "tex": "Open",
+          "sides": "Open",
+          "judged": "Open"
+        }
+      }
+    },
+    "hero": {
+      "turn": 20,
+      "tilt": 30
+    },
+    "damageFactor": 2,
+    "glassFactor": 1.75
+  },
+  "facts": {
+    "format": 7,
+    "name": "Plastic shopping bag",
+    "status": "draft 0.2, 2026-12-07",
+    "reference": "plastic-shopping-bag-reference.md",
+    "also called": [
+      "plastic bag",
+      "grocery bag",
+      "t-shirt bag",
+      "t-sack",
+      "carryout bag",
+      "carrier bag",
+      "singlet bag",
+      "thank you bag"
+    ],
+    "group": "Packaging",
+    "category": "Bags & wraps",
+    "id": null,
+    "goes with": [
+      "shopping cart",
+      "filled trash bag",
+      "paper shopping bag"
+    ],
+    "tags": {
+      "material": "plastic film",
+      "era": "early 1980s to now",
+      "place": [
+        "grocery store",
+        "convenience store",
+        "gas station",
+        "parking lot",
+        "roadside",
+        "ditch",
+        "fence line",
+        "kitchen",
+        "curb",
+        "dumpster",
+        "landfill",
+        "camp"
+      ]
+    },
+    "shape": {
+      "complexity": "irregular",
+      "recipe": {
+        "name": "soft lump",
+        "rests": "standing"
+      },
+      "sizes": {
+        "flat width": {
+          "anchor": 292,
+          "range": [
+            203,
+            305
+          ],
+          "outline": false
+        },
+        "flat length": {
+          "ratio": 1.826,
+          "range": [
+            1.75,
+            2.1
+          ],
+          "of": "flat width",
+          "outline": false
+        },
+        "gusset": {
+          "ratio": 0.565,
+          "range": [
+            0.45,
+            0.6
+          ],
+          "of": "flat width",
+          "outline": false
+        },
+        "handle length": {
+          "ratio": 0.262,
+          "range": [
+            0.22,
+            0.32
+          ],
+          "of": "flat length",
+          "outline": false
+        },
+        "handle width": {
+          "ratio": 0.25,
+          "range": [
+            0.2,
+            0.3
+          ],
+          "of": "flat width",
+          "outline": false
+        },
+        "filled height": {
+          "ratio": 0.48,
+          "of": "flat length"
+        },
+        "filled width": {
+          "ratio": 0.95,
+          "of": "flat width"
+        },
+        "filled depth": {
+          "ratio": 1.15,
+          "of": "gusset"
+        }
+      },
+      "loose parts": [],
+      "fixed details": [
+        "handles, two loops of film at the top corners, each the folded gusset with the front and back layers joined by the top seal",
+        "bottom seal, straight across the bottom, printed",
+        "bag print, on the front and back alike, from 0.25 to 0.75 of the body's height and from 0.15 to 0.85 of its width"
+      ]
+    },
+    "variants": {
+      "standard bag": {},
+      "small bag": {
+        "flat width": 203,
+        "flat length": {
+          "ratio": 1.877
+        },
+        "gusset": {
+          "ratio": 0.5
+        },
+        "handle length": {
+          "ratio": 0.317
+        }
+      }
+    },
+    "each variant": [
+      "filled, the mouth open between the handles",
+      "knotted, the handles tied together in one knot over the middle of the mouth, their two ends sticking up as ears, the mouth gathered shut under it",
+      "empty, crumpled into a low wad with no lump, the handles lying loose",
+      "snagged, empty and hanging by one handle from a point above, the body hanging below it half puffed with air"
+    ],
+    "picks": {
+      "lump": "full and boxy, slump, or press out",
+      "handles": "leaning in or standing"
+    },
+    "switches": [],
+    "damage": [
+      "torn",
+      "snapped",
+      "shredded",
+      "melted"
+    ],
+    "tints": {
+      "film": "white or tan or black or blue or yellow or red",
+      "print": "red or blue or black or green"
+    },
+    "labels": true,
+    "exceptions": {}
+  }
+}

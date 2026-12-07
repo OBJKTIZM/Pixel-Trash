@@ -1,6 +1,6 @@
 # Probe: Car tire, first round
 
-- **Spec:** `library/docs/specs/car-tire.md`, status "draft 0.2, 2026-12-07", format 7.
+- **Spec:** `library/docs/specs/car-tire.md`, status "draft 0.3, 2026-12-07", format 7 (the first round was on draft 0.2; see "Quick check on draft 0.3" at the end).
 - **Spec commit:** none yet, the spec is new and not committed. Repo at `253aa54`. The shared lists, map and template it reads also have changes in the working tree that aren't committed; the probe built from them as they stand. The probe tools were committed (cdddf5f).
 - **Why:** the first probe of a new spec. It builds the spun profile closed into a ring (`top: hole through the middle`, proposed), lying flat. It also tests five things new to the rules: variants with their own anchor and range, the `sides: 24` exception, tread in the normal map, molded lettering as relief, and the new Burned damage. The owner asked: are 24 sides needed?
 - **Built:**
@@ -139,3 +139,51 @@ The probe tools were committed (cdddf5f).
 3. `resolve` lists the object's switches as on, but the template says a switch starts off. The build turns the whitewall on only when it is asked for.
 4. `probe.js` doesn't export its camera, and `show()` takes no distance, so `extra-shots.mjs` draws its own views and finds the outline from the picture.
 5. No check looks at a normal map. This build makes its own from a height map.
+
+## Quick check on draft 0.3 (2026-12-07)
+
+Rebuilt on draft 0.3 (spec not committed yet), repo at `499a09b`, with the probe tools as they stand in the working tree (fixed picks, holes at their flats, slides; not committed). Changed only what the draft changed: the tread pitches, where the lettering sits, the lower sidewall's strip, burned, the hole at its flats and the torn strip's thickness. Then every view and the extra shots.
+
+`car-tire: 5 models, range ends broken 0 of 10, triangles pass 5, 10 damaged, 3 pick builds (triangles pass 3), ranges broken 0 of 32, named parts pass 18 of 18, outline points pass 5 of 5, 12 points, 12 dragged, triangle steps pass 5 of 5, 336 to 1248 in 7 steps (7 in range), errors 0`
+
+| Fix | Holds? | Measured or seen |
+|---|---|---|
+| Each tread pick has its own pitch: all terrain 45 to 60 mm | Yes | Built at 52.5 mm, the middle of the range. On the light truck that is 50 blocks round, 52.3 mm each. At 2 m all terrain now reads as rows of big blocks, not stripes (`treads-2m.png`). It looks like a coarser all season more than a chunky off-road tread, but it reads as blocks. |
+| Lettering tops toward the tread, the brand at the back | Partly | From the hero angle the brand now reads upright and the right way round, across the hole (`lettering-hero*.png`). But the letters run from 0.3 to 0.7 of the way out, past the bulge. On the back sidewall their tops curve away and are cut by the tire's top edge, at 2 m and at 1.2 m. The size code sits at +X and reads sideways, as placed. |
+| Both sidewalls share one spot, the lower strip running the other way | Yes | Seen from below and behind, the lower brand reads upright and isn't mirrored (`sidewalls-below.png`). Whitewall and lettering show on both sides. One effect: the lower size code lands a quarter turn the other way, at −X, because the strip is mirrored. |
+| Whitewall and lettering together | Weak | The lettering band (0.3 to 0.7) overlaps the whitewall (0.4 to 0.8). White letters vanish into the band, and black letters lose their parts below 0.4 (`lettering-hero.png`, `sidewalls-below.png`). |
+| Burned: bead wires and belt mesh | Yes | All the rubber is gone (`burned-1m.png`, `burned-above-2m.png`, `damage-2m.png`). Two bead wires, each 8 mm with 6 sides, lie one over the other with their inner faces at the hole diameter. The belt is a see-through mesh band 0.9 tread widths high, a little out of round, torn through in three places. Five charred lumps sit on the wires. 686 triangles: the wires take 576. It reads at 2 m as wire remains. The shared lists' new Burned row agrees with the spec. |
+| The hole measured at its flats | Yes | `measure` returns the hole with `at: "flats"`. Every variant at 12, 16, 20 and 24 sides measures its exact size at the flats (406.40 on the passenger). The corners stand 3.5 mm over at 24 sides and 14.3 mm over at 12. Every triangle step keeps its sizes, and the range ends and corners break nothing. |
+| The spun profile recipe's inner liner text | Yes | It settles guesses 1 (the liner joins the outside at the two toes, open between them) and 3 (the liner keeps the bulges and shoulders, each inner shoulder where the outer one is). Nothing changed in the build. |
+| Triangle estimate: "24 costs 864" | Yes | 864 on every variant, every pick and every range end. Torn is 956 and burned 686; the spec gives no estimate for those. |
+| Torn strip about one and a half tread depths thick (new in the draft) | Built | 13.5 mm on the passenger, 18 on the light truck, still inside the 20 mm wall under the tread |
+
+**Guesses settled:**
+- 1 and 3: by the recipe's inner liner default.
+- 6: the strip's direction and thickness are now in the spec.
+- 8 and 9: the old burned holes and the inner ring for their edges are gone.
+- 4, in part: all terrain's pitch, and its shoulder blocks on the outer eighth of the sidewall.
+- 5, in part: which way the letters' tops face. The brand still reads the made-up "PROBE TIRE".
+- 11 still holds for the whole tire. Burned adds a second material, "steel mesh", for the belt, as the see-through rule allows.
+
+**New guesses:**
+- 15: highway ribs' zigzag keeps a 30 mm pitch, which the spec doesn't give. All terrain is built at the middle of 45 to 60.
+- 16: each bead wire's inner face sits at the hole diameter, the two stacked straight, on the tire's 24 sides.
+- 17: "a little out of round" is up to about 3% off the outer radius, kept inside the outer diameter. Three tears, each about 25 mm across. The mesh is two layers of 2 px wires crossing at 25° to the band, frayed along both edges.
+- 18: five lumps, squashed six-sided double cones 24 to 40 mm across.
+- 19: the burned steel's colors.
+
+**What still fails:** nothing fails. Two things read weakly:
+- the brand's tops, cut by the back of the tire from the hero angle;
+- lettering over a whitewall.
+
+**What the spec could add:**
+
+| # | What the probe met | Suggestion | Goes to |
+|---|---|---|---|
+| 1 | Seen from the hero angle, the brand's tops curve past the bulge and get cut off | Narrow the lettering to the inner part of the sidewall, perhaps 0.25 to 0.55 | spec |
+| 2 | The lettering (0.3 to 0.7) and whitewall (0.4 to 0.8) overlap, so white letters vanish and black ones lose their feet | Keep them apart, or say letters on a whitewall are black | spec |
+| 3 | Torn "starts at the front" but "hangs by its back end": which end stays on the tire? | Say which end stays attached. The probe keeps it fixed at the front (guess 7). | spec |
+| 4 | Highway ribs have no pitch | Give one, perhaps 30 mm | spec |
+| 5 | The mirrored lower strip puts the lower size code at −X | Accept it, or say so | spec |
+| 6 | Burned's bead wires and lumps sit on the material named "rubber" | Say a burned tire's main material is the steel's, or accept it | spec |

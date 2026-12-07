@@ -1,6 +1,6 @@
 # Probe: Office chair, first round
 
-- **Spec:** `library/docs/specs/office-chair.md`, status "draft 0.2, 2026-12-07", format 7.
+- **Spec:** `library/docs/specs/office-chair.md`, status "draft 0.3, 2026-12-07", format 7 (the first round was on draft 0.2; see "Quick check on draft 0.3" at the end).
 - **Spec commit:** none yet, the spec is new and not committed. Repo at `253aa54`. The shared lists and the map's part 5 changes it relies on (twin-wheel caster, foam and vinyl, a recipe borrowing another's steps for whole named pieces) are also in the working tree, not committed. The probe built from them as they stand. The probe tools were committed (cdddf5f).
 - **Why:** the first probe of a new spec. It is a tube frame whose two cushions borrow the panel box's steps 1 and 2 as whole pieces (map part 5). It is also the first build of the shared twin-wheel caster and of foam and vinyl.
 - **Built:** 3 variants (task chair, high-back executive, mesh back) × lowered, raised and tilted back (9 models); 24 pick builds; "bent" and "snapped" on all 3. Each whole model at every step of its ladder. In `extra-shots.mjs`: side views of every variant and state, a low close view, a view from above, the range corners counted by kind (the executive's own ranges included), and every variant × arms × base combination counted. Probed 2026-12-07.
@@ -182,3 +182,74 @@ The probe tools were committed (cdddf5f).
 2. **Build each pick option on every variant,** or at least count every combination. The executive with a metal base passes 1,500, and the runner never builds it.
 3. **Try each variant's own ranges at the corners.** The executive's back ranges are its own, and the runner only tries the object's.
 4. **`fits(spec, sizes)` gets no variant or picks,** so a clash that depends on the arms pick can't be told apart. This probe checks the default t-arms only.
+
+## Quick check on draft 0.3 (2026-12-07)
+
+Checked the spec manager's fixes on `library/docs/specs/office-chair.md`, status "draft 0.3, 2026-12-07", spec not committed yet. The shared lists, builder notes, map and template it relies on are in the working tree too, not committed. Repo at `499a09b`. The probe tools are as in the working tree (fixed picks, holes measured at their flats, slides), not committed. Only what the draft changed was rebuilt: the cushions, the base and hub, the column, the lever, the arms, the flat bars and the two damages. `extra-shots.mjs` adds side views from the lever's side, close shots of a caster alone, the executive's loop-arm tab, and the executive bent and snapped from the hero angle.
+
+    office-chair: 9 models, range ends broken 0 of 36, triangles pass 9, 6 damaged, 24 pick builds (triangles pass 24), ranges broken 0 of 262144, named parts pass 39 of 39, outline points pass 9 of 9, 26 points, 26 dragged, triangle steps pass 9 of 9, 1000 to 1496 in 9 steps (7 in range), slides pass 33 of 33, errors 0
+
+| Fix | Holds? | What was measured or seen |
+|---|---|---|
+| Plain slab cushions (no crown, waterfall front, curved back or rolls) | holds | Each cushion is now the panel box's box with its top edges and upright corners rounded, and nothing else. Seat and back read as plain padded slabs at 2 m (`hero-task-chair-lowered.png`). Each cushion with its shell is now 186 triangles, against 208 and 214. The task chair drops from 1,374 to 1,324, the mesh back from 1,366 to 1,344, and the executive from 1,454 to 1,420, even with the new tabs. All sizes measure within 1 mm, the seat and back rounds included |
+| The ladder | holds | Step +3 lost its crown rings and only adds bend rings now. With the triangles the slabs freed, the task chair's +1 (16 sides on the wheels, hub, column and cover) now fits at 1,484. The first round said it never would |
+| Separate seat and back rounds | holds | The back round is a share of the back's own thickness, and it fits at every range end and corner. The tightest case is a 50 mm seat with the back at 0.7 of it: the back cushion's side is 23 mm and its round 17.5. Old problem: 32,768 corners; now 0 |
+| The column runs down through the hub; raised, it keeps 30 mm inside | holds | The column now runs from the hub's bottom to the mechanism. Raised, it slides up by the lift. `group.userData.slides` is `{ name: "gas lift", stroke: lift, tube: the column's length as built, keep: 30 }`. Slides pass 33 of 33 models and all 36 range ends. The probe's own check at the range corners: 0 of 262,144 broken. As built there is room to spare: 80 mm on the task chair, 61 on the executive. The tightest corner is seat height 380, seat thickness 100, lift 127: 160 mm of column against 157, only 3 mm spare. The hub height no longer matters here |
+| One channel on every base pick: loop arms with a metal base | holds | Counted again: every variant, every arms option it offers, every base, in all three states. That is 63 builds (the executive is fixed to loop arms). The base picks no longer change the triangles. Loop arms: task chair 1,436, executive 1,420, mesh back 1,472. The highest anywhere is 1,472, so 28 to spare (it was 1,524 in the first round) |
+| The twin caster as the shared lists give it (width, hood) | holds | Each wheel is 12.5 mm wide, the two touching. The hood is half a round over both, open below, its top 60 mm up (1.2 diameters). Close up it reads as a twin caster (`caster-close.png`, `caster-side.png`, `caster-front.png`). Seen from the front the two wheels read as one wide wheel, as touching wheels do. At 2 m the casters are still small dark lumps, as the spec now says |
+| The lift lever on −X (the sitter's right) | holds | The paddle sticks out under the seat's −X edge, a flat bar 35 wide and 8 thick, at the mechanism's middle height (`lever-task-chair-raised.png`, `lever-*`) |
+| The mechanism tilts with the seat | holds | It already did (old guess 22, now settled). Behind the column, the box's underside dips about 9 mm into the cover's top edge. That overlap is hidden inside the box (`side-mesh-back-tilted-back.png`) |
+| Other first-round findings the draft settles | holds | Flat bars are now 8 thick, over the 6 mm thin-part limit. The executive's back can't be wider than the seat: the old "loop arm meets the back's front" problem (65,536 corners) is gone. The t-arm pad clears the back: 3,072 corners broken before, now 0 |
+| Loop arm tab | holds | Each level run ends 5 mm behind the back's front, then a tab runs in to the back shell's side (`loop-arm-tab.png`). It costs 96 triangles on the executive |
+| Bent and snapped, as Goes together now says | holds | Without loop arms, bent turns the back 30° toward +X and back. From the front it reads as broken, not reclined (`hero-task-chair-bent.png`). With loop arms, the +X arm kinks down at its front upright and its tab comes off. The pad hangs about 6 mm above the seat's back corner (worked out by hand). From the front this reads only as a drooping arm (`hero-high-back-executive-bent.png`). Snapped with loop arms loses the tabs with the back, and the arms' back ends stand free (`hero-high-back-executive-snapped.png`) |
+
+### Guesses
+
+**Settled by the draft:**
+- 1: what the base diameter measures
+- 2: the hub's size, and where the legs meet it
+- 3 and 3a: the crown and the rolled front (both gone)
+- 4: a round taller than its cushion's side. This can no longer happen.
+- 5: the seat's top at its back edge, and the back's lowest point
+- 6: the metal legs' shape (gone: one channel)
+- 7: the leg's shape
+- 8: the socket
+- 10: the lever
+- 12, 12a, 12c: the pads, and where a t-arm sits
+- 13: the back rolls (gone)
+- 15: the lumbar pad
+- 16 and 16a: the back's crown and curve (gone)
+- 19: the mesh back's frame
+- 22: the mechanism tilting
+
+**Narrowed, partly still guesses:**
+- 9: only the hood's 2 mm clearance each side and the 10 mm stem remain
+- 11: only the knob's front sitting flush with the mechanism's remains
+- 17: the seat top and back front take the top half of the sheet; the rest of the layout is still a guess
+- 21: the bend's direction is settled; how it splits between sideways and back, and the snapped stub's 30 mm, are not
+- 23: the base picks change only the surface; the upholstery as one material is still a guess
+
+**Still open:** 12b, 14, 17a, 18, 20.
+
+**New:**
+
+| # | What the spec doesn't say | The guess |
+|---|---|---|
+| 24 | The loop arm's tab | The same bar, carried on from the level run's end, in and back to the middle of the back shell's side (on the mesh back, the frame's side), ending at that side |
+| 25 | Where a bent loop arm kinks | Halfway up its front upright, 30° (the shared bend), its back end swinging down and back |
+| 26 | How the leg's last 1.2 tip widths are counted | From where the bend ends, so the level run is straight for the whole length |
+
+### What still fails
+
+- **Nothing.** Every check passes, the range ends and corners included. The pivot's "off center" (first-round tool suggestion 1) is gone: the tools now take a build's `group.userData.pivot = "ground"` and centre it on what touches the ground, as map part 3 says, and this build sets it. The summary line above is from the rerun after that change.
+
+### What the spec could add
+
+| # | What | Goes to |
+|---|---|---|
+| 1 | The loop arm's tab: how far it runs in and back, and where it bolts (guess 24) | Spec (arms line) |
+| 2 | Where on the upright a bent loop arm kinks, and how far (guess 25); how a bent spine splits between +X and back (guess 21) | Spec (Goes together) |
+| 3 | Where in the seat's front third a loop arm starts (guess 12b) | Spec (arms line) |
+| 4 | The column passes the lift + 30 mm by only 3 mm at the tightest corner (seat height 380, seat thickness 100, lift 127). A taller mechanism or caster would break it | Spec (Open), to watch |
+| 5 | The twin caster's stem size and the hood's clearance past the wheels (guess 9) | Shared lists (Caster row) or tube frame defaults |
+| 6 | A torn tab's end (snapped with loop arms) taking the broken-edge spot, as the spine's stub does | Spec (Goes together) |

@@ -49,7 +49,7 @@ Each object's `build.js` is a module the probe page loads. `drink-can/build.js` 
 | `ladder` | Optional. The triangle steps this build can take, in the builder notes' order ("Triangle steps"): `{ down: [...], up: [...] }`, each step `{ rule, what, set }`. See [steps.md](steps.md). |
 | `brokenSpot` | Optional. The texture layout's spot for broken edges, `[u0, v0, u1, v1]`. Damage may use it (builder notes, "Damage"), so the layout check counts it apart. |
 | `build(spec, { variant, state, damage, sizes, picks, switches, curves, step, skip })` | Makes one model. `spec` is `spec.json`. The rest are optional and hold only what changed, as the library browser's Shape panel and the range tests send them: `sizes` in mm (shares too), `picks` as `{name: option}` in the spec's own words (`{"lid design": "teardrop opening"}`), `switches` as `{name: true or false}` with the name before the first comma (`{"tape": false}`), `curves` as `{point id: {out, up}}` for a spun profile's curve middles (see [points.md](points.md)), `step` as a whole number: 0 builds as the probe does, -1 one step down the ladder, +1 one up. `skip` lists the up steps passed over because they would pass the top of the range (1 for the first up step); `triangleSteps` gives each step its own. A build passes both straight to `detailAt`. |
-| `measure(model)` | Measures the model back from its mesh: `{ "size name": { value, part } }` in mm, or `{ corners, flats }` for a diameter on a polygon. |
+| `measure(model)` | Measures the model back from its mesh: `{ "size name": { value, part } }` in mm, or `{ corners, flats }` for a diameter on a polygon. A hole is measured at its flats (builder notes, "Measuring"): add `at: "flats"`. |
 | `fits(spec, sizes)` | Optional. Given some sizes (one corner of the ranges, or one size at one end), returns a list of problems in words, such as "no room for a neck". It is empty if the parts fit. |
 
 `build` returns `{ group, canvas, texSize, material, sizes, named, frontUV, frontMesh }`:
@@ -63,6 +63,8 @@ Each object's `build.js` is a module the probe page loads. `drink-can/build.js` 
 - A size given replaces the variant's, and any share it had; shares of it follow it, so a smaller body diameter shrinks the foot with it.
 - A pick given replaces the variant's pick.
 - A switch given as false is taken off; as true, it is put on.
+
+A variant that fixes a pick (template, Variants) offers no other choice: `resolve` keeps the variant's choice whatever is given, refuses a choice the variant drops with `without`, and lists the fixed ones in `fixedPicks`. `optionsFor(facts, variant, name)` gives the options a variant offers.
 
 Pass the build's `sizes`, `picks` and `switches` straight to `resolve`, then read every choice from what it returns. A pick nobody set is missing from `picks`: the build falls back to its own default and logs that as a guess. `optionsOf(facts, name)` splits a pick's options at commas and "or". It returns:
 - `sizes`, in mm, with ratios worked out;
@@ -95,11 +97,12 @@ Each check gives **pass**, **fail**, or **can't tell** (the spec doesn't say eno
 | Triangles | Counted in every model, against the size class range. The range's bottom is a guide: a model under it passes, marked `under` (shared lists, 2026-12-06). Damaged models may use twice the top. A closure (a cap, cork, foil, wax, or a bag's tie or knot) counts apart, up to a tiny object's top (shared lists, 2026-12-06): the build marks its meshes with `userData.closure`. |
 | Texture | The texture size the build asks for, against the class; one texture set. |
 | Sizes within 1 mm | Each size measured from the mesh, against the spec's value for that variant. |
-| Pivot and orientation | Base at y = 0, centered on x and z, front facing +Z. |
+| Pivot and orientation | Base at y = 0, centered on x and z, front facing +Z. An object that overhangs its feet (map part 3, "At rest") sets `group.userData.pivot = "ground"`: it is centered on what touches the ground. |
 | One material | Materials counted across the model. Glass may add one. |
 | Readable | Drawn at the hero angle, at the judging distance and at 10 m. Judged by eye; the shots are kept. |
 | Damage keeps the texture layout | The area each model covers on the texture, drawn at 128 by 128 and compared with what the whole model covers in any of its states, since a damage may show another state's parts, like a chipped bottle's open top. A spot the build names in `brokenSpot` is counted apart. |
-| Picks | Each option of each pick, built on the variant that sets it (or the first variant), in each of its states, and checked like the variants. `run.mjs` takes a hero shot of each, named by the option. |
+| Picks | Each option of each pick, built on the variant that sets it (or the first variant that offers it), in each of its states, and checked like the variants. An option no variant offers is listed apart. `run.mjs` takes a hero shot of each, named by the option. |
+| Slides | A part that slides in another, like a gas lift's tube in its column: the build lists each in `group.userData.slides` as `{ name, stroke, tube, keep }` in mm. Passes when the stroke and what must stay inside fit in the tube. Checked on every model and at the range ends. |
 | Named parts | Each mesh's `userData.part`, against the words the spec gives the variant (builder notes, "Naming and markers"): the main shape, part phrases, layout lines. A name taken from a pick, switch or size passes, but is listed apart (`linkedOnly`). |
 | Outline points | Each whole model's points (map part 6): every size the variant has is passed in, then each alone is nudged a tenth of a mm and the points compared. Passes when the build marks points, gives the same ones with every size passed in, loses none to a nudge, and puts each curve middle where `curves` asks, stopping at its `max` when asked all the way out. A soft lump or folded sheet has none: the rule names no points for them. |
 | Triangle steps | Each whole model built at every step of its ladder, with its `skip`. Passes when no step goes the wrong way (down never adds triangles; a skipped step is left out), and every step keeps the part names, the sizes and the texture layout of the model as built. Each marker must name a part the model has as the one it is printed over. A step under the range still counts: the slider may go there, marked under. A step that changes nothing on a variant, like a shoulder's smoothing on a can with no shoulder, is marked `changes: false`. |

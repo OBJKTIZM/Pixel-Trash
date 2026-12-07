@@ -1,4 +1,4 @@
-// Probe: car tire, first round. Builds every variant, both damages and every pick from spec.json, and measures them back.
+// Probe: car tire, first round and the quick check on draft 0.3. Builds every variant, both damages and every pick from spec.json, and measures them back.
 // Built only from the spec, the shared lists, the builder notes, the map (parts 5 and 6), the spun profile recipe page and the
 // template. Each "guess N" is explained in the report. A variant's differences are read from resolve(): its sizes, picks and
 // `without`. Never from its name.
@@ -45,10 +45,12 @@ const BEAD_FACE = 20, WALL_SIDE = 10, WALL_TREAD = 20;   // the spec's fixed det
 
 // ---------- Sizes and rings (mm) ----------
 
-function plan(spec, { variant, sizes = {}, given = {} }) {
+function plan(spec, { variant, sizes = {}, given = {}, sides = AS_BUILT_SIDES }) {
   const r = resolve(spec.facts, variant, sizes, given), s = r.sizes;
   const OD = s["outer diameter"], SW = s["section width"], HD = s["hole diameter"], TW = s["tread width"], BW = s["bead width"], TD = s["tread depth"];
-  const R = OD / 2, rh = HD / 2, mid = SW / 2;
+  // The spec and the builder notes: the hole is measured at its flats, so a rim of its size fits. Its corners sit out further,
+  // by 1 / cos(180 degrees / sides). The outer diameter stays at its corners.
+  const R = OD / 2, rh = HD / 2 / Math.cos(Math.PI / sides), mid = SW / 2;
   const rb = (rh + R) / 2;   // the recipe's tire section: the sidewalls bulge out halfway from the hole to the tread
   // The spec's Shape prose: the bulges sit the section width apart (lying flat, the lower one on the ground), the tread's edges the
   // tread width apart at the outer diameter, the heels the bead width apart at the hole, each toe a bead face inside its heel.
@@ -123,12 +125,12 @@ const lengths = (prof) => { const l = [0]; for (let i = 1; i < prof.length; i++)
 
 function buildModel(spec, { variant, damage = null, sizes = {}, picks = {}, switches = {}, curves = {}, step = 0, skip = [], tints = {}, sides: forceSides = null }) {
   const detail = damage ? {} : detailAt(ladder, step, skip);   // damaged models stay as built
-  const p = plan(spec, { variant, sizes, given: { picks, switches } });
-  const { r, R, rh, rb, SW, ring } = p;
   const cls = spec.classes[variant]?.class ?? "medium";
   const loSides = spec.shared.classTable[cls].sides[0];
   // forceSides: the probe's own comparison of 12, 16, 20 and 24 sides (the owner's question); not a spec setting
   const sides = forceSides ?? Math.max(detail.sides ?? spec.facts.exceptions?.sides ?? AS_BUILT_SIDES, loSides);
+  const p = plan(spec, { variant, sizes, given: { picks, switches }, sides });
+  const { r, R, rh, rb, SW, ring } = p;
 
   // The four curve rings: each sidewall's curve, from the heel to the bulge, and each shoulder, from the bulge to the tread's edge.
   const cL = sidewallCurve(ring.heelL, ring.bulgeL, curves["lower sidewall curve"], -1);
@@ -146,78 +148,53 @@ function buildModel(spec, { variant, damage = null, sizes = {}, picks = {}, swit
 
   // The outside, walked so its face is on the left (the recipe's spin): down the bottom bead's face, out across the bottom, up
   // the tread, in across the top, down the top bead's face. Then the inside, one wall in, back to the start (the recipe's
-  // "closes on itself into a ring", step 1). guess 1: the inside joins the outside at the two toes, so the tire is open
-  // between them, as a tire off its rim is, and the inner liner shows through that opening.
+  // "closes on itself into a ring", step 1). The recipe's Defaults (draft 0.3, was guess 1): the inside joins the outside at the
+  // two toes, so the tire is open between them, and the inner liner shows through that opening.
   const lowerBody = [...lowerSide, ...lowerShoulder.slice(1)];         // heel to tread's lower edge
   const upperBody = [...upperShoulder, ...upperSide.slice(1)];         // tread's upper edge to heel
   const radial = (prof) => prof.map(([rr]) => 1 - (rr - rh) / (R - rh));   // guess 13: v by how far out, 0 at the tread's edge
   // The inner liner: only the rings where the outline turns (the recipe's step 2), the bulges and shoulders, offset by the
-  // spec's wall: 10 mm at the sidewalls, 20 under the tread. guess 3: each inner shoulder sits where the outer one does
-  // between its own inner bulge and tread edge.
+  // spec's wall: 10 mm at the sidewalls, 20 under the tread. The recipe's Defaults (was guess 3): the liner keeps the bulges
+  // and shoulders, each inner shoulder where the outer one is; here at the same share of its own curve, one wall in.
   const bL = [rb, WALL_SIDE], bU = [rb, SW - WALL_SIDE], tL = [R - WALL_TREAD, ring.teL[1]], tU = [R - WALL_TREAD, ring.teU[1]];
   const isL = curveMiddle(bL, tL, sL.curve), isU = curveMiddle(tU, bU, sU.curve);
   const burned = damage === "burned";
-  // Burned opens the upper sidewall, so the inner liner takes a ring under the sidewall's curve there (builder notes: damage adds
-  // the rings a change needs). guess 9.
-  const cUin = [cU.at[0], cU.at[1] - WALL_SIDE];
-  const inner = detail.innerFew ? [ring.toeU, tU, tL, ring.toeL] : [ring.toeU, ...(burned ? [cUin] : []), bU, isU, tU, tL, isL, bL, ring.toeL];
+  const inner = detail.innerFew ? [ring.toeU, tU, tL, ring.toeL] : [ring.toeU, bU, isU, tU, tL, isL, bL, ring.toeL];
   const innerFr = lengths(inner);
 
   const geos = [];
   const add = (name, g, smooth) => { g.userData.mesh = name; g.userData.smooth = smooth; geos.push(g); };
   const all = [[0, sides]];
-  add("beads", spinCols([ring.toeL, ring.heelL], sides, UV.beads, [0, 1], all), "bead bottom");
-  add("beads", spinCols([ring.heelU, ring.toeU], sides, UV.beads, [1, 0], all), "bead top");
-  add("body", spinCols(lowerBody, sides, UV.sidewall, radial(lowerBody), all), "outside");
-
-  // ---- Burned (guess 8): the sidewall is thin rubber, so it burns through in three places on the upper side, each 30 degrees
-  // round, from the sidewall's curve to the shoulder; the bead (with its wire) and the tread (over its belt) keep their outline.
-  // The opened wall's edges print on the spot for broken edges; the whole tire is charred in the texture.
-  const holes = burned ? [[5, 7], [14, 16], [21, 23]].map(([a, b]) => [Math.round((a * sides) / 24), Math.round((b * sides) / 24)]) : [];
-  const keepCols = (cuts) => { const out = []; let j = 0; for (const [a, b] of cuts) { if (a > j) out.push([j, a]); j = b; } if (j < sides) out.push([j, sides]); return out; };
-  if (!burned) add("body", spinCols(upperBody, sides, UV.sidewall, radial(upperBody), all), "outside");
-  else {
-    const iCurve = upperBody.findIndex((q) => q === cU.at), iSh = upperBody.findIndex((q) => q === sU.at);
-    const fr = radial(upperBody);
-    add("body", spinCols(upperBody.slice(0, iSh + 1), sides, UV.sidewall, fr.slice(0, iSh + 1), all), "outside");
-    add("body", spinCols(upperBody.slice(iSh, iCurve + 1), sides, UV.sidewall, fr.slice(iSh, iCurve + 1), keepCols(holes)), "outside");
-    add("body", spinCols(upperBody.slice(iCurve), sides, UV.sidewall, fr.slice(iCurve), all), "outside");
-  }
-
-  // ---- The tread band, and torn (the spec's Goes together): a strip about a quarter of the way round, peeled off the casing and
-  // hanging by one end, with the casing's cords printed where it was. guess 6: the quarter runs from the front toward +X, the
-  // side the hero angle turns to; the strip is the tread depth thick and stays fixed at the front.
   const torn = damage === "torn";
-  const t = p.TD, j0 = sides / 2, j1 = sides / 2 + Math.round(sides / 4);
-  const treadProf = [ring.teL, ring.teU];
-  add("tread", spinCols(treadProf, sides, UV.tread, [0, 1], torn ? [[0, j0], [j1, sides]] : all), "outside");
-  if (torn) {
-    const under = [[R - t, ring.teL[1]], [R - t, ring.teU[1]]];
-    const uQ = (j) => (j - j0) / (j1 - j0);
-    add("casing", spinCols(under, sides, UV.broken, [0.2, 0.8], [[j0, j1]], uQ), "casing");
-    add("casing", spinCols([ring.teL, under[0]], sides, UV.broken, [0.2, 0.05], [[j0, j1]], uQ), "ledge");
-    add("casing", spinCols([under[1], ring.teU], sides, UV.broken, [0.95, 0.8], [[j0, j1]], uQ), "ledge");
-    const wall = (j) => [[at3(ring.teL, j, sides), at3(under[0], j, sides), at3(under[1], j, sides), at3(ring.teU, j, sides)], [inRect(UV.broken, 0, 0), inRect(UV.broken, 0.1, 0), inRect(UV.broken, 0.1, 1), inRect(UV.broken, 0, 1)]];
-    add("casing", quads([wall(j1)]), "torn end");
-    add("strip", strip(p, sides, j0, j1, t), "strip");
-  }
+  if (!burned) {
+    add("beads", spinCols([ring.toeL, ring.heelL], sides, UV.beads, [0, 1], all), "bead bottom");
+    add("beads", spinCols([ring.heelU, ring.toeU], sides, UV.beads, [1, 0], all), "bead top");
+    // The spec: the lower sidewall shares the upper's spot, its strip running round the other way, so its letters read the right
+    // way round from below.
+    add("body", spinCols(lowerBody, sides, UV.sidewall, radial(lowerBody), all, (j) => 1 - j / sides), "outside");
+    add("body", spinCols(upperBody, sides, UV.sidewall, radial(upperBody), all), "outside");
 
-  // ---- The inner liner
-  if (!burned) add("inner liner", spinCols(inner, sides, UV.inner, innerFr, all), "inside");
-  else {
-    const iC = inner.indexOf(cUin), iS = inner.indexOf(isU);
-    add("inner liner", spinCols(inner.slice(0, iC + 1), sides, UV.inner, innerFr.slice(0, iC + 1), all), "inside");
-    add("inner liner", spinCols(inner.slice(iC, iS + 1), sides, UV.inner, innerFr.slice(iC, iS + 1), keepCols(holes)), "inside");
-    add("inner liner", spinCols(inner.slice(iS), sides, UV.inner, innerFr.slice(iS), all), "inside");
-    // The burned holes' edges: across the wall at the curve and the shoulder, and down each side
-    for (const [a, b] of holes) {
-      add("burn edges", spinCols([cU.at, cUin], sides, UV.broken, [0.1, 0.4], [[a, b]], (j) => (j - a) / (b - a)), `edge-c-${a}`);
-      add("burn edges", spinCols([isU, sU.at], sides, UV.broken, [0.6, 0.9], [[a, b]], (j) => (j - a) / (b - a)), `edge-s-${a}`);
-      const outer = [cU.at, ring.bulgeU, sU.at], inn = [cUin, bU, isU];
-      const side = (j) => [0, 1].map((k) => [[at3(outer[k], j, sides), at3(outer[k + 1], j, sides), at3(inn[k + 1], j, sides), at3(inn[k], j, sides)], [inRect(UV.broken, 0.4 * k, 0.45), inRect(UV.broken, 0.4 * k + 0.4, 0.45), inRect(UV.broken, 0.4 * k + 0.4, 0.55), inRect(UV.broken, 0.4 * k, 0.55)]]);
-      add("burn edges", quads([...side(a), ...side(b)]), `edge-w-${a}`);
+    // ---- The tread band, and torn (the spec's Goes together): a strip about a quarter of the way round, starting at the front
+    // and running toward +X, peeled off the casing, with the casing's cords printed where it was. The spec: the strip is about
+    // one and a half tread depths thick. guess 7: it stays fixed at the front.
+    const t = 1.5 * p.TD, j0 = sides / 2, j1 = sides / 2 + Math.round(sides / 4);
+    const treadProf = [ring.teL, ring.teU];
+    add("tread", spinCols(treadProf, sides, UV.tread, [0, 1], torn ? [[0, j0], [j1, sides]] : all), "outside");
+    if (torn) {
+      const under = [[R - t, ring.teL[1]], [R - t, ring.teU[1]]];
+      const uQ = (j) => (j - j0) / (j1 - j0);
+      add("casing", spinCols(under, sides, UV.broken, [0.2, 0.8], [[j0, j1]], uQ), "casing");
+      add("casing", spinCols([ring.teL, under[0]], sides, UV.broken, [0.2, 0.05], [[j0, j1]], uQ), "ledge");
+      add("casing", spinCols([under[1], ring.teU], sides, UV.broken, [0.95, 0.8], [[j0, j1]], uQ), "ledge");
+      const wall = (j) => [[at3(ring.teL, j, sides), at3(under[0], j, sides), at3(under[1], j, sides), at3(ring.teU, j, sides)], [inRect(UV.broken, 0, 0), inRect(UV.broken, 0.1, 0), inRect(UV.broken, 0.1, 1), inRect(UV.broken, 0, 1)]];
+      add("casing", quads([wall(j1)]), "torn end");
+      add("strip", strip(p, sides, j0, j1, t), "strip");
     }
-  }
+
+    // ---- The inner liner (the recipe's Defaults: one wall in, joining the outside at the two toes, keeping the bulges and
+    // shoulders)
+    add("inner liner", spinCols(inner, sides, UV.inner, innerFr, all), "inside");
+  } else burnedPieces(p, sides, add);
 
   // Metres, then normals: smooth inside each group, hard between them (the heel, the toe)
   for (const g of geos) g.scale(0.001, 0.001, 0.001);
@@ -229,12 +206,16 @@ function buildModel(spec, { variant, damage = null, sizes = {}, picks = {}, swit
   const tint = tintsOf(spec.facts, variant, r.picks, tints);
   const look = { p, tint, damage, texSize };
   const { color, normal } = textures(look);
-  // guess 11: one rubber material for the whole tire (the steel is inside: the beads' wire and the belt are never seen whole)
+  // guess 11: one rubber material for the whole tire (the steel is inside: the beads' wire and the belt are never seen whole).
+  // Burned's bead wires and lumps keep it too, the steel only blackened in the texture.
   const mat = new THREE.MeshStandardMaterial({ map: color.texture, normalMap: normal, roughness: 0.88, metalness: 0, side: THREE.DoubleSide, name: "rubber" });
+  // Burned: the belt is wire mesh, a see-through panel, so it takes its own material on the same texture (the shared lists: glass
+  // and see-through panels take their own material). One flat face, seen from both sides (the tube frame's panels).
+  const meshMat = burned ? new THREE.MeshStandardMaterial({ map: color.texture, roughness: 0.75, metalness: 0.3, alphaTest: 0.5, side: THREE.DoubleSide, name: "steel mesh" }) : null;
 
   const group = new THREE.Group();
   group.name = "car tire";
-  for (const name of [...new Set(geos.map((g) => g.userData.mesh))]) group.add(Object.assign(new THREE.Mesh(mergeAll(geos.filter((g) => g.userData.mesh === name)), mat), { name }));
+  for (const name of [...new Set(geos.map((g) => g.userData.mesh))]) group.add(Object.assign(new THREE.Mesh(mergeAll(geos.filter((g) => g.userData.mesh === name)), name === "belt" ? meshMat : mat), { name }));
 
   // Outline points (map part 6): the spec's twelve rings, each at its front point (+Z).
   if (!damage) {
@@ -248,12 +229,12 @@ function buildModel(spec, { variant, damage = null, sizes = {}, picks = {}, swit
       pt("top bead heel", "beads", ring.heelU), pt("top bead toe", "beads", ring.toeU),
     ];
   }
-  // Printed fixed details leave markers (builder notes): the lettering on the upper sidewall at the front, where the brand is;
-  // the whitewall, when its switch is on. Both print over the body.
+  // Printed fixed details leave markers (builder notes): the lettering on the upper sidewall at the back, where the brand is;
+  // the whitewall, when its switch is on. Both print over the body, which burned takes away.
   const midOut = (f) => rh + (R - rh) * f;
   const yOnUpper = (rr) => { const prof = upperBody; for (let i = 0; i < prof.length - 1; i++) { const [a, b] = [prof[i], prof[i + 1]]; if ((rr - a[0]) * (rr - b[0]) <= 0 && a[0] !== b[0]) return a[1] + ((b[1] - a[1]) * (rr - a[0])) / (b[0] - a[0]); } return SW; };
-  group.add(marker("sidewall lettering", [0, mm(yOnUpper(midOut(0.5))), mm(midOut(0.5))], "body"));
-  if (p.whitewall) group.add(marker("whitewall", [0, mm(yOnUpper(midOut(0.6))), mm(midOut(0.6))], "body"));
+  if (!burned) group.add(marker("sidewall lettering", [0, mm(yOnUpper(midOut(0.5))), -mm(midOut(0.5))], "body"));
+  if (p.whitewall && !burned) group.add(marker("whitewall", [0, mm(yOnUpper(midOut(0.6))), mm(midOut(0.6))], "body"));
 
   return { group, canvas: color.canvas, texSize, named: [], sides, material: "rubber", sizes: { ...p.s }, frontUV: [0.5, (UV.tread[1] + UV.tread[3]) / 2], frontMesh: "tread", plan: p, tint, treadDepth: p.TD };
 }
@@ -283,6 +264,87 @@ function strip(p, sides, j0, j1, t) {
   const e = rows[n];
   list.push([[e.ol, e.il, e.iu, e.ou], [inRect(UV.broken, 0.95, 0.2), inRect(UV.broken, 1, 0.2), inRect(UV.broken, 1, 0.8), inRect(UV.broken, 0.95, 0.8)]]);
   return quads(list);   // in mm: the caller scales every piece to metres
+}
+
+// ---- Burned (the spec's Goes together, draft 0.3; the shared lists' Burned row): all the rubber burns away and only the steel is
+// left, blackened. The two bead wires stay as rings at the hole diameter, each a bundle about 8 mm thick swept like a thin wire
+// (the tube frame's wire: six sides), lying on the ground one over the other. The steel belt stays as a band of see-through wire
+// mesh at the outer diameter, about 0.9 of the tread width high, standing on its edge round the beads, a little out of round and
+// torn through in a few places. A few charred lumps of rubber cling to the bead wires.
+// The bead wires print on the beads' spot, the belt on the tread's (the tread is gone), the lumps on the spot for broken edges.
+const WIRE = 8;   // the spec: each bead wire a bundle about 8 mm thick
+// A grid of points, rows[i][j] = [[x, y, z], [u, v]], as quads
+function grid(rows) {
+  const pos = [], uvs = [], idx = [], w = rows[0].length;
+  for (const row of rows) for (const [q, t] of row) { pos.push(...q); uvs.push(...t); }
+  for (let i = 0; i < rows.length - 1; i++) for (let k = 0; k < w - 1; k++) {
+    const a = i * w + k, b = a + 1, c = a + w, d = c + 1;
+    idx.push(a, c, b, b, c, d);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+  g.setIndex(idx);
+  return g;
+}
+const ang = (u) => (u - 0.5) * Math.PI * 2;   // u round the tire to the angle spin() uses: u 0.5 at the front (+Z), 0.75 at +X
+const onRing = (r, a, y) => [r * Math.sin(a), y, r * Math.cos(a)];
+
+function burnedPieces(p, sides, add) {
+  const { R, HD, TW } = p;
+  // guess 16: each wire's inner face at the hole diameter (its middle 4 mm further out), the two stacked straight, on the same
+  // sides as the tire.
+  const rw = HD / 2 + WIRE / 2;
+  for (const [n, y] of [[0, WIRE / 2], [1, WIRE * 1.5]]) {
+    const rows = [];
+    for (let k = 0; k <= 6; k++) {
+      const b = (k / 6) * Math.PI * 2, row = [];
+      for (let j = 0; j <= sides; j++) row.push([onRing(rw + (WIRE / 2) * Math.cos(b), ang(j / sides), y + (WIRE / 2) * Math.sin(b)), inRect(UV.beads, j / sides, k / 6)]);
+      rows.push(row);
+    }
+    add("beads", grid(rows), `wire ${n}`);
+  }
+  // guess 17: "a little out of round" is up to about 3% off the outer radius, in two slow waves; "a few places" is three tears,
+  // each a gap about 25 mm across, at 40, 160 and 255 degrees round from the front toward +X. The band stands from the ground.
+  const H = 0.9 * TW, rOf = (a) => R * (1 + 0.022 * Math.cos(2 * a + 0.6) + 0.01 * Math.cos(3 * a + 1.9)) - 0.032 * R;
+  const tears = [40, 160, 255].map((d) => 0.5 + d / 360), gap = 25 / (Math.PI * 2 * R) / 2;
+  const band = (u0, u1) => {   // one stretch of band, u0 < u1 inside one turn
+    const cols = Math.max(1, Math.ceil((u1 - u0) * sides - 0.01)), rows = [], f = Math.floor(u0);
+    for (const [y, v] of [[0, 0.04], [H, 0.96]]) {
+      const row = [];
+      for (let k = 0; k <= cols; k++) { const u = u0 + ((u1 - u0) * k) / cols, a = ang(u); row.push([onRing(rOf(a), a, y), inRect(UV.tread, u - f, v)]); }
+      rows.push(row);
+    }
+    add("belt", grid(rows), "belt");
+  };
+  for (let s = 0; s < tears.length; s++) {
+    const u0 = tears[s] + gap, u1 = tears[(s + 1) % tears.length] + (s + 1 === tears.length ? 1 : 0) - gap;
+    const turn = Math.floor(u0) + 1;   // where u passes the texture's seam the stretch is split, so each piece keeps its u in the spot
+    if (u1 > turn) { band(u0, turn); band(turn, u1); } else band(u0, u1);
+  }
+  // guess 18: five lumps, each a squashed six-sided double cone 24 to 40 mm across and 14 mm high, sitting on the upper wire
+  const lumps = [[0.08, 34], [0.27, 24], [0.46, 40], [0.63, 28], [0.86, 32]];
+  for (const [u, d] of lumps) {
+    const a = ang(u), c = onRing(rw, a, WIRE * 1.5), list = [];
+    const rim = Array.from({ length: 6 }, (_, k) => { const b = (k / 6) * Math.PI * 2; return [c[0] + (d / 2) * Math.cos(b), c[1] + (k % 2 ? 2 : -1), c[2] + (d / 2) * 0.7 * Math.sin(b)]; });
+    const top = [c[0], c[1] + 9, c[2]], bot = [c[0], c[1] - 5, c[2]];
+    const B = UV.broken, uvAt = (k) => inRect(B, 0.2 + 0.1 * k, 0.5);
+    for (let k = 0; k < 6; k++) {
+      const q = rim[k], r2 = rim[(k + 1) % 6];
+      list.push([[top, r2, q], [inRect(B, 0.5, 0.95), uvAt(k + 1), uvAt(k)]]);
+      list.push([[bot, q, r2], [inRect(B, 0.5, 0.05), uvAt(k), uvAt(k + 1)]]);
+    }
+    add("lumps", tris(list), `lump ${u}`);
+  }
+}
+function tris(list) {
+  const pos = [], uvs = [], idx = [];
+  for (const [q, t] of list) { const b = pos.length / 3; q.forEach((x) => pos.push(...x)); t.forEach((x) => uvs.push(...x)); idx.push(b, b + 1, b + 2); }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+  g.setIndex(idx);
+  return g;
 }
 
 function mergeAll(geos) {
@@ -342,7 +404,10 @@ function paint(ctx, n, p, tint, damage, h) {
   const rubber = tint.tire, groove = shade(tint.tire, 0.4), letters = tint.lettering;
   const gray = (mmUp) => { const v = Math.round((mmUp / HMAX) * 255); return `rgb(${v},${v},${v})`; };
   const fill = (rect, color, bleed = 0.008) => { ctx.fillStyle = color; ctx.fillRect(rect[0] * n, (rect[1] - bleed) * n, (rect[2] - rect[0]) * n, (rect[3] - rect[1] + 2 * bleed) * n); };
-  const C = Math.PI * p.OD, count = Math.max(1, Math.round(C / 30)), pitch = C / count;   // the spec: blocks repeat about every 30 mm round
+  // The spec (draft 0.3): each tread pick has its own pitch. All season about 30 mm; all terrain 45 to 60 mm, built at the middle,
+  // 52.5. guess 15: highway ribs' zigzag, whose pitch the spec doesn't give, keeps 30 mm. Rounded to a whole count round.
+  const PITCH = { "all season": 30, "highway ribs": 30, "all terrain": 52.5 };
+  const C = Math.PI * p.OD, count = Math.max(1, Math.round(C / (PITCH[p.tread] ?? 30))), pitch = C / count;
   ctx.fillStyle = h ? gray(8) : rubber; ctx.fillRect(0, 0, n, n);
 
   // The tread, in mm: x round from u = 0, y across from the lower edge
@@ -365,7 +430,8 @@ function paint(ctx, n, p, tint, damage, h) {
       poly([...lower, ...upper.reverse()]);
     }
   } else {
-    // all terrain, guess 4: big blocks with wide gaps: three grooves round 14 mm wide at quarters, gaps across 12 mm, staggered
+    // all terrain (the spec): big blocks between three wide grooves about 14 mm across, at quarters. guess 4: the gaps across are
+    // 12 mm, rows staggered by half a pitch
     for (let k = 1; k <= 3; k++) box(0, (W * k) / 4 - 7, C, (W * k) / 4 + 7);
     for (let row = 0; row < 4; row++) for (let i = 0; i <= count; i++) { const x = i * pitch + (row % 2 ? pitch / 2 : 0); box(x - 6, (W * row) / 4, x + 6, (W * (row + 1)) / 4); }
   }
@@ -373,13 +439,14 @@ function paint(ctx, n, p, tint, damage, h) {
   // The sidewall, both sides on one spot: v by the radial share, 0 at the tread's edge and 1 at the hole (guess 13)
   const S = UV.sidewall, Vs = (out) => (S[1] + (S[3] - S[1]) * (1 - out)) * n, Us = (u) => (S[0] + (S[2] - S[0]) * u) * n;
   const band = (o0, o1, color) => { ctx.fillStyle = color; ctx.fillRect(Us(0), Vs(o1), Us(1) - Us(0), Vs(o0) - Vs(o1)); };
-  if (p.tread === "all terrain") {   // the spec: shoulder blocks run a little onto the sidewall. guess 4: the outer 12%
-    for (let i = 0; i <= count; i++) { const u = (i * pitch) / C; ctx.fillStyle = low; ctx.fillRect(Us(u - 6 / C), Vs(1), Us(u + 6 / C) - Us(u - 6 / C), Vs(0.88) - Vs(1)); }
-    if (h) band(0.88, 1, gray(8 - p.TD / 2));
+  if (p.tread === "all terrain") {   // the spec: the shoulder blocks run onto the outer eighth of the sidewall
+    for (let i = 0; i <= count; i++) { const u = (i * pitch) / C; ctx.fillStyle = low; ctx.fillRect(Us(u - 6 / C), Vs(1), Us(u + 6 / C) - Us(u - 6 / C), Vs(0.875) - Vs(1)); }
+    if (h) band(0.875, 1, gray(8 - p.TD / 2));
   }
   if (p.whitewall && !h) band(0.4, 0.8, COLOR.white);   // the spec's switch: a white band from 0.4 to 0.8 of the way out
-  // The lettering (the spec): molded from 0.3 to 0.7 of the way out, the brand 70 degrees round centered on the front, the size
-  // code 40 degrees round at the back. guess 5: the letters' tops face the tread, as molded; raised 1 mm; the brand is made up.
+  // The lettering (the spec, draft 0.3): molded 1 mm proud from 0.3 to 0.7 of the way out, the letters' tops toward the tread;
+  // the brand 70 degrees round centered on the back (u 0), the size code 40 degrees round a quarter turn from it toward +X
+  // (u 0.75). guess 5, what is left of it: the brand reads "PROBE TIRE".
   const word = (text, uMid, degrees) => {
     const hPx = Vs(0.3) - Vs(0.7), wPx = (degrees / 360) * (Us(1) - Us(0));
     for (const shift of [0, -1, 1]) {
@@ -391,8 +458,8 @@ function paint(ctx, n, p, tint, damage, h) {
       ctx.restore();
     }
   };
-  word("PROBE TIRE", 0.5, 70);
-  word(sizeCode(p), 0, 40);
+  word("PROBE TIRE", 0, 70);
+  word(sizeCode(p), 0.75, 40);
 
   fill(UV.beads, h ? gray(8) : shade(rubber, 0.85));
   fill(UV.inner, h ? gray(8) : shade(rubber, 1.15));
@@ -406,9 +473,30 @@ function paint(ctx, n, p, tint, damage, h) {
     ctx.fillStyle = "rgba(12,10,9,0.55)"; ctx.fillRect(0, 0, n, n);
     let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
     for (let i = 0; i < 900; i++) { const g = 70 + rnd() * 50; ctx.fillStyle = `rgba(${g + 6},${g + 3},${g},${0.15 + rnd() * 0.3})`; ctx.beginPath(); ctx.ellipse(rnd() * n, rnd() * n, 2 + rnd() * 9, 1 + rnd() * 4, rnd() * 3, 0, 7); ctx.fill(); }
-    fill(UV.broken, "#2e2a26", 0);   // the opened wall's edges: charred rubber with the wire showing, rusty
-    for (let i = 0; i < 10; i++) { ctx.fillStyle = "#6a5544"; ctx.fillRect(B[0] * n, (B[1] + ((B[3] - B[1]) * i) / 10) * n, (B[2] - B[0]) * n, 2); }
+    fill(UV.broken, "#24211f", 0);   // the lumps: charred rubber, with a few gray flecks
+    for (let i = 0; i < 40; i++) { ctx.fillStyle = "rgba(120,115,108,0.6)"; ctx.fillRect((B[0] + (B[2] - B[0]) * rnd()) * n, (B[1] + (B[3] - B[1]) * rnd()) * n, 3, 2); }
+    // The bead wires: blackened steel, rusty in streaks (the shared lists: what can't burn stays, blackened). guess 19: the colors.
+    fill(UV.beads, "#2b2622", 0);
+    for (let i = 0; i < 60; i++) { ctx.fillStyle = `rgba(${84 + rnd() * 24},${52 + rnd() * 14},${34},0.35)`; ctx.fillRect(UV.beads[0] * n + rnd() * n, UV.beads[1] * n, 4 + rnd() * 14, (UV.beads[3] - UV.beads[1]) * n); }
+    // The belt: see-through wire mesh on the tread's spot (clear where there is no wire). guess 17: two layers of wires crossing
+    // at about 25 degrees to the band, 2 px wide (the tube frame: a wire thinner than 2 px of the sheet repeats instead), every
+    // 7 px, blackened and rusty, frayed along both edges.
+    const T0 = UV.tread;
+    ctx.clearRect(T0[0] * n, T0[1] * n, (T0[2] - T0[0]) * n, (T0[3] - T0[1]) * n);
+    ctx.save();
+    ctx.beginPath(); ctx.rect(T0[0] * n, T0[1] * n, (T0[2] - T0[0]) * n, (T0[3] - T0[1]) * n); ctx.clip();
+    const hgt = (T0[3] - T0[1]) * n, ratio = (hgt / p.TW) / ((T0[2] - T0[0]) * n / (Math.PI * p.OD));   // px per mm across over round
+    const slope = 1 / (Math.tan((25 * Math.PI) / 180) * ratio);   // px round per px across, for a wire 25 degrees off the band
+    ctx.lineWidth = 2;
+    for (const dir of [1, -1]) for (let x = -hgt * slope; x < n + hgt * slope; x += 7) {
+      ctx.strokeStyle = rnd() < 0.6 ? "#26211d" : "#43312a";
+      ctx.beginPath(); ctx.moveTo(x, T0[1] * n); ctx.lineTo(x + dir * hgt * slope, T0[3] * n); ctx.stroke();
+    }
+    // frayed edges: bites out of the top and bottom rows of the mesh
+    for (let i = 0; i < 140; i++) { const x = rnd() * n, w = 6 + rnd() * 30, d = 3 + rnd() * hgt * 0.12, low = rnd() < 0.5; ctx.clearRect(x, low ? T0[1] * n : T0[3] * n - d, w, d); }
+    ctx.restore();
   }
+  if (damage === "burned" && h) { fill(UV.tread, gray(8), 0); fill(UV.beads, gray(8), 0); }   // the steel takes no rubber relief
 }
 
 // A normal map from the height map, each spot with its own mm per pixel so a groove's walls lean as steeply as they should.
@@ -442,7 +530,7 @@ function normalMap(height, n, p) {
 // ---------- Measuring ----------
 
 // The spec's sizes, from the mesh alone. Diameters at the corners and across the flats (builder notes: a round part is measured
-// at its corners). The tread depth isn't in the mesh: it is the normal map's groove depth.
+// at its corners, a hole at its flats). The tread depth isn't in the mesh: it is the normal map's groove depth.
 export function measure(model) {
   const { group, sides } = model;
   const of = (name) => points(group, (o) => o.name === name);
@@ -452,7 +540,7 @@ export function measure(model) {
   const out = {};
   const outer = Math.max(...all.map((q) => q.r)) * 2000, hole = Math.min(...beads.map((q) => q.r)) * 2000;
   out["outer diameter"] = { corners: outer, flats: flat(outer) };
-  out["hole diameter"] = { corners: hole, flats: flat(hole) };
+  out["hole diameter"] = { corners: hole, flats: flat(hole), at: "flats" };   // builder notes: a hole is measured at its flats
   out["section width"] = { value: span(all, "y") * 1000, part: "bulge to bulge" };
   out["tread width"] = { value: span(tread, "y") * 1000, part: "tread" };
   out["bead width"] = { value: span(beads, "y") * 1000, part: "heel to heel" };
@@ -476,8 +564,9 @@ export function fits(spec, sizes) {
 }
 
 // Named parts (builder notes): the spun rubber is the body; the tread band, the beads and the inner liner are the spec's fixed
-// details. The torn strip and the casing under it are the tread's; the burned holes' edges are the body's.
-const PART_OF = (n) => ({ tread: "tread", strip: "tread", casing: "tread", beads: "beads", "inner liner": "inner liner", "sidewall lettering": "sidewall lettering", whitewall: "whitewall" })[n] ?? "body";
+// details. The torn strip and the casing under it are the tread's. Burned: the belt is what is left of the tread, the bead wires
+// of the beads, and the charred lumps of the body.
+const PART_OF = (n) => ({ tread: "tread", strip: "tread", casing: "tread", belt: "tread", lumps: "body", beads: "beads", "inner liner": "inner liner", "sidewall lettering": "sidewall lettering", whitewall: "whitewall" })[n] ?? "body";
 
 export function build(spec, options) {
   const model = buildModel(spec, options);

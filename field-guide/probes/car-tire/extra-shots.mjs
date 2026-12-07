@@ -3,6 +3,8 @@
 // from the hero angle and from straight above (the outline a tire standing on its tread shows). For each it measures how round
 // the outline is on screen: the outline's distance from the middle, found to a fraction of a pixel along 720 rays from the
 // antialiased edge, and how far it swings. Also the tread picks, the whitewall and white lettering close up, and the damages at 2 m.
+// Quick check on draft 0.3: the hole at its flats at every side count, the lettering from the hero angle, both sidewalls (from
+// above and from below), and burned close up.
 // Run after run.mjs: node field-guide/probes/car-tire/extra-shots.mjs
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -110,6 +112,36 @@ try {
     { variant: "passenger", damage: "burned", label: "burned" },
   ], { w: 520, h: 380, distance: 2 });
   await montage("variants-2m", ["passenger", "suv and pickup", "light truck", "space saver", "bias ply"].map((variant) => ({ variant, label: variant })), { w: 420, h: 320, distance: 2 });
+  // Draft 0.3: the hole is measured at its flats. Each variant at 12, 16, 20 and 24 sides, and at the hole's range ends.
+  out.holeAtFlats = await c.ev(`(() => {
+    const { spec, kit } = window.extra, rows = [];
+    for (const variant of ${JSON.stringify(["passenger", "suv and pickup", "light truck", "space saver", "bias ply"])}) for (const sides of [12, 16, 20, 24]) {
+      const m = kit.build(spec, { variant, sides }), h = kit.measure(m)["hole diameter"];
+      rows.push({ variant, sides, want: +m.sizes["hole diameter"].toFixed(2), flats: +h.flats.toFixed(2), corners: +h.corners.toFixed(2), pass: Math.abs(h.flats - m.sizes["hole diameter"]) <= 1 });
+    }
+    return rows;
+  })()`);
+  await montage("lettering-hero", [
+    { variant: "passenger", tints: { lettering: "white" }, label: "passenger, white lettering, 2 m" },
+    { variant: "bias ply", switches: { whitewall: true }, tints: { lettering: "white" }, label: "bias ply, whitewall and white lettering, 2 m" },
+  ], { w: 560, h: 380, distance: 2 });
+  await montage("lettering-hero-1m", [
+    { variant: "passenger", tints: { lettering: "white" }, label: "passenger, white lettering, 1.2 m" },
+  ], { w: 1100, h: 700, distance: 1.2 });
+  // Both sidewalls share one spot, the lower strip running the other way: seen from the back, above and below, so the brand
+  // faces the camera on each side. White lettering alone, and a whitewall with black lettering.
+  const both = [
+    { variant: "light truck", tints: { lettering: "white" }, label: "light truck, white lettering" },
+    { variant: "bias ply", switches: { whitewall: true }, label: "bias ply, whitewall" },
+  ];
+  await montage("sidewalls-above", both.map((o) => ({ ...o, label: o.label + ", upper side from above, behind" })), { w: 760, h: 560, distance: 1.4, turn: 180, tilt: 70 });
+  await montage("sidewalls-below", both.map((o) => ({ ...o, label: o.label + ", lower side from below, behind" })), { w: 760, h: 560, distance: 1.4, turn: 180, tilt: -70 });
+  await montage("burned-1m", [
+    { variant: "passenger", damage: "burned", label: "burned, hero angle, 1 m" },
+  ], { w: 1100, h: 700, distance: 1 });
+  await montage("burned-above-2m", [
+    { variant: "passenger", damage: "burned", label: "burned, from above, 2 m" },
+  ], { w: 560, h: 560, distance: 2, turn: 0, tilt: 70 });
   writeFileSync(join(dir, "extra.json"), JSON.stringify(out, null, 2) + "\n");
   console.log(JSON.stringify(out, null, 1));
   if (c.errors.length) console.log("errors:", c.errors);

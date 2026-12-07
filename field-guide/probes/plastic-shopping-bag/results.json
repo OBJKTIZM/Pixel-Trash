@@ -1,0 +1,3936 @@
+{
+  "ends": {
+    "variant": "standard bag",
+    "anchor": [],
+    "list": [
+      {
+        "size": "flat width",
+        "end": "low",
+        "value": 203,
+        "problems": [],
+        "triangles": 180,
+        "trianglesPass": true
+      },
+      {
+        "size": "flat width",
+        "end": "high",
+        "value": 305,
+        "problems": [],
+        "triangles": 180,
+        "trianglesPass": true
+      },
+      {
+        "size": "flat length",
+        "end": "low",
+        "value": 511,
+        "problems": [],
+        "triangles": 180,
+        "trianglesPass": true
+      },
+      {
+        "size": "flat length",
+        "end": "high",
+        "value": 613.2,
+        "problems": [],
+        "triangles": 180,
+        "trianglesPass": true
+      },
+      {
+        "size": "gusset",
+        "end": "low",
+        "value": 131.4,
+        "problems": [],
+        "triangles": 180,
+        "trianglesPass": true
+      },
+      {
+        "size": "gusset",
+        "end": "high",
+        "value": 175.2,
+        "problems": [],
+        "triangles": 180,
+        "trianglesPass": true
+      },
+      {
+        "size": "handle length",
+        "end": "low",
+        "value": 117.3,
+        "problems": [],
+        "triangles": 180,
+        "trianglesPass": true
+      },
+      {
+        "size": "handle length",
+        "end": "high",
+        "value": 170.62,
+        "problems": [],
+        "triangles": 180,
+        "trianglesPass": true
+      },
+      {
+        "size": "handle width",
+        "end": "low",
+        "value": 58.4,
+        "problems": [],
+        "triangles": 180,
+        "trianglesPass": true
+      },
+      {
+        "size": "handle width",
+        "end": "high",
+        "value": 87.6,
+        "problems": [],
+        "triangles": 180,
+        "trianglesPass": true
+      }
+    ]
+  },
+  "picked": [
+    {
+      "pick": "lump",
+      "option": "full and boxy",
+      "variant": "standard bag",
+      "state": "filled, the mouth open between the handles",
+      "material": "plastic film",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 180,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 89.17,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "filled height",
+            "want": 255.93215999999998,
+            "got": 255.93,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled width",
+            "want": 277.4,
+            "got": 277.4,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled depth",
+            "want": 189.72699999999998,
+            "got": 189.73,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "handle length",
+            "want": 139.696304,
+            "got": 139.7,
+            "pass": true,
+            "part": "handle 1"
+          },
+          {
+            "name": "handle width",
+            "want": 73,
+            "got": 73,
+            "pass": true,
+            "part": "handle 1"
+          },
+          {
+            "name": "girth at the widest ring (not in the spec)",
+            "info": 814.5
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "lump 144",
+        "floor 12",
+        "handle L 12",
+        "handle R 12",
+        "bottom seal 0",
+        "bag print 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "handle 1 (by its size)",
+          "handle 2 (by its size)",
+          "bottom seal",
+          "bag print"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "handle 1: size",
+          "handle 2: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "lump",
+      "option": "full and boxy",
+      "variant": "standard bag",
+      "state": "knotted, the handles tied together in one knot over the middle of the mouth, their two ends sticking up as ears, the mouth gathered shut under it",
+      "material": "plastic film",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 204,
+      "closure": {
+        "triangles": 44,
+        "top": 100,
+        "pass": true
+      },
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 89.17,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "filled height",
+            "want": 255.93215999999998,
+            "got": 255.93,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled width",
+            "want": 277.4,
+            "got": 277.4,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled depth",
+            "want": 189.72699999999998,
+            "got": 189.73,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "girth at the widest ring (not in the spec)",
+            "info": 814.5
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "lump 180",
+        "neck 24",
+        "knot 44",
+        "bottom seal 0",
+        "bag print 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "handles",
+          "bottom seal",
+          "bag print"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "lump",
+      "option": "full and boxy",
+      "variant": "standard bag",
+      "state": "empty, crumpled into a low wad with no lump, the handles lying loose",
+      "material": "plastic film",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 152,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 122.64,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "flat length",
+            "want": 533.192,
+            "got": 533.19,
+            "pass": true,
+            "part": "body and handles"
+          },
+          {
+            "name": "flat width",
+            "want": 292,
+            "got": 292,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "tallest fold (not in the spec)",
+            "info": 60
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "lump 120",
+        "handle L 16",
+        "handle R 16",
+        "bottom seal 0",
+        "bag print 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "handle 2 (by its size)",
+          "handle 1 (by its size)",
+          "bottom seal",
+          "bag print"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "handle 2: size",
+          "handle 1: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "lump",
+      "option": "full and boxy",
+      "variant": "standard bag",
+      "state": "snagged, empty and hanging by one handle from a point above, the body hanging below it half puffed with air",
+      "material": "plastic film",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 120,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": -533.616,
+        "centerX": 157.481,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 148.85,
+        "z": 46.64,
+        "pass": false
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "flat width",
+            "want": 292,
+            "got": 292,
+            "pass": true,
+            "part": "bottom seal"
+          },
+          {
+            "name": "hangs below the hold (not in the spec)",
+            "info": 533.6
+          },
+          {
+            "name": "reaches toward +X (not in the spec)",
+            "info": 326.8
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "lump 96",
+        "handle L 12",
+        "handle R 12",
+        "bottom seal 0",
+        "bag print 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "handle 1 (by its size)",
+          "handle 2 (by its size)",
+          "bottom seal",
+          "bag print"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "handle 1: size",
+          "handle 2: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "lump",
+      "option": "slump",
+      "variant": "standard bag",
+      "state": "filled, the mouth open between the handles",
+      "material": "plastic film",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 180,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 26.028,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 102.55,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "filled height",
+            "want": 153.559296,
+            "got": 153.56,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled width",
+            "want": 319.00999999999993,
+            "got": 319.01,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled depth",
+            "want": 218.18604999999997,
+            "got": 218.19,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "handle length",
+            "want": 139.696304,
+            "got": 139.7,
+            "pass": true,
+            "part": "handle 1"
+          },
+          {
+            "name": "handle width",
+            "want": 73,
+            "got": 73,
+            "pass": true,
+            "part": "handle 1"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "lump 144",
+        "floor 12",
+        "handle L 12",
+        "handle R 12",
+        "bottom seal 0",
+        "bag print 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "handle 1 (by its size)",
+          "handle 2 (by its size)",
+          "bottom seal",
+          "bag print"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "handle 1: size",
+          "handle 2: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "lump",
+      "option": "slump",
+      "variant": "standard bag",
+      "state": "knotted, the handles tied together in one knot over the middle of the mouth, their two ends sticking up as ears, the mouth gathered shut under it",
+      "material": "plastic film",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 204,
+      "closure": {
+        "triangles": 44,
+        "top": 100,
+        "pass": true
+      },
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 102.55,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "filled height",
+            "want": 153.559296,
+            "got": 153.56,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled width",
+            "want": 319.00999999999993,
+            "got": 319.01,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled depth",
+            "want": 218.18604999999997,
+            "got": 218.19,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "girth at the widest ring (not in the spec)",
+            "info": 936.6
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "lump 180",
+        "neck 24",
+        "knot 44",
+        "bottom seal 0",
+        "bag print 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "handles",
+          "bottom seal",
+          "bag print"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "lump",
+      "option": "slump",
+      "variant": "standard bag",
+      "state": "empty, crumpled into a low wad with no lump, the handles lying loose",
+      "material": "plastic film",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 152,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 122.64,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "flat length",
+            "want": 533.192,
+            "got": 533.19,
+            "pass": true,
+            "part": "body and handles"
+          },
+          {
+            "name": "flat width",
+            "want": 292,
+            "got": 292,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "tallest fold (not in the spec)",
+            "info": 60
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "lump 120",
+        "handle L 16",
+        "handle R 16",
+        "bottom seal 0",
+        "bag print 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "handle 2 (by its size)",
+          "handle 1 (by its size)",
+          "bottom seal",
+          "bag print"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "handle 2: size",
+          "handle 1: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "lump",
+      "option": "slump",
+      "variant": "standard bag",
+      "state": "snagged, empty and hanging by one handle from a point above, the body hanging below it half puffed with air",
+      "material": "plastic film",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 120,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": -533.616,
+        "centerX": 157.481,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 148.85,
+        "z": 46.64,
+        "pass": false
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "flat width",
+            "want": 292,
+            "got": 292,
+            "pass": true,
+            "part": "bottom seal"
+          },
+          {
+            "name": "hangs below the hold (not in the spec)",
+            "info": 533.6
+          },
+          {
+            "name": "reaches toward +X (not in the spec)",
+            "info": 326.8
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "lump 96",
+        "handle L 12",
+        "handle R 12",
+        "bottom seal 0",
+        "bag print 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "handle 1 (by its size)",
+          "handle 2 (by its size)",
+          "bottom seal",
+          "bag print"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "handle 1: size",
+          "handle 2: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "lump",
+      "option": "press out",
+      "variant": "standard bag",
+      "state": "filled, the mouth open between the handles",
+      "material": "plastic film",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 180,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": -4.027,
+        "centerZ": -1.917
+      },
+      "front": {
+        "x": -0.09,
+        "z": 85.32,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "filled height",
+            "want": 255.93215999999998,
+            "got": 255.93,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled width",
+            "want": 277.4,
+            "got": 277.4,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled depth",
+            "want": 189.72699999999998,
+            "got": 189.73,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "handle length",
+            "want": 139.696304,
+            "got": 139.7,
+            "pass": true,
+            "part": "handle 1"
+          },
+          {
+            "name": "handle width",
+            "want": 73,
+            "got": 73,
+            "pass": true,
+            "part": "handle 1"
+          },
+          {
+            "name": "girth at the widest ring (not in the spec)",
+            "info": 820.4
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "lump 144",
+        "floor 12",
+        "handle L 12",
+        "handle R 12",
+        "bottom seal 0",
+        "bag print 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "handle 1 (by its size)",
+          "handle 2 (by its size)",
+          "bottom seal",
+          "bag print"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "handle 1: size",
+          "handle 2: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "lump",
+      "option": "press out",
+      "variant": "standard bag",
+      "state": "knotted, the handles tied together in one knot over the middle of the mouth, their two ends sticking up as ears, the mouth gathered shut under it",
+      "material": "plastic film",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 204,
+      "closure": {
+        "triangles": 44,
+        "top": 100,
+        "pass": true
+      },
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": -6.826,
+        "centerZ": 0.567
+      },
+      "front": {
+        "x": -0.09,
+        "z": 87.6,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "filled height",
+            "want": 255.93215999999998,
+            "got": 255.93,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled width",
+            "want": 277.4,
+            "got": 277.4,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled depth",
+            "want": 189.72699999999998,
+            "got": 189.73,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "girth at the widest ring (not in the spec)",
+            "info": 838.7
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "lump 180",
+        "neck 24",
+        "knot 44",
+        "bottom seal 0",
+        "bag print 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "handles",
+          "bottom seal",
+          "bag print"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "lump",
+      "option": "press out",
+      "variant": "standard bag",
+      "state": "empty, crumpled into a low wad with no lump, the handles lying loose",
+      "material": "plastic film",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 152,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 122.64,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "flat length",
+            "want": 533.192,
+            "got": 533.19,
+            "pass": true,
+            "part": "body and handles"
+          },
+          {
+            "name": "flat width",
+            "want": 292,
+            "got": 292,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "tallest fold (not in the spec)",
+            "info": 60
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "lump 120",
+        "handle L 16",
+        "handle R 16",
+        "bottom seal 0",
+        "bag print 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "handle 2 (by its size)",
+          "handle 1 (by its size)",
+          "bottom seal",
+          "bag print"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "handle 2: size",
+          "handle 1: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "lump",
+      "option": "press out",
+      "variant": "standard bag",
+      "state": "snagged, empty and hanging by one handle from a point above, the body hanging below it half puffed with air",
+      "material": "plastic film",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 120,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": -533.616,
+        "centerX": 157.481,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 148.85,
+        "z": 46.64,
+        "pass": false
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "flat width",
+            "want": 292,
+            "got": 292,
+            "pass": true,
+            "part": "bottom seal"
+          },
+          {
+            "name": "hangs below the hold (not in the spec)",
+            "info": 533.6
+          },
+          {
+            "name": "reaches toward +X (not in the spec)",
+            "info": 326.8
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "lump 96",
+        "handle L 12",
+        "handle R 12",
+        "bottom seal 0",
+        "bag print 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "handle 1 (by its size)",
+          "handle 2 (by its size)",
+          "bottom seal",
+          "bag print"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "handle 1: size",
+          "handle 2: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "handles",
+      "option": "leaning in",
+      "variant": "standard bag",
+      "state": "filled, the mouth open between the handles",
+      "material": "plastic film",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 180,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 89.17,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "filled height",
+            "want": 255.93215999999998,
+            "got": 255.93,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled width",
+            "want": 277.4,
+            "got": 277.4,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled depth",
+            "want": 189.72699999999998,
+            "got": 189.73,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "handle length",
+            "want": 139.696304,
+            "got": 139.7,
+            "pass": true,
+            "part": "handle 1"
+          },
+          {
+            "name": "handle width",
+            "want": 73,
+            "got": 73,
+            "pass": true,
+            "part": "handle 1"
+          },
+          {
+            "name": "girth at the widest ring (not in the spec)",
+            "info": 814.5
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "lump 144",
+        "floor 12",
+        "handle L 12",
+        "handle R 12",
+        "bottom seal 0",
+        "bag print 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "handle 1 (by its size)",
+          "handle 2 (by its size)",
+          "bottom seal",
+          "bag print"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "handle 1: size",
+          "handle 2: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "handles",
+      "option": "leaning in",
+      "variant": "standard bag",
+      "state": "knotted, the handles tied together in one knot over the middle of the mouth, their two ends sticking up as ears, the mouth gathered shut under it",
+      "material": "plastic film",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 204,
+      "closure": {
+        "triangles": 44,
+        "top": 100,
+        "pass": true
+      },
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 89.17,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "filled height",
+            "want": 255.93215999999998,
+            "got": 255.93,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled width",
+            "want": 277.4,
+            "got": 277.4,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled depth",
+            "want": 189.72699999999998,
+            "got": 189.73,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "girth at the widest ring (not in the spec)",
+            "info": 814.5
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "lump 180",
+        "neck 24",
+        "knot 44",
+        "bottom seal 0",
+        "bag print 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "handles",
+          "bottom seal",
+          "bag print"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "handles",
+      "option": "leaning in",
+      "variant": "standard bag",
+      "state": "empty, crumpled into a low wad with no lump, the handles lying loose",
+      "material": "plastic film",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 152,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 122.64,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "flat length",
+            "want": 533.192,
+            "got": 533.19,
+            "pass": true,
+            "part": "body and handles"
+          },
+          {
+            "name": "flat width",
+            "want": 292,
+            "got": 292,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "tallest fold (not in the spec)",
+            "info": 60
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "lump 120",
+        "handle L 16",
+        "handle R 16",
+        "bottom seal 0",
+        "bag print 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "handle 2 (by its size)",
+          "handle 1 (by its size)",
+          "bottom seal",
+          "bag print"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "handle 2: size",
+          "handle 1: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "handles",
+      "option": "leaning in",
+      "variant": "standard bag",
+      "state": "snagged, empty and hanging by one handle from a point above, the body hanging below it half puffed with air",
+      "material": "plastic film",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 120,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": -533.616,
+        "centerX": 157.481,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 148.85,
+        "z": 46.64,
+        "pass": false
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "flat width",
+            "want": 292,
+            "got": 292,
+            "pass": true,
+            "part": "bottom seal"
+          },
+          {
+            "name": "hangs below the hold (not in the spec)",
+            "info": 533.6
+          },
+          {
+            "name": "reaches toward +X (not in the spec)",
+            "info": 326.8
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "lump 96",
+        "handle L 12",
+        "handle R 12",
+        "bottom seal 0",
+        "bag print 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "handle 1 (by its size)",
+          "handle 2 (by its size)",
+          "bottom seal",
+          "bag print"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "handle 1: size",
+          "handle 2: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "handles",
+      "option": "standing",
+      "variant": "standard bag",
+      "state": "filled, the mouth open between the handles",
+      "material": "plastic film",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 180,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 89.17,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "filled height",
+            "want": 255.93215999999998,
+            "got": 255.93,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled width",
+            "want": 277.4,
+            "got": 277.4,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled depth",
+            "want": 189.72699999999998,
+            "got": 189.73,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "handle length",
+            "want": 139.696304,
+            "got": 139.7,
+            "pass": true,
+            "part": "handle 1"
+          },
+          {
+            "name": "handle width",
+            "want": 73,
+            "got": 73,
+            "pass": true,
+            "part": "handle 1"
+          },
+          {
+            "name": "girth at the widest ring (not in the spec)",
+            "info": 814.5
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "lump 144",
+        "floor 12",
+        "handle L 12",
+        "handle R 12",
+        "bottom seal 0",
+        "bag print 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "handle 1 (by its size)",
+          "handle 2 (by its size)",
+          "bottom seal",
+          "bag print"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "handle 1: size",
+          "handle 2: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "handles",
+      "option": "standing",
+      "variant": "standard bag",
+      "state": "knotted, the handles tied together in one knot over the middle of the mouth, their two ends sticking up as ears, the mouth gathered shut under it",
+      "material": "plastic film",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 204,
+      "closure": {
+        "triangles": 44,
+        "top": 100,
+        "pass": true
+      },
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 89.17,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "filled height",
+            "want": 255.93215999999998,
+            "got": 255.93,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled width",
+            "want": 277.4,
+            "got": 277.4,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled depth",
+            "want": 189.72699999999998,
+            "got": 189.73,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "girth at the widest ring (not in the spec)",
+            "info": 814.5
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "lump 180",
+        "neck 24",
+        "knot 44",
+        "bottom seal 0",
+        "bag print 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "handles",
+          "bottom seal",
+          "bag print"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "handles",
+      "option": "standing",
+      "variant": "standard bag",
+      "state": "empty, crumpled into a low wad with no lump, the handles lying loose",
+      "material": "plastic film",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 152,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 122.64,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "flat length",
+            "want": 533.192,
+            "got": 533.19,
+            "pass": true,
+            "part": "body and handles"
+          },
+          {
+            "name": "flat width",
+            "want": 292,
+            "got": 292,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "tallest fold (not in the spec)",
+            "info": 60
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "lump 120",
+        "handle L 16",
+        "handle R 16",
+        "bottom seal 0",
+        "bag print 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "handle 2 (by its size)",
+          "handle 1 (by its size)",
+          "bottom seal",
+          "bag print"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "handle 2: size",
+          "handle 1: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "handles",
+      "option": "standing",
+      "variant": "standard bag",
+      "state": "snagged, empty and hanging by one handle from a point above, the body hanging below it half puffed with air",
+      "material": "plastic film",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 120,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": -533.616,
+        "centerX": 157.481,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 148.85,
+        "z": 46.64,
+        "pass": false
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "flat width",
+            "want": 292,
+            "got": 292,
+            "pass": true,
+            "part": "bottom seal"
+          },
+          {
+            "name": "hangs below the hold (not in the spec)",
+            "info": 533.6
+          },
+          {
+            "name": "reaches toward +X (not in the spec)",
+            "info": 326.8
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "lump 96",
+        "handle L 12",
+        "handle R 12",
+        "bottom seal 0",
+        "bag print 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "handle 1 (by its size)",
+          "handle 2 (by its size)",
+          "bottom seal",
+          "bag print"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "handle 1: size",
+          "handle 2: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    }
+  ],
+  "notOffered": [],
+  "spec": {
+    "file": "library/docs/specs/plastic-shopping-bag.md",
+    "status": "draft 0.2, 2026-12-07",
+    "specCommit": "",
+    "head": "499a09b",
+    "specSaved": false,
+    "sharedSaved": {
+      "library/docs/shared-lists.md": false,
+      "library/docs/builder-notes.md": false,
+      "library/docs/map.md": false,
+      "library/docs/specs/template.md": false
+    }
+  },
+  "models": [
+    {
+      "variant": "standard bag",
+      "state": "filled, the mouth open between the handles",
+      "material": "plastic film",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 180,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 89.17,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "filled height",
+            "want": 255.93215999999998,
+            "got": 255.93,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled width",
+            "want": 277.4,
+            "got": 277.4,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled depth",
+            "want": 189.72699999999998,
+            "got": 189.73,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "handle length",
+            "want": 139.696304,
+            "got": 139.7,
+            "pass": true,
+            "part": "handle 1"
+          },
+          {
+            "name": "handle width",
+            "want": 73,
+            "got": 73,
+            "pass": true,
+            "part": "handle 1"
+          },
+          {
+            "name": "girth at the widest ring (not in the spec)",
+            "info": 814.5
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "lump 144",
+        "floor 12",
+        "handle L 12",
+        "handle R 12",
+        "bottom seal 0",
+        "bag print 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "handle 1 (by its size)",
+          "handle 2 (by its size)",
+          "bottom seal",
+          "bag print"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "handle 1: size",
+          "handle 2: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a soft lump"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -2,
+            "skip": [],
+            "rule": 6,
+            "what": "the body goes from 12 sides round to the class's lowest count, 10",
+            "triangles": 126,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 2,
+            "what": "the lump drops its ring at 0.6 of its height, which only smooths the side (the snagged bag its ring at 0.15); each handle loop goes from 3 pieces a layer to 2",
+            "triangles": 148,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 180,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 1,
+            "skip": [],
+            "rule": 6,
+            "what": "the body goes to the class's top count, 16 sides",
+            "triangles": 232,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 2,
+            "skip": [],
+            "rule": 2,
+            "what": "a ring each side of the widest ring on the lump's side (the snagged bag: each side of its fullest ring)",
+            "triangles": 296,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 3,
+            "skip": [],
+            "rule": 2,
+            "what": "each handle loop's curve gets a point each side of its top: 4 pieces a layer",
+            "triangles": 304,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "skipped": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          100,
+          300
+        ],
+        "inRange": 5,
+        "under": 0,
+        "over": 1,
+        "skipped": [
+          3
+        ],
+        "lowest": 126,
+        "highest": 304,
+        "asBuilt": 180,
+        "order": true,
+        "pass": true
+      }
+    },
+    {
+      "variant": "standard bag",
+      "state": "knotted, the handles tied together in one knot over the middle of the mouth, their two ends sticking up as ears, the mouth gathered shut under it",
+      "material": "plastic film",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 204,
+      "closure": {
+        "triangles": 44,
+        "top": 100,
+        "pass": true
+      },
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 89.17,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "filled height",
+            "want": 255.93215999999998,
+            "got": 255.93,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled width",
+            "want": 277.4,
+            "got": 277.4,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled depth",
+            "want": 189.72699999999998,
+            "got": 189.73,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "girth at the widest ring (not in the spec)",
+            "info": 814.5
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "lump 180",
+        "neck 24",
+        "knot 44",
+        "bottom seal 0",
+        "bag print 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "handles",
+          "bottom seal",
+          "bag print"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a soft lump"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -2,
+            "skip": [],
+            "rule": 6,
+            "what": "the body goes from 12 sides round to the class's lowest count, 10",
+            "triangles": 154,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 2,
+            "what": "the lump drops its ring at 0.6 of its height, which only smooths the side (the snagged bag its ring at 0.15); each handle loop goes from 3 pieces a layer to 2",
+            "triangles": 180,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 204,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 1,
+            "skip": [],
+            "rule": 6,
+            "what": "the body goes to the class's top count, 16 sides",
+            "triangles": 264,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 2,
+            "skip": [],
+            "rule": 2,
+            "what": "a ring each side of the widest ring on the lump's side (the snagged bag: each side of its fullest ring)",
+            "triangles": 328,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "skipped": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 3,
+            "skip": [
+              2
+            ],
+            "rule": 2,
+            "what": "each handle loop's curve gets a point each side of its top: 4 pieces a layer",
+            "triangles": 264,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          100,
+          300
+        ],
+        "inRange": 4,
+        "under": 0,
+        "over": 1,
+        "skipped": [
+          2
+        ],
+        "lowest": 154,
+        "highest": 264,
+        "asBuilt": 204,
+        "order": true,
+        "pass": true
+      }
+    },
+    {
+      "variant": "standard bag",
+      "state": "empty, crumpled into a low wad with no lump, the handles lying loose",
+      "material": "plastic film",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 152,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 122.64,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "flat length",
+            "want": 533.192,
+            "got": 533.19,
+            "pass": true,
+            "part": "body and handles"
+          },
+          {
+            "name": "flat width",
+            "want": 292,
+            "got": 292,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "tallest fold (not in the spec)",
+            "info": 60
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "lump 120",
+        "handle L 16",
+        "handle R 16",
+        "bottom seal 0",
+        "bag print 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "handle 2 (by its size)",
+          "handle 1 (by its size)",
+          "bottom seal",
+          "bag print"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "handle 2: size",
+          "handle 1: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a soft lump"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -2,
+            "skip": [],
+            "rule": 6,
+            "what": "the body goes from 12 sides round to the class's lowest count, 10",
+            "triangles": 152,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 2,
+            "what": "the lump drops its ring at 0.6 of its height, which only smooths the side (the snagged bag its ring at 0.15); each handle loop goes from 3 pieces a layer to 2",
+            "triangles": 152,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 152,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 1,
+            "skip": [],
+            "rule": 6,
+            "what": "the body goes to the class's top count, 16 sides",
+            "triangles": 152,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 2,
+            "skip": [],
+            "rule": 2,
+            "what": "a ring each side of the widest ring on the lump's side (the snagged bag: each side of its fullest ring)",
+            "triangles": 152,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 3,
+            "skip": [],
+            "rule": 2,
+            "what": "each handle loop's curve gets a point each side of its top: 4 pieces a layer",
+            "triangles": 152,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          100,
+          300
+        ],
+        "inRange": 1,
+        "under": 0,
+        "over": 0,
+        "skipped": [],
+        "lowest": 152,
+        "highest": 152,
+        "asBuilt": 152,
+        "order": true,
+        "pass": true
+      }
+    },
+    {
+      "variant": "standard bag",
+      "state": "snagged, empty and hanging by one handle from a point above, the body hanging below it half puffed with air",
+      "material": "plastic film",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 120,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": -533.616,
+        "centerX": 157.481,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 148.85,
+        "z": 46.64,
+        "pass": false
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "flat width",
+            "want": 292,
+            "got": 292,
+            "pass": true,
+            "part": "bottom seal"
+          },
+          {
+            "name": "hangs below the hold (not in the spec)",
+            "info": 533.6
+          },
+          {
+            "name": "reaches toward +X (not in the spec)",
+            "info": 326.8
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "lump 96",
+        "handle L 12",
+        "handle R 12",
+        "bottom seal 0",
+        "bag print 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "handle 1 (by its size)",
+          "handle 2 (by its size)",
+          "bottom seal",
+          "bag print"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "handle 1: size",
+          "handle 2: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a soft lump"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -2,
+            "skip": [],
+            "rule": 6,
+            "what": "the body goes from 12 sides round to the class's lowest count, 10",
+            "triangles": 76,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 2,
+            "what": "the lump drops its ring at 0.6 of its height, which only smooths the side (the snagged bag its ring at 0.15); each handle loop goes from 3 pieces a layer to 2",
+            "triangles": 88,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 120,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 1,
+            "skip": [],
+            "rule": 6,
+            "what": "the body goes to the class's top count, 16 sides",
+            "triangles": 152,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 2,
+            "skip": [],
+            "rule": 2,
+            "what": "a ring each side of the widest ring on the lump's side (the snagged bag: each side of its fullest ring)",
+            "triangles": 216,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 3,
+            "skip": [],
+            "rule": 2,
+            "what": "each handle loop's curve gets a point each side of its top: 4 pieces a layer",
+            "triangles": 224,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          100,
+          300
+        ],
+        "inRange": 4,
+        "under": 2,
+        "over": 0,
+        "skipped": [],
+        "lowest": 76,
+        "highest": 224,
+        "asBuilt": 120,
+        "order": true,
+        "pass": true
+      }
+    },
+    {
+      "variant": "small bag",
+      "state": "filled, the mouth open between the handles",
+      "material": "plastic film",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 180,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 54.86,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "filled height",
+            "want": 182.89488,
+            "got": 182.89,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled width",
+            "want": 192.85,
+            "got": 192.85,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled depth",
+            "want": 116.725,
+            "got": 116.72,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "handle length",
+            "want": 120.786827,
+            "got": 120.79,
+            "pass": true,
+            "part": "handle 1"
+          },
+          {
+            "name": "handle width",
+            "want": 50.75,
+            "got": 50.75,
+            "pass": true,
+            "part": "handle 1"
+          },
+          {
+            "name": "girth at the widest ring (not in the spec)",
+            "info": 541.2
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "lump 144",
+        "floor 12",
+        "handle L 12",
+        "handle R 12",
+        "bottom seal 0",
+        "bag print 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "handle 1 (by its size)",
+          "handle 2 (by its size)",
+          "bottom seal",
+          "bag print"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "handle 1: size",
+          "handle 2: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a soft lump"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -2,
+            "skip": [],
+            "rule": 6,
+            "what": "the body goes from 12 sides round to the class's lowest count, 10",
+            "triangles": 126,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 2,
+            "what": "the lump drops its ring at 0.6 of its height, which only smooths the side (the snagged bag its ring at 0.15); each handle loop goes from 3 pieces a layer to 2",
+            "triangles": 148,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 180,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 1,
+            "skip": [],
+            "rule": 6,
+            "what": "the body goes to the class's top count, 16 sides",
+            "triangles": 232,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 2,
+            "skip": [],
+            "rule": 2,
+            "what": "a ring each side of the widest ring on the lump's side (the snagged bag: each side of its fullest ring)",
+            "triangles": 296,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 3,
+            "skip": [],
+            "rule": 2,
+            "what": "each handle loop's curve gets a point each side of its top: 4 pieces a layer",
+            "triangles": 304,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "skipped": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          100,
+          300
+        ],
+        "inRange": 5,
+        "under": 0,
+        "over": 1,
+        "skipped": [
+          3
+        ],
+        "lowest": 126,
+        "highest": 304,
+        "asBuilt": 180,
+        "order": true,
+        "pass": true
+      }
+    },
+    {
+      "variant": "small bag",
+      "state": "knotted, the handles tied together in one knot over the middle of the mouth, their two ends sticking up as ears, the mouth gathered shut under it",
+      "material": "plastic film",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 204,
+      "closure": {
+        "triangles": 44,
+        "top": 100,
+        "pass": true
+      },
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 54.86,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "filled height",
+            "want": 182.89488,
+            "got": 182.89,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled width",
+            "want": 192.85,
+            "got": 192.85,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled depth",
+            "want": 116.725,
+            "got": 116.72,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "girth at the widest ring (not in the spec)",
+            "info": 541.2
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "lump 180",
+        "neck 24",
+        "knot 44",
+        "bottom seal 0",
+        "bag print 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "handles",
+          "bottom seal",
+          "bag print"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a soft lump"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -2,
+            "skip": [],
+            "rule": 6,
+            "what": "the body goes from 12 sides round to the class's lowest count, 10",
+            "triangles": 154,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 2,
+            "what": "the lump drops its ring at 0.6 of its height, which only smooths the side (the snagged bag its ring at 0.15); each handle loop goes from 3 pieces a layer to 2",
+            "triangles": 180,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 204,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 1,
+            "skip": [],
+            "rule": 6,
+            "what": "the body goes to the class's top count, 16 sides",
+            "triangles": 264,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 2,
+            "skip": [],
+            "rule": 2,
+            "what": "a ring each side of the widest ring on the lump's side (the snagged bag: each side of its fullest ring)",
+            "triangles": 328,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "skipped": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 3,
+            "skip": [
+              2
+            ],
+            "rule": 2,
+            "what": "each handle loop's curve gets a point each side of its top: 4 pieces a layer",
+            "triangles": 264,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          100,
+          300
+        ],
+        "inRange": 4,
+        "under": 0,
+        "over": 1,
+        "skipped": [
+          2
+        ],
+        "lowest": 154,
+        "highest": 264,
+        "asBuilt": 204,
+        "order": true,
+        "pass": true
+      }
+    },
+    {
+      "variant": "small bag",
+      "state": "empty, crumpled into a low wad with no lump, the handles lying loose",
+      "material": "plastic film",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 152,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 85.26,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "flat length",
+            "want": 381.031,
+            "got": 381.03,
+            "pass": true,
+            "part": "body and handles"
+          },
+          {
+            "name": "flat width",
+            "want": 203,
+            "got": 203,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "tallest fold (not in the spec)",
+            "info": 60
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "lump 120",
+        "handle L 16",
+        "handle R 16",
+        "bottom seal 0",
+        "bag print 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "handle 2 (by its size)",
+          "handle 1 (by its size)",
+          "bottom seal",
+          "bag print"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "handle 2: size",
+          "handle 1: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a soft lump"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -2,
+            "skip": [],
+            "rule": 6,
+            "what": "the body goes from 12 sides round to the class's lowest count, 10",
+            "triangles": 152,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 2,
+            "what": "the lump drops its ring at 0.6 of its height, which only smooths the side (the snagged bag its ring at 0.15); each handle loop goes from 3 pieces a layer to 2",
+            "triangles": 152,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 152,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 1,
+            "skip": [],
+            "rule": 6,
+            "what": "the body goes to the class's top count, 16 sides",
+            "triangles": 152,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 2,
+            "skip": [],
+            "rule": 2,
+            "what": "a ring each side of the widest ring on the lump's side (the snagged bag: each side of its fullest ring)",
+            "triangles": 152,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 3,
+            "skip": [],
+            "rule": 2,
+            "what": "each handle loop's curve gets a point each side of its top: 4 pieces a layer",
+            "triangles": 152,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          100,
+          300
+        ],
+        "inRange": 1,
+        "under": 0,
+        "over": 0,
+        "skipped": [],
+        "lowest": 152,
+        "highest": 152,
+        "asBuilt": 152,
+        "order": true,
+        "pass": true
+      }
+    },
+    {
+      "variant": "small bag",
+      "state": "snagged, empty and hanging by one handle from a point above, the body hanging below it half puffed with air",
+      "material": "plastic film",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 120,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": -381.389,
+        "centerX": 111.392,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 106.48,
+        "z": 28.69,
+        "pass": false
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "flat width",
+            "want": 203,
+            "got": 203,
+            "pass": true,
+            "part": "bottom seal"
+          },
+          {
+            "name": "hangs below the hold (not in the spec)",
+            "info": 381.4
+          },
+          {
+            "name": "reaches toward +X (not in the spec)",
+            "info": 229
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "lump 96",
+        "handle L 12",
+        "handle R 12",
+        "bottom seal 0",
+        "bag print 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "handle 1 (by its size)",
+          "handle 2 (by its size)",
+          "bottom seal",
+          "bag print"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "handle 1: size",
+          "handle 2: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a soft lump"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -2,
+            "skip": [],
+            "rule": 6,
+            "what": "the body goes from 12 sides round to the class's lowest count, 10",
+            "triangles": 76,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 2,
+            "what": "the lump drops its ring at 0.6 of its height, which only smooths the side (the snagged bag its ring at 0.15); each handle loop goes from 3 pieces a layer to 2",
+            "triangles": 88,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 120,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 1,
+            "skip": [],
+            "rule": 6,
+            "what": "the body goes to the class's top count, 16 sides",
+            "triangles": 152,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 2,
+            "skip": [],
+            "rule": 2,
+            "what": "a ring each side of the widest ring on the lump's side (the snagged bag: each side of its fullest ring)",
+            "triangles": 216,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 3,
+            "skip": [],
+            "rule": 2,
+            "what": "each handle loop's curve gets a point each side of its top: 4 pieces a layer",
+            "triangles": 224,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "bottom seal on body",
+              "bag print on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          100,
+          300
+        ],
+        "inRange": 4,
+        "under": 2,
+        "over": 0,
+        "skipped": [],
+        "lowest": 76,
+        "highest": 224,
+        "asBuilt": 120,
+        "order": true,
+        "pass": true
+      }
+    }
+  ],
+  "damaged": [
+    {
+      "damage": "torn",
+      "variant": "standard bag",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 600,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 181,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "handle 1 (by its size)",
+          "handle 2 (by its size)",
+          "bottom seal",
+          "bag print"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "handle 1: size",
+          "handle 2: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 7213,
+        "onlyWhole": 924,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 480
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "torn",
+      "variant": "small bag",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 600,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 181,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "handle 1 (by its size)",
+          "handle 2 (by its size)",
+          "bottom seal",
+          "bag print"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "handle 1: size",
+          "handle 2: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 7555,
+        "onlyWhole": 902,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 480
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "snapped",
+      "variant": "standard bag",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 600,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 182,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "handle 2 (by its size)",
+          "handle 1 (by its size)",
+          "bottom seal",
+          "bag print"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "handle 2: size",
+          "handle 1: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 7475,
+        "onlyWhole": 662,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "snapped",
+      "variant": "small bag",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 600,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 184,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "handle 2 (by its size)",
+          "handle 1 (by its size)",
+          "bottom seal",
+          "bag print"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "handle 2: size",
+          "handle 1: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 7795,
+        "onlyWhole": 662,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "shredded",
+      "variant": "standard bag",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 600,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 126,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "handle 1 (by its size)",
+          "handle 2 (by its size)",
+          "bottom seal",
+          "bag print"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "handle 1: size",
+          "handle 2: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 4690,
+        "onlyWhole": 3447,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "shredded",
+      "variant": "small bag",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 600,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 126,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "handle 1 (by its size)",
+          "handle 2 (by its size)",
+          "bottom seal",
+          "bag print"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "handle 1: size",
+          "handle 2: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 5017,
+        "onlyWhole": 3440,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "melted",
+      "variant": "standard bag",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 600,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 180,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "handle 1 (by its size)",
+          "handle 2 (by its size)",
+          "bottom seal",
+          "bag print"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "handle 1: size",
+          "handle 2: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 7475,
+        "onlyWhole": 662,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "melted",
+      "variant": "small bag",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 600,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 180,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "handle 1 (by its size)",
+          "handle 2 (by its size)",
+          "bottom seal",
+          "bag print"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "handle 1: size",
+          "handle 2: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 7795,
+        "onlyWhole": 662,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    }
+  ],
+  "ranges": {
+    "tested": 32,
+    "broken": 0,
+    "examples": []
+  },
+  "views": {
+    "sheet": {
+      "models": 8
+    },
+    "sheetDamaged": {
+      "models": 2
+    },
+    "ends": {
+      "models": 10
+    },
+    "near": {
+      "pixelsTall": 705.2,
+      "distance": 0.6,
+      "judgedAt": 0.6
+    },
+    "far": {
+      "pixelsTall": 42.2,
+      "distance": 10,
+      "judgedAt": 0.6
+    }
+  },
+  "errors": []
+}

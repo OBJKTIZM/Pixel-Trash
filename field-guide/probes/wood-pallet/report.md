@@ -1,6 +1,6 @@
 # Probe: Wood pallet, first round
 
-- **Spec:** `library/docs/specs/wood-pallet.md`, status "draft 0.2, 2026-12-07", format 7.
+- **Spec:** `library/docs/specs/wood-pallet.md`, status "draft 0.3, 2026-12-07", format 7 (the first round was on draft 0.2; see "Quick check on draft 0.3" at the end).
 - **Spec commit:** none yet, the spec is new and not committed. Repo at `253aa54`. The probe built from the working tree as it stands; the shared lists, map and template were also uncommitted in the working tree. The probe tools were committed (cdddf5f).
 - **Why:** the first probe of the wood pallet, and the first object on the new [boards](../../../library/docs/recipes/boards.md) recipe, which is proposed as a whole. The main test is whether that page is enough to build both pallets from.
 - **Built:** 2 variants (GMA 48 by 40 stringer pallet, EUR 1200 by 800 block pallet), one state each ("whole"), 4 pick builds (seven and five top boards; bare and painted), and snapped, cracked and burned on both (6 damaged). Each whole model at every step of its ladder. Probed 2026-12-07.
@@ -172,3 +172,67 @@ Not tested: normal maps (nail dimples, worn edges), looks (weathered gray), a st
 - `resolve()` lists every switch as on. The template says a switch starts off, so each build has to read the `switches` option itself.
 - The texture shot is the first variant only; a second one for a second recipe choice (the EUR's) would help.
 - The range ends test doesn't clamp a size whose range end names the moved size (width up to length), as the corners test does.
+
+## Quick check on draft 0.3 (2026-12-07)
+
+Rebuilt on draft 0.3 (spec not committed yet), repo at `499a09b`, with the probe tools as in the working tree (fixed picks, holes at flats, slides; not committed). Checked: width as a share of length, the notch's flat top and rounded corners, the EUR's fixed five top boards, the filled-in boards recipe, and the builder notes' numbered row names and cut markers. New shots: `near-2m-gma-48-by-40.png`, `near-2m-eur-1200-by-800.png` (both pallets at 2 m), `notch-{0,-2,-3,-4,1}-gma-48-by-40.png` (the front stringer alone, its left notch close up, as built and at each corner step), and `step-3-gma-48-by-40.png`. Damage: `hero-<variant>-{snapped,cracked,burned}.png`.
+
+`wood-pallet: 2 models, range ends broken 0 of 18, triangles pass 2 (1 under), 6 damaged, 4 pick builds (triangles pass 4), ranges broken 0 of 512, named parts pass 12 of 12, outline points none (recipe), triangle steps pass 2 of 2, 266 to 944 in 8 steps (7 in range, 1 under), errors 0`
+
+| Fix | Holds? | Measured or seen |
+|---|---|---|
+| Width as a share of length (0.8335, range 0.625 to 1) | Holds | The first round's only failed end, length 914, now passes: the width follows to 761.8 mm. All 18 range ends pass (width 761.9 to 1,219 at length 1,219; every end 420 triangles), and 0 of 512 range corners break. GMA width 1,016.04. The EUR's `ratio: 0.667` makes it 800.4 mm, not 800: within 1 mm, but off by a rounding. |
+| Notch: flat top, top corners rounded to 0.5 to 1 times the depth | Holds | Built at a radius of 0.75 times the depth (guess 18). Measured: depth 34.71 (0.39 of 89), 228.94 long along the bottom edge (the 240.94 opening minus 12), corners 26.03, flat top 176.87. The flat top stays at every range corner, but only just at the radius's top end: length 914, bottom middle 0.4, lead board 152 and notch depth 0.45 of 121 leave a 1.3 mm flat top at a radius of 1 times the depth (28.5 mm at 0.75). Reads at 2 m: the round corners show on the front stringer. |
+| How many pieces a rounded corner takes, and the ladder | Partly | Nothing says. Built at three pieces (guess 17: a quarter of the medium class's 12 sides). Each stringer goes from 44 to 92 triangles, so the GMA is now 420, in range (it was 276, under). Rule 5 steps it: four (up), two, one bevel, hard (down). The notch itself stays at every step. The ladder fits only with guess 19 (see below). With every step's points on the round, the bevel step used 8 texels the as-built model leaves empty, and two pieces used 2. |
+| EUR fixes `top boards: five`; seven isn't offered there | Holds | Seven is built on the GMA (420 triangles, 82.3 mm top gaps); five on the EUR. The EUR asked for seven stays at five (5 top boards, 41.4 mm gaps, 244 triangles); `optionsFor` gives the EUR only "five", and `fixedPicks` lists "top boards". No option is left unoffered. The GMA with five: 396 triangles, 168 mm gaps. |
+| EUR drops the heat-treatment stamp | Holds | The stamp switch turned on prints nothing on the EUR and adds no marker. |
+| EUR stringer boards "as thick as the deck boards" | Holds | 22 mm, as guess 6 had it |
+| EUR bottom chamfer "7 mm at 45 degrees" | Holds | Built 7 mm along each side (was 6) |
+| Boards recipe filled from the first report | Holds | See guesses below. Dark gaps now print at 0.6 (was 0.62). Texture layout, partly pressed faces, a block's grain, the seed, step sizes and damage numbers are the same as the probe built them; they now come from the recipe instead of guesses. |
+| Row pieces numbered in the singular | Holds | `stringer 1` to `3`, `block 1` to `9`, `top deck 1`, `bottom deck 1` (were `stringers 1`, `blocks 1`). Named parts pass 12 of 12. |
+| Cuts get markers | Holds | `notches 1` to `6` (on `stringer 1` to `3`) and `corner chamfers 1` to `4` (on the EUR's outer top deck boards), at every step |
+
+At 2 m both read: GMA 402 px tall, EUR 349 px. You can see the decks, the dark gaps, the GMA's rounded notches, and the EUR's three front blocks with their brands. The damages look as in the first round. Snapped: a board gone past the middle stringer, with teeth and a clean stripe. Cracked: three thin cracks. Burned: a board gone, eaten edges and char toward the front right. Damaged triangles: snapped 448 and 272, cracked 420 and 244, burned 988 and 556 (top 3,000); all 6 keep the texture layout.
+
+**Guesses settled:**
+- 1 (partly pressed faces kept whole), 2 (the outer middle bottom boards' outer edges), 6 (stringer board thickness), 8 (a block's grain), 9 (texture spots and packing), 10 (seed 7, neighbors alternate), 14 (the broken spot): settled as built.
+- 3 (the notch's shape): now a flat top with rounded corners.
+- 7 (the bottom chamfer): now 7 mm.
+- 11 (dark gaps): now 0.6.
+- 12 (snapped, cracked): now the recipe's Defaults.
+- 15 (markers for cuts): now in the builder notes.
+- All step guesses: bevel 3 mm, four teeth with 6 to 14 mm gaps, bevel before splinters.
+
+**Guesses still open, or open in part:**
+- 4: nails are "spread across the board", but where across and on which faces is still open.
+- 5: the EUR side is settled (the stamp is dropped there). Which side the GMA stamp's width counts from is still open.
+- 13: what's left of it: the EUR bottom boards are drawn end on, so they only char instead of having their edges eaten.
+- 16: what the color words look like.
+
+**New guesses:**
+- 17: a rounded notch corner is built at three pieces, a quarter of the medium class's 12 sides on round parts. It takes four going up (rule 5's top).
+- 18: the radius sits at the middle of "0.5 to 1 times the notch depth": 0.75, which is 26 mm at the anchor.
+- 19: going down, a rounded corner's fewer pieces sit just outside the round, each touching it at its middle. As built and going up, the points sit on the round. The notch's corner is a hollow one, so pieces on the round fill it in a little more at each step down, onto texels of the stringer's side the as-built model leaves empty.
+
+**What still fails:**
+- The EUR is under the range (244). It has no notches, so the new corner steps change nothing on it. The range is a guide, and the spec expects this ("a pallet is boxes").
+- The spec's prose says snapped takes "most often a lead board, where forks hit". The recipe's Default, which is built, takes the second top board. They disagree.
+- The shared lists' Burned row says wood "chars and cracks". The burned pallet has no cracks, and the boards recipe doesn't ask for them.
+
+**Tool notes:**
+- `resolve()` lets a switch be turned on past a variant's `without`, so the build checks this itself.
+- The parts check's `singular()` turns "notches" into "notche", so a marker named `notch 1` would fail. The markers keep their phrase's words.
+
+### What the spec could add
+
+| # | What the probe met | Suggestion | Goes to |
+|---|---|---|---|
+| 1 | How many pieces a small rounded corner takes as built | Say: by the class's sides, a quarter for a corner, or a set number | Builder notes |
+| 2 | Rule 5 on a hollow corner (a cut's rounded corner) fills the corner in at each step down | Say that fewer pieces sit outside the round, touching it | Builder notes |
+| 3 | The notch radius has no default; at its top end the flat top can shrink to 1.3 mm | Give a default (like 0.75), or cap the radius at the top end | Spec |
+| 4 | The EUR's width share 0.667 gives 800.4 mm | Write 0.6667, or give the EUR its width as 800 | Spec |
+| 5 | Snapped: the prose says "most often a lead board", the recipe's Default the second board | Pick one | Spec or recipe |
+| 6 | Rows are singular (`stringer 1`), fixed details keep their phrase's words (`notches 1`) | Say whether a cut's marker is singular too | Builder notes |
+| 7 | The EUR's bottom chamfer is a cut with no name, so it gets no marker; "7 mm at 45 degrees" was read as 7 mm along each side | Make it a fixed detail, worded like the corner chamfers ("along each side") | Spec |
+| 8 | Where nail heads sit across a board, and on which faces | Say it | Recipe |
+| 9 | What the color words look like | Give swatches | Shared lists |

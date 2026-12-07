@@ -1,13 +1,13 @@
 {
   "spec": "library/docs/specs/office-chair.md",
-  "status": "draft 0.2, 2026-12-07",
+  "status": "draft 0.3, 2026-12-07",
   "read": "2026-12-07",
-  "head": "253aa54",
+  "head": "499a09b",
   "specCommit": "",
   "specSaved": false,
   "sharedSaved": {
     "library/docs/shared-lists.md": false,
-    "library/docs/builder-notes.md": true,
+    "library/docs/builder-notes.md": false,
     "library/docs/map.md": false,
     "library/docs/specs/template.md": false
   },
@@ -123,7 +123,7 @@
   "facts": {
     "format": 7,
     "name": "Office chair",
-    "status": "draft 0.2, 2026-12-07",
+    "status": "draft 0.3, 2026-12-07",
     "reference": "office-chair-reference.md",
     "also called": [
       "desk chair",
@@ -234,7 +234,7 @@
             100
           ]
         },
-        "cushion round": {
+        "seat round": {
           "ratio": 0.5,
           "range": [
             0.3,
@@ -264,6 +264,14 @@
             1
           ],
           "of": "seat thickness"
+        },
+        "back round": {
+          "ratio": 0.5,
+          "range": [
+            0.3,
+            0.5
+          ],
+          "of": "back thickness"
         },
         "back gap": {
           "anchor": 130,
@@ -301,28 +309,31 @@
             25,
             45
           ]
+        },
+        "bar thickness": {
+          "anchor": 8
         }
       },
       "loose parts": [
-        "caster, the shared caster, twin wheel, hard plastic, under each leg's tip, its stem in the leg's socket; on a still model each trails as if last pushed toward the front",
-        "arm, one each side, by the arms pick, as the arms line says; a t-arm's pad about 250 mm long and 75 wide, a loop arm's top padded along its level run"
+        "caster, the shared caster, twin wheel, hard plastic, under each leg's tip, its stem in the leg's socket half a tip's width in from the end; each wheel a quarter of its diameter wide, the two touching, under a hood that is half a round over both, open below; on a still model each trails as if last pushed toward the front",
+        "arm, one each side, by the arms pick, as the arms line says; a t-arm's pad 250 mm long, 75 wide and 25 thick, a loop arm's level run padded the same width and thickness"
       ],
       "fixed details": [
         "seat shell, a hard plastic pan under the seat cushion, as wide and deep as it, about 12 mm thick, showing as a dark rim under the upholstery",
         "back shell, a hard plastic cover over the back cushion's back, as wide and tall as it, about 12 mm thick",
         "column cover, a plastic sleeve 1.4 columns across over the column, from the hub up to where the lowered column meets the mechanism",
         "mechanism, a flat steel box under the seat's middle, about half the seat depth long, 0.45 of the seat width across and 60 mm tall",
-        "lift lever, a flat paddle from the mechanism's right side out to just past the seat's edge",
-        "tilt knob, the shared knob at 65 mm, under the seat's front, on the mechanism"
+        "lift lever, a flat bar paddle, level, from the mechanism's side on the sitter's right (-X) out to just past the seat's edge, at the mechanism's middle height, an eighth of the seat depth forward of its middle",
+        "tilt knob, the shared knob at 65 mm, hanging under the mechanism's front, its axis upright"
       ],
       "layout": {
-        "base": "five legs 72 degrees apart, one pointing straight back; each a channel, open side down, swept from the hub out and down to a caster socket at its tip, narrowing to 0.8 of the leg width; the hub a short round boss at the middle, its top the hub height above the tips",
-        "column": "upright from the hub's middle to the mechanism's underside, as long as the seat height leaves; raised, its bare steel tube shows above the cover by the lift",
-        "seat": "the seat cushion on its shell, flat on the mechanism, its middle over the column; a padded slab borrowing the panel box's steps 1 and 2, box and edge rounds, its top crowned up a fifth of the seat thickness at the middle, its front edge rolled down over the shell's front along the front sixth of the seat depth",
+        "base": "five legs 72 degrees apart, one pointing straight back; each a channel, open side down, the same on every base pick, swept from the hub's top out and down, then level over its caster socket for its last 1.2 tip widths, narrowing to 0.8 of the leg width at the tip; the hub a round boss 2.4 leg widths across at the middle, from level with the tips' undersides up to the hub height",
+        "column": "upright from the hub's bottom, through the hub, to the mechanism's underside, as long as the seat height leaves; raised, its bare steel tube slides up and shows above the cover by the lift, still at least 30 mm inside the cover and hub",
+        "seat": "the seat cushion on its shell, flat on the mechanism, its middle over the column; a plain padded slab borrowing the panel box's steps 1 and 2, box and edge rounds, by the seat round; its top and the back's front take the top half of the texture sheet",
         "spine": "a flat bar twice the tube wide, from the mechanism's back under the seat to just behind its back edge, bending up behind the back to its middle, bolted to the back shell",
-        "back": "the back cushion on its shell on the spine, its foot the back gap above the seat, leaning back by the back lean, centered on the seat; a padded slab borrowing the panel box's steps 1 and 2 like the seat, crowned toward the person, its sides curving forward by a tenth of its width",
-        "arms": "t-arms, a flat bar post bolted under each side of the seat shell, out just past the seat's side, then up to its pad at the arm height; loop arms, a flat bar each side from under the seat's front third, up outside the seat to the arm height, level back to the back's side and bolted to the back shell",
-        "tilting": "the seat, back, spine and arms turn back together by the tilt, about a line across the top of the column; the base and column stay"
+        "back": "the back cushion on its shell on the spine, its lowest point the back gap above the seat, leaning back by the back lean, centered on the seat, never wider than it; a plain padded slab borrowing the panel box's steps 1 and 2 like the seat, by the back round",
+        "arms": "t-arms, a flat bar post bolted under the seat shell 60 mm in from each side at the seat's middle front to back, out just past the seat's side, then up to its pad at the arm height, the pad centered over the post, clear of the back, which is never wider than the seat; loop arms, a flat bar each side from under the seat's front third 60 mm in from its side, out and up just outside the seat to the arm height, then level back to just past the back's front, where a tab bends in to bolt it to the back shell's side",
+        "tilting": "the seat, back, spine, arms and the mechanism with its lever and knob turn back together by the tilt, about a line across the top of the column; the base and column stay"
       }
     },
     "variants": {
@@ -344,7 +355,7 @@
           "ratio": 1,
           "range": [
             0.9,
-            1.05
+            1
           ]
         },
         "back gap": {
@@ -354,10 +365,7 @@
             60
           ]
         },
-        "arms": "loop arms",
-        "fixed details": [
-          "back rolls, the back's upholstery stitched across into three or four rolls, each a bulge in the model"
-        ]
+        "arms": "loop arms"
       },
       "mesh back": {
         "era": "mid 1990s to now",
@@ -365,13 +373,14 @@
           "panels": "see-through"
         },
         "without": [
-          "back thickness"
+          "back thickness",
+          "back round"
         ],
         "layout": {
-          "back": "a loop of tube round the back's outline on the spine, its foot the back gap above the seat, leaning back by the back lean, the mesh stretched across it as a see-through panel; no back cushion or back shell"
+          "back": "a loop of tube on the spine, the back width and back height its outside, its corners bent round twice the tube, its lowest point the back gap above the seat, leaning back by the back lean, the mesh stretched across it as a see-through panel; no back cushion or back shell"
         },
         "fixed details": [
-          "lumbar pad, a curved hard plastic strip across the mesh's back at a third of the back's height, as wide as the frame inside"
+          "lumbar pad, a hard plastic strip 80 mm tall and 12 thick across the mesh's back at a third of the back's height, as wide as the frame inside, just behind the mesh"
         ]
       }
     },

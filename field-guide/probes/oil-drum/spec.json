@@ -1,0 +1,306 @@
+{
+  "spec": "library/docs/specs/oil-drum.md",
+  "status": "draft 0.2, 2026-12-07",
+  "read": "2026-12-07",
+  "head": "499a09b",
+  "specCommit": "",
+  "specSaved": false,
+  "sharedSaved": {
+    "library/docs/shared-lists.md": false,
+    "library/docs/builder-notes.md": false,
+    "library/docs/map.md": false,
+    "library/docs/specs/template.md": false
+  },
+  "classes": {
+    "55 gallon": {
+      "class": "medium",
+      "longest": 876
+    },
+    "open head": {
+      "class": "medium",
+      "longest": 876
+    },
+    "30 gallon": {
+      "class": "medium",
+      "longest": 749
+    }
+  },
+  "shared": {
+    "classTable": {
+      "tiny": {
+        "triangles": [
+          20,
+          100
+        ],
+        "texture": 128,
+        "sides": [
+          6,
+          8
+        ],
+        "judgedAt": 0.6,
+        "text": {
+          "tris": "20 to 100",
+          "tex": "128",
+          "sides": "6 to 8",
+          "judged": "Arm's length, 0.6 m"
+        }
+      },
+      "small": {
+        "triangles": [
+          100,
+          300
+        ],
+        "texture": 512,
+        "sides": [
+          10,
+          16,
+          12
+        ],
+        "judgedAt": 0.6,
+        "text": {
+          "tris": "100 to 300",
+          "tex": "512",
+          "sides": "10 to 16, built at 12",
+          "judged": "Arm's length, 0.6 m"
+        }
+      },
+      "medium": {
+        "triangles": [
+          300,
+          1500
+        ],
+        "texture": 1024,
+        "sides": [
+          12,
+          16
+        ],
+        "judgedAt": 2,
+        "text": {
+          "tris": "300 to 1,500",
+          "tex": "1024",
+          "sides": "12 to 16",
+          "judged": "2 m"
+        }
+      },
+      "large": {
+        "triangles": [
+          500,
+          3000
+        ],
+        "texture": 2048,
+        "sides": [
+          16,
+          24
+        ],
+        "judgedAt": 3,
+        "text": {
+          "tris": "500 to 3,000",
+          "tex": "2048",
+          "sides": "16 to 24",
+          "judged": "3 m"
+        }
+      },
+      "huge": {
+        "triangles": [],
+        "texture": null,
+        "sides": [],
+        "judgedAt": null,
+        "text": {
+          "tris": "Open",
+          "tex": "Open",
+          "sides": "Open",
+          "judged": "Open"
+        }
+      }
+    },
+    "hero": {
+      "turn": 20,
+      "tilt": 30
+    },
+    "damageFactor": 2,
+    "glassFactor": 1.75
+  },
+  "facts": {
+    "format": 7,
+    "name": "Oil drum",
+    "status": "draft 0.2, 2026-12-07",
+    "reference": "oil-drum-reference.md",
+    "also called": [
+      "55 gallon drum",
+      "200 litre drum",
+      "steel drum",
+      "barrel",
+      "oil barrel",
+      "fuel drum",
+      "44 gallon drum",
+      "chemical drum"
+    ],
+    "group": "Containers",
+    "category": "Drums",
+    "id": null,
+    "goes with": [
+      "wood pallet",
+      "hand truck",
+      "fuel hand pump"
+    ],
+    "tags": {
+      "material": "steel",
+      "era": "about 1905 to now",
+      "place": [
+        "junkyard",
+        "gas station",
+        "garage",
+        "farm",
+        "factory",
+        "warehouse",
+        "building site",
+        "roadside",
+        "ditch",
+        "alley",
+        "dump",
+        "camp"
+      ]
+    },
+    "shape": {
+      "complexity": "single shape",
+      "recipe": {
+        "name": "spun profile",
+        "top": "lid below a rim"
+      },
+      "rings": 12,
+      "sizes": {
+        "diameter": {
+          "anchor": 595,
+          "range": [
+            470,
+            610
+          ]
+        },
+        "height": {
+          "ratio": 1.472,
+          "range": [
+            1.4,
+            1.6
+          ],
+          "of": "diameter"
+        },
+        "hoop stand-out": {
+          "anchor": 11,
+          "range": [
+            6,
+            12
+          ]
+        },
+        "hoop band": {
+          "anchor": 25,
+          "range": [
+            19,
+            38
+          ]
+        },
+        "hoop rise": {
+          "ratio": 0.333,
+          "range": [
+            0.3,
+            0.36
+          ],
+          "of": "height"
+        },
+        "chime stand-out": {
+          "ratio": 0.55,
+          "range": [
+            0.4,
+            0.8
+          ],
+          "of": "hoop stand-out"
+        },
+        "chime height": {
+          "anchor": 13,
+          "range": [
+            10,
+            16
+          ]
+        },
+        "head recess": {
+          "anchor": 16,
+          "range": [
+            10,
+            22
+          ]
+        }
+      },
+      "loose parts": [
+        "large bung, a 2 inch plug about 64 mm across standing about 6 mm off the top head, its middle 0.37 of the diameter right of the head's middle; missing, its hole is printed dark",
+        "small bung, a 3/4 inch plug about 35 mm across standing about 6 mm off the top head, its middle 0.37 of the diameter left of the head's middle; missing, its hole is printed dark"
+      ],
+      "fixed details": [
+        "top chime, the rolled seam joining the top head to the body, its top a flat ring",
+        "bottom chime, the rolled seam joining the bottom head to the body, standing on the floor",
+        "top head, the flat end sunk inside the top chime by the head recess",
+        "bottom head, the flat end set up inside the bottom chime by the head recess",
+        "lower hoop, a rounded ridge round the body, its middle at the hoop rise",
+        "upper hoop, a rounded ridge round the body, its middle as far down from the top as the lower hoop is up",
+        "stencil, from 0.42 to 0.58 of the height, 100 degrees round, centered on the front"
+      ]
+    },
+    "variants": {
+      "55 gallon": {},
+      "open head": {
+        "recipe": {
+          "top": "lid under a clamp ring"
+        },
+        "ring stand-out": {
+          "anchor": 17
+        },
+        "ring height": {
+          "anchor": 32
+        },
+        "lid below ring": {
+          "anchor": 10
+        },
+        "without": [
+          "large bung",
+          "small bung",
+          "top head",
+          "top chime"
+        ],
+        "loose parts": [
+          "lid, a flat steel disc over the curl, pressed with two low rings near its edge; off when opened",
+          "clamp ring, a channel round the lid's edge and the curl, its top at the height, its lever lying flat along the ring across the front; off with the lid"
+        ],
+        "fixed details": [
+          "curl, a rolled bead round the open top, standing out as far as a chime, its top 6 mm under the clamp ring's top; opened, it is the drum's top, with the inside wall one sheet in below it"
+        ],
+        "each variant": [
+          "sealed",
+          "opened"
+        ]
+      },
+      "30 gallon": {
+        "diameter": 476,
+        "height": {
+          "ratio": 1.574
+        }
+      }
+    },
+    "switches": [
+      "hazard diamond, a square sticker standing on one corner, from 0.43 to 0.57 of the height, 25 degrees round, its middle 70 degrees right of the front",
+      "spill streaks, dark oil run from the large bung over the top chime and down the body"
+    ],
+    "damage": [
+      "dented",
+      "crushed from the side",
+      "flattened",
+      "burned",
+      "rusted through",
+      "shot"
+    ],
+    "tints": {
+      "drum": "blue or black or red or green or yellow or gray or white",
+      "print": "white or black or yellow",
+      "inside": "gray or red-brown"
+    },
+    "labels": true,
+    "exceptions": {}
+  }
+}

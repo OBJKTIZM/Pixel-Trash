@@ -19,6 +19,14 @@ export const optionsOf = (facts, name) => String(facts.picks?.[name] ?? "").spli
 // A variant's {ratio} without "of" keeps the object's "of". Parts, details and switches are names (the phrase before its first comma),
 // with the variant's additions and its "without" taken away. Plain words a variant sets, like a shoulder, are its picks.
 const NOT_SIZES = new Set(["era", "material", "without", "loose parts", "fixed details", "switches", "each variant"]);
+// The options a variant offers for a pick (template, Variants): a variant that fixes the pick offers only its own choice, and a
+// choice it drops with `without` isn't offered.
+export function optionsFor(facts, variant, name) {
+  const own = (variant && facts.variants?.[variant]) || {};
+  if (typeof own[name] === "string") return [own[name]];
+  const without = new Set((Array.isArray(own.without) ? own.without : []).map((p) => String(p).split(",")[0].trim()));
+  return optionsOf(facts, name).filter((o) => !without.has(o));
+}
 export function resolve(facts, variant, picks = {}, given = {}) {
   const base = facts.shape.sizes, own = (variant && facts.variants?.[variant]) || {};
   const defs = { ...base }, chosen = {};
@@ -38,7 +46,7 @@ export function resolve(facts, variant, picks = {}, given = {}) {
   const merged = (key, objectList) => [...names(objectList), ...names(own[key])].filter((n) => !without.has(n));
   // Switches given: false takes one off, true puts one on. Picks given replace the variant's. Both name things as the spec does.
   const switches = merged("switches", facts.switches).filter((n) => given.switches?.[n] !== false);
-  for (const [n, on] of Object.entries(given.switches || {})) if (on && !switches.includes(n)) switches.push(n);
+  for (const [n, on] of Object.entries(given.switches || {})) if (on && !switches.includes(n) && !without.has(n)) switches.push(n);   // never one the variant drops
   return {
     sizes,
     material: own.material ?? facts.tags.material,
@@ -47,7 +55,9 @@ export function resolve(facts, variant, picks = {}, given = {}) {
     fixed: merged("fixed details", facts.shape["fixed details"]),
     switches,
     states: own["each variant"] ?? facts["each variant"] ?? ["whole"],
-    picks: { ...chosen, ...(given.picks || {}) },
+    // A pick given replaces the variant's default, but never a pick the variant fixes or a choice it doesn't offer.
+    picks: { ...chosen, ...Object.fromEntries(Object.entries(given.picks || {}).filter(([n, o]) => !(n in chosen && n in (facts.picks || {})) && (!(n in (facts.picks || {})) || optionsFor(facts, variant, n).includes(o)))) },
+    fixedPicks: Object.keys(chosen).filter((n) => n in (facts.picks || {})),
     defs,
   };
 }
@@ -332,6 +342,17 @@ export function materials(group) {
 }
 
 export function box(group) { group.updateMatrixWorld(true); return new THREE.Box3().setFromObject(group); }
+
+// The box the pivot is centred on (map part 3, "At rest"). An object that overhangs its feet, like a chair's back, sets
+// group.userData.pivot = "ground": its pivot is the middle of what touches the ground, the points within 2 mm of its lowest.
+export function pivotBox(group) {
+  const b = box(group);
+  if (group.userData.pivot !== "ground") return b;
+  const low = points(group).filter((q) => q.y < b.min.y + 0.002);
+  const g = new THREE.Box3();
+  for (const q of low) g.expandByPoint(new THREE.Vector3(q.x, q.y, q.z));
+  return g;
+}
 
 // Every vertex in world space, with the name of the mesh it belongs to.
 export function points(group, only) {

@@ -1,0 +1,1909 @@
+{
+  "ends": {
+    "variant": "55 gallon",
+    "anchor": [],
+    "list": [
+      {
+        "size": "diameter",
+        "end": "low",
+        "value": 470,
+        "problems": [],
+        "triangles": 512,
+        "closure": {
+          "triangles": 96,
+          "top": 100,
+          "pass": true
+        },
+        "trianglesPass": true
+      },
+      {
+        "size": "diameter",
+        "end": "high",
+        "value": 610,
+        "problems": [],
+        "triangles": 512,
+        "closure": {
+          "triangles": 96,
+          "top": 100,
+          "pass": true
+        },
+        "trianglesPass": true
+      },
+      {
+        "size": "height",
+        "end": "low",
+        "value": 833,
+        "problems": [],
+        "triangles": 512,
+        "closure": {
+          "triangles": 96,
+          "top": 100,
+          "pass": true
+        },
+        "trianglesPass": true
+      },
+      {
+        "size": "height",
+        "end": "high",
+        "value": 952,
+        "problems": [],
+        "triangles": 512,
+        "closure": {
+          "triangles": 96,
+          "top": 100,
+          "pass": true
+        },
+        "trianglesPass": true
+      },
+      {
+        "size": "hoop stand-out",
+        "end": "low",
+        "value": 6,
+        "problems": [],
+        "triangles": 512,
+        "closure": {
+          "triangles": 96,
+          "top": 100,
+          "pass": true
+        },
+        "trianglesPass": true
+      },
+      {
+        "size": "hoop stand-out",
+        "end": "high",
+        "value": 12,
+        "problems": [],
+        "triangles": 512,
+        "closure": {
+          "triangles": 96,
+          "top": 100,
+          "pass": true
+        },
+        "trianglesPass": true
+      },
+      {
+        "size": "hoop band",
+        "end": "low",
+        "value": 19,
+        "problems": [],
+        "triangles": 512,
+        "closure": {
+          "triangles": 96,
+          "top": 100,
+          "pass": true
+        },
+        "trianglesPass": true
+      },
+      {
+        "size": "hoop band",
+        "end": "high",
+        "value": 38,
+        "problems": [],
+        "triangles": 512,
+        "closure": {
+          "triangles": 96,
+          "top": 100,
+          "pass": true
+        },
+        "trianglesPass": true
+      },
+      {
+        "size": "hoop rise",
+        "end": "low",
+        "value": 262.75,
+        "problems": [],
+        "triangles": 512,
+        "closure": {
+          "triangles": 96,
+          "top": 100,
+          "pass": true
+        },
+        "trianglesPass": true
+      },
+      {
+        "size": "hoop rise",
+        "end": "high",
+        "value": 315.3,
+        "problems": [],
+        "triangles": 512,
+        "closure": {
+          "triangles": 96,
+          "top": 100,
+          "pass": true
+        },
+        "trianglesPass": true
+      },
+      {
+        "size": "chime stand-out",
+        "end": "low",
+        "value": 4.4,
+        "problems": [],
+        "triangles": 512,
+        "closure": {
+          "triangles": 96,
+          "top": 100,
+          "pass": true
+        },
+        "trianglesPass": true
+      },
+      {
+        "size": "chime stand-out",
+        "end": "high",
+        "value": 8.8,
+        "problems": [],
+        "triangles": 512,
+        "closure": {
+          "triangles": 96,
+          "top": 100,
+          "pass": true
+        },
+        "trianglesPass": true
+      },
+      {
+        "size": "chime height",
+        "end": "low",
+        "value": 10,
+        "problems": [],
+        "triangles": 512,
+        "closure": {
+          "triangles": 96,
+          "top": 100,
+          "pass": true
+        },
+        "trianglesPass": true
+      },
+      {
+        "size": "chime height",
+        "end": "high",
+        "value": 16,
+        "problems": [],
+        "triangles": 512,
+        "closure": {
+          "triangles": 96,
+          "top": 100,
+          "pass": true
+        },
+        "trianglesPass": true
+      },
+      {
+        "size": "head recess",
+        "end": "low",
+        "value": 10,
+        "problems": [],
+        "triangles": 512,
+        "closure": {
+          "triangles": 96,
+          "top": 100,
+          "pass": true
+        },
+        "trianglesPass": true
+      },
+      {
+        "size": "head recess",
+        "end": "high",
+        "value": 22,
+        "problems": [],
+        "triangles": 512,
+        "closure": {
+          "triangles": 96,
+          "top": 100,
+          "pass": true
+        },
+        "trianglesPass": true
+      }
+    ]
+  },
+  "picked": [],
+  "notOffered": [],
+  "spec": {
+    "file": "library/docs/specs/oil-drum.md",
+    "status": "draft 0.2, 2026-12-07",
+    "specCommit": "",
+    "head": "499a09b",
+    "specSaved": false,
+    "sharedSaved": {
+      "library/docs/shared-lists.md": false,
+      "library/docs/builder-notes.md": false,
+      "library/docs/map.md": false,
+      "library/docs/specs/template.md": false
+    }
+  },
+  "models": [
+    {
+      "variant": "55 gallon",
+      "state": "whole",
+      "material": "steel",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 512,
+      "closure": {
+        "triangles": 96,
+        "top": 100,
+        "pass": true
+      },
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "steel"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 286.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "diameter",
+            "want": 595,
+            "corners": 595,
+            "flats": 583.57,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 875.84,
+            "got": 875.84,
+            "pass": true,
+            "part": "top"
+          },
+          {
+            "name": "hoop stand-out",
+            "want": 11,
+            "got": 11,
+            "pass": true,
+            "part": "hoops"
+          },
+          {
+            "name": "hoop band",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "lower hoop"
+          },
+          {
+            "name": "hoop rise",
+            "want": 291.65472000000005,
+            "got": 291.65,
+            "pass": true,
+            "part": "lower hoop"
+          },
+          {
+            "name": "chime stand-out",
+            "want": 6.050000000000001,
+            "got": 6.05,
+            "pass": true,
+            "part": "bottom chime"
+          },
+          {
+            "name": "chime height",
+            "want": 13,
+            "got": 13,
+            "pass": true,
+            "part": "bottom chime"
+          },
+          {
+            "name": "head recess",
+            "want": 16,
+            "got": 16,
+            "pass": true,
+            "part": "top head"
+          },
+          {
+            "name": "head recess, bottom",
+            "info": "bottom head"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "bottom head 16",
+        "bottom chime 128",
+        "body 96",
+        "lower hoop 64",
+        "upper hoop 64",
+        "top chime 128",
+        "top head 16",
+        "large bung 48",
+        "small bung 48",
+        "stencil 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "bottom head",
+          "bottom chime",
+          "body",
+          "lower hoop",
+          "upper hoop",
+          "top chime",
+          "top head",
+          "large bung",
+          "small bung",
+          "stencil"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "points": 12,
+        "dragged": 12,
+        "follows": 0,
+        "fixed": [],
+        "curves": [],
+        "curveMax": {},
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "bottom chime bottom: hoop stand-out, chime stand-out, diameter",
+          "bottom chime top: hoop stand-out, chime height, chime stand-out, diameter",
+          "body bottom: hoop stand-out, chime height, diameter",
+          "lower hoop bottom: hoop stand-out, hoop rise, diameter, hoop band",
+          "lower hoop peak: hoop rise, diameter",
+          "lower hoop top: hoop stand-out, hoop rise, diameter, hoop band",
+          "upper hoop bottom: hoop stand-out, height, hoop rise, diameter, hoop band",
+          "upper hoop peak: height, hoop rise, diameter",
+          "upper hoop top: hoop stand-out, height, hoop rise, diameter, hoop band",
+          "body top: hoop stand-out, chime height, height, diameter",
+          "top chime bottom: hoop stand-out, chime height, height, chime stand-out, diameter",
+          "top chime top: hoop stand-out, height, chime stand-out, diameter"
+        ],
+        "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 6,
+            "what": "the drum drops from 16 sides to 12, the medium class's lowest (the bungs follow)",
+            "triangles": 384,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "stencil on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 512,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "stencil on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 1,
+            "skip": [],
+            "rule": 2,
+            "what": "each hoop gets a ring each side of its peak",
+            "triangles": 640,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "stencil on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 3,
+        "under": 0,
+        "over": 0,
+        "skipped": [],
+        "lowest": 384,
+        "highest": 640,
+        "asBuilt": 512,
+        "order": true,
+        "pass": true
+      }
+    },
+    {
+      "variant": "open head",
+      "state": "sealed",
+      "material": "steel",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 528,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "steel"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 3.923
+      },
+      "front": {
+        "x": 0,
+        "z": 286.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "diameter",
+            "want": 595,
+            "corners": 595,
+            "flats": 583.57,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 875.84,
+            "got": 875.84,
+            "pass": true,
+            "part": "top"
+          },
+          {
+            "name": "hoop stand-out",
+            "want": 11,
+            "got": 11,
+            "pass": true,
+            "part": "hoops"
+          },
+          {
+            "name": "hoop band",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "lower hoop"
+          },
+          {
+            "name": "hoop rise",
+            "want": 291.65472000000005,
+            "got": 291.65,
+            "pass": true,
+            "part": "lower hoop"
+          },
+          {
+            "name": "chime stand-out",
+            "want": 6.050000000000001,
+            "got": 6.05,
+            "pass": true,
+            "part": "bottom chime"
+          },
+          {
+            "name": "chime height",
+            "want": 13,
+            "got": 13,
+            "pass": true,
+            "part": "bottom chime"
+          },
+          {
+            "name": "head recess",
+            "want": 16,
+            "got": 16,
+            "pass": true,
+            "part": "bottom head"
+          },
+          {
+            "name": "ring stand-out",
+            "want": 17,
+            "got": 17,
+            "pass": true,
+            "part": "clamp ring's corners less the body's"
+          },
+          {
+            "name": "ring height",
+            "want": 32,
+            "got": 32,
+            "pass": true,
+            "part": "clamp ring"
+          },
+          {
+            "name": "lid below ring",
+            "want": 10,
+            "got": 10,
+            "pass": true,
+            "part": "lid"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "bottom head 16",
+        "bottom chime 128",
+        "body 96",
+        "lower hoop 64",
+        "upper hoop 64",
+        "clamp ring 128",
+        "lid 16",
+        "lever 16",
+        "stencil 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "bottom head",
+          "bottom chime",
+          "body",
+          "lower hoop",
+          "upper hoop",
+          "clamp ring",
+          "lid",
+          "stencil"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "points": 12,
+        "dragged": 12,
+        "follows": 0,
+        "fixed": [],
+        "curves": [],
+        "curveMax": {},
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "bottom chime bottom: hoop stand-out, chime stand-out, diameter",
+          "bottom chime top: hoop stand-out, chime height, chime stand-out, diameter",
+          "body bottom: hoop stand-out, chime height, diameter",
+          "lower hoop bottom: hoop stand-out, hoop rise, diameter, hoop band",
+          "lower hoop peak: hoop rise, diameter",
+          "lower hoop top: hoop stand-out, hoop rise, diameter, hoop band",
+          "upper hoop bottom: hoop stand-out, height, hoop rise, diameter, hoop band",
+          "upper hoop peak: height, hoop rise, diameter",
+          "upper hoop top: hoop stand-out, height, hoop rise, diameter, hoop band",
+          "body top: hoop stand-out, ring height (no range), height, diameter",
+          "clamp ring bottom: hoop stand-out, ring stand-out (no range), ring height (no range), height, diameter",
+          "clamp ring top: hoop stand-out, ring stand-out (no range), height, diameter"
+        ],
+        "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 6,
+            "what": "the drum drops from 16 sides to 12, the medium class's lowest (the bungs follow)",
+            "triangles": 400,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "stencil on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 528,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "stencil on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 1,
+            "skip": [],
+            "rule": 2,
+            "what": "each hoop gets a ring each side of its peak",
+            "triangles": 656,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "stencil on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 3,
+        "under": 0,
+        "over": 0,
+        "skipped": [],
+        "lowest": 400,
+        "highest": 656,
+        "asBuilt": 528,
+        "order": true,
+        "pass": true
+      }
+    },
+    {
+      "variant": "open head",
+      "state": "opened",
+      "material": "steel",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 512,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "steel"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 286.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "diameter",
+            "want": 595,
+            "corners": 595,
+            "flats": 583.57,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 875.84,
+            "got": 875.84,
+            "pass": true,
+            "part": "the curl's top plus 6 mm (the clamp ring's top, off)"
+          },
+          {
+            "name": "hoop stand-out",
+            "want": 11,
+            "got": 11,
+            "pass": true,
+            "part": "hoops"
+          },
+          {
+            "name": "hoop band",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "lower hoop"
+          },
+          {
+            "name": "hoop rise",
+            "want": 291.65472000000005,
+            "got": 291.65,
+            "pass": true,
+            "part": "lower hoop"
+          },
+          {
+            "name": "chime stand-out",
+            "want": 6.050000000000001,
+            "got": 6.05,
+            "pass": true,
+            "part": "bottom chime"
+          },
+          {
+            "name": "chime height",
+            "want": 13,
+            "got": 13,
+            "pass": true,
+            "part": "bottom chime"
+          },
+          {
+            "name": "head recess",
+            "want": 16,
+            "got": 16,
+            "pass": true,
+            "part": "bottom head"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "bottom head 16",
+        "bottom chime 128",
+        "body 96",
+        "lower hoop 64",
+        "upper hoop 64",
+        "curl 96",
+        "inside wall 32",
+        "inside floor 16",
+        "stencil 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "bottom head",
+          "bottom chime",
+          "body",
+          "lower hoop",
+          "upper hoop",
+          "curl",
+          "stencil"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "points": 12,
+        "dragged": 12,
+        "follows": 0,
+        "fixed": [],
+        "curves": [],
+        "curveMax": {},
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "bottom chime bottom: hoop stand-out, chime stand-out, diameter",
+          "bottom chime top: hoop stand-out, chime height, chime stand-out, diameter",
+          "body bottom: hoop stand-out, chime height, diameter",
+          "lower hoop bottom: hoop stand-out, hoop rise, diameter, hoop band",
+          "lower hoop peak: hoop rise, diameter",
+          "lower hoop top: hoop stand-out, hoop rise, diameter, hoop band",
+          "upper hoop bottom: hoop stand-out, height, hoop rise, diameter, hoop band",
+          "upper hoop peak: height, hoop rise, diameter",
+          "upper hoop top: hoop stand-out, height, hoop rise, diameter, hoop band",
+          "body top: hoop stand-out, chime height, height, diameter",
+          "curl bottom: hoop stand-out, chime height, height, chime stand-out, diameter",
+          "curl top: hoop stand-out, height, chime stand-out, diameter"
+        ],
+        "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 6,
+            "what": "the drum drops from 16 sides to 12, the medium class's lowest (the bungs follow)",
+            "triangles": 384,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "stencil on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 512,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "stencil on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 1,
+            "skip": [],
+            "rule": 2,
+            "what": "each hoop gets a ring each side of its peak",
+            "triangles": 640,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "stencil on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 3,
+        "under": 0,
+        "over": 0,
+        "skipped": [],
+        "lowest": 384,
+        "highest": 640,
+        "asBuilt": 512,
+        "order": true,
+        "pass": true
+      }
+    },
+    {
+      "variant": "30 gallon",
+      "state": "whole",
+      "material": "steel",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 512,
+      "closure": {
+        "triangles": 96,
+        "top": 100,
+        "pass": true
+      },
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "steel"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 227,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "diameter",
+            "want": 476,
+            "corners": 476,
+            "flats": 466.85,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "height",
+            "want": 749.224,
+            "got": 749.22,
+            "pass": true,
+            "part": "top"
+          },
+          {
+            "name": "hoop stand-out",
+            "want": 11,
+            "got": 11,
+            "pass": true,
+            "part": "hoops"
+          },
+          {
+            "name": "hoop band",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "lower hoop"
+          },
+          {
+            "name": "hoop rise",
+            "want": 249.49159200000003,
+            "got": 249.49,
+            "pass": true,
+            "part": "lower hoop"
+          },
+          {
+            "name": "chime stand-out",
+            "want": 6.050000000000001,
+            "got": 6.05,
+            "pass": true,
+            "part": "bottom chime"
+          },
+          {
+            "name": "chime height",
+            "want": 13,
+            "got": 13,
+            "pass": true,
+            "part": "bottom chime"
+          },
+          {
+            "name": "head recess",
+            "want": 16,
+            "got": 16,
+            "pass": true,
+            "part": "top head"
+          },
+          {
+            "name": "head recess, bottom",
+            "info": "bottom head"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "bottom head 16",
+        "bottom chime 128",
+        "body 96",
+        "lower hoop 64",
+        "upper hoop 64",
+        "top chime 128",
+        "top head 16",
+        "large bung 48",
+        "small bung 48",
+        "stencil 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "bottom head",
+          "bottom chime",
+          "body",
+          "lower hoop",
+          "upper hoop",
+          "top chime",
+          "top head",
+          "large bung",
+          "small bung",
+          "stencil"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "points": 12,
+        "dragged": 12,
+        "follows": 0,
+        "fixed": [],
+        "curves": [],
+        "curveMax": {},
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "bottom chime bottom: hoop stand-out, chime stand-out, diameter",
+          "bottom chime top: hoop stand-out, chime height, chime stand-out, diameter",
+          "body bottom: hoop stand-out, chime height, diameter",
+          "lower hoop bottom: hoop stand-out, hoop rise, diameter, hoop band",
+          "lower hoop peak: hoop rise, diameter",
+          "lower hoop top: hoop stand-out, hoop rise, diameter, hoop band",
+          "upper hoop bottom: hoop stand-out, height (no range), hoop rise, diameter, hoop band",
+          "upper hoop peak: height (no range), hoop rise, diameter",
+          "upper hoop top: hoop stand-out, height (no range), hoop rise, diameter, hoop band",
+          "body top: hoop stand-out, chime height, height (no range), diameter",
+          "top chime bottom: hoop stand-out, chime height, height (no range), chime stand-out, diameter",
+          "top chime top: hoop stand-out, height (no range), chime stand-out, diameter"
+        ],
+        "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 6,
+            "what": "the drum drops from 16 sides to 12, the medium class's lowest (the bungs follow)",
+            "triangles": 384,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "stencil on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 512,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "stencil on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 1,
+            "skip": [],
+            "rule": 2,
+            "what": "each hoop gets a ring each side of its peak",
+            "triangles": 640,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "stencil on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 3,
+        "under": 0,
+        "over": 0,
+        "skipped": [],
+        "lowest": 384,
+        "highest": 640,
+        "asBuilt": 512,
+        "order": true,
+        "pass": true
+      }
+    }
+  ],
+  "damaged": [
+    {
+      "damage": "dented",
+      "variant": "55 gallon",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 1760,
+      "closure": {
+        "triangles": 96,
+        "top": 100,
+        "pass": true
+      },
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "bottom head",
+          "bottom chime",
+          "body",
+          "lower hoop",
+          "upper hoop",
+          "top chime",
+          "top head",
+          "large bung",
+          "small bung"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 9801,
+        "onlyWhole": 0,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "dented",
+      "variant": "open head",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 1776,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "bottom head",
+          "bottom chime",
+          "body",
+          "lower hoop",
+          "upper hoop",
+          "clamp ring",
+          "lid"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 9876,
+        "onlyWhole": 1654,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "dented",
+      "variant": "30 gallon",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 1760,
+      "closure": {
+        "triangles": 96,
+        "top": 100,
+        "pass": true
+      },
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "bottom head",
+          "bottom chime",
+          "body",
+          "lower hoop",
+          "upper hoop",
+          "top chime",
+          "top head",
+          "large bung",
+          "small bung"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 9801,
+        "onlyWhole": 0,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "crushed from the side",
+      "variant": "55 gallon",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 800,
+      "closure": {
+        "triangles": 96,
+        "top": 100,
+        "pass": true
+      },
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "bottom head",
+          "bottom chime",
+          "body",
+          "lower hoop",
+          "upper hoop",
+          "top chime",
+          "top head",
+          "large bung",
+          "small bung"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 9801,
+        "onlyWhole": 0,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "crushed from the side",
+      "variant": "open head",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 848,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "bottom head",
+          "bottom chime",
+          "body",
+          "lower hoop",
+          "upper hoop",
+          "clamp ring",
+          "lid"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 9876,
+        "onlyWhole": 1654,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "crushed from the side",
+      "variant": "30 gallon",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 800,
+      "closure": {
+        "triangles": 96,
+        "top": 100,
+        "pass": true
+      },
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "bottom head",
+          "bottom chime",
+          "body",
+          "lower hoop",
+          "upper hoop",
+          "top chime",
+          "top head",
+          "large bung",
+          "small bung"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 9801,
+        "onlyWhole": 0,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "flattened",
+      "variant": "55 gallon",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 992,
+      "closure": {
+        "triangles": 96,
+        "top": 100,
+        "pass": true
+      },
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "bottom head",
+          "bottom chime",
+          "body",
+          "lower hoop",
+          "upper hoop",
+          "top chime",
+          "top head",
+          "large bung",
+          "small bung"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 9801,
+        "onlyWhole": 0,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "flattened",
+      "variant": "open head",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 960,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "bottom head",
+          "bottom chime",
+          "body",
+          "lower hoop",
+          "upper hoop",
+          "curl"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 10220,
+        "onlyWhole": 1310,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "flattened",
+      "variant": "30 gallon",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 928,
+      "closure": {
+        "triangles": 96,
+        "top": 100,
+        "pass": true
+      },
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "bottom head",
+          "bottom chime",
+          "body",
+          "lower hoop",
+          "upper hoop",
+          "top chime",
+          "top head",
+          "large bung",
+          "small bung"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 9801,
+        "onlyWhole": 0,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "burned",
+      "variant": "55 gallon",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 576,
+      "closure": {
+        "triangles": 96,
+        "top": 100,
+        "pass": true
+      },
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "bottom head",
+          "bottom chime",
+          "body",
+          "lower hoop",
+          "upper hoop",
+          "top chime",
+          "top head",
+          "large bung",
+          "small bung"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 9801,
+        "onlyWhole": 0,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "burned",
+      "variant": "open head",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 528,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "bottom head",
+          "bottom chime",
+          "body",
+          "lower hoop",
+          "upper hoop",
+          "clamp ring",
+          "lid"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 9876,
+        "onlyWhole": 1654,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "burned",
+      "variant": "30 gallon",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 576,
+      "closure": {
+        "triangles": 96,
+        "top": 100,
+        "pass": true
+      },
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "bottom head",
+          "bottom chime",
+          "body",
+          "lower hoop",
+          "upper hoop",
+          "top chime",
+          "top head",
+          "large bung",
+          "small bung"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 9801,
+        "onlyWhole": 0,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "rusted through",
+      "variant": "55 gallon",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 1414,
+      "closure": {
+        "triangles": 96,
+        "top": 100,
+        "pass": true
+      },
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "bottom head",
+          "bottom chime",
+          "body",
+          "lower hoop",
+          "upper hoop",
+          "top chime",
+          "top head",
+          "large bung",
+          "small bung"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 9712,
+        "onlyWhole": 89,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 117
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "rusted through",
+      "variant": "open head",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 1430,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "bottom head",
+          "bottom chime",
+          "body",
+          "lower hoop",
+          "upper hoop",
+          "clamp ring",
+          "lid"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 9787,
+        "onlyWhole": 1743,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 117
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "rusted through",
+      "variant": "30 gallon",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 1474,
+      "closure": {
+        "triangles": 96,
+        "top": 100,
+        "pass": true
+      },
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "bottom head",
+          "bottom chime",
+          "body",
+          "lower hoop",
+          "upper hoop",
+          "top chime",
+          "top head",
+          "large bung",
+          "small bung"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 9675,
+        "onlyWhole": 126,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 117
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "shot",
+      "variant": "55 gallon",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 1550,
+      "closure": {
+        "triangles": 96,
+        "top": 100,
+        "pass": true
+      },
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "bottom head",
+          "bottom chime",
+          "body",
+          "lower hoop",
+          "upper hoop",
+          "top chime",
+          "top head",
+          "large bung",
+          "small bung"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 9776,
+        "onlyWhole": 25,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 117
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "shot",
+      "variant": "open head",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 1566,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "bottom head",
+          "bottom chime",
+          "body",
+          "lower hoop",
+          "upper hoop",
+          "clamp ring",
+          "lid"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 9851,
+        "onlyWhole": 1679,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 117
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "shot",
+      "variant": "30 gallon",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 1532,
+      "closure": {
+        "triangles": 96,
+        "top": 100,
+        "pass": true
+      },
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "bottom head",
+          "bottom chime",
+          "body",
+          "lower hoop",
+          "upper hoop",
+          "top chime",
+          "top head",
+          "large bung",
+          "small bung"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 9765,
+        "onlyWhole": 36,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 117
+      },
+      "layoutPass": true
+    }
+  ],
+  "ranges": {
+    "tested": 256,
+    "broken": 0,
+    "examples": []
+  },
+  "views": {
+    "sheet": {
+      "models": 4
+    },
+    "sheetDamaged": {
+      "models": 3
+    },
+    "ends": {
+      "models": 16
+    },
+    "near": {
+      "pixelsTall": 534.7,
+      "distance": 2,
+      "judgedAt": 2
+    },
+    "far": {
+      "pixelsTall": 106.6,
+      "distance": 10,
+      "judgedAt": 2
+    }
+  },
+  "errors": []
+}

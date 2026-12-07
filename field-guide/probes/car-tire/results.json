@@ -131,10 +131,11 @@
           {
             "name": "hole diameter",
             "want": 406.40000000000003,
-            "corners": 406.4,
-            "flats": 402.92,
-            "passCorners": true,
-            "passFlats": false
+            "corners": 409.91,
+            "flats": 406.4,
+            "at": "flats",
+            "passFlats": true,
+            "pass": true
           },
           {
             "name": "section width",
@@ -234,10 +235,11 @@
           {
             "name": "hole diameter",
             "want": 407.4,
-            "corners": 407.4,
-            "flats": 403.91,
-            "passCorners": true,
-            "passFlats": false
+            "corners": 410.92,
+            "flats": 407.4,
+            "at": "flats",
+            "passFlats": true,
+            "pass": true
           },
           {
             "name": "section width",
@@ -337,10 +339,11 @@
           {
             "name": "hole diameter",
             "want": 408.17,
-            "corners": 408.17,
-            "flats": 404.68,
-            "passCorners": true,
-            "passFlats": false
+            "corners": 411.69,
+            "flats": 408.17,
+            "at": "flats",
+            "passFlats": true,
+            "pass": true
           },
           {
             "name": "section width",
@@ -396,15 +399,16 @@
       }
     }
   ],
+  "notOffered": [],
   "spec": {
     "file": "library/docs/specs/car-tire.md",
-    "status": "draft 0.2, 2026-12-07",
+    "status": "draft 0.3, 2026-12-07",
     "specCommit": "",
-    "head": "253aa54",
+    "head": "499a09b",
     "specSaved": false,
     "sharedSaved": {
       "library/docs/shared-lists.md": false,
-      "library/docs/builder-notes.md": true,
+      "library/docs/builder-notes.md": false,
       "library/docs/map.md": false,
       "library/docs/specs/template.md": false
     }
@@ -453,10 +457,11 @@
           {
             "name": "hole diameter",
             "want": 406.40000000000003,
-            "corners": 406.4,
-            "flats": 402.92,
-            "passCorners": true,
-            "passFlats": false
+            "corners": 409.91,
+            "flats": 406.4,
+            "at": "flats",
+            "passFlats": true,
+            "pass": true
           },
           {
             "name": "section width",
@@ -531,18 +536,18 @@
         "same": true,
         "lost": [],
         "list": [
-          "bottom bead toe: section width, hole diameter, bead width",
-          "bottom bead heel: section width, hole diameter, bead width",
+          "bottom bead toe: hole diameter, section width, bead width",
+          "bottom bead heel: hole diameter, section width, bead width",
           "lower sidewall curve: hole diameter, outer diameter, bead width, section width",
-          "lower bulge: outer diameter, hole diameter",
+          "lower bulge: hole diameter, outer diameter",
           "lower shoulder: outer diameter, section width, tread width, hole diameter",
           "tread lower edge: outer diameter, section width, tread width",
           "tread upper edge: outer diameter, section width, tread width",
           "upper shoulder: section width, outer diameter, tread width, hole diameter",
-          "upper bulge: section width, outer diameter, hole diameter",
+          "upper bulge: section width, hole diameter, outer diameter",
           "upper sidewall curve: section width, hole diameter, outer diameter, bead width",
-          "top bead heel: section width, hole diameter, bead width",
-          "top bead toe: section width, hole diameter, bead width"
+          "top bead heel: hole diameter, section width, bead width",
+          "top bead toe: hole diameter, section width, bead width"
         ],
         "pass": true
       },
@@ -733,10 +738,11 @@
           {
             "name": "hole diameter",
             "want": 428.24,
-            "corners": 428.24,
-            "flats": 424.58,
-            "passCorners": true,
-            "passFlats": false
+            "corners": 431.94,
+            "flats": 428.24,
+            "at": "flats",
+            "passFlats": true,
+            "pass": true
           },
           {
             "name": "section width",
@@ -811,18 +817,18 @@
         "same": true,
         "lost": [],
         "list": [
-          "bottom bead toe: section width, hole diameter, bead width",
-          "bottom bead heel: section width, hole diameter, bead width",
+          "bottom bead toe: hole diameter, section width, bead width",
+          "bottom bead heel: hole diameter, section width, bead width",
           "lower sidewall curve: hole diameter, outer diameter, section width, bead width",
-          "lower bulge: outer diameter, hole diameter",
+          "lower bulge: hole diameter, outer diameter",
           "lower shoulder: outer diameter, section width, tread width, hole diameter",
           "tread lower edge: outer diameter, section width, tread width",
           "tread upper edge: outer diameter, section width, tread width",
           "upper shoulder: section width, outer diameter, tread width, hole diameter",
-          "upper bulge: section width, outer diameter, hole diameter",
+          "upper bulge: section width, hole diameter, outer diameter",
           "upper sidewall curve: section width, hole diameter, outer diameter, bead width",
-          "top bead heel: section width, hole diameter, bead width",
-          "top bead toe: section width, hole diameter, bead width"
+          "top bead heel: hole diameter, section width, bead width",
+          "top bead toe: hole diameter, section width, bead width"
         ],
         "pass": true
       },
@@ -1013,10 +1019,11 @@
           {
             "name": "hole diameter",
             "want": 408.17,
-            "corners": 408.17,
-            "flats": 404.68,
-            "passCorners": true,
-            "passFlats": false
+            "corners": 411.69,
+            "flats": 408.17,
+            "at": "flats",
+            "passFlats": true,
+            "pass": true
           },
           {
             "name": "section width",
@@ -1091,18 +1098,18 @@
         "same": true,
         "lost": [],
         "list": [
-          "bottom bead toe: section width, hole diameter, bead width",
-          "bottom bead heel: section width, hole diameter, bead width",
+          "bottom bead toe: hole diameter, section width, bead width",
+          "bottom bead heel: hole diameter, section width, bead width",
           "lower sidewall curve: hole diameter, outer diameter, bead width, section width",
-          "lower bulge: outer diameter, hole diameter",
+          "lower bulge: hole diameter, outer diameter",
           "lower shoulder: outer diameter, section width, tread width, hole diameter",
           "tread lower edge: outer diameter, section width, tread width",
           "tread upper edge: outer diameter, section width, tread width",
           "upper shoulder: section width, outer diameter, tread width, hole diameter",
-          "upper bulge: section width, outer diameter, hole diameter",
+          "upper bulge: section width, hole diameter, outer diameter",
           "upper sidewall curve: section width, hole diameter, outer diameter, bead width",
-          "top bead heel: section width, hole diameter, bead width",
-          "top bead toe: section width, hole diameter, bead width"
+          "top bead heel: hole diameter, section width, bead width",
+          "top bead toe: hole diameter, section width, bead width"
         ],
         "pass": true
       },
@@ -1293,10 +1300,11 @@
           {
             "name": "hole diameter",
             "want": 407.4,
-            "corners": 407.4,
-            "flats": 403.91,
-            "passCorners": true,
-            "passFlats": false
+            "corners": 410.92,
+            "flats": 407.4,
+            "at": "flats",
+            "passFlats": true,
+            "pass": true
           },
           {
             "name": "section width",
@@ -1371,18 +1379,18 @@
         "same": true,
         "lost": [],
         "list": [
-          "bottom bead toe: section width, hole diameter, bead width",
-          "bottom bead heel: section width, hole diameter, bead width",
+          "bottom bead toe: hole diameter, section width, bead width",
+          "bottom bead heel: hole diameter, section width, bead width",
           "lower sidewall curve: hole diameter, outer diameter, section width, bead width",
-          "lower bulge: outer diameter, hole diameter",
+          "lower bulge: hole diameter, outer diameter",
           "lower shoulder: outer diameter, section width, tread width, hole diameter",
           "tread lower edge: outer diameter, section width, tread width",
           "tread upper edge: outer diameter, section width, tread width",
           "upper shoulder: section width, outer diameter, tread width, hole diameter",
-          "upper bulge: section width, outer diameter, hole diameter",
+          "upper bulge: section width, hole diameter, outer diameter",
           "upper sidewall curve: section width, hole diameter, outer diameter, bead width",
-          "top bead heel: section width, hole diameter, bead width",
-          "top bead toe: section width, hole diameter, bead width"
+          "top bead heel: hole diameter, section width, bead width",
+          "top bead toe: hole diameter, section width, bead width"
         ],
         "pass": true
       },
@@ -1573,10 +1581,11 @@
           {
             "name": "hole diameter",
             "want": 357.24,
-            "corners": 357.24,
-            "flats": 354.18,
-            "passCorners": true,
-            "passFlats": false
+            "corners": 360.32,
+            "flats": 357.24,
+            "at": "flats",
+            "passFlats": true,
+            "pass": true
           },
           {
             "name": "section width",
@@ -1652,16 +1661,16 @@
         "lost": [],
         "list": [
           "bottom bead toe: hole diameter, bead width, section width",
-          "bottom bead heel: section width, hole diameter, bead width",
+          "bottom bead heel: hole diameter, section width, bead width",
           "lower sidewall curve: hole diameter, outer diameter, section width, bead width",
-          "lower bulge: outer diameter, hole diameter",
+          "lower bulge: hole diameter, outer diameter",
           "lower shoulder: outer diameter, section width, tread width, hole diameter",
           "tread lower edge: outer diameter, section width, tread width",
           "tread upper edge: outer diameter, section width, tread width",
           "upper shoulder: section width, outer diameter, tread width, hole diameter",
-          "upper bulge: section width, outer diameter, hole diameter",
+          "upper bulge: section width, hole diameter, outer diameter",
           "upper sidewall curve: section width, hole diameter, outer diameter, bead width",
-          "top bead heel: section width, hole diameter, bead width",
+          "top bead heel: hole diameter, section width, bead width",
           "top bead toe: hole diameter, section width, bead width"
         ],
         "pass": true
@@ -1993,15 +2002,13 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 912,
+      "triangles": 686,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
           "beads",
-          "body",
           "tread",
-          "inner liner",
-          "sidewall lettering"
+          "body"
         ],
         "unknown": [],
         "linkedOnly": [],
@@ -2009,10 +2016,10 @@
         "pass": true
       },
       "layout": {
-        "both": 12860,
-        "onlyWhole": 42,
+        "both": 7538,
+        "onlyWhole": 5364,
         "onlyDamaged": 0,
-        "inBrokenSpot": 220
+        "inBrokenSpot": 81
       },
       "layoutPass": true
     },
@@ -2027,15 +2034,13 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 912,
+      "triangles": 686,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
           "beads",
-          "body",
           "tread",
-          "inner liner",
-          "sidewall lettering"
+          "body"
         ],
         "unknown": [],
         "linkedOnly": [],
@@ -2043,10 +2048,10 @@
         "pass": true
       },
       "layout": {
-        "both": 12860,
-        "onlyWhole": 42,
+        "both": 7592,
+        "onlyWhole": 5310,
         "onlyDamaged": 0,
-        "inBrokenSpot": 220
+        "inBrokenSpot": 81
       },
       "layoutPass": true
     },
@@ -2061,15 +2066,13 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 912,
+      "triangles": 686,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
           "beads",
-          "body",
           "tread",
-          "inner liner",
-          "sidewall lettering"
+          "body"
         ],
         "unknown": [],
         "linkedOnly": [],
@@ -2077,10 +2080,10 @@
         "pass": true
       },
       "layout": {
-        "both": 12860,
-        "onlyWhole": 42,
+        "both": 7592,
+        "onlyWhole": 5310,
         "onlyDamaged": 0,
-        "inBrokenSpot": 220
+        "inBrokenSpot": 81
       },
       "layoutPass": true
     },
@@ -2095,15 +2098,13 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 912,
+      "triangles": 686,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
           "beads",
-          "body",
           "tread",
-          "inner liner",
-          "sidewall lettering"
+          "body"
         ],
         "unknown": [],
         "linkedOnly": [],
@@ -2111,10 +2112,10 @@
         "pass": true
       },
       "layout": {
-        "both": 12860,
-        "onlyWhole": 42,
+        "both": 7484,
+        "onlyWhole": 5418,
         "onlyDamaged": 0,
-        "inBrokenSpot": 220
+        "inBrokenSpot": 81
       },
       "layoutPass": true
     },
@@ -2129,15 +2130,13 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 912,
+      "triangles": 686,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
           "beads",
-          "body",
           "tread",
-          "inner liner",
-          "sidewall lettering"
+          "body"
         ],
         "unknown": [],
         "linkedOnly": [],
@@ -2145,10 +2144,10 @@
         "pass": true
       },
       "layout": {
-        "both": 12860,
-        "onlyWhole": 42,
+        "both": 7538,
+        "onlyWhole": 5364,
         "onlyDamaged": 0,
-        "inBrokenSpot": 220
+        "inBrokenSpot": 81
       },
       "layoutPass": true
     }

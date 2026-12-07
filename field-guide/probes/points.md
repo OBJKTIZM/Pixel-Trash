@@ -100,3 +100,9 @@ Six probes were re-probed on their current drafts. What changed for points and n
 - **The car tire** marks the spec's 12 rings, all draggable, with 4 curve middles (each sidewall and each shoulder).
 - **The office chair** marks 26 points on the task chair, 28 on the executive and 30 on the mesh back: the legs, column, spine, arms and the mesh frame's corners. All draggable. Every point also moves with the base diameter and leg width, because the pivot is the middle of the wheels.
 - **The wood pallet and pizza box** have none: neither the boards recipe nor a folded sheet names points ("none (recipe)"). The pallet suggests stringer ends, notch edges and deck edges as candidates.
+
+## Wave 1 on draft 0.3, and the oil drum and shopping bag (2026-12-07)
+
+- **The oil drum** marks its 12 named rings, all draggable. On the open head, the clamp ring (sealed) or the curl (opened) takes the top chime's two rings.
+- **The car tire and office chair** are as before. The chair's points no longer include the crown's or the curved back's, which draft 0.3 took out.
+- **The shopping bag, pizza box and pallet** have none ("none (recipe)").

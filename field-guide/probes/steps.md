@@ -227,3 +227,28 @@ New in the ladders:
 2. **Boards splinters are a big step:** +420 triangles on the GMA, against +56 for the bevel.
 3. **A chair near the top can go up only with its smallest step.** Three of the chair's four up steps pass 1,500 and are skipped; only the knob to 12 sides fits.
 4. **Loop arms with a metal base pass 1,500** on the executive and task chair (1,508 to 1,524). The runner builds each pick on one variant only, so the check doesn't see it.
+
+## Wave 1 on draft 0.3, and the oil drum and shopping bag (2026-12-07)
+
+Quick checks of the first wave's four specs at draft 0.3, and first probes of the oil drum and plastic shopping bag (draft 0.2). Each report has its own section or is new.
+
+| Probe | Down | As built | Up |
+|---|---|---|---|
+| Pizza box, 14 inch shut | none | **82** *under* | none |
+| Car tire (every variant) | 336, 448, 560, 672 | **864** | 1056, 1248 |
+| Wood pallet, GMA | 266 *under*, 314, 362, 410 | **420** | 468, 524, 944 |
+| Wood pallet, EUR | 238 *under* | **244** *under* | 292 *under*, 592 |
+| Office chair, task chair | 1000, 1104, 1240, 1288 | **1324** | 1484, 1652 *skipped*, 1612 *skipped*, 1496 |
+| Oil drum, 55 gallon | 384 | **512** | 640 |
+| Shopping bag, filled | 126, 148 | **180** | 232, 296, 304 *skipped* |
+
+What changed in the ladders:
+- **An outline cut stays modeled** (builder notes, proposed). The pizza box has no step left, so its steps check passes. The pallet's notches keep their cut at every step.
+- **Rule 5 on a hollow corner.** The pallet's notch corners are now rounded, in three pieces as built, and step four, two, one bevel, hard. Going down, the fewer pieces sit just outside the round, which fills the corner in a little more at each step (pallet guess 19).
+- **Plain slab cushions** freed about 50 triangles on the chair, so its step to 16 sides now fits on the task chair.
+- **The oil drum's ladder is short:** everything is named or a must-have, and it is already at the class's top of 16 sides.
+
+**What this round found for the rule:**
+1. **How many pieces a small round takes as built**, like the pallet's notch corners, isn't said anywhere.
+2. **A closure that follows its object's sides can pass 100.** The drum's two bungs, as closures, are 96 at 16 sides and 120 at 20, the count the drum's probe recommends.
+3. **Neither the tire nor the drum reads round at 16 sides at 2 m:** the tire keeps its 24 by exception, and the drum's probe recommends 20.

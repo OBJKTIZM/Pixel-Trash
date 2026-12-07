@@ -5,66 +5,66 @@
         {
           "sides": 12,
           "triangles": 432,
-          "radiusPx": 151.48,
-          "swingPx": 5.91,
-          "sdPx": 1.569
+          "radiusPx": 151.44,
+          "swingPx": 5.96,
+          "sdPx": 1.571
         },
         {
           "sides": 16,
           "triangles": 576,
-          "radiusPx": 153,
-          "swingPx": 3.61,
-          "sdPx": 0.886
+          "radiusPx": 152.96,
+          "swingPx": 3.78,
+          "sdPx": 0.922
         },
         {
           "sides": 20,
           "triangles": 720,
-          "radiusPx": 153.7,
-          "swingPx": 2.67,
-          "sdPx": 0.62
+          "radiusPx": 153.68,
+          "swingPx": 2.78,
+          "sdPx": 0.646
         },
         {
           "sides": 24,
           "triangles": 864,
-          "radiusPx": 154.06,
-          "swingPx": 2.34,
-          "sdPx": 0.481
+          "radiusPx": 154.05,
+          "swingPx": 2.38,
+          "sdPx": 0.497
         },
         {
           "sides": 96,
           "triangles": 3456,
-          "radiusPx": 154.86,
-          "swingPx": 1.96,
-          "sdPx": 0.373
+          "radiusPx": 154.88,
+          "swingPx": 1.26,
+          "sdPx": 0.336
         }
       ],
       "1 m": [
         {
           "sides": 12,
           "triangles": 432,
-          "radiusPx": 316.66,
-          "swingPx": 11.58,
-          "sdPx": 3.259
+          "radiusPx": 316.69,
+          "swingPx": 11.51,
+          "sdPx": 3.256
         },
         {
           "sides": 16,
           "triangles": 576,
-          "radiusPx": 319.86,
-          "swingPx": 7.61,
+          "radiusPx": 319.88,
+          "swingPx": 7.62,
           "sdPx": 1.889
         },
         {
           "sides": 20,
           "triangles": 720,
-          "radiusPx": 321.36,
-          "swingPx": 4.61,
-          "sdPx": 1.185
+          "radiusPx": 321.37,
+          "swingPx": 4.62,
+          "sdPx": 1.186
         },
         {
           "sides": 24,
           "triangles": 864,
           "radiusPx": 322.16,
-          "swingPx": 3.39,
+          "swingPx": 3.38,
           "sdPx": 0.832
         },
         {
@@ -81,74 +81,74 @@
         {
           "sides": 12,
           "triangles": 432,
-          "radiusPx": 201.59,
+          "radiusPx": 201.54,
           "swingPx": 7.82,
-          "sdPx": 2.077
+          "sdPx": 2.054
         },
         {
           "sides": 16,
           "triangles": 576,
-          "radiusPx": 203.61,
-          "swingPx": 4.79,
-          "sdPx": 1.186
+          "radiusPx": 203.55,
+          "swingPx": 4.82,
+          "sdPx": 1.193
         },
         {
           "sides": 20,
           "triangles": 720,
-          "radiusPx": 204.53,
-          "swingPx": 3.62,
-          "sdPx": 0.803
+          "radiusPx": 204.46,
+          "swingPx": 3.67,
+          "sdPx": 0.825
         },
         {
           "sides": 24,
           "triangles": 864,
-          "radiusPx": 205.04,
-          "swingPx": 2.63,
-          "sdPx": 0.573
+          "radiusPx": 204.96,
+          "swingPx": 2.43,
+          "sdPx": 0.579
         },
         {
           "sides": 96,
           "triangles": 3456,
-          "radiusPx": 206.14,
-          "swingPx": 1.41,
-          "sdPx": 0.302
+          "radiusPx": 206.07,
+          "swingPx": 1.56,
+          "sdPx": 0.372
         }
       ],
       "1 m": [
         {
           "sides": 12,
           "triangles": 432,
-          "radiusPx": 427.86,
-          "swingPx": 14.71,
-          "sdPx": 4.224
+          "radiusPx": 427.87,
+          "swingPx": 14.41,
+          "sdPx": 4.238
         },
         {
           "sides": 16,
           "triangles": 576,
-          "radiusPx": 432.03,
-          "swingPx": 9.43,
-          "sdPx": 2.504
+          "radiusPx": 432.05,
+          "swingPx": 8.9,
+          "sdPx": 2.491
         },
         {
           "sides": 20,
           "triangles": 720,
-          "radiusPx": 434.07,
-          "swingPx": 6.83,
-          "sdPx": 1.652
+          "radiusPx": 434.08,
+          "swingPx": 6.18,
+          "sdPx": 1.62
         },
         {
           "sides": 24,
           "triangles": 864,
-          "radiusPx": 435.14,
-          "swingPx": 4.98,
-          "sdPx": 1.2
+          "radiusPx": 435.15,
+          "swingPx": 4.85,
+          "sdPx": 1.157
         },
         {
           "sides": 96,
           "triangles": 3456,
-          "radiusPx": 437.78,
-          "swingPx": 1.64,
-          "sdPx": 0.26
+          "radiusPx": 437.5,
+          "swingPx": 1.38,
+          "sdPx": 0.251
         }
       ]
     },
@@ -157,37 +157,37 @@
         {
           "sides": 12,
           "triangles": 432,
-          "radiusPx": 136.56,
-          "swingPx": 5.38,
-          "sdPx": 1.419
+          "radiusPx": 136.55,
+          "swingPx": 5.39,
+          "sdPx": 1.407
         },
         {
           "sides": 16,
           "triangles": 576,
           "radiusPx": 137.9,
-          "swingPx": 3.8,
-          "sdPx": 0.861
+          "swingPx": 3.48,
+          "sdPx": 0.827
         },
         {
           "sides": 20,
           "triangles": 720,
           "radiusPx": 138.53,
-          "swingPx": 2.66,
-          "sdPx": 0.597
+          "swingPx": 2.59,
+          "sdPx": 0.59
         },
         {
           "sides": 24,
           "triangles": 864,
-          "radiusPx": 138.9,
-          "swingPx": 2.19,
-          "sdPx": 0.478
+          "radiusPx": 138.89,
+          "swingPx": 2.14,
+          "sdPx": 0.47
         },
         {
           "sides": 96,
           "triangles": 3456,
-          "radiusPx": 139.64,
-          "swingPx": 1.43,
-          "sdPx": 0.334
+          "radiusPx": 139.63,
+          "swingPx": 1.28,
+          "sdPx": 0.338
         }
       ],
       "1 m": [
@@ -195,21 +195,21 @@
           "sides": 12,
           "triangles": 432,
           "radiusPx": 280.48,
-          "swingPx": 10.32,
-          "sdPx": 2.89
+          "swingPx": 10.31,
+          "sdPx": 2.887
         },
         {
           "sides": 16,
           "triangles": 576,
-          "radiusPx": 283.34,
-          "swingPx": 6.08,
-          "sdPx": 1.638
+          "radiusPx": 283.35,
+          "swingPx": 6.05,
+          "sdPx": 1.636
         },
         {
           "sides": 20,
           "triangles": 720,
           "radiusPx": 284.65,
-          "swingPx": 4.27,
+          "swingPx": 4.28,
           "sdPx": 1.07
         },
         {
@@ -217,7 +217,7 @@
           "triangles": 864,
           "radiusPx": 285.37,
           "swingPx": 3.18,
-          "sdPx": 0.763
+          "sdPx": 0.764
         },
         {
           "sides": 96,
@@ -228,5 +228,167 @@
         }
       ]
     }
-  }
+  },
+  "holeAtFlats": [
+    {
+      "variant": "passenger",
+      "sides": 12,
+      "want": 406.4,
+      "flats": 406.4,
+      "corners": 420.74,
+      "pass": true
+    },
+    {
+      "variant": "passenger",
+      "sides": 16,
+      "want": 406.4,
+      "flats": 406.4,
+      "corners": 414.36,
+      "pass": true
+    },
+    {
+      "variant": "passenger",
+      "sides": 20,
+      "want": 406.4,
+      "flats": 406.4,
+      "corners": 411.47,
+      "pass": true
+    },
+    {
+      "variant": "passenger",
+      "sides": 24,
+      "want": 406.4,
+      "flats": 406.4,
+      "corners": 409.91,
+      "pass": true
+    },
+    {
+      "variant": "suv and pickup",
+      "sides": 12,
+      "want": 428.24,
+      "flats": 428.24,
+      "corners": 443.35,
+      "pass": true
+    },
+    {
+      "variant": "suv and pickup",
+      "sides": 16,
+      "want": 428.24,
+      "flats": 428.24,
+      "corners": 436.63,
+      "pass": true
+    },
+    {
+      "variant": "suv and pickup",
+      "sides": 20,
+      "want": 428.24,
+      "flats": 428.24,
+      "corners": 433.58,
+      "pass": true
+    },
+    {
+      "variant": "suv and pickup",
+      "sides": 24,
+      "want": 428.24,
+      "flats": 428.24,
+      "corners": 431.94,
+      "pass": true
+    },
+    {
+      "variant": "light truck",
+      "sides": 12,
+      "want": 408.17,
+      "flats": 408.17,
+      "corners": 422.57,
+      "pass": true
+    },
+    {
+      "variant": "light truck",
+      "sides": 16,
+      "want": 408.17,
+      "flats": 408.17,
+      "corners": 416.17,
+      "pass": true
+    },
+    {
+      "variant": "light truck",
+      "sides": 20,
+      "want": 408.17,
+      "flats": 408.17,
+      "corners": 413.26,
+      "pass": true
+    },
+    {
+      "variant": "light truck",
+      "sides": 24,
+      "want": 408.17,
+      "flats": 408.17,
+      "corners": 411.69,
+      "pass": true
+    },
+    {
+      "variant": "space saver",
+      "sides": 12,
+      "want": 407.4,
+      "flats": 407.4,
+      "corners": 421.77,
+      "pass": true
+    },
+    {
+      "variant": "space saver",
+      "sides": 16,
+      "want": 407.4,
+      "flats": 407.4,
+      "corners": 415.38,
+      "pass": true
+    },
+    {
+      "variant": "space saver",
+      "sides": 20,
+      "want": 407.4,
+      "flats": 407.4,
+      "corners": 412.48,
+      "pass": true
+    },
+    {
+      "variant": "space saver",
+      "sides": 24,
+      "want": 407.4,
+      "flats": 407.4,
+      "corners": 410.92,
+      "pass": true
+    },
+    {
+      "variant": "bias ply",
+      "sides": 12,
+      "want": 357.24,
+      "flats": 357.24,
+      "corners": 369.84,
+      "pass": true
+    },
+    {
+      "variant": "bias ply",
+      "sides": 16,
+      "want": 357.24,
+      "flats": 357.24,
+      "corners": 364.24,
+      "pass": true
+    },
+    {
+      "variant": "bias ply",
+      "sides": 20,
+      "want": 357.24,
+      "flats": 357.24,
+      "corners": 361.69,
+      "pass": true
+    },
+    {
+      "variant": "bias ply",
+      "sides": 24,
+      "want": 357.24,
+      "flats": 357.24,
+      "corners": 360.32,
+      "pass": true
+    }
+  ]
 }

@@ -1,20 +1,19 @@
-// Probe: pizza box, first round. Builds every variant, state and three damages from spec.json, and measures them back.
-// Built only from the spec, the shared lists, the builder notes, the map and the folded sheet recipe page (mailer style).
+// Probe: pizza box, first round, then a quick check on draft 0.3. Builds every variant, state and three damages from
+// spec.json, and measures them back. Built only from the spec, the shared lists, the builder notes, the map and the folded
+// sheet recipe page (mailer style).
 // Each "guess N" is explained in the report.
 //
 // How it works: every piece of the mailer is laid out on the flat sheet first (recipe step 2), as a slab one board thick,
 // outside face up. The texture is that flat sheet (recipe step 6). Each state then moves every piece by one turn and shift
 // (recipe step 4): folded shut, lid open, or the whole sheet lying flat. Nothing stretches, so every piece keeps its size.
-import { THREE, mm, resolve, points, upright, nameParts, marker, detailAt } from "../tools/probe.js";
+import { THREE, mm, resolve, points, upright, nameParts, marker } from "../tools/probe.js";
 
 export const damages = ["flattened", "torn", "sagged"];   // the spec's three
 export const showcase = ["14 inch", "10 inch", "17 by 12 inch"];   // the default, the small one, the rectangular one
-// Triangle steps (builder notes). A box of flat panels has no rings, rounds or round parts, so the only step is rule 1: the thumb
-// notch, a fixed detail that isn't a must-have, moves into the texture. Going up there is nothing to add (guess 11).
-export const ladder = {
-  down: [{ rule: 1, what: "the thumb notch moves into the texture, printed dark on the front wall", set: { notch: "printed" } }],
-  up: [],
-};
+// Triangle steps (builder notes). A box of flat panels has no rings, rounds or round parts. The thumb notch was the only step
+// in the first round (rule 1, printed); the builder notes now keep a cut that shapes the outline modeled at every step, so
+// there is no step down, and nothing to add going up (guess 11). The model as built is the only step.
+export const ladder = { down: [], up: [] };
 
 // The texture, in UV terms (recipe step 6): the flat sheet's outside faces on the top half, the inside faces in the same order
 // under them, then one strip for the cut edges, one for the fold edges (guess 8), and a spot for broken edges.
@@ -23,12 +22,21 @@ const CUT_V = [0.034, 0.054], FOLD_V = [0.008, 0.028], STRIP_U = 0.004;
 const BROKEN = [0.8, 0.008, 0.996, 0.054];
 export const brokenSpot = BROKEN;
 
-const NOTCH_SIDES = 12;   // guess 6: the notch is a half of a 12-sided circle, 6 pieces
+const NOTCH_SIDES = 12;   // guess 6: the notch is a half of a 12-sided circle
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
+// The notch's edge, as [x, depth] from the wall's top edge, x ascending. Builder notes: a hole is measured at its flats, so the
+// polygon's flats sit on the notch's radius and its corners reach past it. Turned half a side, so the top edge crosses two flats
+// at their middles and the notch is exactly as wide as its size there: a short straight drop at each end, then 6 corners.
+function notchArc(r) {
+  const R = r / Math.cos(Math.PI / NOTCH_SIDES), pts = [[-r, 0]];
+  for (let i = 0; i < NOTCH_SIDES / 2; i++) { const f = Math.PI - Math.PI / NOTCH_SIDES - (i * 2 * Math.PI) / NOTCH_SIDES; pts.push([R * Math.cos(f), R * Math.sin(f)]); }
+  pts.push([r, 0]);
+  return pts;
+}
 
 // Colors. guess 10: what the spec's color words look like; the board's core seen at a cut edge, and the printed notch.
 const COLOR = { white: "#ebe7dc", brown: "#a87c4e", red: "#b5302a", black: "#1e1c1a", green: "#2f6a3c" };
-const CORE = "#b8925f", WAVE = "#6e5030", NOTCH = "#2a2018";
+const CORE = "#b8925f", WAVE = "#6e5030", NOTCH = "#2a2018";   // NOTCH: the dark printed on the tuck flap behind the notch
 // Each zone's color: the `tints` option first, then a pick sent by zone name (unless a pick has that name), then the variant's
 // own tints, then the spec's. Each list's first word is its default.
 function tintsOf(facts, variant, picks = {}, tints = {}) {
@@ -46,13 +54,13 @@ function dims(s) {
   const t = mm(s.board), L = mm(s.length), W = mm(s.width), H = mm(s.height);
   // Recipe step 1 (proposed): the outside is two boards more at the front and sides, one at the back, one each for floor and lid.
   const Lo = L + 4 * t, Wo = W + 3 * t, Ht = H + 2 * t;
-  // guess 1: the lid lies flush between the double walls, so the walls stand from the floor's top to the lid's top (H + t),
-  // the back wall from the floor's top to the lid's underside (H), and the lid reaches from the back's outside to the front
-  // wall's inside face (W + t). guess 2: the front wall runs the whole outside length; the side walls run from the back's
-  // outside to the front wall's inside face; the back wall and lid fit between the side walls (the inside length).
-  const hw = H + t, hb = H, wl = W + t;
+  // Recipe step 3 and Defaults, mailer (draft 0.3; settles guesses 1 and 2): every wall and each layer of a two-layer wall
+  // stands the inside height. The front and back walls run the whole outside length, the side walls fit between them (the
+  // inside width long), and the corners aren't joined. The lid lies on the walls' tops: the outside length across, the outside
+  // width deep.
+  const hw = H, hb = H, wl = Wo;
   const ft = 0.8 * H, fs = 0.6 * H;   // recipe Defaults: the tuck flap 0.8 of the inside height deep, the side flaps 0.6
-  const r = H / 2;                    // the spec: the notch is as wide as the box is tall. guess 3: "tall" is the height size
+  const r = H / 2;                    // the spec (draft 0.3): the notch is as wide as the inside height
   const Lz1 = -Wo / 2 - hb, Lz0 = Lz1 - wl;   // the lid on the flat sheet: its hinge edge, and its front edge
   return { t, L, W, H, Lo, Wo, Ht, hw, hb, wl, ft, fs, r, Lz0, Lz1 };
 }
@@ -61,25 +69,31 @@ function dims(s) {
 // layers off the floor and the side flaps off the lid). `rect` is [x0, x1, z0, z1] on the sheet, outside face up, the front
 // wall's layers toward +z. O, ea, eb, ec place it shut: a point a along the sheet's x, b along its z and c up through the board
 // goes to O + a ea + b eb + c ec, so c = board is the outside face. `edges` says which sides are folds and which are cut.
-// `shut` says what shows on the shut box (builder notes: insides aren't modeled unless seen): the outside face, only its edges, or nothing.
+// `shut` says what shows on the shut box (builder notes: insides aren't modeled unless seen): the outside face, only its edges, or
+// nothing. `hide` lists the edges a shut box hides wholly (builder notes: faces hidden by a closure are left out): the walls'
+// tops under the lid, the walls' feet on the floor, and the side walls' ends against the front and back walls.
 function piecesOf(d) {
-  const { t, L, Lo, Wo, Ht, H, hw, hb, wl, ft, fs, Lz0, Lz1 } = d;
-  const P = (name, rect, O, ea, eb, ec, edges, extra = {}) => ({ name, rect, O, ea, eb, ec, edges, ...extra });
+  const { t, L, W, Lo, Wo, H, hw, fs, ft, Lz0, Lz1 } = d;
+  const P = (name, rect, O, ea, eb, ec, edges, extra = {}) => ({ name, rect, O, ea, eb, ec, edges, hide: [], ...extra });
   const F = "fold", C = "cut";
+  const zs0 = -Wo / 2 + t, zs1 = Wo / 2 - 2 * t;   // the side walls fit between the back wall and the front wall's inner layer
   return [
     P("floor", [-Lo / 2, Lo / 2, -Wo / 2, Wo / 2], V(Lo / 2, t, -Wo / 2), V(-1, 0, 0), V(0, 0, 1), V(0, -1, 0), { z0: F, z1: F, x0: F, x1: F }, { shut: "out", role: "floor" }),
-    P("front outer", [-Lo / 2, Lo / 2, Wo / 2, Wo / 2 + hw], V(Lo / 2, t, Wo / 2 - t), V(-1, 0, 0), V(0, 1, 0), V(0, 0, 1), { z0: F, z1: F, x0: C, x1: C }, { bite: "z1", shut: "out", role: "front" }),
-    P("front inner", [-Lo / 2, Lo / 2, Wo / 2 + hw, Wo / 2 + 2 * hw], V(Lo / 2, Ht, Wo / 2 - t), V(-1, 0, 0), V(0, -1, 0), V(0, 0, -1), { z0: F, z1: C, x0: C, x1: C }, { bite: "z0", shut: "edges", role: "front" }),
-    P("back wall", [-L / 2, L / 2, Lz1, -Wo / 2], V(L / 2, t + hb, -Wo / 2 + t), V(-1, 0, 0), V(0, -1, 0), V(0, 0, -1), { z0: F, z1: F, x0: C, x1: C }, { shut: "out", role: "back" }),
-    P("lid", [-L / 2, L / 2, Lz0, Lz1], V(L / 2, H + t, -Wo / 2 + wl), V(-1, 0, 0), V(0, 0, -1), V(0, 1, 0), { z0: F, z1: F, x0: F, x1: F }, { lid: true, shut: "out", role: "lid" }),
-    P("tuck flap", [-L / 2, L / 2, Lz0 - ft, Lz0], V(L / 2, H + t - ft, Wo / 2 - 3 * t), V(-1, 0, 0), V(0, 1, 0), V(0, 0, 1), { z0: C, z1: F, x0: C, x1: C }, { lid: true, shut: "out", role: "lid" }),
-    // guess 4: the side flaps run along the lid between the back wall and the tuck flap, one board short at each end
-    P("side flap left", [L / 2, L / 2 + fs, Lz0 + t, Lz1 - t], V(-L / 2 + t, H + t, -Wo / 2 + wl - t), V(0, -1, 0), V(0, 0, -1), V(-1, 0, 0), { x0: F, x1: C, z0: C, z1: C }, { lid: true, shut: "none", role: "lid" }),
-    P("side flap right", [-L / 2 - fs, -L / 2, Lz0 + t, Lz1 - t], V(L / 2 - t, H + t - fs, -Wo / 2 + wl - t), V(0, 1, 0), V(0, 0, -1), V(1, 0, 0), { x1: F, x0: C, z0: C, z1: C }, { lid: true, shut: "none", role: "lid" }),
-    P("side outer left", [Lo / 2, Lo / 2 + hw, -Wo / 2, Wo / 2 - 2 * t], V(-Lo / 2 + t, t, -Wo / 2), V(0, 1, 0), V(0, 0, 1), V(-1, 0, 0), { x0: F, x1: F, z0: C, z1: C }, { shut: "out", role: "left" }),
-    P("side inner left", [Lo / 2 + hw, Lo / 2 + 2 * hw, -Wo / 2, Wo / 2 - 2 * t], V(-Lo / 2 + t, Ht, -Wo / 2), V(0, -1, 0), V(0, 0, 1), V(1, 0, 0), { x0: F, x1: C, z0: C, z1: C }, { shut: "edges", role: "left" }),
-    P("side outer right", [-Lo / 2 - hw, -Lo / 2, -Wo / 2, Wo / 2 - 2 * t], V(Lo / 2 - t, t + hw, -Wo / 2), V(0, -1, 0), V(0, 0, 1), V(1, 0, 0), { x1: F, x0: F, z0: C, z1: C }, { shut: "out", role: "right" }),
-    P("side inner right", [-Lo / 2 - 2 * hw, -Lo / 2 - hw, -Wo / 2, Wo / 2 - 2 * t], V(Lo / 2 - t, t, -Wo / 2), V(0, 1, 0), V(0, 0, 1), V(-1, 0, 0), { x1: F, x0: C, z0: C, z1: C }, { shut: "edges", role: "right" }),
+    P("front outer", [-Lo / 2, Lo / 2, Wo / 2, Wo / 2 + hw], V(Lo / 2, t, Wo / 2 - t), V(-1, 0, 0), V(0, 1, 0), V(0, 0, 1), { z0: F, z1: F, x0: C, x1: C }, { bite: "z1", shut: "out", role: "front", hide: ["z0", "z1"] }),
+    P("front inner", [-Lo / 2, Lo / 2, Wo / 2 + hw, Wo / 2 + 2 * hw], V(Lo / 2, t + H, Wo / 2 - t), V(-1, 0, 0), V(0, -1, 0), V(0, 0, -1), { z0: F, z1: C, x0: C, x1: C }, { bite: "z0", shut: "edges", role: "front", hide: ["z0", "z1"] }),
+    P("back wall", [-Lo / 2, Lo / 2, Lz1, -Wo / 2], V(Lo / 2, t + H, -Wo / 2 + t), V(-1, 0, 0), V(0, -1, 0), V(0, 0, -1), { z0: F, z1: F, x0: C, x1: C }, { shut: "out", role: "back", hide: ["z0", "z1"] }),
+    P("lid", [-Lo / 2, Lo / 2, Lz0, Lz1], V(Lo / 2, t + H, Wo / 2), V(-1, 0, 0), V(0, 0, -1), V(0, 1, 0), { z0: F, z1: F, x0: F, x1: F }, { lid: true, shut: "out", role: "lid" }),
+    // Recipe step 3, mailer: the tuck flap and side flaps fold down on fold lines two boards in from the lid's edges, over the
+    // walls' inside faces. guess 19: on the sheet they join the lid's edge, so the fold takes up those two boards: each flap
+    // hangs from the lid's underside, two boards in, and nothing stretches. guess 20: the tuck flap is the inside length long.
+    P("tuck flap", [-L / 2, L / 2, Lz0 - ft, Lz0], V(L / 2, t + H - ft, Wo / 2 - 3 * t), V(-1, 0, 0), V(0, 1, 0), V(0, 0, 1), { z0: C, z1: F, x0: C, x1: C }, { lid: true, shut: "out", role: "lid", hide: ["z0", "z1", "x0", "x1"] }),
+    // Recipe Defaults: each side flap is the inside width long, less one board at each end (settles guess 4)
+    P("side flap left", [Lo / 2, Lo / 2 + fs, Lz0 + 3 * t, Lz1 - 2 * t], V(-Lo / 2 + 3 * t, t + H, Wo / 2 - 3 * t), V(0, -1, 0), V(0, 0, -1), V(-1, 0, 0), { x0: F, x1: C, z0: C, z1: C }, { lid: true, shut: "none", role: "lid" }),
+    P("side flap right", [-Lo / 2 - fs, -Lo / 2, Lz0 + 3 * t, Lz1 - 2 * t], V(Lo / 2 - 3 * t, t + H - fs, Wo / 2 - 3 * t), V(0, 1, 0), V(0, 0, -1), V(1, 0, 0), { x1: F, x0: C, z0: C, z1: C }, { lid: true, shut: "none", role: "lid" }),
+    P("side outer left", [Lo / 2, Lo / 2 + hw, zs0, zs1], V(-Lo / 2 + t, t, zs0), V(0, 1, 0), V(0, 0, 1), V(-1, 0, 0), { x0: F, x1: F, z0: C, z1: C }, { shut: "out", role: "left", hide: ["x0", "x1", "z0", "z1"] }),
+    P("side inner left", [Lo / 2 + hw, Lo / 2 + 2 * hw, zs0, zs1], V(-Lo / 2 + t, t + H, zs0), V(0, -1, 0), V(0, 0, 1), V(1, 0, 0), { x0: F, x1: C, z0: C, z1: C }, { shut: "edges", role: "left", hide: ["x0", "x1", "z0", "z1"] }),
+    P("side outer right", [-Lo / 2 - hw, -Lo / 2, zs0, zs1], V(Lo / 2 - t, t + H, zs0), V(0, -1, 0), V(0, 0, 1), V(1, 0, 0), { x1: F, x0: F, z0: C, z1: C }, { shut: "out", role: "right", hide: ["x0", "x1", "z0", "z1"] }),
+    P("side inner right", [-Lo / 2 - 2 * hw, -Lo / 2 - hw, zs0, zs1], V(Lo / 2 - t, t, zs0), V(0, 1, 0), V(0, 0, 1), V(-1, 0, 0), { x1: F, x0: C, z0: C, z1: C }, { shut: "edges", role: "right", hide: ["x0", "x1", "z0", "z1"] }),
   ];
 }
 
@@ -114,46 +128,48 @@ function quad(p00, p10, p01, p11, t00, t10, t01, t11, nu = 1, nv = 1) {
 }
 
 // A piece's outline on the sheet: the cells its faces are made of, and the segments of its edges. A front layer has the thumb
-// notch bitten out of its edge at the roll (the spec: a half circle cut down from the middle of the front wall's top edge).
-function outlineOf(p, d, printed, grid) {
+// notch bitten out of its edge at the roll (the spec: a half circle cut down through both layers from the middle of the front
+// wall's top edge). Each edge segment knows its side, so a shut box can leave out the edges it hides.
+function outlineOf(p, d, grid) {
   const [x0, x1, z0, z1] = p.rect, r = d.r, cells = [], segs = [];
-  const bite = p.bite && !printed ? p.bite : null;
-  const arc = [];   // x ascending
-  for (let i = 0; i <= NOTCH_SIDES / 2; i++) { const f = Math.PI - (i * 2 * Math.PI) / NOTCH_SIDES; arc.push([r * Math.cos(f), r * Math.sin(f)]); }
+  const bite = p.bite || null;
+  const arc = notchArc(d.r);   // x ascending
   const lo = (x, dep) => (bite === "z0" ? z0 + dep : z0), hi = (x, dep) => (bite === "z1" ? z1 - dep : z1);
   const plain = (xa, xb, nx) => cells.push({ xa, xb, loA: z0, hiA: z1, loB: z0, hiB: z1, nx, nz: grid.nz });
   if (bite) {
     plain(x0, -r, Math.max(1, Math.round(grid.nx / 2)));
     for (let i = 0; i < arc.length - 1; i++) {
       const [xa, da] = arc[i], [xb, db] = arc[i + 1];
+      if (Math.abs(xb - xa) < 1e-9) continue;   // the straight drop at each end fills nothing
       cells.push({ xa, xb, loA: lo(xa, da), hiA: hi(xa, da), loB: lo(xb, db), hiB: hi(xb, db), nx: 1, nz: grid.nz });
     }
     plain(r, x1, Math.max(1, Math.round(grid.nx / 2)));
   } else plain(x0, x1, grid.nx);
   // Edges, walked so each faces outward: (Q - P) × up. Straight edges map from the strip's start; the notch's arc runs on along it.
-  const seg = (P, Q, kind, n = 1, s0 = 0) => segs.push({ P, Q, kind, n, s0 });
+  const seg = (P, Q, kind, n = 1, s0 = 0, side = null) => segs.push({ P, Q, kind, n, s0, side });
   const arcSegs = (zOf, descending) => {
     const pts = arc.map(([x, dep]) => [x, zOf(dep)]);
     if (descending) pts.reverse();
     let s = 0;
-    for (let i = 0; i < pts.length - 1; i++) { seg(pts[i], pts[i + 1], "notch", 1, s); s += Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]); }
+    for (let i = 0; i < pts.length - 1; i++) { seg(pts[i], pts[i + 1], "notch", 1, s, "notch"); s += Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]); }
   };
-  if (bite === "z0") { seg([x1, z0], [r, z0], p.edges.z0, grid.nx); arcSegs((dep) => z0 + dep, true); seg([-r, z0], [x0, z0], p.edges.z0, grid.nx); }
-  else seg([x1, z0], [x0, z0], p.edges.z0, grid.nx);
-  seg([x0, z0], [x0, z1], p.edges.x0, grid.nz);
-  if (bite === "z1") { seg([x0, z1], [-r, z1], p.edges.z1, grid.nx); arcSegs((dep) => z1 - dep, false); seg([r, z1], [x1, z1], p.edges.z1, grid.nx); }
-  else seg([x0, z1], [x1, z1], p.edges.z1, grid.nx);
-  seg([x1, z1], [x1, z0], p.edges.x1, grid.nz);
+  if (bite === "z0") { seg([x1, z0], [r, z0], p.edges.z0, grid.nx, 0, "z0"); arcSegs((dep) => z0 + dep, true); seg([-r, z0], [x0, z0], p.edges.z0, grid.nx, 0, "z0"); }
+  else seg([x1, z0], [x0, z0], p.edges.z0, grid.nx, 0, "z0");
+  seg([x0, z0], [x0, z1], p.edges.x0, grid.nz, 0, "x0");
+  if (bite === "z1") { seg([x0, z1], [-r, z1], p.edges.z1, grid.nx, 0, "z1"); arcSegs((dep) => z1 - dep, false); seg([r, z1], [x1, z1], p.edges.z1, grid.nx, 0, "z1"); }
+  else seg([x0, z1], [x1, z1], p.edges.z1, grid.nx, 0, "z1");
+  seg([x1, z1], [x1, z0], p.edges.x1, grid.nz, 0, "x1");
   return { cells, segs };
 }
 
-// Torn (the spec): the lid torn off along its hinge, leaving a ragged strip on the back wall. guess 13: the strip is 6 to 20 mm
-// deep, ragged in 12 steps; its ragged edge shows on the spot kept for broken edges.
+// Torn (the spec, draft 0.3): the lid torn off along its hinge, its tuck flap and side flaps with it, leaving a ragged strip up
+// to 0.4 of the height deep on the back wall's top. guess 13 (now only this): the strip is at least 0.12 of the height deep,
+// ragged in 12 steps; its ragged edge shows on the spot kept for broken edges.
 function tornStrip(d, lidPiece) {
   const [x0, x1] = lidPiece.rect, z1 = d.Lz1, n = 12, cells = [], segs = [];
   let seed = 7;
   const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-  const xs = Array.from({ length: n + 1 }, (_, i) => x0 + ((x1 - x0) * i) / n), deep = xs.map(() => mm(6 + 14 * rnd()));
+  const xs = Array.from({ length: n + 1 }, (_, i) => x0 + ((x1 - x0) * i) / n), deep = xs.map(() => d.H * (0.12 + 0.28 * rnd()));
   for (let i = 0; i < n; i++) cells.push({ xa: xs[i], xb: xs[i + 1], loA: z1 - deep[i], hiA: z1, loB: z1 - deep[i + 1], hiB: z1, nx: 1, nz: 1 });
   segs.push({ P: [x0, z1 - deep[0]], Q: [x0, z1], kind: "cut", n: 1, s0: 0 });
   segs.push({ P: [x0, z1], Q: [x1, z1], kind: "fold", n: 1, s0: 0 });
@@ -165,11 +181,11 @@ function tornStrip(d, lidPiece) {
 }
 
 // One piece's meshes: [name, faces, part] for its faces and folds, its cut edges, and its notch's edge.
-function pieceFaces(p, d, lay, { inside, printed, grid }) {
+function pieceFaces(p, d, lay, { inside, grid }) {
   const mode = inside ? "all" : p.shut;
   if (mode === "none") return [];
   const g = grid(p), t = d.t;
-  const { cells, segs } = p.custom || outlineOf(p, d, printed, g);
+  const { cells, segs } = p.custom || outlineOf(p, d, g);
   const faces = [], cuts = [], notch = [];
   const P = (x, y, z) => V(x, y, z);
   if (mode !== "edges") for (const c of cells)   // the outside face first: measuring reads the lid's from its first points
@@ -177,6 +193,7 @@ function pieceFaces(p, d, lay, { inside, printed, grid }) {
   if (mode === "all") for (const c of cells)
     faces.push(quad(P(c.xa, 0, c.loA), P(c.xb, 0, c.loB), P(c.xa, 0, c.hiA), P(c.xb, 0, c.hiB), lay.in(c.xa, c.loA), lay.in(c.xb, c.loB), lay.in(c.xa, c.hiA), lay.in(c.xb, c.hiB), c.nx, c.nz));
   for (const sg of segs) {
+    if (!inside && p.hide.includes(sg.side)) continue;   // hidden on the shut box
     const len = Math.hypot(sg.Q[0] - sg.P[0], sg.Q[1] - sg.P[1]);
     if (len < 1e-9) continue;
     let u0, u1, v;
@@ -204,9 +221,9 @@ function geometry(faces, matrix) {
 }
 
 // How finely each piece is split for a damage (recipe Defaults: a sagging face 6 by 6, each edge 6 by 1). guess 12: only the
-// faces a damage bends are split: the lid 6 by 6; the walls, for sagging, 6 along and 2 up, since their belly is one curve up.
+// faces a damage bends are split: the lid 6 by 6. The spec (draft 0.3) keeps the double walls stiff, so they stay whole.
 function gridFor(damage) {
-  if (damage === "sagged") return (p) => (p.role === "lid" && p.name === "lid" ? { nx: 6, nz: 6 } : p.role === "left" || p.role === "right" ? { nx: 2, nz: 6 } : p.role === "front" || p.role === "back" ? { nx: 6, nz: 2 } : { nx: 1, nz: 1 });
+  if (damage === "sagged") return (p) => (p.name === "lid" ? { nx: 6, nz: 6 } : { nx: 1, nz: 1 });
   if (damage === "flattened") return (p) => (p.name === "lid" ? { nx: 6, nz: 6 } : { nx: 1, nz: 1 });
   return () => ({ nx: 1, nz: 1 });
 }
@@ -214,22 +231,22 @@ function gridFor(damage) {
 // Damage (shared lists' Damage shapes, recipe step 7, the spec's own words), moving the shut box's points.
 function hurt(damage, d, role, isLid, g) {
   const p = g.attributes.position, { t, H, Ht, Lo, Wo, L, W } = d;
-  const side = Math.min(L, W);   // guess 18: "its width" is the smaller of the inside length and width
-  if (damage === "sagged") {
-    // The spec: the lid bows in, never more than half the height. Shared lists: by about 8% of its width; the sides belly out 4%.
-    const bow = Math.min(0.08 * side, H / 2), belly = 0.04 * side;
+  if (damage === "sagged" && isLid) {
+    // The spec (draft 0.3, settles guess 18): the lid bows in by the shared 8% of the box's width, front to back, never more
+    // than half the height. The double walls are stiff and don't belly out, so only the lid and its flaps move.
+    // guess 22: "the box's width" is the width size, inside.
+    const bow = Math.min(0.08 * W, H / 2);
     for (let i = 0; i < p.count; i++) {
       const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
       const ex = Math.max(0, 1 - (2 * x / Lo) ** 2), ez = Math.max(0, 1 - (2 * z / Wo) ** 2);
-      const drop = bow * ex * ez * (isLid ? 1 : Math.min(1, y / Ht) ** 3);
-      const b = isLid ? 0 : belly * Math.sin(Math.PI * Math.min(1, y / Ht));
-      p.setXYZ(i, x + Math.sign(x) * b * ez * Math.abs(2 * x / Lo), y - drop, z + Math.sign(z) * b * ex * Math.abs(2 * z / Wo));
+      p.setXYZ(i, x, y - bow * ex * ez, z);
     }
   }
   if (damage === "flattened") {
-    // Shared lists: down to about a fifth of the height, about 1.3 times as wide. guess 14: the front and side walls fall outward
-    // (a wall fallen flat adds its height on each side, about 1.3 times the length), the back wall and the flaps crumple under the
-    // lid, the floor and lid keep their board. The spec's random creases: guess 15, three straight ridges across the lid.
+    // Shared lists: down to about a fifth of the height, about 1.3 times as wide. The spec (draft 0.3, settles guess 14): the
+    // front and side walls fall outward (a wall fallen flat adds its height on each side, about 1.3 times the length), the back
+    // wall and the lid's flaps fold under the lid. The floor and lid keep their board. The spec's random creases: guess 15,
+    // three straight ridges across the lid.
     const k = Math.max(0.05, (Ht / 5 - 2 * t) / H);
     const fy = (y) => (y <= t ? y : y <= H + t ? t + (y - t) * k : t + H * k + (y - H - t));
     let seed = 11;
@@ -258,7 +275,6 @@ function buildModel(spec, { variant, state, damage = null, sizes: given = {}, pi
   const d = dims(s);
   const flat = /\bflat\b/.test(state), open = /\bopen\b/.test(state);   // the spec's states: shut, lid open at lid angle, unfolded flat
   const angle = open ? THREE.MathUtils.degToRad(s["lid angle"]) : 0;
-  const printed = !damage && detailAt(ladder, step, skip).notch === "printed";
   const pieces = piecesOf(d);
   const lay = layoutOf(d, pieces);
   // The inside is modeled wherever it shows (recipe step 5): open, flat, and once the lid is torn off or the walls fall out.
@@ -276,7 +292,7 @@ function buildModel(spec, { variant, state, damage = null, sizes: given = {}, pi
 
   const texSize = spec.shared.classTable[cls].texture;
   const tint = tintsOf(facts, variant, picks, tints);
-  const canvas = sheetCanvas(texSize, (ctx) => paint(ctx, texSize, d, lay, { tint, printed }));
+  const canvas = sheetCanvas(texSize, (ctx) => paint(ctx, texSize, d, lay, { tint }));
   const normals = sheetCanvas(texSize, (ctx) => paintFolds(ctx, texSize, d, lay));
   const map = new THREE.CanvasTexture(canvas), normalMap = new THREE.CanvasTexture(normals);
   map.colorSpace = THREE.SRGBColorSpace; normalMap.colorSpace = THREE.NoColorSpace; map.anisotropy = normalMap.anisotropy = 4;
@@ -284,7 +300,7 @@ function buildModel(spec, { variant, state, damage = null, sizes: given = {}, pi
 
   const group = new THREE.Group();
   group.name = "pizza box";
-  for (const p of list) for (const [name, faces, part] of pieceFaces(p, d, lay, { inside, printed, grid })) {
+  for (const p of list) for (const [name, faces, part] of pieceFaces(p, d, lay, { inside, grid })) {
     const g = geometry(faces, placeOf(p));
     if (damage) hurt(damage, d, p.role, !!p.lid || p.name === "torn strip", g);
     g.computeVertexNormals();
@@ -293,21 +309,26 @@ function buildModel(spec, { variant, state, damage = null, sizes: given = {}, pi
     group.add(m);
   }
 
-  // Markers (builder notes, "Naming and markers"): the lid print, printed on the lid's top; the thumb notch once it is printed.
+  // Markers (builder notes, "Naming and markers"): the lid print, printed on the lid's top; and, new in the builder notes, the
+  // thumb notch, a cut, named by the cut so a click finds its size. Placed in the middle of the notch, on the front wall.
   const lidPiece = pieces.find((p) => p.name === "lid"), front = pieces.find((p) => p.name === "front outer");
   const at = (p, x, z) => V(x, d.t, z).applyMatrix4(placeOf(p)).toArray();
   if (damage !== "torn") group.add(marker("lid print", at(lidPiece, 0, d.Lz0 + 0.5 * d.wl), "body"));
-  if (printed) group.add(marker("thumb notch", at(front, 0, front.rect[3] - d.r / 2), "body"));
+  group.add(marker("thumb notch", at(front, 0, front.rect[3] - d.r / 2), "body"));
 
   // The sizes this model should have: the spec's, the recipe's outside sums when shut, and the printed details' places.
   const sizes = { length: s.length, width: s.width, height: s.height, board: s.board };
   if (open) sizes["lid angle"] = s["lid angle"];
-  if (!open && !flat) Object.assign(sizes, { "outside length": s.length + 4 * s.board, "outside width": s.width + 3 * s.board, "outside height": s.height + 2 * s.board });
-  // The lid print (the spec): 0.2 to 0.8 of the lid's width, 0.35 to 0.65 of its height from the front edge. guess 5: the lid's
-  // own face, its width across the hinge and its "height" front to back, as the lid lies on the sheet.
-  const depth = s.width + s.board;
-  Object.assign(sizes, { "lid print across": 0.6 * s.length, "lid print from front": 0.35 * depth, "lid print deep": 0.3 * depth });
-  if (!printed) sizes["thumb notch width"] = s.height;
+  const Lo = s.length + 4 * s.board, Wo = s.width + 3 * s.board;
+  if (!open && !flat) Object.assign(sizes, { "outside length": Lo, "outside width": Wo, "outside height": s.height + 2 * s.board });
+  // Must-have 2 and the recipe's Defaults: the lid as wide as the box, the outside length across and the outside width deep.
+  if (!open) Object.assign(sizes, { "lid across": Lo, "lid deep": Wo });
+  if (!open && !flat) sizes["lid underside to walls' tops"] = 0;   // the lid lies on the walls
+  if (flat) sizes["side flap length"] = s.width - 2 * s.board;
+  // The lid print (the spec, draft 0.3; settles guess 5): from 0.2 to 0.8 of the way across along the hinge, from 0.35 to 0.65
+  // of the way back from the front edge, on the lid's top face (shared lists, Labels: shares of the face it lies on).
+  Object.assign(sizes, { "lid print across": 0.6 * Lo, "lid print from front": 0.35 * Wo, "lid print deep": 0.3 * Wo });
+  sizes["thumb notch width"] = s.height;   // the spec (draft 0.3): as wide as the inside height
 
   const frontUV = flat ? lay.out(0, d.Lz0 + 0.5 * d.wl) : lay.out(0, front.rect[2] + 0.3 * d.hw);
   return { group, canvas, texSize, named: [], material: r.material, sizes, state, tint, flat, open, frontUV, frontMesh: flat ? "lid" : "front outer" };
@@ -325,7 +346,7 @@ function sheetCanvas(size, draw) {
 }
 const fill = (ctx, n, [u0, v0, u1, v1], color) => { ctx.fillStyle = color; ctx.fillRect(u0 * n, v0 * n, (u1 - u0) * n, (v1 - v0) * n); };
 
-function paint(ctx, n, d, lay, { tint, printed }) {
+function paint(ctx, n, d, lay, { tint }) {
   ctx.fillStyle = "#808080"; ctx.fillRect(0, 0, n, n);
   fill(ctx, n, OUT, tint.outside); fill(ctx, n, IN, tint.inside);
   // The fold edges: the outside face bent round, a shade darker. The cut edges: the board's core with its flutes as a wave,
@@ -342,7 +363,8 @@ function paint(ctx, n, d, lay, { tint, printed }) {
   wave(BROKEN[0], BROKEN[2], BROKEN[1], BROKEN[3]);
   // The lid print: a label of one ink color, the print tint (the spec), a frame on its band with plain block print (the spec's
   // placeholder). It reads from the front: on the sheet the lid's front edge is toward low z, so the text runs along -v.
-  const [ua, va] = lay.out(-0.3 * d.L, d.Lz0 + 0.35 * d.wl), [ub, vb] = lay.out(0.3 * d.L, d.Lz0 + 0.65 * d.wl);
+  // Its band (draft 0.3): 0.2 to 0.8 of the way across the lid, 0.35 to 0.65 of the way back from its front edge.
+  const [ua, va] = lay.out(-0.3 * d.Lo, d.Lz0 + 0.35 * d.wl), [ub, vb] = lay.out(0.3 * d.Lo, d.Lz0 + 0.65 * d.wl);
   const line = mm(5) * lay.sc * n;
   ctx.strokeStyle = tint.print; ctx.lineWidth = line;
   ctx.strokeRect(ua * n + line / 2, va * n + line / 2, (ub - ua) * n - line, (vb - va) * n - line);
@@ -355,12 +377,18 @@ function paint(ctx, n, d, lay, { tint, printed }) {
   if (wide > room) { px *= room / wide; ctx.font = `800 ${px}px sans-serif`; }
   ctx.fillStyle = tint.print; upright(ctx, text, 0, 0);
   ctx.restore();
-  // The thumb notch, once a step moves it into the texture: a dark half circle on each face of the front wall. On the sheet the
-  // two halves meet at the roll, so it is one round spot there (recipe step 5 prints holes dark on both faces).
-  if (printed) {
-    const [u, v] = lay.out(0, d.Wo / 2 + d.hw);
-    ctx.fillStyle = NOTCH; ctx.beginPath(); ctx.arc(u * n, v * n, d.r * lay.sc * n, 0, 2 * Math.PI); ctx.fill();
-  }
+  // The spec (draft 0.3): the tuck flap printed dark where it shows through the notch. Shut, the flap hangs from the lid's
+  // underside, so the notch's top edge sits on the flap's fold line (sheet z = Lz0) and its depth runs down the flap.
+  // guess 21: the dark is the notch's own shape run two boards deeper, since the flap sits two boards behind the front face
+  // and an eye above sees through the notch to a spot a little lower on the flap.
+  const pts = notchArc(d.r).map(([x, dep]) => lay.out(x, d.Lz0 - (dep > 0 ? dep + 2 * d.t : 0)));
+  const [c0u, c0v] = lay.out(-d.L / 2, d.Lz0 - d.ft), [c1u, c1v] = lay.out(d.L / 2, d.Lz0);
+  ctx.save();
+  ctx.beginPath(); ctx.rect(Math.min(c0u, c1u) * n, Math.min(c0v, c1v) * n, Math.abs(c1u - c0u) * n - 1, Math.abs(c1v - c0v) * n); ctx.clip();   // the flap only, a texel short of the lid
+  ctx.fillStyle = NOTCH; ctx.beginPath();
+  pts.forEach(([u, v], i) => (i ? ctx.lineTo(u * n, v * n) : ctx.moveTo(u * n, v * n)));
+  ctx.closePath(); ctx.fill();
+  ctx.restore();
 }
 
 // The normal map: flat, with a shallow groove along every fold line of the sheet (recipe step 5).
@@ -369,8 +397,9 @@ function paintFolds(ctx, n, d, lay) {
   const g = Math.max(1, (2 * n) / 1024), tilt = 0.5, zz = Math.sqrt(1 - tilt * tilt);
   const color = (x, y) => `rgb(${Math.round((x + 1) * 127.5)},${Math.round((y + 1) * 127.5)},${Math.round((zz + 1) * 127.5)})`;
   const { t, L, Lo, Wo, hw, Lz0, Lz1 } = d;
-  const across = [[Wo / 2, -Lo / 2, Lo / 2], [Wo / 2 + hw, -Lo / 2, Lo / 2], [-Wo / 2, -L / 2, L / 2], [Lz1, -L / 2, L / 2], [Lz0, -L / 2, L / 2]];   // z, x from, x to
-  const along = [[Lo / 2, -Wo / 2, Wo / 2 - 2 * t], [-Lo / 2, -Wo / 2, Wo / 2 - 2 * t], [Lo / 2 + hw, -Wo / 2, Wo / 2 - 2 * t], [-Lo / 2 - hw, -Wo / 2, Wo / 2 - 2 * t], [L / 2, Lz0 + t, Lz1 - t], [-L / 2, Lz0 + t, Lz1 - t]];   // x, z from, z to
+  const zs0 = -Wo / 2 + t, zs1 = Wo / 2 - 2 * t;
+  const across = [[Wo / 2, -Lo / 2, Lo / 2], [Wo / 2 + hw, -Lo / 2, Lo / 2], [-Wo / 2, -Lo / 2, Lo / 2], [Lz1, -Lo / 2, Lo / 2], [Lz0, -L / 2, L / 2]];   // z, x from, x to
+  const along = [[Lo / 2, zs0, zs1], [-Lo / 2, zs0, zs1], [Lo / 2 + hw, zs0, zs1], [-Lo / 2 - hw, zs0, zs1], [Lo / 2, Lz0 + 3 * t, Lz1 - 2 * t], [-Lo / 2, Lz0 + 3 * t, Lz1 - 2 * t]];   // x, z from, z to
   for (const at of [lay.out, lay.in]) {
     for (const [z, xa, xb] of across) {
       const [u, v0] = at(xa, z), [, v1] = at(xb, z);
@@ -428,14 +457,18 @@ export function measure(model) {
   const { group, state } = model, out = {};
   if (model.flat) {
     const all = extent(group, () => true), board = all.span("y");
-    out.length = { value: extent(group, (n) => n === "lid").span("x"), part: "the lid, across" };
+    out.length = { value: extent(group, (n) => n === "lid").span("x") - 4 * board, part: "the lid across, less four boards (recipe step 1)" };
     out.width = { value: extent(group, (n) => n === "floor").span("z") - 3 * board, part: "the floor less three boards (recipe step 1)" };
     out.height = { value: extent(group, (n) => n.startsWith("back wall")).span("z"), part: "the back wall, on the sheet" };
     out.board = { value: board, part: "the sheet's thickness" };
     out["flat sheet"] = { value: 0, part: `${all.span("x").toFixed(1)} × ${all.span("z").toFixed(1)} × ${board.toFixed(1)} mm` };
+    out["side flap length"] = { value: extent(group, (n) => n === "side flap left").span("z"), part: "the left side flap, on the sheet" };
   } else {
-    const si = extent(group, (n) => n.startsWith("side inner")).P;
-    out.length = { value: (Math.min(...si.filter((q) => q.x > 0).map((q) => q.x)) - Math.max(...si.filter((q) => q.x < 0).map((q) => q.x))) * 1000, part: "inside, between the side walls" };
+    // Shut, the side walls' inner layers are wholly hidden and left out: then the inside is between the outer layers, less the
+    // two inner layers' boards.
+    const inner = extent(group, (n) => n.startsWith("side inner")).P, si = inner.length ? inner : extent(group, (n) => n.startsWith("side outer")).P;
+    const less = inner.length ? 0 : 4 * extent(group, (n) => n === "floor").span("y");
+    out.length = { value: (Math.min(...si.filter((q) => q.x > 0).map((q) => q.x)) - Math.max(...si.filter((q) => q.x < 0).map((q) => q.x))) * 1000 - less, part: inner.length ? "inside, between the side walls" : "inside, between the side walls' outside faces less four boards" };
     out.width = { value: (extent(group, (n) => n.startsWith("front inner")).min.z - extent(group, (n) => n.startsWith("back wall")).max.z) * 1000, part: "inside, back wall to front wall" };
     out.height = model.open
       ? { value: extent(group, (n) => n.startsWith("back wall")).span("y"), part: "inside, the back wall's height" }
@@ -444,6 +477,8 @@ export function measure(model) {
     if (!model.open) {
       const all = extent(group, () => true);
       out["outside length"] = { value: all.span("x") }; out["outside width"] = { value: all.span("z") }; out["outside height"] = { value: all.span("y") };
+      const walls = extent(group, (n) => /^(front outer|back wall|side outer)/.test(n) && !n.endsWith(" notch"));
+      out["lid underside to walls' tops"] = { value: (extent(group, (n) => n === "lid").min.y - walls.max.y) * 1000, part: "the lid's lowest point less the walls' highest" };
     } else {
       // the lid's angle from shut, from its outside face's first triangle
       const g = group.getObjectByName("lid").geometry.attributes.position, q = [0, 1, 3].map((i) => V(g.getX(i), g.getY(i), g.getZ(i)));
@@ -451,14 +486,35 @@ export function measure(model) {
       out["lid angle"] = { value: (Math.atan2(-nrm.z, nrm.y) * 180) / Math.PI, part: "the lid, degrees from shut" };
     }
   }
+  if (!model.open && group.getObjectByName("lid")) {   // must-have 2: the lid as wide as the box (open, it leans: see the angle)
+    const lid = extent(group, (n) => n === "lid");
+    out["lid across"] = { value: lid.span("x"), part: "the lid" }; out["lid deep"] = { value: lid.span("z"), part: "the lid" };
+  }
   const lp = lidPrint(model);
   if (lp) {
     out["lid print across"] = { value: lp.across, part: "from the texture, across the lid" };
     out["lid print from front"] = { value: lp.fromFront, part: "from the texture, the lid's front edge to the band" };
     out["lid print deep"] = { value: lp.deep, part: "from the texture, front to back" };
   }
-  const notch = extent(group, (n) => n.endsWith(" notch"));
-  if (notch.P.length) out["thumb notch width"] = { value: notch.span("x"), part: "the notch's cut edge, across" };   // last, so a step without it keeps the rows in line
+  // The notch, a hole cut in an edge, is measured at its flats (builder notes, Measuring): its width across at the wall's top
+  // edge, and twice the polygon's nearest flat from the circle's middle; its corners reach further.
+  const nm = group.getObjectByName("front outer notch");
+  if (nm) {
+    // [across, depth below the top edge]: the wall stands in shut and open; flat, it lies with the notch biting toward +z
+    const pa = nm.geometry.attributes.position, raw = [];
+    for (let i = 0; i < pa.count; i++) raw.push(model.flat ? pa.getZ(i) : -pa.getY(i));
+    const top = Math.min(...raw), pts = raw.map((w, i) => [pa.getX(i), w - top]), uniq = [];
+    for (const q of pts) if (!uniq.some((u) => Math.hypot(u[0] - q[0], u[1] - q[1]) < 1e-7)) uniq.push(q);
+    const around = uniq.map(([x, dep]) => [x, dep, Math.atan2(dep, x)]).sort((a, b) => b[2] - a[2]);   // the arc, from one end to the other
+    const corners = 2 * Math.max(...around.map(([x, dep]) => Math.hypot(x, dep))) * 1000;
+    let flat = Infinity;
+    for (let i = 0; i < around.length - 1; i++) {   // each side's distance from the middle: |cross| / length
+      const [ax, ay] = around[i], [bx, by] = around[i + 1], len = Math.hypot(bx - ax, by - ay);
+      if (len > 1e-9) flat = Math.min(flat, Math.abs(ax * by - ay * bx) / len);
+    }
+    const across = (Math.max(...uniq.map((q) => q[0])) - Math.min(...uniq.map((q) => q[0]))) * 1000;
+    out["thumb notch width"] = { corners, flats: Math.min(across, 2 * flat * 1000), at: "flats", part: "the notch's cut edge" };
+  }
   return out;
 }
 
@@ -467,14 +523,16 @@ export function fits(spec, sizes) {
   const { sizes: s } = resolve(spec.facts, null, sizes);
   const problems = [];
   if (s.height > s.length + 4 * s.board) problems.push("the thumb notch is wider than the front wall");
-  if (0.8 * s.height < s.height / 2 - s.board) problems.push("the tuck flap doesn't reach below the thumb notch, so the box shows inside");
+  const notchDeep = s.height / 2 / Math.cos(Math.PI / NOTCH_SIDES);   // the notch's corners, below the top edge
+  if (0.8 * s.height < notchDeep) problems.push("the tuck flap doesn't reach below the thumb notch, so the box shows inside");
+  else if (0.8 * s.height < notchDeep + 2 * s.board) problems.push("the dark behind the notch runs off the tuck flap");
   if (0.6 * s.height > s.height) problems.push("the side flaps reach the floor");
-  if (0.3 * (s.width + s.board) < 25) problems.push("the lid print band is under 25 mm deep, too small for letters that read at 2 m");
+  if (0.3 * (s.width + 3 * s.board) < 25) problems.push("the lid print band is under 25 mm deep, too small for letters that read at 2 m");
   return problems;
 }
 
 // Named parts: the box is one folded sheet, so every panel and flap is the body. Cut edges are the corrugated edges; the notch's
-// edge is the thumb notch. The lid print, and the notch once printed, are markers.
+// edge is the thumb notch. The lid print and the thumb notch (a cut, builder notes) are markers too.
 const PART_OF = (name, o) => (o.userData.marker ? name : o.userData.partName ?? "body");
 
 export function build(spec, options = {}) {

@@ -59,4 +59,10 @@ When each of the last three lands, send the browser session a short note on how 
 - [x] **Bottle cap colors:** the cap's build doesn't read its tints yet, so picking a color in the browser changes nothing on it (the browser session, 2026-12-06). Make it read them like the others at its next rerun. *Done 2026-12-06,* at the owner's ask through the browser session: plain metal by default, as the spec says.
 - [ ] **Next findings to follow** (sent to the spec manager 2026-12-06, waiting on its answers): three carts in a row clash at the default gate swing; the convertible's folded caster plates run into the rails; the lawn chair's folded stop passes through the back leg; rule 5's jump from four pieces to two, a large fridge that can't go up, and three pieces as a stage; the fridge doors' dark outer sides.
 - [x] **First wave of new specs:** the pizza box, car tire, wood pallet and office chair, on their draft 0.2 (agreed by the owner through the spec manager, 2026-12-07). *Done 2026-12-07:* four first probes, each with its own report. See [steps.md](steps.md) and [points.md](points.md), "The first wave".
-- [ ] **Second wave:** the oil drum, plastic shopping bag, wheelbarrow and tarp, when the spec manager has their specs and the owner agrees.
+- [ ] **Second wave:** the oil drum, plastic shopping bag, wheelbarrow and tarp, when the spec manager has their specs and the owner agrees. *2026-12-07:* the oil drum and shopping bag are probed (first round), with quick checks of the first wave on draft 0.3. The wheelbarrow and tarp wait for their specs.
+- [ ] **Tool follow-ups** from this round:
+  - a hanging state (the snagged bag) pivots at its hold, so the pivot and front checks should take a `pivot: "hold"` the way they take `"ground"`;
+  - the named parts check should try part phrases before sizes (the bag's `handle 1` is listed as linked by "handle length");
+  - a build has no way to say a loose part is missing (the drum's bungs used a switch);
+  - the range ends and corners should also try each variant's own ranges, and an angle in the state that names it;
+  - the runner builds damage only on each variant's first state, and picks in states where the spec says they don't apply.

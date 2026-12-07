@@ -7,10 +7,8 @@
         "size": "length",
         "end": "low",
         "value": 914,
-        "problems": [
-          "the width is more than the length"
-        ],
-        "triangles": 276,
+        "problems": [],
+        "triangles": 420,
         "trianglesPass": true
       },
       {
@@ -18,15 +16,15 @@
         "end": "high",
         "value": 1219,
         "problems": [],
-        "triangles": 276,
+        "triangles": 420,
         "trianglesPass": true
       },
       {
         "size": "width",
         "end": "low",
-        "value": 762,
+        "value": 761.88,
         "problems": [],
-        "triangles": 276,
+        "triangles": 420,
         "trianglesPass": true
       },
       {
@@ -34,7 +32,7 @@
         "end": "high",
         "value": 1219,
         "problems": [],
-        "triangles": 276,
+        "triangles": 420,
         "trianglesPass": true
       },
       {
@@ -42,7 +40,7 @@
         "end": "low",
         "value": 13,
         "problems": [],
-        "triangles": 276,
+        "triangles": 420,
         "trianglesPass": true
       },
       {
@@ -50,7 +48,7 @@
         "end": "high",
         "value": 22,
         "problems": [],
-        "triangles": 276,
+        "triangles": 420,
         "trianglesPass": true
       },
       {
@@ -58,7 +56,7 @@
         "end": "low",
         "value": 76,
         "problems": [],
-        "triangles": 276,
+        "triangles": 420,
         "trianglesPass": true
       },
       {
@@ -66,7 +64,7 @@
         "end": "high",
         "value": 102,
         "problems": [],
-        "triangles": 276,
+        "triangles": 420,
         "trianglesPass": true
       },
       {
@@ -74,7 +72,7 @@
         "end": "low",
         "value": 89,
         "problems": [],
-        "triangles": 276,
+        "triangles": 420,
         "trianglesPass": true
       },
       {
@@ -82,7 +80,7 @@
         "end": "high",
         "value": 152,
         "problems": [],
-        "triangles": 276,
+        "triangles": 420,
         "trianglesPass": true
       },
       {
@@ -90,7 +88,7 @@
         "end": "low",
         "value": 29,
         "problems": [],
-        "triangles": 276,
+        "triangles": 420,
         "trianglesPass": true
       },
       {
@@ -98,7 +96,7 @@
         "end": "high",
         "value": 38,
         "problems": [],
-        "triangles": 276,
+        "triangles": 420,
         "trianglesPass": true
       },
       {
@@ -106,7 +104,7 @@
         "end": "low",
         "value": 76,
         "problems": [],
-        "triangles": 276,
+        "triangles": 420,
         "trianglesPass": true
       },
       {
@@ -114,7 +112,7 @@
         "end": "high",
         "value": 121,
         "problems": [],
-        "triangles": 276,
+        "triangles": 420,
         "trianglesPass": true
       },
       {
@@ -122,7 +120,7 @@
         "end": "low",
         "value": 426.65,
         "problems": [],
-        "triangles": 276,
+        "triangles": 420,
         "trianglesPass": true
       },
       {
@@ -130,15 +128,15 @@
         "end": "high",
         "value": 487.6,
         "problems": [],
-        "triangles": 276,
+        "triangles": 420,
         "trianglesPass": true
       },
       {
         "size": "notch depth",
         "end": "low",
-        "value": 31.15,
+        "value": 24.92,
         "problems": [],
-        "triangles": 276,
+        "triangles": 420,
         "trianglesPass": true
       },
       {
@@ -146,7 +144,7 @@
         "end": "high",
         "value": 40.05,
         "problems": [],
-        "triangles": 276,
+        "triangles": 420,
         "trianglesPass": true
       }
     ]
@@ -166,8 +164,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 276,
-      "under": true,
+      "triangles": 420,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -182,7 +179,7 @@
       },
       "front": {
         "x": 0,
-        "z": 508,
+        "z": 508.02,
         "pass": true
       },
       "sizes": {
@@ -196,8 +193,8 @@
           },
           {
             "name": "width",
-            "want": 1016,
-            "got": 1016,
+            "want": 1016.0365,
+            "got": 1016.04,
             "pass": true,
             "part": "whole pallet, along the deck boards"
           },
@@ -227,21 +224,29 @@
             "want": 35,
             "got": 35,
             "pass": true,
-            "part": "stringer 1"
+            "part": "the middle stringer"
           },
           {
             "name": "stringer height",
             "want": 89,
             "got": 89,
             "pass": true,
-            "part": "stringer 1"
+            "part": "the middle stringer"
           },
           {
             "name": "notch depth",
-            "want": 38.269999999999996,
-            "got": 38.27,
+            "want": 34.71,
+            "got": 34.71,
             "pass": true,
-            "part": "stringer 1, from its bottom to a notch's top"
+            "part": "the middle stringer, from its bottom to a notch's flat top"
+          },
+          {
+            "name": "notch length",
+            "info": "the first notch, along the bottom edge: 228.94 mm, starting 146.00 mm in from the stringer's end"
+          },
+          {
+            "name": "notch radius",
+            "info": "the first notch's corners: 26.03 mm, 0.75 of its depth; flat top 176.87 mm"
           },
           {
             "name": "bottom middle",
@@ -255,9 +260,9 @@
       },
       "named": [],
       "parts": [
-        "stringer 0 44",
-        "stringer 1 44",
-        "stringer 2 44",
+        "stringer 0 92",
+        "stringer 1 92",
+        "stringer 2 92",
         "top 0 12",
         "top 1 12",
         "top 2 12",
@@ -279,9 +284,9 @@
       ],
       "namedParts": {
         "parts": [
-          "stringers 1",
-          "stringers 2",
-          "stringers 3",
+          "stringer 1 (by its size)",
+          "stringer 2 (by its size)",
+          "stringer 3 (by its size)",
           "top deck 1",
           "top deck 2",
           "top deck 3",
@@ -302,7 +307,11 @@
           "notches 6"
         ],
         "unknown": [],
-        "linkedOnly": [],
+        "linkedOnly": [
+          "stringer 1: size",
+          "stringer 2: size",
+          "stringer 3: size"
+        ],
         "unnamed": [],
         "pass": true
       }
@@ -337,7 +346,7 @@
       },
       "front": {
         "x": 0,
-        "z": 400,
+        "z": 400.2,
         "pass": true
       },
       "sizes": {
@@ -351,8 +360,8 @@
           },
           {
             "name": "width",
-            "want": 800,
-            "got": 800,
+            "want": 800.4000000000001,
+            "got": 800.4,
             "pass": true,
             "part": "whole pallet, along the deck boards"
           },
@@ -422,18 +431,18 @@
       ],
       "namedParts": {
         "parts": [
-          "blocks 1",
-          "blocks 2",
-          "blocks 3",
-          "blocks 4",
-          "blocks 5",
-          "blocks 6",
-          "blocks 7",
-          "blocks 8",
-          "blocks 9",
-          "stringers 1",
-          "stringers 2",
-          "stringers 3",
+          "block 1 (by its size)",
+          "block 2 (by its size)",
+          "block 3 (by its size)",
+          "block 4 (by its size)",
+          "block 5 (by its size)",
+          "block 6 (by its size)",
+          "block 7 (by its size)",
+          "block 8 (by its size)",
+          "block 9 (by its size)",
+          "stringer 1 (by its size)",
+          "stringer 2 (by its size)",
+          "stringer 3 (by its size)",
           "top deck 1",
           "top deck 2",
           "top deck 3",
@@ -454,7 +463,20 @@
           "brand marks 6"
         ],
         "unknown": [],
-        "linkedOnly": [],
+        "linkedOnly": [
+          "block 1: size",
+          "block 2: size",
+          "block 3: size",
+          "block 4: size",
+          "block 5: size",
+          "block 6: size",
+          "block 7: size",
+          "block 8: size",
+          "block 9: size",
+          "stringer 1: size",
+          "stringer 2: size",
+          "stringer 3: size"
+        ],
         "unnamed": [],
         "pass": true
       }
@@ -473,8 +495,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 276,
-      "under": true,
+      "triangles": 420,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -489,7 +510,7 @@
       },
       "front": {
         "x": 0,
-        "z": 508,
+        "z": 508.02,
         "pass": true
       },
       "sizes": {
@@ -503,8 +524,8 @@
           },
           {
             "name": "width",
-            "want": 1016,
-            "got": 1016,
+            "want": 1016.0365,
+            "got": 1016.04,
             "pass": true,
             "part": "whole pallet, along the deck boards"
           },
@@ -534,21 +555,29 @@
             "want": 35,
             "got": 35,
             "pass": true,
-            "part": "stringer 1"
+            "part": "the middle stringer"
           },
           {
             "name": "stringer height",
             "want": 89,
             "got": 89,
             "pass": true,
-            "part": "stringer 1"
+            "part": "the middle stringer"
           },
           {
             "name": "notch depth",
-            "want": 38.269999999999996,
-            "got": 38.27,
+            "want": 34.71,
+            "got": 34.71,
             "pass": true,
-            "part": "stringer 1, from its bottom to a notch's top"
+            "part": "the middle stringer, from its bottom to a notch's flat top"
+          },
+          {
+            "name": "notch length",
+            "info": "the first notch, along the bottom edge: 228.94 mm, starting 146.00 mm in from the stringer's end"
+          },
+          {
+            "name": "notch radius",
+            "info": "the first notch's corners: 26.03 mm, 0.75 of its depth; flat top 176.87 mm"
           },
           {
             "name": "bottom middle",
@@ -562,9 +591,9 @@
       },
       "named": [],
       "parts": [
-        "stringer 0 44",
-        "stringer 1 44",
-        "stringer 2 44",
+        "stringer 0 92",
+        "stringer 1 92",
+        "stringer 2 92",
         "top 0 12",
         "top 1 12",
         "top 2 12",
@@ -586,9 +615,9 @@
       ],
       "namedParts": {
         "parts": [
-          "stringers 1",
-          "stringers 2",
-          "stringers 3",
+          "stringer 1 (by its size)",
+          "stringer 2 (by its size)",
+          "stringer 3 (by its size)",
           "top deck 1",
           "top deck 2",
           "top deck 3",
@@ -609,7 +638,11 @@
           "notches 6"
         ],
         "unknown": [],
-        "linkedOnly": [],
+        "linkedOnly": [
+          "stringer 1: size",
+          "stringer 2: size",
+          "stringer 3: size"
+        ],
         "unnamed": [],
         "pass": true
       }
@@ -628,8 +661,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 276,
-      "under": true,
+      "triangles": 420,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -644,7 +676,7 @@
       },
       "front": {
         "x": 0,
-        "z": 508,
+        "z": 508.02,
         "pass": true
       },
       "sizes": {
@@ -658,8 +690,8 @@
           },
           {
             "name": "width",
-            "want": 1016,
-            "got": 1016,
+            "want": 1016.0365,
+            "got": 1016.04,
             "pass": true,
             "part": "whole pallet, along the deck boards"
           },
@@ -689,21 +721,29 @@
             "want": 35,
             "got": 35,
             "pass": true,
-            "part": "stringer 1"
+            "part": "the middle stringer"
           },
           {
             "name": "stringer height",
             "want": 89,
             "got": 89,
             "pass": true,
-            "part": "stringer 1"
+            "part": "the middle stringer"
           },
           {
             "name": "notch depth",
-            "want": 38.269999999999996,
-            "got": 38.27,
+            "want": 34.71,
+            "got": 34.71,
             "pass": true,
-            "part": "stringer 1, from its bottom to a notch's top"
+            "part": "the middle stringer, from its bottom to a notch's flat top"
+          },
+          {
+            "name": "notch length",
+            "info": "the first notch, along the bottom edge: 228.94 mm, starting 146.00 mm in from the stringer's end"
+          },
+          {
+            "name": "notch radius",
+            "info": "the first notch's corners: 26.03 mm, 0.75 of its depth; flat top 176.87 mm"
           },
           {
             "name": "bottom middle",
@@ -717,9 +757,9 @@
       },
       "named": [],
       "parts": [
-        "stringer 0 44",
-        "stringer 1 44",
-        "stringer 2 44",
+        "stringer 0 92",
+        "stringer 1 92",
+        "stringer 2 92",
         "top 0 12",
         "top 1 12",
         "top 2 12",
@@ -741,9 +781,9 @@
       ],
       "namedParts": {
         "parts": [
-          "stringers 1",
-          "stringers 2",
-          "stringers 3",
+          "stringer 1 (by its size)",
+          "stringer 2 (by its size)",
+          "stringer 3 (by its size)",
           "top deck 1",
           "top deck 2",
           "top deck 3",
@@ -764,21 +804,26 @@
           "notches 6"
         ],
         "unknown": [],
-        "linkedOnly": [],
+        "linkedOnly": [
+          "stringer 1: size",
+          "stringer 2: size",
+          "stringer 3: size"
+        ],
         "unnamed": [],
         "pass": true
       }
     }
   ],
+  "notOffered": [],
   "spec": {
     "file": "library/docs/specs/wood-pallet.md",
-    "status": "draft 0.2, 2026-12-07",
+    "status": "draft 0.3, 2026-12-07",
     "specCommit": "",
-    "head": "253aa54",
+    "head": "499a09b",
     "specSaved": false,
     "sharedSaved": {
       "library/docs/shared-lists.md": false,
-      "library/docs/builder-notes.md": true,
+      "library/docs/builder-notes.md": false,
       "library/docs/map.md": false,
       "library/docs/specs/template.md": false
     }
@@ -796,8 +841,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 276,
-      "under": true,
+      "triangles": 420,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -812,7 +856,7 @@
       },
       "front": {
         "x": 0,
-        "z": 508,
+        "z": 508.02,
         "pass": true
       },
       "sizes": {
@@ -826,8 +870,8 @@
           },
           {
             "name": "width",
-            "want": 1016,
-            "got": 1016,
+            "want": 1016.0365,
+            "got": 1016.04,
             "pass": true,
             "part": "whole pallet, along the deck boards"
           },
@@ -857,21 +901,29 @@
             "want": 35,
             "got": 35,
             "pass": true,
-            "part": "stringer 1"
+            "part": "the middle stringer"
           },
           {
             "name": "stringer height",
             "want": 89,
             "got": 89,
             "pass": true,
-            "part": "stringer 1"
+            "part": "the middle stringer"
           },
           {
             "name": "notch depth",
-            "want": 38.269999999999996,
-            "got": 38.27,
+            "want": 34.71,
+            "got": 34.71,
             "pass": true,
-            "part": "stringer 1, from its bottom to a notch's top"
+            "part": "the middle stringer, from its bottom to a notch's flat top"
+          },
+          {
+            "name": "notch length",
+            "info": "the first notch, along the bottom edge: 228.94 mm, starting 146.00 mm in from the stringer's end"
+          },
+          {
+            "name": "notch radius",
+            "info": "the first notch's corners: 26.03 mm, 0.75 of its depth; flat top 176.87 mm"
           },
           {
             "name": "bottom middle",
@@ -885,9 +937,9 @@
       },
       "named": [],
       "parts": [
-        "stringer 0 44",
-        "stringer 1 44",
-        "stringer 2 44",
+        "stringer 0 92",
+        "stringer 1 92",
+        "stringer 2 92",
         "top 0 12",
         "top 1 12",
         "top 2 12",
@@ -909,9 +961,9 @@
       ],
       "namedParts": {
         "parts": [
-          "stringers 1",
-          "stringers 2",
-          "stringers 3",
+          "stringer 1 (by its size)",
+          "stringer 2 (by its size)",
+          "stringer 3 (by its size)",
           "top deck 1",
           "top deck 2",
           "top deck 3",
@@ -932,7 +984,11 @@
           "notches 6"
         ],
         "unknown": [],
-        "linkedOnly": [],
+        "linkedOnly": [
+          "stringer 1: size",
+          "stringer 2: size",
+          "stringer 3: size"
+        ],
         "unnamed": [],
         "pass": true
       },
@@ -943,10 +999,10 @@
       "steps": {
         "steps": [
           {
-            "step": -1,
+            "step": -4,
             "skip": [],
-            "rule": "boards 9",
-            "what": "the bottom deck's undersides drop: faces nobody sees",
+            "rule": 5,
+            "what": "the notches' corners: hard, the round only in the normal map",
             "triangles": 266,
             "inRange": false,
             "under": true,
@@ -956,12 +1012,81 @@
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "notches 1 on stringers 1",
-              "notches 2 on stringers 1",
-              "notches 3 on stringers 2",
-              "notches 4 on stringers 2",
-              "notches 5 on stringers 3",
-              "notches 6 on stringers 3"
+              "notches 1 on stringer 1",
+              "notches 2 on stringer 1",
+              "notches 3 on stringer 2",
+              "notches 4 on stringer 2",
+              "notches 5 on stringer 3",
+              "notches 6 on stringer 3"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -3,
+            "skip": [],
+            "rule": 5,
+            "what": "the notches' rounded corners: one flat bevel",
+            "triangles": 314,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "notches 1 on stringer 1",
+              "notches 2 on stringer 1",
+              "notches 3 on stringer 2",
+              "notches 4 on stringer 2",
+              "notches 5 on stringer 3",
+              "notches 6 on stringer 3"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -2,
+            "skip": [],
+            "rule": 5,
+            "what": "the notches' rounded corners: two pieces",
+            "triangles": 362,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "notches 1 on stringer 1",
+              "notches 2 on stringer 1",
+              "notches 3 on stringer 2",
+              "notches 4 on stringer 2",
+              "notches 5 on stringer 3",
+              "notches 6 on stringer 3"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -1,
+            "skip": [],
+            "rule": "boards 9",
+            "what": "the bottom deck's undersides drop: faces nobody sees",
+            "triangles": 410,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "notches 1 on stringer 1",
+              "notches 2 on stringer 1",
+              "notches 3 on stringer 2",
+              "notches 4 on stringer 2",
+              "notches 5 on stringer 3",
+              "notches 6 on stringer 3"
             ],
             "markersOn": true
           },
@@ -970,30 +1095,7 @@
             "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 276,
-            "inRange": false,
-            "under": true,
-            "over": false,
-            "changes": true,
-            "partsKept": true,
-            "sizesKept": true,
-            "newTexels": 0,
-            "markers": [
-              "notches 1 on stringers 1",
-              "notches 2 on stringers 1",
-              "notches 3 on stringers 2",
-              "notches 4 on stringers 2",
-              "notches 5 on stringers 3",
-              "notches 6 on stringers 3"
-            ],
-            "markersOn": true
-          },
-          {
-            "step": 1,
-            "skip": [],
-            "rule": "boards 9",
-            "what": "the top deck's top edges take one flat bevel, 3 mm",
-            "triangles": 332,
+            "triangles": 420,
             "inRange": true,
             "under": false,
             "over": false,
@@ -1002,12 +1104,35 @@
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "notches 1 on stringers 1",
-              "notches 2 on stringers 1",
-              "notches 3 on stringers 2",
-              "notches 4 on stringers 2",
-              "notches 5 on stringers 3",
-              "notches 6 on stringers 3"
+              "notches 1 on stringer 1",
+              "notches 2 on stringer 1",
+              "notches 3 on stringer 2",
+              "notches 4 on stringer 2",
+              "notches 5 on stringer 3",
+              "notches 6 on stringer 3"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 1,
+            "skip": [],
+            "rule": 5,
+            "what": "the notches' rounded corners: four pieces",
+            "triangles": 468,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "notches 1 on stringer 1",
+              "notches 2 on stringer 1",
+              "notches 3 on stringer 2",
+              "notches 4 on stringer 2",
+              "notches 5 on stringer 3",
+              "notches 6 on stringer 3"
             ],
             "markersOn": true
           },
@@ -1015,8 +1140,8 @@
             "step": 2,
             "skip": [],
             "rule": "boards 9",
-            "what": "splinters at the top deck's board ends: each end cut into four teeth",
-            "triangles": 752,
+            "what": "the top deck's top edges take one flat bevel, 3 mm",
+            "triangles": 524,
             "inRange": true,
             "under": false,
             "over": false,
@@ -1025,12 +1150,35 @@
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "notches 1 on stringers 1",
-              "notches 2 on stringers 1",
-              "notches 3 on stringers 2",
-              "notches 4 on stringers 2",
-              "notches 5 on stringers 3",
-              "notches 6 on stringers 3"
+              "notches 1 on stringer 1",
+              "notches 2 on stringer 1",
+              "notches 3 on stringer 2",
+              "notches 4 on stringer 2",
+              "notches 5 on stringer 3",
+              "notches 6 on stringer 3"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 3,
+            "skip": [],
+            "rule": "boards 9",
+            "what": "splinters at the top deck's board ends: each end cut into four teeth",
+            "triangles": 944,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "notches 1 on stringer 1",
+              "notches 2 on stringer 1",
+              "notches 3 on stringer 2",
+              "notches 4 on stringer 2",
+              "notches 5 on stringer 3",
+              "notches 6 on stringer 3"
             ],
             "markersOn": true
           }
@@ -1039,13 +1187,13 @@
           300,
           1500
         ],
-        "inRange": 2,
-        "under": 2,
+        "inRange": 7,
+        "under": 1,
         "over": 0,
         "skipped": [],
         "lowest": 266,
-        "highest": 752,
-        "asBuilt": 276,
+        "highest": 944,
+        "asBuilt": 420,
         "order": true,
         "pass": true
       }
@@ -1078,7 +1226,7 @@
       },
       "front": {
         "x": 0,
-        "z": 400,
+        "z": 400.2,
         "pass": true
       },
       "sizes": {
@@ -1092,8 +1240,8 @@
           },
           {
             "name": "width",
-            "want": 800,
-            "got": 800,
+            "want": 800.4000000000001,
+            "got": 800.4,
             "pass": true,
             "part": "whole pallet, along the deck boards"
           },
@@ -1163,18 +1311,18 @@
       ],
       "namedParts": {
         "parts": [
-          "blocks 1",
-          "blocks 2",
-          "blocks 3",
-          "blocks 4",
-          "blocks 5",
-          "blocks 6",
-          "blocks 7",
-          "blocks 8",
-          "blocks 9",
-          "stringers 1",
-          "stringers 2",
-          "stringers 3",
+          "block 1 (by its size)",
+          "block 2 (by its size)",
+          "block 3 (by its size)",
+          "block 4 (by its size)",
+          "block 5 (by its size)",
+          "block 6 (by its size)",
+          "block 7 (by its size)",
+          "block 8 (by its size)",
+          "block 9 (by its size)",
+          "stringer 1 (by its size)",
+          "stringer 2 (by its size)",
+          "stringer 3 (by its size)",
           "top deck 1",
           "top deck 2",
           "top deck 3",
@@ -1195,7 +1343,20 @@
           "brand marks 6"
         ],
         "unknown": [],
-        "linkedOnly": [],
+        "linkedOnly": [
+          "block 1: size",
+          "block 2: size",
+          "block 3: size",
+          "block 4: size",
+          "block 5: size",
+          "block 6: size",
+          "block 7: size",
+          "block 8: size",
+          "block 9: size",
+          "stringer 1: size",
+          "stringer 2: size",
+          "stringer 3: size"
+        ],
         "unnamed": [],
         "pass": true
       },
@@ -1205,6 +1366,87 @@
       },
       "steps": {
         "steps": [
+          {
+            "step": -4,
+            "skip": [],
+            "rule": 5,
+            "what": "the notches' corners: hard, the round only in the normal map",
+            "triangles": 238,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "corner chamfers 1 on top deck 1",
+              "corner chamfers 2 on top deck 1",
+              "corner chamfers 3 on top deck 5",
+              "corner chamfers 4 on top deck 5",
+              "brand marks 1 on block 1",
+              "brand marks 2 on block 2",
+              "brand marks 3 on block 3",
+              "brand marks 4 on block 7",
+              "brand marks 5 on block 8",
+              "brand marks 6 on block 9"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -3,
+            "skip": [],
+            "rule": 5,
+            "what": "the notches' rounded corners: one flat bevel",
+            "triangles": 238,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "corner chamfers 1 on top deck 1",
+              "corner chamfers 2 on top deck 1",
+              "corner chamfers 3 on top deck 5",
+              "corner chamfers 4 on top deck 5",
+              "brand marks 1 on block 1",
+              "brand marks 2 on block 2",
+              "brand marks 3 on block 3",
+              "brand marks 4 on block 7",
+              "brand marks 5 on block 8",
+              "brand marks 6 on block 9"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -2,
+            "skip": [],
+            "rule": 5,
+            "what": "the notches' rounded corners: two pieces",
+            "triangles": 238,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "corner chamfers 1 on top deck 1",
+              "corner chamfers 2 on top deck 1",
+              "corner chamfers 3 on top deck 5",
+              "corner chamfers 4 on top deck 5",
+              "brand marks 1 on block 1",
+              "brand marks 2 on block 2",
+              "brand marks 3 on block 3",
+              "brand marks 4 on block 7",
+              "brand marks 5 on block 8",
+              "brand marks 6 on block 9"
+            ],
+            "markersOn": true
+          },
           {
             "step": -1,
             "skip": [],
@@ -1223,12 +1465,12 @@
               "corner chamfers 2 on top deck 1",
               "corner chamfers 3 on top deck 5",
               "corner chamfers 4 on top deck 5",
-              "brand marks 1 on blocks 1",
-              "brand marks 2 on blocks 2",
-              "brand marks 3 on blocks 3",
-              "brand marks 4 on blocks 7",
-              "brand marks 5 on blocks 8",
-              "brand marks 6 on blocks 9"
+              "brand marks 1 on block 1",
+              "brand marks 2 on block 2",
+              "brand marks 3 on block 3",
+              "brand marks 4 on block 7",
+              "brand marks 5 on block 8",
+              "brand marks 6 on block 9"
             ],
             "markersOn": true
           },
@@ -1250,17 +1492,44 @@
               "corner chamfers 2 on top deck 1",
               "corner chamfers 3 on top deck 5",
               "corner chamfers 4 on top deck 5",
-              "brand marks 1 on blocks 1",
-              "brand marks 2 on blocks 2",
-              "brand marks 3 on blocks 3",
-              "brand marks 4 on blocks 7",
-              "brand marks 5 on blocks 8",
-              "brand marks 6 on blocks 9"
+              "brand marks 1 on block 1",
+              "brand marks 2 on block 2",
+              "brand marks 3 on block 3",
+              "brand marks 4 on block 7",
+              "brand marks 5 on block 8",
+              "brand marks 6 on block 9"
             ],
             "markersOn": true
           },
           {
             "step": 1,
+            "skip": [],
+            "rule": 5,
+            "what": "the notches' rounded corners: four pieces",
+            "triangles": 244,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "corner chamfers 1 on top deck 1",
+              "corner chamfers 2 on top deck 1",
+              "corner chamfers 3 on top deck 5",
+              "corner chamfers 4 on top deck 5",
+              "brand marks 1 on block 1",
+              "brand marks 2 on block 2",
+              "brand marks 3 on block 3",
+              "brand marks 4 on block 7",
+              "brand marks 5 on block 8",
+              "brand marks 6 on block 9"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 2,
             "skip": [],
             "rule": "boards 9",
             "what": "the top deck's top edges take one flat bevel, 3 mm",
@@ -1277,17 +1546,17 @@
               "corner chamfers 2 on top deck 1",
               "corner chamfers 3 on top deck 5",
               "corner chamfers 4 on top deck 5",
-              "brand marks 1 on blocks 1",
-              "brand marks 2 on blocks 2",
-              "brand marks 3 on blocks 3",
-              "brand marks 4 on blocks 7",
-              "brand marks 5 on blocks 8",
-              "brand marks 6 on blocks 9"
+              "brand marks 1 on block 1",
+              "brand marks 2 on block 2",
+              "brand marks 3 on block 3",
+              "brand marks 4 on block 7",
+              "brand marks 5 on block 8",
+              "brand marks 6 on block 9"
             ],
             "markersOn": true
           },
           {
-            "step": 2,
+            "step": 3,
             "skip": [],
             "rule": "boards 9",
             "what": "splinters at the top deck's board ends: each end cut into four teeth",
@@ -1304,12 +1573,12 @@
               "corner chamfers 2 on top deck 1",
               "corner chamfers 3 on top deck 5",
               "corner chamfers 4 on top deck 5",
-              "brand marks 1 on blocks 1",
-              "brand marks 2 on blocks 2",
-              "brand marks 3 on blocks 3",
-              "brand marks 4 on blocks 7",
-              "brand marks 5 on blocks 8",
-              "brand marks 6 on blocks 9"
+              "brand marks 1 on block 1",
+              "brand marks 2 on block 2",
+              "brand marks 3 on block 3",
+              "brand marks 4 on block 7",
+              "brand marks 5 on block 8",
+              "brand marks 6 on block 9"
             ],
             "markersOn": true
           }
@@ -1342,13 +1611,13 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 304,
+      "triangles": 448,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
-          "stringers 1",
-          "stringers 2",
-          "stringers 3",
+          "stringer 1 (by its size)",
+          "stringer 2 (by its size)",
+          "stringer 3 (by its size)",
           "top deck 1",
           "top deck 2",
           "top deck 3",
@@ -1369,12 +1638,16 @@
           "notches 6"
         ],
         "unknown": [],
-        "linkedOnly": [],
+        "linkedOnly": [
+          "stringer 1: size",
+          "stringer 2: size",
+          "stringer 3: size"
+        ],
         "unnamed": [],
         "pass": true
       },
       "layout": {
-        "both": 11519,
+        "both": 11560,
         "onlyWhole": 472,
         "onlyDamaged": 0,
         "inBrokenSpot": 682
@@ -1396,18 +1669,18 @@
       "trianglesPass": true,
       "namedParts": {
         "parts": [
-          "blocks 1",
-          "blocks 2",
-          "blocks 3",
-          "blocks 4",
-          "blocks 5",
-          "blocks 6",
-          "blocks 7",
-          "blocks 8",
-          "blocks 9",
-          "stringers 1",
-          "stringers 2",
-          "stringers 3",
+          "block 1 (by its size)",
+          "block 2 (by its size)",
+          "block 3 (by its size)",
+          "block 4 (by its size)",
+          "block 5 (by its size)",
+          "block 6 (by its size)",
+          "block 7 (by its size)",
+          "block 8 (by its size)",
+          "block 9 (by its size)",
+          "stringer 1 (by its size)",
+          "stringer 2 (by its size)",
+          "stringer 3 (by its size)",
           "top deck 1",
           "top deck 2",
           "top deck 3",
@@ -1428,13 +1701,26 @@
           "brand marks 6"
         ],
         "unknown": [],
-        "linkedOnly": [],
+        "linkedOnly": [
+          "block 1: size",
+          "block 2: size",
+          "block 3: size",
+          "block 4: size",
+          "block 5: size",
+          "block 6: size",
+          "block 7: size",
+          "block 8: size",
+          "block 9: size",
+          "stringer 1: size",
+          "stringer 2: size",
+          "stringer 3: size"
+        ],
         "unnamed": [],
         "pass": true
       },
       "layout": {
-        "both": 12279,
-        "onlyWhole": 660,
+        "both": 12255,
+        "onlyWhole": 658,
         "onlyDamaged": 0,
         "inBrokenSpot": 682
       },
@@ -1451,13 +1737,13 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 276,
+      "triangles": 420,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
-          "stringers 1",
-          "stringers 2",
-          "stringers 3",
+          "stringer 1 (by its size)",
+          "stringer 2 (by its size)",
+          "stringer 3 (by its size)",
           "top deck 1",
           "top deck 2",
           "top deck 3",
@@ -1478,12 +1764,16 @@
           "notches 6"
         ],
         "unknown": [],
-        "linkedOnly": [],
+        "linkedOnly": [
+          "stringer 1: size",
+          "stringer 2: size",
+          "stringer 3: size"
+        ],
         "unnamed": [],
         "pass": true
       },
       "layout": {
-        "both": 11991,
+        "both": 12032,
         "onlyWhole": 0,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
@@ -1505,18 +1795,18 @@
       "trianglesPass": true,
       "namedParts": {
         "parts": [
-          "blocks 1",
-          "blocks 2",
-          "blocks 3",
-          "blocks 4",
-          "blocks 5",
-          "blocks 6",
-          "blocks 7",
-          "blocks 8",
-          "blocks 9",
-          "stringers 1",
-          "stringers 2",
-          "stringers 3",
+          "block 1 (by its size)",
+          "block 2 (by its size)",
+          "block 3 (by its size)",
+          "block 4 (by its size)",
+          "block 5 (by its size)",
+          "block 6 (by its size)",
+          "block 7 (by its size)",
+          "block 8 (by its size)",
+          "block 9 (by its size)",
+          "stringer 1 (by its size)",
+          "stringer 2 (by its size)",
+          "stringer 3 (by its size)",
           "top deck 1",
           "top deck 2",
           "top deck 3",
@@ -1537,12 +1827,25 @@
           "brand marks 6"
         ],
         "unknown": [],
-        "linkedOnly": [],
+        "linkedOnly": [
+          "block 1: size",
+          "block 2: size",
+          "block 3: size",
+          "block 4: size",
+          "block 5: size",
+          "block 6: size",
+          "block 7: size",
+          "block 8: size",
+          "block 9: size",
+          "stringer 1: size",
+          "stringer 2: size",
+          "stringer 3: size"
+        ],
         "unnamed": [],
         "pass": true
       },
       "layout": {
-        "both": 12939,
+        "both": 12913,
         "onlyWhole": 0,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
@@ -1560,13 +1863,13 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 844,
+      "triangles": 988,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
-          "stringers 1",
-          "stringers 2",
-          "stringers 3",
+          "stringer 1 (by its size)",
+          "stringer 2 (by its size)",
+          "stringer 3 (by its size)",
           "top deck 1",
           "top deck 2",
           "top deck 3",
@@ -1586,12 +1889,16 @@
           "notches 6"
         ],
         "unknown": [],
-        "linkedOnly": [],
+        "linkedOnly": [
+          "stringer 1: size",
+          "stringer 2: size",
+          "stringer 3: size"
+        ],
         "unnamed": [],
         "pass": true
       },
       "layout": {
-        "both": 9847,
+        "both": 9888,
         "onlyWhole": 2144,
         "onlyDamaged": 0,
         "inBrokenSpot": 682
@@ -1613,18 +1920,18 @@
       "trianglesPass": true,
       "namedParts": {
         "parts": [
-          "blocks 1",
-          "blocks 2",
-          "blocks 3",
-          "blocks 4",
-          "blocks 5",
-          "blocks 6",
-          "blocks 7",
-          "blocks 8",
-          "blocks 9",
-          "stringers 1",
-          "stringers 2",
-          "stringers 3",
+          "block 1 (by its size)",
+          "block 2 (by its size)",
+          "block 3 (by its size)",
+          "block 4 (by its size)",
+          "block 5 (by its size)",
+          "block 6 (by its size)",
+          "block 7 (by its size)",
+          "block 8 (by its size)",
+          "block 9 (by its size)",
+          "stringer 1 (by its size)",
+          "stringer 2 (by its size)",
+          "stringer 3 (by its size)",
           "top deck 1",
           "top deck 2",
           "top deck 3",
@@ -1642,13 +1949,26 @@
           "brand marks 6"
         ],
         "unknown": [],
-        "linkedOnly": [],
+        "linkedOnly": [
+          "block 1: size",
+          "block 2: size",
+          "block 3: size",
+          "block 4: size",
+          "block 5: size",
+          "block 6: size",
+          "block 7: size",
+          "block 8: size",
+          "block 9: size",
+          "stringer 1: size",
+          "stringer 2: size",
+          "stringer 3: size"
+        ],
         "unnamed": [],
         "pass": true
       },
       "layout": {
-        "both": 10353,
-        "onlyWhole": 2586,
+        "both": 10273,
+        "onlyWhole": 2640,
         "onlyDamaged": 0,
         "inBrokenSpot": 682
       },
