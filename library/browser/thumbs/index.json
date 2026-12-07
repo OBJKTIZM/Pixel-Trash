@@ -7,7 +7,7 @@
     },
     "bottle_cap": {
       "file": "bottle-cap_26-mm.webp",
-      "from": "b350a5a38e75"
+      "from": "505b90b2d916"
     },
     "cardboard_box": {
       "file": "cardboard-box_medium-moving-box.webp",
@@ -47,7 +47,7 @@
     },
     "shopping_cart": {
       "file": "shopping-cart_standard-cart.webp",
-      "from": "3115b52651aa"
+      "from": "871bc5bb9832"
     }
   }
 }
