@@ -24,7 +24,7 @@ import { stepObject, fitNames } from './object.js';
 import { openFull } from './full-page.js';
 import { back, readAddress, showAddress } from './route.js';
 import './page-settings.js';
-import { tickPlace } from './phone.js';
+import { tickPlace, phone } from './phone.js';
 
 const input = el.searchInput;
 
@@ -113,6 +113,6 @@ document.fonts.ready.then(() => {
   runSearch();
   showAddress(start);
   if (!searching() && !state.object) startAwake();   // every group first, unless the link asked for a search or an object
-  input.focus({ preventScroll: true });
+  if (!phone.matches) input.focus({ preventScroll: true });   // on a phone, focus would raise the keyboard over the page
   requestAnimationFrame(frame);
 });

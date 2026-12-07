@@ -30,6 +30,17 @@
 
 /* ---------- Layout: the place on top, the gallery, the search at the bottom ---------- */
 
+/* The page holds still in the part of the screen that is seen. With the keyboard up, that is what is left above
+   it: js/phone.js sets --phone-height and --phone-top, so the place stays on top and the search sits on the
+   keyboard. Without them, the whole screen. */
+body {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: var(--phone-top, 0px);
+  height: var(--phone-height, 100%);
+}
+
 .app {
   flex-direction: column;
 }

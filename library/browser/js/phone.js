@@ -25,9 +25,34 @@ el.app.prepend(place);
 const groupRow = place.firstElementChild;
 const categoryRow = place.lastElementChild;
 
-const showPlace = () => { place.hidden = !phone.matches; shown = ''; };
+const showPlace = () => { place.hidden = !phone.matches; shown = ''; fitAboveKeyboard(); };
 let shown = '';   // the group and category the rows were last set for
 phone.addEventListener('change', showPlace);
+
+
+// ---- The keyboard
+// A phone's keyboard covers the bottom of the page, where the search is. An iPhone doesn't shrink the page for
+// it: it slides the whole page up to keep the search in sight, and the place rows go off the top (found on a
+// phone, 2026-12-07). So while the keyboard is up, the page is fitted to what is left above it: phone.css
+// sizes and places the body by --phone-height and --phone-top, the part of the screen still seen.
+// Android's Chrome is asked to shrink the page itself (interactive-widget in index.html's viewport).
+
+const seen = window.visualViewport;
+const root = document.documentElement;
+
+function fitAboveKeyboard() {
+  const keyboard = seen && phone.matches && innerHeight - seen.height > 80;   // less is the address bar coming and going
+  if (keyboard) {
+    root.style.setProperty('--phone-height', `${seen.height}px`);
+    root.style.setProperty('--phone-top', `${seen.offsetTop}px`);
+  } else {
+    root.style.removeProperty('--phone-height');
+    root.style.removeProperty('--phone-top');
+  }
+}
+
+seen?.addEventListener('resize', fitAboveKeyboard);
+seen?.addEventListener('scroll', fitAboveKeyboard);
 showPlace();
 
 // Slide a row so this word starts at the page's left margin.
