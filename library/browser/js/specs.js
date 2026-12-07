@@ -39,16 +39,37 @@ export function withoutOf(spec, variant = state.version.variant) {
 export const damageGone = (spec, variant, damage) => damage > 0 && withoutOf(spec, variant).has(String(nameOf(spec.damage[damage])).toLowerCase());
 
 // Each zone's tint choices (format 7, written like picks, the default first): {glass: ["brown", "green", "clear"]}.
-export function tintChoices(spec) {
-  return Object.fromEntries(Object.entries(spec?.facts?.tints || {}).map(([zone, words]) =>
-    [zone, String(words).split(/,\s*(?:or\s+)?|\s+or\s+/).map(word => word.trim()).filter(Boolean)]));
+// A variant may set its own, written inside it the same way (agreed 2026-12-06): for the version's variant,
+// they replace the object's in those zones. A zone the object has no tint for is left out.
+const tintWords = words => String(words).split(/,\s*(?:or\s+)?|\s+or\s+/).map(word => word.trim()).filter(Boolean);
+export function tintChoices(spec, variant = state.version?.variant ?? 0) {
+  const own = spec?.facts?.tints || {};
+  const name = String(nameOf(spec?.variants?.[variant]) ?? '').toLowerCase();
+  const variants = spec?.facts?.variants || {};
+  const key = Object.keys(variants).find(each => each.toLowerCase() === name);
+  const theirs = Object.fromEntries(Object.entries((key && variants[key]?.tints) || {}).filter(([zone]) => zone in own));
+  return Object.fromEntries(Object.entries({ ...own, ...theirs }).map(([zone, words]) => [zone, tintWords(words)]));
 }
 
 // Each zone's default tint, the first of its choices: {glass: "brown", ...}.
-export const defaultTints = spec => Object.fromEntries(Object.entries(tintChoices(spec)).map(([zone, words]) => [zone, words[0]]));
+export const defaultTints = (spec, variant) => Object.fromEntries(Object.entries(tintChoices(spec, variant)).map(([zone, words]) => [zone, words[0]]));
 
-// Each zone's tint as chosen in the Texture tab, else its default.
-export const tintsOf = object => ({ ...defaultTints(specOf(object)), ...(state.tints[object.id] || {}) });
+// The tints chosen in the Texture tab that the version's variant offers: a choice made on another variant
+// that this one doesn't offer gives way to this one's default, and comes back on that variant.
+export function chosenTints(object, variant = state.version?.variant ?? 0) {
+  const choices = tintChoices(specOf(object), variant);
+  return Object.fromEntries(Object.entries(state.tints[object.id] || {}).filter(([zone, word]) => choices[zone]?.includes(word)));
+}
+
+// The tints a build is told: those chosen, and the variant's own defaults where they differ from the
+// object's, so a variant's color shows even on a build that knows only the object's tints
+export function buildTints(object, variant = state.version?.variant ?? 0) {
+  const spec = specOf(object), objects = Object.fromEntries(Object.entries(spec?.facts?.tints || {}).map(([zone, words]) => [zone, tintWords(words)[0]]));
+  return Object.fromEntries(Object.entries(tintsOf(object, variant)).filter(([zone, word]) => word !== objects[zone] || zone in chosenTints(object, variant)));
+}
+
+// Each zone's tint as chosen in the Texture tab, else its variant's default.
+export const tintsOf = (object, variant) => ({ ...defaultTints(specOf(object), variant), ...chosenTints(object, variant) });
 
 const firstNumber = text => {
   const found = String(text).match(/\d+(\.\d+)?/);

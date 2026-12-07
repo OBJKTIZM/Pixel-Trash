@@ -11,19 +11,20 @@
 // Not yet: exporting a whole set (a folder per object), and formats other than .glb (they wait until a game
 // needs one).
 import { state } from './state.js';
-import { specOf, versionNames, shapeOf, tintsOf } from './specs.js';
+import { specOf, versionNames, shapeOf, tintsOf, chosenTints } from './specs.js';
 import { settingOf } from './shape.js';
 import { loadedViewer } from './models.js';
 
 const words = text => String(text ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
 // The moves off the variant's own sizes, picks and switches, and the tints chosen, or null
-function changesOf(object) {
+function changesOf(object, version = state.version) {
   const shape = shapeOf(object), changes = {};
   for (const part of ['sizes', 'picks', 'switches', 'curves']) if (Object.keys(shape?.[part] || {}).length) changes[part] = shape[part];
   if (shape?.step) changes.step = shape.step;
   if (shape?.step && shape.skip?.length) changes.skip = shape.skip;
-  if (Object.keys(state.tints[object.id] || {}).length) changes.tints = state.tints[object.id];
+  const tints = chosenTints(object, version.variant);   // only those this variant offers
+  if (Object.keys(tints).length) changes.tints = tints;
   return Object.keys(changes).length ? changes : null;
 }
 
@@ -42,7 +43,7 @@ export function exportName(object = state.object, version = state.version) {
   if (version.state) parts.push(words(version.state));
   if (version.damage) parts.push(words(damage));
   if (version.look) parts.push(words(look));
-  const changes = changesOf(object);
+  const changes = changesOf(object, version);
   if (changes) parts.push(codeOf(changes));
   return parts.filter(Boolean).join('_') + '.glb';
 }
@@ -61,8 +62,8 @@ async function settingFor(object, version) {
     sizes: worked?.sizes ?? {},          // every size, in mm, as the model was built
     picks: worked?.picks ?? {},
     switches: worked?.switches ?? {},
-    changed: changesOf(object) ?? {},    // what was moved off the variant's own
-    tints: tintsOf(object),              // each zone's, as chosen, else its default
+    changed: changesOf(object, version) ?? {},    // what was moved off the variant's own
+    tints: tintsOf(object, version.variant),   // each zone's, as chosen, else its variant's default
     outline: { curves: shapeOf(object)?.curves ?? {} },   // a curve's middle dragged on the model; points dragged are sizes, above
     triangleSkip: version.damage ? [] : shapeOf(object)?.skip ?? [],   // the up steps over the top it left out
     triangleStep: version.damage ? 0 : shapeOf(object)?.step ?? 0,   // the triangle slider’s step on the build’s ladder: 0 as built, and always on a damaged model

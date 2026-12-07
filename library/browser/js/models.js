@@ -9,7 +9,7 @@
 //   session shows on the next reload. They are work in progress, and the info says so.
 // - Test models: the owner's models from the Field Guide's shared set (field-guide/docs/test-assets.md),
 //   copied unchanged into test-models/. Used where no probe builds the version.
-import { specOf } from './specs.js';
+import { specOf, buildTints } from './specs.js';
 import { state } from './state.js';
 
 // By object, then by damage.
@@ -78,7 +78,7 @@ export const takesSizes = probe => !!probe;
 // (format 7), and the one build that reads them so far looks for them among the picks, so a tint goes in both,
 // unless a pick has the zone's name (the range's cooktop is both).
 const built = new Map();
-const tintsChosen = object => state.tints[object.id];   // here, as the build's own "state" is the version's
+const tintsChosen = (object, version) => buildTints(object, version.variant);   // chosen, or the variant's own; here as the build's own "state" is the version's
 const changesOf = (shape, tints, pickNames) => {
   const changes = {};
   for (const part of ['sizes', 'picks', 'switches', 'curves']) if (shape?.[part] && Object.keys(shape[part]).length) changes[part] = shape[part];
@@ -100,7 +100,7 @@ function buildOptions(probe, object, version, shape) {
   if (variant === undefined || damage === undefined) return { missing: 'The probe doesn’t build this version' };
   const states = probe.spec.facts.variants?.[variant]?.['each variant'] || probe.states;
   const state = (version.state && matching(version.state, states.filter(Boolean))) || states[0];
-  const tints = probe.readsTints ? tintsChosen(object) : null;   // the tints chosen for the object, on every version
+  const tints = probe.readsTints ? tintsChosen(object, version) : null;   // the tints chosen for the object that this variant offers
   const changes = takesSizes(probe) ? changesOf(shape, tints, Object.keys(probe.spec.facts.picks || {})) : null;
   return { variant, state, damage, changes };
 }
