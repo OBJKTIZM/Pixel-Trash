@@ -192,3 +192,24 @@ From the second probe report (`field-guide/probes/lawn-chair/report.md`, probed 
 17. **Two see-through panels that fold together each need a side, not a middle.** Laid through their tubes' middles, the seat and back panels nearly met when folded; put on the faces that end up outside, they can't. Goes to the tube frame page, step 5, proposed: a panel on a frame that folds lies on the face that ends up outside when folded, not in the tubes' middle plane.
 18. **A stop has to be in the moving part's path.** The across line put the back frame beside the arm rest, so the arm rest's end could never stop it. Checking the across line against each contact finds this. Only about this object. Goes nowhere.
 19. **A measure ending at a part should say which face.** "The back leg below the pivot" was a length the folded height depends on, and only its end at the brace's bottom makes the sum exact. Goes nowhere: the template's sizes rule asks where each size is measured; a miss in writing.
+
+## Revision 0.5, 2026-12-06: the lighter rebuild
+
+From the quick check on draft 0.4 (`field-guide/probes/lawn-chair/report.md`, its last section) and the fix the owner agreed on 2026-12-06. Every change in 0.4 landed and every corner builds; folded, the stop's tab passed through the back leg and the back frame's side.
+
+### What changed
+
+- **The stop's tab turns up, not down.** The arm rest lies on the legs, so its underside faces them. Folded, its back end lies along the back leg, and anything turned down from it points into the back leg and, past it, the back frame's side, which are in the same place in every fold. Turned up, the tab points away from every tube. Open, it works as before: the back frame leans back onto its front face, a little higher up.
+- **The tab's size:** as thick as the arm rest, as tall as the arm cap thickness (half a tube), reaching in from the arm rest's outer edge to the back frame's inner face, the probe's guess 31 but for its height. Half a tube keeps it inside the folded thickness: the arm rest and the tab reach 1.2 tubes from the bundle's middle, under the 1.4 that the folded thickness allows. The probe checked the same sum for the arm cap. An estimate, unchecked.
+- Not checked: how close the tab comes to the back's foot tube, folded. On the classic the probe's tab sat about 45 mm above the back pivot, and the foot tube is at the pivot, so there is room there; the low beach chair wasn't measured.
+
+### Report items
+
+| # | Item | Done |
+|---|---|---|
+| New 1 | Folded, the tab passes through the back leg and back frame | Turned up, away from the tubes |
+| New 2 | The tab's size | As thick as the arm rest, as tall as the arm cap thickness, from the arm rest's outer edge to the back frame's inner face |
+
+### What the revision taught us
+
+20. **A part turned toward the pieces it lies on meets them when the frame folds flat.** Open, the tab hung in open air behind the back leg; folded, the same side faced the leg. Goes nowhere for now: only this chair has a stop. Check each turned part against the folded bundle when writing a folding object.

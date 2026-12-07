@@ -129,3 +129,14 @@ Draft 0.4. From the second probe (`field-guide/probes/filled-trash-bag/report.md
 19. **A size measured from a surface another pick moves has no fixed size.** The corner reach was "out from where the corner sits", and press out moves that spot. Measuring from a size, the filled width, keeps it the same on every lump. Goes to: the template's rules for sizes, proposed: a size measures from another size or a fixed point, never from a surface a pick can move.
 20. **An object's tint line is every color, and each variant narrows it.** With variant colors, the object's own line could have been only the default variant's colors, with other variants adding theirs. Kept as the union, so the texture panel for the object still offers every color, as the materials line lists every material; the default variant, the kitchen bag, then sets its own too, so it is no longer `{}`. Goes to: the template's tints rule, proposed: say whether the object's line is the union or the default's.
 21. **Counting the closure apart can drop the smallest build under its class.** The knot was part of the contractor bag's 322 triangles; without it the bag may fall under 300. The agreed guide-floor rule covers it, so no spec needs an exception for this. Goes to: this file only.
+
+## Revision 0.5, 2026-12-06: the lighter rebuild
+
+Draft 0.5. From the quick check on draft 0.4 (`field-guide/probes/filled-trash-bag/report.md`, its last section) and the fix the owner agreed on 2026-12-06. Every change in 0.4 landed. The open bag's rim, built from the recipe's "the rest hangs outside as the rim" with the probe's guess 29, hung straight down 0.72 of the neck outside the gather, a little wider than the body, and read as a stiff collar.
+
+| Change | What the spec now says |
+|---|---|
+| How the open rim hangs (new finding 2, guess 29) | The open state's phrase: the rim lies close against the gather and follows it down in soft, uneven folds, not standing off it like a collar. Its length is still the recipe's: the neck's film less the quarter that stands |
+| The kitchen bag's first step down under 300 (new finding 1) | Nothing: the shared lists' rule allows it |
+
+22. **"Hangs outside" reads as hanging free.** Film folded over a gather lies on it; the recipe's words let a builder hold it off like a collar. Only the trash bag has an open state, so the fix stays in its phrase. Suggested for the soft lump page's open state, not written, if a second open bag comes: a folded-down rim lies on the gather. Proposed.

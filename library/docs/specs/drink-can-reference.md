@@ -510,3 +510,15 @@ From the third probe (`field-guide/probes/drink-can/report.md`, its findings and
 
 14. **A hole a part leaves keeps the name its sizes give it.** The pull ring's tear strip is torn out, and the hole is the opening, sized by `opening width` and `opening length`. Dropping the opening with `without` had left the hole nameless. Goes to: map part 3, Named parts, as an example.
 15. **A seam's direction needs saying where a share sets its edge.** `foot diameter: {ratio: 1}` reads as "flush with the body" unless something says the seam stands out past it. Goes to: this file only.
+
+## 21. Revision 1.2 from the quick check, 2026-12-06
+
+From the quick check on draft 1.1 (`field-guide/probes/drink-can/report.md`, its last section) and the fixes the owner agreed on 2026-12-06. Draft 1.1 gave the pull ring its own body range, 62 to 70; every change in it landed.
+
+| Change | What the spec now says |
+|---|---|
+| The opening set three ways (new finding 1) | The near end's wording is gone: the opening length and the far end, 2 mm inside the lid's edge, set it. The probe found "just in front of the rivet" disagreed with those two by 2.8 to 6 mm. The stay tab's phrase now says its nose lies over the opening's near end, which the prose already said |
+| The pull ring's tear strip | Runs from the opening's near end to its far end, not from the rivet: it is the opening's outline, as the probe drew it |
+| The pull ring's range note (new finding 2) | Keeps 62 to 70, for the real reason: pull ring cans were the standard width. The probe found the 22 mm ring reaches the rim only below a body of about 47 mm, so the old note's reason was wrong |
+
+16. **A part placed three ways is placed wrong at least once.** Two sizes already fixed the opening; a third phrase could only agree or disagree. Goes nowhere: the template's "never write a line twice" covers it.

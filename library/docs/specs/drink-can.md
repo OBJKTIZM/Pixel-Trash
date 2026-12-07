@@ -1,7 +1,7 @@
 ---
 format: 7
 name: Drink can
-status: draft 1.0, 2026-12-06
+status: draft 1.2, 2026-12-06
 reference: drink-can-reference.md
 also called: [soda can, pop can, beer can, tin can, tallboy]
 group: Packaging
@@ -36,8 +36,8 @@ shape:
   loose parts: []
   fixed details:
     - lid, the flat end sunk inside the rim, below the rim's top
-    - stay tab, riveted at the lid's middle, long side front to back, nose to the front; opened, it lies back down nearly flat
-    - opening, printed on the lid's front half, from just in front of the rivet to 2 mm inside the lid's edge; sealed a score line, opened pushed in
+    - stay tab, riveted at the lid's middle, long side front to back, nose to the front, over the opening's near end; opened, it lies back down nearly flat
+    - opening, printed on the lid's front half, its far end 2 mm inside the lid's edge and its length the opening length; sealed a score line, opened pushed in
 
 variants:                    # each one writes only what differs from the object
   standard 12 oz: {era: late 1990s to now}
@@ -49,6 +49,7 @@ variants:                    # each one writes only what differs from the object
   pull ring:
     era: about 1965 to late 1970s
     material: steel
+    body diameter: {anchor: 66, range: [62, 70]}   # pull ring cans were the standard width; the ring itself would fit down to about 47
     neck top diameter: {ratio: 0.88}
     opening width: {ratio: 0.38}
     opening length: {ratio: 0.45}
@@ -61,7 +62,7 @@ variants:                    # each one writes only what differs from the object
     loose parts:
       - pull ring, riveted at the lid's middle, lying flat over the back half, its front edge just over the rivet; gone when opened
     fixed details:
-      - tear strip, the opening's score, from the rivet to the opening's far end; opened, it is torn out and the opening is a hole
+      - tear strip, the opening's score, from the opening's near end to its far end; opened, it is torn out and the opening is a hole
   flat top:
     era: about 1935 to early 1960s
     material: steel

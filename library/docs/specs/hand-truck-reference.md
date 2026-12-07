@@ -175,3 +175,30 @@ From the second probe report (`field-guide/probes/hand-truck/report.md`, probed 
 ### Sources added
 
 - M. Magliner Gemini Jr convertible, 10 in 4-ply pneumatic wheels, 5 in swivel casters, 18 × 7 1/2 in nose plate: https://www.bhphotovideo.com/c/product/1251066-REG/magliner_gma16ua4_gemini_jr_convertible_hand.html and https://www.uline.com/Product/Detail/H-4938/Hand-Trucks/Magliner-Convertible-Jr-Aluminum-Hand-Truck-Pneumatic-Wheels (search summaries only)
+
+## Revision 0.5, 2026-12-06: the lighter rebuild
+
+From the third probe report (`field-guide/probes/hand-truck/report.md`, probed 2026-12-06 on draft 0.4) and the fixes the owner agreed on 2026-12-06. The convertible lies level at every size now; folded upright, each caster's 89 mm top plate reached 22 mm into its rail, and there are only about 70 mm between a rail and the wheels' outer face.
+
+### What changed
+
+- **Caster plate no wider than its fork** (agreed). The arms now stand out so the plates clear the rails by the recipe's "just", about 5 mm, measured from the plate, not the arm, since the plate is wider than the arm. With a fork about 44 mm across (the shopping cart probe's guess), a caster then reaches about 49 mm out from its rail, inside the room at the default sizes. With the narrowest tires, under about 45 mm, that room is a little short, so a folded caster may stand a few mm past the wheels; noted in Open, unchecked. A tire range of its own for the convertible (real 10 in convertible tires are about 3 to 3.5 in wide) would settle it; not done, as it wasn't agreed.
+- **"A tube's thickness below" is edge to edge,** from the cross tube's underside to the top strap's top edge, as the probe guessed.
+- **Which way a caster faces:** trailing, as if last pushed nose plate first, so lying back its wheel trails toward the handle; folded, it keeps that turn on its arm. The probe's guess 17.
+- **The ratchet:** on the belt's front, 90 mm along it, 60 across and 30 out, right of the middle as seen from the front. The probe's guess 20.
+
+### Report items
+
+| # | Item | Done |
+|---|---|---|
+| 1 | Folded casters run into the rails | Plates no wider than their forks; the arms stand out so the plates just clear the rails |
+| 2 | "A tube's thickness below" | Edge to edge |
+| 3 | How far "just" is | Settled in the tube frame recipe: about 5 mm, edge to edge |
+| 4 | Which way a swiveling caster faces | Trailing, as if last pushed nose plate first |
+| 5 | The ratchet's side and how it lies | Right as seen from the front; 90 along, 60 across, 30 out |
+
+### What the revision taught us
+
+22. **A caster on an arm's end needs a plate no wider than its fork.** The shared caster's plate is sized for bolting under a deck, and beside a rail it has no room. The shopping cart met the same plate from the other side (its lesson 26). Suggested for the shared lists' caster, not written: a caster's top plate no wider than its fork. Proposed.
+23. **A swiveling caster on a still model needs a direction.** Any object with swiveling casters, like the shopping cart's front pair, meets it. Suggested for the tube frame recipe, not written: casters trail as if last pushed forward, toward the object's front. Proposed.
+24. **"Just outside" a part should say which part's edge.** The arms were just outside the rails, but the plates at their ends are wider than the arms, so the gap closed at the plate. Goes nowhere: the recipe's "just" is edge to edge, and this spec now names the plate.

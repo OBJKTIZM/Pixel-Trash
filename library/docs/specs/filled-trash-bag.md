@@ -1,7 +1,7 @@
 ---
 format: 7
 name: Filled trash bag
-status: draft 0.4, 2026-12-06
+status: draft 0.5, 2026-12-06
 reference: filled-trash-bag-reference.md
 also called: [garbage bag, trash sack, garbage sack, bin bag, bin liner, refuse sack, kitchen bag, contractor bag]
 group: Debris
@@ -34,7 +34,7 @@ variants:                    # each one writes only what differs from the object
   contractor bag 42 gal: {flat width: 838, flat length: {ratio: 1.455}, without: [drawstring tied in a bow], tints: {film: black}}
 each variant:
   - tied
-  - open, with no closure and no knot
+  - open, with no closure and no knot; the folded-down rim lies close against the gather, following it down in soft, uneven folds, not standing off it like a collar
 
 picks:
   lump: full and round, press out, slump, or overstuff

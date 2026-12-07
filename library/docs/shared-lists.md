@@ -139,7 +139,7 @@ Agreed 2026-12-04 as a first list, from the refrigerator and shopping cart. Deta
 | Hinge cover | A small cap at a door's top and bottom corners |
 | Toe grille | A slotted strip across the bottom of the front |
 | Condenser coil | A wire grid on the back, or under the body. Drawn as see-through mesh; the spec gives its size as shares of the back. *Proposed 2026-12-05, from the refrigerator revision* |
-| Caster | A small wheel in a fork, swiveling or fixed, 100 to 152 mm. Default 127 mm; the fork's top sits about 1.3 wheel diameters off the ground |
+| Caster | A small wheel in a fork, swiveling or fixed, 100 to 152 mm. Default 127 mm; the fork's top sits about 1.3 wheel diameters off the ground. Its top plate is no wider than its fork, and on a still model a swiveling caster trails, as if last pushed toward its object's front (both proposed 2026-12-06, from the cart and hand truck in the lighter rebuild) |
 | Wheel | A tire on a hub, on an axle; pneumatic or solid; 150 to 410 mm. Default 254 mm; the hub is about 40% of the diameter. A pneumatic tire is round in section with a valve; a solid one is squarer and narrower |
 | Knob | A round or fluted grip on a short shaft, 30 to 65 mm. Default 40 mm, about half as deep as wide. A row of knobs splits either side of a clock or timer in its middle, the odd one on the right (proposed 2026-12-06, from the second revision of the four fixed specs) |
 | Burner | A gas ring under a grate, or a coil element over a drip pan, 120 to 230 mm |

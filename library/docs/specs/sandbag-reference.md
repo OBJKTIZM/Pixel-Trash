@@ -147,3 +147,16 @@ Draft 0.4. From the second probe (`field-guide/probes/sandbag/report.md`, built 
 19. **The neck and the empty sack's folds were the sandbag's problems, but not its own answers.** Each is true of any lying bag or any empty sack, so it went on the recipe page and the spec didn't change. The trash bag gets the fold floor too. Goes to: this file only; the map's table already sends recipe-wide answers to the recipe.
 20. **A fixed detail that one pick choice hides says so in its phrase,** as the corner switch on the trash bag says it goes with press out only. The cord is on every tied bag, so it stays a fixed detail rather than a closure word. Goes to: the template's rule for parts and details, proposed: a detail a pick choice hides or drops names that choice in its phrase.
 21. **Loosen and tamp keep the sand's volume.** Tamp's 0.8 × 1.1 × 1.1 is about 0.97 of the first lump, and loosen's 1.25 × 0.85 × 0.9 about 0.96, so the probe's width guess was right in kind. A move on poured contents should keep about the volume. Goes to: the soft lump page, step 3, proposed, as a check on any new move; written there with loosen's width.
+
+## Revision 0.5, 2026-12-06: the lighter rebuild
+
+Draft 0.5. From the quick check on draft 0.4 (`field-guide/probes/sandbag/report.md`, its last section) and the fixes the owner agreed on 2026-12-06. Every change in 0.4 landed; the bag still read a little like a bottle at 2 m.
+
+| Change | What the spec now says |
+|---|---|
+| The gather tapers like a bottle's shoulder (new finding 1) | `gather length`, a new share: the tied end closes in to the neck's start over the last tenth of the filled length (the probe's ran from 0.78, the last fifth), low and flat, its top sloping down toward the ground. The share is an estimate, unchecked, chosen to halve the probe's |
+| "Two thirds each way" against a square end (new finding 2) | The filled length's comment: lying, the bottom is flat along all of the filled length, and across over two thirds of the width. The probe's nine tenths along was about right; this says it is meant |
+| The white empty sack reads only a little crumpled (new finding 3) | Nothing: not among the agreed fixes. Stays with "whether the creases read on a pale bag" in Open |
+
+22. **A lying bag's end is blunt, not a shoulder.** A standing bag's gather can taper slowly, since its neck rises; lying, a slow taper ending in a neck reads as a bottle on its side. Only the sandbag lies, so the fix stays in its spec. Suggested for the soft lump page's lying bag, not written, if a second lying bag comes: the gather short and low. Proposed.
+23. **"Two thirds each way" fits a rounded footprint, not a block.** Across, a lying sack's rounded sides lift off the ground; along, its square end and blunt gather don't. Suggested for the soft lump page's pressed-flat line, not written: lying, flat along the whole filled length, two thirds across. Proposed.

@@ -1,7 +1,7 @@
 ---
 format: 7
 name: Sandbag
-status: draft 0.4, 2026-12-06
+status: draft 0.5, 2026-12-06
 reference: sandbag-reference.md
 also called: [sand bag, sand sack, flood bag, burlap sandbag, hessian sandbag, poly sandbag]
 group: Military
@@ -20,7 +20,8 @@ shape:
   sizes:                     # mm. Flat sizes are the empty bag laid flat, as sold. Filled sizes are the laid and tamped bag, body only, and are estimates
     flat width:         {anchor: 356, range: [300, 432], outline: false}
     flat length:        {ratio: 1.854, range: [1.7, 2.4], of: flat width, outline: false}   # at least 1.7 widths, so the cloth reaches over the body, both ends and the neck
-    filled length:      {ratio: 0.6, of: flat length}
+    filled length:      {ratio: 0.6, of: flat length}     # lying, the bottom is pressed flat along all of it; across, over two thirds of the width
+    gather length:      {ratio: 0.1, of: filled length}   # tied: the body's end closing in to the neck's start, short and low, its top sloping down toward the ground, not rounding in like a bottle's shoulder
     filled width:       {ratio: 0.7, of: flat width}
     filled height:      {ratio: 0.33, of: flat width}
     neck:               {ratio: 0.2, of: flat length}
@@ -79,7 +80,7 @@ All three show from the default hero angle at 2 m: the neck is on the side the h
 
 ## Shape
 
-This is an irregular object, like the [filled trash bag](filled-trash-bag.md), and it uses the same recipe, but it lies with the neck at one end. The flat sizes are the real ones, the bag as sold. Bags keep about the same width and differ in length, so the flat length is a share of the flat width. It never drops so low that the cloth can't reach over the body, both ends and the neck, or that the bag stops having a long side. The filled sizes follow from the flat ones and measure the body only; the neck is the unfilled part beyond it. The bag is filled half to two-thirds full. The cloth wraps the rounded block a little loose, and the slack gathers in creases along the top edges.
+This is an irregular object, like the [filled trash bag](filled-trash-bag.md), and it uses the same recipe, but it lies with the neck at one end. The flat sizes are the real ones, the bag as sold. Bags keep about the same width and differ in length, so the flat length is a share of the flat width. It never drops so low that the cloth can't reach over the body, both ends and the neck, or that the bag stops having a long side. The filled sizes follow from the flat ones and measure the body only; the neck is the unfilled part beyond it. The bag is filled half to two-thirds full. The cloth wraps the rounded block a little loose, and the slack gathers in creases along the top edges. The block keeps its full width almost to the neck: the gather is the last tenth of its length, low and flat, since a gather that tapers slowly and rounds in reads as a bottle's shoulder at 2 m. Its bottom is flat all along its length, square end to gather, and across two thirds of its width.
 
 The lump pick says how the bag has settled. Laid and tamped is the first lump, the one the filled sizes measure, so it is not a move: the way bags are laid in a wall. The others are the recipe's moves from it: loosen for a bag just filled and dropped, slump for one half full. Set hard with cement keeps its own words, because it differs from every move: it changes no size, only the surface. The bag was filled with a dry soil and cement mix that has set, so it keeps the laid and tamped shape but is rigid, the weave's pattern pressed into a stone surface where the bag has rotted away.
 
@@ -103,4 +104,4 @@ None. Both variants are medium. Folded under has no neck standing out, so it com
 
 ## Open
 
-The filled sizes, the neck, the flat length's shares, the cord thickness, the spill's shares and the woven plastic era are estimates, unchecked, and so are the colors each variant takes. The hessian size is unchecked. Whether the creases read at 2 m on a pale bag. Whether sun shredding is a damage shape. Whether the sandbag wall section is an object, or the pile builder's work.
+The filled sizes, the neck, the gather length, the flat length's shares, the cord thickness, the spill's shares and the woven plastic era are estimates, unchecked, and so are the colors each variant takes. The hessian size is unchecked. Whether the creases read at 2 m on a pale bag. Whether sun shredding is a damage shape. Whether the sandbag wall section is an object, or the pile builder's work.

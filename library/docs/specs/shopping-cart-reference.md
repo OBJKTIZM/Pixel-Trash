@@ -229,3 +229,37 @@ The move for the wire parts is measured middle to middle, as the owner's own num
 
 - M. Supercart Hybrid Mid 180 l trolley, nesting 250 mm, 1,120 mm long: https://sam-johnston-wcyb.squarespace.com/australian-made-shopping-trolleys (search summary only)
 - N. Unarco M180 and M100 spec sheets, nesting 13 5/8 in and 12 in: https://www.unarco.com/wp-content/uploads/2023/06/M180-Spec-Sheet.pdf and https://www.unarco.com/wp-content/uploads/2021/12/unarco_M100.pdf (search summaries only; PDFs not opened)
+
+## Revision 0.6, 2026-12-06: the lighter rebuild
+
+From the third probe report (`field-guide/probes/shopping-cart/report.md`, probed 2026-12-06 on draft 0.5) and the fixes the owner agreed on 2026-12-06. Two carts nest at every corner; a row of three doesn't, since the middle cart's gate, swung by a fixed 100°, meets the grip and ad panel of the cart ahead. Draft 0.5 only reworded the width's comment and the handle width's.
+
+### What changed
+
+- **The gate rests on the cart ahead** (agreed): no fixed angle. In a row, a gate rises until it rests on the top of the handle grip ahead, or the ad panel hung behind it, which it meets first when the panel is on the handle. The front cart's gate has no cart ahead, so it falls back down onto the next basket's side rims, a few degrees under level: the rod is 51 mm over level rims, and the gate about 620 mm long. The rearmost gate has nothing behind it and hangs shut. The `gate swing` size is gone. Real carts' gates ride on the cart ahead, as far as photos and general knowledge go; unchecked.
+- **Ad panel:** 8 mm thick, the probe's guess, unchecked. Hung behind the grip, it passes the length by that thickness, and the length's comment says so. On the basket front it is the same size as on the handle.
+- **Width's comment:** the bends pass the width too. The runs slant out toward the back, so the bends' outsides reach about 598 mm against 579.
+- **Caster plate as wide as its fork** (agreed): the tube-wide plate (25 mm) was narrower than the wheel (32) and its fork (about 44). A fork-wide plate still passes: the next cart's plate sits 14 mm or more inside this cart's run at every corner (worked from the shares, fork taken as 44).
+- **Handle over the hinge rod:** the grip clears the rod by at least 5 mm, edge to edge. As the shares stand, it is 17 mm at the anchor and 7.5 at the worst corner (height 950, width 620, the thickest tube, rim wire 10). The handle's line no longer says "just above the rim", since the tube frame recipe's "just" is now about 5 mm and the grip is about 100 mm over the rim.
+- **Coin lock room:** the lock keeps its width, depth and top, but its bottom is 25 mm above the hinge rod's middle, so it is about 27 mm tall on the European trolley (was 40). The cart's own gate, rising to rest on the grip ahead, passes under it by 6 mm or more at every corner (was 2.7 at the anchor).
+- **Hinge rod:** the rise is measured to the rod's middle, and the rod joins the uprights at their middles, the probe's guess 32.
+
+### Report items
+
+| # | Item | Done |
+|---|---|---|
+| 1 | A row of three clashes at a fixed gate swing | The gate rests on the cart ahead; the front cart's on the next basket's side rims |
+| Smaller 1 | The ad panel passes the length | 8 mm thick; the length's comment says it passes by that |
+| Smaller 2 | The bends pass the width | Said in the width's comment |
+| Smaller 3 | Fork wider than its plate | The plate is as wide as the fork |
+| Smaller 4 | Handle 4.5 mm behind the rod | The grip clears the rod by 5 mm or more, edge to edge |
+| Smaller 5 | The coin lock nearly meets the swung gate | Its bottom 25 mm above the rod's middle |
+| Smaller 6 | The ad panel's height on the basket front | The same size as on the handle |
+| Guess 32 | Where the rise is measured, where the rod meets the uprights | To the rod's middle; at the uprights' middles |
+| Guess 33 | The pivot when something passes the length | Left to the map's pivot rule |
+
+### What the revision taught us
+
+24. **A part pushed aside by a neighbor rests on whatever stops it, not at an angle.** A fixed swing fit two carts and failed three, because the stop is the next cart, which a row moves. Suggested for map part 3, beside lesson 14's proposed nesting rule, not written: in a nest, a moved part rests on its neighbor, and the spec names what it rests on. Proposed.
+25. **A shared "just" can quietly change an old phrase.** "Just above the rim" was loose wording until "just" got a number. Goes nowhere: each spec checks its own uses when a shared word gets a size.
+26. **A part narrowed for one fit must still hold what it carries.** The tube-wide plate let carts nest but no longer covered its fork. Suggested for the shared lists' caster, with the hand truck's lesson 22, not written: a caster's top plate no wider than its fork. Proposed.
