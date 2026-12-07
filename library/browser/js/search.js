@@ -12,6 +12,21 @@ const wordsFor = new Map(objects.map(object => [object, {
   group: wordsOf(object.group.name),
 }]));
 
+// The objects with a probe model: those the server serves a probe for (probes/index.json, by folder name), and
+// those with a saved thumbnail, which is drawn from a probe (thumbs/index.json, so a plain server knows them too).
+// The word "probe" finds them all at once (the owner's ask, 2026-12-06): a search word, not a category, since
+// a probe says how an object's model is made so far, not what the object is.
+const PROBE_WORDS = ['probe'];
+const probed = new Set();
+const readJson = path => fetch(new URL(path, document.baseURI), { cache: 'no-store' }).then(answer => (answer.ok ? answer.json() : null)).catch(() => null);
+export const probesKnown = Promise.all([readJson('probes/index.json'), readJson('thumbs/index.json')]).then(([served, thumbs]) => {
+  const ids = new Set(objects.map(object => object.id));
+  for (const name of [...(Array.isArray(served) ? served : []), ...Object.keys(thumbs?.objects || {})]) {
+    const id = name.replaceAll('-', '_');
+    if (ids.has(id)) probed.add(id);
+  }
+});
+
 // How well one query word matches a list of words: whole word > start of a word > inside a word.
 function wordMatch(term, words) {
   let best = 0;
@@ -26,22 +41,24 @@ function wordMatch(term, words) {
 // An object's score for a query, or null if any query word finds nothing. "via" is the other name that matched.
 function scoreOf(object, terms) {
   const words = wordsFor.get(object);
-  let score = 0, via = '';
+  let score = 0, via = '', probe = false;
   for (const term of terms) {
     const byName = wordMatch(term, words.name) * 3;
     const byOtherName = Math.max(0, ...words.also.map(other => wordMatch(term, other))) * 2.6;
     const byCategory = wordMatch(term, words.category) * 1.1;
     const byGroup = wordMatch(term, words.group) * .8;
-    const best = Math.max(byName, byOtherName, byCategory, byGroup);
+    const byProbe = probed.has(object.id) && term.length > 2 ? wordMatch(term, PROBE_WORDS) * 2 : 0;
+    const best = Math.max(byName, byOtherName, byCategory, byGroup, byProbe);
     if (!best) return null;
+    if (byProbe === best) probe = true;
     if (byOtherName > byName && byOtherName === best) via = object.also.find((other, i) => wordMatch(term, words.also[i]) > 0);
     // The last word names the thing: "beer bottle" is a bottle, "bottle cap" is a cap.
     score += best + (byName === best && wordMatch(term, words.name.slice(-1)) >= .8 ? .5 : 0);
   }
-  return { score: score - object.plainName.length / 200, via };   // shorter names first, when all else is equal
+  return { score: score - object.plainName.length / 200, via, probe };   // shorter names first, when all else is equal
 }
 
-// The matches for a query, best first: {terms, matches: [{object, score, via}]}. Null for an empty query.
+// The matches for a query, best first: {terms, matches: [{object, score, via, probe}]}, probe when "probe" found it. Null for an empty query.
 export function search(query) {
   const terms = wordsOf(query);
   if (!terms.length) return null;
@@ -59,9 +76,10 @@ export function search(query) {
   } else {
     // An object is a result when its own name (or another name for it) matches. Matching only its group or
     // category's name ("app" in Appliances) would bring in the whole group.
+    // "probe" counts as a name here, for the objects that have one.
     matches = matches.filter(match => {
       const words = wordsFor.get(match.object);
-      return terms.some(term => [words.name, ...words.also].some(list => list.some(word =>
+      return match.probe || terms.some(term => [words.name, ...words.also].some(list => list.some(word =>
         word.startsWith(term) || word === term.replace(/s$/, '') || (term.length > 2 && word.includes(term)))));
     });
   }

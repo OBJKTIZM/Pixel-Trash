@@ -4,7 +4,7 @@
 import { groups, objectById, escapeHtml } from './catalog.js';
 import { state, list, el, searching } from './state.js';
 import { clamp, ease, approach, glide } from './util.js';
-import { search } from './search.js';
+import { search, probesKnown } from './search.js';
 import { resetList } from './group-list.js';
 import { forgetLinks, showLinksNow } from './category-links.js';
 import { renderGallery, leaveBrowsing, cancelRender, tileHtml, tileFor } from './gallery.js';
@@ -52,6 +52,13 @@ export function runSearch() {
   }
 }
 
+// Which objects have a probe model is known a moment after the page opens: a search already showing is run
+// again if that changes what it finds ("probe" in the address)
+const idsOf = found => found?.matches.map(match => match.object.id).join() ?? '';
+probesKnown.then(() => {
+  if (searching() && idsOf(search(input.value)) !== idsOf(state.search)) runSearch();
+});
+
 // Put a query in the box and search for it.
 export function setQuery(text) {
   input.value = text;
@@ -69,8 +76,8 @@ export function renderResults() {
   }
   const found = matchedObjects();
   const whereOf = object => {
-    const via = state.hits.get(object).via;
-    return object.group.name + ' / ' + object.category.name + (via ? ' · also called ' + via : '');
+    const { via, probe } = state.hits.get(object);
+    return object.group.name + ' / ' + object.category.name + (via ? ' · also called ' + via : probe ? ' · has a probe model' : '');
   };
   view.innerHTML = `<div class="results"><section class="category"><h2>Found<small>${found.length}</small></h2><div class="tile-grid">${found.map(object => tileHtml(object, whereOf(object))).join('')}</div></section></div>`;
   pictureTiles(view);

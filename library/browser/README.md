@@ -52,6 +52,7 @@ Two faint icons in the bottom left corner, lit on hover. Like the search, they g
 - The search sits in the top left corner, small, over the list. The list runs the full height under it. When the list wakes the search fades so the words can fill the column; it comes back when the list rests, when you point at its corner, or as you type.
 - The results are one grid, best match first, titled “Found” with the count on the right.
 - The left panel lists the matches by name. It scrolls in step with the grid, fades out at its ends like the list, and brings a picture into view when you point at its name.
+- **"probe"** finds every object with a probe model at once (2026-12-06, the owner's ask): a search word, not a category, since a probe says how a model is made so far, not what the object is. An object has one when the server serves its probe (`probes/index.json`) or it has a saved thumbnail (`thumbs/index.json`, so a plain server knows them too). Its tile says *has a probe model*. It joins other words: *probe can* finds the drink can and the paint can.
 
 ### The peek
 
