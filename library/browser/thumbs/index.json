@@ -15,19 +15,19 @@
     },
     "drink_can": {
       "file": "drink-can_standard-12-oz.webp",
-      "from": "5be6ab21f9e4"
+      "from": "c9515e85ebcc"
     },
     "filled_trash_bag": {
       "file": "filled-trash-bag_kitchen-bag-13-gal.webp",
-      "from": "d232fc190e27"
+      "from": "b59f9e1b31a5"
     },
     "hand_truck": {
       "file": "hand-truck_standard-50-in.webp",
-      "from": "1196ddbbb132"
+      "from": "55283cd82344"
     },
     "lawn_chair": {
       "file": "lawn-chair_classic.webp",
-      "from": "5af17f420c90"
+      "from": "520f96ff77c9"
     },
     "paint_can": {
       "file": "paint-can_gallon.webp",
@@ -43,11 +43,11 @@
     },
     "sandbag": {
       "file": "sandbag_woven-plastic-bag.webp",
-      "from": "099ea2df0cae"
+      "from": "dfed69f0d617"
     },
     "shopping_cart": {
       "file": "shopping-cart_standard-cart.webp",
-      "from": "871bc5bb9832"
+      "from": "e3a49e12404a"
     }
   }
 }
