@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phone groups mock-ups</title>
+<!-- Mock-ups only, not the app: the real app runs in the phone-sized frame below (so phone.css applies), and
+     this page adds the groups to it from outside: a stylesheet, a few elements and listeners put into the frame,
+     using the app's own code to move the gallery. Nothing in index.html, app.css, phone.css or js/ changes.
+     The question: where the looping list of groups, and the page settings, go on a phone (backlog, phase 3,
+     step 2). 2026-12-07. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root { --bg: #fff; --ink: #111; --mute: #5e5e5e; --faint: #8a8a8a; --soft: #f4f4f4; --rule: #d6d6d6; color-scheme: light; }
+:root[data-theme="dark"] { --bg: #0a0a0a; --ink: #f5f5f5; --mute: #999; --faint: #666; --soft: #171717; --rule: #3a3a3a; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 13px/1.45 Inter, system-ui, sans-serif; }
+body { display: flex; flex-direction: column; }
+.bar { flex: none; display: flex; flex-wrap: wrap; gap: 6px 26px; align-items: baseline; padding: 10px 16px 8px; background: var(--soft); }
+.bar b { font-weight: 600; margin-right: 4px; }
+.switch { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.switch span { color: var(--faint); font-size: 12px; }
+.switch button { padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: var(--faint); }
+.switch button:hover { color: var(--mute); }
+.switch button[aria-pressed="true"] { color: var(--ink); }
+.copy { margin-left: auto; }
+#strip-at[hidden] { display: none; }
+.stage { flex: 1; min-height: 0; display: flex; gap: 36px; align-items: center; justify-content: center; padding: 20px; }
+.phone { flex: none; width: 375px; height: 812px; transform-origin: center; }
+.phone iframe { display: block; width: 375px; height: 812px; border: 1px solid var(--rule); border-radius: 28px; background: var(--bg); }
+.note { flex: 0 1 340px; color: var(--mute); font-size: 13px; }
+.note h3 { margin: 0 0 6px; font-size: 15px; font-weight: 600; color: var(--ink); }
+.note p { margin: 0 0 10px; }
+.note i { color: var(--ink); font-style: normal; }
+.note .try { color: var(--faint); }
+@media (max-width: 800px) { .stage { flex-direction: column; } .note { flex: none; } }
+</style>
+</head>
+<body>
+<div class="bar">
+  <b>Phone groups mock-ups</b>
+  <div class="switch" data-key="way"><span>The groups</span>
+    <button data-v="word">A · A word under the search · recommended</button>
+    <button data-v="strip">B · A strip that scrolls sideways</button>
+    <button data-v="top">C · In the top line</button>
+    <button data-v="foot">D · A bar at the bottom</button>
+    <button data-v="low">E · The search at the bottom, with B's strip</button>
+    <button data-v="here">F · E, with the strip as where you are</button>
+  </div>
+  <div class="switch" data-key="stripAt" id="strip-at"><span>The strip (E, F)</span><button data-v="top">At the top</button><button data-v="bottom">Over the search</button></div>
+  <div class="switch" data-key="theme"><span>By</span><button data-v="light">Day</button><button data-v="dark">Night</button></div>
+  <div class="switch copy"><button id="copy">Copy pick</button></div>
+</div>
+<div class="stage">
+  <div class="phone" id="phone"><iframe id="app" title="The library on a phone, with the option applied"></iframe></div>
+  <div class="note" id="note"></div>
+</div>
+
+<script>
+const START = 'packaging/drinks';
+const pick = { way: 'here', stripAt: 'top', theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light' };
+const NOTES = {
+  word: ['A · A word under the search',
+    'The chosen group as one big word under the search, as on a computer, with its categories in a row under it that scrolls sideways; the one in view is lit, and it follows the gallery.',
+    '<i>Tap the word</i> for every group, big words over the gallery. Tap one to unfold its categories, and again (or a category) to go. The day/night and picture-size icons sit in that list\'s bottom corner, as they sit under the list on a computer.',
+    'Closest to the computer\'s look; costs about 90 px of height.'],
+  strip: ['B · A strip that scrolls sideways',
+    'Every group in a row of words under the search, scrolled sideways; the chosen one is dark, the rest faint, and the row turns to keep it in view as the gallery moves. Its categories in a smaller row under it.',
+    '<i>Swipe the row and tap</i> a group, or a category. Nothing opens or covers the gallery. The page settings move to the right end of the search line.',
+    'Always one gesture away, but the words are smaller than the computer\'s and most of the list is off the edge.'],
+  top: ['C · In the top line',
+    'The top line shows the chosen group\'s word; a small magnifier at its right opens the search in its place. No category row: the gallery\'s own headings name them.',
+    '<i>Tap the word</i> for the list of groups, as in A. <i>Tap the magnifier</i> to search; an empty search, once you leave it, gives the word back.',
+    'The most room for pictures, but the search is one tap further away, and on a computer it is always there.'],
+  low: ['E · The search at the bottom, with B\'s strip',
+    'The search moves to the foot of the screen, where the thumb is, and the strip of every group from B runs along the top (or, switched, just over the search), with its categories in a row under it.',
+    '<i>Swipe the strip and tap</i> a group, or a category. <i>Tap Search</i> at the bottom to type; on a real phone the keyboard rises under it, and the results fill the gallery above.',
+    'The day/night and picture-size icons are hidden here until they have a place. The object\'s panel (step 3) will rise from the same bottom edge, over the search.'],
+  here: ['F · E, with the strip as where you are',
+    'The gallery\'s own section headings, and their counts, are gone. The strip says where you are instead: the group you are in and the category in view are lit and slid to the far left, so the top reads as one line of place, <i>Packaging</i> over <i>Drinks</i>. As the gallery scrolls into the next category, or the next group, the rows glide along to it.',
+    'The other groups and categories stay in the rows, faint, to the right: <i>swipe and tap</i> any of them to go. A small gap is all that separates two categories in the gallery now.',
+    'Search, as in E, at the bottom. Things to judge: whether the pictures read as one long run without their headings, and whether the glide feels like being told where you are or like the bar moving under your thumb.'],
+  foot: ['D · A bar at the bottom',
+    'The search stays on top. At the foot, a bar with the group\'s word and the category in view, where the thumb is.',
+    '<i>Tap the bar</i> and the list of groups rises from the bottom, the way the peek will (step 3), with the page settings at its foot.',
+    'Easiest to reach one-handed and matches the bottom panel to come, but the object\'s panel and this bar will share the bottom edge.'],
+};
+
+const phone = document.getElementById('phone');
+const frame = document.getElementById('app');
+frame.src = `../index.html#${START}`;
+
+// Fit the phone to the window's height
+function fit() {
+  const room = document.querySelector('.stage').clientHeight - 40;
+  phone.style.transform = room < 812 ? `scale(${Math.max(.5, room / 812)})` : '';
+  phone.style.margin = room < 812 ? `${(room - 812) / 2}px ${(375 * Math.max(.5, room / 812) - 375) / 2}px` : '';
+}
+addEventListener('resize', fit);
+fit();
+
+// ---------- What goes into the frame ----------
+const CSS = `
+.mock-head, .mock-foot, .mock-top, .mock-mag, .mock-list { display: none; }
+.mock-cats { display: flex; gap: 18px; overflow-x: auto; scrollbar-width: none; padding: 0 var(--edge); white-space: nowrap; }
+.mock-cats button, .mock-groups button { flex: none; border: 0; background: none; padding: 0; cursor: pointer; font: 500 15px/1.3 Inter, sans-serif; color: var(--mute); transition: color .2s; }
+.mock-cats button.on { color: var(--ink); }
+.mock-word { border: 0; background: none; padding: 0; cursor: pointer; font: 700 var(--word-size)/1 var(--head); letter-spacing: -.04em; color: var(--ink); white-space: nowrap; display: flex; align-items: center; gap: 8px; }
+.mock-word svg { width: 14px; height: 14px; fill: none; stroke: var(--faint); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+.mock-listing .mock-word svg { transform: rotate(180deg); }
+.mock-head, .mock-foot { flex: none; }
+
+/* A: a word under the search, its categories in a row */
+.mock-word-way .mock-head { display: block; padding: 0 0 12px; }
+.mock-word-way .mock-head .mock-word { padding: 0 var(--edge) 10px; }
+
+/* B: a strip of every group */
+.mock-strip-way .mock-head { display: block; padding: 0 0 12px; }
+.mock-strip-way .mock-head .mock-word { display: none; }
+.mock-groups { display: none; gap: 20px; overflow-x: auto; scrollbar-width: none; padding: 0 var(--edge) 8px; white-space: nowrap; scroll-padding: 0 var(--edge); }
+.mock-strip-way .mock-groups { display: flex; }
+.mock-groups button { font: 700 28px/1.05 var(--head); letter-spacing: -.04em; color: var(--faint); opacity: .55; }
+.mock-groups button.on { color: var(--ink); opacity: 1; }
+.mock-strip-way .sidebar { display: flex; }
+.mock-strip-way .sidebar .search { position: relative; flex: 1; }
+.mock-strip-way .page-settings { display: flex !important; position: static; align-self: center; padding-right: 10px; opacity: 1 !important; pointer-events: auto !important; }
+
+/* C: the word in the top line, the search behind a magnifier */
+.mock-top-way .mock-top { display: flex; position: absolute; inset: 0; z-index: 7; align-items: center; justify-content: space-between; padding: 0 10px 0 var(--edge); background: var(--bg); }
+.mock-top-way .mock-top .mock-word { font-size: 30px; }
+.mock-top-way .mock-mag { display: grid; place-items: center; width: 40px; height: 40px; border: 0; background: none; cursor: pointer; color: var(--mute); }
+.mock-mag svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.mock-top-way.mock-searching .mock-top { display: none; }
+
+/* E: the search at the bottom, B's strip at the top or just over the search */
+.mock-low-way .mock-head { display: block; padding: 0 0 12px; order: 0; }
+.mock-low-way .mock-head .mock-word { display: none; }
+.mock-low-way .mock-groups { display: flex; }
+.mock-low-way .mock-head { padding-top: 14px; }
+.mock-low-way .content { order: 1; }
+.mock-low-way .sidebar { order: 3; padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -1px 0 color-mix(in srgb, var(--rule) 60%, transparent); }
+.mock-low-way.mock-strip-bottom .mock-head { order: 2; padding: 12px 0 6px; box-shadow: 0 -1px 0 color-mix(in srgb, var(--rule) 60%, transparent); }
+.mock-low-way.mock-strip-bottom .sidebar { box-shadow: none; }
+.mock-low-way .page-settings { display: none !important; }
+
+/* F: as E, but the rows say where you are: no headings in the gallery, the lit word and category slid to the far left */
+.mock-here-way .category h2 { display: none; }
+.mock-here-way .category { padding-top: 6px; }
+.mock-here-way .mock-cats button { color: var(--faint); opacity: .7; }
+.mock-here-way .mock-cats button.on { color: var(--ink); opacity: 1; }
+.mock-here-way :is(.mock-groups, .mock-cats)::after { content: ''; flex: none; width: 70%; }   /* room, so the last ones can reach the left too */
+
+/* D: a bar at the bottom */
+.mock-foot-way .mock-foot { display: flex; align-items: baseline; gap: 14px; padding: 12px var(--edge) calc(14px + env(safe-area-inset-bottom)); background: var(--bg); cursor: pointer; box-shadow: 0 -1px 0 color-mix(in srgb, var(--rule) 60%, transparent); }
+.mock-foot .mock-word { font-size: 28px; }
+.mock-foot .mock-here { font: 500 15px/1.3 Inter, sans-serif; color: var(--mute); }
+
+/* The list of every group, over the gallery (A, C, D) */
+.mock-list { position: absolute; z-index: 30; left: 0; right: 0; bottom: 0; top: var(--list-top, 0px); flex-direction: column; background: var(--bg);
+  opacity: 0; pointer-events: none; transform: translateY(-14px); transition: opacity .18s, transform .22s var(--ease); }
+.mock-foot-way .mock-list { top: 0; transform: translateY(40px); }
+.mock-listing .mock-list { display: flex; }
+.mock-listing.mock-list-in .mock-list { opacity: 1; pointer-events: auto; transform: none; }
+.mock-list-words { flex: 1; overflow-y: auto; scrollbar-width: none; padding: 10px 0 30px; }
+.mock-list-words > button { display: block; width: 100%; border: 0; background: none; padding: 5px var(--edge); text-align: left; cursor: pointer;
+  font: 700 var(--word-size)/1.05 var(--head); letter-spacing: -.04em; color: var(--faint); opacity: .5; transition: color .2s, opacity .2s; }
+.mock-list-words > button.on { color: var(--ink); opacity: 1; }
+.mock-list-words .mock-unfold { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 4px 0 10px calc(var(--edge) + 22px); border-left: 1px solid var(--rule); margin-left: calc(var(--edge) + 3px); }
+.mock-list-words .mock-unfold button { border: 0; background: none; padding: 5px 0 5px 18px; cursor: pointer; font: 500 17px/1.3 Inter, sans-serif; color: var(--mute); margin-left: calc(-1 * var(--edge) - 22px); }
+.mock-list-words .mock-unfold button.on { color: var(--ink); }
+.mock-list-foot { flex: none; display: flex; justify-content: space-between; align-items: center; padding: 8px 10px 16px calc(var(--edge) - 6px); }
+.mock-list .page-settings { display: flex !important; position: static; opacity: 1 !important; pointer-events: auto !important; }
+.mock-close { border: 0; background: none; cursor: pointer; font-size: 26px; line-height: 1; color: var(--mute); padding: 4px 8px; }
+.mock-close svg { display: block; width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; }
+`;
+
+const CHEVRON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6L8 10.5L12.5 6"/></svg>';
+const MAG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15L20 20"/></svg>';
+const CROSS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg>';
+
+// The app's own code, reached from inside the frame: the same modules the page runs, so moving the gallery
+// here moves it exactly as the app does.
+const BRIDGE = `
+import { groups } from './js/catalog.js';
+import { state, el } from './js/state.js';
+import { goToGroup } from './js/group-list.js';
+import { renderGallery, cancelRender, glideToCategory } from './js/gallery.js';
+import { closeObject } from './js/object.js';
+window.mockNav = {
+  groups, state, el,
+  go(group, category) {
+    if (state.search) return;
+    if (state.object) closeObject(true);
+    state.group = group;
+    state.category = category || null;
+    goToGroup(group, true);
+    cancelRender();
+    renderGallery();
+  },
+  glide: glideToCategory,
+};
+dispatchEvent(new Event('mocknav'));
+`;
+
+let nav = null, d = null, listOpen = null, lastKey = '';
+
+frame.addEventListener('load', () => {
+  d = frame.contentDocument;
+  const w = frame.contentWindow;
+  const style = d.createElement('style');
+  style.textContent = CSS;
+  d.head.append(style);
+  w.addEventListener('mocknav', () => { nav = w.mockNav; build(); apply(); w.requestAnimationFrame(follow); }, { once: true });
+  const s = d.createElement('script');
+  s.type = 'module';
+  s.textContent = BRIDGE;
+  d.body.append(s);
+});
+
+const make = (tag, cls, html = '') => { const e = d.createElement(tag); e.className = cls; e.innerHTML = html; return e; };
+
+function build() {
+  const app = d.getElementById('app'), content = app.querySelector('.content'), sidebar = app.querySelector('.sidebar');
+  // A and B: under the search
+  const head = make('div', 'mock-head', `<button class="mock-word" data-open></button><div class="mock-groups"></div><div class="mock-cats"></div>`);
+  app.insertBefore(head, content);
+  // C: in the top line
+  const top = make('div', 'mock-top', `<button class="mock-word" data-open></button><button class="mock-mag" aria-label="Search">${MAG}</button>`);
+  sidebar.append(top);
+  // D: at the foot
+  const foot = make('div', 'mock-foot', `<button class="mock-word" data-open></button><span class="mock-here"></span>`);
+  foot.dataset.open = '';
+  app.append(foot);
+  // The list of every group
+  const list = make('div', 'mock-list', `<div class="mock-list-words"></div><div class="mock-list-foot"><span class="mock-settings-slot"></span><button class="mock-close" aria-label="Close">${CROSS}</button></div>`);
+  app.append(list);
+  head.querySelector('.mock-groups').innerHTML = nav.groups.map(g => `<button data-group="${g.id}">${g.name}</button>`).join('');
+
+  d.addEventListener('click', e => {
+    const t = e.target;
+    if (t.closest('.mock-close')) return closeList();
+    const unfoldCat = t.closest('.mock-unfold button');
+    if (unfoldCat) { const g = group(unfoldCat.dataset.group); nav.go(g, g.categories.find(c => c.id === unfoldCat.dataset.category)); return closeList(); }
+    const listWord = t.closest('.mock-list-words > button');
+    if (listWord) {
+      if (listOpen === listWord.dataset.group) { nav.go(group(listOpen)); return closeList(); }
+      listOpen = listWord.dataset.group;
+      return fillList();
+    }
+    if (t.closest('[data-open]')) return d.documentElement.classList.contains('mock-listing') ? closeList() : openList();
+    const stripWord = t.closest('.mock-groups button');
+    if (stripWord) return nav.go(group(stripWord.dataset.group));
+    const cat = t.closest('.mock-cats button');
+    if (cat) return nav.glide(cat.dataset.category);
+    if (t.closest('.mock-mag')) {
+      d.documentElement.classList.add('mock-searching');
+      nav.el.searchInput.focus();
+    }
+  });
+  nav.el.searchInput.addEventListener('blur', () => setTimeout(() => { if (!nav.el.searchInput.value) d.documentElement.classList.remove('mock-searching'); }, 120));
+  d.addEventListener('pointerdown', e => { if (!e.target.closest('.search, .mock-mag') && !nav.el.searchInput.value) d.documentElement.classList.remove('mock-searching'); });
+}
+
+const group = id => nav.groups.find(g => g.id === id);
+
+function openList() {
+  const root = d.documentElement;
+  listOpen = nav.state.group?.id;
+  // A and C drop the list from under the top line; D raises it over the whole page
+  const top = pick.way === 'word' ? d.querySelector('.mock-head').getBoundingClientRect().bottom - 2 : pick.way === 'top' ? d.querySelector('.sidebar').getBoundingClientRect().bottom : 0;
+  d.querySelector('.mock-list').style.setProperty('--list-top', Math.max(0, pick.way === 'word' ? d.querySelector('.sidebar').getBoundingClientRect().bottom : top) + 'px');
+  d.querySelector('.mock-settings-slot').append(nav.el.pageSettings);
+  fillList();
+  root.classList.add('mock-listing');
+  root.offsetWidth;   // so the list starts from its hidden place
+  setTimeout(() => root.classList.add('mock-list-in'), 16);
+  const on = d.querySelector('.mock-list-words > button.on');
+  d.querySelector('.mock-list-words').scrollTop = on ? on.offsetTop - 60 : 0;
+}
+
+function closeList() {
+  const root = d.documentElement;
+  root.classList.remove('mock-list-in');
+  setTimeout(() => { if (!root.classList.contains('mock-list-in')) root.classList.remove('mock-listing'); }, 220);
+}
+
+function fillList() {
+  const words = d.querySelector('.mock-list-words');
+  const now = nav.state.group?.id, cat = nav.state.category?.id;
+  words.innerHTML = nav.groups.map(g => `<button data-group="${g.id}" class="${g.id === listOpen ? 'on' : ''}">${g.name}</button>`
+    + (g.id === listOpen ? `<div class="mock-unfold">${g.categories.map(c => `<button data-group="${g.id}" data-category="${c.id}" class="${g.id === now && c.id === cat ? 'on' : ''}">${c.name}</button>`).join('')}</div>` : '')).join('');
+}
+
+// Keep the words and rows in step with the gallery as it scrolls
+function follow() {
+  frame.contentWindow.requestAnimationFrame(follow);
+  const g = nav.state.group, c = nav.state.category;
+  if (!g) return;
+  const key = `${g.id}/${c?.id}/${pick.way}`;
+  if (key === lastKey) return;
+  const groupChanged = lastKey.split('/')[0] !== g.id;
+  lastKey = key;
+  d.querySelectorAll('.mock-word').forEach(word => { word.innerHTML = g.name + (word.closest('.mock-foot') ? '' : CHEVRON); });
+  d.querySelector('.mock-here').textContent = c?.name || '';
+  const cats = d.querySelector('.mock-cats');
+  if (groupChanged || !cats.children.length) {
+    cats.innerHTML = g.categories.map(each => `<button data-category="${each.id}">${each.name}</button>`).join('');
+    cats.scrollLeft = 0;
+  }
+  cats.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.category === c?.id));
+  const strip = d.querySelector('.mock-groups');
+  strip.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.group === g.id));
+  if (pick.way === 'here') {
+    toLeft(strip, strip.querySelector('.on'));
+    toLeft(cats, cats.querySelector('.on') || cats.firstElementChild);
+    return;
+  }
+  cats.querySelector('.on')?.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'smooth' });
+  if (groupChanged && (pick.way === 'strip' || pick.way === 'low')) toLeft(strip, strip.querySelector('.on'));
+}
+
+// Slide a row so this word starts at the page's left margin
+function toLeft(row, word) {
+  if (!word) return;
+  const edge = parseFloat(getComputedStyle(row).paddingLeft) || 0;
+  row.scrollTo({ left: row.scrollLeft + word.getBoundingClientRect().left - row.getBoundingClientRect().left - edge, behavior: 'smooth' });
+}
+
+function apply() {
+  if (!d || !nav) return;
+  const root = d.documentElement;
+  root.dataset.theme = pick.theme;
+  for (const v of Object.keys(NOTES)) root.classList.toggle(`mock-${v}-way`, pick.way === v || (v === 'low' && pick.way === 'here'));
+  root.classList.remove('mock-listing', 'mock-list-in', 'mock-searching');
+  root.classList.toggle('mock-strip-bottom', pick.stripAt === 'bottom');
+  // The page settings: back to their own place, or to the search line in B
+  const sidebar = d.querySelector('.sidebar');
+  if (pick.way === 'strip') sidebar.append(nav.el.pageSettings);
+  else sidebar.insertBefore(nav.el.pageSettings, sidebar.querySelector('.mock-top'));
+  lastKey = '';
+  frame.contentWindow.dispatchEvent(new Event('resize'));
+}
+
+// ---------- The switches ----------
+function mark() {
+  document.documentElement.dataset.theme = pick.theme;
+  document.querySelectorAll('.switch[data-key]').forEach(sw => sw.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === pick[sw.dataset.key])));
+  document.getElementById('strip-at').hidden = !['low', 'here'].includes(pick.way);
+  const [title, ...lines] = NOTES[pick.way];
+  document.getElementById('note').innerHTML = `<h3>${title}</h3>` + lines.map((line, i) => `<p class="${i === lines.length - 1 ? 'try' : ''}">${line}</p>`).join('');
+}
+document.querySelector('.bar').addEventListener('click', e => {
+  const b = e.target.closest('.switch[data-key] button');
+  if (b) {
+    pick[b.closest('.switch').dataset.key] = b.dataset.v;
+    mark();
+    apply();
+    return;
+  }
+  if (e.target.closest('#copy')) {
+    const text = `Phone groups mock-ups, pick: ${NOTES[pick.way][0]}${['low', 'here'].includes(pick.way) ? `, the strip ${pick.stripAt === 'top' ? 'at the top' : 'over the search'}` : ''}.`;
+    navigator.clipboard?.writeText(text).then(() => { document.getElementById('note').insertAdjacentHTML('beforeend', `<p>Copied: ${text}</p>`); }, () => {});
+  }
+});
+mark();
+</script>
+</body>
+</html>

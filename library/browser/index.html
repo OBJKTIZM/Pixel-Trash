@@ -9,6 +9,8 @@
 <script>try { const root = document.documentElement; root.dataset.theme = localStorage.getItem('pixel-trash-theme') || ''; root.dataset.tiles = (localStorage.getItem('pixel-trash-tiles') || 'small').toLowerCase(); if (!root.dataset.theme) delete root.dataset.theme; } catch {}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
 <link rel="stylesheet" href="app.css">
+<!-- On a phone, after app.css: only overrides it, and only below this width (phone.css says why) -->
+<link rel="stylesheet" href="phone.css" media="(max-width: 700px)">
 </head>
 <body>
 

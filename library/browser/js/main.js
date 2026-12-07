@@ -14,6 +14,7 @@
 //   full-page.js       the open object filling the window
 //   route.js           the address and the browser's back and forward
 //   page-settings.js   day or night, and the size of the gallery's pictures, in the bottom left corner
+//   phone.js           on a phone: the rows at the top that say where you are (the layout is phone.css)
 import { state, list, el, searching } from './state.js';
 import { tickList, relayoutList, stepList, startAwake } from './group-list.js';
 import { tickLinks } from './category-links.js';
@@ -23,6 +24,7 @@ import { stepObject, fitNames } from './object.js';
 import { openFull } from './full-page.js';
 import { back, readAddress, showAddress } from './route.js';
 import './page-settings.js';
+import { tickPlace } from './phone.js';
 
 const input = el.searchInput;
 
@@ -40,6 +42,7 @@ function frame(time) {
   tickNames(dt);
   tickSearchBox();
   tickLinks(dt);
+  tickPlace();
   if (list.following && list.position === list.target) list.following = false;   // the list has caught up with the gallery
 }
 

@@ -1,0 +1,181 @@
+/* The library browser on a phone (backlog, phase 3).
+
+   index.html loads this file only below the phone width (its <link> has the media query), after app.css,
+   so every rule here only overrides app.css on a phone. Nothing in it can change the page on a wider window.
+   The width lives in two places: the <link> in index.html, and js/phone.js. Change both.
+
+   From the top: the place, two rows that say where you are (js/phone.js); the gallery, with no headings of its
+   own; and the search, at the bottom where the thumb is. The owner's pick, option F of mockups/phone-groups.html
+   (2026-12-07).
+
+   Built in steps, each one usable on a real phone before the next (backlog, phase 3):
+     1. the frame: the gallery the full width                                    (done)
+     2. the groups: the place rows on top, the search at the bottom              (done)
+     3. the peek as a panel that rises from the bottom, drawn up to the full page
+     4. the full page on a phone: the picture over its tabs, touch to turn and pinch
+     5. what hover does on a computer, done by touch
+
+   Order of this file follows app.css: settings, layout, search, the place, gallery, peek. */
+
+
+/* ---------- Settings ---------- */
+
+:root {
+  --edge: 16px;                 /* the page's left margin: a phone has none to spare */
+  --gutter: 16px;
+  --title-size: 24px;
+  --top-row: calc(var(--title-size) * 1.15 + 28px);
+}
+
+
+/* ---------- Layout: the place on top, the gallery, the search at the bottom ---------- */
+
+.app {
+  flex-direction: column;
+}
+
+.phone-place {
+  order: 0;
+}
+
+/* In a column, the gallery's box must be let shrink below its rows, or it grows to them and never scrolls */
+.content {
+  order: 1;
+  min-height: 0;
+}
+
+/* The left column becomes the bottom line, holding only the search */
+.sidebar {
+  order: 2;
+  flex: none;
+  width: auto;
+  height: var(--top-row);
+  margin-bottom: env(safe-area-inset-bottom);
+}
+
+/* The looping list and its links are the place rows here. The page settings (day or night, the pictures'
+   size) are hidden until they have a place on a phone (the owner, 2026-12-07). */
+.group-list,
+.category-links,
+.matches,
+.page-settings {
+  display: none;
+}
+
+
+/* ---------- Search ---------- */
+
+/* On a computer the search fades while the list wakes (js/results.js sets its opacity). With no list here,
+   it always shows; this outranks the script. */
+.search {
+  padding: 14px 8px 14px var(--edge);
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+
+/* ---------- The place ----------
+   Two rows: every group, in the big words of the list on a computer, and the chosen group's categories. The
+   one you are in is lit and slid to the left edge; the others wait faint to the right, and a row swipes
+   sideways to reach them. While searching, the results are the place, so the rows step aside. */
+
+.phone-place {
+  flex: none;
+  padding: 14px 0 12px;
+}
+
+.phone-place[hidden],
+.app.searching .phone-place {
+  display: none;
+}
+
+.phone-groups,
+.phone-categories {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  padding: 0 var(--edge);
+  white-space: nowrap;
+}
+
+.phone-groups::-webkit-scrollbar,
+.phone-categories::-webkit-scrollbar {
+  display: none;
+}
+
+/* Room after the last word, so even the last one can slide to the left edge */
+.phone-groups::after,
+.phone-categories::after {
+  content: '';
+  flex: none;
+  width: 70%;
+}
+
+.phone-groups {
+  gap: 20px;
+  padding-bottom: 8px;
+}
+
+.phone-categories {
+  gap: 18px;
+}
+
+.phone-place button {
+  flex: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  color: var(--faint);
+  transition: color .2s, opacity .2s;
+}
+
+.phone-groups button {
+  font: 700 28px/1.05 var(--head);
+  letter-spacing: -.04em;
+  opacity: .55;
+}
+
+.phone-categories button {
+  font: 500 15px/1.3 Inter, sans-serif;
+  opacity: .7;
+}
+
+.phone-place button.on {
+  color: var(--ink);
+  opacity: 1;
+}
+
+
+/* ---------- Gallery ---------- */
+
+/* Browsing, the place rows name the group and the category, so the gallery's own headings and counts go,
+   and a small gap is all that parts two categories. Search results keep theirs (Found, Nothing found). */
+.gallery.browsing .category h2 {
+  display: none;
+}
+
+.gallery.browsing .category {
+  padding-top: 6px;
+}
+
+/* The results' heading sat on the search's line; under the top edge now, it needs less room above */
+.category {
+  --heading: calc(10px + var(--title-size) * 1.15 + 14px);
+}
+
+
+/* ---------- Peek ----------
+   For now it covers the gallery, the full width. Step 3 makes it a panel that rises from the bottom. */
+
+.peek {
+  width: 100%;   /* not --peek-width: a width dragged on a computer is kept, and set on the page by the script */
+  padding-left: var(--gutter);
+}
+
+/* The gallery stays the full width under it, so nothing moves while it slides in */
+.gallery:is(.under-peek, .beside-peek) {
+  padding-right: 0;
+  margin-right: 0;
+}

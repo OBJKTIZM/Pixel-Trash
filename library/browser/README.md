@@ -117,6 +117,15 @@ The plus, the name (or Enter) opens the object over the whole window. The ✕, t
 
 - **Text sizes.** Five on the peek and the full page, named at the top of `app.css`: the title, the tabs (22), a heading inside a panel (16), anything you read or press (14) and small text (12). The one exception is a name on a small gallery tile (10), which would not fit at 12.
 
+### On a phone (started 2026-12-07, backlog phase 3)
+
+- **One app, two layouts.** Below 700 px, index.html also loads `phone.css`, which only overrides `app.css`; a wider window never sees it. `js/phone.js` holds what a phone needs from a script, and the same width. The steps still to come are in `backlog.md`.
+- **From the top** (the owner's pick 2026-12-07, option F of `mockups/phone-groups.html`): the place, the gallery at the full width, and the search at the bottom, where the thumb is.
+- **The place** says where you are, in two rows: every group in the list's big words, and the chosen group's categories under them. The group you are in and the category in view are lit and slid to the left edge, so the top reads as the place, *Packaging* over *Drinks*; the others wait faint to the right. As the gallery scrolls into the next category, or the next group, the rows glide along. Swipe a row and tap: a group goes to its start, a category glides there, and either closes an open object. While searching, the rows step aside.
+- **No headings in the gallery** while browsing: the place rows are its headings, so the section names and counts go, and a small gap parts two categories. Search results keep theirs (*Found*, *Nothing found*).
+- **Hidden for now:** the looping list and its links (the place rows replace them), and the page settings, day or night and the pictures' size, until they have a place on a phone.
+- **The peek** covers the gallery, the full width, until it becomes a panel that rises from the bottom (step 3).
+
 ### Experiment models (2026-12-07, the owner's ask)
 
 The spec-weight experiment (`experiments/spec-weight/`) built each object at three levels. They show as objects of their own, beside the library's own objects (which stay where they are), so the owner can review and keep track of them:

@@ -49,6 +49,19 @@ Do these in this order. The panel system and the controls are built once and use
 
 ## Phase 3: mobile
 
-Last, once the panel system has settled.
+Last, once the panel system has settled. Started 2026-12-07.
 
 - [ ] **Phone layout**, in the style already built: the search across the top, and the gallery under it. Opening an object brings up a panel from the bottom that rises over the gallery (the peek, as a bottom panel), and it can be drawn up to the full page.
+
+**How it is built** (proposed 2026-12-07): in this app, not a copy of it. One set of parts, the catalog, gallery, viewer and sliders, with a second layout over them, so a fix or a new feature reaches both at once. The phone's rules live in `phone.css`, which index.html loads only below 700 px, after `app.css`, so they can only override it on a phone; a wider window never sees them. Scripts that must act differently on a phone ask one place, a `js/phone.js` made when the first script needs it. No separate branch: the folder is shared by several sessions, and a long-lived branch of a 2,400-line `app.css` would conflict at every merge.
+
+**Steps**, each one tried on a phone before the next:
+
+1. [x] *The frame* (2026-12-07): the search across the top, the gallery under it at the full width (two columns at Small), the group list and page settings hidden for now. The peek covers the gallery, the full width, as a stand-in for step 3.
+2. [x] *The groups on a phone* (built 2026-12-07, option F). The looping list of large words needs a home: under the search, behind a tap on it, or a strip that scrolls sideways. Mock-ups first, for the owner to pick; the page settings go with it. Four ways in `mockups/phone-groups.html` (2026-12-07): A, a word under the search with its categories in a row (recommended); B, a strip of every group that scrolls sideways; C, the word in the top line with the search behind a magnifier; D, a bar at the bottom. Added at the owner's ask the same day: E, the search at the bottom with B's strip, the strip at the top or just over the search, and the page settings hidden until they have a place. Then F, the owner's idea: E with the strip as where you are. The gallery's section headings and counts go, and the lit group and category slide to the far left as the gallery scrolls, so the top reads as the place, group over category. The owner picked F, built the same day in `phone.css` and `js/phone.js`. *Still open:* a place for the page settings, and how the search at the bottom sits with the keyboard and with the bottom panel of step 3.
+3. [ ] *The peek as a bottom panel* that rises over the gallery, to about two thirds, and is drawn up to the full page or flicked down to close. The picture's tools and the tabs fit its width.
+4. [ ] *The full page on a phone:* the picture over its tabs (Versions, Shape, Texture, Export), the small gallery set aside. One finger turns the model, two pinch and move it; the page itself doesn't scroll while the picture is touched.
+5. [ ] *What hover does, by touch.* About 40 rules show something on hover: tool names, the size pills, a slider's reset, pointing at a part. Each needs a tap, a press or nothing.
+6. [ ] *Between the two:* a phone on its side and a tablet upright, which today get the computer's layout.
+
+**Trying it:** the Browser pane's Mobile size, for a first look. A real phone sees things the pane doesn't (touch, the address bar coming and going, the notch), so each step also needs a look on one. `serve.mjs` only answers this computer for now; serving it to the home network is a one-line change, made only with the owner's go-ahead.
