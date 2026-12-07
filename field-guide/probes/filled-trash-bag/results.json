@@ -8,37 +8,47 @@
         "end": "low",
         "value": 430,
         "problems": [],
-        "triangles": 442,
+        "triangles": 416,
         "trianglesPass": true
       },
       {
         "size": "flat width",
         "end": "high",
         "value": 965,
-        "problems": [
-          "not enough film: under the bottom, up the side and the neck take at least 756 mm of a 686 mm flat length",
-          "not a standing bag: 412 mm tall and 724 × 483 mm round"
-        ],
-        "triangles": 442,
+        "problems": [],
+        "triangles": 416,
         "trianglesPass": true
       },
       {
         "size": "flat length",
         "end": "low",
-        "value": 430,
-        "problems": [
-          "not enough film: under the bottom, up the side and the neck take at least 475 mm of a 430 mm flat length",
-          "not a standing bag: 258 mm tall and 458 × 305 mm round"
-        ],
-        "triangles": 442,
+        "value": 640.5,
+        "problems": [],
+        "triangles": 416,
         "trianglesPass": true
       },
       {
         "size": "flat length",
         "end": "high",
-        "value": 1470,
+        "value": 945.5,
         "problems": [],
-        "triangles": 442,
+        "triangles": 416,
+        "trianglesPass": true
+      },
+      {
+        "size": "corner reach",
+        "end": "low",
+        "value": 36.6,
+        "problems": [],
+        "triangles": 416,
+        "trianglesPass": true
+      },
+      {
+        "size": "corner reach",
+        "end": "high",
+        "value": 91.5,
+        "problems": [],
+        "triangles": 416,
         "trianglesPass": true
       }
     ]
@@ -58,7 +68,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 442,
+      "triangles": 416,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -73,15 +83,15 @@
       },
       "front": {
         "x": 0,
-        "z": 147.74,
+        "z": 147.46,
         "pass": true
       },
       "sizes": {
         "rows": [
           {
             "name": "filled height",
-            "want": 411.59999999999997,
-            "got": 411.6,
+            "want": 411.75,
+            "got": 411.75,
             "pass": true,
             "part": "body"
           },
@@ -101,8 +111,8 @@
           },
           {
             "name": "neck",
-            "want": 102.89999999999999,
-            "got": 102.9,
+            "want": 102.9375,
+            "got": 102.94,
             "pass": true,
             "part": "neck"
           },
@@ -113,25 +123,26 @@
         ],
         "notMeasured": [
           "flat width",
-          "flat length"
+          "flat length",
+          "corner reach"
         ]
       },
       "named": [],
       "parts": [
-        "body 336",
-        "neck 64",
-        "knot 36",
-        "ears 6"
+        "body 256",
+        "neck 72",
+        "drawstring tied in a bow 88"
       ],
       "namedParts": {
         "parts": [
           "body",
-          "knot",
-          "closure (by its pick)"
+          "neck (by its size)",
+          "drawstring tied in a bow (by its pick option)"
         ],
         "unknown": [],
         "linkedOnly": [
-          "closure: pick"
+          "neck: size",
+          "drawstring tied in a bow: pick option"
         ],
         "unnamed": [],
         "pass": true
@@ -141,7 +152,7 @@
       "pick": "lump",
       "option": "full and round",
       "variant": "kitchen bag 13 gal",
-      "state": "open",
+      "state": "open, with no closure and no knot",
       "material": "plastic film",
       "budget": {
         "class": "medium",
@@ -151,7 +162,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 448,
+      "triangles": 368,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -166,15 +177,15 @@
       },
       "front": {
         "x": 0,
-        "z": 147.74,
+        "z": 147.46,
         "pass": true
       },
       "sizes": {
         "rows": [
           {
             "name": "filled height",
-            "want": 411.59999999999997,
-            "got": 411.6,
+            "want": 411.75,
+            "got": 411.75,
             "pass": true,
             "part": "body"
           },
@@ -194,10 +205,7 @@
           },
           {
             "name": "neck",
-            "want": 102.89999999999999,
-            "got": 102.9,
-            "pass": true,
-            "part": "neck"
+            "info": "neck"
           },
           {
             "name": "girth at the widest ring",
@@ -206,23 +214,24 @@
         ],
         "notMeasured": [
           "flat width",
-          "flat length"
+          "flat length",
+          "corner reach"
         ]
       },
       "named": [],
       "parts": [
-        "body 336",
-        "neck 96",
-        "mouth 16"
+        "body 256",
+        "neck 64",
+        "mouth 48"
       ],
       "namedParts": {
         "parts": [
           "body",
-          "closure (by its pick)"
+          "neck (by its size)"
         ],
         "unknown": [],
         "linkedOnly": [
-          "closure: pick"
+          "neck: size"
         ],
         "unnamed": [],
         "pass": true
@@ -242,7 +251,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 442,
+      "triangles": 416,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -252,28 +261,28 @@
       ],
       "pivot": {
         "minY": 0,
-        "centerX": 0,
-        "centerZ": 0
+        "centerX": -13.461,
+        "centerZ": -2.679
       },
       "front": {
-        "x": -12.15,
-        "z": 147.79,
-        "pass": false
+        "x": 0,
+        "z": 138.63,
+        "pass": true
       },
       "sizes": {
         "rows": [
           {
             "name": "filled height",
-            "want": 411.59999999999997,
-            "got": 411.6,
+            "want": 411.75,
+            "got": 411.75,
             "pass": true,
             "part": "body"
           },
           {
             "name": "filled width",
             "want": 457.5,
-            "got": 502.67,
-            "pass": false,
+            "got": 457.5,
+            "pass": true,
             "part": "body"
           },
           {
@@ -285,37 +294,38 @@
           },
           {
             "name": "neck",
-            "want": 102.89999999999999,
-            "got": 102.9,
+            "want": 102.9375,
+            "got": 102.94,
             "pass": true,
             "part": "neck"
           },
           {
             "name": "girth at the widest ring",
-            "info": "1279 mm"
+            "info": "1202 mm"
           }
         ],
         "notMeasured": [
           "flat width",
-          "flat length"
+          "flat length",
+          "corner reach"
         ]
       },
       "named": [],
       "parts": [
-        "body 336",
-        "neck 64",
-        "knot 36",
-        "ears 6"
+        "body 256",
+        "neck 72",
+        "drawstring tied in a bow 88"
       ],
       "namedParts": {
         "parts": [
           "body",
-          "knot",
-          "closure (by its pick)"
+          "neck (by its size)",
+          "drawstring tied in a bow (by its pick option)"
         ],
         "unknown": [],
         "linkedOnly": [
-          "closure: pick"
+          "neck: size",
+          "drawstring tied in a bow: pick option"
         ],
         "unnamed": [],
         "pass": true
@@ -325,7 +335,7 @@
       "pick": "lump",
       "option": "press out",
       "variant": "kitchen bag 13 gal",
-      "state": "open",
+      "state": "open, with no closure and no knot",
       "material": "plastic film",
       "budget": {
         "class": "medium",
@@ -335,7 +345,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 448,
+      "triangles": 368,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -345,28 +355,28 @@
       ],
       "pivot": {
         "minY": 0,
-        "centerX": 0,
-        "centerZ": 0
+        "centerX": -13.461,
+        "centerZ": -2.679
       },
       "front": {
-        "x": -12.15,
-        "z": 147.79,
-        "pass": false
+        "x": 0,
+        "z": 138.63,
+        "pass": true
       },
       "sizes": {
         "rows": [
           {
             "name": "filled height",
-            "want": 411.59999999999997,
-            "got": 411.6,
+            "want": 411.75,
+            "got": 411.75,
             "pass": true,
             "part": "body"
           },
           {
             "name": "filled width",
             "want": 457.5,
-            "got": 502.67,
-            "pass": false,
+            "got": 457.5,
+            "pass": true,
             "part": "body"
           },
           {
@@ -378,35 +388,33 @@
           },
           {
             "name": "neck",
-            "want": 102.89999999999999,
-            "got": 102.9,
-            "pass": true,
-            "part": "neck"
+            "info": "neck"
           },
           {
             "name": "girth at the widest ring",
-            "info": "1279 mm"
+            "info": "1202 mm"
           }
         ],
         "notMeasured": [
           "flat width",
-          "flat length"
+          "flat length",
+          "corner reach"
         ]
       },
       "named": [],
       "parts": [
-        "body 336",
-        "neck 96",
-        "mouth 16"
+        "body 256",
+        "neck 64",
+        "mouth 48"
       ],
       "namedParts": {
         "parts": [
           "body",
-          "closure (by its pick)"
+          "neck (by its size)"
         ],
         "unknown": [],
         "linkedOnly": [
-          "closure: pick"
+          "neck: size"
         ],
         "unnamed": [],
         "pass": true
@@ -426,7 +434,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 442,
+      "triangles": 416,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -440,66 +448,64 @@
         "centerZ": 0
       },
       "front": {
-        "x": 0.09,
-        "z": 162.52,
+        "x": 0.97,
+        "z": 169.58,
         "pass": true
       },
       "sizes": {
         "rows": [
           {
             "name": "filled height",
-            "want": 411.59999999999997,
-            "got": 248.97,
-            "pass": false,
+            "want": 247.04999999999998,
+            "got": 247.05,
+            "pass": true,
             "part": "body"
           },
           {
             "name": "filled width",
-            "want": 457.5,
-            "got": 503.25,
-            "pass": false,
+            "want": 526.125,
+            "got": 526.13,
+            "pass": true,
             "part": "body"
           },
           {
             "name": "filled depth",
-            "want": 305,
-            "got": 335.5,
-            "pass": false,
+            "want": 350.75,
+            "got": 350.75,
+            "pass": true,
             "part": "body"
           },
           {
             "name": "neck",
-            "want": 102.89999999999999,
-            "got": 97.3,
-            "pass": false,
-            "part": "neck"
+            "info": "neck"
           },
           {
             "name": "girth at the widest ring",
-            "info": "1322 mm"
+            "info": "1382 mm"
           }
         ],
         "notMeasured": [
           "flat width",
-          "flat length"
+          "flat length",
+          "corner reach"
         ]
       },
       "named": [],
       "parts": [
-        "body 336",
-        "neck 64",
-        "knot 36",
-        "ears 6"
+        "body 256",
+        "neck 72",
+        "drawstring tied in a bow 88"
       ],
       "namedParts": {
         "parts": [
           "body",
-          "knot",
-          "closure (by its pick)"
+          "neck (by its size)",
+          "drawstring tied in a bow (by its pick option)"
         ],
         "unknown": [],
         "linkedOnly": [
-          "closure: pick"
+          "neck: size",
+          "drawstring tied in a bow: pick option"
         ],
         "unnamed": [],
         "pass": true
@@ -509,7 +515,7 @@
       "pick": "lump",
       "option": "slump",
       "variant": "kitchen bag 13 gal",
-      "state": "open",
+      "state": "open, with no closure and no knot",
       "material": "plastic film",
       "budget": {
         "class": "medium",
@@ -519,7 +525,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 448,
+      "triangles": 368,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -533,64 +539,62 @@
         "centerZ": 0
       },
       "front": {
-        "x": -5.85,
-        "z": 162.52,
-        "pass": false
+        "x": 0.97,
+        "z": 169.58,
+        "pass": true
       },
       "sizes": {
         "rows": [
           {
             "name": "filled height",
-            "want": 411.59999999999997,
-            "got": 248.97,
-            "pass": false,
+            "want": 247.04999999999998,
+            "got": 247.05,
+            "pass": true,
             "part": "body"
           },
           {
             "name": "filled width",
-            "want": 457.5,
-            "got": 503.25,
-            "pass": false,
+            "want": 526.125,
+            "got": 526.13,
+            "pass": true,
             "part": "body"
           },
           {
             "name": "filled depth",
-            "want": 305,
-            "got": 335.5,
-            "pass": false,
+            "want": 350.75,
+            "got": 350.75,
+            "pass": true,
             "part": "body"
           },
           {
             "name": "neck",
-            "want": 102.89999999999999,
-            "got": 157.17,
-            "pass": false,
-            "part": "neck"
+            "info": "neck"
           },
           {
             "name": "girth at the widest ring",
-            "info": "1322 mm"
+            "info": "1382 mm"
           }
         ],
         "notMeasured": [
           "flat width",
-          "flat length"
+          "flat length",
+          "corner reach"
         ]
       },
       "named": [],
       "parts": [
-        "body 336",
-        "neck 96",
-        "mouth 16"
+        "body 256",
+        "neck 64",
+        "mouth 48"
       ],
       "namedParts": {
         "parts": [
           "body",
-          "closure (by its pick)"
+          "neck (by its size)"
         ],
         "unknown": [],
         "linkedOnly": [
-          "closure: pick"
+          "neck: size"
         ],
         "unnamed": [],
         "pass": true
@@ -610,7 +614,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 442,
+      "triangles": 416,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -625,65 +629,66 @@
       },
       "front": {
         "x": 0,
-        "z": 160.82,
+        "z": 141.02,
         "pass": true
       },
       "sizes": {
         "rows": [
           {
             "name": "filled height",
-            "want": 411.59999999999997,
-            "got": 444.53,
-            "pass": false,
+            "want": 473.5125,
+            "got": 473.51,
+            "pass": true,
             "part": "body"
           },
           {
             "name": "filled width",
-            "want": 457.5,
-            "got": 494.1,
-            "pass": false,
+            "want": 434.625,
+            "got": 434.62,
+            "pass": true,
             "part": "body"
           },
           {
             "name": "filled depth",
-            "want": 305,
-            "got": 329.4,
-            "pass": false,
+            "want": 289.75,
+            "got": 289.75,
+            "pass": true,
             "part": "body"
           },
           {
             "name": "neck",
-            "want": 102.89999999999999,
-            "got": 51.45,
-            "pass": false,
+            "want": 51.46875,
+            "got": 51.47,
+            "pass": true,
             "part": "neck"
           },
           {
             "name": "girth at the widest ring",
-            "info": "1298 mm"
+            "info": "1142 mm"
           }
         ],
         "notMeasured": [
           "flat width",
-          "flat length"
+          "flat length",
+          "corner reach"
         ]
       },
       "named": [],
       "parts": [
-        "body 336",
-        "neck 64",
-        "knot 36",
-        "ears 6"
+        "body 256",
+        "neck 72",
+        "drawstring tied in a bow 88"
       ],
       "namedParts": {
         "parts": [
           "body",
-          "knot",
-          "closure (by its pick)"
+          "neck (by its size)",
+          "drawstring tied in a bow (by its pick option)"
         ],
         "unknown": [],
         "linkedOnly": [
-          "closure: pick"
+          "neck: size",
+          "drawstring tied in a bow: pick option"
         ],
         "unnamed": [],
         "pass": true
@@ -693,7 +698,7 @@
       "pick": "lump",
       "option": "overstuff",
       "variant": "kitchen bag 13 gal",
-      "state": "open",
+      "state": "open, with no closure and no knot",
       "material": "plastic film",
       "budget": {
         "class": "medium",
@@ -703,7 +708,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 448,
+      "triangles": 368,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -718,338 +723,61 @@
       },
       "front": {
         "x": 0,
-        "z": 160.82,
+        "z": 141.02,
         "pass": true
       },
       "sizes": {
         "rows": [
           {
             "name": "filled height",
-            "want": 411.59999999999997,
-            "got": 444.53,
-            "pass": false,
-            "part": "body"
-          },
-          {
-            "name": "filled width",
-            "want": 457.5,
-            "got": 494.1,
-            "pass": false,
-            "part": "body"
-          },
-          {
-            "name": "filled depth",
-            "want": 305,
-            "got": 329.4,
-            "pass": false,
-            "part": "body"
-          },
-          {
-            "name": "neck",
-            "want": 102.89999999999999,
-            "got": 51.45,
-            "pass": false,
-            "part": "neck"
-          },
-          {
-            "name": "girth at the widest ring",
-            "info": "1298 mm"
-          }
-        ],
-        "notMeasured": [
-          "flat width",
-          "flat length"
-        ]
-      },
-      "named": [],
-      "parts": [
-        "body 336",
-        "neck 96",
-        "mouth 16"
-      ],
-      "namedParts": {
-        "parts": [
-          "body",
-          "closure (by its pick)"
-        ],
-        "unknown": [],
-        "linkedOnly": [
-          "closure: pick"
-        ],
-        "unnamed": [],
-        "pass": true
-      }
-    },
-    {
-      "pick": "closure",
-      "option": "drawstring tied in a bow",
-      "variant": "kitchen bag 13 gal",
-      "state": "tied",
-      "material": "plastic film",
-      "budget": {
-        "class": "medium",
-        "glass": 1,
-        "lo": 300,
-        "hi": 1500,
-        "texture": 1024,
-        "judgedAt": 2
-      },
-      "triangles": 656,
-      "trianglesPass": true,
-      "texture": 1024,
-      "texturePass": true,
-      "materials": 1,
-      "materialNames": [
-        "plastic film"
-      ],
-      "pivot": {
-        "minY": 0,
-        "centerX": 0,
-        "centerZ": 0
-      },
-      "front": {
-        "x": 0,
-        "z": 147.74,
-        "pass": true
-      },
-      "sizes": {
-        "rows": [
-          {
-            "name": "filled height",
-            "want": 411.59999999999997,
-            "got": 411.6,
+            "want": 473.5125,
+            "got": 473.51,
             "pass": true,
             "part": "body"
           },
           {
             "name": "filled width",
-            "want": 457.5,
-            "got": 457.5,
+            "want": 434.625,
+            "got": 434.62,
             "pass": true,
             "part": "body"
           },
           {
             "name": "filled depth",
-            "want": 305,
-            "got": 305,
+            "want": 289.75,
+            "got": 289.75,
             "pass": true,
             "part": "body"
           },
           {
             "name": "neck",
-            "want": 102.89999999999999,
-            "got": 102.9,
-            "pass": true,
-            "part": "neck"
+            "info": "neck"
           },
           {
             "name": "girth at the widest ring",
-            "info": "1202 mm"
+            "info": "1142 mm"
           }
         ],
         "notMeasured": [
           "flat width",
-          "flat length"
+          "flat length",
+          "corner reach"
         ]
       },
       "named": [],
       "parts": [
-        "body 336",
-        "neck 192",
-        "drawstring 128"
-      ],
-      "namedParts": {
-        "parts": [
-          "body",
-          "closure (by its pick)"
-        ],
-        "unknown": [],
-        "linkedOnly": [
-          "closure: pick"
-        ],
-        "unnamed": [],
-        "pass": true
-      }
-    },
-    {
-      "pick": "closure",
-      "option": "drawstring tied in a bow",
-      "variant": "kitchen bag 13 gal",
-      "state": "open",
-      "material": "plastic film",
-      "budget": {
-        "class": "medium",
-        "glass": 1,
-        "lo": 300,
-        "hi": 1500,
-        "texture": 1024,
-        "judgedAt": 2
-      },
-      "triangles": 448,
-      "trianglesPass": true,
-      "texture": 1024,
-      "texturePass": true,
-      "materials": 1,
-      "materialNames": [
-        "plastic film"
-      ],
-      "pivot": {
-        "minY": 0,
-        "centerX": 0,
-        "centerZ": 0
-      },
-      "front": {
-        "x": 0,
-        "z": 147.74,
-        "pass": true
-      },
-      "sizes": {
-        "rows": [
-          {
-            "name": "filled height",
-            "want": 411.59999999999997,
-            "got": 411.6,
-            "pass": true,
-            "part": "body"
-          },
-          {
-            "name": "filled width",
-            "want": 457.5,
-            "got": 457.5,
-            "pass": true,
-            "part": "body"
-          },
-          {
-            "name": "filled depth",
-            "want": 305,
-            "got": 305,
-            "pass": true,
-            "part": "body"
-          },
-          {
-            "name": "neck",
-            "want": 102.89999999999999,
-            "got": 102.9,
-            "pass": true,
-            "part": "neck"
-          },
-          {
-            "name": "girth at the widest ring",
-            "info": "1202 mm"
-          }
-        ],
-        "notMeasured": [
-          "flat width",
-          "flat length"
-        ]
-      },
-      "named": [],
-      "parts": [
-        "body 336",
-        "neck 96",
-        "mouth 16"
-      ],
-      "namedParts": {
-        "parts": [
-          "body",
-          "closure (by its pick)"
-        ],
-        "unknown": [],
-        "linkedOnly": [
-          "closure: pick"
-        ],
-        "unnamed": [],
-        "pass": true
-      }
-    },
-    {
-      "pick": "closure",
-      "option": "flaps knotted",
-      "variant": "kitchen bag 13 gal",
-      "state": "tied",
-      "material": "plastic film",
-      "budget": {
-        "class": "medium",
-        "glass": 1,
-        "lo": 300,
-        "hi": 1500,
-        "texture": 1024,
-        "judgedAt": 2
-      },
-      "triangles": 442,
-      "trianglesPass": true,
-      "texture": 1024,
-      "texturePass": true,
-      "materials": 1,
-      "materialNames": [
-        "plastic film"
-      ],
-      "pivot": {
-        "minY": 0,
-        "centerX": 0,
-        "centerZ": 0
-      },
-      "front": {
-        "x": 0,
-        "z": 147.74,
-        "pass": true
-      },
-      "sizes": {
-        "rows": [
-          {
-            "name": "filled height",
-            "want": 411.59999999999997,
-            "got": 411.6,
-            "pass": true,
-            "part": "body"
-          },
-          {
-            "name": "filled width",
-            "want": 457.5,
-            "got": 457.5,
-            "pass": true,
-            "part": "body"
-          },
-          {
-            "name": "filled depth",
-            "want": 305,
-            "got": 305,
-            "pass": true,
-            "part": "body"
-          },
-          {
-            "name": "neck",
-            "want": 102.89999999999999,
-            "got": 102.9,
-            "pass": true,
-            "part": "neck"
-          },
-          {
-            "name": "girth at the widest ring",
-            "info": "1202 mm"
-          }
-        ],
-        "notMeasured": [
-          "flat width",
-          "flat length"
-        ]
-      },
-      "named": [],
-      "parts": [
-        "body 336",
+        "body 256",
         "neck 64",
-        "knot 36",
-        "ears 6"
+        "mouth 48"
       ],
       "namedParts": {
         "parts": [
           "body",
-          "knot",
-          "closure (by its pick)"
+          "neck (by its size)"
         ],
         "unknown": [],
         "linkedOnly": [
-          "closure: pick"
+          "neck: size"
         ],
         "unnamed": [],
         "pass": true
@@ -1057,9 +785,9 @@
     },
     {
       "pick": "closure",
-      "option": "flaps knotted",
+      "option": "drawstring tied in a bow",
       "variant": "kitchen bag 13 gal",
-      "state": "open",
+      "state": "tied",
       "material": "plastic film",
       "budget": {
         "class": "medium",
@@ -1069,7 +797,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 448,
+      "triangles": 416,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -1084,15 +812,15 @@
       },
       "front": {
         "x": 0,
-        "z": 147.74,
+        "z": 147.46,
         "pass": true
       },
       "sizes": {
         "rows": [
           {
             "name": "filled height",
-            "want": 411.59999999999997,
-            "got": 411.6,
+            "want": 411.75,
+            "got": 411.75,
             "pass": true,
             "part": "body"
           },
@@ -1112,8 +840,8 @@
           },
           {
             "name": "neck",
-            "want": 102.89999999999999,
-            "got": 102.9,
+            "want": 102.9375,
+            "got": 102.94,
             "pass": true,
             "part": "neck"
           },
@@ -1124,23 +852,298 @@
         ],
         "notMeasured": [
           "flat width",
-          "flat length"
+          "flat length",
+          "corner reach"
         ]
       },
       "named": [],
       "parts": [
-        "body 336",
-        "neck 96",
-        "mouth 16"
+        "body 256",
+        "neck 72",
+        "drawstring tied in a bow 88"
       ],
       "namedParts": {
         "parts": [
           "body",
-          "closure (by its pick)"
+          "neck (by its size)",
+          "drawstring tied in a bow (by its pick option)"
         ],
         "unknown": [],
         "linkedOnly": [
-          "closure: pick"
+          "neck: size",
+          "drawstring tied in a bow: pick option"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "closure",
+      "option": "drawstring tied in a bow",
+      "variant": "kitchen bag 13 gal",
+      "state": "open, with no closure and no knot",
+      "material": "plastic film",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 368,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 147.46,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "filled height",
+            "want": 411.75,
+            "got": 411.75,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled width",
+            "want": 457.5,
+            "got": 457.5,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled depth",
+            "want": 305,
+            "got": 305,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "neck",
+            "info": "neck"
+          },
+          {
+            "name": "girth at the widest ring",
+            "info": "1202 mm"
+          }
+        ],
+        "notMeasured": [
+          "flat width",
+          "flat length",
+          "corner reach"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 256",
+        "neck 64",
+        "mouth 48"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "neck (by its size)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "neck: size"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "closure",
+      "option": "knotted",
+      "variant": "kitchen bag 13 gal",
+      "state": "tied",
+      "material": "plastic film",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 322,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 147.46,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "filled height",
+            "want": 411.75,
+            "got": 411.75,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled width",
+            "want": 457.5,
+            "got": 457.5,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled depth",
+            "want": 305,
+            "got": 305,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "neck",
+            "want": 102.9375,
+            "got": 102.94,
+            "pass": true,
+            "part": "neck"
+          },
+          {
+            "name": "girth at the widest ring",
+            "info": "1202 mm"
+          }
+        ],
+        "notMeasured": [
+          "flat width",
+          "flat length",
+          "corner reach"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 256",
+        "neck 24",
+        "knotted 42"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "neck (by its size)",
+          "knotted (by its pick option)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "neck: size",
+          "knotted: pick option"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "closure",
+      "option": "knotted",
+      "variant": "kitchen bag 13 gal",
+      "state": "open, with no closure and no knot",
+      "material": "plastic film",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 368,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 147.46,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "filled height",
+            "want": 411.75,
+            "got": 411.75,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled width",
+            "want": 457.5,
+            "got": 457.5,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled depth",
+            "want": 305,
+            "got": 305,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "neck",
+            "info": "neck"
+          },
+          {
+            "name": "girth at the widest ring",
+            "info": "1202 mm"
+          }
+        ],
+        "notMeasured": [
+          "flat width",
+          "flat length",
+          "corner reach"
+        ]
+      },
+      "named": [],
+      "parts": [
+        "body 256",
+        "neck 64",
+        "mouth 48"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "neck (by its size)"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "neck: size"
         ],
         "unnamed": [],
         "pass": true
@@ -1160,7 +1163,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 528,
+      "triangles": 328,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -1175,15 +1178,15 @@
       },
       "front": {
         "x": 0,
-        "z": 147.74,
+        "z": 147.46,
         "pass": true
       },
       "sizes": {
         "rows": [
           {
             "name": "filled height",
-            "want": 411.59999999999997,
-            "got": 411.6,
+            "want": 411.75,
+            "got": 411.75,
             "pass": true,
             "part": "body"
           },
@@ -1203,8 +1206,8 @@
           },
           {
             "name": "neck",
-            "want": 102.89999999999999,
-            "got": 102.9,
+            "want": 102.9375,
+            "got": 102.94,
             "pass": true,
             "part": "neck"
           },
@@ -1215,20 +1218,27 @@
         ],
         "notMeasured": [
           "flat width",
-          "flat length"
+          "flat length",
+          "corner reach"
         ]
       },
       "named": [],
       "parts": [
-        "body 336",
-        "neck 192"
+        "body 256",
+        "neck 72",
+        "twist tie 0"
       ],
       "namedParts": {
         "parts": [
-          "body"
+          "body",
+          "neck (by its size)",
+          "twist tie (by its pick option)"
         ],
         "unknown": [],
-        "linkedOnly": [],
+        "linkedOnly": [
+          "neck: size",
+          "twist tie: pick option"
+        ],
         "unnamed": [],
         "pass": true
       }
@@ -1237,7 +1247,7 @@
       "pick": "closure",
       "option": "twist tie",
       "variant": "kitchen bag 13 gal",
-      "state": "open",
+      "state": "open, with no closure and no knot",
       "material": "plastic film",
       "budget": {
         "class": "medium",
@@ -1247,7 +1257,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 448,
+      "triangles": 368,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -1262,15 +1272,15 @@
       },
       "front": {
         "x": 0,
-        "z": 147.74,
+        "z": 147.46,
         "pass": true
       },
       "sizes": {
         "rows": [
           {
             "name": "filled height",
-            "want": 411.59999999999997,
-            "got": 411.6,
+            "want": 411.75,
+            "got": 411.75,
             "pass": true,
             "part": "body"
           },
@@ -1290,10 +1300,7 @@
           },
           {
             "name": "neck",
-            "want": 102.89999999999999,
-            "got": 102.9,
-            "pass": true,
-            "part": "neck"
+            "info": "neck"
           },
           {
             "name": "girth at the widest ring",
@@ -1302,23 +1309,24 @@
         ],
         "notMeasured": [
           "flat width",
-          "flat length"
+          "flat length",
+          "corner reach"
         ]
       },
       "named": [],
       "parts": [
-        "body 336",
-        "neck 96",
-        "mouth 16"
+        "body 256",
+        "neck 64",
+        "mouth 48"
       ],
       "namedParts": {
         "parts": [
           "body",
-          "closure (by its pick)"
+          "neck (by its size)"
         ],
         "unknown": [],
         "linkedOnly": [
-          "closure: pick"
+          "neck: size"
         ],
         "unnamed": [],
         "pass": true
@@ -1327,9 +1335,9 @@
   ],
   "spec": {
     "file": "library/docs/specs/filled-trash-bag.md",
-    "status": "draft 0.2, 2026-12-04",
-    "specCommit": "55b9e32",
-    "head": "164d0af",
+    "status": "draft 0.3, 2026-12-05",
+    "specCommit": "f19dff8",
+    "head": "44fd547",
     "specSaved": true,
     "sharedSaved": {
       "library/docs/shared-lists.md": true,
@@ -1350,7 +1358,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 442,
+      "triangles": 416,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -1365,15 +1373,15 @@
       },
       "front": {
         "x": 0,
-        "z": 147.74,
+        "z": 147.46,
         "pass": true
       },
       "sizes": {
         "rows": [
           {
             "name": "filled height",
-            "want": 411.59999999999997,
-            "got": 411.6,
+            "want": 411.75,
+            "got": 411.75,
             "pass": true,
             "part": "body"
           },
@@ -1393,8 +1401,8 @@
           },
           {
             "name": "neck",
-            "want": 102.89999999999999,
-            "got": 102.9,
+            "want": 102.9375,
+            "got": 102.94,
             "pass": true,
             "part": "neck"
           },
@@ -1405,25 +1413,26 @@
         ],
         "notMeasured": [
           "flat width",
-          "flat length"
+          "flat length",
+          "corner reach"
         ]
       },
       "named": [],
       "parts": [
-        "body 336",
-        "neck 64",
-        "knot 36",
-        "ears 6"
+        "body 256",
+        "neck 72",
+        "drawstring tied in a bow 88"
       ],
       "namedParts": {
         "parts": [
           "body",
-          "knot",
-          "closure (by its pick)"
+          "neck (by its size)",
+          "drawstring tied in a bow (by its pick option)"
         ],
         "unknown": [],
         "linkedOnly": [
-          "closure: pick"
+          "neck: size",
+          "drawstring tied in a bow: pick option"
         ],
         "unnamed": [],
         "pass": true
@@ -1436,68 +1445,103 @@
         "steps": [
           {
             "step": -2,
+            "skip": [],
             "rule": 6,
-            "what": "the lump, its neck and its closure go from 16 sides round to the class's lowest count, 12",
-            "triangles": 270,
-            "inRange": false,
+            "what": "the lump goes from 16 sides round to the class's lowest count, 12; the neck keeps its 6",
+            "triangles": 304,
+            "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 2,
-            "what": "the lump drops three of its 11 rings that only smooth its curve, to 8, about half its sides as the recipe asks",
-            "triangles": 346,
+            "what": "the lump drops two of its 8 rings that only smooth its curve: halfway up the side and just under the folds",
+            "triangles": 352,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 442,
+            "triangles": 416,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 2,
-            "what": "the lump's upper half gets a ring between each pair, on the curve through them",
-            "triangles": 634,
+            "what": "the curve from the widest ring up to the folds gets a ring each side of its middle",
+            "triangles": 480,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
+          },
+          {
+            "step": 2,
+            "skip": [],
+            "rule": 2,
+            "what": "the curve from the ground up to the widest ring gets a ring each side of its middle",
+            "triangles": 544,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [],
+            "markersOn": true
           }
         ],
         "range": [
           300,
           1500
         ],
-        "inRange": 3,
-        "lowest": 270,
-        "highest": 634,
-        "asBuilt": 442,
+        "inRange": 5,
+        "under": 0,
+        "over": 0,
+        "skipped": [],
+        "lowest": 304,
+        "highest": 544,
+        "asBuilt": 416,
         "order": true,
         "pass": true
       }
     },
     {
       "variant": "kitchen bag 13 gal",
-      "state": "open",
+      "state": "open, with no closure and no knot",
       "material": "plastic film",
       "budget": {
         "class": "medium",
@@ -1507,7 +1551,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 448,
+      "triangles": 368,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -1522,15 +1566,15 @@
       },
       "front": {
         "x": 0,
-        "z": 147.74,
+        "z": 147.46,
         "pass": true
       },
       "sizes": {
         "rows": [
           {
             "name": "filled height",
-            "want": 411.59999999999997,
-            "got": 411.6,
+            "want": 411.75,
+            "got": 411.75,
             "pass": true,
             "part": "body"
           },
@@ -1550,10 +1594,7 @@
           },
           {
             "name": "neck",
-            "want": 102.89999999999999,
-            "got": 102.9,
-            "pass": true,
-            "part": "neck"
+            "info": "neck"
           },
           {
             "name": "girth at the widest ring",
@@ -1562,23 +1603,24 @@
         ],
         "notMeasured": [
           "flat width",
-          "flat length"
+          "flat length",
+          "corner reach"
         ]
       },
       "named": [],
       "parts": [
-        "body 336",
-        "neck 96",
-        "mouth 16"
+        "body 256",
+        "neck 64",
+        "mouth 48"
       ],
       "namedParts": {
         "parts": [
           "body",
-          "closure (by its pick)"
+          "neck (by its size)"
         ],
         "unknown": [],
         "linkedOnly": [
-          "closure: pick"
+          "neck: size"
         ],
         "unnamed": [],
         "pass": true
@@ -1591,61 +1633,96 @@
         "steps": [
           {
             "step": -2,
+            "skip": [],
             "rule": 6,
-            "what": "the lump, its neck and its closure go from 16 sides round to the class's lowest count, 12",
-            "triangles": 264,
+            "what": "the lump goes from 16 sides round to the class's lowest count, 12; the neck keeps its 6",
+            "triangles": 228,
             "inRange": false,
+            "under": true,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 2,
-            "what": "the lump drops three of its 11 rings that only smooth its curve, to 8, about half its sides as the recipe asks",
-            "triangles": 352,
+            "what": "the lump drops two of its 8 rings that only smooth its curve: halfway up the side and just under the folds",
+            "triangles": 304,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 448,
+            "triangles": 368,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 2,
-            "what": "the lump's upper half gets a ring between each pair, on the curve through them",
-            "triangles": 640,
+            "what": "the curve from the widest ring up to the folds gets a ring each side of its middle",
+            "triangles": 432,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
+          },
+          {
+            "step": 2,
+            "skip": [],
+            "rule": 2,
+            "what": "the curve from the ground up to the widest ring gets a ring each side of its middle",
+            "triangles": 496,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [],
+            "markersOn": true
           }
         ],
         "range": [
           300,
           1500
         ],
-        "inRange": 3,
-        "lowest": 264,
-        "highest": 640,
-        "asBuilt": 448,
+        "inRange": 4,
+        "under": 1,
+        "over": 0,
+        "skipped": [],
+        "lowest": 228,
+        "highest": 496,
+        "asBuilt": 368,
         "order": true,
         "pass": true
       }
@@ -1662,7 +1739,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 442,
+      "triangles": 416,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -1677,15 +1754,15 @@
       },
       "front": {
         "x": 0,
-        "z": 202.99,
+        "z": 202.55,
         "pass": true
       },
       "sizes": {
         "rows": [
           {
             "name": "filled height",
-            "want": 594.6,
-            "got": 594.6,
+            "want": 594.8124,
+            "got": 594.81,
             "pass": true,
             "part": "body"
           },
@@ -1705,8 +1782,8 @@
           },
           {
             "name": "neck",
-            "want": 148.65,
-            "got": 148.65,
+            "want": 148.7031,
+            "got": 148.7,
             "pass": true,
             "part": "neck"
           },
@@ -1717,25 +1794,26 @@
         ],
         "notMeasured": [
           "flat width",
-          "flat length"
+          "flat length",
+          "corner reach"
         ]
       },
       "named": [],
       "parts": [
-        "body 336",
-        "neck 64",
-        "knot 36",
-        "ears 6"
+        "body 256",
+        "neck 72",
+        "drawstring tied in a bow 88"
       ],
       "namedParts": {
         "parts": [
           "body",
-          "knot",
-          "closure (by its pick)"
+          "neck (by its size)",
+          "drawstring tied in a bow (by its pick option)"
         ],
         "unknown": [],
         "linkedOnly": [
-          "closure: pick"
+          "neck: size",
+          "drawstring tied in a bow: pick option"
         ],
         "unnamed": [],
         "pass": true
@@ -1748,68 +1826,103 @@
         "steps": [
           {
             "step": -2,
+            "skip": [],
             "rule": 6,
-            "what": "the lump, its neck and its closure go from 16 sides round to the class's lowest count, 12",
-            "triangles": 270,
-            "inRange": false,
+            "what": "the lump goes from 16 sides round to the class's lowest count, 12; the neck keeps its 6",
+            "triangles": 304,
+            "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 2,
-            "what": "the lump drops three of its 11 rings that only smooth its curve, to 8, about half its sides as the recipe asks",
-            "triangles": 346,
+            "what": "the lump drops two of its 8 rings that only smooth its curve: halfway up the side and just under the folds",
+            "triangles": 352,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 442,
+            "triangles": 416,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 2,
-            "what": "the lump's upper half gets a ring between each pair, on the curve through them",
-            "triangles": 634,
+            "what": "the curve from the widest ring up to the folds gets a ring each side of its middle",
+            "triangles": 480,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
+          },
+          {
+            "step": 2,
+            "skip": [],
+            "rule": 2,
+            "what": "the curve from the ground up to the widest ring gets a ring each side of its middle",
+            "triangles": 544,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [],
+            "markersOn": true
           }
         ],
         "range": [
           300,
           1500
         ],
-        "inRange": 3,
-        "lowest": 270,
-        "highest": 634,
-        "asBuilt": 442,
+        "inRange": 5,
+        "under": 0,
+        "over": 0,
+        "skipped": [],
+        "lowest": 304,
+        "highest": 544,
+        "asBuilt": 416,
         "order": true,
         "pass": true
       }
     },
     {
       "variant": "large bag 33 gal",
-      "state": "open",
+      "state": "open, with no closure and no knot",
       "material": "plastic film",
       "budget": {
         "class": "medium",
@@ -1819,7 +1932,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 448,
+      "triangles": 368,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -1834,15 +1947,15 @@
       },
       "front": {
         "x": 0,
-        "z": 202.99,
+        "z": 202.55,
         "pass": true
       },
       "sizes": {
         "rows": [
           {
             "name": "filled height",
-            "want": 594.6,
-            "got": 594.6,
+            "want": 594.8124,
+            "got": 594.81,
             "pass": true,
             "part": "body"
           },
@@ -1862,10 +1975,7 @@
           },
           {
             "name": "neck",
-            "want": 148.65,
-            "got": 148.65,
-            "pass": true,
-            "part": "neck"
+            "info": "neck"
           },
           {
             "name": "girth at the widest ring",
@@ -1874,23 +1984,24 @@
         ],
         "notMeasured": [
           "flat width",
-          "flat length"
+          "flat length",
+          "corner reach"
         ]
       },
       "named": [],
       "parts": [
-        "body 336",
-        "neck 96",
-        "mouth 16"
+        "body 256",
+        "neck 64",
+        "mouth 48"
       ],
       "namedParts": {
         "parts": [
           "body",
-          "closure (by its pick)"
+          "neck (by its size)"
         ],
         "unknown": [],
         "linkedOnly": [
-          "closure: pick"
+          "neck: size"
         ],
         "unnamed": [],
         "pass": true
@@ -1903,61 +2014,96 @@
         "steps": [
           {
             "step": -2,
+            "skip": [],
             "rule": 6,
-            "what": "the lump, its neck and its closure go from 16 sides round to the class's lowest count, 12",
-            "triangles": 264,
+            "what": "the lump goes from 16 sides round to the class's lowest count, 12; the neck keeps its 6",
+            "triangles": 228,
             "inRange": false,
+            "under": true,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 2,
-            "what": "the lump drops three of its 11 rings that only smooth its curve, to 8, about half its sides as the recipe asks",
-            "triangles": 352,
+            "what": "the lump drops two of its 8 rings that only smooth its curve: halfway up the side and just under the folds",
+            "triangles": 304,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 448,
+            "triangles": 368,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 2,
-            "what": "the lump's upper half gets a ring between each pair, on the curve through them",
-            "triangles": 640,
+            "what": "the curve from the widest ring up to the folds gets a ring each side of its middle",
+            "triangles": 432,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
+          },
+          {
+            "step": 2,
+            "skip": [],
+            "rule": 2,
+            "what": "the curve from the ground up to the widest ring gets a ring each side of its middle",
+            "triangles": 496,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [],
+            "markersOn": true
           }
         ],
         "range": [
           300,
           1500
         ],
-        "inRange": 3,
-        "lowest": 264,
-        "highest": 640,
-        "asBuilt": 448,
+        "inRange": 4,
+        "under": 1,
+        "over": 0,
+        "skipped": [],
+        "lowest": 228,
+        "highest": 496,
+        "asBuilt": 368,
         "order": true,
         "pass": true
       }
@@ -1974,7 +2120,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 442,
+      "triangles": 322,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -1989,15 +2135,15 @@
       },
       "front": {
         "x": 0,
-        "z": 203.07,
+        "z": 202.4,
         "pass": true
       },
       "sizes": {
         "rows": [
           {
             "name": "filled height",
-            "want": 731.4,
-            "got": 731.4,
+            "want": 731.574,
+            "got": 731.57,
             "pass": true,
             "part": "body"
           },
@@ -2017,8 +2163,8 @@
           },
           {
             "name": "neck",
-            "want": 182.85,
-            "got": 182.85,
+            "want": 182.8935,
+            "got": 182.89,
             "pass": true,
             "part": "neck"
           },
@@ -2029,25 +2175,26 @@
         ],
         "notMeasured": [
           "flat width",
-          "flat length"
+          "flat length",
+          "corner reach"
         ]
       },
       "named": [],
       "parts": [
-        "body 336",
-        "neck 64",
-        "knot 36",
-        "ears 6"
+        "body 256",
+        "neck 24",
+        "knotted 42"
       ],
       "namedParts": {
         "parts": [
           "body",
-          "knot",
-          "closure (by its pick)"
+          "neck (by its size)",
+          "knotted (by its pick option)"
         ],
         "unknown": [],
         "linkedOnly": [
-          "closure: pick"
+          "neck: size",
+          "knotted: pick option"
         ],
         "unnamed": [],
         "pass": true
@@ -2060,51 +2207,83 @@
         "steps": [
           {
             "step": -2,
+            "skip": [],
             "rule": 6,
-            "what": "the lump, its neck and its closure go from 16 sides round to the class's lowest count, 12",
-            "triangles": 270,
+            "what": "the lump goes from 16 sides round to the class's lowest count, 12; the neck keeps its 6",
+            "triangles": 210,
             "inRange": false,
+            "under": true,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 2,
-            "what": "the lump drops three of its 11 rings that only smooth its curve, to 8, about half its sides as the recipe asks",
-            "triangles": 346,
-            "inRange": true,
+            "what": "the lump drops two of its 8 rings that only smooth its curve: halfway up the side and just under the folds",
+            "triangles": 258,
+            "inRange": false,
+            "under": true,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 442,
+            "triangles": 322,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 2,
-            "what": "the lump's upper half gets a ring between each pair, on the curve through them",
-            "triangles": 634,
+            "what": "the curve from the widest ring up to the folds gets a ring each side of its middle",
+            "triangles": 386,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
+          },
+          {
+            "step": 2,
+            "skip": [],
+            "rule": 2,
+            "what": "the curve from the ground up to the widest ring gets a ring each side of its middle",
+            "triangles": 450,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [],
+            "markersOn": true
           }
         ],
         "range": [
@@ -2112,16 +2291,19 @@
           1500
         ],
         "inRange": 3,
-        "lowest": 270,
-        "highest": 634,
-        "asBuilt": 442,
+        "under": 2,
+        "over": 0,
+        "skipped": [],
+        "lowest": 210,
+        "highest": 450,
+        "asBuilt": 322,
         "order": true,
         "pass": true
       }
     },
     {
       "variant": "contractor bag 42 gal",
-      "state": "open",
+      "state": "open, with no closure and no knot",
       "material": "plastic film",
       "budget": {
         "class": "medium",
@@ -2131,7 +2313,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 448,
+      "triangles": 368,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -2146,15 +2328,15 @@
       },
       "front": {
         "x": 0,
-        "z": 203.07,
+        "z": 202.4,
         "pass": true
       },
       "sizes": {
         "rows": [
           {
             "name": "filled height",
-            "want": 731.4,
-            "got": 731.4,
+            "want": 731.574,
+            "got": 731.57,
             "pass": true,
             "part": "body"
           },
@@ -2174,10 +2356,7 @@
           },
           {
             "name": "neck",
-            "want": 182.85,
-            "got": 182.85,
-            "pass": true,
-            "part": "neck"
+            "info": "neck"
           },
           {
             "name": "girth at the widest ring",
@@ -2186,23 +2365,24 @@
         ],
         "notMeasured": [
           "flat width",
-          "flat length"
+          "flat length",
+          "corner reach"
         ]
       },
       "named": [],
       "parts": [
-        "body 336",
-        "neck 96",
-        "mouth 16"
+        "body 256",
+        "neck 64",
+        "mouth 48"
       ],
       "namedParts": {
         "parts": [
           "body",
-          "closure (by its pick)"
+          "neck (by its size)"
         ],
         "unknown": [],
         "linkedOnly": [
-          "closure: pick"
+          "neck: size"
         ],
         "unnamed": [],
         "pass": true
@@ -2215,61 +2395,96 @@
         "steps": [
           {
             "step": -2,
+            "skip": [],
             "rule": 6,
-            "what": "the lump, its neck and its closure go from 16 sides round to the class's lowest count, 12",
-            "triangles": 264,
+            "what": "the lump goes from 16 sides round to the class's lowest count, 12; the neck keeps its 6",
+            "triangles": 228,
             "inRange": false,
+            "under": true,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 2,
-            "what": "the lump drops three of its 11 rings that only smooth its curve, to 8, about half its sides as the recipe asks",
-            "triangles": 352,
+            "what": "the lump drops two of its 8 rings that only smooth its curve: halfway up the side and just under the folds",
+            "triangles": 304,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 448,
+            "triangles": 368,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 2,
-            "what": "the lump's upper half gets a ring between each pair, on the curve through them",
-            "triangles": 640,
+            "what": "the curve from the widest ring up to the folds gets a ring each side of its middle",
+            "triangles": 432,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [],
+            "markersOn": true
+          },
+          {
+            "step": 2,
+            "skip": [],
+            "rule": 2,
+            "what": "the curve from the ground up to the widest ring gets a ring each side of its middle",
+            "triangles": 496,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [],
+            "markersOn": true
           }
         ],
         "range": [
           300,
           1500
         ],
-        "inRange": 3,
-        "lowest": 264,
-        "highest": 640,
-        "asBuilt": 448,
+        "inRange": 4,
+        "under": 1,
+        "over": 0,
+        "skipped": [],
+        "lowest": 228,
+        "highest": 496,
+        "asBuilt": 368,
         "order": true,
         "pass": true
       }
@@ -2287,28 +2502,29 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 444,
+      "triangles": 418,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
           "body",
-          "knot",
-          "closure (by its pick)"
+          "neck (by its size)",
+          "drawstring tied in a bow (by its pick option)"
         ],
         "unknown": [],
         "linkedOnly": [
-          "closure: pick"
+          "neck: size",
+          "drawstring tied in a bow: pick option"
         ],
         "unnamed": [],
         "pass": true
       },
       "layout": {
-        "both": 11813,
-        "onlyWhole": 1744,
-        "onlyDamaged": 496,
-        "inBrokenSpot": 0
+        "both": 8905,
+        "onlyWhole": 933,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 537
       },
-      "layoutPass": false
+      "layoutPass": true
     },
     {
       "damage": "torn",
@@ -2321,28 +2537,29 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 444,
+      "triangles": 418,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
           "body",
-          "knot",
-          "closure (by its pick)"
+          "neck (by its size)",
+          "drawstring tied in a bow (by its pick option)"
         ],
         "unknown": [],
         "linkedOnly": [
-          "closure: pick"
+          "neck: size",
+          "drawstring tied in a bow: pick option"
         ],
         "unnamed": [],
         "pass": true
       },
       "layout": {
-        "both": 11798,
-        "onlyWhole": 1759,
-        "onlyDamaged": 496,
-        "inBrokenSpot": 0
+        "both": 9255,
+        "onlyWhole": 943,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 537
       },
-      "layoutPass": false
+      "layoutPass": true
     },
     {
       "damage": "torn",
@@ -2355,28 +2572,29 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 444,
+      "triangles": 324,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
           "body",
-          "knot",
-          "closure (by its pick)"
+          "neck (by its size)",
+          "knotted (by its pick option)"
         ],
         "unknown": [],
         "linkedOnly": [
-          "closure: pick"
+          "neck: size",
+          "knotted: pick option"
         ],
         "unnamed": [],
         "pass": true
       },
       "layout": {
-        "both": 11781,
-        "onlyWhole": 1776,
-        "onlyDamaged": 496,
-        "inBrokenSpot": 0
+        "both": 10118,
+        "onlyWhole": 2102,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 537
       },
-      "layoutPass": false
+      "layoutPass": true
     },
     {
       "damage": "flattened",
@@ -2389,24 +2607,25 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 442,
+      "triangles": 416,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
           "body",
-          "knot",
-          "closure (by its pick)"
+          "neck (by its size)",
+          "drawstring tied in a bow (by its pick option)"
         ],
         "unknown": [],
         "linkedOnly": [
-          "closure: pick"
+          "neck: size",
+          "drawstring tied in a bow: pick option"
         ],
         "unnamed": [],
         "pass": true
       },
       "layout": {
-        "both": 12258,
-        "onlyWhole": 1299,
+        "both": 9175,
+        "onlyWhole": 663,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
       },
@@ -2423,24 +2642,25 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 442,
+      "triangles": 416,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
           "body",
-          "knot",
-          "closure (by its pick)"
+          "neck (by its size)",
+          "drawstring tied in a bow (by its pick option)"
         ],
         "unknown": [],
         "linkedOnly": [
-          "closure: pick"
+          "neck: size",
+          "drawstring tied in a bow: pick option"
         ],
         "unnamed": [],
         "pass": true
       },
       "layout": {
-        "both": 12258,
-        "onlyWhole": 1299,
+        "both": 9535,
+        "onlyWhole": 663,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
       },
@@ -2457,24 +2677,25 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 442,
+      "triangles": 322,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
           "body",
-          "knot",
-          "closure (by its pick)"
+          "neck (by its size)",
+          "knotted (by its pick option)"
         ],
         "unknown": [],
         "linkedOnly": [
-          "closure: pick"
+          "neck: size",
+          "knotted: pick option"
         ],
         "unnamed": [],
         "pass": true
       },
       "layout": {
-        "both": 12258,
-        "onlyWhole": 1299,
+        "both": 10477,
+        "onlyWhole": 1743,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
       },
@@ -2491,24 +2712,25 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 442,
+      "triangles": 416,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
           "body",
-          "knot",
-          "closure (by its pick)"
+          "neck (by its size)",
+          "drawstring tied in a bow (by its pick option)"
         ],
         "unknown": [],
         "linkedOnly": [
-          "closure: pick"
+          "neck: size",
+          "drawstring tied in a bow: pick option"
         ],
         "unnamed": [],
         "pass": true
       },
       "layout": {
-        "both": 12258,
-        "onlyWhole": 1299,
+        "both": 9175,
+        "onlyWhole": 663,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
       },
@@ -2525,24 +2747,25 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 442,
+      "triangles": 416,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
           "body",
-          "knot",
-          "closure (by its pick)"
+          "neck (by its size)",
+          "drawstring tied in a bow (by its pick option)"
         ],
         "unknown": [],
         "linkedOnly": [
-          "closure: pick"
+          "neck: size",
+          "drawstring tied in a bow: pick option"
         ],
         "unnamed": [],
         "pass": true
       },
       "layout": {
-        "both": 12258,
-        "onlyWhole": 1299,
+        "both": 9535,
+        "onlyWhole": 663,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
       },
@@ -2559,24 +2782,25 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 442,
+      "triangles": 322,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
           "body",
-          "knot",
-          "closure (by its pick)"
+          "neck (by its size)",
+          "knotted (by its pick option)"
         ],
         "unknown": [],
         "linkedOnly": [
-          "closure: pick"
+          "neck: size",
+          "knotted: pick option"
         ],
         "unnamed": [],
         "pass": true
       },
       "layout": {
-        "both": 12258,
-        "onlyWhole": 1299,
+        "both": 10477,
+        "onlyWhole": 1743,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
       },
@@ -2584,21 +2808,9 @@
     }
   ],
   "ranges": {
-    "tested": 4,
-    "broken": 1,
-    "examples": [
-      {
-        "picks": {
-          "flat width": 965,
-          "flat length": 430
-        },
-        "problems": [
-          "not enough film: under the bottom, up the side and the neck take at least 564 mm of a 430 mm flat length",
-          "not a standing bag: 258 mm tall and 724 × 483 mm round",
-          "the knot (about 72 mm across, guess 4) is wider than the neck is tall (65 mm)"
-        ]
-      }
-    ]
+    "tested": 8,
+    "broken": 0,
+    "examples": []
   },
   "views": {
     "sheet": {
@@ -2608,10 +2820,10 @@
       "models": 3
     },
     "ends": {
-      "models": 4
+      "models": 6
     },
     "near": {
-      "pixelsTall": 312.3,
+      "pixelsTall": 312.4,
       "distance": 2,
       "judgedAt": 2
     },

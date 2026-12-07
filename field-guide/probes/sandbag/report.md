@@ -1,100 +1,219 @@
-# Probe: Sandbag
+# Probe: Sandbag, second round
 
-- **Spec:** `library/docs/specs/sandbag.md`, status "draft 0.2, 2026-12-04"
-- **Spec commit:** `55b9e32`, repo at `164d0af`. The spec, shared lists, map and template had no unsaved changes. The shared probe tools had unsaved changes while this ran.
-- **Built:** 2 variants × filled and empty (4 models), plus torn, shot and melted on both. All 4 lump picks, both closures and the sand spill switch were built too, through an extra script. Probed 2026-12-04.
-- **Sources:** the spec, the shared lists and map part 3 only, as the task said. The spec says it is built on the [soft lump](../../../library/docs/recipes/soft-lump.md) recipe. This probe read that page but took no number from it. The last column of the guess table says which guesses it would have answered.
-- **Evidence:** `results.json` (the shared runner), `picks.json` (the extra script), `shots/`. To redo: `node field-guide/probes/tools/run.mjs sandbag`, then `node field-guide/probes/sandbag/picks.mjs`.
+- **Spec:** `library/docs/specs/sandbag.md`, status "draft 0.3, 2026-12-05", format 7
+- **Spec commit:** `f19dff8`, repo at `44fd547`. The spec, shared lists, map and template had no unsaved changes. The probe tools had this round's own changes, not yet committed: `skip` for steps up that would pass the top, `rangeOf` taking a variant's own share and range, and the named parts check taking a size's whole name.
+- **Why:** a re-probe on the current draft, after the owner agreed the answers on named parts, outline points and triangle steps (the owner's go-ahead, 2026-12-06). The first round was built on draft 0.2, without the recipe page.
+- **Built:** 2 variants × filled and empty (4 models), 6 pick options × both states (12 pick builds), and torn, shot and melted on both (6). Each whole model at every step of its ladder. The extra shots script also builds the sand spill and the closed end. Probed 2026-12-06.
+- **Evidence:** `results.json`, `picks.json`, `shots/`. To redo: `node field-guide/probes/tools/run.mjs sandbag`, then `node field-guide/probes/sandbag/picks.mjs`.
+- **Pages read** beyond the spec, shared lists and map (parts 3 and 6): the [soft lump](../../../library/docs/recipes/soft-lump.md) recipe page (the spec's recipe line) and the [template](../../../library/docs/specs/template.md). The recipe now builds the pillow, neck, lumps, empty sack and texture layout. The template settles the default picks and that switches start off.
+- **Earlier rounds:** [report-1.md](report-1.md). Its screenshots are in git history.
 
 ## Result
 
 | Check | Result | Measured |
 |---|---|---|
-| Triangles (medium: 300 to 1,500) | pass | Filled 444, empty 528. Damaged 444 to 560. Folded under comes to 288, just under the guide bottom. |
-| Texture (medium: 1024, one set) | pass | 1024: one color map and one normal map |
-| Sizes within 1 mm | pass | Filled length, width, height and neck on both filled bags. Flat length and width on both empty ones. |
-| Pivot at base center, front +Z | pass | Base at y = 0, centered. A long side faces +Z, the neck is at +X (guess 21). With the neck, the pivot is not the middle of the body (guess 6). |
+| Triangles (medium: 300 to 1,500) | pass for the variants; **fail for folded under** | 324 filled, 528 empty. Folded under is 256, under the guide floor. Damaged 324 to 364, or 400 with the spill. |
+| Texture (medium: 1024, one set) | pass | 1024: a color picture and a normal map |
+| Sizes within 1 mm | pass | Filled length, width, height and neck. Flat length and width on the empty sack. The other lumps measure the recipe's moves exactly. |
+| Pivot at base center, front +Z | pass | The whole bag centred, neck included (guess 6). A long side faces +Z, the neck +X. |
 | One material | pass | 1 on every model |
-| Readable at 2 m | pass for shape and neck; fail for the seam; weak for the weave | 145 px tall. The pillow and tied neck read at once. The seamed end faces away at the hero angle. The weave is a faint grid, clear on brown, nearly gone on white. |
-| At 10 m | pass | 29 px: a pale lump with a tail |
-| Damage keeps the texture layout | pass by the map's rule; the runner says fail for torn and shot | Torn uses 548 new texels and shot 197, all in the spots kept for broken edges and sand. None elsewhere. Melted uses none. |
-| Variants from sizes alone | pass, 2 of 2 | The two differ by flat length and material. Tints and "can it melt" come from the material. |
-| Range corners | fail for 1 of 4 | Flat width 460 with flat length 560 gives a nearly square bag, and not enough cloth |
+| Readable at 2 m | pass for the pillow and square end; weak for the cord and the neck | 145 px tall. The cord is two thin green lines (`near.png`). The neck reads as a stiff spout (finding 6). |
+| At 10 m | pass | 29 px: a pale block with a tail |
+| Damage keeps the texture layout | pass | No new texels. Torn uses the broken-edge spot (777 squares). With the spill on, the heap uses the sand spot (`picks.json`). |
+| Picks | pass, but folded under fails the triangle check | All 4 lumps and both closures |
+| Named parts | pass, 22 of 22 | `body`, `neck`, and markers for the printed `tie cord` and `seam`. The check first failed on `neck`; it now takes a size's whole name, as map part 3 says. |
+| Outline points | none (recipe) | The rule names no points for a soft lump |
+| Triangle steps | pass, 4 of 4 | Filled: 5 steps, two under, none over. The empty sack: no step changes it. |
+| Variants from sizes alone | pass, 2 of 2 | Hessian's lack of melting comes from its `without` |
+| Range corners | pass | 0 of 32 |
+| Range ends | pass | 0 of 10 |
 
-Shots: `sheet.png` (variants and states; its rows overlap, see suggestion 12), `sheet-damaged.png` (torn), `picks-lumps.png` (back row: laid and tamped, loosen, slump; front row: set hard, folded under, hessian), `picks-damage.png` (torn, shot, melted; white behind, hessian in front), `closed-end.png`, `near.png` and `near-hessian-shot.png` (2 m), `far-10m.png`, `hero-*`, `top-*`, `texture.png`.
+Shots: `sheet.png`, `sheet-damaged.png`, `picks-lumps.png` (back row: laid and tamped, loosen, slump; front row: set hard, folded under, hessian), `picks-damage.png` (back: torn, shot, melted; front: torn and shot with the spill, hessian melted, which stays whole), `closed-end.png`, `near.png`, `near-torn-spill.png`, `near-empty.png`, `near-hessian-shot.png`, `far-10m.png`, `hero-*`, `top-*`, `texture.png`.
 
 ## What the numbers mean
 
-**Girth.** The prose says the bag's girth, the distance round it, is twice the flat width: 712 mm. The model, built to the filled width (249 mm) and height (117 mm), measures 637 mm round. Even a plain square-edged box of that width and height is only 733 mm round, so reaching 712 needs corners of about 12 mm. That is a hard brick, not a "flat, heavy pillow". Either the sentence or the filled sizes need to give.
+**The pillow's section** follows the recipe:
+- top edges rounded by half the height;
+- the bottom flat over two thirds of the width (guess 24);
+- a short straight side between.
 
-**The wide, short corner.** Each flat size has its own range. At the widest and shortest, the filled bag is 336 mm long and 322 mm wide, so there is hardly a long side. By the probe's rough sum (body + neck + both ends, guess 20), the cloth also runs out: about 600 mm needed from a 560 mm bag. At the anchors it fits (645 of 660 mm).
+The square closed end shows in the outline, and the seam is seen from behind (`closed-end.png`).
 
-**Texture layout and broken edges.** The map asks for a spot on the texture kept for broken edges. The runner counts any texel the whole bag doesn't use as a failure, so using that spot fails the check. The sand heap needs its own spot too. `picks.json` shows every new texel falls in those two spots.
+**Lumps,** woven bag, whole model in mm. The recipe gives their sizes now, and they differ at a glance (`picks-lumps.png`).
+
+| Lump | Length (with neck) × height × width |
+|---|---|
+| Laid and tamped | 528 × 118 × 249 |
+| Loosen (1.25 tall, 0.85 long) | 469 × 147 × 224 |
+| Slump (0.6 tall, 1.15 long and wide) | 587 × 71 × 287 |
+| Set hard with cement | 528 × 118 × 249: gray patches only |
+| Folded under | 396 × 118 × 249 |
+
+**The empty sack still reads flat** (`near-empty.png`). The recipe asks for folds up to a tenth of the flat width: 36 mm on a sandbag. That's under the 4 cm the recipe itself says reads as a flat sheet.
+
+**Triangles.** A filled bag is 324:
+- body 252: 224 round the 8 rings, plus a cap at each end;
+- neck 72: the cone and frill 48, the frill's inside 24.
+
+The first round's 444 had a 16-sided neck and 9 rings; the recipe gives 6 sides and about 8 rings. Folded under has no neck standing out, so it is 256.
+
+**The ladder** on both filled bags:
+
+| Step | What | Triangles |
+|---|---|---|
+| −2 | 16 sides to the class's lowest, 12 (rule 6); the neck keeps its 6 | 200, *under* |
+| −1 | the body drops its middle ring, the neck the rings between root, pinch and hem (rule 2) | 256, *under* |
+| **0** | as built, 16 sides, 8 rings | **324** |
+| +1 | the gather to the neck gets a ring each side of its middle (rule 2) | 388 |
+| +2 | the closed end's round, the same (rule 2) | 452 |
+
+Nothing goes over, so nothing is skipped.
+
+Rules 1, 3 and 4 have nothing to take: the cord and seam are printed, the neck is at 6 sides, and there are no insides. Rule 5 isn't used: the pillow's rounded edges are its girth, which the recipe gives the class's sides, so rule 6 takes them. A hard edge would lose the pillow (step guess).
+
+## Range ends
+
+Each ranged size at both ends, the rest as the woven bag. Shares follow.
+
+| Size | Low | High |
+|---|---|---|
+| flat width | 300: fine | 432: fine |
+| flat length | 605.2 (1.7): fine | 854.4 (2.4): fine |
+| tie cord thickness | 2: fine | 6: fine |
+| sand spill length | 118.8: fine | 316.8: fine |
+| sand spill height | 23.5: fine | 58.7: fine |
+
+Every end is 324 triangles. The spill's sizes are tested with the switch off and no damage, so their ends prove nothing (tool suggestion 2).
 
 ## Guesses
 
-Each guess is the smallest one that let the build go on. The code marks each one (`// guess 3`).
+Numbers carry over from the first round; settled ones are gone. The code marks each (`// guess 8`); step guesses are marked `// step guess:`.
 
-| # | What the spec, lists and map didn't say | The guess | On the recipe page? |
-|---|---|---|---|
-| 1 | How many sides round the bag, and round the neck | 16 for both, from medium's "12 to 16" | Partly: class sides on the body, 6 on the neck |
-| 2 | What loosen, slump and set hard do to the shape | Loosen: rounder, 1.2 times as tall, 0.95 as wide. Slump: 1.1 times as wide, height falling from 0.85 at the closed end to 0.4 near the neck. Set hard: no change. | Yes, with other numbers (slump 0.6 high and 1.15 wide; loosen 1.25 high and 0.85 long) |
-| 3 | The pillow's shape; what "square" means at the closed end | 9 rings along it. The closed end is a low edge 0.9 of the width. Squarer underneath than on top, widest a little under half way up. | Partly |
-| 4 | The neck's shape | Drops to the ground, pinches to 0.15 of the body width half way, flares to a flat frill 0.4 wide | Yes, with other numbers |
-| 5 | What "folded under the bag" looks like, and whether it adds length | The end flattens to a low edge; the flap lies under the bag and adds nothing | Yes |
-| 6 | Whether the pivot centers the body or the body and neck | The whole model | No |
-| 7 | The seam's look | Printed: a darker fold 15 mm wide with stitches, on both faces near the closed end | No |
-| 8 | What "coarse" weave measures | Threads 9 mm apart, in the color and normal maps, so it shows at all | No |
-| 9 | The cord's thickness, turns and loose ends; mesh or print | Printed: two turns round the pinch and two loose ends. Taken as under 6 mm thick. | Partly: a band with a frill |
-| 10 | The empty sack's height and rumpling, and whether its outline stays flat size | Exactly flat length by flat width, rumpled up to 42 mm | Partly: "a few centimeters", crumpled |
-| 11 | The empty sack's mouth, and what its cord does | The mouth gapes 14 mm over a dark strip; the cord lies loose on top | Partly: the tie hangs loose |
-| 12 | Where torn splits, how long and how deep | Lengthwise on the upper front, ragged, over about three quarters of the body, with a dark hollow up to about 45 mm deep | Partly: along a seam or the weave |
-| 13 | The sand spill's size, place and shape; when it is on | A low uneven heap in front, about 190 by 125 mm and 35 mm high. On with torn and shot unless switched off; off for set hard. | Partly: a low heap, its own piece |
-| 14 | How shot looks | Three printed holes 15 mm across on the top, sand showing under each, the top settled a little | Partly: holes with a dark ring |
-| 15 | How far melted goes; what happens to a hessian bag | The top sags unevenly (93 mm at its highest, from 117), the base spreads a little, printed holes with beaded rims. Fabric doesn't melt (shared lists), so hessian is left whole. | Partly |
-| 16 | Tint colors, and sand's color | Off-white woven (the first color named) with a green cord; brown hessian with a pale cord; tan sand | No |
-| 17 | What the one texture set holds | A color map and a normal map (weave, creases) | Yes |
-| 18 | The texture layout | The bag's top face over its bottom face, closed end left, mouth right. A strip down the side for end caps, broken edges and sand. Every state uses the same two faces. | Yes, turned the other way |
-| 19 | How set hard looks | Gray stone patches with the weave pressed in, on an unchanged shape. No creases. | Partly |
-| 20 | When parts "don't fit" at a range corner | Filled length under 1.2 times filled width, or body + neck + height longer than the flat length | No |
-| 21 | Which end the neck is on | +X, so the hero angle shows it | Yes, the same |
+| # | What the spec and recipe didn't say | The guess |
+|---|---|---|
+| 1 | Which of the class's 12 to 16 sides | 16 round the body. The neck takes 6 (recipe). |
+| 2 | Loosen's width; how the sand settles | Loosen 0.9 wide, a little lower toward the neck. Slump keeps its height to the middle, then falls toward the neck. |
+| 3 | The rings between the recipe's points | 8 stations: a low, nearly full-width closed end, full from 0.2 to 0.5, folds at 0.96 (a third wide), neck at 1 (a quarter wide) |
+| 4 | The neck's rings | A middle ring on the cone; the frill widens to a hem 2.4 pinches across, lying on the ground |
+| 5 | The folded-under flap | A flat flap under the bag, on the neck's spot of the sheet |
+| 6 | Whether the pivot centers the neck too | Yes. A spill is like a loose part and doesn't move it (map part 3). |
+| 7 | The printed seam's look | A darker 14 mm band with stitches |
+| 8 | How coarse the weave is drawn | Threads 9 mm apart |
+| 9 | The printed cord's look | Two stripes as wide as its thickness, two loose ends on top |
+| 10 | Where the empty sack's folds run | Four ridges, up to a tenth of the flat width (recipe) |
+| 11 | The empty sack's mouth | It gapes 14 mm over a dark strip |
+| 12 | The tear's ends and depth | From the ring at a fifth of the length to the one at 0.78, ragged, a 40 mm hollow with sand behind |
+| 13 | The spill's width | 0.6 of its length, an oval tucked against the front |
+| 14 | How many shot holes, how big | Four, 14 mm, on the front's upper round, each with a sand streak toward the ground |
+| 15 | How far melted sinks | To 0.75 to 0.9 of the height, with printed beaded holes showing sand |
+| 16 | What the tint words look like | Colors chosen for each word |
+| 17 | What the texture set holds | A color map and a normal map |
+| 18 | Where the other spots sit | End caps, broken edges and sand in a strip under the halves |
+| 19 | How set hard looks | Gray stone patches with the weave pressed in |
+| 20 | What counts as not fitting | Hardly a long side, the cloth running short, or the cord wider than the pinch |
+| 24 | "Two thirds of its footprint" | The bottom flat two thirds across |
+| 25 | How the neck joins the body | The body's end is closed by a cap, and the 6-sided neck stands on it |
+| 26 | Folded under and the tie cord | No cord and no marker (the recipe: folded under has no tie) |
+| 27 | The hessian bag's color | White, the block's first tint. "Brown on hessian" is only a comment, which spec.json doesn't keep. |
 
-In short: the recipe page answers 6 of the 21 guesses, 10 in part, and 5 not at all.
+Step guesses: which rings only smooth; rule 6, not rule 5, for the pillow's edges; an end's print drawn a little smaller with fewer sides.
 
 ## What failed
 
-1. **The seamed end can't be seen at the hero angle.** The hero angle turns toward +X, where the neck is, so the closed end faces away. Must-have 2 asks for both. The seam is only visible from behind (`closed-end.png`). Putting the neck at -X would hide the neck instead.
-2. **The girth sentence contradicts the filled sizes.** See above: 637 mm built, 712 mm claimed.
-3. **One range corner makes a bad bag.** See above.
-4. **Torn and shot fail the runner's layout check.** This is the check and the map's broken-edge rule disagreeing, not the spec.
-5. **The weave and "pulled tight" hardly read at 2 m.** One screen pixel is about 2 mm there. Even with threads drawn 9 mm apart (about 4 px), white bags look nearly smooth. Nothing says where the cloth is pulled tight, so must-have 3 is mostly unbuilt.
-6. **The lumps barely differ.** Slump reads, set hard reads as gray patches, but loosen looks like laid and tamped (`picks-lumps.png`). The spec says what each lump is for, not what moves.
-7. **The empty sack reads as a flat sheet, not a crumpled one.** The probe's guess of 42 mm was too timid, and nothing says how crumpled.
-8. **"Lying on its long side"** can mean resting on a broad face or standing on a narrow side. The sizes (wider than tall) settle it, but only after working them out.
-9. **Melted is limited to woven plastic only in the prose.** The block lists it for the object. The build got it right from the shared lists (fabric burns, doesn't melt), but the runner counts the untouched hessian bag as a passing melted model.
+1. **Folded under is 256 triangles,** under the guide floor of 300. The bottom of a range is a guide, but the check counts it.
 
-Weak spots in the probe's own build: the shot holes are small at 2 m and read mainly through the spilled sand, and the melted holes look too round and even.
+Findings:
+1. **The empty sack reads flat.** A tenth of the flat width is 36 mm on a sandbag, under the 4 cm the recipe warns about.
+2. **Folded under and the tie cord disagree.** The recipe says folded under has no tie. The spec's fixed detail puts the cord round every bag's pinch, and the empty state keeps it hanging loose.
+3. **The hessian bag is white.** Its brown and pale tan are only in comments.
+4. **The spill has no width,** only a length and a height.
+5. **Loosen gives no width** in the recipe (tamp does: about 1.1).
+6. **The neck reads as a stiff spout.** The recipe's 6-sided cone and frill stand straight out from the end, level, so from the hero angle the bag looks like a bottle lying down (`picks-lumps.png`). A tied sandbag's neck is short cloth that flops onto the ground. The recipe could let the neck lie down or droop, or be shorter on a bag lying flat.
 
-Not tested: looks (rot, sun fading, shredding), cracking on a set-hard bag, normal maps baked from detail, and "half to two-thirds full".
+Weak spots in the probe's own build:
+- On white cloth the creases are faint.
+- At 2 m the shot holes read mainly through their sand streaks.
+
+Not tested: looks (rot, fading, shredding), cracking on a set-hard bag, the spill at its range ends.
+
+## Since the first probe
+
+### Old guesses
+
+| Old # | About | Now |
+|---|---|---|
+| 1 | Sides | **Partly:** the neck takes 6 (recipe). The body's count is still guessed (1). |
+| 2 | What the other lumps do | **Mostly:** sizes from the recipe. Loosen's width and how the sand settles (2). |
+| 3 | The pillow's shape | **Partly:** edges rounded by half the height, about 8 rings, a third and a quarter at the gather (recipe). Ring places (3). |
+| 4 | The neck's shape | **Mostly:** a cone to a pinch 0.08 of the flat width, a frill a third long, on the ground (recipe). Ring shapes (4). |
+| 5 | Folded under | **Mostly:** lies flat under the bag, adds no length (recipe). The flap (5). |
+| 6 | Pivot with the neck | **Open** (6). The spill no longer moves it. |
+| 7 | The seam | **Partly:** printed (spec). Its look (7). |
+| 8 | Weave pitch | **Open** (8) |
+| 9 | The cord | **Mostly:** two turns, two loose ends, printed, 4 mm (spec). Its look (9). |
+| 10 | The empty sack | **Mostly:** a tenth of the flat width, three or four ridges (recipe). Too low here (finding 1). |
+| 11 | The empty sack's mouth | **Open** (11) |
+| 12 | Torn | **Mostly:** along the top near the front edge, about half the body, sand behind (spec). Its ends (12). |
+| 13 | The spill | **Mostly:** length, height, in front under the opening, switched off by default (spec). Its width (13). |
+| 14 | Shot | **Mostly:** three to five holes in the front face with sand streaks (spec). How many and how big (14). |
+| 15 | Melted | **Mostly:** sinks a little (spec), hessian `without` it. How far (15). |
+| 16 | Tints | **Partly:** defaults white, green and tan (spec). Colors for the words (16). |
+| 17 to 20 | Texture set, layout, set hard, fits | Layout **mostly** settled: halves side by side, neck end up (recipe). The rest open. |
+| 21 | Which end the neck is on | **Settled:** +X (recipe) |
+
+### Old failures
+
+| Old # | Failure | Now |
+|---|---|---|
+| 1 | The seamed end can't be seen | **Fixed in the spec:** the seam is a detail; must-have 2 asks for the square end, which shows in the outline |
+| 2 | The girth sentence against the filled sizes | **Fixed:** the sentence is gone |
+| 3 | One range corner makes a bad bag | **Fixed:** 0 of 32 |
+| 4 | Torn and shot fail the layout check | **Fixed** in the tools for the broken-edge spot. The sand spot isn't declared, but the runner doesn't build the spill. |
+| 5 | Weave and "pulled tight" hardly read | **Settled in the spec:** the weave is a detail; matte cloth and creases are the must-have |
+| 6 | The lumps barely differ | **Fixed:** the recipe's moves |
+| 7 | The empty sack reads flat | **Still,** at the recipe's number (finding 1) |
+| 8 | "Lying on its long side" | **Fixed:** "lying flat, a long side to the front" |
+| 9 | Melted only in the prose | **Fixed:** the hessian bag's `without`. The runner still builds it (tool suggestion 1). |
+
+### New with the revision, and the agreed answers
+
+| Change | How it landed |
+|---|---|
+| Flat length a share of the flat width | 0 of 32 corners broken |
+| Tie cord thickness | Sets the printed cord's width |
+| Sand spill sizes | The heap's length and height, when switched on |
+| Printed tie cord and seam | Each leaves a marker: `tie cord` on `neck`, `seam` on `body` |
+| `without: [melted]` on hessian | Left whole |
+| States with their words | The empty sack is found by "empty" before the first comma |
+| Picks default to the first option; switches start off | Laid and tamped, tied, no spill |
+| Tints with defaults | White bag, green cord, tan sand, on both variants (guess 27) |
+| The neck keeps its name | Named `neck`, and the check now takes it |
+| No outline points on soft lumps | "none (recipe)" |
+| Rule 5 steps four, two, one bevel, hard | Not used: the pillow's edges are its girth, under rule 6 |
+| Rule 6 never under the class's lowest | 16 to 12, medium's lowest |
+| Under is allowed, marked under | The two steps down are under: 256 and 200 |
 
 ## What the spec could add
 
-Each says where it belongs. These are suggestions for the owner; the probe changed nothing in the library or the tools.
+Suggestions for the owner; the probe changed nothing in the library.
 
 | # | Suggestion | Goes to |
 |---|---|---|
-| 1 | Say that a probe may read the spec's recipe page. The spec rests on it, and it answers 6 guesses outright and 10 in part. | Probes' README, "Rules" |
-| 2 | Fix the girth sentence, or the filled width and height, so they agree | The spec |
-| 3 | Tie flat width to flat length (a share with a range), or narrow the ranges, so no corner gives a square bag | The spec |
-| 4 | Move the seam out of the must-haves, or say it is seen from the other end. A different hero angle can't show both ends well. | The spec |
-| 5 | Give the cord's thickness and the sand heap's size, and add `sand` to the tints | The spec |
-| 6 | Say where torn splits on a sandbag, and about how long; and how many holes shot makes | The spec, or one line per damage in shared lists |
-| 7 | Say how crumpled the empty sack is | The spec, or the recipe page |
-| 8 | Say that a bag's weave is drawn coarser than life, or reword must-have 3 to something that reads at 2 m (folds, bulges) | The spec, and later looks |
-| 9 | Say "lying flat, a long side to the front" | The spec |
-| 10 | Let the block say a damage fits only some materials, or say the shared materials table decides it | The template |
-| 11 | Skip the kept broken-edge and spill spots in the layout check: let a build say where they are | Probe tools |
-| 12 | Let the probe page build picks and switches (lump, closure, spill), and space sheet rows by each object's depth. Rows are 16 cm apart now, so bags overlap. | Probe tools |
-| 13 | Say whether a bag's pivot includes the neck, and whether a spill moves it | Recipe page, and map part 3 for the spill |
+| 1 | Give the empty sack's folds a floor that reads, such as at least 6 cm, not only a tenth of the flat width | The soft lump recipe |
+| 2 | Say whether a folded-under bag has its tie cord, and where | The spec |
+| 3 | Put the hessian bag's brown bag and pale tan cord in the block: a variant fixing a tint | The template, then the spec |
+| 4 | Give the spill a width, or say it's round | The spec |
+| 5 | Give loosen a width | The soft lump recipe |
+| 6 | Say whether a soft lump's rounded edges step under rule 5 or rule 6 | Shared lists, triangle steps, or the recipe |
+| 7 | Say whether "two thirds of its footprint" is across or by area | The soft lump recipe |
+| 8 | Accept folded under at 256 triangles, or give the sandbag a lower floor | The spec's exceptions, or nothing: the floor is a guide |
+| 9 | Let a lying bag's neck droop onto the ground, or be shorter, so it doesn't read as a spout | The soft lump recipe |
 
-Numbers 1 and 2 matter most: the first decides how much of this table is a real gap, and the second is a plain contradiction.
+## Tool suggestions
+
+1. The runner builds every damage on every variant. It should skip one a variant's `without` drops, like the hessian bag's melted.
+2. Range ends test the spill's sizes with the switch off and no damage. They should switch it on, on a torn bag.
+3. A build can name one kept spot (`brokenSpot`). The sand spill needs a second, once the runner builds switches.
+4. The runner builds no switches, so this folder keeps its own `picks.mjs` for the spill.
+
+Fixed in this round: the named parts check now takes a size's whole name, so `neck` passes.

@@ -64,7 +64,9 @@ function specWords(variant) {
   }
   r.switches.forEach((w) => put(w, "switch"));
   for (const k of Object.keys(facts.picks || {})) { put(k, "pick"); P.optionsOf(facts, k).forEach((o) => put(o, "pick option")); }
-  for (const k of Object.keys(r.sizes)) { const ws = k.split(" "); for (let i = 1; i < ws.length; i++) put(ws.slice(0, i).join(" "), "size"); }
+  // A size names a piece by its leading words (`wheel diameter` → wheel), or by its whole name: a must-have piece of the main
+  // shape that a size names keeps that name, like a bag's `neck` (map part 3, agreed 2026-12-06).
+  for (const k of Object.keys(r.sizes)) { const ws = k.split(" "); for (let i = 1; i <= ws.length; i++) put(ws.slice(0, i).join(" "), "size"); }
   return words;
 }
 // Outline points (map part 6): which size moves each point the build marks. The rule names points for three recipes only.
@@ -100,7 +102,7 @@ function stepCheck(variant, state) {
   const base = kit.build(spec, { variant, state }), baseParts = [...base.group.userData.parts].sort().join("|"), baseMask = P.uvMask(base.group);
   const baseSizes = sizeCheck(kit.measure(base), base.sizes).rows;
   for (const st of steps) {
-    const m = kit.build(spec, { variant, state, step: st.step });
+    const m = kit.build(spec, { variant, state, step: st.step, skip: st.skip });
     const parts = [...m.group.userData.parts].sort().join("|");
     st.partsKept = parts === baseParts;
     if (!st.partsKept) st.parts = { lost: baseParts.split("|").filter((x) => !m.group.userData.parts.includes(x)), added: m.group.userData.parts.filter((x) => !baseParts.split("|").includes(x)) };
@@ -112,11 +114,13 @@ function stepCheck(variant, state) {
     st.markers = []; m.group.traverse((o) => { if (o.userData.marker) st.markers.push(`${o.userData.part} on ${o.userData.on}`); });
     st.markersOn = st.markers.every((x) => m.group.userData.parts.includes(x.split(" on ")[1]));   // each prints over a part the model has
   }
-  const order = steps.every((st, i) => i === 0 || st.triangles >= steps[i - 1].triangles);   // a step that doesn't apply changes nothing
+  // Down never adds triangles and up never takes any away; a skipped step is left out of the order, as it is of the steps after it.
+  const kept = steps.filter((st) => !st.skipped);
+  const order = kept.every((st, i) => i === 0 || st.triangles >= kept[i - 1].triangles);   // a step that doesn't apply changes nothing
   const atBase = steps.find((st) => st.step === 0);
   return {
     steps: steps.map((st) => ({ ...st })), range: [bud.lo, bud.hi], inRange: steps.filter((st) => st.inRange && st.changes).length,
-    under: steps.filter((st) => st.under && st.changes).length, over: steps.filter((st) => st.over && st.changes).length, lowest: steps[0].triangles, highest: steps.at(-1).triangles, asBuilt: atBase.triangles,
+    under: steps.filter((st) => st.under && st.changes).length, over: steps.filter((st) => st.over && st.changes).length, skipped: steps.filter((st) => st.skipped).map((st) => st.step), lowest: steps[0].triangles, highest: steps.at(-1).triangles, asBuilt: atBase.triangles,
     order, pass: order && steps.every((st) => st.partsKept && st.sizesKept && st.newTexels === 0 && st.markersOn),
   };
 }

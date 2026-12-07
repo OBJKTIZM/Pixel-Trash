@@ -1821,6 +1821,7 @@
         "steps": [
           {
             "step": -2,
+            "skip": [],
             "rule": 6,
             "what": "the can drops from 12 sides to 10, the small class's lowest",
             "triangles": 252,
@@ -1836,6 +1837,7 @@
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 5,
             "what": "the top seam's flat top and inner drop become one bevel, from the seam's top edge to the band",
             "triangles": 284,
@@ -1851,6 +1853,7 @@
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
             "triangles": 308,
@@ -1866,6 +1869,7 @@
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 6,
             "what": "the can goes from 12 sides to 16, the small class's top",
             "triangles": 380,
@@ -1881,12 +1885,14 @@
           },
           {
             "step": 2,
+            "skip": [],
             "rule": 3,
             "what": "the bail wire and the grip go from 6 sides to 12",
             "triangles": 440,
             "inRange": false,
             "under": false,
             "over": true,
+            "skipped": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
@@ -1902,6 +1908,9 @@
         "inRange": 4,
         "under": 0,
         "over": 1,
+        "skipped": [
+          2
+        ],
         "lowest": 252,
         "highest": 440,
         "asBuilt": 308,
@@ -2070,6 +2079,7 @@
         "steps": [
           {
             "step": -2,
+            "skip": [],
             "rule": 6,
             "what": "the can drops from 12 sides to 10, the small class's lowest",
             "triangles": 272,
@@ -2085,6 +2095,7 @@
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 5,
             "what": "the top seam's flat top and inner drop become one bevel, from the seam's top edge to the band",
             "triangles": 308,
@@ -2100,6 +2111,7 @@
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
             "triangles": 332,
@@ -2115,12 +2127,14 @@
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 6,
             "what": "the can goes from 12 sides to 16, the small class's top",
             "triangles": 412,
             "inRange": false,
             "under": false,
             "over": true,
+            "skipped": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
@@ -2130,12 +2144,15 @@
           },
           {
             "step": 2,
+            "skip": [
+              1
+            ],
             "rule": 3,
             "what": "the bail wire and the grip go from 6 sides to 12",
-            "triangles": 472,
-            "inRange": false,
+            "triangles": 392,
+            "inRange": true,
             "under": false,
-            "over": true,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
@@ -2148,11 +2165,14 @@
           100,
           400
         ],
-        "inRange": 3,
+        "inRange": 4,
         "under": 0,
-        "over": 2,
+        "over": 1,
+        "skipped": [
+          1
+        ],
         "lowest": 272,
-        "highest": 472,
+        "highest": 392,
         "asBuilt": 332,
         "order": true,
         "pass": true
@@ -2284,6 +2304,7 @@
         "steps": [
           {
             "step": -2,
+            "skip": [],
             "rule": 6,
             "what": "the can drops from 12 sides to 10, the small class's lowest",
             "triangles": 160,
@@ -2299,6 +2320,7 @@
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 5,
             "what": "the top seam's flat top and inner drop become one bevel, from the seam's top edge to the band",
             "triangles": 192,
@@ -2314,6 +2336,7 @@
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
             "triangles": 216,
@@ -2329,6 +2352,7 @@
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 6,
             "what": "the can goes from 12 sides to 16, the small class's top",
             "triangles": 288,
@@ -2344,6 +2368,7 @@
           },
           {
             "step": 2,
+            "skip": [],
             "rule": 3,
             "what": "the bail wire and the grip go from 6 sides to 12",
             "triangles": 288,
@@ -2365,6 +2390,7 @@
         "inRange": 4,
         "under": 0,
         "over": 0,
+        "skipped": [],
         "lowest": 160,
         "highest": 288,
         "asBuilt": 216,
@@ -2491,6 +2517,7 @@
         "steps": [
           {
             "step": -2,
+            "skip": [],
             "rule": 6,
             "what": "the can drops from 12 sides to 10, the small class's lowest",
             "triangles": 180,
@@ -2506,6 +2533,7 @@
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 5,
             "what": "the top seam's flat top and inner drop become one bevel, from the seam's top edge to the band",
             "triangles": 216,
@@ -2521,6 +2549,7 @@
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
             "triangles": 240,
@@ -2536,6 +2565,7 @@
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 6,
             "what": "the can goes from 12 sides to 16, the small class's top",
             "triangles": 320,
@@ -2551,6 +2581,7 @@
           },
           {
             "step": 2,
+            "skip": [],
             "rule": 3,
             "what": "the bail wire and the grip go from 6 sides to 12",
             "triangles": 320,
@@ -2572,6 +2603,7 @@
         "inRange": 4,
         "under": 0,
         "over": 0,
+        "skipped": [],
         "lowest": 180,
         "highest": 320,
         "asBuilt": 240,

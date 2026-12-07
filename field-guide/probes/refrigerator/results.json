@@ -3820,6 +3820,7 @@
         "steps": [
           {
             "step": -4,
+            "skip": [],
             "rule": 5,
             "what": "the doors' front edges become hard edges, the round left to the normal map",
             "triangles": 216,
@@ -3837,6 +3838,7 @@
           },
           {
             "step": -3,
+            "skip": [],
             "rule": 5,
             "what": "the doors' front edges and every round under 50 mm become one flat bevel",
             "triangles": 248,
@@ -3854,6 +3856,7 @@
           },
           {
             "step": -2,
+            "skip": [],
             "rule": 2,
             "what": "a big round (50 mm or more, the early fridge's soft top) drops to 2 segments",
             "triangles": 896,
@@ -3871,6 +3874,7 @@
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 1,
             "what": "the hinge covers move into the texture, printed on the cabinet's front",
             "triangles": 896,
@@ -3888,6 +3892,7 @@
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
             "triangles": 916,
@@ -3903,6 +3908,7 @@
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 5,
             "what": "the doors' front edges get a quarter of the class's top side count: 6 on a large fridge, 4 on a medium one",
             "triangles": 1076,
@@ -3918,6 +3924,7 @@
           },
           {
             "step": 2,
+            "skip": [],
             "rule": 5,
             "what": "the cabinet's rounds and the doors' corners get the same count",
             "triangles": 1588,
@@ -3939,6 +3946,7 @@
         "inRange": 4,
         "under": 2,
         "over": 0,
+        "skipped": [],
         "lowest": 216,
         "highest": 1588,
         "asBuilt": 916,
@@ -4113,6 +4121,7 @@
         "steps": [
           {
             "step": -4,
+            "skip": [],
             "rule": 5,
             "what": "the doors' front edges become hard edges, the round left to the normal map",
             "triangles": 342,
@@ -4130,6 +4139,7 @@
           },
           {
             "step": -3,
+            "skip": [],
             "rule": 5,
             "what": "the doors' front edges and every round under 50 mm become one flat bevel",
             "triangles": 374,
@@ -4147,6 +4157,7 @@
           },
           {
             "step": -2,
+            "skip": [],
             "rule": 2,
             "what": "a big round (50 mm or more, the early fridge's soft top) drops to 2 segments",
             "triangles": 1022,
@@ -4164,6 +4175,7 @@
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 1,
             "what": "the hinge covers move into the texture, printed on the cabinet's front",
             "triangles": 1022,
@@ -4181,6 +4193,7 @@
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
             "triangles": 1042,
@@ -4196,6 +4209,7 @@
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 5,
             "what": "the doors' front edges get a quarter of the class's top side count: 6 on a large fridge, 4 on a medium one",
             "triangles": 1202,
@@ -4211,6 +4225,7 @@
           },
           {
             "step": 2,
+            "skip": [],
             "rule": 5,
             "what": "the cabinet's rounds and the doors' corners get the same count",
             "triangles": 1746,
@@ -4232,6 +4247,7 @@
         "inRange": 4,
         "under": 2,
         "over": 0,
+        "skipped": [],
         "lowest": 342,
         "highest": 1746,
         "asBuilt": 1042,
@@ -4408,6 +4424,7 @@
         "steps": [
           {
             "step": -4,
+            "skip": [],
             "rule": 5,
             "what": "the doors' front edges become hard edges, the round left to the normal map",
             "triangles": 216,
@@ -4425,6 +4442,7 @@
           },
           {
             "step": -3,
+            "skip": [],
             "rule": 5,
             "what": "the doors' front edges and every round under 50 mm become one flat bevel",
             "triangles": 248,
@@ -4442,6 +4460,7 @@
           },
           {
             "step": -2,
+            "skip": [],
             "rule": 2,
             "what": "a big round (50 mm or more, the early fridge's soft top) drops to 2 segments",
             "triangles": 896,
@@ -4459,6 +4478,7 @@
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 1,
             "what": "the hinge covers move into the texture, printed on the cabinet's front",
             "triangles": 896,
@@ -4476,6 +4496,7 @@
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
             "triangles": 916,
@@ -4491,6 +4512,7 @@
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 5,
             "what": "the doors' front edges get a quarter of the class's top side count: 6 on a large fridge, 4 on a medium one",
             "triangles": 1076,
@@ -4506,6 +4528,7 @@
           },
           {
             "step": 2,
+            "skip": [],
             "rule": 5,
             "what": "the cabinet's rounds and the doors' corners get the same count",
             "triangles": 1588,
@@ -4527,6 +4550,7 @@
         "inRange": 4,
         "under": 2,
         "over": 0,
+        "skipped": [],
         "lowest": 216,
         "highest": 1588,
         "asBuilt": 916,
@@ -4701,6 +4725,7 @@
         "steps": [
           {
             "step": -4,
+            "skip": [],
             "rule": 5,
             "what": "the doors' front edges become hard edges, the round left to the normal map",
             "triangles": 342,
@@ -4718,6 +4743,7 @@
           },
           {
             "step": -3,
+            "skip": [],
             "rule": 5,
             "what": "the doors' front edges and every round under 50 mm become one flat bevel",
             "triangles": 374,
@@ -4735,6 +4761,7 @@
           },
           {
             "step": -2,
+            "skip": [],
             "rule": 2,
             "what": "a big round (50 mm or more, the early fridge's soft top) drops to 2 segments",
             "triangles": 1022,
@@ -4752,6 +4779,7 @@
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 1,
             "what": "the hinge covers move into the texture, printed on the cabinet's front",
             "triangles": 1022,
@@ -4769,6 +4797,7 @@
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
             "triangles": 1042,
@@ -4784,6 +4813,7 @@
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 5,
             "what": "the doors' front edges get a quarter of the class's top side count: 6 on a large fridge, 4 on a medium one",
             "triangles": 1202,
@@ -4799,6 +4829,7 @@
           },
           {
             "step": 2,
+            "skip": [],
             "rule": 5,
             "what": "the cabinet's rounds and the doors' corners get the same count",
             "triangles": 1746,
@@ -4820,6 +4851,7 @@
         "inRange": 4,
         "under": 2,
         "over": 0,
+        "skipped": [],
         "lowest": 342,
         "highest": 1746,
         "asBuilt": 1042,
@@ -4997,6 +5029,7 @@
         "steps": [
           {
             "step": -4,
+            "skip": [],
             "rule": 5,
             "what": "the doors' front edges become hard edges, the round left to the normal map",
             "triangles": 216,
@@ -5014,6 +5047,7 @@
           },
           {
             "step": -3,
+            "skip": [],
             "rule": 5,
             "what": "the doors' front edges and every round under 50 mm become one flat bevel",
             "triangles": 248,
@@ -5031,6 +5065,7 @@
           },
           {
             "step": -2,
+            "skip": [],
             "rule": 2,
             "what": "a big round (50 mm or more, the early fridge's soft top) drops to 2 segments",
             "triangles": 896,
@@ -5048,6 +5083,7 @@
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 1,
             "what": "the hinge covers move into the texture, printed on the cabinet's front",
             "triangles": 896,
@@ -5065,6 +5101,7 @@
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
             "triangles": 936,
@@ -5080,6 +5117,7 @@
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 5,
             "what": "the doors' front edges get a quarter of the class's top side count: 6 on a large fridge, 4 on a medium one",
             "triangles": 1096,
@@ -5095,6 +5133,7 @@
           },
           {
             "step": 2,
+            "skip": [],
             "rule": 5,
             "what": "the cabinet's rounds and the doors' corners get the same count",
             "triangles": 1608,
@@ -5116,6 +5155,7 @@
         "inRange": 4,
         "under": 2,
         "over": 0,
+        "skipped": [],
         "lowest": 216,
         "highest": 1608,
         "asBuilt": 936,
@@ -5295,6 +5335,7 @@
         "steps": [
           {
             "step": -4,
+            "skip": [],
             "rule": 5,
             "what": "the doors' front edges become hard edges, the round left to the normal map",
             "triangles": 346,
@@ -5312,6 +5353,7 @@
           },
           {
             "step": -3,
+            "skip": [],
             "rule": 5,
             "what": "the doors' front edges and every round under 50 mm become one flat bevel",
             "triangles": 378,
@@ -5329,6 +5371,7 @@
           },
           {
             "step": -2,
+            "skip": [],
             "rule": 2,
             "what": "a big round (50 mm or more, the early fridge's soft top) drops to 2 segments",
             "triangles": 1026,
@@ -5346,6 +5389,7 @@
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 1,
             "what": "the hinge covers move into the texture, printed on the cabinet's front",
             "triangles": 1026,
@@ -5363,6 +5407,7 @@
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
             "triangles": 1066,
@@ -5378,6 +5423,7 @@
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 5,
             "what": "the doors' front edges get a quarter of the class's top side count: 6 on a large fridge, 4 on a medium one",
             "triangles": 1226,
@@ -5393,6 +5439,7 @@
           },
           {
             "step": 2,
+            "skip": [],
             "rule": 5,
             "what": "the cabinet's rounds and the doors' corners get the same count",
             "triangles": 1770,
@@ -5414,6 +5461,7 @@
         "inRange": 4,
         "under": 2,
         "over": 0,
+        "skipped": [],
         "lowest": 346,
         "highest": 1770,
         "asBuilt": 1066,
@@ -5599,6 +5647,7 @@
         "steps": [
           {
             "step": -4,
+            "skip": [],
             "rule": 5,
             "what": "the doors' front edges become hard edges, the round left to the normal map",
             "triangles": 304,
@@ -5616,6 +5665,7 @@
           },
           {
             "step": -3,
+            "skip": [],
             "rule": 5,
             "what": "the doors' front edges and every round under 50 mm become one flat bevel",
             "triangles": 352,
@@ -5633,6 +5683,7 @@
           },
           {
             "step": -2,
+            "skip": [],
             "rule": 2,
             "what": "a big round (50 mm or more, the early fridge's soft top) drops to 2 segments",
             "triangles": 1240,
@@ -5650,6 +5701,7 @@
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 1,
             "what": "the hinge covers move into the texture, printed on the cabinet's front",
             "triangles": 1240,
@@ -5667,6 +5719,7 @@
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
             "triangles": 1280,
@@ -5682,6 +5735,7 @@
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 5,
             "what": "the doors' front edges get a quarter of the class's top side count: 6 on a large fridge, 4 on a medium one",
             "triangles": 1520,
@@ -5697,6 +5751,7 @@
           },
           {
             "step": 2,
+            "skip": [],
             "rule": 5,
             "what": "the cabinet's rounds and the doors' corners get the same count",
             "triangles": 2192,
@@ -5718,6 +5773,7 @@
         "inRange": 4,
         "under": 2,
         "over": 0,
+        "skipped": [],
         "lowest": 304,
         "highest": 2192,
         "asBuilt": 1280,
@@ -5907,6 +5963,7 @@
         "steps": [
           {
             "step": -4,
+            "skip": [],
             "rule": 5,
             "what": "the doors' front edges become hard edges, the round left to the normal map",
             "triangles": 454,
@@ -5924,6 +5981,7 @@
           },
           {
             "step": -3,
+            "skip": [],
             "rule": 5,
             "what": "the doors' front edges and every round under 50 mm become one flat bevel",
             "triangles": 502,
@@ -5941,6 +5999,7 @@
           },
           {
             "step": -2,
+            "skip": [],
             "rule": 2,
             "what": "a big round (50 mm or more, the early fridge's soft top) drops to 2 segments",
             "triangles": 1390,
@@ -5958,6 +6017,7 @@
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 1,
             "what": "the hinge covers move into the texture, printed on the cabinet's front",
             "triangles": 1390,
@@ -5975,6 +6035,7 @@
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
             "triangles": 1430,
@@ -5990,6 +6051,7 @@
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 5,
             "what": "the doors' front edges get a quarter of the class's top side count: 6 on a large fridge, 4 on a medium one",
             "triangles": 1670,
@@ -6005,6 +6067,7 @@
           },
           {
             "step": 2,
+            "skip": [],
             "rule": 5,
             "what": "the cabinet's rounds and the doors' corners get the same count",
             "triangles": 2374,
@@ -6026,6 +6089,7 @@
         "inRange": 5,
         "under": 1,
         "over": 0,
+        "skipped": [],
         "lowest": 454,
         "highest": 2374,
         "asBuilt": 1430,
@@ -6186,6 +6250,7 @@
         "steps": [
           {
             "step": -4,
+            "skip": [],
             "rule": 5,
             "what": "the doors' front edges become hard edges, the round left to the normal map",
             "triangles": 194,
@@ -6203,6 +6268,7 @@
           },
           {
             "step": -3,
+            "skip": [],
             "rule": 5,
             "what": "the doors' front edges and every round under 50 mm become one flat bevel",
             "triangles": 218,
@@ -6220,6 +6286,7 @@
           },
           {
             "step": -2,
+            "skip": [],
             "rule": 2,
             "what": "a big round (50 mm or more, the early fridge's soft top) drops to 2 segments",
             "triangles": 266,
@@ -6237,6 +6304,7 @@
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 1,
             "what": "the hinge covers move into the texture, printed on the cabinet's front",
             "triangles": 378,
@@ -6254,6 +6322,7 @@
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
             "triangles": 398,
@@ -6269,6 +6338,7 @@
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 5,
             "what": "the doors' front edges get a quarter of the class's top side count: 6 on a large fridge, 4 on a medium one",
             "triangles": 430,
@@ -6284,6 +6354,7 @@
           },
           {
             "step": 2,
+            "skip": [],
             "rule": 5,
             "what": "the cabinet's rounds and the doors' corners get the same count",
             "triangles": 566,
@@ -6305,6 +6376,7 @@
         "inRange": 4,
         "under": 3,
         "over": 0,
+        "skipped": [],
         "lowest": 194,
         "highest": 566,
         "asBuilt": 398,
@@ -6473,6 +6545,7 @@
         "steps": [
           {
             "step": -4,
+            "skip": [],
             "rule": 5,
             "what": "the doors' front edges become hard edges, the round left to the normal map",
             "triangles": 324,
@@ -6490,6 +6563,7 @@
           },
           {
             "step": -3,
+            "skip": [],
             "rule": 5,
             "what": "the doors' front edges and every round under 50 mm become one flat bevel",
             "triangles": 348,
@@ -6507,6 +6581,7 @@
           },
           {
             "step": -2,
+            "skip": [],
             "rule": 2,
             "what": "a big round (50 mm or more, the early fridge's soft top) drops to 2 segments",
             "triangles": 396,
@@ -6524,6 +6599,7 @@
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 1,
             "what": "the hinge covers move into the texture, printed on the cabinet's front",
             "triangles": 508,
@@ -6541,6 +6617,7 @@
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
             "triangles": 528,
@@ -6556,6 +6633,7 @@
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 5,
             "what": "the doors' front edges get a quarter of the class's top side count: 6 on a large fridge, 4 on a medium one",
             "triangles": 560,
@@ -6571,6 +6649,7 @@
           },
           {
             "step": 2,
+            "skip": [],
             "rule": 5,
             "what": "the cabinet's rounds and the doors' corners get the same count",
             "triangles": 712,
@@ -6592,6 +6671,7 @@
         "inRange": 7,
         "under": 0,
         "over": 0,
+        "skipped": [],
         "lowest": 324,
         "highest": 712,
         "asBuilt": 528,

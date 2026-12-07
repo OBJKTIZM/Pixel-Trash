@@ -1,37 +1,45 @@
-// Probe: hand truck. Builds every variant, state and two damages from spec.json, and measures them back.
-// Built only from the spec, the shared lists and the map's rules. Each "guess N" is explained in report.md.
-import { THREE, mm, resolve, spin, along, finish, points, canvasTexture, nameParts, pathPoints, detailAt, marker } from "../tools/probe.js";
+// Probe: hand truck, second round. Builds every variant, state and two damages from spec.json (draft 0.3, format 7), and measures
+// them back. Built only from the spec, the shared lists, the map (parts 3 and 6), the template and the tube frame recipe page.
+// Each "guess N" is explained in report.md; step guesses are marked "step guess:".
+import { THREE, mm, resolve, spin, finish, points, canvasTexture, nameParts, pathPoints, detailAt, marker } from "../tools/probe.js";
 
-export const damages = ["bent", "deflated"];   // the frame's damage, and the one this spec added to the shared lists
+export const damages = ["bent", "deflated"];   // the frame's damage, and the tire's
 export const showcase = ["standard 50 in", "tall 54 in", "convertible 52 in", "appliance 60 in"];   // all four, so each gets its own shots
 
-// Triangle steps, in the shared lists' order. Tubes, grips and the axle are already on 6 sides, so rule 3 only reaches the casters.
-// Nothing is seen through an opening (rule 4). The wheels are the main round parts, a must-have, and already on the class's
-// lowest count, so rule 6 only goes up. The nose plate's beveled front edge is in the layout, so it stays.
+// Picks and switches when the browser sends none. The template: a pick's default is its first option, and a switch starts off.
+export const options = { handle: "dual handles", tire: "pneumatic tire", frame: "painted steel tube", "cross straps": "three", "wheel guards": false };
+
+// Triangle steps, in the shared lists' order. Tubes, grips and the axle are already on 6 sides (rule 3 has nothing to take).
+// Nothing is seen through an opening (rule 4). The wheels and casters are main round parts (rule 6, agreed: a must-have wheel, like a
+// caster, counts as one) and are built on the class's lowest count, so rule 6 only goes up. The nose plate's one bevel is a layout
+// line's ("its front edge beveled"), so it stays.
 export const ladder = {
   down: [
-    { rule: 1, what: "the tire valves and the strap's ratchet move into the texture, keeping their names", set: { smallParts: false } },
-    { rule: 2, what: "the cross straps' bow and the wheel guards' arc drop the rings between their ends and middle", set: { bowRings: false } },
-    { rule: 3, what: "the casters drop from 12 sides to 6", set: { casterSides: 6 } },
-    { rule: 5, what: "the tires' rounded shoulders become one bevel, and a solid tire's beveled edge a hard edge", set: { shoulders: "flat" } },
+    { rule: 1, what: "the appliance strap's ratchet moves into the texture, printed over the strap (the tire valves are printed already, as the recipe says)", set: { smallParts: false } },
+    { rule: 2, what: "the cross straps' bow and the wheel guards' arc drop the rings between their ends and middle, and each bend of the rails and handle goes to one piece", set: { bowRings: 3, bends: "one" } },
+    { rule: 5, what: "the tires' shoulders lose a step: a pneumatic tire's two pieces become one bevel, a solid tire's bevel a hard edge", set: { shoulder: -1 } },
+    { rule: 5, what: "the tires' shoulders become hard edges, the round left to the normal map", set: { shoulder: -2 } },
   ],
   up: [
-    { rule: 6, what: "the wheels get the class's top count of sides", set: { wheelSides: "top" } },
-    { rule: 2, what: "the rails' and handle's bends curve round twice the tube's thickness, up to three pieces each", set: { roundBends: true } },
+    { rule: 6, what: "the wheels and casters get the class's top count of sides", set: { wheelSides: "top" } },
+    { rule: 5, what: "the pneumatic tires' shoulders get four pieces", set: { shoulder: 1 } },
+    { rule: 2, what: "each bend of the rails and handle, and each cross strap's bow, gets a ring each side of its middle", set: { bends: "more", bowRings: 7 } },
   ],
 };
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const X = V(1, 0, 0), Y = V(0, 1, 0);
+const HEX = Math.cos(Math.PI / 6);
 
 // The texture layout, in UV, with gaps between parts.
 const T = {
-  railL: [0, 0.88, 1, 0.99], railR: [0, 0.76, 1, 0.87], strap: [0, 0.64, 1, 0.74],
+  railL: [0, 0.88, 1, 0.99], railR: [0, 0.76, 1, 0.87], strap: [0, 0.64, 0.49, 0.74], strapTop: [0.51, 0.64, 1, 0.74],
   noseTop: [0, 0.4, 0.38, 0.62], noseRest: [0.4, 0.4, 0.6, 0.62], spare: [0.62, 0.4, 0.99, 0.62],
   tire: [0, 0.22, 1, 0.38], hub: [0.09, 0.11, 0.085],
   grip: [0.2, 0.12, 0.4, 0.2], guard: [0.2, 0.02, 0.4, 0.1], axle: [0.42, 0.12, 0.6, 0.2], belt: [0.42, 0.02, 0.6, 0.1],
   ratchet: [0.62, 0.12, 0.76, 0.2], bar: [0.62, 0.02, 0.76, 0.1], casterTire: [0.78, 0.12, 0.99, 0.2], casterMetal: [0.78, 0.02, 0.99, 0.1],
 };
+export const brokenSpot = T.spare;   // bare metal, kept for broken edges
 
 // ---------- Helpers ----------
 
@@ -145,17 +153,22 @@ function slab(w, h, d, at, rect) {
 }
 
 // A spun profile laid on its side, so it turns about x.
-function spunX(profile, sides, uv, at, fractions) {
-  const g = spin(profile, sides, uv, { fractions });
+function spunX(profile, sides, uv, at) {
+  const g = spin(profile, sides, uv);
   finish([g]);
   g.rotateZ(-Math.PI / 2);
   g.translate(at.x, at.y, at.z);
   return g;
 }
 
-// A path with each corner curved round `R` (recipe: bends), at most 30 degrees a piece, never less than one piece.
+// How many pieces a bend of `turn` radians takes. The recipe: a right angle in three, a shallower bend in fewer, never less than one.
+// step guess: a piece turns 30 degrees at most. Going down a bend is one piece (the recipe's floor); going up it gets one more ring
+// each side of its middle, so two more pieces.
+const piecesFor = (turn, bends) => (bends === "one" ? 1 : Math.max(1, Math.ceil(turn / (Math.PI / 6) - 1e-9)) + (bends === "more" ? 2 : 0));
+
+// A path with each corner curved round `R` (recipe: bends, twice the tube's thickness, to the tube's middle).
 // A corner of under a degree stays as it is; a curve too big for its two straight runs is shrunk to fit half of each.
-function rounded(path, R) {
+function rounded(path, R, bends) {
   const out = [path[0]];
   for (let i = 1; i < path.length - 1; i++) {
     const a = path[i - 1], b = path[i], c = path[i + 1];
@@ -163,7 +176,7 @@ function rounded(path, R) {
     u.normalize(); v.normalize();
     const turn = Math.acos(THREE.MathUtils.clamp(u.dot(v), -1, 1));
     if (turn < Math.PI / 180) { out.push(b); continue; }
-    const pieces = Math.max(1, Math.ceil(turn / (Math.PI / 6) - 1e-9));   // step guess: a piece turns 30 degrees at most, so a right angle takes three
+    const pieces = piecesFor(turn, bends);
     const d = Math.min(R * Math.tan(turn / 2), la / 2, lc / 2);
     const p0 = b.clone().addScaledVector(u, -d), p1 = b.clone().addScaledVector(v, d);
     const centre = b.clone().add(v.clone().sub(u).normalize().multiplyScalar(d / Math.tan(turn / 2) / Math.cos(turn / 2)));
@@ -179,134 +192,155 @@ function rounded(path, R) {
 
 // ---------- The layout ----------
 
+const GAP = 10;          // guess 4: "just behind" the rails and "just inside" the wheels: 10 mm
+const GRIP = 120;        // guess 14: a grip sleeve's length
+const CASTER = 127;      // the shared caster's default (shared lists)
+
 // Where everything sits, in mm, from the sizes alone. Used by the build and by the range test.
-function plan(s, { aluminum }) {
-  const H = s.height, D = s.depth, R = s["wheel diameter"] / 2, tw = s["tire width"], t = s.tube, npw = s["nose plate width"], npd = s["nose plate depth"];
-  const hz = aluminum ? t / 2 : (t / 2) * Math.cos(Math.PI / 6);   // half the rail, front to back
-  const plateT = 6;
-  const back = D / 2 - npd;                       // guess 3: the plate's back edge; the rails stand on it
-  const zr = back + hz;                           // the rails' middle line
-  const axle = back - R;                          // guess 4: the wheels' fronts reach the plate's back edge
-  const gap = 10;
-  const railOuter = Math.min(npw / 2, s.width / 2 - tw - gap);   // guess 7: at the plate's edges, pulled in where the wheels would not fit outside
-  const rx = railOuter - t / 2;
-  const wx = s.width / 2 - tw / 2;
-  const gripR = (t + 8) / 2;                      // guess 14
-  const topY = H - gripR * Math.cos(Math.PI / 6); // guess 6: height is to the top of the grip
-  const reach = zr + D / 2;                       // guess 5: how far back the handle goes, to fill the depth
-  return { H, D, R, tw, t, npw, npd, hz, plateT, back, zr, axle, railOuter, rx, wx, gripR, topY, reach, gap };
+function plan(s, { aluminum = false } = {}) {
+  const H = s.height, W = s.width, R = s["wheel diameter"] / 2, tw = s["tire width"], t = s.tube, npw = s["nose plate width"], npd = s["nose plate depth"];
+  const hz = aluminum ? t / 2 : (t / 2) * HEX;   // half the rail, front to back (a channel is square; a 6-sided tube has its corners at the sides)
+  const plateT = t / 5;                            // the recipe: a solid panel is a fifth of the tube
+  const barT = t / 5;                              // the recipe: a flat bar is as wide as the tube, a fifth as thick
+  const depth = npd + 2 * hz + GAP + 2 * R;        // the spec: depth is the nose plate depth, a rail and a wheel
+  const front = depth / 2, railFront = front - npd, zr = railFront - hz, railBack = zr - hz;
+  const axle = railBack - GAP - R, wheelBack = axle - R;   // the layout: the wheels' fronts just behind the rails' back
+  const railOuter = Math.min(npw / 2, W / 2 - tw - GAP);   // the layout: at the plate's edges, or just inside the wheels
+  const rx = railOuter - t / 2, wx = W / 2 - tw / 2;
+  const gripR = 1.2 * (t / 2);                     // the recipe: a grip is a fifth thicker than its tube
+  const yb = s["bend height"], bow = s["strap bow"];
+  const handleBack = wheelBack + t;                // the layout: every handle ends a tube short of the wheels' backs. guess 5: to its outside
+  // guess 18: the caster bar pivots 60 mm under the bend, far enough behind the rails that the folded casters' wheels clear the straps by 3 mm
+  const pivotY = yb - 60, pivotZ = railBack - barT - 3 - CASTER / 2;
+  const casterTall = 1.3 * CASTER;                 // the shared lists and recipe: ground to the caster's top plate
+  const arm = pivotZ - wheelBack - t / 2 - casterTall;   // lying back, the casters' wheels meet the ground where the main wheels do
+  return { H, W, R, tw, t, npw, npd, hz, plateT, barT, depth, front, railFront, zr, railBack, axle, wheelBack, railOuter, rx, wx, gripR, yb, bow, handleBack, pivotY, pivotZ, casterTall, arm };
 }
 
 // ---------- Build ----------
 
-function buildModel(spec, { variant, state = "whole", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {}, step = 0 }) {
-  const detail = damage ? {} : detailAt(ladder, step);   // a damaged build keeps the model as built
+function buildModel(spec, { variant, state, damage = null, sizes: given = {}, picks: chosen = {}, switches: flipped = {}, step = 0, skip = [] }) {
+  const detail = damage ? {} : detailAt(ladder, step, skip);   // a damaged build keeps the model as built
   const facts = spec.facts;
-  const r = resolve(facts, variant, picks, { picks: chosen, switches: flipped }), s = r.sizes, material = r.material;
-  const own = facts.variants?.[variant] || {};
+  const r = resolve(facts, variant, given, { picks: chosen, switches: flipped }), s = r.sizes, material = r.material;
+  state ??= r.states[0];
   const named = [];
   const cls = spec.classes[variant]?.class ?? "medium";
-  const first = (name) => facts.picks[name].split(",")[0].trim();   // guess 1: the first pick listed is the default
-  const handle = r.picks.handle ?? first("handle");
-  const tireKind = r.picks.tire ?? first("tire");
-  const frameKind = r.picks.frame ?? first("frame");
-  const aluminum = /aluminum/.test(frameKind), pneumatic = /pneumatic/.test(tireKind);
-  const guards = r.switches.includes("wheel guards");   // guess 2: the switch starts on
-  const has = (n) => r.fixed.includes(n) || r.loose.includes(n);
+  const o = { ...options, ...r.picks };   // picks the variant sets or the browser sends; the rest default to the first option
+  const handle = o.handle, aluminum = /aluminum/.test(o.frame), pneumatic = /pneumatic/.test(o.tire);
+  const guards = r.switches.includes("wheel guards") && (flipped["wheel guards"] ?? options["wheel guards"]) === true;   // a switch starts off
+  const strapCount = { three: 3, four: 4 }[o["cross straps"]] ?? 3;
   const classSides = spec.shared.classTable[cls].sides;
-  const builtSides = classSides[0];   // guess 11: the class's lower number for the wheels
+  const builtSides = classSides[0];   // guess 11: the class's lowest count (12, the recipe's too; 16 on the large appliance truck)
   const sides = detail.wheelSides === "top" ? classSides.at(-1) : builtSides;
   const q = plan(s, { aluminum });
-  const { H, D, R, tw, t, npw, npd, hz, plateT, back, zr, axle, rx, wx, gripR, topY, reach } = q;
+  const { H, R, tw, t, npw, hz, plateT, barT, front, zr, railBack, axle, wheelBack, rx, wx, gripR, yb, bow, handleBack } = q;
   const at = (x, y, z) => V(mm(x), mm(y), mm(z));
   const tubeShape = (scale = 1) => hex(mm((t / 2) * scale));
   const paths = [];   // the frame's tube paths, for outline editing (map part 6): [id, mesh, path]
   const framed = (name, path) => { paths.push([name, name, path]); return path; };
-  // step guess: only the rails and the handle's tubes get curved bends; the straps' and guards' curves are already drawn in rings
-  const bends = (path) => (detail.roundBends ? rounded(path, mm(2 * t)) : path);
-  const rail = (path, rect) => sweep(bends(path), aluminum ? channel(mm(t / 2), mm(5)) : tubeShape(), X, rect, { round: !aluminum });   // guess 8
-  const tube = (path, rect, side = X) => sweep(path, tubeShape(), side, rect, { round: true });
+  const bendR = mm(2 * t);
+  const bends = (path) => rounded(path, bendR, detail.bends);
+  const railTube = (path, rect) => sweep(bends(path), aluminum ? channel(mm(t / 2), mm(5)) : tubeShape(), X, rect, { round: !aluminum });   // guess 8
+  const tube = (path, rect, side = X, r0 = t / 2) => sweep(path, hex(mm(r0)), side, rect, { round: true });
   const parts = [];   // [name, geometry]
   const add = (name, g) => parts.push([name, g]);
-  const markers = [];   // [name, where]: pieces moved into the texture (triangle steps, rule 1)
-  const toTexture = (name, where) => markers.push([name, where]);
+  const markers = [];   // [name, where, on]: pieces moved into the texture, and printed fixed details
+  const bent = damage === "bent";
+  const yk = H / 3;     // the spec: bent kinks the rail on the hero side about a third of the way up
 
-  // The nose plate. guess 3: 6 mm thick, the last 25 mm sloping down to a 1 mm edge.
-  const front = D / 2;
-  add("nose plate", prism([[back, 0], [front, 0], [front, 1], [front - 25, plateT], [back, plateT]].map(([z, y]) => [mm(z), mm(y)]), mm(-npw / 2), mm(npw / 2), T.noseRest, T.noseTop));
+  // The nose plate. guess 3: the last 25 mm of its top slope down to a 1 mm front edge (the layout's one bevel).
+  add("nose plate", prism([[railBack, 0], [front, 0], [front, 1], [front - 25, plateT], [railBack, plateT]].map(([z, y]) => [mm(z), mm(y)]), mm(-npw / 2), mm(npw / 2), T.noseRest, T.noseTop));
 
-  // The rails and the handle. guess 5: straight to 72% of the height, back in two steps, then level to the rearmost point.
-  const yb = 0.72 * H;
-  const lower = [plateT, ...(damage === "bent" ? [0.5 * H, 0.58 * H, 0.65 * H] : [])].map((y) => [y, zr]);   // guess 23: rings to bend
-  const bend = [[yb, zr], [0.88 * H, zr - 0.35 * reach], [topY, zr - 0.6 * reach]];
-  const side = (x, pts, shift = 0) => pts.map(([y, z]) => at(x + shift, y, z));
-  const rear = -D / 2;
-  let gripLegs;   // [x, from z, to z]
-  if (handle === "dual handles") {
-    for (const [name, x, rect] of [["rail left", -rx, T.railL], ["rail right", rx, T.railR]]) add(name, rail(framed(name, side(x, [...lower, ...bend, [topY, rear]])), rect));
-    gripLegs = [-rx, rx].map((x) => [x, zr - 0.6 * reach - 8, rear]);
-  } else if (handle === "continuous loop") {   // guess 16: both rails bend back and one run crosses at the rearmost point
-    const cross = rear + t / 2;
-    add("rail", rail(framed("rail", [...side(-rx, [...lower, ...bend, [topY, cross]]), ...side(rx, [...lower, ...bend, [topY, cross]]).reverse()]), T.railL));
-    gripLegs = [-rx, rx].map((x) => [x, zr - 0.6 * reach - 8, cross + t]);
-  } else {   // p-handle. guess 15: a bar across the rails at 72%, and one loop half as wide rising from its middle
-    for (const [name, x, rect] of [["rail left", -rx, T.railL], ["rail right", rx, T.railR]]) add(name, rail(framed(name, side(x, [...lower, [yb, zr]])), rect));
-    add("handle bar", tube(framed("handle bar", [at(-rx - t / 2, yb, zr), at(rx + t / 2, yb, zr)]), T.railR, Y));
-    const lx = rx / 2, cross = rear + t / 2, up = [[yb, zr], [0.88 * H, zr - 0.35 * reach], [topY, zr - 0.6 * reach], [topY, cross]];
-    add("handle loop", rail(framed("handle loop", [...side(-lx, up), ...side(lx, up).reverse()]), T.railR));
-    gripLegs = [-lx, lx].map((x) => [x, zr - 0.6 * reach - 8, cross + t]);
+  // The rails and the handle. The layout: straight up to the bend height, then bending back to the handle, which ends a tube short of
+  // the wheels' backs. guess 5: one bend, then a straight run to the handle's end; the height is to the top of the handle or its grips.
+  const lower = (x) => [at(x, plateT, zr), ...(bent && x > 0 ? [at(x, yk, zr)] : [])];   // bent: a ring where the kink goes
+  const cornerY = (yE, zE) => { let yC = yb; for (let i = 0; i < 6; i++) yC = yb + 2 * t * Math.tan(Math.atan2(zr - zE, yE - yC) / 2); return yC; };
+  const handleParts = (yE, zE) => {
+    const yC = cornerY(yE, zE), list = [], gripsAt = [];
+    const C = (x) => at(x, yC, zr), E = (x) => at(x, yE, zE);
+    const slopeDir = E(0).clone().sub(C(0)).normalize();
+    if (handle === "continuous loop") {   // guess 16: one tube up each side and across at the handle's end
+      list.push(["rail", [...lower(-rx), C(-rx), E(-rx), E(rx), C(rx), ...lower(rx).reverse()], "rail", T.railL]);
+      for (const x of [-rx, rx]) gripsAt.push([E(x).clone().addScaledVector(slopeDir, -mm(2 * t + GRIP)), E(x).clone().addScaledVector(slopeDir, -mm(2 * t)), X]);   // over each side, below the top bend
+    } else if (handle === "p-handle") {   // guess 15: the rails end halfway up their slope, in a bar across; the loop goes on up the slope to the top
+      const mid = (x) => C(x).clone().lerp(E(x), 0.5), lx = rx / 2;
+      for (const [name, x, rect] of [["rail left", -rx, T.railL], ["rail right", rx, T.railR]]) list.push([name, [...lower(x), C(x), mid(x)], "rail", rect]);
+      list.push(["handle bar", [mid(-rx - t / 2), mid(rx + t / 2)], "tube", T.railR, Y]);
+      list.push(["handle loop", [mid(-lx), E(-lx), E(lx), mid(lx)], "rail", T.railR]);
+      gripsAt.push([E(-lx).clone().addScaledVector(X, mm(2 * t)), E(lx).clone().addScaledVector(X, -mm(2 * t)), Y]);   // over the loop's top
+    } else {   // dual handles: each rail ends in its own grip
+      for (const [name, x, rect] of [["rail left", -rx, T.railL], ["rail right", rx, T.railR]]) {
+        list.push([name, [...lower(x), C(x), E(x)], "rail", rect]);
+        gripsAt.push([E(x).clone().addScaledVector(slopeDir, -mm(GRIP)), E(x), X]);
+      }
+    }
+    const geos = list.map(([name, path, kind, rect, side]) => [name, kind === "rail" ? railTube(path, rect) : tube(path, rect, side), path]);
+    if (r.loose.includes("handle grip")) gripsAt.forEach(([a, b, side], i) => geos.push([`grip ${i ? "right" : "left"}`, sweep([a, b], hex(mm(gripR)), side, T.grip, { round: true }), null]));
+    return { geos, yC };
+  };
+  // guess 6: the handle's end is moved until its top is at the height and its back a tube short of the wheels' backs
+  let yE = H - gripR, zE = handleBack + gripR, built;
+  for (let i = 0; i < 8; i++) {
+    built = handleParts(yE, zE);
+    let top = -Infinity, back = Infinity;
+    for (const [, g] of built.geos) { const p = g.attributes.position; for (let k = 0; k < p.count; k++) { top = Math.max(top, p.getY(k) * 1000); back = Math.min(back, p.getZ(k) * 1000); } }
+    yE += H - top; zE += handleBack - back;
   }
-  // guess 14: grips are sleeves over the level run at the top
-  if (r.loose.includes("handle grip")) gripLegs.forEach(([x, z0, z1], i) => add(`grip ${i ? "right" : "left"}`, sweep([at(x, topY, z0), at(x, topY, z1)], hex(mm(gripR)), X, T.grip, { round: true })));
+  built = handleParts(yE, zE);
+  for (const [name, g, path] of built.geos) { add(name, g); if (path) framed(name, path.filter((_, i) => !(bent && path[i].y === mm(yk)))); }
 
-  // Cross straps. guess 9: three, 40 mm tall and 6 mm thick, bowing 60 mm, at 15%, 40% and 65% of the height.
-  const bowAt = (x) => 60 * (1 - (x / rx) ** 2);
-  if (r.fixed.includes("cross straps")) [0.15, 0.4, 0.65].forEach((f, i) => {
-    const path = [-1, -0.5, 0, 0.5, 1].map((k) => at(k * rx, f * H, back - 3 - bowAt(k * rx)));
-    framed(`cross strap ${i + 1}`, path);   // the outline points keep all five
-    add(`cross strap ${i + 1}`, sweep(detail.bowRings === false ? [path[0], path[2], path[4]] : path, bar(mm(40), mm(6)), Y, T.strap));
+  // Cross straps, by the pick. The layout: spread evenly from just above the nose plate to just below the bend, each bowing back at
+  // its middle by the strap bow. guess 9: "just" is one tube width, from the plate's top and below the bend, to each strap's middle.
+  const bowAt = (k) => bow * (1 - k * k);
+  const across = { 3: [-1, 0, 1], 5: [-1, -0.5, 0, 0.5, 1], 7: [-1, -0.5, -0.25, 0, 0.25, 0.5, 1] };
+  const strapY = Array.from({ length: strapCount }, (_, i) => plateT + t + ((yb - t - plateT - t) * i) / (strapCount - 1));
+  const zs = railBack - barT / 2;
+  if (r.fixed.includes("cross straps")) strapY.forEach((y, i) => {
+    const line = (ks) => ks.map((k) => at(k * rx, y, zs - bowAt(k)));
+    framed(`cross strap ${i + 1}`, line(across[5]));   // the outline points keep the quarter and middle points
+    add(`cross strap ${i + 1}`, sweep(line(across[detail.bowRings ?? 5]), bar(mm(t), mm(barT)), Y, i === strapCount - 1 ? T.strapTop : T.strap));
   });
+  // The maker's label, a decal on the front of the top cross strap: printed, so it leaves a marker
+  if (r.fixed.includes("maker's label") && r.fixed.includes("cross straps")) markers.push(["maker's label", at(0, strapY.at(-1), zs - bow + barT / 2), `cross strap ${strapCount}`]);
 
-  // Axle and brackets. guess 10: a 16 mm rod; each bracket a 6 mm plate from the foot of the rail back to the axle.
-  const flatDrop = damage === "deflated" ? 20 : 0;   // guess 22: how far the right wheel's rim drops
-  add("axle", tube(framed("axle", [at(-wx, R, axle), at(-rx, R, axle), at(rx, R, axle), at(wx, R - flatDrop, axle)]), T.axle, Y));
-  const ax = parts.at(-1)[1].attributes.position;   // thin the axle from tube size to 16 mm round its own line
-  for (let i = 0; i < ax.count; i++) {
-    const x = ax.getX(i) * 1000, line = mm(R - (x > rx ? (flatDrop * (x - rx)) / (wx - rx) : 0));
-    ax.setY(i, line + (ax.getY(i) - line) * (16 / t)); ax.setZ(i, mm(axle) + (ax.getZ(i) - mm(axle)) * (16 / t));
-  }
+  // Axle and brackets. guess 10: a 16 mm rod; each bracket a flat bar plate from the rail's foot back round the axle.
+  const flatDrop = damage === "deflated" ? 20 : 0;   // the shared lists: a deflated tire's rim drops about 20 mm
+  const axlePath = [at(-wx, R, axle), at(-rx, R, axle), at(rx, R, axle), at(wx, R - flatDrop, axle)];
+  framed("axle", [axlePath[0], axlePath[3]]);
+  add("axle", tube(axlePath, T.axle, Y, 8));
   for (const [name, x] of [["bracket left", -rx], ["bracket right", rx]]) {
-    const outline = [[zr, plateT], [zr, 1.8 * R], [axle - 20, R + 22], [axle - 20, R - 22]].map(([z, y]) => [mm(z), mm(y)]);
-    add(name, prism(outline, mm(x - 3), mm(x + 3), T.axle));
+    const outline = [[zr, plateT], [zr, R + 40], [axle - 15, R + 15], [axle - 15, R - 15]].map(([z, y]) => [mm(z), mm(y)]);
+    add(name, prism(outline, mm(x - barT / 2), mm(x + barT / 2), T.axle));
   }
 
-  // The wheels. guess 11: a corner at the bottom, so the wheel touches the ground. guess 12: tire and hub shapes.
-  const hr = 0.55 * R;
-  const tireFull = pneumatic
-    ? [[hr, -0.3 * tw], [0.78 * R, -0.5 * tw], [0.94 * R, -0.46 * tw], [R, -0.28 * tw], [R, 0.28 * tw], [0.94 * R, 0.46 * tw], [0.78 * R, 0.5 * tw], [hr, 0.3 * tw]]
-    : [[hr, -0.5 * tw], [R - 6, -0.5 * tw], [R, -0.5 * tw + 6], [R, 0.5 * tw - 6], [R - 6, 0.5 * tw], [hr, 0.5 * tw]];
-  // Rule 5. step guess: a pneumatic tire stops at one bevel, since its round shoulder is what tells it from a solid one (recipe step 6).
-  // The rings keep their places on the texture, so the tread's groove stays put; a solid tire's hard corner takes its bevel's middle.
-  const tireAt = along(tireFull);
-  const [tireProfile, tireFractions] = detail.shoulders !== "flat" ? [tireFull, undefined]
-    : pneumatic ? [[0, 1, 3, 4, 6, 7].map((i) => tireFull[i]), [0, 1, 3, 4, 6, 7].map((i) => tireAt[i])]
-    : [[tireFull[0], [R, -0.5 * tw], [R, 0.5 * tw], tireFull[5]], [tireAt[0], (tireAt[1] + tireAt[2]) / 2, (tireAt[3] + tireAt[4]) / 2, tireAt[5]]];
+  // The wheels: the shared wheel, its hub 0.4 of its diameter (shared lists, recipe). guess 12: the tire's section; a pneumatic one round
+  // at its shoulders (guess 12a: a round of 0.35 of the tire width), a solid one squarer with a 6 mm bevel. Rule 5 steps the shoulders.
+  const hr = 0.4 * R;
+  const level = THREE.MathUtils.clamp((pneumatic ? 2 : 1) + (detail.shoulder ?? 0), 0, pneumatic ? 3 : 1);   // 0 hard, 1 bevel, 2 two pieces, 3 four
+  const pieces = [0, 1, 2, 4][level];
+  const rs = pneumatic ? 0.35 * tw : 6, h = tw / 2, inner = pneumatic ? 0.32 * tw : h;
+  const shoulder = (sx) => {   // from the side wall to the tread, on the −x side (sx = -1) or +x side (sx = 1)
+    if (!pieces) return [[R, sx * h]];
+    return Array.from({ length: pieces + 1 }, (_, i) => { const a = (Math.PI / 2) * (i / pieces); return [R - rs + rs * Math.sin(a), sx * (h - rs + rs * Math.cos(a))]; });
+  };
+  const tireProfile = [[hr, -inner], ...shoulder(-1), ...shoulder(1).reverse(), [hr, inner]];
   // step guess: with more sides, the hub's print shrinks to fit inside the one as built, so the wheel uses no new texels
   const hubUV = { polar: [T.hub[0], T.hub[1], T.hub[2] * (sides > builtSides ? Math.cos(Math.PI / builtSides) : 1)] };
-  const face = pneumatic ? 0.3 : 0.5;   // where the hub's face starts
+  const face = inner / tw;   // where the hub's face starts
   const m2 = (p) => p.map(([a, b]) => [mm(a), mm(b)]);
   for (const [name, sx] of [["left", -1], ["right", 1]]) {
     const c = at(sx * wx, R, axle);
-    const tire = spunX(m2(tireProfile), sides, { rect: T.tire }, c, tireFractions);
+    const tire = spunX(m2(tireProfile), sides, { rect: T.tire }, c);
     const hub = merge([
       spunX(m2([[0, -(face + 0.1) * tw], [0.35 * hr, -(face + 0.1) * tw], [hr, -face * tw]]), sides, hubUV, c),
       spunX(m2([[hr, face * tw], [0.35 * hr, (face + 0.1) * tw], [0, (face + 0.1) * tw]]), sides, hubUV, c),
     ]);
     if (!pneumatic) { hub.translate(-c.x, 0, 0); hub.scale(0.82, 1, 1); hub.translate(c.x, 0, 0); }   // a solid tire's hub stays inside its width
-    const valveAt = at(sx * (wx + 0.38 * tw), R + 0.72 * hr, axle);
-    const valve = pneumatic && detail.smallParts !== false ? slab(mm(10), mm(18), mm(10), valveAt, T.casterTire) : null;
-    if (pneumatic && !valve) toTexture(`valve ${name}`, valveAt);   // rule 1; the recipe prints a pneumatic tire's valve anyway
-    if (damage === "deflated" && sx === 1 && pneumatic) {   // guess 22: the rim drops, the tire's bottom goes flat and spreads
+    const valveAt = at(sx * (wx + 0.36 * tw), R + 1.3 * hr, axle);
+    const valve = null;   // the recipe: a pneumatic tire has a printed valve, so it is never a piece, at any step
+    if (pneumatic) markers.push([`valve ${name}`, valveAt, `tire ${name}`]);   // printed over its wheel
+    if (damage === "deflated" && sx === 1 && pneumatic) {   // the shared lists: the rim drops, the bottom goes flat and about 60% wider; it stays upright. guess 22: one tire, the hero side's (+X)
       hub.translate(0, mm(-flatDrop), 0); valve?.translate(0, mm(-flatDrop), 0);
       const p = tire.attributes.position;
       for (let i = 0; i < p.count; i++) {
@@ -321,177 +355,220 @@ function buildModel(spec, { variant, state = "whole", damage = null, sizes: pick
     if (valve) add(`valve ${name}`, valve);
   }
 
-  // Wheel guards. guess 13: a 6 mm strip from the rail to the wheel's outer face, 10 mm clear, from 10° ahead of the top to 60° back, with a stay.
+  // Wheel guards (a switch, off unless switched). The switch's phrase: from the rail, from just ahead of the wheel's top to halfway
+  // down its back. guess 13: 10° ahead of the top to 45° back ("halfway down its back", so it clears the ground lying back); a flat
+  // bar strip from the rail to the wheel's outer face, 13 mm clear of the tire, on a short stay.
   if (guards) for (const [name, sx] of [["left", -1], ["right", 1]]) {
-    const inner = rx, outer = s.width / 2, w = outer - inner, cx = (sx * (outer + inner)) / 2, rr = R + 13;
-    const arc = (detail.bowRings === false ? [-10, 25, 60] : [-10, 7.5, 25, 42.5, 60]).map((d) => { const a = THREE.MathUtils.degToRad(d); return at(cx, R + rr * Math.cos(a), axle - rr * Math.sin(a)); });
+    const inner = rx, outer = q.W / 2, w = outer - inner, cx = (sx * (outer + inner)) / 2, rr = R + 13;
+    const arc = (detail.bowRings === 3 ? [-10, 17.5, 45] : [-10, 3.75, 17.5, 31.25, 45]).map((d) => { const a = THREE.MathUtils.degToRad(d); return at(cx, R + rr * Math.cos(a), axle - rr * Math.sin(a)); });
     const stay = [at(sx * rx, R + rr, zr), arc[0].clone().setX(mm(sx * (rx + 10)))];
-    add(`guard ${name}`, merge([sweep(arc, bar(mm(w), mm(6)), X, T.guard), sweep(stay, bar(mm(20), mm(6)), X, T.guard)]));
+    add(`guard ${name}`, merge([sweep(arc, bar(mm(w), mm(barT)), X, T.guard), sweep(stay, bar(mm(t), mm(barT)), X, T.guard)]));
   }
 
-  // The caster bar and casters. guess 17: 100 mm casters, 32 mm wide, 125 mm from mount to ground.
-  const casterD = 100, casterW = 32, casterH = 125;
+  // The caster bar and casters (the convertible). The layout: pivoting on lugs on the back of both rails just below the bend; upright,
+  // folded flat up the rails' back; lying back, swung out by the caster bar swing so the arms stand straight off the rails, long enough
+  // that the casters hold the rails level. guess 18 places the pivot (in plan). guess 17: the casters are fixed, with no trail.
   const lying = /lying/.test(state);
-  const g0 = [R, axle - R];   // the wheels' contact point, [y, z], when lying back
-  const slope = (g0[1] - (rear - 20)) / (H - g0[0]);   // guess 19: the ground, lying back, passes 20 mm under the far end of the handle
-  const norm = Math.hypot(1, slope);
+  const swing = lying ? s["caster bar swing"] ?? 90 : 0;   // degrees: 0 folded down the rails' back, 90 straight off them
   const casterInfo = {};
-  if (r.fixed.includes("caster bar")) {   // guess 18: pivots on lugs 75 mm behind the rails at 68% of the height
-    const yp = 0.68 * H, zp = back - 75, cx = rx - 40;
-    const ground = g0[1] - slope * (yp - g0[0]);
-    const up = [slope / norm, 1 / norm];   // [y, z] away from the ground
-    const centre = [yp, ground + (casterD / 2) * norm], mount = [centre[0] + (casterH - casterD / 2) * up[0], centre[1] + (casterH - casterD / 2) * up[1]];
-    const arm = Math.hypot(mount[0] - yp, mount[1] - zp);
-    const dir = lying ? [(mount[0] - yp) / arm, (mount[1] - zp) / arm] : [-1, 0];   // [y, z] along the arm: out behind, or down the rails' back
-    const down = lying ? [-up[0], -up[1]] : [-1, 0];                                 // [y, z] from mount to wheel
-    const end = [yp + dir[0] * arm, zp + dir[1] * arm];
-    casterInfo.arm = arm;
-    const barParts = [
-      tube([at(-rx, yp, zp), at(rx, yp, zp)], T.bar, Y),
-      tube([at(-cx - 20, end[0], end[1]), at(cx + 20, end[0], end[1])], T.bar, Y),
-      ...[-rx, rx].map((x) => tube([at(x, yp, zr), at(x, yp, zp)], T.bar)),
-      ...[-cx, cx].map((x) => tube([at(x, yp, zp), at(x, end[0], end[1])], T.bar)),
-    ];
+  if (r.fixed.includes("caster bar")) {
+    const a = THREE.MathUtils.degToRad(swing), dir = [-Math.cos(a), -Math.sin(a)];   // [y, z] along the arm, from the pivot
+    const { pivotY, pivotZ, arm } = q, end = [pivotY + dir[0] * arm, pivotZ + dir[1] * arm];
+    Object.assign(casterInfo, { arm, swing, pivot: [pivotY, pivotZ] });
+    const lug = (x) => sweep([at(x, pivotY, railBack + 2), at(x, pivotY, pivotZ)], bar(mm(t), mm(barT)), Y, T.bar);   // a flat bar from the rail's back
+    const barParts = [lug(-rx - t / 2 - barT / 2), lug(rx + t / 2 + barT / 2)];
+    for (const x of [-rx, rx]) {
+      const path = [at(x, pivotY, pivotZ), at(x, end[0], end[1])];
+      framed(`caster bar arm ${x < 0 ? "left" : "right"}`, path);
+      barParts.push(tube([at(x - t / 2 - barT, pivotY, pivotZ), at(x + t / 2 + barT, pivotY, pivotZ)], T.bar, Y, 8), tube(path, T.bar, X));   // a pin through the lug, the arm
+    }
+    const cross = [at(-rx, end[0], end[1]), at(rx, end[0], end[1])];
+    framed("caster bar cross tube", cross);
+    barParts.push(tube(cross, T.bar, Y));
     add("caster bar", merge(barParts));
-    if (r.loose.includes("caster")) for (const [name, x] of [["left", -cx], ["right", cx]]) {
-      const turn = Math.atan2(-down[1], -down[0]);   // about x, from straight down
-      const place = (g) => { g.rotateX(turn); g.translate(mm(x), mm(end[0]), mm(end[1])); return g; };
-      const half = casterW / 2, wr = casterD / 2, drop = casterH - wr;
-      const wheel = spunX(m2([[0, -half], [0.75 * wr, -half], [wr, -half * 0.6], [wr, half * 0.6], [0.75 * wr, half], [0, half]]), detail.casterSides ?? 12, { rect: T.casterTire }, at(0, -drop, 0));
+    if (r.loose.includes("caster")) for (const [name, x] of [["left", -rx], ["right", rx]]) {
+      // Built pointing down from its top plate, then turned with the arm: the recipe's caster, a quarter of its diameter wide,
+      // 1.3 diameters from the ground to the top plate, the plate 0.7 diameters across. guess 17a: plate and fork 5 mm, a 4 mm bevel.
+      const wr = CASTER / 2, half = CASTER / 8, tall = q.casterTall, b = level === 0 ? 0 : 4;
+      const prof = b ? [[0, -half], [wr - b, -half], [wr, -half + b], [wr, half - b], [wr - b, half], [0, half]] : [[0, -half], [wr, -half], [wr, half], [0, half]];
+      // the faces print the hub's disc (polar, shrunk with more sides like the main wheels'), the tread the tire strip, so a step up
+      // uses no new texels
+      const c0 = at(0, -tall + wr, 0), n = prof.length;
+      const wheel = merge([spunX(m2(prof.slice(0, 2)), sides, hubUV, c0), spunX(m2(prof.slice(1, n - 1)), sides, { rect: T.casterTire }, c0), spunX(m2(prof.slice(n - 2)), sides, hubUV, c0)]);
       const fork = merge([
-        slab(mm(casterW + 16), mm(8), mm(50), at(0, -4, 0), T.casterMetal),
-        ...[-1, 1].map((k) => slab(mm(5), mm(drop + 6), mm(30), at(k * (half + 4), -(drop + 6) / 2, 0), T.casterMetal)),
+        slab(mm(0.7 * CASTER), mm(5), mm(0.7 * CASTER), at(0, -2.5, 0), T.casterMetal),
+        ...[-1, 1].map((k) => slab(mm(barT), mm(tall - wr + 15 - 5), mm(t), at(k * (half + 1 + barT / 2), -5 - (tall - wr + 15 - 5) / 2, 0), T.casterMetal)),
       ]);
+      const place = (g) => { g.rotateX(a); g.translate(mm(x), mm(end[0] + dir[0] * (t / 2)), mm(end[1] + dir[1] * (t / 2))); return g; };
       add(`caster ${name}`, place(wheel)); add(`caster fork ${name}`, place(fork));
     }
   }
 
-  // The strap and its ratchet. guess 20: a 50 mm belt flat across the front of the rails at 55%, the ratchet right of the middle.
+  // The appliance strap. The spec: straight across the front of the rails at half the height, its ratchet just right of the middle.
+  // guess 20: a 50 mm belt, 3 mm thick; the ratchet a 90 by 60 by 28 mm box on the truck's right as seen from the front (+X).
   if (r.fixed.includes("strap")) {
-    const y = 0.55 * H, z = zr + hz + 3, w = rx + t / 2;
-    add("strap", sweep([at(-w, y, z), at(w, y, z)], bar(mm(50), mm(6)), Y, T.belt));
+    const y = 0.5 * H, z = zr + hz + 1.5, w = rx + t / 2, ratchetAt = at(rx * 0.35, y, z + 15.5);
+    add("strap", sweep([at(-w, y, z), at(w, y, z)], bar(mm(50), mm(3)), Y, T.belt));
     // step guess: the ratchet, a 90 mm box on a 1.5 m truck, counts as a small part for rule 1
-    if (detail.smallParts === false) toTexture("ratchet", at(rx * 0.5, y, z + 17));
-    else add("ratchet", merge([slab(mm(90), mm(60), mm(28), at(rx * 0.5, y, z + 17), T.ratchet), slab(mm(70), mm(18), mm(16), at(rx * 0.5, y + 34, z + 30), T.ratchet)]));
+    if (detail.smallParts === false) markers.push(["ratchet", ratchetAt, "strap"]);
+    else add("ratchet", merge([slab(mm(90), mm(60), mm(28), ratchetAt, T.ratchet), slab(mm(70), mm(18), mm(16), at(rx * 0.35, y + 34, z + 28.5), T.ratchet)]));
   }
-  // Stair glides. guess 21: a 40 mm belt behind each rail, 15 mm off it, from 28% to 66%, on a block at each end.
+  // Stair glides. The spec: a belt down the back of each rail from a quarter to two thirds of the height, on a block at each end.
+  // guess 21: a 40 mm belt, 3 mm thick, held 18 mm off the rail by 40 by 40 mm blocks, behind the cross straps' ends.
   if (r.fixed.includes("stair glides")) for (const [name, x] of [["left", -rx], ["right", rx]]) {
-    const z = back - 18, y0 = 0.28 * H, y1 = 0.66 * H;
-    add(`stair glide ${name}`, merge([sweep([at(x, y0, z), at(x, y1, z)], bar(mm(40), mm(6)), X, T.belt), ...[y0, y1].map((y) => slab(mm(40), mm(40), mm(18), at(x, y, back - 9), T.belt))]));
+    const z = railBack - 18 - 1.5, y0 = 0.25 * H, y1 = (2 / 3) * H;
+    add(`stair glide ${name}`, merge([sweep([at(x, y0, z), at(x, y1, z)], bar(mm(40), mm(3)), X, T.belt), ...[y0, y1].map((y) => slab(mm(40), mm(40), mm(18), at(x, y, railBack - 9), T.belt))]));
   }
 
-  // guess 23: bent. Above half height the frame leans toward +X, 150 mm at the top, and the handle drops back 40 mm.
-  if (damage === "bent") for (const [name, g] of parts) {
-    if (/tire|hub|valve|axle/.test(name)) continue;
-    const p = g.attributes.position, y0 = mm(0.5 * H);
+  // Bent (the spec): one sharp kink in the rail on the hero side (+X) about a third of the way up; the shared lists: about 30°, where it
+  // shows from the hero angle. guess 23: it kinks outward, seen face-on from the front; what is welded to that rail follows it,
+  // fading to nothing at the middle.
+  if (bent) for (const [name, g] of parts) {
+    if (/tire|hub|valve|axle|bracket|nose/.test(name)) continue;
+    const p = g.attributes.position, py = mm(yk), px = mm(rx), turn = -THREE.MathUtils.degToRad(30);
     for (let i = 0; i < p.count; i++) {
-      const k = Math.max(0, (p.getY(i) - y0) / (mm(H) - y0));
-      p.setX(i, p.getX(i) + mm(150) * k * k); p.setZ(i, p.getZ(i) - mm(40) * k * k); p.setY(i, p.getY(i) - mm(60) * k * k * k);
+      const x = p.getX(i), y = p.getY(i), w = THREE.MathUtils.clamp(x / px, 0, 1) ** 2;
+      if (y <= py || w === 0) continue;
+      const ang = turn * w, dx = x - px, dy = y - py;
+      p.setX(i, px + dx * Math.cos(ang) - dy * Math.sin(ang)); p.setY(i, py + dx * Math.sin(ang) + dy * Math.cos(ang));
     }
     g.computeVertexNormals();
   }
 
-  // Lying back: turned so the ground under wheels and casters is flat, the nose plate standing at the front. Then centred again.
+  // Lying back: the truck turns back a quarter turn about x, so the rails lie level on the wheels and casters, the nose plate standing
+  // at the front (+Z). Then centred again.
   const pose = new THREE.Matrix4();
   if (lying) {
-    const d = [1 / norm, -slope / norm], n = [slope / norm, 1 / norm];   // along the ground toward the handle, and up from it, as [y, z]
-    pose.set(
-      1, 0, 0, 0,
-      0, n[0], n[1], -(n[0] * mm(g0[0]) + n[1] * mm(g0[1])),
-      0, -d[0], -d[1], d[0] * mm(g0[0]) + d[1] * mm(g0[1]),
-      0, 0, 0, 1);
+    pose.makeRotationX(-Math.PI / 2);
     for (const [, g] of parts) g.applyMatrix4(pose);
     const all = new THREE.Box3();
     for (const [, g] of parts) { g.computeBoundingBox(); all.union(g.boundingBox); }
     const c = all.getCenter(new THREE.Vector3()), shift = new THREE.Matrix4().makeTranslation(-c.x, -all.min.y, -c.z);
     for (const [, g] of parts) g.applyMatrix4(shift);
     pose.premultiply(shift);
+  } else {   // upright: centre front to back (the pivot rule: the middle of the base)
+    const all = new THREE.Box3();
+    for (const [, g] of parts) { g.computeBoundingBox(); all.union(g.boundingBox); }
+    const c = all.getCenter(new THREE.Vector3()), shift = new THREE.Matrix4().makeTranslation(-c.x, 0, -c.z);
+    for (const [, g] of parts) g.applyMatrix4(shift);
+    pose.premultiply(shift);
   }
 
   const texSize = spec.shared.classTable[cls].texture;
-  const { texture, canvas } = canvasTexture(texSize, (ctx, size) => paint(ctx, size, { aluminum }));
+  const tints = facts.tints || {}, firstOf = (k) => String(tints[k] ?? "").split(/,\s*(?:or\s+)?|\s+or\s+/)[0].trim();
+  const { texture, canvas } = canvasTexture(texSize, (ctx, size) => paint(ctx, size, { aluminum, frame: firstOf("frame"), hubs: firstOf("wheel hubs"), grips: firstOf("handle grips") }));
   const mat = new THREE.MeshStandardMaterial({ name: [].concat(material).join(", "), map: texture, roughness: 0.55, metalness: 0.2 });   // guess 25
   const group = new THREE.Group();
   group.name = "hand truck";
   // The frame's bends and ends, posed like the parts (lying back turns them too).
   if (!damage) group.userData.points = paths.flatMap(([id, mesh, path]) => pathPoints(id, mesh, path.map((v) => v.clone().applyMatrix4(pose))));
   for (const [name, g] of parts) { g.computeBoundingBox(); g.computeBoundingSphere(); const m = new THREE.Mesh(g, mat); m.name = name; group.add(m); }
-  for (const [name, where] of markers) group.add(marker(name, where.clone().applyMatrix4(pose).toArray()));
+  for (const [name, where, on] of markers) group.add(marker(name, where.clone().applyMatrix4(pose).toArray(), on));   // `on` is a mesh name until nameParts
   const mid = (T.noseTop[0] + T.noseTop[2]) / 2;
-  return { group, canvas, texSize, named, material, sizes: s, state, sides, frontUV: [mid, (T.noseTop[1] + T.noseTop[3]) / 2], frontMesh: "nose plate", unpose: pose.clone().invert(), plan: q, casterInfo };
+  return { group, canvas, texSize, named, material, sizes: s, state, sides, frontUV: [mid, (T.noseTop[1] + T.noseTop[3]) / 2], frontMesh: "nose plate", unpose: pose.clone().invert(), plan: q, casterInfo, handle };
 }
 
-// guess 24: tints are placeholders. No label is placed.
-function paint(ctx, n, { aluminum }) {
-  const frame = aluminum ? "#b4b8bb" : "#a8322a";
+// guess 24: the spec's default tints in placeholder shades; the label is a light patch with "PROBE" on the top strap's front.
+function paint(ctx, n, { aluminum, frame, hubs, grips }) {
+  const shade = { green: "#3e7a3c", gray: "#8b8f93", black: "#1c1c1f", red: "#a8322a" };
+  const frameColor = aluminum ? "#b4b8bb" : shade[frame] ?? "#3e7a3c";   // the spec: the frame tint is for painted steel only
   const R = ([u0, v0, u1, v1], color) => { ctx.fillStyle = color; ctx.fillRect(u0 * n, v0 * n, (u1 - u0) * n, (v1 - v0) * n); };
   R([0, 0, 1, 1], "#777");
-  for (const r of [T.railL, T.railR, T.strap, T.noseTop, T.noseRest, T.guard, T.bar]) R(r, frame);
+  for (const r of [T.railL, T.railR, T.strap, T.strapTop, T.noseTop, T.noseRest, T.guard, T.bar]) R(r, frameColor);
   R(T.spare, "#c4c6c8");                                   // bare metal, kept for broken edges
   R(T.tire, "#232326");
-  R([T.tire[0], 0.286, T.tire[2], 0.314], "#101012");       // a groove round the tread
+  R([T.tire[0], 0.296, T.tire[2], 0.304], "#101012");       // a groove round the tread
   const [cu, cv, cr] = T.hub;
-  R([cu - cr - 0.004, cv - cr - 0.004, cu + cr + 0.004, cv + cr + 0.004], "#d9d4c4");
-  ctx.fillStyle = "#8c887c"; ctx.beginPath(); ctx.arc(cu * n, cv * n, cr * 0.3 * n, 0, 7); ctx.fill();
-  R(T.grip, "#1c1c1f"); R(T.axle, "#6f7377"); R(T.belt, "#4c4a3c"); R(T.ratchet, "#b9bdc0"); R(T.casterTire, "#26262a"); R(T.casterMetal, "#9a9ea2");
-  // scuffed bare edge along the nose plate's front
-  R([T.noseTop[0], T.noseTop[3] - 0.012, T.noseTop[2], T.noseTop[3]], "#9a9ea2");
+  R([cu - cr - 0.004, cv - cr - 0.004, cu + cr + 0.004, cv + cr + 0.004], shade[hubs] ?? "#8b8f93");
+  ctx.fillStyle = "#55585c"; ctx.beginPath(); ctx.arc(cu * n, cv * n, cr * 0.3 * n, 0, 7); ctx.fill();
+  R(T.grip, shade[grips] ?? "#1c1c1f"); R(T.axle, "#6f7377"); R(T.belt, "#4c4a3c"); R(T.ratchet, "#b9bdc0"); R(T.casterTire, "#26262a"); R(T.casterMetal, "#9a9ea2");
+  // The maker's label on the top strap's front face (the third quarter round the flat bar), in the middle of its length
+  const [u0, v0, u1, v1] = T.strapTop, fv0 = v0 + (v1 - v0) * 0.5, fv1 = v0 + (v1 - v0) * 0.75;
+  R([u0 + (u1 - u0) * 0.38, fv0, u0 + (u1 - u0) * 0.62, fv1], "#e8e3d3");
+  ctx.fillStyle = "#1c1c1f"; ctx.font = `700 ${Math.round((fv1 - fv0) * n * 0.8)}px sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText("PROBE", ((u0 + u1) / 2) * n, ((fv0 + fv1) / 2) * n);   // this face's v runs down the strap, so the text isn't flipped back
+  R([T.noseTop[0], T.noseTop[3] - 0.012, T.noseTop[2], T.noseTop[3]], "#9a9ea2");   // a scuffed bare edge along the nose plate's front
 }
 
 // ---------- Measuring ----------
 
 // Measures the sizes the spec names, from the mesh. A truck lying back is turned upright first.
 export function measure(model) {
-  const { group, sides, unpose } = model;
+  const { group, sides, unpose, plan: q } = model;
   const P = points(group).map((p) => { const v = new THREE.Vector3(p.x, p.y, p.z).applyMatrix4(unpose); return { x: v.x * 1000, y: v.y * 1000, z: v.z * 1000, part: p.part }; });
   const of = (re) => P.filter((p) => re.test(p.part));
   const span = (list, k) => Math.max(...list.map((p) => p[k])) - Math.min(...list.map((p) => p[k]));
+  const max = (list, k) => Math.max(...list.map((p) => p[k])), min = (list, k) => Math.min(...list.map((p) => p[k]));
   const out = {};
-  out.height = { value: Math.max(...P.map((p) => p.y)), part: "ground to the top of the grips" };
+  out.height = { value: max(P, "y"), part: "ground to the top of the handle" };
   out.width = { value: span(P, "x"), part: "across the wheels" };
-  out.depth = { value: span(P, "z"), part: "nose plate's front edge to the back of the handle" };
+  const tires = of(/^tire/), rails = of(/^rail/).filter((p) => p.y < 30);
+  out["depth, worked out"] = { value: 0, part: `${span(P, "z").toFixed(1)} mm, the nose plate's front to the wheels' backs` };
   const plate = of(/^nose plate$/);
   out["nose plate width"] = { value: span(plate, "x") };
-  out["nose plate depth"] = { value: span(plate, "z") };
+  const railFront = max(rails, "z");
+  out["nose plate depth"] = { value: max(plate, "z") - railFront, part: "the plate's front edge to the rails' front" };
   const tire = of(/^tire left$/);
-  const cy = (Math.max(...tire.map((p) => p.y)) + Math.min(...tire.map((p) => p.y))) / 2, cz = (Math.max(...tire.map((p) => p.z)) + Math.min(...tire.map((p) => p.z))) / 2;
+  const cy = (max(tire, "y") + min(tire, "y")) / 2, cz = (max(tire, "z") + min(tire, "z")) / 2;
   const rmax = Math.max(...tire.map((p) => Math.hypot(p.y - cy, p.z - cz)));
   out["wheel diameter"] = { corners: 2 * rmax, flats: 2 * rmax * Math.cos(Math.PI / sides) };
   out["tire width"] = { value: span(tire, "x") };
-  const foot = of(/^rail/).filter((p) => p.y < 7 && p.x < 0);
+  const foot = rails.filter((p) => p.x < 0);
   out.tube = { value: span(foot, "x"), part: "left rail's foot, side to side" };
-  const rails = of(/^rail/).filter((p) => p.y < 7);
-  out["rails, outside to outside"] = { value: span(rails, "x"), part: `${span(rails, "x").toFixed(1)} mm` };
-  const w = of(/^tire/);
-  out["wheels behind the handle's end"] = { value: 0, part: `the handle reaches ${(Math.min(...w.map((p) => p.z)) - Math.min(...P.map((p) => p.z))).toFixed(1)} mm behind the wheels` };
-  if (model.casterInfo.arm) out["caster arm"] = { value: 0, part: `${model.casterInfo.arm.toFixed(1)} mm` };
+  // Where the left rail starts to bend: its front face's last ring and its back face's are mitred either side of the curve's start
+  const left = of(/^rail/).filter((p) => p.x < 0 && p.y > 30), fz = max(foot, "z"), bz = min(foot, "z");
+  const frontTop = max(left.filter((p) => p.z > fz - 0.05), "y"), backTop = max(left.filter((p) => Math.abs(p.z - bz) < 0.05 && p.y <= frontTop), "y");   // below the front's: further round the curve the front face passes that line
+  out["bend height"] = { value: (frontTop + backTop) / 2, part: "where the left rail starts to bend back" };
+  const strap = of(/^cross strap 1$/);
+  if (strap.length) out["strap bow"] = { value: span(strap, "z") - q.barT, part: "the bottom cross strap's bow, its middle line" };
+  out["rails, outside to outside"] = { value: 0, part: `${span(rails, "x").toFixed(1)} mm; the plate ${span(plate, "x").toFixed(1)}` };
+  out["wheels behind the rails"] = { value: 0, part: `the wheels' fronts ${(min(rails, "z") - max(tires, "z")).toFixed(1)} mm behind the rails' back` };
+  const handleBits = of(/^(rail|grip|handle)/).filter((p) => p.y > q.yb);
+  out["handle short of the wheels' backs"] = { value: 0, part: `${(min(handleBits, "z") - min(tires, "z")).toFixed(1)} mm` };
+  if (model.casterInfo.arm != null) {
+    const wheel = of(/^caster left$/), [py, pz] = model.casterInfo.pivot;
+    const wy = (max(wheel, "y") + min(wheel, "y")) / 2, wz = (max(wheel, "z") + min(wheel, "z")) / 2;
+    const angle = THREE.MathUtils.radToDeg(Math.atan2(-(wz - pz), -(wy - py)));
+    if (/lying/.test(model.state)) out["caster bar swing"] = { value: angle, part: "degrees, from folded down the rails' back" };
+    else out["caster bar, folded"] = { value: 0, part: `${angle.toFixed(1)} degrees` };
+    out["caster bar arm"] = { value: 0, part: `${model.casterInfo.arm.toFixed(1)} mm from pivot to cross tube` };
+  }
+  if (/lying/.test(model.state)) {   // the recipe: a state that lays the object on another face checks nothing reaches past what it rests on
+    const world = points(group).filter((p) => !/^(tire|hub|valve|caster)/.test(p.part)).map((p) => p.y * 1000);
+    out["lying back, lowest part off the wheels"] = { value: 0, part: `${Math.min(...world).toFixed(1)} mm above the ground` };
+  }
   const box = new THREE.Box3().setFromObject(group), size = box.getSize(new THREE.Vector3()).multiplyScalar(1000);
   out["outline as posed"] = { value: 0, part: `${size.x.toFixed(0)} × ${size.z.toFixed(0)} × ${size.y.toFixed(0)} mm (across × along × tall)` };
   return out;
 }
 
-// Sizes that can't fit together. Used by the range test.
-export function fits(spec, picks) {
-  const { sizes: s } = resolve(spec.facts, null, picks);
+// Sizes that can't fit together. Used by the range test and the range ends. A truck with a caster bar (the convertible) is checked
+// too, with the same sizes on its own block.
+export function fits(spec, given) {
   const problems = [];
-  const q = plan(s, { aluminum: false });
-  const behind = s.depth - s["nose plate depth"] - s["wheel diameter"];
-  if (behind < 0) problems.push(`the wheels, behind the nose plate, reach ${(-behind).toFixed(0)} mm past the depth`);
-  if (s["nose plate width"] / 2 > s.width / 2 - s["tire width"] - q.gap + 1e-9) problems.push("no room for the wheels outside rails set at the nose plate's edges");
-  if (q.rx < s.tube) problems.push("the rails would touch each other");
-  return problems;
+  const check = (variant) => {
+    const { sizes: s, fixed } = resolve(spec.facts, variant, given);
+    const q = plan(s);
+    if (q.rx < q.t) problems.push("the rails would touch each other");
+    const rise = q.H - q.gripR - q.yb, reach = q.zr - (q.handleBack + q.gripR);
+    if (Math.hypot(rise, reach) - 2 * q.t < GRIP) problems.push("no room for a grip on the handle's run after the bend");
+    if (fixed.includes("caster bar") && q.arm < 0) problems.push(`lying back, the shared casters stand ${(-q.arm).toFixed(0)} mm too tall for the rails to lie level: the wheels are too small`);
+  };
+  check(null);
+  for (const [v, block] of Object.entries(spec.facts.variants || {})) if ((block["fixed details"] || []).some((p) => p.startsWith("caster bar"))) check(v);
+  return [...new Set(problems)];
 }
 
 // Named parts, by the layout's lines and the part phrases; repeats numbered from the front left.
 const PART_OF = (n) => {
   let m;
   if ((m = /^rail (left|right)$/.exec(n))) return ["rail", m[1]];
-  if (n === "rail") return "rails";
+  if (n === "rail") return "rails";   // the continuous loop: one tube for both rails and the handle
   if ((m = /^grip (left|right)$/.exec(n))) return ["handle grip", m[1]];
   if ((m = /^cross strap (\d+)$/.exec(n))) return ["cross strap", m[1]];
-  if (/^bracket /.test(n)) return "axle";
+  if (/^bracket /.test(n)) return "axle";   // the axle's phrase: "through a bracket behind the foot of each rail"
   if ((m = /^(?:tire|hub|valve) (left|right)$/.exec(n))) return ["wheel", m[1]];
-  if ((m = /^guard (left|right)$/.exec(n))) return ["wheel guard", m[1]];
+  if ((m = /^guard (left|right)$/.exec(n))) return ["wheel guard", m[1]];   // the switch's words
   if ((m = /^caster(?: fork)? (left|right)$/.exec(n))) return ["caster", m[1]];
   if (n === "handle bar" || n === "handle loop") return "handle";   // the p-handle: one layout line, "handle"
   if (n === "ratchet") return "strap";
@@ -502,5 +579,7 @@ const PART_OF = (n) => {
 export function build(spec, options) {
   const model = buildModel(spec, options);
   nameParts(model.group, PART_OF);
+  // A marker prints over a part: it was given the mesh's name, and takes that mesh's spec name now (like "wheel 2")
+  model.group.traverse((o) => { if (o.userData.marker) o.userData.on = model.group.getObjectByName(o.userData.on)?.userData.part ?? o.userData.on; });
   return model;
 }

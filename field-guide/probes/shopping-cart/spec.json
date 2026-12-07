@@ -1,9 +1,9 @@
 {
   "spec": "library/docs/specs/shopping-cart.md",
-  "status": "draft 0.2, 2026-12-04",
-  "read": "2026-12-04",
-  "head": "164d0af",
-  "specCommit": "55b9e32",
+  "status": "draft 0.3, 2026-12-05",
+  "read": "2026-12-07",
+  "head": "44fd547",
+  "specCommit": "f19dff8",
   "specSaved": true,
   "sharedSaved": {
     "library/docs/shared-lists.md": true,
@@ -11,19 +11,19 @@
     "library/docs/specs/template.md": true
   },
   "classes": {
-    "standard cart 6.3 cu ft": {
+    "standard cart": {
       "class": "medium",
       "longest": 1016
     },
-    "compact cart 3.5 cu ft": {
+    "compact cart": {
       "class": "medium",
       "longest": 970
     },
-    "large cart 8.5 cu ft": {
+    "large cart": {
       "class": "medium",
       "longest": 1100
     },
-    "european trolley 180 l": {
+    "european trolley": {
       "class": "medium",
       "longest": 1060
     }
@@ -55,13 +55,14 @@
         ],
         "texture": 512,
         "sides": [
-          12
+          10,
+          16
         ],
         "judgedAt": 0.6,
         "text": {
           "tris": "100 to 300",
           "tex": "512",
-          "sides": "12",
+          "sides": "10 to 16",
           "judged": "Arm's length, 0.6 m"
         }
       },
@@ -119,12 +120,12 @@
       "tilt": 30
     },
     "damageFactor": 2,
-    "glassFactor": 1.5
+    "glassFactor": 1.75
   },
   "facts": {
-    "format": 5,
+    "format": 7,
     "name": "Shopping cart",
-    "status": "draft 0.2, 2026-12-04",
+    "status": "draft 0.3, 2026-12-05",
     "reference": "shopping-cart-reference.md",
     "also called": [
       "grocery cart",
@@ -192,39 +193,56 @@
           ]
         },
         "handle width": {
-          "anchor": 591,
+          "ratio": 1.02,
           "range": [
-            450,
-            640
-          ]
+            0.95,
+            1.1
+          ],
+          "of": "width"
         },
         "basket length": {
-          "anchor": 800,
-          "range": [
-            600,
-            "length"
-          ]
+          "ratio": 0.79,
+          "of": "length"
         },
         "basket width": {
-          "anchor": 421,
-          "range": [
-            330,
-            "width"
-          ]
+          "ratio": 0.73,
+          "of": "width"
+        },
+        "front width": {
+          "ratio": 0.7,
+          "of": "basket width"
+        },
+        "rim height": {
+          "ratio": 0.9,
+          "of": "height"
         },
         "basket depth": {
-          "anchor": 672,
-          "range": [
-            400,
-            700
-          ]
+          "ratio": 0.66,
+          "of": "rim height"
         },
-        "caster diameter": {
-          "anchor": 127,
-          "range": [
-            100,
-            152
-          ]
+        "floor rise": {
+          "ratio": 0.1,
+          "of": "basket depth"
+        },
+        "wheelbase": {
+          "ratio": 0.8,
+          "of": "length"
+        },
+        "base front width": {
+          "ratio": 0.45,
+          "of": "width"
+        },
+        "nest step": {
+          "ratio": 0.25,
+          "of": "length"
+        },
+        "seat hinge drop": {
+          "ratio": 0.35,
+          "of": "basket depth"
+        },
+        "seat flap depth": {
+          "ratio": 0.3,
+          "of": "basket length"
         },
         "tube": {
           "anchor": 25,
@@ -247,65 +265,69 @@
             10
           ]
         },
-        "wheelbase": {
-          "ratio": 0.8,
-          "of": "length"
+        "gate swing": {
+          "anchor": 100,
+          "range": [
+            95,
+            105
+          ],
+          "unit": "degrees"
         },
-        "rim height": {
-          "ratio": 0.9,
-          "of": "height"
-        },
-        "rack height": {
-          "ratio": 0.15,
-          "of": "height"
-        },
-        "front taper": {
-          "ratio": 0.75,
-          "of": "basket width"
-        },
-        "nest step": {
-          "ratio": 0.25,
-          "of": "length"
+        "seat swing": {
+          "anchor": 90,
+          "unit": "degrees"
         }
       },
       "loose parts": [
-        "caster, bolted under each corner of the base frame, swiveling at the front and fixed at the back",
-        "child seat, a flap hinged on the back gate",
+        "caster, the shared caster, under each end of the side tubes' bottom runs; the front pair swivel, the back pair are fixed",
+        "child seat, a plastic flap hinged across the back gate's inside face, covering the leg holes when folded up",
         "handle grip, a plastic sleeve over the handle bar",
-        "coin lock, on the handle",
-        "ad panel, on the front of the basket or under the handle"
+        "ad panel, a flat plastic frame half the front width across and half as tall, where the ad panel pick puts it"
       ],
       "fixed details": [
-        "swinging back gate, hinged along the top of the basket's back",
-        "bottom rack, between the side tubes just above the casters",
-        "corner bumpers, on the front corners of the base frame"
+        "back gate, the basket's back, a wire panel in its own rim wire frame, hinged on the rim wire along the top of the back, hanging shut",
+        "leg holes, two openings in the back gate's wire just above the child seat's hinge",
+        "corner bumpers, a plastic cap on the front of each front corner, no wider than the tube, reaching just past the front caster wheels"
       ],
       "layout": {
-        "side tubes": "one each side, from an end of the handle down and forward to a front corner of the base frame, the basket resting on them",
-        "base frame": "a loop of tube near the ground, narrower at the front, the side tubes ending on its front corners",
-        "handle": "across the top ends of the side tubes, just above and behind the basket's rim",
-        "basket": "wire panels on the floor, both sides and the front, the sides tapering toward the front",
-        "basket edges": "the rim wire round the top of the basket and down each corner, the panels' edges just inside it"
+        "side tubes": "one each side, from a front corner back along the bottom over the casters, turning up above the back casters into an upright that leans back to an end of the handle; nothing joins them low at the back, so the next cart can roll in",
+        "base front": "a cross tube joining the side tubes' front ends; the bottom runs close in toward it, the base front width apart",
+        "handle": "across the top ends of the uprights, just above and behind the basket's rim",
+        "basket": "held only at its back, on brackets from the uprights, reaching forward over the base with nothing under its front; floor, sides and front see-through; the sides closing in to the front width; the floor rising toward the front by the floor rise; the rim level",
+        "basket edges": "the rim wire round the top of the basket and down each corner, the panels' edges just inside it",
+        "bottom rack": "a see-through tray in its own rim wire, held only at its back on brackets from the bends, reaching forward with nothing under it to just behind the front casters; a tube's thickness above the bottom runs at its back, closing in with them and rising toward the front parallel to the basket floor",
+        "nesting": "the next cart rolls in from behind by the nest step; its base passes inside this one's bottom runs and under its rack, its rack above this rack and below this floor, its basket inside this basket and above this floor, in through the gate, which swings up by the gate swing and rests above its rim; only with the seat folded"
       }
     },
     "variants": {
-      "standard cart 6.3 cu ft": {},
-      "compact cart 3.5 cu ft": {
+      "standard cart": {},
+      "compact cart": {
         "length": 849,
         "width": 479,
         "height": 970,
-        "handle width": 521,
-        "basket width": 346
+        "handle width": {
+          "ratio": 1.09
+        },
+        "basket width": {
+          "ratio": 0.72
+        }
       },
-      "large cart 8.5 cu ft": {
+      "large cart": {
         "length": 1060,
         "width": 591,
         "height": 1100
       },
-      "european trolley 180 l": {
+      "european trolley": {
         "length": 1060,
         "width": 600,
-        "height": 1040
+        "height": 1040,
+        "coin lock width": {
+          "anchor": 80
+        },
+        "ad panel": "on the basket front",
+        "loose parts": [
+          "coin lock, a box on the middle of the handle, half as tall and as deep as it is wide"
+        ]
       }
     },
     "each variant": [
@@ -314,7 +336,8 @@
     ],
     "picks": {
       "caster wheel": "gray rubber tire, or hard plastic wheel",
-      "finish": "plated or painted"
+      "finish": "plated or painted",
+      "ad panel": "on the handle, or on the basket front"
     },
     "switches": [
       "bottom rack"
@@ -326,13 +349,18 @@
       "snapped",
       "melted"
     ],
-    "tints": [
-      "frame",
-      "handle grip",
-      "child seat",
-      "bumpers"
-    ],
+    "tints": {
+      "frame and basket": "silver or red",
+      "handle grip": "red",
+      "child seat": "red",
+      "bumpers": "gray"
+    },
     "labels": true,
-    "exceptions": {}
+    "exceptions": {
+      "hero angle": {
+        "turn": 160,
+        "tilt": 30
+      }
+    }
   }
 }

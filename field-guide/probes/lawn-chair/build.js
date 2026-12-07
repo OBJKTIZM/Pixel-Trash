@@ -1,260 +1,312 @@
-// Probe: lawn chair. Builds every variant, open and folded flat, and one damage from spec.json, and measures them back.
-// Built only from the spec, the shared lists and the map's rules. Each "guess N" is explained in report.md.
-import { THREE, resolve, finish, points, canvasTexture, nameParts, point, detailAt } from "../tools/probe.js";
+// Probe: lawn chair, second round. Builds every variant, open and folded flat, and one damage from spec.json, and measures them back.
+// Built only from the spec, the shared lists, the map's rules and the tube frame recipe page. Each "guess N" is explained in report.md.
+import { THREE, resolve, finish, points, canvasTexture, nameParts, point, detailAt, marker, optionsOf } from "../tools/probe.js";
 
 export const damages = ["torn"];   // the one damage this probe builds
 export const showcase = ["classic", "wide", "low beach"];
 
-// Triangle steps, in the shared lists' order. Nothing goes down: the rivets are already printed (rule 1); each bend is already one
-// piece, the recipe's fewest (rule 2); every tube is already on 6 sides (rule 3); nothing shows through an opening (rule 4); the arm
-// rests are hard-edged boxes (rule 5); and there is no main round part (rule 6). Going up, the bends curve in the recipe's three pieces.
+// Triangle steps, in the shared lists' order. Step 0 follows the recipe: every right-angle bend in three pieces, tubes on 6 sides.
+// Going down: rule 1 has nothing (the pivots are already printed), rule 2 takes the bends to one piece (the recipe's fewest),
+// rule 3 has nothing (tubes are already on 6), rule 4 nothing shows inside, rule 5 the spec names no rounded edges, rule 6 no main
+// round part. Going up runs backwards: small round parts (the tubes) to 12 sides, then a ring each side of each bend's middle.
 export const ladder = {
-  down: [],
+  down: [
+    { rule: 2, what: "the base braces' bends to one piece", set: { braceBends: 1 } },   // step guess: the braces, low and seen least, go first
+    { rule: 2, what: "the seat and back frames' bends to one piece", set: { frameBends: 1 } },
+  ],
   up: [
-    { rule: 2, what: "the seat frame's and back frame's bends curve in three pieces instead of one", set: { frameBends: 3 } },   // step guess: the frames, seen most, go first
-    { rule: 2, what: "the base braces' bends curve in three pieces too", set: { braceBends: 3 } },
+    { rule: 3, what: "every tube to 12 sides", set: { sides: 12 } },   // step guess 30: tubes are rule 3's small round parts
+    { rule: 2, what: "every bend gets a ring each side of its middle: five pieces", set: { frameBends: 5, braceBends: 5 } },
   ],
 };
 
 const SIDES = 6;                   // shared lists: thin tubes take 6
+const BEND = 3;                    // recipe: a right angle in three straight pieces
+const RISER = 80;                  // guess 10: each base brace runs 80 mm up its leg from the corner
 const rad = THREE.MathUtils.degToRad, deg = THREE.MathUtils.radToDeg;
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const X = V(1, 0, 0);
 
-// The sheet, in UV terms. guess 20: webbing on the top half, one strip per tube part below, shared left and right.
+// Side-view points are [z, y]: z forward, y up.
+const add2 = (a, b) => [a[0] + b[0], a[1] + b[1]], sub2 = (a, b) => [a[0] - b[0], a[1] - b[1]], mul2 = (a, k) => [a[0] * k, a[1] * k];
+const len2 = (a) => Math.hypot(a[0], a[1]), norm2 = (a) => mul2(a, 1 / len2(a)), dot2 = (a, b) => a[0] * b[0] + a[1] * b[1];
+const turnUp = (d) => [-d[1], d[0]];     // a quarter turn: forward becomes up
+const turnDown = (d) => [d[1], -d[0]];   // a quarter turn the other way: forward becomes down
+const at3 = (p, x) => V(x, p[1], p[0]), dir3 = (d) => V(0, d[1], d[0]);
+
+// The sheet, in UV terms. The recipe: see-through webbing on the top half, tubes as strips side by side below.
 const UV = {
-  "front legs": [0.01, 0.015, 0.99, 0.065], "back legs": [0.01, 0.08, 0.99, 0.13],
-  "seat frame": [0.01, 0.145, 0.99, 0.195], "back frame": [0.01, 0.21, 0.99, 0.26],
-  "front brace": [0.01, 0.275, 0.99, 0.325], "back brace": [0.01, 0.34, 0.99, 0.39],
-  armTop: [0.01, 0.405, 0.6, 0.445], armSide: [0.01, 0.455, 0.6, 0.485],
-  broken: [0.9, 0.41, 0.97, 0.47],   // map part 3: a spot for broken edges. Open tube ends use it too.
+  "front legs": [0.01, 0.015, 0.99, 0.055], "back legs": [0.01, 0.067, 0.99, 0.107],
+  "seat frame": [0.01, 0.119, 0.99, 0.159], "back frame": [0.01, 0.171, 0.99, 0.211],
+  "front brace": [0.01, 0.223, 0.99, 0.263], "back brace": [0.01, 0.275, 0.99, 0.315],
+  "seat back tube": [0.01, 0.327, 0.49, 0.367], "back foot tube": [0.51, 0.327, 0.99, 0.367],
+  armTop: [0.01, 0.379, 0.6, 0.419], armSide: [0.01, 0.431, 0.6, 0.451],
+  capTop: [0.62, 0.379, 0.88, 0.419], capSide: [0.62, 0.431, 0.88, 0.451],
+  broken: [0.9, 0.379, 0.98, 0.47],   // map part 3: a spot for broken edges. Open tube ends use it too.
   seat: [0.01, 0.515, 0.49, 0.985], back: [0.51, 0.515, 0.99, 0.985],
 };
 
-// How far a six-sided tube of radius r reaches toward a direction `a` radians away from one of its corners.
-const reach = (r, a) => r * Math.max(...[0, 1, 2, 3, 4, 5].map((k) => Math.cos(a - (k * Math.PI) / 3)));
+// How far a tube of radius r, with a corner at angle 0, reaches toward a direction `a` radians away from that corner.
+const reach = (r, a, sides = SIDES) => r * Math.max(...Array.from({ length: sides }, (_, k) => Math.cos(a - (k * 2 * Math.PI) / sides)));
 
-// ---------- Where everything sits, in mm. Side view: z forward, y up, the back pivot at z = 0. ----------
-function solve(s, armT) {
-  const t = s.tube, r = t / 2, SD = s["seat depth"], SH = s["seat height"], H = s.height, BH = s["back height"];
-  const problems = [];
-  // guess 3: seat height is the top of the seat frame's front tube. guess 4: seat depth runs from the front of that tube to the back pivot.
-  const drop = t;                                   // guess 5: "a little" slope: the seat falls one tube thickness, front to back
-  const S1z = SD - r;
-  let S1y = SH - r;
-  for (let i = 0; i < 4; i++) S1y = SH - reach(r, Math.PI / 2 - Math.atan2(drop, S1z));
-  const S2y = S1y - drop;
-  // guess 1: back height is the back frame's own length, from the back pivot to the top of its top tube. The lean then follows from the height.
-  const L = BH - r;
-  let topY = H - r, theta = 0;
-  for (let i = 0; i < 5; i++) {
-    const c = (topY - S2y) / L;
-    if (c > 1) { problems.push("the back can't reach the height, even standing straight up"); return { problems }; }
-    theta = Math.acos(c); topY = H - reach(r, theta);
+// ---------- Where everything sits, in mm, open. The back pivot is at z = 0. ----------
+// The spec's order: the seat side from its front edge, at the seat height and slope; the back leg through the back pivot, as long below
+// it as the folded height less the back length; the back leg's top and the front pivot each as far from the back pivot as the other;
+// then the arm rest's front end, level with the back leg's top and as far from it as from the front pivot: a kite.
+function solve(s, sides = SIDES) {
+  const t = s.tube, r = t / 2, SD = s["seat depth"], problems = [];
+  const slope = rad(s["seat slope"]), lean = rad(s["back lean"]);
+  const seatDir = [Math.cos(slope), Math.sin(slope)], backDir = [-Math.sin(lean), Math.cos(lean)];
+  // Seat height is the top of the seat's front tube; seat depth runs from the front of that tube back along the seat to the back pivot.
+  const S1y = s["seat height"] - reach(r, Math.PI / 2 - slope, sides);
+  const Py = S1y - (SD - r) * Math.sin(slope);
+  const P = [0, Py], S1 = add2(P, mul2(seatDir, SD - r));
+  if (Py <= r) problems.push("the back pivot is at or under the ground");
+  // guess 24: the back leg's length below the pivot runs down its line to the bottom of the back brace's bar, as it stands folded,
+  // so folded upright the chair is exactly the folded height tall. Open, the bar rests on the ground and the leg leans to fit.
+  const Lb = s["folded height"] - s["back length"];
+  if (Py >= Lb) { problems.push(`the back leg below the pivot (${Math.round(Lb)} mm) can't reach the ground from ${Math.round(Py)} mm up`); return { problems }; }
+  let phi = Math.acos(Math.min(1, (Py - r) / (Lb - r)));
+  for (let i = 0; i < 6; i++) phi = Math.acos(Math.min(1, (Py - reach(r, phi, sides)) / (Lb - r)));
+  const legDir = [Math.sin(phi), Math.cos(phi)];   // the back leg, up and forward from its foot
+  const a = SD - s["front pivot"];                                             // back pivot to front pivot, and to the back leg's top
+  const D = add2(P, mul2(legDir, a)), F = add2(P, mul2(seatDir, a));
+  const dz = D[0] - F[0], dy = D[1] - F[1];
+  if (dz >= 0) { problems.push("the back leg's top isn't behind the front pivot, so the kite can't be laid out"); return { problems }; }
+  const b = -(dz * dz + dy * dy) / (2 * dz);                                   // arm rest between its pivots = front leg above the seat
+  const B = [D[0] + b, D[1]];
+  const fDown = norm2(sub2(F, B));
+  if (fDown[1] >= -1e-6) { problems.push("the front leg can't run down to the ground"); return { problems }; }
+  const psi = Math.acos(-fDown[1]);
+  const gA = reach(r, psi, sides), gC = reach(r, phi, sides);                  // a brace's bar rests on the ground
+  const KA = add2(B, mul2(fDown, (B[1] - gA) / -fDown[1]));                    // the front brace's corner, under the front leg
+  const KC = sub2(P, mul2(legDir, (Py - gC) / legDir[1]));                     // the back brace's corner, under the back leg
+  // The arm rest: a flat bar (recipe: a fifth of the tube thick) lying on the legs' tops. guess 13: it runs from the front leg's
+  // outside face back to the back frame's back face, where the back frame rests against its end.
+  const armT = t / 5, under = D[1] + r;
+  const crossAt = (under - Py) / backDir[1];
+  const Ez = P[0] + backDir[0] * crossAt - r / Math.cos(lean);
+  if (Ez >= D[0]) problems.push("the back frame meets the arm rest ahead of the back leg's top");
+  const eBack = D[0] - Ez, front = b + r;                                       // the arm rest behind and ahead of the back leg's top
+  const T = add2(P, mul2(backDir, s["back length"] - r));
+  const dOff = s["folded thickness"] / 2 - r;                                    // guess 25
+  const cap = s["arm cap thickness"];
+  if (r + armT + cap > s["folded thickness"] / 2 + 0.5) problems.push("the arm rest and its cap stand out of the folded thickness");
+  return { problems, t, r, sides, SD, slope, lean, phi, psi, seatDir, backDir, legDir, frontDown: fDown, armDir: [1, 0], P, S1, F, D, B, KA, KC, T,
+    E: [Ez, D[1]], a, b, Lb, armT, eBack, front, dOff, lenA: len2(sub2(B, KA)), lenC: len2(sub2(D, KC)), s1: SD - r, tl: s["back length"] - r };
+}
+
+// Folded flat, by the layout's folding line: the kite closes until the front pivot meets the back leg's top. guess 12: the back leg
+// then stands upright on the back brace, so every piece points straight up, and the folded height is the back leg below the pivot
+// plus the back length, as the spec's Shape says.
+function fold(o) {
+  const up = [0, 1], P = [0, o.Lb], D = [0, o.Lb + o.a], B = [0, D[1] + o.b];
+  return { ...o, folded: true, seatDir: up, backDir: up, legDir: up, frontDown: [0, -1], armDir: up,
+    P, D, F: D, B, S1: [0, o.Lb + o.s1], T: [0, o.Lb + o.tl], KA: [0, B[1] - o.lenA], KC: [0, D[1] - o.lenC], E: [0, D[1] - o.eBack] };
+}
+
+// A path with a round bend at each inner corner (recipe: curved round twice the tube's thickness, to its middle), in `pieces` straight
+// pieces. `us` place each point on the texture by the true curve's length, so prints stay put at every step. `mids` are the bends'
+// middles on the true curve.
+function bendPath(pts, R, pieces) {
+  const out = [pts[0]], lens = [0], mids = [];
+  let acc = 0, prev = pts[0];
+  for (let i = 1; i < pts.length - 1; i++) {
+    const K = pts[i], d1 = K.clone().sub(pts[i - 1]).normalize(), d2 = pts[i + 1].clone().sub(K).normalize();
+    const th = Math.acos(Math.min(1, Math.max(-1, d1.dot(d2)))), sb = R * Math.tan(th / 2);
+    const s0 = K.clone().addScaledVector(d1, -sb), s1 = K.clone().addScaledVector(d2, sb);
+    const n = d2.clone().sub(d1.clone().multiplyScalar(d1.dot(d2))).normalize(), C = s0.clone().addScaledVector(n, R);
+    const on = (f) => C.clone().addScaledVector(n, -R * Math.cos(f)).addScaledVector(d1, R * Math.sin(f));
+    acc += s0.distanceTo(prev);
+    for (let k = 0; k <= pieces; k++) { out.push(on((th * k) / pieces)); lens.push(acc + (R * th * k) / pieces); }
+    mids.push(on(th / 2));
+    acc += R * th; prev = s1;
   }
-  // guess 7: the front feet spread past the front of the seat by half of (depth - seat depth)
-  const a = (s.depth - SD) / 2;
-  let g = r, kf = 0;
-  for (let i = 0; i < 4; i++) { kf = Math.atan(a / (S1y - g)); g = reach(r, kf); }
-  const armTop = (SH + H) / 2, ya = armTop - armT;   // guess 6: the arm rests' top is halfway between seat height and height
-  const Bz = S1z - Math.tan(kf) * (ya - S1y);        // front leg top
-  const Ez = -Math.tan(theta) * (ya - S2y);          // where the back frame passes the arm rest
-  const Dz = (Bz + Ez) / 2;                          // layout: the back leg meets the middle of the arm rest
-  const m = Dz / (ya - S2y);                         // guess 8: both legs are straight, so the back foot lands where the line through the back pivot and D meets the ground
-  if (m <= 0) problems.push("the back leg would have to lean backward to reach the middle of the arm rest");
-  let gb = r;
-  for (let i = 0; i < 4; i++) gb = reach(r, Math.atan(Math.abs(m)));
-  const Cz = -m * (S2y - gb);
-  return {
-    problems, t, r, theta, L, drop, ya, armTop, armT,
-    A: V(0, g, S1z + a), B: V(0, ya, Bz), C: V(0, gb, Cz), D: V(0, ya, Dz), E: V(0, ya, Ez),
-    S1: V(0, S1y, S1z), S2: V(0, S2y, 0), T: V(0, S2y + L * Math.cos(theta), -L * Math.sin(theta)),
-  };
+  acc += pts.at(-1).distanceTo(prev); out.push(pts.at(-1)); lens.push(acc);
+  return { path: out, us: lens.map((l) => l / acc), total: acc, mids };
 }
 
-// The same pieces folded: guess 12. Every piece stands upright and keeps its own length. Two layers of tube, front and back:
-// seat and front legs in front, back frame and back legs behind, the arm rests between them.
-function folded(o, s) {
-  const { r } = o, len = (p, q) => p.distanceTo(q);
-  const zA = s["folded thickness"] / 2 - r * Math.sin(Math.PI / 3), zB = -zA;
-  const s2h = r + len(o.C, o.S2);
-  return {
-    ...o, theta: 0, zA, zB,
-    A: V(0, r, zA), B: V(0, r + len(o.A, o.B), zA), C: V(0, r, zB), D: V(0, r + len(o.C, o.D), zB),
-    S2: V(0, s2h, zB), S1: V(0, s2h + len(o.S2, o.S1), zA), S2seat: V(0, s2h, zA), T: V(0, s2h + o.L, zB),
-    armLen: len(o.E, o.B) + 2 * r,
-  };
-}
+// guess 17: how many straps. As many as fit side by side across the panel, the leftover shared out as equal gaps.
+function straps(span, width) { const n = Math.max(1, Math.floor(span / width)); return { n, gap: (span - n * width) / n, pitch: span / n, width, span }; }
 
-// guess 15: which arms each model gets. The spec doesn't tie arms to variants, so the probe walks the pick list in variant order, to build all three.
-function armDesign(facts, variant) {
-  const designs = String(facts.picks.arms).split(/,\s*(?:or\s+)?/);
-  const i = Math.max(0, Object.keys(facts.variants).indexOf(variant));
-  return designs[i % designs.length];
-}
-const armThickness = (design, t) => (design === "aluminum strip" ? 6 : t / 2);   // guess 14
+// guess 23: what each tint word looks like
+const COLOR = { green: "#2f6e52", blue: "#2f5f9a", brown: "#6b4a2e", white: "#ece8dc", orange: "#d9792b", yellow: "#d8b13c", red: "#b8322c", cream: "#e8dcb5" };
+const tintOf = (facts, zone) => COLOR[String(facts.tints?.[zone] ?? "").split(/\s+or\s+/)[0].trim()] ?? "#888888";
 
-// guess 17: how many straps. As many as fit side by side between the tubes, the leftover shared out as equal gaps.
-function straps(span, width) { const n = Math.floor(span / width); return { n, gap: (span - n * width) / n, pitch: span / n, width, span }; }
-
-function buildModel(spec, { variant, state = "open", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {}, step = 0 }) {
-  const detail = damage ? {} : detailAt(ladder, step);   // a damaged build keeps the model as built
+function buildModel(spec, { variant, state = "open", damage = null, sizes: given = {}, picks: chosen = {}, switches: flipped = {}, step = 0, skip = [] }) {
+  const detail = damage ? {} : detailAt(ladder, step, skip);   // a damaged build keeps the model as built
   const facts = spec.facts;
-  const { sizes: s, material, picks: words } = resolve(facts, variant, picks, { picks: chosen, switches: flipped });
+  const { sizes: s, material, picks: words, loose } = resolve(facts, variant, given, { picks: chosen, switches: flipped });
   const named = [];
   const cls = spec.classes[variant]?.class ?? "medium";
-  const design = words.arms ?? armDesign(facts, variant);   // a pick given wins over guess 15
-  const open = solve(s, armThickness(design, s.tube));
+  const sides = detail.sides ?? SIDES, frameBends = detail.frameBends ?? BEND, braceBends = detail.braceBends ?? BEND;
+  const design = words.arms ?? optionsOf(facts, "arms")[0];   // template: a pick's default is its first option
+  const capped = loose.includes("arm cap") && !/bare/.test(design);   // the prose: the bare strip is the arm rest with no cap
+  const open = solve(s, sides);
+  if (!open.P) throw new Error(open.problems.join("; "));
   const isFolded = state === "folded flat";
-  const o = isFolded ? folded(open, s) : open;
-  const { t, r, ya, armT } = o;
-  const W = s["seat width"];
-  const Xi = W / 2 - r, Xo = W / 2 + r;   // guess 2: seat width is the outside of the seat frame; the legs sit just outside it
-  const bend = 1.6 * t;                    // guess 9: a corner is two angled joints, set back 1.6 tube thicknesses
-  const riser = 80;                        // guess 10: each base brace runs 80 mm up into its leg
+  const o = isFolded ? fold(open) : open;
+  const { t, r, armT, dOff } = o;
+  const W = s["seat width"], R = 2 * t;   // recipe: a bend curves round twice the tube's thickness
+  // The layout's "across", from outside in on each side: front leg, seat frame, back leg, back frame. Seat width is the seat frame's outside.
+  const Xs = W / 2 - r, Xf = Xs + t, Xb = Xs - t, Xk = Xs - 2 * t;
+  const seatDown = turnDown(o.seatDir), backBack = turnUp(o.backDir), armUp = turnUp(o.armDir);
 
-  const parts = {};
+  const parts = {}, marks = [], pts = [];
   const add = (name, ...geos) => (parts[name] ||= []).push(...geos);
-  const at = (p, x) => V(x, p.y, p.z);
-  const towards = (p, q, d) => p.clone().add(q.clone().sub(p).normalize().multiplyScalar(d));
-  // A U path's two one-piece bends (the chamfers from c to the corner's set-back) curved in `pieces` pieces through the same ends,
-  // with each point's place on the texture taken from the one-piece path, so the strap wraps printed on the tube stay put.
-  // step guess: the curve keeps guess 9's set-back of 1.6 tube thicknesses, not the recipe's radius of twice the tube's thickness.
-  const curved = (path, corners, pieces) => {
-    const len = [0];
-    for (let i = 1; i < path.length; i++) len.push(len[i - 1] + path[i].distanceTo(path[i - 1]));
-    if (!pieces) return { path, us: null };
-    const out = [path[0]], us = [0];
-    for (const [i, K] of [[1, corners[0]], [3, corners[1]]]) {   // the chamfers run from point i to point i + 1
-      const a = path[i], b = path[i + 1];
-      const C = a.clone().add(b).sub(K);   // every corner here is a right angle with equal set-backs, so the curve is a quarter circle round C
-      for (let k = 0; k <= pieces; k++) {
-        const t = k / pieces, f = (t * Math.PI) / 2;
-        out.push(C.clone().add(a.clone().sub(C).multiplyScalar(Math.cos(f))).add(b.clone().sub(C).multiplyScalar(Math.sin(f))));
-        us.push((len[i] + (len[i + 1] - len[i]) * t) / len.at(-1));
-      }
-    }
-    out.push(path.at(-1)); us.push(1);
-    return { path: out, us };
-  };
 
-  // Side frames: legs and base braces
-  for (const [legName, braceName, foot, top] of [["front legs", "front brace", o.A, o.B], ["back legs", "back brace", o.C, o.D]]) {
-    const up = top.clone().sub(foot).normalize();
-    const j = towards(foot, top, riser), c = towards(foot, top, bend);
-    const brace = curved([at(j, -Xo), at(c, -Xo), at(foot, -(Xo - bend)), at(foot, Xo - bend), at(c, Xo), at(j, Xo)], [at(foot, -Xo), at(foot, Xo)], detail.braceBends);
-    add(braceName, ...sweep(brace.path, { plane: V(1, 0, 0).cross(up).normalize() }, r, UV[braceName], [], brace.us));
-    for (const side of [-1, 1]) add(legName, ...sweep([at(j, side * Xo), at(top, side * Xo)], { fixed: V(1, 0, 0) }, r, UV[legName], ["end"]));
+  // Legs and base braces. A brace is a U across its legs' feet, its bar on the ground, bending up into each leg.
+  const braceMids = {};
+  for (const [legName, braceName, K, top, x, up] of [["front legs", "front brace", o.KA, o.B, Xf, mul2(o.frontDown, -1)], ["back legs", "back brace", o.KC, o.D, Xb, o.legDir]]) {
+    const J = add2(K, mul2(up, RISER));
+    const brace = bendPath([at3(J, -x), at3(K, -x), at3(K, x), at3(J, x)], R, braceBends);
+    braceMids[braceName] = brace.mids;
+    add(braceName, ...sweep(brace.path, { plane: X.clone().cross(dir3(up)).normalize() }, r, UV[braceName], [], brace.us, sides));
+    for (const side of [-1, 1]) add(legName, ...sweep([at3(J, side * x), at3(top, side * x)], { fixed: X }, r, UV[legName], ["end"], null, sides));
   }
-  // Seat frame: a U, open at the back. Back frame: an upside-down U.
-  const U = (name, root, tip) => {
-    const c = towards(tip, root, bend);
-    const path = [at(root, -Xi), at(c, -Xi), at(tip, -(Xi - bend)), at(tip, Xi - bend), at(c, Xi), at(root, Xi)];
-    const along = tip.clone().sub(root).normalize();
-    const u = curved(path, [at(tip, -Xi), at(tip, Xi)], detail.frameBends);
-    add(name, ...sweep(u.path, { plane: V(1, 0, 0).cross(along).normalize() }, r, UV[name], ["start", "end"], u.us));
-    return path;
-  };
-  const seatRoot = isFolded ? o.S2seat : o.S2;
-  U("seat frame", seatRoot, o.S1);
-  U("back frame", o.S2, o.T);
+  // The seat frame: a U from the back pivots round the front tube, and its back tube hung under the sides just ahead of the pivots.
+  const seatU = bendPath([at3(o.P, -Xs), at3(o.S1, -Xs), at3(o.S1, Xs), at3(o.P, Xs)], R, frameBends);
+  add("seat frame", ...sweep(seatU.path, { plane: X.clone().cross(dir3(o.seatDir)).normalize() }, r, UV["seat frame"], ["start", "end"], seatU.us, sides));
+  const Sb = add2(add2(o.P, mul2(o.seatDir, t)), mul2(seatDown, dOff));   // guess 25: one tube along, and so far under that folded the bundle is the folded thickness deep
+  add("seat frame", ...sweep([at3(Sb, -Xs), at3(Sb, Xs)], { fixed: dir3(seatDown) }, r, UV["seat back tube"], ["start", "end"], null, sides));
+  // The back frame: an upside-down U on the back pivots, and a tube across its foot on its back face.
+  const backU = bendPath([at3(o.P, -Xk), at3(o.T, -Xk), at3(o.T, Xk), at3(o.P, Xk)], R, frameBends);
+  add("back frame", ...sweep(backU.path, { plane: X.clone().cross(dir3(o.backDir)).normalize() }, r, UV["back frame"], ["start", "end"], backU.us, sides));
+  const Fb = add2(add2(o.P, mul2(o.backDir, t)), mul2(backBack, dOff));   // guess 25
+  add("back frame", ...sweep([at3(Fb, -Xk), at3(Fb, Xk)], { fixed: dir3(backBack) }, r, UV["back foot tube"], ["start", "end"], null, sides));
 
-  // Arm rests: guess 13: a flat slab as wide as two tubes (it has to reach both the leg and the back frame), from the front leg to the back frame
-  const armX = (side) => (side < 0 ? [-(W / 2 + t), -(W / 2 - t)] : [W / 2 - t, W / 2 + t]);
+  // Arm rests: a flat strip as wide as the arm rest width, centered over the front and back legs, lying on their tops. Arm caps on top.
+  const armMid = (Xf + Xb) / 2, AW = s["arm rest width"], CT = s["arm cap thickness"];
   for (const side of [-1, 1]) {
-    const [x0, x1] = armX(side);
-    if (!isFolded) {
-      add("arm rests", slab(x0, x1, ya, ya + armT, o.E.z - r, o.B.z + r, "z"));
-      if (design === "aluminum strip") add("arm rests", slab(x0, x1, ya + armT - t, ya + armT, o.B.z + r, o.B.z + r + armT, "y"));   // guess 16: bent down at the front
-    } else {
-      // guess 12: it hangs from the top of the front leg. Where it is longer than that leg, it stands on the ground instead.
-      const y1 = Math.max(o.B.y + r, o.armLen);
-      add("arm rests", slab(x0, x1, y1 - o.armLen, y1, -armT / 2, armT / 2, "y"));
-      if (design === "aluminum strip") add("arm rests", slab(x0, x1, y1, y1 + armT, -armT / 2, t - armT / 2, "z"));
-    }
+    const x0 = side * armMid - AW / 2, x1 = side * armMid + AW / 2;
+    add("arm rests", obox(x0, x1, o.D, o.armDir, armUp, -o.eBack, o.front, r, r + armT, UV.armTop, UV.armSide));
+    // guess 26: a cap is a box as long and wide as its arm rest
+    if (capped) add(side < 0 ? "arm cap left" : "arm cap right", obox(x0, x1, o.D, o.armDir, armUp, -o.eBack, o.front, r + armT, r + armT + CT, UV.capTop, UV.capSide));
   }
 
-  // Webbing: two flat see-through panels in the middle planes of the two U frames, meeting at the back pivot (guess 18)
-  const ww = s["webbing width"], span = W - 2 * t;
-  const seatLen = open.S2.distanceTo(open.S1) - r, backLen = open.L - r;
-  const down = straps(span, ww), seatAcross = straps(seatLen, ww), backAcross = straps(backLen, ww);
-  const panel = (root, tip, len, rect) => {
-    const dir = tip.clone().sub(root).normalize();
-    const P = (u, v) => root.clone().add(dir.clone().multiplyScalar(v * len)).setX((u - 0.5) * span);
+  // Webbing: a see-through panel in each frame, from its back or foot tube's middle to its front or top tube's middle (guess 28)
+  const ww = s["webbing width"];
+  const panel = (root, tip, half, rect) => {
+    const d = norm2(sub2(tip, root)), len = len2(sub2(tip, root));
+    const P = (u, v) => at3(add2(root, mul2(d, v * len)), (u - 0.5) * 2 * half);
     const UVat = (u, v) => [rect[0] + (rect[2] - rect[0]) * u, rect[1] + (rect[3] - rect[1]) * v];
-    return { P, UVat, patch: (u0, u1, v0, v1) => quad([P(u0, v0), P(u1, v0), P(u1, v1), P(u0, v1)], [UVat(u0, v0), UVat(u1, v0), UVat(u1, v1), UVat(u0, v1)]) };
+    return { d, len, half, P, UVat, patch: (u0, u1, v0, v1) => quad([P(u0, v0), P(u1, v0), P(u1, v1), P(u0, v1)], [UVat(u0, v0), UVat(u1, v0), UVat(u1, v1), UVat(u0, v1)]) };
   };
-  const seat = panel(seatRoot, o.S1, seatLen, UV.seat), back = panel(o.S2, o.T, backLen, UV.back);
+  const seat = panel(Sb, o.S1, Xs - r, UV.seat), back = panel(Fb, o.T, Xk - r, UV.back);
+  const seatDown_ = straps(2 * seat.half, ww), backDown_ = straps(2 * back.half, ww);
+  const seatAcross = straps(seat.len, ww), backAcross = straps(back.len, ww);
   if (damage === "torn") {
-    // guess 21: torn. Three front-to-back straps are gone from the middle of the seat, two with their front halves hanging;
-    // two cross straps are gone from the upper back, one hanging from the left tube.
-    const first = Math.floor(down.n / 2) - 1, gone = [first, first + 1, first + 2];
-    const cu = (i) => (i * down.pitch) / span;
+    // The spec: three down straps gone from the seat, two of them hanging by one end, and two cross straps gone from the back.
+    // guess 21: which ones: three from the middle of the seat, the outer two hanging from the front tube; two from the upper back.
+    const first = Math.floor(seatDown_.n / 2) - 1, cu = (i) => (i * seatDown_.pitch) / seatDown_.span;
     add("seat webbing", seat.patch(0, cu(first), 0, 1), seat.patch(cu(first + 3), 1, 0, 1));
-    for (const i of [gone[0], gone[2]]) {
-      const hang = Math.min(0.45 * seatLen, o.S1.y - r - 20), v0 = 1 - hang / seatLen;
-      const u0 = cu(i) + down.gap / 2 / span, u1 = cu(i + 1) - down.gap / 2 / span, x = (u) => (u - 0.5) * span;
-      const top = o.S1.y, z = o.S1.z;
-      add("seat webbing", quad([V(x(u0), top - hang, z - (i === first ? 30 : 5)), V(x(u1), top - hang, z - (i === first ? 30 : 5)), V(x(u1), top, z), V(x(u0), top, z)],
+    for (const i of [first, first + 2]) {
+      const hang = Math.min(0.45 * seat.len, o.S1[1] - r - 20), v0 = 1 - hang / seat.len;
+      const u0 = cu(i) + seatDown_.gap / 2 / seatDown_.span, u1 = cu(i + 1) - seatDown_.gap / 2 / seatDown_.span, x = (u) => (u - 0.5) * seatDown_.span;
+      const [z, y] = o.S1, lean = i === first ? 30 : 5;
+      add("seat webbing", quad([V(x(u0), y - hang, z - lean), V(x(u1), y - hang, z - lean), V(x(u1), y, z), V(x(u0), y, z)],
         [seat.UVat(u0, v0), seat.UVat(u1, v0), seat.UVat(u1, 1), seat.UVat(u0, 1)]));
     }
-    const row = backAcross.n - 4, cv = (j) => (j * backAcross.pitch) / backLen;
+    const row = Math.max(0, backAcross.n - 4), cv = (j) => (j * backAcross.pitch) / back.len;
     add("back webbing", back.patch(0, 1, 0, cv(row)), back.patch(0, 1, cv(row + 2), 1));
-    const v0 = cv(row) + backAcross.gap / 2 / backLen, v1 = cv(row + 1) - backAcross.gap / 2 / backLen, hang = 0.45 * span;
-    // it drops from its end at the left tube and rests on the front of the back: its width turns to run across
-    const top = back.P(0, v1).add(V(0, 0, 14)), d = V(20, -Math.cos(o.theta), Math.sin(o.theta)).setX(0).multiplyScalar(hang), w = V(backAcross.width, 0, 0);
-    add("back webbing", quad([top, top.clone().add(d), top.clone().add(d).add(w), top.clone().add(w)], [back.UVat(0, v0), back.UVat(0.45, v0), back.UVat(0.45, v1), back.UVat(0, v1)]));
   } else {
     add("seat webbing", seat.patch(0, 1, 0, 1));
     add("back webbing", back.patch(0, 1, 0, 1));
   }
 
-  // guess 11: "the center of the base" (map part 3) is the middle of the ground under the two braces, not of the whole box: the back top overhangs
-  const zOf = (name) => parts[name].flatMap((g) => { const p = g.attributes.position; return [...Array(p.count).keys()].map((i) => p.getZ(i)); });
-  const bz = [...zOf("front brace"), ...zOf("back brace")];
-  const zMid = (Math.min(...bz) + Math.max(...bz)) / 2;
+  // The pivots are printed (recipe: the rivet head in the normal map; guess 19: this probe draws a dot). Each leaves a marker over the
+  // outermost part at its place (guess 29): front pivots on the front legs, back pivots on the seat frame, arm pivots on the arm rests.
+  for (const side of [-1, 1]) {
+    marks.push(["pivots", at3(o.F, side * (Xf + r)), "front legs"], ["pivots", at3(o.P, side * (Xs + r)), "seat frame"]);
+    for (const p of [o.B, o.D]) marks.push(["pivots", at3(add2(p, mul2(armUp, r + armT)), side * armMid), "arm rests"]);
+  }
+
+  // The pivot: the middle of the ground between the two base braces (the spec's Shape and map part 3).
+  const zMid = (o.KA[0] + o.KC[0]) / 2;
+  let ground = Infinity;
+  for (const geos of Object.values(parts)) for (const g of geos) { const p = g.attributes.position; for (let i = 0; i < p.count; i++) ground = Math.min(ground, p.getY(i)); }
 
   const texSize = spec.shared.classTable[cls].texture;
-  const marks = rivets(open, bend, riser);
-  const { texture, canvas } = canvasTexture(texSize, (ctx, n) => paint(ctx, n, { design, down, seatAcross, backAcross, seatLen, backLen, marks, o: open, bend }));
+  const tint = { frame: "#c3c7ca", down: tintOf(facts, "down straps"), across: tintOf(facts, "cross straps"), stripe: tintOf(facts, "stripes"), cap: /wood/.test(design) ? "#8c6b46" : tintOf(facts, "arm caps") };
+  const prints = layoutPrints(o, { Xs, Xk, R, Sb, Fb, seat, back, seatDown_, backDown_, seatAcross, backAcross, seatU, backU });
+  const { texture, canvas } = canvasTexture(texSize, (ctx, n) => paint(ctx, n, { tint, design, prints, seatDown_, backDown_, seatAcross, backAcross, seat, back }));
   const { texture: rm } = canvasTexture(texSize, (ctx, n) => paintRM(ctx, n, design));
   rm.colorSpace = THREE.NoColorSpace;
-  // guess 22: one texture set (color, and roughness with metalness) on two materials: opaque, and a see-through one for the webbing
+  // The shared lists: see-through webbing takes its own material. Map part 6: one texture set, with one sheet for shine and metal.
   const solid = new THREE.MeshStandardMaterial({ map: texture, roughnessMap: rm, metalnessMap: rm, roughness: 1, metalness: 1, name: "opaque" });
   const web = new THREE.MeshStandardMaterial({ map: texture, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.8, metalness: 0, name: "webbing" });
 
   const group = new THREE.Group();
   group.name = "lawn chair";
-  // The frame's bends and ends (map part 6), from the layout's own corners, each on both sides: a brace's bend at the foot, a leg's top
-  // end, the seat frame's ends at the back pivot and bends at the front, the back frame's ends at the pivot and bends at the top.
-  const mPt = (p, x) => [x / 1000, p.y / 1000, (p.z - zMid) / 1000];
-  if (!damage) group.userData.points = [-1, 1].flatMap((k) => {
-    const side = k < 0 ? "left" : "right";
+  const toM = (v) => [v.x / 1000, (v.y - ground) / 1000, (v.z - zMid) / 1000];
+  // Outline points (map part 6): the tube frame's bends and ends the layout names, each on both sides. A bend's point is its curve's middle.
+  if (!damage) group.userData.points = [0, 1].flatMap((k) => {
+    const side = k ? "right" : "left", sx = k ? 1 : -1;
     return [
-      point(`front brace bend ${side}`, "front brace", "bend", mPt(o.A, k * Xo)), point(`back brace bend ${side}`, "back brace", "bend", mPt(o.C, k * Xo)),
-      point(`front leg end ${side}`, "front legs", "end", mPt(o.B, k * Xo)), point(`back leg end ${side}`, "back legs", "end", mPt(o.D, k * Xo)),
-      point(`seat frame end ${side}`, "seat frame", "end", mPt(seatRoot, k * Xi)), point(`seat frame bend ${side}`, "seat frame", "bend", mPt(o.S1, k * Xi)),
-      point(`back frame end ${side}`, "back frame", "end", mPt(o.S2, k * Xi)), point(`back frame bend ${side}`, "back frame", "bend", mPt(o.T, k * Xi)),
+      point(`front brace bend ${side}`, "front brace", "bend", toM(braceMids["front brace"][k])), point(`back brace bend ${side}`, "back brace", "bend", toM(braceMids["back brace"][k])),
+      point(`front leg end ${side}`, "front legs", "end", toM(at3(o.B, sx * Xf))), point(`back leg end ${side}`, "back legs", "end", toM(at3(o.D, sx * Xb))),
+      point(`seat frame end ${side}`, "seat frame", "end", toM(at3(o.P, sx * Xs))), point(`seat frame bend ${side}`, "seat frame", "bend", toM(seatU.mids[k])),
+      point(`back frame end ${side}`, "back frame", "end", toM(at3(o.P, sx * Xk))), point(`back frame bend ${side}`, "back frame", "bend", toM(backU.mids[k])),
     ];
   });
   for (const [name, geos] of Object.entries(parts)) {
     const g = merge(geos);
-    g.translate(0, 0, -zMid); g.scale(0.001, 0.001, 0.001);
+    g.translate(0, -ground, -zMid); g.scale(0.001, 0.001, 0.001);
     group.add(Object.assign(new THREE.Mesh(g, name.endsWith("webbing") ? web : solid), { name }));
   }
+  for (const [name, p, on] of marks) group.add(marker(name, toM(p), on));
 
+  // What measuring needs: the paths' own pivots and directions, in the model's mm.
+  const lift = (p) => [p[0] - zMid, p[1] - ground];
+  const lines = { P: lift(o.P), F: lift(o.F), seatDir: o.seatDir, backDir: o.backDir, armUp };
   return {
-    group, canvas, texSize, named, material, sizes: s, state, design,
-    strapMM: down.width, counts: { down: down.n, seatAcross: seatAcross.n, backAcross: backAcross.n },
-    lean: deg(open.theta), armTop: open.armTop,
+    group, canvas, texSize, named, material, sizes: s, state, design, capped, lines,
+    strapMM: ww, counts: { seat: `${seatDown_.n} down, ${seatAcross.n} across`, back: `${backDown_.n} down, ${backAcross.n} across` },
+    open: { lean: deg(open.phi), frontLeg: deg(open.psi), armTop: open.D[1] + r + armT + (capped ? CT : 0) - ground, height: open.T[1] + r - ground },
     frontUV: [(UV.seat[0] + UV.seat[2]) / 2, UV.seat[1] + 0.97 * (UV.seat[3] - UV.seat[1])], frontMesh: "seat webbing",
   };
 }
 
+// Where the prints sit on the tube strips: each strap's wrap round the tube it ends on or crosses, and each pivot's rivet.
+function layoutPrints(o, g) {
+  const wraps = [], dots = [];
+  const sideOf = (U, R) => (U.total - 2 * R * (Math.PI / 2) - 2 * (U.across - R)) / 2;   // the straight run of one side
+  for (const [frame, U, half, X, root, pd, panel, down, across, dir, tube] of [
+    ["seat frame", g.seatU, g.seat.half, g.Xs, g.Sb, g.seat.d, g.seat, g.seatDown_, g.seatAcross, o.seatDir, "seat back tube"],
+    ["back frame", g.backU, g.back.half, g.Xk, g.Fb, g.back.d, g.back, g.backDown_, g.backAcross, o.backDir, "back foot tube"]]) {
+    U.across = X;
+    const side = sideOf(U, g.R), arc = g.R * (Math.PI / 2), total = U.total;
+    // cross straps wrap round the frame's sides, both sides sharing the strip
+    for (let j = 0; j < across.n; j++) {
+      const s0 = j * across.pitch + across.gap / 2, s1 = s0 + across.width;
+      const d0 = dot2(sub2(add2(root, mul2(pd, s0)), o.P), dir), d1 = dot2(sub2(add2(root, mul2(pd, s1)), o.P), dir);
+      if (d0 >= side) continue;
+      wraps.push([frame, d0 / total, Math.min(d1, side) / total, "across"], [frame, 1 - Math.min(d1, side) / total, 1 - d0 / total, "across"]);
+    }
+    // down straps wrap round the front or top tube, and round the back or foot tube
+    for (let i = 0; i < down.n; i++) {
+      const x0 = -half + i * down.pitch + down.gap / 2, x1 = x0 + down.width, lim = X - g.R;
+      const a = Math.max(-lim, x0), b = Math.min(lim, x1);
+      if (b > a) wraps.push([frame, (side + arc + lim + a) / total, (side + arc + lim + b) / total, "down"]);
+      wraps.push([tube, (x0 + X) / (2 * X), (x1 + X) / (2 * X), "down"]);
+    }
+    dots.push([frame, 0.006], [frame, 0.994]);
+  }
+  // rivets at the pivots, on each leg's and frame's own strip
+  const legU = (K, top, p, up) => { const J = add2(K, mul2(up, RISER)), L = len2(sub2(top, J)); return len2(sub2(p, J)) / L; };
+  const fUp = mul2(o.frontDown, -1);
+  dots.push(["front legs", legU(o.KA, o.B, o.F, fUp)], ["front legs", 0.985], ["back legs", legU(o.KC, o.D, o.P, o.legDir)], ["back legs", 0.985]);
+  dots.push(["seat frame", o.a / g.seatU.total], ["seat frame", 1 - o.a / g.seatU.total]);
+  const armLen = o.eBack + o.front;
+  dots.push(["armTop", o.eBack / armLen], ["armTop", (o.eBack + o.b) / armLen]);
+  return { wraps, dots };
+}
+
 // ---------- Geometry (all in mm) ----------
 
-// A six-sided tube run along a path. Corners are mitred. `plane` is the normal of a flat path (corners keep their thickness
-// and a corner of the hexagon lies in that plane, so widths measure at the corners); `fixed` pins a corner to that axis.
-function sweep(path, mode, r, rect, caps, us = null) {
+// A tube run along a path, `sides` sides. Corners are mitred. `plane` is the normal of a flat path (a corner of the polygon lies in
+// that plane, so widths measure at the corners); `fixed` pins a corner to that axis. `us` place the points along the strip.
+function sweep(path, mode, r, rect, caps, us = null, sides = SIDES) {
   const len = [0];
   for (let i = 1; i < path.length; i++) len.push(len[i - 1] + path[i].distanceTo(path[i - 1]));
   const total = len.at(-1);
@@ -266,8 +318,8 @@ function sweep(path, mode, r, rect, caps, us = null) {
     const turn = tin && tout ? 1 / Math.max(0.3, t.dot(tin)) - 1 : 0;
     const bendAxis = turn ? (mode.fixed ? null : mode.plane.clone().cross(t).normalize()) : null;
     const ring = [];
-    for (let j = 0; j <= SIDES; j++) {
-      const a = (j / SIDES) * Math.PI * 2;
+    for (let j = 0; j <= sides; j++) {
+      const a = (j / sides) * Math.PI * 2;
       const off = e1.clone().multiplyScalar(r * Math.cos(a)).add(e2.clone().multiplyScalar(r * Math.sin(a)));
       if (bendAxis) off.add(bendAxis.clone().multiplyScalar(off.dot(bendAxis) * turn));
       ring.push(p.clone().add(off));
@@ -275,17 +327,18 @@ function sweep(path, mode, r, rect, caps, us = null) {
     return { p, t, ring };
   });
   const pos = [], uv = [], idx = [];
-  rings.forEach((g, i) => g.ring.forEach((v, j) => { pos.push(v.x, v.y, v.z); uv.push(rect[0] + (rect[2] - rect[0]) * (us ? us[i] : len[i] / total), rect[1] + (rect[3] - rect[1]) * (j / SIDES)); }));
-  const k = (i, j) => i * (SIDES + 1) + j;
-  for (let i = 0; i < rings.length - 1; i++) for (let j = 0; j < SIDES; j++) idx.push(k(i, j), k(i, j + 1), k(i + 1, j), k(i, j + 1), k(i + 1, j + 1), k(i + 1, j));
+  rings.forEach((g, i) => g.ring.forEach((v, j) => { pos.push(v.x, v.y, v.z); uv.push(rect[0] + (rect[2] - rect[0]) * (us ? us[i] : len[i] / total), rect[1] + (rect[3] - rect[1]) * (j / sides)); }));
+  const k = (i, j) => i * (sides + 1) + j;
+  for (let i = 0; i < rings.length - 1; i++) for (let j = 0; j < sides; j++) idx.push(k(i, j), k(i, j + 1), k(i + 1, j), k(i, j + 1), k(i + 1, j + 1), k(i + 1, j));
   const out = [geometry(pos, uv, idx)];
   finish(out);
   for (const end of caps) {   // an open tube end: a flat face, dark, on the broken-edge spot
     const g = end === "start" ? rings[0] : rings.at(-1);
     const [bu, bv] = [(UV.broken[0] + UV.broken[2]) / 2, (UV.broken[1] + UV.broken[3]) / 2];
+    const k = sides === SIDES ? 1 : Math.cos(Math.PI / SIDES);   // more sides stay inside the 6-sided spot, so the layout doesn't change
     const p = [], u = [], ix = [];
-    g.ring.slice(0, SIDES).forEach((v, j) => { p.push(v.x, v.y, v.z); const a = (j / SIDES) * Math.PI * 2; u.push(bu + 0.03 * Math.cos(a), bv + 0.025 * Math.sin(a)); });
-    for (let j = 1; j < SIDES - 1; j++) end === "start" ? ix.push(0, j + 1, j) : ix.push(0, j, j + 1);
+    g.ring.slice(0, sides).forEach((v, j) => { p.push(v.x, v.y, v.z); const a = (j / sides) * Math.PI * 2; u.push(bu + k * 0.03 * Math.cos(a), bv + k * 0.04 * Math.sin(a)); });
+    for (let j = 1; j < sides - 1; j++) end === "start" ? ix.push(0, j + 1, j) : ix.push(0, j, j + 1);
     const cap = geometry(p, u, ix); cap.computeVertexNormals(); out.push(cap);
   }
   return out;
@@ -305,25 +358,31 @@ function quad(corners, uvs) {
   return g;
 }
 
-// A box. `long` is the axis the slab runs along; its two broad faces use the arm top spot, the others the arm side spot.
-function slab(x0, x1, y0, y1, z0, z1, long) {
-  const g = new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0);
-  g.translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
-  const p = g.attributes.position, uv = g.attributes.uv;
-  const broad = long === "z" ? [2, 3] : [4, 5];   // BoxGeometry faces: +x, -x, +y, -y, +z, -z, four corners each
-  for (let f = 0; f < 6; f++) for (let c = 0; c < 4; c++) {
-    const i = f * 4 + c, rect = broad.includes(f) ? UV.armTop : UV.armSide;
-    const u = uv.getX(i), v = uv.getY(i);
-    const along = long === "z" ? (p.getZ(i) - z0) / (z1 - z0) : (p.getY(i) - y0) / (y1 - y0);
-    const across = broad.includes(f) ? (p.getX(i) - x0) / (x1 - x0) : (f < 2 ? (long === "z" ? v : u) : v);
-    uv.setXY(i, rect[0] + (rect[2] - rect[0]) * along, rect[1] + (rect[3] - rect[1]) * across);
-  }
-  return g;
+// A box in the side plane: across x from x0 to x1, along `dir` from s0 to s1 and along `up` from h0 to h1, both from `origin` ([z, y]).
+// Its two broad faces (±up) use the `top` spot, the rest the `side` spot. Each face is turned to face out.
+function obox(x0, x1, origin, dir, up, s0, s1, h0, h1, top, side) {
+  const P = (x, s, h) => at3(add2(origin, add2(mul2(dir, s), mul2(up, h))), x);
+  const c = P((x0 + x1) / 2, (s0 + s1) / 2, (h0 + h1) / 2);
+  const map = (rect, a, b) => [rect[0] + (rect[2] - rect[0]) * a, rect[1] + (rect[3] - rect[1]) * b];
+  const faces = [];
+  const face = (corners, rect, ab) => {
+    const n = corners[1].clone().sub(corners[0]).cross(corners[2].clone().sub(corners[0]));
+    const mid = corners.reduce((a, p) => a.add(p), V(0, 0, 0)).multiplyScalar(0.25);
+    let cs = corners, uvs = ab.map(([a, b]) => map(rect, a, b));
+    if (n.dot(mid.sub(c)) < 0) { cs = [...cs].reverse(); uvs = [...uvs].reverse(); }
+    faces.push(quad(cs, uvs));
+  };
+  const sq = [[0, 0], [1, 0], [1, 1], [0, 1]];
+  for (const h of [h0, h1]) face([P(x0, s0, h), P(x0, s1, h), P(x1, s1, h), P(x1, s0, h)], top, [[0, 0], [1, 0], [1, 1], [0, 1]]);
+  for (const x of [x0, x1]) face([P(x, s0, h0), P(x, s1, h0), P(x, s1, h1), P(x, s0, h1)], side, sq);
+  for (const s of [s0, s1]) face([P(x0, s, h0), P(x1, s, h0), P(x1, s, h1), P(x0, s, h1)], side, sq.map(([a, b]) => [a * 0.1, b]));
+  return merge(faces);
 }
 
 function merge(geos) {
   const pos = [], nor = [], uv = [], idx = [];
   for (const g of geos) {
+    if (!g.attributes.normal) g.computeVertexNormals();
     const base = pos.length / 3;
     pos.push(...g.attributes.position.array); nor.push(...g.attributes.normal.array); uv.push(...g.attributes.uv.array);
     idx.push(...Array.from(g.index.array, (i) => i + base));
@@ -335,136 +394,112 @@ function merge(geos) {
 
 // ---------- Texture ----------
 
-// guess 19: the rivets are too small for the mesh (shared lists' thin-part limit), so each is a dot printed on its tube.
-function rivets(o, bend, riser) {
-  const d = (p, q) => p.distanceTo(q);
-  const legF = d(o.A, o.B) - riser, legB = d(o.C, o.D) - riser;
-  return {
-    "front legs": [(d(o.A, o.S1) - riser) / legF, 0.985],
-    "back legs": [(d(o.C, o.S2) - riser) / legB, 0.985],
-    "seat frame": [0.008, 0.992],
-    "back frame": [0.008, 0.992],
-  };
-}
-
-function paint(ctx, n, { design, down, seatAcross, backAcross, seatLen, backLen, marks, o, bend }) {
-  // guess 23: tint colors are placeholders. Down straps alternate green and yellow, cross straps are off-white.
-  const tint = { frame: "#c3c7ca", down: ["#2f6e52", "#d8b13c"], across: "#e9e5d8", arms: { plastic: "#2f5f7a", wood: "#8c6b46", "aluminum strip": "#a9adb1" } };
+function paint(ctx, n, { tint, design, prints, seatDown_, backDown_, seatAcross, backAcross, seat, back }) {
   const px = (rect) => [rect[0] * n, rect[1] * n, (rect[2] - rect[0]) * n, (rect[3] - rect[1]) * n];
-  const fill = (color, rect, grow = 5) => { const [x, y, w, h] = px(rect); ctx.fillStyle = color; ctx.fillRect(x - grow, y - grow, w + 2 * grow, h + 2 * grow); };
-  for (const k of ["front legs", "back legs", "seat frame", "back frame", "front brace", "back brace"]) fill(tint.frame, UV[k]);
-  fill(tint.arms[design], UV.armTop); fill(tint.arms[design], UV.armSide);
-  if (design === "wood") { ctx.strokeStyle = "#6a4d30"; ctx.lineWidth = 1.5; for (const rect of [UV.armTop, UV.armSide]) { const [x, y, w, h] = px(rect); for (let i = 1; i < 6; i++) { ctx.beginPath(); ctx.moveTo(x, y + (h * i) / 6); ctx.bezierCurveTo(x + w * 0.3, y + (h * i) / 6 + 4, x + w * 0.7, y + (h * i) / 6 - 4, x + w, y + (h * i) / 6); ctx.stroke(); } } }
+  const fill = (color, rect, grow = 3) => { const [x, y, w, h] = px(rect); ctx.fillStyle = color; ctx.fillRect(x - grow, y - grow, w + 2 * grow, h + 2 * grow); };
+  for (const k of ["front legs", "back legs", "seat frame", "back frame", "front brace", "back brace", "seat back tube", "back foot tube", "armTop", "armSide"]) fill(tint.frame, UV[k]);
+  fill(tint.cap, UV.capTop); fill(tint.cap, UV.capSide);
+  if (/wood/.test(design)) { ctx.strokeStyle = "#6a4d30"; ctx.lineWidth = 1.5; for (const rect of [UV.capTop, UV.capSide]) { const [x, y, w, h] = px(rect); for (let i = 1; i < 6; i++) { ctx.beginPath(); ctx.moveTo(x, y + (h * i) / 6); ctx.bezierCurveTo(x + w * 0.3, y + (h * i) / 6 + 4, x + w * 0.7, y + (h * i) / 6 - 4, x + w, y + (h * i) / 6); ctx.stroke(); } } }
   fill("#33363a", UV.broken);
 
-  // Strap wraps: "wrapped round the tubes". Each strap's color is printed round the tube it wraps.
-  const wrap = (part, from, to, color) => { const [x, y, w, h] = px(UV[part]); ctx.fillStyle = color; ctx.fillRect(x + w * Math.max(0, from), y, w * (Math.min(1, to) - Math.max(0, from)), h); };
-  for (const [part, across, root, tip] of [["seat frame", seatAcross, o.S2, o.S1], ["back frame", backAcross, o.S2, o.T]]) {
-    const side = root.distanceTo(tip) - bend, corner = Math.hypot(bend, bend), bar = 2 * (down.span / 2 + o.r - bend);
-    const total = 2 * side + 2 * corner + bar;
-    for (let j = 0; j < across.n; j++) {
-      const s0 = j * across.pitch + across.gap / 2, s1 = s0 + across.width;
-      if (s0 >= side) continue;
-      wrap(part, s0 / total, Math.min(s1, side) / total, tint.across);
-      wrap(part, 1 - Math.min(s1, side) / total, 1 - s0 / total, tint.across);
-    }
-    for (let i = 0; i < down.n; i++) {
-      const x0 = -down.span / 2 + i * down.pitch + down.gap / 2, x1 = x0 + down.width, lim = bar / 2;
-      const a = Math.max(-lim, x0), b = Math.min(lim, x1);
-      if (b > a) wrap(part, (side + corner + lim + a) / total, (side + corner + lim + b) / total, tint.down[i % 2]);
-    }
+  // Strap wraps, "wrapped round their tubes": each strap's color printed round the tube, with its stripe
+  for (const [part, u0, u1, kind] of prints.wraps) {
+    const [x, y, w, h] = px(UV[part]), a = Math.max(0, u0), b = Math.min(1, u1);
+    if (b <= a) continue;
+    ctx.fillStyle = kind === "down" ? tint.down : tint.across; ctx.fillRect(x + w * a, y, w * (b - a), h);
+    ctx.fillStyle = tint.stripe; ctx.fillRect(x + w * (a + (b - a) * 0.4), y, w * (b - a) * 0.2, h);
   }
-  for (const [part, list] of Object.entries(marks)) { const [x, y, w, h] = px(UV[part]); ctx.fillStyle = "#64686c"; for (const u of list) for (const v of [0, 0.5, 1]) { ctx.beginPath(); ctx.arc(x + w * u, y + h * v, 5, 0, 7); ctx.fill(); } }
+  for (const [part, u] of prints.dots) { const [x, y, w, h] = px(UV[part]); ctx.fillStyle = "#64686c"; for (const v of [0, 0.5, 1]) { ctx.beginPath(); ctx.arc(x + w * u, y + h * v, 4, 0, 7); ctx.fill(); } }
 
-  // The woven panels: transparent where no strap lies, checked where they cross
-  for (const [rect, len, across] of [[UV.seat, seatLen, seatAcross], [UV.back, backLen, backAcross]]) {
-    const [x, y, w, h] = px(rect), sx = w / down.span, sy = h / len;
-    ctx.clearRect(x - 5, y - 5, w + 10, h + 10);
+  // The woven panels: transparent where no strap lies, checked where they cross. guess 23: each strap's stripe is a fifth of its width, down its middle.
+  for (const [rect, P, down, across] of [[UV.seat, seat, seatDown_, seatAcross], [UV.back, back, backDown_, backAcross]]) {
+    const [x, y, w, h] = px(rect), sx = w / down.span, sy = h / P.len;
+    ctx.clearRect(x - 3, y - 3, w + 6, h + 6);
     const box = (color, mx, my, mw, mh) => { ctx.fillStyle = color; ctx.fillRect(x + mx * sx, y + my * sy, mw * sx, mh * sy); };
-    for (let j = 0; j < across.n; j++) box(tint.across, 0, j * across.pitch + across.gap / 2, down.span, across.width);
-    for (let i = 0; i < down.n; i++) box(tint.down[i % 2], i * down.pitch + down.gap / 2, 0, down.width, len);
+    const acrossStrap = (j, mx, mw) => { const my = j * across.pitch + across.gap / 2; box(tint.across, mx, my, mw, across.width); box(tint.stripe, mx, my + across.width * 0.4, mw, across.width * 0.2); };
+    const downStrap = (i, my, mh) => { const mx = i * down.pitch + down.gap / 2; box(tint.down, mx, my, down.width, mh); box(tint.stripe, mx + down.width * 0.4, my, down.width * 0.2, mh); };
+    for (let j = 0; j < across.n; j++) acrossStrap(j, 0, down.span);
+    for (let i = 0; i < down.n; i++) downStrap(i, 0, P.len);
     for (let i = 0; i < down.n; i++) for (let j = 0; j < across.n; j++) {
       const mx = i * down.pitch + down.gap / 2, my = j * across.pitch + across.gap / 2;
-      if ((i + j) % 2) { box(tint.across, mx - down.gap / 2, my, down.pitch, across.width); box("rgba(0,0,0,0.28)", mx - down.gap / 2, my, down.pitch, 3); box("rgba(0,0,0,0.28)", mx - down.gap / 2, my + across.width - 3, down.pitch, 3); }
+      if ((i + j) % 2) { acrossStrap(j, mx - down.gap / 2, down.pitch); box("rgba(0,0,0,0.28)", mx - down.gap / 2, my, down.pitch, 3); box("rgba(0,0,0,0.28)", mx - down.gap / 2, my + across.width - 3, down.pitch, 3); }
       else { box("rgba(0,0,0,0.28)", mx, my, 3, across.width); box("rgba(0,0,0,0.28)", mx + down.width - 3, my, 3, across.width); }
     }
-    // cut the corner holes between neighboring straps back out
     for (let i = 0; i <= down.n; i++) for (let j = 0; j <= across.n; j++) ctx.clearRect(x + (i * down.pitch - down.gap / 2) * sx, y + (j * across.pitch - across.gap / 2) * sy, down.gap * sx, across.gap * sy);
   }
 }
 
 // Roughness in green, metalness in blue, on the same layout
 function paintRM(ctx, n, design) {
-  const set = (rect, rough, metal) => { ctx.fillStyle = `rgb(0,${Math.round(rough * 255)},${Math.round(metal * 255)})`; ctx.fillRect(rect[0] * n - 5, rect[1] * n - 5, (rect[2] - rect[0]) * n + 10, (rect[3] - rect[1]) * n + 10); };
-  set([0, 0, 1, 0.4], 0.42, 0.8);
-  const arms = { plastic: [0.55, 0], wood: [0.8, 0], "aluminum strip": [0.42, 0.8] }[design];
-  set(UV.armTop, ...arms); set(UV.armSide, ...arms); set(UV.broken, 0.9, 0.2);
+  const set = (rect, rough, metal) => { ctx.fillStyle = `rgb(0,${Math.round(rough * 255)},${Math.round(metal * 255)})`; ctx.fillRect(rect[0] * n - 3, rect[1] * n - 3, (rect[2] - rect[0]) * n + 6, (rect[3] - rect[1]) * n + 6); };
+  set([0, 0, 1, 0.5], 0.42, 0.8);
+  const cap = /wood/.test(design) ? [0.8, 0] : [0.55, 0];
+  set(UV.capTop, ...cap); set(UV.capSide, ...cap); set(UV.broken, 0.9, 0.2);
 }
 
 // ---------- Measuring ----------
 
-// Measures the sizes the spec names, from the mesh. Strap width is printed, so it comes from the print.
+// Measures the sizes the spec names, from the mesh. Strap width is printed, so it comes from the print. The two angles and the front
+// pivot's place are read from the build's own paths (a pivot is a point inside two tubes, not a face).
 export function measure(model) {
-  const { group, state } = model;
-  const mm = (name) => {
+  const { group, state, lines: L } = model;
+  const mm = (test) => {
     const seen = new Map();
-    for (const p of points(group, name && ((m) => m.name === name))) seen.set(`${p.x.toFixed(6)},${p.y.toFixed(6)},${p.z.toFixed(6)}`, V(p.x * 1000, p.y * 1000, p.z * 1000));
+    for (const p of points(group, test)) seen.set(`${p.x.toFixed(6)},${p.y.toFixed(6)},${p.z.toFixed(6)}`, V(p.x * 1000, p.y * 1000, p.z * 1000));
     return [...seen.values()];
   };
+  const named = (name) => mm((m) => m.name === name);
   const span = (P, k) => Math.max(...P.map((p) => p[k])) - Math.min(...P.map((p) => p[k]));
-  const mean = (P) => P.reduce((a, p) => a.add(p), V(0, 0, 0)).divideScalar(P.length);
-  const all = mm(null), seat = mm("seat frame"), back = mm("back frame");
-  const tube = span(mm("front legs").filter((p) => p.x > 0), "x");
+  const along = (P, d) => Math.max(...P.map((p) => p.z * d[0] + p.y * d[1]));
+  const all = mm(null), seat = named("seat frame"), back = named("back frame");
   const out = {};
-  const W = span(seat, "x");
-  out["seat width"] = { value: W, part: "seat frame" };
-  out.tube = { value: tube, part: "front legs" };
+  out["seat width"] = { value: span(seat, "x"), part: "seat frame" };
+  out.tube = { value: span(named("front legs").filter((p) => p.x > 0), "x"), part: "front legs" };
   out["webbing width"] = { value: model.strapMM, part: "printed" };
-  // back height: from the back frame's feet to the top of its top tube, along the frame
-  const feet = mean(back.filter((p) => p.y < Math.min(...back.map((q) => q.y)) + tube));
-  const topBar = mean(back.filter((p) => p.y > Math.max(...back.map((q) => q.y)) - 4 * tube && Math.abs(p.x) < W / 2 - 1.6 * tube));
-  const u = topBar.clone().sub(feet).setX(0).normalize();
-  out["back height"] = { value: Math.max(...back.map((p) => p.clone().sub(feet).dot(u))), part: "back frame" };
+  out["arm rest width"] = { value: span(named("arm rests").filter((p) => p.x > 0), "x"), part: "arm rests" };
+  if (model.capped) { const c = named("arm cap right"); out["arm cap thickness"] = { value: Math.max(...c.map((p) => p.z * L.armUp[0] + p.y * L.armUp[1])) - Math.min(...c.map((p) => p.z * L.armUp[0] + p.y * L.armUp[1])), part: "arm cap" }; }
+  const pAlong = (d) => L.P[0] * d[0] + L.P[1] * d[1];
+  out["seat depth"] = { value: along(seat, L.seatDir) - pAlong(L.seatDir), part: "seat frame, front to the back pivot" };
+  out["back length"] = { value: along(back, L.backDir) - pAlong(L.backDir), part: "back frame, back pivot to top" };
+  out["front pivot"] = { value: along(seat, L.seatDir) - (L.F[0] * L.seatDir[0] + L.F[1] * L.seatDir[1]), part: "seat frame's front, to the path's front pivot" };
   if (state === "folded flat") {
     out["folded height"] = { value: Math.max(...all.map((p) => p.y)), part: "whole" };
     out["folded thickness"] = { value: span(all, "z"), part: "whole" };
   } else {
     out["seat height"] = { value: Math.max(...seat.map((p) => p.y)), part: "seat frame" };
-    const end = mean(seat.filter((p) => p.z < Math.min(...seat.map((q) => q.z)) + tube / 2));
-    out["seat depth"] = { value: Math.max(...seat.map((p) => p.z)) - end.z, part: "seat frame" };
-    out.height = { value: Math.max(...all.map((p) => p.y)), part: "whole" };
-    out.depth = { value: span(all, "z"), part: "whole" };
-    out["footprint, base braces front to back"] = { value: +span([...mm("front brace"), ...mm("back brace")], "z").toFixed(1) };
-    out["back lean from upright, degrees"] = { value: +model.lean.toFixed(1) };
-    out["arm rest top"] = { value: +model.armTop.toFixed(1) };
+    out["seat slope"] = { value: deg(Math.atan2(L.seatDir[1], L.seatDir[0])), part: "path" };
+    out["back lean"] = { value: deg(Math.asin(-L.backDir[0])), part: "path" };
+    out["open height, follows"] = { value: +Math.max(...all.map((p) => p.y)).toFixed(1) };
+    out["open depth, follows"] = { value: +span(all, "z").toFixed(1) };
+    out["base braces front to back"] = { value: +span([...named("front brace"), ...named("back brace")], "z").toFixed(1) };
+    out["back leg from upright, degrees"] = { value: +model.open.lean.toFixed(1) };
+    out["front leg from upright, degrees"] = { value: +model.open.frontLeg.toFixed(1) };
+    out["arm top"] = { value: +model.open.armTop.toFixed(1) };
   }
   out["outside width"] = { value: +span(all, "x").toFixed(1) };
   out.arms = { value: model.design };
-  out["straps: front to back, across the seat, across the back"] = { value: `${model.counts.down}, ${model.counts.seatAcross}, ${model.counts.backAcross}` };
+  out.straps = { value: `seat ${model.counts.seat}; back ${model.counts.back}` };
   return out;
 }
 
 // Checks one corner of the ranges for parts that can't fit together. Used by the range test.
-export function fits(spec, picks) {
-  const { sizes: s } = resolve(spec.facts, null, picks);
-  const armT = armThickness("plastic", s.tube);
-  const o = solve(s, armT);
-  if (!o.A) return o.problems;
+export function fits(spec, sizes) {
+  const { sizes: s } = resolve(spec.facts, null, sizes);
+  const o = solve(s);
+  if (!o.P) return o.problems;
   const problems = [...o.problems];
-  const f = folded(o, s);
-  const tallest = Math.max(f.T.y + f.r, f.S1.y + f.r, f.B.y + armT, f.D.y + armT);
-  if (tallest > s["folded height"] + 1) problems.push(`folds ${Math.round(tallest - s["folded height"])} mm taller than the folded height`);
-  if (tallest < s["folded height"] - 1) problems.push(`folds ${Math.round(s["folded height"] - tallest)} mm shorter than the folded height`);
-  if (s["folded thickness"] - 4 * s.tube * Math.sin(Math.PI / 3) < armT) problems.push("no room for the arm rests between the two folded layers of tube");
-  if (f.B.y + f.r - f.armLen < 0) problems.push("the folded arm rest reaches below the ground");
-  if (o.theta > rad(45)) problems.push(`the back has to lean ${Math.round(deg(o.theta))} degrees from upright to be that low`);
+  const f = fold(o), top = s["folded height"];
+  if (f.S1[1] + o.r >= top) problems.push("folded, the seat's front stands as high as the back frame's top");
+  if (f.D[1] + o.front >= top) problems.push(`folded, the arm rest's front end stands ${Math.round(f.D[1] + o.front - top)} mm above the back frame's top`);
+  if (f.KA[1] - o.r < 0) problems.push("folded, the front brace reaches below the ground");
+  if (o.F[0] + o.r > o.S1[0]) problems.push("the front pivot is past the seat's front tube");
   return problems;
 }
 
-// Named parts, by the layout's lines and the part phrases. Both seat and back webbing are the webbing.
+// Named parts, by the layout's lines and the part phrases. Both braces are the base braces; both panels are the webbing.
 const PART_OF = (n) => {
-  if (n === "front brace" || n === "back brace") return ["base brace", n];
-  if (n === "arm rests") return "arm rest";
+  if (n === "front brace" || n === "back brace") return ["base braces", n];
+  if (n.startsWith("arm cap")) return ["arm cap", n];   // guess 27: the loose part's own words, numbered
   if (/webbing$/.test(n)) return "webbing";
   return n;
 };

@@ -139,3 +139,42 @@ How each answer landed:
 4. **Printed fixed details.** The map gives markers only to pieces a step moves. The builds also gave them to details the spec prints, so a click can find those too. The map could say so.
 
 Each probe's report lists its own spec findings.
+
+## After the six rule answers (2026-12-06)
+
+The owner agreed six more answers (spec commit 3295638). The bottle was rerun, and six probes were re-probed on their current drafts: the cardboard box, filled trash bag, sandbag, lawn chair, hand truck and shopping cart.
+
+**What changed in the tools:**
+- **Going up skips a step that would pass the top.** Each build takes `skip`, a list of up steps to leave out, and passes it to `detailAt(ladder, step, skip)`. `triangleSteps` builds each up step with the earlier skipped ones left out. A step over the top is marked `skipped` and the next ones are still tried. The steps check leaves skipped steps out of its order test, and `stepFor` never picks one.
+- The browser builds a step with `{ step, skip }` from the step's own entry.
+
+**The ladders now,** first variant and state (as built is bold):
+
+| Probe | Range | Down | As built | Up |
+|---|---|---|---|---|
+| Beer bottle | 175 to 525 | 340, 408 | **432** | 576 *skipped*, 456, 504 |
+| Filled trash bag | 300 to 1500 | 304, 352 | **416** | 480, 544 |
+| Sandbag | 300 to 1500 | 200 *under*, 256 *under* | **324** | 388, 452 |
+| Lawn chair | 300 to 1500 | 412, 508 | **604** | 1180, 1564 *skipped* |
+| Cardboard box | 300 to 1500 | none | **60** *under* | none |
+| Hand truck | 300 to 1500 | 560, 656, 752, 824 | **824** | 984, 1240, 1336 |
+| Shopping cart | 300 to 1500 | 926, 1118, 1382 | **1382** | 1510 *skipped*, 1622 *skipped* |
+
+How the answers landed:
+
+| Answer | In the builds |
+|---|---|
+| Skip a step over the top, try the smaller ones | The bottle's step to 16 sides is skipped; its foot and shoulder steps are back in range. The opened bottle skips all three. |
+| Rule 5 a step at a time: four, two, one bevel, hard | The hand truck's tire shoulders: two pieces as built, down to one bevel and hard, up to four. The cart's caster bevel goes hard. The bags, box and lawn chair have no rounded edges. The range and fridge take it with their next re-probe. |
+| A must-have wheel is a main round part (earlier answer) | The hand truck's and cart's casters go up and down with the wheels under rule 6; the old rule 3 step is gone |
+| A closure follows its object's side count | The bottle's cap, foil and wax step with the bottle from 10 to 12. The wax at 16 sides would be 112, over a closure's 100, but the step to 16 is always skipped. |
+| Printed fixed details get markers | Already built. The lawn chair's pivots and the box's handle holes, tape and glued strip are markers. |
+| Small objects are built at 12 | The bottle's guess 33 is settled. The drink can and paint can settle theirs at their next re-probe. |
+
+**What this round found for the rule:**
+1. **The box has no ladder and sits far under its floor** (60 shut, 94 open, 112 flat, against 300). Nothing in the rule adds triangles to a flat sheet. The shared lists call the floor a guide; the tool still fails it.
+2. **A soft lump's rounded edges:** rule 5 or rule 6? The sandbag's pillow edges are its girth, so the probe stepped them under rule 6.
+3. **Thin tubes going up.** The lawn chair takes rule 3 (small round parts back to 12) for its 8-sided tubes. That one step doubles the chair to 1180, still in range, and the five-piece bends after it are skipped. Alone they would be 796, which fits. Skipping keeps the order, but loses a step that fits alone.
+4. **The sandbag starts under its floor going down.** Both down steps are under 300; the folded-under sandbag is 256 as built.
+5. **A cart built near the top can't go up.** The shopping cart is 1382 as built, and both up steps pass 1500, so it can only go down. The convertible hand truck (1212) loses its last two up steps the same way.
+6. **A spun strip can land on new texels at a new side count.** The hand truck's caster faces had to move to the hub's round print so step +1 used no new texel.

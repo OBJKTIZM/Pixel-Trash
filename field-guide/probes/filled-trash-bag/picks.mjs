@@ -106,25 +106,26 @@ try {
   const middle = (w, h) => ({ x: (1920 - w) / 2, y: (1080 - h) / 2, width: w, height: h });
   const J = JSON.stringify;
 
-  const lumps = [["full and round", { lump: "full and round" }], ["press out", { lump: "press out" }], ["press out + corner", { lump: "press out", corner: true }], ["slump", { lump: "slump" }], ["overstuff", { lump: "overstuff" }]];
-  const closures = [["flaps knotted", {}], ["drawstring bow", { closure: "drawstring tied in a bow" }], ["twist tie", { closure: "twist tie" }], ["white film, drawstring", { closure: "drawstring tied in a bow", film: "#aeb0aa" }], ["white film, open", { state: "open", film: "#aeb0aa" }]];
+  const lumps = [["full and round", { lump: "full and round" }], ["press out", { lump: "press out" }], ["press out + corner", { lump: "press out", switches: { "corner pressing out": true } }], ["slump", { lump: "slump" }], ["overstuff", { lump: "overstuff" }]];
+  const closures = [["drawstring bow", {}], ["knotted", { closure: "knotted" }], ["twist tie", { closure: "twist tie" }], ["white film, drawstring", { film: "#c9cbc6" }], ["white film, open", { state: "open", film: "#c9cbc6" }]];
   const damage = [["whole", {}], ["torn", { damage: "torn" }], ["flattened", { damage: "flattened" }], ["melted", { damage: "melted" }], ["open, flattened", { state: "open", damage: "flattened" }]];
 
   await shot("picks-lumps", `extra.row(${J(lumps)})`, middle(1920, 700));
   await shot("picks-closures", `extra.row(${J(closures)})`, middle(1920, 700));
   await shot("damage-all", `extra.row(${J(damage)})`, middle(1920, 700));
   await shot("near-open", `extra.one({ state: "open" })`, middle(480, 360));
-  await shot("near-open-shallow", `extra.one({ state: "open", dip: 0.28 })`, middle(480, 360));
-  await shot("near-drawstring", `extra.one({ closure: "drawstring tied in a bow" })`, middle(480, 360));
+  await shot("near-open-deep", `extra.one({ state: "open", dip: 0.58 })`, middle(480, 360));
+  await shot("near-knotted", `extra.one({ closure: "knotted" })`, middle(480, 360));
   await shot("near-twist-tie", `extra.one({ closure: "twist tie" })`, middle(480, 360));
-  await shot("close-drawstring", `extra.one({ closure: "drawstring tied in a bow" }, { distance: 0.9 })`, middle(900, 700));
-  await shot("far-drawstring-white", `extra.one({ closure: "drawstring tied in a bow", film: "#aeb0aa" }, { distance: 10 })`, middle(160, 120));
+  await shot("close-drawstring", `extra.one({}, { distance: 0.9 })`, middle(900, 700));
+  await shot("close-open", `extra.one({ state: "open" }, { distance: 0.9 })`, middle(900, 700));
+  await shot("far-drawstring-white", `extra.one({ film: "#c9cbc6" }, { distance: 10 })`, middle(160, 120));
 
   const results = { lumps: {}, closures: {}, damage: {}, mouth: {} };
   for (const [n, o] of lumps) results.lumps[n] = await c.ev(`extra.numbers(${J(o)})`);
   for (const [n, o] of closures) results.closures[n] = await c.ev(`extra.numbers(${J(o)})`);
   for (const [n, o] of damage) results.damage[n] = await c.ev(`extra.numbers(${J(o)})`);
-  for (const [n, o, view] of [["black, 2 m, hero", {}, {}], ["black, 2 m, tilt 60", {}, { tilt: 60 }], ["black, 10 m, hero", {}, { distance: 10 }], ["white, 2 m, hero", { film: "#aeb0aa" }, {}], ["black, 2 m, hero, shallow mouth", { dip: 0.28 }, {}], ["black, 10 m, tilt 60, shallow mouth", { dip: 0.28 }, { distance: 10, tilt: 60 }]])
+  for (const [n, o, view] of [["black, 2 m, hero", {}, {}], ["black, 2 m, tilt 60", {}, { tilt: 60 }], ["black, 10 m, hero", {}, { distance: 10 }], ["white, 2 m, hero", { film: "#c9cbc6" }, {}], ["black, 2 m, hero, the first round's deep mouth", { dip: 0.58 }, {}]])
     results.mouth[n] = await c.ev(`extra.mouth(${J(o)}, ${J(view)})`);
 
   const normal = await c.ev(`extra.make({}).normalCanvas.toDataURL("image/png")`);

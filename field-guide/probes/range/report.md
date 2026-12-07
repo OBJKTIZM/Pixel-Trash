@@ -7,6 +7,7 @@
 - **Evidence:** `results.json`, `shots/`. To redo: `node field-guide/probes/tools/run.mjs range`, then `node field-guide/probes/range/views.mjs` for the spaced sheet, the picks, the clock, the door angles and the damage shots.
 - **Pages read** beyond the spec, shared lists and map (parts 3 and 6): the [panel box](../../../library/docs/recipes/panel-box.md) recipe page (the spec's recipe line, a source since 2026-12-04) and the [template](../../../library/docs/specs/template.md). The recipe settles most of the first round's guesses 3 to 15.
 - **First round:** [report-1.md](report-1.md), on draft 0.2. Its screenshots are in git history.
+- **Rerun** later on 2026-12-06, on the same draft and the six rule answers' tools (going up, a step over the top is skipped). No step was over, so nothing changed.
 
 ## Result
 

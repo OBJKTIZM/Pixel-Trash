@@ -1,9 +1,9 @@
 {
   "spec": "library/docs/specs/lawn-chair.md",
-  "status": "draft 0.2, 2026-12-04",
-  "read": "2026-12-04",
-  "head": "164d0af",
-  "specCommit": "55b9e32",
+  "status": "draft 0.3, 2026-12-05",
+  "read": "2026-12-07",
+  "head": "44fd547",
+  "specCommit": "f19dff8",
   "specSaved": true,
   "sharedSaved": {
     "library/docs/shared-lists.md": true,
@@ -13,15 +13,15 @@
   "classes": {
     "classic": {
       "class": "medium",
-      "longest": 786
+      "longest": 545
     },
     "wide": {
       "class": "medium",
-      "longest": 786
+      "longest": 545
     },
     "low beach": {
       "class": "medium",
-      "longest": 672
+      "longest": 545
     }
   },
   "shared": {
@@ -51,13 +51,14 @@
         ],
         "texture": 512,
         "sides": [
-          12
+          10,
+          16
         ],
         "judgedAt": 0.6,
         "text": {
           "tris": "100 to 300",
           "tex": "512",
-          "sides": "12",
+          "sides": "10 to 16",
           "judged": "Arm's length, 0.6 m"
         }
       },
@@ -115,12 +116,12 @@
       "tilt": 30
     },
     "damageFactor": 2,
-    "glassFactor": 1.5
+    "glassFactor": 1.75
   },
   "facts": {
-    "format": 5,
+    "format": 7,
     "name": "Lawn chair",
-    "status": "draft 0.2, 2026-12-04",
+    "status": "draft 0.3, 2026-12-05",
     "reference": "lawn-chair-reference.md",
     "also called": [
       "folding lawn chair",
@@ -171,11 +172,11 @@
         "rolls on": "nothing"
       },
       "sizes": {
-        "seat height": {
-          "anchor": 394,
+        "seat depth": {
+          "anchor": 419,
           "range": [
-            230,
-            430
+            380,
+            460
           ]
         },
         "seat width": {
@@ -185,42 +186,46 @@
             540
           ]
         },
-        "seat depth": {
-          "anchor": 419,
-          "range": [
-            380,
-            460
-          ]
+        "seat height": {
+          "ratio": 0.94,
+          "of": "seat depth"
         },
-        "back height": {
-          "anchor": 546,
-          "range": [
-            480,
-            650
-          ]
-        },
-        "height": {
-          "ratio": 1.44,
-          "of": "back height"
-        },
-        "depth": {
-          "ratio": 1.27,
+        "back length": {
+          "ratio": 1.3,
           "of": "seat depth"
         },
         "folded height": {
-          "anchor": 813,
-          "range": [
-            600,
-            900
-          ],
+          "ratio": 1.94,
+          "of": "seat depth",
           "outline": false
         },
-        "folded thickness": {
-          "anchor": 71,
+        "front pivot": {
+          "ratio": 0.21,
+          "of": "seat depth"
+        },
+        "seat slope": {
+          "anchor": 20,
+          "unit": "degrees"
+        },
+        "back lean": {
+          "anchor": 22,
           "range": [
-            50,
-            100
-          ]
+            15,
+            30
+          ],
+          "unit": "degrees"
+        },
+        "folded thickness": {
+          "ratio": 2.8,
+          "of": "tube"
+        },
+        "arm rest width": {
+          "ratio": 3,
+          "of": "tube"
+        },
+        "arm cap thickness": {
+          "ratio": 0.5,
+          "of": "tube"
         },
         "tube": {
           "anchor": 25,
@@ -238,20 +243,23 @@
         }
       },
       "loose parts": [
-        "arm rest, along the top of each side frame, from the front leg to the back"
+        "arm cap, a molded plastic cap or a wood slat screwed on top of each arm rest, by the arms pick"
       ],
       "fixed details": [
-        "webbing, straps woven over and under, side by side across the seat frame and the back frame, wrapped round the tubes and screwed underneath",
-        "pivots, riveted where the legs, seat frame and back frame of each side meet",
-        "base braces, a U-shaped tube across the front legs and another across the back legs, resting on the ground"
+        "arm rests, a flat aluminum strip along the top of each side, part of the frame",
+        "webbing, straps woven over and under across the seat frame and the back frame, wrapped round their tubes and screwed underneath",
+        "pivots, riveted, as the pivots line says",
+        "base braces, a U-shaped tube across the front legs' feet and another across the back legs' feet, resting on the ground"
       ],
       "layout": {
-        "front legs": "one each side, from the front base brace up to the front end of the arm rest",
-        "back legs": "one each side, from the back base brace up and forward to the middle of the arm rest",
-        "seat frame": "a U of tube, open at the back, its sides from the middle of the front legs back to the middle of the back legs, sloping down a little toward the back",
-        "back frame": "an upside-down U, its feet at the back of the seat frame, rising and leaning back past the back end of the arm rests",
-        "pivots": "arm rest to front leg, back leg and back frame; seat frame to front leg; seat frame, back frame and back leg together at the back of the seat",
-        "folding": "each side folds in its own plane, so the width stays; the seat swings up against the back and the front legs close onto the back legs, into one flat bundle"
+        "seat frame": "a loop of tube, its front tube across at the seat height, its sides sloping down toward the back by the seat slope to the back pivots, its back tube hung under them just ahead of the pivots",
+        "front legs": "one each side, straight, from the front base brace up through the seat side at the front pivot to the arm rest's front end; above the seat as long as the arm rest between its two pivots",
+        "back legs": "one each side, straight, from the back base brace up and forward through the back pivot to its pivot under the arm rest; above the back pivot as long as the seat between its two pivots; below it as long as the folded height less the back length, which sets its lean",
+        "arm rests": "level, from the front leg's top back past the back leg's top to the back frame",
+        "back frame": "an upside-down U with a tube across its foot on its back face, its feet on the back pivots, leaning back by the back lean until it rests on a stop at the arm rest's back end; not pinned to the arm rest",
+        "across": "from outside in on each side, front leg, seat frame, back leg, back frame; the arm rest lies on the front and back legs",
+        "pivots": "front leg to arm rest; back leg to arm rest; front leg to seat side; seat side, back leg and back frame together at the back pivot. Front leg, arm rest, back leg and seat side make a loop of four that folds; the back frame swings on its own pivot",
+        "folding": "each side folds in its own plane, so the width stays; the seat swings up on the back pivot until its front pivot meets the back leg's top, the front leg closing onto the back leg and the arm rest turning upright above them; the back frame swings up behind the seat; the bundle stands on the back brace, the back frame's top highest, the folded thickness deep"
       }
     },
     "variants": {
@@ -260,11 +268,13 @@
         "seat width": 527
       },
       "low beach": {
-        "seat height": 254,
-        "folded height": 635,
-        "height": {
-          "ratio": 1.23
-        }
+        "seat height": {
+          "ratio": 0.61
+        },
+        "folded height": {
+          "ratio": 1.52
+        },
+        "seat slope": 24
       }
     },
     "each variant": [
@@ -272,7 +282,7 @@
       "folded flat"
     ],
     "picks": {
-      "arms": "plastic, wood, or aluminum strip"
+      "arms": "plastic cap, wood slat, or bare strip"
     },
     "switches": [],
     "damage": [
@@ -282,10 +292,12 @@
       "flattened",
       "melted"
     ],
-    "tints": [
-      "webbing",
-      "arm rests"
-    ],
+    "tints": {
+      "down straps": "green or blue or brown",
+      "cross straps": "white or orange",
+      "stripes": "yellow or red or cream",
+      "arm caps": "white"
+    },
     "labels": false,
     "exceptions": {}
   }

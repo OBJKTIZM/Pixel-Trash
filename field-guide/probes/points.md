@@ -85,3 +85,12 @@ The owner agreed answers to the findings above. The bottle was rerun, and the dr
 What this round found:
 1. **A line between columns,** like the one between a side by side fridge's two doors, moves with a ranged size. The probe marks it as a point. Map part 6 names only row lines.
 2. **Variant shares with no range.** The early range's height share (1.508) and the European's (1.0) lie outside the object's range and have none of their own, so their lines can't be dragged.
+
+## After the six rule answers (2026-12-06)
+
+Six probes were re-probed on their current drafts. What changed for points and names:
+- **The named parts check takes a size's whole name.** It used to take only a size's first words, so the bags' `neck` was refused. A must-have piece that a size names keeps that size's whole name.
+- **The lawn chair** marks 16 bends and ends, all draggable. Its frame is now a kite: the front legs, back legs and seat frame cross at pivots, printed as 8 markers, so it folds flat.
+- **The hand truck** marks 23 points (29 with the convertible's caster bar), and **the shopping cart** 26: the bends and ends of every tube, strap, rim wire and gate frame. All draggable.
+- **The bags and the cardboard box** have none: a soft lump and a folded sheet name no points ("none (recipe)").
+- **Column lines drag like row lines:** the answer agrees with what the probes already built.

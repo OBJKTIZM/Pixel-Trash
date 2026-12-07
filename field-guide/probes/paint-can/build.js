@@ -47,12 +47,12 @@ function layout(s) {
   return { R, H, sw, sh, Rb, rl, ro, lb, topY, earW, earH, earD, earY };
 }
 
-function buildModel(spec, { variant, state = "sealed", damage = null, sizes = {}, picks = {}, switches: flipped = {}, step = 0 }) {
+function buildModel(spec, { variant, state = "sealed", damage = null, sizes = {}, picks = {}, switches: flipped = {}, step = 0, skip = [] }) {
   const r = resolve(spec.facts, variant, sizes, { picks, switches: flipped });
   const without = withoutOf(spec, variant);
   const s = Object.fromEntries(Object.entries(r.sizes).filter(([k]) => !without.has(k)));
   const { material, loose, fixed } = r;
-  const detail = damage ? {} : detailAt(ladder, step);   // damaged builds stay as built
+  const detail = damage ? {} : detailAt(ladder, step, skip);   // damaged builds stay as built
   const o = { ...options, ...r.picks };                   // picks given, in the spec's words
   const on = (name) => r.switches.includes(name) && (flipped[name] ?? options[name]) === true;   // a switch starts off
   const named = [];   // every place the build had to know the variant by name

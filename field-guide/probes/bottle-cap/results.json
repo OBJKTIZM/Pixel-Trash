@@ -163,6 +163,7 @@
         "steps": [
           {
             "step": -1,
+            "skip": [],
             "rule": 6,
             "what": "the cap drops from 8 sides to 6, the tiny class's lowest",
             "triangles": 60,
@@ -178,6 +179,7 @@
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
             "triangles": 80,
@@ -193,6 +195,7 @@
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 5,
             "what": "the shoulder's slant becomes a round, with a ring at its middle",
             "triangles": 96,
@@ -214,6 +217,7 @@
         "inRange": 3,
         "under": 0,
         "over": 0,
+        "skipped": [],
         "lowest": 60,
         "highest": 96,
         "asBuilt": 80,
@@ -333,6 +337,7 @@
         "steps": [
           {
             "step": -1,
+            "skip": [],
             "rule": 6,
             "what": "the cap drops from 8 sides to 6, the tiny class's lowest",
             "triangles": 60,
@@ -348,6 +353,7 @@
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
             "triangles": 80,
@@ -363,6 +369,7 @@
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 5,
             "what": "the shoulder's slant becomes a round, with a ring at its middle",
             "triangles": 96,
@@ -384,6 +391,7 @@
         "inRange": 3,
         "under": 0,
         "over": 0,
+        "skipped": [],
         "lowest": 60,
         "highest": 96,
         "asBuilt": 80,
@@ -503,6 +511,7 @@
         "steps": [
           {
             "step": -1,
+            "skip": [],
             "rule": 6,
             "what": "the cap drops from 8 sides to 6, the tiny class's lowest",
             "triangles": 60,
@@ -518,6 +527,7 @@
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
             "triangles": 80,
@@ -533,6 +543,7 @@
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 5,
             "what": "the shoulder's slant becomes a round, with a ring at its middle",
             "triangles": 96,
@@ -554,6 +565,7 @@
         "inRange": 3,
         "under": 0,
         "over": 0,
+        "skipped": [],
         "lowest": 60,
         "highest": 96,
         "asBuilt": 80,
@@ -673,6 +685,7 @@
         "steps": [
           {
             "step": -1,
+            "skip": [],
             "rule": 6,
             "what": "the cap drops from 8 sides to 6, the tiny class's lowest",
             "triangles": 60,
@@ -688,6 +701,7 @@
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
             "triangles": 80,
@@ -703,6 +717,7 @@
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 5,
             "what": "the shoulder's slant becomes a round, with a ring at its middle",
             "triangles": 96,
@@ -724,6 +739,7 @@
         "inRange": 3,
         "under": 0,
         "over": 0,
+        "skipped": [],
         "lowest": 60,
         "highest": 96,
         "asBuilt": 80,

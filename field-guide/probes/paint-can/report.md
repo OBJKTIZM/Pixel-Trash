@@ -7,6 +7,7 @@
 - **Evidence:** `results.json` (the standard run), `extra.json` (switches, finish and paint left), `shots/`. To redo: `node field-guide/probes/tools/run.mjs paint-can`, then `node field-guide/probes/paint-can/extra.mjs`.
 - **Pages read** beyond the spec, shared lists and map (parts 3 and 6): the [spun profile](../../../library/docs/recipes/spun-profile.md) recipe page and the [template](../../../library/docs/specs/template.md). The template settles the pick and switch defaults.
 - **First probe:** [report-1.md](report-1.md). Its screenshots are in git history.
+- **Rerun** later on 2026-12-06, on the same draft and the six rule answers' tools: going up, a step that would pass the top is now skipped. The quart's 440 is marked skipped instead of over. Nothing else changed.
 
 ## Result
 

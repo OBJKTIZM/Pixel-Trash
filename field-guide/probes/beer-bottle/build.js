@@ -8,12 +8,12 @@ export const brokenSpot = [0.8, 0.04, 0.86, 0.1];   // the layout's spot for bro
 export const showcase = ["longneck 12 oz", "stubby", "bomber 22 oz", "forty 40 oz", "belgian 750 ml"];   // single views of all five
 
 // Triangle steps, in the shared lists' order. The 8 outer rings are named in the spec and the label rings hold label edges, so
-// rule 2 drops none of them. Rule 1 and rule 3 would only touch the closures (cap, cork, wax), which take no steps (shared lists,
-// agreed 2026-12-06). The foot is already one bevel, between two named rings, so rule 5 can't take it to a hard edge. The labels'
+// rule 2 drops none of them. Rule 1 and rule 3 would only touch the closures (cap, cork, wax), which take no steps of their own
+// (shared lists, agreed 2026-12-06). The foot is already one bevel, between two named rings, so rule 5 can't take it to a hard edge. The labels'
 // plain backs count as inside (agreed 2026-12-06), but each has only its two edge rings, so rule 4 has none of theirs to drop.
-// Small objects take 10 to 16 sides (shared lists, agreed 2026-12-06), so rule 6 takes the bottle to 10 and, going up, to 16 in
-// one step.
-export const AS_BUILT_SIDES = 12;   // guess 33: the model as built keeps 12 sides, the count before the class had a range
+// Small objects take 10 to 16 sides and are built at 12 (shared lists, agreed 2026-12-06), so rule 6 takes the bottle to 10 and,
+// going up, to 16 in one step. 16 passes the top on every bottle, so the tool skips it and still tries the smaller steps after it.
+export const AS_BUILT_SIDES = 12;   // the shared lists: small objects are built at 12
 export const ladder = {
   down: [
     { rule: 4, what: "the inside drops its shoulder middle ring, running straight from the body's top to the neck's base", set: { innerMid: false } },
@@ -102,17 +102,17 @@ function tintsOf(facts, picks) {
   return out;
 }
 
-function buildModel(spec, { variant, state = "sealed", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {}, curves = {}, step = 0 }) {
+function buildModel(spec, { variant, state = "sealed", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {}, curves = {}, step = 0, skip = [] }) {
   const facts = spec.facts;
-  const detail = damage ? {} : detailAt(ladder, step);   // damaged builds stay as built
+  const detail = damage ? {} : detailAt(ladder, step, skip);   // damaged builds stay as built
   const r = resolve(facts, variant, picks, { picks: chosen, switches: flipped }), s = r.sizes;
   const named = [];
   const cls = spec.classes[variant]?.class ?? "small";
-  // One side count from foot to top (shared lists), 10 to 16 for a small object. A closure takes no steps (shared lists, agreed
-  // 2026-12-06), so the cap, the foil over it and the wax keep the count as built. guess 34: the cap's spec says it takes the
-  // bottle's side count so its corners meet the lip's; under a step they no longer do, by under half a mm.
+  // One side count from foot to top (shared lists), 10 to 16 for a small object. A closure follows its object's side count, so
+  // their edges meet (shared lists, agreed 2026-12-06, and the cap's spec): the cap, the foil over it and the wax take the
+  // bottle's. The cork is the exception the spec allows: it sits in the bore and takes a tiny object's 8 (guess 32).
   const [loSides, hiSides] = [spec.shared.classTable[cls].sides[0], spec.shared.classTable[cls].sides.at(-1)];
-  const sides = Math.min(Math.max(detail.sides ?? AS_BUILT_SIDES, loSides), hiSides), closureSides = AS_BUILT_SIDES;
+  const sides = Math.min(Math.max(detail.sides ?? AS_BUILT_SIDES, loSides), hiSides), closureSides = sides;
   const shoulder = r.picks.shoulder;
   if (!shoulder) named.push(`${variant}: no shoulder pick in its block`);
   const p = profile(s, shoulder ?? "rounded", curves["shoulder middle"]), w = p.w, L = LAYOUT;
@@ -239,7 +239,7 @@ function buildModel(spec, { variant, state = "sealed", damage = null, sizes: pic
   if (cap && how === "sealed" && closure === "crown cap") {
     const c = capProfile(cap, p.H, s["finish diameter"]);
     add(opaque, "cap", c.side, { rect: L.capSide }, undefined, undefined, closureSides);
-    add(opaque, "cap", [c.side.at(-1), [0, c.topY]], { polar: L.capTop }, undefined, undefined, closureSides);
+    add(opaque, "cap", [c.side.at(-1), [0, c.topY]], disc(L.capTop), undefined, undefined, closureSides);
   }
   if (cap && how === "sealed" && foil) {
     // The spec: over the top the foil is the cap's faces, and it covers the lip. guess 24: from the neck's top it runs flat out
@@ -259,7 +259,7 @@ function buildModel(spec, { variant, state = "sealed", damage = null, sizes: pic
   let waxG = null;
   if (wax) {
     // The spec: the neck's own faces pushed out by the wax thickness, down to the wax reach, with drips in the outline.
-    const rN = (y) => radiusAt(p.wall, y), cs = closureSides;   // a closure takes no steps
+    const rN = (y) => radiusAt(p.wall, y), cs = closureSides;   // a closure follows the bottle's side count
     // guess 30: to stay under a closure's 100 triangles the wax runs from the neck straight out to the lip's underside, with no
     // ring at the neck's top; the lip still shows as a ring (84 triangles).
     if (how === "sealed") waxG = add(opaque, "wax", [[rN(waxY), waxY], [rN(waxY) + t, waxY], [p.rFin + t, p.lipY - t], [p.rFin + t, p.H + t], [0, p.H + t]], { rect: L.wax }, undefined, undefined, cs);

@@ -7,6 +7,7 @@
 - **Evidence:** `results.json`, `shots/`. To redo: `node field-guide/probes/tools/run.mjs drink-can`, then `node field-guide/probes/drink-can/extra-shots.mjs`.
 - **Pages read** beyond the spec, shared lists and map (parts 3 and 6): the [spun profile](../../../library/docs/recipes/spun-profile.md) recipe page (the spec's recipe line) and the [template](../../../library/docs/specs/template.md) (the spec is built on it). The recipe settles old guesses 3 and 4; the template settles the lid design's default.
 - **Earlier rounds:** [report-1.md](report-1.md), [report-2.md](report-2.md). Their screenshots are in git history.
+- **Rerun** later on 2026-12-06, on the same draft and the six rule answers' tools: going up, a step that would pass the top is now skipped, and the smaller ones after it are still tried. The standard can's 16 sides (324) and the second ring step (340) are skipped; the shoulder's two rings now give 292, in range, so the slider can go up one step. The ladder table below shows the first run. Nothing else changed.
 
 ## Result
 

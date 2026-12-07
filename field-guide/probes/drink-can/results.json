@@ -1275,6 +1275,7 @@
         "steps": [
           {
             "step": -2,
+            "skip": [],
             "rule": 6,
             "what": "the can drops from 12 sides to 10, the small class's lowest",
             "triangles": 184,
@@ -1292,6 +1293,7 @@
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 2,
             "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
             "triangles": 220,
@@ -1309,6 +1311,7 @@
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
             "triangles": 244,
@@ -1326,12 +1329,14 @@
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 6,
             "what": "the can goes from 12 sides to 16, the small class's top",
             "triangles": 324,
             "inRange": false,
             "under": false,
             "over": true,
+            "skipped": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
@@ -1343,12 +1348,15 @@
           },
           {
             "step": 2,
+            "skip": [
+              1
+            ],
             "rule": 3,
             "what": "the pull ring goes from 6 sides to 12",
-            "triangles": 324,
-            "inRange": false,
+            "triangles": 244,
+            "inRange": true,
             "under": false,
-            "over": true,
+            "over": false,
             "changes": false,
             "partsKept": true,
             "sizesKept": true,
@@ -1360,12 +1368,15 @@
           },
           {
             "step": 3,
+            "skip": [
+              1
+            ],
             "rule": 2,
             "what": "the shoulder's curve gets a ring each side of its middle",
-            "triangles": 388,
-            "inRange": false,
+            "triangles": 292,
+            "inRange": true,
             "under": false,
-            "over": true,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
@@ -1377,12 +1388,16 @@
           },
           {
             "step": 4,
+            "skip": [
+              1
+            ],
             "rule": 2,
             "what": "the foot's curve gets a ring each side of its middle",
-            "triangles": 452,
+            "triangles": 340,
             "inRange": false,
             "under": false,
             "over": true,
+            "skipped": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
@@ -1397,11 +1412,15 @@
           100,
           300
         ],
-        "inRange": 3,
+        "inRange": 4,
         "under": 0,
-        "over": 3,
+        "over": 2,
+        "skipped": [
+          1,
+          4
+        ],
         "lowest": 184,
-        "highest": 452,
+        "highest": 340,
         "asBuilt": 244,
         "order": true,
         "pass": true
@@ -1592,6 +1611,7 @@
         "steps": [
           {
             "step": -2,
+            "skip": [],
             "rule": 6,
             "what": "the can drops from 12 sides to 10, the small class's lowest",
             "triangles": 184,
@@ -1609,6 +1629,7 @@
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 2,
             "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
             "triangles": 220,
@@ -1626,6 +1647,7 @@
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
             "triangles": 244,
@@ -1643,12 +1665,14 @@
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 6,
             "what": "the can goes from 12 sides to 16, the small class's top",
             "triangles": 324,
             "inRange": false,
             "under": false,
             "over": true,
+            "skipped": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
@@ -1660,12 +1684,15 @@
           },
           {
             "step": 2,
+            "skip": [
+              1
+            ],
             "rule": 3,
             "what": "the pull ring goes from 6 sides to 12",
-            "triangles": 324,
-            "inRange": false,
+            "triangles": 244,
+            "inRange": true,
             "under": false,
-            "over": true,
+            "over": false,
             "changes": false,
             "partsKept": true,
             "sizesKept": true,
@@ -1677,12 +1704,15 @@
           },
           {
             "step": 3,
+            "skip": [
+              1
+            ],
             "rule": 2,
             "what": "the shoulder's curve gets a ring each side of its middle",
-            "triangles": 388,
-            "inRange": false,
+            "triangles": 292,
+            "inRange": true,
             "under": false,
-            "over": true,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
@@ -1694,12 +1724,16 @@
           },
           {
             "step": 4,
+            "skip": [
+              1
+            ],
             "rule": 2,
             "what": "the foot's curve gets a ring each side of its middle",
-            "triangles": 452,
+            "triangles": 340,
             "inRange": false,
             "under": false,
             "over": true,
+            "skipped": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
@@ -1714,11 +1748,15 @@
           100,
           300
         ],
-        "inRange": 3,
+        "inRange": 4,
         "under": 0,
-        "over": 3,
+        "over": 2,
+        "skipped": [
+          1,
+          4
+        ],
         "lowest": 184,
-        "highest": 452,
+        "highest": 340,
         "asBuilt": 244,
         "order": true,
         "pass": true
@@ -1909,6 +1947,7 @@
         "steps": [
           {
             "step": -2,
+            "skip": [],
             "rule": 6,
             "what": "the can drops from 12 sides to 10, the small class's lowest",
             "triangles": 184,
@@ -1926,6 +1965,7 @@
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 2,
             "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
             "triangles": 220,
@@ -1943,6 +1983,7 @@
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
             "triangles": 244,
@@ -1960,12 +2001,14 @@
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 6,
             "what": "the can goes from 12 sides to 16, the small class's top",
             "triangles": 324,
             "inRange": false,
             "under": false,
             "over": true,
+            "skipped": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
@@ -1977,12 +2020,15 @@
           },
           {
             "step": 2,
+            "skip": [
+              1
+            ],
             "rule": 3,
             "what": "the pull ring goes from 6 sides to 12",
-            "triangles": 324,
-            "inRange": false,
+            "triangles": 244,
+            "inRange": true,
             "under": false,
-            "over": true,
+            "over": false,
             "changes": false,
             "partsKept": true,
             "sizesKept": true,
@@ -1994,12 +2040,15 @@
           },
           {
             "step": 3,
+            "skip": [
+              1
+            ],
             "rule": 2,
             "what": "the shoulder's curve gets a ring each side of its middle",
-            "triangles": 388,
-            "inRange": false,
+            "triangles": 292,
+            "inRange": true,
             "under": false,
-            "over": true,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
@@ -2011,12 +2060,16 @@
           },
           {
             "step": 4,
+            "skip": [
+              1
+            ],
             "rule": 2,
             "what": "the foot's curve gets a ring each side of its middle",
-            "triangles": 452,
+            "triangles": 340,
             "inRange": false,
             "under": false,
             "over": true,
+            "skipped": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
@@ -2031,11 +2084,15 @@
           100,
           300
         ],
-        "inRange": 3,
+        "inRange": 4,
         "under": 0,
-        "over": 3,
+        "over": 2,
+        "skipped": [
+          1,
+          4
+        ],
         "lowest": 184,
-        "highest": 452,
+        "highest": 340,
         "asBuilt": 244,
         "order": true,
         "pass": true
@@ -2226,6 +2283,7 @@
         "steps": [
           {
             "step": -2,
+            "skip": [],
             "rule": 6,
             "what": "the can drops from 12 sides to 10, the small class's lowest",
             "triangles": 184,
@@ -2243,6 +2301,7 @@
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 2,
             "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
             "triangles": 220,
@@ -2260,6 +2319,7 @@
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
             "triangles": 244,
@@ -2277,12 +2337,14 @@
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 6,
             "what": "the can goes from 12 sides to 16, the small class's top",
             "triangles": 324,
             "inRange": false,
             "under": false,
             "over": true,
+            "skipped": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
@@ -2294,12 +2356,15 @@
           },
           {
             "step": 2,
+            "skip": [
+              1
+            ],
             "rule": 3,
             "what": "the pull ring goes from 6 sides to 12",
-            "triangles": 324,
-            "inRange": false,
+            "triangles": 244,
+            "inRange": true,
             "under": false,
-            "over": true,
+            "over": false,
             "changes": false,
             "partsKept": true,
             "sizesKept": true,
@@ -2311,12 +2376,15 @@
           },
           {
             "step": 3,
+            "skip": [
+              1
+            ],
             "rule": 2,
             "what": "the shoulder's curve gets a ring each side of its middle",
-            "triangles": 388,
-            "inRange": false,
+            "triangles": 292,
+            "inRange": true,
             "under": false,
-            "over": true,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
@@ -2328,12 +2396,16 @@
           },
           {
             "step": 4,
+            "skip": [
+              1
+            ],
             "rule": 2,
             "what": "the foot's curve gets a ring each side of its middle",
-            "triangles": 452,
+            "triangles": 340,
             "inRange": false,
             "under": false,
             "over": true,
+            "skipped": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
@@ -2348,11 +2420,15 @@
           100,
           300
         ],
-        "inRange": 3,
+        "inRange": 4,
         "under": 0,
-        "over": 3,
+        "over": 2,
+        "skipped": [
+          1,
+          4
+        ],
         "lowest": 184,
-        "highest": 452,
+        "highest": 340,
         "asBuilt": 244,
         "order": true,
         "pass": true
@@ -2543,6 +2619,7 @@
         "steps": [
           {
             "step": -2,
+            "skip": [],
             "rule": 6,
             "what": "the can drops from 12 sides to 10, the small class's lowest",
             "triangles": 184,
@@ -2560,6 +2637,7 @@
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 2,
             "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
             "triangles": 220,
@@ -2577,6 +2655,7 @@
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
             "triangles": 244,
@@ -2594,12 +2673,14 @@
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 6,
             "what": "the can goes from 12 sides to 16, the small class's top",
             "triangles": 324,
             "inRange": false,
             "under": false,
             "over": true,
+            "skipped": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
@@ -2611,12 +2692,15 @@
           },
           {
             "step": 2,
+            "skip": [
+              1
+            ],
             "rule": 3,
             "what": "the pull ring goes from 6 sides to 12",
-            "triangles": 324,
-            "inRange": false,
+            "triangles": 244,
+            "inRange": true,
             "under": false,
-            "over": true,
+            "over": false,
             "changes": false,
             "partsKept": true,
             "sizesKept": true,
@@ -2628,12 +2712,15 @@
           },
           {
             "step": 3,
+            "skip": [
+              1
+            ],
             "rule": 2,
             "what": "the shoulder's curve gets a ring each side of its middle",
-            "triangles": 388,
-            "inRange": false,
+            "triangles": 292,
+            "inRange": true,
             "under": false,
-            "over": true,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
@@ -2645,12 +2732,16 @@
           },
           {
             "step": 4,
+            "skip": [
+              1
+            ],
             "rule": 2,
             "what": "the foot's curve gets a ring each side of its middle",
-            "triangles": 452,
+            "triangles": 340,
             "inRange": false,
             "under": false,
             "over": true,
+            "skipped": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
@@ -2665,11 +2756,15 @@
           100,
           300
         ],
-        "inRange": 3,
+        "inRange": 4,
         "under": 0,
-        "over": 3,
+        "over": 2,
+        "skipped": [
+          1,
+          4
+        ],
         "lowest": 184,
-        "highest": 452,
+        "highest": 340,
         "asBuilt": 244,
         "order": true,
         "pass": true
@@ -2860,6 +2955,7 @@
         "steps": [
           {
             "step": -2,
+            "skip": [],
             "rule": 6,
             "what": "the can drops from 12 sides to 10, the small class's lowest",
             "triangles": 184,
@@ -2877,6 +2973,7 @@
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 2,
             "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
             "triangles": 220,
@@ -2894,6 +2991,7 @@
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
             "triangles": 244,
@@ -2911,12 +3009,14 @@
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 6,
             "what": "the can goes from 12 sides to 16, the small class's top",
             "triangles": 324,
             "inRange": false,
             "under": false,
             "over": true,
+            "skipped": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
@@ -2928,12 +3028,15 @@
           },
           {
             "step": 2,
+            "skip": [
+              1
+            ],
             "rule": 3,
             "what": "the pull ring goes from 6 sides to 12",
-            "triangles": 324,
-            "inRange": false,
+            "triangles": 244,
+            "inRange": true,
             "under": false,
-            "over": true,
+            "over": false,
             "changes": false,
             "partsKept": true,
             "sizesKept": true,
@@ -2945,12 +3048,15 @@
           },
           {
             "step": 3,
+            "skip": [
+              1
+            ],
             "rule": 2,
             "what": "the shoulder's curve gets a ring each side of its middle",
-            "triangles": 388,
-            "inRange": false,
+            "triangles": 292,
+            "inRange": true,
             "under": false,
-            "over": true,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
@@ -2962,12 +3068,16 @@
           },
           {
             "step": 4,
+            "skip": [
+              1
+            ],
             "rule": 2,
             "what": "the foot's curve gets a ring each side of its middle",
-            "triangles": 452,
+            "triangles": 340,
             "inRange": false,
             "under": false,
             "over": true,
+            "skipped": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
@@ -2982,11 +3092,15 @@
           100,
           300
         ],
-        "inRange": 3,
+        "inRange": 4,
         "under": 0,
-        "over": 3,
+        "over": 2,
+        "skipped": [
+          1,
+          4
+        ],
         "lowest": 184,
-        "highest": 452,
+        "highest": 340,
         "asBuilt": 244,
         "order": true,
         "pass": true
@@ -3177,6 +3291,7 @@
         "steps": [
           {
             "step": -2,
+            "skip": [],
             "rule": 6,
             "what": "the can drops from 12 sides to 10, the small class's lowest",
             "triangles": 184,
@@ -3194,6 +3309,7 @@
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 2,
             "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
             "triangles": 220,
@@ -3211,6 +3327,7 @@
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
             "triangles": 244,
@@ -3228,12 +3345,14 @@
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 6,
             "what": "the can goes from 12 sides to 16, the small class's top",
             "triangles": 324,
             "inRange": false,
             "under": false,
             "over": true,
+            "skipped": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
@@ -3245,12 +3364,15 @@
           },
           {
             "step": 2,
+            "skip": [
+              1
+            ],
             "rule": 3,
             "what": "the pull ring goes from 6 sides to 12",
-            "triangles": 324,
-            "inRange": false,
+            "triangles": 244,
+            "inRange": true,
             "under": false,
-            "over": true,
+            "over": false,
             "changes": false,
             "partsKept": true,
             "sizesKept": true,
@@ -3262,12 +3384,15 @@
           },
           {
             "step": 3,
+            "skip": [
+              1
+            ],
             "rule": 2,
             "what": "the shoulder's curve gets a ring each side of its middle",
-            "triangles": 388,
-            "inRange": false,
+            "triangles": 292,
+            "inRange": true,
             "under": false,
-            "over": true,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
@@ -3279,12 +3404,16 @@
           },
           {
             "step": 4,
+            "skip": [
+              1
+            ],
             "rule": 2,
             "what": "the foot's curve gets a ring each side of its middle",
-            "triangles": 452,
+            "triangles": 340,
             "inRange": false,
             "under": false,
             "over": true,
+            "skipped": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
@@ -3299,11 +3428,15 @@
           100,
           300
         ],
-        "inRange": 3,
+        "inRange": 4,
         "under": 0,
-        "over": 3,
+        "over": 2,
+        "skipped": [
+          1,
+          4
+        ],
         "lowest": 184,
-        "highest": 452,
+        "highest": 340,
         "asBuilt": 244,
         "order": true,
         "pass": true
@@ -3494,6 +3627,7 @@
         "steps": [
           {
             "step": -2,
+            "skip": [],
             "rule": 6,
             "what": "the can drops from 12 sides to 10, the small class's lowest",
             "triangles": 184,
@@ -3511,6 +3645,7 @@
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 2,
             "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
             "triangles": 220,
@@ -3528,6 +3663,7 @@
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
             "triangles": 244,
@@ -3545,12 +3681,14 @@
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 6,
             "what": "the can goes from 12 sides to 16, the small class's top",
             "triangles": 324,
             "inRange": false,
             "under": false,
             "over": true,
+            "skipped": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
@@ -3562,12 +3700,15 @@
           },
           {
             "step": 2,
+            "skip": [
+              1
+            ],
             "rule": 3,
             "what": "the pull ring goes from 6 sides to 12",
-            "triangles": 324,
-            "inRange": false,
+            "triangles": 244,
+            "inRange": true,
             "under": false,
-            "over": true,
+            "over": false,
             "changes": false,
             "partsKept": true,
             "sizesKept": true,
@@ -3579,12 +3720,15 @@
           },
           {
             "step": 3,
+            "skip": [
+              1
+            ],
             "rule": 2,
             "what": "the shoulder's curve gets a ring each side of its middle",
-            "triangles": 388,
-            "inRange": false,
+            "triangles": 292,
+            "inRange": true,
             "under": false,
-            "over": true,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
@@ -3596,12 +3740,16 @@
           },
           {
             "step": 4,
+            "skip": [
+              1
+            ],
             "rule": 2,
             "what": "the foot's curve gets a ring each side of its middle",
-            "triangles": 452,
+            "triangles": 340,
             "inRange": false,
             "under": false,
             "over": true,
+            "skipped": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
@@ -3616,11 +3764,15 @@
           100,
           300
         ],
-        "inRange": 3,
+        "inRange": 4,
         "under": 0,
-        "over": 3,
+        "over": 2,
+        "skipped": [
+          1,
+          4
+        ],
         "lowest": 184,
-        "highest": 452,
+        "highest": 340,
         "asBuilt": 244,
         "order": true,
         "pass": true
@@ -3811,6 +3963,7 @@
         "steps": [
           {
             "step": -2,
+            "skip": [],
             "rule": 6,
             "what": "the can drops from 12 sides to 10, the small class's lowest",
             "triangles": 184,
@@ -3828,6 +3981,7 @@
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 2,
             "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
             "triangles": 220,
@@ -3845,6 +3999,7 @@
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
             "triangles": 244,
@@ -3862,12 +4017,14 @@
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 6,
             "what": "the can goes from 12 sides to 16, the small class's top",
             "triangles": 324,
             "inRange": false,
             "under": false,
             "over": true,
+            "skipped": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
@@ -3879,12 +4036,15 @@
           },
           {
             "step": 2,
+            "skip": [
+              1
+            ],
             "rule": 3,
             "what": "the pull ring goes from 6 sides to 12",
-            "triangles": 324,
-            "inRange": false,
+            "triangles": 244,
+            "inRange": true,
             "under": false,
-            "over": true,
+            "over": false,
             "changes": false,
             "partsKept": true,
             "sizesKept": true,
@@ -3896,12 +4056,15 @@
           },
           {
             "step": 3,
+            "skip": [
+              1
+            ],
             "rule": 2,
             "what": "the shoulder's curve gets a ring each side of its middle",
-            "triangles": 388,
-            "inRange": false,
+            "triangles": 292,
+            "inRange": true,
             "under": false,
-            "over": true,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
@@ -3913,12 +4076,16 @@
           },
           {
             "step": 4,
+            "skip": [
+              1
+            ],
             "rule": 2,
             "what": "the foot's curve gets a ring each side of its middle",
-            "triangles": 452,
+            "triangles": 340,
             "inRange": false,
             "under": false,
             "over": true,
+            "skipped": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
@@ -3933,11 +4100,15 @@
           100,
           300
         ],
-        "inRange": 3,
+        "inRange": 4,
         "under": 0,
-        "over": 3,
+        "over": 2,
+        "skipped": [
+          1,
+          4
+        ],
         "lowest": 184,
-        "highest": 452,
+        "highest": 340,
         "asBuilt": 244,
         "order": true,
         "pass": true
@@ -4128,6 +4299,7 @@
         "steps": [
           {
             "step": -2,
+            "skip": [],
             "rule": 6,
             "what": "the can drops from 12 sides to 10, the small class's lowest",
             "triangles": 184,
@@ -4145,6 +4317,7 @@
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 2,
             "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
             "triangles": 220,
@@ -4162,6 +4335,7 @@
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
             "triangles": 244,
@@ -4179,12 +4353,14 @@
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 6,
             "what": "the can goes from 12 sides to 16, the small class's top",
             "triangles": 324,
             "inRange": false,
             "under": false,
             "over": true,
+            "skipped": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
@@ -4196,12 +4372,15 @@
           },
           {
             "step": 2,
+            "skip": [
+              1
+            ],
             "rule": 3,
             "what": "the pull ring goes from 6 sides to 12",
-            "triangles": 324,
-            "inRange": false,
+            "triangles": 244,
+            "inRange": true,
             "under": false,
-            "over": true,
+            "over": false,
             "changes": false,
             "partsKept": true,
             "sizesKept": true,
@@ -4213,12 +4392,15 @@
           },
           {
             "step": 3,
+            "skip": [
+              1
+            ],
             "rule": 2,
             "what": "the shoulder's curve gets a ring each side of its middle",
-            "triangles": 388,
-            "inRange": false,
+            "triangles": 292,
+            "inRange": true,
             "under": false,
-            "over": true,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
@@ -4230,12 +4412,16 @@
           },
           {
             "step": 4,
+            "skip": [
+              1
+            ],
             "rule": 2,
             "what": "the foot's curve gets a ring each side of its middle",
-            "triangles": 452,
+            "triangles": 340,
             "inRange": false,
             "under": false,
             "over": true,
+            "skipped": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
@@ -4250,11 +4436,15 @@
           100,
           300
         ],
-        "inRange": 3,
+        "inRange": 4,
         "under": 0,
-        "over": 3,
+        "over": 2,
+        "skipped": [
+          1,
+          4
+        ],
         "lowest": 184,
-        "highest": 452,
+        "highest": 340,
         "asBuilt": 244,
         "order": true,
         "pass": true
@@ -4445,6 +4635,7 @@
         "steps": [
           {
             "step": -2,
+            "skip": [],
             "rule": 6,
             "what": "the can drops from 12 sides to 10, the small class's lowest",
             "triangles": 184,
@@ -4462,6 +4653,7 @@
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 2,
             "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
             "triangles": 220,
@@ -4479,6 +4671,7 @@
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
             "triangles": 244,
@@ -4496,12 +4689,14 @@
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 6,
             "what": "the can goes from 12 sides to 16, the small class's top",
             "triangles": 324,
             "inRange": false,
             "under": false,
             "over": true,
+            "skipped": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
@@ -4513,12 +4708,15 @@
           },
           {
             "step": 2,
+            "skip": [
+              1
+            ],
             "rule": 3,
             "what": "the pull ring goes from 6 sides to 12",
-            "triangles": 324,
-            "inRange": false,
+            "triangles": 244,
+            "inRange": true,
             "under": false,
-            "over": true,
+            "over": false,
             "changes": false,
             "partsKept": true,
             "sizesKept": true,
@@ -4530,12 +4728,15 @@
           },
           {
             "step": 3,
+            "skip": [
+              1
+            ],
             "rule": 2,
             "what": "the shoulder's curve gets a ring each side of its middle",
-            "triangles": 388,
-            "inRange": false,
+            "triangles": 292,
+            "inRange": true,
             "under": false,
-            "over": true,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
@@ -4547,12 +4748,16 @@
           },
           {
             "step": 4,
+            "skip": [
+              1
+            ],
             "rule": 2,
             "what": "the foot's curve gets a ring each side of its middle",
-            "triangles": 452,
+            "triangles": 340,
             "inRange": false,
             "under": false,
             "over": true,
+            "skipped": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
@@ -4567,11 +4772,15 @@
           100,
           300
         ],
-        "inRange": 3,
+        "inRange": 4,
         "under": 0,
-        "over": 3,
+        "over": 2,
+        "skipped": [
+          1,
+          4
+        ],
         "lowest": 184,
-        "highest": 452,
+        "highest": 340,
         "asBuilt": 244,
         "order": true,
         "pass": true
@@ -4762,6 +4971,7 @@
         "steps": [
           {
             "step": -2,
+            "skip": [],
             "rule": 6,
             "what": "the can drops from 12 sides to 10, the small class's lowest",
             "triangles": 184,
@@ -4779,6 +4989,7 @@
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 2,
             "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
             "triangles": 220,
@@ -4796,6 +5007,7 @@
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
             "triangles": 244,
@@ -4813,12 +5025,14 @@
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 6,
             "what": "the can goes from 12 sides to 16, the small class's top",
             "triangles": 324,
             "inRange": false,
             "under": false,
             "over": true,
+            "skipped": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
@@ -4830,12 +5044,15 @@
           },
           {
             "step": 2,
+            "skip": [
+              1
+            ],
             "rule": 3,
             "what": "the pull ring goes from 6 sides to 12",
-            "triangles": 324,
-            "inRange": false,
+            "triangles": 244,
+            "inRange": true,
             "under": false,
-            "over": true,
+            "over": false,
             "changes": false,
             "partsKept": true,
             "sizesKept": true,
@@ -4847,12 +5064,15 @@
           },
           {
             "step": 3,
+            "skip": [
+              1
+            ],
             "rule": 2,
             "what": "the shoulder's curve gets a ring each side of its middle",
-            "triangles": 388,
-            "inRange": false,
+            "triangles": 292,
+            "inRange": true,
             "under": false,
-            "over": true,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
@@ -4864,12 +5084,16 @@
           },
           {
             "step": 4,
+            "skip": [
+              1
+            ],
             "rule": 2,
             "what": "the foot's curve gets a ring each side of its middle",
-            "triangles": 452,
+            "triangles": 340,
             "inRange": false,
             "under": false,
             "over": true,
+            "skipped": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
@@ -4884,11 +5108,15 @@
           100,
           300
         ],
-        "inRange": 3,
+        "inRange": 4,
         "under": 0,
-        "over": 3,
+        "over": 2,
+        "skipped": [
+          1,
+          4
+        ],
         "lowest": 184,
-        "highest": 452,
+        "highest": 340,
         "asBuilt": 244,
         "order": true,
         "pass": true
@@ -5076,6 +5304,7 @@
         "steps": [
           {
             "step": -2,
+            "skip": [],
             "rule": 6,
             "what": "the can drops from 12 sides to 10, the small class's lowest",
             "triangles": 192,
@@ -5093,6 +5322,7 @@
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 2,
             "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
             "triangles": 228,
@@ -5110,6 +5340,7 @@
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
             "triangles": 228,
@@ -5127,6 +5358,7 @@
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 6,
             "what": "the can goes from 12 sides to 16, the small class's top",
             "triangles": 300,
@@ -5144,12 +5376,14 @@
           },
           {
             "step": 2,
+            "skip": [],
             "rule": 3,
             "what": "the pull ring goes from 6 sides to 12",
             "triangles": 312,
             "inRange": false,
             "under": false,
             "over": true,
+            "skipped": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
@@ -5161,12 +5395,16 @@
           },
           {
             "step": 3,
+            "skip": [
+              2
+            ],
             "rule": 2,
             "what": "the shoulder's curve gets a ring each side of its middle",
-            "triangles": 376,
+            "triangles": 364,
             "inRange": false,
             "under": false,
             "over": true,
+            "skipped": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
@@ -5178,12 +5416,16 @@
           },
           {
             "step": 4,
+            "skip": [
+              2,
+              3
+            ],
             "rule": 2,
             "what": "the foot's curve gets a ring each side of its middle",
-            "triangles": 376,
-            "inRange": false,
+            "triangles": 300,
+            "inRange": true,
             "under": false,
-            "over": true,
+            "over": false,
             "changes": false,
             "partsKept": true,
             "sizesKept": true,
@@ -5201,8 +5443,12 @@
         "inRange": 3,
         "under": 0,
         "over": 2,
+        "skipped": [
+          2,
+          3
+        ],
         "lowest": 192,
-        "highest": 376,
+        "highest": 300,
         "asBuilt": 228,
         "order": true,
         "pass": true
@@ -5374,6 +5620,7 @@
         "steps": [
           {
             "step": -2,
+            "skip": [],
             "rule": 6,
             "what": "the can drops from 12 sides to 10, the small class's lowest",
             "triangles": 180,
@@ -5391,6 +5638,7 @@
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 2,
             "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
             "triangles": 216,
@@ -5408,6 +5656,7 @@
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
             "triangles": 216,
@@ -5425,6 +5674,7 @@
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 6,
             "what": "the can goes from 12 sides to 16, the small class's top",
             "triangles": 288,
@@ -5442,6 +5692,7 @@
           },
           {
             "step": 2,
+            "skip": [],
             "rule": 3,
             "what": "the pull ring goes from 6 sides to 12",
             "triangles": 288,
@@ -5459,12 +5710,14 @@
           },
           {
             "step": 3,
+            "skip": [],
             "rule": 2,
             "what": "the shoulder's curve gets a ring each side of its middle",
             "triangles": 352,
             "inRange": false,
             "under": false,
             "over": true,
+            "skipped": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
@@ -5476,12 +5729,15 @@
           },
           {
             "step": 4,
+            "skip": [
+              3
+            ],
             "rule": 2,
             "what": "the foot's curve gets a ring each side of its middle",
-            "triangles": 352,
-            "inRange": false,
+            "triangles": 288,
+            "inRange": true,
             "under": false,
-            "over": true,
+            "over": false,
             "changes": false,
             "partsKept": true,
             "sizesKept": true,
@@ -5499,8 +5755,11 @@
         "inRange": 3,
         "under": 0,
         "over": 1,
+        "skipped": [
+          3
+        ],
         "lowest": 180,
-        "highest": 352,
+        "highest": 288,
         "asBuilt": 216,
         "order": true,
         "pass": true
@@ -5645,6 +5904,7 @@
         "steps": [
           {
             "step": -2,
+            "skip": [],
             "rule": 6,
             "what": "the can drops from 12 sides to 10, the small class's lowest",
             "triangles": 140,
@@ -5660,6 +5920,7 @@
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 2,
             "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
             "triangles": 168,
@@ -5675,6 +5936,7 @@
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
             "triangles": 168,
@@ -5690,6 +5952,7 @@
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 6,
             "what": "the can goes from 12 sides to 16, the small class's top",
             "triangles": 224,
@@ -5705,6 +5968,7 @@
           },
           {
             "step": 2,
+            "skip": [],
             "rule": 3,
             "what": "the pull ring goes from 6 sides to 12",
             "triangles": 224,
@@ -5720,6 +5984,7 @@
           },
           {
             "step": 3,
+            "skip": [],
             "rule": 2,
             "what": "the shoulder's curve gets a ring each side of its middle",
             "triangles": 224,
@@ -5735,6 +6000,7 @@
           },
           {
             "step": 4,
+            "skip": [],
             "rule": 2,
             "what": "the foot's curve gets a ring each side of its middle",
             "triangles": 224,
@@ -5756,6 +6022,7 @@
         "inRange": 3,
         "under": 0,
         "over": 0,
+        "skipped": [],
         "lowest": 140,
         "highest": 224,
         "asBuilt": 168,
@@ -5920,6 +6187,7 @@
         "steps": [
           {
             "step": -2,
+            "skip": [],
             "rule": 6,
             "what": "the can drops from 12 sides to 10, the small class's lowest",
             "triangles": 140,
@@ -5938,6 +6206,7 @@
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 2,
             "what": "the bottom's dome drops its middle ring, which only smooths it (guess 5)",
             "triangles": 168,
@@ -5956,6 +6225,7 @@
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
             "triangles": 168,
@@ -5974,6 +6244,7 @@
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 6,
             "what": "the can goes from 12 sides to 16, the small class's top",
             "triangles": 224,
@@ -5992,6 +6263,7 @@
           },
           {
             "step": 2,
+            "skip": [],
             "rule": 3,
             "what": "the pull ring goes from 6 sides to 12",
             "triangles": 224,
@@ -6010,6 +6282,7 @@
           },
           {
             "step": 3,
+            "skip": [],
             "rule": 2,
             "what": "the shoulder's curve gets a ring each side of its middle",
             "triangles": 224,
@@ -6028,6 +6301,7 @@
           },
           {
             "step": 4,
+            "skip": [],
             "rule": 2,
             "what": "the foot's curve gets a ring each side of its middle",
             "triangles": 224,
@@ -6052,6 +6326,7 @@
         "inRange": 3,
         "under": 0,
         "over": 0,
+        "skipped": [],
         "lowest": 140,
         "highest": 224,
         "asBuilt": 168,

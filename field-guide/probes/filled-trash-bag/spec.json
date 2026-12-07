@@ -1,9 +1,9 @@
 {
   "spec": "library/docs/specs/filled-trash-bag.md",
-  "status": "draft 0.2, 2026-12-04",
-  "read": "2026-12-04",
-  "head": "164d0af",
-  "specCommit": "55b9e32",
+  "status": "draft 0.3, 2026-12-05",
+  "read": "2026-12-07",
+  "head": "44fd547",
+  "specCommit": "f19dff8",
   "specSaved": true,
   "sharedSaved": {
     "library/docs/shared-lists.md": true,
@@ -21,7 +21,7 @@
     },
     "contractor bag 42 gal": {
       "class": "medium",
-      "longest": 731
+      "longest": 732
     }
   },
   "shared": {
@@ -51,13 +51,14 @@
         ],
         "texture": 512,
         "sides": [
-          12
+          10,
+          16
         ],
         "judgedAt": 0.6,
         "text": {
           "tris": "100 to 300",
           "tex": "512",
-          "sides": "12",
+          "sides": "10 to 16",
           "judged": "Arm's length, 0.6 m"
         }
       },
@@ -115,12 +116,12 @@
       "tilt": 30
     },
     "damageFactor": 2,
-    "glassFactor": 1.5
+    "glassFactor": 1.75
   },
   "facts": {
-    "format": 5,
+    "format": 7,
     "name": "Filled trash bag",
-    "status": "draft 0.2, 2026-12-04",
+    "status": "draft 0.3, 2026-12-05",
     "reference": "filled-trash-bag-reference.md",
     "also called": [
       "garbage bag",
@@ -170,11 +171,12 @@
           "outline": false
         },
         "flat length": {
-          "anchor": 686,
+          "ratio": 1.125,
           "range": [
-            430,
-            1470
+            1.05,
+            1.55
           ],
+          "of": "flat width",
           "outline": false
         },
         "filled height": {
@@ -192,44 +194,57 @@
         "neck": {
           "ratio": 0.15,
           "of": "flat length"
+        },
+        "corner reach": {
+          "ratio": 0.125,
+          "range": [
+            0.08,
+            0.2
+          ],
+          "of": "filled width"
         }
       },
       "loose parts": [],
-      "fixed details": [
-        "knot, closing the top of the neck"
-      ]
+      "fixed details": []
     },
     "variants": {
       "kitchen bag 13 gal": {},
       "large bag 33 gal": {
         "flat width": 838,
-        "flat length": 991
+        "flat length": {
+          "ratio": 1.183
+        }
       },
       "contractor bag 42 gal": {
         "flat width": 838,
-        "flat length": 1219
+        "flat length": {
+          "ratio": 1.455
+        },
+        "without": [
+          "drawstring tied in a bow"
+        ]
       }
     },
     "each variant": [
       "tied",
-      "open"
+      "open, with no closure and no knot"
     ],
     "picks": {
       "lump": "full and round, press out, slump, or overstuff",
-      "closure": "drawstring tied in a bow, flaps knotted, or twist tie"
+      "closure": "drawstring tied in a bow, knotted, or twist tie"
     },
     "switches": [
-      "corner pressing out"
+      "corner pressing out, with press out only; one sharp point on the right side (+X) at the widest point, out by the corner reach, so it may pass the filled width"
     ],
     "damage": [
       "torn",
       "flattened",
       "melted"
     ],
-    "tints": [
-      "film",
-      "drawstring"
-    ],
+    "tints": {
+      "film": "black or white or gray or dark green",
+      "tie": "red or white or yellow or green"
+    },
     "labels": false,
     "exceptions": {}
   }

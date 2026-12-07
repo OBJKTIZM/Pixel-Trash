@@ -278,9 +278,9 @@ function meshOf(name, tris, material) {
 
 // ---------- The model ----------
 
-function buildModel(spec, { variant, state = "closed", damage = null, sizes: given = {}, picks: chosen = {}, switches: flipped = {}, step = 0 }) {
+function buildModel(spec, { variant, state = "closed", damage = null, sizes: given = {}, picks: chosen = {}, switches: flipped = {}, step = 0, skip = [] }) {
   const facts = spec.facts;
-  const detail = detailAt(ladder, step);
+  const detail = detailAt(ladder, step, skip);
   // step guess: the burners are the range's main round parts (rule 6); the knobs and handle bar its small ones (rule 3)
   const burnerSides = detail.burnerSides ?? G.burnerSides, knobSides = detail.knobSides ?? G.knobSides, barSides = detail.barSides ?? 6;
   const r = resolve(facts, variant, given, { picks: chosen, switches: flipped });

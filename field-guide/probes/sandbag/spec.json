@@ -1,9 +1,9 @@
 {
   "spec": "library/docs/specs/sandbag.md",
-  "status": "draft 0.2, 2026-12-04",
-  "read": "2026-12-04",
-  "head": "164d0af",
-  "specCommit": "55b9e32",
+  "status": "draft 0.3, 2026-12-05",
+  "read": "2026-12-07",
+  "head": "44fd547",
+  "specCommit": "f19dff8",
   "specSaved": true,
   "sharedSaved": {
     "library/docs/shared-lists.md": true,
@@ -47,13 +47,14 @@
         ],
         "texture": 512,
         "sides": [
-          12
+          10,
+          16
         ],
         "judgedAt": 0.6,
         "text": {
           "tris": "100 to 300",
           "tex": "512",
-          "sides": "12",
+          "sides": "10 to 16",
           "judged": "Arm's length, 0.6 m"
         }
       },
@@ -111,12 +112,12 @@
       "tilt": 30
     },
     "damageFactor": 2,
-    "glassFactor": 1.5
+    "glassFactor": 1.75
   },
   "facts": {
-    "format": 5,
+    "format": 7,
     "name": "Sandbag",
-    "status": "draft 0.2, 2026-12-04",
+    "status": "draft 0.3, 2026-12-05",
     "reference": "sandbag-reference.md",
     "also called": [
       "sand bag",
@@ -165,16 +166,17 @@
           "anchor": 356,
           "range": [
             300,
-            460
+            432
           ],
           "outline": false
         },
         "flat length": {
-          "anchor": 660,
+          "ratio": 1.854,
           "range": [
-            560,
-            900
+            1.7,
+            2.4
           ],
+          "of": "flat width",
           "outline": false
         },
         "filled length": {
@@ -192,12 +194,35 @@
         "neck": {
           "ratio": 0.2,
           "of": "flat length"
+        },
+        "tie cord thickness": {
+          "anchor": 4,
+          "range": [
+            2,
+            6
+          ]
+        },
+        "sand spill length": {
+          "ratio": 0.5,
+          "range": [
+            0.3,
+            0.8
+          ],
+          "of": "filled length"
+        },
+        "sand spill height": {
+          "ratio": 0.3,
+          "range": [
+            0.2,
+            0.5
+          ],
+          "of": "filled height"
         }
       },
       "loose parts": [],
       "fixed details": [
-        "tie cord, round the mouth",
-        "seam, across the closed end"
+        "tie cord, two turns round the neck's pinch with two loose ends, printed",
+        "seam, across the closed end, printed"
       ]
     },
     "variants": {
@@ -206,30 +231,36 @@
         "era": "1970s to now"
       },
       "hessian bag": {
-        "flat length": 838,
-        "material": "fabric"
+        "flat length": {
+          "ratio": 2.354
+        },
+        "material": "fabric",
+        "without": [
+          "melted"
+        ]
       }
     },
     "each variant": [
       "filled",
-      "empty"
+      "empty, with no lump and no closure, the tie cord hanging loose"
     ],
     "picks": {
       "lump": "laid and tamped, loosen, slump, or set hard with cement",
       "closure": "tied with its cord, or folded under the bag"
     },
     "switches": [
-      "sand spill, a low heap beside a torn or shot bag"
+      "sand spill, a low oval heap in front of a torn or shot bag, under the opening"
     ],
     "damage": [
       "torn",
       "shot",
       "melted"
     ],
-    "tints": [
-      "bag",
-      "tie cord"
-    ],
+    "tints": {
+      "bag": "white or green or tan or black or orange or brown",
+      "tie cord": "green or white or black or pale tan",
+      "sand": "tan or gray-brown"
+    },
     "labels": false,
     "exceptions": {}
   }

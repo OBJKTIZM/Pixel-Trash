@@ -43,13 +43,13 @@ try {
       };
       const base = { variant: "woven plastic bag" }, out = { against: "woven plastic bag, filled, laid and tamped, tied", texels: {}, models: {} };
       const cases = {
-        torn: { damage: "torn" }, shot: { damage: "shot" }, melted: { damage: "melted" }, "torn, spill switched off": { damage: "torn", spill: false },
-        loosen: { lump: "loosen" }, slump: { lump: "slump" }, "set hard with cement": { lump: "set hard with cement" }, "folded under the bag": { closure: "folded under the bag" }, empty: { state: "empty" },
+        torn: { damage: "torn" }, shot: { damage: "shot" }, melted: { damage: "melted" }, "torn, sand spill on": { damage: "torn", switches: { "sand spill": true } }, "shot, sand spill on": { damage: "shot", switches: { "sand spill": true } },
+        loosen: { lump: "loosen" }, slump: { lump: "slump" }, "set hard with cement": { lump: "set hard with cement" }, "folded under the bag": { closure: "folded under the bag" }, empty: { state: spec.facts["each variant"][1] },
       };
       for (const [name, o] of Object.entries(cases)) {
         out.texels[name] = compare(base, { ...base, ...o });
         const m = kit.build(spec, { ...base, ...o }), b = P.box(m.group);
-        out.models[name] = { triangles: P.triangles(m.group), mm: ["x", "y", "z"].map((a) => +((b.max[a] - b.min[a]) * 1000).toFixed(1)), girth: m.state === "empty" ? null : +kit.girth(m.group).toFixed(0) };
+        out.models[name] = { triangles: P.triangles(m.group), mm: ["x", "y", "z"].map((a) => +((b.max[a] - b.min[a]) * 1000).toFixed(1)), girth: m.empty ? null : +kit.girth(m.group).toFixed(0) };
       }
       out.girth = { measured: +kit.girth(kit.build(spec, base).group).toFixed(1), twiceFlatWidth: 2 * P.resolve(spec.facts, "woven plastic bag").sizes["flat width"] };
       out.pxPerMMAt2m = +(1080 / (2 * 2000 * Math.tan(Math.PI / 6))).toFixed(3);
@@ -59,7 +59,9 @@ try {
   const W = '"woven plastic bag"', H = '"hessian bag"';
   const shot = async (name, code, clip) => { await c.ev(code); await c.shot(join(dir, "shots", `${name}.png`), clip ? { clip: { ...clip, scale: 1 } } : { clip: { x: 360, y: 220, width: 1200, height: 640, scale: 1 } }); };
   await shot("picks-lumps", `window.mine.grid([{variant:${W}},{variant:${W},lump:"loosen"},{variant:${W},lump:"slump"},{variant:${W},lump:"set hard with cement"},{variant:${W},closure:"folded under the bag"},{variant:${H}}])`);
-  await shot("picks-damage", `window.mine.grid([{variant:${W},damage:"torn"},{variant:${W},damage:"shot"},{variant:${W},damage:"melted"},{variant:${H},damage:"torn"},{variant:${H},damage:"shot"},{variant:${H},damage:"melted"}], {tilt: 30})`);
+  await shot("picks-damage", `window.mine.grid([{variant:${W},damage:"torn"},{variant:${W},damage:"shot"},{variant:${W},damage:"melted"},{variant:${W},damage:"torn",switches:{"sand spill":true}},{variant:${W},damage:"shot",switches:{"sand spill":true}},{variant:${H},damage:"melted"}], {tilt: 30})`);
+  await shot("near-torn-spill", `window.mine.one({variant:${W},damage:"torn",switches:{"sand spill":true}}, {distance: 2})`, { x: 720, y: 360, width: 480, height: 360 });
+  await shot("near-empty", `window.mine.one({variant:${W},state:window.mine.spec.facts["each variant"][1]}, {distance: 2})`, { x: 720, y: 360, width: 480, height: 360 });
   await shot("closed-end", `window.mine.one({variant:${H}}, {turn: -55, tilt: 25})`, { x: 510, y: 90, width: 900, height: 900 });
   await shot("near-hessian-shot", `window.mine.one({variant:${H},damage:"shot"}, {distance: 2})`, { x: 720, y: 360, width: 480, height: 360 });
   const numbers = await c.ev("window.mine.numbers()");

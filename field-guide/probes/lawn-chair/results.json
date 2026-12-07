@@ -2,28 +2,23 @@
   "ends": {
     "variant": "classic",
     "anchor": [
-      "depth measures 820.1 mm, not 532.13",
-      "the pivot is off center",
-      "folds 126 mm taller than the folded height",
-      "no room for the arm rests between the two folded layers of tube"
+      "the pivot is off center"
     ],
     "list": [
       {
-        "size": "seat height",
+        "size": "seat depth",
         "end": "low",
-        "value": 230,
-        "problems": [
-          "the build stops: Cannot read properties of undefined (reading 'clone')"
-        ]
+        "value": 380,
+        "problems": [],
+        "triangles": 604,
+        "trianglesPass": true
       },
       {
-        "size": "seat height",
+        "size": "seat depth",
         "end": "high",
-        "value": 430,
-        "problems": [
-          "folds 166 mm taller than the folded height"
-        ],
-        "triangles": 348,
+        "value": 460,
+        "problems": [],
+        "triangles": 604,
         "trianglesPass": true
       },
       {
@@ -31,7 +26,7 @@
         "end": "low",
         "value": 420,
         "problems": [],
-        "triangles": 348,
+        "triangles": 604,
         "trianglesPass": true
       },
       {
@@ -39,96 +34,31 @@
         "end": "high",
         "value": 540,
         "problems": [],
-        "triangles": 348,
+        "triangles": 604,
         "trianglesPass": true
       },
       {
-        "size": "seat depth",
+        "size": "back lean",
         "end": "low",
-        "value": 380,
-        "problems": [
-          "folds 115 mm taller than the folded height"
-        ],
-        "triangles": 348,
-        "trianglesPass": true
-      },
-      {
-        "size": "seat depth",
-        "end": "high",
-        "value": 460,
-        "problems": [
-          "folds 140 mm taller than the folded height",
-          "the folded arm rest reaches below the ground"
-        ],
-        "triangles": 348,
-        "trianglesPass": true
-      },
-      {
-        "size": "back height",
-        "end": "low",
-        "value": 480,
-        "problems": [
-          "folds 82 mm taller than the folded height",
-          "the folded arm rest reaches below the ground",
-          "the back has to lean 47 degrees from upright to be that low"
-        ],
-        "triangles": 348,
-        "trianglesPass": true
-      },
-      {
-        "size": "back height",
-        "end": "high",
-        "value": 650,
-        "problems": [
-          "folds 218 mm taller than the folded height"
-        ],
-        "triangles": 348,
-        "trianglesPass": true
-      },
-      {
-        "size": "folded height",
-        "end": "low",
-        "value": 600,
-        "problems": [
-          "folds 339 mm taller than the folded height"
-        ],
-        "triangles": 348,
-        "trianglesPass": true
-      },
-      {
-        "size": "folded height",
-        "end": "high",
-        "value": 900,
-        "problems": [
-          "folds 39 mm taller than the folded height"
-        ],
-        "triangles": 348,
-        "trianglesPass": true
-      },
-      {
-        "size": "folded thickness",
-        "end": "low",
-        "value": 50,
+        "value": 15,
         "problems": [],
-        "triangles": 348,
+        "triangles": 604,
         "trianglesPass": true
       },
       {
-        "size": "folded thickness",
+        "size": "back lean",
         "end": "high",
-        "value": 100,
+        "value": 30,
         "problems": [],
-        "triangles": 348,
+        "triangles": 604,
         "trianglesPass": true
       },
       {
         "size": "tube",
         "end": "low",
         "value": 19,
-        "problems": [
-          "folds 138 mm taller than the folded height"
-        ],
-        "triangles": 348,
+        "problems": [],
+        "triangles": 604,
         "trianglesPass": true
       },
       {
@@ -136,7 +66,7 @@
         "end": "high",
         "value": 25,
         "problems": [],
-        "triangles": 348,
+        "triangles": 604,
         "trianglesPass": true
       },
       {
@@ -144,7 +74,7 @@
         "end": "low",
         "value": 57,
         "problems": [],
-        "triangles": 348,
+        "triangles": 604,
         "trianglesPass": true
       },
       {
@@ -152,7 +82,7 @@
         "end": "high",
         "value": 76,
         "problems": [],
-        "triangles": 348,
+        "triangles": 604,
         "trianglesPass": true
       }
     ]
@@ -160,7 +90,7 @@
   "picked": [
     {
       "pick": "arms",
-      "option": "plastic",
+      "option": "plastic cap",
       "variant": "classic",
       "state": "open",
       "material": [
@@ -177,7 +107,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 348,
+      "triangles": 604,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -189,11 +119,11 @@
       "pivot": {
         "minY": 0,
         "centerX": 0,
-        "centerZ": -87.226
+        "centerZ": 5.82
       },
       "front": {
         "x": 0,
-        "z": 230.32,
+        "z": 286.29,
         "pass": true
       },
       "sizes": {
@@ -220,51 +150,84 @@
             "part": "printed"
           },
           {
-            "name": "back height",
-            "want": 546,
-            "got": 546,
+            "name": "arm rest width",
+            "want": 75,
+            "got": 75,
             "pass": true,
-            "part": "back frame"
+            "part": "arm rests"
           },
           {
-            "name": "seat height",
-            "want": 394,
-            "got": 394,
+            "name": "arm cap thickness",
+            "want": 12.5,
+            "got": 12.5,
             "pass": true,
-            "part": "seat frame"
+            "part": "arm cap"
           },
           {
             "name": "seat depth",
             "want": 419,
-            "got": 418.98,
+            "got": 419,
+            "pass": true,
+            "part": "seat frame, front to the back pivot"
+          },
+          {
+            "name": "back length",
+            "want": 544.7,
+            "got": 544.7,
+            "pass": true,
+            "part": "back frame, back pivot to top"
+          },
+          {
+            "name": "front pivot",
+            "want": 87.99,
+            "got": 87.99,
+            "pass": true,
+            "part": "seat frame's front, to the path's front pivot"
+          },
+          {
+            "name": "seat height",
+            "want": 393.85999999999996,
+            "got": 393.86,
             "pass": true,
             "part": "seat frame"
           },
           {
-            "name": "height",
-            "want": 786.24,
-            "got": 786.24,
+            "name": "seat slope",
+            "want": 20,
+            "got": 20,
             "pass": true,
-            "part": "whole"
+            "part": "path"
           },
           {
-            "name": "depth",
-            "want": 532.13,
-            "got": 820.1,
-            "pass": false,
-            "part": "whole"
+            "name": "back lean",
+            "want": 22,
+            "got": 22,
+            "pass": true,
+            "part": "path"
           },
           {
-            "name": "footprint, base braces front to back",
-            "info": 645.6
+            "name": "open height, follows",
+            "info": 747.6
           },
           {
-            "name": "back lean from upright, degrees",
-            "info": 38.6
+            "name": "open depth, follows",
+            "info": 605.5
           },
           {
-            "name": "arm rest top",
-            "info": 590.1
+            "name": "base braces front to back",
+            "info": 419.1
+          },
+          {
+            "name": "back leg from upright, degrees",
+            "info": 25.3
+          },
+          {
+            "name": "front leg from upright, degrees",
+            "info": 5.3
+          },
+          {
+            "name": "arm top",
+            "info": 571.9
           },
           {
             "name": "outside width",
@@ -272,11 +235,11 @@
           },
           {
             "name": "arms",
-            "info": "plastic"
+            "info": "plastic cap"
           },
           {
-            "name": "straps: front to back, across the seat, across the back",
-            "info": "7, 6, 9"
+            "name": "straps",
+            "info": "seat 7 down, 6 across; back 5 down, 8 across"
           }
         ],
         "notMeasured": [
@@ -286,26 +249,39 @@
       },
       "named": [],
       "parts": [
-        "front brace 60",
+        "front brace 108",
         "front legs 32",
-        "back brace 60",
+        "back brace 108",
         "back legs 32",
-        "seat frame 68",
-        "back frame 68",
+        "seat frame 136",
+        "back frame 136",
         "arm rests 24",
+        "arm cap left 12",
+        "arm cap right 12",
         "seat webbing 2",
-        "back webbing 2"
+        "back webbing 2",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0"
       ],
       "namedParts": {
         "parts": [
-          "base brace 1",
+          "base braces 1",
           "front legs",
-          "base brace 2",
+          "base braces 2",
           "back legs",
           "seat frame",
           "back frame",
-          "arm rest",
-          "webbing"
+          "arm rests",
+          "arm cap 1",
+          "arm cap 2",
+          "webbing",
+          "pivots"
         ],
         "unknown": [],
         "linkedOnly": [],
@@ -315,7 +291,7 @@
     },
     {
       "pick": "arms",
-      "option": "plastic",
+      "option": "plastic cap",
       "variant": "classic",
       "state": "folded flat",
       "material": [
@@ -332,7 +308,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 348,
+      "triangles": 604,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -348,7 +324,7 @@
       },
       "front": {
         "x": 0,
-        "z": 24.67,
+        "z": 0.68,
         "pass": true
       },
       "sizes": {
@@ -375,23 +351,51 @@
             "part": "printed"
           },
           {
-            "name": "back height",
-            "want": 546,
-            "got": 546,
+            "name": "arm rest width",
+            "want": 75,
+            "got": 75,
             "pass": true,
-            "part": "back frame"
+            "part": "arm rests"
+          },
+          {
+            "name": "arm cap thickness",
+            "want": 12.5,
+            "got": 12.5,
+            "pass": true,
+            "part": "arm cap"
+          },
+          {
+            "name": "seat depth",
+            "want": 419,
+            "got": 419,
+            "pass": true,
+            "part": "seat frame, front to the back pivot"
+          },
+          {
+            "name": "back length",
+            "want": 544.7,
+            "got": 544.7,
+            "pass": true,
+            "part": "back frame, back pivot to top"
+          },
+          {
+            "name": "front pivot",
+            "want": 87.99,
+            "got": 87.99,
+            "pass": true,
+            "part": "seat frame's front, to the path's front pivot"
           },
           {
             "name": "folded height",
-            "want": 813,
-            "got": 939.48,
-            "pass": false,
+            "want": 812.86,
+            "got": 812.86,
+            "pass": true,
             "part": "whole"
           },
           {
             "name": "folded thickness",
-            "want": 71,
-            "got": 71,
+            "want": 70,
+            "got": 70,
             "pass": true,
             "part": "whole"
           },
@@ -401,42 +405,54 @@
           },
           {
             "name": "arms",
-            "info": "plastic"
+            "info": "plastic cap"
           },
           {
-            "name": "straps: front to back, across the seat, across the back",
-            "info": "7, 6, 9"
+            "name": "straps",
+            "info": "seat 7 down, 6 across; back 5 down, 8 across"
           }
         ],
         "notMeasured": [
-          "seat height",
-          "seat depth",
-          "height",
-          "depth"
+          "seat slope",
+          "back lean",
+          "seat height"
         ]
       },
       "named": [],
       "parts": [
-        "front brace 60",
+        "front brace 108",
         "front legs 32",
-        "back brace 60",
+        "back brace 108",
         "back legs 32",
-        "seat frame 68",
-        "back frame 68",
+        "seat frame 136",
+        "back frame 136",
         "arm rests 24",
+        "arm cap left 12",
+        "arm cap right 12",
         "seat webbing 2",
-        "back webbing 2"
+        "back webbing 2",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0"
       ],
       "namedParts": {
         "parts": [
-          "base brace 1",
+          "base braces 1",
           "front legs",
-          "base brace 2",
+          "base braces 2",
           "back legs",
           "seat frame",
           "back frame",
-          "arm rest",
-          "webbing"
+          "arm rests",
+          "arm cap 1",
+          "arm cap 2",
+          "webbing",
+          "pivots"
         ],
         "unknown": [],
         "linkedOnly": [],
@@ -446,7 +462,7 @@
     },
     {
       "pick": "arms",
-      "option": "wood",
+      "option": "wood slat",
       "variant": "classic",
       "state": "open",
       "material": [
@@ -463,7 +479,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 348,
+      "triangles": 604,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -475,11 +491,11 @@
       "pivot": {
         "minY": 0,
         "centerX": 0,
-        "centerZ": -87.226
+        "centerZ": 5.82
       },
       "front": {
         "x": 0,
-        "z": 230.32,
+        "z": 286.29,
         "pass": true
       },
       "sizes": {
@@ -506,51 +522,84 @@
             "part": "printed"
           },
           {
-            "name": "back height",
-            "want": 546,
-            "got": 546,
+            "name": "arm rest width",
+            "want": 75,
+            "got": 75,
             "pass": true,
-            "part": "back frame"
+            "part": "arm rests"
           },
           {
-            "name": "seat height",
-            "want": 394,
-            "got": 394,
+            "name": "arm cap thickness",
+            "want": 12.5,
+            "got": 12.5,
             "pass": true,
-            "part": "seat frame"
+            "part": "arm cap"
           },
           {
             "name": "seat depth",
             "want": 419,
-            "got": 418.98,
+            "got": 419,
+            "pass": true,
+            "part": "seat frame, front to the back pivot"
+          },
+          {
+            "name": "back length",
+            "want": 544.7,
+            "got": 544.7,
+            "pass": true,
+            "part": "back frame, back pivot to top"
+          },
+          {
+            "name": "front pivot",
+            "want": 87.99,
+            "got": 87.99,
+            "pass": true,
+            "part": "seat frame's front, to the path's front pivot"
+          },
+          {
+            "name": "seat height",
+            "want": 393.85999999999996,
+            "got": 393.86,
             "pass": true,
             "part": "seat frame"
           },
           {
-            "name": "height",
-            "want": 786.24,
-            "got": 786.24,
+            "name": "seat slope",
+            "want": 20,
+            "got": 20,
             "pass": true,
-            "part": "whole"
+            "part": "path"
           },
           {
-            "name": "depth",
-            "want": 532.13,
-            "got": 820.1,
-            "pass": false,
-            "part": "whole"
+            "name": "back lean",
+            "want": 22,
+            "got": 22,
+            "pass": true,
+            "part": "path"
           },
           {
-            "name": "footprint, base braces front to back",
-            "info": 645.6
+            "name": "open height, follows",
+            "info": 747.6
           },
           {
-            "name": "back lean from upright, degrees",
-            "info": 38.6
+            "name": "open depth, follows",
+            "info": 605.5
           },
           {
-            "name": "arm rest top",
-            "info": 590.1
+            "name": "base braces front to back",
+            "info": 419.1
+          },
+          {
+            "name": "back leg from upright, degrees",
+            "info": 25.3
+          },
+          {
+            "name": "front leg from upright, degrees",
+            "info": 5.3
+          },
+          {
+            "name": "arm top",
+            "info": 571.9
           },
           {
             "name": "outside width",
@@ -558,11 +607,11 @@
           },
           {
             "name": "arms",
-            "info": "wood"
+            "info": "wood slat"
           },
           {
-            "name": "straps: front to back, across the seat, across the back",
-            "info": "7, 6, 9"
+            "name": "straps",
+            "info": "seat 7 down, 6 across; back 5 down, 8 across"
           }
         ],
         "notMeasured": [
@@ -572,26 +621,39 @@
       },
       "named": [],
       "parts": [
-        "front brace 60",
+        "front brace 108",
         "front legs 32",
-        "back brace 60",
+        "back brace 108",
         "back legs 32",
-        "seat frame 68",
-        "back frame 68",
+        "seat frame 136",
+        "back frame 136",
         "arm rests 24",
+        "arm cap left 12",
+        "arm cap right 12",
         "seat webbing 2",
-        "back webbing 2"
+        "back webbing 2",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0"
       ],
       "namedParts": {
         "parts": [
-          "base brace 1",
+          "base braces 1",
           "front legs",
-          "base brace 2",
+          "base braces 2",
           "back legs",
           "seat frame",
           "back frame",
-          "arm rest",
-          "webbing"
+          "arm rests",
+          "arm cap 1",
+          "arm cap 2",
+          "webbing",
+          "pivots"
         ],
         "unknown": [],
         "linkedOnly": [],
@@ -601,7 +663,7 @@
     },
     {
       "pick": "arms",
-      "option": "wood",
+      "option": "wood slat",
       "variant": "classic",
       "state": "folded flat",
       "material": [
@@ -618,7 +680,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 348,
+      "triangles": 604,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -634,7 +696,7 @@
       },
       "front": {
         "x": 0,
-        "z": 24.67,
+        "z": 0.68,
         "pass": true
       },
       "sizes": {
@@ -661,23 +723,51 @@
             "part": "printed"
           },
           {
-            "name": "back height",
-            "want": 546,
-            "got": 546,
+            "name": "arm rest width",
+            "want": 75,
+            "got": 75,
             "pass": true,
-            "part": "back frame"
+            "part": "arm rests"
+          },
+          {
+            "name": "arm cap thickness",
+            "want": 12.5,
+            "got": 12.5,
+            "pass": true,
+            "part": "arm cap"
+          },
+          {
+            "name": "seat depth",
+            "want": 419,
+            "got": 419,
+            "pass": true,
+            "part": "seat frame, front to the back pivot"
+          },
+          {
+            "name": "back length",
+            "want": 544.7,
+            "got": 544.7,
+            "pass": true,
+            "part": "back frame, back pivot to top"
+          },
+          {
+            "name": "front pivot",
+            "want": 87.99,
+            "got": 87.99,
+            "pass": true,
+            "part": "seat frame's front, to the path's front pivot"
           },
           {
             "name": "folded height",
-            "want": 813,
-            "got": 939.48,
-            "pass": false,
+            "want": 812.86,
+            "got": 812.86,
+            "pass": true,
             "part": "whole"
           },
           {
             "name": "folded thickness",
-            "want": 71,
-            "got": 71,
+            "want": 70,
+            "got": 70,
             "pass": true,
             "part": "whole"
           },
@@ -687,42 +777,54 @@
           },
           {
             "name": "arms",
-            "info": "wood"
+            "info": "wood slat"
           },
           {
-            "name": "straps: front to back, across the seat, across the back",
-            "info": "7, 6, 9"
+            "name": "straps",
+            "info": "seat 7 down, 6 across; back 5 down, 8 across"
           }
         ],
         "notMeasured": [
-          "seat height",
-          "seat depth",
-          "height",
-          "depth"
+          "seat slope",
+          "back lean",
+          "seat height"
         ]
       },
       "named": [],
       "parts": [
-        "front brace 60",
+        "front brace 108",
         "front legs 32",
-        "back brace 60",
+        "back brace 108",
         "back legs 32",
-        "seat frame 68",
-        "back frame 68",
+        "seat frame 136",
+        "back frame 136",
         "arm rests 24",
+        "arm cap left 12",
+        "arm cap right 12",
         "seat webbing 2",
-        "back webbing 2"
+        "back webbing 2",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0"
       ],
       "namedParts": {
         "parts": [
-          "base brace 1",
+          "base braces 1",
           "front legs",
-          "base brace 2",
+          "base braces 2",
           "back legs",
           "seat frame",
           "back frame",
-          "arm rest",
-          "webbing"
+          "arm rests",
+          "arm cap 1",
+          "arm cap 2",
+          "webbing",
+          "pivots"
         ],
         "unknown": [],
         "linkedOnly": [],
@@ -732,7 +834,7 @@
     },
     {
       "pick": "arms",
-      "option": "aluminum strip",
+      "option": "bare strip",
       "variant": "classic",
       "state": "open",
       "material": [
@@ -749,7 +851,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 372,
+      "triangles": 580,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -761,11 +863,11 @@
       "pivot": {
         "minY": 0,
         "centerX": 0,
-        "centerZ": -91.909
+        "centerZ": 5.82
       },
       "front": {
         "x": 0,
-        "z": 225.63,
+        "z": 286.29,
         "pass": true
       },
       "sizes": {
@@ -792,51 +894,77 @@
             "part": "printed"
           },
           {
-            "name": "back height",
-            "want": 546,
-            "got": 546,
+            "name": "arm rest width",
+            "want": 75,
+            "got": 75,
             "pass": true,
-            "part": "back frame"
-          },
-          {
-            "name": "seat height",
-            "want": 394,
-            "got": 394,
-            "pass": true,
-            "part": "seat frame"
+            "part": "arm rests"
           },
           {
             "name": "seat depth",
             "want": 419,
-            "got": 418.98,
+            "got": 419,
+            "pass": true,
+            "part": "seat frame, front to the back pivot"
+          },
+          {
+            "name": "back length",
+            "want": 544.7,
+            "got": 544.7,
+            "pass": true,
+            "part": "back frame, back pivot to top"
+          },
+          {
+            "name": "front pivot",
+            "want": 87.99,
+            "got": 87.99,
+            "pass": true,
+            "part": "seat frame's front, to the path's front pivot"
+          },
+          {
+            "name": "seat height",
+            "want": 393.85999999999996,
+            "got": 393.86,
             "pass": true,
             "part": "seat frame"
           },
           {
-            "name": "height",
-            "want": 786.24,
-            "got": 786.24,
+            "name": "seat slope",
+            "want": 20,
+            "got": 20,
             "pass": true,
-            "part": "whole"
+            "part": "path"
           },
           {
-            "name": "depth",
-            "want": 532.13,
-            "got": 820.1,
-            "pass": false,
-            "part": "whole"
+            "name": "back lean",
+            "want": 22,
+            "got": 22,
+            "pass": true,
+            "part": "path"
           },
           {
-            "name": "footprint, base braces front to back",
-            "info": 636.3
+            "name": "open height, follows",
+            "info": 747.6
           },
           {
-            "name": "back lean from upright, degrees",
-            "info": 38.6
+            "name": "open depth, follows",
+            "info": 605.5
           },
           {
-            "name": "arm rest top",
-            "info": 590.1
+            "name": "base braces front to back",
+            "info": 419.1
+          },
+          {
+            "name": "back leg from upright, degrees",
+            "info": 25.3
+          },
+          {
+            "name": "front leg from upright, degrees",
+            "info": 5.3
+          },
+          {
+            "name": "arm top",
+            "info": 559.4
           },
           {
             "name": "outside width",
@@ -844,40 +972,50 @@
           },
           {
             "name": "arms",
-            "info": "aluminum strip"
+            "info": "bare strip"
           },
           {
-            "name": "straps: front to back, across the seat, across the back",
-            "info": "7, 6, 9"
+            "name": "straps",
+            "info": "seat 7 down, 6 across; back 5 down, 8 across"
           }
         ],
         "notMeasured": [
           "folded height",
-          "folded thickness"
+          "folded thickness",
+          "arm cap thickness"
         ]
       },
       "named": [],
       "parts": [
-        "front brace 60",
+        "front brace 108",
         "front legs 32",
-        "back brace 60",
+        "back brace 108",
         "back legs 32",
-        "seat frame 68",
-        "back frame 68",
-        "arm rests 48",
+        "seat frame 136",
+        "back frame 136",
+        "arm rests 24",
         "seat webbing 2",
-        "back webbing 2"
+        "back webbing 2",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0"
       ],
       "namedParts": {
         "parts": [
-          "base brace 1",
+          "base braces 1",
           "front legs",
-          "base brace 2",
+          "base braces 2",
           "back legs",
           "seat frame",
           "back frame",
-          "arm rest",
-          "webbing"
+          "arm rests",
+          "webbing",
+          "pivots"
         ],
         "unknown": [],
         "linkedOnly": [],
@@ -887,7 +1025,7 @@
     },
     {
       "pick": "arms",
-      "option": "aluminum strip",
+      "option": "bare strip",
       "variant": "classic",
       "state": "folded flat",
       "material": [
@@ -904,7 +1042,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 372,
+      "triangles": 580,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -920,7 +1058,7 @@
       },
       "front": {
         "x": 0,
-        "z": 24.67,
+        "z": 0.68,
         "pass": true
       },
       "sizes": {
@@ -947,23 +1085,44 @@
             "part": "printed"
           },
           {
-            "name": "back height",
-            "want": 546,
-            "got": 546,
+            "name": "arm rest width",
+            "want": 75,
+            "got": 75,
             "pass": true,
-            "part": "back frame"
+            "part": "arm rests"
+          },
+          {
+            "name": "seat depth",
+            "want": 419,
+            "got": 419,
+            "pass": true,
+            "part": "seat frame, front to the back pivot"
+          },
+          {
+            "name": "back length",
+            "want": 544.7,
+            "got": 544.7,
+            "pass": true,
+            "part": "back frame, back pivot to top"
+          },
+          {
+            "name": "front pivot",
+            "want": 87.99,
+            "got": 87.99,
+            "pass": true,
+            "part": "seat frame's front, to the path's front pivot"
           },
           {
             "name": "folded height",
-            "want": 813,
-            "got": 935.58,
-            "pass": false,
+            "want": 812.86,
+            "got": 812.86,
+            "pass": true,
             "part": "whole"
           },
           {
             "name": "folded thickness",
-            "want": 71,
-            "got": 71,
+            "want": 70,
+            "got": 70,
             "pass": true,
             "part": "whole"
           },
@@ -973,42 +1132,51 @@
           },
           {
             "name": "arms",
-            "info": "aluminum strip"
+            "info": "bare strip"
           },
           {
-            "name": "straps: front to back, across the seat, across the back",
-            "info": "7, 6, 9"
+            "name": "straps",
+            "info": "seat 7 down, 6 across; back 5 down, 8 across"
           }
         ],
         "notMeasured": [
+          "seat slope",
+          "back lean",
           "seat height",
-          "seat depth",
-          "height",
-          "depth"
+          "arm cap thickness"
         ]
       },
       "named": [],
       "parts": [
-        "front brace 60",
+        "front brace 108",
         "front legs 32",
-        "back brace 60",
+        "back brace 108",
         "back legs 32",
-        "seat frame 68",
-        "back frame 68",
-        "arm rests 48",
+        "seat frame 136",
+        "back frame 136",
+        "arm rests 24",
         "seat webbing 2",
-        "back webbing 2"
+        "back webbing 2",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0"
       ],
       "namedParts": {
         "parts": [
-          "base brace 1",
+          "base braces 1",
           "front legs",
-          "base brace 2",
+          "base braces 2",
           "back legs",
           "seat frame",
           "back frame",
-          "arm rest",
-          "webbing"
+          "arm rests",
+          "webbing",
+          "pivots"
         ],
         "unknown": [],
         "linkedOnly": [],
@@ -1019,9 +1187,9 @@
   ],
   "spec": {
     "file": "library/docs/specs/lawn-chair.md",
-    "status": "draft 0.2, 2026-12-04",
-    "specCommit": "55b9e32",
-    "head": "164d0af",
+    "status": "draft 0.3, 2026-12-05",
+    "specCommit": "f19dff8",
+    "head": "44fd547",
     "specSaved": true,
     "sharedSaved": {
       "library/docs/shared-lists.md": true,
@@ -1047,7 +1215,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 348,
+      "triangles": 604,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -1059,11 +1227,11 @@
       "pivot": {
         "minY": 0,
         "centerX": 0,
-        "centerZ": -87.226
+        "centerZ": 5.82
       },
       "front": {
         "x": 0,
-        "z": 230.32,
+        "z": 286.29,
         "pass": true
       },
       "sizes": {
@@ -1090,51 +1258,84 @@
             "part": "printed"
           },
           {
-            "name": "back height",
-            "want": 546,
-            "got": 546,
+            "name": "arm rest width",
+            "want": 75,
+            "got": 75,
             "pass": true,
-            "part": "back frame"
+            "part": "arm rests"
           },
           {
-            "name": "seat height",
-            "want": 394,
-            "got": 394,
+            "name": "arm cap thickness",
+            "want": 12.5,
+            "got": 12.5,
             "pass": true,
-            "part": "seat frame"
+            "part": "arm cap"
           },
           {
             "name": "seat depth",
             "want": 419,
-            "got": 418.98,
+            "got": 419,
+            "pass": true,
+            "part": "seat frame, front to the back pivot"
+          },
+          {
+            "name": "back length",
+            "want": 544.7,
+            "got": 544.7,
+            "pass": true,
+            "part": "back frame, back pivot to top"
+          },
+          {
+            "name": "front pivot",
+            "want": 87.99,
+            "got": 87.99,
+            "pass": true,
+            "part": "seat frame's front, to the path's front pivot"
+          },
+          {
+            "name": "seat height",
+            "want": 393.85999999999996,
+            "got": 393.86,
             "pass": true,
             "part": "seat frame"
           },
           {
-            "name": "height",
-            "want": 786.24,
-            "got": 786.24,
+            "name": "seat slope",
+            "want": 20,
+            "got": 20,
             "pass": true,
-            "part": "whole"
+            "part": "path"
           },
           {
-            "name": "depth",
-            "want": 532.13,
-            "got": 820.1,
-            "pass": false,
-            "part": "whole"
+            "name": "back lean",
+            "want": 22,
+            "got": 22,
+            "pass": true,
+            "part": "path"
           },
           {
-            "name": "footprint, base braces front to back",
-            "info": 645.6
+            "name": "open height, follows",
+            "info": 747.6
           },
           {
-            "name": "back lean from upright, degrees",
-            "info": 38.6
+            "name": "open depth, follows",
+            "info": 605.5
           },
           {
-            "name": "arm rest top",
-            "info": 590.1
+            "name": "base braces front to back",
+            "info": 419.1
+          },
+          {
+            "name": "back leg from upright, degrees",
+            "info": 25.3
+          },
+          {
+            "name": "front leg from upright, degrees",
+            "info": 5.3
+          },
+          {
+            "name": "arm top",
+            "info": 571.9
           },
           {
             "name": "outside width",
@@ -1142,11 +1343,11 @@
           },
           {
             "name": "arms",
-            "info": "plastic"
+            "info": "plastic cap"
           },
           {
-            "name": "straps: front to back, across the seat, across the back",
-            "info": "7, 6, 9"
+            "name": "straps",
+            "info": "seat 7 down, 6 across; back 5 down, 8 across"
           }
         ],
         "notMeasured": [
@@ -1156,26 +1357,39 @@
       },
       "named": [],
       "parts": [
-        "front brace 60",
+        "front brace 108",
         "front legs 32",
-        "back brace 60",
+        "back brace 108",
         "back legs 32",
-        "seat frame 68",
-        "back frame 68",
+        "seat frame 136",
+        "back frame 136",
         "arm rests 24",
+        "arm cap left 12",
+        "arm cap right 12",
         "seat webbing 2",
-        "back webbing 2"
+        "back webbing 2",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0"
       ],
       "namedParts": {
         "parts": [
-          "base brace 1",
+          "base braces 1",
           "front legs",
-          "base brace 2",
+          "base braces 2",
           "back legs",
           "seat frame",
           "back frame",
-          "arm rest",
-          "webbing"
+          "arm rests",
+          "arm cap 1",
+          "arm cap 2",
+          "webbing",
+          "pivots"
         ],
         "unknown": [],
         "linkedOnly": [],
@@ -1188,76 +1402,172 @@
         "follows": 0,
         "fixed": [],
         "curves": [],
+        "curveMax": {},
         "curveMiss": [],
         "same": true,
         "lost": [],
         "list": [
-          "front brace bend left: tube, seat depth, seat width, back height, seat height, depth (no range), height (no range)",
-          "back brace bend left: tube, seat depth, seat width, back height, seat height, depth (no range), height (no range)",
-          "front leg end left: seat depth, tube, depth (no range), seat height, height (no range), seat width, back height",
-          "back leg end left: seat depth, tube, back height, height (no range), seat height, seat width, depth (no range)",
-          "seat frame end left: tube, seat height, seat width, depth (no range), back height, seat depth, height (no range)",
-          "seat frame bend left: seat depth, tube, seat height, seat width, depth (no range), back height, height (no range)",
-          "back frame end left: tube, seat height, seat width, depth (no range), back height, seat depth, height (no range)",
-          "back frame bend left: back height, tube, height (no range), seat height, seat width, depth (no range), seat depth",
-          "front brace bend right: tube, seat depth, seat width, back height, seat height, depth (no range), height (no range)",
-          "back brace bend right: tube, seat depth, seat width, back height, seat height, depth (no range), height (no range)",
-          "front leg end right: seat depth, tube, depth (no range), seat height, height (no range), seat width, back height",
-          "back leg end right: seat depth, tube, back height, height (no range), seat height, seat width, depth (no range)",
-          "seat frame end right: tube, seat height, seat width, depth (no range), back height, seat depth, height (no range)",
-          "seat frame bend right: seat depth, tube, seat height, seat width, depth (no range), back height, height (no range)",
-          "back frame end right: tube, seat height, seat width, depth (no range), back height, seat depth, height (no range)",
-          "back frame bend right: back height, tube, height (no range), seat height, seat width, depth (no range), seat depth"
+          "front brace bend left: tube, seat slope (no range), seat width, front pivot (no range), seat depth, seat height (no range), folded height (no range), back length (no range)",
+          "back brace bend left: tube, seat slope (no range), seat height (no range), seat width, front pivot (no range), back length (no range), folded height (no range), seat depth",
+          "front leg end left: seat slope (no range), seat height (no range), back length (no range), folded height (no range), seat depth, tube, front pivot (no range), seat width",
+          "back leg end left: seat slope (no range), seat height (no range), back length (no range), folded height (no range), tube, seat depth, front pivot (no range), seat width",
+          "seat frame end left: seat slope (no range), seat height (no range), back length (no range), folded height (no range), tube, seat depth, seat width, front pivot (no range)",
+          "seat frame bend left: seat slope (no range), seat height (no range), back length (no range), folded height (no range), tube, seat depth, seat width, front pivot (no range)",
+          "back frame end left: seat slope (no range), seat height (no range), tube, back length (no range), folded height (no range), seat depth, seat width, front pivot (no range)",
+          "back frame bend left: seat slope (no range), back lean, tube, back length (no range), seat height (no range), folded height (no range), seat depth, seat width, front pivot (no range)",
+          "front brace bend right: tube, seat slope (no range), seat width, front pivot (no range), seat depth, seat height (no range), folded height (no range), back length (no range)",
+          "back brace bend right: tube, seat slope (no range), seat height (no range), seat width, front pivot (no range), back length (no range), folded height (no range), seat depth",
+          "front leg end right: seat slope (no range), seat height (no range), back length (no range), folded height (no range), seat depth, tube, front pivot (no range), seat width",
+          "back leg end right: seat slope (no range), seat height (no range), back length (no range), folded height (no range), tube, seat depth, front pivot (no range), seat width",
+          "seat frame end right: seat slope (no range), seat height (no range), back length (no range), folded height (no range), tube, seat depth, seat width, front pivot (no range)",
+          "seat frame bend right: seat slope (no range), seat height (no range), back length (no range), folded height (no range), tube, seat depth, seat width, front pivot (no range)",
+          "back frame end right: seat slope (no range), seat height (no range), tube, back length (no range), folded height (no range), seat depth, seat width, front pivot (no range)",
+          "back frame bend right: seat slope (no range), back lean, tube, back length (no range), seat height (no range), folded height (no range), seat depth, seat width, front pivot (no range)"
         ],
         "pass": true
       },
       "steps": {
         "steps": [
           {
-            "step": 0,
-            "rule": null,
-            "what": "as built",
-            "triangles": 348,
+            "step": -2,
+            "skip": [],
+            "rule": 2,
+            "what": "the seat and back frames' bends to one piece",
+            "triangles": 412,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests",
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 2,
+            "what": "the base braces' bends to one piece",
+            "triangles": 508,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests",
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 604,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests",
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests"
+            ],
+            "markersOn": true
           },
           {
             "step": 1,
-            "rule": 2,
-            "what": "the seat frame's and back frame's bends curve in three pieces instead of one",
-            "triangles": 444,
+            "skip": [],
+            "rule": 3,
+            "what": "every tube to 12 sides",
+            "triangles": 1180,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests",
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests"
+            ],
+            "markersOn": true
           },
           {
             "step": 2,
+            "skip": [],
             "rule": 2,
-            "what": "the base braces' bends curve in three pieces too",
-            "triangles": 540,
-            "inRange": true,
+            "what": "every bend gets a ring each side of its middle: five pieces",
+            "triangles": 1564,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "skipped": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests",
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests"
+            ],
+            "markersOn": true
           }
         ],
         "range": [
           300,
           1500
         ],
-        "inRange": 3,
-        "lowest": 348,
-        "highest": 540,
-        "asBuilt": 348,
+        "inRange": 4,
+        "under": 0,
+        "over": 1,
+        "skipped": [
+          2
+        ],
+        "lowest": 412,
+        "highest": 1564,
+        "asBuilt": 604,
         "order": true,
         "pass": true
       }
@@ -1279,7 +1589,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 348,
+      "triangles": 604,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -1295,7 +1605,7 @@
       },
       "front": {
         "x": 0,
-        "z": 24.67,
+        "z": 0.68,
         "pass": true
       },
       "sizes": {
@@ -1322,23 +1632,51 @@
             "part": "printed"
           },
           {
-            "name": "back height",
-            "want": 546,
-            "got": 546,
+            "name": "arm rest width",
+            "want": 75,
+            "got": 75,
             "pass": true,
-            "part": "back frame"
+            "part": "arm rests"
+          },
+          {
+            "name": "arm cap thickness",
+            "want": 12.5,
+            "got": 12.5,
+            "pass": true,
+            "part": "arm cap"
+          },
+          {
+            "name": "seat depth",
+            "want": 419,
+            "got": 419,
+            "pass": true,
+            "part": "seat frame, front to the back pivot"
+          },
+          {
+            "name": "back length",
+            "want": 544.7,
+            "got": 544.7,
+            "pass": true,
+            "part": "back frame, back pivot to top"
+          },
+          {
+            "name": "front pivot",
+            "want": 87.99,
+            "got": 87.99,
+            "pass": true,
+            "part": "seat frame's front, to the path's front pivot"
           },
           {
             "name": "folded height",
-            "want": 813,
-            "got": 939.48,
-            "pass": false,
+            "want": 812.86,
+            "got": 812.86,
+            "pass": true,
             "part": "whole"
           },
           {
             "name": "folded thickness",
-            "want": 71,
-            "got": 71,
+            "want": 70,
+            "got": 70,
             "pass": true,
             "part": "whole"
           },
@@ -1348,42 +1686,54 @@
           },
           {
             "name": "arms",
-            "info": "plastic"
+            "info": "plastic cap"
           },
           {
-            "name": "straps: front to back, across the seat, across the back",
-            "info": "7, 6, 9"
+            "name": "straps",
+            "info": "seat 7 down, 6 across; back 5 down, 8 across"
           }
         ],
         "notMeasured": [
-          "seat height",
-          "seat depth",
-          "height",
-          "depth"
+          "seat slope",
+          "back lean",
+          "seat height"
         ]
       },
       "named": [],
       "parts": [
-        "front brace 60",
+        "front brace 108",
         "front legs 32",
-        "back brace 60",
+        "back brace 108",
         "back legs 32",
-        "seat frame 68",
-        "back frame 68",
+        "seat frame 136",
+        "back frame 136",
         "arm rests 24",
+        "arm cap left 12",
+        "arm cap right 12",
         "seat webbing 2",
-        "back webbing 2"
+        "back webbing 2",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0"
       ],
       "namedParts": {
         "parts": [
-          "base brace 1",
+          "base braces 1",
           "front legs",
-          "base brace 2",
+          "base braces 2",
           "back legs",
           "seat frame",
           "back frame",
-          "arm rest",
-          "webbing"
+          "arm rests",
+          "arm cap 1",
+          "arm cap 2",
+          "webbing",
+          "pivots"
         ],
         "unknown": [],
         "linkedOnly": [],
@@ -1396,76 +1746,172 @@
         "follows": 0,
         "fixed": [],
         "curves": [],
+        "curveMax": {},
         "curveMiss": [],
         "same": true,
         "lost": [],
         "list": [
-          "front brace bend left: tube, seat width, folded thickness",
-          "back brace bend left: tube, seat width, folded thickness",
-          "front leg end left: tube, height (no range), seat width, folded thickness, seat height, seat depth, depth (no range)",
-          "back leg end left: tube, seat depth, height (no range), seat height, seat width, folded thickness, back height, depth (no range)",
-          "seat frame end left: tube, seat height, seat width, folded thickness, seat depth, back height, depth (no range), height (no range)",
-          "seat frame bend left: tube, seat depth, seat height, seat width, folded thickness, back height, depth (no range), height (no range)",
-          "back frame end left: tube, seat height, seat width, folded thickness, seat depth, back height, depth (no range), height (no range)",
-          "back frame bend left: tube, seat height, back height, seat width, folded thickness, seat depth, depth (no range), height (no range)",
-          "front brace bend right: tube, seat width, folded thickness",
-          "back brace bend right: tube, seat width, folded thickness",
-          "front leg end right: tube, height (no range), seat width, folded thickness, seat height, seat depth, depth (no range)",
-          "back leg end right: tube, seat depth, height (no range), seat height, seat width, folded thickness, back height, depth (no range)",
-          "seat frame end right: tube, seat height, seat width, folded thickness, seat depth, back height, depth (no range), height (no range)",
-          "seat frame bend right: tube, seat depth, seat height, seat width, folded thickness, back height, depth (no range), height (no range)",
-          "back frame end right: tube, seat height, seat width, folded thickness, seat depth, back height, depth (no range), height (no range)",
-          "back frame bend right: tube, seat height, back height, seat width, folded thickness, seat depth, depth (no range), height (no range)"
+          "front brace bend left: tube, seat depth, back length (no range), folded height (no range), seat height (no range), front pivot (no range), seat width, seat slope (no range)",
+          "back brace bend left: tube, seat width",
+          "front leg end left: seat slope (no range), front pivot (no range), seat depth, seat height (no range), tube, seat width, folded height (no range), back length (no range)",
+          "back leg end left: tube, seat depth, back length (no range), folded height (no range), front pivot (no range), seat width",
+          "seat frame end left: back length (no range), folded height (no range), seat width, tube",
+          "seat frame bend left: tube, seat depth, back length (no range), folded height (no range), seat width",
+          "back frame end left: tube, back length (no range), folded height (no range), seat width",
+          "back frame bend left: tube, folded height (no range), seat width",
+          "front brace bend right: tube, seat depth, back length (no range), folded height (no range), seat height (no range), front pivot (no range), seat width, seat slope (no range)",
+          "back brace bend right: tube, seat width",
+          "front leg end right: seat slope (no range), front pivot (no range), seat depth, seat height (no range), tube, seat width, folded height (no range), back length (no range)",
+          "back leg end right: tube, seat depth, back length (no range), folded height (no range), front pivot (no range), seat width",
+          "seat frame end right: back length (no range), folded height (no range), seat width, tube",
+          "seat frame bend right: tube, seat depth, back length (no range), folded height (no range), seat width",
+          "back frame end right: tube, back length (no range), folded height (no range), seat width",
+          "back frame bend right: tube, folded height (no range), seat width"
         ],
         "pass": true
       },
       "steps": {
         "steps": [
           {
-            "step": 0,
-            "rule": null,
-            "what": "as built",
-            "triangles": 348,
+            "step": -2,
+            "skip": [],
+            "rule": 2,
+            "what": "the seat and back frames' bends to one piece",
+            "triangles": 412,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests",
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 2,
+            "what": "the base braces' bends to one piece",
+            "triangles": 508,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests",
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 604,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests",
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests"
+            ],
+            "markersOn": true
           },
           {
             "step": 1,
-            "rule": 2,
-            "what": "the seat frame's and back frame's bends curve in three pieces instead of one",
-            "triangles": 444,
+            "skip": [],
+            "rule": 3,
+            "what": "every tube to 12 sides",
+            "triangles": 1180,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests",
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests"
+            ],
+            "markersOn": true
           },
           {
             "step": 2,
+            "skip": [],
             "rule": 2,
-            "what": "the base braces' bends curve in three pieces too",
-            "triangles": 540,
-            "inRange": true,
+            "what": "every bend gets a ring each side of its middle: five pieces",
+            "triangles": 1564,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "skipped": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests",
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests"
+            ],
+            "markersOn": true
           }
         ],
         "range": [
           300,
           1500
         ],
-        "inRange": 3,
-        "lowest": 348,
-        "highest": 540,
-        "asBuilt": 348,
+        "inRange": 4,
+        "under": 0,
+        "over": 1,
+        "skipped": [
+          2
+        ],
+        "lowest": 412,
+        "highest": 1564,
+        "asBuilt": 604,
         "order": true,
         "pass": true
       }
@@ -1487,7 +1933,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 348,
+      "triangles": 604,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -1499,11 +1945,11 @@
       "pivot": {
         "minY": 0,
         "centerX": 0,
-        "centerZ": -87.226
+        "centerZ": 5.82
       },
       "front": {
         "x": 0,
-        "z": 230.32,
+        "z": 286.29,
         "pass": true
       },
       "sizes": {
@@ -1530,51 +1976,84 @@
             "part": "printed"
           },
           {
-            "name": "back height",
-            "want": 546,
-            "got": 546,
+            "name": "arm rest width",
+            "want": 75,
+            "got": 75,
             "pass": true,
-            "part": "back frame"
+            "part": "arm rests"
           },
           {
-            "name": "seat height",
-            "want": 394,
-            "got": 394,
+            "name": "arm cap thickness",
+            "want": 12.5,
+            "got": 12.5,
             "pass": true,
-            "part": "seat frame"
+            "part": "arm cap"
           },
           {
             "name": "seat depth",
             "want": 419,
-            "got": 418.98,
+            "got": 419,
+            "pass": true,
+            "part": "seat frame, front to the back pivot"
+          },
+          {
+            "name": "back length",
+            "want": 544.7,
+            "got": 544.7,
+            "pass": true,
+            "part": "back frame, back pivot to top"
+          },
+          {
+            "name": "front pivot",
+            "want": 87.99,
+            "got": 87.99,
+            "pass": true,
+            "part": "seat frame's front, to the path's front pivot"
+          },
+          {
+            "name": "seat height",
+            "want": 393.85999999999996,
+            "got": 393.86,
             "pass": true,
             "part": "seat frame"
           },
           {
-            "name": "height",
-            "want": 786.24,
-            "got": 786.24,
+            "name": "seat slope",
+            "want": 20,
+            "got": 20,
             "pass": true,
-            "part": "whole"
+            "part": "path"
           },
           {
-            "name": "depth",
-            "want": 532.13,
-            "got": 820.1,
-            "pass": false,
-            "part": "whole"
+            "name": "back lean",
+            "want": 22,
+            "got": 22,
+            "pass": true,
+            "part": "path"
           },
           {
-            "name": "footprint, base braces front to back",
-            "info": 645.6
+            "name": "open height, follows",
+            "info": 747.6
           },
           {
-            "name": "back lean from upright, degrees",
-            "info": 38.6
+            "name": "open depth, follows",
+            "info": 605.5
           },
           {
-            "name": "arm rest top",
-            "info": 590.1
+            "name": "base braces front to back",
+            "info": 419.1
+          },
+          {
+            "name": "back leg from upright, degrees",
+            "info": 25.3
+          },
+          {
+            "name": "front leg from upright, degrees",
+            "info": 5.3
+          },
+          {
+            "name": "arm top",
+            "info": 571.9
           },
           {
             "name": "outside width",
@@ -1582,11 +2061,11 @@
           },
           {
             "name": "arms",
-            "info": "wood"
+            "info": "plastic cap"
           },
           {
-            "name": "straps: front to back, across the seat, across the back",
-            "info": "8, 6, 9"
+            "name": "straps",
+            "info": "seat 8 down, 6 across; back 6 down, 8 across"
           }
         ],
         "notMeasured": [
@@ -1596,26 +2075,39 @@
       },
       "named": [],
       "parts": [
-        "front brace 60",
+        "front brace 108",
         "front legs 32",
-        "back brace 60",
+        "back brace 108",
         "back legs 32",
-        "seat frame 68",
-        "back frame 68",
+        "seat frame 136",
+        "back frame 136",
         "arm rests 24",
+        "arm cap left 12",
+        "arm cap right 12",
         "seat webbing 2",
-        "back webbing 2"
+        "back webbing 2",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0"
       ],
       "namedParts": {
         "parts": [
-          "base brace 1",
+          "base braces 1",
           "front legs",
-          "base brace 2",
+          "base braces 2",
           "back legs",
           "seat frame",
           "back frame",
-          "arm rest",
-          "webbing"
+          "arm rests",
+          "arm cap 1",
+          "arm cap 2",
+          "webbing",
+          "pivots"
         ],
         "unknown": [],
         "linkedOnly": [],
@@ -1628,76 +2120,172 @@
         "follows": 0,
         "fixed": [],
         "curves": [],
+        "curveMax": {},
         "curveMiss": [],
         "same": true,
         "lost": [],
         "list": [
-          "front brace bend left: tube, seat depth, seat width, back height, seat height, depth (no range), height (no range)",
-          "back brace bend left: tube, seat depth, seat width, back height, seat height, depth (no range), height (no range)",
-          "front leg end left: seat depth, tube, depth (no range), seat height, height (no range), seat width, back height",
-          "back leg end left: seat depth, tube, back height, height (no range), seat height, seat width, depth (no range)",
-          "seat frame end left: tube, seat height, seat width, depth (no range), back height, seat depth, height (no range)",
-          "seat frame bend left: seat depth, tube, seat height, seat width, depth (no range), back height, height (no range)",
-          "back frame end left: tube, seat height, seat width, depth (no range), back height, seat depth, height (no range)",
-          "back frame bend left: back height, tube, height (no range), seat height, seat width, depth (no range), seat depth",
-          "front brace bend right: tube, seat depth, seat width, back height, seat height, depth (no range), height (no range)",
-          "back brace bend right: tube, seat depth, seat width, back height, seat height, depth (no range), height (no range)",
-          "front leg end right: seat depth, tube, depth (no range), seat height, height (no range), seat width, back height",
-          "back leg end right: seat depth, tube, back height, height (no range), seat height, seat width, depth (no range)",
-          "seat frame end right: tube, seat height, seat width, depth (no range), back height, seat depth, height (no range)",
-          "seat frame bend right: seat depth, tube, seat height, seat width, depth (no range), back height, height (no range)",
-          "back frame end right: tube, seat height, seat width, depth (no range), back height, seat depth, height (no range)",
-          "back frame bend right: back height, tube, height (no range), seat height, seat width, depth (no range), seat depth"
+          "front brace bend left: tube, seat slope (no range), seat width, front pivot (no range), seat depth, seat height (no range), folded height (no range), back length (no range)",
+          "back brace bend left: tube, seat slope (no range), seat height (no range), seat width, front pivot (no range), back length (no range), folded height (no range), seat depth",
+          "front leg end left: seat slope (no range), seat height (no range), back length (no range), folded height (no range), seat depth, tube, front pivot (no range), seat width",
+          "back leg end left: seat slope (no range), seat height (no range), back length (no range), folded height (no range), tube, seat depth, front pivot (no range), seat width",
+          "seat frame end left: seat slope (no range), seat height (no range), back length (no range), folded height (no range), tube, seat depth, seat width, front pivot (no range)",
+          "seat frame bend left: seat slope (no range), seat height (no range), back length (no range), folded height (no range), tube, seat depth, seat width, front pivot (no range)",
+          "back frame end left: seat slope (no range), seat height (no range), tube, back length (no range), folded height (no range), seat depth, seat width, front pivot (no range)",
+          "back frame bend left: seat slope (no range), back lean, tube, back length (no range), seat height (no range), folded height (no range), seat depth, seat width, front pivot (no range)",
+          "front brace bend right: tube, seat slope (no range), seat width, front pivot (no range), seat depth, seat height (no range), folded height (no range), back length (no range)",
+          "back brace bend right: tube, seat slope (no range), seat height (no range), seat width, front pivot (no range), back length (no range), folded height (no range), seat depth",
+          "front leg end right: seat slope (no range), seat height (no range), back length (no range), folded height (no range), seat depth, tube, front pivot (no range), seat width",
+          "back leg end right: seat slope (no range), seat height (no range), back length (no range), folded height (no range), tube, seat depth, front pivot (no range), seat width",
+          "seat frame end right: seat slope (no range), seat height (no range), back length (no range), folded height (no range), tube, seat depth, seat width, front pivot (no range)",
+          "seat frame bend right: seat slope (no range), seat height (no range), back length (no range), folded height (no range), tube, seat depth, seat width, front pivot (no range)",
+          "back frame end right: seat slope (no range), seat height (no range), tube, back length (no range), folded height (no range), seat depth, seat width, front pivot (no range)",
+          "back frame bend right: seat slope (no range), back lean, tube, back length (no range), seat height (no range), folded height (no range), seat depth, seat width, front pivot (no range)"
         ],
         "pass": true
       },
       "steps": {
         "steps": [
           {
-            "step": 0,
-            "rule": null,
-            "what": "as built",
-            "triangles": 348,
+            "step": -2,
+            "skip": [],
+            "rule": 2,
+            "what": "the seat and back frames' bends to one piece",
+            "triangles": 412,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests",
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 2,
+            "what": "the base braces' bends to one piece",
+            "triangles": 508,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests",
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 604,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests",
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests"
+            ],
+            "markersOn": true
           },
           {
             "step": 1,
-            "rule": 2,
-            "what": "the seat frame's and back frame's bends curve in three pieces instead of one",
-            "triangles": 444,
+            "skip": [],
+            "rule": 3,
+            "what": "every tube to 12 sides",
+            "triangles": 1180,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests",
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests"
+            ],
+            "markersOn": true
           },
           {
             "step": 2,
+            "skip": [],
             "rule": 2,
-            "what": "the base braces' bends curve in three pieces too",
-            "triangles": 540,
-            "inRange": true,
+            "what": "every bend gets a ring each side of its middle: five pieces",
+            "triangles": 1564,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "skipped": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests",
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests"
+            ],
+            "markersOn": true
           }
         ],
         "range": [
           300,
           1500
         ],
-        "inRange": 3,
-        "lowest": 348,
-        "highest": 540,
-        "asBuilt": 348,
+        "inRange": 4,
+        "under": 0,
+        "over": 1,
+        "skipped": [
+          2
+        ],
+        "lowest": 412,
+        "highest": 1564,
+        "asBuilt": 604,
         "order": true,
         "pass": true
       }
@@ -1719,7 +2307,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 348,
+      "triangles": 604,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -1735,7 +2323,7 @@
       },
       "front": {
         "x": 0,
-        "z": 24.67,
+        "z": 0.68,
         "pass": true
       },
       "sizes": {
@@ -1762,23 +2350,51 @@
             "part": "printed"
           },
           {
-            "name": "back height",
-            "want": 546,
-            "got": 546,
+            "name": "arm rest width",
+            "want": 75,
+            "got": 75,
             "pass": true,
-            "part": "back frame"
+            "part": "arm rests"
+          },
+          {
+            "name": "arm cap thickness",
+            "want": 12.5,
+            "got": 12.5,
+            "pass": true,
+            "part": "arm cap"
+          },
+          {
+            "name": "seat depth",
+            "want": 419,
+            "got": 419,
+            "pass": true,
+            "part": "seat frame, front to the back pivot"
+          },
+          {
+            "name": "back length",
+            "want": 544.7,
+            "got": 544.7,
+            "pass": true,
+            "part": "back frame, back pivot to top"
+          },
+          {
+            "name": "front pivot",
+            "want": 87.99,
+            "got": 87.99,
+            "pass": true,
+            "part": "seat frame's front, to the path's front pivot"
           },
           {
             "name": "folded height",
-            "want": 813,
-            "got": 939.48,
-            "pass": false,
+            "want": 812.86,
+            "got": 812.86,
+            "pass": true,
             "part": "whole"
           },
           {
             "name": "folded thickness",
-            "want": 71,
-            "got": 71,
+            "want": 70,
+            "got": 70,
             "pass": true,
             "part": "whole"
           },
@@ -1788,42 +2404,54 @@
           },
           {
             "name": "arms",
-            "info": "wood"
+            "info": "plastic cap"
           },
           {
-            "name": "straps: front to back, across the seat, across the back",
-            "info": "8, 6, 9"
+            "name": "straps",
+            "info": "seat 8 down, 6 across; back 6 down, 8 across"
           }
         ],
         "notMeasured": [
-          "seat height",
-          "seat depth",
-          "height",
-          "depth"
+          "seat slope",
+          "back lean",
+          "seat height"
         ]
       },
       "named": [],
       "parts": [
-        "front brace 60",
+        "front brace 108",
         "front legs 32",
-        "back brace 60",
+        "back brace 108",
         "back legs 32",
-        "seat frame 68",
-        "back frame 68",
+        "seat frame 136",
+        "back frame 136",
         "arm rests 24",
+        "arm cap left 12",
+        "arm cap right 12",
         "seat webbing 2",
-        "back webbing 2"
+        "back webbing 2",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0"
       ],
       "namedParts": {
         "parts": [
-          "base brace 1",
+          "base braces 1",
           "front legs",
-          "base brace 2",
+          "base braces 2",
           "back legs",
           "seat frame",
           "back frame",
-          "arm rest",
-          "webbing"
+          "arm rests",
+          "arm cap 1",
+          "arm cap 2",
+          "webbing",
+          "pivots"
         ],
         "unknown": [],
         "linkedOnly": [],
@@ -1836,76 +2464,172 @@
         "follows": 0,
         "fixed": [],
         "curves": [],
+        "curveMax": {},
         "curveMiss": [],
         "same": true,
         "lost": [],
         "list": [
-          "front brace bend left: tube, seat width, folded thickness",
-          "back brace bend left: tube, seat width, folded thickness",
-          "front leg end left: tube, height (no range), seat width, folded thickness, seat height, seat depth, depth (no range)",
-          "back leg end left: tube, seat depth, height (no range), seat height, seat width, folded thickness, back height, depth (no range)",
-          "seat frame end left: tube, seat height, seat width, folded thickness, seat depth, back height, depth (no range), height (no range)",
-          "seat frame bend left: tube, seat depth, seat height, seat width, folded thickness, back height, depth (no range), height (no range)",
-          "back frame end left: tube, seat height, seat width, folded thickness, seat depth, back height, depth (no range), height (no range)",
-          "back frame bend left: tube, seat height, back height, seat width, folded thickness, seat depth, depth (no range), height (no range)",
-          "front brace bend right: tube, seat width, folded thickness",
-          "back brace bend right: tube, seat width, folded thickness",
-          "front leg end right: tube, height (no range), seat width, folded thickness, seat height, seat depth, depth (no range)",
-          "back leg end right: tube, seat depth, height (no range), seat height, seat width, folded thickness, back height, depth (no range)",
-          "seat frame end right: tube, seat height, seat width, folded thickness, seat depth, back height, depth (no range), height (no range)",
-          "seat frame bend right: tube, seat depth, seat height, seat width, folded thickness, back height, depth (no range), height (no range)",
-          "back frame end right: tube, seat height, seat width, folded thickness, seat depth, back height, depth (no range), height (no range)",
-          "back frame bend right: tube, seat height, back height, seat width, folded thickness, seat depth, depth (no range), height (no range)"
+          "front brace bend left: tube, seat depth, back length (no range), folded height (no range), seat height (no range), front pivot (no range), seat width, seat slope (no range)",
+          "back brace bend left: tube, seat width",
+          "front leg end left: seat slope (no range), front pivot (no range), seat depth, seat height (no range), tube, seat width, folded height (no range), back length (no range)",
+          "back leg end left: tube, seat depth, back length (no range), folded height (no range), front pivot (no range), seat width",
+          "seat frame end left: back length (no range), folded height (no range), seat width, tube",
+          "seat frame bend left: tube, seat depth, back length (no range), folded height (no range), seat width",
+          "back frame end left: tube, back length (no range), folded height (no range), seat width",
+          "back frame bend left: tube, folded height (no range), seat width",
+          "front brace bend right: tube, seat depth, back length (no range), folded height (no range), seat height (no range), front pivot (no range), seat width, seat slope (no range)",
+          "back brace bend right: tube, seat width",
+          "front leg end right: seat slope (no range), front pivot (no range), seat depth, seat height (no range), tube, seat width, folded height (no range), back length (no range)",
+          "back leg end right: tube, seat depth, back length (no range), folded height (no range), front pivot (no range), seat width",
+          "seat frame end right: back length (no range), folded height (no range), seat width, tube",
+          "seat frame bend right: tube, seat depth, back length (no range), folded height (no range), seat width",
+          "back frame end right: tube, back length (no range), folded height (no range), seat width",
+          "back frame bend right: tube, folded height (no range), seat width"
         ],
         "pass": true
       },
       "steps": {
         "steps": [
           {
-            "step": 0,
-            "rule": null,
-            "what": "as built",
-            "triangles": 348,
+            "step": -2,
+            "skip": [],
+            "rule": 2,
+            "what": "the seat and back frames' bends to one piece",
+            "triangles": 412,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests",
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 2,
+            "what": "the base braces' bends to one piece",
+            "triangles": 508,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests",
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 604,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests",
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests"
+            ],
+            "markersOn": true
           },
           {
             "step": 1,
-            "rule": 2,
-            "what": "the seat frame's and back frame's bends curve in three pieces instead of one",
-            "triangles": 444,
+            "skip": [],
+            "rule": 3,
+            "what": "every tube to 12 sides",
+            "triangles": 1180,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests",
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests"
+            ],
+            "markersOn": true
           },
           {
             "step": 2,
+            "skip": [],
             "rule": 2,
-            "what": "the base braces' bends curve in three pieces too",
-            "triangles": 540,
-            "inRange": true,
+            "what": "every bend gets a ring each side of its middle: five pieces",
+            "triangles": 1564,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "skipped": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests",
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests"
+            ],
+            "markersOn": true
           }
         ],
         "range": [
           300,
           1500
         ],
-        "inRange": 3,
-        "lowest": 348,
-        "highest": 540,
-        "asBuilt": 348,
+        "inRange": 4,
+        "under": 0,
+        "over": 1,
+        "skipped": [
+          2
+        ],
+        "lowest": 412,
+        "highest": 1564,
+        "asBuilt": 604,
         "order": true,
         "pass": true
       }
@@ -1927,7 +2651,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 372,
+      "triangles": 604,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -1939,11 +2663,11 @@
       "pivot": {
         "minY": 0,
         "centerX": 0,
-        "centerZ": -107.365
+        "centerZ": -27.622
       },
       "front": {
         "x": 0,
-        "z": 192.52,
+        "z": 248.04,
         "pass": true
       },
       "sizes": {
@@ -1970,51 +2694,84 @@
             "part": "printed"
           },
           {
-            "name": "back height",
-            "want": 546,
-            "got": 546,
+            "name": "arm rest width",
+            "want": 75,
+            "got": 75,
             "pass": true,
-            "part": "back frame"
+            "part": "arm rests"
           },
           {
-            "name": "seat height",
-            "want": 254,
-            "got": 254,
+            "name": "arm cap thickness",
+            "want": 12.5,
+            "got": 12.5,
             "pass": true,
-            "part": "seat frame"
+            "part": "arm cap"
           },
           {
             "name": "seat depth",
             "want": 419,
-            "got": 418.98,
+            "got": 419,
+            "pass": true,
+            "part": "seat frame, front to the back pivot"
+          },
+          {
+            "name": "back length",
+            "want": 544.7,
+            "got": 544.7,
+            "pass": true,
+            "part": "back frame, back pivot to top"
+          },
+          {
+            "name": "front pivot",
+            "want": 87.99,
+            "got": 87.99,
+            "pass": true,
+            "part": "seat frame's front, to the path's front pivot"
+          },
+          {
+            "name": "seat height",
+            "want": 255.59,
+            "got": 255.59,
             "pass": true,
             "part": "seat frame"
           },
           {
-            "name": "height",
-            "want": 671.58,
-            "got": 671.58,
+            "name": "seat slope",
+            "want": 24,
+            "got": 24,
             "pass": true,
-            "part": "whole"
+            "part": "path"
           },
           {
-            "name": "depth",
-            "want": 532.13,
-            "got": 785.5,
-            "pass": false,
-            "part": "whole"
+            "name": "back lean",
+            "want": 22,
+            "got": 22,
+            "pass": true,
+            "part": "path"
           },
           {
-            "name": "footprint, base braces front to back",
-            "info": 570.8
+            "name": "open height, follows",
+            "info": 582.9
           },
           {
-            "name": "back lean from upright, degrees",
-            "info": 34
+            "name": "open depth, follows",
+            "info": 594.5
           },
           {
-            "name": "arm rest top",
-            "info": 462.8
+            "name": "base braces front to back",
+            "info": 349.6
+          },
+          {
+            "name": "back leg from upright, degrees",
+            "info": 33.2
+          },
+          {
+            "name": "front leg from upright, degrees",
+            "info": 9.2
+          },
+          {
+            "name": "arm top",
+            "info": 384.7
           },
           {
             "name": "outside width",
@@ -2022,11 +2779,11 @@
           },
           {
             "name": "arms",
-            "info": "aluminum strip"
+            "info": "plastic cap"
           },
           {
-            "name": "straps: front to back, across the seat, across the back",
-            "info": "7, 6, 9"
+            "name": "straps",
+            "info": "seat 7 down, 6 across; back 5 down, 8 across"
           }
         ],
         "notMeasured": [
@@ -2036,26 +2793,39 @@
       },
       "named": [],
       "parts": [
-        "front brace 60",
+        "front brace 108",
         "front legs 32",
-        "back brace 60",
+        "back brace 108",
         "back legs 32",
-        "seat frame 68",
-        "back frame 68",
-        "arm rests 48",
+        "seat frame 136",
+        "back frame 136",
+        "arm rests 24",
+        "arm cap left 12",
+        "arm cap right 12",
         "seat webbing 2",
-        "back webbing 2"
+        "back webbing 2",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0"
       ],
       "namedParts": {
         "parts": [
-          "base brace 1",
+          "base braces 1",
           "front legs",
-          "base brace 2",
+          "base braces 2",
           "back legs",
           "seat frame",
           "back frame",
-          "arm rest",
-          "webbing"
+          "arm rests",
+          "arm cap 1",
+          "arm cap 2",
+          "webbing",
+          "pivots"
         ],
         "unknown": [],
         "linkedOnly": [],
@@ -2068,76 +2838,172 @@
         "follows": 0,
         "fixed": [],
         "curves": [],
+        "curveMax": {},
         "curveMiss": [],
         "same": true,
         "lost": [],
         "list": [
-          "front brace bend left: tube, seat depth, seat width, back height, seat height, depth (no range), height (no range)",
-          "back brace bend left: tube, seat depth, seat width, back height, seat height, depth (no range), height (no range)",
-          "front leg end left: seat depth, tube, depth (no range), seat height, height (no range), seat width, back height",
-          "back leg end left: seat depth, back height, tube, height (no range), depth (no range), seat height, seat width",
-          "seat frame end left: tube, seat height, seat width, depth (no range), back height, seat depth, height (no range)",
-          "seat frame bend left: tube, seat depth, seat height, seat width, depth (no range), back height, height (no range)",
-          "back frame end left: tube, seat height, seat width, depth (no range), back height, seat depth, height (no range)",
-          "back frame bend left: tube, back height, height (no range), seat height, seat width, depth (no range), seat depth",
-          "front brace bend right: tube, seat depth, seat width, back height, seat height, depth (no range), height (no range)",
-          "back brace bend right: tube, seat depth, seat width, back height, seat height, depth (no range), height (no range)",
-          "front leg end right: seat depth, tube, depth (no range), seat height, height (no range), seat width, back height",
-          "back leg end right: seat depth, back height, tube, height (no range), depth (no range), seat height, seat width",
-          "seat frame end right: tube, seat height, seat width, depth (no range), back height, seat depth, height (no range)",
-          "seat frame bend right: tube, seat depth, seat height, seat width, depth (no range), back height, height (no range)",
-          "back frame end right: tube, seat height, seat width, depth (no range), back height, seat depth, height (no range)",
-          "back frame bend right: tube, back height, height (no range), seat height, seat width, depth (no range), seat depth"
+          "front brace bend left: seat slope (no range), seat height (no range), tube, back length (no range), folded height (no range), seat width, front pivot (no range), seat depth",
+          "back brace bend left: seat slope (no range), tube, seat height (no range), back length (no range), folded height (no range), seat width, front pivot (no range), seat depth",
+          "front leg end left: seat slope (no range), seat height (no range), back length (no range), folded height (no range), seat depth, tube, front pivot (no range), seat width",
+          "back leg end left: seat slope (no range), seat height (no range), back length (no range), folded height (no range), seat depth, tube, front pivot (no range), seat width",
+          "seat frame end left: seat slope (no range), seat height (no range), back length (no range), folded height (no range), tube, seat depth, seat width, front pivot (no range)",
+          "seat frame bend left: seat slope (no range), seat height (no range), back length (no range), folded height (no range), seat depth, tube, seat width, front pivot (no range)",
+          "back frame end left: seat slope (no range), seat height (no range), back length (no range), folded height (no range), tube, seat depth, seat width, front pivot (no range)",
+          "back frame bend left: seat slope (no range), back lean, back length (no range), seat height (no range), tube, folded height (no range), seat depth, seat width, front pivot (no range)",
+          "front brace bend right: seat slope (no range), seat height (no range), tube, back length (no range), folded height (no range), seat width, front pivot (no range), seat depth",
+          "back brace bend right: seat slope (no range), tube, seat height (no range), back length (no range), folded height (no range), seat width, front pivot (no range), seat depth",
+          "front leg end right: seat slope (no range), seat height (no range), back length (no range), folded height (no range), seat depth, tube, front pivot (no range), seat width",
+          "back leg end right: seat slope (no range), seat height (no range), back length (no range), folded height (no range), seat depth, tube, front pivot (no range), seat width",
+          "seat frame end right: seat slope (no range), seat height (no range), back length (no range), folded height (no range), tube, seat depth, seat width, front pivot (no range)",
+          "seat frame bend right: seat slope (no range), seat height (no range), back length (no range), folded height (no range), seat depth, tube, seat width, front pivot (no range)",
+          "back frame end right: seat slope (no range), seat height (no range), back length (no range), folded height (no range), tube, seat depth, seat width, front pivot (no range)",
+          "back frame bend right: seat slope (no range), back lean, back length (no range), seat height (no range), tube, folded height (no range), seat depth, seat width, front pivot (no range)"
         ],
         "pass": true
       },
       "steps": {
         "steps": [
           {
-            "step": 0,
-            "rule": null,
-            "what": "as built",
-            "triangles": 372,
+            "step": -2,
+            "skip": [],
+            "rule": 2,
+            "what": "the seat and back frames' bends to one piece",
+            "triangles": 412,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests",
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 2,
+            "what": "the base braces' bends to one piece",
+            "triangles": 508,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests",
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 604,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests",
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests"
+            ],
+            "markersOn": true
           },
           {
             "step": 1,
-            "rule": 2,
-            "what": "the seat frame's and back frame's bends curve in three pieces instead of one",
-            "triangles": 468,
+            "skip": [],
+            "rule": 3,
+            "what": "every tube to 12 sides",
+            "triangles": 1180,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests",
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests"
+            ],
+            "markersOn": true
           },
           {
             "step": 2,
+            "skip": [],
             "rule": 2,
-            "what": "the base braces' bends curve in three pieces too",
-            "triangles": 564,
-            "inRange": true,
+            "what": "every bend gets a ring each side of its middle: five pieces",
+            "triangles": 1564,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "skipped": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests",
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests"
+            ],
+            "markersOn": true
           }
         ],
         "range": [
           300,
           1500
         ],
-        "inRange": 3,
-        "lowest": 372,
-        "highest": 564,
-        "asBuilt": 372,
+        "inRange": 4,
+        "under": 0,
+        "over": 1,
+        "skipped": [
+          2
+        ],
+        "lowest": 412,
+        "highest": 1564,
+        "asBuilt": 604,
         "order": true,
         "pass": true
       }
@@ -2159,7 +3025,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 372,
+      "triangles": 604,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -2175,7 +3041,7 @@
       },
       "front": {
         "x": 0,
-        "z": 24.67,
+        "z": 0.68,
         "pass": true
       },
       "sizes": {
@@ -2202,23 +3068,51 @@
             "part": "printed"
           },
           {
-            "name": "back height",
-            "want": 546,
-            "got": 546,
+            "name": "arm rest width",
+            "want": 75,
+            "got": 75,
             "pass": true,
-            "part": "back frame"
+            "part": "arm rests"
+          },
+          {
+            "name": "arm cap thickness",
+            "want": 12.5,
+            "got": 12.5,
+            "pass": true,
+            "part": "arm cap"
+          },
+          {
+            "name": "seat depth",
+            "want": 419,
+            "got": 419,
+            "pass": true,
+            "part": "seat frame, front to the back pivot"
+          },
+          {
+            "name": "back length",
+            "want": 544.7,
+            "got": 544.7,
+            "pass": true,
+            "part": "back frame, back pivot to top"
+          },
+          {
+            "name": "front pivot",
+            "want": 87.99,
+            "got": 87.99,
+            "pass": true,
+            "part": "seat frame's front, to the path's front pivot"
           },
           {
             "name": "folded height",
-            "want": 635,
-            "got": 780.92,
-            "pass": false,
+            "want": 636.88,
+            "got": 636.88,
+            "pass": true,
             "part": "whole"
           },
           {
             "name": "folded thickness",
-            "want": 71,
-            "got": 71,
+            "want": 70,
+            "got": 70,
             "pass": true,
             "part": "whole"
           },
@@ -2228,42 +3122,54 @@
           },
           {
             "name": "arms",
-            "info": "aluminum strip"
+            "info": "plastic cap"
           },
           {
-            "name": "straps: front to back, across the seat, across the back",
-            "info": "7, 6, 9"
+            "name": "straps",
+            "info": "seat 7 down, 6 across; back 5 down, 8 across"
           }
         ],
         "notMeasured": [
-          "seat height",
-          "seat depth",
-          "height",
-          "depth"
+          "seat slope",
+          "back lean",
+          "seat height"
         ]
       },
       "named": [],
       "parts": [
-        "front brace 60",
+        "front brace 108",
         "front legs 32",
-        "back brace 60",
+        "back brace 108",
         "back legs 32",
-        "seat frame 68",
-        "back frame 68",
-        "arm rests 48",
+        "seat frame 136",
+        "back frame 136",
+        "arm rests 24",
+        "arm cap left 12",
+        "arm cap right 12",
         "seat webbing 2",
-        "back webbing 2"
+        "back webbing 2",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0",
+        "pivots 0"
       ],
       "namedParts": {
         "parts": [
-          "base brace 1",
+          "base braces 1",
           "front legs",
-          "base brace 2",
+          "base braces 2",
           "back legs",
           "seat frame",
           "back frame",
-          "arm rest",
-          "webbing"
+          "arm rests",
+          "arm cap 1",
+          "arm cap 2",
+          "webbing",
+          "pivots"
         ],
         "unknown": [],
         "linkedOnly": [],
@@ -2276,76 +3182,172 @@
         "follows": 0,
         "fixed": [],
         "curves": [],
+        "curveMax": {},
         "curveMiss": [],
         "same": true,
         "lost": [],
         "list": [
-          "front brace bend left: tube, seat width, folded thickness",
-          "back brace bend left: tube, seat width, folded thickness",
-          "front leg end left: tube, height (no range), seat width, folded thickness, seat height, seat depth, depth (no range)",
-          "back leg end left: tube, height (no range), seat depth, seat height, seat width, folded thickness, back height, depth (no range)",
-          "seat frame end left: tube, seat height, seat width, folded thickness, seat depth, back height, depth (no range), height (no range)",
-          "seat frame bend left: tube, seat depth, seat height, seat width, folded thickness, back height, depth (no range), height (no range)",
-          "back frame end left: tube, seat height, seat width, folded thickness, seat depth, back height, depth (no range), height (no range)",
-          "back frame bend left: tube, seat height, back height, seat width, folded thickness, seat depth, depth (no range), height (no range)",
-          "front brace bend right: tube, seat width, folded thickness",
-          "back brace bend right: tube, seat width, folded thickness",
-          "front leg end right: tube, height (no range), seat width, folded thickness, seat height, seat depth, depth (no range)",
-          "back leg end right: tube, height (no range), seat depth, seat height, seat width, folded thickness, back height, depth (no range)",
-          "seat frame end right: tube, seat height, seat width, folded thickness, seat depth, back height, depth (no range), height (no range)",
-          "seat frame bend right: tube, seat depth, seat height, seat width, folded thickness, back height, depth (no range), height (no range)",
-          "back frame end right: tube, seat height, seat width, folded thickness, seat depth, back height, depth (no range), height (no range)",
-          "back frame bend right: tube, seat height, back height, seat width, folded thickness, seat depth, depth (no range), height (no range)"
+          "front brace bend left: seat slope (no range), tube, seat depth, front pivot (no range), seat width, back length (no range), folded height (no range), seat height (no range)",
+          "back brace bend left: tube, seat width",
+          "front leg end left: seat slope (no range), seat height (no range), back length (no range), folded height (no range), tube, front pivot (no range), seat width, seat depth",
+          "back leg end left: tube, seat depth, back length (no range), folded height (no range), front pivot (no range), seat width",
+          "seat frame end left: back length (no range), folded height (no range), seat width, tube",
+          "seat frame bend left: tube, seat depth, back length (no range), folded height (no range), seat width",
+          "back frame end left: tube, back length (no range), folded height (no range), seat width",
+          "back frame bend left: tube, folded height (no range), seat width",
+          "front brace bend right: seat slope (no range), tube, seat depth, front pivot (no range), seat width, back length (no range), folded height (no range), seat height (no range)",
+          "back brace bend right: tube, seat width",
+          "front leg end right: seat slope (no range), seat height (no range), back length (no range), folded height (no range), tube, front pivot (no range), seat width, seat depth",
+          "back leg end right: tube, seat depth, back length (no range), folded height (no range), front pivot (no range), seat width",
+          "seat frame end right: back length (no range), folded height (no range), seat width, tube",
+          "seat frame bend right: tube, seat depth, back length (no range), folded height (no range), seat width",
+          "back frame end right: tube, back length (no range), folded height (no range), seat width",
+          "back frame bend right: tube, folded height (no range), seat width"
         ],
         "pass": true
       },
       "steps": {
         "steps": [
           {
-            "step": 0,
-            "rule": null,
-            "what": "as built",
-            "triangles": 372,
+            "step": -2,
+            "skip": [],
+            "rule": 2,
+            "what": "the seat and back frames' bends to one piece",
+            "triangles": 412,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests",
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 2,
+            "what": "the base braces' bends to one piece",
+            "triangles": 508,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests",
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 604,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests",
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests"
+            ],
+            "markersOn": true
           },
           {
             "step": 1,
-            "rule": 2,
-            "what": "the seat frame's and back frame's bends curve in three pieces instead of one",
-            "triangles": 468,
+            "skip": [],
+            "rule": 3,
+            "what": "every tube to 12 sides",
+            "triangles": 1180,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests",
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests"
+            ],
+            "markersOn": true
           },
           {
             "step": 2,
+            "skip": [],
             "rule": 2,
-            "what": "the base braces' bends curve in three pieces too",
-            "triangles": 564,
-            "inRange": true,
+            "what": "every bend gets a ring each side of its middle: five pieces",
+            "triangles": 1564,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "skipped": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests",
+              "pivots on front legs",
+              "pivots on seat frame",
+              "pivots on arm rests",
+              "pivots on arm rests"
+            ],
+            "markersOn": true
           }
         ],
         "range": [
           300,
           1500
         ],
-        "inRange": 3,
-        "lowest": 372,
-        "highest": 564,
-        "asBuilt": 372,
+        "inRange": 4,
+        "under": 0,
+        "over": 1,
+        "skipped": [
+          2
+        ],
+        "lowest": 412,
+        "highest": 1564,
+        "asBuilt": 604,
         "order": true,
         "pass": true
       }
@@ -2363,18 +3365,21 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 358,
+      "triangles": 612,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
-          "base brace 1",
+          "base braces 1",
           "front legs",
-          "base brace 2",
+          "base braces 2",
           "back legs",
           "seat frame",
           "back frame",
-          "arm rest",
-          "webbing"
+          "arm rests",
+          "arm cap 1",
+          "arm cap 2",
+          "webbing",
+          "pivots"
         ],
         "unknown": [],
         "linkedOnly": [],
@@ -2382,8 +3387,8 @@
         "pass": true
       },
       "layout": {
-        "both": 11142,
-        "onlyWhole": 1800,
+        "both": 10713,
+        "onlyWhole": 2058,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
       },
@@ -2400,18 +3405,21 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 358,
+      "triangles": 612,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
-          "base brace 1",
+          "base braces 1",
           "front legs",
-          "base brace 2",
+          "base braces 2",
           "back legs",
           "seat frame",
           "back frame",
-          "arm rest",
-          "webbing"
+          "arm rests",
+          "arm cap 1",
+          "arm cap 2",
+          "webbing",
+          "pivots"
         ],
         "unknown": [],
         "linkedOnly": [],
@@ -2419,8 +3427,8 @@
         "pass": true
       },
       "layout": {
-        "both": 11295,
-        "onlyWhole": 1647,
+        "both": 10866,
+        "onlyWhole": 1905,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
       },
@@ -2437,18 +3445,21 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 382,
+      "triangles": 612,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
-          "base brace 1",
+          "base braces 1",
           "front legs",
-          "base brace 2",
+          "base braces 2",
           "back legs",
           "seat frame",
           "back frame",
-          "arm rest",
-          "webbing"
+          "arm rests",
+          "arm cap 1",
+          "arm cap 2",
+          "webbing",
+          "pivots"
         ],
         "unknown": [],
         "linkedOnly": [],
@@ -2456,8 +3467,8 @@
         "pass": true
       },
       "layout": {
-        "both": 11142,
-        "onlyWhole": 1800,
+        "both": 10713,
+        "onlyWhole": 2058,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
       },
@@ -2465,650 +3476,9 @@
     }
   ],
   "ranges": {
-    "tested": 256,
-    "broken": 256,
-    "examples": [
-      {
-        "picks": {
-          "seat height": 230,
-          "seat width": 420,
-          "seat depth": 380,
-          "back height": 480,
-          "folded height": 600,
-          "folded thickness": 50,
-          "tube": 19,
-          "webbing width": 57
-        },
-        "problems": [
-          "the back can't reach the height, even standing straight up"
-        ]
-      },
-      {
-        "picks": {
-          "seat height": 430,
-          "seat width": 420,
-          "seat depth": 380,
-          "back height": 480,
-          "folded height": 600,
-          "folded thickness": 50,
-          "tube": 19,
-          "webbing width": 57
-        },
-        "problems": [
-          "folds 333 mm taller than the folded height",
-          "no room for the arm rests between the two folded layers of tube",
-          "the folded arm rest reaches below the ground",
-          "the back has to lean 54 degrees from upright to be that low"
-        ]
-      },
-      {
-        "picks": {
-          "seat height": 230,
-          "seat width": 540,
-          "seat depth": 380,
-          "back height": 480,
-          "folded height": 600,
-          "folded thickness": 50,
-          "tube": 19,
-          "webbing width": 57
-        },
-        "problems": [
-          "the back can't reach the height, even standing straight up"
-        ]
-      },
-      {
-        "picks": {
-          "seat height": 430,
-          "seat width": 540,
-          "seat depth": 380,
-          "back height": 480,
-          "folded height": 600,
-          "folded thickness": 50,
-          "tube": 19,
-          "webbing width": 57
-        },
-        "problems": [
-          "folds 333 mm taller than the folded height",
-          "no room for the arm rests between the two folded layers of tube",
-          "the folded arm rest reaches below the ground",
-          "the back has to lean 54 degrees from upright to be that low"
-        ]
-      },
-      {
-        "picks": {
-          "seat height": 230,
-          "seat width": 420,
-          "seat depth": 460,
-          "back height": 480,
-          "folded height": 600,
-          "folded thickness": 50,
-          "tube": 19,
-          "webbing width": 57
-        },
-        "problems": [
-          "the back can't reach the height, even standing straight up"
-        ]
-      },
-      {
-        "picks": {
-          "seat height": 430,
-          "seat width": 420,
-          "seat depth": 460,
-          "back height": 480,
-          "folded height": 600,
-          "folded thickness": 50,
-          "tube": 19,
-          "webbing width": 57
-        },
-        "problems": [
-          "folds 387 mm taller than the folded height",
-          "no room for the arm rests between the two folded layers of tube",
-          "the folded arm rest reaches below the ground",
-          "the back has to lean 54 degrees from upright to be that low"
-        ]
-      },
-      {
-        "picks": {
-          "seat height": 230,
-          "seat width": 540,
-          "seat depth": 460,
-          "back height": 480,
-          "folded height": 600,
-          "folded thickness": 50,
-          "tube": 19,
-          "webbing width": 57
-        },
-        "problems": [
-          "the back can't reach the height, even standing straight up"
-        ]
-      },
-      {
-        "picks": {
-          "seat height": 430,
-          "seat width": 540,
-          "seat depth": 460,
-          "back height": 480,
-          "folded height": 600,
-          "folded thickness": 50,
-          "tube": 19,
-          "webbing width": 57
-        },
-        "problems": [
-          "folds 387 mm taller than the folded height",
-          "no room for the arm rests between the two folded layers of tube",
-          "the folded arm rest reaches below the ground",
-          "the back has to lean 54 degrees from upright to be that low"
-        ]
-      },
-      {
-        "picks": {
-          "seat height": 230,
-          "seat width": 420,
-          "seat depth": 380,
-          "back height": 650,
-          "folded height": 600,
-          "folded thickness": 50,
-          "tube": 19,
-          "webbing width": 57
-        },
-        "problems": [
-          "the back can't reach the height, even standing straight up"
-        ]
-      },
-      {
-        "picks": {
-          "seat height": 430,
-          "seat width": 420,
-          "seat depth": 380,
-          "back height": 650,
-          "folded height": 600,
-          "folded thickness": 50,
-          "tube": 19,
-          "webbing width": 57
-        },
-        "problems": [
-          "folds 468 mm taller than the folded height",
-          "no room for the arm rests between the two folded layers of tube"
-        ]
-      },
-      {
-        "picks": {
-          "seat height": 230,
-          "seat width": 540,
-          "seat depth": 380,
-          "back height": 650,
-          "folded height": 600,
-          "folded thickness": 50,
-          "tube": 19,
-          "webbing width": 57
-        },
-        "problems": [
-          "the back can't reach the height, even standing straight up"
-        ]
-      },
-      {
-        "picks": {
-          "seat height": 430,
-          "seat width": 540,
-          "seat depth": 380,
-          "back height": 650,
-          "folded height": 600,
-          "folded thickness": 50,
-          "tube": 19,
-          "webbing width": 57
-        },
-        "problems": [
-          "folds 468 mm taller than the folded height",
-          "no room for the arm rests between the two folded layers of tube"
-        ]
-      },
-      {
-        "picks": {
-          "seat height": 230,
-          "seat width": 420,
-          "seat depth": 460,
-          "back height": 650,
-          "folded height": 600,
-          "folded thickness": 50,
-          "tube": 19,
-          "webbing width": 57
-        },
-        "problems": [
-          "the back can't reach the height, even standing straight up"
-        ]
-      },
-      {
-        "picks": {
-          "seat height": 430,
-          "seat width": 420,
-          "seat depth": 460,
-          "back height": 650,
-          "folded height": 600,
-          "folded thickness": 50,
-          "tube": 19,
-          "webbing width": 57
-        },
-        "problems": [
-          "folds 485 mm taller than the folded height",
-          "no room for the arm rests between the two folded layers of tube"
-        ]
-      },
-      {
-        "picks": {
-          "seat height": 230,
-          "seat width": 540,
-          "seat depth": 460,
-          "back height": 650,
-          "folded height": 600,
-          "folded thickness": 50,
-          "tube": 19,
-          "webbing width": 57
-        },
-        "problems": [
-          "the back can't reach the height, even standing straight up"
-        ]
-      },
-      {
-        "picks": {
-          "seat height": 430,
-          "seat width": 540,
-          "seat depth": 460,
-          "back height": 650,
-          "folded height": 600,
-          "folded thickness": 50,
-          "tube": 19,
-          "webbing width": 57
-        },
-        "problems": [
-          "folds 485 mm taller than the folded height",
-          "no room for the arm rests between the two folded layers of tube"
-        ]
-      },
-      {
-        "picks": {
-          "seat height": 230,
-          "seat width": 420,
-          "seat depth": 380,
-          "back height": 480,
-          "folded height": 900,
-          "folded thickness": 50,
-          "tube": 19,
-          "webbing width": 57
-        },
-        "problems": [
-          "the back can't reach the height, even standing straight up"
-        ]
-      },
-      {
-        "picks": {
-          "seat height": 430,
-          "seat width": 420,
-          "seat depth": 380,
-          "back height": 480,
-          "folded height": 900,
-          "folded thickness": 50,
-          "tube": 19,
-          "webbing width": 57
-        },
-        "problems": [
-          "folds 33 mm taller than the folded height",
-          "no room for the arm rests between the two folded layers of tube",
-          "the folded arm rest reaches below the ground",
-          "the back has to lean 54 degrees from upright to be that low"
-        ]
-      },
-      {
-        "picks": {
-          "seat height": 230,
-          "seat width": 540,
-          "seat depth": 380,
-          "back height": 480,
-          "folded height": 900,
-          "folded thickness": 50,
-          "tube": 19,
-          "webbing width": 57
-        },
-        "problems": [
-          "the back can't reach the height, even standing straight up"
-        ]
-      },
-      {
-        "picks": {
-          "seat height": 430,
-          "seat width": 540,
-          "seat depth": 380,
-          "back height": 480,
-          "folded height": 900,
-          "folded thickness": 50,
-          "tube": 19,
-          "webbing width": 57
-        },
-        "problems": [
-          "folds 33 mm taller than the folded height",
-          "no room for the arm rests between the two folded layers of tube",
-          "the folded arm rest reaches below the ground",
-          "the back has to lean 54 degrees from upright to be that low"
-        ]
-      },
-      {
-        "picks": {
-          "seat height": 230,
-          "seat width": 420,
-          "seat depth": 460,
-          "back height": 480,
-          "folded height": 900,
-          "folded thickness": 50,
-          "tube": 19,
-          "webbing width": 57
-        },
-        "problems": [
-          "the back can't reach the height, even standing straight up"
-        ]
-      },
-      {
-        "picks": {
-          "seat height": 430,
-          "seat width": 420,
-          "seat depth": 460,
-          "back height": 480,
-          "folded height": 900,
-          "folded thickness": 50,
-          "tube": 19,
-          "webbing width": 57
-        },
-        "problems": [
-          "folds 87 mm taller than the folded height",
-          "no room for the arm rests between the two folded layers of tube",
-          "the folded arm rest reaches below the ground",
-          "the back has to lean 54 degrees from upright to be that low"
-        ]
-      },
-      {
-        "picks": {
-          "seat height": 230,
-          "seat width": 540,
-          "seat depth": 460,
-          "back height": 480,
-          "folded height": 900,
-          "folded thickness": 50,
-          "tube": 19,
-          "webbing width": 57
-        },
-        "problems": [
-          "the back can't reach the height, even standing straight up"
-        ]
-      },
-      {
-        "picks": {
-          "seat height": 430,
-          "seat width": 540,
-          "seat depth": 460,
-          "back height": 480,
-          "folded height": 900,
-          "folded thickness": 50,
-          "tube": 19,
-          "webbing width": 57
-        },
-        "problems": [
-          "folds 87 mm taller than the folded height",
-          "no room for the arm rests between the two folded layers of tube",
-          "the folded arm rest reaches below the ground",
-          "the back has to lean 54 degrees from upright to be that low"
-        ]
-      },
-      {
-        "picks": {
-          "seat height": 230,
-          "seat width": 420,
-          "seat depth": 380,
-          "back height": 650,
-          "folded height": 900,
-          "folded thickness": 50,
-          "tube": 19,
-          "webbing width": 57
-        },
-        "problems": [
-          "the back can't reach the height, even standing straight up"
-        ]
-      },
-      {
-        "picks": {
-          "seat height": 430,
-          "seat width": 420,
-          "seat depth": 380,
-          "back height": 650,
-          "folded height": 900,
-          "folded thickness": 50,
-          "tube": 19,
-          "webbing width": 57
-        },
-        "problems": [
-          "folds 168 mm taller than the folded height",
-          "no room for the arm rests between the two folded layers of tube"
-        ]
-      },
-      {
-        "picks": {
-          "seat height": 230,
-          "seat width": 540,
-          "seat depth": 380,
-          "back height": 650,
-          "folded height": 900,
-          "folded thickness": 50,
-          "tube": 19,
-          "webbing width": 57
-        },
-        "problems": [
-          "the back can't reach the height, even standing straight up"
-        ]
-      },
-      {
-        "picks": {
-          "seat height": 430,
-          "seat width": 540,
-          "seat depth": 380,
-          "back height": 650,
-          "folded height": 900,
-          "folded thickness": 50,
-          "tube": 19,
-          "webbing width": 57
-        },
-        "problems": [
-          "folds 168 mm taller than the folded height",
-          "no room for the arm rests between the two folded layers of tube"
-        ]
-      },
-      {
-        "picks": {
-          "seat height": 230,
-          "seat width": 420,
-          "seat depth": 460,
-          "back height": 650,
-          "folded height": 900,
-          "folded thickness": 50,
-          "tube": 19,
-          "webbing width": 57
-        },
-        "problems": [
-          "the back can't reach the height, even standing straight up"
-        ]
-      },
-      {
-        "picks": {
-          "seat height": 430,
-          "seat width": 420,
-          "seat depth": 460,
-          "back height": 650,
-          "folded height": 900,
-          "folded thickness": 50,
-          "tube": 19,
-          "webbing width": 57
-        },
-        "problems": [
-          "folds 185 mm taller than the folded height",
-          "no room for the arm rests between the two folded layers of tube"
-        ]
-      },
-      {
-        "picks": {
-          "seat height": 230,
-          "seat width": 540,
-          "seat depth": 460,
-          "back height": 650,
-          "folded height": 900,
-          "folded thickness": 50,
-          "tube": 19,
-          "webbing width": 57
-        },
-        "problems": [
-          "the back can't reach the height, even standing straight up"
-        ]
-      },
-      {
-        "picks": {
-          "seat height": 430,
-          "seat width": 540,
-          "seat depth": 460,
-          "back height": 650,
-          "folded height": 900,
-          "folded thickness": 50,
-          "tube": 19,
-          "webbing width": 57
-        },
-        "problems": [
-          "folds 185 mm taller than the folded height",
-          "no room for the arm rests between the two folded layers of tube"
-        ]
-      },
-      {
-        "picks": {
-          "seat height": 230,
-          "seat width": 420,
-          "seat depth": 380,
-          "back height": 480,
-          "folded height": 600,
-          "folded thickness": 100,
-          "tube": 19,
-          "webbing width": 57
-        },
-        "problems": [
-          "the back can't reach the height, even standing straight up"
-        ]
-      },
-      {
-        "picks": {
-          "seat height": 430,
-          "seat width": 420,
-          "seat depth": 380,
-          "back height": 480,
-          "folded height": 600,
-          "folded thickness": 100,
-          "tube": 19,
-          "webbing width": 57
-        },
-        "problems": [
-          "folds 333 mm taller than the folded height",
-          "the folded arm rest reaches below the ground",
-          "the back has to lean 54 degrees from upright to be that low"
-        ]
-      },
-      {
-        "picks": {
-          "seat height": 230,
-          "seat width": 540,
-          "seat depth": 380,
-          "back height": 480,
-          "folded height": 600,
-          "folded thickness": 100,
-          "tube": 19,
-          "webbing width": 57
-        },
-        "problems": [
-          "the back can't reach the height, even standing straight up"
-        ]
-      },
-      {
-        "picks": {
-          "seat height": 430,
-          "seat width": 540,
-          "seat depth": 380,
-          "back height": 480,
-          "folded height": 600,
-          "folded thickness": 100,
-          "tube": 19,
-          "webbing width": 57
-        },
-        "problems": [
-          "folds 333 mm taller than the folded height",
-          "the folded arm rest reaches below the ground",
-          "the back has to lean 54 degrees from upright to be that low"
-        ]
-      },
-      {
-        "picks": {
-          "seat height": 230,
-          "seat width": 420,
-          "seat depth": 460,
-          "back height": 480,
-          "folded height": 600,
-          "folded thickness": 100,
-          "tube": 19,
-          "webbing width": 57
-        },
-        "problems": [
-          "the back can't reach the height, even standing straight up"
-        ]
-      },
-      {
-        "picks": {
-          "seat height": 430,
-          "seat width": 420,
-          "seat depth": 460,
-          "back height": 480,
-          "folded height": 600,
-          "folded thickness": 100,
-          "tube": 19,
-          "webbing width": 57
-        },
-        "problems": [
-          "folds 387 mm taller than the folded height",
-          "the folded arm rest reaches below the ground",
-          "the back has to lean 54 degrees from upright to be that low"
-        ]
-      },
-      {
-        "picks": {
-          "seat height": 230,
-          "seat width": 540,
-          "seat depth": 460,
-          "back height": 480,
-          "folded height": 600,
-          "folded thickness": 100,
-          "tube": 19,
-          "webbing width": 57
-        },
-        "problems": [
-          "the back can't reach the height, even standing straight up"
-        ]
-      },
-      {
-        "picks": {
-          "seat height": 430,
-          "seat width": 540,
-          "seat depth": 460,
-          "back height": 480,
-          "folded height": 600,
-          "folded thickness": 100,
-          "tube": 19,
-          "webbing width": 57
-        },
-        "problems": [
-          "folds 387 mm taller than the folded height",
-          "the folded arm rest reaches below the ground",
-          "the back has to lean 54 degrees from upright to be that low"
-        ]
-      }
-    ]
+    "tested": 32,
+    "broken": 0,
+    "examples": []
   },
   "views": {
     "sheet": {
@@ -3118,15 +3488,15 @@
       "models": 3
     },
     "ends": {
-      "models": 16
+      "models": 10
     },
     "near": {
-      "pixelsTall": 546.5,
+      "pixelsTall": 479.6,
       "distance": 2,
       "judgedAt": 2
     },
     "far": {
-      "pixelsTall": 108.1,
+      "pixelsTall": 95.5,
       "distance": 10,
       "judgedAt": 2
     }

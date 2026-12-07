@@ -41,9 +41,9 @@ function rings(s, state) {
   return { outer, inner };
 }
 
-function buildModel(spec, { variant, state = "crimped", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {}, fold = FOLD, step = 0 }) {   // fold: only for a comparison shot   // the spec has no picks or switches yet
+function buildModel(spec, { variant, state = "crimped", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {}, fold = FOLD, step = 0, skip = [] }) {   // fold: only for a comparison shot   // the spec has no picks or switches yet
   const facts = spec.facts;
-  const detail = damage ? {} : detailAt(ladder, step);   // damaged builds stay as built
+  const detail = damage ? {} : detailAt(ladder, step, skip);   // damaged builds stay as built
   const { sizes: s, material, states } = resolve(facts, variant, picks, { picks: chosen, switches: flipped });
   const named = [];   // every place the build had to know a variant by name: none, both variants differ in sizes only
   const cls = spec.classes[variant]?.class ?? "tiny";

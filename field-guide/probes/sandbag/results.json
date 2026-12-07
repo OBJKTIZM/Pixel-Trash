@@ -8,35 +8,79 @@
         "end": "low",
         "value": 300,
         "problems": [],
-        "triangles": 444,
+        "triangles": 324,
         "trianglesPass": true
       },
       {
         "size": "flat width",
         "end": "high",
-        "value": 460,
-        "problems": [
-          "the cloth runs short: body, neck and both ends need about 680 mm of a 660 mm bag"
-        ],
-        "triangles": 444,
+        "value": 432,
+        "problems": [],
+        "triangles": 324,
         "trianglesPass": true
       },
       {
         "size": "flat length",
         "end": "low",
-        "value": 560,
-        "problems": [
-          "the cloth runs short: body, neck and both ends need about 565 mm of a 560 mm bag"
-        ],
-        "triangles": 444,
+        "value": 605.2,
+        "problems": [],
+        "triangles": 324,
         "trianglesPass": true
       },
       {
         "size": "flat length",
         "end": "high",
-        "value": 900,
+        "value": 854.4,
         "problems": [],
-        "triangles": 444,
+        "triangles": 324,
+        "trianglesPass": true
+      },
+      {
+        "size": "tie cord thickness",
+        "end": "low",
+        "value": 2,
+        "problems": [],
+        "triangles": 324,
+        "trianglesPass": true
+      },
+      {
+        "size": "tie cord thickness",
+        "end": "high",
+        "value": 6,
+        "problems": [],
+        "triangles": 324,
+        "trianglesPass": true
+      },
+      {
+        "size": "sand spill length",
+        "end": "low",
+        "value": 118.8,
+        "problems": [],
+        "triangles": 324,
+        "trianglesPass": true
+      },
+      {
+        "size": "sand spill length",
+        "end": "high",
+        "value": 316.81,
+        "problems": [],
+        "triangles": 324,
+        "trianglesPass": true
+      },
+      {
+        "size": "sand spill height",
+        "end": "low",
+        "value": 23.5,
+        "problems": [],
+        "triangles": 324,
+        "trianglesPass": true
+      },
+      {
+        "size": "sand spill height",
+        "end": "high",
+        "value": 58.74,
+        "problems": [],
+        "triangles": 324,
         "trianglesPass": true
       }
     ]
@@ -56,7 +100,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 444,
+      "triangles": 324,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -71,15 +115,15 @@
       },
       "front": {
         "x": 0,
-        "z": 107.63,
+        "z": 114.83,
         "pass": true
       },
       "sizes": {
         "rows": [
           {
             "name": "filled length",
-            "want": 396,
-            "got": 396,
+            "want": 396.01439999999997,
+            "got": 396.01,
             "pass": true,
             "part": "body"
           },
@@ -99,32 +143,42 @@
           },
           {
             "name": "neck",
-            "want": 132,
+            "want": 132.00480000000002,
             "got": 132,
             "pass": true,
             "part": "neck"
           },
           {
-            "name": "girth at the fullest ring (spec prose: twice the flat width)",
-            "info": 637.4
+            "name": "girth at the fullest ring",
+            "info": 641.9
           }
         ],
         "notMeasured": [
           "flat width",
-          "flat length"
+          "tie cord thickness",
+          "flat length",
+          "sand spill length",
+          "sand spill height"
         ]
       },
       "named": [],
       "parts": [
-        "body 270",
-        "neck 174"
+        "body 252",
+        "neck 72",
+        "seam 0",
+        "tie cord 0"
       ],
       "namedParts": {
         "parts": [
-          "body"
+          "body",
+          "neck (by its size)",
+          "seam",
+          "tie cord"
         ],
         "unknown": [],
-        "linkedOnly": [],
+        "linkedOnly": [
+          "neck: size"
+        ],
         "unnamed": [],
         "pass": true
       }
@@ -133,7 +187,7 @@
       "pick": "lump",
       "option": "laid and tamped",
       "variant": "woven plastic bag",
-      "state": "empty",
+      "state": "empty, with no lump and no closure, the tie cord hanging loose",
       "material": "woven plastic",
       "budget": {
         "class": "medium",
@@ -158,15 +212,15 @@
       },
       "front": {
         "x": 0,
-        "z": 115.7,
+        "z": 133.5,
         "pass": true
       },
       "sizes": {
         "rows": [
           {
             "name": "flat length",
-            "want": 660,
-            "got": 660,
+            "want": 660.024,
+            "got": 660.02,
             "pass": true,
             "part": "body"
           },
@@ -179,23 +233,29 @@
           },
           {
             "name": "empty height (not in the spec)",
-            "info": 42
+            "info": 35.9
           }
         ],
         "notMeasured": [
+          "tie cord thickness",
           "filled length",
           "filled width",
           "filled height",
-          "neck"
+          "sand spill length",
+          "sand spill height"
         ]
       },
       "named": [],
       "parts": [
-        "body 528"
+        "body 528",
+        "tie cord 0",
+        "seam 0"
       ],
       "namedParts": {
         "parts": [
-          "body"
+          "body",
+          "tie cord",
+          "seam"
         ],
         "unknown": [],
         "linkedOnly": [],
@@ -217,7 +277,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 444,
+      "triangles": 324,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -232,36 +292,70 @@
       },
       "front": {
         "x": 0,
-        "z": 98.13,
+        "z": 101.11,
         "pass": true
       },
       "sizes": {
         "rows": [
           {
-            "name": "girth at the fullest ring (spec prose: twice the flat width)",
-            "info": 626.5
+            "name": "filled length",
+            "want": 336.61224,
+            "got": 336.61,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled width",
+            "want": 224.28,
+            "got": 224.28,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled height",
+            "want": 146.85,
+            "got": 146.85,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "neck",
+            "want": 132.00480000000002,
+            "got": 132,
+            "pass": true,
+            "part": "neck"
+          },
+          {
+            "name": "girth at the fullest ring",
+            "info": 641.5
           }
         ],
         "notMeasured": [
           "flat width",
+          "tie cord thickness",
           "flat length",
-          "filled length",
-          "filled width",
-          "filled height",
-          "neck"
+          "sand spill length",
+          "sand spill height"
         ]
       },
       "named": [],
       "parts": [
-        "body 270",
-        "neck 174"
+        "body 252",
+        "neck 72",
+        "seam 0",
+        "tie cord 0"
       ],
       "namedParts": {
         "parts": [
-          "body"
+          "body",
+          "neck (by its size)",
+          "seam",
+          "tie cord"
         ],
         "unknown": [],
-        "linkedOnly": [],
+        "linkedOnly": [
+          "neck: size"
+        ],
         "unnamed": [],
         "pass": true
       }
@@ -270,7 +364,7 @@
       "pick": "lump",
       "option": "loosen",
       "variant": "woven plastic bag",
-      "state": "empty",
+      "state": "empty, with no lump and no closure, the tie cord hanging loose",
       "material": "woven plastic",
       "budget": {
         "class": "medium",
@@ -295,15 +389,15 @@
       },
       "front": {
         "x": 0,
-        "z": 115.7,
+        "z": 133.5,
         "pass": true
       },
       "sizes": {
         "rows": [
           {
             "name": "flat length",
-            "want": 660,
-            "got": 660,
+            "want": 660.024,
+            "got": 660.02,
             "pass": true,
             "part": "body"
           },
@@ -316,23 +410,29 @@
           },
           {
             "name": "empty height (not in the spec)",
-            "info": 42
+            "info": 35.9
           }
         ],
         "notMeasured": [
+          "tie cord thickness",
           "filled length",
           "filled width",
           "filled height",
-          "neck"
+          "sand spill length",
+          "sand spill height"
         ]
       },
       "named": [],
       "parts": [
-        "body 528"
+        "body 528",
+        "tie cord 0",
+        "seam 0"
       ],
       "namedParts": {
         "parts": [
-          "body"
+          "body",
+          "tie cord",
+          "seam"
         ],
         "unknown": [],
         "linkedOnly": [],
@@ -354,7 +454,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 444,
+      "triangles": 324,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -369,36 +469,70 @@
       },
       "front": {
         "x": 0,
-        "z": 116.64,
+        "z": 137.7,
         "pass": true
       },
       "sizes": {
         "rows": [
           {
-            "name": "girth at the fullest ring (spec prose: twice the flat width)",
-            "info": 655.4
+            "name": "filled length",
+            "want": 455.41655999999995,
+            "got": 455.42,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled width",
+            "want": 286.58,
+            "got": 286.58,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled height",
+            "want": 70.488,
+            "got": 70.49,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "neck",
+            "want": 132.00480000000002,
+            "got": 132,
+            "pass": true,
+            "part": "neck"
+          },
+          {
+            "name": "girth at the fullest ring",
+            "info": 649.5
           }
         ],
         "notMeasured": [
           "flat width",
+          "tie cord thickness",
           "flat length",
-          "filled length",
-          "filled width",
-          "filled height",
-          "neck"
+          "sand spill length",
+          "sand spill height"
         ]
       },
       "named": [],
       "parts": [
-        "body 270",
-        "neck 174"
+        "body 252",
+        "neck 72",
+        "seam 0",
+        "tie cord 0"
       ],
       "namedParts": {
         "parts": [
-          "body"
+          "body",
+          "neck (by its size)",
+          "seam",
+          "tie cord"
         ],
         "unknown": [],
-        "linkedOnly": [],
+        "linkedOnly": [
+          "neck: size"
+        ],
         "unnamed": [],
         "pass": true
       }
@@ -407,7 +541,7 @@
       "pick": "lump",
       "option": "slump",
       "variant": "woven plastic bag",
-      "state": "empty",
+      "state": "empty, with no lump and no closure, the tie cord hanging loose",
       "material": "woven plastic",
       "budget": {
         "class": "medium",
@@ -432,15 +566,15 @@
       },
       "front": {
         "x": 0,
-        "z": 115.7,
+        "z": 133.5,
         "pass": true
       },
       "sizes": {
         "rows": [
           {
             "name": "flat length",
-            "want": 660,
-            "got": 660,
+            "want": 660.024,
+            "got": 660.02,
             "pass": true,
             "part": "body"
           },
@@ -453,23 +587,29 @@
           },
           {
             "name": "empty height (not in the spec)",
-            "info": 42
+            "info": 35.9
           }
         ],
         "notMeasured": [
+          "tie cord thickness",
           "filled length",
           "filled width",
           "filled height",
-          "neck"
+          "sand spill length",
+          "sand spill height"
         ]
       },
       "named": [],
       "parts": [
-        "body 528"
+        "body 528",
+        "tie cord 0",
+        "seam 0"
       ],
       "namedParts": {
         "parts": [
-          "body"
+          "body",
+          "tie cord",
+          "seam"
         ],
         "unknown": [],
         "linkedOnly": [],
@@ -491,7 +631,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 444,
+      "triangles": 324,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -506,15 +646,15 @@
       },
       "front": {
         "x": 0,
-        "z": 107.63,
+        "z": 114.83,
         "pass": true
       },
       "sizes": {
         "rows": [
           {
             "name": "filled length",
-            "want": 396,
-            "got": 396,
+            "want": 396.01439999999997,
+            "got": 396.01,
             "pass": true,
             "part": "body"
           },
@@ -534,32 +674,42 @@
           },
           {
             "name": "neck",
-            "want": 132,
+            "want": 132.00480000000002,
             "got": 132,
             "pass": true,
             "part": "neck"
           },
           {
-            "name": "girth at the fullest ring (spec prose: twice the flat width)",
-            "info": 637.4
+            "name": "girth at the fullest ring",
+            "info": 641.9
           }
         ],
         "notMeasured": [
           "flat width",
-          "flat length"
+          "tie cord thickness",
+          "flat length",
+          "sand spill length",
+          "sand spill height"
         ]
       },
       "named": [],
       "parts": [
-        "body 270",
-        "neck 174"
+        "body 252",
+        "neck 72",
+        "seam 0",
+        "tie cord 0"
       ],
       "namedParts": {
         "parts": [
-          "body"
+          "body",
+          "neck (by its size)",
+          "seam",
+          "tie cord"
         ],
         "unknown": [],
-        "linkedOnly": [],
+        "linkedOnly": [
+          "neck: size"
+        ],
         "unnamed": [],
         "pass": true
       }
@@ -568,7 +718,7 @@
       "pick": "lump",
       "option": "set hard with cement",
       "variant": "woven plastic bag",
-      "state": "empty",
+      "state": "empty, with no lump and no closure, the tie cord hanging loose",
       "material": "woven plastic",
       "budget": {
         "class": "medium",
@@ -593,15 +743,15 @@
       },
       "front": {
         "x": 0,
-        "z": 115.7,
+        "z": 133.5,
         "pass": true
       },
       "sizes": {
         "rows": [
           {
             "name": "flat length",
-            "want": 660,
-            "got": 660,
+            "want": 660.024,
+            "got": 660.02,
             "pass": true,
             "part": "body"
           },
@@ -614,23 +764,29 @@
           },
           {
             "name": "empty height (not in the spec)",
-            "info": 42
+            "info": 35.9
           }
         ],
         "notMeasured": [
+          "tie cord thickness",
           "filled length",
           "filled width",
           "filled height",
-          "neck"
+          "sand spill length",
+          "sand spill height"
         ]
       },
       "named": [],
       "parts": [
-        "body 528"
+        "body 528",
+        "tie cord 0",
+        "seam 0"
       ],
       "namedParts": {
         "parts": [
-          "body"
+          "body",
+          "tie cord",
+          "seam"
         ],
         "unknown": [],
         "linkedOnly": [],
@@ -652,7 +808,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 444,
+      "triangles": 324,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -667,15 +823,15 @@
       },
       "front": {
         "x": 0,
-        "z": 107.63,
+        "z": 114.83,
         "pass": true
       },
       "sizes": {
         "rows": [
           {
             "name": "filled length",
-            "want": 396,
-            "got": 396,
+            "want": 396.01439999999997,
+            "got": 396.01,
             "pass": true,
             "part": "body"
           },
@@ -695,32 +851,42 @@
           },
           {
             "name": "neck",
-            "want": 132,
+            "want": 132.00480000000002,
             "got": 132,
             "pass": true,
             "part": "neck"
           },
           {
-            "name": "girth at the fullest ring (spec prose: twice the flat width)",
-            "info": 637.4
+            "name": "girth at the fullest ring",
+            "info": 641.9
           }
         ],
         "notMeasured": [
           "flat width",
-          "flat length"
+          "tie cord thickness",
+          "flat length",
+          "sand spill length",
+          "sand spill height"
         ]
       },
       "named": [],
       "parts": [
-        "body 270",
-        "neck 174"
+        "body 252",
+        "neck 72",
+        "seam 0",
+        "tie cord 0"
       ],
       "namedParts": {
         "parts": [
-          "body"
+          "body",
+          "neck (by its size)",
+          "seam",
+          "tie cord"
         ],
         "unknown": [],
-        "linkedOnly": [],
+        "linkedOnly": [
+          "neck: size"
+        ],
         "unnamed": [],
         "pass": true
       }
@@ -729,7 +895,7 @@
       "pick": "closure",
       "option": "tied with its cord",
       "variant": "woven plastic bag",
-      "state": "empty",
+      "state": "empty, with no lump and no closure, the tie cord hanging loose",
       "material": "woven plastic",
       "budget": {
         "class": "medium",
@@ -754,15 +920,15 @@
       },
       "front": {
         "x": 0,
-        "z": 115.7,
+        "z": 133.5,
         "pass": true
       },
       "sizes": {
         "rows": [
           {
             "name": "flat length",
-            "want": 660,
-            "got": 660,
+            "want": 660.024,
+            "got": 660.02,
             "pass": true,
             "part": "body"
           },
@@ -775,23 +941,29 @@
           },
           {
             "name": "empty height (not in the spec)",
-            "info": 42
+            "info": 35.9
           }
         ],
         "notMeasured": [
+          "tie cord thickness",
           "filled length",
           "filled width",
           "filled height",
-          "neck"
+          "sand spill length",
+          "sand spill height"
         ]
       },
       "named": [],
       "parts": [
-        "body 528"
+        "body 528",
+        "tie cord 0",
+        "seam 0"
       ],
       "namedParts": {
         "parts": [
-          "body"
+          "body",
+          "tie cord",
+          "seam"
         ],
         "unknown": [],
         "linkedOnly": [],
@@ -813,7 +985,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 288,
+      "triangles": 256,
       "trianglesPass": false,
       "texture": 1024,
       "texturePass": true,
@@ -828,15 +1000,15 @@
       },
       "front": {
         "x": 0,
-        "z": 108.55,
+        "z": 116.73,
         "pass": true
       },
       "sizes": {
         "rows": [
           {
             "name": "filled length",
-            "want": 396,
-            "got": 396,
+            "want": 396.01439999999997,
+            "got": 396.01,
             "pass": true,
             "part": "body"
           },
@@ -855,27 +1027,34 @@
             "part": "body"
           },
           {
-            "name": "girth at the fullest ring (spec prose: twice the flat width)",
-            "info": 637.4
+            "name": "girth at the fullest ring",
+            "info": 641.9
           }
         ],
         "notMeasured": [
           "flat width",
+          "tie cord thickness",
           "flat length",
-          "neck"
+          "sand spill length",
+          "sand spill height"
         ]
       },
       "named": [],
       "parts": [
-        "body 284",
-        "neck 4"
+        "body 252",
+        "neck 4",
+        "seam 0"
       ],
       "namedParts": {
         "parts": [
-          "body"
+          "body",
+          "neck (by its size)",
+          "seam"
         ],
         "unknown": [],
-        "linkedOnly": [],
+        "linkedOnly": [
+          "neck: size"
+        ],
         "unnamed": [],
         "pass": true
       }
@@ -884,7 +1063,7 @@
       "pick": "closure",
       "option": "folded under the bag",
       "variant": "woven plastic bag",
-      "state": "empty",
+      "state": "empty, with no lump and no closure, the tie cord hanging loose",
       "material": "woven plastic",
       "budget": {
         "class": "medium",
@@ -909,15 +1088,15 @@
       },
       "front": {
         "x": 0,
-        "z": 115.7,
+        "z": 133.5,
         "pass": true
       },
       "sizes": {
         "rows": [
           {
             "name": "flat length",
-            "want": 660,
-            "got": 660,
+            "want": 660.024,
+            "got": 660.02,
             "pass": true,
             "part": "body"
           },
@@ -930,23 +1109,29 @@
           },
           {
             "name": "empty height (not in the spec)",
-            "info": 42
+            "info": 35.9
           }
         ],
         "notMeasured": [
+          "tie cord thickness",
           "filled length",
           "filled width",
           "filled height",
-          "neck"
+          "sand spill length",
+          "sand spill height"
         ]
       },
       "named": [],
       "parts": [
-        "body 528"
+        "body 528",
+        "tie cord 0",
+        "seam 0"
       ],
       "namedParts": {
         "parts": [
-          "body"
+          "body",
+          "tie cord",
+          "seam"
         ],
         "unknown": [],
         "linkedOnly": [],
@@ -957,9 +1142,9 @@
   ],
   "spec": {
     "file": "library/docs/specs/sandbag.md",
-    "status": "draft 0.2, 2026-12-04",
-    "specCommit": "55b9e32",
-    "head": "164d0af",
+    "status": "draft 0.3, 2026-12-05",
+    "specCommit": "f19dff8",
+    "head": "44fd547",
     "specSaved": true,
     "sharedSaved": {
       "library/docs/shared-lists.md": true,
@@ -980,7 +1165,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 444,
+      "triangles": 324,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -995,15 +1180,15 @@
       },
       "front": {
         "x": 0,
-        "z": 107.63,
+        "z": 114.83,
         "pass": true
       },
       "sizes": {
         "rows": [
           {
             "name": "filled length",
-            "want": 396,
-            "got": 396,
+            "want": 396.01439999999997,
+            "got": 396.01,
             "pass": true,
             "part": "body"
           },
@@ -1023,32 +1208,42 @@
           },
           {
             "name": "neck",
-            "want": 132,
+            "want": 132.00480000000002,
             "got": 132,
             "pass": true,
             "part": "neck"
           },
           {
-            "name": "girth at the fullest ring (spec prose: twice the flat width)",
-            "info": 637.4
+            "name": "girth at the fullest ring",
+            "info": 641.9
           }
         ],
         "notMeasured": [
           "flat width",
-          "flat length"
+          "tie cord thickness",
+          "flat length",
+          "sand spill length",
+          "sand spill height"
         ]
       },
       "named": [],
       "parts": [
-        "body 270",
-        "neck 174"
+        "body 252",
+        "neck 72",
+        "seam 0",
+        "tie cord 0"
       ],
       "namedParts": {
         "parts": [
-          "body"
+          "body",
+          "neck (by its size)",
+          "seam",
+          "tie cord"
         ],
         "unknown": [],
-        "linkedOnly": [],
+        "linkedOnly": [
+          "neck: size"
+        ],
         "unnamed": [],
         "pass": true
       },
@@ -1060,51 +1255,98 @@
         "steps": [
           {
             "step": -2,
+            "skip": [],
             "rule": 6,
-            "what": "the bag goes from 16 sides round to the class's lowest count, 12",
-            "triangles": 260,
+            "what": "the body goes from 16 sides round to the class's lowest count, 12; the neck keeps its 6",
+            "triangles": 200,
             "inRange": false,
+            "under": true,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "seam on body",
+              "tie cord on neck"
+            ],
+            "markersOn": true
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 2,
-            "what": "the body drops the ring in the middle of its straight long side, and the neck the rings between its root, pinch and frill",
-            "triangles": 348,
-            "inRange": true,
+            "what": "the body drops the ring in the middle of its straight long side, and the neck the rings between its root, pinch and hem",
+            "triangles": 256,
+            "inRange": false,
+            "under": true,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "seam on body",
+              "tie cord on neck"
+            ],
+            "markersOn": true
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 444,
+            "triangles": 324,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "seam on body",
+              "tie cord on neck"
+            ],
+            "markersOn": true
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 2,
-            "what": "the closed end's round and the gather to the neck get a ring between each pair, on the curve through them",
-            "triangles": 604,
+            "what": "the gather from the body to the neck gets a ring each side of its middle",
+            "triangles": 388,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "seam on body",
+              "tie cord on neck"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 2,
+            "skip": [],
+            "rule": 2,
+            "what": "the closed end's round gets a ring each side of its middle",
+            "triangles": 452,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "seam on body",
+              "tie cord on neck"
+            ],
+            "markersOn": true
           }
         ],
         "range": [
@@ -1112,16 +1354,19 @@
           1500
         ],
         "inRange": 3,
-        "lowest": 260,
-        "highest": 604,
-        "asBuilt": 444,
+        "under": 2,
+        "over": 0,
+        "skipped": [],
+        "lowest": 200,
+        "highest": 452,
+        "asBuilt": 324,
         "order": true,
         "pass": true
       }
     },
     {
       "variant": "woven plastic bag",
-      "state": "empty",
+      "state": "empty, with no lump and no closure, the tie cord hanging loose",
       "material": "woven plastic",
       "budget": {
         "class": "medium",
@@ -1146,15 +1391,15 @@
       },
       "front": {
         "x": 0,
-        "z": 115.7,
+        "z": 133.5,
         "pass": true
       },
       "sizes": {
         "rows": [
           {
             "name": "flat length",
-            "want": 660,
-            "got": 660,
+            "want": 660.024,
+            "got": 660.02,
             "pass": true,
             "part": "body"
           },
@@ -1167,23 +1412,29 @@
           },
           {
             "name": "empty height (not in the spec)",
-            "info": 42
+            "info": 35.9
           }
         ],
         "notMeasured": [
+          "tie cord thickness",
           "filled length",
           "filled width",
           "filled height",
-          "neck"
+          "sand spill length",
+          "sand spill height"
         ]
       },
       "named": [],
       "parts": [
-        "body 528"
+        "body 528",
+        "tie cord 0",
+        "seam 0"
       ],
       "namedParts": {
         "parts": [
-          "body"
+          "body",
+          "tie cord",
+          "seam"
         ],
         "unknown": [],
         "linkedOnly": [],
@@ -1198,51 +1449,98 @@
         "steps": [
           {
             "step": -2,
+            "skip": [],
             "rule": 6,
-            "what": "the bag goes from 16 sides round to the class's lowest count, 12",
+            "what": "the body goes from 16 sides round to the class's lowest count, 12; the neck keeps its 6",
             "triangles": 528,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": false,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "tie cord on body",
+              "seam on body"
+            ],
+            "markersOn": true
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 2,
-            "what": "the body drops the ring in the middle of its straight long side, and the neck the rings between its root, pinch and frill",
+            "what": "the body drops the ring in the middle of its straight long side, and the neck the rings between its root, pinch and hem",
             "triangles": 528,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": false,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "tie cord on body",
+              "seam on body"
+            ],
+            "markersOn": true
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
             "triangles": 528,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "tie cord on body",
+              "seam on body"
+            ],
+            "markersOn": true
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 2,
-            "what": "the closed end's round and the gather to the neck get a ring between each pair, on the curve through them",
+            "what": "the gather from the body to the neck gets a ring each side of its middle",
             "triangles": 528,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": false,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "tie cord on body",
+              "seam on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 2,
+            "skip": [],
+            "rule": 2,
+            "what": "the closed end's round gets a ring each side of its middle",
+            "triangles": 528,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "tie cord on body",
+              "seam on body"
+            ],
+            "markersOn": true
           }
         ],
         "range": [
@@ -1250,6 +1548,9 @@
           1500
         ],
         "inRange": 1,
+        "under": 0,
+        "over": 0,
+        "skipped": [],
         "lowest": 528,
         "highest": 528,
         "asBuilt": 528,
@@ -1269,7 +1570,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 444,
+      "triangles": 324,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -1284,15 +1585,15 @@
       },
       "front": {
         "x": 0,
-        "z": 107.63,
+        "z": 114.83,
         "pass": true
       },
       "sizes": {
         "rows": [
           {
             "name": "filled length",
-            "want": 502.79999999999995,
-            "got": 502.8,
+            "want": 502.8144,
+            "got": 502.81,
             "pass": true,
             "part": "body"
           },
@@ -1312,32 +1613,42 @@
           },
           {
             "name": "neck",
-            "want": 167.60000000000002,
+            "want": 167.6048,
             "got": 167.6,
             "pass": true,
             "part": "neck"
           },
           {
-            "name": "girth at the fullest ring (spec prose: twice the flat width)",
-            "info": 637.4
+            "name": "girth at the fullest ring",
+            "info": 641.9
           }
         ],
         "notMeasured": [
           "flat width",
-          "flat length"
+          "tie cord thickness",
+          "flat length",
+          "sand spill length",
+          "sand spill height"
         ]
       },
       "named": [],
       "parts": [
-        "body 270",
-        "neck 174"
+        "body 252",
+        "neck 72",
+        "seam 0",
+        "tie cord 0"
       ],
       "namedParts": {
         "parts": [
-          "body"
+          "body",
+          "neck (by its size)",
+          "seam",
+          "tie cord"
         ],
         "unknown": [],
-        "linkedOnly": [],
+        "linkedOnly": [
+          "neck: size"
+        ],
         "unnamed": [],
         "pass": true
       },
@@ -1349,51 +1660,98 @@
         "steps": [
           {
             "step": -2,
+            "skip": [],
             "rule": 6,
-            "what": "the bag goes from 16 sides round to the class's lowest count, 12",
-            "triangles": 260,
+            "what": "the body goes from 16 sides round to the class's lowest count, 12; the neck keeps its 6",
+            "triangles": 200,
             "inRange": false,
+            "under": true,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "seam on body",
+              "tie cord on neck"
+            ],
+            "markersOn": true
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 2,
-            "what": "the body drops the ring in the middle of its straight long side, and the neck the rings between its root, pinch and frill",
-            "triangles": 348,
-            "inRange": true,
+            "what": "the body drops the ring in the middle of its straight long side, and the neck the rings between its root, pinch and hem",
+            "triangles": 256,
+            "inRange": false,
+            "under": true,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "seam on body",
+              "tie cord on neck"
+            ],
+            "markersOn": true
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 444,
+            "triangles": 324,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "seam on body",
+              "tie cord on neck"
+            ],
+            "markersOn": true
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 2,
-            "what": "the closed end's round and the gather to the neck get a ring between each pair, on the curve through them",
-            "triangles": 604,
+            "what": "the gather from the body to the neck gets a ring each side of its middle",
+            "triangles": 388,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "seam on body",
+              "tie cord on neck"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 2,
+            "skip": [],
+            "rule": 2,
+            "what": "the closed end's round gets a ring each side of its middle",
+            "triangles": 452,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "seam on body",
+              "tie cord on neck"
+            ],
+            "markersOn": true
           }
         ],
         "range": [
@@ -1401,16 +1759,19 @@
           1500
         ],
         "inRange": 3,
-        "lowest": 260,
-        "highest": 604,
-        "asBuilt": 444,
+        "under": 2,
+        "over": 0,
+        "skipped": [],
+        "lowest": 200,
+        "highest": 452,
+        "asBuilt": 324,
         "order": true,
         "pass": true
       }
     },
     {
       "variant": "hessian bag",
-      "state": "empty",
+      "state": "empty, with no lump and no closure, the tie cord hanging loose",
       "material": "fabric",
       "budget": {
         "class": "medium",
@@ -1435,15 +1796,15 @@
       },
       "front": {
         "x": 0,
-        "z": 115.7,
+        "z": 133.5,
         "pass": true
       },
       "sizes": {
         "rows": [
           {
             "name": "flat length",
-            "want": 838,
-            "got": 838,
+            "want": 838.024,
+            "got": 838.02,
             "pass": true,
             "part": "body"
           },
@@ -1456,23 +1817,29 @@
           },
           {
             "name": "empty height (not in the spec)",
-            "info": 42
+            "info": 35.9
           }
         ],
         "notMeasured": [
+          "tie cord thickness",
           "filled length",
           "filled width",
           "filled height",
-          "neck"
+          "sand spill length",
+          "sand spill height"
         ]
       },
       "named": [],
       "parts": [
-        "body 528"
+        "body 528",
+        "tie cord 0",
+        "seam 0"
       ],
       "namedParts": {
         "parts": [
-          "body"
+          "body",
+          "tie cord",
+          "seam"
         ],
         "unknown": [],
         "linkedOnly": [],
@@ -1487,51 +1854,98 @@
         "steps": [
           {
             "step": -2,
+            "skip": [],
             "rule": 6,
-            "what": "the bag goes from 16 sides round to the class's lowest count, 12",
+            "what": "the body goes from 16 sides round to the class's lowest count, 12; the neck keeps its 6",
             "triangles": 528,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": false,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "tie cord on body",
+              "seam on body"
+            ],
+            "markersOn": true
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 2,
-            "what": "the body drops the ring in the middle of its straight long side, and the neck the rings between its root, pinch and frill",
+            "what": "the body drops the ring in the middle of its straight long side, and the neck the rings between its root, pinch and hem",
             "triangles": 528,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": false,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "tie cord on body",
+              "seam on body"
+            ],
+            "markersOn": true
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
             "triangles": 528,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "tie cord on body",
+              "seam on body"
+            ],
+            "markersOn": true
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 2,
-            "what": "the closed end's round and the gather to the neck get a ring between each pair, on the curve through them",
+            "what": "the gather from the body to the neck gets a ring each side of its middle",
             "triangles": 528,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": false,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "tie cord on body",
+              "seam on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 2,
+            "skip": [],
+            "rule": 2,
+            "what": "the closed end's round gets a ring each side of its middle",
+            "triangles": 528,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "tie cord on body",
+              "seam on body"
+            ],
+            "markersOn": true
           }
         ],
         "range": [
@@ -1539,6 +1953,9 @@
           1500
         ],
         "inRange": 1,
+        "under": 0,
+        "over": 0,
+        "skipped": [],
         "lowest": 528,
         "highest": 528,
         "asBuilt": 528,
@@ -1559,27 +1976,29 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 560,
+      "triangles": 364,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
           "body",
-          "sand spill (by its switch)"
+          "neck (by its size)",
+          "seam",
+          "tie cord"
         ],
         "unknown": [],
         "linkedOnly": [
-          "sand spill: switch"
+          "neck: size"
         ],
         "unnamed": [],
         "pass": true
       },
       "layout": {
-        "both": 12962,
-        "onlyWhole": 413,
-        "onlyDamaged": 548,
-        "inBrokenSpot": 0
+        "both": 10962,
+        "onlyWhole": 251,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 777
       },
-      "layoutPass": false
+      "layoutPass": true
     },
     {
       "damage": "torn",
@@ -1592,27 +2011,29 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 560,
+      "triangles": 364,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
           "body",
-          "sand spill (by its switch)"
+          "neck (by its size)",
+          "seam",
+          "tie cord"
         ],
         "unknown": [],
         "linkedOnly": [
-          "sand spill: switch"
+          "neck: size"
         ],
         "unnamed": [],
         "pass": true
       },
       "layout": {
-        "both": 12962,
-        "onlyWhole": 413,
-        "onlyDamaged": 548,
-        "inBrokenSpot": 0
+        "both": 8739,
+        "onlyWhole": 197,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 777
       },
-      "layoutPass": false
+      "layoutPass": true
     },
     {
       "damage": "shot",
@@ -1625,27 +2046,29 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 480,
+      "triangles": 324,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
           "body",
-          "sand spill (by its switch)"
+          "neck (by its size)",
+          "seam",
+          "tie cord"
         ],
         "unknown": [],
         "linkedOnly": [
-          "sand spill: switch"
+          "neck: size"
         ],
         "unnamed": [],
         "pass": true
       },
       "layout": {
-        "both": 13349,
-        "onlyWhole": 26,
-        "onlyDamaged": 197,
+        "both": 11195,
+        "onlyWhole": 18,
+        "onlyDamaged": 0,
         "inBrokenSpot": 0
       },
-      "layoutPass": false
+      "layoutPass": true
     },
     {
       "damage": "shot",
@@ -1658,27 +2081,29 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 480,
+      "triangles": 324,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
           "body",
-          "sand spill (by its switch)"
+          "neck (by its size)",
+          "seam",
+          "tie cord"
         ],
         "unknown": [],
         "linkedOnly": [
-          "sand spill: switch"
+          "neck: size"
         ],
         "unnamed": [],
         "pass": true
       },
       "layout": {
-        "both": 13349,
-        "onlyWhole": 26,
-        "onlyDamaged": 197,
+        "both": 8918,
+        "onlyWhole": 18,
+        "onlyDamaged": 0,
         "inBrokenSpot": 0
       },
-      "layoutPass": false
+      "layoutPass": true
     },
     {
       "damage": "melted",
@@ -1691,20 +2116,25 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 444,
+      "triangles": 324,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
-          "body"
+          "body",
+          "neck (by its size)",
+          "seam",
+          "tie cord"
         ],
         "unknown": [],
-        "linkedOnly": [],
+        "linkedOnly": [
+          "neck: size"
+        ],
         "unnamed": [],
         "pass": true
       },
       "layout": {
-        "both": 13349,
-        "onlyWhole": 26,
+        "both": 11195,
+        "onlyWhole": 18,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
       },
@@ -1721,20 +2151,25 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 444,
+      "triangles": 324,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
-          "body"
+          "body",
+          "neck (by its size)",
+          "seam",
+          "tie cord"
         ],
         "unknown": [],
-        "linkedOnly": [],
+        "linkedOnly": [
+          "neck: size"
+        ],
         "unnamed": [],
         "pass": true
       },
       "layout": {
-        "both": 13349,
-        "onlyWhole": 26,
+        "both": 8918,
+        "onlyWhole": 18,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
       },
@@ -1742,20 +2177,9 @@
     }
   ],
   "ranges": {
-    "tested": 4,
-    "broken": 1,
-    "examples": [
-      {
-        "picks": {
-          "flat width": 460,
-          "flat length": 560
-        },
-        "problems": [
-          "hardly a long side: the filled bag is 336 long and 322 wide",
-          "the cloth runs short: body, neck and both ends need about 600 mm of a 560 mm bag"
-        ]
-      }
-    ]
+    "tested": 32,
+    "broken": 0,
+    "examples": []
   },
   "views": {
     "sheet": {
@@ -1765,7 +2189,7 @@
       "models": 2
     },
     "ends": {
-      "models": 4
+      "models": 10
     },
     "near": {
       "pixelsTall": 145.4,

@@ -175,10 +175,12 @@ export function nameParts(group, partOf) {
 // way down (1 small parts into the texture, 2 smoothing rings, 3 small round parts' sides, 4 insides, 5 rounded edges, 6 the main
 // round parts' sides), `what` says it in words, and `set` holds the build's own settings for it. build(spec, { step }) builds at a
 // step: 0 is the model as the probe builds it, -1 the first step down, +1 the first step up.
-export function detailAt(ladder, step = 0) {
+// `skip` lists the up steps passed over (1 for the first up step): going up, a step that would pass the top of the range is
+// skipped, and the smaller steps after it are still tried (shared lists, agreed 2026-12-06). `triangleSteps` works it out.
+export function detailAt(ladder, step = 0, skip = []) {
   const list = step < 0 ? ladder?.down || [] : ladder?.up || [];
   const detail = {};
-  for (let i = 0; i < Math.min(Math.abs(step), list.length); i++) Object.assign(detail, list[i].set);
+  for (let i = 0; i < Math.min(Math.abs(step), list.length); i++) if (step < 0 || !skip.includes(i + 1)) Object.assign(detail, list[i].set);
   return detail;
 }
 
@@ -199,19 +201,30 @@ export function marker(name, at, on) {
   return o;
 }
 
-// Every step a build offers, lowest first, with its triangle count (closures apart): [{ step, rule, what, triangles, inRange, changes }].
-// `range` is the object's triangle range. `changes` is false for a step that does nothing on this variant, like a shoulder's
-// smoothing on a can with no shoulder. A slider offers only the steps that are in range and change something.
+// Every step a build offers, lowest first, with its triangle count (closures apart):
+// [{ step, skip, rule, what, triangles, inRange, under, over, skipped, changes }]. Build one with `{ step, skip }`.
+// `range` is the object's triangle range. Going up, a step that would pass its top is `skipped`: it is left out of every
+// step after it, which is listed in that step's `skip`, and the smaller steps after it are still tried (shared lists, agreed
+// 2026-12-06). `changes` is false for a step that does nothing on this variant, like a shoulder's smoothing on a can with no
+// shoulder. A slider offers the steps that change something and aren't over the top; under the range is allowed, marked under.
 export function triangleSteps(build, spec, ladder, options = {}, [lo, hi] = [0, Infinity]) {
-  const out = [];
-  for (let k = -(ladder?.down?.length || 0); k <= (ladder?.up?.length || 0); k++) {
-    const s = k < 0 ? ladder.down[-k - 1] : k > 0 ? ladder.up[k - 1] : null;
-    const triangles = objectTriangles(build(spec, { ...options, step: k }).group);
-    out.push({ step: k, rule: s?.rule ?? null, what: s?.what ?? "as built", triangles, inRange: triangles >= lo && triangles <= hi, under: triangles < lo, over: triangles > hi });
+  const count = (step, skip) => objectTriangles(build(spec, { ...options, step, skip }).group);
+  const entry = (k, s, skip, triangles) => ({ step: k, skip, rule: s?.rule ?? null, what: s?.what ?? "as built", triangles, inRange: triangles >= lo && triangles <= hi, under: triangles < lo, over: triangles > hi });
+  const down = [];
+  for (let k = -(ladder?.down?.length || 0); k < 0; k++) down.push(entry(k, ladder.down[-k - 1], [], count(k, [])));
+  const base = entry(0, null, [], count(0, []));
+  const up = [], skip = [];
+  let last = base.triangles;
+  for (let k = 1; k <= (ladder?.up?.length || 0); k++) {
+    const e = entry(k, ladder.up[k - 1], [...skip], count(k, skip));
+    // A step that would pass the top is skipped, unless it changes nothing: then it passes nothing.
+    if (e.over && e.triangles !== last) { e.skipped = true; e.changes = true; skip.push(k); }
+    else { e.changes = e.triangles !== last; last = e.triangles; }
+    up.push(e);
   }
-  const at0 = out.findIndex((x) => x.step === 0);
-  out.forEach((x, i) => (x.changes = i === at0 || x.triangles !== out[i < at0 ? i + 1 : i - 1].triangles));
-  return out;
+  down.forEach((x, i) => (x.changes = x.triangles !== (down[i + 1] ?? base).triangles));
+  base.changes = true;
+  return [...down, base, ...up];
 }
 
 // The step whose count is nearest a triangle target; the lower one on a tie. The slider starts at the model as built (step 0) and

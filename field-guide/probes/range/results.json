@@ -3373,6 +3373,7 @@
         "steps": [
           {
             "step": -2,
+            "skip": [],
             "rule": 5,
             "what": "the doors' and drawers' front edges become hard edges, their round left to the normal map",
             "triangles": 468,
@@ -3390,6 +3391,7 @@
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 3,
             "what": "the knobs drop from 8 sides to 6",
             "triangles": 484,
@@ -3407,6 +3409,7 @@
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
             "triangles": 514,
@@ -3424,6 +3427,7 @@
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 6,
             "what": "the burners go from 12 sides to the class's top count, 16",
             "triangles": 578,
@@ -3441,6 +3445,7 @@
           },
           {
             "step": 2,
+            "skip": [],
             "rule": 5,
             "what": "every rounded edge gets 4 steps, a quarter of the class's top count",
             "triangles": 998,
@@ -3458,6 +3463,7 @@
           },
           {
             "step": 3,
+            "skip": [],
             "rule": 3,
             "what": "the knobs and the handle bar go back to 12 sides",
             "triangles": 1082,
@@ -3481,6 +3487,7 @@
         "inRange": 6,
         "under": 0,
         "over": 0,
+        "skipped": [],
         "lowest": 468,
         "highest": 1082,
         "asBuilt": 514,
@@ -3663,6 +3670,7 @@
         "steps": [
           {
             "step": -2,
+            "skip": [],
             "rule": 5,
             "what": "the doors' and drawers' front edges become hard edges, their round left to the normal map",
             "triangles": 488,
@@ -3680,6 +3688,7 @@
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 3,
             "what": "the knobs drop from 8 sides to 6",
             "triangles": 504,
@@ -3697,6 +3706,7 @@
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
             "triangles": 534,
@@ -3714,6 +3724,7 @@
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 6,
             "what": "the burners go from 12 sides to the class's top count, 16",
             "triangles": 598,
@@ -3731,6 +3742,7 @@
           },
           {
             "step": 2,
+            "skip": [],
             "rule": 5,
             "what": "every rounded edge gets 4 steps, a quarter of the class's top count",
             "triangles": 1018,
@@ -3748,6 +3760,7 @@
           },
           {
             "step": 3,
+            "skip": [],
             "rule": 3,
             "what": "the knobs and the handle bar go back to 12 sides",
             "triangles": 1102,
@@ -3771,6 +3784,7 @@
         "inRange": 6,
         "under": 0,
         "over": 0,
+        "skipped": [],
         "lowest": 488,
         "highest": 1102,
         "asBuilt": 534,
@@ -3945,6 +3959,7 @@
         "steps": [
           {
             "step": -2,
+            "skip": [],
             "rule": 5,
             "what": "the doors' and drawers' front edges become hard edges, their round left to the normal map",
             "triangles": 468,
@@ -3962,6 +3977,7 @@
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 3,
             "what": "the knobs drop from 8 sides to 6",
             "triangles": 484,
@@ -3979,6 +3995,7 @@
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
             "triangles": 514,
@@ -3996,6 +4013,7 @@
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 6,
             "what": "the burners go from 12 sides to the class's top count, 16",
             "triangles": 578,
@@ -4013,6 +4031,7 @@
           },
           {
             "step": 2,
+            "skip": [],
             "rule": 5,
             "what": "every rounded edge gets 4 steps, a quarter of the class's top count",
             "triangles": 998,
@@ -4030,6 +4049,7 @@
           },
           {
             "step": 3,
+            "skip": [],
             "rule": 3,
             "what": "the knobs and the handle bar go back to 12 sides",
             "triangles": 1082,
@@ -4053,6 +4073,7 @@
         "inRange": 6,
         "under": 0,
         "over": 0,
+        "skipped": [],
         "lowest": 468,
         "highest": 1082,
         "asBuilt": 514,
@@ -4235,6 +4256,7 @@
         "steps": [
           {
             "step": -2,
+            "skip": [],
             "rule": 5,
             "what": "the doors' and drawers' front edges become hard edges, their round left to the normal map",
             "triangles": 488,
@@ -4252,6 +4274,7 @@
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 3,
             "what": "the knobs drop from 8 sides to 6",
             "triangles": 504,
@@ -4269,6 +4292,7 @@
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
             "triangles": 534,
@@ -4286,6 +4310,7 @@
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 6,
             "what": "the burners go from 12 sides to the class's top count, 16",
             "triangles": 598,
@@ -4303,6 +4328,7 @@
           },
           {
             "step": 2,
+            "skip": [],
             "rule": 5,
             "what": "every rounded edge gets 4 steps, a quarter of the class's top count",
             "triangles": 1018,
@@ -4320,6 +4346,7 @@
           },
           {
             "step": 3,
+            "skip": [],
             "rule": 3,
             "what": "the knobs and the handle bar go back to 12 sides",
             "triangles": 1102,
@@ -4343,6 +4370,7 @@
         "inRange": 6,
         "under": 0,
         "over": 0,
+        "skipped": [],
         "lowest": 488,
         "highest": 1102,
         "asBuilt": 534,
@@ -4537,6 +4565,7 @@
         "steps": [
           {
             "step": -2,
+            "skip": [],
             "rule": 5,
             "what": "the doors' and drawers' front edges become hard edges, their round left to the normal map",
             "triangles": 694,
@@ -4554,6 +4583,7 @@
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 3,
             "what": "the knobs drop from 8 sides to 6",
             "triangles": 726,
@@ -4571,6 +4601,7 @@
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
             "triangles": 774,
@@ -4588,6 +4619,7 @@
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 6,
             "what": "the burners go from 12 sides to the class's top count, 16",
             "triangles": 870,
@@ -4605,6 +4637,7 @@
           },
           {
             "step": 2,
+            "skip": [],
             "rule": 5,
             "what": "every rounded edge gets 4 steps, a quarter of the class's top count",
             "triangles": 1338,
@@ -4622,6 +4655,7 @@
           },
           {
             "step": 3,
+            "skip": [],
             "rule": 3,
             "what": "the knobs and the handle bar go back to 12 sides",
             "triangles": 1482,
@@ -4645,6 +4679,7 @@
         "inRange": 6,
         "under": 0,
         "over": 0,
+        "skipped": [],
         "lowest": 694,
         "highest": 1482,
         "asBuilt": 774,
@@ -4849,6 +4884,7 @@
         "steps": [
           {
             "step": -2,
+            "skip": [],
             "rule": 5,
             "what": "the doors' and drawers' front edges become hard edges, their round left to the normal map",
             "triangles": 732,
@@ -4866,6 +4902,7 @@
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 3,
             "what": "the knobs drop from 8 sides to 6",
             "triangles": 764,
@@ -4883,6 +4920,7 @@
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
             "triangles": 812,
@@ -4900,6 +4938,7 @@
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 6,
             "what": "the burners go from 12 sides to the class's top count, 16",
             "triangles": 908,
@@ -4917,6 +4956,7 @@
           },
           {
             "step": 2,
+            "skip": [],
             "rule": 5,
             "what": "every rounded edge gets 4 steps, a quarter of the class's top count",
             "triangles": 1376,
@@ -4934,12 +4974,14 @@
           },
           {
             "step": 3,
+            "skip": [],
             "rule": 3,
             "what": "the knobs and the handle bar go back to 12 sides",
             "triangles": 1520,
             "inRange": false,
             "under": false,
             "over": true,
+            "skipped": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
@@ -4957,6 +4999,9 @@
         "inRange": 5,
         "under": 0,
         "over": 1,
+        "skipped": [
+          3
+        ],
         "lowest": 732,
         "highest": 1520,
         "asBuilt": 812,
@@ -5129,6 +5174,7 @@
         "steps": [
           {
             "step": -2,
+            "skip": [],
             "rule": 5,
             "what": "the doors' and drawers' front edges become hard edges, their round left to the normal map",
             "triangles": 432,
@@ -5146,6 +5192,7 @@
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 3,
             "what": "the knobs drop from 8 sides to 6",
             "triangles": 448,
@@ -5163,6 +5210,7 @@
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
             "triangles": 478,
@@ -5180,6 +5228,7 @@
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 6,
             "what": "the burners go from 12 sides to the class's top count, 16",
             "triangles": 542,
@@ -5197,6 +5246,7 @@
           },
           {
             "step": 2,
+            "skip": [],
             "rule": 5,
             "what": "every rounded edge gets 4 steps, a quarter of the class's top count",
             "triangles": 794,
@@ -5214,6 +5264,7 @@
           },
           {
             "step": 3,
+            "skip": [],
             "rule": 3,
             "what": "the knobs and the handle bar go back to 12 sides",
             "triangles": 878,
@@ -5237,6 +5288,7 @@
         "inRange": 6,
         "under": 0,
         "over": 0,
+        "skipped": [],
         "lowest": 432,
         "highest": 878,
         "asBuilt": 478,
@@ -5417,6 +5469,7 @@
         "steps": [
           {
             "step": -2,
+            "skip": [],
             "rule": 5,
             "what": "the doors' and drawers' front edges become hard edges, their round left to the normal map",
             "triangles": 452,
@@ -5434,6 +5487,7 @@
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 3,
             "what": "the knobs drop from 8 sides to 6",
             "triangles": 468,
@@ -5451,6 +5505,7 @@
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
             "triangles": 498,
@@ -5468,6 +5523,7 @@
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 6,
             "what": "the burners go from 12 sides to the class's top count, 16",
             "triangles": 562,
@@ -5485,6 +5541,7 @@
           },
           {
             "step": 2,
+            "skip": [],
             "rule": 5,
             "what": "every rounded edge gets 4 steps, a quarter of the class's top count",
             "triangles": 814,
@@ -5502,6 +5559,7 @@
           },
           {
             "step": 3,
+            "skip": [],
             "rule": 3,
             "what": "the knobs and the handle bar go back to 12 sides",
             "triangles": 898,
@@ -5525,6 +5583,7 @@
         "inRange": 6,
         "under": 0,
         "over": 0,
+        "skipped": [],
         "lowest": 452,
         "highest": 898,
         "asBuilt": 498,
@@ -5709,6 +5768,7 @@
         "steps": [
           {
             "step": -2,
+            "skip": [],
             "rule": 5,
             "what": "the doors' and drawers' front edges become hard edges, their round left to the normal map",
             "triangles": 480,
@@ -5726,6 +5786,7 @@
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 3,
             "what": "the knobs drop from 8 sides to 6",
             "triangles": 504,
@@ -5743,6 +5804,7 @@
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
             "triangles": 534,
@@ -5760,6 +5822,7 @@
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 6,
             "what": "the burners go from 12 sides to the class's top count, 16",
             "triangles": 598,
@@ -5777,6 +5840,7 @@
           },
           {
             "step": 2,
+            "skip": [],
             "rule": 5,
             "what": "every rounded edge gets 4 steps, a quarter of the class's top count",
             "triangles": 862,
@@ -5794,6 +5858,7 @@
           },
           {
             "step": 3,
+            "skip": [],
             "rule": 3,
             "what": "the knobs and the handle bar go back to 12 sides",
             "triangles": 946,
@@ -5817,6 +5882,7 @@
         "inRange": 6,
         "under": 0,
         "over": 0,
+        "skipped": [],
         "lowest": 480,
         "highest": 946,
         "asBuilt": 534,
@@ -6008,6 +6074,7 @@
         "steps": [
           {
             "step": -2,
+            "skip": [],
             "rule": 5,
             "what": "the doors' and drawers' front edges become hard edges, their round left to the normal map",
             "triangles": 498,
@@ -6025,6 +6092,7 @@
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 3,
             "what": "the knobs drop from 8 sides to 6",
             "triangles": 522,
@@ -6042,6 +6110,7 @@
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
             "triangles": 552,
@@ -6059,6 +6128,7 @@
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 6,
             "what": "the burners go from 12 sides to the class's top count, 16",
             "triangles": 616,
@@ -6076,6 +6146,7 @@
           },
           {
             "step": 2,
+            "skip": [],
             "rule": 5,
             "what": "every rounded edge gets 4 steps, a quarter of the class's top count",
             "triangles": 880,
@@ -6093,6 +6164,7 @@
           },
           {
             "step": 3,
+            "skip": [],
             "rule": 3,
             "what": "the knobs and the handle bar go back to 12 sides",
             "triangles": 964,
@@ -6116,6 +6188,7 @@
         "inRange": 6,
         "under": 0,
         "over": 0,
+        "skipped": [],
         "lowest": 498,
         "highest": 964,
         "asBuilt": 552,

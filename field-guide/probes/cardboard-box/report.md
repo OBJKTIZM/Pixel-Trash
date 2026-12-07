@@ -1,132 +1,154 @@
-# Probe: Cardboard box, second round
+# Probe: Cardboard box, third round
 
-- **Spec:** `library/docs/specs/cardboard-box.md`, status "draft 0.4, 2026-12-04"
-- **Spec commit:** `55b9e32`, repo at `164d0af`. The spec, shared lists, map and template had no unsaved changes. The shared probe tools did (other work in the same folder).
-- **Built:** 6 variants × taped shut, flaps open at 110 degrees and broken down flat (18 models), plus "sagged" on all 6, taped shut. Probed 2026-12-04.
-- **Evidence:** `results.json` (every measurement), `shots/`. To redo: `node field-guide/probes/tools/run.mjs cardboard-box`. To look by hand: `http://localhost:4173/probes/tools/probe.html?object=cardboard-box` with the Field Guide's server running.
-- **First probe:** [report-1.md](report-1.md), on draft 0.1.
-
-Words used here: the **mesh** is the 3D shape, made of triangles. The **texture** is the picture wrapped onto it. A **normal map** is a second picture that makes light catch small dents the mesh doesn't have.
+- **Spec:** `library/docs/specs/cardboard-box.md`, status "draft 0.5, 2026-12-05", format 7
+- **Spec commit:** `f19dff8`, repo at `44fd547`. The spec, shared lists, map and template had no unsaved changes. The probe tools had this round's own changes, not yet committed: `skip` for steps up that would pass the top, `rangeOf` taking a variant's own share and range, and the named parts check taking a size's whole name.
+- **Why:** a re-probe on the current draft, after the owner agreed the answers to the named parts, outline points and triangle steps findings. The last round built draft 0.4.
+- **Built:** 6 variants × taped shut, flaps open at flap angle and broken down flat (18 models), and "sagged" on all 6, taped shut. Probed 2026-12-06.
+- **Evidence:** `results.json`, `shots/`. To redo: `node field-guide/probes/tools/run.mjs cardboard-box`.
+- **Pages read** beyond the spec, shared lists and map (parts 3 and 6): the [folded sheet](../../../library/docs/recipes/folded-sheet.md) recipe page (the spec's recipe line) and the [template](../../../library/docs/specs/template.md). The recipe settles ten of the last round's guesses.
+- **Earlier rounds:** [report-1.md](report-1.md), [report-2.md](report-2.md). Their screenshots are in git history.
 
 ## Result
 
-The revision closed most of the gaps. All six variants now build from their facts alone, and every size comes out right. What is left is small, plus two things the new text raises.
+Every size comes out right and every range corner fits. What is left is the triangle count, still far under its class, and small gaps in the recipe.
 
 | Check | Result | Measured |
 |---|---|---|
-| Triangles (medium: 300 to 1,500; large: 500 to 3,000) | pass | Taped shut 56 (52 on the square large moving box), open 78, flat 120: under the range's lower end, which is now only a guide. Sagged 912 to 936, under twice the top. `results.json` marks the whole models as failing: see For the probe tools. |
-| Texture (medium 1024, large 2048, one set) | pass | 1024, and 2048 for the appliance box. One set: a color picture and a normal map for the fold lines. |
-| Sizes within 1 mm | pass | All 108 measurements. Inside sizes and board on the open box; outside sizes and flap length on the shut one; the sheet's three sizes when flat. Tape width and the three handle hole sizes are read back from the texture: worst miss 0.46 mm. |
-| Pivot at base center, front +Z | pass upright; can't tell flat | Base at y = 0, centered, on all 18. A long side faces +Z. The flat sheet's label faces up, which the map says has no front; it reads upright from the hero angle. The tool marks the 6 flat sheets as failing. |
+| Triangles (medium: 300 to 1,500; large: 500 to 3,000) | under, as before | Taped shut 60, open 94, flat 112 on every variant. The tool marks all 18 as failing; the shared lists call the floor a guide. Sagged 960, under 3,000 (appliance 6,000). |
+| Texture (medium 1024, large 2048, one set) | pass | 1024, and 2048 for the appliance box: a color sheet and a normal map for the fold lines |
+| Sizes within 1 mm | pass | 108 of 108. Inside sizes, board and flap angle (110.0) on the open box; outside sizes and flap length shut; the sheet's three sizes flat. Tape width and the three handle hole sizes are read from the texture: worst miss 0.58 mm. |
+| Pivot at base center, front +Z | pass upright; can't tell flat | Base at y = 0, centered, on all 18. A long side faces +Z. The flat sheet's label faces up and has no front, so the tool marks the 6 flat sheets as failing. |
 | One material | pass | 1 on every model |
-| Readable at 2 m | pass | 312 px tall. Shape, tape, handle hole and label letters read. The tape covers the top seam, so the tape line is what shows it. The glued strip reads from behind (`back-2m.png`); from the hero angle it is a sliver. |
+| Readable at 2 m | pass | 312 px tall. Shape, tape, the handle hole and the label read. |
 | At 10 m | pass | 62 px: a brown box with a tape line and a label |
-| Damage keeps the texture layout | pass | All 6 sagged boxes cover exactly the same spots on the texture as their whole ones |
-| Variants from sizes alone | **pass for 6 of 6** (was fail) | The build never asks a variant's name. Handle holes come from the switch list. |
-| Range corners | 32 of 256 fail | A box 100 mm wide can't take a 114 mm handle hole |
+| Damage keeps the texture layout | pass | All 6 sagged boxes use no new texel |
+| Named parts | pass, 24 of 24 | `body`, `corrugated edges`, and the printed `handle holes 1` and `2`, `tape` and `glued strip` |
+| Outline points | none (recipe) | The rule names no points for a folded sheet |
+| Triangle steps | none | No ladder (below) |
+| Variants from sizes alone | pass, 6 of 6 | The small shipping box drops its handle holes by `without` |
+| Range corners | pass | 0 of 512 (was 32 of 256 failing) |
+| Range ends | 1 of 18 | Length at 150 with the width left at 457. The width's range ends at the length, but the tool doesn't hold it there (tool suggestion 3). |
 
-Shots: `sheet.png` (all variants and states; its rows are too close together, so boxes overlap), `sheet-damaged.png`, `near.png` (2 m), `far-10m.png`, `hero-*` and `top-*` for the medium moving box, the appliance box and the small shipping box, `hero-medium-moving-box-sagged.png`, `texture.png` (the flat state's, so no tape). `back-2m.png` was taken once by hand from behind (turn 140), and `run.mjs` doesn't remake it. Six first-round shots named "flaps-open" were removed, since the state has a new name.
+Shots:
+- `sheet.png` and `sheet-damaged.png` (rows overlap, a tool limit), `ends.png`;
+- `hero-*` and `top-*` for the medium moving box, the appliance box and the small shipping box, all three states;
+- `hero-medium-moving-box-sagged.png`, `near.png`, `far-10m.png`, `texture.png`.
 
-## Since the first probe
+Removed: the six shots named "flaps-open-at-110-degrees", since the state has a new name, and `back-2m.png`, taken by hand from the old build.
 
-### The old guesses
+## What the numbers mean
 
-| Old # | First probe guessed | Now |
-|---|---|---|
-| 1 | Outside sizes | **Settled.** A board more per wall, four boards taller shut. |
-| 2 | Which way the box faces | **Settled.** Length along x, a long side to the front. |
-| 3 | Handle holes: size, shape, place | **Nearly settled.** Three sizes with ranges, centered on the short sides, printed on both faces, a switch the small shipping box removes. Left: how round the ends are (new guess 1). |
-| 4 | Which flaps lie on top | **Settled.** Long over short. |
-| 5 | Where the flap length is measured | **Settled.** Half the outside width. The long flaps now meet: 0.0 mm apart on every variant. |
-| 6 | Where a label goes | **Place settled**, centered on a long side, upright. Its size is still guessed (11). |
-| 7 | The glued joint | **Partly.** "A strip down one back corner". Which of the two, and how wide, are still guessed (3). |
-| 8 | How corrugation shows | **Settled.** A wavy line printed on cut edges, for close views. Only the wave's size is guessed (9). |
-| 9 | What shows with the flaps open | **Settled.** |
-| 10 | Texture layout | Still a guess (10). The folded sheet recipe has no page yet. |
-| 11 | How far open | **Settled.** 110 degrees from shut, in the state's name. Measured 110.0. |
-| 12 | What "broken down flat" looks like | **Nearly settled.** It now reads clearly as a flattened box. Smaller guesses left (4, 5, 6). |
-| 13 | Where the tape runs | **Nearly settled.** Top seam, down the short sides, same underneath, none on an open top. Left: how far down (2) and the flat sheet (8). The tape is now printed, not a separate strip, following the map's "print in the color texture" and the thin-part rule. |
-| 14 | Tints and art | Still a guess (12). |
-| 15 | How far "sagged" goes | Still a guess (13). |
+**Still far under the class.** A box of flat panels is 60 triangles shut, 94 open and 112 flat, against the medium floor of 300 and the large one of 500. Nothing can step:
+- **Down:** the folds are must-haves, there are no rings or rounded edges, and the recipe already prints the tape, holes and glued strip.
+- **Up:** must-have 1 forbids rounded corners, and the recipe says tape is "printed, never modeled" and holes are printed unless the spec says cut.
 
-The camera, a probe guess in round one, is now in the shared lists.
+So the build has no ladder, and the browser's slider can't reach the class's range from it.
 
-### The old failures
+**The long walls stand a board taller,** as the recipe now says. Shut, the long flaps lie flat on the short ones, and last round's fill face under them is gone (`hero-small-shipping-box-taped-shut.png`). The short flaps meet only on the large box, where length equals width. Elsewhere they stop short under the long flaps: 3 mm apart on the medium box, 153 mm on the extra-large. That is normal for this style.
 
-| Old failure | Now |
+**Handle holes.** As shares of the width they now fit every box:
+
+| Box | Hole |
 |---|---|
-| Handle holes went by variant name | **Fixed** by the switch and `without` |
-| The corrugation must-have couldn't be seen at 2 m | **Fixed.** It is no longer a must-have. |
-| The long flaps didn't meet | **Fixed** |
-| The flat sheet didn't read as a box | **Fixed.** Fold lines, slots, flaps and the glued strip make it read (`hero-medium-moving-box-broken-down-flat.png`). |
-| Triangle ranges failed flat objects | **Fixed in the shared lists**, not yet in the probe tool |
+| Medium moving | 89 × 25 |
+| Small moving | 80 × 22 |
+| Appliance | 104 × 29 |
 
-### What the revision brought in
+At the narrowest width (100 mm) the hole is 54.8 mm long. The recipe's fit rule leaves it out on a box too low or narrow for it.
 
-- **Handle hole ranges** bring the narrow box problem below.
-- **"The height plus two flap lengths"** for the flat sheet doesn't say which height (guess 4).
-- **Fold lines in the normal map** mean the box now needs a second picture in its texture set. It worked with no trouble.
-- **Cut edges only** get the wavy line. That makes the short flaps' edges stand out under the long flaps (below).
+**The flat sheet** keeps each piece's size, so it is the long panels' height plus two flaps: 933 × 883 × 8 mm on the medium box. It was 933 × 871 last round.
 
 ## Guesses
 
-Each is the smallest one that let the build go on. The code marks each one (`// guess 3`).
+Numbers carry over from the last round; settled ones are gone. The code marks each (`// guess 15`).
 
 | # | What the spec didn't say | The guess |
 |---|---|---|
-| 1 | How round the "rounded slot" is; which sides are short when length equals width (large moving box) | Fully round ends. The two sides across the length. |
-| 2 | How far "a short way" the tape runs down; how thick tape is | 50 mm, just under the lowest handle hole drop (51), at top and bottom. Thin enough to print. |
-| 3 | Which back corner has the glued strip, how wide, and which face shows it | The back right, 35 mm, printed outside and inside |
-| 4 | Whether "the height" of the flat sheet is the inside height or fold to fold (8 mm more) | The size called height, as written: 933 × 871 × 8 mm on the medium box |
-| 5 | Which long and short panel pair is on which face of the flat sheet | Front and right on top, back and left underneath, with the label upright from the hero angle |
-| 6 | Slots at the two outer folds of the flat sheet; how strong the fold lines are | Slots there too, as those flaps are neighbors. A shallow groove. |
-| 7 | How low is "a very low box" that leaves its holes out | When drop plus hole height is more than the inside height. Only the range test reaches this. |
-| 8 | Whether a flat sheet still has tape | None |
-| 9 | The wave's size; whether the wall's top edge on an open box counts as cut | A small even wave. The top edge is a fold, so it is plain. |
-| 10 | The texture layout | The flat sheet's own shape: four panels in a row with flaps above and below, outside on top and inside under it. Strips for edges, a spot for the floor (with a line where the bottom flaps end) and one kept for broken edges. All three states share it. |
-| 11 | The label's size and art | 200 × 100 mm frame, smaller on small boxes, with 25 mm letters |
-| 12 | Tint colors | Brown board, lighter inside, tan tape, near-black holes |
-| 13 | How far "sagged" goes | The top bows in by 8% of the width, the sides belly out by 4%. Big faces are split 6 × 6 to bend, edges 6 × 1. |
-| 14 | How the long sides close under the long flaps, which sit a board higher | All four walls fold at one height. The short flaps' cut edges show under the long flaps, and an inside-colored face fills the gap between them. |
+| 11 | The label's art | "PROBE" in letters about 25 mm tall, inside the recipe's frame |
+| 12 | What the tint words look like | Brown board and tan tape as before. The inside is lighter; the holes are near black. |
+| 15 | How the short flaps fit between the long walls' extra board | The whole slot is cut from the short flaps, so they are the inside width across in every state. Each slot is still one board wide. |
+| 16 | Whether a hole's fit uses its wall's inside or outside sizes | Inside, so it fits both faces |
+| 17 | Whether an open box's shut bottom keeps its tape | No. The spec says the other two states have no tape; the recipe says only a shut end carries it. |
+| 18 | How the wave counts when every cut edge shares one strip | Counted for the longest cut edge, the long flap's free end, at one wave per two boards. Shorter edges show it squeezed. |
+| 19 | Where each printed detail's marker sits | At the middle of each hole; on the top and bottom seams; on the glued strip, halfway up |
+| 20 | Where the long walls' extra board goes | At the top fold only. The bottom is still the outer flaps' faces on the ground. |
 
 ## What failed
 
-1. **Narrow boxes can't take the handle hole.** Width goes down to 100 mm and the hole up to 114 mm. The spec says a very low box leaves holes out but says nothing about a narrow one. Even the usual 89 mm hole would leave only 5.5 mm each side of a 100 mm box.
-2. **The step under the long flaps is not described.** Shut, there are two layers of flaps, and the long ones are the upper layer. On the long sides this leaves a band one board tall between the top of the wall and the long flap. The short flaps fill only the ends of it. Their gap is 3 mm on the medium box, 50 mm on the appliance box and 153 mm on the extra-large one, and without an extra face you would see through the box. The first build had this hole too and missed it. With guess 14 it shows as a thin wavy band along the top of the front (`hero-small-shipping-box-taped-shut.png`).
-3. **One must-have faces away.** The glued strip is on a back corner, so the hero picture hardly shows it.
-4. **Two rules pull against each other on the board.** The shared lists draw a part thinner than 6 mm at 2 m in the texture, not the mesh. The board is 4 mm. Read strictly, walls and flaps would be single sheets with no edges. The spec asks for a wavy line on every cut edge and a modeled top edge, and gives the board as a size to check, so the probe kept the thickness.
+No check fails because of the build. Findings:
 
-Not tested: the other four damages, a shipping label on the top flaps, product art on all sides of the appliance box, either switch turned by hand, and sag on an open or flat box.
+1. **The triangle count against the class.** It is 60 to 112 against a floor of 300 (500 for the appliance box), and the box has no steps to climb. The lower end is a guide, but the browser's slider can't reach the range at all.
+2. **Spec and recipe disagree on an open box's tape.** The recipe tapes every shut end, and an open box's bottom is shut. The spec says an open box has no tape. The probe followed the spec (guess 17).
+3. **The taller long walls leave the slot's place open.** For the short flaps to fit between the long walls' extra board, they must be a board narrower each side. The probe took the whole slot from them (guess 15). The recipe says only that a slot is one board wide.
+
+Smaller points:
+- At the medium box's 4 mm board, the slots and the long walls' extra board are too small to see at 2 m. They matter only up close.
+- The glued strip, now a detail, sits on the back right corner and hardly shows from the hero angle, as the spec says.
+
+Not tested: crushed from the side, crushed end-on, flattened and torn; a shipping label on the top flaps; product art all over the appliance box; sag on an open or flat box.
+
+## Since the last probe
+
+### Old guesses
+
+| Old # | About | Now |
+|---|---|---|
+| 1 | How round the hole's ends are | **Settled** by the recipe: fully round |
+| 2 | How far the tape runs down | **Settled** by the recipe: 50 mm |
+| 3 | The glued strip's corner and width | **Settled** by the recipe: back right, 35 mm |
+| 4 | The flat sheet's height | **Settled** by the recipe: each piece keeps its size |
+| 5 | Which panels face up flat | **Settled** by the recipe: front and right |
+| 6 | Slots at the outer folds; fold lines | **Settled** by the recipe: a slot at every panel boundary, a shallow groove |
+| 7 | How low is "very low" for the holes | **Settled** by the recipe's fit rule. Which sizes it uses is open (16). |
+| 8 | Tape on a flat sheet | **Settled:** none |
+| 9 | The wave's size | **Mostly:** one wave per two boards (18) |
+| 10 | The texture layout | **Settled** by the recipe: the flat sheet |
+| 11 | The label | **Mostly:** the recipe's frame. The art is open (11). |
+| 12 | Tints | **Partly:** brown and tan (12) |
+| 13 | How far sagged goes | **Settled** by the recipe and shared lists |
+| 14 | How the long sides close | **Settled** by the recipe: the long walls stand a board taller |
+
+### Old failures
+
+| Old # | Failure | Now |
+|---|---|---|
+| 1 | Narrow boxes couldn't take the handle hole | **Fixed:** the hole is a share of the width, and the fit rule leaves it out where it can't go. 0 of 512 corners. |
+| 2 | The step under the long flaps | **Fixed** by the recipe's taller long walls |
+| 3 | The glued strip, a must-have, faced away | **Fixed:** now a detail |
+| 4 | The thin-part rule against the board | **Fixed** in the shared lists: a sheet with its own size keeps its thickness |
+
+### New with the revision
+
+| Change | How it landed |
+|---|---|
+| Handle holes as shares of width and length | Measured from the texture within 1 mm. The small moving and appliance boxes set their own shares. |
+| Flap angle as a size in degrees | The open state reads it from the sizes. Measured 110.0. |
+| Handle holes and tape are fixed details, not switches | Read from the fixed details; the small shipping box drops its holes |
+| The recipe's style word, "regular slotted" | Nothing to change: the build makes only this style |
+| Tints with defaults | Brown board, tan tape |
+| Named parts (agreed answer) | `body` and `corrugated edges`, the cut edges now their own pieces |
+| Printed fixed details leave markers (agreed answer) | `handle holes 1` (left) and `2`, `tape` (top and bottom seams), `glued strip`, each over `body` |
+| No points on a folded sheet (agreed answer) | "none (recipe)" |
+| Triangle steps (agreed answer) | None: nothing to step (above) |
 
 ## What the spec could add
 
-Suggestions for the owner. The probe changed nothing in the library.
+Suggestions for the owner; the probe changed nothing in the library.
 
 | # | Suggestion | Goes to |
 |---|---|---|
-| 1 | Say that a narrow box leaves the handle holes out, or shortens them, or raise the bottom of the width range | The spec, Goes together |
-| 2 | Say how the long sides close: the long walls fold a board higher to meet their flaps, or the short flaps' edges show and what fills the gap | The spec, Shape |
-| 3 | Say whether the flat sheet's "height" is the inside height or fold to fold | The spec, Goes together |
-| 4 | Say which panels face up on the flat sheet, whether the outer folds have slots, and whether tape stays on | The spec, Goes together |
-| 5 | Give the tape's drop down the short side, as a size, and say the tape is printed | The spec, sizes |
-| 6 | Give the glued strip a width and pick the corner. Then either accept it reads only from behind, or move it from must-haves to details. | The spec, must-haves |
-| 7 | Say what the tape switch does when the state is already "taped shut" or "flaps open" | The spec |
-| 8 | Give the main label a usual size | The spec, Labels |
-| 9 | Say the thin-part rule is about thin things like rods and wire, not the thickness of a sheet that has a size | Shared lists, defaults for every class |
-| 10 | A folded sheet recipe page could set the texture layout as the unfolded sheet, so one look fits all three states, and hold the wave's size and the fold lines | Recipes |
-| 11 | Say how far "sagged" goes | Shared lists, damage shapes (already open) |
+| 1 | Say what the triangle slider does for an object with no steps, or give flat folded objects their own floor | Shared lists, size classes and triangle steps |
+| 2 | Say whether an open box keeps the tape on its shut bottom, and make the spec and recipe agree | The spec, Goes together, and the recipe, step 5 |
+| 3 | Say which flaps the slot is cut from, now that the long walls stand a board taller | The recipe, step 2 |
+| 4 | Say whether a hole's fit uses its wall's inside or outside sizes | The recipe, step 5 |
+| 5 | Say whether the long walls' extra board is at the top only or at both ends | The recipe, step 3 |
+| 6 | Say how the wave counts when cut edges of different lengths share one strip, or give each its own | The recipe, steps 5 and 6 |
+| 7 | Give the main label's art, or say a probe's placeholder is enough | The spec, Labels |
 
-The first two are the most useful: one breaks 32 range corners, and the other affects every shut box.
+## Tool suggestions
 
-## For the probe tools
-
-None of these were changed here.
-
-| Problem | Suggestion |
-|---|---|
-| `read-spec.mjs` looks for "twice the triangles", but the shared lists now say "twice the top of their class's triangle range". Damaged models are held to the plain top (1,500 instead of 3,000). Sagged passes either way. | Match the new words |
-| The triangle check fails a model under the lower end, which the shared lists call a guide | Pass it, or mark it "under" |
-| The front check can't be told that a state has no front, like a label facing up | Let `build` return no front point, and report can't tell |
-| `measure` has no help for printed sizes. This probe reads the texture itself. | A shared helper, now that more things are printed |
-| `sheet.png` rows are 0.16 m apart, so boxes overlap | Space rows by the models' depth |
-| Renaming a state leaves its old shots behind | Clear `shots/` before a run |
+1. The triangle check fails a model under the floor, which the shared lists call a guide. The steps check already marks it "under".
+2. The front check can't be told that a face-up sheet has no front.
+3. The range ends test moves one size and leaves the rest, even past a range that names the moved size (width up to length). Clamp the others to their ranges.
+4. A renamed state leaves its old shots behind. They were removed by hand.
+5. `sheet.png` spaces its rows too close, so boxes overlap.

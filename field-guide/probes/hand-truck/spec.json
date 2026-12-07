@@ -1,9 +1,9 @@
 {
   "spec": "library/docs/specs/hand-truck.md",
-  "status": "draft 0.2, 2026-12-04",
-  "read": "2026-12-04",
-  "head": "164d0af",
-  "specCommit": "55b9e32",
+  "status": "draft 0.3, 2026-12-05",
+  "read": "2026-12-07",
+  "head": "44fd547",
+  "specCommit": "f19dff8",
   "specSaved": true,
   "sharedSaved": {
     "library/docs/shared-lists.md": true,
@@ -55,13 +55,14 @@
         ],
         "texture": 512,
         "sides": [
-          12
+          10,
+          16
         ],
         "judgedAt": 0.6,
         "text": {
           "tris": "100 to 300",
           "tex": "512",
-          "sides": "12",
+          "sides": "10 to 16",
           "judged": "Arm's length, 0.6 m"
         }
       },
@@ -119,12 +120,12 @@
       "tilt": 30
     },
     "damageFactor": 2,
-    "glassFactor": 1.5
+    "glassFactor": 1.75
   },
   "facts": {
-    "format": 5,
+    "format": 7,
     "name": "Hand truck",
-    "status": "draft 0.2, 2026-12-04",
+    "status": "draft 0.3, 2026-12-05",
     "reference": "hand-truck-reference.md",
     "also called": [
       "dolly",
@@ -189,19 +190,13 @@
             620
           ]
         },
-        "depth": {
-          "anchor": 508,
-          "range": [
-            330,
-            560
-          ]
-        },
         "nose plate width": {
-          "anchor": 356,
+          "ratio": 0.7,
           "range": [
-            300,
-            "width"
-          ]
+            0.6,
+            1
+          ],
+          "of": "width"
         },
         "nose plate depth": {
           "anchor": 178,
@@ -230,23 +225,31 @@
             19,
             32
           ]
+        },
+        "bend height": {
+          "ratio": 0.85,
+          "of": "height"
+        },
+        "strap bow": {
+          "ratio": 0.12,
+          "of": "width"
         }
       },
       "loose parts": [
-        "wheel, the shared wheel, on each end of the axle behind the nose plate",
-        "handle grip, a plastic sleeve over each handle end"
+        "wheel, the shared wheel with a hard plastic hub, on each end of the axle, outside the rails",
+        "handle grip, a plastic sleeve over each handle end; on a continuous loop, over each side of the loop where it bends back"
       ],
       "fixed details": [
-        "cross straps, three or four curved flat bars across the back of the rails",
-        "axle, through brackets at the foot of the rails",
-        "wheel guards, curved over the top back of each wheel"
+        "cross straps, curved flat bars across the back of the rails, as many as the cross straps pick",
+        "axle, through a bracket behind the foot of each rail",
+        "maker's label, a decal on the front of the top cross strap"
       ],
       "layout": {
-        "rails": "one up each edge of the nose plate's back, bending back a little toward the person pushing near the top",
-        "handle": "the top of the rails, by the handle pick; dual handles end each rail in its own grip, bent back; a continuous loop bends one tube across from rail to rail; a p-handle closes the top into a single loop in the middle",
-        "cross straps": "spread up the rails from just above the nose plate to below the handle, each bowing backward",
-        "nose plate": "welded across the foot of the rails, sticking forward, its front edge beveled, flat on the ground",
-        "wheels": "outside the rails, their bottoms level with the nose plate"
+        "rails": "one up each side from the nose plate's back edge, straight to the bend height, then bending back toward the person pushing; at the nose plate's edges, or just inside the wheels where the plate is wider than that",
+        "handle": "the top of the rails, by the handle pick; dual handles end each rail in its own grip; a continuous loop bends one tube across from rail to rail; a p-handle ends the rails in a bar across, with one loop half as wide rising from its middle; every handle ends a tube short of the wheels' backs",
+        "cross straps": "spread evenly up the rails from just above the nose plate to just below the bend, each bowing back at its middle by the strap bow",
+        "nose plate": "a flat steel plate welded across the foot of the rails, centered, sticking forward, flat on the ground, its front edge beveled; it may reach past the rails",
+        "wheels": "on the axle behind the rails, their fronts just behind the rails' back, their outer faces at the width, their bottoms level with the nose plate"
       }
     },
     "variants": {
@@ -258,16 +261,22 @@
       },
       "convertible 52 in": {
         "height": 1334,
-        "nose plate width": 457,
+        "nose plate width": {
+          "ratio": 0.9
+        },
         "nose plate depth": 191,
+        "caster bar swing": {
+          "anchor": 90,
+          "unit": "degrees"
+        },
         "loose parts": [
-          "caster, the shared caster, on each end of the caster bar"
+          "caster, the shared caster, on the end of each caster bar arm"
         ],
         "fixed details": [
-          "caster bar, across the top of the rails, folding out"
+          "caster bar, two arms joined by a cross tube, pivoting on the back of the rails"
         ],
         "layout": {
-          "caster bar": "pivoting on both rails; folded against their back when upright, swung out behind so the casters stand on the ground when it lies back"
+          "caster bar": "pivoting on lugs on the back of both rails just below the bend; upright, folded flat up the rails' back; lying back, swung out by the caster bar swing so the arms stand straight off the rails, long enough that the casters hold the rails level"
         },
         "recipe": {
           "rolls on": "both"
@@ -280,24 +289,26 @@
       "appliance 60 in": {
         "height": 1524,
         "width": 610,
-        "depth": 356,
-        "nose plate width": 610,
+        "nose plate width": {
+          "ratio": 1
+        },
         "nose plate depth": 102,
         "wheel diameter": 203,
         "handle": "continuous loop",
         "fixed details": [
-          "strap, a belt with a ratchet across the front of the rails",
-          "stair glides, belts down the back of the rails"
+          "strap, a belt straight across the front of the rails at half the height, its ratchet just right of the middle",
+          "stair glides, a belt down the back of each rail from a quarter to two thirds of the height, on a block at each end"
         ]
       }
     },
     "picks": {
       "handle": "dual handles, continuous loop, or p-handle",
       "tire": "pneumatic tire, or solid rubber",
-      "frame": "painted steel tube, or bare aluminum channel"
+      "frame": "painted steel tube, or bare aluminum channel",
+      "cross straps": "three, or four"
     },
     "switches": [
-      "wheel guards"
+      "wheel guards, a curved strip over each wheel from the rail, from just ahead of its top to halfway down its back, so it clears the ground when the truck lies back"
     ],
     "damage": [
       "bent",
@@ -306,11 +317,11 @@
       "melted",
       "deflated"
     ],
-    "tints": [
-      "frame",
-      "wheel hubs",
-      "handle grips"
-    ],
+    "tints": {
+      "frame": "green",
+      "wheel hubs": "gray",
+      "handle grips": "black"
+    },
     "labels": true,
     "exceptions": {}
   }

@@ -240,9 +240,9 @@ const metres = (g) => { g.scale(0.001, 0.001, 0.001); return g; };
 
 // ---------- The fridge ----------
 
-function buildModel(spec, { variant, state = "closed", damage = null, sizes: given = {}, picks: chosen = {}, switches: flipped = {}, step = 0 }) {
+function buildModel(spec, { variant, state = "closed", damage = null, sizes: given = {}, picks: chosen = {}, switches: flipped = {}, step = 0, skip = [] }) {
   const facts = spec.facts;
-  const detail = detailAt(ladder, step);
+  const detail = detailAt(ladder, step, skip);
   const Rs = resolve(facts, variant, given, { picks: chosen, switches: flipped });
   const s = { ...Rs.sizes }, named = [];
   for (const w of facts.variants?.[variant]?.without || []) delete s[w];   // the template: `without` drops a size too; resolve() keeps it

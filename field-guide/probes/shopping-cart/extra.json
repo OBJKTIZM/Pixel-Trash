@@ -1,80 +1,74 @@
 {
   "note": "measured by extra.mjs, outside run.mjs",
-  "snappedTipDegrees": 19.5,
+  "snappedTipDegrees": 19.1,
   "nesting": {
     "step": 252,
     "found": [
-      "front cart side tubes / rear cart side tubes",
-      "front cart side tubes / rear cart basket sides",
-      "front cart side tubes / rear cart basket floor",
-      "front cart base frame / rear cart side tubes",
-      "front cart base frame / rear cart base frame",
-      "front cart base frame / rear cart bottom rack",
-      "front cart base frame / rear cart corner bumpers",
+      "front cart side tube left / rear cart caster fork front left",
+      "front cart side tube right / rear cart caster fork front right",
       "front cart rim wire / rear cart rim wire",
       "front cart rim wire / rear cart basket sides",
-      "front cart basket floor / rear cart basket sides",
-      "front cart basket floor / rear cart basket front",
       "front cart back gate / rear cart rim wire",
-      "front cart back gate / rear cart corner wires",
       "front cart back gate / rear cart basket sides",
-      "front cart back gate / rear cart basket front",
-      "front cart back gate / rear cart ad panel",
-      "front cart back gate / rear cart ad panel back",
-      "front cart bottom rack / rear cart side tubes",
-      "front cart bottom rack / rear cart base frame",
-      "front cart bottom rack / rear cart corner bumpers",
-      "front cart child seat / rear cart rim wire",
-      "front cart child seat / rear cart basket sides"
+      "front cart back gate panel / rear cart rim wire",
+      "front cart caster fork rear left / rear cart side tube left",
+      "front cart caster fork rear right / rear cart side tube right"
     ]
   },
   "ranges": {
-    "count": {
-      "no room behind the basket for the handle: the basket is nearly as long as the cart, or longer": 1024,
-      "the basket is wider than the gap between the side tubes at the handle": 768,
-      "the bottom rack is lower than the top of the casters": 512,
-      "no room for the side tubes between the basket floor and the base frame": 384
-    },
     "variants": {
-      "standard cart 6.3 cu ft": {
-        "problems": [],
-        "litres": 198,
-        "boxLitres": 226.3,
-        "handleGap": 40,
-        "noseAheadOfFrame": -91.1,
-        "floor": 242.4,
-        "frameTop": 164,
-        "rearWheelBehindHandle": 124.7
+      "standard cart": {
+        "problems": [
+          "nesting: the next cart's front caster plates touch these bottom runs from below (both at the casters' height)",
+          "nesting: the next basket's rim runs into this basket's back rim wire: both rims are level at the rim height",
+          "nesting: the swung gate starts at its hinge, below the next basket's rim, so it can't rest above it there",
+          "nesting: the next basket's rim hits the ad panel hanging under this handle (4 mm)"
+        ],
+        "nestStep": 252,
+        "tube": 25,
+        "runsCloseIn": 45.8,
+        "sidesCloseIn": 20.2,
+        "floorRises": 19.1,
+        "rackRises": 19.1
       },
-      "compact cart 3.5 cu ft": {
-        "problems": [],
-        "litres": 162.8,
-        "boxLitres": 186,
-        "handleGap": 35.6,
-        "noseAheadOfFrame": 63.5,
-        "floor": 201,
-        "frameTop": 164,
-        "rearWheelBehindHandle": 92.9
+      "compact cart": {
+        "problems": [
+          "nesting: the next cart's front caster plates touch these bottom runs from below (both at the casters' height)",
+          "nesting: the next basket's rim runs into this basket's back rim wire: both rims are level at the rim height",
+          "nesting: the swung gate starts at its hinge, below the next basket's rim, so it can't rest above it there"
+        ],
+        "nestStep": 212.25,
+        "tube": 25,
+        "runsCloseIn": 37.2,
+        "sidesCloseIn": 16.5,
+        "floorRises": 18.2,
+        "rackRises": 18.2
       },
-      "large cart 8.5 cu ft": {
-        "problems": [],
-        "litres": 198,
-        "boxLitres": 226.3,
-        "handleGap": 40,
-        "noseAheadOfFrame": -143.1,
-        "floor": 318,
-        "frameTop": 164,
-        "rearWheelBehindHandle": 135.1
+      "large cart": {
+        "problems": [
+          "nesting: the next cart's front caster plates touch these bottom runs from below (both at the casters' height)",
+          "nesting: the next basket's rim runs into this basket's back rim wire: both rims are level at the rim height",
+          "nesting: the swung gate starts at its hinge, below the next basket's rim, so it can't rest above it there"
+        ],
+        "nestStep": 265,
+        "tube": 25,
+        "runsCloseIn": 46.8,
+        "sidesCloseIn": 20.7,
+        "floorRises": 20.7,
+        "rackRises": 20.7
       },
-      "european trolley 180 l": {
-        "problems": [],
-        "litres": 198,
-        "boxLitres": 226.3,
-        "handleGap": 40,
-        "noseAheadOfFrame": -143.1,
-        "floor": 264,
-        "frameTop": 164,
-        "rearWheelBehindHandle": 135.1
+      "european trolley": {
+        "problems": [
+          "nesting: the next cart's front caster plates touch these bottom runs from below (both at the casters' height)",
+          "nesting: the next basket's rim runs into this basket's back rim wire: both rims are level at the rim height",
+          "nesting: the swung gate starts at its hinge, below the next basket's rim, so it can't rest above it there"
+        ],
+        "nestStep": 265,
+        "tube": 25,
+        "runsCloseIn": 47.6,
+        "sidesCloseIn": 21,
+        "floorRises": 19.5,
+        "rackRises": 19.5
       }
     }
   }

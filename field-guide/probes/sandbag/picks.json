@@ -2,12 +2,12 @@
   "against": "woven plastic bag, filled, laid and tamped, tied",
   "texels": {
     "torn": {
-      "newInKeptSpots": 548,
+      "newInKeptSpots": 777,
       "newElsewhere": 0,
-      "unused": 387
+      "unused": 233
     },
     "shot": {
-      "newInKeptSpots": 197,
+      "newInKeptSpots": 0,
       "newElsewhere": 0,
       "unused": 0
     },
@@ -16,20 +16,25 @@
       "newElsewhere": 0,
       "unused": 0
     },
-    "torn, spill switched off": {
-      "newInKeptSpots": 351,
+    "torn, sand spill on": {
+      "newInKeptSpots": 1228,
       "newElsewhere": 0,
-      "unused": 387
+      "unused": 233
+    },
+    "shot, sand spill on": {
+      "newInKeptSpots": 451,
+      "newElsewhere": 0,
+      "unused": 0
     },
     "loosen": {
       "newInKeptSpots": 0,
       "newElsewhere": 0,
-      "unused": 18
+      "unused": 8
     },
     "slump": {
       "newInKeptSpots": 0,
-      "newElsewhere": 2,
-      "unused": 2
+      "newElsewhere": 6,
+      "unused": 0
     },
     "set hard with cement": {
       "newInKeptSpots": 0,
@@ -38,100 +43,109 @@
     },
     "folded under the bag": {
       "newInKeptSpots": 0,
-      "newElsewhere": 0,
-      "unused": 130
+      "newElsewhere": 8,
+      "unused": 297
     },
     "empty": {
       "newInKeptSpots": 0,
-      "newElsewhere": 26,
-      "unused": 129
+      "newElsewhere": 18,
+      "unused": 305
     }
   },
   "models": {
     "torn": {
-      "triangles": 560,
+      "triangles": 364,
       "mm": [
         528,
         117.5,
-        338.4
+        249.2
       ],
-      "girth": 704
+      "girth": 642
     },
     "shot": {
-      "triangles": 480,
+      "triangles": 324,
       "mm": [
         528,
-        113.1,
-        338.4
+        117.5,
+        249.2
       ],
-      "girth": 631
+      "girth": 642
     },
     "melted": {
-      "triangles": 444,
+      "triangles": 324,
       "mm": [
         528,
-        92.6,
-        267.5
+        105.3,
+        258.9
       ],
-      "girth": 616
+      "girth": 622
     },
-    "torn, spill switched off": {
-      "triangles": 524,
+    "torn, sand spill on": {
+      "triangles": 400,
       "mm": [
         528,
         117.5,
-        249.2
+        351.4
       ],
-      "girth": 704
+      "girth": 642
+    },
+    "shot, sand spill on": {
+      "triangles": 360,
+      "mm": [
+        528,
+        117.5,
+        351.4
+      ],
+      "girth": 642
     },
     "loosen": {
-      "triangles": 444,
+      "triangles": 324,
       "mm": [
-        528,
-        141,
-        236.7
+        468.6,
+        146.9,
+        224.3
       ],
-      "girth": 627
+      "girth": 642
     },
     "slump": {
-      "triangles": 444,
+      "triangles": 324,
       "mm": [
-        528,
-        99.9,
-        274.1
+        587.4,
+        70.5,
+        286.6
       ],
-      "girth": 655
+      "girth": 650
     },
     "set hard with cement": {
-      "triangles": 444,
+      "triangles": 324,
       "mm": [
         528,
         117.5,
         249.2
       ],
-      "girth": 637
+      "girth": 642
     },
     "folded under the bag": {
-      "triangles": 288,
+      "triangles": 256,
       "mm": [
         396,
         117.5,
         249.2
       ],
-      "girth": 637
+      "girth": 642
     },
     "empty": {
       "triangles": 528,
       "mm": [
         660,
-        42,
+        35.9,
         356
       ],
       "girth": null
     }
   },
   "girth": {
-    "measured": 637.4,
+    "measured": 641.9,
     "twiceFlatWidth": 712
   },
   "pxPerMMAt2m": 0.468,

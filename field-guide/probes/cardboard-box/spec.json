@@ -1,9 +1,9 @@
 {
   "spec": "library/docs/specs/cardboard-box.md",
-  "status": "draft 0.4, 2026-12-04",
-  "read": "2026-12-04",
-  "head": "164d0af",
-  "specCommit": "55b9e32",
+  "status": "draft 0.5, 2026-12-05",
+  "read": "2026-12-07",
+  "head": "44fd547",
+  "specCommit": "f19dff8",
   "specSaved": true,
   "sharedSaved": {
     "library/docs/shared-lists.md": true,
@@ -63,13 +63,14 @@
         ],
         "texture": 512,
         "sides": [
-          12
+          10,
+          16
         ],
         "judgedAt": 0.6,
         "text": {
           "tris": "100 to 300",
           "tex": "512",
-          "sides": "12",
+          "sides": "10 to 16",
           "judged": "Arm's length, 0.6 m"
         }
       },
@@ -127,12 +128,12 @@
       "tilt": 30
     },
     "damageFactor": 2,
-    "glassFactor": 1.5
+    "glassFactor": 1.75
   },
   "facts": {
-    "format": 5,
+    "format": 7,
     "name": "Cardboard box",
-    "status": "draft 0.4, 2026-12-04",
+    "status": "draft 0.5, 2026-12-05",
     "reference": "cardboard-box-reference.md",
     "also called": [
       "shipping box",
@@ -168,7 +169,7 @@
       "complexity": "single shape",
       "recipe": {
         "name": "folded sheet",
-        "style": "FEFCO 0201"
+        "style": "regular slotted"
       },
       "sizes": {
         "length": {
@@ -207,18 +208,20 @@
           ]
         },
         "handle hole length": {
-          "anchor": 89,
+          "ratio": 0.195,
           "range": [
-            76,
-            114
-          ]
+            0.12,
+            0.25
+          ],
+          "of": "width"
         },
         "handle hole height": {
-          "anchor": 25,
+          "ratio": 0.28,
           "range": [
-            19,
-            38
-          ]
+            0.2,
+            0.4
+          ],
+          "of": "handle hole length"
         },
         "handle hole drop": {
           "anchor": 64,
@@ -226,11 +229,21 @@
             51,
             76
           ]
+        },
+        "flap angle": {
+          "anchor": 110,
+          "range": [
+            95,
+            160
+          ],
+          "unit": "degrees"
         }
       },
       "loose parts": [],
       "fixed details": [
-        "glued corner joint, a strip down one back corner where the sheet's end flap is glued",
+        "handle holes, one through the middle of each short side, near the top",
+        "tape, across the seam of each shut end",
+        "glued strip, where the sheet's end is glued into a tube",
         "corrugated edges, the wavy board seen at every cut edge and slot"
       ]
     },
@@ -239,7 +252,10 @@
       "small moving box": {
         "length": 416,
         "width": 321,
-        "height": 321
+        "height": 321,
+        "handle hole length": {
+          "ratio": 0.25
+        }
       },
       "large moving box": {
         "length": 457,
@@ -261,19 +277,19 @@
         "length": 914,
         "width": 864,
         "height": 1829,
-        "board": 7
+        "board": 7,
+        "handle hole length": {
+          "ratio": 0.12
+        }
       }
     },
     "each variant": [
       "taped shut",
-      "flaps open at 110 degrees",
+      "flaps open at flap angle",
       "broken down flat"
     ],
     "picks": {},
-    "switches": [
-      "handle holes, one through the middle of each short side, near the top",
-      "tape"
-    ],
+    "switches": [],
     "damage": [
       "crushed from the side",
       "crushed end-on",
@@ -281,10 +297,10 @@
       "torn",
       "sagged"
     ],
-    "tints": [
-      "board",
-      "tape"
-    ],
+    "tints": {
+      "board": "brown",
+      "tape": "tan"
+    },
     "labels": true,
     "exceptions": {}
   }

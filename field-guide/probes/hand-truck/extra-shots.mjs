@@ -53,7 +53,8 @@ try {
   await shot("side", [{ variant: std }, { variant: app }, { variant: con, state: "upright" }, { variant: con, state: cart }], { turn: 90, tilt: 0, along: "z" }, 1920, 800);
   await shot("deflated", [{ variant: std }, { variant: std, damage: "deflated" }], { turn: 20, tilt: 10 });
   await shot("bent-front", [{ variant: std }, { variant: std, damage: "bent" }], { turn: 0, tilt: 10 });
-  await shot("picks", [{ variant: std, picks: { handle: "p-handle" } }, { variant: std, picks: { frame: "bare aluminum channel", tire: "solid rubber" } }, { variant: std, picks: { "wheel guards": false, handle: "continuous loop" } }], { turn: 150, tilt: 25 });
+  await shot("picks", [{ variant: std, picks: { handle: "p-handle" } }, { variant: std, picks: { frame: "bare aluminum channel", tire: "solid rubber" } }, { variant: std, picks: { handle: "continuous loop", "cross straps": "four" }, switches: { "wheel guards": true } }], { turn: 150, tilt: 25 });
+  await shot("guards-lying", [{ variant: con, state: "upright", switches: { "wheel guards": true } }, { variant: con, state: cart, switches: { "wheel guards": true } }], { turn: 90, tilt: 0, along: "z" }, 1920, 800);
   await shot("near-whole", [{ variant: std }], { distance: 2 }, 700, 800);
   await shot("near-appliance", [{ variant: app }], { distance: 3 }, 700, 800);
   console.log(JSON.stringify(await c.ev("window.extra.ranges()"), null, 1));

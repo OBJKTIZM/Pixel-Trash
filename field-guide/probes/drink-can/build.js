@@ -107,8 +107,8 @@ function lidPrint(p) {
 
 // ---------- Building ----------
 
-function buildModel(spec, { variant, state = "sealed", damage = null, sizes = {}, picks = {}, switches = {}, curves = {}, step = 0 }) {
-  const detail = damage ? {} : detailAt(ladder, step);   // damaged models stay as built
+function buildModel(spec, { variant, state = "sealed", damage = null, sizes = {}, picks = {}, switches = {}, curves = {}, step = 0, skip = [] }) {
+  const detail = damage ? {} : detailAt(ladder, step, skip);   // damaged models stay as built
   const p = plan(spec, { variant, state, sizes, given: { picks, switches } });
   const { r, s, stayTab, pullRing, opened } = p;
   const cls = spec.classes[variant]?.class ?? "small";

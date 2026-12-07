@@ -8,7 +8,7 @@
         "end": "low",
         "value": 1100,
         "problems": [],
-        "triangles": 944,
+        "triangles": 848,
         "trianglesPass": true
       },
       {
@@ -16,17 +16,15 @@
         "end": "high",
         "value": 1530,
         "problems": [],
-        "triangles": 944,
+        "triangles": 824,
         "trianglesPass": true
       },
       {
         "size": "width",
         "end": "low",
         "value": 450,
-        "problems": [
-          "no room for the wheels outside rails set at the nose plate's edges"
-        ],
-        "triangles": 944,
+        "problems": [],
+        "triangles": 824,
         "trianglesPass": true
       },
       {
@@ -34,45 +32,23 @@
         "end": "high",
         "value": 620,
         "problems": [],
-        "triangles": 944,
-        "trianglesPass": true
-      },
-      {
-        "size": "depth",
-        "end": "low",
-        "value": 330,
-        "problems": [
-          "depth measures 432 mm, not 330",
-          "the pivot is off center",
-          "the wheels, behind the nose plate, reach 102 mm past the depth"
-        ],
-        "triangles": 944,
-        "trianglesPass": true
-      },
-      {
-        "size": "depth",
-        "end": "high",
-        "value": 560,
-        "problems": [],
-        "triangles": 944,
+        "triangles": 824,
         "trianglesPass": true
       },
       {
         "size": "nose plate width",
         "end": "low",
-        "value": 300,
+        "value": 304.8,
         "problems": [],
-        "triangles": 944,
+        "triangles": 824,
         "trianglesPass": true
       },
       {
         "size": "nose plate width",
         "end": "high",
         "value": 508,
-        "problems": [
-          "no room for the wheels outside rails set at the nose plate's edges"
-        ],
-        "triangles": 944,
+        "problems": [],
+        "triangles": 824,
         "trianglesPass": true
       },
       {
@@ -80,7 +56,7 @@
         "end": "low",
         "value": 100,
         "problems": [],
-        "triangles": 944,
+        "triangles": 824,
         "trianglesPass": true
       },
       {
@@ -88,15 +64,17 @@
         "end": "high",
         "value": 230,
         "problems": [],
-        "triangles": 944,
+        "triangles": 824,
         "trianglesPass": true
       },
       {
         "size": "wheel diameter",
         "end": "low",
         "value": 150,
-        "problems": [],
-        "triangles": 944,
+        "problems": [
+          "lying back, the shared casters stand 89 mm too tall for the rails to lie level: the wheels are too small"
+        ],
+        "triangles": 824,
         "trianglesPass": true
       },
       {
@@ -104,7 +82,7 @@
         "end": "high",
         "value": 305,
         "problems": [],
-        "triangles": 944,
+        "triangles": 848,
         "trianglesPass": true
       },
       {
@@ -112,17 +90,15 @@
         "end": "low",
         "value": 41,
         "problems": [],
-        "triangles": 944,
+        "triangles": 824,
         "trianglesPass": true
       },
       {
         "size": "tire width",
         "end": "high",
         "value": 89,
-        "problems": [
-          "no room for the wheels outside rails set at the nose plate's edges"
-        ],
-        "triangles": 944,
+        "problems": [],
+        "triangles": 824,
         "trianglesPass": true
       },
       {
@@ -130,7 +106,7 @@
         "end": "low",
         "value": 19,
         "problems": [],
-        "triangles": 944,
+        "triangles": 824,
         "trianglesPass": true
       },
       {
@@ -138,7 +114,7 @@
         "end": "high",
         "value": 32,
         "problems": [],
-        "triangles": 944,
+        "triangles": 824,
         "trianglesPass": true
       }
     ]
@@ -147,622 +123,6 @@
     {
       "pick": "handle",
       "option": "dual handles",
-      "variant": "standard 50 in",
-      "state": "whole",
-      "material": [
-        "steel",
-        "aluminum",
-        "rubber",
-        "hard plastic"
-      ],
-      "budget": {
-        "class": "medium",
-        "glass": 1,
-        "lo": 300,
-        "hi": 1500,
-        "texture": 1024,
-        "judgedAt": 2
-      },
-      "triangles": 944,
-      "trianglesPass": true,
-      "texture": 1024,
-      "texturePass": true,
-      "materials": 1,
-      "materialNames": [
-        "steel, aluminum, rubber, hard plastic"
-      ],
-      "pivot": {
-        "minY": 0,
-        "centerX": 0,
-        "centerZ": 0
-      },
-      "front": {
-        "x": 0,
-        "z": 165,
-        "pass": true
-      },
-      "sizes": {
-        "rows": [
-          {
-            "name": "height",
-            "want": 1270,
-            "got": 1270,
-            "pass": true,
-            "part": "ground to the top of the grips"
-          },
-          {
-            "name": "width",
-            "want": 508,
-            "got": 508,
-            "pass": true,
-            "part": "across the wheels"
-          },
-          {
-            "name": "depth",
-            "want": 508,
-            "got": 508,
-            "pass": true,
-            "part": "nose plate's front edge to the back of the handle"
-          },
-          {
-            "name": "nose plate width",
-            "want": 356,
-            "got": 356,
-            "pass": true
-          },
-          {
-            "name": "nose plate depth",
-            "want": 178,
-            "got": 178,
-            "pass": true
-          },
-          {
-            "name": "wheel diameter",
-            "want": 254,
-            "corners": 254,
-            "flats": 245.35,
-            "passCorners": true,
-            "passFlats": false
-          },
-          {
-            "name": "tire width",
-            "want": 64,
-            "got": 64,
-            "pass": true
-          },
-          {
-            "name": "tube",
-            "want": 25,
-            "got": 25,
-            "pass": true,
-            "part": "left rail's foot, side to side"
-          },
-          {
-            "name": "rails, outside to outside",
-            "info": "356.0 mm"
-          },
-          {
-            "name": "wheels behind the handle's end",
-            "info": "the handle reaches 76.0 mm behind the wheels"
-          },
-          {
-            "name": "outline as posed",
-            "info": "508 × 508 × 1270 mm (across × along × tall)"
-          }
-        ],
-        "notMeasured": []
-      },
-      "named": [],
-      "parts": [
-        "nose plate 16",
-        "rail left 56",
-        "rail right 56",
-        "grip left 20",
-        "grip right 20",
-        "cross strap 1 36",
-        "cross strap 2 36",
-        "cross strap 3 36",
-        "axle 44",
-        "bracket left 12",
-        "bracket right 12",
-        "tire left 168",
-        "hub left 72",
-        "valve left 12",
-        "tire right 168",
-        "hub right 72",
-        "valve right 12",
-        "guard left 48",
-        "guard right 48"
-      ],
-      "namedParts": {
-        "parts": [
-          "nose plate",
-          "rail 1",
-          "rail 2",
-          "handle grip 1",
-          "handle grip 2",
-          "cross strap 1",
-          "cross strap 2",
-          "cross strap 3",
-          "axle",
-          "wheel 1",
-          "wheel 2",
-          "wheel guard 1",
-          "wheel guard 2"
-        ],
-        "unknown": [],
-        "linkedOnly": [],
-        "unnamed": [],
-        "pass": true
-      }
-    },
-    {
-      "pick": "handle",
-      "option": "continuous loop",
-      "variant": "appliance 60 in",
-      "state": "whole",
-      "material": [
-        "steel",
-        "aluminum",
-        "rubber",
-        "hard plastic"
-      ],
-      "budget": {
-        "class": "large",
-        "glass": 1,
-        "lo": 500,
-        "hi": 3000,
-        "texture": 2048,
-        "judgedAt": 3
-      },
-      "triangles": 1216,
-      "trianglesPass": true,
-      "texture": 2048,
-      "texturePass": true,
-      "materials": 1,
-      "materialNames": [
-        "steel, aluminum, rubber, hard plastic"
-      ],
-      "pivot": {
-        "minY": 0,
-        "centerX": 0,
-        "centerZ": 0
-      },
-      "front": {
-        "x": 0,
-        "z": 127,
-        "pass": true
-      },
-      "sizes": {
-        "rows": [
-          {
-            "name": "height",
-            "want": 1524,
-            "got": 1524,
-            "pass": true,
-            "part": "ground to the top of the grips"
-          },
-          {
-            "name": "width",
-            "want": 610,
-            "got": 610,
-            "pass": true,
-            "part": "across the wheels"
-          },
-          {
-            "name": "depth",
-            "want": 356,
-            "got": 356,
-            "pass": true,
-            "part": "nose plate's front edge to the back of the handle"
-          },
-          {
-            "name": "nose plate width",
-            "want": 610,
-            "got": 610,
-            "pass": true
-          },
-          {
-            "name": "nose plate depth",
-            "want": 102,
-            "got": 102,
-            "pass": true
-          },
-          {
-            "name": "wheel diameter",
-            "want": 203,
-            "corners": 203,
-            "flats": 199.1,
-            "passCorners": true,
-            "passFlats": false
-          },
-          {
-            "name": "tire width",
-            "want": 64,
-            "got": 64,
-            "pass": true
-          },
-          {
-            "name": "tube",
-            "want": 25,
-            "got": 25,
-            "pass": true,
-            "part": "left rail's foot, side to side"
-          },
-          {
-            "name": "rails, outside to outside",
-            "info": "462.0 mm"
-          },
-          {
-            "name": "wheels behind the handle's end",
-            "info": "the handle reaches 51.0 mm behind the wheels"
-          },
-          {
-            "name": "outline as posed",
-            "info": "610 × 356 × 1524 mm (across × along × tall)"
-          }
-        ],
-        "notMeasured": []
-      },
-      "named": [],
-      "parts": [
-        "nose plate 16",
-        "rail 116",
-        "grip left 20",
-        "grip right 20",
-        "cross strap 1 36",
-        "cross strap 2 36",
-        "cross strap 3 36",
-        "axle 44",
-        "bracket left 12",
-        "bracket right 12",
-        "tire left 224",
-        "hub left 96",
-        "valve left 12",
-        "tire right 224",
-        "hub right 96",
-        "valve right 12",
-        "guard left 48",
-        "guard right 48",
-        "strap 12",
-        "ratchet 24",
-        "stair glide left 36",
-        "stair glide right 36"
-      ],
-      "namedParts": {
-        "parts": [
-          "nose plate",
-          "rails",
-          "handle grip 1",
-          "handle grip 2",
-          "cross strap 1",
-          "cross strap 2",
-          "cross strap 3",
-          "axle",
-          "wheel 1",
-          "wheel 2",
-          "wheel guard 1",
-          "wheel guard 2",
-          "strap",
-          "stair glide 1",
-          "stair glide 2"
-        ],
-        "unknown": [],
-        "linkedOnly": [],
-        "unnamed": [],
-        "pass": true
-      }
-    },
-    {
-      "pick": "handle",
-      "option": "p-handle",
-      "variant": "standard 50 in",
-      "state": "whole",
-      "material": [
-        "steel",
-        "aluminum",
-        "rubber",
-        "hard plastic"
-      ],
-      "budget": {
-        "class": "medium",
-        "glass": 1,
-        "lo": 300,
-        "hi": 1500,
-        "texture": 1024,
-        "judgedAt": 2
-      },
-      "triangles": 984,
-      "trianglesPass": true,
-      "texture": 1024,
-      "texturePass": true,
-      "materials": 1,
-      "materialNames": [
-        "steel, aluminum, rubber, hard plastic"
-      ],
-      "pivot": {
-        "minY": 0,
-        "centerX": 0,
-        "centerZ": 0
-      },
-      "front": {
-        "x": 0,
-        "z": 165,
-        "pass": true
-      },
-      "sizes": {
-        "rows": [
-          {
-            "name": "height",
-            "want": 1270,
-            "got": 1270,
-            "pass": true,
-            "part": "ground to the top of the grips"
-          },
-          {
-            "name": "width",
-            "want": 508,
-            "got": 508,
-            "pass": true,
-            "part": "across the wheels"
-          },
-          {
-            "name": "depth",
-            "want": 508,
-            "got": 508,
-            "pass": true,
-            "part": "nose plate's front edge to the back of the handle"
-          },
-          {
-            "name": "nose plate width",
-            "want": 356,
-            "got": 356,
-            "pass": true
-          },
-          {
-            "name": "nose plate depth",
-            "want": 178,
-            "got": 178,
-            "pass": true
-          },
-          {
-            "name": "wheel diameter",
-            "want": 254,
-            "corners": 254,
-            "flats": 245.35,
-            "passCorners": true,
-            "passFlats": false
-          },
-          {
-            "name": "tire width",
-            "want": 64,
-            "got": 64,
-            "pass": true
-          },
-          {
-            "name": "tube",
-            "want": 25,
-            "got": 25,
-            "pass": true,
-            "part": "left rail's foot, side to side"
-          },
-          {
-            "name": "rails, outside to outside",
-            "info": "356.0 mm"
-          },
-          {
-            "name": "wheels behind the handle's end",
-            "info": "the handle reaches 76.0 mm behind the wheels"
-          },
-          {
-            "name": "outline as posed",
-            "info": "508 × 508 × 1270 mm (across × along × tall)"
-          }
-        ],
-        "notMeasured": []
-      },
-      "named": [],
-      "parts": [
-        "nose plate 16",
-        "rail left 20",
-        "rail right 20",
-        "handle bar 20",
-        "handle loop 92",
-        "grip left 20",
-        "grip right 20",
-        "cross strap 1 36",
-        "cross strap 2 36",
-        "cross strap 3 36",
-        "axle 44",
-        "bracket left 12",
-        "bracket right 12",
-        "tire left 168",
-        "hub left 72",
-        "valve left 12",
-        "tire right 168",
-        "hub right 72",
-        "valve right 12",
-        "guard left 48",
-        "guard right 48"
-      ],
-      "namedParts": {
-        "parts": [
-          "nose plate",
-          "rail 1",
-          "rail 2",
-          "handle",
-          "handle grip 1",
-          "handle grip 2",
-          "cross strap 1",
-          "cross strap 2",
-          "cross strap 3",
-          "axle",
-          "wheel 1",
-          "wheel 2",
-          "wheel guard 1",
-          "wheel guard 2"
-        ],
-        "unknown": [],
-        "linkedOnly": [],
-        "unnamed": [],
-        "pass": true
-      }
-    },
-    {
-      "pick": "tire",
-      "option": "pneumatic tire",
-      "variant": "standard 50 in",
-      "state": "whole",
-      "material": [
-        "steel",
-        "aluminum",
-        "rubber",
-        "hard plastic"
-      ],
-      "budget": {
-        "class": "medium",
-        "glass": 1,
-        "lo": 300,
-        "hi": 1500,
-        "texture": 1024,
-        "judgedAt": 2
-      },
-      "triangles": 944,
-      "trianglesPass": true,
-      "texture": 1024,
-      "texturePass": true,
-      "materials": 1,
-      "materialNames": [
-        "steel, aluminum, rubber, hard plastic"
-      ],
-      "pivot": {
-        "minY": 0,
-        "centerX": 0,
-        "centerZ": 0
-      },
-      "front": {
-        "x": 0,
-        "z": 165,
-        "pass": true
-      },
-      "sizes": {
-        "rows": [
-          {
-            "name": "height",
-            "want": 1270,
-            "got": 1270,
-            "pass": true,
-            "part": "ground to the top of the grips"
-          },
-          {
-            "name": "width",
-            "want": 508,
-            "got": 508,
-            "pass": true,
-            "part": "across the wheels"
-          },
-          {
-            "name": "depth",
-            "want": 508,
-            "got": 508,
-            "pass": true,
-            "part": "nose plate's front edge to the back of the handle"
-          },
-          {
-            "name": "nose plate width",
-            "want": 356,
-            "got": 356,
-            "pass": true
-          },
-          {
-            "name": "nose plate depth",
-            "want": 178,
-            "got": 178,
-            "pass": true
-          },
-          {
-            "name": "wheel diameter",
-            "want": 254,
-            "corners": 254,
-            "flats": 245.35,
-            "passCorners": true,
-            "passFlats": false
-          },
-          {
-            "name": "tire width",
-            "want": 64,
-            "got": 64,
-            "pass": true
-          },
-          {
-            "name": "tube",
-            "want": 25,
-            "got": 25,
-            "pass": true,
-            "part": "left rail's foot, side to side"
-          },
-          {
-            "name": "rails, outside to outside",
-            "info": "356.0 mm"
-          },
-          {
-            "name": "wheels behind the handle's end",
-            "info": "the handle reaches 76.0 mm behind the wheels"
-          },
-          {
-            "name": "outline as posed",
-            "info": "508 × 508 × 1270 mm (across × along × tall)"
-          }
-        ],
-        "notMeasured": []
-      },
-      "named": [],
-      "parts": [
-        "nose plate 16",
-        "rail left 56",
-        "rail right 56",
-        "grip left 20",
-        "grip right 20",
-        "cross strap 1 36",
-        "cross strap 2 36",
-        "cross strap 3 36",
-        "axle 44",
-        "bracket left 12",
-        "bracket right 12",
-        "tire left 168",
-        "hub left 72",
-        "valve left 12",
-        "tire right 168",
-        "hub right 72",
-        "valve right 12",
-        "guard left 48",
-        "guard right 48"
-      ],
-      "namedParts": {
-        "parts": [
-          "nose plate",
-          "rail 1",
-          "rail 2",
-          "handle grip 1",
-          "handle grip 2",
-          "cross strap 1",
-          "cross strap 2",
-          "cross strap 3",
-          "axle",
-          "wheel 1",
-          "wheel 2",
-          "wheel guard 1",
-          "wheel guard 2"
-        ],
-        "unknown": [],
-        "linkedOnly": [],
-        "unnamed": [],
-        "pass": true
-      }
-    },
-    {
-      "pick": "tire",
-      "option": "solid rubber",
       "variant": "standard 50 in",
       "state": "whole",
       "material": [
@@ -794,7 +154,7 @@
       },
       "front": {
         "x": 0,
-        "z": 165,
+        "z": 132,
         "pass": true
       },
       "sizes": {
@@ -804,7 +164,7 @@
             "want": 1270,
             "got": 1270,
             "pass": true,
-            "part": "ground to the top of the grips"
+            "part": "ground to the top of the handle"
           },
           {
             "name": "width",
@@ -814,23 +174,21 @@
             "part": "across the wheels"
           },
           {
-            "name": "depth",
-            "want": 508,
-            "got": 508,
-            "pass": true,
-            "part": "nose plate's front edge to the back of the handle"
+            "name": "depth, worked out",
+            "info": "463.7 mm, the nose plate's front to the wheels' backs"
           },
           {
             "name": "nose plate width",
-            "want": 356,
-            "got": 356,
+            "want": 355.59999999999997,
+            "got": 355.6,
             "pass": true
           },
           {
             "name": "nose plate depth",
             "want": 178,
             "got": 178,
-            "pass": true
+            "pass": true,
+            "part": "the plate's front edge to the rails' front"
           },
           {
             "name": "wheel diameter",
@@ -854,16 +212,704 @@
             "part": "left rail's foot, side to side"
           },
           {
-            "name": "rails, outside to outside",
-            "info": "356.0 mm"
+            "name": "bend height",
+            "want": 1079.5,
+            "got": 1079.5,
+            "pass": true,
+            "part": "where the left rail starts to bend back"
           },
           {
-            "name": "wheels behind the handle's end",
-            "info": "the handle reaches 76.0 mm behind the wheels"
+            "name": "strap bow",
+            "want": 60.96,
+            "got": 60.69,
+            "pass": true,
+            "part": "the bottom cross strap's bow, its middle line"
+          },
+          {
+            "name": "rails, outside to outside",
+            "info": "355.6 mm; the plate 355.6"
+          },
+          {
+            "name": "wheels behind the rails",
+            "info": "the wheels' fronts 10.0 mm behind the rails' back"
+          },
+          {
+            "name": "handle short of the wheels' backs",
+            "info": "25.0 mm"
           },
           {
             "name": "outline as posed",
-            "info": "508 × 508 × 1270 mm (across × along × tall)"
+            "info": "508 × 464 × 1270 mm (across × along × tall)"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "nose plate 16",
+        "rail left 56",
+        "rail right 56",
+        "grip left 20",
+        "grip right 20",
+        "cross strap 1 36",
+        "cross strap 2 36",
+        "cross strap 3 36",
+        "axle 44",
+        "bracket left 12",
+        "bracket right 12",
+        "tire left 168",
+        "hub left 72",
+        "tire right 168",
+        "hub right 72",
+        "maker's label 0",
+        "valve left 0",
+        "valve right 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "nose plate",
+          "rail 1",
+          "rail 2",
+          "handle grip 1",
+          "handle grip 2",
+          "cross strap 1",
+          "cross strap 2",
+          "cross strap 3",
+          "axle",
+          "wheel 1",
+          "wheel 2",
+          "maker's label"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "handle",
+      "option": "continuous loop",
+      "variant": "appliance 60 in",
+      "state": "whole",
+      "material": [
+        "steel",
+        "aluminum",
+        "rubber",
+        "hard plastic"
+      ],
+      "budget": {
+        "class": "large",
+        "glass": 1,
+        "lo": 500,
+        "hi": 3000,
+        "texture": 2048,
+        "judgedAt": 3
+      },
+      "triangles": 1168,
+      "trianglesPass": true,
+      "texture": 2048,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "steel, aluminum, rubber, hard plastic"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 106.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "height",
+            "want": 1524,
+            "got": 1524,
+            "pass": true,
+            "part": "ground to the top of the handle"
+          },
+          {
+            "name": "width",
+            "want": 610,
+            "got": 610,
+            "pass": true,
+            "part": "across the wheels"
+          },
+          {
+            "name": "depth, worked out",
+            "info": "336.7 mm, the nose plate's front to the wheels' backs"
+          },
+          {
+            "name": "nose plate width",
+            "want": 610,
+            "got": 610,
+            "pass": true
+          },
+          {
+            "name": "nose plate depth",
+            "want": 102,
+            "got": 102,
+            "pass": true,
+            "part": "the plate's front edge to the rails' front"
+          },
+          {
+            "name": "wheel diameter",
+            "want": 203,
+            "corners": 203,
+            "flats": 199.1,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "tire width",
+            "want": 64,
+            "got": 64,
+            "pass": true
+          },
+          {
+            "name": "tube",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "left rail's foot, side to side"
+          },
+          {
+            "name": "bend height",
+            "want": 1295.3999999999999,
+            "got": 1295.4,
+            "pass": true,
+            "part": "where the left rail starts to bend back"
+          },
+          {
+            "name": "strap bow",
+            "want": 73.2,
+            "got": 72.97,
+            "pass": true,
+            "part": "the bottom cross strap's bow, its middle line"
+          },
+          {
+            "name": "rails, outside to outside",
+            "info": "462.0 mm; the plate 610.0"
+          },
+          {
+            "name": "wheels behind the rails",
+            "info": "the wheels' fronts 10.0 mm behind the rails' back"
+          },
+          {
+            "name": "handle short of the wheels' backs",
+            "info": "25.0 mm"
+          },
+          {
+            "name": "outline as posed",
+            "info": "610 × 337 × 1524 mm (across × along × tall)"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "nose plate 16",
+        "rail 188",
+        "grip left 20",
+        "grip right 20",
+        "cross strap 1 36",
+        "cross strap 2 36",
+        "cross strap 3 36",
+        "axle 44",
+        "bracket left 12",
+        "bracket right 12",
+        "tire left 224",
+        "hub left 96",
+        "tire right 224",
+        "hub right 96",
+        "strap 12",
+        "ratchet 24",
+        "stair glide left 36",
+        "stair glide right 36",
+        "maker's label 0",
+        "valve left 0",
+        "valve right 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "nose plate",
+          "rails",
+          "handle grip 1",
+          "handle grip 2",
+          "cross strap 1",
+          "cross strap 2",
+          "cross strap 3",
+          "axle",
+          "wheel 1",
+          "wheel 2",
+          "strap",
+          "stair glide 1",
+          "stair glide 2",
+          "maker's label"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "handle",
+      "option": "p-handle",
+      "variant": "standard 50 in",
+      "state": "whole",
+      "material": [
+        "steel",
+        "aluminum",
+        "rubber",
+        "hard plastic"
+      ],
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 940,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "steel, aluminum, rubber, hard plastic"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 132,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "height",
+            "want": 1270,
+            "got": 1270,
+            "pass": true,
+            "part": "ground to the top of the handle"
+          },
+          {
+            "name": "width",
+            "want": 508,
+            "got": 508,
+            "pass": true,
+            "part": "across the wheels"
+          },
+          {
+            "name": "depth, worked out",
+            "info": "463.7 mm, the nose plate's front to the wheels' backs"
+          },
+          {
+            "name": "nose plate width",
+            "want": 355.59999999999997,
+            "got": 355.6,
+            "pass": true
+          },
+          {
+            "name": "nose plate depth",
+            "want": 178,
+            "got": 178,
+            "pass": true,
+            "part": "the plate's front edge to the rails' front"
+          },
+          {
+            "name": "wheel diameter",
+            "want": 254,
+            "corners": 254,
+            "flats": 245.35,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "tire width",
+            "want": 64,
+            "got": 64,
+            "pass": true
+          },
+          {
+            "name": "tube",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "left rail's foot, side to side"
+          },
+          {
+            "name": "bend height",
+            "want": 1079.5,
+            "got": 1079.5,
+            "pass": true,
+            "part": "where the left rail starts to bend back"
+          },
+          {
+            "name": "strap bow",
+            "want": 60.96,
+            "got": 60.69,
+            "pass": true,
+            "part": "the bottom cross strap's bow, its middle line"
+          },
+          {
+            "name": "rails, outside to outside",
+            "info": "355.6 mm; the plate 355.6"
+          },
+          {
+            "name": "wheels behind the rails",
+            "info": "the wheels' fronts 10.0 mm behind the rails' back"
+          },
+          {
+            "name": "handle short of the wheels' backs",
+            "info": "25.0 mm"
+          },
+          {
+            "name": "outline as posed",
+            "info": "508 × 464 × 1270 mm (across × along × tall)"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "nose plate 16",
+        "rail left 56",
+        "rail right 56",
+        "handle bar 20",
+        "handle loop 116",
+        "grip left 20",
+        "cross strap 1 36",
+        "cross strap 2 36",
+        "cross strap 3 36",
+        "axle 44",
+        "bracket left 12",
+        "bracket right 12",
+        "tire left 168",
+        "hub left 72",
+        "tire right 168",
+        "hub right 72",
+        "maker's label 0",
+        "valve left 0",
+        "valve right 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "nose plate",
+          "rail 1",
+          "rail 2",
+          "handle",
+          "handle grip",
+          "cross strap 1",
+          "cross strap 2",
+          "cross strap 3",
+          "axle",
+          "wheel 1",
+          "wheel 2",
+          "maker's label"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "tire",
+      "option": "pneumatic tire",
+      "variant": "standard 50 in",
+      "state": "whole",
+      "material": [
+        "steel",
+        "aluminum",
+        "rubber",
+        "hard plastic"
+      ],
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 824,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "steel, aluminum, rubber, hard plastic"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 132,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "height",
+            "want": 1270,
+            "got": 1270,
+            "pass": true,
+            "part": "ground to the top of the handle"
+          },
+          {
+            "name": "width",
+            "want": 508,
+            "got": 508,
+            "pass": true,
+            "part": "across the wheels"
+          },
+          {
+            "name": "depth, worked out",
+            "info": "463.7 mm, the nose plate's front to the wheels' backs"
+          },
+          {
+            "name": "nose plate width",
+            "want": 355.59999999999997,
+            "got": 355.6,
+            "pass": true
+          },
+          {
+            "name": "nose plate depth",
+            "want": 178,
+            "got": 178,
+            "pass": true,
+            "part": "the plate's front edge to the rails' front"
+          },
+          {
+            "name": "wheel diameter",
+            "want": 254,
+            "corners": 254,
+            "flats": 245.35,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "tire width",
+            "want": 64,
+            "got": 64,
+            "pass": true
+          },
+          {
+            "name": "tube",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "left rail's foot, side to side"
+          },
+          {
+            "name": "bend height",
+            "want": 1079.5,
+            "got": 1079.5,
+            "pass": true,
+            "part": "where the left rail starts to bend back"
+          },
+          {
+            "name": "strap bow",
+            "want": 60.96,
+            "got": 60.69,
+            "pass": true,
+            "part": "the bottom cross strap's bow, its middle line"
+          },
+          {
+            "name": "rails, outside to outside",
+            "info": "355.6 mm; the plate 355.6"
+          },
+          {
+            "name": "wheels behind the rails",
+            "info": "the wheels' fronts 10.0 mm behind the rails' back"
+          },
+          {
+            "name": "handle short of the wheels' backs",
+            "info": "25.0 mm"
+          },
+          {
+            "name": "outline as posed",
+            "info": "508 × 464 × 1270 mm (across × along × tall)"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "nose plate 16",
+        "rail left 56",
+        "rail right 56",
+        "grip left 20",
+        "grip right 20",
+        "cross strap 1 36",
+        "cross strap 2 36",
+        "cross strap 3 36",
+        "axle 44",
+        "bracket left 12",
+        "bracket right 12",
+        "tire left 168",
+        "hub left 72",
+        "tire right 168",
+        "hub right 72",
+        "maker's label 0",
+        "valve left 0",
+        "valve right 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "nose plate",
+          "rail 1",
+          "rail 2",
+          "handle grip 1",
+          "handle grip 2",
+          "cross strap 1",
+          "cross strap 2",
+          "cross strap 3",
+          "axle",
+          "wheel 1",
+          "wheel 2",
+          "maker's label"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "tire",
+      "option": "solid rubber",
+      "variant": "standard 50 in",
+      "state": "whole",
+      "material": [
+        "steel",
+        "aluminum",
+        "rubber",
+        "hard plastic"
+      ],
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 728,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "steel, aluminum, rubber, hard plastic"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 132,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "height",
+            "want": 1270,
+            "got": 1270,
+            "pass": true,
+            "part": "ground to the top of the handle"
+          },
+          {
+            "name": "width",
+            "want": 508,
+            "got": 508,
+            "pass": true,
+            "part": "across the wheels"
+          },
+          {
+            "name": "depth, worked out",
+            "info": "463.7 mm, the nose plate's front to the wheels' backs"
+          },
+          {
+            "name": "nose plate width",
+            "want": 355.59999999999997,
+            "got": 355.6,
+            "pass": true
+          },
+          {
+            "name": "nose plate depth",
+            "want": 178,
+            "got": 178,
+            "pass": true,
+            "part": "the plate's front edge to the rails' front"
+          },
+          {
+            "name": "wheel diameter",
+            "want": 254,
+            "corners": 254,
+            "flats": 245.35,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "tire width",
+            "want": 64,
+            "got": 64,
+            "pass": true
+          },
+          {
+            "name": "tube",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "left rail's foot, side to side"
+          },
+          {
+            "name": "bend height",
+            "want": 1079.5,
+            "got": 1079.5,
+            "pass": true,
+            "part": "where the left rail starts to bend back"
+          },
+          {
+            "name": "strap bow",
+            "want": 60.96,
+            "got": 60.69,
+            "pass": true,
+            "part": "the bottom cross strap's bow, its middle line"
+          },
+          {
+            "name": "rails, outside to outside",
+            "info": "355.6 mm; the plate 355.6"
+          },
+          {
+            "name": "wheels behind the rails",
+            "info": "the wheels' fronts 10.0 mm behind the rails' back"
+          },
+          {
+            "name": "handle short of the wheels' backs",
+            "info": "25.0 mm"
+          },
+          {
+            "name": "outline as posed",
+            "info": "508 × 464 × 1270 mm (across × along × tall)"
           }
         ],
         "notMeasured": []
@@ -885,8 +931,7 @@
         "hub left 72",
         "tire right 120",
         "hub right 72",
-        "guard left 48",
-        "guard right 48"
+        "maker's label 0"
       ],
       "namedParts": {
         "parts": [
@@ -901,8 +946,7 @@
           "axle",
           "wheel 1",
           "wheel 2",
-          "wheel guard 1",
-          "wheel guard 2"
+          "maker's label"
         ],
         "unknown": [],
         "linkedOnly": [],
@@ -929,7 +973,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 944,
+      "triangles": 824,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -944,7 +988,7 @@
       },
       "front": {
         "x": 0,
-        "z": 165,
+        "z": 132,
         "pass": true
       },
       "sizes": {
@@ -954,7 +998,7 @@
             "want": 1270,
             "got": 1270,
             "pass": true,
-            "part": "ground to the top of the grips"
+            "part": "ground to the top of the handle"
           },
           {
             "name": "width",
@@ -964,23 +1008,21 @@
             "part": "across the wheels"
           },
           {
-            "name": "depth",
-            "want": 508,
-            "got": 508,
-            "pass": true,
-            "part": "nose plate's front edge to the back of the handle"
+            "name": "depth, worked out",
+            "info": "463.7 mm, the nose plate's front to the wheels' backs"
           },
           {
             "name": "nose plate width",
-            "want": 356,
-            "got": 356,
+            "want": 355.59999999999997,
+            "got": 355.6,
             "pass": true
           },
           {
             "name": "nose plate depth",
             "want": 178,
             "got": 178,
-            "pass": true
+            "pass": true,
+            "part": "the plate's front edge to the rails' front"
           },
           {
             "name": "wheel diameter",
@@ -1004,16 +1046,34 @@
             "part": "left rail's foot, side to side"
           },
           {
-            "name": "rails, outside to outside",
-            "info": "356.0 mm"
+            "name": "bend height",
+            "want": 1079.5,
+            "got": 1079.5,
+            "pass": true,
+            "part": "where the left rail starts to bend back"
           },
           {
-            "name": "wheels behind the handle's end",
-            "info": "the handle reaches 76.0 mm behind the wheels"
+            "name": "strap bow",
+            "want": 60.96,
+            "got": 60.69,
+            "pass": true,
+            "part": "the bottom cross strap's bow, its middle line"
+          },
+          {
+            "name": "rails, outside to outside",
+            "info": "355.6 mm; the plate 355.6"
+          },
+          {
+            "name": "wheels behind the rails",
+            "info": "the wheels' fronts 10.0 mm behind the rails' back"
+          },
+          {
+            "name": "handle short of the wheels' backs",
+            "info": "25.0 mm"
           },
           {
             "name": "outline as posed",
-            "info": "508 × 508 × 1270 mm (across × along × tall)"
+            "info": "508 × 464 × 1270 mm (across × along × tall)"
           }
         ],
         "notMeasured": []
@@ -1033,12 +1093,11 @@
         "bracket right 12",
         "tire left 168",
         "hub left 72",
-        "valve left 12",
         "tire right 168",
         "hub right 72",
-        "valve right 12",
-        "guard left 48",
-        "guard right 48"
+        "maker's label 0",
+        "valve left 0",
+        "valve right 0"
       ],
       "namedParts": {
         "parts": [
@@ -1053,8 +1112,7 @@
           "axle",
           "wheel 1",
           "wheel 2",
-          "wheel guard 1",
-          "wheel guard 2"
+          "maker's label"
         ],
         "unknown": [],
         "linkedOnly": [],
@@ -1081,7 +1139,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 984,
+      "triangles": 864,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -1096,7 +1154,7 @@
       },
       "front": {
         "x": 0,
-        "z": 165,
+        "z": 132,
         "pass": true
       },
       "sizes": {
@@ -1106,7 +1164,7 @@
             "want": 1270,
             "got": 1270,
             "pass": true,
-            "part": "ground to the top of the grips"
+            "part": "ground to the top of the handle"
           },
           {
             "name": "width",
@@ -1116,23 +1174,21 @@
             "part": "across the wheels"
           },
           {
-            "name": "depth",
-            "want": 508,
-            "got": 508,
-            "pass": true,
-            "part": "nose plate's front edge to the back of the handle"
+            "name": "depth, worked out",
+            "info": "467.0 mm, the nose plate's front to the wheels' backs"
           },
           {
             "name": "nose plate width",
-            "want": 356,
-            "got": 356,
+            "want": 355.59999999999997,
+            "got": 355.6,
             "pass": true
           },
           {
             "name": "nose plate depth",
             "want": 178,
             "got": 178,
-            "pass": true
+            "pass": true,
+            "part": "the plate's front edge to the rails' front"
           },
           {
             "name": "wheel diameter",
@@ -1156,16 +1212,34 @@
             "part": "left rail's foot, side to side"
           },
           {
-            "name": "rails, outside to outside",
-            "info": "356.0 mm"
+            "name": "bend height",
+            "want": 1079.5,
+            "got": 1079.5,
+            "pass": true,
+            "part": "where the left rail starts to bend back"
           },
           {
-            "name": "wheels behind the handle's end",
-            "info": "the handle reaches 76.0 mm behind the wheels"
+            "name": "strap bow",
+            "want": 60.96,
+            "got": 60.69,
+            "pass": true,
+            "part": "the bottom cross strap's bow, its middle line"
+          },
+          {
+            "name": "rails, outside to outside",
+            "info": "355.6 mm; the plate 355.6"
+          },
+          {
+            "name": "wheels behind the rails",
+            "info": "the wheels' fronts 10.0 mm behind the rails' back"
+          },
+          {
+            "name": "handle short of the wheels' backs",
+            "info": "25.0 mm"
           },
           {
             "name": "outline as posed",
-            "info": "508 × 508 × 1270 mm (across × along × tall)"
+            "info": "508 × 467 × 1270 mm (across × along × tall)"
           }
         ],
         "notMeasured": []
@@ -1185,12 +1259,11 @@
         "bracket right 12",
         "tire left 168",
         "hub left 72",
-        "valve left 12",
         "tire right 168",
         "hub right 72",
-        "valve right 12",
-        "guard left 48",
-        "guard right 48"
+        "maker's label 0",
+        "valve left 0",
+        "valve right 0"
       ],
       "namedParts": {
         "parts": [
@@ -1205,8 +1278,341 @@
           "axle",
           "wheel 1",
           "wheel 2",
-          "wheel guard 1",
-          "wheel guard 2"
+          "maker's label"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "cross straps",
+      "option": "three",
+      "variant": "standard 50 in",
+      "state": "whole",
+      "material": [
+        "steel",
+        "aluminum",
+        "rubber",
+        "hard plastic"
+      ],
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 824,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "steel, aluminum, rubber, hard plastic"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 132,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "height",
+            "want": 1270,
+            "got": 1270,
+            "pass": true,
+            "part": "ground to the top of the handle"
+          },
+          {
+            "name": "width",
+            "want": 508,
+            "got": 508,
+            "pass": true,
+            "part": "across the wheels"
+          },
+          {
+            "name": "depth, worked out",
+            "info": "463.7 mm, the nose plate's front to the wheels' backs"
+          },
+          {
+            "name": "nose plate width",
+            "want": 355.59999999999997,
+            "got": 355.6,
+            "pass": true
+          },
+          {
+            "name": "nose plate depth",
+            "want": 178,
+            "got": 178,
+            "pass": true,
+            "part": "the plate's front edge to the rails' front"
+          },
+          {
+            "name": "wheel diameter",
+            "want": 254,
+            "corners": 254,
+            "flats": 245.35,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "tire width",
+            "want": 64,
+            "got": 64,
+            "pass": true
+          },
+          {
+            "name": "tube",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "left rail's foot, side to side"
+          },
+          {
+            "name": "bend height",
+            "want": 1079.5,
+            "got": 1079.5,
+            "pass": true,
+            "part": "where the left rail starts to bend back"
+          },
+          {
+            "name": "strap bow",
+            "want": 60.96,
+            "got": 60.69,
+            "pass": true,
+            "part": "the bottom cross strap's bow, its middle line"
+          },
+          {
+            "name": "rails, outside to outside",
+            "info": "355.6 mm; the plate 355.6"
+          },
+          {
+            "name": "wheels behind the rails",
+            "info": "the wheels' fronts 10.0 mm behind the rails' back"
+          },
+          {
+            "name": "handle short of the wheels' backs",
+            "info": "25.0 mm"
+          },
+          {
+            "name": "outline as posed",
+            "info": "508 × 464 × 1270 mm (across × along × tall)"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "nose plate 16",
+        "rail left 56",
+        "rail right 56",
+        "grip left 20",
+        "grip right 20",
+        "cross strap 1 36",
+        "cross strap 2 36",
+        "cross strap 3 36",
+        "axle 44",
+        "bracket left 12",
+        "bracket right 12",
+        "tire left 168",
+        "hub left 72",
+        "tire right 168",
+        "hub right 72",
+        "maker's label 0",
+        "valve left 0",
+        "valve right 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "nose plate",
+          "rail 1",
+          "rail 2",
+          "handle grip 1",
+          "handle grip 2",
+          "cross strap 1",
+          "cross strap 2",
+          "cross strap 3",
+          "axle",
+          "wheel 1",
+          "wheel 2",
+          "maker's label"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "cross straps",
+      "option": "four",
+      "variant": "standard 50 in",
+      "state": "whole",
+      "material": [
+        "steel",
+        "aluminum",
+        "rubber",
+        "hard plastic"
+      ],
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 860,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "steel, aluminum, rubber, hard plastic"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 132,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "height",
+            "want": 1270,
+            "got": 1270,
+            "pass": true,
+            "part": "ground to the top of the handle"
+          },
+          {
+            "name": "width",
+            "want": 508,
+            "got": 508,
+            "pass": true,
+            "part": "across the wheels"
+          },
+          {
+            "name": "depth, worked out",
+            "info": "463.7 mm, the nose plate's front to the wheels' backs"
+          },
+          {
+            "name": "nose plate width",
+            "want": 355.59999999999997,
+            "got": 355.6,
+            "pass": true
+          },
+          {
+            "name": "nose plate depth",
+            "want": 178,
+            "got": 178,
+            "pass": true,
+            "part": "the plate's front edge to the rails' front"
+          },
+          {
+            "name": "wheel diameter",
+            "want": 254,
+            "corners": 254,
+            "flats": 245.35,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "tire width",
+            "want": 64,
+            "got": 64,
+            "pass": true
+          },
+          {
+            "name": "tube",
+            "want": 25,
+            "got": 25,
+            "pass": true,
+            "part": "left rail's foot, side to side"
+          },
+          {
+            "name": "bend height",
+            "want": 1079.5,
+            "got": 1079.5,
+            "pass": true,
+            "part": "where the left rail starts to bend back"
+          },
+          {
+            "name": "strap bow",
+            "want": 60.96,
+            "got": 60.69,
+            "pass": true,
+            "part": "the bottom cross strap's bow, its middle line"
+          },
+          {
+            "name": "rails, outside to outside",
+            "info": "355.6 mm; the plate 355.6"
+          },
+          {
+            "name": "wheels behind the rails",
+            "info": "the wheels' fronts 10.0 mm behind the rails' back"
+          },
+          {
+            "name": "handle short of the wheels' backs",
+            "info": "25.0 mm"
+          },
+          {
+            "name": "outline as posed",
+            "info": "508 × 464 × 1270 mm (across × along × tall)"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "nose plate 16",
+        "rail left 56",
+        "rail right 56",
+        "grip left 20",
+        "grip right 20",
+        "cross strap 1 36",
+        "cross strap 2 36",
+        "cross strap 3 36",
+        "cross strap 4 36",
+        "axle 44",
+        "bracket left 12",
+        "bracket right 12",
+        "tire left 168",
+        "hub left 72",
+        "tire right 168",
+        "hub right 72",
+        "maker's label 0",
+        "valve left 0",
+        "valve right 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "nose plate",
+          "rail 1",
+          "rail 2",
+          "handle grip 1",
+          "handle grip 2",
+          "cross strap 1",
+          "cross strap 2",
+          "cross strap 3",
+          "cross strap 4",
+          "axle",
+          "wheel 1",
+          "wheel 2",
+          "maker's label"
         ],
         "unknown": [],
         "linkedOnly": [],
@@ -1217,9 +1623,9 @@
   ],
   "spec": {
     "file": "library/docs/specs/hand-truck.md",
-    "status": "draft 0.2, 2026-12-04",
-    "specCommit": "55b9e32",
-    "head": "164d0af",
+    "status": "draft 0.3, 2026-12-05",
+    "specCommit": "f19dff8",
+    "head": "44fd547",
     "specSaved": true,
     "sharedSaved": {
       "library/docs/shared-lists.md": true,
@@ -1245,7 +1651,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 944,
+      "triangles": 824,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -1260,7 +1666,7 @@
       },
       "front": {
         "x": 0,
-        "z": 165,
+        "z": 132,
         "pass": true
       },
       "sizes": {
@@ -1270,7 +1676,7 @@
             "want": 1270,
             "got": 1270,
             "pass": true,
-            "part": "ground to the top of the grips"
+            "part": "ground to the top of the handle"
           },
           {
             "name": "width",
@@ -1280,23 +1686,21 @@
             "part": "across the wheels"
           },
           {
-            "name": "depth",
-            "want": 508,
-            "got": 508,
-            "pass": true,
-            "part": "nose plate's front edge to the back of the handle"
+            "name": "depth, worked out",
+            "info": "463.7 mm, the nose plate's front to the wheels' backs"
           },
           {
             "name": "nose plate width",
-            "want": 356,
-            "got": 356,
+            "want": 355.59999999999997,
+            "got": 355.6,
             "pass": true
           },
           {
             "name": "nose plate depth",
             "want": 178,
             "got": 178,
-            "pass": true
+            "pass": true,
+            "part": "the plate's front edge to the rails' front"
           },
           {
             "name": "wheel diameter",
@@ -1320,16 +1724,34 @@
             "part": "left rail's foot, side to side"
           },
           {
-            "name": "rails, outside to outside",
-            "info": "356.0 mm"
+            "name": "bend height",
+            "want": 1079.5,
+            "got": 1079.5,
+            "pass": true,
+            "part": "where the left rail starts to bend back"
           },
           {
-            "name": "wheels behind the handle's end",
-            "info": "the handle reaches 76.0 mm behind the wheels"
+            "name": "strap bow",
+            "want": 60.96,
+            "got": 60.69,
+            "pass": true,
+            "part": "the bottom cross strap's bow, its middle line"
+          },
+          {
+            "name": "rails, outside to outside",
+            "info": "355.6 mm; the plate 355.6"
+          },
+          {
+            "name": "wheels behind the rails",
+            "info": "the wheels' fronts 10.0 mm behind the rails' back"
+          },
+          {
+            "name": "handle short of the wheels' backs",
+            "info": "25.0 mm"
           },
           {
             "name": "outline as posed",
-            "info": "508 × 508 × 1270 mm (across × along × tall)"
+            "info": "508 × 464 × 1270 mm (across × along × tall)"
           }
         ],
         "notMeasured": []
@@ -1349,12 +1771,11 @@
         "bracket right 12",
         "tire left 168",
         "hub left 72",
-        "valve left 12",
         "tire right 168",
         "hub right 72",
-        "valve right 12",
-        "guard left 48",
-        "guard right 48"
+        "maker's label 0",
+        "valve left 0",
+        "valve right 0"
       ],
       "namedParts": {
         "parts": [
@@ -1369,8 +1790,7 @@
           "axle",
           "wheel 1",
           "wheel 2",
-          "wheel guard 1",
-          "wheel guard 2"
+          "maker's label"
         ],
         "unknown": [],
         "linkedOnly": [],
@@ -1378,42 +1798,39 @@
         "pass": true
       },
       "outline": {
-        "points": 27,
-        "dragged": 27,
+        "points": 23,
+        "dragged": 23,
         "follows": 0,
         "fixed": [],
         "curves": [],
+        "curveMax": {},
         "curveMiss": [],
         "same": true,
         "lost": [],
         "list": [
-          "rail left end 1: nose plate depth, tube, depth, nose plate width",
-          "rail left bend 1: nose plate depth, height, tube, depth, nose plate width",
-          "rail left bend 2: height, nose plate depth, tube, nose plate width, depth",
-          "rail left bend 3: height, tube, nose plate width, nose plate depth, depth",
-          "rail left end 2: height, tube, depth, nose plate width",
-          "rail right end 1: nose plate depth, tube, depth, nose plate width",
-          "rail right bend 1: nose plate depth, height, tube, depth, nose plate width",
-          "rail right bend 2: height, nose plate depth, tube, nose plate width, depth",
-          "rail right bend 3: height, tube, nose plate width, nose plate depth, depth",
-          "rail right end 2: height, tube, depth, nose plate width",
-          "cross strap 1 end 1: nose plate depth, depth, nose plate width, tube, height",
-          "cross strap 1 bend 1: nose plate depth, depth, nose plate width, tube, height",
-          "cross strap 1 bend 2: nose plate depth, depth, height",
-          "cross strap 1 bend 3: nose plate depth, depth, nose plate width, tube, height",
-          "cross strap 1 end 2: nose plate depth, depth, nose plate width, tube, height",
-          "cross strap 2 end 1: nose plate depth, depth, nose plate width, tube, height",
-          "cross strap 2 bend 1: nose plate depth, depth, height, nose plate width, tube",
-          "cross strap 2 bend 2: nose plate depth, depth, height",
-          "cross strap 2 bend 3: nose plate depth, depth, height, nose plate width, tube",
-          "cross strap 2 end 2: nose plate depth, depth, nose plate width, tube, height",
-          "cross strap 3 end 1: nose plate depth, height, depth, nose plate width, tube",
-          "cross strap 3 bend 1: nose plate depth, height, depth, nose plate width, tube",
-          "cross strap 3 bend 2: nose plate depth, height, depth",
-          "cross strap 3 bend 3: nose plate depth, height, depth, nose plate width, tube",
-          "cross strap 3 end 2: nose plate depth, height, depth, nose plate width, tube",
-          "axle end 1: nose plate depth, wheel diameter, width, depth, tire width",
-          "axle end 2: nose plate depth, wheel diameter, width, depth, tire width"
+          "rail left end 1: tube, nose plate depth, wheel diameter, nose plate width",
+          "rail left bend 1: tube, bend height (no range), wheel diameter, nose plate depth, nose plate width, height",
+          "rail left end 2: tube, height, wheel diameter, nose plate depth, nose plate width, bend height (no range)",
+          "rail right end 1: tube, nose plate depth, wheel diameter, nose plate width",
+          "rail right bend 1: tube, bend height (no range), wheel diameter, nose plate depth, nose plate width, height",
+          "rail right end 2: tube, height, wheel diameter, nose plate depth, nose plate width, bend height (no range)",
+          "cross strap 1 end 1: tube, nose plate depth, wheel diameter, nose plate width",
+          "cross strap 1 bend 1: tube, strap bow (no range), nose plate depth, wheel diameter, nose plate width",
+          "cross strap 1 bend 2: tube, strap bow (no range), nose plate depth, wheel diameter",
+          "cross strap 1 bend 3: tube, strap bow (no range), nose plate depth, wheel diameter, nose plate width",
+          "cross strap 1 end 2: tube, nose plate depth, wheel diameter, nose plate width",
+          "cross strap 2 end 1: tube, nose plate depth, wheel diameter, nose plate width, bend height (no range)",
+          "cross strap 2 bend 1: strap bow (no range), tube, nose plate depth, wheel diameter, bend height (no range), nose plate width",
+          "cross strap 2 bend 2: strap bow (no range), tube, nose plate depth, wheel diameter, bend height (no range)",
+          "cross strap 2 bend 3: strap bow (no range), tube, nose plate depth, wheel diameter, bend height (no range), nose plate width",
+          "cross strap 2 end 2: tube, nose plate depth, wheel diameter, nose plate width, bend height (no range)",
+          "cross strap 3 end 1: tube, bend height (no range), nose plate depth, wheel diameter, nose plate width",
+          "cross strap 3 bend 1: tube, bend height (no range), strap bow (no range), nose plate depth, wheel diameter, nose plate width",
+          "cross strap 3 bend 2: tube, bend height (no range), strap bow (no range), nose plate depth, wheel diameter",
+          "cross strap 3 bend 3: tube, bend height (no range), strap bow (no range), nose plate depth, wheel diameter, nose plate width",
+          "cross strap 3 end 2: tube, bend height (no range), nose plate depth, wheel diameter, nose plate width",
+          "axle end 1: width, nose plate depth, wheel diameter, tire width, tube",
+          "axle end 2: width, nose plate depth, wheel diameter, tire width, tube"
         ],
         "pass": true
       },
@@ -1421,109 +1838,176 @@
         "steps": [
           {
             "step": -4,
+            "skip": [],
             "rule": 5,
-            "what": "the tires' rounded shoulders become one bevel, and a solid tire's beveled edge a hard edge",
-            "triangles": 744,
+            "what": "the tires' shoulders become hard edges, the round left to the normal map",
+            "triangles": 560,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "wheel 1",
-              "wheel 2"
-            ]
+              "maker's label on cross strap 3",
+              "wheel 1 on wheel 1",
+              "wheel 2 on wheel 2"
+            ],
+            "markersOn": true
           },
           {
             "step": -3,
-            "rule": 3,
-            "what": "the casters drop from 12 sides to 6",
-            "triangles": 840,
+            "skip": [],
+            "rule": 5,
+            "what": "the tires' shoulders lose a step: a pneumatic tire's two pieces become one bevel, a solid tire's bevel a hard edge",
+            "triangles": 656,
             "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "maker's label on cross strap 3",
+              "wheel 1 on wheel 1",
+              "wheel 2 on wheel 2"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -2,
+            "skip": [],
+            "rule": 2,
+            "what": "the cross straps' bow and the wheel guards' arc drop the rings between their ends and middle, and each bend of the rails and handle goes to one piece",
+            "triangles": 752,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "maker's label on cross strap 3",
+              "wheel 1 on wheel 1",
+              "wheel 2 on wheel 2"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 1,
+            "what": "the appliance strap's ratchet moves into the texture, printed over the strap (the tire valves are printed already, as the recipe says)",
+            "triangles": 824,
+            "inRange": true,
+            "under": false,
+            "over": false,
             "changes": false,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "wheel 1",
-              "wheel 2"
-            ]
-          },
-          {
-            "step": -2,
-            "rule": 2,
-            "what": "the cross straps' bow and the wheel guards' arc drop the rings between their ends and middle",
-            "triangles": 840,
-            "inRange": true,
-            "changes": true,
-            "partsKept": true,
-            "sizesKept": true,
-            "newTexels": 0,
-            "markers": [
-              "wheel 1",
-              "wheel 2"
-            ]
-          },
-          {
-            "step": -1,
-            "rule": 1,
-            "what": "the tire valves and the strap's ratchet move into the texture, keeping their names",
-            "triangles": 920,
-            "inRange": true,
-            "changes": true,
-            "partsKept": true,
-            "sizesKept": true,
-            "newTexels": 0,
-            "markers": [
-              "wheel 1",
-              "wheel 2"
-            ]
+              "maker's label on cross strap 3",
+              "wheel 1 on wheel 1",
+              "wheel 2 on wheel 2"
+            ],
+            "markersOn": true
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 944,
+            "triangles": 824,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "maker's label on cross strap 3",
+              "wheel 1 on wheel 1",
+              "wheel 2 on wheel 2"
+            ],
+            "markersOn": true
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 6,
-            "what": "the wheels get the class's top count of sides",
-            "triangles": 1104,
+            "what": "the wheels and casters get the class's top count of sides",
+            "triangles": 984,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "maker's label on cross strap 3",
+              "wheel 1 on wheel 1",
+              "wheel 2 on wheel 2"
+            ],
+            "markersOn": true
           },
           {
             "step": 2,
-            "rule": 2,
-            "what": "the rails' and handle's bends curve round twice the tube's thickness, up to three pieces each",
-            "triangles": 1224,
+            "skip": [],
+            "rule": 5,
+            "what": "the pneumatic tires' shoulders get four pieces",
+            "triangles": 1240,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "maker's label on cross strap 3",
+              "wheel 1 on wheel 1",
+              "wheel 2 on wheel 2"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 3,
+            "skip": [],
+            "rule": 2,
+            "what": "each bend of the rails and handle, and each cross strap's bow, gets a ring each side of its middle",
+            "triangles": 1336,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "maker's label on cross strap 3",
+              "wheel 1 on wheel 1",
+              "wheel 2 on wheel 2"
+            ],
+            "markersOn": true
           }
         ],
         "range": [
           300,
           1500
         ],
-        "inRange": 6,
-        "lowest": 744,
-        "highest": 1224,
-        "asBuilt": 944,
+        "inRange": 7,
+        "under": 0,
+        "over": 0,
+        "skipped": [],
+        "lowest": 560,
+        "highest": 1336,
+        "asBuilt": 824,
         "order": true,
         "pass": true
       }
@@ -1545,7 +2029,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 944,
+      "triangles": 824,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -1560,7 +2044,7 @@
       },
       "front": {
         "x": 0,
-        "z": 152.5,
+        "z": 132,
         "pass": true
       },
       "sizes": {
@@ -1570,7 +2054,7 @@
             "want": 1378,
             "got": 1378,
             "pass": true,
-            "part": "ground to the top of the grips"
+            "part": "ground to the top of the handle"
           },
           {
             "name": "width",
@@ -1580,23 +2064,21 @@
             "part": "across the wheels"
           },
           {
-            "name": "depth",
-            "want": 508,
-            "got": 508,
-            "pass": true,
-            "part": "nose plate's front edge to the back of the handle"
+            "name": "depth, worked out",
+            "info": "488.7 mm, the nose plate's front to the wheels' backs"
           },
           {
             "name": "nose plate width",
-            "want": 356,
-            "got": 356,
+            "want": 351.4,
+            "got": 351.4,
             "pass": true
           },
           {
             "name": "nose plate depth",
             "want": 203,
             "got": 203,
-            "pass": true
+            "pass": true,
+            "part": "the plate's front edge to the rails' front"
           },
           {
             "name": "wheel diameter",
@@ -1620,16 +2102,34 @@
             "part": "left rail's foot, side to side"
           },
           {
-            "name": "rails, outside to outside",
-            "info": "354.0 mm"
+            "name": "bend height",
+            "want": 1171.3,
+            "got": 1171.3,
+            "pass": true,
+            "part": "where the left rail starts to bend back"
           },
           {
-            "name": "wheels behind the handle's end",
-            "info": "the handle reaches 51.0 mm behind the wheels"
+            "name": "strap bow",
+            "want": 60.239999999999995,
+            "got": 59.97,
+            "pass": true,
+            "part": "the bottom cross strap's bow, its middle line"
+          },
+          {
+            "name": "rails, outside to outside",
+            "info": "351.4 mm; the plate 351.4"
+          },
+          {
+            "name": "wheels behind the rails",
+            "info": "the wheels' fronts 10.0 mm behind the rails' back"
+          },
+          {
+            "name": "handle short of the wheels' backs",
+            "info": "25.0 mm"
           },
           {
             "name": "outline as posed",
-            "info": "502 × 508 × 1378 mm (across × along × tall)"
+            "info": "502 × 489 × 1378 mm (across × along × tall)"
           }
         ],
         "notMeasured": []
@@ -1649,12 +2149,11 @@
         "bracket right 12",
         "tire left 168",
         "hub left 72",
-        "valve left 12",
         "tire right 168",
         "hub right 72",
-        "valve right 12",
-        "guard left 48",
-        "guard right 48"
+        "maker's label 0",
+        "valve left 0",
+        "valve right 0"
       ],
       "namedParts": {
         "parts": [
@@ -1669,8 +2168,7 @@
           "axle",
           "wheel 1",
           "wheel 2",
-          "wheel guard 1",
-          "wheel guard 2"
+          "maker's label"
         ],
         "unknown": [],
         "linkedOnly": [],
@@ -1678,40 +2176,39 @@
         "pass": true
       },
       "outline": {
-        "points": 25,
-        "dragged": 25,
+        "points": 23,
+        "dragged": 23,
         "follows": 0,
         "fixed": [],
         "curves": [],
+        "curveMax": {},
         "curveMiss": [],
         "same": true,
         "lost": [],
         "list": [
-          "rail left end 1: nose plate depth, tire width, tube, width, depth",
-          "rail left bend 1: nose plate depth, tire width, height, tube, width, depth",
-          "rail left bend 2: height, tire width, tube, width, nose plate depth, depth",
-          "rail left end 2: height, tire width, tube, width, depth",
-          "rail right end 1: nose plate depth, tire width, tube, width, depth",
-          "rail right bend 1: nose plate depth, tire width, height, tube, width, depth",
-          "rail right bend 2: height, tire width, tube, width, nose plate depth, depth",
-          "rail right end 2: height, tire width, tube, width, depth",
-          "cross strap 1 end 1: nose plate depth, tire width, width, depth, tube, height",
-          "cross strap 1 bend 1: nose plate depth, depth, tire width, width, tube, height",
-          "cross strap 1 bend 2: nose plate depth, depth, height",
-          "cross strap 1 bend 3: nose plate depth, depth, tire width, width, tube, height",
-          "cross strap 1 end 2: nose plate depth, tire width, width, depth, tube, height",
-          "cross strap 2 end 1: nose plate depth, tire width, width, depth, tube, height",
-          "cross strap 2 bend 1: nose plate depth, depth, tire width, height, width, tube",
-          "cross strap 2 bend 2: nose plate depth, depth, height",
-          "cross strap 2 bend 3: nose plate depth, depth, tire width, height, width, tube",
-          "cross strap 2 end 2: nose plate depth, tire width, width, depth, tube, height",
-          "cross strap 3 end 1: nose plate depth, tire width, height, width, depth, tube",
-          "cross strap 3 bend 1: nose plate depth, height, depth, tire width, width, tube",
-          "cross strap 3 bend 2: nose plate depth, height, depth",
-          "cross strap 3 bend 3: nose plate depth, height, depth, tire width, width, tube",
-          "cross strap 3 end 2: nose plate depth, tire width, height, width, depth, tube",
-          "axle end 1: nose plate depth, wheel diameter, width, depth, tire width",
-          "axle end 2: nose plate depth, wheel diameter, width, depth, tire width"
+          "rail left end 1: tube, nose plate depth, wheel diameter, nose plate width",
+          "rail left bend 1: tube, bend height (no range), wheel diameter, nose plate depth, nose plate width, height",
+          "rail left end 2: tube, height, wheel diameter, nose plate depth, nose plate width, bend height (no range)",
+          "rail right end 1: tube, nose plate depth, wheel diameter, nose plate width",
+          "rail right bend 1: tube, bend height (no range), wheel diameter, nose plate depth, nose plate width, height",
+          "rail right end 2: tube, height, wheel diameter, nose plate depth, nose plate width, bend height (no range)",
+          "cross strap 1 end 1: tube, nose plate depth, wheel diameter, nose plate width",
+          "cross strap 1 bend 1: tube, strap bow (no range), nose plate depth, wheel diameter, nose plate width",
+          "cross strap 1 bend 2: tube, strap bow (no range), nose plate depth, wheel diameter",
+          "cross strap 1 bend 3: tube, strap bow (no range), nose plate depth, wheel diameter, nose plate width",
+          "cross strap 1 end 2: tube, nose plate depth, wheel diameter, nose plate width",
+          "cross strap 2 end 1: tube, nose plate depth, wheel diameter, nose plate width, bend height (no range)",
+          "cross strap 2 bend 1: strap bow (no range), tube, nose plate depth, wheel diameter, bend height (no range), nose plate width",
+          "cross strap 2 bend 2: strap bow (no range), tube, nose plate depth, wheel diameter, bend height (no range)",
+          "cross strap 2 bend 3: strap bow (no range), tube, nose plate depth, wheel diameter, bend height (no range), nose plate width",
+          "cross strap 2 end 2: tube, nose plate depth, wheel diameter, nose plate width, bend height (no range)",
+          "cross strap 3 end 1: tube, bend height (no range), nose plate depth, wheel diameter, nose plate width",
+          "cross strap 3 bend 1: tube, bend height (no range), strap bow (no range), nose plate depth, wheel diameter, nose plate width",
+          "cross strap 3 bend 2: tube, bend height (no range), strap bow (no range), nose plate depth, wheel diameter",
+          "cross strap 3 bend 3: tube, bend height (no range), strap bow (no range), nose plate depth, wheel diameter, nose plate width",
+          "cross strap 3 end 2: tube, bend height (no range), nose plate depth, wheel diameter, nose plate width",
+          "axle end 1: width, nose plate depth, wheel diameter, tire width, tube",
+          "axle end 2: width, nose plate depth, wheel diameter, tire width, tube"
         ],
         "pass": true
       },
@@ -1719,109 +2216,176 @@
         "steps": [
           {
             "step": -4,
+            "skip": [],
             "rule": 5,
-            "what": "the tires' rounded shoulders become one bevel, and a solid tire's beveled edge a hard edge",
-            "triangles": 744,
+            "what": "the tires' shoulders become hard edges, the round left to the normal map",
+            "triangles": 560,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "wheel 1",
-              "wheel 2"
-            ]
+              "maker's label on cross strap 3",
+              "wheel 1 on wheel 1",
+              "wheel 2 on wheel 2"
+            ],
+            "markersOn": true
           },
           {
             "step": -3,
-            "rule": 3,
-            "what": "the casters drop from 12 sides to 6",
-            "triangles": 840,
+            "skip": [],
+            "rule": 5,
+            "what": "the tires' shoulders lose a step: a pneumatic tire's two pieces become one bevel, a solid tire's bevel a hard edge",
+            "triangles": 656,
             "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "maker's label on cross strap 3",
+              "wheel 1 on wheel 1",
+              "wheel 2 on wheel 2"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -2,
+            "skip": [],
+            "rule": 2,
+            "what": "the cross straps' bow and the wheel guards' arc drop the rings between their ends and middle, and each bend of the rails and handle goes to one piece",
+            "triangles": 752,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "maker's label on cross strap 3",
+              "wheel 1 on wheel 1",
+              "wheel 2 on wheel 2"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 1,
+            "what": "the appliance strap's ratchet moves into the texture, printed over the strap (the tire valves are printed already, as the recipe says)",
+            "triangles": 824,
+            "inRange": true,
+            "under": false,
+            "over": false,
             "changes": false,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "wheel 1",
-              "wheel 2"
-            ]
-          },
-          {
-            "step": -2,
-            "rule": 2,
-            "what": "the cross straps' bow and the wheel guards' arc drop the rings between their ends and middle",
-            "triangles": 840,
-            "inRange": true,
-            "changes": true,
-            "partsKept": true,
-            "sizesKept": true,
-            "newTexels": 0,
-            "markers": [
-              "wheel 1",
-              "wheel 2"
-            ]
-          },
-          {
-            "step": -1,
-            "rule": 1,
-            "what": "the tire valves and the strap's ratchet move into the texture, keeping their names",
-            "triangles": 920,
-            "inRange": true,
-            "changes": true,
-            "partsKept": true,
-            "sizesKept": true,
-            "newTexels": 0,
-            "markers": [
-              "wheel 1",
-              "wheel 2"
-            ]
+              "maker's label on cross strap 3",
+              "wheel 1 on wheel 1",
+              "wheel 2 on wheel 2"
+            ],
+            "markersOn": true
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 944,
+            "triangles": 824,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "maker's label on cross strap 3",
+              "wheel 1 on wheel 1",
+              "wheel 2 on wheel 2"
+            ],
+            "markersOn": true
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 6,
-            "what": "the wheels get the class's top count of sides",
-            "triangles": 1104,
+            "what": "the wheels and casters get the class's top count of sides",
+            "triangles": 984,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "maker's label on cross strap 3",
+              "wheel 1 on wheel 1",
+              "wheel 2 on wheel 2"
+            ],
+            "markersOn": true
           },
           {
             "step": 2,
-            "rule": 2,
-            "what": "the rails' and handle's bends curve round twice the tube's thickness, up to three pieces each",
-            "triangles": 1200,
+            "skip": [],
+            "rule": 5,
+            "what": "the pneumatic tires' shoulders get four pieces",
+            "triangles": 1240,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "maker's label on cross strap 3",
+              "wheel 1 on wheel 1",
+              "wheel 2 on wheel 2"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 3,
+            "skip": [],
+            "rule": 2,
+            "what": "each bend of the rails and handle, and each cross strap's bow, gets a ring each side of its middle",
+            "triangles": 1336,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "maker's label on cross strap 3",
+              "wheel 1 on wheel 1",
+              "wheel 2 on wheel 2"
+            ],
+            "markersOn": true
           }
         ],
         "range": [
           300,
           1500
         ],
-        "inRange": 6,
-        "lowest": 744,
-        "highest": 1200,
-        "asBuilt": 944,
+        "inRange": 7,
+        "under": 0,
+        "over": 0,
+        "skipped": [],
+        "lowest": 560,
+        "highest": 1336,
+        "asBuilt": 824,
         "order": true,
         "pass": true
       }
@@ -1843,7 +2407,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 1328,
+      "triangles": 1212,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -1858,7 +2422,7 @@
       },
       "front": {
         "x": 0,
-        "z": 158.5,
+        "z": 132,
         "pass": true
       },
       "sizes": {
@@ -1868,7 +2432,7 @@
             "want": 1334,
             "got": 1334,
             "pass": true,
-            "part": "ground to the top of the grips"
+            "part": "ground to the top of the handle"
           },
           {
             "name": "width",
@@ -1878,23 +2442,21 @@
             "part": "across the wheels"
           },
           {
-            "name": "depth",
-            "want": 508,
-            "got": 508,
-            "pass": true,
-            "part": "nose plate's front edge to the back of the handle"
+            "name": "depth, worked out",
+            "info": "476.7 mm, the nose plate's front to the wheels' backs"
           },
           {
             "name": "nose plate width",
-            "want": 457,
-            "got": 457,
+            "want": 457.2,
+            "got": 457.2,
             "pass": true
           },
           {
             "name": "nose plate depth",
             "want": 191,
             "got": 191,
-            "pass": true
+            "pass": true,
+            "part": "the plate's front edge to the rails' front"
           },
           {
             "name": "wheel diameter",
@@ -1918,23 +2480,47 @@
             "part": "left rail's foot, side to side"
           },
           {
+            "name": "bend height",
+            "want": 1133.8999999999999,
+            "got": 1133.9,
+            "pass": true,
+            "part": "where the left rail starts to bend back"
+          },
+          {
+            "name": "strap bow",
+            "want": 60.96,
+            "got": 60.7,
+            "pass": true,
+            "part": "the bottom cross strap's bow, its middle line"
+          },
+          {
             "name": "rails, outside to outside",
-            "info": "360.0 mm"
+            "info": "360.0 mm; the plate 457.2"
           },
           {
-            "name": "wheels behind the handle's end",
-            "info": "the handle reaches 63.0 mm behind the wheels"
+            "name": "wheels behind the rails",
+            "info": "the wheels' fronts 10.0 mm behind the rails' back"
           },
           {
-            "name": "caster arm",
-            "info": "107.8 mm"
+            "name": "handle short of the wheels' backs",
+            "info": "25.0 mm"
+          },
+          {
+            "name": "caster bar, folded",
+            "info": "-0.0 degrees"
+          },
+          {
+            "name": "caster bar arm",
+            "info": "14.9 mm from pivot to cross tube"
           },
           {
             "name": "outline as posed",
-            "info": "508 × 508 × 1334 mm (across × along × tall)"
+            "info": "508 × 477 × 1334 mm (across × along × tall)"
           }
         ],
-        "notMeasured": []
+        "notMeasured": [
+          "caster bar swing"
+        ]
       },
       "named": [],
       "parts": [
@@ -1951,17 +2537,16 @@
         "bracket right 12",
         "tire left 168",
         "hub left 72",
-        "valve left 12",
         "tire right 168",
         "hub right 72",
-        "valve right 12",
-        "guard left 48",
-        "guard right 48",
-        "caster bar 120",
+        "caster bar 124",
         "caster left 96",
         "caster fork left 36",
         "caster right 96",
-        "caster fork right 36"
+        "caster fork right 36",
+        "maker's label 0",
+        "valve left 0",
+        "valve right 0"
       ],
       "namedParts": {
         "parts": [
@@ -1976,11 +2561,10 @@
           "axle",
           "wheel 1",
           "wheel 2",
-          "wheel guard 1",
-          "wheel guard 2",
           "caster bar",
           "caster 1",
-          "caster 2"
+          "caster 2",
+          "maker's label"
         ],
         "unknown": [],
         "linkedOnly": [],
@@ -1988,42 +2572,45 @@
         "pass": true
       },
       "outline": {
-        "points": 27,
-        "dragged": 27,
+        "points": 29,
+        "dragged": 29,
         "follows": 0,
         "fixed": [],
         "curves": [],
+        "curveMax": {},
         "curveMiss": [],
         "same": true,
         "lost": [],
         "list": [
-          "rail left end 1: nose plate depth, tire width, tube, width, depth",
-          "rail left bend 1: nose plate depth, tire width, height, tube, width, depth",
-          "rail left bend 2: tire width, height, nose plate depth, tube, width, depth",
-          "rail left bend 3: height, tire width, tube, width, nose plate depth, depth",
-          "rail left end 2: height, tire width, tube, width, depth",
-          "rail right end 1: nose plate depth, tire width, tube, width, depth",
-          "rail right bend 1: nose plate depth, tire width, height, tube, width, depth",
-          "rail right bend 2: tire width, height, nose plate depth, tube, width, depth",
-          "rail right bend 3: height, tire width, tube, width, nose plate depth, depth",
-          "rail right end 2: height, tire width, tube, width, depth",
-          "cross strap 1 end 1: nose plate depth, tire width, width, depth, tube, height",
-          "cross strap 1 bend 1: nose plate depth, depth, tire width, width, tube, height",
-          "cross strap 1 bend 2: nose plate depth, depth, height",
-          "cross strap 1 bend 3: nose plate depth, depth, tire width, width, tube, height",
-          "cross strap 1 end 2: nose plate depth, tire width, width, depth, tube, height",
-          "cross strap 2 end 1: nose plate depth, tire width, width, depth, tube, height",
-          "cross strap 2 bend 1: nose plate depth, depth, tire width, height, width, tube",
-          "cross strap 2 bend 2: nose plate depth, depth, height",
-          "cross strap 2 bend 3: nose plate depth, depth, tire width, height, width, tube",
-          "cross strap 2 end 2: nose plate depth, tire width, width, depth, tube, height",
-          "cross strap 3 end 1: nose plate depth, tire width, height, width, depth, tube",
-          "cross strap 3 bend 1: nose plate depth, height, depth, tire width, width, tube",
-          "cross strap 3 bend 2: nose plate depth, height, depth",
-          "cross strap 3 bend 3: nose plate depth, height, depth, tire width, width, tube",
-          "cross strap 3 end 2: nose plate depth, tire width, height, width, depth, tube",
-          "axle end 1: nose plate depth, wheel diameter, width, depth, tire width",
-          "axle end 2: nose plate depth, wheel diameter, width, depth, tire width"
+          "rail left end 1: tire width, tube, width, nose plate depth, wheel diameter",
+          "rail left bend 1: tube, bend height (no range), tire width, wheel diameter, width, nose plate depth, height",
+          "rail left end 2: tube, height, tire width, wheel diameter, width, nose plate depth, bend height (no range)",
+          "rail right end 1: tire width, tube, width, nose plate depth, wheel diameter",
+          "rail right bend 1: tube, bend height (no range), tire width, wheel diameter, width, nose plate depth, height",
+          "rail right end 2: tube, height, tire width, wheel diameter, width, nose plate depth, bend height (no range)",
+          "cross strap 1 end 1: tube, tire width, width, nose plate depth, wheel diameter",
+          "cross strap 1 bend 1: tube, strap bow (no range), nose plate depth, wheel diameter, tire width, width",
+          "cross strap 1 bend 2: tube, strap bow (no range), nose plate depth, wheel diameter",
+          "cross strap 1 bend 3: tube, strap bow (no range), nose plate depth, wheel diameter, tire width, width",
+          "cross strap 1 end 2: tube, tire width, width, nose plate depth, wheel diameter",
+          "cross strap 2 end 1: tire width, tube, width, nose plate depth, wheel diameter, bend height (no range)",
+          "cross strap 2 bend 1: strap bow (no range), tube, nose plate depth, wheel diameter, tire width, bend height (no range), width",
+          "cross strap 2 bend 2: strap bow (no range), tube, nose plate depth, wheel diameter, bend height (no range)",
+          "cross strap 2 bend 3: strap bow (no range), tube, nose plate depth, wheel diameter, tire width, bend height (no range), width",
+          "cross strap 2 end 2: tire width, tube, width, nose plate depth, wheel diameter, bend height (no range)",
+          "cross strap 3 end 1: tube, tire width, bend height (no range), width, nose plate depth, wheel diameter",
+          "cross strap 3 bend 1: tube, bend height (no range), strap bow (no range), nose plate depth, wheel diameter, tire width, width",
+          "cross strap 3 bend 2: tube, bend height (no range), strap bow (no range), nose plate depth, wheel diameter",
+          "cross strap 3 bend 3: tube, bend height (no range), strap bow (no range), nose plate depth, wheel diameter, tire width, width",
+          "cross strap 3 end 2: tube, tire width, bend height (no range), width, nose plate depth, wheel diameter",
+          "axle end 1: width, nose plate depth, wheel diameter, tire width, tube",
+          "axle end 2: width, nose plate depth, wheel diameter, tire width, tube",
+          "caster bar arm left end 1: tire width, bend height (no range), tube, width, nose plate depth, wheel diameter",
+          "caster bar arm left end 2: wheel diameter, tube, tire width, bend height (no range), width, nose plate depth",
+          "caster bar arm right end 1: tire width, bend height (no range), tube, width, nose plate depth, wheel diameter",
+          "caster bar arm right end 2: wheel diameter, tube, tire width, bend height (no range), width, nose plate depth",
+          "caster bar cross tube end 1: wheel diameter, tube, tire width, bend height (no range), width, nose plate depth",
+          "caster bar cross tube end 2: wheel diameter, tube, tire width, bend height (no range), width, nose plate depth"
         ],
         "pass": true
       },
@@ -2031,109 +2618,183 @@
         "steps": [
           {
             "step": -4,
+            "skip": [],
             "rule": 5,
-            "what": "the tires' rounded shoulders become one bevel, and a solid tire's beveled edge a hard edge",
-            "triangles": 1032,
+            "what": "the tires' shoulders become hard edges, the round left to the normal map",
+            "triangles": 852,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "wheel 1",
-              "wheel 2"
-            ]
+              "maker's label on cross strap 3",
+              "wheel 1 on wheel 1",
+              "wheel 2 on wheel 2"
+            ],
+            "markersOn": true
           },
           {
             "step": -3,
-            "rule": 3,
-            "what": "the casters drop from 12 sides to 6",
-            "triangles": 1128,
+            "skip": [],
+            "rule": 5,
+            "what": "the tires' shoulders lose a step: a pneumatic tire's two pieces become one bevel, a solid tire's bevel a hard edge",
+            "triangles": 1044,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "wheel 1",
-              "wheel 2"
-            ]
+              "maker's label on cross strap 3",
+              "wheel 1 on wheel 1",
+              "wheel 2 on wheel 2"
+            ],
+            "markersOn": true
           },
           {
             "step": -2,
+            "skip": [],
             "rule": 2,
-            "what": "the cross straps' bow and the wheel guards' arc drop the rings between their ends and middle",
-            "triangles": 1224,
+            "what": "the cross straps' bow and the wheel guards' arc drop the rings between their ends and middle, and each bend of the rails and handle goes to one piece",
+            "triangles": 1140,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "wheel 1",
-              "wheel 2"
-            ]
+              "maker's label on cross strap 3",
+              "wheel 1 on wheel 1",
+              "wheel 2 on wheel 2"
+            ],
+            "markersOn": true
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 1,
-            "what": "the tire valves and the strap's ratchet move into the texture, keeping their names",
-            "triangles": 1304,
+            "what": "the appliance strap's ratchet moves into the texture, printed over the strap (the tire valves are printed already, as the recipe says)",
+            "triangles": 1212,
             "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "maker's label on cross strap 3",
+              "wheel 1 on wheel 1",
+              "wheel 2 on wheel 2"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 1212,
+            "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "wheel 1",
-              "wheel 2"
-            ]
-          },
-          {
-            "step": 0,
-            "rule": null,
-            "what": "as built",
-            "triangles": 1328,
-            "inRange": true,
-            "changes": true,
-            "partsKept": true,
-            "sizesKept": true,
-            "newTexels": 0,
-            "markers": []
+              "maker's label on cross strap 3",
+              "wheel 1 on wheel 1",
+              "wheel 2 on wheel 2"
+            ],
+            "markersOn": true
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 6,
-            "what": "the wheels get the class's top count of sides",
-            "triangles": 1488,
+            "what": "the wheels and casters get the class's top count of sides",
+            "triangles": 1436,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "maker's label on cross strap 3",
+              "wheel 1 on wheel 1",
+              "wheel 2 on wheel 2"
+            ],
+            "markersOn": true
           },
           {
             "step": 2,
-            "rule": 2,
-            "what": "the rails' and handle's bends curve round twice the tube's thickness, up to three pieces each",
-            "triangles": 1608,
+            "skip": [],
+            "rule": 5,
+            "what": "the pneumatic tires' shoulders get four pieces",
+            "triangles": 1692,
             "inRange": false,
+            "under": false,
+            "over": true,
+            "skipped": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "maker's label on cross strap 3",
+              "wheel 1 on wheel 1",
+              "wheel 2 on wheel 2"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 3,
+            "skip": [
+              2
+            ],
+            "rule": 2,
+            "what": "each bend of the rails and handle, and each cross strap's bow, gets a ring each side of its middle",
+            "triangles": 1532,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "skipped": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "maker's label on cross strap 3",
+              "wheel 1 on wheel 1",
+              "wheel 2 on wheel 2"
+            ],
+            "markersOn": true
           }
         ],
         "range": [
           300,
           1500
         ],
-        "inRange": 6,
-        "lowest": 1032,
-        "highest": 1608,
-        "asBuilt": 1328,
+        "inRange": 5,
+        "under": 0,
+        "over": 2,
+        "skipped": [
+          2,
+          3
+        ],
+        "lowest": 852,
+        "highest": 1532,
+        "asBuilt": 1212,
         "order": true,
         "pass": true
       }
@@ -2155,7 +2816,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 1328,
+      "triangles": 1212,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -2170,7 +2831,7 @@
       },
       "front": {
         "x": 0,
-        "z": 670.32,
+        "z": 662,
         "pass": true
       },
       "sizes": {
@@ -2180,7 +2841,7 @@
             "want": 1334,
             "got": 1334,
             "pass": true,
-            "part": "ground to the top of the grips"
+            "part": "ground to the top of the handle"
           },
           {
             "name": "width",
@@ -2190,23 +2851,21 @@
             "part": "across the wheels"
           },
           {
-            "name": "depth",
-            "want": 508,
-            "got": 508,
-            "pass": true,
-            "part": "nose plate's front edge to the back of the handle"
+            "name": "depth, worked out",
+            "info": "476.7 mm, the nose plate's front to the wheels' backs"
           },
           {
             "name": "nose plate width",
-            "want": 457,
-            "got": 457,
+            "want": 457.2,
+            "got": 457.2,
             "pass": true
           },
           {
             "name": "nose plate depth",
             "want": 191,
             "got": 191,
-            "pass": true
+            "pass": true,
+            "part": "the plate's front edge to the rails' front"
           },
           {
             "name": "wheel diameter",
@@ -2230,20 +2889,49 @@
             "part": "left rail's foot, side to side"
           },
           {
+            "name": "bend height",
+            "want": 1133.8999999999999,
+            "got": 1133.9,
+            "pass": true,
+            "part": "where the left rail starts to bend back"
+          },
+          {
+            "name": "strap bow",
+            "want": 60.96,
+            "got": 60.7,
+            "pass": true,
+            "part": "the bottom cross strap's bow, its middle line"
+          },
+          {
             "name": "rails, outside to outside",
-            "info": "360.0 mm"
+            "info": "360.0 mm; the plate 457.2"
           },
           {
-            "name": "wheels behind the handle's end",
-            "info": "the handle reaches 63.0 mm behind the wheels"
+            "name": "wheels behind the rails",
+            "info": "the wheels' fronts 10.0 mm behind the rails' back"
           },
           {
-            "name": "caster arm",
-            "info": "107.8 mm"
+            "name": "handle short of the wheels' backs",
+            "info": "25.0 mm"
+          },
+          {
+            "name": "caster bar swing",
+            "want": 90,
+            "got": 90,
+            "pass": true,
+            "part": "degrees, from folded down the rails' back"
+          },
+          {
+            "name": "caster bar arm",
+            "info": "14.9 mm from pivot to cross tube"
+          },
+          {
+            "name": "lying back, lowest part off the wheels",
+            "info": "25.0 mm above the ground"
           },
           {
             "name": "outline as posed",
-            "info": "508 × 1366 × 435 mm (across × along × tall)"
+            "info": "508 × 1334 × 477 mm (across × along × tall)"
           }
         ],
         "notMeasured": []
@@ -2263,17 +2951,16 @@
         "bracket right 12",
         "tire left 168",
         "hub left 72",
-        "valve left 12",
         "tire right 168",
         "hub right 72",
-        "valve right 12",
-        "guard left 48",
-        "guard right 48",
-        "caster bar 120",
+        "caster bar 124",
         "caster left 96",
         "caster fork left 36",
         "caster right 96",
-        "caster fork right 36"
+        "caster fork right 36",
+        "maker's label 0",
+        "valve left 0",
+        "valve right 0"
       ],
       "namedParts": {
         "parts": [
@@ -2288,11 +2975,10 @@
           "axle",
           "wheel 1",
           "wheel 2",
-          "wheel guard 1",
-          "wheel guard 2",
           "caster bar",
           "caster 1",
-          "caster 2"
+          "caster 2",
+          "maker's label"
         ],
         "unknown": [],
         "linkedOnly": [],
@@ -2300,42 +2986,45 @@
         "pass": true
       },
       "outline": {
-        "points": 27,
-        "dragged": 27,
+        "points": 29,
+        "dragged": 29,
         "follows": 0,
         "fixed": [],
         "curves": [],
+        "curveMax": {},
         "curveMiss": [],
         "same": true,
         "lost": [],
         "list": [
-          "rail left end 1: wheel diameter, tire width, tube, width, height, nose plate depth, depth",
-          "rail left bend 1: tire width, nose plate depth, depth, tube, width, wheel diameter, height",
-          "rail left bend 2: tire width, tube, nose plate depth, depth, width, height, wheel diameter",
-          "rail left bend 3: tire width, tube, width, height, depth, nose plate depth, wheel diameter",
-          "rail left end 2: tire width, tube, width, height, depth, nose plate depth, wheel diameter",
-          "rail right end 1: wheel diameter, tire width, tube, width, height, nose plate depth, depth",
-          "rail right bend 1: tire width, nose plate depth, depth, tube, width, wheel diameter, height",
-          "rail right bend 2: tire width, tube, nose plate depth, depth, width, height, wheel diameter",
-          "rail right bend 3: tire width, tube, width, height, depth, nose plate depth, wheel diameter",
-          "rail right end 2: tire width, tube, width, height, depth, nose plate depth, wheel diameter",
-          "cross strap 1 end 1: tire width, wheel diameter, width, tube, height, nose plate depth, depth",
-          "cross strap 1 bend 1: wheel diameter, tire width, height, width, tube, nose plate depth, depth",
-          "cross strap 1 bend 2: wheel diameter, height, nose plate depth, depth",
-          "cross strap 1 bend 3: wheel diameter, tire width, height, width, tube, nose plate depth, depth",
-          "cross strap 1 end 2: tire width, wheel diameter, width, tube, height, nose plate depth, depth",
-          "cross strap 2 end 1: tire width, wheel diameter, width, tube, nose plate depth, depth, height",
-          "cross strap 2 bend 1: wheel diameter, tire width, nose plate depth, depth, width, tube, height",
-          "cross strap 2 bend 2: wheel diameter, nose plate depth, depth, height",
-          "cross strap 2 bend 3: wheel diameter, tire width, nose plate depth, depth, width, tube, height",
-          "cross strap 2 end 2: tire width, wheel diameter, width, tube, nose plate depth, depth, height",
-          "cross strap 3 end 1: tire width, nose plate depth, depth, width, tube, wheel diameter, height",
-          "cross strap 3 bend 1: nose plate depth, depth, tire width, wheel diameter, width, tube, height",
-          "cross strap 3 bend 2: nose plate depth, depth, wheel diameter, height",
-          "cross strap 3 bend 3: nose plate depth, depth, tire width, wheel diameter, width, tube, height",
-          "cross strap 3 end 2: tire width, nose plate depth, depth, width, tube, wheel diameter, height",
-          "axle end 1: wheel diameter, height, width, tire width, depth, nose plate depth",
-          "axle end 2: wheel diameter, height, width, tire width, depth, nose plate depth"
+          "rail left end 1: wheel diameter, tire width, tube, height, width",
+          "rail left bend 1: tube, bend height (no range), wheel diameter, tire width, height, width",
+          "rail left end 2: tube, tire width, height, width, bend height (no range), wheel diameter",
+          "rail right end 1: wheel diameter, tire width, tube, height, width",
+          "rail right bend 1: tube, bend height (no range), wheel diameter, tire width, height, width",
+          "rail right end 2: tube, tire width, height, width, bend height (no range), wheel diameter",
+          "cross strap 1 end 1: tube, wheel diameter, tire width, height, width",
+          "cross strap 1 bend 1: tube, wheel diameter, strap bow (no range), height, tire width, width",
+          "cross strap 1 bend 2: tube, wheel diameter, strap bow (no range), height",
+          "cross strap 1 bend 3: tube, wheel diameter, strap bow (no range), height, tire width, width",
+          "cross strap 1 end 2: tube, wheel diameter, tire width, height, width",
+          "cross strap 2 end 1: wheel diameter, tire width, tube, height, width, bend height (no range)",
+          "cross strap 2 bend 1: wheel diameter, strap bow (no range), height, tire width, bend height (no range), tube, width",
+          "cross strap 2 bend 2: wheel diameter, strap bow (no range), height, bend height (no range), tube",
+          "cross strap 2 bend 3: wheel diameter, strap bow (no range), height, tire width, bend height (no range), tube, width",
+          "cross strap 2 end 2: wheel diameter, tire width, tube, height, width, bend height (no range)",
+          "cross strap 3 end 1: tube, wheel diameter, tire width, bend height (no range), height, width",
+          "cross strap 3 bend 1: tube, wheel diameter, bend height (no range), strap bow (no range), height, tire width, width",
+          "cross strap 3 bend 2: tube, wheel diameter, bend height (no range), strap bow (no range), height",
+          "cross strap 3 bend 3: tube, wheel diameter, bend height (no range), strap bow (no range), height, tire width, width",
+          "cross strap 3 end 2: tube, wheel diameter, tire width, bend height (no range), height, width",
+          "axle end 1: wheel diameter, height, width, tire width",
+          "axle end 2: wheel diameter, height, width, tire width",
+          "caster bar arm left end 1: wheel diameter, tire width, bend height (no range), tube, height, width",
+          "caster bar arm left end 2: tire width, bend height (no range), tube, height, width, caster bar swing (no range)",
+          "caster bar arm right end 1: wheel diameter, tire width, bend height (no range), tube, height, width",
+          "caster bar arm right end 2: tire width, bend height (no range), tube, height, width, caster bar swing (no range)",
+          "caster bar cross tube end 1: tire width, bend height (no range), tube, height, width, caster bar swing (no range)",
+          "caster bar cross tube end 2: tire width, bend height (no range), tube, height, width, caster bar swing (no range)"
         ],
         "pass": true
       },
@@ -2343,109 +3032,183 @@
         "steps": [
           {
             "step": -4,
+            "skip": [],
             "rule": 5,
-            "what": "the tires' rounded shoulders become one bevel, and a solid tire's beveled edge a hard edge",
-            "triangles": 1032,
+            "what": "the tires' shoulders become hard edges, the round left to the normal map",
+            "triangles": 852,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "wheel 1",
-              "wheel 2"
-            ]
+              "maker's label on cross strap 3",
+              "wheel 1 on wheel 1",
+              "wheel 2 on wheel 2"
+            ],
+            "markersOn": true
           },
           {
             "step": -3,
-            "rule": 3,
-            "what": "the casters drop from 12 sides to 6",
-            "triangles": 1128,
+            "skip": [],
+            "rule": 5,
+            "what": "the tires' shoulders lose a step: a pneumatic tire's two pieces become one bevel, a solid tire's bevel a hard edge",
+            "triangles": 1044,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "wheel 1",
-              "wheel 2"
-            ]
+              "maker's label on cross strap 3",
+              "wheel 1 on wheel 1",
+              "wheel 2 on wheel 2"
+            ],
+            "markersOn": true
           },
           {
             "step": -2,
+            "skip": [],
             "rule": 2,
-            "what": "the cross straps' bow and the wheel guards' arc drop the rings between their ends and middle",
-            "triangles": 1224,
+            "what": "the cross straps' bow and the wheel guards' arc drop the rings between their ends and middle, and each bend of the rails and handle goes to one piece",
+            "triangles": 1140,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "wheel 1",
-              "wheel 2"
-            ]
+              "maker's label on cross strap 3",
+              "wheel 1 on wheel 1",
+              "wheel 2 on wheel 2"
+            ],
+            "markersOn": true
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 1,
-            "what": "the tire valves and the strap's ratchet move into the texture, keeping their names",
-            "triangles": 1304,
+            "what": "the appliance strap's ratchet moves into the texture, printed over the strap (the tire valves are printed already, as the recipe says)",
+            "triangles": 1212,
             "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "maker's label on cross strap 3",
+              "wheel 1 on wheel 1",
+              "wheel 2 on wheel 2"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 1212,
+            "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "wheel 1",
-              "wheel 2"
-            ]
-          },
-          {
-            "step": 0,
-            "rule": null,
-            "what": "as built",
-            "triangles": 1328,
-            "inRange": true,
-            "changes": true,
-            "partsKept": true,
-            "sizesKept": true,
-            "newTexels": 0,
-            "markers": []
+              "maker's label on cross strap 3",
+              "wheel 1 on wheel 1",
+              "wheel 2 on wheel 2"
+            ],
+            "markersOn": true
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 6,
-            "what": "the wheels get the class's top count of sides",
-            "triangles": 1488,
+            "what": "the wheels and casters get the class's top count of sides",
+            "triangles": 1436,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "maker's label on cross strap 3",
+              "wheel 1 on wheel 1",
+              "wheel 2 on wheel 2"
+            ],
+            "markersOn": true
           },
           {
             "step": 2,
-            "rule": 2,
-            "what": "the rails' and handle's bends curve round twice the tube's thickness, up to three pieces each",
-            "triangles": 1608,
+            "skip": [],
+            "rule": 5,
+            "what": "the pneumatic tires' shoulders get four pieces",
+            "triangles": 1692,
             "inRange": false,
+            "under": false,
+            "over": true,
+            "skipped": true,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "maker's label on cross strap 3",
+              "wheel 1 on wheel 1",
+              "wheel 2 on wheel 2"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 3,
+            "skip": [
+              2
+            ],
+            "rule": 2,
+            "what": "each bend of the rails and handle, and each cross strap's bow, gets a ring each side of its middle",
+            "triangles": 1532,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "skipped": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "maker's label on cross strap 3",
+              "wheel 1 on wheel 1",
+              "wheel 2 on wheel 2"
+            ],
+            "markersOn": true
           }
         ],
         "range": [
           300,
           1500
         ],
-        "inRange": 6,
-        "lowest": 1032,
-        "highest": 1608,
-        "asBuilt": 1328,
+        "inRange": 5,
+        "under": 0,
+        "over": 2,
+        "skipped": [
+          2,
+          3
+        ],
+        "lowest": 852,
+        "highest": 1532,
+        "asBuilt": 1212,
         "order": true,
         "pass": true
       }
@@ -2467,7 +3230,7 @@
         "texture": 2048,
         "judgedAt": 3
       },
-      "triangles": 1216,
+      "triangles": 1168,
       "trianglesPass": true,
       "texture": 2048,
       "texturePass": true,
@@ -2482,7 +3245,7 @@
       },
       "front": {
         "x": 0,
-        "z": 127,
+        "z": 106.5,
         "pass": true
       },
       "sizes": {
@@ -2492,7 +3255,7 @@
             "want": 1524,
             "got": 1524,
             "pass": true,
-            "part": "ground to the top of the grips"
+            "part": "ground to the top of the handle"
           },
           {
             "name": "width",
@@ -2502,11 +3265,8 @@
             "part": "across the wheels"
           },
           {
-            "name": "depth",
-            "want": 356,
-            "got": 356,
-            "pass": true,
-            "part": "nose plate's front edge to the back of the handle"
+            "name": "depth, worked out",
+            "info": "336.7 mm, the nose plate's front to the wheels' backs"
           },
           {
             "name": "nose plate width",
@@ -2518,7 +3278,8 @@
             "name": "nose plate depth",
             "want": 102,
             "got": 102,
-            "pass": true
+            "pass": true,
+            "part": "the plate's front edge to the rails' front"
           },
           {
             "name": "wheel diameter",
@@ -2542,16 +3303,34 @@
             "part": "left rail's foot, side to side"
           },
           {
-            "name": "rails, outside to outside",
-            "info": "462.0 mm"
+            "name": "bend height",
+            "want": 1295.3999999999999,
+            "got": 1295.4,
+            "pass": true,
+            "part": "where the left rail starts to bend back"
           },
           {
-            "name": "wheels behind the handle's end",
-            "info": "the handle reaches 51.0 mm behind the wheels"
+            "name": "strap bow",
+            "want": 73.2,
+            "got": 72.97,
+            "pass": true,
+            "part": "the bottom cross strap's bow, its middle line"
+          },
+          {
+            "name": "rails, outside to outside",
+            "info": "462.0 mm; the plate 610.0"
+          },
+          {
+            "name": "wheels behind the rails",
+            "info": "the wheels' fronts 10.0 mm behind the rails' back"
+          },
+          {
+            "name": "handle short of the wheels' backs",
+            "info": "25.0 mm"
           },
           {
             "name": "outline as posed",
-            "info": "610 × 356 × 1524 mm (across × along × tall)"
+            "info": "610 × 337 × 1524 mm (across × along × tall)"
           }
         ],
         "notMeasured": []
@@ -2559,7 +3338,7 @@
       "named": [],
       "parts": [
         "nose plate 16",
-        "rail 116",
+        "rail 188",
         "grip left 20",
         "grip right 20",
         "cross strap 1 36",
@@ -2570,16 +3349,15 @@
         "bracket right 12",
         "tire left 224",
         "hub left 96",
-        "valve left 12",
         "tire right 224",
         "hub right 96",
-        "valve right 12",
-        "guard left 48",
-        "guard right 48",
         "strap 12",
         "ratchet 24",
         "stair glide left 36",
-        "stair glide right 36"
+        "stair glide right 36",
+        "maker's label 0",
+        "valve left 0",
+        "valve right 0"
       ],
       "namedParts": {
         "parts": [
@@ -2593,11 +3371,10 @@
           "axle",
           "wheel 1",
           "wheel 2",
-          "wheel guard 1",
-          "wheel guard 2",
           "strap",
           "stair glide 1",
-          "stair glide 2"
+          "stair glide 2",
+          "maker's label"
         ],
         "unknown": [],
         "linkedOnly": [],
@@ -2605,40 +3382,39 @@
         "pass": true
       },
       "outline": {
-        "points": 25,
-        "dragged": 25,
+        "points": 23,
+        "dragged": 23,
         "follows": 0,
         "fixed": [],
         "curves": [],
+        "curveMax": {},
         "curveMiss": [],
         "same": true,
         "lost": [],
         "list": [
-          "rail end 1: nose plate depth, tire width, tube, width, depth",
-          "rail bend 1: nose plate depth, tire width, height, tube, width, depth",
-          "rail bend 2: height, tire width, tube, width, nose plate depth, depth",
-          "rail bend 3: height, tire width, tube, width, depth",
-          "rail bend 4: height, tire width, tube, width, depth",
-          "rail bend 5: height, tire width, tube, width, nose plate depth, depth",
-          "rail bend 6: nose plate depth, tire width, height, tube, width, depth",
-          "rail end 2: nose plate depth, tire width, tube, width, depth",
-          "cross strap 1 end 1: nose plate depth, tire width, width, depth, tube, height",
-          "cross strap 1 bend 1: nose plate depth, depth, tire width, width, tube, height",
-          "cross strap 1 bend 2: nose plate depth, depth, height",
-          "cross strap 1 bend 3: nose plate depth, depth, tire width, width, tube, height",
-          "cross strap 1 end 2: nose plate depth, tire width, width, depth, tube, height",
-          "cross strap 2 end 1: nose plate depth, tire width, width, depth, tube, height",
-          "cross strap 2 bend 1: nose plate depth, depth, tire width, height, width, tube",
-          "cross strap 2 bend 2: nose plate depth, depth, height",
-          "cross strap 2 bend 3: nose plate depth, depth, tire width, height, width, tube",
-          "cross strap 2 end 2: nose plate depth, tire width, width, depth, tube, height",
-          "cross strap 3 end 1: nose plate depth, tire width, height, width, depth, tube",
-          "cross strap 3 bend 1: nose plate depth, height, depth, tire width, width, tube",
-          "cross strap 3 bend 2: nose plate depth, height, depth",
-          "cross strap 3 bend 3: nose plate depth, height, depth, tire width, width, tube",
-          "cross strap 3 end 2: nose plate depth, tire width, height, width, depth, tube",
-          "axle end 1: nose plate depth, wheel diameter, width, depth, tire width",
-          "axle end 2: nose plate depth, wheel diameter, width, depth, tire width"
+          "rail end 1: tire width, tube, width, nose plate depth, wheel diameter",
+          "rail bend 1: bend height (no range), tire width, tube, wheel diameter, width, nose plate depth, height",
+          "rail bend 2: tube, height, tire width, wheel diameter, width, nose plate depth, bend height (no range)",
+          "rail bend 3: tube, height, tire width, wheel diameter, width, nose plate depth, bend height (no range)",
+          "rail bend 4: bend height (no range), tire width, tube, wheel diameter, width, nose plate depth, height",
+          "rail end 2: tire width, tube, width, nose plate depth, wheel diameter",
+          "cross strap 1 end 1: tube, tire width, width, nose plate depth, wheel diameter",
+          "cross strap 1 bend 1: tube, strap bow (no range), nose plate depth, wheel diameter, tire width, width",
+          "cross strap 1 bend 2: tube, strap bow (no range), nose plate depth, wheel diameter",
+          "cross strap 1 bend 3: tube, strap bow (no range), nose plate depth, wheel diameter, tire width, width",
+          "cross strap 1 end 2: tube, tire width, width, nose plate depth, wheel diameter",
+          "cross strap 2 end 1: tire width, tube, width, nose plate depth, wheel diameter, bend height (no range)",
+          "cross strap 2 bend 1: strap bow (no range), tube, nose plate depth, wheel diameter, tire width, bend height (no range), width",
+          "cross strap 2 bend 2: strap bow (no range), tube, nose plate depth, wheel diameter, bend height (no range)",
+          "cross strap 2 bend 3: strap bow (no range), tube, nose plate depth, wheel diameter, tire width, bend height (no range), width",
+          "cross strap 2 end 2: tire width, tube, width, nose plate depth, wheel diameter, bend height (no range)",
+          "cross strap 3 end 1: tube, tire width, bend height (no range), width, nose plate depth, wheel diameter",
+          "cross strap 3 bend 1: tube, bend height (no range), strap bow (no range), nose plate depth, wheel diameter, tire width, width",
+          "cross strap 3 bend 2: tube, bend height (no range), strap bow (no range), nose plate depth, wheel diameter",
+          "cross strap 3 bend 3: tube, bend height (no range), strap bow (no range), nose plate depth, wheel diameter, tire width, width",
+          "cross strap 3 end 2: tube, tire width, bend height (no range), width, nose plate depth, wheel diameter",
+          "axle end 1: width, nose plate depth, wheel diameter, tire width, tube",
+          "axle end 2: width, nose plate depth, wheel diameter, tire width, tube"
         ],
         "pass": true
       },
@@ -2646,113 +3422,180 @@
         "steps": [
           {
             "step": -4,
+            "skip": [],
             "rule": 5,
-            "what": "the tires' rounded shoulders become one bevel, and a solid tire's beveled edge a hard edge",
-            "triangles": 960,
+            "what": "the tires' shoulders become hard edges, the round left to the normal map",
+            "triangles": 768,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "wheel 1",
-              "wheel 2",
-              "strap"
-            ]
+              "maker's label on cross strap 3",
+              "wheel 1 on wheel 1",
+              "wheel 2 on wheel 2",
+              "strap on strap"
+            ],
+            "markersOn": true
           },
           {
             "step": -3,
-            "rule": 3,
-            "what": "the casters drop from 12 sides to 6",
-            "triangles": 1088,
+            "skip": [],
+            "rule": 5,
+            "what": "the tires' shoulders lose a step: a pneumatic tire's two pieces become one bevel, a solid tire's bevel a hard edge",
+            "triangles": 896,
             "inRange": true,
-            "changes": false,
+            "under": false,
+            "over": false,
+            "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "wheel 1",
-              "wheel 2",
-              "strap"
-            ]
+              "maker's label on cross strap 3",
+              "wheel 1 on wheel 1",
+              "wheel 2 on wheel 2",
+              "strap on strap"
+            ],
+            "markersOn": true
           },
           {
             "step": -2,
+            "skip": [],
             "rule": 2,
-            "what": "the cross straps' bow and the wheel guards' arc drop the rings between their ends and middle",
-            "triangles": 1088,
+            "what": "the cross straps' bow and the wheel guards' arc drop the rings between their ends and middle, and each bend of the rails and handle goes to one piece",
+            "triangles": 1024,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "wheel 1",
-              "wheel 2",
-              "strap"
-            ]
+              "maker's label on cross strap 3",
+              "wheel 1 on wheel 1",
+              "wheel 2 on wheel 2",
+              "strap on strap"
+            ],
+            "markersOn": true
           },
           {
             "step": -1,
+            "skip": [],
             "rule": 1,
-            "what": "the tire valves and the strap's ratchet move into the texture, keeping their names",
-            "triangles": 1168,
+            "what": "the appliance strap's ratchet moves into the texture, printed over the strap (the tire valves are printed already, as the recipe says)",
+            "triangles": 1144,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "wheel 1",
-              "wheel 2",
-              "strap"
-            ]
+              "maker's label on cross strap 3",
+              "wheel 1 on wheel 1",
+              "wheel 2 on wheel 2",
+              "strap on strap"
+            ],
+            "markersOn": true
           },
           {
             "step": 0,
+            "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 1216,
+            "triangles": 1168,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "maker's label on cross strap 3",
+              "wheel 1 on wheel 1",
+              "wheel 2 on wheel 2"
+            ],
+            "markersOn": true
           },
           {
             "step": 1,
+            "skip": [],
             "rule": 6,
-            "what": "the wheels get the class's top count of sides",
-            "triangles": 1536,
+            "what": "the wheels and casters get the class's top count of sides",
+            "triangles": 1488,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "maker's label on cross strap 3",
+              "wheel 1 on wheel 1",
+              "wheel 2 on wheel 2"
+            ],
+            "markersOn": true
           },
           {
             "step": 2,
-            "rule": 2,
-            "what": "the rails' and handle's bends curve round twice the tube's thickness, up to three pieces each",
-            "triangles": 1704,
+            "skip": [],
+            "rule": 5,
+            "what": "the pneumatic tires' shoulders get four pieces",
+            "triangles": 1872,
             "inRange": true,
+            "under": false,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
-            "markers": []
+            "markers": [
+              "maker's label on cross strap 3",
+              "wheel 1 on wheel 1",
+              "wheel 2 on wheel 2"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 3,
+            "skip": [],
+            "rule": 2,
+            "what": "each bend of the rails and handle, and each cross strap's bow, gets a ring each side of its middle",
+            "triangles": 2016,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "maker's label on cross strap 3",
+              "wheel 1 on wheel 1",
+              "wheel 2 on wheel 2"
+            ],
+            "markersOn": true
           }
         ],
         "range": [
           500,
           3000
         ],
-        "inRange": 6,
-        "lowest": 960,
-        "highest": 1704,
-        "asBuilt": 1216,
+        "inRange": 8,
+        "under": 0,
+        "over": 0,
+        "skipped": [],
+        "lowest": 768,
+        "highest": 2016,
+        "asBuilt": 1168,
         "order": true,
         "pass": true
       }
@@ -2770,7 +3613,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 1016,
+      "triangles": 836,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -2785,8 +3628,7 @@
           "axle",
           "wheel 1",
           "wheel 2",
-          "wheel guard 1",
-          "wheel guard 2"
+          "maker's label"
         ],
         "unknown": [],
         "linkedOnly": [],
@@ -2794,7 +3636,7 @@
         "pass": true
       },
       "layout": {
-        "both": 11467,
+        "both": 10894,
         "onlyWhole": 0,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
@@ -2812,7 +3654,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 1016,
+      "triangles": 836,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -2827,8 +3669,7 @@
           "axle",
           "wheel 1",
           "wheel 2",
-          "wheel guard 1",
-          "wheel guard 2"
+          "maker's label"
         ],
         "unknown": [],
         "linkedOnly": [],
@@ -2836,7 +3677,7 @@
         "pass": true
       },
       "layout": {
-        "both": 11467,
+        "both": 10894,
         "onlyWhole": 0,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
@@ -2854,7 +3695,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 1400,
+      "triangles": 1224,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -2869,11 +3710,10 @@
           "axle",
           "wheel 1",
           "wheel 2",
-          "wheel guard 1",
-          "wheel guard 2",
           "caster bar",
           "caster 1",
-          "caster 2"
+          "caster 2",
+          "maker's label"
         ],
         "unknown": [],
         "linkedOnly": [],
@@ -2881,7 +3721,7 @@
         "pass": true
       },
       "layout": {
-        "both": 11917,
+        "both": 11641,
         "onlyWhole": 0,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
@@ -2899,7 +3739,7 @@
         "texture": 2048,
         "judgedAt": 3
       },
-      "triangles": 1288,
+      "triangles": 1180,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -2913,11 +3753,10 @@
           "axle",
           "wheel 1",
           "wheel 2",
-          "wheel guard 1",
-          "wheel guard 2",
           "strap",
           "stair glide 1",
-          "stair glide 2"
+          "stair glide 2",
+          "maker's label"
         ],
         "unknown": [],
         "linkedOnly": [],
@@ -2925,7 +3764,7 @@
         "pass": true
       },
       "layout": {
-        "both": 10109,
+        "both": 9536,
         "onlyWhole": 0,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
@@ -2943,7 +3782,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 944,
+      "triangles": 824,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -2958,8 +3797,7 @@
           "axle",
           "wheel 1",
           "wheel 2",
-          "wheel guard 1",
-          "wheel guard 2"
+          "maker's label"
         ],
         "unknown": [],
         "linkedOnly": [],
@@ -2967,7 +3805,7 @@
         "pass": true
       },
       "layout": {
-        "both": 11467,
+        "both": 10894,
         "onlyWhole": 0,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
@@ -2985,7 +3823,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 944,
+      "triangles": 824,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -3000,8 +3838,7 @@
           "axle",
           "wheel 1",
           "wheel 2",
-          "wheel guard 1",
-          "wheel guard 2"
+          "maker's label"
         ],
         "unknown": [],
         "linkedOnly": [],
@@ -3009,7 +3846,7 @@
         "pass": true
       },
       "layout": {
-        "both": 11467,
+        "both": 10894,
         "onlyWhole": 0,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
@@ -3027,7 +3864,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 1328,
+      "triangles": 1212,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -3042,11 +3879,10 @@
           "axle",
           "wheel 1",
           "wheel 2",
-          "wheel guard 1",
-          "wheel guard 2",
           "caster bar",
           "caster 1",
-          "caster 2"
+          "caster 2",
+          "maker's label"
         ],
         "unknown": [],
         "linkedOnly": [],
@@ -3054,7 +3890,7 @@
         "pass": true
       },
       "layout": {
-        "both": 11917,
+        "both": 11641,
         "onlyWhole": 0,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
@@ -3072,7 +3908,7 @@
         "texture": 2048,
         "judgedAt": 3
       },
-      "triangles": 1216,
+      "triangles": 1168,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -3086,11 +3922,10 @@
           "axle",
           "wheel 1",
           "wheel 2",
-          "wheel guard 1",
-          "wheel guard 2",
           "strap",
           "stair glide 1",
-          "stair glide 2"
+          "stair glide 2",
+          "maker's label"
         ],
         "unknown": [],
         "linkedOnly": [],
@@ -3098,7 +3933,7 @@
         "pass": true
       },
       "layout": {
-        "both": 10109,
+        "both": 9536,
         "onlyWhole": 0,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
@@ -3107,14 +3942,69 @@
     }
   ],
   "ranges": {
-    "tested": 256,
-    "broken": 196,
+    "tested": 128,
+    "broken": 64,
     "examples": [
       {
         "picks": {
           "height": 1100,
           "width": 450,
-          "depth": 330,
+          "nose plate width": 270,
+          "nose plate depth": 100,
+          "wheel diameter": 150,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1530,
+          "width": 450,
+          "nose plate width": 270,
+          "nose plate depth": 100,
+          "wheel diameter": 150,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1100,
+          "width": 620,
+          "nose plate width": 372,
+          "nose plate depth": 100,
+          "wheel diameter": 150,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1530,
+          "width": 620,
+          "nose plate width": 372,
+          "nose plate depth": 100,
+          "wheel diameter": 150,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1100,
+          "width": 450,
           "nose plate width": 450,
           "nose plate depth": 100,
           "wheel diameter": 150,
@@ -3122,14 +4012,13 @@
           "tube": 19
         },
         "problems": [
-          "no room for the wheels outside rails set at the nose plate's edges"
+          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
         ]
       },
       {
         "picks": {
           "height": 1530,
           "width": 450,
-          "depth": 330,
           "nose plate width": 450,
           "nose plate depth": 100,
           "wheel diameter": 150,
@@ -3137,14 +4026,13 @@
           "tube": 19
         },
         "problems": [
-          "no room for the wheels outside rails set at the nose plate's edges"
+          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
         ]
       },
       {
         "picks": {
           "height": 1100,
           "width": 620,
-          "depth": 330,
           "nose plate width": 620,
           "nose plate depth": 100,
           "wheel diameter": 150,
@@ -3152,14 +4040,13 @@
           "tube": 19
         },
         "problems": [
-          "no room for the wheels outside rails set at the nose plate's edges"
+          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
         ]
       },
       {
         "picks": {
           "height": 1530,
           "width": 620,
-          "depth": 330,
           "nose plate width": 620,
           "nose plate depth": 100,
           "wheel diameter": 150,
@@ -3167,134 +4054,69 @@
           "tube": 19
         },
         "problems": [
-          "no room for the wheels outside rails set at the nose plate's edges"
+          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
         ]
       },
       {
         "picks": {
           "height": 1100,
           "width": 450,
-          "depth": 560,
-          "nose plate width": 450,
-          "nose plate depth": 100,
-          "wheel diameter": 150,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "no room for the wheels outside rails set at the nose plate's edges"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1530,
-          "width": 450,
-          "depth": 560,
-          "nose plate width": 450,
-          "nose plate depth": 100,
-          "wheel diameter": 150,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "no room for the wheels outside rails set at the nose plate's edges"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1100,
-          "width": 620,
-          "depth": 560,
-          "nose plate width": 620,
-          "nose plate depth": 100,
-          "wheel diameter": 150,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "no room for the wheels outside rails set at the nose plate's edges"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1530,
-          "width": 620,
-          "depth": 560,
-          "nose plate width": 620,
-          "nose plate depth": 100,
-          "wheel diameter": 150,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "no room for the wheels outside rails set at the nose plate's edges"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1100,
-          "width": 450,
-          "depth": 330,
-          "nose plate width": 300,
+          "nose plate width": 270,
           "nose plate depth": 230,
           "wheel diameter": 150,
           "tire width": 41,
           "tube": 19
         },
         "problems": [
-          "the wheels, behind the nose plate, reach 50 mm past the depth"
+          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
         ]
       },
       {
         "picks": {
           "height": 1530,
           "width": 450,
-          "depth": 330,
-          "nose plate width": 300,
+          "nose plate width": 270,
           "nose plate depth": 230,
           "wheel diameter": 150,
           "tire width": 41,
           "tube": 19
         },
         "problems": [
-          "the wheels, behind the nose plate, reach 50 mm past the depth"
+          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
         ]
       },
       {
         "picks": {
           "height": 1100,
           "width": 620,
-          "depth": 330,
-          "nose plate width": 300,
+          "nose plate width": 372,
           "nose plate depth": 230,
           "wheel diameter": 150,
           "tire width": 41,
           "tube": 19
         },
         "problems": [
-          "the wheels, behind the nose plate, reach 50 mm past the depth"
+          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
         ]
       },
       {
         "picks": {
           "height": 1530,
           "width": 620,
-          "depth": 330,
-          "nose plate width": 300,
+          "nose plate width": 372,
           "nose plate depth": 230,
           "wheel diameter": 150,
           "tire width": 41,
           "tube": 19
         },
         "problems": [
-          "the wheels, behind the nose plate, reach 50 mm past the depth"
+          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
         ]
       },
       {
         "picks": {
           "height": 1100,
           "width": 450,
-          "depth": 330,
           "nose plate width": 450,
           "nose plate depth": 230,
           "wheel diameter": 150,
@@ -3302,15 +4124,13 @@
           "tube": 19
         },
         "problems": [
-          "the wheels, behind the nose plate, reach 50 mm past the depth",
-          "no room for the wheels outside rails set at the nose plate's edges"
+          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
         ]
       },
       {
         "picks": {
           "height": 1530,
           "width": 450,
-          "depth": 330,
           "nose plate width": 450,
           "nose plate depth": 230,
           "wheel diameter": 150,
@@ -3318,15 +4138,13 @@
           "tube": 19
         },
         "problems": [
-          "the wheels, behind the nose plate, reach 50 mm past the depth",
-          "no room for the wheels outside rails set at the nose plate's edges"
+          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
         ]
       },
       {
         "picks": {
           "height": 1100,
           "width": 620,
-          "depth": 330,
           "nose plate width": 620,
           "nose plate depth": 230,
           "wheel diameter": 150,
@@ -3334,15 +4152,13 @@
           "tube": 19
         },
         "problems": [
-          "the wheels, behind the nose plate, reach 50 mm past the depth",
-          "no room for the wheels outside rails set at the nose plate's edges"
+          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
         ]
       },
       {
         "picks": {
           "height": 1530,
           "width": 620,
-          "depth": 330,
           "nose plate width": 620,
           "nose plate depth": 230,
           "wheel diameter": 150,
@@ -3350,376 +4166,343 @@
           "tube": 19
         },
         "problems": [
-          "the wheels, behind the nose plate, reach 50 mm past the depth",
-          "no room for the wheels outside rails set at the nose plate's edges"
+          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
         ]
       },
       {
         "picks": {
           "height": 1100,
           "width": 450,
-          "depth": 560,
+          "nose plate width": 270,
+          "nose plate depth": 100,
+          "wheel diameter": 150,
+          "tire width": 89,
+          "tube": 19
+        },
+        "problems": [
+          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1530,
+          "width": 450,
+          "nose plate width": 270,
+          "nose plate depth": 100,
+          "wheel diameter": 150,
+          "tire width": 89,
+          "tube": 19
+        },
+        "problems": [
+          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1100,
+          "width": 620,
+          "nose plate width": 372,
+          "nose plate depth": 100,
+          "wheel diameter": 150,
+          "tire width": 89,
+          "tube": 19
+        },
+        "problems": [
+          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1530,
+          "width": 620,
+          "nose plate width": 372,
+          "nose plate depth": 100,
+          "wheel diameter": 150,
+          "tire width": 89,
+          "tube": 19
+        },
+        "problems": [
+          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1100,
+          "width": 450,
+          "nose plate width": 450,
+          "nose plate depth": 100,
+          "wheel diameter": 150,
+          "tire width": 89,
+          "tube": 19
+        },
+        "problems": [
+          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1530,
+          "width": 450,
+          "nose plate width": 450,
+          "nose plate depth": 100,
+          "wheel diameter": 150,
+          "tire width": 89,
+          "tube": 19
+        },
+        "problems": [
+          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1100,
+          "width": 620,
+          "nose plate width": 620,
+          "nose plate depth": 100,
+          "wheel diameter": 150,
+          "tire width": 89,
+          "tube": 19
+        },
+        "problems": [
+          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1530,
+          "width": 620,
+          "nose plate width": 620,
+          "nose plate depth": 100,
+          "wheel diameter": 150,
+          "tire width": 89,
+          "tube": 19
+        },
+        "problems": [
+          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1100,
+          "width": 450,
+          "nose plate width": 270,
+          "nose plate depth": 230,
+          "wheel diameter": 150,
+          "tire width": 89,
+          "tube": 19
+        },
+        "problems": [
+          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1530,
+          "width": 450,
+          "nose plate width": 270,
+          "nose plate depth": 230,
+          "wheel diameter": 150,
+          "tire width": 89,
+          "tube": 19
+        },
+        "problems": [
+          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1100,
+          "width": 620,
+          "nose plate width": 372,
+          "nose plate depth": 230,
+          "wheel diameter": 150,
+          "tire width": 89,
+          "tube": 19
+        },
+        "problems": [
+          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1530,
+          "width": 620,
+          "nose plate width": 372,
+          "nose plate depth": 230,
+          "wheel diameter": 150,
+          "tire width": 89,
+          "tube": 19
+        },
+        "problems": [
+          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1100,
+          "width": 450,
           "nose plate width": 450,
           "nose plate depth": 230,
           "wheel diameter": 150,
-          "tire width": 41,
+          "tire width": 89,
           "tube": 19
         },
         "problems": [
-          "no room for the wheels outside rails set at the nose plate's edges"
+          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
         ]
       },
       {
         "picks": {
           "height": 1530,
           "width": 450,
-          "depth": 560,
           "nose plate width": 450,
           "nose plate depth": 230,
           "wheel diameter": 150,
-          "tire width": 41,
+          "tire width": 89,
           "tube": 19
         },
         "problems": [
-          "no room for the wheels outside rails set at the nose plate's edges"
+          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
         ]
       },
       {
         "picks": {
           "height": 1100,
           "width": 620,
-          "depth": 560,
           "nose plate width": 620,
           "nose plate depth": 230,
           "wheel diameter": 150,
-          "tire width": 41,
+          "tire width": 89,
           "tube": 19
         },
         "problems": [
-          "no room for the wheels outside rails set at the nose plate's edges"
+          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
         ]
       },
       {
         "picks": {
           "height": 1530,
           "width": 620,
-          "depth": 560,
           "nose plate width": 620,
           "nose plate depth": 230,
           "wheel diameter": 150,
-          "tire width": 41,
+          "tire width": 89,
           "tube": 19
         },
         "problems": [
-          "no room for the wheels outside rails set at the nose plate's edges"
+          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
         ]
       },
       {
         "picks": {
           "height": 1100,
           "width": 450,
-          "depth": 330,
-          "nose plate width": 300,
+          "nose plate width": 270,
           "nose plate depth": 100,
-          "wheel diameter": 305,
+          "wheel diameter": 150,
           "tire width": 41,
-          "tube": 19
+          "tube": 32
         },
         "problems": [
-          "the wheels, behind the nose plate, reach 75 mm past the depth"
+          "lying back, the shared casters stand 94 mm too tall for the rails to lie level: the wheels are too small"
         ]
       },
       {
         "picks": {
           "height": 1530,
           "width": 450,
-          "depth": 330,
-          "nose plate width": 300,
+          "nose plate width": 270,
           "nose plate depth": 100,
-          "wheel diameter": 305,
+          "wheel diameter": 150,
           "tire width": 41,
-          "tube": 19
+          "tube": 32
         },
         "problems": [
-          "the wheels, behind the nose plate, reach 75 mm past the depth"
+          "lying back, the shared casters stand 94 mm too tall for the rails to lie level: the wheels are too small"
         ]
       },
       {
         "picks": {
           "height": 1100,
           "width": 620,
-          "depth": 330,
-          "nose plate width": 300,
+          "nose plate width": 372,
           "nose plate depth": 100,
-          "wheel diameter": 305,
+          "wheel diameter": 150,
           "tire width": 41,
-          "tube": 19
+          "tube": 32
         },
         "problems": [
-          "the wheels, behind the nose plate, reach 75 mm past the depth"
+          "lying back, the shared casters stand 94 mm too tall for the rails to lie level: the wheels are too small"
         ]
       },
       {
         "picks": {
           "height": 1530,
           "width": 620,
-          "depth": 330,
-          "nose plate width": 300,
+          "nose plate width": 372,
           "nose plate depth": 100,
-          "wheel diameter": 305,
+          "wheel diameter": 150,
           "tire width": 41,
-          "tube": 19
+          "tube": 32
         },
         "problems": [
-          "the wheels, behind the nose plate, reach 75 mm past the depth"
+          "lying back, the shared casters stand 94 mm too tall for the rails to lie level: the wheels are too small"
         ]
       },
       {
         "picks": {
           "height": 1100,
           "width": 450,
-          "depth": 330,
           "nose plate width": 450,
           "nose plate depth": 100,
-          "wheel diameter": 305,
+          "wheel diameter": 150,
           "tire width": 41,
-          "tube": 19
+          "tube": 32
         },
         "problems": [
-          "the wheels, behind the nose plate, reach 75 mm past the depth",
-          "no room for the wheels outside rails set at the nose plate's edges"
+          "lying back, the shared casters stand 94 mm too tall for the rails to lie level: the wheels are too small"
         ]
       },
       {
         "picks": {
           "height": 1530,
           "width": 450,
-          "depth": 330,
           "nose plate width": 450,
           "nose plate depth": 100,
-          "wheel diameter": 305,
+          "wheel diameter": 150,
           "tire width": 41,
-          "tube": 19
+          "tube": 32
         },
         "problems": [
-          "the wheels, behind the nose plate, reach 75 mm past the depth",
-          "no room for the wheels outside rails set at the nose plate's edges"
+          "lying back, the shared casters stand 94 mm too tall for the rails to lie level: the wheels are too small"
         ]
       },
       {
         "picks": {
           "height": 1100,
           "width": 620,
-          "depth": 330,
           "nose plate width": 620,
           "nose plate depth": 100,
-          "wheel diameter": 305,
+          "wheel diameter": 150,
           "tire width": 41,
-          "tube": 19
+          "tube": 32
         },
         "problems": [
-          "the wheels, behind the nose plate, reach 75 mm past the depth",
-          "no room for the wheels outside rails set at the nose plate's edges"
+          "lying back, the shared casters stand 94 mm too tall for the rails to lie level: the wheels are too small"
         ]
       },
       {
         "picks": {
           "height": 1530,
           "width": 620,
-          "depth": 330,
           "nose plate width": 620,
           "nose plate depth": 100,
-          "wheel diameter": 305,
+          "wheel diameter": 150,
           "tire width": 41,
-          "tube": 19
+          "tube": 32
         },
         "problems": [
-          "the wheels, behind the nose plate, reach 75 mm past the depth",
-          "no room for the wheels outside rails set at the nose plate's edges"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1100,
-          "width": 450,
-          "depth": 560,
-          "nose plate width": 450,
-          "nose plate depth": 100,
-          "wheel diameter": 305,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "no room for the wheels outside rails set at the nose plate's edges"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1530,
-          "width": 450,
-          "depth": 560,
-          "nose plate width": 450,
-          "nose plate depth": 100,
-          "wheel diameter": 305,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "no room for the wheels outside rails set at the nose plate's edges"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1100,
-          "width": 620,
-          "depth": 560,
-          "nose plate width": 620,
-          "nose plate depth": 100,
-          "wheel diameter": 305,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "no room for the wheels outside rails set at the nose plate's edges"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1530,
-          "width": 620,
-          "depth": 560,
-          "nose plate width": 620,
-          "nose plate depth": 100,
-          "wheel diameter": 305,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "no room for the wheels outside rails set at the nose plate's edges"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1100,
-          "width": 450,
-          "depth": 330,
-          "nose plate width": 300,
-          "nose plate depth": 230,
-          "wheel diameter": 305,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "the wheels, behind the nose plate, reach 205 mm past the depth"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1530,
-          "width": 450,
-          "depth": 330,
-          "nose plate width": 300,
-          "nose plate depth": 230,
-          "wheel diameter": 305,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "the wheels, behind the nose plate, reach 205 mm past the depth"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1100,
-          "width": 620,
-          "depth": 330,
-          "nose plate width": 300,
-          "nose plate depth": 230,
-          "wheel diameter": 305,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "the wheels, behind the nose plate, reach 205 mm past the depth"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1530,
-          "width": 620,
-          "depth": 330,
-          "nose plate width": 300,
-          "nose plate depth": 230,
-          "wheel diameter": 305,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "the wheels, behind the nose plate, reach 205 mm past the depth"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1100,
-          "width": 450,
-          "depth": 330,
-          "nose plate width": 450,
-          "nose plate depth": 230,
-          "wheel diameter": 305,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "the wheels, behind the nose plate, reach 205 mm past the depth",
-          "no room for the wheels outside rails set at the nose plate's edges"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1530,
-          "width": 450,
-          "depth": 330,
-          "nose plate width": 450,
-          "nose plate depth": 230,
-          "wheel diameter": 305,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "the wheels, behind the nose plate, reach 205 mm past the depth",
-          "no room for the wheels outside rails set at the nose plate's edges"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1100,
-          "width": 620,
-          "depth": 330,
-          "nose plate width": 620,
-          "nose plate depth": 230,
-          "wheel diameter": 305,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "the wheels, behind the nose plate, reach 205 mm past the depth",
-          "no room for the wheels outside rails set at the nose plate's edges"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1530,
-          "width": 620,
-          "depth": 330,
-          "nose plate width": 620,
-          "nose plate depth": 230,
-          "wheel diameter": 305,
-          "tire width": 41,
-          "tube": 19
-        },
-        "problems": [
-          "the wheels, behind the nose plate, reach 205 mm past the depth",
-          "no room for the wheels outside rails set at the nose plate's edges"
+          "lying back, the shared casters stand 94 mm too tall for the rails to lie level: the wheels are too small"
         ]
       }
     ]
@@ -3732,15 +4515,15 @@
       "models": 4
     },
     "ends": {
-      "models": 16
+      "models": 14
     },
     "near": {
-      "pixelsTall": 666.8,
+      "pixelsTall": 657.3,
       "distance": 2,
       "judgedAt": 2
     },
     "far": {
-      "pixelsTall": 133.3,
+      "pixelsTall": 131.4,
       "distance": 10,
       "judgedAt": 2
     }
