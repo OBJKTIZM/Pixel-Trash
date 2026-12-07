@@ -1,0 +1,63 @@
+// The About panel of an object made by the spec-weight experiment (js/experiments.js): what it is, the
+// numbers the experiment measured, how the owner rated it on the experiment's sheets, the builder's own
+// notes (bare level), and links to the same object at the other levels, the library's own version with its
+// full spec among them. These objects have no variants, shape or texture to choose, so this and Export are
+// their only panels.
+import { objectById, objects, slug, escapeHtml } from './catalog.js';
+import { fileName } from './experiments.js';
+
+const LEVEL_WORDS = {
+  bare: 'Built from one paragraph and nothing else: no card, no spec, no rules.',
+  card: 'The owner\'s Trailer Park Simulator piece, built from a short card of 60 to 100 words and the pack\'s shared rules.',
+};
+const RATING_WORDS = { charm: 'Charm', reads: 'Reads as the object' };
+
+// What the panel shows for an object, and fillNotes after it, which adds the builder's notes once they arrive
+export function aboutHtml(object) {
+  const { experiment: made } = object, { result } = made;
+  const [wide, tall, deep] = result.sizeMm || [];
+  const textures = (result.textures || []).map(texture => `${texture.size?.[0]} px`).join(', ') || '—';
+  const rows = [
+    ['Level', escapeHtml(made.levelName)],
+    ['Triangles', `${result.triangles}${result.class ? ` <small class="faint">${escapeHtml(result.class)} class</small>` : ''}`],
+    ['Size', wide ? `${wide} × ${tall} × ${deep} mm` : '—'],
+    ['Textures', textures],
+    ['Parts', `${result.meshes ?? '—'} ${result.meshes === 1 ? 'mesh' : 'meshes'} · ${result.draws ?? '—'} ${result.draws === 1 ? 'draw' : 'draws'}`],
+    ['Made from', made.level === 'card' ? escapeHtml(result.from || 'the pack') : 'the bare prompt'],
+  ];
+  const rated = Object.entries(made.rating).filter(([, value]) => typeof value === 'number');
+  const rating = rated.length
+    ? rated.map(([key, value]) => `<dt>${escapeHtml(RATING_WORDS[key] || key)}</dt><dd>${value} of 5</dd>`).join('')
+    : '<dt>Rating</dt><dd class="faint">Not rated yet</dd>';
+
+  const others = [...siblings(object)];
+  return `<div class="about">
+    <p class="note about-what">${escapeHtml(LEVEL_WORDS[made.level] || '')} Part of the spec-weight experiment (<code>experiments/spec-weight/</code>), read from its files.</p>
+    <dl class="facts">${rows.map(([name, value]) => `<dt>${name}</dt><dd>${value}</dd>`).join('')}</dl>
+    <div class="section-head">Your rating</div>
+    <dl class="facts">${rating}</dl>
+    ${made.level === 'bare' ? '<div class="section-head">The builder\'s notes</div><p class="note about-notes" data-about-notes>Loading…</p>' : ''}
+    <div class="section-head">The same object</div>
+    <div class="about-links">${others.map(other => `<button class="text-link" data-open-object="${other.id}">${escapeHtml(other.label)}</button>`).join('') || '<span class="faint">Nothing else yet</span>'}</div>
+  </div>`;
+}
+
+// The object at its other levels: the library's own (full spec), and the experiment's other models of it
+function* siblings(object) {
+  const { experiment: made } = object;
+  const own = objectById(slug(made.name));
+  if (own && !own.experiment) yield { id: own.id, label: `${own.name} · the library's, ${own.started ? 'full spec' : 'no spec yet'}` };
+  for (const other of objects) {
+    if (other.experiment && other !== object && other.experiment.name === made.name) yield { id: other.id, label: `${other.name} · ${other.experiment.levelName.toLowerCase()}` };
+  }
+}
+
+// The builder's own notes for a bare model, from its folder
+export async function fillNotes(object, within) {
+  const box = within?.querySelector('[data-about-notes]');
+  if (!box || object.experiment.level !== 'bare') return;
+  const text = await fetch(new URL(`experiments/spec-weight/bare/${fileName(object.experiment.name)}/notes.md`, document.baseURI), { cache: 'no-store' })
+    .then(answer => (answer.ok ? answer.text() : ''))
+    .catch(() => '');
+  box.textContent = text.trim() || 'No notes.';
+}

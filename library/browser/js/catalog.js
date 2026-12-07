@@ -2,6 +2,7 @@
 // which build.py writes from docs/objects.md.
 import data from './catalog-data.js';
 import { specs } from './specs-data.js';
+import { loadExperiment } from './experiments.js';
 
 export const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
 export const capitalize = s => (s ? s[0].toUpperCase() + s.slice(1) : s);
@@ -73,6 +74,25 @@ export const groups = data.groups.map(source => {
   });
   return group;
 });
+
+// The spec-weight experiment's models, when the server shows them (js/experiments.js): a group of their own,
+// a category for each level, so the library's own objects and its data stay as they are.
+const experiment = await loadExperiment();
+if (experiment) {
+  const group = { id: 'experiments', name: 'Experiments', categories: [], experiment: true };
+  group.categories = experiment.levels.map(level => {
+    const category = { id: slug(level.name), name: level.name, group, objects: [] };
+    category.objects = level.objects.map(made => {
+      const plainName = `${made.name} (${level.short})`;
+      return {
+        id: slug(plainName), name: capitalize(plainName), plainName, category, group, also: [], started: false,
+        experiment: { ...made, level: level.key, levelName: level.name, short: level.short },
+      };
+    });
+    return category;
+  });
+  groups.push(group);
+}
 
 export const categories = groups.flatMap(group => group.categories);
 export const objects = categories.flatMap(category => category.objects);

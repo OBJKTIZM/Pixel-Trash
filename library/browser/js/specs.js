@@ -2,8 +2,9 @@
 import { specs } from './specs-data.js';
 import { template } from './spec-template.js';
 import { state } from './state.js';
+import { modelOnlySpec } from './experiments.js';
 
-export const specOf = object => specs[object.id] || template;
+export const specOf = object => specs[object.id] || (object.experiment ? modelOnlySpec(object) : template);
 
 // The three ways one object varies. "list" is where the spec keeps the choices.
 export const AXES = [

@@ -239,6 +239,7 @@ function probeNotes(probe, spec, state) {
 // "shape" is what was changed in the Shape panel, if anything. A probe comes first; a test model fills in
 // where the probe doesn't build the version.
 export async function modelFor(object, version = state.version, shape = null) {
+  if (object.experiment) return experimentModel(object);
   const probe = await probeOf(object);
   const fromProbe = probe ? probeModel(probe, object, version, shape) : null;
   if (fromProbe?.source) return fromProbe;
@@ -247,6 +248,15 @@ export async function modelFor(object, version = state.version, shape = null) {
   const url = tests?.[nameOf(specOf(object).damage?.[version.damage])];
   if (url) return { source: url, notes: ['Test model'] };
   return { missing: fromProbe?.missing || (tests ? 'No test model for this version' : 'No picture yet') };
+}
+
+// An experiment's model (js/experiments.js): its own file, as the experiment made it
+function experimentModel({ experiment }) {
+  const { result } = experiment, [wide, tall, deep] = result.sizeMm || [];
+  return {
+    source: experiment.url,
+    notes: [`${experiment.levelName} model, from the spec-weight experiment`, ...(wide ? [`${result.triangles} triangles · ${wide} × ${tall} × ${deep} mm`] : [])],
+  };
 }
 
 // The viewer (js/viewer.js), loaded the first time there is a model to show, since three.js is big.

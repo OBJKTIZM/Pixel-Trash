@@ -117,6 +117,15 @@ The plus, the name (or Enter) opens the object over the whole window. The ✕, t
 
 - **Text sizes.** Five on the peek and the full page, named at the top of `app.css`: the title, the tabs (22), a heading inside a panel (16), anything you read or press (14) and small text (12). The one exception is a name on a small gallery tile (10), which would not fit at 12.
 
+### Experiment models (2026-12-07, the owner's ask)
+
+The spec-weight experiment (`experiments/spec-weight/`) built each object at three levels. The full-spec level is the library's own object, already here. The other two show as objects of their own, so the owner can review and keep track of them beside it:
+
+- **Where.** A group, *Experiments*, with a category for each level (*Bare prompt*, *Pack card*), 16 objects each, named *Paint can (bare)* and *Paint can (card)*. Search finds all three paint cans.
+- **Read-only, local only.** `serve.mjs` serves `experiments/` read-only, and `js/experiments.js` reads the experiment's `results/*.json`, `sheets/ratings.json` and `models/<level>/*.glb`. Nothing is copied, so a rerun of the experiment's `shoot.mjs` shows on the next reload. The group only appears where those files are: from a plain server, or a clone without the (git-ignored) models, nothing shows. `docs/objects.md`, the catalog data and the saved thumbnails are untouched, and `thumbnails.mjs` skips them.
+- **Panels.** They have no variants, shape or texture to choose, so they have two: *About* (level, triangles, size, textures, the owner's ratings from the sheets, the builder's notes for the bare level, and links to the same object at the other levels, the library's own among them) and *Export* (the experiment's own GLB, as it is). Their pictures are drawn on the fly like any other, so all three levels are lit and framed the same way.
+- **Code.** `js/experiments.js` (load, and the stand-in for a spec), `js/about.js` (the About panel), plus short hooks in `catalog.js` (the group, added after a top-level `await`), `specs.js`, `models.js`, `export.js`, `object.js` and `full-page.js`.
+
 ### Objects with and without a spec
 
 - An object with a spec file shows that spec, read from the file by `build.py`, and has a dot on its picture (so far only the drink can).

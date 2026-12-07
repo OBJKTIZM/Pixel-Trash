@@ -2403,3 +2403,11 @@ a {
 .focused :is(.slider, .choice-row, .facts.fixed-sizes > *):not(.for-part):not(.budget):not(.step-slider):hover {
   opacity: 1;
 }
+
+/* An object the spec-weight experiment made (js/about.js): its About panel */
+.about { display: grid; gap: 10px; padding-bottom: 24px; }
+.about .facts { margin: 0; }
+.about-links { display: grid; gap: 6px; justify-items: start; }
+.about-links .text-link { text-align: left; }
+.about-notes { white-space: pre-wrap; }
+.about code { font-size: 12px; }

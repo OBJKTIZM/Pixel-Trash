@@ -5,7 +5,7 @@
 // texture and the export, as on the full page. The sliders on the picture open and fold that area. Everything else is on the full page, which the name
 // or the plus at the far right opens; the plus turns into its ✕. Its width, and the lower area's height,
 // can be dragged (js/panels.js).
-import { escapeHtml } from './catalog.js';
+import { escapeHtml, objectById } from './catalog.js';
 import { state, el, searching } from './state.js';
 import { mod, glide, reducedMotion, SLIDE } from './util.js';
 import { AXES, specOf, damageGone } from './specs.js';
@@ -19,6 +19,7 @@ import { fillTexture, onTextureClick } from './texture.js';
 import { orderSections } from './sections.js';
 import { back, writeAddress, enterObjectStep } from './route.js';
 import { pictureHtml, showPicture } from './picture.js';
+import { aboutHtml, fillNotes } from './about.js';
 
 const peek = el.peek, view = el.gallery;
 peek.inert = true;   // closed until an object opens
@@ -156,12 +157,13 @@ function peekHtml(object) {
     <div class="title-row peek-top"><div><h2 class="object-name" data-open-full title="${name}">${name}</h2></div><button class="icon-button open-full" data-open-full aria-label="Open the full page" title="Open">${ICON_OPEN}</button></div>
     <div class="peek-picture">${pictureHtml({ lowerTools: true })}</div>
     <div class="peek-lower">
-      <div class="lower-views" role="tablist" aria-label="Under the picture">${LOWER_VIEWS.map(([key, title]) =>
+      <div class="lower-views" role="tablist" aria-label="Under the picture">${lowerViewsOf(object).map(([key, title]) =>
         `<button role="tab" data-lower-view="${key}">${title}</button>`).join('')}</div>
       <div class="peek-versions lower-pane" role="tabpanel" data-lower-pane="versions"></div>
       <div class="lower-pane" role="tabpanel" data-lower-pane="shape"></div>
       <div class="lower-pane" role="tabpanel" data-lower-pane="texture"></div>
       <div class="lower-pane" role="tabpanel" data-lower-pane="export"></div>
+      <div class="lower-pane" role="tabpanel" data-lower-pane="about"></div>
     </div>
   </div>`;
 }
@@ -182,7 +184,10 @@ function fillLower() {
   if (view === 'versions') showPeekVersions();
   else if (view === 'shape') fillShape(pane);
   else if (view === 'texture') fillTexture(pane);
-  else if (view === 'export') {
+  else if (view === 'about') {
+    pane.innerHTML = aboutHtml(state.object);
+    fillNotes(state.object, pane);
+  } else if (view === 'export') {
     pane.innerHTML = exportHtml(state.object, specOf(state.object));
     orderSections(pane.querySelector('.export'));
   }
@@ -234,7 +239,13 @@ function foldPeekLower(folded) {
 // corner, 2026-12-06) are lit while the area is open, and open or fold it. The info is on the picture.
 const LOWER_VIEWS = [['versions', 'Versions'], ['shape', 'Shape'], ['texture', 'Texture'], ['export', 'Export']];
 let lowerHandle = null;
-const lowerView = () => (LOWER_VIEWS.some(([key]) => key === keptFor('peek-lower').view) ? keptFor('peek-lower').view : 'versions');
+// An object the experiment made has no versions, shape or texture to choose: About and Export only (js/about.js)
+const EXPERIMENT_VIEWS = [['about', 'About'], ['export', 'Export']];
+export const lowerViewsOf = object => (object?.experiment ? EXPERIMENT_VIEWS : LOWER_VIEWS);
+const lowerView = () => {
+  const views = lowerViewsOf(state.object), kept = keptFor('peek-lower').view;
+  return views.some(([key]) => key === kept) ? kept : views[0][0];
+};
 
 function markLower() {
   const view = lowerView(), open = !peek.classList.contains('lower-folded');
@@ -250,7 +261,7 @@ function markLower() {
 // A part picked on the model, in the peek: the area under the picture opens at Shape, where its controls
 // are brought forward (js/shape.js)
 document.addEventListener('pick-part', ({ detail }) => {
-  if (state.fullOpen || !state.object || detail.part == null) return;
+  if (state.fullOpen || !state.object || state.object.experiment || detail.part == null) return;
   const opening = peek.classList.contains('lower-folded');
   if (lowerView() === 'shape' && !opening) return;
   keep('peek-lower', { view: 'shape' });
@@ -321,6 +332,11 @@ export function fitNames() {
 // ---- Clicks inside an open object, in the peek or on the full page. True if the click was one of these.
 
 export function onObjectClick(e) {
+  const link = e.target.closest('[data-open-object]');   // a link to the same object at another level (js/about.js)
+  if (link) {
+    openObject(objectById(link.dataset.openObject));
+    return true;
+  }
   const tab = e.target.closest('[data-lower-view]');
   if (tab) {
     keep('peek-lower', { view: tab.dataset.lowerView });

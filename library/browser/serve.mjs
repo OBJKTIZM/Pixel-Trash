@@ -5,6 +5,7 @@
 //   /                 this folder
 //   /probes/          field-guide/probes/, as it is: each probe's spec.json and build.js, and their shared code
 //   /probes/index.json  made here, never saved: the probes that have a build.js
+//   /experiments/     experiments/, as it is, read-only: the spec-weight models show in the browser (js/experiments.js)
 //
 // Nothing is cached, so a probe rebuilt by its session shows on the next reload.
 import { createServer } from 'node:http';
@@ -14,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const probes = resolve(here, '../../field-guide/probes');
+const experiments = resolve(here, '../../experiments');
 const port = Number(process.env.PORT) || 8767;
 const TYPES = {
   '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
@@ -43,7 +45,8 @@ createServer(async (request, response) => {
   if (path.split('/').some(part => part.startsWith('.'))) return send(response, 403, 'Not allowed');
   if (path === '/probes/index.json') return send(response, 200, JSON.stringify(await probeList().catch(() => [])), 'application/json');
 
-  const [base, rest] = path.startsWith('/probes/') ? [probes, path.slice('/probes/'.length)] : [here, path.slice(1)];
+  const [base, rest] = path.startsWith('/probes/') ? [probes, path.slice('/probes/'.length)]
+    : path.startsWith('/experiments/') ? [experiments, path.slice('/experiments/'.length)] : [here, path.slice(1)];
   let file = resolve(base, rest || 'index.html');
   if (file !== base && !file.startsWith(base + sep)) return send(response, 403, 'Not allowed');
   try {

@@ -14,6 +14,7 @@ import { addHandle } from './panels.js';
 import { tileFor } from './gallery.js';
 import { matchedObjects, fitQuery } from './results.js';
 import { openObject, onObjectClick, versionsHtml, fitName, ICON_CLOSE, showPeekModel } from './object.js';
+import { aboutHtml, fillNotes } from './about.js';
 import { loadedViewer } from './models.js';
 import { pictureHtml, showPicture } from './picture.js';
 import { pictureTiles } from './tile-pictures.js';
@@ -23,6 +24,9 @@ const page = el.fullPage;
 const part = id => document.getElementById(id);   // the page's frame is built each time it opens
 
 const TABS = [['versions', 'Versions'], ['shape', 'Shape'], ['texture', 'Texture'], ['export', 'Export']];
+const EXPERIMENT_TABS = [['about', 'About'], ['export', 'Export']];   // an object the experiment made (js/about.js)
+const tabsOf = object => (object?.experiment ? EXPERIMENT_TABS : TABS);
+const tabsHtml = object => tabsOf(object).map(([key, name]) => `<button data-tab="${key}"${key === tab ? ' class="on"' : ''}>${name}</button>`).join('');
 
 let tab = 'versions';        // the open tab
 let previewOpen = false;     // the spec preview stays open or folded as the version changes
@@ -185,7 +189,7 @@ export function closeFull(instant) {
 // The frame is built once when the page opens. Stepping to another object fills its parts again, and the
 // small gallery keeps its place, only moving which one is lit.
 function frameHtml() {
-  const tabs = TABS.map(([key, name]) => `<button data-tab="${key}"${key === tab ? ' class="on"' : ''}>${name}</button>`).join('');
+  const tabs = tabsHtml(state.object);
   return `<div class="full-search" id="full-search"></div>
   <div class="title-row" id="full-title"></div>
   <div class="full-close"><nav class="tabs">${tabs}</nav><button class="icon-button close-full" data-close aria-label="Back to the peek">${ICON_CLOSE}</button></div>
@@ -211,6 +215,8 @@ export function renderFull() {
     fitQuery();
   }
   page.classList.toggle('searching', searching());
+  if (!tabsOf(object).some(([key]) => key === tab)) tab = tabsOf(object)[0][0];   // a tab this object doesn't have
+  page.querySelector('.tabs').innerHTML = tabsHtml(object);
 
   const name = escapeHtml(object.name);
   part('full-title').innerHTML = `<div><h1 class="object-name" data-close title="${name}">${name}</h1></div>`;
@@ -316,7 +322,8 @@ function renderTab() {
   if (!body || !state.object) return;
   const object = state.object, spec = specOf(object);
   body.className = 'tab-body' + (spec.isTemplate ? ' is-template' : '');
-  body.innerHTML = tab === 'versions' ? versionsHtml(spec) : tab === 'shape' || tab === 'texture' ? '' : exportHtml(object, spec);
+  body.innerHTML = tab === 'versions' ? versionsHtml(spec) : tab === 'about' ? aboutHtml(object) : tab === 'shape' || tab === 'texture' ? '' : exportHtml(object, spec);
+  if (tab === 'about') fillNotes(object, body);
   if (tab === 'shape') fillShape(body);
   if (tab === 'texture') fillTexture(body);
   if (tab === 'versions') pictureTiles(body);
@@ -356,7 +363,7 @@ document.addEventListener('shape-changed', ({ detail }) => {
 
 // A part picked on the model opens the Shape tab, where its controls are brought forward (js/shape.js)
 document.addEventListener('pick-part', ({ detail }) => {
-  if (!state.fullOpen || detail.part == null || tab === 'shape') return;
+  if (!state.fullOpen || state.object?.experiment || detail.part == null || tab === 'shape') return;
   tab = 'shape';
   markOnly('data-tab', page.querySelector('[data-tab="shape"]'));
   renderTab();
@@ -367,6 +374,12 @@ document.addEventListener('pick-part', ({ detail }) => {
 // export icon); then the spec, to copy or download for a generator.
 
 export function exportHtml(object, spec) {
+  if (spec.modelOnly) {
+    const { result } = object.experiment;
+    return `<div class="export"><dl class="facts"><dt>Format</dt><dd>GLB <small class="faint">glTF binary</small></dd><dt>Triangles</dt><dd>${result.triangles}</dd><dt>File</dt><dd class="export-name">${escapeHtml(exportName(object))}</dd></dl>
+      <button class="primary-button" data-export-model>Export model</button>
+      <p class="note export-note">The experiment's own file, as it was made: its parts, material and texture. It has no setting to put inside, since nothing here can be changed.</p></div>`;
+  }
   const changed = changedCount(object);
   const triangles = spec.triangleRange ? `${spec.triangleRange[0]} to ${spec.triangleRange[2]}` : null;
   const texture = spec.texture || '—';
