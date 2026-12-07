@@ -3,67 +3,75 @@
   "objects": {
     "beer_bottle": {
       "file": "beer-bottle_longneck-12-oz.webp",
-      "from": "4f95e32e5cc6"
+      "from": "6b5dd241c5a8"
     },
     "bottle_cap": {
       "file": "bottle-cap_26-mm.webp",
-      "from": "9c673050ba8b"
+      "from": "6f2098681ba6"
     },
     "car_tire": {
       "file": "car-tire_passenger.webp",
-      "from": "671f86dfa844"
+      "from": "fc869c5ee482"
     },
     "cardboard_box": {
       "file": "cardboard-box_medium-moving-box.webp",
-      "from": "46f69a8159f0"
+      "from": "35fefb9d5ddc"
     },
     "drink_can": {
       "file": "drink-can_standard-12-oz.webp",
-      "from": "201009bcc1ae"
+      "from": "21db95f007ea"
     },
     "filled_trash_bag": {
       "file": "filled-trash-bag_kitchen-bag-13-gal.webp",
-      "from": "5f2a2edace59"
+      "from": "e010a3c82a97"
     },
     "hand_truck": {
       "file": "hand-truck_standard-50-in.webp",
-      "from": "fd4b5b1f98b1"
+      "from": "2e7e07e23022"
     },
     "lawn_chair": {
       "file": "lawn-chair_classic.webp",
-      "from": "a50a070d97b5"
+      "from": "46f77a98ae5d"
     },
     "office_chair": {
       "file": "office-chair_task-chair.webp",
-      "from": "eb963f9c3fb4"
+      "from": "97b9d401db51"
+    },
+    "oil_drum": {
+      "file": "oil-drum_55-gallon.webp",
+      "from": "f17a602c7f63"
     },
     "paint_can": {
       "file": "paint-can_gallon.webp",
-      "from": "1c6bcd583ab0"
+      "from": "17ac37095987"
     },
     "pizza_box": {
       "file": "pizza-box_14-inch.webp",
-      "from": "3442b498ed42"
+      "from": "551b8cc63ff2"
+    },
+    "plastic_shopping_bag": {
+      "file": "plastic-shopping-bag_standard-bag.webp",
+      "from": "09c739e6831e"
     },
     "range": {
       "file": "range_freestanding-30-inch.webp",
-      "from": "eca4166b8e33"
+      "from": "253c8a2878dc"
     },
     "refrigerator": {
       "file": "refrigerator_top-freezer.webp",
-      "from": "36f2e94437e8"
+      "from": "7b9d32aaf63d"
     },
     "sandbag": {
       "file": "sandbag_woven-plastic-bag.webp",
-      "from": "29898a46f2c8"
+      "from": "1516c37fb103"
     },
     "shopping_cart": {
       "file": "shopping-cart_standard-cart.webp",
-      "from": "11571644187a"
+      "from": "5e8d831fb4ab"
     },
     "wood_pallet": {
       "file": "wood-pallet_gma-48-by-40.webp",
-      "from": "8bdbed0d48fc"
+      "from": "856173194fff"
     }
   }
 }
