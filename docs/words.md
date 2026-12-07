@@ -1,6 +1,6 @@
 # Pixel Trash: words
 
-Agreed 2026-12-01, variant widened 2026-12-02, generator, complexity and version added 2026-12-03. These can change, but use one word for one thing.
+Agreed unless marked *proposed* or *open*. These can change, but use one word for one thing.
 
 ## Sorting: where things belong
 
@@ -14,27 +14,28 @@ Agreed 2026-12-01, variant widened 2026-12-02, generator, complexity and version
 
 | Word | Meaning | Example |
 |---|---|---|
-| **Variant** | Different size, type, era, or open and closed | 12 oz, tall, 1970s pull-tab, opened |
+| **Variant** | Different size, type or era; open and closed are its states | 12 oz, tall, 1970s pull-tab |
+| **State** | One of the forms a variant can take, listed under `each variant` | Sealed, opened, folded flat |
 | **Damage** | Its shape has changed | Whole, half crushed, flattened |
 | **Look** | Only the surface has changed | Rusty, faded, different label |
 | **Version** | One variant, with its damage and a look: what you see | Tall 16 oz, side crushed, weathered |
 
-**Variation** is the everyday word for all three. A **version** is one pick of each.
+**Variation** is the everyday word for variants, damage and looks. A **version** is one pick of each.
 
 ## Building: how it gets made
 
 | Word | Meaning |
 |---|---|
 | **Spec** | The lasting description of one object |
-| **Recipe** | Instructions and code that build a shape, shared by many objects |
+| **Recipe** | Words on a recipe page: instructions that build a shape, shared by many objects. Build code stays in the Field Guide's probes |
 | **Generator** | An object's spec and its recipe working together, able to produce its models |
-| **Complexity** | How much an object can vary: single shape, body with details, assembly or irregular (proposed word) |
+| **Complexity** | How much an object can vary: single shape, body with details, assembly or irregular |
 | **Model** | One finished 3D shape: a variant with its damage |
 | **Part** | A piece that can come off or be swapped |
-| **Pile builder** | Makes a pile from library objects (proposed word) |
-| **Finish** | The surface a material is given, like paint, plating or stainless (agreed 2026-12-04) |
+| **Pile builder** | Makes a pile from library objects |
+| **Finish** | The surface a material is given, like paint, plating or stainless |
 
-### Parts test (testing)
+### Parts test
 
 | Result | When | Example |
 |---|---|---|
@@ -44,7 +45,7 @@ Agreed 2026-12-01, variant widened 2026-12-02, generator, complexity and version
 
 When unclear, start as a loose part. It can become an object later.
 
-A part that moves but stays on, like a cart's hinged back gate, is a fixed detail. Its positions are states, listed under each variant (agreed 2026-12-04, from the shopping cart).
+A part that moves but stays on, like a cart's hinged back gate, is a fixed detail. Its positions are states, listed under each variant.
 
 ## Using
 
@@ -59,9 +60,7 @@ Packaging (group) → Drink containers (category) → Drink can (object)
 
 3 variants × 3 damage shapes = 9 models. 9 models × 10 looks = 90 versions.
 
-**New object or variant?** It's a new object when it needs its own spec. Objects can share a recipe.
-
-**The gray test (proposed 2026-12-04).** Paint it plain gray. If people would still call it something else, or it needs different must-haves, it's a new object. If not, the difference is a variant, a range, a tint or a label. Most of the variety in bottles and boxes is print, color and contents, not shape.
+**New object or variant?** It's a new object when it needs its own spec. Objects can share a recipe. **The gray test:** paint it plain gray. If people would still call it something else, or it needs different must-haves, it's a new object. If not, the difference is a variant, a range, a tint or a label. Most of the variety in bottles and boxes is print, color and contents, not shape.
 
 ## Retired words
 
@@ -69,7 +68,7 @@ Packaging (group) → Drink containers (category) → Drink can (object)
 |---|---|
 | Kind, family, archetype, base model | Object |
 | Type | Variant |
-| Condition, state | Damage for shape, look for surface, variant for open and closed |
+| Condition | Damage for shape, look for surface, state for open and closed |
 | Subcategory | Category |
 | Set, grouping | Collection for a purpose, group for the 20 in the catalog |
 | Build method | Recipe |

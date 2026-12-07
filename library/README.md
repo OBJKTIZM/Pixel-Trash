@@ -5,19 +5,20 @@ One cohesive collection of post-apocalyptic trash and junk for games, where each
 | Doc | What it covers |
 |---|---|
 | [goals.md](docs/goals.md) | Purpose and goals, on one page. Start here |
-| [map.md](docs/map.md) | The six parts of the library, and what is agreed, proposed or open |
+| [map.md](docs/map.md) | The six parts of the library. Part 3 holds the rules for every object |
+| [decisions.md](docs/decisions.md) | Everything the owner has agreed, in order. A row is added when the owner agrees something |
 | [database.md](docs/database.md) | Objects, tags and views |
 | [catalog.md](docs/catalog.md) | Groups and categories |
 | [objects.md](docs/objects.md) | The first object list, unreviewed |
 | [places.md](docs/places.md) | Where objects are found. The list grows from these places. Draft for review |
 | [scoring.md](docs/scoring.md) | Gates and a score that decide which objects to add first. Proposed |
 | [card-sort.md](docs/card-sort.md) | Field Guide cards sorted into the map |
-| [shared-lists.md](docs/shared-lists.md) | Values specs draw on: materials, size classes and their budgets, damage shapes. Proposed |
+| [shared-lists.md](docs/shared-lists.md) | Values specs draw on: materials, size classes and their budgets, damage shapes, shared details |
+| [builder-notes.md](docs/builder-notes.md) | How the model builder steps triangles, names pieces and lays out textures. Not for spec writers |
 | [feedback.md](docs/feedback.md) | The owner's notes on models in the browser, and where each one went: build, spec, recipe or shared |
-| [specs/README.md](docs/specs/README.md) | How to write a spec, step by step, for any session. Start here to add an object. `/write-spec <object>` runs it. Manager mode lets several spec sessions run at once |
-| [recipes/spun-profile.md](docs/recipes/spun-profile.md) | The first recipe page: how a round object is made from a spec. Its headings are the shape of every recipe page |
-| [recipes/soft-lump.md](docs/recipes/soft-lump.md), [panel-box.md](docs/recipes/panel-box.md), [tube-frame.md](docs/recipes/tube-frame.md) | The other recipe pages: bags and sacks, boxes with doors, and frames of tubes. Proposed, untested |
-| [specs/template.md](docs/specs/template.md) | Blank one-page spec to copy for a new object: facts in a YAML block at the top, prose below. Proposed |
+| [specs/README.md](docs/specs/README.md) | How to write a spec, step by step, for any session. Start here to add an object. `/write-spec <object>` runs it. [specs/manager.md](docs/specs/manager.md) is manager mode, for running several spec sessions at once |
+| [recipes/](docs/recipes/spun-profile.md) | The five recipe pages, each holding the rules for its kind of object: [spun profile](docs/recipes/spun-profile.md) (round things), [panel box](docs/recipes/panel-box.md) (boxes with doors), [tube frame](docs/recipes/tube-frame.md) (frames of tubes), [soft lump](docs/recipes/soft-lump.md) (bags and sacks) and [folded sheet](docs/recipes/folded-sheet.md) (cardboard) |
+| [specs/template.md](docs/specs/template.md) | Blank one-page spec to copy for a new object: facts in a YAML block at the top, prose below, and the rules every spec follows |
 | [specs/drink-can.md](docs/specs/drink-can.md) | The first spec, a drink can, on one page, built on the template. Mostly proposed |
 | [tools/check.py](tools/check.py) | Checks every spec's facts against the spec rules and the shared lists, and shows each variant's size class and years. After editing a spec, run `python3 library/tools/check.py` |
 | [tools/grok_import.py](tools/grok_import.py) | Converts Grok's spreadsheet into `grok-` zone files. The spreadsheet itself stays out of git; the `grok-` files are the record that places.py reads. Grok's variants are dropped and our own research decides aftermath |

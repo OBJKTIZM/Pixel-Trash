@@ -439,9 +439,9 @@ def check(path, lists, groups):
 
 
 def spec_paths():
-    """Every spec file: skips the template, the specs README and reference files."""
+    """Every spec file: skips the template, the specs README, the manager page and reference files."""
     return sorted(p for p in SPECS.glob("*.md")
-                  if p.name not in ("template.md", "README.md") and not p.name.endswith("-reference.md"))
+                  if p.name not in ("template.md", "README.md", "manager.md") and not p.name.endswith("-reference.md"))
 
 
 def main():
