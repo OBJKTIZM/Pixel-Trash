@@ -253,7 +253,7 @@ const shareText = (def, value) => `${value == null ? '—' : round(value)}, ${de
 const stepWords = step => (step ? `step ${step > 0 ? '+' : '−'}${Math.abs(step)}` : 'as built');
 // The steps offered: those that change something and stay under the range's top. The bottom of a range is a
 // guide, not a rule, so a step may go under it, marked so (shared lists, "Triangle steps", agreed 2026-12-06).
-const offeredOf = (steps, range) => steps.filter(each => (each.changes && each.triangles <= range.hi) || each.step === 0);
+const offeredOf = (steps, range) => steps.filter(each => (each.changes && !(each.over ?? each.triangles > range.hi)) || each.step === 0);
 let stepsAsked = 0;
 
 export function showTriangles() {

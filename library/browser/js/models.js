@@ -154,8 +154,11 @@ export async function outlineOf(object, version = state.version, shape = null) {
       for (const point of points.filter(each => each.curve)) {
         point.curveMoves = {};
         for (const axis of ['out', 'up']) {
-          const step = point.curve[axis] > .9 ? -.1 : .1;
-          const curves = { ...given.curves, [point.id]: { ...point.curve, [axis]: point.curve[axis] + step } };
+          // Nudged the way that has room: out stops at the curve's max (about 0.8, the probes' curveAt), up at 0.95
+          const top = axis === 'out' ? (point.curve.max ?? 1) : .95;
+          const step = point.curve[axis] + .1 > top ? -.1 : .1;
+          const { max, ...setting } = point.curve;
+          const curves = { ...given.curves, [point.id]: { ...setting, [axis]: point.curve[axis] + step } };
           try {
             const moved = probe.kit.build(probe.spec, { ...given, curves }).group.userData.points.find(each => each.id === point.id);
             point.curveMoves[axis] = moved.at.map((value, i) => (value - point.at[i]) / step);   // metres per whole step, 0 to 1

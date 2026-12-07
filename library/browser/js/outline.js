@@ -78,23 +78,30 @@ function screenStep(point, metres) {
   return { x: to.x - from.x, y: to.y - from.y };
 }
 
+// Whether a size's move suits the point: a row line goes only up and down, a column line only side to side
+function lineWay(point, [x, y, z]) {
+  if (point.kind === 'row') return Math.abs(y) >= Math.max(Math.abs(x), Math.abs(z));
+  if (point.kind === 'column') return Math.abs(x) >= Math.max(Math.abs(y), Math.abs(z));
+  return true;
+}
+
 // The one or two movers that carry the point best: the largest on the screen, and a second that moves it
 // another way (a ring's height beside its width).
 function moversOf(point) {
   const values = sizesNow(state.object), curve = shapeOf(state.object)?.curves?.[point.id] ?? point.curve;
   // A curve's middle drags its curve; the sizes that also move it belong to the rings either side
   const all = [
-    // A panel box's row line moves up and down only: the box's depth carries its front face, not the line
-    ...(point.curveMoves ? [] : point.sizes).filter(size => size.range && values[size.size] != null
-      && (point.kind !== 'row' || Math.abs(size.move[1]) >= Math.max(Math.abs(size.move[0]), Math.abs(size.move[2])))).map(size => ({
+    // A panel box's row line moves up and down only, and its column line (a side by side's line between its
+    // doors) side to side only: the box's depth carries its front face, not the line
+    ...(point.curveMoves ? [] : point.sizes).filter(size => size.range && values[size.size] != null && lineWay(point, size.move)).map(size => ({
       kind: 'size', name: size.size, range: size.range, start: values[size.size], step: .5,
       screen: screenStep(point, size.move.map(value => value / 1000)),
     })),
     ...Object.entries(point.curveMoves || {}).map(([axis, move]) => ({
-      // Out from straight to about 0.8 of the way: all the way, one middle ring makes a corner, not a round (the
-      // spun profile recipe, agreed 2026-12-06); a spec's own curve further out is kept, not pulled in. Up stays
-      // between the rings either side, as the probes keep it.
-      kind: 'curve', name: axis, range: axis === 'out' ? [0, Math.max(.8, curve[axis])] : [.05, .95], start: curve[axis], step: .01, screen: screenStep(point, move),
+      // Out from straight to the curve's max: about 0.8, or the build's own place where that is further out (the
+      // spun profile recipe, agreed 2026-12-06, and the probes' curveAt); all the way, one middle ring makes a
+      // corner, not a round. Up stays between the rings either side, as the probes keep it.
+      kind: 'curve', name: axis, range: axis === 'out' ? [0, point.curve?.max ?? Math.max(.8, curve[axis])] : [.05, .95], start: curve[axis], step: .01, screen: screenStep(point, move),
     })),
   ].filter(mover => Math.hypot(mover.screen.x, mover.screen.y) > .02)   // a mover that hardly shows would leap
     .sort((a, b) => Math.hypot(b.screen.x, b.screen.y) - Math.hypot(a.screen.x, a.screen.y));
@@ -143,7 +150,7 @@ document.addEventListener('pointerdown', e => {
   if (!movers.length) return;
   drag = {
     id: point.id, element, movers, start: { x: e.clientX, y: e.clientY },
-    curve: { ...(shapeOf(state.object)?.curves?.[point.id] ?? point.curve ?? {}) },
+    curve: (({ max, ...setting }) => setting)(shapeOf(state.object)?.curves?.[point.id] ?? point.curve ?? {}),   // the setting, without the build's limit
   };
   element.classList.add('dragging');
   loadedViewer()?.holdFrame(true);
