@@ -36,7 +36,7 @@ const SMOOTHING = 0.5;
 // The recipe's lump moves (step 3), lying. h(t) is the height along the length, w the width, l the length.
 const LUMPS = {
   "laid and tamped": { h: () => 1, w: 1, l: 1 },
-  loosen: { h: (t) => 1.25 * (t < 0.4 ? 1 : 1 - 0.15 * (t - 0.4) / 0.6), w: 0.9, l: 0.85 },                 // guess 2: width 0.9, and how it settles
+  loosen: { h: (t) => 1.25 * (t < 0.4 ? 1 : 1 - 0.15 * (t - 0.4) / 0.6), w: 0.9, l: 0.85 },                 // recipe: the longer 0.85, the shorter 0.9. guess 2: how it settles
   slump: { h: (t) => 0.6 * (t < 0.45 ? 1 : 1 - 0.55 * Math.min(1, (t - 0.45) / 0.4)), w: 1.15, l: 1.15 },     // guess 2: how the sand pools
   "set hard with cement": { h: () => 1, w: 1, l: 1 },
 };
@@ -45,7 +45,13 @@ const LUMPS = {
 const BAG = { white: "#d2cfc3", green: "#55704a", tan: "#b59a6a", black: "#2b2b2a", orange: "#c8662a", brown: "#7b5a3a" };
 const CORD = { green: "#2f5d4a", white: "#e8e6df", black: "#1e1e1e", "pale tan": "#d1bd8c" };
 const SAND = { tan: "#b99a68", "gray-brown": "#857a69" };
-const words = (spec, zone) => String(spec.facts.tints?.[zone] ?? "").split(/\s+or\s+/).map((w) => w.trim()).filter(Boolean);
+// Each zone's color word: a color the browser sends in the picks by zone name, else the variant's own tints (template, agreed
+// 2026-12-06), else the object's; each list's first word is its default.
+function tintsOf(facts, variant, picks) {
+  const own = facts.variants?.[variant]?.tints || {}, out = {};
+  for (const zone of new Set([...Object.keys(facts.tints || {}), ...Object.keys(own)])) out[zone] = picks[zone] ?? String(own[zone] ?? facts.tints[zone]).split(/\s+or\s+|,\s*/)[0].trim();
+  return out;
+}
 
 // guess 18: the texture. The recipe: front and back halves side by side, each with the flat bag's proportions, neck end up.
 // Lying, the halves are the bag's top and bottom faces. A strip along the bottom holds the end caps, broken edges and sand.
@@ -166,8 +172,9 @@ function buildModel(spec, { variant, state = "filled", damage = null, sizes: giv
     if (split) { const t = tear(rows, split, (h, i, f) => halfUV(h, f, vX(rows[i][0][0])), SIDES); parts.body.push(t.teeth, t.gap); }
     marks.push(["seam", [-L / 2, H * 0.3, 0], "body"]);
     if (tied) {
-      // The neck (recipe step 4): from the body's end, a short cone down to the ground, pinched at 0.08 of the flat width two thirds
-      // along, then a frill of loose ends a third of the neck long, lying on the ground beyond the end. 6 sides.
+      // The neck (recipe step 4): from the body's end it bends down to the ground, pinched at 0.08 of the flat width two thirds
+      // along, the pinch resting on the ground; then a frill of loose ends a third of the neck long, lying flat beyond it. Nothing
+      // stands out level in the air. 6 sides; its length is measured along the ground.
       const end = stations.at(-1), eW = end[1] * W, eH = (end[3] - end[2]) * H * LU.h(1), eY = end[2] * H * LU.h(1);
       const hex = (x, rz, ry, c, flare = 0) => Array.from({ length: NS }, (_, j) => { const a = (j / NS) * Math.PI * 2, k = 1 + flare * (j % 2 ? 1 : -1); return [x, c + ry * k * Math.sin(a), rz * k * Math.cos(a)]; });
       const pinchX = L / 2 + N * (2 / 3);
@@ -176,13 +183,14 @@ function buildModel(spec, { variant, state = "filled", damage = null, sizes: giv
         hex(L / 2 - mm(4), eW * 0.55, eH * 0.55, eY + eH / 2),
         hex(L / 2 + N * 0.3, Math.max(rp * 1.4, eW * 0.35), Math.max(rp * 1.3, eH * 0.38), Math.max(rp * 1.3, eH * 0.38) * 0.87),
         hex(pinchX, rp, rp, rp * 0.87),
-        hex(pinchX + N * 0.12, rp * 1.6, rp * 1.2, rp * 1.2 * 1.1 * 0.87, 0.1),
-        hex(L / 2 + N, rp * 2.4, rp * 1.1, rp * 1.1 * 1.18 * 0.87, 0.18),   // lying on the ground: the lowest corners touch it
+        hex(pinchX + N * 0.12, rp * 1.8, rp * 0.55, rp * 0.55 * 1.1 * 0.87, 0.1),
+        hex(L / 2 + N, rp * 2.8, rp * 0.3, rp * 0.3 * 1.18 * 0.87, 0.18),   // guess 4: the frill lies flat, its lowest corners on the ground
       ];
       if (detail.fewerRings) neckRings = neckRings.filter((_, i) => i !== 1 && i !== 3);   // step guess: the root, pinch (it holds the cord) and hem stay
       const nuv = (h, i, f) => halfUV(h, f, vX(neckRings[i][0][0]));
       parts.neck = [...halvesLoft(neckRings, NS, nuv, undefined, "neck")];
-      const pi = neckRings.findIndex((r) => Math.abs(r[0][0] - pinchX) < 1e-9), inside = neckRings.slice(pi).reverse().map((r) => r.map(([x, y, z]) => [x, rp * 0.87 + (y - rp * 0.87) * 0.92, z * 0.92]));
+      const mid = (r) => r.reduce((a, p) => a + p[1], 0) / r.length;   // each ring's inside shrinks round its own middle
+      const pi = neckRings.findIndex((r) => Math.abs(r[0][0] - pinchX) < 1e-9), inside = neckRings.slice(pi).reverse().map((r) => r.map(([x, y, z]) => [x, mid(r) + (y - mid(r)) * 0.92, z * 0.92]));
       const [u0, v0, u1, v1] = SPOTS.ends;   // the frill's inside: the bag's dark inside, on the mouth's part of the ends spot
       parts.neck.push(...halvesLoft(inside, NS, (h, i, f) => [lerp(u0, u1, 0.05 + 0.9 * (h ? 0.5 + f / 2 : f / 2)), lerp(v0, lerp(v0, v1, 0.45), i / (inside.length - 1))], undefined, "inside"));
       marks.push(["tie cord", [pinchX, rp * 1.74, 0], "neck"]);
@@ -193,17 +201,17 @@ function buildModel(spec, { variant, state = "filled", damage = null, sizes: giv
         half ? (m.tri(q[0], q[1], q[2]), m.tri(q[1], q[3], q[2])) : (m.tri(q[0], q[2], q[1]), m.tri(q[1], q[2], q[3]));
         return m.geo();
       });
-      // guess 26: the recipe's folded under has no tie, so the fixed tie cord isn't printed and leaves no marker
+      // The spec: folded under, the cord is untied and tucked under the bag with the neck, so neither printed nor marked
     }
     if (hurt === "melted") melt(parts, H);
-    // The switch: a low oval heap in front of a torn or shot bag, under the opening. guess 13: its width is 0.6 of its length
+    // The switch: a low oval heap in front of a torn or shot bag, under the opening, its length along the bag and its width out from it
     if (spillOn && (hurt === "torn" || hurt === "shot") && lump !== "set hard with cement")
-      parts["sand spill"] = [heap([hurt === "torn" ? -L * 0.01 : -L * 0.06, W * 0.5 + mm(s["sand spill length"]) * 0.3 * 0.6], mm(s["sand spill length"]) / 2, mm(s["sand spill length"]) * 0.3, mm(s["sand spill height"]))];
+      parts["sand spill"] = [heap([hurt === "torn" ? -L * 0.01 : -L * 0.06, W * 0.5 + mm(s["sand spill width"]) * 0.3], mm(s["sand spill length"]) / 2, mm(s["sand spill width"]) / 2, mm(s["sand spill height"]))];
   }
 
   const texSize = spec.shared.classTable[cls].texture;
-  // guess 27: every variant takes the block's first tint, white, though a comment says brown on hessian (spec.json keeps no comments)
-  const tint = { bag: BAG[words(spec, "bag")[0]] ?? BAG.white, cord: CORD[words(spec, "tie cord")[0]] ?? CORD.green, sand: SAND[words(spec, "sand")[0]] ?? SAND.tan };
+  const zones = tintsOf(facts, variant, chosenWords);
+  const tint = { bag: BAG[zones.bag] ?? BAG.white, cord: CORD[zones["tie cord"]] ?? CORD.green, sand: SAND[zones.sand] ?? SAND.tan };
   const cordAt = [vX(L / 2 + N * (2 / 3)), mm(s["tie cord thickness"]) / (L + N)];
   const opts = { cloth, tint, lump, empty, hurt, tied, halves, cordAt, seamAt: mm(14) / (L + N) };
   const { texture, canvas } = canvasTexture(texSize, (ctx, n) => paint(ctx, n, opts));
@@ -277,7 +285,7 @@ function merge(geos) {
 // The empty sack: the recipe builds it from the flat sizes, clearly crumpled, folds standing up to about a tenth of the flat width
 // in three or four big ridges. guess 10: four ridges, where they run. guess 11: its mouth end gapes 14 mm over a dark strip.
 function emptySack(FL, FW, halves) {
-  const nx = 16, nz = 8, out = [], top = FW * 0.1;
+  const nx = 16, nz = 8, out = [], top = Math.max(FW * 0.1, mm(60));   // the recipe: about a tenth of the flat width, the tallest never under about 6 cm
   const RIDGES = [[0.08, 0.25, 0.42, 0.85, 1], [0.3, 0.1, 0.62, 0.72, 0.8], [0.55, 0.3, 0.92, 0.8, 0.95], [0.12, 0.7, 0.75, 0.92, 0.6]];
   const high = (i, k) => {
     if (i === 0 || k === 0 || k === nz) return 0;
@@ -357,7 +365,12 @@ function heap([cx, cz], rx, rz, h) {
     const l = (k + 1) % n;
     m.tri(outer[k], inner[k], outer[l]); m.tri(outer[l], inner[k], inner[l]); m.tri(inner[k], top, inner[l]);
   }
-  return m.geo();
+  // The jitter widens the oval a little: scale it back so it is exactly its length and width
+  const g = m.geo(), p = g.attributes.position, xs = [], zs = [];
+  for (let i = 0; i < p.count; i++) { xs.push(p.getX(i)); zs.push(p.getZ(i)); }
+  const kx = (2 * rx) / (Math.max(...xs) - Math.min(...xs)), kz = (2 * rz) / (Math.max(...zs) - Math.min(...zs));
+  for (let i = 0; i < p.count; i++) p.setXYZ(i, cx + (p.getX(i) - cx) * kx, p.getY(i), cz + (p.getZ(i) - cz) * kz);
+  return g;
 }
 
 // The spec: melted sinks only a little, since the sand keeps its shape. guess 15: the top sags unevenly to between about 0.75
@@ -499,7 +512,7 @@ export function measure(model) {
   out["filled width"] = { value: span(body, "z"), part: "body" };
   out["filled height"] = { value: span(body, "y"), part: "body" };
   if (model.closure === "tied with its cord" && neck.length) out.neck = { value: (Math.max(...neck.map((p) => p.x)) - Math.max(...body.map((p) => p.x))) * 1000, part: "neck" };
-  if (spill.length) { out["sand spill length"] = { value: span(spill, "x"), part: "sand spill" }; out["sand spill height"] = { value: Math.max(...spill.map((p) => p.y)) * 1000, part: "sand spill" }; }
+  if (spill.length) { out["sand spill length"] = { value: span(spill, "x"), part: "sand spill" }; out["sand spill height"] = { value: Math.max(...spill.map((p) => p.y)) * 1000, part: "sand spill" }; out["sand spill width"] = { value: span(spill, "z"), part: "sand spill" }; }
   out["girth at the fullest ring"] = { value: +girth(group).toFixed(1) };
   return out;
 }

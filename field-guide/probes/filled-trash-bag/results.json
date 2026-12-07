@@ -8,7 +8,12 @@
         "end": "low",
         "value": 430,
         "problems": [],
-        "triangles": 416,
+        "triangles": 328,
+        "closure": {
+          "triangles": 88,
+          "top": 100,
+          "pass": true
+        },
         "trianglesPass": true
       },
       {
@@ -16,7 +21,12 @@
         "end": "high",
         "value": 965,
         "problems": [],
-        "triangles": 416,
+        "triangles": 328,
+        "closure": {
+          "triangles": 88,
+          "top": 100,
+          "pass": true
+        },
         "trianglesPass": true
       },
       {
@@ -24,7 +34,12 @@
         "end": "low",
         "value": 640.5,
         "problems": [],
-        "triangles": 416,
+        "triangles": 328,
+        "closure": {
+          "triangles": 88,
+          "top": 100,
+          "pass": true
+        },
         "trianglesPass": true
       },
       {
@@ -32,7 +47,12 @@
         "end": "high",
         "value": 945.5,
         "problems": [],
-        "triangles": 416,
+        "triangles": 328,
+        "closure": {
+          "triangles": 88,
+          "top": 100,
+          "pass": true
+        },
         "trianglesPass": true
       },
       {
@@ -40,7 +60,12 @@
         "end": "low",
         "value": 36.6,
         "problems": [],
-        "triangles": 416,
+        "triangles": 328,
+        "closure": {
+          "triangles": 88,
+          "top": 100,
+          "pass": true
+        },
         "trianglesPass": true
       },
       {
@@ -48,7 +73,12 @@
         "end": "high",
         "value": 91.5,
         "problems": [],
-        "triangles": 416,
+        "triangles": 328,
+        "closure": {
+          "triangles": 88,
+          "top": 100,
+          "pass": true
+        },
         "trianglesPass": true
       }
     ]
@@ -68,7 +98,12 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 416,
+      "triangles": 328,
+      "closure": {
+        "triangles": 88,
+        "top": 100,
+        "pass": true
+      },
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -251,7 +286,12 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 416,
+      "triangles": 328,
+      "closure": {
+        "triangles": 88,
+        "top": 100,
+        "pass": true
+      },
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -434,7 +474,12 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 416,
+      "triangles": 328,
+      "closure": {
+        "triangles": 88,
+        "top": 100,
+        "pass": true
+      },
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -535,7 +580,7 @@
       ],
       "pivot": {
         "minY": 0,
-        "centerX": 0,
+        "centerX": 18.569,
         "centerZ": 0
       },
       "front": {
@@ -614,7 +659,12 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 416,
+      "triangles": 328,
+      "closure": {
+        "triangles": 88,
+        "top": 100,
+        "pass": true
+      },
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -797,7 +847,12 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 416,
+      "triangles": 328,
+      "closure": {
+        "triangles": 88,
+        "top": 100,
+        "pass": true
+      },
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -980,7 +1035,13 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 322,
+      "triangles": 280,
+      "under": true,
+      "closure": {
+        "triangles": 42,
+        "top": 100,
+        "pass": true
+      },
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -1335,14 +1396,14 @@
   ],
   "spec": {
     "file": "library/docs/specs/filled-trash-bag.md",
-    "status": "draft 0.3, 2026-12-05",
-    "specCommit": "f19dff8",
-    "head": "44fd547",
+    "status": "draft 0.4, 2026-12-06",
+    "specCommit": "f3ce093",
+    "head": "0e3e90c",
     "specSaved": true,
     "sharedSaved": {
       "library/docs/shared-lists.md": true,
       "library/docs/map.md": true,
-      "library/docs/specs/template.md": true
+      "library/docs/specs/template.md": false
     }
   },
   "models": [
@@ -1358,7 +1419,12 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 416,
+      "triangles": 328,
+      "closure": {
+        "triangles": 88,
+        "top": 100,
+        "pass": true
+      },
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -1448,9 +1514,9 @@
             "skip": [],
             "rule": 6,
             "what": "the lump goes from 16 sides round to the class's lowest count, 12; the neck keeps its 6",
-            "triangles": 304,
-            "inRange": true,
-            "under": false,
+            "triangles": 216,
+            "inRange": false,
+            "under": true,
             "over": false,
             "changes": true,
             "partsKept": true,
@@ -1464,9 +1530,9 @@
             "skip": [],
             "rule": 2,
             "what": "the lump drops two of its 8 rings that only smooth its curve: halfway up the side and just under the folds",
-            "triangles": 352,
-            "inRange": true,
-            "under": false,
+            "triangles": 264,
+            "inRange": false,
+            "under": true,
             "over": false,
             "changes": true,
             "partsKept": true,
@@ -1480,7 +1546,7 @@
             "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 416,
+            "triangles": 328,
             "inRange": true,
             "under": false,
             "over": false,
@@ -1496,7 +1562,7 @@
             "skip": [],
             "rule": 2,
             "what": "the curve from the widest ring up to the folds gets a ring each side of its middle",
-            "triangles": 480,
+            "triangles": 392,
             "inRange": true,
             "under": false,
             "over": false,
@@ -1512,7 +1578,7 @@
             "skip": [],
             "rule": 2,
             "what": "the curve from the ground up to the widest ring gets a ring each side of its middle",
-            "triangles": 544,
+            "triangles": 456,
             "inRange": true,
             "under": false,
             "over": false,
@@ -1528,13 +1594,13 @@
           300,
           1500
         ],
-        "inRange": 5,
-        "under": 0,
+        "inRange": 3,
+        "under": 2,
         "over": 0,
         "skipped": [],
-        "lowest": 304,
-        "highest": 544,
-        "asBuilt": 416,
+        "lowest": 216,
+        "highest": 456,
+        "asBuilt": 328,
         "order": true,
         "pass": true
       }
@@ -1739,7 +1805,12 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 416,
+      "triangles": 328,
+      "closure": {
+        "triangles": 88,
+        "top": 100,
+        "pass": true
+      },
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -1829,9 +1900,9 @@
             "skip": [],
             "rule": 6,
             "what": "the lump goes from 16 sides round to the class's lowest count, 12; the neck keeps its 6",
-            "triangles": 304,
-            "inRange": true,
-            "under": false,
+            "triangles": 216,
+            "inRange": false,
+            "under": true,
             "over": false,
             "changes": true,
             "partsKept": true,
@@ -1845,9 +1916,9 @@
             "skip": [],
             "rule": 2,
             "what": "the lump drops two of its 8 rings that only smooth its curve: halfway up the side and just under the folds",
-            "triangles": 352,
-            "inRange": true,
-            "under": false,
+            "triangles": 264,
+            "inRange": false,
+            "under": true,
             "over": false,
             "changes": true,
             "partsKept": true,
@@ -1861,7 +1932,7 @@
             "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 416,
+            "triangles": 328,
             "inRange": true,
             "under": false,
             "over": false,
@@ -1877,7 +1948,7 @@
             "skip": [],
             "rule": 2,
             "what": "the curve from the widest ring up to the folds gets a ring each side of its middle",
-            "triangles": 480,
+            "triangles": 392,
             "inRange": true,
             "under": false,
             "over": false,
@@ -1893,7 +1964,7 @@
             "skip": [],
             "rule": 2,
             "what": "the curve from the ground up to the widest ring gets a ring each side of its middle",
-            "triangles": 544,
+            "triangles": 456,
             "inRange": true,
             "under": false,
             "over": false,
@@ -1909,13 +1980,13 @@
           300,
           1500
         ],
-        "inRange": 5,
-        "under": 0,
+        "inRange": 3,
+        "under": 2,
         "over": 0,
         "skipped": [],
-        "lowest": 304,
-        "highest": 544,
-        "asBuilt": 416,
+        "lowest": 216,
+        "highest": 456,
+        "asBuilt": 328,
         "order": true,
         "pass": true
       }
@@ -2120,7 +2191,13 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 322,
+      "triangles": 280,
+      "under": true,
+      "closure": {
+        "triangles": 42,
+        "top": 100,
+        "pass": true
+      },
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -2210,7 +2287,7 @@
             "skip": [],
             "rule": 6,
             "what": "the lump goes from 16 sides round to the class's lowest count, 12; the neck keeps its 6",
-            "triangles": 210,
+            "triangles": 168,
             "inRange": false,
             "under": true,
             "over": false,
@@ -2226,7 +2303,7 @@
             "skip": [],
             "rule": 2,
             "what": "the lump drops two of its 8 rings that only smooth its curve: halfway up the side and just under the folds",
-            "triangles": 258,
+            "triangles": 216,
             "inRange": false,
             "under": true,
             "over": false,
@@ -2242,9 +2319,9 @@
             "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 322,
-            "inRange": true,
-            "under": false,
+            "triangles": 280,
+            "inRange": false,
+            "under": true,
             "over": false,
             "changes": true,
             "partsKept": true,
@@ -2258,7 +2335,7 @@
             "skip": [],
             "rule": 2,
             "what": "the curve from the widest ring up to the folds gets a ring each side of its middle",
-            "triangles": 386,
+            "triangles": 344,
             "inRange": true,
             "under": false,
             "over": false,
@@ -2274,7 +2351,7 @@
             "skip": [],
             "rule": 2,
             "what": "the curve from the ground up to the widest ring gets a ring each side of its middle",
-            "triangles": 450,
+            "triangles": 408,
             "inRange": true,
             "under": false,
             "over": false,
@@ -2290,13 +2367,13 @@
           300,
           1500
         ],
-        "inRange": 3,
-        "under": 2,
+        "inRange": 2,
+        "under": 3,
         "over": 0,
         "skipped": [],
-        "lowest": 210,
-        "highest": 450,
-        "asBuilt": 322,
+        "lowest": 168,
+        "highest": 408,
+        "asBuilt": 280,
         "order": true,
         "pass": true
       }
@@ -2502,7 +2579,12 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 418,
+      "triangles": 330,
+      "closure": {
+        "triangles": 88,
+        "top": 100,
+        "pass": true
+      },
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -2537,7 +2619,12 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 418,
+      "triangles": 330,
+      "closure": {
+        "triangles": 88,
+        "top": 100,
+        "pass": true
+      },
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -2572,7 +2659,12 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 324,
+      "triangles": 282,
+      "closure": {
+        "triangles": 42,
+        "top": 100,
+        "pass": true
+      },
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -2607,7 +2699,12 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 416,
+      "triangles": 328,
+      "closure": {
+        "triangles": 88,
+        "top": 100,
+        "pass": true
+      },
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -2642,7 +2739,12 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 416,
+      "triangles": 328,
+      "closure": {
+        "triangles": 88,
+        "top": 100,
+        "pass": true
+      },
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -2677,7 +2779,12 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 322,
+      "triangles": 280,
+      "closure": {
+        "triangles": 42,
+        "top": 100,
+        "pass": true
+      },
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -2712,7 +2819,12 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 416,
+      "triangles": 328,
+      "closure": {
+        "triangles": 88,
+        "top": 100,
+        "pass": true
+      },
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -2747,7 +2859,12 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 416,
+      "triangles": 328,
+      "closure": {
+        "triangles": 88,
+        "top": 100,
+        "pass": true
+      },
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -2782,7 +2899,12 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 322,
+      "triangles": 280,
+      "closure": {
+        "triangles": 42,
+        "top": 100,
+        "pass": true
+      },
       "trianglesPass": true,
       "namedParts": {
         "parts": [

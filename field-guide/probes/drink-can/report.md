@@ -1,6 +1,6 @@
 # Probe: Drink can, third round
 
-- **Spec:** `library/docs/specs/drink-can.md`, status "draft 0.9, 2026-12-06", format 7
+- **Spec:** `library/docs/specs/drink-can.md`, status "draft 1.1, 2026-12-06", format 7. Not yet committed when probed; see the quick check at the end. The sections above it were written on draft 0.9.
 - **Spec commit:** `abc3d6e`, repo at `73a45ac`. The spec, shared lists, map and template had no unsaved changes. The probe tools had this round's own changes, not yet committed: `curveAt`, the curve's `max`, the marker's `on`, and steps marked under or over.
 - **Why:** a re-probe on the current draft, after the owner agreed the spec manager's answers to the named parts, outline points and triangle steps findings (the owner's go-ahead, 2026-12-06).
 - **Built:** 8 variants × sealed and opened (16 models), 6 pick builds, and "crushed from the side" on all 8. Each whole model at every step of its ladder. Probed 2026-12-06.
@@ -186,3 +186,28 @@ Suggestions for the owner; the probe changed nothing in the library.
 
 1. `run.mjs` takes the `curve-*` shots from the spec's hero angle. At tilt 60 a bulge doesn't show; a side view would.
 2. The summary line's "N in range" counts the first variant only.
+
+## Quick check on draft 1.1 (2026-12-06)
+
+Rebuilt: the steel cans' bottom seam, the opening's far end, the pull ring's tear strip and opening, and the tints. Draft 1.1 was not committed. The shared lists' template was not committed either.
+
+| Change | Landed? |
+|---|---|
+| The steel bottom seam stands out past the body by the rim width; foot diameter = body | Yes: it stands out 3.0 mm and is 3 mm tall, inner edge at the wall; foot diameter 62.00 / 66.00 / 70.00 on the pull ring, 66.00 on the flat top |
+| The opening's far end is 2 mm inside the lid's edge | Yes: 2.0 mm on every variant and range end |
+| The pull ring's hole is the opening ("opening" no longer in its `without`) | Yes: opened, the marker is `opening`, a fixed detail of the variant; sealed, `tear strip` |
+| The pull ring's own body range, 62 to 70 | Yes: the ring's back edge is 20.5 mm behind the rivet, so it clears the rim by 6.8 mm at 62 and 10.3 mm at 70 |
+| Small objects are built at 12 sides (shared lists) | Yes: guess 19 is settled |
+| Tints: the object's, a variant's own, the browser's choice | Yes: red, plain metal, plain metal by default; a pick of black lid and gold tab, a color sent by zone, and a test variant tint all show |
+
+Summary: `16 models, range ends broken 0 of 16, triangles pass 16, 8 damaged, 6 pick builds (triangles pass 6), ranges broken 0 of 256, named parts pass 30 of 30, outline points pass 16 of 16, triangle steps pass 16 of 16, 184 to 340 in 7 steps (4 in range), errors 0`.
+
+The seam adds 24 triangles to each steel can: pull ring 252 sealed and 240 opened (it was 228 and 216), flat top 192 (was 168), damaged 348 and 288. The six stay-tab cans are unchanged. Going up, the pull ring's 16 sides (332, 320) are skipped as over 300.
+
+New:
+1. **The opening is set three ways.** The spec gives a length share, a far end 2 mm inside the edge, and a near end "just in front of the rivet". The probe keeps the length and the far end, so the near end lands where they put it (guess 21). That is 4.8 mm in front of the rivet on the standard can, 2.8 to 6.0 mm across the ranges, and 0.7 to 1.1 mm on the pull ring. On the pull ring the tear strip runs "from the rivet"; the probe draws it as the opening's outline, so it starts at that same point.
+2. **The ring has more room than the range's note says.** As the probe lays it out, the 22 mm ring would reach the rim only below a body of about 47 mm.
+
+Guesses: 8 and 19 dropped. Guess 6 is now only the seam's outer face: one face from its flat underside back to the wall, like the rim (guess 2). Guess 11 is now only the strip's outline. Guess 16 also covers what black and gold look like. Guess 21 added (new finding 1).
+
+Every suggestion in "What the spec could add" landed: 1 the seam's direction, 2 the hole's name, 3 "near the rim", 4 a default side count, 6 markers (map part 3), and 7 the seam heights note. Number 5 landed as the rule that skips an up step that goes over.

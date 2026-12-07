@@ -1,14 +1,14 @@
 {
   "spec": "library/docs/specs/sandbag.md",
-  "status": "draft 0.3, 2026-12-05",
+  "status": "draft 0.4, 2026-12-06",
   "read": "2026-12-07",
-  "head": "44fd547",
-  "specCommit": "f19dff8",
+  "head": "0e3e90c",
+  "specCommit": "f3ce093",
   "specSaved": true,
   "sharedSaved": {
     "library/docs/shared-lists.md": true,
     "library/docs/map.md": true,
-    "library/docs/specs/template.md": true
+    "library/docs/specs/template.md": false
   },
   "classes": {
     "woven plastic bag": {
@@ -117,7 +117,7 @@
   "facts": {
     "format": 7,
     "name": "Sandbag",
-    "status": "draft 0.3, 2026-12-05",
+    "status": "draft 0.4, 2026-12-06",
     "reference": "sandbag-reference.md",
     "also called": [
       "sand bag",
@@ -217,18 +217,30 @@
             0.5
           ],
           "of": "filled height"
+        },
+        "sand spill width": {
+          "ratio": 0.6,
+          "range": [
+            0.4,
+            0.8
+          ],
+          "of": "sand spill length"
         }
       },
       "loose parts": [],
       "fixed details": [
-        "tie cord, two turns round the neck's pinch with two loose ends, printed",
+        "tie cord, two turns round the neck's pinch with two loose ends, printed; folded under, untied and tucked under the bag with the neck, so neither printed nor marked",
         "seam, across the closed end, printed"
       ]
     },
     "variants": {
       "woven plastic bag": {
         "material": "woven plastic",
-        "era": "1970s to now"
+        "era": "1970s to now",
+        "tints": {
+          "bag": "white or green or tan or black or orange",
+          "tie cord": "green or white or black"
+        }
       },
       "hessian bag": {
         "flat length": {
@@ -237,7 +249,11 @@
         "material": "fabric",
         "without": [
           "melted"
-        ]
+        ],
+        "tints": {
+          "bag": "brown",
+          "tie cord": "pale tan"
+        }
       }
     },
     "each variant": [
@@ -249,7 +265,7 @@
       "closure": "tied with its cord, or folded under the bag"
     },
     "switches": [
-      "sand spill, a low oval heap in front of a torn or shot bag, under the opening"
+      "sand spill, a low oval heap in front of a torn or shot bag, under the opening, its length along the bag"
     ],
     "damage": [
       "torn",

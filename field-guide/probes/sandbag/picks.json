@@ -60,7 +60,10 @@
         117.5,
         249.2
       ],
-      "girth": 642
+      "girth": 642,
+      "measured": {
+        "neck": 132
+      }
     },
     "shot": {
       "triangles": 324,
@@ -69,7 +72,10 @@
         117.5,
         249.2
       ],
-      "girth": 642
+      "girth": 642,
+      "measured": {
+        "neck": 132
+      }
     },
     "melted": {
       "triangles": 324,
@@ -78,25 +84,40 @@
         105.3,
         258.9
       ],
-      "girth": 622
+      "girth": 622,
+      "measured": {
+        "neck": 132
+      }
     },
     "torn, sand spill on": {
       "triangles": 400,
       "mm": [
         528,
         117.5,
-        351.4
+        348.8
       ],
-      "girth": 642
+      "girth": 642,
+      "measured": {
+        "neck": 132,
+        "sand spill length": 198,
+        "sand spill height": 35.2,
+        "sand spill width": 118.8
+      }
     },
     "shot, sand spill on": {
       "triangles": 360,
       "mm": [
         528,
         117.5,
-        351.4
+        348.8
       ],
-      "girth": 642
+      "girth": 642,
+      "measured": {
+        "neck": 132,
+        "sand spill length": 198,
+        "sand spill height": 35.2,
+        "sand spill width": 118.8
+      }
     },
     "loosen": {
       "triangles": 324,
@@ -105,7 +126,10 @@
         146.9,
         224.3
       ],
-      "girth": 642
+      "girth": 642,
+      "measured": {
+        "neck": 132
+      }
     },
     "slump": {
       "triangles": 324,
@@ -114,7 +138,10 @@
         70.5,
         286.6
       ],
-      "girth": 650
+      "girth": 650,
+      "measured": {
+        "neck": 132
+      }
     },
     "set hard with cement": {
       "triangles": 324,
@@ -123,7 +150,10 @@
         117.5,
         249.2
       ],
-      "girth": 642
+      "girth": 642,
+      "measured": {
+        "neck": 132
+      }
     },
     "folded under the bag": {
       "triangles": 256,
@@ -132,16 +162,18 @@
         117.5,
         249.2
       ],
-      "girth": 642
+      "girth": 642,
+      "measured": {}
     },
     "empty": {
       "triangles": 528,
       "mm": [
         660,
-        35.9,
+        58.2,
         356
       ],
-      "girth": null
+      "girth": null,
+      "measured": {}
     }
   },
   "girth": {

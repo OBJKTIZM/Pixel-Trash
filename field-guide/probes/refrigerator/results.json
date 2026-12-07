@@ -86,18 +86,16 @@
       {
         "size": "edge round",
         "end": "low",
-        "value": 5,
+        "value": 6,
         "problems": [],
         "triangles": 268,
-        "trianglesPass": false
+        "trianglesPass": true
       },
       {
         "size": "edge round",
         "end": "high",
-        "value": 120,
-        "problems": [
-          "the edge round (120 mm) is more than a door thickness (60 mm): the inside's opening, a door thickness in, cuts into the round corners"
-        ],
+        "value": 60,
+        "problems": [],
         "triangles": 916,
         "trianglesPass": true
       },
@@ -515,7 +513,7 @@
       },
       "front": {
         "x": 0,
-        "z": 195,
+        "z": 155,
         "pass": true
       },
       "sizes": {
@@ -570,8 +568,8 @@
           },
           {
             "name": "door thickness",
-            "want": 60,
-            "got": 60,
+            "want": 100,
+            "got": 100,
             "pass": true,
             "part": "main door"
           },
@@ -650,7 +648,7 @@
       },
       "front": {
         "x": 0,
-        "z": 195,
+        "z": 155,
         "pass": true
       },
       "sizes": {
@@ -699,7 +697,7 @@
           {
             "name": "door angle",
             "want": 90,
-            "got": 90.01,
+            "got": 90.02,
             "pass": true,
             "part": "main door, in degrees"
           }
@@ -1129,9 +1127,9 @@
           },
           {
             "name": "depth",
-            "want": 797,
+            "want": 747,
             "got": 747,
-            "pass": false,
+            "pass": true,
             "part": "coil to handle"
           },
           {
@@ -1963,7 +1961,7 @@
       },
       "front": {
         "x": 0,
-        "z": 195,
+        "z": 155,
         "pass": true
       },
       "sizes": {
@@ -2018,8 +2016,8 @@
           },
           {
             "name": "door thickness",
-            "want": 60,
-            "got": 60,
+            "want": 100,
+            "got": 100,
             "pass": true,
             "part": "main door"
           },
@@ -2098,7 +2096,7 @@
       },
       "front": {
         "x": 0,
-        "z": 195,
+        "z": 155,
         "pass": true
       },
       "sizes": {
@@ -2147,7 +2145,7 @@
           {
             "name": "door angle",
             "want": 90,
-            "got": 90.01,
+            "got": 90.02,
             "pass": true,
             "part": "main door, in degrees"
           }
@@ -3130,7 +3128,7 @@
       },
       "front": {
         "x": 0,
-        "z": 195,
+        "z": 155,
         "pass": true
       },
       "sizes": {
@@ -3185,8 +3183,8 @@
           },
           {
             "name": "door thickness",
-            "want": 60,
-            "got": 60,
+            "want": 100,
+            "got": 100,
             "pass": true,
             "part": "main door"
           },
@@ -3265,7 +3263,7 @@
       },
       "front": {
         "x": 0,
-        "z": 195,
+        "z": 155,
         "pass": true
       },
       "sizes": {
@@ -3314,7 +3312,7 @@
           {
             "name": "door angle",
             "want": 90,
-            "got": 90.01,
+            "got": 90.02,
             "pass": true,
             "part": "main door, in degrees"
           }
@@ -3442,9 +3440,9 @@
           },
           {
             "name": "depth",
-            "want": 797,
+            "want": 782,
             "got": 782,
-            "pass": false,
+            "pass": true,
             "part": "coil to handle"
           },
           {
@@ -3640,14 +3638,14 @@
   ],
   "spec": {
     "file": "library/docs/specs/refrigerator.md",
-    "status": "draft 0.4, 2026-12-06",
-    "specCommit": "abc3d6e",
-    "head": "73a45ac",
-    "specSaved": true,
+    "status": "draft 0.6, 2026-12-06",
+    "specCommit": "3295638",
+    "head": "0e3e90c",
+    "specSaved": false,
     "sharedSaved": {
       "library/docs/shared-lists.md": true,
       "library/docs/map.md": true,
-      "library/docs/specs/template.md": true
+      "library/docs/specs/template.md": false
     }
   },
   "models": [
@@ -3840,7 +3838,7 @@
             "step": -3,
             "skip": [],
             "rule": 5,
-            "what": "the doors' front edges and every round under 50 mm become one flat bevel",
+            "what": "every round and the doors' front edges become one flat bevel (the early fridge's soft top keeps 2)",
             "triangles": 248,
             "inRange": false,
             "under": true,
@@ -3857,13 +3855,13 @@
           {
             "step": -2,
             "skip": [],
-            "rule": 2,
-            "what": "a big round (50 mm or more, the early fridge's soft top) drops to 2 segments",
-            "triangles": 896,
-            "inRange": true,
-            "under": false,
+            "rule": 5,
+            "what": "every round and the doors' front edges drop to 2 pieces",
+            "triangles": 416,
+            "inRange": false,
+            "under": true,
             "over": false,
-            "changes": false,
+            "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
@@ -3910,12 +3908,12 @@
             "step": 1,
             "skip": [],
             "rule": 5,
-            "what": "the doors' front edges get a quarter of the class's top side count: 6 on a large fridge, 4 on a medium one",
-            "triangles": 1076,
+            "what": "every round and the doors' front edges in at least 2 pieces",
+            "triangles": 916,
             "inRange": true,
             "under": false,
             "over": false,
-            "changes": true,
+            "changes": false,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
@@ -3926,12 +3924,12 @@
             "step": 2,
             "skip": [],
             "rule": 5,
-            "what": "the cabinet's rounds and the doors' corners get the same count",
-            "triangles": 1588,
+            "what": "every round and the doors' front edges in 4 pieces",
+            "triangles": 916,
             "inRange": true,
             "under": false,
             "over": false,
-            "changes": true,
+            "changes": false,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
@@ -3943,12 +3941,12 @@
           500,
           3000
         ],
-        "inRange": 4,
-        "under": 2,
+        "inRange": 2,
+        "under": 3,
         "over": 0,
         "skipped": [],
         "lowest": 216,
-        "highest": 1588,
+        "highest": 916,
         "asBuilt": 916,
         "order": true,
         "pass": true
@@ -4141,7 +4139,7 @@
             "step": -3,
             "skip": [],
             "rule": 5,
-            "what": "the doors' front edges and every round under 50 mm become one flat bevel",
+            "what": "every round and the doors' front edges become one flat bevel (the early fridge's soft top keeps 2)",
             "triangles": 374,
             "inRange": false,
             "under": true,
@@ -4158,13 +4156,13 @@
           {
             "step": -2,
             "skip": [],
-            "rule": 2,
-            "what": "a big round (50 mm or more, the early fridge's soft top) drops to 2 segments",
-            "triangles": 1022,
+            "rule": 5,
+            "what": "every round and the doors' front edges drop to 2 pieces",
+            "triangles": 542,
             "inRange": true,
             "under": false,
             "over": false,
-            "changes": false,
+            "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
@@ -4211,12 +4209,12 @@
             "step": 1,
             "skip": [],
             "rule": 5,
-            "what": "the doors' front edges get a quarter of the class's top side count: 6 on a large fridge, 4 on a medium one",
-            "triangles": 1202,
+            "what": "every round and the doors' front edges in at least 2 pieces",
+            "triangles": 1042,
             "inRange": true,
             "under": false,
             "over": false,
-            "changes": true,
+            "changes": false,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
@@ -4227,12 +4225,12 @@
             "step": 2,
             "skip": [],
             "rule": 5,
-            "what": "the cabinet's rounds and the doors' corners get the same count",
-            "triangles": 1746,
+            "what": "every round and the doors' front edges in 4 pieces",
+            "triangles": 1042,
             "inRange": true,
             "under": false,
             "over": false,
-            "changes": true,
+            "changes": false,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
@@ -4244,12 +4242,12 @@
           500,
           3000
         ],
-        "inRange": 4,
+        "inRange": 3,
         "under": 2,
         "over": 0,
         "skipped": [],
         "lowest": 342,
-        "highest": 1746,
+        "highest": 1042,
         "asBuilt": 1042,
         "order": true,
         "pass": true
@@ -4444,7 +4442,7 @@
             "step": -3,
             "skip": [],
             "rule": 5,
-            "what": "the doors' front edges and every round under 50 mm become one flat bevel",
+            "what": "every round and the doors' front edges become one flat bevel (the early fridge's soft top keeps 2)",
             "triangles": 248,
             "inRange": false,
             "under": true,
@@ -4461,13 +4459,13 @@
           {
             "step": -2,
             "skip": [],
-            "rule": 2,
-            "what": "a big round (50 mm or more, the early fridge's soft top) drops to 2 segments",
-            "triangles": 896,
-            "inRange": true,
-            "under": false,
+            "rule": 5,
+            "what": "every round and the doors' front edges drop to 2 pieces",
+            "triangles": 416,
+            "inRange": false,
+            "under": true,
             "over": false,
-            "changes": false,
+            "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
@@ -4514,12 +4512,12 @@
             "step": 1,
             "skip": [],
             "rule": 5,
-            "what": "the doors' front edges get a quarter of the class's top side count: 6 on a large fridge, 4 on a medium one",
-            "triangles": 1076,
+            "what": "every round and the doors' front edges in at least 2 pieces",
+            "triangles": 916,
             "inRange": true,
             "under": false,
             "over": false,
-            "changes": true,
+            "changes": false,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
@@ -4530,12 +4528,12 @@
             "step": 2,
             "skip": [],
             "rule": 5,
-            "what": "the cabinet's rounds and the doors' corners get the same count",
-            "triangles": 1588,
+            "what": "every round and the doors' front edges in 4 pieces",
+            "triangles": 916,
             "inRange": true,
             "under": false,
             "over": false,
-            "changes": true,
+            "changes": false,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
@@ -4547,12 +4545,12 @@
           500,
           3000
         ],
-        "inRange": 4,
-        "under": 2,
+        "inRange": 2,
+        "under": 3,
         "over": 0,
         "skipped": [],
         "lowest": 216,
-        "highest": 1588,
+        "highest": 916,
         "asBuilt": 916,
         "order": true,
         "pass": true
@@ -4745,7 +4743,7 @@
             "step": -3,
             "skip": [],
             "rule": 5,
-            "what": "the doors' front edges and every round under 50 mm become one flat bevel",
+            "what": "every round and the doors' front edges become one flat bevel (the early fridge's soft top keeps 2)",
             "triangles": 374,
             "inRange": false,
             "under": true,
@@ -4762,13 +4760,13 @@
           {
             "step": -2,
             "skip": [],
-            "rule": 2,
-            "what": "a big round (50 mm or more, the early fridge's soft top) drops to 2 segments",
-            "triangles": 1022,
+            "rule": 5,
+            "what": "every round and the doors' front edges drop to 2 pieces",
+            "triangles": 542,
             "inRange": true,
             "under": false,
             "over": false,
-            "changes": false,
+            "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
@@ -4815,12 +4813,12 @@
             "step": 1,
             "skip": [],
             "rule": 5,
-            "what": "the doors' front edges get a quarter of the class's top side count: 6 on a large fridge, 4 on a medium one",
-            "triangles": 1202,
+            "what": "every round and the doors' front edges in at least 2 pieces",
+            "triangles": 1042,
             "inRange": true,
             "under": false,
             "over": false,
-            "changes": true,
+            "changes": false,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
@@ -4831,12 +4829,12 @@
             "step": 2,
             "skip": [],
             "rule": 5,
-            "what": "the cabinet's rounds and the doors' corners get the same count",
-            "triangles": 1746,
+            "what": "every round and the doors' front edges in 4 pieces",
+            "triangles": 1042,
             "inRange": true,
             "under": false,
             "over": false,
-            "changes": true,
+            "changes": false,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
@@ -4848,12 +4846,12 @@
           500,
           3000
         ],
-        "inRange": 4,
+        "inRange": 3,
         "under": 2,
         "over": 0,
         "skipped": [],
         "lowest": 342,
-        "highest": 1746,
+        "highest": 1042,
         "asBuilt": 1042,
         "order": true,
         "pass": true
@@ -5049,7 +5047,7 @@
             "step": -3,
             "skip": [],
             "rule": 5,
-            "what": "the doors' front edges and every round under 50 mm become one flat bevel",
+            "what": "every round and the doors' front edges become one flat bevel (the early fridge's soft top keeps 2)",
             "triangles": 248,
             "inRange": false,
             "under": true,
@@ -5066,13 +5064,13 @@
           {
             "step": -2,
             "skip": [],
-            "rule": 2,
-            "what": "a big round (50 mm or more, the early fridge's soft top) drops to 2 segments",
-            "triangles": 896,
-            "inRange": true,
-            "under": false,
+            "rule": 5,
+            "what": "every round and the doors' front edges drop to 2 pieces",
+            "triangles": 416,
+            "inRange": false,
+            "under": true,
             "over": false,
-            "changes": false,
+            "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
@@ -5119,12 +5117,12 @@
             "step": 1,
             "skip": [],
             "rule": 5,
-            "what": "the doors' front edges get a quarter of the class's top side count: 6 on a large fridge, 4 on a medium one",
-            "triangles": 1096,
+            "what": "every round and the doors' front edges in at least 2 pieces",
+            "triangles": 936,
             "inRange": true,
             "under": false,
             "over": false,
-            "changes": true,
+            "changes": false,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
@@ -5135,12 +5133,12 @@
             "step": 2,
             "skip": [],
             "rule": 5,
-            "what": "the cabinet's rounds and the doors' corners get the same count",
-            "triangles": 1608,
+            "what": "every round and the doors' front edges in 4 pieces",
+            "triangles": 936,
             "inRange": true,
             "under": false,
             "over": false,
-            "changes": true,
+            "changes": false,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
@@ -5152,12 +5150,12 @@
           500,
           3000
         ],
-        "inRange": 4,
-        "under": 2,
+        "inRange": 2,
+        "under": 3,
         "over": 0,
         "skipped": [],
         "lowest": 216,
-        "highest": 1608,
+        "highest": 936,
         "asBuilt": 936,
         "order": true,
         "pass": true
@@ -5355,7 +5353,7 @@
             "step": -3,
             "skip": [],
             "rule": 5,
-            "what": "the doors' front edges and every round under 50 mm become one flat bevel",
+            "what": "every round and the doors' front edges become one flat bevel (the early fridge's soft top keeps 2)",
             "triangles": 378,
             "inRange": false,
             "under": true,
@@ -5372,13 +5370,13 @@
           {
             "step": -2,
             "skip": [],
-            "rule": 2,
-            "what": "a big round (50 mm or more, the early fridge's soft top) drops to 2 segments",
-            "triangles": 1026,
+            "rule": 5,
+            "what": "every round and the doors' front edges drop to 2 pieces",
+            "triangles": 546,
             "inRange": true,
             "under": false,
             "over": false,
-            "changes": false,
+            "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
@@ -5425,12 +5423,12 @@
             "step": 1,
             "skip": [],
             "rule": 5,
-            "what": "the doors' front edges get a quarter of the class's top side count: 6 on a large fridge, 4 on a medium one",
-            "triangles": 1226,
+            "what": "every round and the doors' front edges in at least 2 pieces",
+            "triangles": 1066,
             "inRange": true,
             "under": false,
             "over": false,
-            "changes": true,
+            "changes": false,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
@@ -5441,12 +5439,12 @@
             "step": 2,
             "skip": [],
             "rule": 5,
-            "what": "the cabinet's rounds and the doors' corners get the same count",
-            "triangles": 1770,
+            "what": "every round and the doors' front edges in 4 pieces",
+            "triangles": 1066,
             "inRange": true,
             "under": false,
             "over": false,
-            "changes": true,
+            "changes": false,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
@@ -5458,12 +5456,12 @@
           500,
           3000
         ],
-        "inRange": 4,
+        "inRange": 3,
         "under": 2,
         "over": 0,
         "skipped": [],
         "lowest": 346,
-        "highest": 1770,
+        "highest": 1066,
         "asBuilt": 1066,
         "order": true,
         "pass": true
@@ -5667,7 +5665,7 @@
             "step": -3,
             "skip": [],
             "rule": 5,
-            "what": "the doors' front edges and every round under 50 mm become one flat bevel",
+            "what": "every round and the doors' front edges become one flat bevel (the early fridge's soft top keeps 2)",
             "triangles": 352,
             "inRange": false,
             "under": true,
@@ -5684,13 +5682,13 @@
           {
             "step": -2,
             "skip": [],
-            "rule": 2,
-            "what": "a big round (50 mm or more, the early fridge's soft top) drops to 2 segments",
-            "triangles": 1240,
+            "rule": 5,
+            "what": "every round and the doors' front edges drop to 2 pieces",
+            "triangles": 584,
             "inRange": true,
             "under": false,
             "over": false,
-            "changes": false,
+            "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
@@ -5737,12 +5735,12 @@
             "step": 1,
             "skip": [],
             "rule": 5,
-            "what": "the doors' front edges get a quarter of the class's top side count: 6 on a large fridge, 4 on a medium one",
-            "triangles": 1520,
+            "what": "every round and the doors' front edges in at least 2 pieces",
+            "triangles": 1280,
             "inRange": true,
             "under": false,
             "over": false,
-            "changes": true,
+            "changes": false,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
@@ -5753,12 +5751,12 @@
             "step": 2,
             "skip": [],
             "rule": 5,
-            "what": "the cabinet's rounds and the doors' corners get the same count",
-            "triangles": 2192,
+            "what": "every round and the doors' front edges in 4 pieces",
+            "triangles": 1280,
             "inRange": true,
             "under": false,
             "over": false,
-            "changes": true,
+            "changes": false,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
@@ -5770,12 +5768,12 @@
           500,
           3000
         ],
-        "inRange": 4,
+        "inRange": 3,
         "under": 2,
         "over": 0,
         "skipped": [],
         "lowest": 304,
-        "highest": 2192,
+        "highest": 1280,
         "asBuilt": 1280,
         "order": true,
         "pass": true
@@ -5983,7 +5981,7 @@
             "step": -3,
             "skip": [],
             "rule": 5,
-            "what": "the doors' front edges and every round under 50 mm become one flat bevel",
+            "what": "every round and the doors' front edges become one flat bevel (the early fridge's soft top keeps 2)",
             "triangles": 502,
             "inRange": true,
             "under": false,
@@ -6000,13 +5998,13 @@
           {
             "step": -2,
             "skip": [],
-            "rule": 2,
-            "what": "a big round (50 mm or more, the early fridge's soft top) drops to 2 segments",
-            "triangles": 1390,
+            "rule": 5,
+            "what": "every round and the doors' front edges drop to 2 pieces",
+            "triangles": 734,
             "inRange": true,
             "under": false,
             "over": false,
-            "changes": false,
+            "changes": true,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
@@ -6053,12 +6051,12 @@
             "step": 1,
             "skip": [],
             "rule": 5,
-            "what": "the doors' front edges get a quarter of the class's top side count: 6 on a large fridge, 4 on a medium one",
-            "triangles": 1670,
+            "what": "every round and the doors' front edges in at least 2 pieces",
+            "triangles": 1430,
             "inRange": true,
             "under": false,
             "over": false,
-            "changes": true,
+            "changes": false,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
@@ -6069,12 +6067,12 @@
             "step": 2,
             "skip": [],
             "rule": 5,
-            "what": "the cabinet's rounds and the doors' corners get the same count",
-            "triangles": 2374,
+            "what": "every round and the doors' front edges in 4 pieces",
+            "triangles": 1430,
             "inRange": true,
             "under": false,
             "over": false,
-            "changes": true,
+            "changes": false,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
@@ -6086,12 +6084,12 @@
           500,
           3000
         ],
-        "inRange": 5,
+        "inRange": 4,
         "under": 1,
         "over": 0,
         "skipped": [],
         "lowest": 454,
-        "highest": 2374,
+        "highest": 1430,
         "asBuilt": 1430,
         "order": true,
         "pass": true
@@ -6130,7 +6128,7 @@
       },
       "front": {
         "x": 0,
-        "z": 195,
+        "z": 155,
         "pass": true
       },
       "sizes": {
@@ -6185,8 +6183,8 @@
           },
           {
             "name": "door thickness",
-            "want": 60,
-            "got": 60,
+            "want": 100,
+            "got": 100,
             "pass": true,
             "part": "main door"
           },
@@ -6270,7 +6268,7 @@
             "step": -3,
             "skip": [],
             "rule": 5,
-            "what": "the doors' front edges and every round under 50 mm become one flat bevel",
+            "what": "every round and the doors' front edges become one flat bevel (the early fridge's soft top keeps 2)",
             "triangles": 218,
             "inRange": false,
             "under": true,
@@ -6287,9 +6285,9 @@
           {
             "step": -2,
             "skip": [],
-            "rule": 2,
-            "what": "a big round (50 mm or more, the early fridge's soft top) drops to 2 segments",
-            "triangles": 266,
+            "rule": 5,
+            "what": "every round and the doors' front edges drop to 2 pieces",
+            "triangles": 242,
             "inRange": false,
             "under": true,
             "over": false,
@@ -6340,12 +6338,12 @@
             "step": 1,
             "skip": [],
             "rule": 5,
-            "what": "the doors' front edges get a quarter of the class's top side count: 6 on a large fridge, 4 on a medium one",
-            "triangles": 430,
+            "what": "every round and the doors' front edges in at least 2 pieces",
+            "triangles": 398,
             "inRange": true,
             "under": false,
             "over": false,
-            "changes": true,
+            "changes": false,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
@@ -6356,7 +6354,7 @@
             "step": 2,
             "skip": [],
             "rule": 5,
-            "what": "the cabinet's rounds and the doors' corners get the same count",
+            "what": "every round and the doors' front edges in 4 pieces",
             "triangles": 566,
             "inRange": true,
             "under": false,
@@ -6373,7 +6371,7 @@
           300,
           1500
         ],
-        "inRange": 4,
+        "inRange": 3,
         "under": 3,
         "over": 0,
         "skipped": [],
@@ -6417,7 +6415,7 @@
       },
       "front": {
         "x": 0,
-        "z": 195,
+        "z": 155,
         "pass": true
       },
       "sizes": {
@@ -6466,7 +6464,7 @@
           {
             "name": "door angle",
             "want": 90,
-            "got": 90.01,
+            "got": 90.02,
             "pass": true,
             "part": "main door, in degrees"
           }
@@ -6565,7 +6563,7 @@
             "step": -3,
             "skip": [],
             "rule": 5,
-            "what": "the doors' front edges and every round under 50 mm become one flat bevel",
+            "what": "every round and the doors' front edges become one flat bevel (the early fridge's soft top keeps 2)",
             "triangles": 348,
             "inRange": true,
             "under": false,
@@ -6582,9 +6580,9 @@
           {
             "step": -2,
             "skip": [],
-            "rule": 2,
-            "what": "a big round (50 mm or more, the early fridge's soft top) drops to 2 segments",
-            "triangles": 396,
+            "rule": 5,
+            "what": "every round and the doors' front edges drop to 2 pieces",
+            "triangles": 372,
             "inRange": true,
             "under": false,
             "over": false,
@@ -6635,12 +6633,12 @@
             "step": 1,
             "skip": [],
             "rule": 5,
-            "what": "the doors' front edges get a quarter of the class's top side count: 6 on a large fridge, 4 on a medium one",
-            "triangles": 560,
+            "what": "every round and the doors' front edges in at least 2 pieces",
+            "triangles": 528,
             "inRange": true,
             "under": false,
             "over": false,
-            "changes": true,
+            "changes": false,
             "partsKept": true,
             "sizesKept": true,
             "newTexels": 0,
@@ -6651,7 +6649,7 @@
             "step": 2,
             "skip": [],
             "rule": 5,
-            "what": "the cabinet's rounds and the doors' corners get the same count",
+            "what": "every round and the doors' front edges in 4 pieces",
             "triangles": 712,
             "inRange": true,
             "under": false,
@@ -6668,7 +6666,7 @@
           300,
           1500
         ],
-        "inRange": 7,
+        "inRange": 6,
         "under": 0,
         "over": 0,
         "skipped": [],
@@ -6724,7 +6722,7 @@
         "pass": true
       },
       "layout": {
-        "both": 10882,
+        "both": 11277,
         "onlyWhole": 1435,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
@@ -6774,7 +6772,7 @@
         "pass": true
       },
       "layout": {
-        "both": 11057,
+        "both": 11509,
         "onlyWhole": 1170,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
@@ -6826,7 +6824,7 @@
         "pass": true
       },
       "layout": {
-        "both": 11195,
+        "both": 11561,
         "onlyWhole": 1209,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
@@ -6850,17 +6848,17 @@
         "parts": [
           "body",
           "toe grille",
-          "main door 1",
-          "door gasket 1",
-          "handle 1 (by its pick)",
           "main door 2",
           "door gasket 3",
-          "handle 3 (by its pick)",
+          "handle 1 (by its pick)",
           "door bin 3",
           "door bin 2",
           "door bin 1",
-          "freezer door",
+          "main door 1",
           "door gasket 2",
+          "handle 3 (by its pick)",
+          "freezer door",
+          "door gasket 1",
           "handle 2 (by its pick)",
           "hinge covers",
           "crisper drawer 1",
@@ -6880,7 +6878,7 @@
         "pass": true
       },
       "layout": {
-        "both": 10816,
+        "both": 11198,
         "onlyWhole": 1547,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
@@ -6928,8 +6926,8 @@
         "pass": true
       },
       "layout": {
-        "both": 8995,
-        "onlyWhole": 1766,
+        "both": 9691,
+        "onlyWhole": 1665,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
       },
@@ -6970,7 +6968,7 @@
         "pass": true
       },
       "layout": {
-        "both": 11319,
+        "both": 11714,
         "onlyWhole": 998,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
@@ -7012,7 +7010,7 @@
         "pass": true
       },
       "layout": {
-        "both": 11229,
+        "both": 11681,
         "onlyWhole": 998,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
@@ -7054,7 +7052,7 @@
         "pass": true
       },
       "layout": {
-        "both": 11406,
+        "both": 11772,
         "onlyWhole": 998,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
@@ -7100,7 +7098,7 @@
         "pass": true
       },
       "layout": {
-        "both": 11365,
+        "both": 11747,
         "onlyWhole": 998,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
@@ -7118,7 +7116,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 1893,
+      "triangles": 1857,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -7138,7 +7136,7 @@
         "pass": true
       },
       "layout": {
-        "both": 9763,
+        "both": 10358,
         "onlyWhole": 998,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
@@ -7148,729 +7146,8 @@
   ],
   "ranges": {
     "tested": 2048,
-    "broken": 1024,
-    "examples": [
-      {
-        "picks": {
-          "width": 550,
-          "height": 1200,
-          "depth": 550,
-          "freezer door": 324,
-          "door thickness": 40,
-          "edge round": 120,
-          "handle length": 120,
-          "toe grille height": 60,
-          "ice dispenser width": 110,
-          "ice dispenser height": 180,
-          "door angle": 45
-        },
-        "problems": [
-          "the edge round (120 mm) is more than a door thickness (40 mm): the inside's opening, a door thickness in, cuts into the round corners"
-        ]
-      },
-      {
-        "picks": {
-          "width": 920,
-          "height": 1200,
-          "depth": 550,
-          "freezer door": 324,
-          "door thickness": 40,
-          "edge round": 120,
-          "handle length": 120,
-          "toe grille height": 60,
-          "ice dispenser width": 184,
-          "ice dispenser height": 180,
-          "door angle": 45
-        },
-        "problems": [
-          "the edge round (120 mm) is more than a door thickness (40 mm): the inside's opening, a door thickness in, cuts into the round corners"
-        ]
-      },
-      {
-        "picks": {
-          "width": 550,
-          "height": 2030,
-          "depth": 550,
-          "freezer door": 548.1,
-          "door thickness": 40,
-          "edge round": 120,
-          "handle length": 203,
-          "toe grille height": 60,
-          "ice dispenser width": 110,
-          "ice dispenser height": 304.5,
-          "door angle": 45
-        },
-        "problems": [
-          "the edge round (120 mm) is more than a door thickness (40 mm): the inside's opening, a door thickness in, cuts into the round corners"
-        ]
-      },
-      {
-        "picks": {
-          "width": 920,
-          "height": 2030,
-          "depth": 550,
-          "freezer door": 548.1,
-          "door thickness": 40,
-          "edge round": 120,
-          "handle length": 203,
-          "toe grille height": 60,
-          "ice dispenser width": 184,
-          "ice dispenser height": 304.5,
-          "door angle": 45
-        },
-        "problems": [
-          "the edge round (120 mm) is more than a door thickness (40 mm): the inside's opening, a door thickness in, cuts into the round corners"
-        ]
-      },
-      {
-        "picks": {
-          "width": 550,
-          "height": 1200,
-          "depth": 950,
-          "freezer door": 324,
-          "door thickness": 40,
-          "edge round": 120,
-          "handle length": 120,
-          "toe grille height": 60,
-          "ice dispenser width": 110,
-          "ice dispenser height": 180,
-          "door angle": 45
-        },
-        "problems": [
-          "the edge round (120 mm) is more than a door thickness (40 mm): the inside's opening, a door thickness in, cuts into the round corners"
-        ]
-      },
-      {
-        "picks": {
-          "width": 920,
-          "height": 1200,
-          "depth": 950,
-          "freezer door": 324,
-          "door thickness": 40,
-          "edge round": 120,
-          "handle length": 120,
-          "toe grille height": 60,
-          "ice dispenser width": 184,
-          "ice dispenser height": 180,
-          "door angle": 45
-        },
-        "problems": [
-          "the edge round (120 mm) is more than a door thickness (40 mm): the inside's opening, a door thickness in, cuts into the round corners"
-        ]
-      },
-      {
-        "picks": {
-          "width": 550,
-          "height": 2030,
-          "depth": 950,
-          "freezer door": 548.1,
-          "door thickness": 40,
-          "edge round": 120,
-          "handle length": 203,
-          "toe grille height": 60,
-          "ice dispenser width": 110,
-          "ice dispenser height": 304.5,
-          "door angle": 45
-        },
-        "problems": [
-          "the edge round (120 mm) is more than a door thickness (40 mm): the inside's opening, a door thickness in, cuts into the round corners"
-        ]
-      },
-      {
-        "picks": {
-          "width": 920,
-          "height": 2030,
-          "depth": 950,
-          "freezer door": 548.1,
-          "door thickness": 40,
-          "edge round": 120,
-          "handle length": 203,
-          "toe grille height": 60,
-          "ice dispenser width": 184,
-          "ice dispenser height": 304.5,
-          "door angle": 45
-        },
-        "problems": [
-          "the edge round (120 mm) is more than a door thickness (40 mm): the inside's opening, a door thickness in, cuts into the round corners"
-        ]
-      },
-      {
-        "picks": {
-          "width": 550,
-          "height": 1200,
-          "depth": 550,
-          "freezer door": 432,
-          "door thickness": 40,
-          "edge round": 120,
-          "handle length": 120,
-          "toe grille height": 60,
-          "ice dispenser width": 110,
-          "ice dispenser height": 180,
-          "door angle": 45
-        },
-        "problems": [
-          "the edge round (120 mm) is more than a door thickness (40 mm): the inside's opening, a door thickness in, cuts into the round corners"
-        ]
-      },
-      {
-        "picks": {
-          "width": 920,
-          "height": 1200,
-          "depth": 550,
-          "freezer door": 432,
-          "door thickness": 40,
-          "edge round": 120,
-          "handle length": 120,
-          "toe grille height": 60,
-          "ice dispenser width": 184,
-          "ice dispenser height": 180,
-          "door angle": 45
-        },
-        "problems": [
-          "the edge round (120 mm) is more than a door thickness (40 mm): the inside's opening, a door thickness in, cuts into the round corners"
-        ]
-      },
-      {
-        "picks": {
-          "width": 550,
-          "height": 2030,
-          "depth": 550,
-          "freezer door": 730.8,
-          "door thickness": 40,
-          "edge round": 120,
-          "handle length": 203,
-          "toe grille height": 60,
-          "ice dispenser width": 110,
-          "ice dispenser height": 304.5,
-          "door angle": 45
-        },
-        "problems": [
-          "the edge round (120 mm) is more than a door thickness (40 mm): the inside's opening, a door thickness in, cuts into the round corners"
-        ]
-      },
-      {
-        "picks": {
-          "width": 920,
-          "height": 2030,
-          "depth": 550,
-          "freezer door": 730.8,
-          "door thickness": 40,
-          "edge round": 120,
-          "handle length": 203,
-          "toe grille height": 60,
-          "ice dispenser width": 184,
-          "ice dispenser height": 304.5,
-          "door angle": 45
-        },
-        "problems": [
-          "the edge round (120 mm) is more than a door thickness (40 mm): the inside's opening, a door thickness in, cuts into the round corners"
-        ]
-      },
-      {
-        "picks": {
-          "width": 550,
-          "height": 1200,
-          "depth": 950,
-          "freezer door": 432,
-          "door thickness": 40,
-          "edge round": 120,
-          "handle length": 120,
-          "toe grille height": 60,
-          "ice dispenser width": 110,
-          "ice dispenser height": 180,
-          "door angle": 45
-        },
-        "problems": [
-          "the edge round (120 mm) is more than a door thickness (40 mm): the inside's opening, a door thickness in, cuts into the round corners"
-        ]
-      },
-      {
-        "picks": {
-          "width": 920,
-          "height": 1200,
-          "depth": 950,
-          "freezer door": 432,
-          "door thickness": 40,
-          "edge round": 120,
-          "handle length": 120,
-          "toe grille height": 60,
-          "ice dispenser width": 184,
-          "ice dispenser height": 180,
-          "door angle": 45
-        },
-        "problems": [
-          "the edge round (120 mm) is more than a door thickness (40 mm): the inside's opening, a door thickness in, cuts into the round corners"
-        ]
-      },
-      {
-        "picks": {
-          "width": 550,
-          "height": 2030,
-          "depth": 950,
-          "freezer door": 730.8,
-          "door thickness": 40,
-          "edge round": 120,
-          "handle length": 203,
-          "toe grille height": 60,
-          "ice dispenser width": 110,
-          "ice dispenser height": 304.5,
-          "door angle": 45
-        },
-        "problems": [
-          "the edge round (120 mm) is more than a door thickness (40 mm): the inside's opening, a door thickness in, cuts into the round corners"
-        ]
-      },
-      {
-        "picks": {
-          "width": 920,
-          "height": 2030,
-          "depth": 950,
-          "freezer door": 730.8,
-          "door thickness": 40,
-          "edge round": 120,
-          "handle length": 203,
-          "toe grille height": 60,
-          "ice dispenser width": 184,
-          "ice dispenser height": 304.5,
-          "door angle": 45
-        },
-        "problems": [
-          "the edge round (120 mm) is more than a door thickness (40 mm): the inside's opening, a door thickness in, cuts into the round corners"
-        ]
-      },
-      {
-        "picks": {
-          "width": 550,
-          "height": 1200,
-          "depth": 550,
-          "freezer door": 324,
-          "door thickness": 100,
-          "edge round": 120,
-          "handle length": 120,
-          "toe grille height": 60,
-          "ice dispenser width": 110,
-          "ice dispenser height": 180,
-          "door angle": 45
-        },
-        "problems": [
-          "the edge round (120 mm) is more than a door thickness (100 mm): the inside's opening, a door thickness in, cuts into the round corners"
-        ]
-      },
-      {
-        "picks": {
-          "width": 920,
-          "height": 1200,
-          "depth": 550,
-          "freezer door": 324,
-          "door thickness": 100,
-          "edge round": 120,
-          "handle length": 120,
-          "toe grille height": 60,
-          "ice dispenser width": 184,
-          "ice dispenser height": 180,
-          "door angle": 45
-        },
-        "problems": [
-          "the edge round (120 mm) is more than a door thickness (100 mm): the inside's opening, a door thickness in, cuts into the round corners"
-        ]
-      },
-      {
-        "picks": {
-          "width": 550,
-          "height": 2030,
-          "depth": 550,
-          "freezer door": 548.1,
-          "door thickness": 100,
-          "edge round": 120,
-          "handle length": 203,
-          "toe grille height": 60,
-          "ice dispenser width": 110,
-          "ice dispenser height": 304.5,
-          "door angle": 45
-        },
-        "problems": [
-          "the edge round (120 mm) is more than a door thickness (100 mm): the inside's opening, a door thickness in, cuts into the round corners"
-        ]
-      },
-      {
-        "picks": {
-          "width": 920,
-          "height": 2030,
-          "depth": 550,
-          "freezer door": 548.1,
-          "door thickness": 100,
-          "edge round": 120,
-          "handle length": 203,
-          "toe grille height": 60,
-          "ice dispenser width": 184,
-          "ice dispenser height": 304.5,
-          "door angle": 45
-        },
-        "problems": [
-          "the edge round (120 mm) is more than a door thickness (100 mm): the inside's opening, a door thickness in, cuts into the round corners"
-        ]
-      },
-      {
-        "picks": {
-          "width": 550,
-          "height": 1200,
-          "depth": 950,
-          "freezer door": 324,
-          "door thickness": 100,
-          "edge round": 120,
-          "handle length": 120,
-          "toe grille height": 60,
-          "ice dispenser width": 110,
-          "ice dispenser height": 180,
-          "door angle": 45
-        },
-        "problems": [
-          "the edge round (120 mm) is more than a door thickness (100 mm): the inside's opening, a door thickness in, cuts into the round corners"
-        ]
-      },
-      {
-        "picks": {
-          "width": 920,
-          "height": 1200,
-          "depth": 950,
-          "freezer door": 324,
-          "door thickness": 100,
-          "edge round": 120,
-          "handle length": 120,
-          "toe grille height": 60,
-          "ice dispenser width": 184,
-          "ice dispenser height": 180,
-          "door angle": 45
-        },
-        "problems": [
-          "the edge round (120 mm) is more than a door thickness (100 mm): the inside's opening, a door thickness in, cuts into the round corners"
-        ]
-      },
-      {
-        "picks": {
-          "width": 550,
-          "height": 2030,
-          "depth": 950,
-          "freezer door": 548.1,
-          "door thickness": 100,
-          "edge round": 120,
-          "handle length": 203,
-          "toe grille height": 60,
-          "ice dispenser width": 110,
-          "ice dispenser height": 304.5,
-          "door angle": 45
-        },
-        "problems": [
-          "the edge round (120 mm) is more than a door thickness (100 mm): the inside's opening, a door thickness in, cuts into the round corners"
-        ]
-      },
-      {
-        "picks": {
-          "width": 920,
-          "height": 2030,
-          "depth": 950,
-          "freezer door": 548.1,
-          "door thickness": 100,
-          "edge round": 120,
-          "handle length": 203,
-          "toe grille height": 60,
-          "ice dispenser width": 184,
-          "ice dispenser height": 304.5,
-          "door angle": 45
-        },
-        "problems": [
-          "the edge round (120 mm) is more than a door thickness (100 mm): the inside's opening, a door thickness in, cuts into the round corners"
-        ]
-      },
-      {
-        "picks": {
-          "width": 550,
-          "height": 1200,
-          "depth": 550,
-          "freezer door": 432,
-          "door thickness": 100,
-          "edge round": 120,
-          "handle length": 120,
-          "toe grille height": 60,
-          "ice dispenser width": 110,
-          "ice dispenser height": 180,
-          "door angle": 45
-        },
-        "problems": [
-          "the edge round (120 mm) is more than a door thickness (100 mm): the inside's opening, a door thickness in, cuts into the round corners"
-        ]
-      },
-      {
-        "picks": {
-          "width": 920,
-          "height": 1200,
-          "depth": 550,
-          "freezer door": 432,
-          "door thickness": 100,
-          "edge round": 120,
-          "handle length": 120,
-          "toe grille height": 60,
-          "ice dispenser width": 184,
-          "ice dispenser height": 180,
-          "door angle": 45
-        },
-        "problems": [
-          "the edge round (120 mm) is more than a door thickness (100 mm): the inside's opening, a door thickness in, cuts into the round corners"
-        ]
-      },
-      {
-        "picks": {
-          "width": 550,
-          "height": 2030,
-          "depth": 550,
-          "freezer door": 730.8,
-          "door thickness": 100,
-          "edge round": 120,
-          "handle length": 203,
-          "toe grille height": 60,
-          "ice dispenser width": 110,
-          "ice dispenser height": 304.5,
-          "door angle": 45
-        },
-        "problems": [
-          "the edge round (120 mm) is more than a door thickness (100 mm): the inside's opening, a door thickness in, cuts into the round corners"
-        ]
-      },
-      {
-        "picks": {
-          "width": 920,
-          "height": 2030,
-          "depth": 550,
-          "freezer door": 730.8,
-          "door thickness": 100,
-          "edge round": 120,
-          "handle length": 203,
-          "toe grille height": 60,
-          "ice dispenser width": 184,
-          "ice dispenser height": 304.5,
-          "door angle": 45
-        },
-        "problems": [
-          "the edge round (120 mm) is more than a door thickness (100 mm): the inside's opening, a door thickness in, cuts into the round corners"
-        ]
-      },
-      {
-        "picks": {
-          "width": 550,
-          "height": 1200,
-          "depth": 950,
-          "freezer door": 432,
-          "door thickness": 100,
-          "edge round": 120,
-          "handle length": 120,
-          "toe grille height": 60,
-          "ice dispenser width": 110,
-          "ice dispenser height": 180,
-          "door angle": 45
-        },
-        "problems": [
-          "the edge round (120 mm) is more than a door thickness (100 mm): the inside's opening, a door thickness in, cuts into the round corners"
-        ]
-      },
-      {
-        "picks": {
-          "width": 920,
-          "height": 1200,
-          "depth": 950,
-          "freezer door": 432,
-          "door thickness": 100,
-          "edge round": 120,
-          "handle length": 120,
-          "toe grille height": 60,
-          "ice dispenser width": 184,
-          "ice dispenser height": 180,
-          "door angle": 45
-        },
-        "problems": [
-          "the edge round (120 mm) is more than a door thickness (100 mm): the inside's opening, a door thickness in, cuts into the round corners"
-        ]
-      },
-      {
-        "picks": {
-          "width": 550,
-          "height": 2030,
-          "depth": 950,
-          "freezer door": 730.8,
-          "door thickness": 100,
-          "edge round": 120,
-          "handle length": 203,
-          "toe grille height": 60,
-          "ice dispenser width": 110,
-          "ice dispenser height": 304.5,
-          "door angle": 45
-        },
-        "problems": [
-          "the edge round (120 mm) is more than a door thickness (100 mm): the inside's opening, a door thickness in, cuts into the round corners"
-        ]
-      },
-      {
-        "picks": {
-          "width": 920,
-          "height": 2030,
-          "depth": 950,
-          "freezer door": 730.8,
-          "door thickness": 100,
-          "edge round": 120,
-          "handle length": 203,
-          "toe grille height": 60,
-          "ice dispenser width": 184,
-          "ice dispenser height": 304.5,
-          "door angle": 45
-        },
-        "problems": [
-          "the edge round (120 mm) is more than a door thickness (100 mm): the inside's opening, a door thickness in, cuts into the round corners"
-        ]
-      },
-      {
-        "picks": {
-          "width": 550,
-          "height": 1200,
-          "depth": 550,
-          "freezer door": 324,
-          "door thickness": 40,
-          "edge round": 120,
-          "handle length": 300,
-          "toe grille height": 60,
-          "ice dispenser width": 110,
-          "ice dispenser height": 180,
-          "door angle": 45
-        },
-        "problems": [
-          "the edge round (120 mm) is more than a door thickness (40 mm): the inside's opening, a door thickness in, cuts into the round corners"
-        ]
-      },
-      {
-        "picks": {
-          "width": 920,
-          "height": 1200,
-          "depth": 550,
-          "freezer door": 324,
-          "door thickness": 40,
-          "edge round": 120,
-          "handle length": 300,
-          "toe grille height": 60,
-          "ice dispenser width": 184,
-          "ice dispenser height": 180,
-          "door angle": 45
-        },
-        "problems": [
-          "the edge round (120 mm) is more than a door thickness (40 mm): the inside's opening, a door thickness in, cuts into the round corners"
-        ]
-      },
-      {
-        "picks": {
-          "width": 550,
-          "height": 2030,
-          "depth": 550,
-          "freezer door": 548.1,
-          "door thickness": 40,
-          "edge round": 120,
-          "handle length": 507.5,
-          "toe grille height": 60,
-          "ice dispenser width": 110,
-          "ice dispenser height": 304.5,
-          "door angle": 45
-        },
-        "problems": [
-          "the edge round (120 mm) is more than a door thickness (40 mm): the inside's opening, a door thickness in, cuts into the round corners"
-        ]
-      },
-      {
-        "picks": {
-          "width": 920,
-          "height": 2030,
-          "depth": 550,
-          "freezer door": 548.1,
-          "door thickness": 40,
-          "edge round": 120,
-          "handle length": 507.5,
-          "toe grille height": 60,
-          "ice dispenser width": 184,
-          "ice dispenser height": 304.5,
-          "door angle": 45
-        },
-        "problems": [
-          "the edge round (120 mm) is more than a door thickness (40 mm): the inside's opening, a door thickness in, cuts into the round corners"
-        ]
-      },
-      {
-        "picks": {
-          "width": 550,
-          "height": 1200,
-          "depth": 950,
-          "freezer door": 324,
-          "door thickness": 40,
-          "edge round": 120,
-          "handle length": 300,
-          "toe grille height": 60,
-          "ice dispenser width": 110,
-          "ice dispenser height": 180,
-          "door angle": 45
-        },
-        "problems": [
-          "the edge round (120 mm) is more than a door thickness (40 mm): the inside's opening, a door thickness in, cuts into the round corners"
-        ]
-      },
-      {
-        "picks": {
-          "width": 920,
-          "height": 1200,
-          "depth": 950,
-          "freezer door": 324,
-          "door thickness": 40,
-          "edge round": 120,
-          "handle length": 300,
-          "toe grille height": 60,
-          "ice dispenser width": 184,
-          "ice dispenser height": 180,
-          "door angle": 45
-        },
-        "problems": [
-          "the edge round (120 mm) is more than a door thickness (40 mm): the inside's opening, a door thickness in, cuts into the round corners"
-        ]
-      },
-      {
-        "picks": {
-          "width": 550,
-          "height": 2030,
-          "depth": 950,
-          "freezer door": 548.1,
-          "door thickness": 40,
-          "edge round": 120,
-          "handle length": 507.5,
-          "toe grille height": 60,
-          "ice dispenser width": 110,
-          "ice dispenser height": 304.5,
-          "door angle": 45
-        },
-        "problems": [
-          "the edge round (120 mm) is more than a door thickness (40 mm): the inside's opening, a door thickness in, cuts into the round corners"
-        ]
-      },
-      {
-        "picks": {
-          "width": 920,
-          "height": 2030,
-          "depth": 950,
-          "freezer door": 548.1,
-          "door thickness": 40,
-          "edge round": 120,
-          "handle length": 507.5,
-          "toe grille height": 60,
-          "ice dispenser width": 184,
-          "ice dispenser height": 304.5,
-          "door angle": 45
-        },
-        "problems": [
-          "the edge round (120 mm) is more than a door thickness (40 mm): the inside's opening, a door thickness in, cuts into the round corners"
-        ]
-      }
-    ]
+    "broken": 0,
+    "examples": []
   },
   "views": {
     "sheet": {
@@ -7969,7 +7246,7 @@
       "points": [
         "main door top: height [1200,2030], depth [550,950]",
         "main door bottom: toe grille height [60,150], depth [550,950]",
-        "toe grille top: door thickness [40,100], toe grille height [60,150], depth [550,950]"
+        "toe grille top: door thickness [80,100], toe grille height [60,150], depth [550,950]"
       ]
     }
   ],

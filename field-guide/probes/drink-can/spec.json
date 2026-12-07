@@ -1,14 +1,14 @@
 {
   "spec": "library/docs/specs/drink-can.md",
-  "status": "draft 0.9, 2026-12-06",
-  "read": "2026-12-06",
-  "head": "73a45ac",
-  "specCommit": "abc3d6e",
-  "specSaved": true,
+  "status": "draft 1.1, 2026-12-06",
+  "read": "2026-12-07",
+  "head": "0e3e90c",
+  "specCommit": "3295638",
+  "specSaved": false,
   "sharedSaved": {
     "library/docs/shared-lists.md": true,
     "library/docs/map.md": true,
-    "library/docs/specs/template.md": true
+    "library/docs/specs/template.md": false
   },
   "classes": {
     "standard 12 oz": {
@@ -141,7 +141,7 @@
   "facts": {
     "format": 7,
     "name": "Drink can",
-    "status": "draft 0.9, 2026-12-06",
+    "status": "draft 1.1, 2026-12-06",
     "reference": "drink-can-reference.md",
     "also called": [
       "soda can",
@@ -266,7 +266,7 @@
       "fixed details": [
         "lid, the flat end sunk inside the rim, below the rim's top",
         "stay tab, riveted at the lid's middle, long side front to back, nose to the front; opened, it lies back down nearly flat",
-        "opening, printed on the lid's front half, from under the tab's nose to near the rim; sealed a score line, opened pushed in"
+        "opening, printed on the lid's front half, from just in front of the rivet to 2 mm inside the lid's edge; sealed a score line, opened pushed in"
       ]
     },
     "variants": {
@@ -307,6 +307,13 @@
       "pull ring": {
         "era": "about 1965 to late 1970s",
         "material": "steel",
+        "body diameter": {
+          "anchor": 66,
+          "range": [
+            62,
+            70
+          ]
+        },
         "neck top diameter": {
           "ratio": 0.88
         },
@@ -333,7 +340,6 @@
         },
         "without": [
           "stay tab",
-          "opening",
           "tab length",
           "tab width",
           "teardrop opening",
@@ -344,7 +350,7 @@
           "pull ring, riveted at the lid's middle, lying flat over the back half, its front edge just over the rivet; gone when opened"
         ],
         "fixed details": [
-          "tear strip, scored on the lid's front half from the rivet to near the rim; opened, it is gone and leaves the opening"
+          "tear strip, the opening's score, from the rivet to the opening's far end; opened, it is torn out and the opening is a hole"
         ]
       },
       "flat top": {

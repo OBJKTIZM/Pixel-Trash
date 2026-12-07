@@ -1,14 +1,14 @@
 {
   "spec": "library/docs/specs/filled-trash-bag.md",
-  "status": "draft 0.3, 2026-12-05",
+  "status": "draft 0.4, 2026-12-06",
   "read": "2026-12-07",
-  "head": "44fd547",
-  "specCommit": "f19dff8",
+  "head": "0e3e90c",
+  "specCommit": "f3ce093",
   "specSaved": true,
   "sharedSaved": {
     "library/docs/shared-lists.md": true,
     "library/docs/map.md": true,
-    "library/docs/specs/template.md": true
+    "library/docs/specs/template.md": false
   },
   "classes": {
     "kitchen bag 13 gal": {
@@ -121,7 +121,7 @@
   "facts": {
     "format": 7,
     "name": "Filled trash bag",
-    "status": "draft 0.3, 2026-12-05",
+    "status": "draft 0.4, 2026-12-06",
     "reference": "filled-trash-bag-reference.md",
     "also called": [
       "garbage bag",
@@ -208,11 +208,18 @@
       "fixed details": []
     },
     "variants": {
-      "kitchen bag 13 gal": {},
+      "kitchen bag 13 gal": {
+        "tints": {
+          "film": "black or white or gray"
+        }
+      },
       "large bag 33 gal": {
         "flat width": 838,
         "flat length": {
           "ratio": 1.183
+        },
+        "tints": {
+          "film": "black or dark green"
         }
       },
       "contractor bag 42 gal": {
@@ -222,7 +229,10 @@
         },
         "without": [
           "drawstring tied in a bow"
-        ]
+        ],
+        "tints": {
+          "film": "black"
+        }
       }
     },
     "each variant": [
@@ -234,7 +244,7 @@
       "closure": "drawstring tied in a bow, knotted, or twist tie"
     },
     "switches": [
-      "corner pressing out, with press out only; one sharp point on the right side (+X) at the widest point, out by the corner reach, so it may pass the filled width"
+      "corner pressing out, with press out only; one sharp point on the right side (+X) at the widest point, passing the filled width by the corner reach"
     ],
     "damage": [
       "torn",

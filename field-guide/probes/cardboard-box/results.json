@@ -11,7 +11,7 @@
           "outside length measures 307 mm, not 158"
         ],
         "triangles": 60,
-        "trianglesPass": false
+        "trianglesPass": true
       },
       {
         "size": "length",
@@ -19,7 +19,7 @@
         "value": 1000,
         "problems": [],
         "triangles": 60,
-        "trianglesPass": false
+        "trianglesPass": true
       },
       {
         "size": "width",
@@ -27,7 +27,7 @@
         "value": 100,
         "problems": [],
         "triangles": 60,
-        "trianglesPass": false
+        "trianglesPass": true
       },
       {
         "size": "width",
@@ -35,7 +35,7 @@
         "value": 460,
         "problems": [],
         "triangles": 60,
-        "trianglesPass": false
+        "trianglesPass": true
       },
       {
         "size": "height",
@@ -43,7 +43,7 @@
         "value": 50,
         "problems": [],
         "triangles": 60,
-        "trianglesPass": false
+        "trianglesPass": true
       },
       {
         "size": "height",
@@ -51,7 +51,7 @@
         "value": 1900,
         "problems": [],
         "triangles": 60,
-        "trianglesPass": false
+        "trianglesPass": true
       },
       {
         "size": "board",
@@ -59,7 +59,7 @@
         "value": 2,
         "problems": [],
         "triangles": 60,
-        "trianglesPass": false
+        "trianglesPass": true
       },
       {
         "size": "board",
@@ -67,7 +67,7 @@
         "value": 8,
         "problems": [],
         "triangles": 60,
-        "trianglesPass": false
+        "trianglesPass": true
       },
       {
         "size": "tape width",
@@ -75,7 +75,7 @@
         "value": 36,
         "problems": [],
         "triangles": 60,
-        "trianglesPass": false
+        "trianglesPass": true
       },
       {
         "size": "tape width",
@@ -83,7 +83,7 @@
         "value": 72,
         "problems": [],
         "triangles": 60,
-        "trianglesPass": false
+        "trianglesPass": true
       },
       {
         "size": "handle hole length",
@@ -91,7 +91,7 @@
         "value": 54.84,
         "problems": [],
         "triangles": 60,
-        "trianglesPass": false
+        "trianglesPass": true
       },
       {
         "size": "handle hole length",
@@ -99,7 +99,7 @@
         "value": 114.25,
         "problems": [],
         "triangles": 60,
-        "trianglesPass": false
+        "trianglesPass": true
       },
       {
         "size": "handle hole height",
@@ -107,7 +107,7 @@
         "value": 17.82,
         "problems": [],
         "triangles": 60,
-        "trianglesPass": false
+        "trianglesPass": true
       },
       {
         "size": "handle hole height",
@@ -115,7 +115,7 @@
         "value": 35.65,
         "problems": [],
         "triangles": 60,
-        "trianglesPass": false
+        "trianglesPass": true
       },
       {
         "size": "handle hole drop",
@@ -123,7 +123,7 @@
         "value": 51,
         "problems": [],
         "triangles": 60,
-        "trianglesPass": false
+        "trianglesPass": true
       },
       {
         "size": "handle hole drop",
@@ -131,7 +131,7 @@
         "value": 76,
         "problems": [],
         "triangles": 60,
-        "trianglesPass": false
+        "trianglesPass": true
       },
       {
         "size": "flap angle",
@@ -139,7 +139,7 @@
         "value": 95,
         "problems": [],
         "triangles": 60,
-        "trianglesPass": false
+        "trianglesPass": true
       },
       {
         "size": "flap angle",
@@ -147,21 +147,21 @@
         "value": 160,
         "problems": [],
         "triangles": 60,
-        "trianglesPass": false
+        "trianglesPass": true
       }
     ]
   },
   "picked": [],
   "spec": {
     "file": "library/docs/specs/cardboard-box.md",
-    "status": "draft 0.5, 2026-12-05",
-    "specCommit": "f19dff8",
-    "head": "44fd547",
+    "status": "draft 0.6, 2026-12-06",
+    "specCommit": "f3ce093",
+    "head": "0e3e90c",
     "specSaved": true,
     "sharedSaved": {
       "library/docs/shared-lists.md": true,
       "library/docs/map.md": true,
-      "library/docs/specs/template.md": true
+      "library/docs/specs/template.md": false
     }
   },
   "models": [
@@ -178,7 +178,8 @@
         "judgedAt": 2
       },
       "triangles": 60,
-      "trianglesPass": false,
+      "under": true,
+      "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
       "materials": 1,
@@ -320,7 +321,8 @@
         "judgedAt": 2
       },
       "triangles": 94,
-      "trianglesPass": false,
+      "under": true,
+      "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
       "materials": 1,
@@ -374,6 +376,13 @@
             "part": "front flap, degrees from shut"
           },
           {
+            "name": "tape width",
+            "want": 48,
+            "got": 47.99,
+            "pass": true,
+            "part": "from the texture, up the right side at the bottom"
+          },
+          {
             "name": "handle hole length",
             "want": 89.11500000000001,
             "got": 89.28,
@@ -395,9 +404,7 @@
             "part": "from the texture, from the top fold"
           }
         ],
-        "notMeasured": [
-          "tape width"
-        ]
+        "notMeasured": []
       },
       "named": [],
       "parts": [
@@ -425,6 +432,7 @@
         "flap left cut edges 6",
         "handle holes right 0",
         "handle holes left 0",
+        "tape 0",
         "glued strip 0"
       ],
       "namedParts": {
@@ -433,6 +441,7 @@
           "corrugated edges",
           "handle holes 2",
           "handle holes 1",
+          "tape",
           "glued strip"
         ],
         "unknown": [],
@@ -462,7 +471,8 @@
         "judgedAt": 2
       },
       "triangles": 112,
-      "trianglesPass": false,
+      "under": true,
+      "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
       "materials": 1,
@@ -572,7 +582,8 @@
         "judgedAt": 2
       },
       "triangles": 60,
-      "trianglesPass": false,
+      "under": true,
+      "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
       "materials": 1,
@@ -714,7 +725,8 @@
         "judgedAt": 2
       },
       "triangles": 94,
-      "trianglesPass": false,
+      "under": true,
+      "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
       "materials": 1,
@@ -768,6 +780,13 @@
             "part": "front flap, degrees from shut"
           },
           {
+            "name": "tape width",
+            "want": 48,
+            "got": 47.99,
+            "pass": true,
+            "part": "from the texture, up the right side at the bottom"
+          },
+          {
             "name": "handle hole length",
             "want": 80.25,
             "got": 80.26,
@@ -789,9 +808,7 @@
             "part": "from the texture, from the top fold"
           }
         ],
-        "notMeasured": [
-          "tape width"
-        ]
+        "notMeasured": []
       },
       "named": [],
       "parts": [
@@ -819,6 +836,7 @@
         "flap left cut edges 6",
         "handle holes right 0",
         "handle holes left 0",
+        "tape 0",
         "glued strip 0"
       ],
       "namedParts": {
@@ -827,6 +845,7 @@
           "corrugated edges",
           "handle holes 2",
           "handle holes 1",
+          "tape",
           "glued strip"
         ],
         "unknown": [],
@@ -856,7 +875,8 @@
         "judgedAt": 2
       },
       "triangles": 112,
-      "trianglesPass": false,
+      "under": true,
+      "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
       "materials": 1,
@@ -966,7 +986,8 @@
         "judgedAt": 2
       },
       "triangles": 60,
-      "trianglesPass": false,
+      "under": true,
+      "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
       "materials": 1,
@@ -1108,7 +1129,8 @@
         "judgedAt": 2
       },
       "triangles": 94,
-      "trianglesPass": false,
+      "under": true,
+      "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
       "materials": 1,
@@ -1162,6 +1184,13 @@
             "part": "front flap, degrees from shut"
           },
           {
+            "name": "tape width",
+            "want": 48,
+            "got": 47.96,
+            "pass": true,
+            "part": "from the texture, up the right side at the bottom"
+          },
+          {
             "name": "handle hole length",
             "want": 89.11500000000001,
             "got": 88.71,
@@ -1183,9 +1212,7 @@
             "part": "from the texture, from the top fold"
           }
         ],
-        "notMeasured": [
-          "tape width"
-        ]
+        "notMeasured": []
       },
       "named": [],
       "parts": [
@@ -1213,6 +1240,7 @@
         "flap left cut edges 6",
         "handle holes right 0",
         "handle holes left 0",
+        "tape 0",
         "glued strip 0"
       ],
       "namedParts": {
@@ -1221,6 +1249,7 @@
           "corrugated edges",
           "handle holes 2",
           "handle holes 1",
+          "tape",
           "glued strip"
         ],
         "unknown": [],
@@ -1250,7 +1279,8 @@
         "judgedAt": 2
       },
       "triangles": 112,
-      "trianglesPass": false,
+      "under": true,
+      "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
       "materials": 1,
@@ -1360,7 +1390,8 @@
         "judgedAt": 2
       },
       "triangles": 60,
-      "trianglesPass": false,
+      "under": true,
+      "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
       "materials": 1,
@@ -1502,7 +1533,8 @@
         "judgedAt": 2
       },
       "triangles": 94,
-      "trianglesPass": false,
+      "under": true,
+      "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
       "materials": 1,
@@ -1556,6 +1588,13 @@
             "part": "front flap, degrees from shut"
           },
           {
+            "name": "tape width",
+            "want": 48,
+            "got": 48,
+            "pass": true,
+            "part": "from the texture, up the right side at the bottom"
+          },
+          {
             "name": "handle hole length",
             "want": 89.11500000000001,
             "got": 88.71,
@@ -1577,9 +1616,7 @@
             "part": "from the texture, from the top fold"
           }
         ],
-        "notMeasured": [
-          "tape width"
-        ]
+        "notMeasured": []
       },
       "named": [],
       "parts": [
@@ -1607,6 +1644,7 @@
         "flap left cut edges 6",
         "handle holes right 0",
         "handle holes left 0",
+        "tape 0",
         "glued strip 0"
       ],
       "namedParts": {
@@ -1615,6 +1653,7 @@
           "corrugated edges",
           "handle holes 2",
           "handle holes 1",
+          "tape",
           "glued strip"
         ],
         "unknown": [],
@@ -1644,7 +1683,8 @@
         "judgedAt": 2
       },
       "triangles": 112,
-      "trianglesPass": false,
+      "under": true,
+      "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
       "materials": 1,
@@ -1754,7 +1794,8 @@
         "judgedAt": 2
       },
       "triangles": 60,
-      "trianglesPass": false,
+      "under": true,
+      "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
       "materials": 1,
@@ -1871,7 +1912,8 @@
         "judgedAt": 2
       },
       "triangles": 94,
-      "trianglesPass": false,
+      "under": true,
+      "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
       "materials": 1,
@@ -1923,11 +1965,16 @@
             "got": 110,
             "pass": true,
             "part": "front flap, degrees from shut"
+          },
+          {
+            "name": "tape width",
+            "want": 48,
+            "got": 47.99,
+            "pass": true,
+            "part": "from the texture, up the right side at the bottom"
           }
         ],
-        "notMeasured": [
-          "tape width"
-        ]
+        "notMeasured": []
       },
       "named": [],
       "parts": [
@@ -1953,12 +2000,14 @@
         "flap back cut edges 6",
         "flap left 6",
         "flap left cut edges 6",
+        "tape 0",
         "glued strip 0"
       ],
       "namedParts": {
         "parts": [
           "body",
           "corrugated edges",
+          "tape",
           "glued strip"
         ],
         "unknown": [],
@@ -1988,7 +2037,8 @@
         "judgedAt": 2
       },
       "triangles": 112,
-      "trianglesPass": false,
+      "under": true,
+      "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
       "materials": 1,
@@ -2091,7 +2141,8 @@
         "judgedAt": 3
       },
       "triangles": 60,
-      "trianglesPass": false,
+      "under": true,
+      "trianglesPass": true,
       "texture": 2048,
       "texturePass": true,
       "materials": 1,
@@ -2233,7 +2284,8 @@
         "judgedAt": 3
       },
       "triangles": 94,
-      "trianglesPass": false,
+      "under": true,
+      "trianglesPass": true,
       "texture": 2048,
       "texturePass": true,
       "materials": 1,
@@ -2287,6 +2339,13 @@
             "part": "front flap, degrees from shut"
           },
           {
+            "name": "tape width",
+            "want": 48,
+            "got": 47.98,
+            "pass": true,
+            "part": "from the texture, up the right side at the bottom"
+          },
+          {
             "name": "handle hole length",
             "want": 103.67999999999999,
             "got": 103.1,
@@ -2308,9 +2367,7 @@
             "part": "from the texture, from the top fold"
           }
         ],
-        "notMeasured": [
-          "tape width"
-        ]
+        "notMeasured": []
       },
       "named": [],
       "parts": [
@@ -2338,6 +2395,7 @@
         "flap left cut edges 6",
         "handle holes right 0",
         "handle holes left 0",
+        "tape 0",
         "glued strip 0"
       ],
       "namedParts": {
@@ -2346,6 +2404,7 @@
           "corrugated edges",
           "handle holes 2",
           "handle holes 1",
+          "tape",
           "glued strip"
         ],
         "unknown": [],
@@ -2375,7 +2434,8 @@
         "judgedAt": 3
       },
       "triangles": 112,
-      "trianglesPass": false,
+      "under": true,
+      "trianglesPass": true,
       "texture": 2048,
       "texturePass": true,
       "materials": 1,

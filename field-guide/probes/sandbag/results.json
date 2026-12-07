@@ -82,6 +82,22 @@
         "problems": [],
         "triangles": 324,
         "trianglesPass": true
+      },
+      {
+        "size": "sand spill width",
+        "end": "low",
+        "value": 79.2,
+        "problems": [],
+        "triangles": 324,
+        "trianglesPass": true
+      },
+      {
+        "size": "sand spill width",
+        "end": "high",
+        "value": 158.41,
+        "problems": [],
+        "triangles": 324,
+        "trianglesPass": true
       }
     ]
   },
@@ -158,7 +174,8 @@
           "tie cord thickness",
           "flat length",
           "sand spill length",
-          "sand spill height"
+          "sand spill height",
+          "sand spill width"
         ]
       },
       "named": [],
@@ -233,7 +250,7 @@
           },
           {
             "name": "empty height (not in the spec)",
-            "info": 35.9
+            "info": 58.2
           }
         ],
         "notMeasured": [
@@ -242,7 +259,8 @@
           "filled width",
           "filled height",
           "sand spill length",
-          "sand spill height"
+          "sand spill height",
+          "sand spill width"
         ]
       },
       "named": [],
@@ -335,7 +353,8 @@
           "tie cord thickness",
           "flat length",
           "sand spill length",
-          "sand spill height"
+          "sand spill height",
+          "sand spill width"
         ]
       },
       "named": [],
@@ -410,7 +429,7 @@
           },
           {
             "name": "empty height (not in the spec)",
-            "info": 35.9
+            "info": 58.2
           }
         ],
         "notMeasured": [
@@ -419,7 +438,8 @@
           "filled width",
           "filled height",
           "sand spill length",
-          "sand spill height"
+          "sand spill height",
+          "sand spill width"
         ]
       },
       "named": [],
@@ -512,7 +532,8 @@
           "tie cord thickness",
           "flat length",
           "sand spill length",
-          "sand spill height"
+          "sand spill height",
+          "sand spill width"
         ]
       },
       "named": [],
@@ -587,7 +608,7 @@
           },
           {
             "name": "empty height (not in the spec)",
-            "info": 35.9
+            "info": 58.2
           }
         ],
         "notMeasured": [
@@ -596,7 +617,8 @@
           "filled width",
           "filled height",
           "sand spill length",
-          "sand spill height"
+          "sand spill height",
+          "sand spill width"
         ]
       },
       "named": [],
@@ -689,7 +711,8 @@
           "tie cord thickness",
           "flat length",
           "sand spill length",
-          "sand spill height"
+          "sand spill height",
+          "sand spill width"
         ]
       },
       "named": [],
@@ -764,7 +787,7 @@
           },
           {
             "name": "empty height (not in the spec)",
-            "info": 35.9
+            "info": 58.2
           }
         ],
         "notMeasured": [
@@ -773,7 +796,8 @@
           "filled width",
           "filled height",
           "sand spill length",
-          "sand spill height"
+          "sand spill height",
+          "sand spill width"
         ]
       },
       "named": [],
@@ -866,7 +890,8 @@
           "tie cord thickness",
           "flat length",
           "sand spill length",
-          "sand spill height"
+          "sand spill height",
+          "sand spill width"
         ]
       },
       "named": [],
@@ -941,7 +966,7 @@
           },
           {
             "name": "empty height (not in the spec)",
-            "info": 35.9
+            "info": 58.2
           }
         ],
         "notMeasured": [
@@ -950,7 +975,8 @@
           "filled width",
           "filled height",
           "sand spill length",
-          "sand spill height"
+          "sand spill height",
+          "sand spill width"
         ]
       },
       "named": [],
@@ -986,7 +1012,8 @@
         "judgedAt": 2
       },
       "triangles": 256,
-      "trianglesPass": false,
+      "under": true,
+      "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
       "materials": 1,
@@ -1036,7 +1063,8 @@
           "tie cord thickness",
           "flat length",
           "sand spill length",
-          "sand spill height"
+          "sand spill height",
+          "sand spill width"
         ]
       },
       "named": [],
@@ -1109,7 +1137,7 @@
           },
           {
             "name": "empty height (not in the spec)",
-            "info": 35.9
+            "info": 58.2
           }
         ],
         "notMeasured": [
@@ -1118,7 +1146,8 @@
           "filled width",
           "filled height",
           "sand spill length",
-          "sand spill height"
+          "sand spill height",
+          "sand spill width"
         ]
       },
       "named": [],
@@ -1142,14 +1171,14 @@
   ],
   "spec": {
     "file": "library/docs/specs/sandbag.md",
-    "status": "draft 0.3, 2026-12-05",
-    "specCommit": "f19dff8",
-    "head": "44fd547",
+    "status": "draft 0.4, 2026-12-06",
+    "specCommit": "f3ce093",
+    "head": "0e3e90c",
     "specSaved": true,
     "sharedSaved": {
       "library/docs/shared-lists.md": true,
       "library/docs/map.md": true,
-      "library/docs/specs/template.md": true
+      "library/docs/specs/template.md": false
     }
   },
   "models": [
@@ -1223,7 +1252,8 @@
           "tie cord thickness",
           "flat length",
           "sand spill length",
-          "sand spill height"
+          "sand spill height",
+          "sand spill width"
         ]
       },
       "named": [],
@@ -1412,7 +1442,7 @@
           },
           {
             "name": "empty height (not in the spec)",
-            "info": 35.9
+            "info": 58.2
           }
         ],
         "notMeasured": [
@@ -1421,7 +1451,8 @@
           "filled width",
           "filled height",
           "sand spill length",
-          "sand spill height"
+          "sand spill height",
+          "sand spill width"
         ]
       },
       "named": [],
@@ -1628,7 +1659,8 @@
           "tie cord thickness",
           "flat length",
           "sand spill length",
-          "sand spill height"
+          "sand spill height",
+          "sand spill width"
         ]
       },
       "named": [],
@@ -1817,7 +1849,7 @@
           },
           {
             "name": "empty height (not in the spec)",
-            "info": 35.9
+            "info": 58.2
           }
         ],
         "notMeasured": [
@@ -1826,7 +1858,8 @@
           "filled width",
           "filled height",
           "sand spill length",
-          "sand spill height"
+          "sand spill height",
+          "sand spill width"
         ]
       },
       "named": [],
@@ -2177,7 +2210,7 @@
     }
   ],
   "ranges": {
-    "tested": 32,
+    "tested": 64,
     "broken": 0,
     "examples": []
   },
@@ -2189,7 +2222,7 @@
       "models": 2
     },
     "ends": {
-      "models": 10
+      "models": 12
     },
     "near": {
       "pixelsTall": 145.4,

@@ -1,6 +1,6 @@
 # Probe: Sandbag, second round
 
-- **Spec:** `library/docs/specs/sandbag.md`, status "draft 0.3, 2026-12-05", format 7
+- **Spec:** `library/docs/specs/sandbag.md`, status "draft 0.4, 2026-12-06", format 7. The quick check at the end covers it; the sections above describe draft 0.3.
 - **Spec commit:** `f19dff8`, repo at `44fd547`. The spec, shared lists, map and template had no unsaved changes. The probe tools had this round's own changes, not yet committed: `skip` for steps up that would pass the top, `rangeOf` taking a variant's own share and range, and the named parts check taking a size's whole name.
 - **Why:** a re-probe on the current draft, after the owner agreed the answers on named parts, outline points and triangle steps (the owner's go-ahead, 2026-12-06). The first round was built on draft 0.2, without the recipe page.
 - **Built:** 2 variants × filled and empty (4 models), 6 pick options × both states (12 pick builds), and torn, shot and melted on both (6). Each whole model at every step of its ladder. The extra shots script also builds the sand spill and the closed end. Probed 2026-12-06.
@@ -217,3 +217,29 @@ Suggestions for the owner; the probe changed nothing in the library.
 4. The runner builds no switches, so this folder keeps its own `picks.mjs` for the spill.
 
 Fixed in this round: the named parts check now takes a size's whole name, so `neck` passes.
+
+## Quick check on draft 0.4 (2026-12-06)
+
+Rebuilt: the tints, the neck, the empty sack's ridges, the spill's width and loosen. The rest is as above.
+
+| Change | Landed? |
+|---|---|
+| Each variant sets its own colors | Yes: the woven bag is white with a green cord, the hessian bag brown with a pale tan cord (`picks-lumps.png`, front right). A color sent in the picks wins (`near-green-picked.png`). Guess 27 settled. |
+| A lying neck bends down: the pinch on the ground, the frill flat beyond it, nothing level in the air | Yes: the middle ring and the pinch sit on the ground, and the frill is now flat. Along the ground the neck is 132.0 and 167.6, exact (`near.png`). |
+| The tallest empty ridge never under about 6 cm | Yes: the empty sack is 58.2 mm tall (its ridges were about 36) |
+| Folded under: the cord untied and tucked under, neither printed nor marked | Already built so (guess 26 settled) |
+| Sand spill width, 0.6 of its length, its length along the bag | Yes: 198.0 × 118.8 × 35.2 mm, exact (guess 13 settled). The heap used to come out 5 to 7% over from its jitter; it is now scaled back. |
+| Loosen: the longer size 0.85, the shorter 0.9 | Already built so (guess 2's width settled) |
+| Rounded edges step under rule 6 | Already built so (step guess settled) |
+| Folded under at 256 | Passes now, marked under |
+
+Run: `sandbag: 4 models, range ends broken 0 of 12, triangles pass 4, 6 damaged, 12 pick builds (triangles pass 12), ranges broken 0 of 64, named parts pass 22 of 22, outline points none (recipe), triangle steps pass 4 of 4, 200 to 452 in 5 steps (3 in range, 2 under), errors 0`. The new spill width range adds the 2 range ends and doubles the corners.
+
+Ladder, both bags: 200 *under*, 256 *under*, **324**, 388, 452. Folded under is 256 *under*. The empty sack is 528, and no step changes it.
+
+New:
+1. **The bag still reads a little like a bottle at 2 m.** The neck now lies down. But the body's gather tapers like a bottle's shoulder, from nearly full width at 0.78 of the length to a quarter at the end (`near.png`). The recipe could let a lying bag's gather be shorter or flatter.
+2. **"Two thirds each way" against a square closed end.** Lying, the bottom is flat across two thirds of the width, but along about nine tenths of the length. The recipe could say whether the length way applies to a lying bag with a square end.
+3. **The white empty sack still reads only a little crumpled** from the hero angle, though it now stands 58 mm (`near-empty.png`).
+
+Guesses: dropped 13, 24, 26, 27, guess 2's width and the rule 5 or 6 step guess. Changed 4: the frill lies flat, 0.3 of a pinch tall and 2.8 wide. Changed 10: the ridges reach at least 60 mm.

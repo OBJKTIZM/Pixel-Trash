@@ -10,7 +10,7 @@
         "end": "low",
         "value": 380,
         "problems": [],
-        "triangles": 604,
+        "triangles": 628,
         "trianglesPass": true
       },
       {
@@ -18,7 +18,7 @@
         "end": "high",
         "value": 460,
         "problems": [],
-        "triangles": 604,
+        "triangles": 628,
         "trianglesPass": true
       },
       {
@@ -26,7 +26,7 @@
         "end": "low",
         "value": 420,
         "problems": [],
-        "triangles": 604,
+        "triangles": 628,
         "trianglesPass": true
       },
       {
@@ -34,7 +34,7 @@
         "end": "high",
         "value": 540,
         "problems": [],
-        "triangles": 604,
+        "triangles": 628,
         "trianglesPass": true
       },
       {
@@ -42,7 +42,7 @@
         "end": "low",
         "value": 15,
         "problems": [],
-        "triangles": 604,
+        "triangles": 628,
         "trianglesPass": true
       },
       {
@@ -50,7 +50,7 @@
         "end": "high",
         "value": 30,
         "problems": [],
-        "triangles": 604,
+        "triangles": 628,
         "trianglesPass": true
       },
       {
@@ -58,7 +58,7 @@
         "end": "low",
         "value": 19,
         "problems": [],
-        "triangles": 604,
+        "triangles": 628,
         "trianglesPass": true
       },
       {
@@ -66,7 +66,7 @@
         "end": "high",
         "value": 25,
         "problems": [],
-        "triangles": 604,
+        "triangles": 628,
         "trianglesPass": true
       },
       {
@@ -74,7 +74,7 @@
         "end": "low",
         "value": 57,
         "problems": [],
-        "triangles": 604,
+        "triangles": 628,
         "trianglesPass": true
       },
       {
@@ -82,7 +82,7 @@
         "end": "high",
         "value": 76,
         "problems": [],
-        "triangles": 604,
+        "triangles": 628,
         "trianglesPass": true
       }
     ]
@@ -107,7 +107,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 604,
+      "triangles": 628,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -123,7 +123,7 @@
       },
       "front": {
         "x": 0,
-        "z": 286.29,
+        "z": 290.56,
         "pass": true
       },
       "sizes": {
@@ -256,6 +256,7 @@
         "seat frame 136",
         "back frame 136",
         "arm rests 24",
+        "arm stops 24",
         "arm cap left 12",
         "arm cap right 12",
         "seat webbing 2",
@@ -308,7 +309,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 604,
+      "triangles": 628,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -324,7 +325,7 @@
       },
       "front": {
         "x": 0,
-        "z": 0.68,
+        "z": 13.18,
         "pass": true
       },
       "sizes": {
@@ -427,6 +428,7 @@
         "seat frame 136",
         "back frame 136",
         "arm rests 24",
+        "arm stops 24",
         "arm cap left 12",
         "arm cap right 12",
         "seat webbing 2",
@@ -479,7 +481,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 604,
+      "triangles": 628,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -495,7 +497,7 @@
       },
       "front": {
         "x": 0,
-        "z": 286.29,
+        "z": 290.56,
         "pass": true
       },
       "sizes": {
@@ -628,6 +630,7 @@
         "seat frame 136",
         "back frame 136",
         "arm rests 24",
+        "arm stops 24",
         "arm cap left 12",
         "arm cap right 12",
         "seat webbing 2",
@@ -680,7 +683,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 604,
+      "triangles": 628,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -696,7 +699,7 @@
       },
       "front": {
         "x": 0,
-        "z": 0.68,
+        "z": 13.18,
         "pass": true
       },
       "sizes": {
@@ -799,6 +802,7 @@
         "seat frame 136",
         "back frame 136",
         "arm rests 24",
+        "arm stops 24",
         "arm cap left 12",
         "arm cap right 12",
         "seat webbing 2",
@@ -851,7 +855,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 580,
+      "triangles": 604,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -867,7 +871,7 @@
       },
       "front": {
         "x": 0,
-        "z": 286.29,
+        "z": 290.56,
         "pass": true
       },
       "sizes": {
@@ -994,6 +998,7 @@
         "seat frame 136",
         "back frame 136",
         "arm rests 24",
+        "arm stops 24",
         "seat webbing 2",
         "back webbing 2",
         "pivots 0",
@@ -1042,7 +1047,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 580,
+      "triangles": 604,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -1058,7 +1063,7 @@
       },
       "front": {
         "x": 0,
-        "z": 0.68,
+        "z": 13.18,
         "pass": true
       },
       "sizes": {
@@ -1155,6 +1160,7 @@
         "seat frame 136",
         "back frame 136",
         "arm rests 24",
+        "arm stops 24",
         "seat webbing 2",
         "back webbing 2",
         "pivots 0",
@@ -1187,14 +1193,14 @@
   ],
   "spec": {
     "file": "library/docs/specs/lawn-chair.md",
-    "status": "draft 0.3, 2026-12-05",
-    "specCommit": "f19dff8",
-    "head": "44fd547",
+    "status": "draft 0.4, 2026-12-06",
+    "specCommit": "f3ce093",
+    "head": "0e3e90c",
     "specSaved": true,
     "sharedSaved": {
       "library/docs/shared-lists.md": true,
       "library/docs/map.md": true,
-      "library/docs/specs/template.md": true
+      "library/docs/specs/template.md": false
     }
   },
   "models": [
@@ -1215,7 +1221,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 604,
+      "triangles": 628,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -1231,7 +1237,7 @@
       },
       "front": {
         "x": 0,
-        "z": 286.29,
+        "z": 290.56,
         "pass": true
       },
       "sizes": {
@@ -1364,6 +1370,7 @@
         "seat frame 136",
         "back frame 136",
         "arm rests 24",
+        "arm stops 24",
         "arm cap left 12",
         "arm cap right 12",
         "seat webbing 2",
@@ -1433,7 +1440,7 @@
             "skip": [],
             "rule": 2,
             "what": "the seat and back frames' bends to one piece",
-            "triangles": 412,
+            "triangles": 436,
             "inRange": true,
             "under": false,
             "over": false,
@@ -1442,14 +1449,14 @@
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests",
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests"
+              "pivots on front legs",
+              "pivots on back legs",
+              "pivots on seat frame",
+              "pivots on seat frame",
+              "pivots on front legs",
+              "pivots on back legs"
             ],
             "markersOn": true
           },
@@ -1458,7 +1465,7 @@
             "skip": [],
             "rule": 2,
             "what": "the base braces' bends to one piece",
-            "triangles": 508,
+            "triangles": 532,
             "inRange": true,
             "under": false,
             "over": false,
@@ -1467,14 +1474,14 @@
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests",
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests"
+              "pivots on front legs",
+              "pivots on back legs",
+              "pivots on seat frame",
+              "pivots on seat frame",
+              "pivots on front legs",
+              "pivots on back legs"
             ],
             "markersOn": true
           },
@@ -1483,7 +1490,7 @@
             "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 604,
+            "triangles": 628,
             "inRange": true,
             "under": false,
             "over": false,
@@ -1492,23 +1499,23 @@
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests",
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests"
+              "pivots on front legs",
+              "pivots on back legs",
+              "pivots on seat frame",
+              "pivots on seat frame",
+              "pivots on front legs",
+              "pivots on back legs"
             ],
             "markersOn": true
           },
           {
             "step": 1,
             "skip": [],
-            "rule": 3,
-            "what": "every tube to 12 sides",
-            "triangles": 1180,
+            "rule": 2,
+            "what": "every bend gets a ring each side of its middle: five pieces",
+            "triangles": 820,
             "inRange": true,
             "under": false,
             "over": false,
@@ -1517,40 +1524,14 @@
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests",
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests"
-            ],
-            "markersOn": true
-          },
-          {
-            "step": 2,
-            "skip": [],
-            "rule": 2,
-            "what": "every bend gets a ring each side of its middle: five pieces",
-            "triangles": 1564,
-            "inRange": false,
-            "under": false,
-            "over": true,
-            "skipped": true,
-            "changes": true,
-            "partsKept": true,
-            "sizesKept": true,
-            "newTexels": 0,
-            "markers": [
               "pivots on front legs",
+              "pivots on back legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests",
+              "pivots on seat frame",
               "pivots on front legs",
-              "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests"
+              "pivots on back legs"
             ],
             "markersOn": true
           }
@@ -1561,13 +1542,11 @@
         ],
         "inRange": 4,
         "under": 0,
-        "over": 1,
-        "skipped": [
-          2
-        ],
-        "lowest": 412,
-        "highest": 1564,
-        "asBuilt": 604,
+        "over": 0,
+        "skipped": [],
+        "lowest": 436,
+        "highest": 820,
+        "asBuilt": 628,
         "order": true,
         "pass": true
       }
@@ -1589,7 +1568,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 604,
+      "triangles": 628,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -1605,7 +1584,7 @@
       },
       "front": {
         "x": 0,
-        "z": 0.68,
+        "z": 13.18,
         "pass": true
       },
       "sizes": {
@@ -1708,6 +1687,7 @@
         "seat frame 136",
         "back frame 136",
         "arm rests 24",
+        "arm stops 24",
         "arm cap left 12",
         "arm cap right 12",
         "seat webbing 2",
@@ -1777,7 +1757,7 @@
             "skip": [],
             "rule": 2,
             "what": "the seat and back frames' bends to one piece",
-            "triangles": 412,
+            "triangles": 436,
             "inRange": true,
             "under": false,
             "over": false,
@@ -1786,14 +1766,14 @@
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests",
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests"
+              "pivots on front legs",
+              "pivots on back legs",
+              "pivots on seat frame",
+              "pivots on seat frame",
+              "pivots on front legs",
+              "pivots on back legs"
             ],
             "markersOn": true
           },
@@ -1802,7 +1782,7 @@
             "skip": [],
             "rule": 2,
             "what": "the base braces' bends to one piece",
-            "triangles": 508,
+            "triangles": 532,
             "inRange": true,
             "under": false,
             "over": false,
@@ -1811,14 +1791,14 @@
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests",
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests"
+              "pivots on front legs",
+              "pivots on back legs",
+              "pivots on seat frame",
+              "pivots on seat frame",
+              "pivots on front legs",
+              "pivots on back legs"
             ],
             "markersOn": true
           },
@@ -1827,7 +1807,7 @@
             "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 604,
+            "triangles": 628,
             "inRange": true,
             "under": false,
             "over": false,
@@ -1836,23 +1816,23 @@
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests",
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests"
+              "pivots on front legs",
+              "pivots on back legs",
+              "pivots on seat frame",
+              "pivots on seat frame",
+              "pivots on front legs",
+              "pivots on back legs"
             ],
             "markersOn": true
           },
           {
             "step": 1,
             "skip": [],
-            "rule": 3,
-            "what": "every tube to 12 sides",
-            "triangles": 1180,
+            "rule": 2,
+            "what": "every bend gets a ring each side of its middle: five pieces",
+            "triangles": 820,
             "inRange": true,
             "under": false,
             "over": false,
@@ -1861,40 +1841,14 @@
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests",
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests"
-            ],
-            "markersOn": true
-          },
-          {
-            "step": 2,
-            "skip": [],
-            "rule": 2,
-            "what": "every bend gets a ring each side of its middle: five pieces",
-            "triangles": 1564,
-            "inRange": false,
-            "under": false,
-            "over": true,
-            "skipped": true,
-            "changes": true,
-            "partsKept": true,
-            "sizesKept": true,
-            "newTexels": 0,
-            "markers": [
               "pivots on front legs",
+              "pivots on back legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests",
+              "pivots on seat frame",
               "pivots on front legs",
-              "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests"
+              "pivots on back legs"
             ],
             "markersOn": true
           }
@@ -1905,13 +1859,11 @@
         ],
         "inRange": 4,
         "under": 0,
-        "over": 1,
-        "skipped": [
-          2
-        ],
-        "lowest": 412,
-        "highest": 1564,
-        "asBuilt": 604,
+        "over": 0,
+        "skipped": [],
+        "lowest": 436,
+        "highest": 820,
+        "asBuilt": 628,
         "order": true,
         "pass": true
       }
@@ -1933,7 +1885,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 604,
+      "triangles": 628,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -1949,7 +1901,7 @@
       },
       "front": {
         "x": 0,
-        "z": 286.29,
+        "z": 290.56,
         "pass": true
       },
       "sizes": {
@@ -2082,6 +2034,7 @@
         "seat frame 136",
         "back frame 136",
         "arm rests 24",
+        "arm stops 24",
         "arm cap left 12",
         "arm cap right 12",
         "seat webbing 2",
@@ -2151,7 +2104,7 @@
             "skip": [],
             "rule": 2,
             "what": "the seat and back frames' bends to one piece",
-            "triangles": 412,
+            "triangles": 436,
             "inRange": true,
             "under": false,
             "over": false,
@@ -2160,14 +2113,14 @@
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests",
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests"
+              "pivots on front legs",
+              "pivots on back legs",
+              "pivots on seat frame",
+              "pivots on seat frame",
+              "pivots on front legs",
+              "pivots on back legs"
             ],
             "markersOn": true
           },
@@ -2176,7 +2129,7 @@
             "skip": [],
             "rule": 2,
             "what": "the base braces' bends to one piece",
-            "triangles": 508,
+            "triangles": 532,
             "inRange": true,
             "under": false,
             "over": false,
@@ -2185,14 +2138,14 @@
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests",
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests"
+              "pivots on front legs",
+              "pivots on back legs",
+              "pivots on seat frame",
+              "pivots on seat frame",
+              "pivots on front legs",
+              "pivots on back legs"
             ],
             "markersOn": true
           },
@@ -2201,7 +2154,7 @@
             "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 604,
+            "triangles": 628,
             "inRange": true,
             "under": false,
             "over": false,
@@ -2210,23 +2163,23 @@
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests",
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests"
+              "pivots on front legs",
+              "pivots on back legs",
+              "pivots on seat frame",
+              "pivots on seat frame",
+              "pivots on front legs",
+              "pivots on back legs"
             ],
             "markersOn": true
           },
           {
             "step": 1,
             "skip": [],
-            "rule": 3,
-            "what": "every tube to 12 sides",
-            "triangles": 1180,
+            "rule": 2,
+            "what": "every bend gets a ring each side of its middle: five pieces",
+            "triangles": 820,
             "inRange": true,
             "under": false,
             "over": false,
@@ -2235,40 +2188,14 @@
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests",
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests"
-            ],
-            "markersOn": true
-          },
-          {
-            "step": 2,
-            "skip": [],
-            "rule": 2,
-            "what": "every bend gets a ring each side of its middle: five pieces",
-            "triangles": 1564,
-            "inRange": false,
-            "under": false,
-            "over": true,
-            "skipped": true,
-            "changes": true,
-            "partsKept": true,
-            "sizesKept": true,
-            "newTexels": 0,
-            "markers": [
               "pivots on front legs",
+              "pivots on back legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests",
+              "pivots on seat frame",
               "pivots on front legs",
-              "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests"
+              "pivots on back legs"
             ],
             "markersOn": true
           }
@@ -2279,13 +2206,11 @@
         ],
         "inRange": 4,
         "under": 0,
-        "over": 1,
-        "skipped": [
-          2
-        ],
-        "lowest": 412,
-        "highest": 1564,
-        "asBuilt": 604,
+        "over": 0,
+        "skipped": [],
+        "lowest": 436,
+        "highest": 820,
+        "asBuilt": 628,
         "order": true,
         "pass": true
       }
@@ -2307,7 +2232,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 604,
+      "triangles": 628,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -2323,7 +2248,7 @@
       },
       "front": {
         "x": 0,
-        "z": 0.68,
+        "z": 13.18,
         "pass": true
       },
       "sizes": {
@@ -2426,6 +2351,7 @@
         "seat frame 136",
         "back frame 136",
         "arm rests 24",
+        "arm stops 24",
         "arm cap left 12",
         "arm cap right 12",
         "seat webbing 2",
@@ -2495,7 +2421,7 @@
             "skip": [],
             "rule": 2,
             "what": "the seat and back frames' bends to one piece",
-            "triangles": 412,
+            "triangles": 436,
             "inRange": true,
             "under": false,
             "over": false,
@@ -2504,14 +2430,14 @@
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests",
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests"
+              "pivots on front legs",
+              "pivots on back legs",
+              "pivots on seat frame",
+              "pivots on seat frame",
+              "pivots on front legs",
+              "pivots on back legs"
             ],
             "markersOn": true
           },
@@ -2520,7 +2446,7 @@
             "skip": [],
             "rule": 2,
             "what": "the base braces' bends to one piece",
-            "triangles": 508,
+            "triangles": 532,
             "inRange": true,
             "under": false,
             "over": false,
@@ -2529,14 +2455,14 @@
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests",
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests"
+              "pivots on front legs",
+              "pivots on back legs",
+              "pivots on seat frame",
+              "pivots on seat frame",
+              "pivots on front legs",
+              "pivots on back legs"
             ],
             "markersOn": true
           },
@@ -2545,7 +2471,7 @@
             "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 604,
+            "triangles": 628,
             "inRange": true,
             "under": false,
             "over": false,
@@ -2554,23 +2480,23 @@
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests",
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests"
+              "pivots on front legs",
+              "pivots on back legs",
+              "pivots on seat frame",
+              "pivots on seat frame",
+              "pivots on front legs",
+              "pivots on back legs"
             ],
             "markersOn": true
           },
           {
             "step": 1,
             "skip": [],
-            "rule": 3,
-            "what": "every tube to 12 sides",
-            "triangles": 1180,
+            "rule": 2,
+            "what": "every bend gets a ring each side of its middle: five pieces",
+            "triangles": 820,
             "inRange": true,
             "under": false,
             "over": false,
@@ -2579,40 +2505,14 @@
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests",
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests"
-            ],
-            "markersOn": true
-          },
-          {
-            "step": 2,
-            "skip": [],
-            "rule": 2,
-            "what": "every bend gets a ring each side of its middle: five pieces",
-            "triangles": 1564,
-            "inRange": false,
-            "under": false,
-            "over": true,
-            "skipped": true,
-            "changes": true,
-            "partsKept": true,
-            "sizesKept": true,
-            "newTexels": 0,
-            "markers": [
               "pivots on front legs",
+              "pivots on back legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests",
+              "pivots on seat frame",
               "pivots on front legs",
-              "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests"
+              "pivots on back legs"
             ],
             "markersOn": true
           }
@@ -2623,13 +2523,11 @@
         ],
         "inRange": 4,
         "under": 0,
-        "over": 1,
-        "skipped": [
-          2
-        ],
-        "lowest": 412,
-        "highest": 1564,
-        "asBuilt": 604,
+        "over": 0,
+        "skipped": [],
+        "lowest": 436,
+        "highest": 820,
+        "asBuilt": 628,
         "order": true,
         "pass": true
       }
@@ -2651,7 +2549,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 604,
+      "triangles": 628,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -2667,7 +2565,7 @@
       },
       "front": {
         "x": 0,
-        "z": 248.04,
+        "z": 253.12,
         "pass": true
       },
       "sizes": {
@@ -2800,6 +2698,7 @@
         "seat frame 136",
         "back frame 136",
         "arm rests 24",
+        "arm stops 24",
         "arm cap left 12",
         "arm cap right 12",
         "seat webbing 2",
@@ -2869,7 +2768,7 @@
             "skip": [],
             "rule": 2,
             "what": "the seat and back frames' bends to one piece",
-            "triangles": 412,
+            "triangles": 436,
             "inRange": true,
             "under": false,
             "over": false,
@@ -2878,14 +2777,14 @@
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests",
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests"
+              "pivots on front legs",
+              "pivots on back legs",
+              "pivots on seat frame",
+              "pivots on seat frame",
+              "pivots on front legs",
+              "pivots on back legs"
             ],
             "markersOn": true
           },
@@ -2894,7 +2793,7 @@
             "skip": [],
             "rule": 2,
             "what": "the base braces' bends to one piece",
-            "triangles": 508,
+            "triangles": 532,
             "inRange": true,
             "under": false,
             "over": false,
@@ -2903,14 +2802,14 @@
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests",
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests"
+              "pivots on front legs",
+              "pivots on back legs",
+              "pivots on seat frame",
+              "pivots on seat frame",
+              "pivots on front legs",
+              "pivots on back legs"
             ],
             "markersOn": true
           },
@@ -2919,7 +2818,7 @@
             "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 604,
+            "triangles": 628,
             "inRange": true,
             "under": false,
             "over": false,
@@ -2928,23 +2827,23 @@
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests",
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests"
+              "pivots on front legs",
+              "pivots on back legs",
+              "pivots on seat frame",
+              "pivots on seat frame",
+              "pivots on front legs",
+              "pivots on back legs"
             ],
             "markersOn": true
           },
           {
             "step": 1,
             "skip": [],
-            "rule": 3,
-            "what": "every tube to 12 sides",
-            "triangles": 1180,
+            "rule": 2,
+            "what": "every bend gets a ring each side of its middle: five pieces",
+            "triangles": 820,
             "inRange": true,
             "under": false,
             "over": false,
@@ -2953,40 +2852,14 @@
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests",
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests"
-            ],
-            "markersOn": true
-          },
-          {
-            "step": 2,
-            "skip": [],
-            "rule": 2,
-            "what": "every bend gets a ring each side of its middle: five pieces",
-            "triangles": 1564,
-            "inRange": false,
-            "under": false,
-            "over": true,
-            "skipped": true,
-            "changes": true,
-            "partsKept": true,
-            "sizesKept": true,
-            "newTexels": 0,
-            "markers": [
               "pivots on front legs",
+              "pivots on back legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests",
+              "pivots on seat frame",
               "pivots on front legs",
-              "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests"
+              "pivots on back legs"
             ],
             "markersOn": true
           }
@@ -2997,13 +2870,11 @@
         ],
         "inRange": 4,
         "under": 0,
-        "over": 1,
-        "skipped": [
-          2
-        ],
-        "lowest": 412,
-        "highest": 1564,
-        "asBuilt": 604,
+        "over": 0,
+        "skipped": [],
+        "lowest": 436,
+        "highest": 820,
+        "asBuilt": 628,
         "order": true,
         "pass": true
       }
@@ -3025,7 +2896,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 604,
+      "triangles": 628,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -3041,7 +2912,7 @@
       },
       "front": {
         "x": 0,
-        "z": 0.68,
+        "z": 13.18,
         "pass": true
       },
       "sizes": {
@@ -3144,6 +3015,7 @@
         "seat frame 136",
         "back frame 136",
         "arm rests 24",
+        "arm stops 24",
         "arm cap left 12",
         "arm cap right 12",
         "seat webbing 2",
@@ -3213,7 +3085,7 @@
             "skip": [],
             "rule": 2,
             "what": "the seat and back frames' bends to one piece",
-            "triangles": 412,
+            "triangles": 436,
             "inRange": true,
             "under": false,
             "over": false,
@@ -3222,14 +3094,14 @@
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests",
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests"
+              "pivots on front legs",
+              "pivots on back legs",
+              "pivots on seat frame",
+              "pivots on seat frame",
+              "pivots on front legs",
+              "pivots on back legs"
             ],
             "markersOn": true
           },
@@ -3238,7 +3110,7 @@
             "skip": [],
             "rule": 2,
             "what": "the base braces' bends to one piece",
-            "triangles": 508,
+            "triangles": 532,
             "inRange": true,
             "under": false,
             "over": false,
@@ -3247,14 +3119,14 @@
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests",
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests"
+              "pivots on front legs",
+              "pivots on back legs",
+              "pivots on seat frame",
+              "pivots on seat frame",
+              "pivots on front legs",
+              "pivots on back legs"
             ],
             "markersOn": true
           },
@@ -3263,7 +3135,7 @@
             "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 604,
+            "triangles": 628,
             "inRange": true,
             "under": false,
             "over": false,
@@ -3272,23 +3144,23 @@
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests",
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests"
+              "pivots on front legs",
+              "pivots on back legs",
+              "pivots on seat frame",
+              "pivots on seat frame",
+              "pivots on front legs",
+              "pivots on back legs"
             ],
             "markersOn": true
           },
           {
             "step": 1,
             "skip": [],
-            "rule": 3,
-            "what": "every tube to 12 sides",
-            "triangles": 1180,
+            "rule": 2,
+            "what": "every bend gets a ring each side of its middle: five pieces",
+            "triangles": 820,
             "inRange": true,
             "under": false,
             "over": false,
@@ -3297,40 +3169,14 @@
             "sizesKept": true,
             "newTexels": 0,
             "markers": [
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests",
-              "pivots on front legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests"
-            ],
-            "markersOn": true
-          },
-          {
-            "step": 2,
-            "skip": [],
-            "rule": 2,
-            "what": "every bend gets a ring each side of its middle: five pieces",
-            "triangles": 1564,
-            "inRange": false,
-            "under": false,
-            "over": true,
-            "skipped": true,
-            "changes": true,
-            "partsKept": true,
-            "sizesKept": true,
-            "newTexels": 0,
-            "markers": [
               "pivots on front legs",
+              "pivots on back legs",
               "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests",
+              "pivots on seat frame",
               "pivots on front legs",
-              "pivots on seat frame",
-              "pivots on arm rests",
-              "pivots on arm rests"
+              "pivots on back legs"
             ],
             "markersOn": true
           }
@@ -3341,13 +3187,11 @@
         ],
         "inRange": 4,
         "under": 0,
-        "over": 1,
-        "skipped": [
-          2
-        ],
-        "lowest": 412,
-        "highest": 1564,
-        "asBuilt": 604,
+        "over": 0,
+        "skipped": [],
+        "lowest": 436,
+        "highest": 820,
+        "asBuilt": 628,
         "order": true,
         "pass": true
       }
@@ -3365,7 +3209,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 612,
+      "triangles": 636,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -3405,7 +3249,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 612,
+      "triangles": 636,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -3445,7 +3289,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 612,
+      "triangles": 636,
       "trianglesPass": true,
       "namedParts": {
         "parts": [

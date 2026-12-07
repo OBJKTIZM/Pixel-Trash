@@ -252,7 +252,7 @@
     }
   },
   "ranges": {
-    "tested": 4096,
+    "tested": 2048,
     "broken": 0,
     "problems": {}
   },
@@ -287,7 +287,8 @@
         "ear depth": 6.047999999999999,
         "bail drop": 84,
         "grip length": 75.60000000000001,
-        "grip diameter": 18.984
+        "grip diameter": 18.984,
+        "label margin": 6.047999999999999
       }
     },
     "quart": {
@@ -317,7 +318,8 @@
         "ear depth": 3.888,
         "bail drop": 54,
         "grip length": 48.6,
-        "grip diameter": 12.204
+        "grip diameter": 12.204,
+        "label margin": 3.888
       }
     }
   },

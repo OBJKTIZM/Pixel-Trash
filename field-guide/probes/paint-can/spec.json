@@ -1,14 +1,14 @@
 {
   "spec": "library/docs/specs/paint-can.md",
-  "status": "draft 0.4, 2026-12-06",
-  "read": "2026-12-06",
-  "head": "73a45ac",
-  "specCommit": "abc3d6e",
+  "status": "draft 0.5, 2026-12-06",
+  "read": "2026-12-07",
+  "head": "0e3e90c",
+  "specCommit": "3295638",
   "specSaved": true,
   "sharedSaved": {
     "library/docs/shared-lists.md": true,
     "library/docs/map.md": true,
-    "library/docs/specs/template.md": true
+    "library/docs/specs/template.md": false
   },
   "classes": {
     "gallon": {
@@ -117,7 +117,7 @@
   "facts": {
     "format": 7,
     "name": "Paint can",
-    "status": "draft 0.4, 2026-12-06",
+    "status": "draft 0.5, 2026-12-06",
     "reference": "paint-can-reference.md",
     "also called": [
       "paint tin",
@@ -202,11 +202,7 @@
           ]
         },
         "lid groove depth": {
-          "anchor": 6,
-          "range": [
-            4,
-            8
-          ]
+          "anchor": 6
         },
         "ear width": {
           "ratio": 0.13,
@@ -258,6 +254,10 @@
             0.15
           ],
           "of": "diameter"
+        },
+        "label margin": {
+          "ratio": 0.036,
+          "of": "diameter"
         }
       },
       "loose parts": [
@@ -265,7 +265,7 @@
         "bail, a wire hooked through the two ears, bent to follow the can, lying down across the front of the body"
       ],
       "fixed details": [
-        "ears, two six-sided plates, on the left and right sides, their tops touching the top seam",
+        "ears, two six-sided plates, on the left and right sides, their tops touching the top seam, flat edges top and bottom, corners to the front and back",
         "top seam, a rolled ring at the top of the body, its top a flat ring as wide as the seam stands out",
         "bottom seam, a rolled ring at the bottom of the body, the flat bottom level with its lower edge",
         "band, the flat ring between the top seam and the lid's edge, level with the lid's top"
@@ -308,7 +308,7 @@
       "shot"
     ],
     "tints": {
-      "label background": "white",
+      "label background": "blue or red or white",
       "paint": "white"
     },
     "labels": true,

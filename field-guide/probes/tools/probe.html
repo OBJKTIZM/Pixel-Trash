@@ -41,10 +41,11 @@ function budget(variant, damaged) {
   return { class: spec.classes[variant].class, glass, lo, hi: damaged ? hi * spec.shared.damageFactor : hi, texture: c.texture, judgedAt: c.judgedAt };
 }
 // Triangles, the object's against its budget and any closure's apart, against a tiny object's top (shared lists, 2026-12-06).
+// The range's bottom is a guide (shared lists, agreed 2026-12-06): a model under it passes, marked under.
 function count(group, bud, damaged) {
   const tris = P.objectTriangles(group), closure = P.closureTriangles(group), top = spec.shared.classTable.tiny.triangles[1];
-  const objectPass = damaged ? tris <= bud.hi : tris >= bud.lo && tris <= bud.hi, closurePass = closure <= top;
-  return { triangles: tris, ...(closure ? { closure: { triangles: closure, top, pass: closurePass } } : {}), trianglesPass: objectPass && closurePass };
+  const objectPass = tris <= bud.hi, under = !damaged && tris < bud.lo, closurePass = closure <= top;
+  return { triangles: tris, ...(under ? { under: true } : {}), ...(closure ? { closure: { triangles: closure, top, pass: closurePass } } : {}), trianglesPass: objectPass && closurePass };
 }
 
 // Named parts (map part 3): each mesh's userData.part, against the words its spec gives the variant. A name is the main shape

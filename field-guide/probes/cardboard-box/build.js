@@ -12,6 +12,17 @@ const STRIP = 35;        // recipe: the glued strip is 35 mm wide, at the back r
 const SPLIT = 6;         // recipe: a sagging face is split 6 by 6
 // The spec's tints: board brown, tape tan. guess 12: what those words look like, and the lighter inside and the dark holes.
 const TINT = { board: "#b0885a", inside: "#c49d6e", tape: "#d9c08a", hole: "#1b140d" };
+const COLOR = { brown: TINT.board, tan: TINT.tape };   // guess 12: the spec's two words
+// Each zone's color word: a color the browser sends in the picks by zone name, else the variant's own tints (template, agreed
+// 2026-12-06), else the object's; each list's first word is its default. A word with no color here keeps the probe's default.
+function tintsOf(facts, variant, picks) {
+  const own = facts.variants?.[variant]?.tints || {}, out = { ...TINT };
+  for (const zone of new Set([...Object.keys(facts.tints || {}), ...Object.keys(own)])) {
+    const word = picks[zone] ?? String(own[zone] ?? facts.tints[zone]).split(/\s+or\s+|,\s*/)[0].trim();
+    if (COLOR[word]) out[zone] = COLOR[word];
+  }
+  return out;
+}
 
 // The texture, in UV terms (recipe step 6): the outside of the flat sheet (four panels in a row, flaps above and below) on top,
 // the same for the inside under it, then the edge strips, the floor, and a spot kept for broken edges.
@@ -199,8 +210,8 @@ function buildModel(spec, { variant, state, damage = null, sizes: picks = {}, pi
   // recipe step 5: a hole is left out where its wall is too small. guess 16: the wall's inside height and width, so it fits both faces.
   const holes = r.fixed.includes("handle holes") && s["handle hole drop"] + s["handle hole height"] <= s.height && s["handle hole length"] + 2 * s["handle hole height"] <= s.width;
   const tape = r.fixed.includes("tape");
-  // guess 17: the spec says the other two states have no tape, so an open box's shut bottom has none either
-  const taped = { top: tape && state === "taped shut", bottom: tape && state === "taped shut" };
+  // The spec (draft 0.6): taped shut carries the tape top and bottom; flaps open keeps it on its shut bottom; flat has none
+  const taped = { top: tape && state === "taped shut", bottom: tape && !flat };
   const n = damage ? SPLIT : 1;
 
   const parts = [];
@@ -224,7 +235,8 @@ function buildModel(spec, { variant, state, damage = null, sizes: picks = {}, pi
   for (const [, g] of parts) g.computeVertexNormals();
 
   const texSize = spec.shared.classTable[cls].texture;
-  const canvas = sheetCanvas(texSize, (ctx) => paint(ctx, texSize, d, s, { holes, taped }));
+  const tint = tintsOf(spec.facts, variant, r.picks);
+  const canvas = sheetCanvas(texSize, (ctx) => paint(ctx, texSize, d, s, { holes, taped, tint }));
   const normals = sheetCanvas(texSize, (ctx) => paintFolds(ctx, texSize, d));
   const map = new THREE.CanvasTexture(canvas), normalMap = new THREE.CanvasTexture(normals);
   map.colorSpace = THREE.SRGBColorSpace; normalMap.colorSpace = THREE.NoColorSpace; map.anisotropy = normalMap.anisotropy = 4;
@@ -237,7 +249,8 @@ function buildModel(spec, { variant, state, damage = null, sizes: picks = {}, pi
   const hy = mm(s["handle hole drop"] + s["handle hole height"] / 2);
   if (!flat) {
     if (holes) for (const side of [1, -1]) group.add(marker(side > 0 ? "handle holes right" : "handle holes left", [side * d.Lo / 2, d.Hw - hy, 0], "body"));
-    if (taped.top) { group.add(marker("tape", [0, d.Hw + 2 * d.t, 0], "body")); group.add(marker("tape", [0, 0, 0], "body")); }
+    if (taped.top) group.add(marker("tape", [0, d.Hw + 2 * d.t, 0], "body"));
+    if (taped.bottom) group.add(marker("tape", [0, 0, 0], "body"));
     group.add(marker("glued strip", [d.Lo / 2, d.Hw / 2, -d.Wo / 2 + mm(STRIP) / 2], "body"));
   } else {
     const zs = sheet.top(1);   // the short panels' top fold
@@ -257,7 +270,7 @@ function buildModel(spec, { variant, state, damage = null, sizes: picks = {}, pi
   if (flat) Object.assign(sizes, { "flat across": Lo + Wo, "flat up": s.height + 3 * t + Wo, "flat thickness": 2 * t });
 
   const front = region(d, OUT, 0, "panel");
-  return { group, canvas, texSize, named: [], material: r.material, sizes, state, holes, taped, frontUV: [(front[0] + front[2]) / 2, (front[1] + front[3]) / 2], frontMesh: flat ? "sheet front" : "wall front" };
+  return { group, canvas, texSize, named: [], material: r.material, sizes, state, holes, taped, tint, frontUV: [(front[0] + front[2]) / 2, (front[1] + front[3]) / 2], frontMesh: flat ? "sheet front" : "wall front" };
 }
 
 // A canvas drawn in UV terms: y = v * size, v = 0 at the bottom.
@@ -281,7 +294,7 @@ function onFace(ctx, n, [u0, v0, u1, v1], w, h, draw) {
   ctx.restore();
 }
 
-function paint(ctx, n, d, s, { holes, taped }) {
+function paint(ctx, n, d, s, { holes, taped, tint: TINT }) {
   const k = 1000, Lo = d.Lo * k, Wo = d.Wo * k, Hw = d.Hw * k, Ht = (d.Hw + d.t) * k, L = d.L * k, W = d.W * k, H = d.H * k, f = d.f * k;
   const tw = s["tape width"];
   ctx.fillStyle = TINT.board; ctx.fillRect(0, 0, n, n);
@@ -379,7 +392,7 @@ function printed(model) {
   const ctx = canvas.getContext("2d");
   const lum = (hex) => { const v = parseInt(hex.slice(1), 16); return 0.3 * (v >> 16) + 0.6 * ((v >> 8) & 255) + 0.1 * (v & 255); };
   const cover = (data, color) => {
-    const bg = lum(TINT.board), fg = lum(color), out = [];
+    const bg = lum(model.tint.board), fg = lum(color), out = [];
     for (let i = 0; i < data.length; i += 4) out.push(Math.max(0, Math.min(1, (0.3 * data[i] + 0.6 * data[i + 1] + 0.1 * data[i + 2] - bg) / (fg - bg))));
     return out;
   };
@@ -429,12 +442,12 @@ export function measure(model) {
     const angle = Math.atan2(p.getY(2) - p.getY(0), -(p.getZ(2) - p.getZ(0))) * 180 / Math.PI;
     out["flap angle"] = { value: angle, part: "front flap, degrees from shut" };
   }
-  if (model.taped.top) out["tape width"] = { value: wall.across(TAPE_DOWN / 2, TINT.tape, 5), part: "from the texture, down the right side at the top" };
-  else if (model.taped.bottom) out["tape width"] = { value: wall.across(wall.tall - TAPE_DOWN / 2, TINT.tape, 5), part: "from the texture, up the right side at the bottom" };
+  if (model.taped.top) out["tape width"] = { value: wall.across(TAPE_DOWN / 2, model.tint.tape, 5), part: "from the texture, down the right side at the top" };
+  else if (model.taped.bottom) out["tape width"] = { value: wall.across(wall.tall - TAPE_DOWN / 2, model.tint.tape, 5), part: "from the texture, up the right side at the bottom" };
   if (model.holes) {
     const drop = want["handle hole drop"], h = want["handle hole height"];
-    const col = wall.down(5, drop + h + 20, TINT.hole);   // the tape down the middle is lighter than the board, so it counts as none
-    out["handle hole length"] = { value: wall.across(drop + h / 2, TINT.hole), part: "from the texture, right side" };
+    const col = wall.down(5, drop + h + 20, model.tint.hole);   // the tape down the middle is lighter than the board, so it counts as none
+    out["handle hole length"] = { value: wall.across(drop + h / 2, model.tint.hole), part: "from the texture, right side" };
     out["handle hole height"] = { value: col.height, part: "from the texture" };
     out["handle hole drop"] = { value: col.top, part: "from the texture, from the top fold" };
   }

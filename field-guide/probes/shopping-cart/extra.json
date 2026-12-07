@@ -1,74 +1,825 @@
 {
   "note": "measured by extra.mjs, outside run.mjs",
-  "snappedTipDegrees": 19.1,
+  "snappedTipDegrees": 18.6,
   "nesting": {
-    "step": 252,
-    "found": [
-      "front cart side tube left / rear cart caster fork front left",
-      "front cart side tube right / rear cart caster fork front right",
-      "front cart rim wire / rear cart rim wire",
-      "front cart rim wire / rear cart basket sides",
-      "front cart back gate / rear cart rim wire",
-      "front cart back gate / rear cart basket sides",
-      "front cart back gate panel / rear cart rim wire",
-      "front cart caster fork rear left / rear cart side tube left",
-      "front cart caster fork rear right / rear cart side tube right"
+    "standard cart, rack on": {
+      "step": 302.4,
+      "between": [
+        "front cart handle grip / second cart back gate"
+      ],
+      "ownGate": []
+    },
+    "standard cart, rack off": {
+      "step": 302.4,
+      "between": [
+        "front cart handle grip / second cart back gate"
+      ],
+      "ownGate": []
+    },
+    "compact cart, rack on": {
+      "step": 254.7,
+      "between": [
+        "front cart handle bar / second cart back gate",
+        "front cart handle bar / second cart back gate panel",
+        "front cart handle grip / second cart back gate",
+        "front cart handle grip / second cart back gate panel",
+        "front cart ad panel / second cart back gate panel",
+        "front cart ad panel / second cart child seat"
+      ],
+      "ownGate": []
+    },
+    "compact cart, rack off": {
+      "step": 254.7,
+      "between": [
+        "front cart handle bar / second cart back gate",
+        "front cart handle bar / second cart back gate panel",
+        "front cart handle grip / second cart back gate",
+        "front cart handle grip / second cart back gate panel",
+        "front cart ad panel / second cart back gate panel",
+        "front cart ad panel / second cart child seat"
+      ],
+      "ownGate": []
+    },
+    "large cart, rack on": {
+      "step": 318,
+      "between": [
+        "front cart handle bar / second cart back gate",
+        "front cart handle grip / second cart back gate",
+        "front cart ad panel / second cart back gate panel"
+      ],
+      "ownGate": []
+    },
+    "large cart, rack off": {
+      "step": 318,
+      "between": [
+        "front cart handle bar / second cart back gate",
+        "front cart handle grip / second cart back gate",
+        "front cart ad panel / second cart back gate panel"
+      ],
+      "ownGate": []
+    },
+    "european trolley, rack on": {
+      "step": 318,
+      "between": [
+        "front cart handle grip / second cart back gate"
+      ],
+      "ownGate": []
+    },
+    "european trolley, rack off": {
+      "step": 318,
+      "between": [
+        "front cart handle grip / second cart back gate"
+      ],
+      "ownGate": []
+    }
+  },
+  "leastSwing": {
+    "standard cart": 101,
+    "compact cart": 102,
+    "large cart": 101,
+    "european trolley": 101
+  },
+  "corners": {
+    "tested": 64,
+    "clashing": [
+      {
+        "sizes": {
+          "rim wire": 10,
+          "length": 800,
+          "width": 450,
+          "height": 950,
+          "handle width": 427.5,
+          "tube": 15.8,
+          "gate swing": 95
+        },
+        "between": [
+          "front cart handle bar / second cart child seat",
+          "front cart handle grip / second cart child seat",
+          "front cart ad panel / second cart back gate panel",
+          "front cart ad panel / second cart child seat"
+        ],
+        "ownGate": []
+      },
+      {
+        "sizes": {
+          "rim wire": 10,
+          "length": 1100,
+          "width": 450,
+          "height": 950,
+          "handle width": 427.5,
+          "tube": 15.8,
+          "gate swing": 95
+        },
+        "between": [
+          "front cart handle bar / second cart back gate",
+          "front cart handle grip / second cart back gate",
+          "front cart ad panel / second cart back gate panel"
+        ],
+        "ownGate": []
+      },
+      {
+        "sizes": {
+          "rim wire": 10,
+          "length": 800,
+          "width": 620,
+          "height": 950,
+          "handle width": 589,
+          "tube": 21.7,
+          "gate swing": 95
+        },
+        "between": [
+          "front cart handle bar / second cart back gate",
+          "front cart handle bar / second cart child seat",
+          "front cart handle grip / second cart back gate",
+          "front cart handle grip / second cart child seat",
+          "front cart ad panel / second cart back gate panel",
+          "front cart ad panel / second cart child seat"
+        ],
+        "ownGate": []
+      },
+      {
+        "sizes": {
+          "rim wire": 10,
+          "length": 1100,
+          "width": 620,
+          "height": 950,
+          "handle width": 589,
+          "tube": 21.7,
+          "gate swing": 95
+        },
+        "between": [
+          "front cart handle bar / second cart back gate",
+          "front cart handle bar / second cart back gate panel",
+          "front cart handle grip / second cart back gate",
+          "front cart handle grip / second cart back gate panel",
+          "front cart ad panel / second cart back gate panel"
+        ],
+        "ownGate": []
+      },
+      {
+        "sizes": {
+          "rim wire": 10,
+          "length": 800,
+          "width": 450,
+          "height": 1110,
+          "handle width": 427.5,
+          "tube": 15.8,
+          "gate swing": 95
+        },
+        "between": [
+          "front cart handle bar / second cart child seat",
+          "front cart handle grip / second cart child seat",
+          "front cart ad panel / second cart back gate panel",
+          "front cart ad panel / second cart child seat"
+        ],
+        "ownGate": []
+      },
+      {
+        "sizes": {
+          "rim wire": 10,
+          "length": 1100,
+          "width": 450,
+          "height": 1110,
+          "handle width": 427.5,
+          "tube": 15.8,
+          "gate swing": 95
+        },
+        "between": [
+          "front cart ad panel / second cart back gate panel"
+        ],
+        "ownGate": []
+      },
+      {
+        "sizes": {
+          "rim wire": 10,
+          "length": 800,
+          "width": 620,
+          "height": 1110,
+          "handle width": 589,
+          "tube": 21.7,
+          "gate swing": 95
+        },
+        "between": [
+          "front cart handle bar / second cart child seat",
+          "front cart handle grip / second cart child seat",
+          "front cart ad panel / second cart back gate panel",
+          "front cart ad panel / second cart child seat"
+        ],
+        "ownGate": []
+      },
+      {
+        "sizes": {
+          "rim wire": 10,
+          "length": 1100,
+          "width": 620,
+          "height": 1110,
+          "handle width": 589,
+          "tube": 21.7,
+          "gate swing": 95
+        },
+        "between": [
+          "front cart handle bar / second cart back gate",
+          "front cart handle grip / second cart back gate",
+          "front cart ad panel / second cart back gate panel"
+        ],
+        "ownGate": []
+      },
+      {
+        "sizes": {
+          "rim wire": 10,
+          "length": 800,
+          "width": 450,
+          "height": 950,
+          "handle width": 495,
+          "tube": 15.8,
+          "gate swing": 95
+        },
+        "between": [
+          "front cart handle bar / second cart child seat",
+          "front cart handle grip / second cart child seat",
+          "front cart ad panel / second cart back gate panel",
+          "front cart ad panel / second cart child seat"
+        ],
+        "ownGate": []
+      },
+      {
+        "sizes": {
+          "rim wire": 10,
+          "length": 1100,
+          "width": 450,
+          "height": 950,
+          "handle width": 495,
+          "tube": 15.8,
+          "gate swing": 95
+        },
+        "between": [
+          "front cart handle bar / second cart back gate",
+          "front cart handle grip / second cart back gate",
+          "front cart ad panel / second cart back gate panel"
+        ],
+        "ownGate": []
+      },
+      {
+        "sizes": {
+          "rim wire": 10,
+          "length": 800,
+          "width": 620,
+          "height": 950,
+          "handle width": 682,
+          "tube": 21.7,
+          "gate swing": 95
+        },
+        "between": [
+          "front cart handle bar / second cart back gate",
+          "front cart handle bar / second cart child seat",
+          "front cart handle grip / second cart back gate",
+          "front cart handle grip / second cart child seat",
+          "front cart ad panel / second cart back gate panel",
+          "front cart ad panel / second cart child seat"
+        ],
+        "ownGate": []
+      },
+      {
+        "sizes": {
+          "rim wire": 10,
+          "length": 1100,
+          "width": 620,
+          "height": 950,
+          "handle width": 682,
+          "tube": 21.7,
+          "gate swing": 95
+        },
+        "between": [
+          "front cart handle bar / second cart back gate",
+          "front cart handle bar / second cart back gate panel",
+          "front cart handle grip / second cart back gate",
+          "front cart handle grip / second cart back gate panel",
+          "front cart ad panel / second cart back gate panel"
+        ],
+        "ownGate": []
+      },
+      {
+        "sizes": {
+          "rim wire": 10,
+          "length": 800,
+          "width": 450,
+          "height": 1110,
+          "handle width": 495,
+          "tube": 15.8,
+          "gate swing": 95
+        },
+        "between": [
+          "front cart handle bar / second cart child seat",
+          "front cart handle grip / second cart child seat",
+          "front cart ad panel / second cart back gate panel",
+          "front cart ad panel / second cart child seat"
+        ],
+        "ownGate": []
+      },
+      {
+        "sizes": {
+          "rim wire": 10,
+          "length": 1100,
+          "width": 450,
+          "height": 1110,
+          "handle width": 495,
+          "tube": 15.8,
+          "gate swing": 95
+        },
+        "between": [
+          "front cart ad panel / second cart back gate panel"
+        ],
+        "ownGate": []
+      },
+      {
+        "sizes": {
+          "rim wire": 10,
+          "length": 800,
+          "width": 620,
+          "height": 1110,
+          "handle width": 682,
+          "tube": 21.7,
+          "gate swing": 95
+        },
+        "between": [
+          "front cart handle bar / second cart child seat",
+          "front cart handle grip / second cart child seat",
+          "front cart ad panel / second cart back gate panel",
+          "front cart ad panel / second cart child seat"
+        ],
+        "ownGate": []
+      },
+      {
+        "sizes": {
+          "rim wire": 10,
+          "length": 1100,
+          "width": 620,
+          "height": 1110,
+          "handle width": 682,
+          "tube": 21.7,
+          "gate swing": 95
+        },
+        "between": [
+          "front cart handle bar / second cart back gate",
+          "front cart handle grip / second cart back gate",
+          "front cart ad panel / second cart back gate panel"
+        ],
+        "ownGate": []
+      },
+      {
+        "sizes": {
+          "rim wire": 10,
+          "length": 800,
+          "width": 450,
+          "height": 950,
+          "handle width": 427.5,
+          "tube": 21.1,
+          "gate swing": 95
+        },
+        "between": [
+          "front cart handle bar / second cart back gate",
+          "front cart handle bar / second cart child seat",
+          "front cart handle grip / second cart back gate",
+          "front cart handle grip / second cart child seat",
+          "front cart ad panel / second cart back gate panel",
+          "front cart ad panel / second cart child seat"
+        ],
+        "ownGate": []
+      },
+      {
+        "sizes": {
+          "rim wire": 10,
+          "length": 1100,
+          "width": 450,
+          "height": 950,
+          "handle width": 427.5,
+          "tube": 21.1,
+          "gate swing": 95
+        },
+        "between": [
+          "front cart handle bar / second cart back gate",
+          "front cart handle bar / second cart back gate panel",
+          "front cart handle grip / second cart back gate",
+          "front cart handle grip / second cart back gate panel",
+          "front cart ad panel / second cart back gate panel"
+        ],
+        "ownGate": []
+      },
+      {
+        "sizes": {
+          "rim wire": 10,
+          "length": 800,
+          "width": 620,
+          "height": 950,
+          "handle width": 589,
+          "tube": 29.1,
+          "gate swing": 95
+        },
+        "between": [
+          "front cart handle bar / second cart back gate",
+          "front cart handle bar / second cart back gate panel",
+          "front cart handle bar / second cart child seat",
+          "front cart handle grip / second cart back gate",
+          "front cart handle grip / second cart back gate panel",
+          "front cart handle grip / second cart child seat",
+          "front cart ad panel / second cart back gate panel",
+          "front cart ad panel / second cart child seat"
+        ],
+        "ownGate": []
+      },
+      {
+        "sizes": {
+          "rim wire": 10,
+          "length": 1100,
+          "width": 620,
+          "height": 950,
+          "handle width": 589,
+          "tube": 29.1,
+          "gate swing": 95
+        },
+        "between": [
+          "front cart handle bar / second cart back gate",
+          "front cart handle bar / second cart back gate panel",
+          "front cart handle grip / second cart back gate",
+          "front cart handle grip / second cart back gate panel",
+          "front cart ad panel / second cart back gate panel"
+        ],
+        "ownGate": []
+      },
+      {
+        "sizes": {
+          "rim wire": 10,
+          "length": 800,
+          "width": 450,
+          "height": 1110,
+          "handle width": 427.5,
+          "tube": 21.1,
+          "gate swing": 95
+        },
+        "between": [
+          "front cart handle bar / second cart child seat",
+          "front cart handle grip / second cart child seat",
+          "front cart ad panel / second cart back gate panel",
+          "front cart ad panel / second cart child seat"
+        ],
+        "ownGate": []
+      },
+      {
+        "sizes": {
+          "rim wire": 10,
+          "length": 1100,
+          "width": 450,
+          "height": 1110,
+          "handle width": 427.5,
+          "tube": 21.1,
+          "gate swing": 95
+        },
+        "between": [
+          "front cart handle bar / second cart back gate",
+          "front cart handle grip / second cart back gate",
+          "front cart ad panel / second cart back gate panel"
+        ],
+        "ownGate": []
+      },
+      {
+        "sizes": {
+          "rim wire": 10,
+          "length": 800,
+          "width": 620,
+          "height": 1110,
+          "handle width": 589,
+          "tube": 29.1,
+          "gate swing": 95
+        },
+        "between": [
+          "front cart handle bar / second cart back gate",
+          "front cart handle bar / second cart child seat",
+          "front cart handle grip / second cart back gate",
+          "front cart handle grip / second cart back gate panel",
+          "front cart handle grip / second cart child seat",
+          "front cart ad panel / second cart back gate panel",
+          "front cart ad panel / second cart child seat"
+        ],
+        "ownGate": []
+      },
+      {
+        "sizes": {
+          "rim wire": 10,
+          "length": 1100,
+          "width": 620,
+          "height": 1110,
+          "handle width": 589,
+          "tube": 29.1,
+          "gate swing": 95
+        },
+        "between": [
+          "front cart handle bar / second cart back gate",
+          "front cart handle bar / second cart back gate panel",
+          "front cart handle grip / second cart back gate",
+          "front cart handle grip / second cart back gate panel",
+          "front cart ad panel / second cart back gate panel"
+        ],
+        "ownGate": []
+      },
+      {
+        "sizes": {
+          "rim wire": 10,
+          "length": 800,
+          "width": 450,
+          "height": 950,
+          "handle width": 495,
+          "tube": 21.1,
+          "gate swing": 95
+        },
+        "between": [
+          "front cart handle bar / second cart back gate",
+          "front cart handle bar / second cart child seat",
+          "front cart handle grip / second cart back gate",
+          "front cart handle grip / second cart child seat",
+          "front cart ad panel / second cart back gate panel",
+          "front cart ad panel / second cart child seat"
+        ],
+        "ownGate": []
+      },
+      {
+        "sizes": {
+          "rim wire": 10,
+          "length": 1100,
+          "width": 450,
+          "height": 950,
+          "handle width": 495,
+          "tube": 21.1,
+          "gate swing": 95
+        },
+        "between": [
+          "front cart handle bar / second cart back gate",
+          "front cart handle bar / second cart back gate panel",
+          "front cart handle grip / second cart back gate",
+          "front cart handle grip / second cart back gate panel",
+          "front cart ad panel / second cart back gate panel"
+        ],
+        "ownGate": []
+      },
+      {
+        "sizes": {
+          "rim wire": 10,
+          "length": 800,
+          "width": 620,
+          "height": 950,
+          "handle width": 682,
+          "tube": 29.1,
+          "gate swing": 95
+        },
+        "between": [
+          "front cart handle bar / second cart back gate",
+          "front cart handle bar / second cart back gate panel",
+          "front cart handle bar / second cart child seat",
+          "front cart handle grip / second cart back gate",
+          "front cart handle grip / second cart back gate panel",
+          "front cart handle grip / second cart child seat",
+          "front cart ad panel / second cart back gate panel",
+          "front cart ad panel / second cart child seat"
+        ],
+        "ownGate": []
+      },
+      {
+        "sizes": {
+          "rim wire": 10,
+          "length": 1100,
+          "width": 620,
+          "height": 950,
+          "handle width": 682,
+          "tube": 29.1,
+          "gate swing": 95
+        },
+        "between": [
+          "front cart handle bar / second cart back gate",
+          "front cart handle bar / second cart back gate panel",
+          "front cart handle grip / second cart back gate",
+          "front cart handle grip / second cart back gate panel",
+          "front cart ad panel / second cart back gate panel"
+        ],
+        "ownGate": []
+      },
+      {
+        "sizes": {
+          "rim wire": 10,
+          "length": 800,
+          "width": 450,
+          "height": 1110,
+          "handle width": 495,
+          "tube": 21.1,
+          "gate swing": 95
+        },
+        "between": [
+          "front cart handle bar / second cart child seat",
+          "front cart handle grip / second cart child seat",
+          "front cart ad panel / second cart back gate panel",
+          "front cart ad panel / second cart child seat"
+        ],
+        "ownGate": []
+      },
+      {
+        "sizes": {
+          "rim wire": 10,
+          "length": 1100,
+          "width": 450,
+          "height": 1110,
+          "handle width": 495,
+          "tube": 21.1,
+          "gate swing": 95
+        },
+        "between": [
+          "front cart handle bar / second cart back gate",
+          "front cart handle grip / second cart back gate",
+          "front cart ad panel / second cart back gate panel"
+        ],
+        "ownGate": []
+      },
+      {
+        "sizes": {
+          "rim wire": 10,
+          "length": 800,
+          "width": 620,
+          "height": 1110,
+          "handle width": 682,
+          "tube": 29.1,
+          "gate swing": 95
+        },
+        "between": [
+          "front cart handle bar / second cart back gate",
+          "front cart handle bar / second cart child seat",
+          "front cart handle grip / second cart back gate",
+          "front cart handle grip / second cart back gate panel",
+          "front cart handle grip / second cart child seat",
+          "front cart ad panel / second cart back gate panel",
+          "front cart ad panel / second cart child seat"
+        ],
+        "ownGate": []
+      },
+      {
+        "sizes": {
+          "rim wire": 10,
+          "length": 1100,
+          "width": 620,
+          "height": 1110,
+          "handle width": 682,
+          "tube": 29.1,
+          "gate swing": 95
+        },
+        "between": [
+          "front cart handle bar / second cart back gate",
+          "front cart handle bar / second cart back gate panel",
+          "front cart handle grip / second cart back gate",
+          "front cart handle grip / second cart back gate panel",
+          "front cart ad panel / second cart back gate panel"
+        ],
+        "ownGate": []
+      }
     ]
   },
-  "ranges": {
+  "room": {
     "variants": {
       "standard cart": {
-        "problems": [
-          "nesting: the next cart's front caster plates touch these bottom runs from below (both at the casters' height)",
-          "nesting: the next basket's rim runs into this basket's back rim wire: both rims are level at the rim height",
-          "nesting: the swung gate starts at its hinge, below the next basket's rim, so it can't rest above it there",
-          "nesting: the next basket's rim hits the ad panel hanging under this handle (4 mm)"
-        ],
-        "nestStep": 252,
-        "tube": 25,
-        "runsCloseIn": 45.8,
-        "sidesCloseIn": 20.2,
-        "floorRises": 19.1,
-        "rackRises": 19.1
+        "tube": 24.9,
+        "nestStep": 302.4,
+        "runsCloseIn": 62.1,
+        "sidesCloseIn": 29.1,
+        "floorRises": 34.4,
+        "rackOverBase": 79.1,
+        "rackUnderFloor": 108.6,
+        "rodOverRim": 46.8,
+        "handleOverRim": 71.7,
+        "adOverRim": 24.9
       },
       "compact cart": {
-        "problems": [
-          "nesting: the next cart's front caster plates touch these bottom runs from below (both at the casters' height)",
-          "nesting: the next basket's rim runs into this basket's back rim wire: both rims are level at the rim height",
-          "nesting: the swung gate starts at its hinge, below the next basket's rim, so it can't rest above it there"
-        ],
-        "nestStep": 212.25,
-        "tube": 25,
-        "runsCloseIn": 37.2,
-        "sidesCloseIn": 16.5,
-        "floorRises": 18.2,
-        "rackRises": 18.2
+        "tube": 20.6,
+        "nestStep": 254.7,
+        "runsCloseIn": 51,
+        "sidesCloseIn": 23.8,
+        "floorRises": 32.9,
+        "rackOverBase": 72.9,
+        "rackUnderFloor": 100.7,
+        "rodOverRim": 44.5,
+        "handleOverRim": 72.3,
+        "adOverRim": 20.6
       },
       "large cart": {
-        "problems": [
-          "nesting: the next cart's front caster plates touch these bottom runs from below (both at the casters' height)",
-          "nesting: the next basket's rim runs into this basket's back rim wire: both rims are level at the rim height",
-          "nesting: the swung gate starts at its hinge, below the next basket's rim, so it can't rest above it there"
-        ],
-        "nestStep": 265,
-        "tube": 25,
-        "runsCloseIn": 46.8,
-        "sidesCloseIn": 20.7,
-        "floorRises": 20.7,
-        "rackRises": 20.7
+        "tube": 25.4,
+        "nestStep": 318,
+        "runsCloseIn": 63.4,
+        "sidesCloseIn": 29.7,
+        "floorRises": 37.3,
+        "rackOverBase": 84.2,
+        "rackUnderFloor": 135.3,
+        "rodOverRim": 51,
+        "handleOverRim": 79.5,
+        "adOverRim": 25.4
       },
       "european trolley": {
-        "problems": [
-          "nesting: the next cart's front caster plates touch these bottom runs from below (both at the casters' height)",
-          "nesting: the next basket's rim runs into this basket's back rim wire: both rims are level at the rim height",
-          "nesting: the swung gate starts at its hinge, below the next basket's rim, so it can't rest above it there"
-        ],
-        "nestStep": 265,
-        "tube": 25,
-        "runsCloseIn": 47.6,
-        "sidesCloseIn": 21,
-        "floorRises": 19.5,
-        "rackRises": 19.5
+        "tube": 25.8,
+        "nestStep": 318,
+        "runsCloseIn": 64.4,
+        "sidesCloseIn": 30.2,
+        "floorRises": 35.3,
+        "rackOverBase": 81.3,
+        "rackUnderFloor": 115,
+        "rodOverRim": 48,
+        "handleOverRim": 73,
+        "adOverRim": 25.8
+      }
+    },
+    "leastOverCorners": {
+      "runs and plates, less two tubes": {
+        "mm": 5.1,
+        "at": {
+          "length": 1100,
+          "width": 450,
+          "height": 950,
+          "handle width": 427.5,
+          "tube": 21.1,
+          "wire": 4,
+          "rim wire": 7,
+          "gate swing": 95
+        }
+      },
+      "sides, less a tube": {
+        "mm": 1.5,
+        "at": {
+          "length": 1100,
+          "width": 450,
+          "height": 1110,
+          "handle width": 495,
+          "tube": 21.1,
+          "wire": 7,
+          "rim wire": 7,
+          "gate swing": 105
+        }
+      },
+      "floor and rack, less a tube": {
+        "mm": 3.1,
+        "at": {
+          "length": 1100,
+          "width": 620,
+          "height": 950,
+          "handle width": 682,
+          "tube": 29.1,
+          "wire": 7,
+          "rim wire": 10,
+          "gate swing": 105
+        }
+      },
+      "rack over the next base": {
+        "mm": 68.1,
+        "at": {
+          "length": 800,
+          "width": 450,
+          "height": 950,
+          "handle width": 427.5,
+          "tube": 15.8,
+          "wire": 4,
+          "rim wire": 7,
+          "gate swing": 95
+        }
+      },
+      "floor over the next rack": {
+        "mm": 76.7,
+        "at": {
+          "length": 800,
+          "width": 620,
+          "height": 950,
+          "handle width": 589,
+          "tube": 29.1,
+          "wire": 4,
+          "rim wire": 10,
+          "gate swing": 95
+        }
+      },
+      "rod over the next rim": {
+        "mm": 42.5,
+        "at": {
+          "length": 800,
+          "width": 450,
+          "height": 950,
+          "handle width": 427.5,
+          "tube": 15.8,
+          "wire": 4,
+          "rim wire": 10,
+          "gate swing": 95
+        }
+      },
+      "grip over the next rim": {
+        "mm": 60,
+        "at": {
+          "length": 800,
+          "width": 620,
+          "height": 950,
+          "handle width": 589,
+          "tube": 29.1,
+          "wire": 4,
+          "rim wire": 7,
+          "gate swing": 95
+        }
       }
     }
   }

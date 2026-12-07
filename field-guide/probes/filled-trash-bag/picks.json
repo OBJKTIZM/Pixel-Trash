@@ -29,12 +29,12 @@
     "press out + corner": {
       "triangles": 416,
       "filled height": 411.7,
-      "filled width": 496.3,
+      "filled width": 514.7,
       "filled depth": 305,
       "neck": 102.9,
-      "girth at the widest ring": 1268.4,
+      "girth at the widest ring": 1300.3,
       "whole box": [
-        496,
+        515,
         515,
         305
       ]
@@ -131,6 +131,19 @@
         456,
         305
       ]
+    },
+    "large bag, dark green": {
+      "triangles": 416,
+      "filled height": 594.8,
+      "filled width": 628.5,
+      "filled depth": 419,
+      "neck": 148.7,
+      "girth at the widest ring": 1651.2,
+      "whole box": [
+        628,
+        744,
+        419
+      ]
     }
   },
   "damage": {
@@ -211,25 +224,25 @@
       "pixels": 3791,
       "brightnessPrinted": 56,
       "brightnessUnprinted": 70,
-      "brightnessAround": 89
+      "brightnessAround": 98
     },
     "black, 10 m, hero": {
       "pixels": 92,
       "brightnessPrinted": 67,
       "brightnessUnprinted": 82,
-      "brightnessAround": 121
+      "brightnessAround": 114
     },
     "white, 2 m, hero": {
       "pixels": 2627,
       "brightnessPrinted": 72,
       "brightnessUnprinted": 208,
-      "brightnessAround": 183
+      "brightnessAround": 180
     },
     "black, 2 m, hero, the first round's deep mouth": {
       "pixels": 1606,
       "brightnessPrinted": 38,
       "brightnessUnprinted": 47,
-      "brightnessAround": 110
+      "brightnessAround": 112
     }
   },
   "errors": []

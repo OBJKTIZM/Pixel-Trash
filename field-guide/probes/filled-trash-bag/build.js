@@ -27,7 +27,7 @@ const SMOOTHING = [3, 5];
 // as sides (8 for 16), the folds starting at about a third of the width and the neck at a quarter. The rest is guessed.
 // Each ring: [height as a share of filled height, width as a share of filled width and depth, gather depth]
 const TEARDROP = [
-  [0, 0.67, 0],        // the ground patch's edge: pressed flat over two thirds of the footprint (guess 24)
+  [0, 0.67, 0],        // the ground patch's edge: pressed flat over two thirds of the footprint, across each way (recipe)
   [0.06, 0.92, 0],
   [0.25, 1, 0],        // the widest ring, a quarter of the way up (recipe)
   [0.48, 0.93, 0],
@@ -52,7 +52,13 @@ const BULGES = [[40, 0.42, 0.17, 45, 0.2], [-65, 0.27, 0.13, 40, 0.17], [150, 0.
 // guess 13: the tint words as colors
 const FILM = { black: "#1d1f23", white: "#c9cbc6", gray: "#6f7276", "dark green": "#26382a" };
 const TIE = { red: "#b8291f", white: "#e4e4de", yellow: "#d8b324", green: "#3d8a3c" };
-const tintWords = (spec, zone) => String(spec.facts.tints?.[zone] ?? "").split(/\s+or\s+/).map((w) => w.trim()).filter(Boolean);
+// Each zone's color word: a color the browser sends in the picks by zone name, else the variant's own tints (template, agreed
+// 2026-12-06), else the object's; each list's first word is its default.
+function tintsOf(facts, variant, picks) {
+  const own = facts.variants?.[variant]?.tints || {}, out = {};
+  for (const zone of new Set([...Object.keys(facts.tints || {}), ...Object.keys(own)])) out[zone] = picks[zone] ?? String(own[zone] ?? facts.tints[zone]).split(/\s+or\s+|,\s*/)[0].trim();
+  return out;
+}
 
 // guess 16: the texture layout. The recipe: front and back halves side by side, each with the flat bag's proportions, neck end
 // up, taking most of the sheet; the bottom, the knot and the ties share the rest. The spots below are the probe's.
@@ -87,7 +93,8 @@ function buildModel(spec, { variant, state = "tied", damage = null, sizes: given
   // A switch starts off (template); the spec puts the corner with press out only
   const corner = lump === "press out" && switches.includes("corner pressing out") && (flipped["corner pressing out"] ?? ownCorner) === true;
   const named = [];   // nothing here asks a variant's name
-  const film = ownFilm ?? FILM[tintWords(spec, "film")[0]] ?? FILM.black, string = ownString ?? TIE[tintWords(spec, "tie")[0]] ?? TIE.red;
+  const zones = tintsOf(facts, variant, words);
+  const film = ownFilm ?? FILM[zones.film] ?? FILM.black, string = ownString ?? TIE[zones.tie] ?? TIE.red;
   const open = state !== "tied";
 
   const L = LUMP[lump];
@@ -127,10 +134,14 @@ function buildModel(spec, { variant, state = "tied", damage = null, sizes: given
     }));
     fitBox(rings, W, D);   // press out keeps the first lump's sizes (recipe)
   }
-  if (corner) {   // the spec: one sharp point on the right side (+X) at the widest point, out by the corner reach. guess 28: out from the surface there
+  if (corner) {   // the spec: one sharp point on the right side (+X) at the widest point, passing the filled width by the corner reach,
+    // measured from the first lump's side, not from press out's dented surface: so the whole bag is the filled width plus the reach
     const i = at.indexOf(2), j = Math.round(sides * 0.75), out = mm(s["corner reach"]);
     const pull = (ii, jj, k) => { const p = rings[ii][jj], r = Math.hypot(p.x, p.z); p.x += (p.x / r) * out * k; p.z += (p.z / r) * out * k; };
-    pull(i, j, 1); pull(i - 1, j, 0.2); pull(i + 1, j, 0.2); pull(i, j - 1, 0.15); pull(i, j + 1, 0.15);
+    pull(i - 1, j, 0.2); pull(i + 1, j, 0.2); pull(i, j - 1, 0.15); pull(i, j + 1, 0.15);
+    const minX = Math.min(...rings.flat().map((p) => p.x));
+    rings[i][j].set(minX + W + out, rings[i][j].y, 0);
+    if (j === 0 || j === sides) rings[i][j === 0 ? sides : 0].copy(rings[i][j]);
   }
 
   // guess 20: torn. The spec: low on the front right, a flap hanging by one end, the dark inside behind. Its size is guessed:
@@ -234,12 +245,21 @@ function buildModel(spec, { variant, state = "tied", damage = null, sizes: given
     // guess 15: open. The recipe: the neck loose and folded down round a shallow, wide mouth, opened toward the camera, with a
     // dark inside printed on it. The probe's: the film rises a quarter of the neck, folds down outside, and the floor sits `dip`
     // of the neck below the rim's top. Wide, so it takes the body's sides, not the neck's 6.
-    const r0 = OPEN_TOP[1];
-    const base = ring(topY0, r0 * hw, r0 * hd), rimTop = ring(topY0 + N * 0.28, 0.43 * hw, 0.43 * hd, 0.04), lip = ring(topY0 + N * 0.1, 0.47 * hw, 0.47 * hd, 0.06);
-    const floor = ring(topY0 + N * (0.28 - dip), 0.3 * hw, 0.3 * hd), centre = floor.map(() => new THREE.Vector3(0, topY0 + N * (0.24 - dip), 0));
+    // The recipe: `neck` still measures the film above the neck's start. Folded down, about a quarter of it stands above the start
+    // and the rest hangs outside as the rim. guess 29: the rim hangs straight down outside the body's gather, the rest of the
+    // film's length below the fold, a little wider than the body there; it isn't tipped with the mouth, so it clears the body.
+    const r0 = OPEN_TOP[1], up = 0.28, fall = 1 - up;
+    const base = ring(topY0, r0 * hw, r0 * hd), rimTop = ring(topY0 + N * up, 0.43 * hw, 0.43 * hd, 0.04);
+    const lipY = topY0 + N * up - N * fall, widthAt = (y) => {   // the body's width share at a height, gather included
+      const t = y / H; let k = profile.findIndex((r) => r[0] >= t); if (k <= 0) k = 1;
+      const [ta, fa, ga] = profile[k - 1], [tb, fb, gb] = profile[k], f = THREE.MathUtils.clamp((t - ta) / (tb - ta || 1), 0, 1);
+      return (fa + (fb - fa) * f) * (1 + ga + (gb - ga) * f);
+    };
+    const lipW = Math.max(0.47, widthAt(lipY) * 1.08), lip = ring(lipY, lipW * hw, lipW * hd, 0.06);
+    const floor = ring(topY0 + N * (up - dip), 0.3 * hw, 0.3 * hd), centre = floor.map(() => new THREE.Vector3(0, topY0 + N * (up - 0.04 - dip), 0));
     const lean = new THREE.Matrix4().makeRotationX(THREE.MathUtils.degToRad(14)), from = new THREE.Vector3(0, topY0, 0);   // tipped toward the front
-    for (const r of [rimTop, lip, floor, centre]) r.forEach((p) => p.sub(from).applyMatrix4(lean).add(from));
-    const nvOpen = [split, split + (1 - split) * 0.6, 1];   // the film up to the fold, then down to its end
+    for (const r of [rimTop, floor, centre]) r.forEach((p) => p.sub(from).applyMatrix4(lean).add(from));
+    const nvOpen = [split, split + (1 - split) * up, 1];   // the film up to the fold, then down to its end
     neck.push(...halfLofts([base, rimTop], sides, (h, i, f) => halfUV(h, f, nvOpen[i]), null, "rim"));
     neck.push(...halfLofts([lip, rimTop], sides, (h, i, f) => halfUV(h, f, nvOpen[2 - i]), null, "fold"));
     // The inside and its printed floor are the neck's too; their mesh keeps its own working name, so the extra shots can find it
@@ -268,7 +288,6 @@ function buildModel(spec, { variant, state = "tied", damage = null, sizes: given
   }
 
   // ---------- Texture and material ----------
-  // guess 26: the closure's pieces count with the bag, not apart: the shared lists' closures are caps, corks, foil and wax
   const parts = [{ name: "body", geos: body }, { name: "neck", geos: neck }, ...extra];
   finish(parts.flatMap((p) => p.geos));
   const texSize = spec.shared.classTable[cls].texture;
@@ -278,6 +297,8 @@ function buildModel(spec, { variant, state = "tied", damage = null, sizes: given
   const group = new THREE.Group();
   group.name = "filled trash bag";
   for (const p of parts) group.add(Object.assign(new THREE.Mesh(merge(p.geos), mat), { name: p.name }));
+  // The shared lists (agreed 2026-12-06): a bag's tie or knot counts its triangles apart, like a closure, up to 100
+  for (const name of ["drawstring tied in a bow", "knotted"]) { const m = group.getObjectByName(name); if (m) m.userData.closure = true; }
   // The pivot: the middle of the ground patch, since a slumped or torn bag overhangs its feet (map part 3), on the ground
   const c = ground.slice(0, sides).reduce((a, p) => a.add(p), new THREE.Vector3()).divideScalar(sides), minY = new THREE.Box3().setFromObject(group).min.y;
   group.children.forEach((m) => m.geometry.translate(-c.x, -minY, -c.z));

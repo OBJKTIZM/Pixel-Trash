@@ -1,4 +1,4 @@
-// Probe: lawn chair, second round. Builds every variant, open and folded flat, and one damage from spec.json, and measures them back.
+// Probe: lawn chair, second round, with the quick check on draft 0.4. Builds every variant, open and folded flat, and one damage from spec.json, and measures them back.
 // Built only from the spec, the shared lists, the map's rules and the tube frame recipe page. Each "guess N" is explained in report.md.
 import { THREE, resolve, finish, points, canvasTexture, nameParts, point, detailAt, marker, optionsOf } from "../tools/probe.js";
 
@@ -8,14 +8,14 @@ export const showcase = ["classic", "wide", "low beach"];
 // Triangle steps, in the shared lists' order. Step 0 follows the recipe: every right-angle bend in three pieces, tubes on 6 sides.
 // Going down: rule 1 has nothing (the pivots are already printed), rule 2 takes the bends to one piece (the recipe's fewest),
 // rule 3 has nothing (tubes are already on 6), rule 4 nothing shows inside, rule 5 the spec names no rounded edges, rule 6 no main
-// round part. Going up runs backwards: small round parts (the tubes) to 12 sides, then a ring each side of each bend's middle.
+// round part. Going up runs backwards: thin tubes stay at 6 sides (shared lists, agreed 2026-12-06), so a tube frame gains bend
+// pieces: a ring each side of each bend's middle.
 export const ladder = {
   down: [
     { rule: 2, what: "the base braces' bends to one piece", set: { braceBends: 1 } },   // step guess: the braces, low and seen least, go first
     { rule: 2, what: "the seat and back frames' bends to one piece", set: { frameBends: 1 } },
   ],
   up: [
-    { rule: 3, what: "every tube to 12 sides", set: { sides: 12 } },   // step guess 30: tubes are rule 3's small round parts
     { rule: 2, what: "every bend gets a ring each side of its middle: five pieces", set: { frameBends: 5, braceBends: 5 } },
   ],
 };
@@ -81,19 +81,24 @@ function solve(s, sides = SIDES) {
   const gA = reach(r, psi, sides), gC = reach(r, phi, sides);                  // a brace's bar rests on the ground
   const KA = add2(B, mul2(fDown, (B[1] - gA) / -fDown[1]));                    // the front brace's corner, under the front leg
   const KC = sub2(P, mul2(legDir, (Py - gC) / legDir[1]));                     // the back brace's corner, under the back leg
-  // The arm rest: a flat bar (recipe: a fifth of the tube thick) lying on the legs' tops. guess 13: it runs from the front leg's
-  // outside face back to the back frame's back face, where the back frame rests against its end.
+  // The arm rest: a flat bar (recipe: a fifth of the tube thick) lying on the legs' tops. The layout: from flush with the front leg's
+  // front face back to just behind the back frame, its end turned down into a tab behind the back frame's side, the stop.
   const armT = t / 5, under = D[1] + r;
   const crossAt = (under - Py) / backDir[1];
-  const Ez = P[0] + backDir[0] * crossAt - r / Math.cos(lean);
+  const Ez = P[0] + backDir[0] * crossAt - r / Math.cos(lean);                  // the back frame's back face, at the arm rest's underside
   if (Ez >= D[0]) problems.push("the back frame meets the arm rest ahead of the back leg's top");
-  const eBack = D[0] - Ez, front = b + r;                                       // the arm rest behind and ahead of the back leg's top
+  const eBack = D[0] - Ez + armT, front = b + r / Math.cos(psi);                // the arm rest behind and ahead of the back leg's top
+  // guess 31: the tab hangs one tube below the arm rest, as thick as it, from the arm rest's outer edge in to the back frame's inner face
+  const tab = t;
+  // The back leg must stay clear of the tab: below its top it runs back, so its back face is furthest back at the tab's foot.
+  const legFace = D[0] - (D[1] - (under - tab)) * Math.tan(phi) - r / Math.cos(phi);
+  if (legFace < Ez) problems.push(`the back leg reaches back to the stop's tab (${(Ez - legFace).toFixed(1)} mm)`);
   const T = add2(P, mul2(backDir, s["back length"] - r));
-  const dOff = s["folded thickness"] / 2 - r;                                    // guess 25
+  const dOff = s["folded thickness"] / 2 - r;   // the folding line: the seat's back tube and the back's foot tube stand out by as much
   const cap = s["arm cap thickness"];
   if (r + armT + cap > s["folded thickness"] / 2 + 0.5) problems.push("the arm rest and its cap stand out of the folded thickness");
   return { problems, t, r, sides, SD, slope, lean, phi, psi, seatDir, backDir, legDir, frontDown: fDown, armDir: [1, 0], P, S1, F, D, B, KA, KC, T,
-    E: [Ez, D[1]], a, b, Lb, armT, eBack, front, dOff, lenA: len2(sub2(B, KA)), lenC: len2(sub2(D, KC)), s1: SD - r, tl: s["back length"] - r };
+    E: [Ez, D[1]], a, b, Lb, armT, eBack, front, dOff, tab, legFace, lenA: len2(sub2(B, KA)), lenC: len2(sub2(D, KC)), s1: SD - r, tl: s["back length"] - r };
 }
 
 // Folded flat, by the layout's folding line: the kite closes until the front pivot meets the back leg's top. guess 12: the back leg
@@ -131,7 +136,16 @@ function straps(span, width) { const n = Math.max(1, Math.floor(span / width)); 
 
 // guess 23: what each tint word looks like
 const COLOR = { green: "#2f6e52", blue: "#2f5f9a", brown: "#6b4a2e", white: "#ece8dc", orange: "#d9792b", yellow: "#d8b13c", red: "#b8322c", cream: "#e8dcb5" };
-const tintOf = (facts, zone) => COLOR[String(facts.tints?.[zone] ?? "").split(/\s+or\s+/)[0].trim()] ?? "#888888";
+// Each zone's color word: a color the browser sends in the picks by zone name, else the variant's own tints (template, agreed
+// 2026-12-06), else the object's; each list's first word is its default.
+function tintsOf(facts, variant, picks) {
+  const own = facts.variants?.[variant]?.tints || {}, out = {};
+  for (const zone of new Set([...Object.keys(facts.tints || {}), ...Object.keys(own)])) {
+    const word = picks[zone] ?? String(own[zone] ?? facts.tints[zone]).split(/\s+or\s+|,\s*/)[0].trim();
+    out[zone] = COLOR[word] ?? "#888888";
+  }
+  return out;
+}
 
 function buildModel(spec, { variant, state = "open", damage = null, sizes: given = {}, picks: chosen = {}, switches: flipped = {}, step = 0, skip = [] }) {
   const detail = damage ? {} : detailAt(ladder, step, skip);   // a damaged build keeps the model as built
@@ -167,7 +181,7 @@ function buildModel(spec, { variant, state = "open", damage = null, sizes: given
   // The seat frame: a U from the back pivots round the front tube, and its back tube hung under the sides just ahead of the pivots.
   const seatU = bendPath([at3(o.P, -Xs), at3(o.S1, -Xs), at3(o.S1, Xs), at3(o.P, Xs)], R, frameBends);
   add("seat frame", ...sweep(seatU.path, { plane: X.clone().cross(dir3(o.seatDir)).normalize() }, r, UV["seat frame"], ["start", "end"], seatU.us, sides));
-  const Sb = add2(add2(o.P, mul2(o.seatDir, t)), mul2(seatDown, dOff));   // guess 25: one tube along, and so far under that folded the bundle is the folded thickness deep
+  const Sb = add2(add2(o.P, mul2(o.seatDir, t)), mul2(seatDown, dOff));   // guess 25: one tube along; so far under that folded the bundle is the folded thickness deep (the folding line)
   add("seat frame", ...sweep([at3(Sb, -Xs), at3(Sb, Xs)], { fixed: dir3(seatDown) }, r, UV["seat back tube"], ["start", "end"], null, sides));
   // The back frame: an upside-down U on the back pivots, and a tube across its foot on its back face.
   const backU = bendPath([at3(o.P, -Xk), at3(o.T, -Xk), at3(o.T, Xk), at3(o.P, Xk)], R, frameBends);
@@ -180,19 +194,24 @@ function buildModel(spec, { variant, state = "open", damage = null, sizes: given
   for (const side of [-1, 1]) {
     const x0 = side * armMid - AW / 2, x1 = side * armMid + AW / 2;
     add("arm rests", obox(x0, x1, o.D, o.armDir, armUp, -o.eBack, o.front, r, r + armT, UV.armTop, UV.armSide));
-    // guess 26: a cap is a box as long and wide as its arm rest
+    // The stop: the arm rest's end turned down behind the back frame's side (guess 31). Its own mesh, so measuring keeps the strip.
+    const [s0, s1] = side < 0 ? [x0, -(Xk - r)] : [Xk - r, x1];
+    add("arm stops", obox(s0, s1, o.D, o.armDir, armUp, -o.eBack, -o.eBack + armT, r - o.tab, r, UV.armSide, UV.armSide));
+    // The loose part: a cap as long and wide as its arm rest
     if (capped) add(side < 0 ? "arm cap left" : "arm cap right", obox(x0, x1, o.D, o.armDir, armUp, -o.eBack, o.front, r + armT, r + armT + CT, UV.capTop, UV.capSide));
   }
 
-  // Webbing: a see-through panel in each frame, from its back or foot tube's middle to its front or top tube's middle (guess 28)
+  // Webbing: a see-through panel in each frame. The layout: the seat's lies along the underside of its front and back tubes, the
+  // back's along the back of its top and foot tubes, so folded they lie apart.
   const ww = s["webbing width"];
   const panel = (root, tip, half, rect) => {
     const d = norm2(sub2(tip, root)), len = len2(sub2(tip, root));
     const P = (u, v) => at3(add2(root, mul2(d, v * len)), (u - 0.5) * 2 * half);
     const UVat = (u, v) => [rect[0] + (rect[2] - rect[0]) * u, rect[1] + (rect[3] - rect[1]) * v];
-    return { d, len, half, P, UVat, patch: (u0, u1, v0, v1) => quad([P(u0, v0), P(u1, v0), P(u1, v1), P(u0, v1)], [UVat(u0, v0), UVat(u1, v0), UVat(u1, v1), UVat(u0, v1)]) };
+    return { d, len, half, P, UVat, root, tip, patch: (u0, u1, v0, v1) => quad([P(u0, v0), P(u1, v0), P(u1, v1), P(u0, v1)], [UVat(u0, v0), UVat(u1, v0), UVat(u1, v1), UVat(u0, v1)]) };
   };
-  const seat = panel(Sb, o.S1, Xs - r, UV.seat), back = panel(Fb, o.T, Xk - r, UV.back);
+  const seat = panel(add2(Sb, mul2(seatDown, r)), add2(o.S1, mul2(seatDown, r)), Xs - r, UV.seat);
+  const back = panel(add2(Fb, mul2(backBack, r)), add2(o.T, mul2(backBack, r)), Xk - r, UV.back);
   const seatDown_ = straps(2 * seat.half, ww), backDown_ = straps(2 * back.half, ww);
   const seatAcross = straps(seat.len, ww), backAcross = straps(back.len, ww);
   if (damage === "torn") {
@@ -201,9 +220,9 @@ function buildModel(spec, { variant, state = "open", damage = null, sizes: given
     const first = Math.floor(seatDown_.n / 2) - 1, cu = (i) => (i * seatDown_.pitch) / seatDown_.span;
     add("seat webbing", seat.patch(0, cu(first), 0, 1), seat.patch(cu(first + 3), 1, 0, 1));
     for (const i of [first, first + 2]) {
-      const hang = Math.min(0.45 * seat.len, o.S1[1] - r - 20), v0 = 1 - hang / seat.len;
+      const hang = Math.min(0.45 * seat.len, seat.tip[1] - 20), v0 = 1 - hang / seat.len;
       const u0 = cu(i) + seatDown_.gap / 2 / seatDown_.span, u1 = cu(i + 1) - seatDown_.gap / 2 / seatDown_.span, x = (u) => (u - 0.5) * seatDown_.span;
-      const [z, y] = o.S1, lean = i === first ? 30 : 5;
+      const [z, y] = seat.tip, lean = i === first ? 30 : 5;
       add("seat webbing", quad([V(x(u0), y - hang, z - lean), V(x(u1), y - hang, z - lean), V(x(u1), y, z), V(x(u0), y, z)],
         [seat.UVat(u0, v0), seat.UVat(u1, v0), seat.UVat(u1, 1), seat.UVat(u0, 1)]));
     }
@@ -214,11 +233,11 @@ function buildModel(spec, { variant, state = "open", damage = null, sizes: given
     add("back webbing", back.patch(0, 1, 0, 1));
   }
 
-  // The pivots are printed (recipe: the rivet head in the normal map; guess 19: this probe draws a dot). Each leaves a marker over the
-  // outermost part at its place (guess 29): front pivots on the front legs, back pivots on the seat frame, arm pivots on the arm rests.
+  // The pivots are printed (recipe: the rivet head in the normal map; guess 19: this probe draws a dot). Map part 3: a joint's marker
+  // names the first of its parts in the layout (seat frame, front legs, back legs, arm rests, back frame), and sits on that part.
   for (const side of [-1, 1]) {
-    marks.push(["pivots", at3(o.F, side * (Xf + r)), "front legs"], ["pivots", at3(o.P, side * (Xs + r)), "seat frame"]);
-    for (const p of [o.B, o.D]) marks.push(["pivots", at3(add2(p, mul2(armUp, r + armT)), side * armMid), "arm rests"]);
+    marks.push(["pivots", at3(o.F, side * (Xs + r)), "seat frame"], ["pivots", at3(o.P, side * (Xs + r)), "seat frame"]);
+    marks.push(["pivots", at3(o.B, side * (Xf + r)), "front legs"], ["pivots", at3(o.D, side * (Xb + r)), "back legs"]);
   }
 
   // The pivot: the middle of the ground between the two base braces (the spec's Shape and map part 3).
@@ -227,7 +246,8 @@ function buildModel(spec, { variant, state = "open", damage = null, sizes: given
   for (const geos of Object.values(parts)) for (const g of geos) { const p = g.attributes.position; for (let i = 0; i < p.count; i++) ground = Math.min(ground, p.getY(i)); }
 
   const texSize = spec.shared.classTable[cls].texture;
-  const tint = { frame: "#c3c7ca", down: tintOf(facts, "down straps"), across: tintOf(facts, "cross straps"), stripe: tintOf(facts, "stripes"), cap: /wood/.test(design) ? "#8c6b46" : tintOf(facts, "arm caps") };
+  const zones = tintsOf(facts, variant, words);
+  const tint = { frame: "#c3c7ca", down: zones["down straps"], across: zones["cross straps"], stripe: zones.stripes, cap: /wood/.test(design) ? "#8c6b46" : zones["arm caps"] };
   const prints = layoutPrints(o, { Xs, Xk, R, Sb, Fb, seat, back, seatDown_, backDown_, seatAcross, backAcross, seatU, backU });
   const { texture, canvas } = canvasTexture(texSize, (ctx, n) => paint(ctx, n, { tint, design, prints, seatDown_, backDown_, seatAcross, backAcross, seat, back }));
   const { texture: rm } = canvasTexture(texSize, (ctx, n) => paintRM(ctx, n, design));
@@ -272,8 +292,8 @@ function layoutPrints(o, g) {
   const wraps = [], dots = [];
   const sideOf = (U, R) => (U.total - 2 * R * (Math.PI / 2) - 2 * (U.across - R)) / 2;   // the straight run of one side
   for (const [frame, U, half, X, root, pd, panel, down, across, dir, tube] of [
-    ["seat frame", g.seatU, g.seat.half, g.Xs, g.Sb, g.seat.d, g.seat, g.seatDown_, g.seatAcross, o.seatDir, "seat back tube"],
-    ["back frame", g.backU, g.back.half, g.Xk, g.Fb, g.back.d, g.back, g.backDown_, g.backAcross, o.backDir, "back foot tube"]]) {
+    ["seat frame", g.seatU, g.seat.half, g.Xs, g.seat.root, g.seat.d, g.seat, g.seatDown_, g.seatAcross, o.seatDir, "seat back tube"],
+    ["back frame", g.backU, g.back.half, g.Xk, g.back.root, g.back.d, g.back, g.backDown_, g.backAcross, o.backDir, "back foot tube"]]) {
     U.across = X;
     const side = sideOf(U, g.R), arc = g.R * (Math.PI / 2), total = U.total;
     // cross straps wrap round the frame's sides, both sides sharing the strip
@@ -499,7 +519,8 @@ export function fits(spec, sizes) {
 // Named parts, by the layout's lines and the part phrases. Both braces are the base braces; both panels are the webbing.
 const PART_OF = (n) => {
   if (n === "front brace" || n === "back brace") return ["base braces", n];
-  if (n.startsWith("arm cap")) return ["arm cap", n];   // guess 27: the loose part's own words, numbered
+  if (n === "arm stops") return "arm rests";   // the stop is the arm rest's turned-down end
+  if (n.startsWith("arm cap")) return ["arm cap", n];   // map part 3: a pick choosing the cap's design leaves it its own name, numbered
   if (/webbing$/.test(n)) return "webbing";
   return n;
 };

@@ -1,6 +1,6 @@
 # Probe: Range, second round
 
-- **Spec:** `library/docs/specs/range.md`, status "draft 0.4, 2026-12-06", format 7
+- **Spec:** `library/docs/specs/range.md`, status "draft 0.6, 2026-12-06", format 7. The quick check at the end is on 0.6, not yet committed; the round above was on draft 0.4.
 - **Spec commit:** `abc3d6e`, repo at `73a45ac`. The spec, shared lists, map and template had no unsaved changes. The probe tools had this round's own changes, not yet committed: `curveAt`, the marker's `on`, steps marked under or over, and `rangeOf` taking a variant's own share and range.
 - **Why:** a re-probe on the current draft, after the owner agreed the spec manager's answers to the named parts, outline points and triangle steps findings (the owner's go-ahead, 2026-12-06).
 - **Built:** 5 variants × closed and "oven door open at door angle" (10 models), 20 pick builds, and "crushed from the side" and "shattered" on all 5. Each whole model at every step of its ladder. Probed 2026-12-06.
@@ -197,3 +197,32 @@ Suggestions for the owner; the probe changed nothing in the library.
 5. The summary line's "in range" counts the first variant only. The wide range open is over at +3.
 
 Fixed in this round: `rangeOf` read only the object's size, so a variant's own share and range were lost. It now takes the variant's.
+
+## Quick check on draft 0.6 (2026-12-06)
+
+Rebuilt: the knobs beside the clock, the burner, grate and vent heights, the handle's place, the rounds' ladder (rule 5 in stages), the glass top's name and the tints. The spec and template are not yet committed; repo at `0e3e90c`.
+
+| Change | Landed? |
+|---|---|
+| Edge round up to 25 (was 50), oven door to 0.62, drawer to 0.18 | Yes. At the worst corner the strip is 74 mm, 49 under the round, so a 40 mm knob fits. Corners 0 of 512 (were 64). A 25 mm round builds at 762 triangles. |
+| Each variant's height share has its own range | Yes. The early range's oven door top now drags with its height [1.42, 1.6]. The European's [1.0, 1.0] can't move, as written. |
+| Wide range's window share [0.25, 0.33] | Yes, read. The corners test only the object's sizes. |
+| One knob for each oven; with the clock on, half each side, the odd one on the right | Yes: 2 left and 3 right on the freestanding, 4 and 4 on the wide; none on the clock (`clock-on.png`) |
+| Handle across the top of each oven door, 0.8 of its width, centered | Yes, on both doors of the wide range |
+| Gas ring 18, grate 30 on four feet, coil 12 over an 8 mm pan | Yes. The grate's see-through sides show only its corner bars, so it stands on four feet (`picks-cooktop.png`). |
+| Vent 16 mm tall | Yes |
+| `smooth glass top` without "a" | Yes: the part is `smooth glass top` |
+| Glass top under 300 accepted | Yes: 284, marked under, passes |
+| Rule 5 a stage at a time | Yes. As built every round is one bevel. Down, the doors go hard; up, 2 pieces, then 4. |
+| Tints | Read from the spec, a variant's own, the colors chosen and the picks. The cooktop's color comes only as a tint, since `cooktop` is also a pick. Checked: avocado body, black cooktop. |
+
+`range: 10 models, range ends broken 0 of 18, triangles pass 10, 10 damaged, 20 pick builds (triangles pass 20), ranges broken 0 of 512, named parts pass 40 of 40, outline points pass 10 of 10, 5 points, 5 dragged, triangle steps pass 10 of 10, 468 to 1082 in 7 steps (7 in range), errors 0`
+
+Ladder, freestanding closed: 468, 484, **514**, 578, 686, 998, 1,082. All in range. The wide range open is 1,520 at its top step, now skipped by the tool.
+
+From "What the spec could add": 1 to 7 and 9 landed. Number 8 is for the shared lists, not checked here.
+
+New:
+1. **3 pieces isn't a stage.** A round of 10 mm or more is built in a quarter of 12, 3 pieces (recipe), between rule 5's 4 and 2. It only happens near the edge round's top end.
+
+Guesses: 17 settled, and 20's slot height. Narrowed: 5 (the posts and the bar's 45 mm drop remain), 9 (the knobs' 8 sides remain), 18 (the pan's flat top and the coil's flat ring remain), 19 (the 14 mm bars remain). New 30: beside the clock, each side's knobs share equal cells from the backguard's end to 10 mm off the clock's face. Guess 28 also gives each color word its shade.

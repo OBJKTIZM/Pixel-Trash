@@ -1,14 +1,14 @@
 {
   "spec": "library/docs/specs/hand-truck.md",
-  "status": "draft 0.3, 2026-12-05",
+  "status": "draft 0.4, 2026-12-06",
   "read": "2026-12-07",
-  "head": "44fd547",
-  "specCommit": "f19dff8",
+  "head": "0e3e90c",
+  "specCommit": "f3ce093",
   "specSaved": true,
   "sharedSaved": {
     "library/docs/shared-lists.md": true,
     "library/docs/map.md": true,
-    "library/docs/specs/template.md": true
+    "library/docs/specs/template.md": false
   },
   "classes": {
     "standard 50 in": {
@@ -125,7 +125,7 @@
   "facts": {
     "format": 7,
     "name": "Hand truck",
-    "status": "draft 0.3, 2026-12-05",
+    "status": "draft 0.4, 2026-12-06",
     "reference": "hand-truck-reference.md",
     "also called": [
       "dolly",
@@ -265,18 +265,26 @@
           "ratio": 0.9
         },
         "nose plate depth": 191,
+        "wheel diameter": {
+          "anchor": 254,
+          "range": [
+            250,
+            305
+          ]
+        },
         "caster bar swing": {
           "anchor": 90,
           "unit": "degrees"
         },
         "loose parts": [
-          "caster, the shared caster, on the end of each caster bar arm"
+          "caster, the shared caster, swiveling, on the end of each caster bar arm, in line with it"
         ],
         "fixed details": [
-          "caster bar, two arms joined by a cross tube, pivoting on the back of the rails"
+          "caster bar, a cross tube with an arm fixed to each end, turning in lugs on the back of the rails"
         ],
         "layout": {
-          "caster bar": "pivoting on lugs on the back of both rails just below the bend; upright, folded flat up the rails' back; lying back, swung out by the caster bar swing so the arms stand straight off the rails, long enough that the casters hold the rails level"
+          "caster bar": "its cross tube against the back of the rails just below the bend, its arms just outside the rails; upright, the arms hang down beside the rails; lying back, swung out by the caster bar swing so the arms stand straight off the rails, long enough that the casters hold the rails level",
+          "cross straps": "spread evenly up the rails from just above the nose plate to a tube's thickness below the caster bar's cross tube, each bowing back at its middle by the strap bow"
         },
         "recipe": {
           "rolls on": "both"
@@ -296,8 +304,8 @@
         "wheel diameter": 203,
         "handle": "continuous loop",
         "fixed details": [
-          "strap, a belt straight across the front of the rails at half the height, its ratchet just right of the middle",
-          "stair glides, a belt down the back of each rail from a quarter to two thirds of the height, on a block at each end"
+          "strap, a belt 50 mm wide and 3 thick straight across the front of the rails at half the height, its ratchet a box 90 mm long, 60 wide and 30 deep just right of the middle",
+          "stair glides, a belt 40 mm wide and 3 thick down the back of each rail from a quarter to two thirds of the height, held 20 mm off the rail on a 40 mm block at each end"
         ]
       }
     },
@@ -308,7 +316,7 @@
       "cross straps": "three, or four"
     },
     "switches": [
-      "wheel guards, a curved strip over each wheel from the rail, from just ahead of its top to halfway down its back, so it clears the ground when the truck lies back"
+      "wheel guards, a curved strip over each wheel from the rail, from 10 degrees ahead of the wheel's top round to 45 degrees behind it, so it clears the ground when the truck lies back"
     ],
     "damage": [
       "bent",

@@ -1,6 +1,6 @@
 # Probe: Paint can, second round
 
-- **Spec:** `library/docs/specs/paint-can.md`, status "draft 0.4, 2026-12-06", format 7
+- **Spec:** `library/docs/specs/paint-can.md`, status "draft 0.5, 2026-12-06", format 7. See the quick check at the end; the sections above it were written on draft 0.4.
 - **Spec commit:** `abc3d6e`, repo at `73a45ac`. The spec, shared lists, map and template had no unsaved changes. The probe tools had this round's own changes, not yet committed: `curveAt`, the curve's `max`, the marker's `on`, and steps marked under or over.
 - **Why:** a re-probe on the current draft, after the owner agreed the spec manager's answers to the named parts, outline points and triangle steps findings (the owner's go-ahead, 2026-12-06).
 - **Built:** 2 variants × sealed and opened (4 models), 10 pick builds, and "crushed from the side" on both. Each whole model at every step of its ladder. Probed 2026-12-06.
@@ -172,3 +172,28 @@ Suggestions for the owner; the probe changed nothing in the library.
 
 1. **Pivot in the ends check.** `ends()` centers the whole box, so a bail standing past the seams flags "the pivot is off center". Map part 3 leaves hanging handles out. Center on the body, or on what touches the ground.
 2. **Switches in the standard run.** Picks get their own builds; switches don't. The grip and drips are checked only by `extra.mjs`.
+
+## Quick check on draft 0.5 (2026-12-06)
+
+Rebuilt: the label margin, the tints (blue by default) and the comments on the ears and bail. The ears and bail already matched the new words, so their shapes are unchanged.
+
+| Change | Landed? |
+|---|---|
+| Label margin, 0.036 of the diameter | Yes: gallon 6.05 mm, quart 3.89 mm (it was a 6 mm guess); painted, printed to the seams with no margin |
+| Label background "blue or red or white", blue first | Yes: a blue label stands apart from the tin and the white paint (`extra-plated.png`, `extra-paint-halfway-hero.png`). Label text turns light on a dark label. |
+| Ears: flat edges top and bottom, corners front and back | Yes: already built that way; guess 7 settled |
+| Bail drop measured to the wire's middle line; its straight middle is the grip length, grip or not | Yes: already built that way; most of guess 9 settled |
+| No range on the lid's groove depth | Yes: no slider; 2,048 range corners (was 4,096), 0 broken; 22 range ends (was 24) |
+| Small objects are built at 12 sides | Yes: guess 21 settled |
+| Tints: the object's, a variant's own, the browser's choice | Yes: blue and white by default; a red pick, a paint color sent by zone, and a test variant tint all show. The drips now take the paint tint. |
+
+Summary: `4 models, range ends broken 3 of 22, triangles pass 4, 2 damaged, 10 pick builds (triangles pass 10), ranges broken 0 of 2048, named parts pass 16 of 16, outline points pass 4 of 4, triangle steps pass 4 of 4, 252 to 440 in 5 steps (4 in range), errors 0`.
+
+The ladder and triangle counts are unchanged. The three broken range ends are the same "pivot is off center" as before (Tool suggestion 1). Old findings 1 (the groove depth's range) and 2 (a white can) are fixed. Finding 3 (the gallon runs out of up steps) stands.
+
+New:
+1. The drips are drawn in the paint tint, white by default, so a white label would hide them. The template's proposed rule, that default colors stand apart, covers the defaults but not a chosen white.
+
+Guesses: 7, 15 and 21 dropped. Guess 9 is now only the bail's five straight pieces. Guess 18 also covers what blue, red and white look like.
+
+Every suggestion in "What the spec could add" landed: 1 the groove's range, 2 the label margin, 3 the bail drop and straight middle, 4 the ears' corners, 5 a label tint apart from tin and paint, 6 a default side count (built at 12; going up skips a step that goes over).

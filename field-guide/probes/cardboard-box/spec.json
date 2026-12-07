@@ -1,14 +1,14 @@
 {
   "spec": "library/docs/specs/cardboard-box.md",
-  "status": "draft 0.5, 2026-12-05",
+  "status": "draft 0.6, 2026-12-06",
   "read": "2026-12-07",
-  "head": "44fd547",
-  "specCommit": "f19dff8",
+  "head": "0e3e90c",
+  "specCommit": "f3ce093",
   "specSaved": true,
   "sharedSaved": {
     "library/docs/shared-lists.md": true,
     "library/docs/map.md": true,
-    "library/docs/specs/template.md": true
+    "library/docs/specs/template.md": false
   },
   "classes": {
     "medium moving box": {
@@ -133,7 +133,7 @@
   "facts": {
     "format": 7,
     "name": "Cardboard box",
-    "status": "draft 0.5, 2026-12-05",
+    "status": "draft 0.6, 2026-12-06",
     "reference": "cardboard-box-reference.md",
     "also called": [
       "shipping box",

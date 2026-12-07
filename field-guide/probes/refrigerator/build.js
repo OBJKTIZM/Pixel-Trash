@@ -6,35 +6,44 @@ export const damages = ["snapped", "crushed from the side"];   // snapped is the
 export const showcase = ["side by side", "french door", "early single door"];   // which variants get their own shots
 
 // Triangle steps, in the shared lists' order. The fridge has no round parts, so rules 3 and 6 have nothing to take or give.
-// Rule 4 has nothing: the inside is one band deep already, its fewest; its corners follow the rounds of rule 5.
-// The cabinet's edges never go hard: the edge round is a size the mesh carries. The early fridge's soft top is a must-have,
-// so it keeps two segments.
+// Rule 2 has nothing apart from rule 5's rounds. Rule 4 has nothing: the inside is one band deep already, its fewest; its corners
+// follow the rounds of rule 5. Rule 5 goes a stage at a time: four pieces, two, one flat bevel, hard (shared lists, agreed
+// 2026-12-06), and back up the same way, so a round built at 4 can't go up.
+// step guess: the cabinet's edges never go hard: the edge round is a size the mesh carries. The early fridge's soft top is a
+// must-have, so it keeps two pieces.
 export const ladder = {
   down: [
     { rule: 1, what: "the hinge covers move into the texture, printed on the cabinet's front", set: { coversPrinted: true } },
-    { rule: 2, what: "a big round (50 mm or more, the early fridge's soft top) drops to 2 segments", set: { bigRound: 2 } },
-    { rule: 5, what: "the doors' front edges and every round under 50 mm become one flat bevel", set: { smallRound: 1, doorEdge: 1 } },
+    { rule: 5, what: "every round and the doors' front edges drop to 2 pieces", set: { roundMax: 2 } },
+    { rule: 5, what: "every round and the doors' front edges become one flat bevel (the early fridge's soft top keeps 2)", set: { roundMax: 1 } },
     { rule: 5, what: "the doors' front edges become hard edges, the round left to the normal map", set: { doorEdge: 0 } },
   ],
   up: [
-    { rule: 5, what: "the doors' front edges get a quarter of the class's top side count: 6 on a large fridge, 4 on a medium one", set: { edgeUp: true } },
-    { rule: 5, what: "the cabinet's rounds and the doors' corners get the same count", set: { roundUp: true } },
+    { rule: 5, what: "every round and the doors' front edges in at least 2 pieces", set: { roundMin: 2 } },
+    { rule: 5, what: "every round and the doors' front edges in 4 pieces", set: { roundMin: 4 } },
   ],
 };
 
 // From the panel box recipe's Measurements and the shared details, in mm: not guesses.
 const R = { gap: 4, handleOut: 50, bar: 25, chamfer: 10, shelfEvery: 300, handleMid: 1050 };
+// From the spec (draft 0.6), in mm or shares: not guesses.
+const S = {
+  seam: 10,           // a shut door sits 10 mm off the cabinet's front, the gasket closing the gap
+  cap: 15,            // hinge covers are 15 mm tall, inside the height: the top door stops this far below the top for them
+  coverW: 60,         // hinge covers are about 60 mm wide
+  gasket: 25,         // the door gasket, about 25 mm wide
+  coilGap: 15,        // the coil stands about 15 mm off the back, inside the depth, from 0.18 of the height up
+  coilFrom: 0.18,
+  bin: 80,            // door bins about 80 mm deep
+  crisper: 190,       // crisper drawers about 190 mm tall
+  freezerBox: 2 / 3,  // the early's freezer box, two thirds of the inside's depth
+  dispenser: 0.66,    // the ice dispenser's middle, 0.66 of the height up, centered across its door
+};
 // Guessed measures, in mm. Each is a gap in the spec.
 const G = {
-  seam: 10,           // guess 3: the gap behind a door, between its back and the cabinet's front, where the gasket sits
-  cap: 15,            // guess 6: the top door stops this far below the top; the top hinge cover fills it
   barDeep: 20,        // guess 9: a bar handle's depth front to back
   edgeIn: 45,         // guess 9: a handle's middle, in from the door's opening edge
-  coilGap: 15,        // guess 12: the coil stands this far behind the back, inside the depth
-  bin: 80,            // guess 15: how far a door bin sticks in from its door
-  crisper: 190,       // guess 15: crisper drawer height
   smallRound: 15,     // guess 5: the round on door corners that don't follow the cabinet's top
-  chest: 1300,        // guess 23: "chest height", the ice dispenser's middle
 };
 
 // The texture layout (recipe step 7; the spots are guess 18): [u0, v0, u1, v1]. The front's panels in the top half; the sides,
@@ -68,7 +77,7 @@ function layoutOf(facts, variant) { return facts.variants?.[variant]?.layout?.fr
 // Every door and drawer as a rectangle in mm, from the sizes.
 function doorsOf(s, defs, text, hingeSide) {
   const rows = rowsOf(text).filter((r) => r[0].kind !== "fixed panel");
-  const W = s.width, top = s.height - G.cap, bottom = s["toe grille height"] + R.gap;
+  const W = s.width, top = s.height - S.cap, bottom = s["toe grille height"] + R.gap;
   const byHeight = defs["freezer door"]?.of !== "width";
   const room = top - bottom - R.gap * (rows.length - 1);
   const doors = [];
@@ -240,7 +249,7 @@ const metres = (g) => { g.scale(0.001, 0.001, 0.001); return g; };
 
 // ---------- The fridge ----------
 
-function buildModel(spec, { variant, state = "closed", damage = null, sizes: given = {}, picks: chosen = {}, switches: flipped = {}, step = 0, skip = [] }) {
+function buildModel(spec, { variant, state = "closed", damage = null, sizes: given = {}, picks: chosen = {}, switches: flipped = {}, tints: tinted = {}, step = 0, skip = [] }) {
   const facts = spec.facts;
   const detail = detailAt(ladder, step, skip);
   const Rs = resolve(facts, variant, given, { picks: chosen, switches: flipped });
@@ -251,27 +260,28 @@ function buildModel(spec, { variant, state = "closed", damage = null, sizes: giv
   const P = picksFor(facts, Rs.picks);
   const W = s.width, H = s.height, D = s.depth, t = s["door thickness"], toe = s["toe grille height"], r = s["edge round"];
   // the spec: depth is overall, from the back of the coil to the front of the handles
-  const zBack = -D / 2 + G.coilGap, zFront = D / 2 - R.handleOut - t - G.seam;   // the cabinet
-  const zDoor = zFront + G.seam, zFace = zDoor + t;                                 // a door's back and front
-  // Recipe step 3: a round under 10 mm is one bevel, otherwise a quarter of the class's side count. Going up, a quarter of its top count.
-  const quarter = (rad) => (rad < R.chamfer ? 1 : sides[0] / 4), kUpOf = (rad) => Math.max(quarter(rad), sides.at(-1) / 4);
+  const zBack = -D / 2 + S.coilGap, zFront = D / 2 - R.handleOut - t - S.seam;   // the cabinet
+  const zDoor = zFront + S.seam, zFace = zDoor + t;                                 // a door's back and front
+  // Recipe step 3: a round under 10 mm is one bevel, otherwise a quarter of the class's side count. Rule 5's stages step it: down
+  // to 2 pieces, then one bevel; up to at least 2, then 4.
+  const quarter = (rad) => (rad < R.chamfer ? 1 : sides[0] / 4);
+  const staged = (kk) => Math.min(Math.max(kk, detail.roundMin ?? 0), detail.roundMax ?? Infinity);
   const kBase = quarter(r);
-  let k = detail.roundUp ? kUpOf(r) : kBase;
-  if (r >= 50 && detail.bigRound) k = detail.bigRound;   // step guess: the big round's 2 segments still read as round from 3 m
-  if (r < 50 && detail.smallRound) k = detail.smallRound;
+  let k = staged(kBase);
+  if (r >= 50 && kBase >= 2) k = Math.max(k, 2);   // step guess: the early's soft top is a must-have; 2 pieces still read as round from 3 m
   const bev = Math.min(r, t / 2);                                                   // the spec: a door's front edge rounds by at most half its thickness
-  const kEdge = detail.edgeUp ? kUpOf(bev) : detail.doorEdge ?? quarter(bev);       // rings round a door's front edge
+  const kEdge = detail.doorEdge ?? staged(quarter(bev));                            // rings round a door's front edge
   // step guess: the inside's opening keeps its corners going down; fewer would uncover texels of the cabinet's front
-  const kHole = detail.roundUp ? k : kBase;
+  const kHole = Math.max(k, kBase);
   const outline = (x0, x1, y0, y1, radii, kk, inset = 0) => roundRect(x0, x1, y0, y1, radii, kk, inset, kk !== kBase ? kBase : 0);
   const doors = doorsOf(s, Rs.defs, layoutOf(facts, variant), P.hinge);
 
   const open = /open/.test(state), snapped = damage === "snapped";
   const angle = THREE.MathUtils.degToRad(s["door angle"] ?? 90);
   const mains = doors.filter((d) => d.role === "main door");
-  // "main door(s) open": every main door opens (equal doors open together, recipe step 5). guess 13: snapped breaks the main door;
-  // of two, the right one.
-  const opened = open ? (/doors open/.test(state) ? mains : [mains.at(-1)]) : snapped ? [mains.at(-1)] : [];
+  // "main door(s) open": every main door opens (equal doors open together, recipe step 5). Snapped breaks the main door; of two,
+  // the left one, which carries the dispenser, hanging from its outer top hinge (the spec).
+  const opened = open ? (/doors open/.test(state) ? mains : [mains.at(-1)]) : snapped ? [mains[0]] : [];
   const seeIn = opened.length > 0;
 
   const parts = [];   // { name, geos, see, glass }
@@ -307,22 +317,25 @@ function buildModel(spec, { variant, state = "closed", damage = null, sizes: giv
   const markers = [];
   const handleOf = {};
   for (const d of doors) {
-    const small = Math.min(r, G.smallRound), outerR = Math.max(r - G.cap, small);
+    const small = Math.min(r, G.smallRound), outerR = Math.max(r - S.cap, small);
     const radii = [small, small, d.atTop && d.x1 > W / 2 - 1 ? outerR : small, d.atTop && d.x0 < -W / 2 + 1 ? outerR : small];
+    d.radii = radii;   // for the paint: the dark band round the door's front
     const b = kEdge ? bev : 0;
     const rings = [ring(outline(d.x0, d.x1, d.y0, d.y1, radii, k), zDoor)], front = planar(T.front, -W / 2, W / 2, 0, H);
     for (let i = 0; i <= kEdge; i++) { const a = kEdge ? (i / kEdge) * (Math.PI / 2) : Math.PI / 2; rings.push(ring(outline(d.x0, d.x1, d.y0, d.y1, radii, k, b * (1 - Math.cos(a))), zFace - b + b * Math.sin(a))); }
     const edgeUV = (v) => (p, f) => [T.edge[0] + (T.edge[2] - T.edge[0]) * f, v];
     const slab = [loft(rings[0], rings[1], edgeUV(T.edge[1]), edgeUV(T.edge[3]), "door")];
-    // the door's sides and its front round take the edge's dark strip (recipe step 4: each door's own edges darkened). guess 25: the
-    // round too, since from the hero angle a 4 mm gap shows only the front few mm of the door below, which is all round
-    for (let i = 1; i < rings.length - 1; i++) slab.push(loft(rings[i], rings[i + 1], edgeUV(T.edge[1]), edgeUV(T.edge[3]), "door"));
+    // The door's flat sides take the edge's dark strip (recipe step 4: each door's own edges darkened). Its front round takes the
+    // door's front, laid flat by where each point sits, so the paint can darken it only as far as the gap is wide (the spec and
+    // recipe: the dark print belongs to the gap; the rest of the round keeps the door's color). A step that changes the round's
+    // pieces stays on the same texels.
+    for (let i = 1; i < rings.length - 1; i++) slab.push(loft(rings[i], rings[i + 1], front, front, "door"));
     const last = outline(d.x0, d.x1, d.y0, d.y1, radii, k, b).map((p, i) => { const q = outline(d.x0, d.x1, d.y0, d.y1, radii, k, bev)[i]; return [p[0], p[1], q[2] ?? q[0], q[3] ?? q[1]]; });
     slab.push(cap(last, zFace, front, { smooth: "door" }));
     slab.push(cap(outline(d.x0, d.x1, d.y0, d.y1, radii, k), zDoor, planar(T.backs, -W / 2, W / 2, 0, H, true), { back: true }));
 
-    // gasket: guess 11: a strip 25 mm wide, flush with the door's edge, filling the space between door and body
-    const gOut = outline(d.x0, d.x1, d.y0, d.y1, radii, k, 0.5), gIn = outline(d.x0, d.x1, d.y0, d.y1, radii, k, 25);
+    // gasket: the spec: a strip about 25 mm wide round the inside edge, closing the 10 mm gap. guess 11: flush with the door's edge
+    const gOut = outline(d.x0, d.x1, d.y0, d.y1, radii, k, 0.5), gIn = outline(d.x0, d.x1, d.y0, d.y1, radii, k, S.gasket);
     const flatUV = (v) => (p, f) => [T.gasket[0] + (T.gasket[2] - T.gasket[0]) * f, v];
     const gasket = [loft(ring(gOut, zFront + 0.5), ring(gOut, zDoor), flatUV(T.gasket[1]), flatUV(T.gasket[3]), "strip")];
     gasket.push(loft(ring(gIn, zFront + 0.5), ring(gOut, zFront + 0.5), flatUV(T.gasket[1]), flatUV(T.gasket[3]), "face"));
@@ -357,11 +370,11 @@ function buildModel(spec, { variant, state = "closed", damage = null, sizes: giv
       handleOf[d.name] = { x: x - R.bar / 2, y: Y0, w: R.bar, h: len };
     }
 
-    // bins: the spec: three on the back of each side door; guess 15: built only on a door that shows them, 80 mm deep
+    // bins: the spec: three on the back of each side door, about 80 mm deep. guess 15: built only on a door that shows them, 90 tall
     const bins = [];
     if (opened.includes(d) && d.kind !== "drawer") {
       const x0 = d.x0 + t + 15, x1 = d.x1 - t - 15;
-      for (const f of [0.18, 0.45, 0.72]) { const y = d.y0 + h * f; bins.push(cuboid([x0, x1], [y, y + 90], [zDoor - G.bin, zDoor - 0.5], T.bins, "front top")); }
+      for (const f of [0.18, 0.45, 0.72]) { const y = d.y0 + h * f; bins.push(cuboid([x0, x1], [y, y + 90], [zDoor - S.bin, zDoor - 0.5], T.bins, "front top")); }
     }
 
     // how this door is moved
@@ -370,10 +383,11 @@ function buildModel(spec, { variant, state = "closed", damage = null, sizes: giv
     const about = (p, ...turns) => turns.reduce((m, n) => m.multiply(n), new THREE.Matrix4().makeTranslation(p.x, p.y, p.z)).multiply(new THREE.Matrix4().makeTranslation(-p.x, -p.y, -p.z));
     if (opened.includes(d) && open) matrix = about(V(hx, 0, zFace), new THREE.Matrix4().makeRotationY(d.hinge * angle));
     if (opened.includes(d) && snapped) {
-      // the spec: the bottom hinge breaks and the door hangs from the top one. guess 16: swung 25 degrees, its free edge dropped
+      // the spec: the bottom hinge breaks and the door hangs from the top one, swung a little open, its free bottom corner dropped.
+      // guess 16: "a little" is 25 degrees, and the corner drops
       // until it nearly touches the floor
       const pivot = V(hx, d.y1, zFace), swing = new THREE.Matrix4().makeRotationY(d.hinge * THREE.MathUtils.degToRad(25));
-      const corners = [d.x0, d.x1].flatMap((x) => [V(x, d.y0, zFace), V(x, d.y0, zDoor - (bins.length ? G.bin : 0))]);
+      const corners = [d.x0, d.x1].flatMap((x) => [V(x, d.y0, zFace), V(x, d.y0, zDoor - (bins.length ? S.bin : 0))]);
       for (let deg = 0; deg <= 30; deg += 0.25) {
         const m = about(pivot, swing, new THREE.Matrix4().makeRotationZ(d.hinge * THREE.MathUtils.degToRad(deg)));
         if (Math.min(...corners.map((c) => c.clone().applyMatrix4(m).y)) < 5) break;
@@ -392,9 +406,11 @@ function buildModel(spec, { variant, state = "closed", damage = null, sizes: giv
     bins.forEach((bn, i) => add(`${d.name} bin ${i + 1}`, bn, { matrix }));
   }
   if (P.handle === "full-length pull") delete s["handle length"];   // its door's length, not the size
+  // The spec: the depth is for the default picks; a recessed grip builds shallower by the handle it takes away
+  if (P.handle === "recessed grip") s.depth -= R.handleOut;
 
-  // ----- the ice dispenser: a switch, so off unless turned on (template). The spec: a dark recess in its door, its middle at chest
-  // height. guess 23: printed dark on the door, not cut, and centered across the door
+  // ----- the ice dispenser: a switch, so off unless turned on (template). The spec: a dark recess in its door, its middle 0.66 of
+  // the height up, centered across the door. guess 23: printed dark on the door, not cut; kept 20 mm inside its door
   const ice = Rs.switches.includes("ice dispenser") && flipped["ice dispenser"] === true && s["ice dispenser width"] != null;
   let iceAt = null;
   if (ice) {
@@ -402,7 +418,7 @@ function buildModel(spec, { variant, state = "closed", damage = null, sizes: giv
     const host = /left main door/.test(phrase) ? doors.find((d) => d.role === "main door" && d.x0 < 0) : doors.find((d) => d.role === "freezer door");
     if (host) {
       const iw = s["ice dispenser width"], ih = s["ice dispenser height"], cx = (host.x0 + host.x1) / 2;
-      const cy = Math.min(Math.max(G.chest, host.y0 + ih / 2 + 20), host.y1 - ih / 2 - 20);
+      const cy = Math.min(Math.max(S.dispenser * H, host.y0 + ih / 2 + 20), host.y1 - ih / 2 - 20);
       iceAt = { x: cx - iw / 2, y: cy - ih / 2, w: iw, h: ih, host };
       const at = V(cx, cy, zFace);
       if (host.matrix) at.applyMatrix4(host.matrix);
@@ -410,36 +426,37 @@ function buildModel(spec, { variant, state = "closed", damage = null, sizes: giv
     }
   }
 
-  // ----- hinge covers ----- guess 6: at the fridge's top and bottom corners on each hinged side, 60 mm wide, 15 tall
+  // ----- hinge covers ----- the spec: at the top and bottom corners on the hinge side, about 60 mm wide and 15 tall, inside the
+  // height. guess 6: the top one sits in the 15 mm the top door leaves; the bottom one under the lowest door, in from the corner
   const covers = [], coverSpots = [];
   for (const side of [...new Set(doors.filter((d) => d.hinge).map((d) => d.hinge))]) {
     const list = doors.filter((d) => d.hinge === side);
     const hi = list.reduce((a, b) => (b.y1 > a.y1 ? b : a)), lo = list.reduce((a, b) => (b.y0 < a.y0 ? b : a));
-    for (const [y0, y1, inset] of [[hi.y1, H, Math.max(r, 5)], [lo.y0 - G.cap, lo.y0, 10]]) {
-      const x = side * (W / 2 - inset - 30);
-      covers.push(...cuboid([x - 30, x + 30], [y0, y1], [zFront, zDoor + t * 0.6], T.trim, "back"));
-      coverSpots.push([x - 30, y0, 60, y1 - y0]);
+    for (const [y0, y1, inset] of [[hi.y1, H, Math.max(r, 5)], [lo.y0 - S.cap, lo.y0, 10]]) {
+      const c = S.coverW / 2, x = side * (W / 2 - inset - c);
+      covers.push(...cuboid([x - c, x + c], [y0, y1], [zFront, zDoor + t * 0.6], T.trim, "back"));
+      coverSpots.push([x - c, y0, S.coverW, y1 - y0]);
     }
   }
   if (!detail.coversPrinted) add("hinge covers", covers);
 
   // ----- the inside's shelves, drawers and freezer box -----
   if (seeIn) {
-    const { x0, x1, y0, y1, z0 } = inside, zs = zFront - G.bin - 15;
+    const { x0, x1, y0, y1, z0 } = inside, zs = zFront - S.bin - 15;
     const glass = /glass/.test(P.shelves);
     if (Rs.loose.includes("crisper drawers")) {   // the spec: two side by side at the bottom of the inside
       const mid = (x0 + x1) / 2;
-      [[x0 + 5, mid - 5], [mid + 5, x1 - 5]].forEach((x, i) => add(`crisper drawer ${i + 1}`, cuboid(x, [y0 + 5, y0 + G.crisper], [z0 + 5, zs], T.bins, "back bottom")));
+      [[x0 + 5, mid - 5], [mid + 5, x1 - 5]].forEach((x, i) => add(`crisper drawer ${i + 1}`, cuboid(x, [y0 + 5, y0 + S.crisper], [z0 + 5, zs], T.bins, "back bottom")));
     }
     let roof = y1;
     if (Rs.fixed.includes("freezer box")) {   // the spec: across the top of the inside, about half its width and a sixth of its height
-      const w = (x1 - x0) * 0.5, bh = (y1 - y0) / 6, c = (x0 + x1) / 2, d = (zFront - z0) * 0.65;   // guess 17: 65% of its depth, its door shut
+      const w = (x1 - x0) * 0.5, bh = (y1 - y0) / 6, c = (x0 + x1) / 2, d = (zFront - z0) * S.freezerBox;   // the spec: two thirds of its depth. Its door shut
       roof = y1 - bh;
       add("freezer box", [...cuboid([c - w / 2, c + w / 2], [roof, y1 - 1], [z0 + 1, z0 + d], T.bins, "back top"), ...cuboid([c - w / 2 + 12, c + w / 2 - 12], [roof + 12, y1 - 14], [z0 + d, z0 + d + 12], T.trim, "back")]);
     }
     // the recipe: about one shelf every 300 mm of inside height, spaced evenly up it, above the crisper drawers. A wire shelf is a
     // see-through panel with no thickness; a glass one is glass.
-    const count = Math.max(1, Math.round((y1 - y0) / R.shelfEvery)), base = y0 + G.crisper + 10;
+    const count = Math.max(1, Math.round((y1 - y0) / R.shelfEvery)), base = y0 + S.crisper + 10;
     for (let i = 0; i < count; i++) {
       const y = base + ((roof - base) * i) / count;
       add(`shelf ${i + 1}`, [quad(V(x0 + 2, y, zs), V(x1 - 2, y, zs), V(x1 - 2, y, z0 + 2), V(x0 + 2, y, z0 + 2), glass ? T.glass : T.shelf)], { see: !glass, glass });
@@ -447,11 +464,12 @@ function buildModel(spec, { variant, state = "closed", damage = null, sizes: giv
   }
 
   // ----- condenser coil ----- the spec: a see-through grid where the coil pick puts it, coil width and height, inside the depth.
-  // guess 12: on the back, 15 mm behind it, from 0.18 of the height up. Under the body it is hidden behind the toe grille: not built.
+  // The spec: on the back, about 15 mm off it, centered across, from about 0.18 of the height up. Under the body it is hidden
+  // behind the toe grille and its sizes go unused (the spec): not built.
   if (/back/.test(P.coil)) {
-    const w = s["coil width"] / 2, a = H * 0.18, b = a + s["coil height"], z = -D / 2;
+    const w = s["coil width"] / 2, a = H * S.coilFrom, b = a + s["coil height"], z = -D / 2;
     add("condenser coil", [quad(V(w, a, z), V(-w, a, z), V(-w, b, z), V(w, b, z), T.coil)], { see: true });
-  } else { delete s["coil width"]; delete s["coil height"]; }
+  } else { delete s["coil width"]; delete s["coil height"]; s.depth -= S.coilGap; }   // the spec: a coil under the body builds shallower
 
   // ----- damage that bends -----
   if (damage === "crushed from the side") {
@@ -472,7 +490,7 @@ function buildModel(spec, { variant, state = "closed", damage = null, sizes: giv
   // ----- texture and materials -----
   const texSize = spec.shared.classTable[cls].texture;
   const printed = detail.coversPrinted ? coverSpots : [];
-  const { texture, canvas } = canvasTexture(texSize, (ctx, n) => paint(ctx, n, { s, doors, mains, P, printed, iceAt, handleOf }));
+  const { texture, canvas } = canvasTexture(texSize, (ctx, n) => paint(ctx, n, { s, doors, mains, P, printed, iceAt, handleOf, zones: tintsOf(facts, variant, chosen, tinted) }));
   // guess 19: one material for steel, plastic and rubber; see-through panels share the texture in a second, glass shelves a third
   const solid = new THREE.MeshStandardMaterial({ name: "painted steel, plastic and rubber", map: texture, roughness: 0.45, metalness: 0.1 });
   const mesh = new THREE.MeshStandardMaterial({ name: "see-through panels", map: texture, roughness: 0.6, metalness: 0.2, alphaTest: 0.35, side: THREE.DoubleSide });
@@ -574,9 +592,22 @@ function mergeAll(geos) {
   return m;
 }
 
-// guess 20: tints are the spec's first colors (white body and liner, chrome handles and trim); black gasket; dark door edges (recipe).
-function paint(ctx, n, { s, doors, mains, P, printed = [], iceAt, handleOf }) {
-  const tint = { body: "#e6e3da", handles: "#c9ccd0", trim: "#b4b8bd", liner: "#eef1f0", gasket: "#222326", edge: "#2c2d30" };
+// Tints, written like picks (format 7): each zone's first color is the default. A variant's own tints replace the object's in those
+// zones; a color chosen comes in `tints` (the browser's Texture panel), or among the picks by its zone's name, unless a pick has
+// that name. guess 20: what each color word looks like; black gasket; dark door edges (recipe).
+const COLOR = { white: "#e6e3da", pastel: "#a8d3cb", coppertone: "#8d5b3a", "harvest gold": "#c99a2e", avocado: "#6f7d3a", almond: "#e2d8c3", black: "#1f1e1d", chrome: "#c9ccd0" };
+function tintsOf(facts, variant, picks = {}, tints = {}) {
+  const own = { ...(facts.tints || {}), ...(facts.variants?.[variant]?.tints || {}) }, out = {};
+  for (const [zone, words] of Object.entries(own)) {
+    const word = tints[zone] ?? (facts.picks?.[zone] == null ? picks[zone] : undefined) ?? String(words).split(/\s+or\s+|,\s*/)[0].trim();
+    out[zone] = COLOR[word] ?? (/^#[0-9a-f]{6}$/i.test(word) ? word : "#888888");
+  }
+  return out;
+}
+const shade = (hex, f) => "#" + [1, 3, 5].map((i) => Math.min(255, Math.round(parseInt(hex.slice(i, i + 2), 16) * f)).toString(16).padStart(2, "0")).join("");
+
+function paint(ctx, n, { s, doors, mains, P, printed = [], iceAt, handleOf, zones }) {
+  const tint = { body: zones.body, handles: zones.handles, trim: shade(zones.trim, 0.9), liner: shade(zones.liner, 1.03), gasket: "#222326", edge: "#2c2d30" };
   const fill = ([u0, v0, u1, v1], color) => { ctx.fillStyle = color; ctx.fillRect(u0 * n, v0 * n, (u1 - u0) * n, (v1 - v0) * n); };
   for (const r of [T.front, T.sides, T.top, T.frame]) fill(r, tint.body);
   fill(T.edge, tint.edge);
@@ -591,6 +622,12 @@ function paint(ctx, n, { s, doors, mains, P, printed = [], iceAt, handleOf }) {
   for (const d of doors) {
     if (d.y0 > s["toe grille height"] + R.gap + 1) at(T.frame, d.x0, d.y0 - R.gap - 8, d.x1 - d.x0, R.gap + 16, "#2c2d30");
     if (d.x1 < W / 2 - 1) at(T.frame, d.x1 - 8, d.y0, R.gap + 16, d.y1 - d.y0, "#2c2d30");
+  }
+  // Each door's front: dark only as far as the gap is wide, 4 mm in from its outline (the spec, must-have 2, and recipe step 4)
+  const path = (pts) => { ctx.beginPath(); pts.forEach(([x, y], i) => { const u = (T.front[0] + (T.front[2] - T.front[0]) * (x + W / 2) / W) * n, v = (T.front[1] + (T.front[3] - T.front[1]) * y / H) * n; i ? ctx.lineTo(u, v) : ctx.moveTo(u, v); }); ctx.closePath(); };
+  for (const d of doors) {
+    ctx.fillStyle = tint.edge; path(roundRect(d.x0, d.x1, d.y0, d.y1, d.radii, 8)); ctx.fill();
+    ctx.fillStyle = tint.body; path(roundRect(d.x0, d.x1, d.y0, d.y1, d.radii, 8, R.gap)); ctx.fill();
   }
   for (const [x, y, w, h] of printed) at(T.frame, x, y, w, h, tint.trim);   // hinge covers moved into the texture (triangle steps, rule 1)
   if (iceAt) { at(T.front, iceAt.x, iceAt.y, iceAt.w, iceAt.h, "#3a3c40"); at(T.front, iceAt.x + 20, iceAt.y + 20, iceAt.w - 40, iceAt.h - 40, "#121315"); }
@@ -613,7 +650,7 @@ function paint(ctx, n, { s, doors, mains, P, printed = [], iceAt, handleOf }) {
     for (let i = 0; i <= up; i++) ctx.fillRect(u0 * n, v0 * n + (h - wu * h) * (i / up), w, wu * h);
   };
   bars(T.grille, tint.trim, 24, 1, 0.018, 0.22);   // toe grille: a strip with a row of upright slots
-  bars(T.coil, "#1d1e20", 7, 14, 0.025, 0.028);    // coil: guess 12: a grid of tubes across and thinner wires up
+  bars(T.coil, "#1d1e20", 7, 14, 0.025, 0.028);    // coil: guess 12: its grid, tubes across and thinner wires up
   bars(T.shelf, "#a9b0b5", 12, 5, 0.025, 0.04);
 }
 
@@ -663,9 +700,9 @@ export function fits(spec, given) {
   }
   // the recipe puts the inside one door thickness in from the outside; a round bigger than that cuts into the opening
   if (s["edge round"] > s["door thickness"]) problems.push(`the edge round (${s["edge round"]} mm) is more than a door thickness (${s["door thickness"]} mm): the inside's opening, a door thickness in, cuts into the round corners`);
-  const body = s.depth - s["door thickness"] - G.seam - R.handleOut - G.coilGap;
+  const body = s.depth - s["door thickness"] - S.seam - R.handleOut - S.coilGap;
   if (body < 2 * s["edge round"]) problems.push(`the body is only ${body} mm deep`);
-  if (s["coil height"] + 0.18 * s.height > s.height - s["edge round"]) problems.push("the coil reaches the top's round");
+  if (s["coil height"] + S.coilFrom * s.height > s.height - s["edge round"]) problems.push("the coil reaches the top's round");
   return problems;
 }
 

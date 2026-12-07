@@ -78,7 +78,7 @@
       {
         "size": "oven door",
         "end": "high",
-        "value": 584.96,
+        "value": 566.68,
         "problems": [],
         "triangles": 514,
         "trianglesPass": true
@@ -94,7 +94,7 @@
       {
         "size": "drawer",
         "end": "high",
-        "value": 173.66,
+        "value": 164.52,
         "problems": [],
         "triangles": 514,
         "trianglesPass": true
@@ -126,7 +126,7 @@
       {
         "size": "edge round",
         "end": "high",
-        "value": 50,
+        "value": 25,
         "problems": [],
         "triangles": 762,
         "trianglesPass": true
@@ -755,7 +755,7 @@
     },
     {
       "pick": "cooktop",
-      "option": "a smooth glass top",
+      "option": "smooth glass top",
       "variant": "freestanding 30 inch",
       "state": "closed",
       "material": "steel",
@@ -768,7 +768,8 @@
         "judgedAt": 2
       },
       "triangles": 284,
-      "trianglesPass": false,
+      "under": true,
+      "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
       "materials": 2,
@@ -873,7 +874,7 @@
           "handle",
           "door window",
           "drawer",
-          "a smooth glass top (by its pick option)",
+          "smooth glass top (by its pick option)",
           "knob 1",
           "knob 2",
           "knob 3",
@@ -884,7 +885,7 @@
         "unknown": [],
         "linkedOnly": [
           "cooktop: pick",
-          "a smooth glass top: pick option"
+          "smooth glass top: pick option"
         ],
         "unnamed": [],
         "pass": true
@@ -892,7 +893,7 @@
     },
     {
       "pick": "cooktop",
-      "option": "a smooth glass top",
+      "option": "smooth glass top",
       "variant": "freestanding 30 inch",
       "state": "oven door open at door angle",
       "material": "steel",
@@ -1019,7 +1020,7 @@
           "handle",
           "door window",
           "drawer",
-          "a smooth glass top (by its pick option)",
+          "smooth glass top (by its pick option)",
           "knob 1",
           "knob 2",
           "knob 3",
@@ -1030,7 +1031,7 @@
         "unknown": [],
         "linkedOnly": [
           "cooktop: pick",
-          "a smooth glass top: pick option"
+          "smooth glass top: pick option"
         ],
         "unnamed": [],
         "pass": true
@@ -3195,14 +3196,14 @@
   ],
   "spec": {
     "file": "library/docs/specs/range.md",
-    "status": "draft 0.4, 2026-12-06",
-    "specCommit": "abc3d6e",
-    "head": "73a45ac",
-    "specSaved": true,
+    "status": "draft 0.6, 2026-12-06",
+    "specCommit": "3295638",
+    "head": "0e3e90c",
+    "specSaved": false,
     "sharedSaved": {
       "library/docs/shared-lists.md": true,
       "library/docs/map.md": true,
-      "library/docs/specs/template.md": true
+      "library/docs/specs/template.md": false
     }
   },
   "models": [
@@ -3447,8 +3448,8 @@
             "step": 2,
             "skip": [],
             "rule": 5,
-            "what": "every rounded edge gets 4 steps, a quarter of the class's top count",
-            "triangles": 998,
+            "what": "every rounded edge in at least 2 pieces",
+            "triangles": 686,
             "inRange": true,
             "under": false,
             "over": false,
@@ -3463,6 +3464,24 @@
           },
           {
             "step": 3,
+            "skip": [],
+            "rule": 5,
+            "what": "every rounded edge in 4 pieces",
+            "triangles": 998,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "oven vent on backguard"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 4,
             "skip": [],
             "rule": 3,
             "what": "the knobs and the handle bar go back to 12 sides",
@@ -3484,7 +3503,7 @@
           300,
           1500
         ],
-        "inRange": 6,
+        "inRange": 7,
         "under": 0,
         "over": 0,
         "skipped": [],
@@ -3744,8 +3763,8 @@
             "step": 2,
             "skip": [],
             "rule": 5,
-            "what": "every rounded edge gets 4 steps, a quarter of the class's top count",
-            "triangles": 1018,
+            "what": "every rounded edge in at least 2 pieces",
+            "triangles": 706,
             "inRange": true,
             "under": false,
             "over": false,
@@ -3760,6 +3779,24 @@
           },
           {
             "step": 3,
+            "skip": [],
+            "rule": 5,
+            "what": "every rounded edge in 4 pieces",
+            "triangles": 1018,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "oven vent on backguard"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 4,
             "skip": [],
             "rule": 3,
             "what": "the knobs and the handle bar go back to 12 sides",
@@ -3781,7 +3818,7 @@
           300,
           1500
         ],
-        "inRange": 6,
+        "inRange": 7,
         "under": 0,
         "over": 0,
         "skipped": [],
@@ -4033,8 +4070,8 @@
             "step": 2,
             "skip": [],
             "rule": 5,
-            "what": "every rounded edge gets 4 steps, a quarter of the class's top count",
-            "triangles": 998,
+            "what": "every rounded edge in at least 2 pieces",
+            "triangles": 686,
             "inRange": true,
             "under": false,
             "over": false,
@@ -4049,6 +4086,24 @@
           },
           {
             "step": 3,
+            "skip": [],
+            "rule": 5,
+            "what": "every rounded edge in 4 pieces",
+            "triangles": 998,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "oven vent on backguard"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 4,
             "skip": [],
             "rule": 3,
             "what": "the knobs and the handle bar go back to 12 sides",
@@ -4070,7 +4125,7 @@
           300,
           1500
         ],
-        "inRange": 6,
+        "inRange": 7,
         "under": 0,
         "over": 0,
         "skipped": [],
@@ -4330,8 +4385,8 @@
             "step": 2,
             "skip": [],
             "rule": 5,
-            "what": "every rounded edge gets 4 steps, a quarter of the class's top count",
-            "triangles": 1018,
+            "what": "every rounded edge in at least 2 pieces",
+            "triangles": 706,
             "inRange": true,
             "under": false,
             "over": false,
@@ -4346,6 +4401,24 @@
           },
           {
             "step": 3,
+            "skip": [],
+            "rule": 5,
+            "what": "every rounded edge in 4 pieces",
+            "triangles": 1018,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "oven vent on backguard"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 4,
             "skip": [],
             "rule": 3,
             "what": "the knobs and the handle bar go back to 12 sides",
@@ -4367,7 +4440,7 @@
           300,
           1500
         ],
-        "inRange": 6,
+        "inRange": 7,
         "under": 0,
         "over": 0,
         "skipped": [],
@@ -4639,8 +4712,8 @@
             "step": 2,
             "skip": [],
             "rule": 5,
-            "what": "every rounded edge gets 4 steps, a quarter of the class's top count",
-            "triangles": 1338,
+            "what": "every rounded edge in at least 2 pieces",
+            "triangles": 994,
             "inRange": true,
             "under": false,
             "over": false,
@@ -4655,6 +4728,24 @@
           },
           {
             "step": 3,
+            "skip": [],
+            "rule": 5,
+            "what": "every rounded edge in 4 pieces",
+            "triangles": 1338,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "oven vent on backguard"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 4,
             "skip": [],
             "rule": 3,
             "what": "the knobs and the handle bar go back to 12 sides",
@@ -4676,7 +4767,7 @@
           300,
           1500
         ],
-        "inRange": 6,
+        "inRange": 7,
         "under": 0,
         "over": 0,
         "skipped": [],
@@ -4958,8 +5049,8 @@
             "step": 2,
             "skip": [],
             "rule": 5,
-            "what": "every rounded edge gets 4 steps, a quarter of the class's top count",
-            "triangles": 1376,
+            "what": "every rounded edge in at least 2 pieces",
+            "triangles": 1032,
             "inRange": true,
             "under": false,
             "over": false,
@@ -4974,6 +5065,24 @@
           },
           {
             "step": 3,
+            "skip": [],
+            "rule": 5,
+            "what": "every rounded edge in 4 pieces",
+            "triangles": 1376,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "oven vent on backguard"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 4,
             "skip": [],
             "rule": 3,
             "what": "the knobs and the handle bar go back to 12 sides",
@@ -4996,11 +5105,11 @@
           300,
           1500
         ],
-        "inRange": 5,
+        "inRange": 6,
         "under": 0,
         "over": 1,
         "skipped": [
-          3
+          4
         ],
         "lowest": 732,
         "highest": 1520,
@@ -5248,8 +5357,8 @@
             "step": 2,
             "skip": [],
             "rule": 5,
-            "what": "every rounded edge gets 4 steps, a quarter of the class's top count",
-            "triangles": 794,
+            "what": "every rounded edge in at least 2 pieces",
+            "triangles": 610,
             "inRange": true,
             "under": false,
             "over": false,
@@ -5264,6 +5373,24 @@
           },
           {
             "step": 3,
+            "skip": [],
+            "rule": 5,
+            "what": "every rounded edge in 4 pieces",
+            "triangles": 794,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "oven vent on cooktop"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 4,
             "skip": [],
             "rule": 3,
             "what": "the knobs and the handle bar go back to 12 sides",
@@ -5285,7 +5412,7 @@
           300,
           1500
         ],
-        "inRange": 6,
+        "inRange": 7,
         "under": 0,
         "over": 0,
         "skipped": [],
@@ -5543,8 +5670,8 @@
             "step": 2,
             "skip": [],
             "rule": 5,
-            "what": "every rounded edge gets 4 steps, a quarter of the class's top count",
-            "triangles": 814,
+            "what": "every rounded edge in at least 2 pieces",
+            "triangles": 630,
             "inRange": true,
             "under": false,
             "over": false,
@@ -5559,6 +5686,24 @@
           },
           {
             "step": 3,
+            "skip": [],
+            "rule": 5,
+            "what": "every rounded edge in 4 pieces",
+            "triangles": 814,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "oven vent on cooktop"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 4,
             "skip": [],
             "rule": 3,
             "what": "the knobs and the handle bar go back to 12 sides",
@@ -5580,7 +5725,7 @@
           300,
           1500
         ],
-        "inRange": 6,
+        "inRange": 7,
         "under": 0,
         "over": 0,
         "skipped": [],
@@ -5755,9 +5900,9 @@
         "same": true,
         "lost": [],
         "list": [
-          "oven door top: edge round, height (no range), depth, width",
-          "oven door bottom: edge round, height (no range), oven door, depth, width",
-          "broiler door top: edge round, height (no range), oven door, depth, width",
+          "oven door top: edge round, height, depth, width",
+          "oven door bottom: edge round, height, oven door, depth, width",
+          "broiler door top: edge round, height, oven door, depth, width",
           "broiler door bottom: leg height (no range), depth, width",
           "drawer top: leg height (no range), drawer, depth, width",
           "drawer bottom: leg height (no range), depth, width"
@@ -5842,8 +5987,8 @@
             "step": 2,
             "skip": [],
             "rule": 5,
-            "what": "every rounded edge gets 4 steps, a quarter of the class's top count",
-            "triangles": 862,
+            "what": "every rounded edge in at least 2 pieces",
+            "triangles": 670,
             "inRange": true,
             "under": false,
             "over": false,
@@ -5858,6 +6003,24 @@
           },
           {
             "step": 3,
+            "skip": [],
+            "rule": 5,
+            "what": "every rounded edge in 4 pieces",
+            "triangles": 862,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "oven vent on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 4,
             "skip": [],
             "rule": 3,
             "what": "the knobs and the handle bar go back to 12 sides",
@@ -5879,7 +6042,7 @@
           300,
           1500
         ],
-        "inRange": 6,
+        "inRange": 7,
         "under": 0,
         "over": 0,
         "skipped": [],
@@ -6061,9 +6224,9 @@
         "same": true,
         "lost": [],
         "list": [
-          "oven door top: edge round, height (no range), depth, width",
-          "oven door bottom: edge round, height (no range), oven door, depth, width",
-          "broiler door top: edge round, height (no range), oven door, depth, width",
+          "oven door top: edge round, height, depth, width",
+          "oven door bottom: edge round, height, oven door, depth, width",
+          "broiler door top: edge round, height, oven door, depth, width",
           "broiler door bottom: leg height (no range), depth, width",
           "drawer top: leg height (no range), drawer, depth, width",
           "drawer bottom: leg height (no range), depth, width"
@@ -6148,8 +6311,8 @@
             "step": 2,
             "skip": [],
             "rule": 5,
-            "what": "every rounded edge gets 4 steps, a quarter of the class's top count",
-            "triangles": 880,
+            "what": "every rounded edge in at least 2 pieces",
+            "triangles": 688,
             "inRange": true,
             "under": false,
             "over": false,
@@ -6164,6 +6327,24 @@
           },
           {
             "step": 3,
+            "skip": [],
+            "rule": 5,
+            "what": "every rounded edge in 4 pieces",
+            "triangles": 880,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "oven vent on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 4,
             "skip": [],
             "rule": 3,
             "what": "the knobs and the handle bar go back to 12 sides",
@@ -6185,7 +6366,7 @@
           300,
           1500
         ],
-        "inRange": 6,
+        "inRange": 7,
         "under": 0,
         "over": 0,
         "skipped": [],
@@ -6695,649 +6876,8 @@
   ],
   "ranges": {
     "tested": 512,
-    "broken": 64,
-    "examples": [
-      {
-        "picks": {
-          "width": 500,
-          "height": 987.1200000000001,
-          "depth": 530,
-          "cooktop height": 830,
-          "oven door": 531.2,
-          "drawer": 157.7,
-          "window width": 200,
-          "edge round": 50,
-          "door angle": 30
-        },
-        "problems": [
-          "the strip at the top of the front is 49 mm, -1 mm under the edge round: no room for a 40 mm knob"
-        ]
-      },
-      {
-        "picks": {
-          "width": 1020,
-          "height": 987.1200000000001,
-          "depth": 530,
-          "cooktop height": 830,
-          "oven door": 531.2,
-          "drawer": 157.7,
-          "window width": 408,
-          "edge round": 50,
-          "door angle": 30
-        },
-        "problems": [
-          "the strip at the top of the front is 49 mm, -1 mm under the edge round: no room for a 40 mm knob"
-        ]
-      },
-      {
-        "picks": {
-          "width": 500,
-          "height": 1120.5,
-          "depth": 530,
-          "cooktop height": 830,
-          "oven door": 531.2,
-          "drawer": 157.7,
-          "window width": 200,
-          "edge round": 50,
-          "door angle": 30
-        },
-        "problems": [
-          "the strip at the top of the front is 49 mm, -1 mm under the edge round: no room for a 40 mm knob"
-        ]
-      },
-      {
-        "picks": {
-          "width": 1020,
-          "height": 1120.5,
-          "depth": 530,
-          "cooktop height": 830,
-          "oven door": 531.2,
-          "drawer": 157.7,
-          "window width": 408,
-          "edge round": 50,
-          "door angle": 30
-        },
-        "problems": [
-          "the strip at the top of the front is 49 mm, -1 mm under the edge round: no room for a 40 mm knob"
-        ]
-      },
-      {
-        "picks": {
-          "width": 500,
-          "height": 987.1200000000001,
-          "depth": 760,
-          "cooktop height": 830,
-          "oven door": 531.2,
-          "drawer": 157.7,
-          "window width": 200,
-          "edge round": 50,
-          "door angle": 30
-        },
-        "problems": [
-          "the strip at the top of the front is 49 mm, -1 mm under the edge round: no room for a 40 mm knob"
-        ]
-      },
-      {
-        "picks": {
-          "width": 1020,
-          "height": 987.1200000000001,
-          "depth": 760,
-          "cooktop height": 830,
-          "oven door": 531.2,
-          "drawer": 157.7,
-          "window width": 408,
-          "edge round": 50,
-          "door angle": 30
-        },
-        "problems": [
-          "the strip at the top of the front is 49 mm, -1 mm under the edge round: no room for a 40 mm knob"
-        ]
-      },
-      {
-        "picks": {
-          "width": 500,
-          "height": 1120.5,
-          "depth": 760,
-          "cooktop height": 830,
-          "oven door": 531.2,
-          "drawer": 157.7,
-          "window width": 200,
-          "edge round": 50,
-          "door angle": 30
-        },
-        "problems": [
-          "the strip at the top of the front is 49 mm, -1 mm under the edge round: no room for a 40 mm knob"
-        ]
-      },
-      {
-        "picks": {
-          "width": 1020,
-          "height": 1120.5,
-          "depth": 760,
-          "cooktop height": 830,
-          "oven door": 531.2,
-          "drawer": 157.7,
-          "window width": 408,
-          "edge round": 50,
-          "door angle": 30
-        },
-        "problems": [
-          "the strip at the top of the front is 49 mm, -1 mm under the edge round: no room for a 40 mm knob"
-        ]
-      },
-      {
-        "picks": {
-          "width": 500,
-          "height": 1015.2,
-          "depth": 530,
-          "cooktop height": 940,
-          "oven door": 601.6,
-          "drawer": 178.6,
-          "window width": 200,
-          "edge round": 50,
-          "door angle": 30
-        },
-        "problems": [
-          "the strip at the top of the front is 68 mm, 18 mm under the edge round: no room for a 40 mm knob"
-        ]
-      },
-      {
-        "picks": {
-          "width": 1020,
-          "height": 1015.2,
-          "depth": 530,
-          "cooktop height": 940,
-          "oven door": 601.6,
-          "drawer": 178.6,
-          "window width": 408,
-          "edge round": 50,
-          "door angle": 30
-        },
-        "problems": [
-          "the strip at the top of the front is 68 mm, 18 mm under the edge round: no room for a 40 mm knob"
-        ]
-      },
-      {
-        "picks": {
-          "width": 500,
-          "height": 1233.9,
-          "depth": 530,
-          "cooktop height": 940,
-          "oven door": 601.6,
-          "drawer": 178.6,
-          "window width": 200,
-          "edge round": 50,
-          "door angle": 30
-        },
-        "problems": [
-          "the strip at the top of the front is 68 mm, 18 mm under the edge round: no room for a 40 mm knob"
-        ]
-      },
-      {
-        "picks": {
-          "width": 1020,
-          "height": 1233.9,
-          "depth": 530,
-          "cooktop height": 940,
-          "oven door": 601.6,
-          "drawer": 178.6,
-          "window width": 408,
-          "edge round": 50,
-          "door angle": 30
-        },
-        "problems": [
-          "the strip at the top of the front is 68 mm, 18 mm under the edge round: no room for a 40 mm knob"
-        ]
-      },
-      {
-        "picks": {
-          "width": 500,
-          "height": 1015.2,
-          "depth": 760,
-          "cooktop height": 940,
-          "oven door": 601.6,
-          "drawer": 178.6,
-          "window width": 200,
-          "edge round": 50,
-          "door angle": 30
-        },
-        "problems": [
-          "the strip at the top of the front is 68 mm, 18 mm under the edge round: no room for a 40 mm knob"
-        ]
-      },
-      {
-        "picks": {
-          "width": 1020,
-          "height": 1015.2,
-          "depth": 760,
-          "cooktop height": 940,
-          "oven door": 601.6,
-          "drawer": 178.6,
-          "window width": 408,
-          "edge round": 50,
-          "door angle": 30
-        },
-        "problems": [
-          "the strip at the top of the front is 68 mm, 18 mm under the edge round: no room for a 40 mm knob"
-        ]
-      },
-      {
-        "picks": {
-          "width": 500,
-          "height": 1233.9,
-          "depth": 760,
-          "cooktop height": 940,
-          "oven door": 601.6,
-          "drawer": 178.6,
-          "window width": 200,
-          "edge round": 50,
-          "door angle": 30
-        },
-        "problems": [
-          "the strip at the top of the front is 68 mm, 18 mm under the edge round: no room for a 40 mm knob"
-        ]
-      },
-      {
-        "picks": {
-          "width": 1020,
-          "height": 1233.9,
-          "depth": 760,
-          "cooktop height": 940,
-          "oven door": 601.6,
-          "drawer": 178.6,
-          "window width": 408,
-          "edge round": 50,
-          "door angle": 30
-        },
-        "problems": [
-          "the strip at the top of the front is 68 mm, 18 mm under the edge round: no room for a 40 mm knob"
-        ]
-      },
-      {
-        "picks": {
-          "width": 500,
-          "height": 987.1200000000001,
-          "depth": 530,
-          "cooktop height": 830,
-          "oven door": 531.2,
-          "drawer": 157.7,
-          "window width": 350,
-          "edge round": 50,
-          "door angle": 30
-        },
-        "problems": [
-          "the strip at the top of the front is 49 mm, -1 mm under the edge round: no room for a 40 mm knob"
-        ]
-      },
-      {
-        "picks": {
-          "width": 1020,
-          "height": 987.1200000000001,
-          "depth": 530,
-          "cooktop height": 830,
-          "oven door": 531.2,
-          "drawer": 157.7,
-          "window width": 714,
-          "edge round": 50,
-          "door angle": 30
-        },
-        "problems": [
-          "the strip at the top of the front is 49 mm, -1 mm under the edge round: no room for a 40 mm knob"
-        ]
-      },
-      {
-        "picks": {
-          "width": 500,
-          "height": 1120.5,
-          "depth": 530,
-          "cooktop height": 830,
-          "oven door": 531.2,
-          "drawer": 157.7,
-          "window width": 350,
-          "edge round": 50,
-          "door angle": 30
-        },
-        "problems": [
-          "the strip at the top of the front is 49 mm, -1 mm under the edge round: no room for a 40 mm knob"
-        ]
-      },
-      {
-        "picks": {
-          "width": 1020,
-          "height": 1120.5,
-          "depth": 530,
-          "cooktop height": 830,
-          "oven door": 531.2,
-          "drawer": 157.7,
-          "window width": 714,
-          "edge round": 50,
-          "door angle": 30
-        },
-        "problems": [
-          "the strip at the top of the front is 49 mm, -1 mm under the edge round: no room for a 40 mm knob"
-        ]
-      },
-      {
-        "picks": {
-          "width": 500,
-          "height": 987.1200000000001,
-          "depth": 760,
-          "cooktop height": 830,
-          "oven door": 531.2,
-          "drawer": 157.7,
-          "window width": 350,
-          "edge round": 50,
-          "door angle": 30
-        },
-        "problems": [
-          "the strip at the top of the front is 49 mm, -1 mm under the edge round: no room for a 40 mm knob"
-        ]
-      },
-      {
-        "picks": {
-          "width": 1020,
-          "height": 987.1200000000001,
-          "depth": 760,
-          "cooktop height": 830,
-          "oven door": 531.2,
-          "drawer": 157.7,
-          "window width": 714,
-          "edge round": 50,
-          "door angle": 30
-        },
-        "problems": [
-          "the strip at the top of the front is 49 mm, -1 mm under the edge round: no room for a 40 mm knob"
-        ]
-      },
-      {
-        "picks": {
-          "width": 500,
-          "height": 1120.5,
-          "depth": 760,
-          "cooktop height": 830,
-          "oven door": 531.2,
-          "drawer": 157.7,
-          "window width": 350,
-          "edge round": 50,
-          "door angle": 30
-        },
-        "problems": [
-          "the strip at the top of the front is 49 mm, -1 mm under the edge round: no room for a 40 mm knob"
-        ]
-      },
-      {
-        "picks": {
-          "width": 1020,
-          "height": 1120.5,
-          "depth": 760,
-          "cooktop height": 830,
-          "oven door": 531.2,
-          "drawer": 157.7,
-          "window width": 714,
-          "edge round": 50,
-          "door angle": 30
-        },
-        "problems": [
-          "the strip at the top of the front is 49 mm, -1 mm under the edge round: no room for a 40 mm knob"
-        ]
-      },
-      {
-        "picks": {
-          "width": 500,
-          "height": 1015.2,
-          "depth": 530,
-          "cooktop height": 940,
-          "oven door": 601.6,
-          "drawer": 178.6,
-          "window width": 350,
-          "edge round": 50,
-          "door angle": 30
-        },
-        "problems": [
-          "the strip at the top of the front is 68 mm, 18 mm under the edge round: no room for a 40 mm knob"
-        ]
-      },
-      {
-        "picks": {
-          "width": 1020,
-          "height": 1015.2,
-          "depth": 530,
-          "cooktop height": 940,
-          "oven door": 601.6,
-          "drawer": 178.6,
-          "window width": 714,
-          "edge round": 50,
-          "door angle": 30
-        },
-        "problems": [
-          "the strip at the top of the front is 68 mm, 18 mm under the edge round: no room for a 40 mm knob"
-        ]
-      },
-      {
-        "picks": {
-          "width": 500,
-          "height": 1233.9,
-          "depth": 530,
-          "cooktop height": 940,
-          "oven door": 601.6,
-          "drawer": 178.6,
-          "window width": 350,
-          "edge round": 50,
-          "door angle": 30
-        },
-        "problems": [
-          "the strip at the top of the front is 68 mm, 18 mm under the edge round: no room for a 40 mm knob"
-        ]
-      },
-      {
-        "picks": {
-          "width": 1020,
-          "height": 1233.9,
-          "depth": 530,
-          "cooktop height": 940,
-          "oven door": 601.6,
-          "drawer": 178.6,
-          "window width": 714,
-          "edge round": 50,
-          "door angle": 30
-        },
-        "problems": [
-          "the strip at the top of the front is 68 mm, 18 mm under the edge round: no room for a 40 mm knob"
-        ]
-      },
-      {
-        "picks": {
-          "width": 500,
-          "height": 1015.2,
-          "depth": 760,
-          "cooktop height": 940,
-          "oven door": 601.6,
-          "drawer": 178.6,
-          "window width": 350,
-          "edge round": 50,
-          "door angle": 30
-        },
-        "problems": [
-          "the strip at the top of the front is 68 mm, 18 mm under the edge round: no room for a 40 mm knob"
-        ]
-      },
-      {
-        "picks": {
-          "width": 1020,
-          "height": 1015.2,
-          "depth": 760,
-          "cooktop height": 940,
-          "oven door": 601.6,
-          "drawer": 178.6,
-          "window width": 714,
-          "edge round": 50,
-          "door angle": 30
-        },
-        "problems": [
-          "the strip at the top of the front is 68 mm, 18 mm under the edge round: no room for a 40 mm knob"
-        ]
-      },
-      {
-        "picks": {
-          "width": 500,
-          "height": 1233.9,
-          "depth": 760,
-          "cooktop height": 940,
-          "oven door": 601.6,
-          "drawer": 178.6,
-          "window width": 350,
-          "edge round": 50,
-          "door angle": 30
-        },
-        "problems": [
-          "the strip at the top of the front is 68 mm, 18 mm under the edge round: no room for a 40 mm knob"
-        ]
-      },
-      {
-        "picks": {
-          "width": 1020,
-          "height": 1233.9,
-          "depth": 760,
-          "cooktop height": 940,
-          "oven door": 601.6,
-          "drawer": 178.6,
-          "window width": 714,
-          "edge round": 50,
-          "door angle": 30
-        },
-        "problems": [
-          "the strip at the top of the front is 68 mm, 18 mm under the edge round: no room for a 40 mm knob"
-        ]
-      },
-      {
-        "picks": {
-          "width": 500,
-          "height": 987.1200000000001,
-          "depth": 530,
-          "cooktop height": 830,
-          "oven door": 531.2,
-          "drawer": 157.7,
-          "window width": 200,
-          "edge round": 50,
-          "door angle": 90
-        },
-        "problems": [
-          "the strip at the top of the front is 49 mm, -1 mm under the edge round: no room for a 40 mm knob"
-        ]
-      },
-      {
-        "picks": {
-          "width": 1020,
-          "height": 987.1200000000001,
-          "depth": 530,
-          "cooktop height": 830,
-          "oven door": 531.2,
-          "drawer": 157.7,
-          "window width": 408,
-          "edge round": 50,
-          "door angle": 90
-        },
-        "problems": [
-          "the strip at the top of the front is 49 mm, -1 mm under the edge round: no room for a 40 mm knob"
-        ]
-      },
-      {
-        "picks": {
-          "width": 500,
-          "height": 1120.5,
-          "depth": 530,
-          "cooktop height": 830,
-          "oven door": 531.2,
-          "drawer": 157.7,
-          "window width": 200,
-          "edge round": 50,
-          "door angle": 90
-        },
-        "problems": [
-          "the strip at the top of the front is 49 mm, -1 mm under the edge round: no room for a 40 mm knob"
-        ]
-      },
-      {
-        "picks": {
-          "width": 1020,
-          "height": 1120.5,
-          "depth": 530,
-          "cooktop height": 830,
-          "oven door": 531.2,
-          "drawer": 157.7,
-          "window width": 408,
-          "edge round": 50,
-          "door angle": 90
-        },
-        "problems": [
-          "the strip at the top of the front is 49 mm, -1 mm under the edge round: no room for a 40 mm knob"
-        ]
-      },
-      {
-        "picks": {
-          "width": 500,
-          "height": 987.1200000000001,
-          "depth": 760,
-          "cooktop height": 830,
-          "oven door": 531.2,
-          "drawer": 157.7,
-          "window width": 200,
-          "edge round": 50,
-          "door angle": 90
-        },
-        "problems": [
-          "the strip at the top of the front is 49 mm, -1 mm under the edge round: no room for a 40 mm knob"
-        ]
-      },
-      {
-        "picks": {
-          "width": 1020,
-          "height": 987.1200000000001,
-          "depth": 760,
-          "cooktop height": 830,
-          "oven door": 531.2,
-          "drawer": 157.7,
-          "window width": 408,
-          "edge round": 50,
-          "door angle": 90
-        },
-        "problems": [
-          "the strip at the top of the front is 49 mm, -1 mm under the edge round: no room for a 40 mm knob"
-        ]
-      },
-      {
-        "picks": {
-          "width": 500,
-          "height": 1120.5,
-          "depth": 760,
-          "cooktop height": 830,
-          "oven door": 531.2,
-          "drawer": 157.7,
-          "window width": 200,
-          "edge round": 50,
-          "door angle": 90
-        },
-        "problems": [
-          "the strip at the top of the front is 49 mm, -1 mm under the edge round: no room for a 40 mm knob"
-        ]
-      },
-      {
-        "picks": {
-          "width": 1020,
-          "height": 1120.5,
-          "depth": 760,
-          "cooktop height": 830,
-          "oven door": 531.2,
-          "drawer": 157.7,
-          "window width": 408,
-          "edge round": 50,
-          "door angle": 90
-        },
-        "problems": [
-          "the strip at the top of the front is 49 mm, -1 mm under the edge round: no room for a 40 mm knob"
-        ]
-      }
-    ]
+    "broken": 0,
+    "examples": []
   },
   "views": {
     "sheet": {

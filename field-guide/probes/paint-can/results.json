@@ -88,22 +88,6 @@
         "trianglesPass": true
       },
       {
-        "size": "lid groove depth",
-        "end": "low",
-        "value": 4,
-        "problems": [],
-        "triangles": 308,
-        "trianglesPass": true
-      },
-      {
-        "size": "lid groove depth",
-        "end": "high",
-        "value": 8,
-        "problems": [],
-        "triangles": 308,
-        "trianglesPass": true
-      },
-      {
         "size": "ear width",
         "end": "low",
         "value": 18.48,
@@ -304,6 +288,13 @@
             "part": "ears"
           },
           {
+            "name": "label margin",
+            "want": 6.047999999999999,
+            "got": 6.05,
+            "pass": true,
+            "part": "printed"
+          },
+          {
             "name": "bail wire",
             "want": 3,
             "corners": 3,
@@ -448,6 +439,13 @@
             "part": "ears"
           },
           {
+            "name": "label margin",
+            "want": 6.047999999999999,
+            "got": 6.05,
+            "pass": true,
+            "part": "printed"
+          },
+          {
             "name": "bail wire",
             "want": 3,
             "corners": 3,
@@ -878,6 +876,13 @@
             "part": "ears"
           },
           {
+            "name": "label margin",
+            "want": 6.047999999999999,
+            "got": 6.05,
+            "pass": true,
+            "part": "printed"
+          },
+          {
             "name": "bail wire",
             "want": 3,
             "corners": 3,
@@ -1022,6 +1027,13 @@
             "part": "ears"
           },
           {
+            "name": "label margin",
+            "want": 6.047999999999999,
+            "got": 6.05,
+            "pass": true,
+            "part": "printed"
+          },
+          {
             "name": "bail wire",
             "want": 3,
             "corners": 3,
@@ -1163,6 +1175,13 @@
             "got": 6.05,
             "pass": true,
             "part": "ears"
+          },
+          {
+            "name": "label margin",
+            "want": 6.047999999999999,
+            "got": 6.05,
+            "pass": true,
+            "part": "printed"
           },
           {
             "name": "bail wire",
@@ -1309,6 +1328,13 @@
             "part": "ears"
           },
           {
+            "name": "label margin",
+            "want": 6.047999999999999,
+            "got": 6.05,
+            "pass": true,
+            "part": "printed"
+          },
+          {
             "name": "bail wire",
             "want": 3,
             "corners": 3,
@@ -1450,6 +1476,13 @@
             "got": 6.05,
             "pass": true,
             "part": "ears"
+          },
+          {
+            "name": "label margin",
+            "want": 6.047999999999999,
+            "got": 6.05,
+            "pass": true,
+            "part": "printed"
           },
           {
             "name": "bail wire",
@@ -1594,6 +1627,13 @@
             "got": 6.05,
             "pass": true,
             "part": "ears"
+          },
+          {
+            "name": "label margin",
+            "want": 6.047999999999999,
+            "got": 6.05,
+            "pass": true,
+            "part": "printed"
           },
           {
             "name": "bail wire",
@@ -1642,14 +1682,14 @@
   ],
   "spec": {
     "file": "library/docs/specs/paint-can.md",
-    "status": "draft 0.4, 2026-12-06",
-    "specCommit": "abc3d6e",
-    "head": "73a45ac",
+    "status": "draft 0.5, 2026-12-06",
+    "specCommit": "3295638",
+    "head": "0e3e90c",
     "specSaved": true,
     "sharedSaved": {
       "library/docs/shared-lists.md": true,
       "library/docs/map.md": true,
-      "library/docs/specs/template.md": true
+      "library/docs/specs/template.md": false
     }
   },
   "models": [
@@ -1749,6 +1789,13 @@
             "got": 6.05,
             "pass": true,
             "part": "ears"
+          },
+          {
+            "name": "label margin",
+            "want": 6.047999999999999,
+            "got": 6.05,
+            "pass": true,
+            "part": "printed"
           },
           {
             "name": "bail wire",
@@ -2013,6 +2060,13 @@
             "part": "ears"
           },
           {
+            "name": "label margin",
+            "want": 6.047999999999999,
+            "got": 6.05,
+            "pass": true,
+            "part": "printed"
+          },
+          {
             "name": "bail wire",
             "want": 3,
             "corners": 3,
@@ -2253,6 +2307,13 @@
             "got": 2,
             "pass": true,
             "part": "lid"
+          },
+          {
+            "name": "label margin",
+            "want": 3.888,
+            "got": 3.89,
+            "pass": true,
+            "part": "printed"
           }
         ],
         "notMeasured": [
@@ -2470,6 +2531,13 @@
             "flats": 87.63,
             "passCorners": true,
             "passFlats": false
+          },
+          {
+            "name": "label margin",
+            "want": 3.888,
+            "got": 3.89,
+            "pass": true,
+            "part": "printed"
           }
         ],
         "notMeasured": []
@@ -2684,7 +2752,7 @@
     }
   ],
   "ranges": {
-    "tested": 4096,
+    "tested": 2048,
     "broken": 0,
     "examples": []
   },
@@ -2696,7 +2764,7 @@
       "models": 2
     },
     "ends": {
-      "models": 24
+      "models": 22
     },
     "near": {
       "pixelsTall": 445.7,

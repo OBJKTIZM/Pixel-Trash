@@ -1,14 +1,14 @@
 {
   "spec": "library/docs/specs/lawn-chair.md",
-  "status": "draft 0.3, 2026-12-05",
+  "status": "draft 0.4, 2026-12-06",
   "read": "2026-12-07",
-  "head": "44fd547",
-  "specCommit": "f19dff8",
+  "head": "0e3e90c",
+  "specCommit": "f3ce093",
   "specSaved": true,
   "sharedSaved": {
     "library/docs/shared-lists.md": true,
     "library/docs/map.md": true,
-    "library/docs/specs/template.md": true
+    "library/docs/specs/template.md": false
   },
   "classes": {
     "classic": {
@@ -121,7 +121,7 @@
   "facts": {
     "format": 7,
     "name": "Lawn chair",
-    "status": "draft 0.3, 2026-12-05",
+    "status": "draft 0.4, 2026-12-06",
     "reference": "lawn-chair-reference.md",
     "also called": [
       "folding lawn chair",
@@ -243,23 +243,23 @@
         }
       },
       "loose parts": [
-        "arm cap, a molded plastic cap or a wood slat screwed on top of each arm rest, by the arms pick"
+        "arm cap, a molded plastic cap or a wood slat screwed on top of each arm rest, as long and wide as it, by the arms pick"
       ],
       "fixed details": [
         "arm rests, a flat aluminum strip along the top of each side, part of the frame",
-        "webbing, straps woven over and under across the seat frame and the back frame, wrapped round their tubes and screwed underneath",
+        "webbing, straps woven over and under across the seat frame and the back frame, wrapped round their tubes and screwed underneath; each panel takes as many straps as fit its own width",
         "pivots, riveted, as the pivots line says",
         "base braces, a U-shaped tube across the front legs' feet and another across the back legs' feet, resting on the ground"
       ],
       "layout": {
-        "seat frame": "a loop of tube, its front tube across at the seat height, its sides sloping down toward the back by the seat slope to the back pivots, its back tube hung under them just ahead of the pivots",
+        "seat frame": "a loop of tube, its front tube across at the seat height, its sides sloping down toward the back by the seat slope to the back pivots, its back tube hung under them just ahead of the pivots; its webbing lies along the underside of its front and back tubes",
         "front legs": "one each side, straight, from the front base brace up through the seat side at the front pivot to the arm rest's front end; above the seat as long as the arm rest between its two pivots",
-        "back legs": "one each side, straight, from the back base brace up and forward through the back pivot to its pivot under the arm rest; above the back pivot as long as the seat between its two pivots; below it as long as the folded height less the back length, which sets its lean",
-        "arm rests": "level, from the front leg's top back past the back leg's top to the back frame",
-        "back frame": "an upside-down U with a tube across its foot on its back face, its feet on the back pivots, leaning back by the back lean until it rests on a stop at the arm rest's back end; not pinned to the arm rest",
+        "back legs": "one each side, straight, from the back base brace up and forward through the back pivot to its pivot under the arm rest; above the back pivot as long as the seat between its two pivots; below it, to the bottom of the back base brace, as long as the folded height less the back length, which sets its lean",
+        "arm rests": "level, from flush with the front leg's front face back past the back leg's top to just behind the back frame, its end turned down into a tab that reaches in behind the back frame's side, the stop",
+        "back frame": "an upside-down U with a tube across its foot on its back face, its feet on the back pivots, leaning back by the back lean until it rests on the arm rests' stops; not pinned to the arm rest; its webbing lies along the back of its top and foot tubes",
         "across": "from outside in on each side, front leg, seat frame, back leg, back frame; the arm rest lies on the front and back legs",
         "pivots": "front leg to arm rest; back leg to arm rest; front leg to seat side; seat side, back leg and back frame together at the back pivot. Front leg, arm rest, back leg and seat side make a loop of four that folds; the back frame swings on its own pivot",
-        "folding": "each side folds in its own plane, so the width stays; the seat swings up on the back pivot until its front pivot meets the back leg's top, the front leg closing onto the back leg and the arm rest turning upright above them; the back frame swings up behind the seat; the bundle stands on the back brace, the back frame's top highest, the folded thickness deep"
+        "folding": "each side folds in its own plane, so the width stays; the seat swings up on the back pivot until its front pivot meets the back leg's top, the front leg closing onto the back leg and the arm rest turning upright above them; the back frame swings up behind the seat; the bundle stands on the back brace, the back frame's top highest; the seat's back tube stands out in front and the back's foot tube behind, each by as much, so the bundle is the folded thickness deep and the two webbing panels lie apart"
       }
     },
     "variants": {

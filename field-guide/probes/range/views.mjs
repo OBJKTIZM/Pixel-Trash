@@ -46,7 +46,7 @@ try {
       for (const p of kit.fits(spec, picks)) { const k = p.replace(/[0-9]+/g, "N"); count[k] = (count[k] || 0) + 1; }
     }
     const tris = (m) => { let t = 0; m.group.traverse((o) => o.isMesh && (t += o.geometry.index.count / 3)); return t; };
-    const picks = ["coil elements over drip pans", "a smooth glass top"].map((cooktop) => cooktop + " " + variants.map((v) => tris(kit.build(spec, { variant: v, picks: { cooktop } }))).join("/"));
+    const picks = ["coil elements over drip pans", "smooth glass top"].map((cooktop) => cooktop + " " + variants.map((v) => tris(kit.build(spec, { variant: v, picks: { cooktop } }))).join("/"));
     // The switch starts off, so the shared run never builds the clock: built here on every variant, with its problems and names.
     const clock = variants.map((v) => { const m = kit.build(spec, { variant: v, switches: { clock: true } }); return v + ": clock " + m.choices.clock + (m.problems.length ? ", problems: " + m.problems.join("; ") : "") + ", parts " + m.group.userData.parts.filter((p) => /clock|vent/.test(p)).join(", "); });
     // The range ends build only the first state, so the door angle's ends are built here, open, and measured.
@@ -59,7 +59,7 @@ try {
   const shot = async (name, rows, look = {}) => { await c.ev(`(${lay})(${JSON.stringify(rows)}, ${JSON.stringify(look)})`); await c.shot(join(shots, `${name}.png`)); };
   const open = "oven door open at door angle";
   await shot("sheet-spaced", [v.map((variant) => ({ variant, state: "closed" })), v.map((variant) => ({ variant, state: open }))], { tilt: 38 });
-  await shot("picks-cooktop", [["gas burners under grates", "coil elements over drip pans", "a smooth glass top"].map((cooktop) => ({ variant: v[0], picks: { cooktop } }))], { tilt: 45 });
+  await shot("picks-cooktop", [["gas burners under grates", "coil elements over drip pans", "smooth glass top"].map((cooktop) => ({ variant: v[0], picks: { cooktop } }))], { tilt: 45 });
   await shot("clock-on", [[v[0], v[1], v[2]].map((variant) => ({ variant, switches: { clock: true } }))], { tilt: 20 });
   await shot("door-angles", [[30, 60, 90].map((a) => ({ variant: v[0], state: open, sizes: { "door angle": a } }))], { tilt: 25, turn: 60 });
   await shot("damage-crushed", [[v[0], v[2], v[4]].map((variant) => ({ variant, damage: "crushed from the side" }))], { tilt: 30 });

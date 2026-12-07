@@ -1,6 +1,6 @@
 # Probe: Refrigerator, second round
 
-- **Spec:** `library/docs/specs/refrigerator.md`, status "draft 0.4, 2026-12-06", format 7
+- **Spec:** `library/docs/specs/refrigerator.md`, status "draft 0.6, 2026-12-06", format 7. The quick check at the end is on 0.6, not yet committed; the round above was on draft 0.4.
 - **Spec commit:** `abc3d6e`, repo at `73a45ac`. The spec, shared lists, map and template had no unsaved changes. The probe tools had this round's own changes, not yet committed: `curveAt`, the marker's `on`, steps marked under or over, and `rangeOf` taking a variant's own share and range.
 - **Why:** a re-probe on the current draft, after the owner agreed the spec manager's answers to the named parts, outline points and triangle steps findings (the owner's go-ahead, 2026-12-06).
 - **Built:** 5 variants × closed and "main door(s) open at door angle" (10 models), 24 pick builds, and "snapped" and "crushed from the side" on all 5. Each whole model at every step of its ladder. Probed 2026-12-06.
@@ -205,3 +205,34 @@ Suggestions for the owner; the probe changed nothing in the library.
 5. The summary line's "in range" and "under" count the first variant only.
 
 Fixed in this round: `rangeOf` read only the object's size, so the bottom freezer's door line showed [499.5, 666] mm (its own is [610.5, 777]) and the side by side's [483.6, 644.8] of the height (its own is [346.2, 419.1] of the width). It now takes the variant's.
+
+## Quick check on draft 0.6 (2026-12-06)
+
+Rebuilt: the edge round as a share, the doors' dark print, the inside and trim sizes, the dispenser, the French door snap, the coil, the depth for two picks, the rounds' ladder (rule 5 in stages) and the tints. The spec and template are not yet committed; repo at `0e3e90c`.
+
+| Change | Landed? |
+|---|---|
+| Edge round 0.25 of the door thickness [0.1, 1.0]; the early one 1.0 [0.6, 1.0] of a 100 mm door [80, 100] | Yes: 15 and 100 mm measured. Corners 0 of 2,048 (were 1,024): the round can no longer pass the door. Ends: 6 mm builds 268 triangles, marked under, allowed; 60 mm fine. |
+| Dark print only as wide as the gap | Yes on the front: a door's round keeps its color but for its outer 4 mm (`near-whole.png`). Its flat sides stay dark (new 4). |
+| 10 mm gap behind a door, gasket 25, hinge covers 60 × 15 inside the height | Yes |
+| Bins 80 deep, crispers 190 tall, freezer box two thirds of the inside's depth | Yes |
+| Dispenser's middle 0.66 of the height, centered across its door | Yes: 0.660 on the side by side and French door, centered |
+| French door: the left main door snaps, from its outer top hinge | Yes (`hero-french-door-snapped.png`) |
+| Coil 15 mm off the back, centered, from 0.18 of the height up | Yes: 15.0 mm, 0.180 |
+| Depth for the default picks; a recessed grip or coil under the body builds shallower | Yes: 747 and 782 expected, so every pick passes its sizes |
+| Rule 5 a stage at a time | Yes: 4 pieces, 2, one bevel, door edges hard; up to at least 2, then 4 (new 1 to 3) |
+| Tints | Read from the spec, a variant's own, the colors chosen and the picks. Checked: avocado body, almond liner, black handles. |
+
+`refrigerator: 10 models, range ends broken 0 of 22, triangles pass 10, 10 damaged, 24 pick builds (triangles pass 24), ranges broken 0 of 2048, named parts pass 44 of 44, outline points pass 10 of 10, 5 points, 5 dragged, triangle steps pass 10 of 10, 216 to 916 in 7 steps (2 in range, 3 under), errors 0`
+
+Ladder, top freezer closed: 216 *under*, 248 *under*, 416 *under*, 896, **916**, 916, 916. French door: 304, 352, 584, 1,240, **1,280**, no change going up. Early: 194, 218, 242 (under 300), 378, **398**, 398, 566.
+
+From "What the spec could add": 1, 2, 3, 4, 6, 7, 8 and 9 landed, and the coil's place. 5 and 10 weren't in this revision (guesses 24 and 1 stay).
+
+New:
+1. **4 to 2 pieces is still a big jump:** 896 to 416, under 500, on the top freezer, bottom freezer and side by side
+2. **A large fridge can't go up.** It is built at 4 pieces, a quarter of 16 (recipe), the rule's top stage, and has no round parts. Both up steps change nothing, so 916 is its most against a 3,000 top. Suggestion: let going up pass four, or accept it.
+3. **3 pieces isn't a stage.** The early's rounds are built in 3, a quarter of 12; they step 3, 2, 1, and up to 4.
+4. **The doors' flat sides are still dark** (recipe step 4: each door's own edges darkened). From the hero angle they show as a dark stripe down each door's outer side and along the top door's top (`hero-top-freezer-closed.png`). The spec's new line names only the round. Suggestion: say whether a door's outer sides keep its color.
+
+Guesses: 3, 6 (the size), 12, 13, 17 and 25 settled. Narrowed: 11 (flush with the door's edge remains), 15 (built only behind the main doors, and the bins' 90 mm height, remain), 16 ("a little open" as 25 degrees), 23 (printed, not cut, remains). Step guesses kept: the early's soft top keeps 2 pieces; the cabinet's rounds never go hard.

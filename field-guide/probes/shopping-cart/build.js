@@ -1,4 +1,4 @@
-// Probe: shopping cart, second round. Builds every variant, state and two damages from spec.json (draft 0.3, format 7), and
+// Probe: shopping cart, third round. Builds every variant, state and two damages from spec.json (draft 0.5, format 7), and
 // measures them back. Built only from the spec, the shared lists, the map (parts 3 and 6), the template and the tube frame recipe.
 // Each "guess N" is explained in report.md; step guesses are marked "step guess:".
 // Axes: +Z is the direction of travel, +Y up. All numbers in this file are mm until a geometry is made.
@@ -11,8 +11,8 @@ export const showcase = ["standard cart", "compact cart", "large cart", "europea
 export const options = { "caster wheel": "gray rubber tire", finish: "plated", "ad panel": "on the handle", "bottom rack": false };
 
 // Triangle steps, in the shared lists' order. The casters are the cart's main round parts and a must-have (rule 6, agreed), built
-// on the class's lowest count, so they only go up. Tubes and wires are on 6 sides already (rule 3), the panels are single faces
-// (rule 4).
+// on the class's lowest count, so they only go up. Tubes and wires are on 6 sides already (rule 3) and stay there going up (shared
+// lists: a tube frame gains bend pieces, not sides); the panels are single faces (rule 4).
 export const ladder = {
   down: [
     { rule: 1, what: "the coin lock moves into the texture, printed over the handle", set: { coinLock: false } },   // step guess: an 80 mm box is a small part
@@ -39,6 +39,19 @@ const UV = {
 const WHEEL = [0.535, 0.4, 0.07];   // polar: the caster wheel's face
 export const brokenSpot = UV.broken;
 
+// The tints (format 7, and a variant's own since 2026-12-06): the object's zones, a variant's own colors over them, and any color
+// the browser sends as a pick by zone name. The default is each list's first. guess 30: the shades are placeholders.
+const TINT = { silver: "#c3c7cc", red: "#a8332a", gray: "#55575c", grey: "#55575c", blue: "#2f5a8f", green: "#2f6b34", yellow: "#d8b23a", black: "#2a2b2e", white: "#e8e8e4" };
+const firstWord = (list) => String(list ?? "").split(/,\s*(?:or\s+)?|\s+or\s+/)[0].trim();
+function tintsOf(facts, variant, picks) {
+  const own = facts.variants?.[variant]?.tints || {}, out = {};
+  for (const zone of new Set([...Object.keys(facts.tints || {}), ...Object.keys(own)])) {
+    const word = picks[zone] ?? firstWord(own[zone] ?? facts.tints[zone]);
+    out[zone] = TINT[word] ?? (/^#[0-9a-f]{6}$/i.test(word) ? word : "#888888");
+  }
+  return out;
+}
+
 // ---------- Layout: every position, from the sizes ----------
 
 const CASTER = 127;   // the shared caster's default (shared lists); the spec: "the casters are the shared caster at its default size"
@@ -46,44 +59,55 @@ const GAP = 10;       // guess 7: "just" in front of, behind or clear of: 10 mm
 
 function plan(s, bendsMode) {
   const t = s.tube, rw = s["rim wire"], L = s.length, W = s.width, H = s.height, r = t / 2;
-  const Dc = CASTER, cTall = 1.3 * Dc, wheelW = Dc / 4, trail = Dc / 4, plateW = 0.7 * Dc;   // the recipe's caster
+  const Dc = CASTER, cTall = 1.3 * Dc, wheelW = Dc / 4, trail = Dc / 4;   // the recipe's caster
+  // The spec: the shared caster "with its top plate only as wide as the tube"; the prose: "the plate's length along the run stays
+  // the shared one", the recipe's 0.7 of the diameter.
+  const plateW = t, plateL = 0.7 * Dc;
   const gripR = 1.2 * r;                                   // the recipe: a grip is a fifth thicker than its tube
   const handleY = H - gripR, handleZ = -L / 2 + gripR * HEX;   // the spec: height to the grip's top, length from the grip's back
-  // guess 14: the bumpers reach 5 mm past the front casters. The recipe's top plate (0.7 Dc), centred on the stem, reaches further
-  // forward than a swiveling wheel trailing behind it (recipe), so the bumpers go 5 mm past the plate.
-  const zFS = L / 2 - 5 - Math.max(plateW / 2, Dc / 2 - trail);
+  // The spec: the bumpers reach "just past the front caster plates" (guess 7: 10 mm). A swiveling wheel trails behind its stem
+  // (recipe), so the plate, centred on the stem, reaches further forward than the wheel.
+  const zFS = L / 2 - GAP - Math.max(plateL / 2, Dc / 2 - trail);
   const zFW = zFS - trail, zBW = zFW - s.wheelbase, zBS = zBW;   // guess 11: the wheelbase is axle to axle; the back pair is fixed
   const runY = cTall + r;                                  // the bottom runs sit on the casters' top plates
-  const hw = s["handle width"], xH = hw / 2 - r;            // guess 9: the handle's ends are flush with the uprights' outsides
-  // the spec: width across the side tubes' outsides at the back.
-  // guess 31: "at the back" is at the bottom runs' height. The back corner is a bend (recipe), and its curve cuts inside the
-  // sharp corner, so the corner point moves out until the curved tube's outside reaches the width there (for this step's pieces).
-  const xF = s["base front width"] / 2, xB0 = W / 2 - r * HEX;
-  let xB = xB0;
-  for (let i = 0; i < 4; i++) {
-    const curve = rounded([V(xF, runY, zFS), V(xB, runY, zBS), V(xH, handleY, handleZ)], 2 * t, bendsMode);
-    xB += xB0 - Math.max(...curve.filter((q) => q.y <= runY + r).map((q) => q.x));   // at the runs' height: the uprights lean out above
+  const hw = s["handle width"], xH = hw / 2 - r;            // the spec: handle width across its ends' outsides. guess 9: flush with the uprights' outsides
+  // The spec: width across the outside of the bottom runs where they end at the bends. The bend's curve (recipe) starts a little
+  // before the corner point, so the corner point moves out until the run's end has its outside at the width.
+  const xF = s["base front width"] / 2;
+  let xB = W / 2 - r * HEX, runEnd = null;
+  for (let i = 0; i < 6; i++) {
+    runEnd = rounded([V(xF, runY, zFS), V(xB, runY, zBS), V(xH, handleY, handleZ)], 2 * t, bendsMode)[1];   // the first point of the bend
+    const cosA = Math.cos(Math.atan2(xB - xF, zFS - zBS));   // the run's slant: its outside is across the flats, square to the run
+    xB += W / 2 - (runEnd.x + r * HEX * cosA);
   }
   const runX = (z) => xB + ((xF - xB) * (z - zBS)) / (zFS - zBS);
   const upAt = (y) => { const f = (y - runY) / (handleY - runY); return { x: xB + (xH - xB) * f, z: zBS + (handleZ - zBS) * f }; };
-  // The basket: sizes outside the rim wire; its back hangs straight down (a gate hanging shut), just in front of the uprights
-  const rim = s["rim height"], depth = s["basket depth"], bl = s["basket length"], bw = s["basket width"], fw = s["front width"];
+  // The hinge rod: a rim wire across between the uprights, the gate hinge rise above the rim. guess 32: the rise is to the rod's
+  // middle, and the rod meets the uprights' middles (recipe: a tube meeting another's side stops at its middle).
+  const rim = s["rim height"], rodY = rim + s["gate hinge rise"], rod = upAt(rodY), rodZ = rod.z, rodX = rod.x;
+  // The basket: sizes outside the rim wire. guess 4: the back gate hangs straight down from the rod, so the basket's back (the gate)
+  // lies in the rod's plane; the uprights pass beside the basket, since it is narrower than the width.
+  const depth = s["basket depth"], bl = s["basket length"], bw = s["basket width"], fw = s["front width"];
   const floorB = rim - depth, floorF = floorB + s["floor rise"];
-  const zb = Math.max(upAt(floorB).z, upAt(rim).z) + r + GAP, zf = zb + bl;   // guess 4: the back's outside, 10 mm in front of the uprights
   const out = rw / 2 * HEX;                                // a wire's outside, past its middle line (flats outward)
+  const zb1 = rodZ, zb = zb1 - out, zf = zb + bl, zf1 = zf - out;
   const yR = rim - rw / 2;                                 // the rim wire's middle line (a corner on top)
-  const xb = bw / 2 - out, xf = fw / 2 - out, zb1 = zb + out, zf1 = zf - out;
+  const xb = bw / 2 - out, xf = fw / 2 - out;
   const sideX = (z) => xb + ((xf - xb) * (z - zb1)) / (zf1 - zb1);
   const floorY = (z) => floorB + ((floorF - floorB) * (z - zb1)) / (zf1 - zb1);
-  // The back gate: its own rim wire frame just inside the basket's corners, its top just under the rim wire it hangs from
-  const xg = xb - rw, yGt = yR - rw, yGb = floorB + rw / 2;
+  // The back gate: its own rim wire frame just inside the basket's back corners; its top wire is the back of the rim, and its
+  // sides reach on up to the hinge rod
+  const xg = xb - rw, yGt = yR, yGb = floorB + rw / 2;
   const hingeY = rim - s["seat hinge drop"], flapD = s["seat flap depth"], flapT = 12;   // guess 23: the flap is 12 mm thick
   // The bottom rack: held at its back near the bends, to just behind the front casters, a tube's thickness over the runs at its back
   const slope = s["floor rise"] / bl;
   const rackZb = zBS + 2 * t + GAP, rackZf = zFW - Dc / 2 - GAP;   // guess 22: clear of the back bend's curve, and of the front wheels
   const rackY = (z) => runY + r + t + rw / 2 + slope * (z - rackZb);
-  return { t, r, rw, L, W, H, Dc, cTall, wheelW, trail, plateW, gripR, handleY, handleZ, zFS, zFW, zBW, zBS, runY, xF, xB, hw, xH, runX, upAt,
-    rim, depth, bl, bw, fw, floorB, floorF, zb, zf, out, yR, xb, xf, zb1, zf1, sideX, floorY, xg, yGt, yGb, hingeY, flapD, flapT, slope, rackZb, rackZf, rackY };
+  // The ad panel: half the front width across, as tall as from the handle bar's top down to a tube's thickness above the rim
+  const adW = fw / 2, adH = handleY + r - (rim + t), adT = 8;   // guess 25: 8 mm thick
+  return { t, r, rw, L, W, H, Dc, cTall, wheelW, trail, plateW, plateL, gripR, handleY, handleZ, zFS, zFW, zBW, zBS, runY, xF, xB, runEnd, hw, xH, runX, upAt,
+    rodY, rodZ, rodX, rim, depth, bl, bw, fw, floorB, floorF, zb, zf, out, yR, xb, xf, zb1, zf1, sideX, floorY, xg, yGt, yGb, hingeY, flapD, flapT, slope,
+    rackZb, rackZf, rackY, adW, adH, adT };
 }
 
 // ---------- Build ----------
@@ -126,10 +150,11 @@ function buildModel(spec, { variant, state, damage = null, sizes: given = {}, pi
   add("handle bar", sweep(handle, hex(p.r), Y, UV.frame));
   if (has("handle grip")) add("handle grip", sweep([V(-p.hw / 2 + p.t, p.handleY, p.handleZ), V(p.hw / 2 - p.t, p.handleY, p.handleZ)], hex(p.gripR), Y, UV.grip));   // guess 9: between the uprights
 
-  // --- The basket: rim wire round the top and down each corner, panels in the wires' middle plane (recipe) ---
-  const rimPath = [V(-p.xb, p.yR, p.zb1), V(p.xb, p.yR, p.zb1), V(p.xf, p.yR, p.zf1), V(-p.xf, p.yR, p.zf1)];
-  paths.push(["rim wire", "rim wire", rimPath, true]);
-  add("rim wire", sweep(bends(rimPath, 2 * p.rw, true), hex(p.rw / 2), Y, UV.frame, { closed: true }));
+  // --- The basket: rim wire round the top of the sides and front and down each corner, panels in the wires' middle plane (recipe).
+  // The back's top wire is the gate's. ---
+  const rimPath = [V(p.xb, p.yR, p.zb1), V(p.xf, p.yR, p.zf1), V(-p.xf, p.yR, p.zf1), V(-p.xb, p.yR, p.zb1)];
+  paths.push(["rim wire", "rim wire", rimPath]);
+  add("rim wire", sweep(bends(rimPath, 2 * p.rw), hex(p.rw / 2), Y, UV.frame));
   const corners = [[-p.xb, p.zb1, p.floorB], [p.xb, p.zb1, p.floorB], [p.xf, p.zf1, p.floorF], [-p.xf, p.zf1, p.floorF]];
   add("corner wires", corners.map(([x, z, y0], i) => {
     const path = [V(x, y0, z), ...(bent && x > 0 && i === 1 ? [V(x, yk, z)] : []), V(x, p.yR, z)];
@@ -151,12 +176,18 @@ function buildModel(spec, { variant, state, damage = null, sizes: given = {}, pi
   // Brackets from the uprights to the basket's back corners, at the rim and the floor. guess 4a: flat bars, as the recipe makes them.
   add("basket brackets", [-1, 1].flatMap((sx) => [p.yR - p.rw, p.floorB + 20].map((y) => { const u = p.upAt(y); return sweep([V(sx * u.x, y, u.z), V(sx * p.xb, y, p.zb1)], bar(p.t, p.t / 5), Y, UV.frame); })));
 
-  // --- The back gate: a wire panel in its own rim wire frame, hanging shut from the rim wire along the back ---
-  const gate = [];
-  const gatePath = [V(-p.xg, p.yGt, p.zb1), V(p.xg, p.yGt, p.zb1), V(p.xg, p.yGb, p.zb1), V(-p.xg, p.yGb, p.zb1)];
-  paths.push(["back gate", "back gate", gatePath, true]);
-  gate.push(sweep(bends(gatePath, 2 * p.rw, true), hex(p.rw / 2), Z, UV.frame, { closed: true }));
-  add("back gate", gate);
+  // --- The hinge rod: a rim wire across between the uprights, the gate hinge rise above the rim ---
+  const rodPath = [V(-p.rodX, p.rodY, p.rodZ), V(p.rodX, p.rodY, p.rodZ)];
+  paths.push(["hinge rod", "hinge rod", rodPath]);
+  add("hinge rod", sweep(rodPath, hex(p.rw / 2), Y, UV.frame));
+  // --- The back gate: a wire panel in its own rim wire frame, hanging shut from the hinge rod. Its sides run from the bottom up to
+  // the rod; its top wire is the back of the rim, joining the sides at their middles (recipe: joins overlap) ---
+  const gatePath = [V(-p.xg, p.rodY, p.zb1), V(-p.xg, p.yGb, p.zb1), V(p.xg, p.yGb, p.zb1), V(p.xg, p.rodY, p.zb1)];
+  paths.push(["back gate", "back gate", gatePath]);
+  add("back gate", sweep(bends(gatePath, 2 * p.rw), hex(p.rw / 2), Z, UV.frame));
+  const gateTop = [V(-p.xg, p.yGt, p.zb1), V(p.xg, p.yGt, p.zb1)];
+  paths.push(["gate top wire", "gate top wire", gateTop]);
+  add("gate top wire", sweep(gateTop, hex(p.rw / 2), Y, UV.frame));
   add("back gate panel", [quad([0, 1], [0, 1], (a, b) => V((2 * a - 1) * (p.xg - 0.5), p.yGb + (p.yGt - p.yGb) * b, p.zb1), (q) => gateUV(q.x + p.xg, q.y - p.yGb))], "wire");
   // The leg holes: openings in the gate's wire, printed (map part 3), so each leaves a marker. guess 23a: each a quarter of the gate
   // wide and 100 mm tall, from 10 mm over the seat's hinge, either side of the middle.
@@ -173,22 +204,24 @@ function buildModel(spec, { variant, state, damage = null, sizes: given = {}, pi
     add("child seat", [flap]);
   }
 
-  // --- The ad panel: half the front width across, half as tall, where the pick puts it ---
-  const adW = p.fw / 2, adH = adW / 2, adT = 8;   // guess 25: 8 mm thick
-  if (has("ad panel")) {
-    const onHandle = /handle/.test(o["ad panel"]);   // guess 25a: on the handle it hangs under the bar's middle; on the front, near the rim
-    const at = onHandle ? [0, p.handleY - p.gripR - 2 - adH / 2, p.handleZ] : [0, p.yR - p.rw - 30 - adH / 2, p.zf1 + p.rw / 2 + adT / 2 + 1];
-    add("ad panel", [cuboid(adW, adH, adT, at, UV.ad)]);
+  // --- The ad panel: half the front width across, from the handle bar's top down to a tube above the rim, where the pick puts it.
+  // On the handle it hangs from the back of the bar's middle, facing the person pushing; on the front it hangs from the rim wire,
+  // facing forward. guess 25a: on the handle its top is level with the bar's and its front against the grip's back (the grip covers
+  // the bar's middle); on the front its top is level with the rim's and its back against the rim wire's front. ---
+  if (has("ad panel") && p.adH > 0) {
+    const onHandle = /handle/.test(o["ad panel"]);
+    const at = onHandle ? [0, p.handleY + p.r - p.adH / 2, p.handleZ - p.gripR * HEX - p.adT / 2] : [0, p.rim - p.adH / 2, p.zf1 + p.out + p.adT / 2];
+    add("ad panel", [cuboid(p.adW, p.adH, p.adT, at, UV.ad)]);
   }
-  // The coin lock (the European's own loose part): a box on the handle's middle, half as tall and as deep as it is wide.
-  // guess 26: on the handle's front, toward the basket, so it doesn't change the height
-  const lockW = s["coin lock width"] ?? 80, lockAt = V(0, p.handleY, p.handleZ + p.gripR + lockW / 4);
+  // The coin lock (the European's own loose part): a box on the front of the handle's middle, half as tall and as deep as it is
+  // wide, its top level with the grip's. The grip covers the bar's middle (guess 9), so it sits against the grip's front.
+  const lockW = s["coin lock width"] ?? 80, lockAt = V(0, p.H - lockW / 4, p.handleZ + p.gripR * HEX + lockW / 4);
   if (has("coin lock")) {
     if (detail.coinLock === false) markers.push(["coin lock", lockAt, "handle bar"]);
     else add("coin lock", [cuboid(lockW, lockW / 2, lockW / 2, lockAt.toArray(), UV.lock)]);
   }
 
-  // --- Corner bumpers: a plastic cap on the front of each front corner, no wider than the tube, just past the front wheels ---
+  // --- Corner bumpers: a plastic cap on the front of each front corner, no wider than the tube, just past the front caster plates ---
   if (has("corner bumpers")) for (const [hand, sx] of [["left", -1], ["right", 1]]) add(`corner bumper ${hand}`, sweep([V(sx * p.xF, p.runY, p.zFS), V(sx * p.xF, p.runY, p.L / 2)], hex(p.r), Y, UV.bumper));
 
   // --- The bottom rack (a switch): a see-through tray in its own rim wire ---
@@ -202,14 +235,15 @@ function buildModel(spec, { variant, state, damage = null, sizes: given = {}, pi
   }
 
   // --- Casters: the shared caster, the recipe's shape. Front pair swivel, trailing a quarter of their diameter; back pair fixed. ---
-  // guess 13: plate and fork plates 5 mm (the recipe's flat bar), a round bearing under a swiveling caster's plate, a 4 mm bevel.
+  // guess 13: plate and fork plates 5 mm (the recipe's flat bar), a round bearing under a swiveling caster's plate, no wider than the
+  // plate, a 4 mm bevel. guess 13a: the fork still straddles the wheel (a quarter of its diameter), so it is wider than the plate.
   if (has("caster")) for (const [end, stem, axle] of [["front", p.zFS, p.zFW], ["rear", p.zBS, p.zBW]]) for (const [hand, sx] of [["left", -1], ["right", 1]]) {
     if (damage === "snapped" && end === "rear" && hand === "right") continue;   // the spec: snapped breaks off the back caster on the hero side (guess 27: +X)
     const x = sx * (end === "front" ? p.xF : p.xB), R = p.Dc / 2, h = p.wheelW / 2;
     add(`caster wheel ${end} ${hand}`, wheel(R, h, wheelSides, V(x, R, axle), face, detail.hard ? 0 : 4));
     const forkTop = p.cTall - 5 - (end === "front" ? 8 : 0), forkLen = forkTop - (R - 15), zMid = (stem + axle) / 2, zLen = Math.abs(stem - axle) + p.t;
-    const fork = [cuboid(p.plateW, 5, p.plateW, [x, p.cTall - 2.5, stem], UV.frame), ...[-1, 1].map((q) => cuboid(p.t / 5, forkLen, zLen, [x + q * (h + 1 + p.t / 10), forkTop - forkLen / 2, zMid], UV.frame))];
-    if (end === "front") fork.push(...drum(0.2 * p.Dc, 8, V(x, p.cTall - 9, stem), UV.frame));
+    const fork = [cuboid(p.plateW, 5, p.plateL, [x, p.cTall - 2.5, stem], UV.frame), ...[-1, 1].map((q) => cuboid(p.t / 5, forkLen, zLen, [x + q * (h + 1 + p.t / 10), forkTop - forkLen / 2, zMid], UV.frame))];
+    if (end === "front") fork.push(...drum(p.plateW / 2, 8, V(x, p.cTall - 9, stem), UV.frame));
     add(`caster fork ${end} ${hand}`, fork);
   }
 
@@ -230,14 +264,15 @@ function buildModel(spec, { variant, state, damage = null, sizes: given = {}, pi
       }
     }
   }
-  // A probe extra, not a spec state: the gate swung up by the gate swing, as when the next cart nests (with the seat folded on it)
-  if (nested) for (const [name, geos] of meshes) if (/^(back gate|child seat)/.test(name)) for (const g of geos) turnAbout(g, p.yR, p.zb1, -(s["gate swing"] ?? 100));
+  // A probe extra, not a spec state: the gate swung up and in on its hinge rod by the gate swing, as when the next cart nests (with
+  // the seat folded on it)
+  if (nested) for (const [name, geos] of meshes) if (/^(back gate|gate top wire|child seat)/.test(name)) for (const g of geos) turnAbout(g, p.rodY, p.rodZ, -(s["gate swing"] ?? 100));
 
   // --- Texture and materials ---
   const texSize = spec.shared.classTable[cls].texture;
   const pitch = 8 * s.wire;   // the recipe: a wire grid's openings about eight wires across
-  const tints = facts.tints || {}, firstOf = (key) => String(tints[key] ?? "").split(/,\s*(?:or\s+)?|\s+or\s+/)[0].trim();
-  const look = { frame: firstOf("frame and basket"), grip: firstOf("handle grip"), seat: firstOf("child seat"), bumpers: firstOf("bumpers"), wheel: o["caster wheel"] };
+  const tint = tintsOf(facts, variant, v.picks);
+  const look = { frame: tint["frame and basket"], grip: tint["handle grip"], seat: tint["child seat"], bumpers: tint.bumpers, wheel: o["caster wheel"] };
   const { texture, canvas } = canvasTexture(texSize, (ctx, n) => paint(ctx, n, { s, p, k, pitch, holes, look, maxMM }));
   const plated = /plated/.test(o.finish);   // guess 29: one material; the finish changes only its shine
   const solid = new THREE.MeshStandardMaterial({ map: texture, metalness: plated ? 0.55 : 0.2, roughness: 0.4, name: [].concat(v.material).join(", ") });
@@ -246,9 +281,14 @@ function buildModel(spec, { variant, state, damage = null, sizes: given = {}, pi
   group.name = "shopping cart";
   for (const [name, geos, kind] of meshes) group.add(Object.assign(new THREE.Mesh(mergeAll(geos), kind === "wire" ? wire : solid), { name }));
   for (const [name, at, on] of markers) group.add(marker(name, at.toArray().map(mm), on));   // `on` is a mesh name until nameParts
+  // guess 33: the pivot is the base's middle (map part 3) of the whole footprint. The ad panel on the handle hangs behind the grip, past the length's end, so the
+  // model is centred on its whole footprint, not on the length.
+  const b0 = box(group), shift = V(-(b0.min.x + b0.max.x) / 2, 0, -(b0.min.z + b0.max.z) / 2);
+  for (const o of group.children) o.isMesh ? o.geometry.translate(shift.x, 0, shift.z) : o.position.add(shift);
+  p.shift = shift.clone().multiplyScalar(1000);
   if (damage === "snapped") tip(group, p);
-  if (!damage && !nested) group.userData.points = paths.flatMap(([id, mesh, path, closed]) => pathPoints(id, mesh, path.map((q) => q.clone().multiplyScalar(0.001)), { closed }));
-  return { group, canvas, texSize, named, material: [].concat(v.material).join(", "), sizes: s, state, frontUV, frontMesh: "basket front", plan: p, wire: { pitch, k }, wheelSides, rackOn };
+  if (!damage && !nested) group.userData.points = paths.flatMap(([id, mesh, path, closed]) => pathPoints(id, mesh, path.map((q) => q.clone().multiplyScalar(0.001).add(shift)), { closed }));
+  return { group, canvas, texSize, named, material: [].concat(v.material).join(", "), sizes: s, state, frontUV, frontMesh: "basket front", plan: p, wire: { pitch, k }, wheelSides, rackOn, tints: tint };
 }
 
 // The spec: snapped breaks off the back caster on the hero side, so the cart tips onto that corner. It rocks about the line through
@@ -412,10 +452,9 @@ function mergeAll(geos) {
 // ---------- Texture ----------
 // guess 30: the spec's default tints in placeholder shades, and placeholder ad art.
 function paint(ctx, n, { s, p, k, pitch, holes, look }) {
-  const shade = { silver: "#c3c7cc", red: "#a8332a", gray: "#55575c" };
-  const frame = shade[look.frame] ?? "#c3c7cc";
+  const frame = look.frame ?? "#c3c7cc";
   const fill = (rect, color) => { ctx.fillStyle = color; ctx.fillRect((rect[0] - 0.006) * n, (rect[1] - 0.012) * n, (rect[2] - rect[0] + 0.012) * n, (rect[3] - rect[1] + 0.024) * n); };
-  fill(UV.frame, frame); fill(UV.grip, shade[look.grip] ?? "#a8332a"); fill(UV.seat, shade[look.seat] ?? "#a8332a"); fill(UV.bumper, shade[look.bumpers] ?? "#55575c");
+  fill(UV.frame, frame); fill(UV.grip, look.grip ?? "#a8332a"); fill(UV.seat, look.seat ?? "#a8332a"); fill(UV.bumper, look.bumpers ?? "#55575c");
   const plastic = /plastic/.test(look.wheel);   // the caster wheel pick: a gray rubber tire, or a hard plastic wheel
   fill(UV.tread, plastic ? "#2e2f33" : "#6d6e72"); fill(UV.lock, "#3a3b40"); fill(UV.broken, "#6b625a");
   const disc = (r, color) => { ctx.fillStyle = color; ctx.beginPath(); ctx.arc(WHEEL[0] * n, WHEEL[1] * n, r * n, 0, 7); ctx.fill(); };
@@ -452,19 +491,33 @@ export function measure(model) {
   const span = (list, key) => (Math.max(...list.map((q) => q[key])) - Math.min(...list.map((q) => q[key]))) * 1000;
   const max = (list, key) => Math.max(...list.map((q) => q[key])) * 1000, min = (list, key) => Math.min(...list.map((q) => q[key])) * 1000;
   const centre = (list, key) => (max(list, key) + min(list, key)) / 2;
-  const all = P(/./), rim = P(/^rim wire$/), bar = P(/^handle bar$/), floor = P(/^basket floor$/), sides = P(/^side tube/);
-  const cw = P(/^corner wires$/), back = cw.filter((q) => q.z * 1000 < centre(cw, "z")), front = cw.filter((q) => q.z * 1000 > centre(cw, "z"));
+  const all = P(/./), rim = P(/^rim wire$/), bar = P(/^handle bar$/), floor = P(/^basket floor$/), gateTop = P(/^gate top wire$/), rod = P(/^hinge rod$/);
+  const cw = P(/^corner wires$/), backCw = cw.filter((q) => q.z * 1000 < centre(cw, "z")), front = cw.filter((q) => q.z * 1000 > centre(cw, "z"));
   const dia = (corners, sidesN = 6) => ({ corners, flats: corners * Math.cos(Math.PI / sidesN) });
   const out = {};
-  out.length = { value: span(all, "z"), part: "grip's back to the bumpers' front" };
-  out.width = { value: span(sides.filter((q) => q.y * 1000 < p.runY + p.r / 2 + 0.5 && q.z * 1000 < p.zBS + 3 * p.t), "x"), part: "outside the side tubes at the back, at the runs' height" };
+  const grip = P(/^handle grip$/), back = (grip.length ? grip : bar);
+  out.length = { value: max(all, "z") - min(back, "z"), part: "grip's back to the bumpers' front" };
+  if (min(all, "z") < min(back, "z") - 0.5) out["longest reach"] = { value: 0, part: `${span(all, "z").toFixed(1)} mm overall: something reaches past the grip's back` };
+  // Width: the outside of the bottom runs where they end at the bends. The run's outside face is read from the mesh: the middle of
+  // its side flat at the run's front end and at its end (a mitred ring), and followed to the square cut through the run's end.
+  const runOut = (hand, k) => {
+    const sh = p.shift ?? V(0, 0, 0), front = V(k * p.xF, p.runY, p.zFS).add(sh), end = V(k * p.runEnd.x, p.runEnd.y, p.runEnd.z).add(sh);
+    const flat = (c) => {   // the two outermost corners of the ring round c, averaged
+      const ring = P(new RegExp(`^side tube ${hand}$`)).map((q) => V(q.x * 1000, q.y * 1000, q.z * 1000)).filter((q) => q.distanceTo(c) < 1.1 * p.r);
+      const seen = new Map(); for (const q of ring) seen.set(q.toArray().map((v) => v.toFixed(2)).join(), q);
+      const two = [...seen.values()].sort((a, b) => k * (b.x - a.x)).slice(0, 2);
+      return two[0].clone().add(two[1]).multiplyScalar(0.5);
+    };
+    const A = flat(front), B = flat(end), dir = B.clone().sub(A).normalize(), run = end.clone().sub(front).normalize();
+    return A.x + dir.x * (end.clone().sub(A).dot(run) / dir.dot(run));
+  };
+  out.width = { value: runOut("right", 1) - runOut("left", -1), part: "outside the bottom runs where they end at the bends" };
   out["overall width"] = { value: 0, part: `${span(all, "x").toFixed(1)} mm, the widest point` };
-  const grip = P(/^handle grip$/);
   out.height = { value: max(grip.length ? grip : bar, "y"), part: "to the top of the handle grip" };
   if (max(all, "y") > out.height.value + 0.5) out["highest point"] = { value: 0, part: `${max(all, "y").toFixed(1)} mm, above the grip` };
   out["handle width"] = { value: span(bar, "x") };
-  out["basket length"] = { value: span(rim, "z"), part: "outside the rim wire" };
-  out["basket width"] = { value: span(back, "x"), part: "outside the back corner wires" };
+  out["basket length"] = { value: max(rim, "z") - min(gateTop, "z"), part: "outside the rim wire: the gate's top wire to the front" };
+  out["basket width"] = { value: span(backCw, "x"), part: "outside the back corner wires" };
   out["front width"] = { value: span(front, "x"), part: "outside the front corner wires" };
   out["rim height"] = { value: max(rim, "y") };
   const fl = floor.map((q) => ({ y: q.y * 1000, z: q.z * 1000 }));
@@ -476,7 +529,8 @@ export function measure(model) {
   const endX = (re) => { const t = P(re), zMax = max(t, "z"); const e = t.filter((q) => q.z * 1000 > zMax - 6); return e.reduce((a, q) => a + q.x, 0) / e.length * 1000; };
   out["base front width"] = { value: endX(/^side tube right$/) - endX(/^side tube left$/), part: "between the side tubes' middles at the front" };
   out.tube = dia(span(bar, "y"));
-  out["rim wire"] = dia(span(back, "z"));
+  out["rim wire"] = dia(span(backCw, "z"));
+  out["gate hinge rise"] = { value: centre(rod, "y") - max(rim, "y"), part: "rim top to the hinge rod's middle" };
   // the wire: the opaque run across one vertical wire in the grid, on a row between two horizontal wires
   const px = wire.k * n, y = Math.round(n - (GRID[1] * n + 0.5 * wire.pitch * px));
   const row = canvas.getContext("2d").getImageData(0, y, n, 1).data;
@@ -501,44 +555,84 @@ export function measure(model) {
     const swing = THREE.MathUtils.radToDeg(Math.acos(Math.min(1, Math.abs(normal.z))));
     const open = /open/.test(state);
     if (open) out["seat swing"] = { value: swing, part: "degrees, down from folded against the gate" };
-    else out["seat, folded"] = { value: 0, part: `${swing.toFixed(1)} degrees; reaches ${(max(seat, "y") - max(rim, "y")).toFixed(1)} mm above the rim` };
+    else out["seat, folded"] = { value: 0, part: `${swing.toFixed(1)} degrees; its top ${(max(rim, "y") - max(seat, "y")).toFixed(1)} mm below the rim` };
     out["seat hinge drop"] = { value: max(rim, "y") - min(seat, "y"), part: "rim top to the flap's hinge" };
     out["seat flap depth"] = { value: open ? span(seat, "z") : span(seat, "y") };
   }
   const lock = P(/^coin lock$/);
   if (lock.length) out["coin lock width"] = { value: span(lock, "x") };
+  if (lock.length) out["coin lock top"] = { value: 0, part: `${(max(lock, "y") - out.height.value).toFixed(1)} mm from the grip's top` };
+  const ad = P(/^ad panel$/);
+  if (ad.length) out["ad panel"] = { value: 0, part: `${span(ad, "x").toFixed(1)} by ${span(ad, "y").toFixed(1)} mm; ${(min(ad, "y") - max(rim, "y")).toFixed(1)} mm over the rim` };
   out["nest step, gate swing"] = { value: 0, part: "not on one model: see fits() and extra.mjs" };
   return out;
 }
 
 // ---------- Range corners and nesting ----------
 
-// Parts that can't fit, and what clashes when the next cart nests one nest step behind (the spec's layout line "nesting", and the
-// map's proposed check of each part against its twin). Worked out from the plan, not built. The bottom rack is checked as if on.
+// How the next cart, one nest step behind, sits against this one: at the same place it is its own parts one nest step further
+// forward. Each number is middle to middle, as the spec's nesting line measures. Used by fits() and extra.mjs.
+export function nestRoom(p, ns) {
+  return {
+    runsCloseIn: p.runX(p.zFS - ns) - p.xF,              // the next cart's front corners (and front caster plates) inside these runs
+    sidesCloseIn: p.sideX(p.zf1 - ns) - p.xf,            // the next basket's front corners inside these sides
+    floorRises: p.slope * ns,                            // the next floor over this floor, and the next rack over this rack
+    rackOverBase: p.rackY(p.zFS - ns) - p.rw / 2 - (p.runY + p.r),          // this rack's underside over the next base front's top
+    rackUnderFloor: p.floorY(p.rackZf - ns) - (p.rackY(p.rackZf) + p.rw / 2), // this floor over the next rack's front
+    rodOverRim: p.rodY - p.rw / 2 - p.rim,               // this hinge rod's underside over the next rim's top
+    handleOverRim: p.handleY - p.gripR - p.rim,          // this handle grip's underside over the next rim's top
+    adOverRim: p.adH > 0 ? p.handleY + p.r - p.adH - p.rim : null,   // this ad panel's bottom over the next rim (on the handle)
+  };
+}
+
+// The nesting room for some sizes, without building: for extra.mjs's tables and corners
+export function nestFor(spec, given, variant = null) {
+  const { sizes: s } = resolve(spec.facts, variant, given), p = plan(s);
+  return { tube: p.t, nestStep: s["nest step"], ...nestRoom(p, s["nest step"]) };
+}
+
+// Where the swung gate's top wire lies, about the rod: [z, y] of its middle from the rod's middle
+const swungTop = (p, swing) => { const h = p.rodY - p.yGt, a = THREE.MathUtils.degToRad(swing); return [h * Math.sin(a), -h * Math.cos(a)]; };
+
+// Parts that can't fit, and what clashes when the next cart nests one nest step behind (the spec's nesting line). Worked out
+// from the plan, not built; extra.mjs builds the row and tests real triangles. The bottom rack is checked as if on.
 export function fits(spec, given) {
   const { sizes: s } = resolve(spec.facts, null, given);
-  const p = plan(s), problems = [], ns = s["nest step"];
+  const p = plan(s), problems = [], ns = s["nest step"], t = p.t, n = nestRoom(p, ns), mm1 = (x) => x.toFixed(1);
   // One cart
   if (p.xb + p.out > p.upAt(p.rim).x - p.r || p.xb + p.out > p.upAt(p.floorB).x - p.r) problems.push("the basket is wider than the gap between the uprights");
-  if (p.handleZ + p.gripR > p.zb) problems.push("the handle isn't behind the basket's back");
+  if (p.handleZ > p.zb1) problems.push("the handle isn't behind the basket's back");
   if (p.zf > p.L / 2) problems.push("the basket reaches past the cart's front");
   if (p.rackY(p.rackZf) + p.rw / 2 > p.floorY(p.rackZf)) problems.push("the bottom rack reaches the basket floor");
-  // The next cart, one nest step behind: at the same place, it is its own parts one nest step further forward
-  const runIn = p.runX(p.zFS - ns) - p.xF;                                   // how far inside this cart's runs the next cart's front corners are
-  if (runIn < p.t) problems.push(`nesting: the next cart's front corners hit these bottom runs (${runIn.toFixed(0)} mm apart, middle to middle)`);
-  if (runIn < p.r + p.plateW / 2) problems.push("nesting: the next cart's front caster plates touch these bottom runs from below (both at the casters' height)");
-  const sideIn = p.sideX(p.zf1 - ns) - p.xf;                                 // how far inside this basket's sides the next basket's front corners are
-  if (sideIn < p.rw) problems.push(`nesting: the next basket's rim wire hits this basket's sides (${sideIn.toFixed(0)} mm apart, middle to middle)`);
-  problems.push("nesting: the next basket's rim runs into this basket's back rim wire: both rims are level at the rim height");
-  // The gate turns about the rim wire's middle, so near its hinge it is below the rim's top whatever its swing
-  problems.push("nesting: the swung gate starts at its hinge, below the next basket's rim, so it can't rest above it there");
-  const rackUp = p.slope * ns;
-  if (rackUp < p.rw) problems.push(`nesting: the next cart's rack hits this rack (it is ${rackUp.toFixed(0)} mm higher, its rim wire ${p.rw} mm)`);
-  if (p.rackY(p.zFS - ns) - p.rw / 2 < p.runY + p.r) problems.push("nesting: the next cart's base front hits this cart's rack");
-  if (p.rackY(p.rackZf) + rackUp + p.rw / 2 > p.floorY(p.rackZf - ns)) problems.push("nesting: the next cart's rack hits this basket's floor");
-  const adLow = p.handleY - p.gripR - 2 - p.fw / 4;   // the default ad panel, hanging under the handle (guess 25a)
+  if (p.hingeY + p.flapD > p.rim) problems.push("the folded seat flap stands above the rim");
+  if (p.adH <= 0) problems.push("no room for the ad panel between the handle bar's top and a tube above the rim");
+  if (n.handleOverRim - (p.rodY + p.rw / 2 - p.rim) < 0) problems.push("the handle grip meets the hinge rod");
+  // Nesting: each part moves in or up from its twin by at least a tube's thickness; the bottom runs and caster plates by two
+  if (n.runsCloseIn < 2 * t) problems.push(`nesting: the bottom runs and caster plates close in ${mm1(n.runsCloseIn)} mm a nest step, under two tubes (${mm1(2 * t)})`);
+  if (n.sidesCloseIn < t) problems.push(`nesting: the basket's sides close in ${mm1(n.sidesCloseIn)} mm a nest step, under a tube (${mm1(t)})`);
+  if (n.floorRises < t) problems.push(`nesting: the floor and rack rise ${mm1(n.floorRises)} mm a nest step, under a tube (${mm1(t)})`);
+  if (n.rackOverBase < 0) problems.push("nesting: the next cart's base front hits this cart's rack");
+  if (n.rackUnderFloor < 0) problems.push("nesting: the next cart's rack hits this basket's floor");
+  if (n.rodOverRim <= 0) problems.push("nesting: the next basket's rim meets this hinge rod");
+  if (n.handleOverRim <= 0) problems.push("nesting: the next basket's rim meets this handle");
   // fits() gets sizes only: a coin lock's size marks the European trolley, whose ad panel goes on the basket front (spec)
-  if (s["coin lock width"] == null && adLow < p.rim && p.handleZ > p.zb - ns) problems.push(`nesting: the next basket's rim hits the ad panel hanging under this handle (${(p.rim - adLow).toFixed(0)} mm)`);
+  if (s["coin lock width"] == null && n.adOverRim != null && n.adOverRim <= 0) problems.push("nesting: the next basket's rim meets the ad panel under this handle");
+  // The swung gate lies over the next basket: its lowest point, near the rod, stays above the next rim
+  const swing = s["gate swing"] ?? 100, gateLen = p.rodY - p.yGb, a = THREE.MathUtils.degToRad(swing);
+  if (p.rodY - p.rw / 2 + Math.min(0, -gateLen * Math.cos(a)) <= p.rim) problems.push("nesting: the swung gate dips to the next basket's rim");
+  // Three in a row: the cart behind has its gate swung too, rising from its rod one nest step back, and it passes over this handle
+  // from behind. Its underside (the gate's side wires) must clear the grip's top and an ad panel hung behind the handle.
+  const tilt = a - Math.PI / 2, under = (z) => p.rodY + (z - (p.rodZ - ns)) * Math.tan(tilt) - p.rw / 2 / Math.cos(tilt);
+  const zGrip = p.handleZ - p.gripR * HEX, zAd = zGrip - p.adT;
+  if (under(zGrip) <= p.H) problems.push(`nesting, three in a row: the next cart's swung gate meets this handle grip (${mm1(p.H - under(zGrip))} mm)`);
+  if (s["coin lock width"] == null && p.adH > 0 && under(zAd) <= p.handleY + p.r) problems.push(`nesting, three in a row: the next cart's swung gate meets the ad panel behind this handle (${mm1(p.handleY + p.r - under(zAd))} mm)`);
+  // The swung gate's top wire against this handle's coin lock (a box against the grip's front, its top level with the grip's)
+  if (s["coin lock width"] != null) {
+    const w = s["coin lock width"], [dz, dy] = swungTop(p, swing), z = p.rodZ + dz, y = p.rodY + dy;
+    const z0 = p.handleZ + p.gripR * HEX, z1 = z0 + w / 2, y0 = p.H - w / 2, y1 = p.H;
+    const gap = Math.hypot(Math.max(z0 - z, 0, z - z1), Math.max(y0 - y, 0, y - y1)) - p.rw / 2;
+    if (gap <= 0) problems.push(`the swung gate's top wire hits the coin lock (${mm1(-gap)} mm)`);
+  }
   return problems;
 }
 
@@ -550,7 +644,7 @@ const PART_OF = (name) => {
   if ((m = /^corner bumper (left|right)$/.exec(name))) return ["corner bumper", m[1]];
   if ((m = /^leg holes (left|right)$/.exec(name))) return ["leg holes", m[1]];
   return ({ "handle bar": "handle", "rim wire": "basket edges", "corner wires": "basket edges", "basket sides": "basket", "basket floor": "basket",
-    "basket front": "basket", "basket brackets": "basket", "back gate panel": "back gate", "bottom rack panel": "bottom rack" })[name] ?? name;
+    "basket front": "basket", "basket brackets": "basket", "back gate panel": "back gate", "gate top wire": "back gate", "bottom rack panel": "bottom rack" })[name] ?? name;
 };
 
 export function build(spec, opts) {

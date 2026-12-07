@@ -1,4 +1,4 @@
-// Probe: drink can, third round. Builds every variant, state and one damage from spec.json, and measures them back.
+// Probe: drink can, third round, with a quick check on draft 1.1. Builds every variant, state and one damage from spec.json, and measures them back.
 // Built only from the spec, the shared lists, the map's rules (parts 3 and 6) and the spun profile recipe page. Each "guess N"
 // is explained in report.md. A variant's differences are read from resolve() and its `without`: its sizes, parts, states and picks.
 // Never from its name, except where `named` says so.
@@ -7,8 +7,7 @@ import { THREE, mm, resolve, spin, flat, finish, points, box, canvasTexture, upr
 export const damages = ["crushed from the side"];   // the one damage this probe builds
 export const showcase = ["early stay tab", "pull ring", "flat top"];
 
-// guess 19: the model as built keeps 12 sides, the count the probes used before the small class became 10 to 16. The rule gives
-// no default count; the slider starts at the model as built.
+// The shared lists: small objects take 10 to 16 sides and are built at 12; the steps move from there.
 export const AS_BUILT_SIDES = 12;
 
 // Triangle steps, in the shared lists' order. The tab or ring is a must-have, so rule 1 keeps it; the opening, tear strip and
@@ -81,11 +80,12 @@ const oval = (w, l, cz) => Array.from({ length: 12 }, (_, i) => { const a = (i /
 const teardrop = (w, l, cz) => [[0, -0.5], [0.22, -0.34], [0.42, -0.08], [0.5, 0.15], [0.4, 0.37], [0.18, 0.48], [0, 0.5], [-0.18, 0.48], [-0.4, 0.37], [-0.5, 0.15], [-0.42, -0.08], [-0.22, -0.34]].map(([x, z]) => [x * w, cz + z * l]);
 // guess 18: the wide pear-shaped mouth is rounder than the teardrop, its narrow end blunt, its wide end square to the rim
 const pear = (w, l, cz) => [[0, -0.5], [0.24, -0.44], [0.34, -0.22], [0.42, 0.02], [0.5, 0.24], [0.46, 0.42], [0.26, 0.5], [0, 0.5], [-0.26, 0.5], [-0.46, 0.42], [-0.5, 0.24], [-0.42, 0.02], [-0.34, -0.22], [-0.24, -0.44]].map(([x, z]) => [x * w, cz + z * l]);
-// guess 11: the tear strip runs from a narrow nose at the rivet to near the rim, the opening's width at its widest
-const tearShape = (w, l) => [[0, 0], [0.14, 0.12], [0.2, 0.35], [0.42, 0.55], [0.5, 0.72], [0.38, 0.9], [0.16, 0.98], [0, 1], [-0.16, 0.98], [-0.38, 0.9], [-0.5, 0.72], [-0.42, 0.55], [-0.2, 0.35], [-0.14, 0.12]].map(([x, z]) => [x * w, z * l]);
+// guess 11: the tear strip's outline, a narrow nose at its near end widening to the opening's width. The spec: it is the opening's
+// score, from the rivet to the opening's far end, and opened the hole it leaves is the opening, so it runs the opening's length.
+const tearShape = (w, l, z0) => [[0, 0], [0.14, 0.12], [0.2, 0.35], [0.42, 0.55], [0.5, 0.72], [0.38, 0.9], [0.16, 0.98], [0, 1], [-0.16, 0.98], [-0.38, 0.9], [-0.5, 0.72], [-0.42, 0.55], [-0.2, 0.35], [-0.14, 0.12]].map(([x, z]) => [x * w, z0 + z * l]);
 // guess 13: a triangle pointing in, its base's two ends on the lid's edge, its tip toward the middle. Width across, length in.
 const triangle = (w, l, lidR, f) => { const zb = Math.sqrt(Math.max(lidR ** 2 - (w / 2) ** 2, 0)); return [[-w / 2, f * zb], [0, f * (zb - l)], [w / 2, f * zb]]; };
-const NEAR_RIM = 2;   // guess 8: "near the rim" is 2 mm in from the lid's edge
+const NEAR_RIM = 2;   // the spec: the opening's far end is 2 mm inside the lid's edge
 
 function lidPrint(p) {
   const { s, lidR, stayTab, pullRing, tearStrip, punched, opened, lidDesign } = p;
@@ -95,9 +95,10 @@ function lidPrint(p) {
       const w = s["punched hole width"], l = s["punched hole length"];
       holes.push({ kind: "punched hole", poly: triangle(w, l, lidR, 1) }, { kind: "punched hole", poly: triangle(w, l, lidR, -1) });
     }
-  } else if (pullRing && tearStrip) {   // sealed, the tear strip is scored; opened, it is gone and leaves the opening
-    (opened ? holes : scores).push({ kind: opened ? "opening" : "tear strip", poly: tearShape(s["opening width"], s["opening length"]) });
-  } else if (stayTab) {   // guess 8: the opening's far end sits near the rim, so it starts under the tab's nose
+  } else if (pullRing && tearStrip) {   // sealed, the tear strip is scored; opened, it is torn out and the opening is a hole
+    const l = s["opening length"];
+    (opened ? holes : scores).push({ kind: opened ? "opening" : "tear strip", poly: tearShape(s["opening width"], l, lidR - NEAR_RIM - l) });
+  } else if (stayTab) {   // the spec: the opening runs from just in front of the rivet to 2 mm inside the lid's edge
     const shape = lidDesign === "small oval opening" ? oval : lidDesign === "wide pear-shaped mouth" ? pear : teardrop;
     const l = s["opening length"], cz = lidR - NEAR_RIM - l / 2;
     (opened ? holes : scores).push({ kind: "opening", poly: shape(s["opening width"], l, cz) });
@@ -107,27 +108,30 @@ function lidPrint(p) {
 
 // ---------- Building ----------
 
-function buildModel(spec, { variant, state = "sealed", damage = null, sizes = {}, picks = {}, switches = {}, curves = {}, step = 0, skip = [] }) {
+function buildModel(spec, { variant, state = "sealed", damage = null, sizes = {}, picks = {}, switches = {}, curves = {}, step = 0, skip = [], tints = {} }) {
   const detail = damage ? {} : detailAt(ladder, step, skip);   // damaged models stay as built
   const p = plan(spec, { variant, state, sizes, given: { picks, switches } });
   const { r, s, stayTab, pullRing, opened } = p;
   const cls = spec.classes[variant]?.class ?? "small";
   const [loSides, hiSides] = [spec.shared.classTable[cls].sides[0], spec.shared.classTable[cls].sides.at(-1)];
-  const sides = Math.min(Math.max(detail.sides ?? AS_BUILT_SIDES, loSides), hiSides);   // guess 19
+  const sides = Math.min(Math.max(detail.sides ?? AS_BUILT_SIDES, loSides), hiSides);
   // step guess: a flat disc's UVs shrink inside the 12-sided one at any other count, so no step uses a texel the model as built doesn't
   const k = sides === AS_BUILT_SIDES ? 1 : Math.cos(Math.PI / AS_BUILT_SIDES);
-  const [R, rn, rimW, H, neckTopY, bodyTop, rf, rise, dome, lidR, lidY] = [p.R, p.rn, p.rimW, p.H, p.neckTopY, p.bodyTop, p.rf, p.rise, p.dome, p.lidR, p.lidY].map(mm);
+  const [R, rn, rimW, rimH, H, neckTopY, bodyTop, rf, rise, dome, lidR, lidY] = [p.R, p.rn, p.rimW, p.rimH, p.H, p.neckTopY, p.bodyTop, p.rf, p.rise, p.dome, p.lidR, p.lidY].map(mm);
   const extra = damage ? 4 : 0;                                                // guess 14: damage adds 4 body rings to bend
   const polar = ([u, v, rad]) => ({ polar: [u, v, rad * k] });
   const sections = [];   // { mesh, profile, uv, smooth }
   const add = (mesh, profile, uv, smooth) => sections.push({ mesh, profile, uv, smooth });
 
   // The bottom
-  if (p.seamed) {   // guess 6: the seam's outside is the body wall; the bottom is set up inside its flat ring by the dome depth
-    const inner = R - rimW;
-    add("bottom", [[0, dome], [inner, dome]], polar(UV.bottom));
-    add("bottom", [[inner, dome], [inner, 0]], { rect: UV.recess });
-    add("bottom", [[inner, 0], [R, 0]], { rect: UV.seam });
+  if (p.seamed) {
+    // The spec: the seam stands out past the body by the rim width and is the rim height tall; the foot diameter is the body's, so
+    // its inner edge is the body wall. The bottom is set up inside it by the dome depth. guess 6: its outer shape mirrors the rim's
+    // (guess 2): a flat ring underneath, then one face back up to the body wall at the rim height.
+    add("bottom", [[0, dome], [R, dome]], polar(UV.bottom));
+    add("bottom", [[R, dome], [R, 0]], { rect: UV.recess });
+    add("bottom", [[R, 0], [R + rimW, 0]], { rect: UV.seam });
+    add("bottom", [[R + rimW, 0], [R, rimH]], { rect: UV.seam });
   } else {          // guess 5: one ring between the dome's middle and the foot's edge
     add("bottom", detail.domeRing === false ? [[0, dome], [rf, 0]] : [[0, dome], [rf * 0.55, dome * 0.7], [rf, 0]], polar(UV.bottom));
   }
@@ -183,7 +187,8 @@ function buildModel(spec, { variant, state = "sealed", damage = null, sizes = {}
 
   const print = lidPrint(p);
   const texSize = spec.shared.classTable[cls].texture;
-  const { texture, canvas } = canvasTexture(texSize, (ctx, n) => paint(ctx, n, p, print, k));
+  const tint = tintsOf(spec.facts, variant, { ...picks, ...tints });
+  const { texture, canvas } = canvasTexture(texSize, (ctx, n) => paint(ctx, n, p, print, k, tint));
   // guess 17: one material for every part. Aluminum and steel are drawn the same: looks are not written yet.
   const mat = new THREE.MeshStandardMaterial({ map: texture, metalness: 0.55, roughness: 0.38, name: r.material });
   const group = new THREE.Group();
@@ -212,7 +217,7 @@ function buildModel(spec, { variant, state = "sealed", damage = null, sizes = {}
   if (pullRing && opened) drop("ring diameter", "ring hole");                  // the pull ring: "gone when opened"
   if (p.punched && !opened) drop("punched hole width", "punched hole length");  // the punched holes: "only when opened"
 
-  return { group, canvas, texSize, named: p.named, sides, material: r.material, sizes: want, frontUV: [0.5, (UV.label[1] + UV.label[3]) / 2], print, plan: p };
+  return { group, canvas, texSize, named: p.named, sides, material: r.material, sizes: want, frontUV: [0.5, (UV.label[1] + UV.label[3]) / 2], print, plan: p, tint };
 }
 
 function mergeAll(geos) {
@@ -230,11 +235,23 @@ function mergeAll(geos) {
   return m;
 }
 
-// The tints' defaults, the first word of each (the template). guess 16: what "plain metal" looks like, and the label art, are
-// placeholders. Brand letters 25 mm tall (the map's rule for reading at 2 m).
-function paint(ctx, n, p, print, k) {
-  const plainMetal = "#b9bcbf";
-  const tint = { "label background": "#a8262d", lid: plainMetal, tab: "#d4d6d8" }, bare = plainMetal;
+// The tints (the template): each zone's color is the one chosen in the browser (sent by zone name, in the tints or the picks), else
+// the variant's own first color, else the object's first. "others" only says more colors are open. guess 16: what each color word
+// looks like, and the label art, are placeholders; the tab's plain metal is drawn a shade lighter so it reads on the lid.
+const TINT = { red: "#a8262d", "plain metal": "#b9bcbf", black: "#232427", gold: "#c9a23a" };
+const firstWord = (list) => String(list ?? "").split(/,\s*(?:or\s+)?|\s+or\s+/).map((w) => w.trim()).filter((w) => w && w !== "others")[0];
+function tintsOf(facts, variant, chosen = {}) {
+  const own = facts.variants?.[variant]?.tints || {}, out = {};
+  for (const [zone, list] of Object.entries(facts.tints || {})) {
+    const word = chosen[zone] ?? firstWord(own[zone]) ?? firstWord(list);
+    out[zone] = String(word).startsWith("#") ? word : zone === "tab" && word === "plain metal" ? "#d4d6d8" : TINT[word] ?? "#888888";
+  }
+  return out;
+}
+
+// Brand letters 25 mm tall (the map's rule for reading at 2 m).
+function paint(ctx, n, p, print, k, tint) {
+  const bare = TINT["plain metal"];
   const rect = ([u0, v0, u1, v1], color, bleed = 0.006) => { ctx.fillStyle = color; ctx.fillRect(u0 * n, (v0 - bleed) * n, (u1 - u0) * n, (v1 - v0 + 2 * bleed) * n); };
   const disc = ([u, v, rad], color) => { ctx.fillStyle = color; ctx.beginPath(); ctx.arc(u * n, v * n, (rad + 0.006) * n, 0, 7); ctx.fill(); };
   ctx.fillStyle = bare; ctx.fillRect(0, 0, n, n);
@@ -249,8 +266,6 @@ function paint(ctx, n, p, print, k) {
   rect(UV.broken, "#e4e6e8");                                                   // the spot for broken edges
 
   const [, v0, , v1] = UV.label, tall = v1 - v0, labelMM = p.bodyTop - p.rise;
-  // guess 6: on steel the bottom seam is as tall as the rim height and printed bare at the foot of the body wall
-  if (p.seamed) rect([0, v0, 1, v0 + (tall * p.rimH) / labelMM], bare, 0);
   ctx.fillStyle = "#f2efe6"; ctx.fillRect(0, n * (v0 + tall * 0.2), n, n * 0.012); ctx.fillRect(0, n * (v0 + tall * 0.84), n, n * 0.012);
   const pxPerMM = (tall * n) / labelMM;
   ctx.font = `600 ${Math.round(25 * pxPerMM * 1.35)}px sans-serif`;             // cap height about 0.74 of the font size
@@ -293,7 +308,9 @@ export function measure(model) {
   val("rim width", maxR(rim) - neckR, "rim, at the corners");
   val("rim height", H - neckTopY, "rim");
   val("lid below rim", H - Math.max(...ys(of("lid"))));
-  dia("foot diameter", maxR(all.filter((q) => q.y < 1e-6)));
+  // The foot's edge; on steel, the bottom seam's inner edge, where the body wall meets the base (the spec: the body's diameter)
+  const bodyBase = body.filter((q) => q.y < 1e-6);
+  dia("foot diameter", maxR(bodyBase.length ? bodyBase : all.filter((q) => q.y < 1e-6)));
   val("foot rise", Math.min(...ys(body)));
   val("dome depth", Math.max(...ys(bottom.filter((q) => q.r < 1e-6))));
 

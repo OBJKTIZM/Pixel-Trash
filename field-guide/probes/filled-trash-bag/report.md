@@ -1,6 +1,6 @@
 # Probe: Filled trash bag, second round
 
-- **Spec:** `library/docs/specs/filled-trash-bag.md`, status "draft 0.3, 2026-12-05", format 7
+- **Spec:** `library/docs/specs/filled-trash-bag.md`, status "draft 0.4, 2026-12-06", format 7. The quick check at the end covers it; the sections above describe draft 0.3.
 - **Spec commit:** `f19dff8`, repo at `44fd547`. The spec, shared lists, map and template had no unsaved changes. The probe tools had this round's own changes, not yet committed: `skip` for steps up that would pass the top, `rangeOf` taking a variant's own share and range, and the named parts check taking a size's whole name.
 - **Why:** a re-probe on the current draft, after the owner agreed the answers on named parts, outline points and triangle steps (the owner's go-ahead, 2026-12-06). The first round was built on draft 0.2, without the recipe page.
 - **Built:** 3 variants × tied and open (6 models), 7 pick options × both states (14 pick builds), and torn, flattened and melted on all 3 (9). Each whole model at every step of its ladder. The extra shots script also builds the corner switch, white film and the open mouth's measures. Probed 2026-12-06.
@@ -218,3 +218,33 @@ Suggestions for the owner; the probe changed nothing in the library.
 3. The sheet still overlaps deep bags: rows could space by depth.
 
 Fixed in this round: the named parts check now takes a size's whole name, so `neck` passes.
+
+## Quick check on draft 0.4 (2026-12-06)
+
+Rebuilt: the tints, the tie counted apart, the corner's reach and the open rim. The rest is as above.
+
+| Change | Landed? |
+|---|---|
+| Each variant sets its own film colors | Yes: all three start black, their first word. A color sent in the picks wins: white, and dark green on the large bag (`picks-closures.png`). |
+| The tie or knot counts apart, like a closure, up to 100 | Yes: the bow is 88, the knot 42. The tied kitchen bag is 328 without its bow. The knotted contractor bag is 280, marked under, and passes. |
+| Corner reach measured from the filled width | Yes: 514.7 wide = 457.5 + 57.2 (was 496.3). It now shows plainly at the hero angle (`picks-lumps.png`). Guess 28 settled. |
+| Pressed flat two thirds each way; the gather is part of the body | Already built so (guess 24 settled) |
+| Open: `neck` is the film; a quarter stands, the rest hangs outside as the rim; the mouth takes the body's sides | Yes: the rim now hangs 0.72 of the neck down outside the gather (it was 0.18), on 16 sides. The floor still shows: 2,627 px at 2 m (`close-open.png`). |
+| A lying neck droops; deeper empty folds | Not met here: this bag stands and has no empty state |
+
+Run: `filled-trash-bag: 6 models, range ends broken 0 of 6, triangles pass 6 (1 under), 9 damaged, 14 pick builds (triangles pass 14), ranges broken 0 of 8, named parts pass 29 of 29, outline points none (recipe), triangle steps pass 6 of 6, 216 to 456 in 5 steps (3 in range, 2 under), errors 0`
+
+Ladders, ties counted apart:
+- Tied: 216 *under*, 264 *under*, **328**, 392, 456.
+- Open: 228 *under*, 304, **368**, 432, 496.
+- Knotted contractor bag: 168 *under*, 216 *under*, **280** *under*, 344, 408.
+
+Nothing goes over or is skipped.
+
+New:
+1. With the bow counted apart, the kitchen bag's first step down is under 300 (264). The rule allows it.
+2. How the open rim hangs isn't given (guess 29).
+
+Guesses: dropped 24, 26 and 28. Narrowed 15: now only the rim's rise (0.28 of the neck), the floor's depth and its tilt. Added 29: the rim hangs straight down outside the body's gather, the rest of the film's length below the fold, a little wider than the body there, and isn't tipped with the mouth, so it clears the body.
+
+`picks.mjs` now sends colors as the browser does, in the picks by zone name.

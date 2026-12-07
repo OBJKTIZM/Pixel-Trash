@@ -1,6 +1,6 @@
 # Probe: Lawn chair, second round
 
-- **Spec:** `library/docs/specs/lawn-chair.md`, status "draft 0.3, 2026-12-05", format 7
+- **Spec:** `library/docs/specs/lawn-chair.md`, status "draft 0.4, 2026-12-06", format 7. The quick check at the end covers it; the sections above describe draft 0.3.
 - **Spec commit:** `f19dff8`, repo at `44fd547`. The spec, shared lists, map and template had no unsaved changes. The probe tools had this round's own changes, not yet committed: `skip` for steps up that would pass the top, `rangeOf` taking a variant's own share and range, and the named parts check taking a size's whole name.
 - **Why:** a re-probe on the current draft, after the owner agreed the answers to the named parts, outline points and triangle steps findings. The last round built draft 0.2, whose sizes couldn't all be true and whose pivots locked the chair.
 - **Built:** 3 variants × open and folded flat (6 models), each arms option on the classic (6 pick builds), and "torn" on all 3. Each whole model at every step of its ladder. Probed 2026-12-06.
@@ -212,3 +212,30 @@ Suggestions for the owner; the probe changed nothing in the library.
 3. The 2 m shot is cropped to 480 × 360, which cuts a chair 480 px tall.
 4. A side view in `run.mjs` would save the extra shots script; it reads a tube frame best.
 5. Sizes in degrees are judged within 1 like mm. That is fine for now, but the check could say so.
+
+## Quick check on draft 0.4 (2026-12-06)
+
+Rebuilt: the arm rests' ends and stop, where the webbing panels lie, the pivots' markers, the step up, and the tints. The rest is as above.
+
+| Change | Landed? |
+|---|---|
+| Folded thickness: the seat's back tube in front, the back's foot tube behind, each by as much | Yes, already built so: 70.0 on all three. Guess 25 is now only "one tube along from the back pivot". |
+| The back leg below the pivot runs to the bottom of the back brace | Yes, already built so: folded height 812.9 and 636.9, exact (guess 24 settled) |
+| Arm rest from flush with the front leg's front face to just behind the back frame, its end turned down into a tab, the stop | Yes. Open, the tab's front face touches the back frame's back face. The back leg clears it at every range corner. |
+| Arm cap as long and wide as its arm rest | Yes, already built so (guess 26 settled) |
+| Each panel takes the straps that fit its own width | Yes: seat 7 down, back 5 (wide 8 and 6). Guess 17 is now only how the gaps are shared. |
+| Seat webbing under its front and back tubes, back webbing behind its top and foot tubes | Yes. Folded, the two panels lie 25 mm apart on the bundle's faces (guess 28 settled). |
+| A pick choosing a part's design leaves it its name | Yes: `arm cap 1` and `2` (guess 27 settled) |
+| A joint's marker names the first part there in the layout | Yes: front and back pivots on `seat frame`, arm pivots on `front legs` and `back legs` (guess 29 settled) |
+| Thin tubes stay at 6 sides going up | Yes. The 12-sided step is gone; going up is the five-piece bends, 820, in range (guess 30 dropped). |
+| Colors: picked, then the variant's own, then the object's | Read in that order. No variant sets its own. |
+
+Run: `lawn-chair: 6 models, range ends broken 0 of 10 (and 1 problems with no size moved), triangles pass 6, 3 damaged, 6 pick builds (triangles pass 6), ranges broken 0 of 32, named parts pass 15 of 15, outline points pass 6 of 6, 16 points, 16 dragged, triangle steps pass 6 of 6, 436 to 820 in 4 steps (4 in range), errors 0`
+
+Ladder, on every model: 436, 532, **628**, 820. None under, over or skipped. As built went from 604 to 628: each tab is 12 triangles.
+
+New:
+1. **Folded, the stop's tab passes through the back leg and the back frame's side.** Folded, the build stands every piece in one plane (guess 12). The arm rest's turned-down end then points forward into those two tubes: on the classic it sits 313 to 318 mm up, inside both. The spec could say how the tab clears them when the chair folds.
+2. The tab's size isn't given (guess 31).
+
+Guesses: dropped 13, 24, 26, 27, 28, 29 and 30. Added 31: the tab hangs one tube below the arm rest, as thick as the arm rest, from its outer edge in to the back frame's inner face.

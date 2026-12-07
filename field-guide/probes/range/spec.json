@@ -1,14 +1,14 @@
 {
   "spec": "library/docs/specs/range.md",
-  "status": "draft 0.4, 2026-12-06",
-  "read": "2026-12-06",
-  "head": "73a45ac",
-  "specCommit": "abc3d6e",
-  "specSaved": true,
+  "status": "draft 0.6, 2026-12-06",
+  "read": "2026-12-07",
+  "head": "0e3e90c",
+  "specCommit": "3295638",
+  "specSaved": false,
   "sharedSaved": {
     "library/docs/shared-lists.md": true,
     "library/docs/map.md": true,
-    "library/docs/specs/template.md": true
+    "library/docs/specs/template.md": false
   },
   "classes": {
     "freestanding 30 inch": {
@@ -129,7 +129,7 @@
   "facts": {
     "format": 7,
     "name": "Range",
-    "status": "draft 0.4, 2026-12-06",
+    "status": "draft 0.6, 2026-12-06",
     "reference": "range-reference.md",
     "also called": [
       "stove",
@@ -213,7 +213,7 @@
           "ratio": 0.6,
           "range": [
             0.52,
-            0.64
+            0.62
           ],
           "of": "cooktop height"
         },
@@ -221,7 +221,7 @@
           "ratio": 0.17,
           "range": [
             0.13,
-            0.19
+            0.18
           ],
           "of": "cooktop height"
         },
@@ -237,7 +237,7 @@
           "anchor": 6,
           "range": [
             2,
-            50
+            25
           ]
         },
         "door angle": {
@@ -252,15 +252,15 @@
       "loose parts": [
         "oven door",
         "drawer",
-        "handle, a bar handle on the oven door",
-        "knobs, one for each burner and one for the oven, where the knobs pick puts them",
-        "burners, on the cooktop, with their grates or drip pans standing on it",
+        "handle, a bar handle across the top of each oven door, about 0.8 of that door's width, centered",
+        "knobs, one for each burner and one for each oven, where the knobs pick puts them; on the backguard with the clock on, half each side of it, the odd one on the right",
+        "burners, on the cooktop, either a gas ring about 18 mm tall under a grate, an open cast iron square with a cross, on four feet, about 30 mm tall; or a coil about 12 mm up over a drip pan about 8 mm tall",
         "oven racks, inside the oven"
       ],
       "fixed details": [
         "backguard, a raised panel along the back of the top",
         "door window, in the middle of the oven door",
-        "oven vent, a printed slot 0.4 of the width across, at the foot of the backguard or the back of the top"
+        "oven vent, a printed slot 0.4 of the width across and about 16 mm tall, at the foot of the backguard or the back of the top"
       ],
       "layout": {
         "boxes": "one body, as tall as the cooktop height",
@@ -274,7 +274,11 @@
       "apartment 20 inch": {
         "width": 508,
         "height": {
-          "ratio": 1.126
+          "ratio": 1.126,
+          "range": [
+            1.08,
+            1.2
+          ]
         },
         "depth": 629,
         "knobs": "along the front",
@@ -283,11 +287,19 @@
       "wide 40 inch": {
         "width": 1003,
         "height": {
-          "ratio": 1.278
+          "ratio": 1.278,
+          "range": [
+            1.2,
+            1.35
+          ]
         },
         "depth": 699,
         "window width": {
-          "ratio": 0.3
+          "ratio": 0.3,
+          "range": [
+            0.25,
+            0.33
+          ]
         },
         "burner count": "six in two rows",
         "layout": {
@@ -298,7 +310,11 @@
       "european 60 cm": {
         "width": 600,
         "height": {
-          "ratio": 1
+          "ratio": 1,
+          "range": [
+            1,
+            1
+          ]
         },
         "depth": 600,
         "cooktop height": 900,
@@ -315,7 +331,11 @@
       "early on legs": {
         "width": 1016,
         "height": {
-          "ratio": 1.508
+          "ratio": 1.508,
+          "range": [
+            1.42,
+            1.6
+          ]
         },
         "depth": 533,
         "cooktop height": 838,
@@ -351,7 +371,7 @@
       "oven door open at door angle"
     ],
     "picks": {
-      "cooktop": "gas burners under grates, coil elements over drip pans, or a smooth glass top",
+      "cooktop": "gas burners under grates, coil elements over drip pans, or smooth glass top",
       "burner count": "four in a square, or six in two rows",
       "knobs": "on the backguard, or along the front",
       "finish": "enameled, painted or stainless"

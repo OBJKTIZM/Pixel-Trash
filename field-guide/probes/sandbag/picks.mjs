@@ -49,7 +49,7 @@ try {
       for (const [name, o] of Object.entries(cases)) {
         out.texels[name] = compare(base, { ...base, ...o });
         const m = kit.build(spec, { ...base, ...o }), b = P.box(m.group);
-        out.models[name] = { triangles: P.triangles(m.group), mm: ["x", "y", "z"].map((a) => +((b.max[a] - b.min[a]) * 1000).toFixed(1)), girth: m.empty ? null : +kit.girth(m.group).toFixed(0) };
+        out.models[name] = { triangles: P.triangles(m.group), mm: ["x", "y", "z"].map((a) => +((b.max[a] - b.min[a]) * 1000).toFixed(1)), girth: m.empty ? null : +kit.girth(m.group).toFixed(0), measured: Object.fromEntries(Object.entries(kit.measure(m)).filter(([k]) => /spill|neck/.test(k)).map(([k, v]) => [k, +v.value.toFixed(1)])) };
       }
       out.girth = { measured: +kit.girth(kit.build(spec, base).group).toFixed(1), twiceFlatWidth: 2 * P.resolve(spec.facts, "woven plastic bag").sizes["flat width"] };
       out.pxPerMMAt2m = +(1080 / (2 * 2000 * Math.tan(Math.PI / 6))).toFixed(3);
@@ -63,6 +63,7 @@ try {
   await shot("near-torn-spill", `window.mine.one({variant:${W},damage:"torn",switches:{"sand spill":true}}, {distance: 2})`, { x: 720, y: 360, width: 480, height: 360 });
   await shot("near-empty", `window.mine.one({variant:${W},state:window.mine.spec.facts["each variant"][1]}, {distance: 2})`, { x: 720, y: 360, width: 480, height: 360 });
   await shot("closed-end", `window.mine.one({variant:${H}}, {turn: -55, tilt: 25})`, { x: 510, y: 90, width: 900, height: 900 });
+  await shot("near-green-picked", `window.mine.one({variant:${W},picks:{bag:"green","tie cord":"black"}}, {distance: 2})`, { x: 720, y: 360, width: 480, height: 360 });   // colors sent as the browser sends them
   await shot("near-hessian-shot", `window.mine.one({variant:${H},damage:"shot"}, {distance: 2})`, { x: 720, y: 360, width: 480, height: 360 });
   const numbers = await c.ev("window.mine.numbers()");
   numbers.errors = c.errors;

@@ -1,7 +1,9 @@
 {
   "ends": {
     "variant": "standard 50 in",
-    "anchor": [],
+    "anchor": [
+      "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
+    ],
     "list": [
       {
         "size": "height",
@@ -71,9 +73,7 @@
         "size": "wheel diameter",
         "end": "low",
         "value": 150,
-        "problems": [
-          "lying back, the shared casters stand 89 mm too tall for the rails to lie level: the wheels are too small"
-        ],
+        "problems": [],
         "triangles": 824,
         "trianglesPass": true
       },
@@ -305,7 +305,7 @@
         "texture": 2048,
         "judgedAt": 3
       },
-      "triangles": 1168,
+      "triangles": 1156,
       "trianglesPass": true,
       "texture": 2048,
       "texturePass": true,
@@ -404,6 +404,14 @@
             "info": "25.0 mm"
           },
           {
+            "name": "ratchet, worked out",
+            "info": "90.0 × 60.0 × 30.0 mm (long × wide × deep)"
+          },
+          {
+            "name": "stair glide off the rail",
+            "info": "20.0 mm, the belt's inner face to the rail's back"
+          },
+          {
             "name": "outline as posed",
             "info": "610 × 337 × 1524 mm (across × along × tall)"
           }
@@ -427,7 +435,7 @@
         "tire right 224",
         "hub right 96",
         "strap 12",
-        "ratchet 24",
+        "ratchet 12",
         "stair glide left 36",
         "stair glide right 36",
         "maker's label 0",
@@ -1623,14 +1631,14 @@
   ],
   "spec": {
     "file": "library/docs/specs/hand-truck.md",
-    "status": "draft 0.3, 2026-12-05",
-    "specCommit": "f19dff8",
-    "head": "44fd547",
+    "status": "draft 0.4, 2026-12-06",
+    "specCommit": "f3ce093",
+    "head": "0e3e90c",
     "specSaved": true,
     "sharedSaved": {
       "library/docs/shared-lists.md": true,
       "library/docs/map.md": true,
-      "library/docs/specs/template.md": true
+      "library/docs/specs/template.md": false
     }
   },
   "models": [
@@ -2407,7 +2415,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 1212,
+      "triangles": 1172,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -2507,11 +2515,15 @@
           },
           {
             "name": "caster bar, folded",
-            "info": "-0.0 degrees"
+            "info": "0.0 degrees"
           },
           {
             "name": "caster bar arm",
-            "info": "14.9 mm from pivot to cross tube"
+            "info": "88.1 mm from the cross tube's middle to the caster's top plate"
+          },
+          {
+            "name": "caster plate in the rail",
+            "info": "22.0 mm"
           },
           {
             "name": "outline as posed",
@@ -2539,7 +2551,9 @@
         "hub left 72",
         "tire right 168",
         "hub right 72",
-        "caster bar 124",
+        "caster bar 44",
+        "caster bar arm left 20",
+        "caster bar arm right 20",
         "caster left 96",
         "caster fork left 36",
         "caster right 96",
@@ -2593,11 +2607,11 @@
           "cross strap 1 bend 2: tube, strap bow (no range), nose plate depth, wheel diameter",
           "cross strap 1 bend 3: tube, strap bow (no range), nose plate depth, wheel diameter, tire width, width",
           "cross strap 1 end 2: tube, tire width, width, nose plate depth, wheel diameter",
-          "cross strap 2 end 1: tire width, tube, width, nose plate depth, wheel diameter, bend height (no range)",
-          "cross strap 2 bend 1: strap bow (no range), tube, nose plate depth, wheel diameter, tire width, bend height (no range), width",
-          "cross strap 2 bend 2: strap bow (no range), tube, nose plate depth, wheel diameter, bend height (no range)",
-          "cross strap 2 bend 3: strap bow (no range), tube, nose plate depth, wheel diameter, tire width, bend height (no range), width",
-          "cross strap 2 end 2: tire width, tube, width, nose plate depth, wheel diameter, bend height (no range)",
+          "cross strap 2 end 1: tube, tire width, width, nose plate depth, wheel diameter, bend height (no range)",
+          "cross strap 2 bend 1: tube, strap bow (no range), nose plate depth, wheel diameter, tire width, bend height (no range), width",
+          "cross strap 2 bend 2: tube, strap bow (no range), nose plate depth, wheel diameter, bend height (no range)",
+          "cross strap 2 bend 3: tube, strap bow (no range), nose plate depth, wheel diameter, tire width, bend height (no range), width",
+          "cross strap 2 end 2: tube, tire width, width, nose plate depth, wheel diameter, bend height (no range)",
           "cross strap 3 end 1: tube, tire width, bend height (no range), width, nose plate depth, wheel diameter",
           "cross strap 3 bend 1: tube, bend height (no range), strap bow (no range), nose plate depth, wheel diameter, tire width, width",
           "cross strap 3 bend 2: tube, bend height (no range), strap bow (no range), nose plate depth, wheel diameter",
@@ -2605,12 +2619,12 @@
           "cross strap 3 end 2: tube, tire width, bend height (no range), width, nose plate depth, wheel diameter",
           "axle end 1: width, nose plate depth, wheel diameter, tire width, tube",
           "axle end 2: width, nose plate depth, wheel diameter, tire width, tube",
-          "caster bar arm left end 1: tire width, bend height (no range), tube, width, nose plate depth, wheel diameter",
-          "caster bar arm left end 2: wheel diameter, tube, tire width, bend height (no range), width, nose plate depth",
-          "caster bar arm right end 1: tire width, bend height (no range), tube, width, nose plate depth, wheel diameter",
-          "caster bar arm right end 2: wheel diameter, tube, tire width, bend height (no range), width, nose plate depth",
-          "caster bar cross tube end 1: wheel diameter, tube, tire width, bend height (no range), width, nose plate depth",
-          "caster bar cross tube end 2: wheel diameter, tube, tire width, bend height (no range), width, nose plate depth"
+          "caster bar cross tube end 1: tube, tire width, bend height (no range), width, nose plate depth, wheel diameter",
+          "caster bar cross tube end 2: tube, tire width, bend height (no range), width, nose plate depth, wheel diameter",
+          "caster bar arm left end 1: tube, tire width, bend height (no range), width, nose plate depth, wheel diameter",
+          "caster bar arm left end 2: tube, wheel diameter, tire width, bend height (no range), width, nose plate depth",
+          "caster bar arm right end 1: tube, tire width, bend height (no range), width, nose plate depth, wheel diameter",
+          "caster bar arm right end 2: tube, wheel diameter, tire width, bend height (no range), width, nose plate depth"
         ],
         "pass": true
       },
@@ -2621,7 +2635,7 @@
             "skip": [],
             "rule": 5,
             "what": "the tires' shoulders become hard edges, the round left to the normal map",
-            "triangles": 852,
+            "triangles": 812,
             "inRange": true,
             "under": false,
             "over": false,
@@ -2641,7 +2655,7 @@
             "skip": [],
             "rule": 5,
             "what": "the tires' shoulders lose a step: a pneumatic tire's two pieces become one bevel, a solid tire's bevel a hard edge",
-            "triangles": 1044,
+            "triangles": 1004,
             "inRange": true,
             "under": false,
             "over": false,
@@ -2661,7 +2675,7 @@
             "skip": [],
             "rule": 2,
             "what": "the cross straps' bow and the wheel guards' arc drop the rings between their ends and middle, and each bend of the rails and handle goes to one piece",
-            "triangles": 1140,
+            "triangles": 1100,
             "inRange": true,
             "under": false,
             "over": false,
@@ -2681,7 +2695,7 @@
             "skip": [],
             "rule": 1,
             "what": "the appliance strap's ratchet moves into the texture, printed over the strap (the tire valves are printed already, as the recipe says)",
-            "triangles": 1212,
+            "triangles": 1172,
             "inRange": true,
             "under": false,
             "over": false,
@@ -2701,7 +2715,7 @@
             "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 1212,
+            "triangles": 1172,
             "inRange": true,
             "under": false,
             "over": false,
@@ -2721,7 +2735,7 @@
             "skip": [],
             "rule": 6,
             "what": "the wheels and casters get the class's top count of sides",
-            "triangles": 1436,
+            "triangles": 1396,
             "inRange": true,
             "under": false,
             "over": false,
@@ -2741,7 +2755,7 @@
             "skip": [],
             "rule": 5,
             "what": "the pneumatic tires' shoulders get four pieces",
-            "triangles": 1692,
+            "triangles": 1652,
             "inRange": false,
             "under": false,
             "over": true,
@@ -2764,11 +2778,10 @@
             ],
             "rule": 2,
             "what": "each bend of the rails and handle, and each cross strap's bow, gets a ring each side of its middle",
-            "triangles": 1532,
-            "inRange": false,
+            "triangles": 1492,
+            "inRange": true,
             "under": false,
-            "over": true,
-            "skipped": true,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
@@ -2785,16 +2798,15 @@
           300,
           1500
         ],
-        "inRange": 5,
+        "inRange": 6,
         "under": 0,
-        "over": 2,
+        "over": 1,
         "skipped": [
-          2,
-          3
+          2
         ],
-        "lowest": 852,
-        "highest": 1532,
-        "asBuilt": 1212,
+        "lowest": 812,
+        "highest": 1492,
+        "asBuilt": 1172,
         "order": true,
         "pass": true
       }
@@ -2816,7 +2828,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 1212,
+      "triangles": 1172,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -2919,11 +2931,15 @@
             "want": 90,
             "got": 90,
             "pass": true,
-            "part": "degrees, from folded down the rails' back"
+            "part": "degrees, from hanging down beside the rails"
           },
           {
             "name": "caster bar arm",
-            "info": "14.9 mm from pivot to cross tube"
+            "info": "88.1 mm from the cross tube's middle to the caster's top plate"
+          },
+          {
+            "name": "caster plate in the rail",
+            "info": "clear"
           },
           {
             "name": "lying back, lowest part off the wheels",
@@ -2953,7 +2969,9 @@
         "hub left 72",
         "tire right 168",
         "hub right 72",
-        "caster bar 124",
+        "caster bar 44",
+        "caster bar arm left 20",
+        "caster bar arm right 20",
         "caster left 96",
         "caster fork left 36",
         "caster right 96",
@@ -3007,11 +3025,11 @@
           "cross strap 1 bend 2: tube, wheel diameter, strap bow (no range), height",
           "cross strap 1 bend 3: tube, wheel diameter, strap bow (no range), height, tire width, width",
           "cross strap 1 end 2: tube, wheel diameter, tire width, height, width",
-          "cross strap 2 end 1: wheel diameter, tire width, tube, height, width, bend height (no range)",
-          "cross strap 2 bend 1: wheel diameter, strap bow (no range), height, tire width, bend height (no range), tube, width",
-          "cross strap 2 bend 2: wheel diameter, strap bow (no range), height, bend height (no range), tube",
-          "cross strap 2 bend 3: wheel diameter, strap bow (no range), height, tire width, bend height (no range), tube, width",
-          "cross strap 2 end 2: wheel diameter, tire width, tube, height, width, bend height (no range)",
+          "cross strap 2 end 1: tube, wheel diameter, tire width, height, width, bend height (no range)",
+          "cross strap 2 bend 1: wheel diameter, tube, strap bow (no range), height, tire width, bend height (no range), width",
+          "cross strap 2 bend 2: wheel diameter, strap bow (no range), tube, height, bend height (no range)",
+          "cross strap 2 bend 3: wheel diameter, tube, strap bow (no range), height, tire width, bend height (no range), width",
+          "cross strap 2 end 2: tube, wheel diameter, tire width, height, width, bend height (no range)",
           "cross strap 3 end 1: tube, wheel diameter, tire width, bend height (no range), height, width",
           "cross strap 3 bend 1: tube, wheel diameter, bend height (no range), strap bow (no range), height, tire width, width",
           "cross strap 3 bend 2: tube, wheel diameter, bend height (no range), strap bow (no range), height",
@@ -3019,12 +3037,12 @@
           "cross strap 3 end 2: tube, wheel diameter, tire width, bend height (no range), height, width",
           "axle end 1: wheel diameter, height, width, tire width",
           "axle end 2: wheel diameter, height, width, tire width",
-          "caster bar arm left end 1: wheel diameter, tire width, bend height (no range), tube, height, width",
-          "caster bar arm left end 2: tire width, bend height (no range), tube, height, width, caster bar swing (no range)",
-          "caster bar arm right end 1: wheel diameter, tire width, bend height (no range), tube, height, width",
-          "caster bar arm right end 2: tire width, bend height (no range), tube, height, width, caster bar swing (no range)",
-          "caster bar cross tube end 1: tire width, bend height (no range), tube, height, width, caster bar swing (no range)",
-          "caster bar cross tube end 2: tire width, bend height (no range), tube, height, width, caster bar swing (no range)"
+          "caster bar cross tube end 1: tube, wheel diameter, tire width, bend height (no range), height, width",
+          "caster bar cross tube end 2: tube, wheel diameter, tire width, bend height (no range), height, width",
+          "caster bar arm left end 1: tube, wheel diameter, tire width, bend height (no range), height, width",
+          "caster bar arm left end 2: caster bar swing (no range), tube, tire width, bend height (no range), height, width",
+          "caster bar arm right end 1: tube, wheel diameter, tire width, bend height (no range), height, width",
+          "caster bar arm right end 2: caster bar swing (no range), tube, tire width, bend height (no range), height, width"
         ],
         "pass": true
       },
@@ -3035,7 +3053,7 @@
             "skip": [],
             "rule": 5,
             "what": "the tires' shoulders become hard edges, the round left to the normal map",
-            "triangles": 852,
+            "triangles": 812,
             "inRange": true,
             "under": false,
             "over": false,
@@ -3055,7 +3073,7 @@
             "skip": [],
             "rule": 5,
             "what": "the tires' shoulders lose a step: a pneumatic tire's two pieces become one bevel, a solid tire's bevel a hard edge",
-            "triangles": 1044,
+            "triangles": 1004,
             "inRange": true,
             "under": false,
             "over": false,
@@ -3075,7 +3093,7 @@
             "skip": [],
             "rule": 2,
             "what": "the cross straps' bow and the wheel guards' arc drop the rings between their ends and middle, and each bend of the rails and handle goes to one piece",
-            "triangles": 1140,
+            "triangles": 1100,
             "inRange": true,
             "under": false,
             "over": false,
@@ -3095,7 +3113,7 @@
             "skip": [],
             "rule": 1,
             "what": "the appliance strap's ratchet moves into the texture, printed over the strap (the tire valves are printed already, as the recipe says)",
-            "triangles": 1212,
+            "triangles": 1172,
             "inRange": true,
             "under": false,
             "over": false,
@@ -3115,7 +3133,7 @@
             "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 1212,
+            "triangles": 1172,
             "inRange": true,
             "under": false,
             "over": false,
@@ -3135,7 +3153,7 @@
             "skip": [],
             "rule": 6,
             "what": "the wheels and casters get the class's top count of sides",
-            "triangles": 1436,
+            "triangles": 1396,
             "inRange": true,
             "under": false,
             "over": false,
@@ -3155,7 +3173,7 @@
             "skip": [],
             "rule": 5,
             "what": "the pneumatic tires' shoulders get four pieces",
-            "triangles": 1692,
+            "triangles": 1652,
             "inRange": false,
             "under": false,
             "over": true,
@@ -3178,11 +3196,10 @@
             ],
             "rule": 2,
             "what": "each bend of the rails and handle, and each cross strap's bow, gets a ring each side of its middle",
-            "triangles": 1532,
-            "inRange": false,
+            "triangles": 1492,
+            "inRange": true,
             "under": false,
-            "over": true,
-            "skipped": true,
+            "over": false,
             "changes": true,
             "partsKept": true,
             "sizesKept": true,
@@ -3199,16 +3216,15 @@
           300,
           1500
         ],
-        "inRange": 5,
+        "inRange": 6,
         "under": 0,
-        "over": 2,
+        "over": 1,
         "skipped": [
-          2,
-          3
+          2
         ],
-        "lowest": 852,
-        "highest": 1532,
-        "asBuilt": 1212,
+        "lowest": 812,
+        "highest": 1492,
+        "asBuilt": 1172,
         "order": true,
         "pass": true
       }
@@ -3230,7 +3246,7 @@
         "texture": 2048,
         "judgedAt": 3
       },
-      "triangles": 1168,
+      "triangles": 1156,
       "trianglesPass": true,
       "texture": 2048,
       "texturePass": true,
@@ -3329,6 +3345,14 @@
             "info": "25.0 mm"
           },
           {
+            "name": "ratchet, worked out",
+            "info": "90.0 × 60.0 × 30.0 mm (long × wide × deep)"
+          },
+          {
+            "name": "stair glide off the rail",
+            "info": "20.0 mm, the belt's inner face to the rail's back"
+          },
+          {
             "name": "outline as posed",
             "info": "610 × 337 × 1524 mm (across × along × tall)"
           }
@@ -3352,7 +3376,7 @@
         "tire right 224",
         "hub right 96",
         "strap 12",
-        "ratchet 24",
+        "ratchet 12",
         "stair glide left 36",
         "stair glide right 36",
         "maker's label 0",
@@ -3509,7 +3533,7 @@
             "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 1168,
+            "triangles": 1156,
             "inRange": true,
             "under": false,
             "over": false,
@@ -3529,7 +3553,7 @@
             "skip": [],
             "rule": 6,
             "what": "the wheels and casters get the class's top count of sides",
-            "triangles": 1488,
+            "triangles": 1476,
             "inRange": true,
             "under": false,
             "over": false,
@@ -3549,7 +3573,7 @@
             "skip": [],
             "rule": 5,
             "what": "the pneumatic tires' shoulders get four pieces",
-            "triangles": 1872,
+            "triangles": 1860,
             "inRange": true,
             "under": false,
             "over": false,
@@ -3569,7 +3593,7 @@
             "skip": [],
             "rule": 2,
             "what": "each bend of the rails and handle, and each cross strap's bow, gets a ring each side of its middle",
-            "triangles": 2016,
+            "triangles": 2004,
             "inRange": true,
             "under": false,
             "over": false,
@@ -3594,8 +3618,8 @@
         "over": 0,
         "skipped": [],
         "lowest": 768,
-        "highest": 2016,
-        "asBuilt": 1168,
+        "highest": 2004,
+        "asBuilt": 1156,
         "order": true,
         "pass": true
       }
@@ -3695,7 +3719,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 1224,
+      "triangles": 1184,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -3739,7 +3763,7 @@
         "texture": 2048,
         "judgedAt": 3
       },
-      "triangles": 1180,
+      "triangles": 1168,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -3864,7 +3888,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 1212,
+      "triangles": 1172,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -3908,7 +3932,7 @@
         "texture": 2048,
         "judgedAt": 3
       },
-      "triangles": 1168,
+      "triangles": 1156,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -3943,7 +3967,7 @@
   ],
   "ranges": {
     "tested": 128,
-    "broken": 64,
+    "broken": 128,
     "examples": [
       {
         "picks": {
@@ -3956,7 +3980,7 @@
           "tube": 19
         },
         "problems": [
-          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
+          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
         ]
       },
       {
@@ -3970,7 +3994,7 @@
           "tube": 19
         },
         "problems": [
-          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
+          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
         ]
       },
       {
@@ -3984,7 +4008,7 @@
           "tube": 19
         },
         "problems": [
-          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
+          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
         ]
       },
       {
@@ -3998,7 +4022,7 @@
           "tube": 19
         },
         "problems": [
-          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
+          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
         ]
       },
       {
@@ -4012,7 +4036,7 @@
           "tube": 19
         },
         "problems": [
-          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
+          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
         ]
       },
       {
@@ -4026,7 +4050,7 @@
           "tube": 19
         },
         "problems": [
-          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
+          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
         ]
       },
       {
@@ -4040,7 +4064,7 @@
           "tube": 19
         },
         "problems": [
-          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
+          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
         ]
       },
       {
@@ -4054,7 +4078,7 @@
           "tube": 19
         },
         "problems": [
-          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
+          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
         ]
       },
       {
@@ -4068,7 +4092,7 @@
           "tube": 19
         },
         "problems": [
-          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
+          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
         ]
       },
       {
@@ -4082,7 +4106,7 @@
           "tube": 19
         },
         "problems": [
-          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
+          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
         ]
       },
       {
@@ -4096,7 +4120,7 @@
           "tube": 19
         },
         "problems": [
-          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
+          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
         ]
       },
       {
@@ -4110,7 +4134,7 @@
           "tube": 19
         },
         "problems": [
-          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
+          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
         ]
       },
       {
@@ -4124,7 +4148,7 @@
           "tube": 19
         },
         "problems": [
-          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
+          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
         ]
       },
       {
@@ -4138,7 +4162,7 @@
           "tube": 19
         },
         "problems": [
-          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
+          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
         ]
       },
       {
@@ -4152,7 +4176,7 @@
           "tube": 19
         },
         "problems": [
-          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
+          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
         ]
       },
       {
@@ -4166,7 +4190,231 @@
           "tube": 19
         },
         "problems": [
-          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
+          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1100,
+          "width": 450,
+          "nose plate width": 270,
+          "nose plate depth": 100,
+          "wheel diameter": 305,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1530,
+          "width": 450,
+          "nose plate width": 270,
+          "nose plate depth": 100,
+          "wheel diameter": 305,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1100,
+          "width": 620,
+          "nose plate width": 372,
+          "nose plate depth": 100,
+          "wheel diameter": 305,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1530,
+          "width": 620,
+          "nose plate width": 372,
+          "nose plate depth": 100,
+          "wheel diameter": 305,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1100,
+          "width": 450,
+          "nose plate width": 450,
+          "nose plate depth": 100,
+          "wheel diameter": 305,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1530,
+          "width": 450,
+          "nose plate width": 450,
+          "nose plate depth": 100,
+          "wheel diameter": 305,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1100,
+          "width": 620,
+          "nose plate width": 620,
+          "nose plate depth": 100,
+          "wheel diameter": 305,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1530,
+          "width": 620,
+          "nose plate width": 620,
+          "nose plate depth": 100,
+          "wheel diameter": 305,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1100,
+          "width": 450,
+          "nose plate width": 270,
+          "nose plate depth": 230,
+          "wheel diameter": 305,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1530,
+          "width": 450,
+          "nose plate width": 270,
+          "nose plate depth": 230,
+          "wheel diameter": 305,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1100,
+          "width": 620,
+          "nose plate width": 372,
+          "nose plate depth": 230,
+          "wheel diameter": 305,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1530,
+          "width": 620,
+          "nose plate width": 372,
+          "nose plate depth": 230,
+          "wheel diameter": 305,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1100,
+          "width": 450,
+          "nose plate width": 450,
+          "nose plate depth": 230,
+          "wheel diameter": 305,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1530,
+          "width": 450,
+          "nose plate width": 450,
+          "nose plate depth": 230,
+          "wheel diameter": 305,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1100,
+          "width": 620,
+          "nose plate width": 620,
+          "nose plate depth": 230,
+          "wheel diameter": 305,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
+        ]
+      },
+      {
+        "picks": {
+          "height": 1530,
+          "width": 620,
+          "nose plate width": 620,
+          "nose plate depth": 230,
+          "wheel diameter": 305,
+          "tire width": 41,
+          "tube": 19
+        },
+        "problems": [
+          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
         ]
       },
       {
@@ -4180,7 +4428,7 @@
           "tube": 19
         },
         "problems": [
-          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
+          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
         ]
       },
       {
@@ -4194,7 +4442,7 @@
           "tube": 19
         },
         "problems": [
-          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
+          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
         ]
       },
       {
@@ -4208,7 +4456,7 @@
           "tube": 19
         },
         "problems": [
-          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
+          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
         ]
       },
       {
@@ -4222,7 +4470,7 @@
           "tube": 19
         },
         "problems": [
-          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
+          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
         ]
       },
       {
@@ -4236,7 +4484,7 @@
           "tube": 19
         },
         "problems": [
-          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
+          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
         ]
       },
       {
@@ -4250,7 +4498,7 @@
           "tube": 19
         },
         "problems": [
-          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
+          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
         ]
       },
       {
@@ -4264,7 +4512,7 @@
           "tube": 19
         },
         "problems": [
-          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
+          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
         ]
       },
       {
@@ -4278,231 +4526,7 @@
           "tube": 19
         },
         "problems": [
-          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1100,
-          "width": 450,
-          "nose plate width": 270,
-          "nose plate depth": 230,
-          "wheel diameter": 150,
-          "tire width": 89,
-          "tube": 19
-        },
-        "problems": [
-          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1530,
-          "width": 450,
-          "nose plate width": 270,
-          "nose plate depth": 230,
-          "wheel diameter": 150,
-          "tire width": 89,
-          "tube": 19
-        },
-        "problems": [
-          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1100,
-          "width": 620,
-          "nose plate width": 372,
-          "nose plate depth": 230,
-          "wheel diameter": 150,
-          "tire width": 89,
-          "tube": 19
-        },
-        "problems": [
-          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1530,
-          "width": 620,
-          "nose plate width": 372,
-          "nose plate depth": 230,
-          "wheel diameter": 150,
-          "tire width": 89,
-          "tube": 19
-        },
-        "problems": [
-          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1100,
-          "width": 450,
-          "nose plate width": 450,
-          "nose plate depth": 230,
-          "wheel diameter": 150,
-          "tire width": 89,
-          "tube": 19
-        },
-        "problems": [
-          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1530,
-          "width": 450,
-          "nose plate width": 450,
-          "nose plate depth": 230,
-          "wheel diameter": 150,
-          "tire width": 89,
-          "tube": 19
-        },
-        "problems": [
-          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1100,
-          "width": 620,
-          "nose plate width": 620,
-          "nose plate depth": 230,
-          "wheel diameter": 150,
-          "tire width": 89,
-          "tube": 19
-        },
-        "problems": [
-          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1530,
-          "width": 620,
-          "nose plate width": 620,
-          "nose plate depth": 230,
-          "wheel diameter": 150,
-          "tire width": 89,
-          "tube": 19
-        },
-        "problems": [
-          "lying back, the shared casters stand 85 mm too tall for the rails to lie level: the wheels are too small"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1100,
-          "width": 450,
-          "nose plate width": 270,
-          "nose plate depth": 100,
-          "wheel diameter": 150,
-          "tire width": 41,
-          "tube": 32
-        },
-        "problems": [
-          "lying back, the shared casters stand 94 mm too tall for the rails to lie level: the wheels are too small"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1530,
-          "width": 450,
-          "nose plate width": 270,
-          "nose plate depth": 100,
-          "wheel diameter": 150,
-          "tire width": 41,
-          "tube": 32
-        },
-        "problems": [
-          "lying back, the shared casters stand 94 mm too tall for the rails to lie level: the wheels are too small"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1100,
-          "width": 620,
-          "nose plate width": 372,
-          "nose plate depth": 100,
-          "wheel diameter": 150,
-          "tire width": 41,
-          "tube": 32
-        },
-        "problems": [
-          "lying back, the shared casters stand 94 mm too tall for the rails to lie level: the wheels are too small"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1530,
-          "width": 620,
-          "nose plate width": 372,
-          "nose plate depth": 100,
-          "wheel diameter": 150,
-          "tire width": 41,
-          "tube": 32
-        },
-        "problems": [
-          "lying back, the shared casters stand 94 mm too tall for the rails to lie level: the wheels are too small"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1100,
-          "width": 450,
-          "nose plate width": 450,
-          "nose plate depth": 100,
-          "wheel diameter": 150,
-          "tire width": 41,
-          "tube": 32
-        },
-        "problems": [
-          "lying back, the shared casters stand 94 mm too tall for the rails to lie level: the wheels are too small"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1530,
-          "width": 450,
-          "nose plate width": 450,
-          "nose plate depth": 100,
-          "wheel diameter": 150,
-          "tire width": 41,
-          "tube": 32
-        },
-        "problems": [
-          "lying back, the shared casters stand 94 mm too tall for the rails to lie level: the wheels are too small"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1100,
-          "width": 620,
-          "nose plate width": 620,
-          "nose plate depth": 100,
-          "wheel diameter": 150,
-          "tire width": 41,
-          "tube": 32
-        },
-        "problems": [
-          "lying back, the shared casters stand 94 mm too tall for the rails to lie level: the wheels are too small"
-        ]
-      },
-      {
-        "picks": {
-          "height": 1530,
-          "width": 620,
-          "nose plate width": 620,
-          "nose plate depth": 100,
-          "wheel diameter": 150,
-          "tire width": 41,
-          "tube": 32
-        },
-        "problems": [
-          "lying back, the shared casters stand 94 mm too tall for the rails to lie level: the wheels are too small"
+          "folded, each caster's top plate reaches into its rail: the plate is wider than the room beside the rail"
         ]
       }
     ]

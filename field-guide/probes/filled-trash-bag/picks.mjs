@@ -1,5 +1,5 @@
 // This probe's own extra shots. The shared runner only builds variants, states and damage, so the picks, the switch,
-// the closures, the other tint and the "does the open mouth read from above" question are drawn here.
+// the closures, the other tints (sent as the browser sends them, in the picks by zone name) and the "does the open mouth read from above" question are drawn here.
 // Usage, after run.mjs: node field-guide/probes/filled-trash-bag/picks.mjs     Writes picks.json and shots/.
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -81,7 +81,7 @@ try {
       const inside = new Set(mask), ring = new Set();
       for (const i of mask) for (const d of [-24, 24, -1920 * 24, 1920 * 24]) if (!inside.has(i + d)) ring.add(i + d);
       const around = mean([...ring], pixels());
-      one({ ...o, state: "open", mouth: o.film ?? "#1d1f23" }, view);
+      one({ ...o, state: "open", mouth: o.film ?? (o.picks?.film === "white" ? "#c9cbc6" : "#1d1f23") }, view);
       const unprinted = mean(mask, pixels());
       const r = (v) => (v == null ? null : Math.round(v));
       return { pixels: mask.length, brightnessPrinted: r(printed), brightnessUnprinted: r(unprinted), brightnessAround: r(around) };
@@ -107,7 +107,7 @@ try {
   const J = JSON.stringify;
 
   const lumps = [["full and round", { lump: "full and round" }], ["press out", { lump: "press out" }], ["press out + corner", { lump: "press out", switches: { "corner pressing out": true } }], ["slump", { lump: "slump" }], ["overstuff", { lump: "overstuff" }]];
-  const closures = [["drawstring bow", {}], ["knotted", { closure: "knotted" }], ["twist tie", { closure: "twist tie" }], ["white film, drawstring", { film: "#c9cbc6" }], ["white film, open", { state: "open", film: "#c9cbc6" }]];
+  const closures = [["drawstring bow", {}], ["knotted", { closure: "knotted" }], ["twist tie", { closure: "twist tie" }], ["white film, drawstring", { picks: { film: "white" } }], ["white film, open", { state: "open", picks: { film: "white" } }], ["large bag, dark green", { variant: "large bag 33 gal", picks: { film: "dark green" } }]];
   const damage = [["whole", {}], ["torn", { damage: "torn" }], ["flattened", { damage: "flattened" }], ["melted", { damage: "melted" }], ["open, flattened", { state: "open", damage: "flattened" }]];
 
   await shot("picks-lumps", `extra.row(${J(lumps)})`, middle(1920, 700));
@@ -119,13 +119,13 @@ try {
   await shot("near-twist-tie", `extra.one({ closure: "twist tie" })`, middle(480, 360));
   await shot("close-drawstring", `extra.one({}, { distance: 0.9 })`, middle(900, 700));
   await shot("close-open", `extra.one({ state: "open" }, { distance: 0.9 })`, middle(900, 700));
-  await shot("far-drawstring-white", `extra.one({ film: "#c9cbc6" }, { distance: 10 })`, middle(160, 120));
+  await shot("far-drawstring-white", `extra.one({ picks: { film: "white" } }, { distance: 10 })`, middle(160, 120));
 
   const results = { lumps: {}, closures: {}, damage: {}, mouth: {} };
   for (const [n, o] of lumps) results.lumps[n] = await c.ev(`extra.numbers(${J(o)})`);
   for (const [n, o] of closures) results.closures[n] = await c.ev(`extra.numbers(${J(o)})`);
   for (const [n, o] of damage) results.damage[n] = await c.ev(`extra.numbers(${J(o)})`);
-  for (const [n, o, view] of [["black, 2 m, hero", {}, {}], ["black, 2 m, tilt 60", {}, { tilt: 60 }], ["black, 10 m, hero", {}, { distance: 10 }], ["white, 2 m, hero", { film: "#c9cbc6" }, {}], ["black, 2 m, hero, the first round's deep mouth", { dip: 0.58 }, {}]])
+  for (const [n, o, view] of [["black, 2 m, hero", {}, {}], ["black, 2 m, tilt 60", {}, { tilt: 60 }], ["black, 10 m, hero", {}, { distance: 10 }], ["white, 2 m, hero", { picks: { film: "white" } }, {}], ["black, 2 m, hero, the first round's deep mouth", { dip: 0.58 }, {}]])
     results.mouth[n] = await c.ev(`extra.mouth(${J(o)}, ${J(view)})`);
 
   const normal = await c.ev(`extra.make({}).normalCanvas.toDataURL("image/png")`);

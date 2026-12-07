@@ -1,14 +1,14 @@
 {
   "spec": "library/docs/specs/refrigerator.md",
-  "status": "draft 0.4, 2026-12-06",
-  "read": "2026-12-06",
-  "head": "73a45ac",
-  "specCommit": "abc3d6e",
-  "specSaved": true,
+  "status": "draft 0.6, 2026-12-06",
+  "read": "2026-12-07",
+  "head": "0e3e90c",
+  "specCommit": "3295638",
+  "specSaved": false,
   "sharedSaved": {
     "library/docs/shared-lists.md": true,
     "library/docs/map.md": true,
-    "library/docs/specs/template.md": true
+    "library/docs/specs/template.md": false
   },
   "classes": {
     "top freezer": {
@@ -129,7 +129,7 @@
   "facts": {
     "format": 7,
     "name": "Refrigerator",
-    "status": "draft 0.4, 2026-12-06",
+    "status": "draft 0.6, 2026-12-06",
     "reference": "refrigerator-reference.md",
     "also called": [
       "fridge",
@@ -213,11 +213,12 @@
           ]
         },
         "edge round": {
-          "anchor": 15,
+          "ratio": 0.25,
           "range": [
-            5,
-            120
-          ]
+            0.1,
+            1
+          ],
+          "of": "door thickness"
         },
         "handle length": {
           "ratio": 0.227,
@@ -271,13 +272,13 @@
         "doors",
         "handles",
         "shelves",
-        "crisper drawers, two side by side at the bottom of the inside",
-        "door bins, three on the back of each side door"
+        "crisper drawers, two side by side at the bottom of the inside, about 190 mm tall",
+        "door bins, three on the back of each side door, about 80 mm deep"
       ],
       "fixed details": [
-        "door gasket, a rubber strip round the inside edge of each door",
-        "hinge covers, at the top and bottom corners on the hinge side",
-        "condenser coil, a see-through grid where the coil pick puts it, inside the depth"
+        "door gasket, a rubber strip about 25 mm wide round the inside edge of each door",
+        "hinge covers, at the top and bottom corners on the hinge side, about 60 mm wide and 15 mm tall, inside the height",
+        "condenser coil, a see-through grid where the coil pick puts it, inside the depth; on the back, about 15 mm off it, centered across, from about 0.18 of the height up"
       ],
       "layout": {
         "front": "freezer door (side door) over main door (side door) over toe grille (fixed panel)"
@@ -292,10 +293,6 @@
         "era": "about 1955 to now"
       },
       "bottom freezer": {
-        "without": [
-          "ice dispenser width",
-          "ice dispenser height"
-        ],
         "width": 600,
         "height": 1850,
         "depth": 665,
@@ -306,6 +303,10 @@
             0.42
           ]
         },
+        "without": [
+          "ice dispenser width",
+          "ice dispenser height"
+        ],
         "layout": {
           "front": "main door (side door) over freezer door (side door) over toe grille (fixed panel)"
         },
@@ -327,7 +328,7 @@
           "front": "freezer door (side door) on the left beside main door (side door) over toe grille (fixed panel)"
         },
         "switches": [
-          "ice dispenser, a dark recess in the freezer door, its middle at chest height"
+          "ice dispenser, a dark recess in the freezer door, its middle 0.66 of the height up, centered across the door"
         ],
         "era": "about 1965 to now"
       },
@@ -339,7 +340,7 @@
           "front": "two main doors (side doors) side by side over freezer door (drawer) over toe grille (fixed panel)"
         },
         "switches": [
-          "ice dispenser, a dark recess in the left main door, its middle at chest height"
+          "ice dispenser, a dark recess in the left main door, its middle 0.66 of the height up, centered across the door"
         ],
         "each variant": [
           "closed",
@@ -351,7 +352,20 @@
         "width": 660,
         "height": 1473,
         "depth": 610,
-        "edge round": 100,
+        "door thickness": {
+          "anchor": 100,
+          "range": [
+            80,
+            100
+          ]
+        },
+        "edge round": {
+          "ratio": 1,
+          "range": [
+            0.6,
+            1
+          ]
+        },
         "without": [
           "freezer door",
           "ice dispenser width",
@@ -361,7 +375,7 @@
           "front": "main door (side door) over toe grille (fixed panel)"
         },
         "fixed details": [
-          "freezer box, a small box across the top of the inside, about half its width and a sixth of its height, with its own small door"
+          "freezer box, a small box across the top of the inside, about half its width, a sixth of its height and two thirds of its depth, with its own small door"
         ],
         "handle": "latch handle",
         "shelves": "wire",

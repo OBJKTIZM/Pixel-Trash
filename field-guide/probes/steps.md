@@ -178,3 +178,29 @@ How the answers landed:
 4. **The sandbag starts under its floor going down.** Both down steps are under 300; the folded-under sandbag is 256 as built.
 5. **A cart built near the top can't go up.** The shopping cart is 1382 as built, and both up steps pass 1500, so it can only go down. The convertible hand truck (1212) loses its last two up steps the same way.
 6. **A spun strip can land on new texels at a new side count.** The hand truck's caster faces had to move to the hub's round print so step +1 used no new texel.
+
+## The lighter round (2026-12-06)
+
+The owner chose a lighter round on the newest drafts: a full re-probe of the shopping cart and hand truck, and a quick check of the other eight (only what each revision touched). Each report has a "Quick check" section at its end, or is new.
+
+**What changed in the tools:** a model under its triangle range's bottom passes, marked `under` (the floor is a guide, agreed). The summary line says "triangles pass N (M under)".
+
+**What changed in the ladders:**
+- **Rule 5 in stages** on the range and fridge: four pieces, two, one bevel, hard, and back up the same way.
+- **Thin tubes stay at 6 sides going up.** The lawn chair's old step to 12-sided tubes is gone; going up is the five-piece bends: 436, 532, **628**, 820, all in range.
+- **A bag's tie counts apart,** so the trash bag's own count drops: tied 216 *under*, 264 *under*, **328**, 392, 456.
+
+| Probe | Down | As built | Up |
+|---|---|---|---|
+| Range, freestanding | 468, 484 | **514** | 578, 686, 998, 1082 |
+| Refrigerator, top freezer | 216 *under*, 248 *under*, 416 *under*, 896 | **916** | 916, 916 (no change) |
+| Hand truck, convertible | 812, 1004, 1100, 1172 | **1172** | 1396, 1652 *skipped*, 1492 |
+| Lawn chair | 436, 532 | **628** | 820 |
+| Shopping cart | 910, 1102, 1246 | **1246** | 1374, 1518 *skipped* |
+
+The shopping cart's open rim and new gate cost about 140 fewer triangles, so it now has one step up; last round it had none.
+
+**What this round found for the rule:**
+1. **Four pieces to two is still a big jump on a large fridge:** 896 to 416, under 500.
+2. **A large fridge can't go up.** It is built at four pieces, the top stage, and has no round parts, so 916 is its most against a 3,000 top.
+3. **Three pieces isn't a stage.** The recipe builds a round of 10 mm or more in a quarter of 12, three pieces, which falls between rule 5's four and two (range and early fridge).

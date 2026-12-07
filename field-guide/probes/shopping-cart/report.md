@@ -1,179 +1,174 @@
-# Probe: Shopping cart, second round
+# Probe: Shopping cart, third round
 
-- **Spec:** `library/docs/specs/shopping-cart.md`, status "draft 0.3, 2026-12-05", format 7
-- **Spec commit:** `f19dff8`, repo at `44fd547`. The spec, shared lists, map and template had no unsaved changes. The probe tools had this round's own changes, not yet committed: `skip` for steps up that would pass the top, `rangeOf` taking a variant's own share and range, and the named parts check taking a size's whole name.
-- **Why:** a re-probe on the current draft. The first round was built from draft 0.2 (format 5); the spec has since grown shares, angles for the gate and seat, the side tubes' path and a nesting line, and the probes and library agreed named parts, outline points and triangle steps.
-- **Built:** 4 variants × seat folded and seat open (8 models), 12 pick builds, and "bent" and "snapped" on all 4. Each whole model at every step of its ladder. A row of nested carts and a two-cart clash test in `extra.mjs`. Probed 2026-12-06.
+- **Spec:** `library/docs/specs/shopping-cart.md`, status "draft 0.5, 2026-12-06", format 7
+- **Spec commit:** `f3ce093` (draft 0.4), repo at `0e3e90c`. Draft 0.5 and a change to the template are in the working tree, not yet committed; the probe built from them as they stand. The probe tools had this round's own change, not yet committed: a model under its triangle range's bottom passes, marked under.
+- **Why:** a re-probe on the revision that answered the second round. The back gate now owns the basket's back top wire and swings up and in on a hinge rod above the rim. The caster plates are as wide as the tube, the tube is a share of the width, and the shares were reset so carts nest at every corner.
+- **Built:** 4 variants × seat folded and seat open (8 models), 12 pick builds, and "bent" and "snapped" on all 4. Each whole model at every step of its ladder. In `extra.mjs`: rows of three nested carts, with real triangles tested between every pair, on every variant with the rack on and off, and at 64 range corners. Probed 2026-12-06.
 - **Evidence:** `results.json`, `extra.json` (nesting), `shots/`. To redo: `node field-guide/probes/tools/run.mjs shopping-cart`, then `node field-guide/probes/shopping-cart/extra.mjs`.
-- **Pages read** beyond the spec, shared lists and map (parts 3 and 6): the [tube frame](../../../library/docs/recipes/tube-frame.md) recipe page (the spec's recipe line) and the [template](../../../library/docs/specs/template.md). The recipe settles the bends, the grip, the caster's shape, the panels, the wire spacing and the texture layout.
-- **Earlier round:** [report-1.md](report-1.md). Its screenshots are in git history.
+- **Pages read** beyond the spec, shared lists and map (parts 3 and 6): the [tube frame](../../../library/docs/recipes/tube-frame.md) recipe page (the spec's recipe line) and the [template](../../../library/docs/specs/template.md).
+- **Earlier rounds:** [report-1.md](report-1.md), [report-2.md](report-2.md). Their screenshots are in git history.
 
 ## Result
 
-One cart builds clean. Carts still can't nest: a level rim, the gate's hinge and the shared caster's plate get in the way.
+Two carts nest now, on every variant and at every range corner. A row of three doesn't: the second cart's swung gate runs into the front cart's handle.
 
 | Check | Result | Measured |
 |---|---|---|
-| Triangles (medium: 300 to 1,500) | pass | 1,382; 1,394 with the coin lock. Bent 1,408 to 1,420, snapped 1,250 to 1,262. |
+| Triangles (medium: 300 to 1,500) | pass | 1,246; 1,258 with the coin lock. Bent 1,272 to 1,284, snapped 1,114 to 1,126. |
 | Texture (medium: 1024, one set) | pass | One 1024 texture; a solid and a see-through material, as the shared lists allow for wire |
-| Sizes within 1 mm | pass | Every size on every model and pick build. The wire is read from the texture. |
-| Pivot at base center, front +Z | pass | Base at y = 0, centered; the basket's front faces +Z |
-| Readable at 2 m | pass | 696 px tall at the spec's hero angle (turn 160, tilt 30). Handle, gate frame, seat, ad panel and the narrowing basket read. |
+| Sizes within 1 mm | pass | Every size on every model and pick build, the new gate hinge rise included. The wire is read from the texture. |
+| Pivot at base center, front +Z | pass | Base at y = 0, centered on the whole footprint (guess 33); the basket's front faces +Z |
+| Readable at 2 m | pass | 695 px tall at the spec's hero angle (turn 160, tilt 30). Handle, hinge rod, gate frame, seat, ad panel and the narrowing basket read. |
 | At 10 m | pass | 137 px: the frame, the red handle and seat, the wire as a haze |
 | Damage keeps the texture layout | pass | All 8 damaged models use no new texel |
 | Picks | pass, 12 of 12 | Both caster wheels, both finishes, both ad panel places |
-| Named parts | pass, 28 of 28 | `side tube 1` and `2`, `base front`, `handle`, `handle grip`, `basket edges`, `basket`, `back gate`, `child seat`, `ad panel`, `corner bumper 1` and `2`, `caster 1` to `4`, the printed `leg holes 1` and `2`, and the European's `coin lock` |
-| Outline points | pass, 8 of 8 | 26 points on each model, every one draggable |
-| Triangle steps | pass, 8 of 8 | No step goes the wrong way, loses a part or size, or uses a new texel. Both up steps pass the top and are skipped. |
-| Range ends | fail, 3 of 16 | The ad panel under the handle, plus 4 nesting problems at every end (finding 1) |
-| Range corners | fail, 256 of 256 | Every corner has the three nesting clashes of finding 1. The one-cart checks pass at every corner. |
+| Named parts | pass, 28 of 28 | As before, plus the new `hinge rod`. The gate's top wire is part of `back gate`. |
+| Outline points | pass, 8 of 8 | 30 points on each model, every one draggable |
+| Triangle steps | pass, 8 of 8 | No step goes the wrong way, loses a part or size, or uses a new texel. One step up now fits. |
+| Tints | read | The object's colors, a variant's own `tints` over them, and colors sent as picks by zone name |
+| Nesting, two carts | pass | No triangles cross, on all 4 variants with the rack on and off, and at 64 range corners |
+| Nesting, three in a row | **fail** | The second cart's swung gate meets the front cart's handle grip, on all 4 variants (finding 1) |
+| Range ends | fail, 10 of 16 | Only the three-in-a-row problem, also at the anchor (finding 1) |
+| Range corners | fail, 144 of 256 | Only the three-in-a-row problem. Every one-cart and two-cart check passes at every corner. |
 
-Shots: `hero-*` and `top-*` for every variant and state at the spec's hero angle; `hero-*-<pick>` for the picks; `hero-standard-cart-bent.png`, `hero-standard-cart-snapped.png`; `side.png`, `near-whole.png`, `rack-on.png`; `nested-side.png` and `nested-back.png` (three carts, rack on, gates swung); `sheet.png`, `sheet-spaced.png`, `sheet-damaged.png`, `ends.png`, `near.png`, `far-10m.png`, `texture.png`.
+Shots: `hero-*` and `top-*` for every variant and state; `hero-*-<pick>` for the picks; `hero-standard-cart-bent.png`, `hero-standard-cart-snapped.png`; `side.png`, `near-whole.png`, `rack-on.png`; `nested-side.png` and `nested-back.png` (three carts, rack on, gates swung); `nested-gate.png` (two carts, the gate over the next basket); `nested-european.png` (the gate swung by the coin lock); `sheet.png`, `sheet-spaced.png`, `sheet-damaged.png`, `ends.png`, `near.png`, `far-10m.png`, `texture.png`.
 
 ## What the numbers mean
 
-**The frame stands now.** Each side tube runs along the bottom over the casters and turns up above the back casters into an upright, as the layout says (`side.png`). The basket hangs from the uprights with nothing under its front.
+**The new back.** A hinge rod runs across between the uprights, 51 mm above the rim. The gate hangs straight down from it, and its top wire is the back of the rim. The basket's back lies in the rod's plane, and the uprights pass beside the basket, which is narrower than the width (`side.png`). Swung by 100°, the gate lies over the next basket with the folded seat on top (`nested-gate.png`).
 
-**Where the triangles go.** Casters 576 (wheels 384, forks 192), rim wire 216, back gate 192, side tubes 136, corner wires 80, brackets 48, bumpers 40, the rest 94. The wire panels are flat faces with the grid in the texture.
+**Where the triangles go.** Casters 576 (wheels 384, forks 192), basket edges 196 (rim wire 116, corner wires 80), back gate 138, side tubes 136, brackets 48, bumpers 40, the rest 112 (hinge rod, base front, handle, grip, seat, ad panel, panels). The open rim and the gate's own frame cost about 140 fewer than last round's two closed loops.
 
 **The ladder** on the US carts:
 
 | Step | What | Triangles |
 |---|---|---|
-| −3 | the caster wheels' bevel goes hard (rule 5) | 926 |
-| −2 | each bend to one piece (rule 2) | 1,118 |
-| −1 | the coin lock into the texture (rule 1): nothing here | 1,382 |
-| **0** | as built: casters 12 sides, a 4 mm bevel, bends by the recipe | **1,382** |
-| +1 | casters to 16 sides (rule 6) | 1,510, *over*, skipped |
-| +2 | a ring each side of each bend's middle (rule 2) | 1,622, *over*, skipped |
+| −3 | the caster wheels' bevel goes hard (rule 5) | 910 |
+| −2 | each bend to one piece (rule 2) | 1,102 |
+| −1 | the coin lock into the texture (rule 1): nothing here | 1,246 |
+| **0** | as built: casters 12 sides, a 4 mm bevel, bends by the recipe | **1,246** |
+| +1 | casters to 16 sides (rule 6) | 1,374 |
+| +2 | a ring each side of each bend's middle (rule 2) | 1,518, *over*, skipped |
 
-The European trolley: 926, 1,118, 1,382 (lock printed over the handle), **1,394**, then 1,522 and 1,634, both *over* and skipped. So no cart can go up a step.
+The European trolley: 910, 1,102, 1,246 (lock printed over the handle), **1,258**, 1,386, then 1,530 *over* and skipped. Thin tubes and wires stay at 6 sides going up. Nothing is under the range.
 
-**Nesting room per nest step**, from `extra.json`. The tube is 25 on every variant:
+**Nesting room per nest step**, middle to middle, from `extra.json`. The spec asks for two tubes on the runs and plates, and one tube elsewhere:
 
-| Variant | Nest step | Runs close in (middle to middle) | Sides close in | Floor and rack rise |
-|---|---|---|---|---|
-| standard | 252 | 46 | 20 | 19 |
-| compact | 212 | 37 | 17 | 18 |
-| large | 265 | 47 | 21 | 21 |
-| European | 265 | 48 | 21 | 20 |
+| Variant | Tube | Nest step | Runs and plates close in | Sides close in | Floor and rack rise | Hinge rod over the next rim | Grip over the next rim |
+|---|---|---|---|---|---|---|---|
+| standard | 24.9 | 302 | 62.1 | 29.1 | 34.4 | 46.8 | 71.7 |
+| compact | 20.6 | 255 | 51.0 | 23.8 | 32.9 | 44.5 | 72.3 |
+| large | 25.4 | 318 | 63.4 | 29.7 | 37.3 | 51.0 | 79.5 |
+| European | 25.8 | 318 | 64.4 | 30.2 | 35.3 | 48.0 | 73.0 |
+
+Over all 256 corners, the closest calls are still on the right side:
+- runs and plates: 5.1 mm more than two tubes (long, narrow, low);
+- sides: 1.5 mm more than a tube (long, narrow, tall);
+- floor and rack: 3.1 mm more than a tube (long, wide, low).
+
+The rack sits at least 68 mm over the next base, and the floor 77 mm over the next rack.
+
+**A row of three.** The least gate swing at which three carts clear: 101° (standard, large, European), 102° (compact). At the default 100° the second cart's gate meets the front cart's grip by 4.6 mm on the standard cart.
 
 ## Range ends
 
-Each ranged size at both ends, one at a time, the rest as the standard cart. At every end the cart also has the three standing nesting clashes of finding 1, and the ad panel's 4 mm.
+Each ranged size at both ends, one at a time, the rest as the standard cart. Every one-cart and two-cart check passes at every end. The anchor itself has the three-in-a-row problem: the next gate meets the grip by 4.6 mm, and the ad panel behind it by 3.5 mm.
 
 | Size | Low | High |
 |---|---|---|
-| length | 800: fine | 1,100: fine |
-| width | 450: fine | 620: ad panel hits the next rim by 10 mm |
-| height | 950: ad panel 11 mm | 1,110: fine |
-| handle width | 550: fine | 637: fine |
-| tube | 19: fine | 32: ad panel 13 mm |
-| wire | 4: fine | 7: fine |
-| rim wire | 7: fine | 10: fine |
-| gate swing | 95: fine | 105: fine (an angle; shown only in the nested row) |
+| length | 800: grip 15.3 mm, ad panel 14.2 | 1,100: clears, just |
+| width | 450: grip 4.2, ad panel 3.7 | 620: grip 4.7 |
+| height | 950: grip 1.3, ad panel 0.2 | 1,110: grip 9.3, ad panel 8.2 |
+| handle width | 550: as the anchor | 637: as the anchor |
+| tube | 20.3: grip 4.3, ad panel 3.6 | 27.2: grip 4.8 |
+| wire | 4: as the anchor | 7: as the anchor |
+| rim wire | 7: grip 4.1, ad panel 3.0 | 10: grip 5.6, ad panel 4.5 |
+| gate swing | 95: grip 29.9, ad panel 28.1 | 105: clears |
 
-Every end is 1,382 triangles.
+Every end is 1,246 triangles.
 
 ## Guesses
 
-Numbers carry over from the first round where the subject is the same; settled ones are gone. The code marks each (`// guess 9`); step guesses are marked `// step guess:`.
+Numbers carry over from earlier rounds where the subject is the same; settled ones are gone. The code marks each (`// guess 9`); step guesses are marked `// step guess:`.
 
 | # | What the spec didn't say | The guess |
 |---|---|---|
-| 4 | Where along the uprights the basket's back sits | Its outside 10 mm in front of the uprights, hanging straight down |
+| 4 | Where the basket's back sits | The gate hangs straight down from the hinge rod, so the basket's back lies in the rod's plane (changed) |
 | 4a | The basket's brackets | Flat bars at the rim and floor, from each upright to the back corner |
-| 7 | How far "just" is | 10 mm |
+| 7 | How far "just" is | 10 mm; also how far the bumpers reach past the front caster plates |
 | 9 | Where the handle's ends and grip go | Ends flush with the uprights' outsides; the grip between the uprights |
 | 11 | What the wheelbase measures | Axle to axle; the back casters fixed under the bends |
-| 13 | The caster's plate and fork | 5 mm plates, a round bearing under a swivel's plate, a 4 mm bevel on the wheel |
-| 14 | Bumpers "just past the front caster wheels": the top plate reaches further forward than the trailing wheel | 5 mm past the plate |
+| 13 | The caster's plate and fork | 5 mm plates, a round bearing under a swivel's plate (no wider than the plate), a 4 mm bevel on the wheel |
+| 13a | A plate as wide as the tube is narrower than the wheel | The fork still straddles the wheel: about 44 mm across, under a 25 mm plate (new) |
 | 15 | Caster sides as built | The class's lowest, 12 (the recipe's too) |
 | 22 | The rack's ends | From two tubes plus 10 mm in front of the back bend to 10 mm behind the front wheels |
 | 23 | The seat flap's thickness and width | 12 mm; 90% of the gate's inside width, on its inside face |
 | 23a | The leg holes' size and place | Each a quarter of the gate wide, 100 mm tall, from 10 mm over the hinge |
 | 25 | The ad panel's thickness | 8 mm |
-| 25a | Where the ad panel sits | On the handle, hanging just under the bar's middle; on the basket front, 30 mm under the rim |
-| 26 | Where the coin lock sits on the handle | On the bar's front, toward the basket, centered on the bar's height |
+| 25a | Exactly where the ad panel hangs | On the handle: its top level with the bar's top, its front against the grip's back, since the grip covers the bar's middle. On the basket front: its top level with the rim's, its back against the rim wire (changed) |
 | 27 | How bent and snapped go, and the hero side | The hero side is +X. Bent kinks the upright outward 30° halfway up the basket; snapped takes the +X back caster. |
 | 29 | How the finish looks on one material | Only the shine changes |
-| 30 | Tint shades and ad art | Placeholders; "PROBE" on the ad panel |
-| 31 | Where "at the back" the width is measured: the corner is a bend | At the runs' height; the corner point moves out until the curved tube reaches the width |
+| 30 | Tint shades and ad art | Placeholder shades for the tint words; "PROBE" on the ad panel |
+| 32 | Where the gate hinge rise is measured, and where the rod meets the uprights | To the rod's middle; the rod ends at the uprights' middles (new) |
+| 33 | The pivot when something reaches past the length | The middle of the whole footprint, which reaches 8 mm past the grip's back with the ad panel on the handle (new) |
 
 Step guesses: the 80 mm coin lock is a small part for rule 1. A bend piece turns 30° at most. With more sides, the caster wheel's face print shrinks to fit inside the one as built.
 
 ## What failed
 
-1. **Carts can't nest yet.** The two-cart test (`extra.json`) finds 9 pairs of parts crossing, for three reasons:
-   - **The rims are level.** The next basket's front rim meets this basket's back rim wire, where the gate hangs, at the same height.
-   - **The gate turns about the rim wire.** However far it swings, near its hinge it stays below the next basket's rim, so it can't "rest above its rim" there (`nested-side.png`).
-   - **The shared caster's top plate is 89 mm wide** (0.7 of 127). The runs close in only 46 mm per nest step, so the next cart's front plates and forks meet this cart's bottom runs. This cart's back forks also meet the next cart's runs.
-2. **The spec's own nesting rule isn't met by its shares.** "More than a tube's thickness over one nest step": the sides close in about 20 mm and the floor and rack rise about 19 mm, against a 25 mm tube. They still clear here, because wire is thin.
-3. **The ad panel under the handle reaches 4 mm below the rim** (guess 25a), so the next basket hits it.
+1. **A row of three doesn't nest at the default gate swing.** Two carts nest cleanly, but in a row, the middle cart's gate is swung too. It rises from its rod one nest step behind the front cart, at only 10° above level (100° swing), so it has climbed about 53 mm by the time it reaches the front cart's handle. The grip's top is 0.05 of the height (51 mm) above the rod, plus the gate's own wire. So the gate meets the grip, and the ad panel hung behind it (`nested-side.png`). By 1.3 to 15 mm at the ends; 101° clears the standard cart, 102° the compact. At 95° every corner clashes. At 105° the triangle test clears every corner tried; the plan check finds 16 short, tall corners touching within 1.1 mm.
 
 Smaller points:
-- The folded seat flap (0.3 of the basket length, 239 mm) is longer than the hinge drop (211 mm), so it stands 28 mm above the rim. That is 35 on the European, 22 on the large cart, and level on the compact.
-- The shared caster plates reach 33 mm past the width each side: 646 mm overall against a width of 579.
-- The European's coin lock, half as tall as wide, stands 5 mm above the grip. The height is to the grip, so it passes.
-- The bottom rack is a switch and starts off, so the shared page never builds it. `rack-on.png` and the nested row show it. Its own nesting fits: it rises 19 mm a step against an 8 mm rim wire, and clears the next base and this floor.
+- **The ad panel sticks out past the length.** Hung behind the handle, it reaches 8 mm past the grip's back, where the length ends. So the model is 1,016 mm long overall, and the pivot centres on that (guess 33).
+- **The bends pass the width.** The runs measure 579 at their ends, but they slant outward toward the back, so the bends' outsides reach 598 mm. The back forks reach 619 mm. The spec names only the handle and the back forks as passing.
+- **The fork is wider than its plate:** about 44 mm across a 25 mm plate (guess 13a). It sits under the runs' height, so it doesn't touch the next cart.
+- **The handle is 4.5 mm behind the hinge rod**, middle to middle: both sit on the leaning uprights, only 36 mm apart in height. "Just behind" (guess 7) would be 10. The grip still clears the rod's top by 17 mm.
+- **The European's swung gate passes its coin lock by about 2.7 mm** (1.7 at 105°).
+- **The ad panel on the basket front** takes the same height as on the handle, about 75 mm, which the spec ties to the handle.
 
 Not tested: crushed from the side, flattened, melted; a cart with no casters or no seat; looks; normal maps.
 
-## Since the first probe
+## Since the last probe
 
 ### Old guesses
 
 | Old # | About | Now |
 |---|---|---|
-| 1, 2 | What holds the back; the side tubes' path | **Settled:** bottom runs turning up into uprights over the back casters |
-| 3 | "Front taper" | **Settled:** now "front width" |
-| 4 | Basket sizes, floor slope | **Mostly:** outside the rim wire, depth at the back, the floor rising. Its place on the uprights is open (4, 4a). |
-| 5, 6, 8 | What width, length and height reach to | **Settled** in the sizes line. Width at a bend is open (31). |
-| 7 | "Just" | **Open** (7) |
-| 9 | Grip | **Mostly:** a fifth thicker (recipe). Its ends are open (9). |
-| 10 | How the base narrows | **Settled:** base front width |
-| 11 | Wheelbase | **Mostly:** a share. Axle to axle is open (11). |
-| 12 | Base height | **Settled:** on the casters' top plates (recipe) |
-| 13 | The caster | **Mostly** by the recipe: width, height, plate, trail. Thickness open (13). |
-| 14 | Bumpers | **Mostly:** no wider than the tube, just past the front wheels (14) |
-| 15 | Caster sides | **Partly:** a main round part (agreed); built at the lowest (15) |
-| 16 | Bends | **Settled** by the recipe |
-| 17 | Which variant has the coin lock | **Settled:** the European's block |
-| 18, 19, 21 | Panels, wire spacing, texture | **Settled** by the recipe |
-| 20 | The gate's frame | **Settled:** its own rim wire frame |
-| 22 | The rack | **Mostly:** a layout line, now a switch (22) |
-| 23, 24 | Seat and leg holes | **Mostly:** sizes, swing and states (23, 23a) |
-| 25, 26 | Ad panel, coin lock | **Mostly:** a pick and sizes (25, 25a, 26) |
-| 27, 28 | Bent, snapped | **Mostly** in Goes together; the hero side is open (27) |
-| 29, 30 | Finish, tints | **Partly:** tints have defaults (29, 30) |
+| 4 | Where the basket's back sits | **Changed:** the gate hangs from the hinge rod, so the back is in the rod's plane |
+| 4a, 7, 9, 11, 15, 22, 23, 23a, 25, 27, 29, 30 | | **Open,** as before |
+| 13 | The caster | **Open;** the bearing narrowed to the plate. The fork's width is new (13a). |
+| 14 | Bumpers past the plate | **Settled:** "just past the front caster plates" |
+| 25a | Where the ad panel sits | **Mostly:** the spec says where it hangs and how tall. Exactly against what is open (25a). |
+| 26 | Where the coin lock sits | **Settled:** on the front of the handle's middle, its top level with the grip's |
+| 31 | Where the width is measured | **Settled:** where the bottom runs end at the bends |
 
 ### Old failures
 
 | Old # | Failure | Now |
 |---|---|---|
-| 1 | Nesting can't be built | **Partly:** the spec describes it. Base, rack and basket sides now nest, but the rims, the gate and the casters still clash (finding 1). |
-| 2 | The back gate doesn't read | **Fixed:** its own frame, seen from the hero angle |
-| 3 | The narrow front barely reads | **Fixed** by the stored hero angle from behind |
-| 4 | The back of the frame hangs in the air | **Fixed:** the uprights stand on the back casters |
-| 5 | Variants need names | **Fixed:** the coin lock is in the European's block; the names lost their capacities |
-| 6 | Range corners | **Changed:** every one-cart check passes; every corner fails only on nesting |
-| 7 | The rack doesn't read | **Partly:** a switch now; it reads from the side (`nested-side.png`) |
-| 8 | Tires look like metal | **Still** one shine (29) |
+| 1 | Carts can't nest: level rims, the gate's hinge, the caster plates | **Fixed for two carts.** The next rim passes 47 mm under the hinge rod, the gate lies over the next basket, and the runs and plates close in 62 mm a step against 50. A row of three is new (finding 1). |
+| 2 | The shares miss "more than a tube" | **Fixed:** every margin holds at every corner, the closest 1.5 mm |
+| 3 | The ad panel under the handle reaches below the rim | **Fixed:** it stops a tube above the rim |
+| — | The folded seat stood above the rim | **Fixed:** 22.7 mm below it |
+| — | Caster plates past the width | **Fixed:** the plates are as wide as the tube; the spec lets the back forks pass |
+| — | The coin lock stood above the grip | **Fixed:** level with it |
+| — | The rack only checked in `extra.mjs` | **Still** (tool) |
 
 ### New with the revision
 
 | Change | How it landed |
 |---|---|
-| Sizes as shares | Built from `resolve()`; each measured within 1 mm |
-| Gate and seat swings in degrees | The seat measured at 90° open; the gate swung only in the nested row (`nested` option) |
-| Nesting line and nest step | `fits()` reports each clash; `extra.mjs` builds a row and tests real triangles |
-| Bottom rack a switch, ad panel a pick | Rack off unless switched on; ad panel by the pick |
-| Named parts (agreed) | Every mesh named; the leg holes printed with markers on the back gate |
-| Outline points (agreed) | Bends and ends of the side tubes, base front, handle, rim wire, corner wires, gate frame and rack |
-| Casters under rule 6 (agreed) | Main round parts, going up with no rule 3 step |
-| Bends at step 0 follow the recipe (agreed) | Curved; one piece is the floor going down |
-| Rule 5 steps (agreed) | The caster wheel's one bevel goes hard |
-| Markers print over a part (agreed) | `coin lock` on the handle at rule 1; `leg holes` on the back gate |
+| The back gate owns the back's top wire, hung from a hinge rod the gate hinge rise above the rim | Built; the rise measures 50.8 mm. The next rim passes under it at every corner. |
+| The gate swings up and in on the rod and lies over the next basket, seat on top | Yes for two carts. In a row of three it meets the handle ahead (finding 1). |
+| Caster plates as wide as the tube | Built; the plates pass beside the next cart's runs. The fork stays wider (13a). |
+| Tube a share of the width (0.035 to 0.047) | 24.9 on the standard cart; the shares hold at every corner |
+| New shares: front width, depth, floor rise, base front width, nest step, seat sizes | Each measured within 1 mm; the nesting line holds at every corner |
+| Width where the runs end at the bends | Measured 579.0; the bends and back forks pass it |
+| Ad panel: height and place | Built; 74 mm tall on the standard cart, a tube over the rim; sticks 8 mm past the grip |
+| Coin lock on the handle's front, top level with the grip | Built; level to 0.0 mm |
+| Nesting with or without the rack | Both clear for two carts |
+| Thin tubes stay at 6 sides going up | Already so; the up steps are casters and bends |
+| A variant's own tints | Read, with picks by zone name; no variant sets any yet |
 
 ## What the spec could add
 
@@ -181,22 +176,21 @@ Suggestions for the owner; the probe changed nothing in the library.
 
 | # | Suggestion | Goes to |
 |---|---|---|
-| 1 | Let the rim fall toward the front, or make the back's top wire the gate's own, so the next basket's rim passes under the hinge | The spec |
-| 2 | Put the gate's hinge where the swung gate can rest above the next rim, or say what it rests on | The spec |
-| 3 | Make the casters fit the nest: runs that close in more than the shared caster's plate, or a narrower plate for carts | The spec, or shared lists' caster |
-| 4 | Match "more than a tube's thickness" to the shares (front width, floor rise, nest step), or say "more than a rim wire" | The spec |
-| 5 | Tie the seat flap's depth to the hinge drop, so it folds below the rim | The spec |
-| 6 | Say where the ad panel hangs on the handle, clear of the next basket | The spec |
-| 7 | Say where "at the back" the width is measured, since it is a bend, and that the caster plates reach past it | The spec |
-| 8 | Say "just past the front caster plates", not the wheels | The spec |
-| 9 | Say whether the coin lock may stand above the grip | The spec |
-| 10 | Say whether carts nest without the rack (they do here) | The spec |
-| 11 | A medium cart as built at 1,382 has no up step under 1,500 | Shared lists, triangle steps |
+| 1 | Let a row of three nest: a larger gate swing (over 101° at the defaults, and over 105° at the shortest, tallest corners), or say that a swung gate rests on the handle ahead, or tie the hinge rise to the nest step | The spec |
+| 2 | Give the ad panel's thickness, and say whether the length reaches it when it hangs behind the grip | The spec |
+| 3 | Say that the bends pass the width too, by about 10 mm each side | The spec |
+| 4 | Say the caster's fork straddles its wheel, wider than a tube-wide plate | The spec, or shared lists' caster |
+| 5 | Say how far the handle sits behind the hinge rod: 4.5 mm as built | The spec |
+| 6 | Say whether the ad panel on the basket front keeps the handle's height rule | The spec |
+| 7 | Keep the coin lock clear of the swung gate: about 2 to 3 mm as built | The spec |
+| 8 | Say where the gate hinge rise is measured to, and where the rod meets the uprights | The spec |
 
 ## Tool suggestions
 
 1. The page never builds a switch on, so the bottom rack is only checked in `extra.mjs`.
 2. `fits()` gets sizes only, not picks. The ad panel's place is a pick, so the build spots the European by its coin lock's size.
-3. No shared tool places a nested row or checks two models against each other; `extra.mjs` does both.
+3. No shared tool places a nested row or checks models against each other; `extra.mjs` does both, now with rows of three.
 4. `resolve()` lists a variant's switches without saying they start off.
 5. The summary line's "N in range" counts the first variant only.
+6. The range ends check calls a problem new when only its millimetres differ from the anchor's, so ends that only shift the anchor's problem count as broken.
+7. `resolve()` drops a variant's `tints`; each build reads them from the spec itself.

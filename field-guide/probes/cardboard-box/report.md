@@ -1,6 +1,6 @@
 # Probe: Cardboard box, third round
 
-- **Spec:** `library/docs/specs/cardboard-box.md`, status "draft 0.5, 2026-12-05", format 7
+- **Spec:** `library/docs/specs/cardboard-box.md`, status "draft 0.6, 2026-12-06", format 7. The quick check at the end covers it; the sections above describe draft 0.5.
 - **Spec commit:** `f19dff8`, repo at `44fd547`. The spec, shared lists, map and template had no unsaved changes. The probe tools had this round's own changes, not yet committed: `skip` for steps up that would pass the top, `rangeOf` taking a variant's own share and range, and the named parts check taking a size's whole name.
 - **Why:** a re-probe on the current draft, after the owner agreed the answers to the named parts, outline points and triangle steps findings. The last round built draft 0.4.
 - **Built:** 6 variants × taped shut, flaps open at flap angle and broken down flat (18 models), and "sagged" on all 6, taped shut. Probed 2026-12-06.
@@ -152,3 +152,23 @@ Suggestions for the owner; the probe changed nothing in the library.
 3. The range ends test moves one size and leaves the rest, even past a range that names the moved size (width up to length). Clamp the others to their ranges.
 4. A renamed state leaves its old shots behind. They were removed by hand.
 5. `sheet.png` spaces its rows too close, so boxes overlap.
+
+## Quick check on draft 0.6 (2026-12-06)
+
+Rebuilt: the open box's tape and the tints. The rest is as above.
+
+| Change | Landed? |
+|---|---|
+| Flaps open keeps the tape on its shut bottom | Yes: 48 mm tape, read from the texture at the foot of the right wall, on all 6 open boxes, with a `tape` marker there (guess 17 dropped) |
+| A triangle range's bottom is a guide; no steps, just the count | Yes: all 18 pass, marked under: 60 shut, 94 open, 112 flat |
+| Colors: picked, then the variant's own, then the object's | Read in that order. No variant sets its own, so the board is brown and the tape tan, as before. |
+| The main label: a placeholder is enough | Already built so (guess 11) |
+| Recipe: the slot cut from the short flaps; a hole's fit against the wall's inside sizes | Already built so (guesses 15 and 16 settled) |
+| Recipe: the long walls' extra board at the bottom too | Not rebuilt in this quick check: the bottom is still the outer flaps' faces (guess 20) |
+| Recipe: one cut-edge strip, the wave the same size on every edge | Not rebuilt: shorter edges still show the wave squeezed (guess 18) |
+
+Run: `cardboard-box: 18 models, range ends broken 1 of 18, triangles pass 18 (18 under), 6 damaged, 0 pick builds (triangles pass 0), ranges broken 0 of 512, named parts pass 24 of 24, outline points none (recipe), triangle steps none, errors 0`
+
+The one broken range end is the same as before: length at 150 with the width left at 457 (tool suggestion 3). The flat sheet still has no front for the tool's pivot check. Nothing new is wrong.
+
+Guesses: dropped 15, 16 and 17. Kept 11, 12, 18, 19 and 20. 18 and 20 now have answers in the recipe, for the next re-probe.

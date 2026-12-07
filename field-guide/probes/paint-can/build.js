@@ -1,4 +1,4 @@
-// Probe: paint can, second round. Builds both variants, both states and one damage from spec.json, and measures them back.
+// Probe: paint can, second round, with a quick check on draft 0.5. Builds both variants, both states and one damage from spec.json, and measures them back.
 // Built only from the spec, the shared lists, the map's rules (parts 3 and 6) and the spun profile recipe page. Each "guess N" is
 // explained in report.md. A variant's differences are read from resolve() and its `without`, never from its name.
 import { THREE, mm, resolve, spin, finish, points, canvasTexture, nameParts, point, detailAt, marker } from "../tools/probe.js";
@@ -6,8 +6,7 @@ import { THREE, mm, resolve, spin, finish, points, canvasTexture, nameParts, poi
 export const damages = ["crushed from the side"];   // the one damage this probe builds
 export const showcase = ["gallon", "quart"];
 
-// guess 21: the model as built keeps 12 sides, the count the probes used before the small class became 10 to 16. The rule gives
-// no default count; the slider starts at the model as built.
+// The shared lists: small objects take 10 to 16 sides and are built at 12; the steps move from there.
 export const AS_BUILT_SIDES = 12;
 const THIN = 6;   // the shared lists: thin tubes and rods, like the bail wire and its grip, take 6 sides
 
@@ -47,7 +46,7 @@ function layout(s) {
   return { R, H, sw, sh, Rb, rl, ro, lb, topY, earW, earH, earD, earY };
 }
 
-function buildModel(spec, { variant, state = "sealed", damage = null, sizes = {}, picks = {}, switches: flipped = {}, step = 0, skip = [] }) {
+function buildModel(spec, { variant, state = "sealed", damage = null, sizes = {}, picks = {}, switches: flipped = {}, step = 0, skip = [], tints = {} }) {
   const r = resolve(spec.facts, variant, sizes, { picks, switches: flipped });
   const without = withoutOf(spec, variant);
   const s = Object.fromEntries(Object.entries(r.sizes).filter(([k]) => !without.has(k)));
@@ -58,7 +57,7 @@ function buildModel(spec, { variant, state = "sealed", damage = null, sizes = {}
   const named = [];   // every place the build had to know the variant by name
   const cls = spec.classes[variant]?.class ?? "small";
   const [loSides, hiSides] = [spec.shared.classTable[cls].sides[0], spec.shared.classTable[cls].sides.at(-1)];
-  const sides = Math.min(Math.max(detail.sides ?? AS_BUILT_SIDES, loSides), hiSides);   // guess 21
+  const sides = Math.min(Math.max(detail.sides ?? AS_BUILT_SIDES, loSides), hiSides);
   const thin = detail.thin ?? THIN;
   // step guess: a flat disc's UVs shrink inside the 12-sided one at any other count, so no step uses a texel the model as built doesn't
   const k = sides === AS_BUILT_SIDES ? 1 : Math.cos(Math.PI / AS_BUILT_SIDES);
@@ -113,7 +112,7 @@ function buildModel(spec, { variant, state = "sealed", damage = null, sizes = {}
 
   // ---------- Ears and bail ----------
   const parts = [];   // [name, geometries]
-  if (hasEars) for (const side of [-1, 1]) parts.push([side < 0 ? "ear left" : "ear right", ear(side, Rb - mm(3), Rb + L.earD, L.earY, L.earW / 2, L.earH / 2, UV.metal)]);   // guess 7
+  if (hasEars) for (const side of [-1, 1]) parts.push([side < 0 ? "ear left" : "ear right", ear(side, Rb - mm(3), Rb + L.earD, L.earY, L.earW / 2, L.earH / 2, UV.metal)]);
   if (hasBail) {
     const w = mm(s["bail wire"] / 2), gl = mm(s["grip length"] / 2), gr = mm(s["grip diameter"] / 2), drop = mm(s["bail drop"]);
     const front = Rb + (grip ? gr : w);                 // the spec: its middle rests on the body (on the grip, where there is one)
@@ -121,8 +120,8 @@ function buildModel(spec, { variant, state = "sealed", damage = null, sizes = {}
     const pivot = Rb + L.earD;
     const at = (x, y, z) => new THREE.Vector3(x, y, z);
     const p60 = (side) => at(side * hug * Math.sin(Math.PI / 3), L.earY - drop * 0.5, hug * Math.cos(Math.PI / 3));
-    // guess 9: the bail drop runs from the ears' middle, where the wire hooks, down to the wire's middle line; the straight middle
-    // piece is the grip's length, with or without the grip
+    // The spec: the bail drop runs from the ears' middle, where the wire hooks, down to the wire's middle line at the bail's lowest
+    // point; the straight middle is the grip length, the grip's tube when the grip is on, bare wire when it isn't
     const path = [at(-pivot, L.earY, 0), p60(-1), at(-gl, L.earY - drop, front), at(gl, L.earY - drop, front), p60(1), at(pivot, L.earY, 0)];
     if (damage) {                                       // guess 19: the bail isn't bent: its ends move in with the ears, its middle out with the bulge
       path[0].x *= squeeze(L.earY); path[5].x *= squeeze(L.earY);
@@ -142,7 +141,10 @@ function buildModel(spec, { variant, state = "sealed", damage = null, sizes = {}
   // ---------- Texture and material ----------
   // guess 20: one material, one roughness and metalness for paper, paint and bare tin alike
   const texSize = spec.shared.classTable[cls].texture;
-  const art = { s, L, o, drips, state, k, wallMM: s.height - 2 * s["seam height"], roundMM: Math.PI * (s.diameter - 2 * s["seam width"]), bandPrinted };
+  // The spec: a plated can's paper label stops short of each seam by the label margin; a painted can is printed up to the seams.
+  const labelMargin = o.finish === "painted" ? 0 : s["label margin"];
+  const tint = tintsOf(spec.facts, variant, { ...picks, ...tints });
+  const art = { s, L, o, drips, state, k, wallMM: s.height - 2 * s["seam height"], roundMM: Math.PI * (s.diameter - 2 * s["seam width"]), bandPrinted, labelMargin, tint };
   const { texture, canvas } = canvasTexture(texSize, (ctx, n) => paint(ctx, n, art));
   const mat = new THREE.MeshStandardMaterial({ map: texture, metalness: 0.35, roughness: 0.45, name: material });
   const group = new THREE.Group();
@@ -162,7 +164,8 @@ function buildModel(spec, { variant, state = "sealed", damage = null, sizes = {}
   if (state === "opened") { delete want["lid diameter"]; delete want["lid below seam"]; delete want["lid groove depth"]; }
   else delete want["opening diameter"];
   if (!grip) { delete want["grip length"]; delete want["grip diameter"]; }
-  return { group, canvas, texSize, named, sides, thin, material, sizes: want, state, L, frontUV: [0.5, 0.75], frontMesh: "body" };
+  if (o.finish === "painted") delete want["label margin"];   // printed up to the seams: no margin
+  return { group, canvas, texSize, named, sides, thin, material, sizes: want, state, L, frontUV: [0.5, 0.75], frontMesh: "body", labelMargin, tint };
 }
 
 // Where each part sits on the one texture (v = 0 at the bottom). The label has the top half; gaps keep colors apart.
@@ -173,7 +176,7 @@ const UV = {
 
 // ---------- Helpers ----------
 
-// guess 7: a six-sided ear on the left (-1) or right (+1), corners front and back, flat top and bottom: a plate of half width a and
+// A six-sided ear on the left (-1) or right (+1), corners front and back, flat top and bottom (the spec): a plate of half width a and
 // half height b, running out along x from x0 (inside the wall) to x1 (the ear depth out from the body wall).
 function ear(side, x0, x1, y, a, b, uv) {
   const ring = [[a, 0], [a / 2, b], [-a / 2, b], [-a, 0], [-a / 2, -b], [a / 2, -b]];   // [z, dy]
@@ -263,11 +266,26 @@ function mergeAll(geos) {
   return m;
 }
 
-// The tints' defaults (white label background, white paint). guess 18: label art, the grip's color and the drips are placeholders.
+// The tints (the template): each zone's color is the one chosen in the browser (sent by zone name, in the tints or the picks), else
+// the variant's own first color, else the object's first (blue label, white paint). "others" only says more colors are open.
+// guess 18: what each color word looks like, label art, the grip's color and the drips are placeholders.
+const TINT = { blue: "#2f5f9e", red: "#a8262d", white: "#f2f0ea" };
+const PAINT = { white: "#f4f4f0" };
+const firstWord = (list) => String(list ?? "").split(/,\s*(?:or\s+)?|\s+or\s+/).map((w) => w.trim()).filter((w) => w && w !== "others")[0];
+function tintsOf(facts, variant, chosen = {}) {
+  const own = facts.variants?.[variant]?.tints || {}, out = {};
+  for (const [zone, list] of Object.entries(facts.tints || {})) {
+    const word = chosen[zone] ?? firstWord(own[zone]) ?? firstWord(list);
+    out[zone] = String(word).startsWith("#") ? word : (zone === "paint" ? PAINT[word] ?? TINT[word] : TINT[word]) ?? "#888888";
+  }
+  return out;
+}
+const dark = (hex) => { const v = parseInt(String(hex).slice(1), 16); return 0.299 * (v >> 16) + 0.587 * ((v >> 8) & 255) + 0.114 * (v & 255) < 140; };
+
 // Brand letters 25 mm tall (the map's rule for reading at 2 m). The spec: the lid and seams are bare tin on both finishes.
-function paint(ctx, n, { L, o, drips, state, k, wallMM, roundMM, bandPrinted }) {
-  const tint = { "label background": "#f2f0ea", paint: "#f4f4f0" };
-  const tin = "#c3c6c8", band = "#a9acae", insideTin = "#8e9092", ink = "#23201b", accent = "#b8322a";
+function paint(ctx, n, { L, o, drips, state, k, wallMM, roundMM, bandPrinted, labelMargin, tint }) {
+  const tin = "#c3c6c8", band = "#a9acae", insideTin = "#8e9092";
+  const ink = dark(tint["label background"]) ? "#f4f2ea" : "#23201b", accent = tint["label background"] === TINT.red ? "#f4f2ea" : "#b8322a";
   const box = (u0, v0, u1, v1, c) => { ctx.fillStyle = c; ctx.fillRect(u0 * n, v0 * n, (u1 - u0) * n, (v1 - v0) * n); };
   const disc = ([u, v, r], c, f = 1) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(u * n, v * n, r * f * n + (f === 1 ? 3 : 0), 0, 7); ctx.fill(); };
   const ring = ([u, v, r], f, c, w) => { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.arc(u * n, v * n, r * f * n, 0, 7); ctx.stroke(); };
@@ -285,10 +303,10 @@ function paint(ctx, n, { L, o, drips, state, k, wallMM, roundMM, bandPrinted }) 
   ring(lid, bandPrinted ? 0.93 : 0.96, "#6f7274", 4);   // guess 6: the groove, printed just inside the lid's edge
   ring(lid, 0.985, "#808385", 2);                                   // the lid's edge
 
-  // The label (the spec's tint note): on plated, a paper label between the seams, stopping short of each; on painted, print up to
-  // the seams. guess 15: "short of each" is 6 mm.
+  // The label (the spec's tint note): on plated, a paper label between the seams, short of each by the label margin; on painted,
+  // print up to the seams.
   const vpx = (0.496 * n) / wallMM, upx = n / roundMM;             // pixels per mm up the can and round it
-  const gap = o.finish === "painted" ? 0 : 6 * vpx / n;
+  const gap = labelMargin * vpx / n;
   box(0, 0.502 + gap, 1, 0.998 - gap, tint["label background"]);
   const text = (t, u, v, tall, color) => {
     ctx.save(); ctx.translate(u * n, v * n); ctx.scale(upx / vpx, -1);
@@ -304,7 +322,7 @@ function paint(ctx, n, { L, o, drips, state, k, wallMM, roundMM, bandPrinted }) 
 
   if (drips) {   // guess 18: runs from the top seam down the body, wider at the foot, mostly on the front
     const runs = [[0.385, 0.34, 10], [0.41, 0.17, 6], [0.58, 0.26, 8], [0.665, 0.45, 12], [0.12, 0.2, 9], [0.86, 0.12, 14]];
-    ctx.fillStyle = "#d9d6cc";   // the white paint, a shade darker so it reads on the white label
+    ctx.fillStyle = tint.paint;   // the spec: the paint tint colors the paint left and the drips
     for (const [u, len, w] of runs) {
       const y = 0.998 - len * 0.496;
       ctx.fillRect(u * n - w / 2, y * n, w, (0.998 - y) * n);
@@ -353,6 +371,8 @@ export function measure(model) {
     const c = v.reduce((a, b) => a.clone().add(b), new THREE.Vector3()).multiplyScalar(1 / n);
     return 2 * Math.max(...v.map((q) => q.distanceTo(c)));
   };
+  // The label margin is printed: measured from the label's printed edges, in mm up the wall
+  if (model.labelMargin) val("label margin", model.labelMargin / 1000, "printed");
   const bail = group.getObjectByName("bail");
   if (bail) {
     round("bail wire", ringAt("bail"), thin, "bail");
