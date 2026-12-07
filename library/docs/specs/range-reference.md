@@ -39,14 +39,14 @@ US makers list the outside in inches, height to the top of the backguard. The he
 | Oven inside, 20 in range | 14 7/8 × 16 × 19 1/2 in (378 × 406 × 495 mm), W × H × D | Inside the oven | proposed, for the door open state | C |
 | Large burner | 8 in (203 mm) | Outside diameter of the coil, as the part is named | unchecked, from a search summary | None opened |
 | Small burner | 6 in (152 mm) | Outside diameter of the coil, as the part is named; the part page lists 6 W × 8 D, the 8 taking in the plug | proposed | K |
-| Oven door | About 0.6 of the cooktop height, from 0.52 to 0.64 (0.55 until draft 0.4) | Front, door edge to door edge | unchecked, estimate; replacement outer door glass for 30 in ranges is listed at about 20 to 21 in tall, read from search summaries | L |
-| Drawer | About 0.17 of the cooktop height, from 0.13 to 0.19 | Front | unchecked, estimate from general knowledge: storage and broiler drawers of about 5 to 7 in | None found |
+| Oven door | About 0.6 of the cooktop height, from 0.52 to 0.62 (0.55 until draft 0.4; 0.64 at the top in draft 0.4) | Front, door edge to door edge | unchecked, estimate; replacement outer door glass for 30 in ranges is listed at about 20 to 21 in tall, read from search summaries | L |
+| Drawer | About 0.17 of the cooktop height, from 0.13 to 0.18 (0.19 at the top in draft 0.4) | Front | unchecked, estimate from general knowledge: storage and broiler drawers of about 5 to 7 in | None found |
 | Oven window | About 0.6 of the width | Front, glass edge to glass edge | unchecked, estimate | None found |
 | Oven window, wide 40 in with two ovens | About 0.3 of the width, so each fits its own door | Front, glass edge to glass edge | unchecked, estimate, added in draft 0.2 | None found |
 | Early range's front | Oven door over broiler door on the oven box, a drawer on the cooktop box | Front | unchecked, general knowledge, added in draft 0.2 | None checked |
 | Early range's box split | Equal halves, the recipe's default | Front | unchecked | None found |
 | Knob | About 45 mm | Across the knob | unchecked, estimate | None found |
-| Edge round | About 6 mm now, up to about 50 mm on 1950s cooktop corners | Radius of the body's edges | unchecked, estimate | None found |
+| Edge round | About 6 mm now, up to about 50 mm on 1950s cooktop corners; the range stops at 25 from draft 0.5 | Radius of the body's edges | unchecked, estimate | None found |
 
 The best next source for the European cooker is a maker's own product page or spec sheet, since a UK retailer refused the fetch and a maker's cooker listing timed out.
 
@@ -174,3 +174,26 @@ Sources added: **L.** Replacement outer oven door glass listings for 30 in range
 
 26. **A share with no range pins a row line.** The oven door and drawer had shares but no ranges, so the line between them moved only with the box. Every panel in a front line that should be dragged needs a share with a range. Goes to: the panel box recipe, Measurements, as a note beside the panel shares.
 27. **Two shares stacked in one face need their sum checked.** The door and drawer each fit alone; together at their high ends they must still leave the toe kick and a knob strip. Goes to: the panel box recipe, step 4, the leftover rule.
+
+## Revision from the second probe, 2026-12-06
+
+From the second probe (`field-guide/probes/range/report.md`, its failure 1, smaller points and suggestions 1 to 7 and 9) and the spec manager's list, with the owner's go-ahead on 2026-12-06. Draft 0.5. Suggestion 8 is the spec manager's (lesson 31).
+
+| Change | What the spec now says |
+|---|---|
+| Front knobs' room (failure 1, 64 of 512 corners) | Of the three ways, the cap: the edge round's range is now 2 to 25 mm, and the oven door's and drawer's tops come down to 0.62 and 0.18. A least height for the strip would be a size made from other sizes, which specs don't write, and knobs set lower than the strip don't happen on real ranges. The 50 mm round was an unchecked estimate for 1950s corners; 25 still reads as soft at 2 m |
+| Variants' height shares | Each has its own range now: apartment 1.126 in [1.08, 1.2], a low backguard; wide 40 inch 1.278 in [1.2, 1.35]; European 1.0 in [1.0, 1.0], no backguard, so its top is its cooktop; early 1.508 in [1.42, 1.6], its oven box. Unchecked estimates around each variant's own source |
+| Wide 40 inch window | `{ratio: 0.3, range: [0.25, 0.33]}`: half to two thirds of each of its two doors |
+| Knobs and clock (smaller point) | With the clock on, the backguard's knobs split half each side of it, the odd one on the right, as real ranges put a clock or timer between two groups. The clock stays off by default |
+| One knob for each oven | The phrase says "each oven", so the wide 40 inch gets two |
+| `smooth glass top` | The pick's option lost its "a", since the option's words become the piece's name |
+| Burner parts and vent | In their phrases, the probe's guesses taken as estimates: a gas ring about 18 mm tall under an open cast iron grate, a square with a cross on four feet, about 30 mm tall; a coil about 12 mm up over a drip pan about 8 mm tall; the vent slot about 16 mm tall. Unchecked |
+| Glass top under 300 | Noted under Exceptions: the floor is a guide |
+| Prose | "Each is a share" now names the oven door and drawer, after the earlier move made it read as the knobs |
+
+Corner by corner, the front strip, on the recipe's reading (the 80 mm toe kick and three 4 mm gaps off the leftover, then the round). **Both high (0.62 + 0.18), lowest cooktop (830 mm), round 25:** 166 mm left, 74 mm of strip, 49 mm under the round for a 40 mm knob. **Both low (0.52 + 0.13), tallest cooktop (940 mm):** the door is 489 mm, still the biggest panel. **Early range:** the oven box at 1.42 of an 830 mm cooktop is 677 mm over the legs, which takes a 515 mm door and leaves about 125 mm for the broiler door; at 1.6 of 940 it is 1,002 mm, and the broiler door gets the most. Its cooktop box, 328 to 438 mm, takes a drawer of 108 to 169 mm with room for the knobs above. **Clock on, six burners, 500 mm wide:** seven knobs either side of a clock up to about 165 mm leave cells of about 41 mm, so a 40 mm knob only just fits; the spec's Open asks whether six burners belong only on wider ranges.
+
+28. **A round eats the strip under it.** A front with sized panels must leave the knob and the edge round above it, not only the knob. Capping the round was the only fix that stays within single sizes. Goes to: the panel box recipe, Measurements or step 4, as a least strip: a knob plus the edge round.
+29. **Repeats in equal cells land on a centered detail.** Five knobs put the middle one on the clock. A spec says how repeats split round what sits between them. Goes to: shared details, Knob, as a default (split either side of a centered clock or timer).
+30. **A pick's option words become a piece's name, so they carry no article.** "a smooth glass top" named a piece "a smooth glass top". Goes to: the template's Picks rule.
+31. **The crushed numbers in the shared lists read as written for cans.** How far a large box crushes, and which side, isn't the same as a can's pinch. Goes to: the shared lists, damage shapes (the spec manager's).

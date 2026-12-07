@@ -496,3 +496,17 @@ From `field-guide/probes/named-parts.md` (item 3) and the owner's go-ahead on 20
 | Lid | A fixed detail, `lid, the flat end sunk inside the rim, below the rim's top`, so the model has a piece named `lid` and a click finds it. The size `lid below rim` names the lid first, so it belongs to it by name (map part 3). No size changed |
 
 13. **A part known only through a size can't be clicked.** The lid was built, measured and must-have, but only a size named it, so the named-parts rule had no phrase to take its name from. A part that a must-have names needs its own phrase. Goes to: the template's Parts and details rule, as an example, if a second spec meets it (the range's legs did, in its own variant).
+
+## 20. Revision from the third probe, 2026-12-06
+
+From the third probe (`field-guide/probes/drink-can/report.md`, its findings and suggestions 1 to 3 and 7) and the spec manager's list, with the owner's go-ahead on 2026-12-06. Draft 1.0. Suggestions 4 to 6 went to the shared lists and map as agreed rules: small objects are built at 12 sides, going up skips a step that would pass the top, and printed details get markers.
+
+| Change | What the spec now says |
+|---|---|
+| Steel bottom seam (guess 6) | It stands out past the body by the rim width all round, as a food can's seams do on three-piece steel cans; `foot diameter: {ratio: 1}` puts its inner edge at the body wall. The rim width's comment says so, and the Shape prose. Unchecked, from general knowledge of three-piece cans |
+| Rim height's comment | "Both seams are this tall" became "the rim, and on steel the bottom seam, are this tall": an aluminum can has only the rim, and the prose says why |
+| The opened pull ring's hole (finding 1) | The pull ring no longer drops `opening`. Its tear strip is "the opening's score"; opened, it is torn out and the hole is still the opening, so a click finds the opening's own sizes, which the pull ring already sets |
+| "Near the rim" (guess 8) | The opening's far end is 2 mm inside the lid's edge, the probe's guess, now in the opening's phrase. The phrase also starts it "just in front of the rivet", not under the tab's nose, so it holds on the pull ring, which has no tab; the prose still says the stay tab's nose covers that end. Unchecked |
+
+14. **A hole a part leaves keeps the name its sizes give it.** The pull ring's tear strip is torn out, and the hole is the opening, sized by `opening width` and `opening length`. Dropping the opening with `without` had left the hole nameless. Goes to: map part 3, Named parts, as an example.
+15. **A seam's direction needs saying where a share sets its edge.** `foot diameter: {ratio: 1}` reads as "flush with the body" unless something says the seam stands out past it. Goes to: this file only.

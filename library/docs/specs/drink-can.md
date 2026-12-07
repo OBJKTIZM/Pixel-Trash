@@ -1,7 +1,7 @@
 ---
 format: 7
 name: Drink can
-status: draft 0.9, 2026-12-06
+status: draft 1.0, 2026-12-06
 reference: drink-can-reference.md
 also called: [soda can, pop can, beer can, tin can, tallboy]
 group: Packaging
@@ -23,8 +23,8 @@ shape:
     height:            {anchor: 122, range: [85, 160]}      # the base to the rim's top
     neck height:       {anchor: 18, range: [8, 20]}         # the body's top to the neck's top, under the rim
     neck top diameter: {ratio: 0.79, range: [0.74, 0.88], of: body diameter}   # just under the rim; the rim adds its width each side and stays inside the body
-    rim width:         {anchor: 3}                          # the rim, and the steel variants' bottom seam, stand out this far
-    rim height:        {anchor: 3}                          # both seams are this tall
+    rim width:         {anchor: 3}                          # the rim stands out this far from the neck top; on steel, the bottom seam stands out this far past the body
+    rim height:        {anchor: 3}                          # the rim, and on steel the bottom seam, are this tall
     lid below rim:     {anchor: 6, range: [3, 7]}           # how far the lid's top sits under the rim's top
     tab length:        {ratio: 0.48, range: [0.42, 0.48], of: neck top diameter}
     tab width:         {ratio: 0.31, range: [0.29, 0.37], of: neck top diameter}
@@ -37,7 +37,7 @@ shape:
   fixed details:
     - lid, the flat end sunk inside the rim, below the rim's top
     - stay tab, riveted at the lid's middle, long side front to back, nose to the front; opened, it lies back down nearly flat
-    - opening, printed on the lid's front half, from under the tab's nose to near the rim; sealed a score line, opened pushed in
+    - opening, printed on the lid's front half, from just in front of the rivet to 2 mm inside the lid's edge; sealed a score line, opened pushed in
 
 variants:                    # each one writes only what differs from the object
   standard 12 oz: {era: late 1990s to now}
@@ -57,11 +57,11 @@ variants:                    # each one writes only what differs from the object
     dome depth: {ratio: 0.09}
     ring diameter: {anchor: 22}
     ring hole: {anchor: 16}
-    without: [stay tab, opening, tab length, tab width, teardrop opening, wide pear-shaped mouth, small oval opening]
+    without: [stay tab, tab length, tab width, teardrop opening, wide pear-shaped mouth, small oval opening]
     loose parts:
       - pull ring, riveted at the lid's middle, lying flat over the back half, its front edge just over the rivet; gone when opened
     fixed details:
-      - tear strip, scored on the lid's front half from the rivet to near the rim; opened, it is gone and leaves the opening
+      - tear strip, the opening's score, from the rivet to the opening's far end; opened, it is torn out and the opening is a hole
   flat top:
     era: about 1935 to early 1960s
     material: steel
@@ -111,9 +111,9 @@ The seven rings, from the bottom: the foot's edge, the top of the foot's curve, 
 
 The rim sits on the neck's top. It stands out from the neck top by the rim width all round and is as tall as its rim height, so from above it reads as a flat ring. The neck top is a share of the body, and its range keeps the rim's outside no wider than the body at every size. The lid is a fixed detail of its own, so a click on the model finds it, and the lid below rim is its size. It sits below the rim's top, inside the neck top. The tab and the opening are shares of the neck top, so they always fit on the lid.
 
-The stay tab's nose covers the near end of the opening, as on a real can; the rest of the opening shows.
+The stay tab's nose covers the near end of the opening, as on a real can; the rest of the opening shows. The opening's far end stops just inside the lid's edge, short of the rim's inner wall. On the pull ring, the tear strip is the opening's score: opened, it is torn out with the ring, and the hole it leaves is still the opening, so a click finds the opening's sizes.
 
-The steel variants have no foot: the bottom is a seam like the rim, and the bottom is set up inside it. The flat top has no neck, so its top seam stands out past the body by the rim width, as a food can's does; it is the only can whose rim is wider than its body. The pull ring's neck top keeps its rim inside the body.
+The steel variants have no foot: the bottom is a seam like the rim, and the bottom is set up inside it. The seam stands out past the body by the rim width all round, as a food can's does; their foot diameter is the body's, which puts the seam's inner edge at the body wall. Aluminum cans have only the rim, since their body and bottom are one drawn piece. The flat top has no neck, so its top seam stands out past the body by the rim width, as a food can's does; it is the only can whose rim is wider than its body. The pull ring's neck top keeps its rim inside the body.
 
 The label covers the straight body only, from the body's bottom to its top. The foot and bottom are bare metal and take no tint.
 
@@ -134,4 +134,4 @@ Hero angle. At the default tilt, the front of the rim hides the near side of the
 
 ## Open
 
-Dates of the old variants. Which era is "now" in the setting. Whether a twisted-off tab is its own find. Labels as their own axis. Unchecked estimates: the neck top shares of the sleek, slim, early stay tab and pull ring, the rim width and height, the tab and opening as shares of the neck top, the shortest neck, the foot rise, the steel variants' bottom, the pull ring's ring, strip and where the ring lies, and the punched holes.
+Dates of the old variants. Which era is "now" in the setting. Whether a twisted-off tab is its own find. Labels as their own axis. Unchecked estimates: the neck top shares of the sleek, slim, early stay tab and pull ring, the rim width and height, the tab and opening as shares of the neck top, the shortest neck, the opening's far end from the lid's edge, the foot rise, the steel variants' bottom and how far its seam stands out, the pull ring's ring, strip and where the ring lies, and the punched holes.

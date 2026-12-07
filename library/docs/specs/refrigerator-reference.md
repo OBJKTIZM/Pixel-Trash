@@ -32,7 +32,7 @@ Spec sheets list the outside of the appliance. Depth is the hardest: some makers
 | Side-by-side freezer | About 0.42 of the width, from 0.38 to 0.46 | Front | unchecked, estimate | None found |
 | Bottom freezer's freezer | About 0.4 of the height, from 0.33 to 0.42 | Front, door edge to door edge | unchecked, estimate from photos, added in draft 0.2 | None found |
 | Door thickness | About 60 mm | Front face to the gasket | unchecked, estimate | None found |
-| Edge round | About 15 mm now, up to about 120 mm on 1950s tops | Radius of the body's edges | unchecked, estimate | None found |
+| Edge round | About 15 mm now, up to about 120 mm on 1950s tops; from draft 0.5 a share of the door thickness, 0.25, from 0.1 to 1.0 (the early single door 1.0, from 0.6) | Radius of the body's edges | unchecked, estimate | None found |
 | Handle length | About 380 mm | Along the handle | unchecked, estimate | None found |
 | Toe grille | About 100 mm tall | Front, at the floor | unchecked, estimate | None found |
 
@@ -160,3 +160,26 @@ The handle's comment now says it stays under the freezer door's lowest share, no
 
 22. **A variant's own share needs its own range.** The check drops the object's range when a variant changes a share, so the bottom freezer and side by side would have had none. Goes to: the template's Variants rule, as a note beside `{freezer door: {ratio: 0.4}}`.
 23. **A must-have can set a range's end.** The bottom freezer's freezer can't outgrow its main door, and the side by side's can't pass half the width, or the variant stops reading as itself. Goes to: this file only.
+
+## Revision from the second probe, 2026-12-06
+
+From the second probe (`field-guide/probes/refrigerator/report.md`, its failures 1 to 4 and suggestions 1, 2, 4, 6, 7, 8 and 9) and the spec manager's list, with the owner's go-ahead on 2026-12-06. Draft 0.5. Suggestions 3 and 5 went to the shared lists and map as agreed rules (rounds drop four, two, one piece; column lines drag like row lines); 10 is the spec manager's (lesson 27).
+
+| Change | What the spec now says |
+|---|---|
+| Edge round against the door (failure 1, 1,024 of 2,048 corners) | Tied to the door: `{ratio: 0.25, range: [0.1, 1.0], of: door thickness}`, 15 mm on the 60 mm door as before, never more than a door is thick, so the opening one door thickness in never cuts it. The early single door writes `door thickness: {anchor: 100, range: [80, 100]}` and `edge round: {ratio: 1.0, range: [0.6, 1.0]}`: its 100 mm soft top stays, and goes no lower than 48 mm. Its thick door is an estimate, unchecked, from the thick insulated doors of the period |
+| Near-sharp fridge (failure 2) | Noted under Exceptions: at the round's low end the rounds are one bevel and a large fridge falls under 500; the floor is a guide |
+| Depth and picks (failure 3) | The sizes' comment says the depth is for the default picks; a recessed grip or a coil under the body builds shallower by what it takes away, and the depth isn't stretched to cover it |
+| Ice dispenser's place (guess 23) | Its middle 0.66 of the height up, centered across its door, in both switch phrases: about 1,180 mm on the side by side, chest height. The probe's 1,300 mm was a little high for a dispenser people reach into. Unchecked |
+| Dark door edges (guess 25) | The spec says what the must-have needs, not how the recipe does it: a thin dark seam, the round dark only as far as the gap is wide, so a door up close has no heavy dark frame |
+| Inside and trim sizes (guesses 3, 6, 11, 15, 17) | In the phrases, from the probe's guesses, as estimates: crisper drawers about 190 mm tall, door bins about 80 mm deep, gasket about 25 mm wide, hinge covers about 60 by 15 mm inside the height, the early freezer box two thirds of the depth; the gap behind a shut door, 10 mm, in the door thickness's comment. Unchecked. Phrases, not sizes, to keep the block under 100 lines; none is a drag point |
+| French door snapped (guesses 13, 16) | The left main door snaps, since it carries the dispenser; it hangs from its outer top hinge, swung a little open, its free bottom corner dropped, as the main door does on the others |
+| Block length | The bottom freezer is written as a two-line flow, since it has no part phrases. The block is 100 lines |
+
+Corner by corner. **Edge round:** at most the door thickness at every corner, 4 to 40 mm on a 40 mm door, 10 to 100 mm on a 100 mm door, so the opening clears it. 100 mm still fits under the shortest freezer door (0.27 of 1,200 mm, 324 mm) and inside half the narrowest width (275 mm). **Ice dispenser:** at most 0.25 of the height round a middle at 0.66, so from about 0.54 to 0.79 of the height: inside the side by side's full-height freezer door, and on the French door above its drawer, which reaches at most 0.36 plus the toe grille.
+
+24. **A round can't be bigger than the wall it rounds into.** The edge round and the door thickness were separate ranges, so half the corners cut the round. A share of the door thickness holds it at every corner. Goes to: the panel box recipe, step 3, as the way to write the edge round.
+25. **An outline size that counts a picked part is for the default picks.** The depth takes in handles and the coil; picks that drop them make the model shallower. Goes to: the template's sizes rule, beside the outline rule.
+26. **Small inside and trim sizes fit in phrases.** Six sizes a build needs, none a drag point, went into their parts' phrases, which kept the block at 100 lines. Goes to: the template's Parts and details rule, as an example.
+27. **The layout line is read as English.** The probe split it on "over", "beside" and "side by side". A fixed pattern would save each build from guessing. Goes to: the template's Layout rule (the spec manager's).
+28. **A must-have's look can bound a recipe's print.** The dark door edges serve the seam must-have, but only as wide as the gap. Goes to: the panel box recipe, step 4.

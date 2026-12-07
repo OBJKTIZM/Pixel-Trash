@@ -55,7 +55,7 @@ Defaults for every class:
 - Camera for the judging distances: 60° vertical field of view, on a 1920 by 1080 frame. *Proposed 2026-12-04, from the drink can probe.*
 - A round part's diameter is measured at the corners of its polygon, so the model's widest point matches the real size. *Proposed 2026-12-04, from the drink can probe.*
 
-All of these are working guesses. The class limits come from a Field Guide guess, and the triangle ranges are set lower than the Field Guide's (tiny 50 to 150, small 150 to 500), because the drink can came out at about 150 and measured packs put small props near 100. Large objects are in the library at any size ([catalog.md](catalog.md)). The large budget and the split at 3 m came from the refrigerator, and were agreed as working guesses on 2026-12-04: one budget from 1.5 m to any size was too wide. Huge objects, like a car shell or an aircraft wing piece, are still open. Small objects take 10 to 16 sides, not a fixed 12, so they have room for triangle steps (agreed 2026-12-06, from the probes' triangle steps).
+All of these are working guesses. The class limits come from a Field Guide guess, and the triangle ranges are set lower than the Field Guide's (tiny 50 to 150, small 150 to 500), because the drink can came out at about 150 and measured packs put small props near 100. Large objects are in the library at any size ([catalog.md](catalog.md)). The large budget and the split at 3 m came from the refrigerator, and were agreed as working guesses on 2026-12-04: one budget from 1.5 m to any size was too wide. Huge objects, like a car shell or an aircraft wing piece, are still open. Small objects take 10 to 16 sides, not a fixed 12, so they have room for triangle steps (agreed 2026-12-06, from the probes' triangle steps). They are built at 12, and the steps move from there (agreed 2026-12-06, from the re-probe of the four fixed specs).
 
 ## Triangle steps
 
@@ -69,12 +69,12 @@ The slider starts at the model as built, which is the spec's default, and runs a
 2. Rings that only smooth a curve drop. Rings that make the outline, are named in the spec, or hold a seam, a label edge or a fold stay.
 3. Small round parts, like tubes, wheels and handles, drop to the fewest sides that still look round: 6. A wheel that is a must-have, like a cart's caster, counts as a main round part instead, under step 6. *Agreed 2026-12-06, from the probes' triangle steps.*
 4. Insides that show through glass or an opening drop to their fewest rings. A label's plain back, seen through the glass, counts as part of the inside: it loses rings with it, but never goes. *Agreed 2026-12-06, from the probes' triangle steps.*
-5. Rounded edges become one flat bevel, then a hard edge with the round in the normal map.
+5. Rounded edges lose pieces a step at a time: four, then two, then one flat bevel, then a hard edge with the round in the normal map. *Agreed 2026-12-06, from the re-probe of the four fixed specs.*
 6. The main round parts drop sides, never below the class's lowest count (6 for tiny objects).
 
 **Never goes:** the outline, the must-haves, each named part (one that moves into the texture keeps its name, so a click still finds it), the texture layout, and what a label, seam or fold needs to sit on.
 
-**Going up** runs the same steps backwards: more sides on the main round parts up to the class's top count, rounded edges, smoother curves, and small parts modeled. It stops at the top of the class's range, or at twice the top for damaged models.
+**Going up** runs the same steps backwards: more sides on the main round parts up to the class's top count, rounded edges, smoother curves, and small parts modeled. It stops at the top of the class's range, or at twice the top for damaged models. A step up that would pass the top is skipped, and the smaller steps after it are still tried. *Agreed 2026-12-06, from the re-probe of the four fixed specs.*
 
 How far each step up goes: *Agreed 2026-12-06, from the probes' triangle steps.*
 - The main round parts go to the class's top side count in one step.
@@ -82,7 +82,7 @@ How far each step up goes: *Agreed 2026-12-06, from the probes' triangle steps.*
 - A smoother curve gets one ring on each side of its middle.
 
 **Two limits:** *Agreed 2026-12-06, from the probes' triangle steps.*
-- A closure, like a cap or cork, takes no steps. It is built once, within its own budget.
+- A closure, like a cap or cork, takes no steps of its own. It is built within its own budget, and follows its object's side count, so their edges meet. *Agreed 2026-12-06, from the re-probe of the four fixed specs.*
 - Where a spec's exception puts something in the texture, like the paint can's lid groove, it stays there at every step: a step up never models it.
 
 A recipe page lists its own order only where it differs from this one.
@@ -141,7 +141,7 @@ Agreed 2026-12-04 as a first list, from the refrigerator and shopping cart. Deta
 | Condenser coil | A wire grid on the back, or under the body. Drawn as see-through mesh; the spec gives its size as shares of the back. *Proposed 2026-12-05, from the refrigerator revision* |
 | Caster | A small wheel in a fork, swiveling or fixed, 100 to 152 mm. Default 127 mm; the fork's top sits about 1.3 wheel diameters off the ground |
 | Wheel | A tire on a hub, on an axle; pneumatic or solid; 150 to 410 mm. Default 254 mm; the hub is about 40% of the diameter. A pneumatic tire is round in section with a valve; a solid one is squarer and narrower |
-| Knob | A round or fluted grip on a short shaft, 30 to 65 mm. Default 40 mm, about half as deep as wide |
+| Knob | A round or fluted grip on a short shaft, 30 to 65 mm. Default 40 mm, about half as deep as wide. A row of knobs splits either side of a clock or timer in its middle, the odd one on the right (proposed 2026-12-06, from the second revision of the four fixed specs) |
 | Burner | A gas ring under a grate, or a coil element over a drip pan, 120 to 230 mm |
 | Door window | Dark glass over a texture of the inside. The inside is modeled only when the door is open |
 | Oven rack | A wire shelf, drawn as see-through mesh |
@@ -193,5 +193,7 @@ How far each one goes, so every build doesn't guess. *Agreed 2026-12-05, from th
 | Shot | A few round holes, dented in on the way in; on steel, torn out on the far side. *Guess* |
 | Melted | Down to under half the height, the base spreading into an uneven skirt. Thin film gets a few holes with beaded edges; a sack of something that holds its shape, like sand, sinks only a little. *Proposed 2026-12-05, from the soft lump revision: the trash bag probe built no holes, while the recipe gives beaded holes* |
 | Deflated | One tire: the rim drops about 20 mm, the tire's bottom goes flat and about 60% wider; the object stays upright |
+
+Open: the crushed numbers read as written for cans. How far a large box crushes, and from which side, isn't a can's pinch (from the range's second revision, 2026-12-06).
 
 Chipped (a lip or corner knocked off) came from the beer bottle, and sagged (bent by wet) from the cardboard box, both 2026-12-04. Deflated (a tire gone flat), from the hand truck, was agreed the same day. A door hanging off one hinge is damage, snapped at the other hinge, not a state or a pose (agreed 2026-12-04, from the panel box recipe).

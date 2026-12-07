@@ -124,3 +124,22 @@ From `field-guide/probes/points.md` (item 5) and the owner's go-ahead on 2026-12
 The Shape prose listed the six rings since draft 0.1, but as edges described in passing ("its upper edge", "the body's bottom just inside it"), so the probe gave them its own names, after the seams. The prose now names each ring the way the drink can and beer bottle do, part then edge, with the probe's names kept: the bottom seam's bottom, the bottom seam's top, the body's bottom, the body's top, the top seam's bottom and the top seam's top. `bottom seam`, `top seam` and `body` are the spec's own words, the first two its fixed details. It also says which size places each ring, so the outline editor's drag follows a named size: the diameter for the four seam rings, the seam width for the two body rings, the seam height and the height for the heights. All four have ranges, so every ring can be dragged. No block change.
 
 14. **A ring's name should read as a name.** A list like "its upper edge, the body's bottom just inside it" places each ring but gives a builder no name to carry. Writing each as part then edge, the same way every spun profile does, gives the outline points their ids. Goes to: the spun profile recipe, Which fields it reads, beside `rings`.
+
+## Revision from the second probe, 2026-12-06
+
+From the second probe (`field-guide/probes/paint-can/report.md`, its findings and suggestions 1 to 5) and the spec manager's list, with the owner's go-ahead on 2026-12-06. Draft 0.5. Suggestion 6 went to the shared lists as an agreed rule: small objects are built at 12 sides, and going up skips a step that would pass the top.
+
+| Change | What the spec now says |
+|---|---|
+| Lid groove depth (finding 1) | `{anchor: 6}`, no range. The groove is printed on a lid in place, and the opened can has no lid, so a slider would change nothing on the can. The anchor stays for a lid the scene lays apart; the prose says why |
+| Label margin (guess 15) | A new size, `{ratio: 0.036, of: diameter}`: a plated can's paper label stops this far short of each seam, 6 mm on the gallon (the probe's guess), about 4 mm on the quart. A share, so small cans keep a margin in step. Unchecked |
+| Bail drop (guess 9) | Measured from the ears' middle, where the wire hooks, down to the wire's middle line at the bail's lowest point, as the probe built it |
+| The bail's straight middle (guess 9) | The grip length, with or without the grip, as the probe built it |
+| The ears (guess 7) | Flat edges top and bottom, so the top lies flat against the top seam; corners front and back; the wire hooks through the middle. Unchecked |
+| Tints (finding 2) | `label background: blue or red or white`, blue first. White label, white paint and bare tin were all near one tone; blue stands apart from both. Paint stays white, the commonest house paint |
+| Ring ids | Kept: the probes' ids (`bottom seam bottom` to `top seam top`) follow the names one to one |
+
+The block is 68 lines.
+
+15. **A size with nothing to show needs no range.** The groove depth had one, but no model of the can shows it. A range is for a change someone can see. Goes to: the template's sizes rule, as a note.
+16. **Default tints must stand apart from the bare material and from each other.** White on white on tin made a can that read as one tone. Goes to: the template's Tints rule.

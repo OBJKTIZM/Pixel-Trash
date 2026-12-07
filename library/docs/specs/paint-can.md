@@ -1,7 +1,7 @@
 ---
 format: 7
 name: Paint can
-status: draft 0.4, 2026-12-06
+status: draft 0.5, 2026-12-06
 reference: paint-can-reference.md
 also called: [paint tin, gallon can, quart can, friction lid can, tin of paint]
 group: Containers
@@ -26,19 +26,20 @@ shape:
     lid diameter:      {ratio: 0.935, of: diameter}
     opening diameter:  {ratio: 0.84, of: diameter}
     lid below seam:    {anchor: 2, range: [0, 4]}
-    lid groove depth:  {anchor: 6, range: [4, 8]}          # how far the lid's groove plugs down into the opening
+    lid groove depth:  {anchor: 6}                         # how far the lid's groove plugs down; no range, since only a lid off the can shows it
     ear width:         {ratio: 0.13, range: [0.11, 0.18], of: diameter}
     ear height:        {ratio: 0.11, range: [0.09, 0.14], of: diameter}
     ear depth:         {ratio: 0.036, range: [0.024, 0.048], of: diameter}   # out from the body wall, so always past the seams
     bail wire:         {anchor: 3, range: [2, 4]}
-    bail drop:         {ratio: 0.5, of: diameter}           # how far below the ears the bail's middle rests
-    grip length:       {ratio: 0.45, range: [0.36, 0.55], of: diameter}
+    bail drop:         {ratio: 0.5, of: diameter}           # from the ears' middle, where the wire hooks, down to the wire's middle line at the bail's lowest point
+    grip length:       {ratio: 0.45, range: [0.36, 0.55], of: diameter}   # also the bail's straight middle, with or without the grip
     grip diameter:     {ratio: 0.113, range: [0.09, 0.15], of: diameter}
+    label margin:      {ratio: 0.036, of: diameter}         # how far a plated can's paper label stops short of each seam
   loose parts:
     - lid, pressed into the ring's channel at the top, its groove printed just inside its edge; gone when opened
     - bail, a wire hooked through the two ears, bent to follow the can, lying down across the front of the body
   fixed details:
-    - ears, two six-sided plates, on the left and right sides, their tops touching the top seam
+    - ears, two six-sided plates, on the left and right sides, their tops touching the top seam, flat edges top and bottom, corners to the front and back
     - top seam, a rolled ring at the top of the body, its top a flat ring as wide as the seam stands out
     - bottom seam, a rolled ring at the bottom of the body, the flat bottom level with its lower edge
     - band, the flat ring between the top seam and the lid's edge, level with the lid's top
@@ -59,7 +60,7 @@ switches:
 
 damage: [dented, crushed from the side, crushed end-on, shot]
 tints:
-  label background: white   # a paper label between the seams on plated, stopping short of each; the print up to the seams on painted
+  label background: blue or red or white   # a paper label between the seams on plated, short of each by the label margin; the print up to the seams on painted
   paint: white              # the paint left and the drips
 labels: true
 
@@ -90,9 +91,11 @@ Every size on the can is a share of the diameter, except the seam height, the li
 
 Opened, the opening shows the band's inner edge, and the inside wall drops straight from the opening's edge to the floor, at the bottom seam's height or the paint left. The ledge under the band, out to the body wall, is hidden and left out.
 
-The ears sit at the left and right, so the bail swings front to back across the lid. At rest it lies down across the front, as cans sit on a shelf: it runs down from each ear following the can's side, and its middle rests on the body. In front it shows; behind, it doesn't.
+The ears sit at the left and right, so the bail swings front to back across the lid. At rest it lies down across the front, as cans sit on a shelf: it runs down from each ear following the can's side, and its middle rests on the body. Its middle runs straight for the grip length, the grip's tube when the grip is on, bare wire when it isn't. In front it shows; behind, it doesn't. Each ear is a six-sided plate standing out from the wall, with flat edges at its top and bottom, so its top lies flat against the top seam, and a corner pointing to the front and one to the back; the wire hooks through its middle.
 
-The finish pick decides how the steel ages. Plated is bare tinplate with a paper label; it stays bright until scratched, then rusts there and at the seams. Painted is printed all over the body; it chips and fades as paint does. On both, the lid and seams are bare tin. The shared lists' Finishes say how each ages.
+The finish pick decides how the steel ages. Plated is bare tinplate with a paper label; it stays bright until scratched, then rusts there and at the seams. Painted is printed all over the body; it chips and fades as paint does. On both, the lid and seams are bare tin. The shared lists' Finishes say how each ages. The label's default color is blue, so the label stands apart from the bare tin and from the white paint left inside; white is a choice, not the default.
+
+The lid's groove depth has no range. The groove is printed on a lid in place, and the lid is gone when the can is opened, so only a lid lying apart, placed by the scene, shows how deep it plugs.
 
 Height is a share of the diameter, because every standard size is nearly as tall as wide. The share's range covers the squatter and taller cans makers sell.
 
@@ -114,4 +117,4 @@ Hero angle. At the default tilt of 30, the rim hides the inside of an opened can
 
 ## Open
 
-Pint and half pint sizes: no source could be opened, so the diameter's range covers them for now. Whether the taller gallon of the 2020s is worth a variant. Plastic paint cans: a variant or their own object. Whether a bail standing up is a state. Unchecked estimates: the seam width and height, the lid below the seam and its groove, the opening, the ears, the bail wire, drop and grip, the quart, and the era's start.
+Pint and half pint sizes: no source could be opened, so the diameter's range covers them for now. Whether the taller gallon of the 2020s is worth a variant. Plastic paint cans: a variant or their own object. Whether a bail standing up is a state. Unchecked estimates: the seam width and height, the lid below the seam and its groove, the opening, the ears and which way they point, the bail wire, drop and grip, the label margin, the label's colors, the quart, and the era's start.
