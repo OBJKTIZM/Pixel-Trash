@@ -46,16 +46,18 @@ How they connect:
 
 How to write a spec is in the [template](specs/template.md) and the [spec playbook](specs/README.md). The rules below hold for every object, so specs don't repeat them.
 
-- **Axes.** Meters, Y up, pivot at the center of the base, front facing +Z. A round object's front is the middle of its label or its main feature, like a can's opening. An object with no label or main feature faces a long side to +Z. An object that is pushed, pulled or sat on faces the way it is used: a cart or a hand truck its direction of travel, a chair where you sit down.
-- **At rest.** Pivot and outline are measured with the object closed and at rest: a hanging handle, an open door or a loose part doesn't move them. An object that overhangs its feet, like a chair's back, takes its pivot from the middle of what touches the ground.
+- **Axes.** Meters, Y up, pivot at the center of the base, front facing +Z. A round object's front is the middle of its label or its main feature, like a can's opening. An object with no label or main feature faces a long side to +Z. An object that is pushed, pulled or sat on faces the way it is used: a cart or a hand truck its direction of travel, a chair where you sit down. Left and right are as you face the object's front, unless the spec says whose, like the sitter's right. *(proposed)*
+- **At rest.** Pivot and outline are measured with the object closed and at rest: a hanging handle, an open door or a loose part doesn't move them. Handles and necks lying loose at rest, like a bag's, stay out of the outline. An object that overhangs its feet, like a chair's back, takes its pivot from the middle of what touches the ground. A hanging state pivots at the point it hangs from, and keeps the size class of the object's first state.
 - **What goes where.** Outline in the mesh, small bumps in the normal map, print in the color texture. Tiny or hidden parts are left out. An opening nobody can see into, like a can's, is printed on the texture, not cut.
 - **Reading distance.** Each size class's judging distance and the default hero angle are in the [shared lists](shared-lists.md#size-classes). At 10 m only the main color and outline read. A brand name needs letters about 25 mm tall to read at 2 m. *(proposed)*
 - **Wire mesh**, grilles, netting and woven webbing are a see-through cutout texture on flat panels, seen from both sides, not modeled wire.
 - **Labels facing up**, like a bottle cap's, have no front: the label reads upright from the hero angle.
 - **Editable outline.** To make more of a shape draggable on the model (part 6), the spec gives that point a size. *(proposed)*
-- **Not in a spec.** A pose, like a cart on its side or a chair tipped over, is the scene builder's: it turns the model, and specs don't list it. *(proposed)* Contents that pour, like sand, belong to the damaged model; contents that are library objects are the pile builder's. *(proposed)* Contents that set hard, like dried paint in an opened can, are a pick.
+- **Not in a spec.** A pose, like a cart on its side or a chair tipped over, is the scene builder's: it only turns the model, and specs don't list it. *(proposed)* Anything that changes shape is a state or damage. Moving things, like a bag blowing, are in no spec. Contents that pour, like sand, belong to the damaged model; contents that are library objects are the pile builder's. *(proposed)* Contents that set hard, like dried paint in an opened can, are a pick.
 - *(open)* Which fields are required, and how many looks one object may have.
 - *(open)* Whether labels become their own axis, apart from looks. For now a different label is a look ([words.md](../../docs/words.md)).
+- *(open)* How variants on two axes combine, like a drum's size and its open head.
+- *(open)* How an object made from another builds on its spec, like the burn barrel on the oil drum.
 
 ### 4. Shared lists
 - *(proposed)* Materials, eras, sizes, damage, looks, places. Labels and fictional brands get their own database.
@@ -65,11 +67,13 @@ How to write a spec is in the [template](specs/template.md) and the [spec playbo
 - *(open)* The values, all working guesses so far. Looks and places are not written yet.
 
 ### 5. Recipes
-- Five recipe pages: the [spun profile](recipes/spun-profile.md), [soft lump](recipes/soft-lump.md), [panel box](recipes/panel-box.md), [tube frame](recipes/tube-frame.md) and [folded sheet](recipes/folded-sheet.md) *(proposed, until a second object uses it)*. A spec names its recipe in the shared lists' [words](shared-lists.md#recipes).
+- Six recipe pages: the [spun profile](recipes/spun-profile.md), [soft lump](recipes/soft-lump.md), [panel box](recipes/panel-box.md), [tube frame](recipes/tube-frame.md), [folded sheet](recipes/folded-sheet.md) and [boards](recipes/boards.md), the last two *(proposed, until a second object uses each)*. A spec names its recipe in the shared lists' [words](shared-lists.md#recipes).
 - A recipe holds the defaults every spec would otherwise guess, like how far a curve bulges between two rings, and a spec overrides them only when it must.
 - Designs that differ only between makers, like can lids, are a choice inside the recipe, described on its page.
+- A recipe may borrow another recipe's steps, for one detail, like a paint can's wire bail swept as a tube, or for whole named pieces, like an office chair's cushions borrowing the panel box's box and edge rounds. The recipe line keeps the recipe that lays the object out. A borrowed piece names the steps it borrows in its layout line, and its build facts go in the block. No new field for this until a third spec needs one.
 - *(open)* How a prompt is assembled from a spec.
 - *(open)* How a generator picks a version inside the ranges.
+- *(open)* A padded slab recipe for upholstered pieces, to test with the couch.
 
 ### 6. Presentation
 - *(proposed)* Explored alongside every other level, since seeing the data will shape it.
@@ -91,10 +95,10 @@ How to write a spec is in the [template](specs/template.md) and the [spec playbo
   - **Until model files exist:** the probes build each model in the page, and no model files are saved yet. Until they are, thumbnails are rendered from the probe's build, kept in `library/browser/thumbs/` under the same names, and made again when the probe's build or the spec changes. They move beside the models once model files exist.
 - **Texture fields, first version** *(proposed)*. The least a spec says for the texture panel to show an object's look. The full look spec comes later. Every model has the same three textures: color, a normal map for small bumps, and one map for how shiny and how metal each spot is. Their size comes from the size class. The panel shows:
   - **Regions:** the spots of the texture sheet, named like the parts on them (as in the builder notes), from the recipe page's texture layout step. A spec writes nothing for these.
-  - **Tints:** each zone that takes a color, with its usual colors to pick from, default first, like `body: white or harvest gold or avocado`. The spec's `tints` take the same form as picks.
+  - **Tints:** each zone in the spec's `tints`, with its colors to pick from.
   - **Label slots:** each label the spec names (see [Labels](shared-lists.md#labels)), with its print area worked out in mm from its band and degrees, so an image can be fitted.
   - **Finish:** the finish pick, where the spec has one.
-  - **Wear:** one slider from new to ruined. How it looks comes from each material's and finish's "ages by" in the shared lists, and where it sits follows the wear rule in the builder notes. A spec writes nothing for it unless its object wears differently.
+  - **Wear:** one slider from new to ruined. How it looks comes from each material's and finish's "ages by" in the shared lists, and where it sits follows the wear rule in the builder notes.
   Looks, the named sets of these settings like rusty or faded, are still to write in the shared lists.
 - **Outline editing.** Some points of a shape can be dragged on the model itself: a spun profile's rings and a tube frame's bends and ends *(proposed)*, and a panel box's row and column lines. Which points a recipe has, and how far the curve between two points can be dragged, are on its recipe page.
   - A point can move only where a size in the spec moves it. Dragging changes that size, or its share, and stops at the ends of its range, so an edited outline is always one the spec allows; a point that moves both ways, like a ring's width and height, changes two sizes. A point no size moves stays put. *(proposed)*

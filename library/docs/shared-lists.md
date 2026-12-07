@@ -17,7 +17,7 @@ How each material breaks and ages. A spec names its materials, and these come wi
 | Cardboard | Folds, tears, sags when wet | Darkens, swells, stains | No | Yes | Briefly |
 | Paper | Crumples, tears | Yellows, curls, goes soft | No | Yes | Briefly |
 | Hard plastic | Cracks, snaps, crushes | Fades, chalks, goes brittle | No | Melts | Often |
-| Plastic film | Crumples, stretches, tears | Fades, clouds, holds dirt | No | Melts | Yes |
+| Plastic film | Crumples, stretches, tears | Fades, clouds, holds dirt, goes brittle in sun | No | Melts | Yes |
 | Glass | Cracks, shatters into shards | Frosts, takes a dirt film | No | No | No |
 | Wood | Splits, splinters, snaps | Grays, cracks, rots, grows moss | No | Yes | Yes |
 | Fabric | Tears, frays | Fades, stains, mildews | No | Yes | Until soaked |
@@ -26,6 +26,8 @@ How each material breaks and ages. A spec names its materials, and these come wi
 | Woven plastic | Frays at cut edges, tears along the weave, splits at seams | Fades, goes brittle in sun, shreds into threads | No | Melts | Some |
 | Cork | Crumbles, splits along its length | Darkens, dries, crumbles at the edges | No | Yes | Yes |
 | Wax | Cracks and chips off in flakes | Dulls, crazes, holds dust | No | Melts | Yes |
+| Foam | Crumbles, tears | Yellows, then browns and goes powdery | No | Yes | Yes |
+| Vinyl | Splits, cracks, peels from its cloth backing | Fades, goes sticky then brittle, cracks in a web, flakes off in patches | No | Melts | Some |
 
 ## Size classes
 
@@ -82,12 +84,13 @@ The fixed words for a spec's `recipe` line, `{name: <recipe>, <choice>: <word>}`
 
 | Recipe | Choice | Words |
 |---|---|---|
-| spun profile | top | lid below a rim, crown finish, plug lid in a ring, closed top on an open shell |
+| spun profile | top | lid below a rim, crown finish, plug lid in a ring, closed top on an open shell, hole through the middle, lid under a clamp ring |
 | soft lump | rests | standing, lying |
 | panel box | joins | none, raised slab, side by side, on legs |
 | tube frame | panels | see-through, solid, both, none |
 | tube frame | rolls on | casters, wheels, both, nothing |
 | folded sheet | style | regular slotted, half slotted, telescope, tray, mailer, tuck end, gable top, brick, square bottom bag |
+| boards | nailed to | stringers, blocks |
 
 A choice takes one word, or a list of them where several hold at once, like an early range's `joins: [side by side, on legs]`.
 
@@ -97,7 +100,7 @@ The same steel ages differently by its finish. When an object comes with more th
 
 | Finish | Ages by |
 |---|---|
-| Painted | Paint chips and fades; rust starts at the chips and edges |
+| Painted | Paint chips and fades; rust starts at the chips and edges. On wood it peels and flakes instead |
 | Plated | Chrome, zinc or tin stays bright until it chips; rust starts there and at welds |
 | Stainless | Dulls and spots; hardly rusts |
 | Enameled | Glassy and hard, hardly fades; chips at edges and knocks, and rust starts in the chips |
@@ -111,9 +114,9 @@ Details described once and placed on many objects. A spec names them in its loos
 | Detail | Designs |
 |---|---|
 | Handle | Latch (to about 1960), bar, full-length pull, recessed grip. A bar or pull is a share of the door it sits on, never longer; default 25 mm thick, standing 50 mm off |
-| Caster | A small wheel in a fork, swiveling or fixed, 100 to 152 mm. Default 127 mm; the fork's top sits about 1.3 wheel diameters off the ground. Its top plate is no wider than its fork |
+| Caster | Swiveling or fixed. Single wheel: in a fork, 100 to 152 mm, default 127 mm; the fork's top sits about 1.3 wheel diameters off the ground, and its top plate is no wider than the fork. Twin wheel: 50 to 65 mm, default 50 mm; two touching wheels, each a quarter of its diameter wide, under a hood that is half a round, 2 mm clear of them, on a stem hidden in its socket *(proposed)*; its top sits about 1.2 diameters off the ground |
 | Wheel | A tire on a hub, on an axle; pneumatic or solid; 150 to 410 mm. Default 254 mm; the hub is about 40% of the diameter. A pneumatic tire is round in section with a valve; a solid one is squarer and narrower |
-| Knob | A round or fluted grip on a short shaft, 30 to 65 mm. Default 40 mm, about half as deep as wide |
+| Knob | A round or fluted grip on a short shaft, 30 to 65 mm. Default 40 mm, about half as deep as wide, built at 8 sides *(proposed)* |
 
 Details only appliances use, like the door gasket, toe grille, condenser coil, burner, door window and oven rack, are on the [panel box](recipes/panel-box.md) page.
 
@@ -121,12 +124,13 @@ Default sizes are unchecked, from general knowledge. A spec gives its own size o
 
 ## Labels
 
-A label is print that names or sells the object: a paper or film label, a sticker, a stamp, or ink printed straight on. *(proposed)*
+A label is print that names or sells the object: a paper or film label, a sticker, a stamp, or ink printed straight on. *(proposed)* Raised or molded lettering, like a tire's, is relief in the normal map, not a label.
 
 - **On anything opaque,** a label is only print in the color texture. It adds no faces. Peeling or torn labels go in the texture and normal map. *(proposed)*
 - **On glass,** a label is made from the glass's own outer faces, which take the opaque material, so nothing sits on top of the glass. How is on the [spun profile](recipes/spun-profile.md) page.
-- **Where it lies.** Only where paper can: on a straight body or a cone, never across a ring where the outline bends, like a shoulder. *(proposed)*
-- **What a spec writes.** Each label is a fixed detail phrase saying where it sits: its band as shares of the height or of the part it's on, and how far round in degrees, 360 for a wrap, like `body label, from 0.2 to 0.6 of the height, 220 degrees round`.
+- **Where it lies.** Paper, print or stencil, wherever a flat sheet could lie: on a straight body or a cone, never across a ring where the outline bends, like a shoulder. *(proposed)*
+- **What a spec writes.** Each label is a fixed detail phrase saying where it sits: its band as shares of the height or of the part it's on, and how far round in degrees, 360 for a wrap, like `body label, from 0.2 to 0.6 of the height, 220 degrees round`. On a flat face, its place is shares of the face's width and height, with no degrees round; on a face lying flat, like a lid, the shares run across and back from the front edge. *(proposed)* On a soft bag, that face is the flat bag's, before it is filled.
+- **One ink.** A label printed in one ink takes a `print` tint zone for its color.
 
 ## Colors by era
 
@@ -141,21 +145,24 @@ Painted appliances take their era's colors as tints. Unchecked, from general kno
 
 Names specs pick from, so the same damage has the same name everywhere. The material decides how it looks.
 
-The table says how far each one goes, so builds don't guess. Damage has to read as damage from the hero angle: a sharp kink or a torn edge reads, while a smooth, even bend looks like a design. A spec gives its own numbers only when its object differs, and says which part takes the damage when there is a choice. A piece that comes off is left out of the model; where it falls is the scene builder's. *Guess* marks numbers no probe has built yet.
+The table says how far each one goes, so builds don't guess. Damage has to read as damage from the hero angle: a sharp kink or a torn edge reads, while a smooth, even bend looks like a design. A spec lists a damage only if it changes how the object reads from there. *(proposed)* A spec gives its own numbers only when its object differs, and says which part takes the damage when there is a choice, and what goes with a piece that comes away, like a lid's flaps when it tears off. *(proposed)* A piece that comes off is left out of the model; where it falls is the scene builder's. *Guess* marks numbers no probe has built yet.
 
 | Damage | How far it goes |
 |---|---|
-| Dented | One to three dents, each about a fifth of the face across, pressed in about a tenth of that. *Guess* |
+| Dented | One to three dents, each about a fifth of the face across (on a round body, of its diameter), pressed in about a tenth of that. On a big plain face, like a drum's side, about three times deeper, and darkened inside. *Guess* |
 | Chipped | A lip or corner knocked off, up to a third of its ring or edge, with a flat break across the material's thickness |
 | Crushed from the side | The middle squeezed to 40 to 60% across, bulging 15 to 20% the other way, with extra rings to bend; seams and rims stay stiff |
 | Crushed end-on | The height down to about half, the wall folded into two or three rings of creases. *Guess* |
 | Flattened | Down to about a fifth of the height, about 1.3 times as wide; a neck or handle lies out to one side |
 | Sagged | The top bows in by about 8% of its width, the sides belly out by about 4% |
-| Bent | One sharp kink in one part, about 30°, where it shows from the hero angle and isn't edge-on to it; not both sides of a frame together |
+| Bent | One sharp kink in one part, about 30°, where it shows from the hero angle and isn't edge-on to it; not both sides of a frame together. A kink that would read as a pose, like a back leaning back, turns partly sideways. *(proposed)* |
 | Torn | Holes with ragged edges, a few pieces hanging by one end; on mesh or webbing, a few straps gone and some hanging |
 | Cracked | One to three cracks in the texture and normal map, running from an edge; the outline is whole |
 | Shattered | Glass only: the top or a side gone to the break, jagged, with a few shards in the model |
-| Snapped | A part broken off at its join or one hinge, hanging or gone; the break face is flat across |
+| Snapped | A part broken off at its join or one hinge, hanging or gone; the break face is flat across, but wood breaks jagged along its grain |
 | Shot | A few round holes, dented in on the way in; on steel, torn out on the far side. *Guess* |
 | Melted | Down to under half the height, the base spreading into an uneven skirt. Thin film gets a few holes with beaded edges; a sack of something that holds its shape, like sand, sinks only a little. *(proposed)* |
-| Deflated | One tire: the rim drops about 20 mm, the tire's bottom goes flat and about 60% wider; the object stays upright |
+| Burned | Fire; Melted is for plastic that softens and droops. Charred black in the texture. Thin parts burn through in places and some are gone, edges eaten in by up to a third of their width; thick parts keep their outline. Wood chars and cracks, plastic slumps, and rubber, fabric and foam burn away, sometimes a whole material, like a tire's rubber; what can't burn, like a frame or a tire's bead wires and belt mesh, stays, blackened, in its own material. *Guess* |
+| Rusted through | Steel only: holes where rust ate through, their edges ragged and brown; the outline stays whole. *Guess* |
+| Shredded | Plastic film rotted by sun, gone to strips and holes. *Guess* |
+| Deflated | One tire on a rim, since a loose tire holds no air: the rim drops about 20 mm, the tire's bottom goes flat and about 60% wider; the object stays upright |

@@ -358,10 +358,11 @@ def check(path, lists, groups):
                     names = {x.split(",")[0].strip().lower()
                              for x in spec.shape.loose_parts + spec.shape.fixed_details + spec.switches}
                     by_lower = {k.lower(): k for k in sizes}
+                    dropped = {by_lower[x.strip().lower()] for x in val if x.strip().lower() in by_lower}
                     for x in val:
                         size = by_lower.get(x.strip().lower())
                         if size:   # a variant can drop a size it doesn't have (format 6)
-                            leaning = [n for n, s in sizes.items() if n != size and (s.of == size or size in (s.range or []))]
+                            leaning = [n for n, s in sizes.items() if n not in dropped and (s.of == size or size in (s.range or []))]   # sizes dropped together don't count
                             if leaning:
                                 problems.append(f"variant '{vname}': without '{x}', but {', '.join(leaning)} depends on it")
                             vsizes.pop(size, None)
@@ -413,6 +414,8 @@ def check(path, lists, groups):
                 problems.append(f"variant '{vname}': {key} {val:g} is the object's own anchor; leave it out")
             merged[key] = val
         for key in v:
+            if key in vsizes:   # a size the variant wrote out was checked against its own range above
+                continue
             s = sizes.get(key)
             if s and s.range and key in merged and s.ratio is not None:   # a share's range is in shares of its parent
                 parent = merged.get(s.of)

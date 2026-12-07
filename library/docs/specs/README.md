@@ -13,25 +13,25 @@ If the session that started you says to use manager mode, follow [manager.md](ma
 Read, in this order:
 
 1. [goals.md](../goals.md): the purpose, and the Next step.
-2. [map.md](../map.md), part 3: the rules for every object.
+2. [map.md](../map.md), part 3 only: the rules for every object.
 3. [words.md](../../../docs/words.md): use one word for one thing.
-4. [catalog.md](../catalog.md): what's in the library and the sorting rules, which can decide whether something is one object.
+4. [catalog.md](../catalog.md), the [sorting rules](../catalog.md#sorting-rules) only: they can decide whether something is one object.
 5. The [template](template.md), including its rules.
 6. The [shared lists](../shared-lists.md).
 7. The object's recipe page in [recipes/](../recipes/spun-profile.md).
 8. The existing spec closest to the new object, and its reference file. For a complexity with no spec yet, read the one closest in material or recipe.
 
-[builder-notes.md](../builder-notes.md) is for the model builder, not for spec writers. What the owner has agreed, and when, is in [decisions.md](../decisions.md); you don't need to read it.
+[manager.md](manager.md) is for the manager and [builder-notes.md](../builder-notes.md) for the model builder, not for spec writers. What the owner has agreed, and when, is in [decisions.md](../decisions.md); you don't need to read it.
 
 Then run `git status`. "The docs" are `library/docs/` and `docs/words.md`. Uncommitted changes there are fine if they are finished work. If another session is still working on a file you need to edit, ask the owner first: one session edits the docs at a time. In manager mode, other spec sessions may be writing their own specs at the same time: leave their files alone.
 
 ## The steps
 
-1. **Place the object.** It must be in [objects.md](../objects.md); its group and category come from there. Use the gray test in [words.md](../../../docs/words.md): if it would only be a variant, range, tint or label of an existing spec, say so and stop. Name its complexity from the shared lists. Name its recipe, reusing one of the recipe pages in map part 5 if it fits. Needing a new recipe is a lesson, not a failure. For ideas, [card-sort.md](../card-sort.md) lists the Field Guide cards that inform specs.
+1. **Place the object.** It must be in [objects.md](../objects.md); its group and category come from there. Use the gray test in [words.md](../../../docs/words.md): if it would only be a variant, range, tint or label of an existing spec, say so and stop. Name its complexity from the shared lists. Name its recipe, reusing one of the recipe pages in map part 5 if it fits. Needing a new recipe is a lesson, not a failure: draft its page in the reference file, in the five parts the recipe pages use, and the manager moves it. For ideas, [card-sort.md](../card-sort.md) lists the Field Guide cards that inform specs.
 
 2. **Find real sizes.** Anchors and ranges follow the template's Sizes rule. A few good sources are enough: stop once the main sizes have anchors, and don't chase precision past 1 mm. A size nobody publishes can be an estimate, marked unchecked in the spec's Open list and in the reference file. Record where each size is measured (outside, inside, at the widest point). A size read only from a search summary, or whose measuring point is unclear, is unchecked. If a good source can't be opened, like a PDF, a page too large to fetch, or a site that refuses or times out, name it in the reference file as the best next source and move on. Don't open a refusing site another way, like in a browser. A maker's own size name with a vague measuring point counts as proposed, with how you read it written in the reference file. Source the default variant fully; one source each is enough for the others. If the outline itself has no published size, as with a soft bag, follow the template's rule for sizes that aren't the outline.
 
-3. **Write the spec.** Copy the block from the [template](template.md) into `<object>.md` and follow its rules. What its recipe page already says isn't repeated, including what a state carries, like where a box's tape goes *(proposed)*. Status is `draft 0.1, <date>`. Put every guess and undecided point in Open.
+3. **Write the spec.** Copy the block from the [template](template.md) into `<object>.md` and follow its rules. What its recipe page already says isn't repeated, including what a state carries, like where a box's tape goes *(proposed)*. Place words come from [places.md](../places.md). Status is `draft 0.1, <date>`. Put every guess and undecided point in Open.
 
 4. **Write the reference file**, `<object>-reference.md`: why this object, a sizes table (value, where measured, status, source), the sources, and **What writing this taught us**.
 

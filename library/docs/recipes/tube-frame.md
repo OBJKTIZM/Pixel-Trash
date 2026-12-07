@@ -34,10 +34,10 @@ It carries the [shopping cart](../specs/shopping-cart.md), the [hand truck](../s
    - **Wire** (the paint can's bail, a basket's rim), a round tube only thinner, also six sides. A wire under the [thin-part limit](../shared-lists.md#size-classes) goes in the see-through texture instead.
    - **Flat bar** (the hand truck's straps, a strip arm rest), a thin rectangle.
    - **Channel** (the aluminum hand truck's rails), drawn as a square tube, to save triangles. Its open side and groove go in the normal map. *(proposed)*
-3. **Joins and ends.** Where one tube meets another's side, it stops at the other's middle, overlapping; no hole is cut. Where two tubes cross, they overlap. A pivot, where folding parts turn, is two tubes side by side, touching. A bracket, like the hand truck's axle brackets, is a small flat bar. An open tube end is closed by a flat face with its dark hole printed, unless a grip or plug covers it.
+3. **Joins and ends.** Where one tube meets another's side, it stops at the other's middle, overlapping; no hole is cut. Where two tubes cross, they overlap. A pivot, where folding parts turn, is two tubes side by side, touching. A bracket, like the hand truck's axle brackets, is a small flat bar. A tab or bracket may bolt flat to a slab's side, like a loop arm's tab on a chair back. *(proposed)* An open tube end is closed by a flat face with its dark hole printed, unless a grip or plug covers it.
    - A weld is a bump in the normal map at most, and a pivot's rivet head is in the normal map too. *(proposed)*
 4. **Panels.** A see-through panel is one flat face, seen from both sides, with the wire, grille or woven straps in a see-through texture. It lies in the middle plane of the tubes round it, its edges just inside them. On a frame that folds, it lies on the face that ends up outside when folded instead, so two panels folding together never meet. A solid panel, like the nose plate, is a thin slab with its edges finished; a beveled edge, like the nose plate's front, takes one bevel.
-5. **Wheels and casters.** Both are [shared details](../shared-lists.md#shared-details), and both borrow the spun profile: the tire and hub are a short profile spun round the axle. A wheel sits on an axle, a thin rod at the height of its radius. A caster is a narrower wheel in a fork of two flat bars under a small top plate, bolted under the frame. A swiveling caster's wheel trails behind its stem; a fixed one sits right under it. On a still model a swiveling caster trails as if last pushed toward its object's front.
+5. **Wheels and casters.** Both are [shared details](../shared-lists.md#shared-details), and both borrow the spun profile: the tire and hub are a short profile spun round the axle. A wheel sits on an axle, a thin rod at the height of its radius. A caster is a narrower wheel in a fork of two flat bars under a small top plate, bolted under the frame; a twin-wheel caster is two wheels under one hood instead. *(proposed)* A swiveling caster's wheel trails behind its stem; a fixed one sits right under it. On a still model a swiveling caster trails as if last pushed toward its object's front.
    - Tread goes in the normal map. *(proposed)*
 6. **Moving parts.** A grip is a sleeve: a short, slightly thicker tube on the same path. A part that moves but stays on, like the cart's back gate, the child seat or the lawn chair's frames, is its own piece turning on a hinge line or pivot.
 7. **Texture layout.** See-through patterns get the top half of the sheet, since they need the most pixels to stay readable. Where the real spacing would draw a wire thinner than two pixels of the sheet, the pattern repeats across the panel instead of stretching. Tubes, unwrapped as long strips side by side, share the bottom half with solid panels, wheels and small parts. A label goes on a solid panel's spot.
@@ -51,13 +51,13 @@ Every number here is a working guess, and a spec overrides one only when it must
 
 | Default | Value | Status |
 |---|---|---|
-| Flat bar | As wide as the spec's tube, a fifth as thick | Built in a probe |
+| Flat bar | As wide as the spec's tube, a fifth as thick, but never thinner than its size class's thin-part limit | Built in a probe |
 | Channel | As wide and deep as the spec's tube | Built in a probe |
 | Solid panel thickness | A fifth of the tube | Built in a probe |
-| Bend | Curved round twice the tube's thickness, measured to the tube's middle; a right angle in three straight pieces, a shallower bend in fewer, never less than one | Built in a probe |
+| Bend | Curved round twice the tube's thickness, or a flat bar's own thickness, measured to the tube's middle; a right angle in three straight pieces, a shallower bend in fewer, never less than one | Built in a probe |
 | Grip sleeve | A fifth thicker than its tube, and 120 mm long from the tube's end, a hand's width with room to spare | Built in a probe |
 | Wire grid openings | About eight wires across | Built in a probe |
-| Tire section | A pneumatic tire rounds each shoulder over 0.35 of its width, leaving a flat tread band 0.3 of its width between; a solid tire takes one bevel of a tenth of its width | Built in a probe |
+| Tire section | The [spun profile](spun-profile.md#defaults)'s tire section | Built in a probe |
 | Caster | As wide as a quarter of its diameter; a top plate 0.7 of its diameter long, along the wheel; a swivel trail of a quarter of its diameter | Built in a probe |
 | Sides on wheels and casters | 12, the small class's count for parts their size | Built in a probe |
 | "Just" | About 5 mm, edge to edge. Agreed | Built in a probe |

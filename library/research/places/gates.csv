@@ -520,3 +520,4 @@ tire pile,drop,,"trash types 1-5 (2026-12-05): rule 5, a heap of other objects"
 cargo spill,drop,,"trash types 1-5 (2026-12-05): rule 5, a heap of other objects"
 grain spill,drop,,"trash types 1-5 (2026-12-05): rule 5, a spread, not a lump"
 rotten produce,drop,,trash types 1-5 (2026-12-05): rule 5 heap; rot is damage (rule 2)
+chemical drum,merge,oil drum,a steel one is the oil drum with another stencil (gray test; the owner agreed 2026-12-07)

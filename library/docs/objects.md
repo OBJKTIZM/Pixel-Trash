@@ -148,7 +148,7 @@ From 2026-12-04 the list grows from [places.md](places.md), and candidates are r
 
 ## 17. Containers
 
-- **Drums:** oil drum, plastic drum, wood barrel, water tank, gas cylinder, compressed air tank, chemical drum, keg, rain barrel, septic tank lid, intermediate bulk tank, burn barrel, heating oil tank, bathtub water bladder, waste oil tank
+- **Drums:** oil drum, plastic drum, wood barrel, water tank, gas cylinder, compressed air tank, keg, rain barrel, septic tank lid, intermediate bulk tank, burn barrel, heating oil tank, bathtub water bladder, waste oil tank
 - **Crates:** milk crate, bottle crate, wood crate, plastic tote, storage bin, five-gallon bucket, metal pail, produce crate, bread tray, wicker basket, parts bin, hamper
 - **Chemicals:** paint can, solvent can, motor oil bottle, antifreeze jug, bleach bottle, pesticide sprayer, caulk tube, glue bottle, grease tub, sharps container, oil drain pan, absorbent pad, body filler can, brake fluid bottle, grease cartridge, washer fluid jug
 - **Trash cans:** dumpster, metal trash can, plastic trash can, wheeled trash bin, recycling bin, wastebasket, step trash can, street litter bin, skip bin, trash can lid, compost bin, ash can
