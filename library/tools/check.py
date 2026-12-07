@@ -152,7 +152,7 @@ def outline_longest(sizes, merged):
     """The longest outline size, in mm: ratios worked out, sizes marked outline: false skipped."""
     values = dict(merged)
     values = {n: v for n, v in values.items() if not (n in sizes and sizes[n].unit == "degrees")}   # angles aren't lengths
-    pending = {n: s for n, s in sizes.items() if s.ratio is not None and s.unit != "degrees"}
+    pending = {n: s for n, s in sizes.items() if s.ratio is not None and s.unit != "degrees" and n not in merged}
     while pending:
         ready = {n: s for n, s in pending.items() if s.of in values}
         if not ready:
@@ -161,6 +161,28 @@ def outline_longest(sizes, merged):
             values[n] = s.ratio * values[s.of]
             del pending[n]
     return max((v for n, v in values.items() if not (n in sizes and sizes[n].outline is False)), default=0)
+
+
+def range_end_longest(sizes, merged, fixed, end):
+    """The longest outline with every size at its range's low (end 0) or high (end 1) end; sizes a variant fixed stay put."""
+    values, named, at_end = dict(merged), {}, {}
+    for n, s in sizes.items():
+        if n in fixed or not s.range or s.unit == "degrees":
+            at_end[n] = s
+            continue
+        x = s.range[end]
+        if s.ratio is not None and n not in merged:
+            at_end[n] = s.model_copy(update={"ratio": x}) if isinstance(x, (int, float)) else s
+        else:
+            at_end[n] = s
+            if isinstance(x, (int, float)):
+                values[n] = x
+            else:
+                named[n] = x
+    for n, x in named.items():   # a range end that names another size takes that size at the same end
+        if x in values:
+            values[n] = values[x]
+    return outline_longest(at_end, values)
 
 
 def size_class(longest_mm, classes):
@@ -435,6 +457,13 @@ def check(path, lists, groups):
         longest = outline_longest(vsizes, merged)
         if not longest:
             problems.append(f"variant '{vname}': no outline size to work out the size class from")
+        cls = size_class(longest, classes)
+        fixed = {k for k, val in v.items() if isinstance(val, (int, float))}
+        for end, word in ((0, "low"), (1, "high")):
+            far = range_end_longest(vsizes, merged, fixed, end)
+            if far and size_class(far, classes) != cls:
+                notes.append(f"~ {vname}: at the ranges' {word} ends it is {size_class(far, classes)} ({far:.0f} mm), not {cls}; "
+                             "ranges should keep it in one size class (see the template)")
         when = "" if not span else f", {span[0]} to {span[1] or 'now'}"
         notes.append(f"{vname}: {size_class(longest, classes)} ({longest:.0f} mm){when}")
 

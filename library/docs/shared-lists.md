@@ -15,6 +15,7 @@ How each material breaks and ages. A spec names its materials, and these come wi
 | Aluminum | Dents, crumples, tears with sharp edges | Dulls, gray bloom, pits; paint fades and scratches | No | No | Hollow and sealed, yes |
 | Steel | Dents and bends, holds its shape | Rust from seams, edges and scratches, streaks running down | Yes | No | No |
 | Cardboard | Folds, tears, sags when wet | Darkens, swells, stains | No | Yes | Briefly |
+| Coated board | Folds, creases, tears; doesn't swell or sag | Paperboard with a plastic coat, like a milk carton: the coat fades, scuffs and peels in patches; water soaks in only at raw edges, which darken and split | No | Yes | Yes |
 | Paper | Crumples, tears | Yellows, curls, goes soft | No | Yes | Briefly |
 | Hard plastic | Cracks, snaps, crushes | Fades, chalks, goes brittle | No | Melts | Often |
 | Plastic film | Crumples, stretches, tears | Fades, clouds, holds dirt, goes brittle in sun | No | Melts | Yes |
@@ -96,7 +97,7 @@ A choice takes one word, or a list of them where several hold at once, like an e
 
 ## Finishes
 
-The same steel ages differently by its finish. When an object comes with more than one, the spec names its finish as a pick.
+The same steel or film ages differently by its finish. When an object comes with more than one, the spec names its finish as a pick.
 
 | Finish | Ages by |
 |---|---|
@@ -104,6 +105,8 @@ The same steel ages differently by its finish. When an object comes with more th
 | Plated | Chrome, zinc or tin stays bright until it chips; rust starts there and at welds |
 | Stainless | Dulls and spots; hardly rusts |
 | Enameled | Glassy and hard, hardly fades; chips at edges and knocks, and rust starts in the chips |
+| Glossy | Printed film with sharp highlights; ages as its film does |
+| Matte | Printed film with soft highlights; ages as its film does |
 
 Powder coat ages like paint, so it counts as painted. So does steel printed all over, like a paint can or a bottle cap.
 
@@ -145,7 +148,7 @@ Painted appliances take their era's colors as tints. Unchecked, from general kno
 
 Names specs pick from, so the same damage has the same name everywhere. The material decides how it looks.
 
-The table says how far each one goes, so builds don't guess. Damage has to read as damage from the hero angle: a sharp kink or a torn edge reads, while a smooth, even bend looks like a design. A spec lists a damage only if it changes how the object reads from there. *(proposed)* A spec gives its own numbers only when its object differs, and says which part takes the damage when there is a choice, and what goes with a piece that comes away, like a lid's flaps when it tears off. *(proposed)* A piece that comes off is left out of the model; where it falls is the scene builder's. *Guess* marks numbers no probe has built yet.
+The table says how far each one goes, so builds don't guess. Damage has to read as damage from the hero angle: a sharp kink or a torn edge reads, while a smooth, even bend looks like a design. The hero angle sees the sides nearly edge-on, so a damage on a side face reaches round onto the front or top. *(proposed)* A spec lists a damage only if it changes how the object reads from there. *(proposed)* A spec gives its own numbers only when its object differs, and says which part takes the damage when there is a choice, and what goes with a piece that comes away, like a lid's flaps when it tears off. *(proposed)* A piece that comes off is left out of the model; where it falls is the scene builder's. *Guess* marks numbers no probe has built yet.
 
 | Damage | How far it goes |
 |---|---|

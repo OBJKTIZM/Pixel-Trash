@@ -51,7 +51,7 @@ How to write a spec is in the [template](specs/template.md) and the [spec playbo
 - **What goes where.** Outline in the mesh, small bumps in the normal map, print in the color texture. Tiny or hidden parts are left out. An opening nobody can see into, like a can's, is printed on the texture, not cut.
 - **Reading distance.** Each size class's judging distance and the default hero angle are in the [shared lists](shared-lists.md#size-classes). At 10 m only the main color and outline read. A brand name needs letters about 25 mm tall to read at 2 m. *(proposed)*
 - **Wire mesh**, grilles, netting and woven webbing are a see-through cutout texture on flat panels, seen from both sides, not modeled wire.
-- **Labels facing up**, like a bottle cap's, have no front: the label reads upright from the hero angle.
+- **Labels facing up**, like a bottle cap's, have no front: the label reads upright from the hero angle. A lying bag with its print facing up turns its long side to the front instead, as the [soft lump](recipes/soft-lump.md) says.
 - **Editable outline.** To make more of a shape draggable on the model (part 6), the spec gives that point a size. *(proposed)*
 - **Not in a spec.** A pose, like a cart on its side or a chair tipped over, is the scene builder's: it only turns the model, and specs don't list it. *(proposed)* Anything that changes shape is a state or damage. Moving things, like a bag blowing, are in no spec. Contents that pour, like sand, belong to the damaged model; contents that are library objects are the pile builder's. *(proposed)* Contents that set hard, like dried paint in an opened can, are a pick.
 - *(open)* Which fields are required, and how many looks one object may have.
