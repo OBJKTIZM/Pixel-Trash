@@ -1,7 +1,7 @@
 ---
 format: 7
 name: Milk carton
-status: draft 0.3, 2026-12-07
+status: draft 0.4, 2026-12-07
 reference: milk-carton-reference.md
 also called: [gable top carton, milk box, juice carton, cream carton, school milk carton, half gallon carton, quart carton]
 group: Packaging
@@ -19,7 +19,7 @@ shape:
   recipe: {name: folded sheet, style: gable top}
   sizes:                     # mm, outside
     width:         {anchor: 95, range: [57, 100]}                    # each wall; the body is square
-    height:        {anchor: 241, range: [width, 300]}                # the base to the fin's top
+    height:        {ratio: 2.54, range: [1.2, 3.0], of: width}       # the base to the fin's top
     roof height:   {ratio: 0.5, of: width}                           # the eaves to the ridge, under the fin
     fin height:    {ratio: 0.13, range: [0.1, 0.18], of: width}      # the ridge to the fin's top
     cap diameter:  {ratio: 0.33, range: [0.3, 0.36], of: width}      # with a screw cap
@@ -30,18 +30,22 @@ shape:
   fixed details:
     - fin, along the ridge from side to side
     - gable ends, the flat triangle on top of each side wall, from its eave corners to the ridge's end
-    - pull-out spout, only with a pull-out spout; opened, the right gable's top folded out to the tip, its two lower faces from halfway up the gable's sloped edges, its mouth from the ridge's end to the tip, printed dark; the roof panels stay put
+    - pull-out spout, only with a pull-out spout; opened, the right gable's folded-in part, its two lower faces meeting in a crease from the gable's middle, a quarter of the roof height up, to the tip
     - spout ring, only with a screw cap; a plastic neck square to the middle of the front roof panel, the cap diameter wide, in the cap's color; opened, its mouth printed dark across 0.7 of its width
     - bottom, folded flat; the front and back flaps, each half the width deep, meet in the middle over the side flaps
     - front label, on the front wall, from 0.1 to 0.9 across and from 0.15 to 0.9 of its height
 
 variants:                    # each one writes only what differs from the object
   half gallon: {}
-  quart:       {width: 70, height: 219}
-  1 litre:     {width: 70, height: 235}
+  quart:
+    width: {anchor: 70, range: [57, 85]}
+    height: {ratio: 3.13, range: [1.2, 3.5]}
+  1 litre:
+    width: {anchor: 70, range: [57, 85]}
+    height: {ratio: 3.36, range: [1.2, 3.5]}
   half pint:
     width: 70
-    height: 89
+    height: {ratio: 1.27, range: [1.2, 3.0]}
     without: [screw cap]
 each variant: [sealed, opened]
 
@@ -74,7 +78,7 @@ Both show from the hero angle at arm's length, 0.6 m, on every variant and at ev
 
 ## Shape
 
-The gable top style on the recipe page places every panel, the roof's folds, the fin and the spout. The body is square, so one width sets all four walls. The height runs from the width up to the small class's limit: real cartons run from the squat half pint to the tall litre, the low end keeps walls under the roof at every width, and the top keeps every carton small. The roof height is fixed where the gable's 45 degree scores meet the ridge's ends, so it takes no range.
+The gable top style on the recipe page places every panel, the roof's folds, the fin and the spout. The body is square, so one width sets all four walls. The height is a share of the width. Its low end keeps the walls well up under the roof, so even the squattest carton reads as a tube, not a box. Its top keeps the widest carton small. The quart and litre are taller for their width than the half gallon, so they take their own height share and a narrower width, which keeps them small too. The roof height is fixed where the gable's 45 degree scores meet the ridge's ends, so it takes no range.
 
 The board is about 0.4 mm thick, the recipe's thin sheet.
 
@@ -105,4 +109,4 @@ None. Every variant is small and takes its class's defaults.
 
 ## Open
 
-Unchecked: the board's thickness, the roof height (worked out from the gable's folds, not measured), the fin height, the cap diameter, the spout's reach and tip, the bottom flaps' depth, the screw cap's era, the litre's height, the half pint's height on a modern school carton, and the width range's ends. Torn's hole and crushed's depth are as the probe built them. A pint and a gallon carton wait for a source that gives their heights. Plastic-topped cartons with a flat top, for later.
+Unchecked: the board's thickness, the roof height (worked out from the gable's folds, not measured), the fin height, the cap diameter, the spout's reach, tip and crease, the bottom flaps' depth, the height shares' ends, the quart and litre's narrower width, the screw cap's era, the litre's height, the half pint's height on a modern school carton, and the width range's ends. Torn's hole and crushed's depth are as the probe built them. A pint and a gallon carton wait for a source that gives their heights. Plastic-topped cartons with a flat top, for later.

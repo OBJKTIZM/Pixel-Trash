@@ -136,3 +136,32 @@ Left to others: failure 1 and suggestions 4, 5, 10, 11, 12 and 13, and the tool 
 12. **A part on a sloped face needs its axis said.** The cap's top against the fin depends on whether it stands square to the roof panel or upright. The spec says square. Goes to: the recipe page's gable top spout ring default, "square to its roof panel".
 13. **A size that folds by a fixed angle takes no range.** The roof height can't move without the 45 degree scores moving, so a range there only built gables the folds can't make. Goes to: the template's Sizes, beside "a size no model shows takes no range": nor does a size a fold's angle fixes.
 14. **A damage on a side face hides from the hero angle.** The right gable is nearly edge-on at a 20 degree turn, so torn read only as a sliver until it reached the front roof panel. Goes to: the shared lists' Damage shapes, beside "damage has to read as damage from the hero angle": a damage on a side face reaches round onto the front or the top, since even the side the hero angle turns toward is seen nearly edge-on.
+
+## Revision to draft 0.4, 2026-12-07
+
+From the probe's quick check of draft 0.3 (`field-guide/probes/milk-carton/report.md`, "Quick check on draft 0.3") and the owner's yes to small fixes without another probe. No errors; 6 of 8 fixes held. The cap clears the fin at all 16 corners, the roof's scores meet the ridge's end, and flattened, crushed and the bottom built as written. Torn's layout check still fails, but only because of how the probe tool compares damage, not the spec.
+
+| Report item | Answer | Where |
+|---|---|---|
+| Still fails 3 and suggestion 3, the squat low end | The height is a share of the width again, from 1.2 to 3.0. At 1.2 the walls stand about half the width under the roof, near the real half pint's (about two thirds), where height = width left only 0.37. At 3.0 the widest carton is 300 mm, still small | Spec, sizes and Shape |
+| The quart and litre, taller than 3.0 of their width | Each takes its own height share (3.13 and 3.36, range 1.2 to 3.5) and a narrower width range, 57 to 85 mm, so at 85 mm and 3.5 they are 298 mm, still small. The half pint takes the share 1.27 with the object's own range, since a share written out doesn't keep the object's range | Spec, variants |
+| Still fails 2 and suggestions 1 and 2, the spout's crease and its name | The two lower faces meet in a crease from the gable's middle, a quarter of the roof height up, to the tip, as the probe built it. The phrase now uses the recipe page's words, "the right gable's folded-in part", and leaves the lower faces' start and the mouth to the recipe page, which says them | Spec, fixed details |
+| Suggestion 4, the texture's scale | Not in the spec. It is true of every folded sheet whose inside only a damage shows, so it belongs on the recipe page's step 6 or in the builder notes, with one home | Left to the spec manager |
+| Suggestion 5, the inside's color | Still the recipe's (step 5), as in draft 0.3 | Left to the spec manager |
+
+**Sizes changed in this revision**, all proposed, worked out from the variants' own heights:
+
+| Size | Value | Where measured | Status | Source |
+|---|---|---|---|---|
+| Height | 2.54 of the width (241 mm on the half gallon), 1.2 to 3.0 | Outside, base to fin top | proposed | Worked out from A; ends from the probe's squat reading and the small class's 300 mm |
+| Quart height | 3.13 of the width (219 mm), 1.2 to 3.5 | Outside, base to fin top | proposed | A |
+| Litre height | 3.36 of the width (235 mm), 1.2 to 3.5 | Outside, base to fin top | unchecked, estimate | As in the sizes table above |
+| Half pint height | 1.27 of the width (89 mm), 1.2 to 3.0 | Outside, base to fin top | proposed | A |
+| Quart and litre width range | 57 to 85 mm | Outside, each wall | unchecked | Keeps them small at the top of their height share |
+| Spout crease | From the gable's middle, a quarter of the roof height up, to the tip | Opened, right gable | unchecked | As the probe built it |
+
+**What the revision taught us** (proposed; the manager moves them):
+
+15. **A height and a width that both slide can't hold a ratio's floor and a class's ceiling at once in mm.** In mm, the height's low end can only name the width (1.0 of it), which read squat, and its top can only be one number. A share of the width holds both ends, and variants taller for their width than the object's top narrow their own width. Goes to: the template's Sizes, beside "where two sizes still can't reach their ends together, write one as a share of the other": a variant whose share passes the object's top gives its own share and a narrower range on the size it is a share of.
+16. **The `~` check treats a variant's plain mm as fixed.** The half pint writes `width: 70`, so the check doesn't slide it, though the template says the object's width range still holds on it. Here it doesn't matter: the half pint's share tops out at 3.0, so even at 100 mm it is 300 mm. But a variant could pass the check and still leave its class at a corner. Goes to: `tools/check.py`, if the manager agrees a plain mm keeps the object's range.
+17. **A spout's crease is the point that turns one face into two.** "From halfway up the sloped edges to the tip" placed both lower faces in one plane. Every folded-out spout needs where its crease meets the panel it folds from. Goes to: the folded sheet page, gable top, Opened, and its Defaults row: "the crease from the gable's middle, a quarter of the roof height up, to the tip".

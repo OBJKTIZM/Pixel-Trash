@@ -1,6 +1,6 @@
 # Chip bag: reference
 
-Sources and reasons for [chip-bag.md](chip-bag.md). Draft 0.1, 2026-12-07, written in manager mode; drafts 0.2 and 0.3 the same day, below.
+Sources and reasons for [chip-bag.md](chip-bag.md). Draft 0.1, 2026-12-07, written in manager mode; drafts 0.2 to 0.4 the same day, below.
 
 ## Why this object
 
@@ -160,3 +160,37 @@ All fit. The snack bag keeps 5.2 mm sealed and 6.9 opened; the large bag, 180 to
 26. **Two faces back to back need a gap.** The probe set them 0.4 mm apart on one material drawn from both sides. Proposed for the builder notes, Thin film.
 27. **A variant can keep its object in one class with ranges of its own.** The large bag's own flat width and length share keep it under 300 mm while the snack bag's ranges stay wide. Reference only: the template already lets a variant give its own range.
 28. **Melted shrink film needs signs, not just a size.** Shrunk alone reads as a smaller bag; puckers, a curled beaded rim, darkened print and lost gloss make it read melted. Proposed for the shared lists, Melted, with lesson 11, if a second shrink-film object follows.
+
+## Revision 0.4, 2026-12-07: the quick check
+
+Draft 0.4. From the quick check of draft 0.3 (`field-guide/probes/chip-bag/report.md`, "Quick check on draft 0.3"): no errors, and the lip fix reads plainly. The sealed film covered every corner by only 0.57 mm, and the opened bag's girth ran 0.4 to 0.7 mm short. The owner agreed small fixes without another probe, from the report's spec additions 1 to 8.
+
+| Addition | What the spec now says |
+|---|---|
+| 1. "The last fifth" of what | The last fifth of the body's length before each seal, measured seal line to seal line, as the probe built it |
+| 2. Only a gentle fall fits at the worst corner | The fall is gentle, close to straight, never rounder than a parabola, and the filled length drops from 0.9 to 0.88 of the flat length. The worst corner now keeps 3.0 mm with the probe's fall and 1.7 mm with a parabola (table below). Raising the flat length's floor to 1.4 was the other way, but it kept only 1.4 mm with the probe's fall and 0.1 mm with a parabola, and the 60 g bag's 1.37 would fall outside |
+| 3. The opened girth | The opened width drops from 0.94 to 0.93 of the flat width: about 0.02 of the flat width less girth to cover, about 2 mm spare on the snack bag against the probe's −0.4 |
+| 4. The lip above the opened height | The top seal angle runs 130 to 160 degrees, anchor 135. At the variants' own seal heights the tip stays under the opened height even at 130 (0.1 and 0.7 mm under). With the tallest seals (0.08) it still stands up to about 6 mm above at 130, so the Shape line says so: the opened height measures the body. Keeping the tip under everywhere would need about 150 degrees as the floor, which loses the half-open lip |
+| 5. Where the upper lip's root sits | About 0.6 of the opened height up and as far back toward −X from the lower lip's root, so the mouth faces halfway between up and +X, the top's last stretch running straight up to it: the probe's guess 22 |
+| 6. State and damage outlines | One line: the opened and flattened bags are longer than the sealed one and keep its size class, as the template says for a state |
+| 7. Torn's tongues | The probe's counts (three over the top and two at the side opened, two on the wad), each about a quarter of the flat width long, a third of that wide at its root and half as wide at its tip, creased at half its length, lengths differing by up to a fifth, tips torn unevenly, to get rid of the blocky look |
+| 8. Melted's bead | Printed and in the normal map only. The curl is modeled and the browning covers the rim's outer seventh, since at 0.6 m only the dark curled rim reads |
+
+**Range corners at 0.88.** The probe's fall (near full height to 0.95 of the rise over the middle 0.6, then 1 − s^1.5) and a parabola, over the top's middle. The same profile gives the probe's own 0.57 mm at 0.9, so the method matches.
+
+| Flat width | Length share | Seal share | Flat length | Filled length | Film | Spare, probe's fall | Spare, parabola |
+|---|---|---|---|---|---|---|---|
+| 100 | 1.35 | 0.04 | 135 | 119 | 124 | 4.0 | 2.7 |
+| 100 | 1.35 | 0.08 | 135 | 119 | 113 | 3.0 | 1.7 |
+| 100 | 1.65 | 0.04 | 165 | 145 | 152 | 9.3 | 8.0 |
+| 100 | 1.65 | 0.08 | 165 | 145 | 139 | 8.4 | 7.1 |
+| 200 | 1.35 | 0.04 | 270 | 238 | 248 | 8.0 | 5.3 |
+| 200 | 1.35 | 0.08 | 270 | 238 | 227 | 6.0 | 3.4 |
+| 200 | 1.65 | 0.04 | 330 | 290 | 304 | 18.7 | 16.1 |
+| 200 | 1.65 | 0.08 | 330 | 290 | 277 | 16.9 | 14.2 |
+
+The snack bag is now 158 mm long and keeps 7.5 mm (parabola 5.9); the large bag 282 mm, 12.0 (9.1), and its own range ends 214 to 290 mm keep at least 3.0 mm. Both variants stay small at every range end, and the check prints no range-end warning. The opened length stays 0.95 of the flat length: the film over the opened top was already 14 mm slack or more.
+
+29. **"The last fifth" needs its whole.** A fifth of the body and a fifth of each half differ by 2.7 mm of film at the anchor. Proposed for the soft lump page, Puffed: "over the last fifth of the body's length before each seal, seal line to seal line".
+30. **A puffed bag's fit depends on the fall's curve.** Only a gentle fall fitted at 0.9; at 0.88 a parabola fits too, a quarter ellipse doesn't. Proposed for the soft lump page, Puffed: the fall is gentle, never rounder than a parabola, and the filled length about 0.88 of the flat length (replacing lesson 19's 0.9).
+31. **A part tipped by an angle can rise past the size that measures the body.** The lip at its low angle and a tall seal stands above the opened height. Proposed for the template, Angles: a size measures the body; a part an angle tips may stand past it, and the prose says by how much.

@@ -1,7 +1,7 @@
 ---
 format: 7
 name: Chip bag
-status: draft 0.3, 2026-12-07
+status: draft 0.4, 2026-12-07
 reference: chip-bag-reference.md
 also called: [potato chip bag, chips bag, crisp packet, crisps bag, snack bag, snack pouch, pillow pouch]
 group: Packaging
@@ -21,13 +21,13 @@ shape:
     flat width:   {anchor: 120, range: [100, 200]}                                       # across, edge to edge
     flat length:  {ratio: 1.5, range: [1.35, 1.65], of: flat width, outline: false}     # seal tip to seal tip
     seal height:  {ratio: 0.06, range: [0.04, 0.08], of: flat length}                   # each crimped end seal, from its tip to where the body starts
-    filled length: {ratio: 0.9, of: flat length}    # seal tip to seal tip, puffed
+    filled length: {ratio: 0.88, of: flat length}   # seal tip to seal tip, puffed
     filled width:  {ratio: 0.9, of: flat width}     # across the waist, at the middle
     filled height: {ratio: 0.35, of: flat width}    # the thickness at the middle, lying
     opened length: {ratio: 0.95, of: flat length, outline: false}   # opened only: bottom seal's tip to the lower lip's tip
-    opened width:  {ratio: 0.94, of: flat width}    # opened only: across the middle
+    opened width:  {ratio: 0.93, of: flat width}    # opened only: across the middle
     opened height: {ratio: 0.5, of: filled height}  # opened only: at its highest, a quarter of the way from the bottom seal
-    top seal angle: {anchor: 135, range: [100, 160], unit: degrees}   # opened only: from the lower lip, level toward +X, up and back to the upper lip
+    top seal angle: {anchor: 135, range: [130, 160], unit: degrees}   # opened only: from the lower lip, level toward +X, up and back to the upper lip
   loose parts: []
   fixed details:
     - top seal, crimped across the +X end
@@ -80,11 +80,11 @@ The seals are the bag's own film, not a closure: they count with the bag, in its
 
 **Puffed.** The sealed bag is the recipe's puffed pouch, with almost no creases. Across, its body is a lens: two shallow curves meeting at the two side folds, which stay sharp. The film running into a seal folds into a small point at each of the four corners.
 
-**Sides and rings.** The two side folds are among the body's 12 sides. Along its length the top stays near its full height over the middle and falls fast over the last fifth before each seal, so its rings crowd toward the seals. The filled length leaves the film enough to cover that at every range corner. The side folds and the line where each seal meets the body hold a fold or a seam, so they never go in triangle steps.
+**Sides and rings.** The two side folds are among the body's 12 sides. Along its length the top stays near its full height over the middle and falls over the last fifth of the body's length before each seal, measured seal line to seal line, so its rings crowd toward the seals. The fall is gentle, close to straight, never rounder than a parabola; a rounder one, like a quarter ellipse, runs the film short. The filled length leaves the film enough to cover a gentle fall at every range corner. The side folds and the line where each seal meets the body hold a fold or a seam, so they never go in triangle steps.
 
 **The shapes.** The sealed bag is the first lump. The opened bag is the recipe's slump, lying, at the opened sizes, which take the place of the slump's shares so its film fits: the air gone, the chips pooled at the bottom seal's end, where it is highest, and the top falling to about 0.6 of that at the mouth. Its bottom lies flat from there to the mouth.
 
-**The mouth.** The top seal's two halves are the lips. The lower lip lies on the ground, pointing +X. The upper lip is tipped back at the top seal angle, past upright, so its silver inside faces up, and the top film's last stretch lifts with it. The mouth then opens up and out toward +X, and the hero angle looks down into it. It is the recipe's open mouth without the folded-down rim: a shallow dip printed with the silver inside and a darker floor.
+**The mouth.** The top seal's two halves are the lips. The lower lip lies on the ground, pointing +X. The upper lip's root sits at the mouth's top, about 0.6 of the opened height up and as far back toward −X from the lower lip's root, so the mouth leans back and faces halfway between up and +X; the top film's last stretch runs straight up to it. The upper lip is tipped back from its root at the top seal angle, so its silver inside faces up, and the hero angle looks down into the mouth. At the angle's anchor its tip stays under the opened height; with the tallest seals near 130 degrees it may stand a few millimeters above it, since the opened height measures the body. It is the recipe's open mouth without the folded-down rim: a shallow dip printed with the silver inside and a darker floor.
 
 **Empty** is a loose wad, as thin film makes: about 0.55 of the flat width across, 0.45 of the flat length long and 0.4 of the flat width high. The film is stiffer than a shopping bag's and springs back, so its creases are sharp and few, with silver showing where they open. The silver shows only as narrow slivers deep in the folds, darkened by their shadow, not as open patches, which read as white. The top seal pokes out of the wad as a flat fin. On the wad, glossy and matte hardly differ, as on a real crumpled bag.
 
@@ -98,10 +98,11 @@ Sun fades the print toward pale and bluish, and the ground color goes first. Eve
 
 - Only the sealed bag is puffed. Opened and empty have no air.
 - The finish goes on every state.
-- Torn goes on the opened and empty bags: a split along the back seal or down from a corner of a seal, with ragged edges. Its flaps curl out to show the silver inside, each split into two or three narrow tongues with a crease across, so they read as stiff film, not paper; the damaged model's larger budget pays for it. A tear in a sealed bag lets the air out, which makes it an opened bag.
+- Torn goes on the opened and empty bags: a split along the back seal or down from a corner of a seal, with ragged edges. Its flaps curl out to show the silver inside, each split into narrow tongues: three folded back over the top and two at the +Z side on the opened bag, two on the wad. Each tongue is about a quarter of the flat width long, about a third of that wide at its root and half as wide at its tip, creased across at about half its length. The tongues differ in length by up to a fifth, with narrow gaps between them and tips torn unevenly, not square, so they read as stiff film, not paper or blocks; the damaged model's larger budget pays for it. A tear in a sealed bag lets the air out, which makes it an opened bag.
+- The opened bag and a flattened one are longer than the sealed bag; they keep its size class, as the template says for a state.
 - Flattened goes on the opened and empty bags, not the sealed one, which would pop at its back seal first. Flattened, the bag lies at its flat sizes, a few millimeters high, creased in a few straight folds, with the crease lines from Wear.
 - Shredded goes on the opened and empty bags left in the sun for years. This film is stiffer than a shopping bag's, so it cracks along its creases into stiff flakes and short ragged strips, not long threads. The seals last longest, and the print is faded.
-- Melted goes on every state, and differs from the shared default: this film shrinks in heat rather than slumping, and a sealed bag bursts at its back seal first. The bag draws up to about a third of its flat length and a third of its flat width, and about half its state's height. What shows it melted, not small: the surface puckered into fine wrinkles running in from the edges, the edges curled up by about a quarter of the shrunk width and thickened into a beaded rim, the print shrunk and darkened toward brown at the rim, the gloss gone waxy, and a few beaded holes.
+- Melted goes on every state, and differs from the shared default: this film shrinks in heat rather than slumping, and a sealed bag bursts at its back seal first. The bag draws up to about a third of its flat length and a third of its flat width, and about half its state's height. What shows it melted, not small: the surface puckered into fine wrinkles running in from the edges, the edges curled up by about a quarter of the shrunk width, the print shrunk and browned over the rim's outer seventh, the gloss gone waxy, and a few beaded holes. At 0.6 m only the dark curled rim reads, so the curl is modeled and the browning is wide enough to show; the bead along the rim and the wrinkles are only printed and in the normal map, not modeled.
 
 ## References
 
@@ -113,4 +114,4 @@ None.
 
 ## Open
 
-The filled and opened sizes, the seal height, the top seal angle, the back seal's width, the wad's size, the melted size and the film thickness are estimates, unchecked. The default bag's size is from a general maker's guide that doesn't say where it measures; the US 1 oz bag, about 5 by 8 inches, is from a search summary only. The era's start, when metallized film replaced waxed paper and clear film, is unchecked. Larger party bags, about 13 to 16 oz, wait for a size of their own. Bags with a gusset or a flat bottom that stand on a shelf, and bags sealed into a tear notch, are left out. Whether chips spilled in front of an opened bag are a switch, like the sandbag's sand spill, or the pile builder's.
+The filled and opened sizes, the seal height, the top seal angle, the lip's root, the torn tongues, the back seal's width, the wad's size, the melted size and the film thickness are estimates, unchecked. The default bag's size is from a general maker's guide that doesn't say where it measures; the US 1 oz bag, about 5 by 8 inches, is from a search summary only. The era's start, when metallized film replaced waxed paper and clear film, is unchecked. Larger party bags, about 13 to 16 oz, wait for a size of their own. Bags with a gusset or a flat bottom that stand on a shelf, and bags sealed into a tear notch, are left out. Whether chips spilled in front of an opened bag are a switch, like the sandbag's sand spill, or the pile builder's.
