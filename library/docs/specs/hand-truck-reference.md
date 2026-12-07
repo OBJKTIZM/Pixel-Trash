@@ -202,3 +202,10 @@ From the third probe report (`field-guide/probes/hand-truck/report.md`, probed 2
 22. **A caster on an arm's end needs a plate no wider than its fork.** The shared caster's plate is sized for bolting under a deck, and beside a rail it has no room. The shopping cart met the same plate from the other side (its lesson 26). Suggested for the shared lists' caster, not written: a caster's top plate no wider than its fork. Proposed.
 23. **A swiveling caster on a still model needs a direction.** Any object with swiveling casters, like the shopping cart's front pair, meets it. Suggested for the tube frame recipe, not written: casters trail as if last pushed forward, toward the object's front. Proposed.
 24. **"Just outside" a part should say which part's edge.** The arms were just outside the rails, but the plates at their ends are wider than the arms, so the gap closed at the plate. Goes nowhere: the recipe's "just" is edge to edge, and this spec now names the plate.
+
+## Revision 0.6, 2026-12-06: the quick check on 0.5
+
+From the quick check on draft 0.5 (`field-guide/probes/hand-truck/report.md`, its last section). The caster plates clear the rails at every corner now.
+
+- **The convertible's own tire width, 46 to 89 mm.** With tires under about 44 mm (46 at the thickest tube), the folded casters stood up to about 5 mm past the wheels' outer face, wider than the truck's width. The spec manager asked for a range from 45; it starts at 46, where the probe found the casters stop standing out even at the thickest tube. The top is the 3 1/2 in (89 mm) pneumatic tire of source A, a 10 in wheel like the convertible's; sources J and M give the convertibles' 10 in pneumatic wheels but not their width, so the range is unchecked. The anchor stays the object's 64.
+- **The arm figures:** about 76 to 137 mm, 83 at the default, as the probe measured, since "just" went from 10 mm to 5.

@@ -1,7 +1,7 @@
 ---
 format: 7
 name: Hand truck
-status: draft 0.5, 2026-12-06
+status: draft 0.6, 2026-12-06
 reference: hand-truck-reference.md
 also called: [dolly, two wheeler, sack truck, sack barrow, hand trolley, stack truck, appliance dolly, moving dolly]
 group: Vehicles
@@ -49,6 +49,7 @@ variants:                    # each one writes only what differs from the object
     nose plate width: {ratio: 0.9}
     nose plate depth: 191
     wheel diameter: {anchor: 254, range: [250, 305]}
+    tire width: {anchor: 64, range: [46, 89]}   # narrower, the folded casters would stand past the wheels
     caster bar swing: {anchor: 90, unit: degrees}
     loose parts:
       - caster, the shared caster, swiveling, on the end of each caster bar arm, in line with it, its top plate no wider than its fork; on a still model each faces as if last pushed nose plate first, its wheel trailing toward the handle, and keeps that turn when folded
@@ -112,7 +113,7 @@ The paths are in the layout. The cross straps bow backward so a round load, like
 
 With the aluminum pick, the rails are channel rather than round tube.
 
-**Lying back.** The convertible's caster bar swings out to stand straight off the rails. Lying back, its arms are as long as it takes the casters' wheels to meet the ground where the main wheels do, so the rails lie level; the handle beyond them points down but stops short of the ground. That length follows: the wheel diameter, the small gap between the wheels and the rails, less half a tube and the caster's height. Real convertibles ride on 10 in wheels with 5 in casters, so the convertible's wheels start at 250 mm and its arms come out about 80 to 140 mm, about 87 at the default. The arms hang beside the rails, not behind them, so folded they never meet the bowed cross straps, and the straps stop a tube below the caster bar's cross tube. The shared caster's plate is 89 mm across, wider than the room between a rail and the wheels' outer face, about 70 mm at the default sizes, so each caster's plate is no wider than its fork, and the arms stand just far enough out that the plates clear the rails.
+**Lying back.** The convertible's caster bar swings out to stand straight off the rails. Lying back, its arms are as long as it takes the casters' wheels to meet the ground where the main wheels do, so the rails lie level; the handle beyond them points down but stops short of the ground. That length follows: the wheel diameter, the small gap between the wheels and the rails, less half a tube and the caster's height. Real convertibles ride on 10 in wheels with 5 in casters, so the convertible's wheels start at 250 mm and its arms come out about 76 to 137 mm, about 83 at the default. The arms hang beside the rails, not behind them, so folded they never meet the bowed cross straps, and the straps stop a tube below the caster bar's cross tube. The shared caster's plate is 89 mm across, wider than the room between a rail and the wheels' outer face, about 70 mm at the default sizes, so each caster's plate is no wider than its fork, and the arms stand just far enough out that the plates clear the rails. Even so, a folded caster reaches about 49 mm out from its rail, so the convertible's tires are at least 46 mm wide, or the casters would stand past the wheels.
 
 ## Goes together
 
@@ -133,4 +134,4 @@ None.
 
 ## Open
 
-The tube is unchecked, read only from a search summary, and the depth that follows from the layout hasn't been checked against a truck. The convertible and appliance sizes are unchecked, from search summaries, and so is the appliance wheel diameter. The nose plate share, bend height, strap bow, the caster bar's place, the guards' angles and the strap, ratchet and stair glide sizes are estimates. The convertible's wheel range starts at the real 10 in wheel, from a search summary. With the narrowest tires, under about 45 mm, a folded caster may stand a few mm past the wheels' outer face; unchecked. The era is an estimate: no source dates the start of the steel-tube style. Whether the wooden hand truck, with wooden rails and iron wheels, is an early variant or its own object; the tube frame recipe wouldn't cover it. Whether nylon-frame trucks need a material pick.
+The tube is unchecked, read only from a search summary, and the depth that follows from the layout hasn't been checked against a truck. The convertible and appliance sizes are unchecked, from search summaries, and so is the appliance wheel diameter. The nose plate share, bend height, strap bow, the caster bar's place, the guards' angles and the strap, ratchet and stair glide sizes are estimates. The convertible's wheel range starts at the real 10 in wheel, from a search summary. The convertible's tire range is unchecked: its top is the 3 1/2 in pneumatic tire, its bottom where the folded casters stay inside the wheels. The era is an estimate: no source dates the start of the steel-tube style. Whether the wooden hand truck, with wooden rails and iron wheels, is an early variant or its own object; the tube frame recipe wouldn't cover it. Whether nylon-frame trucks need a material pick.

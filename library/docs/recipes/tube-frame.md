@@ -67,7 +67,7 @@ The defaults marked here are this recipe's, proposed and unchecked: general know
 | Wheel and caster diameter, tire width | The spec, inside the shared details' ranges |
 | Wheel hub | This recipe: 0.4 of the wheel's diameter |
 | Tire section | This recipe: a pneumatic tire rounds each shoulder over 0.35 of its width, leaving a flat tread band 0.3 of its width between; a solid tire takes one bevel of a tenth of its width (proposed 2026-12-06, from the hand truck's second probe) |
-| Caster | This recipe: as wide as a quarter of its diameter, 1.3 times its diameter from the ground to the top plate (anything built over a caster, like a rack, sits above that; a spec whose rack is lower puts it between the casters (agreed 2026-12-05, from the probe reports)), a top plate 0.7 of its diameter across, and a swivel trail of a quarter of its diameter |
+| Caster | This recipe: as wide as a quarter of its diameter, 1.3 times its diameter from the ground to the top plate (anything built over a caster, like a rack, sits above that; a spec whose rack is lower puts it between the casters (agreed 2026-12-05, from the probe reports)), a top plate 0.7 of its diameter long, along the wheel, and no wider than its fork (proposed 2026-12-06, from the cart and hand truck, as in the shared lists' caster), and a swivel trail of a quarter of its diameter |
 | Sides | Six on tubes, wire and axles by the shared lists; wheels and casters 12, the small class's count for parts their size |
 | Triangles and texture | The size class in the shared lists; a spec's exception overrides them |
 | Front, hero angle, camera | Map part 3 and the shared lists |

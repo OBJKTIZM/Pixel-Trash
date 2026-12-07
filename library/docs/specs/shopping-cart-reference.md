@@ -263,3 +263,12 @@ From the third probe report (`field-guide/probes/shopping-cart/report.md`, probe
 24. **A part pushed aside by a neighbor rests on whatever stops it, not at an angle.** A fixed swing fit two carts and failed three, because the stop is the next cart, which a row moves. Suggested for map part 3, beside lesson 14's proposed nesting rule, not written: in a nest, a moved part rests on its neighbor, and the spec names what it rests on. Proposed.
 25. **A shared "just" can quietly change an old phrase.** "Just above the rim" was loose wording until "just" got a number. Goes nowhere: each spec checks its own uses when a shared word gets a size.
 26. **A part narrowed for one fit must still hold what it carries.** The tube-wide plate let carts nest but no longer covered its fork. Suggested for the shared lists' caster, with the hand truck's lesson 22, not written: a caster's top plate no wider than its fork. Proposed.
+
+## Revision 0.7, 2026-12-06: the quick check on 0.6
+
+From the quick check on draft 0.6 (`field-guide/probes/shopping-cart/report.md`, its last section). Rows of three nest at every corner now, each middle gate resting on the grip ahead at 99° to 104.5°. The front cart's gate didn't reach the next basket's rims as 0.6 said.
+
+- **The front gate lies on the first side rims under it, its own or the next basket's** (the spec manager's fix). The gate is about 618 mm from the rod to its bottom wire, and the next basket's front is only 494 mm past the rod, so the gate passes it and comes down on its own basket's side rims. The rims are level, so the angle is the same, about 85.5° from hanging.
+- **What couldn't be done:** keeping the frame inside its basket's sides there, as asked. The basket narrows from 423 mm at the back to 271 at the front, so at the gate's tip, 616 mm forward, it is about 305 wide against the gate's 423: about 50 to 60 mm out each side. Worked from the shares, a gate as long and wide as now could stay inside the sides only by reaching less than about 84 mm forward. That happens at a swing under 8°, through the next basket, or over 172°, standing almost straight up, where nothing holds it. Resting lower than 85.5° would put the tip under the rims. So the overhang stays, and it is in Open for the owner: accept it, or change the gate (narrower toward its bottom, or shorter), which wasn't agreed.
+
+27. **A rigid piece as wide as an object's widest end can't lie inside it where it narrows.** Goes nowhere: only this cart nests with a full-width gate.
