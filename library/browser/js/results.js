@@ -68,14 +68,15 @@ export function setQuery(text) {
 
 // The results: one grid titled “Found”, with the count on the right as in the gallery.
 export function renderResults() {
+  const found = matchedObjects();
+  // Nothing found is the same page: the title is rewritten, and the grid is empty
+  const title = found.length ? 'Found' : 'Nothing found';
+  view.innerHTML = `<div class="results"><section class="category"><h2>${title}<small>${found.length}</small></h2><div class="tile-grid">${found.map(object => tileHtml(object)).join('')}</div></section></div>`;
   if (!state.hits.size) {
     fillNames();
-    view.innerHTML = `<p class="nothing-found">Nothing called “${escapeHtml(input.value.trim())}” yet.</p><p class="nothing-found-note">The object list is a first draft, so it may simply be missing.</p>`;
     writeAddress();
     return;
   }
-  const found = matchedObjects();
-  view.innerHTML = `<div class="results"><section class="category"><h2>Found<small>${found.length}</small></h2><div class="tile-grid">${found.map(object => tileHtml(object)).join('')}</div></section></div>`;
   pictureTiles(view);
   fillNames();
   leaveBrowsing();

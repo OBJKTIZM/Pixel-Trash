@@ -581,18 +581,6 @@ a {
   padding-bottom: 64px;
 }
 
-.nothing-found {
-  max-width: 22ch;
-  margin: 0;
-  padding: clamp(20px, 3vw, 40px);
-  font: 600 clamp(24px, 3vw, 36px)/1.15 var(--head);
-  letter-spacing: -.02em;
-}
-
-.nothing-found-note {
-  padding: 0 40px;
-}
-
 /* The matches by name. They scroll along with the grid and fade out at the bottom (and at the top, once
    scrolled: the script sets --top-fade), like the list. */
 .matches {
