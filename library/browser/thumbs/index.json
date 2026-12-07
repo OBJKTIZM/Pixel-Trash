@@ -17,6 +17,10 @@
       "file": "cardboard-box_medium-moving-box.webp",
       "from": "35fefb9d5ddc"
     },
+    "chip_bag": {
+      "file": "chip-bag_snack-bag.webp",
+      "from": "ee4cebdce769"
+    },
     "drink_can": {
       "file": "drink-can_standard-12-oz.webp",
       "from": "21db95f007ea"
@@ -32,6 +36,10 @@
     "lawn_chair": {
       "file": "lawn-chair_classic.webp",
       "from": "46f77a98ae5d"
+    },
+    "milk_carton": {
+      "file": "milk-carton_half-gallon.webp",
+      "from": "1a6fba07ecbc"
     },
     "office_chair": {
       "file": "office-chair_task-chair.webp",
