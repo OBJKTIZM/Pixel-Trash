@@ -1,7 +1,7 @@
 ---
 format: 7
 name: Cardboard box
-status: draft 0.5, 2026-12-05
+status: draft 0.6, 2026-12-06
 reference: cardboard-box-reference.md
 also called: [shipping box, moving box, carton, corrugated box, packing box, appliance box]
 group: Packaging
@@ -89,14 +89,14 @@ The handle hole is a share of the box's width, the width of the short side it is
 
 ## Goes together
 
-- Taped shut carries the tape, top and bottom. The other two states have no tape: an open top and a flat sheet aren't taped.
+- Taped shut carries the tape, top and bottom. Flaps open keeps it on its shut bottom only, since a box being packed or unpacked stays taped underneath. Broken down flat has none.
 - Every variant has handle holes except the small shipping box, which takes them away. A box too low for its holes leaves them out, by the recipe's fit rule.
 - The appliance box is double wall, so its board is thicker.
 - Sagged comes from wet: the top bows in and the sides belly out. Flattened is crushed under weight, unlike the neat broken down flat state.
 
 ## Labels
 
-A label goes on the outside, never on an inside face. The main one sits centered on a long side, upright: product print, or a moving box's room list. A shipping label may sit on the top flaps instead. The appliance box often carries product art on every side.
+A label goes on the outside, never on an inside face. The main one sits centered on a long side, upright: product print, or a moving box's room list. A shipping label may sit on the top flaps instead. The appliance box often carries product art on every side. The main label's art isn't set yet: a placeholder in the recipe's label frame is enough for now, like a few lines of plain block print.
 
 ## References
 
@@ -106,6 +106,8 @@ To add: a taped moving box from a corner, an open box from above, a box broken d
 
 None. Each variant takes its own size class's defaults: the check works out the class from its longest side. The moving and shipping boxes are medium, and the appliance box is large.
 
+A box of flat panels comes in far under its class's lowest triangle count in every state, and has nothing to step: the folds are must-haves, rounded corners would break must-have 1, and the recipe prints the tape, holes and glued strip. The bottom of a triangle range is a guide, so the box needs no exception, and with no triangle steps the slider just shows its count.
+
 ## Open
 
-Unchecked: the appliance box sizes, the handle hole shares and drop, and the flap angle, a choice kept from the probe. The era start. Whether the size range should stop at moving-box sizes, and the appliance box become its own object. How a box with printed product art differs from a label. Whether a very narrow box should have a smaller hole, as now, or none.
+Unchecked: the appliance box sizes, the handle hole shares and drop, and the flap angle, a choice kept from the probe. The era start. Whether the size range should stop at moving-box sizes, and the appliance box become its own object. How a box with printed product art differs from a label, and the main label's art. Whether a very narrow box should have a smaller hole, as now, or none.

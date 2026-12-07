@@ -1,7 +1,7 @@
 ---
 format: 7
 name: Hand truck
-status: draft 0.3, 2026-12-05
+status: draft 0.4, 2026-12-06
 reference: hand-truck-reference.md
 also called: [dolly, two wheeler, sack truck, sack barrow, hand trolley, stack truck, appliance dolly, moving dolly]
 group: Vehicles
@@ -48,13 +48,15 @@ variants:                    # each one writes only what differs from the object
     height: 1334
     nose plate width: {ratio: 0.9}
     nose plate depth: 191
+    wheel diameter: {anchor: 254, range: [250, 305]}
     caster bar swing: {anchor: 90, unit: degrees}
     loose parts:
-      - caster, the shared caster, on the end of each caster bar arm
+      - caster, the shared caster, swiveling, on the end of each caster bar arm, in line with it
     fixed details:
-      - caster bar, two arms joined by a cross tube, pivoting on the back of the rails
+      - caster bar, a cross tube with an arm fixed to each end, turning in lugs on the back of the rails
     layout:
-      caster bar: pivoting on lugs on the back of both rails just below the bend; upright, folded flat up the rails' back; lying back, swung out by the caster bar swing so the arms stand straight off the rails, long enough that the casters hold the rails level
+      caster bar: its cross tube against the back of the rails just below the bend, its arms just outside the rails; upright, the arms hang down beside the rails; lying back, swung out by the caster bar swing so the arms stand straight off the rails, long enough that the casters hold the rails level
+      cross straps: spread evenly up the rails from just above the nose plate to a tube's thickness below the caster bar's cross tube, each bowing back at its middle by the strap bow
     recipe: {rolls on: both}
     each variant: [upright, lying back as a cart]
   appliance 60 in:
@@ -65,8 +67,8 @@ variants:                    # each one writes only what differs from the object
     wheel diameter: 203
     handle: continuous loop
     fixed details:
-      - strap, a belt straight across the front of the rails at half the height, its ratchet just right of the middle
-      - stair glides, a belt down the back of each rail from a quarter to two thirds of the height, on a block at each end
+      - strap, a belt 50 mm wide and 3 thick straight across the front of the rails at half the height, its ratchet a box 90 mm long, 60 wide and 30 deep just right of the middle
+      - stair glides, a belt 40 mm wide and 3 thick down the back of each rail from a quarter to two thirds of the height, held 20 mm off the rail on a 40 mm block at each end
 
 picks:
   handle: dual handles, continuous loop, or p-handle
@@ -74,7 +76,7 @@ picks:
   frame: painted steel tube, or bare aluminum channel
   cross straps: three, or four
 switches:
-  - wheel guards, a curved strip over each wheel from the rail, from just ahead of its top to halfway down its back, so it clears the ground when the truck lies back
+  - wheel guards, a curved strip over each wheel from the rail, from 10 degrees ahead of the wheel's top round to 45 degrees behind it, so it clears the ground when the truck lies back
 
 damage: [bent, snapped, flattened, melted, deflated]
 tints:
@@ -110,13 +112,13 @@ The paths are in the layout. The cross straps bow backward so a round load, like
 
 With the aluminum pick, the rails are channel rather than round tube.
 
-**Lying back.** The convertible's caster bar swings out to stand straight off the rails. Lying back, its arms are as long as it takes the casters' wheels to meet the ground where the main wheels do, so the rails lie level; the handle beyond them points down but stops short of the ground.
+**Lying back.** The convertible's caster bar swings out to stand straight off the rails. Lying back, its arms are as long as it takes the casters' wheels to meet the ground where the main wheels do, so the rails lie level; the handle beyond them points down but stops short of the ground. That length follows: the wheel diameter, the small gap between the wheels and the rails, less half a tube and the caster's height. Real convertibles ride on 10 in wheels with 5 in casters, so the convertible's wheels start at 250 mm and its arms come out about 80 to 140 mm, about 87 at the default. The arms hang beside the rails, not behind them, so folded they never meet the bowed cross straps, and the straps stop a tube below the caster bar's cross tube.
 
 ## Goes together
 
 - The convertible stands upright as a hand truck, or lies back on its wheels and casters as a flat cart.
 - The appliance truck has a strap with a ratchet across the front and stair glides down the back. Its nose plate is as wide as the truck and shallow, to slide under a fridge.
-- A pneumatic tire has a valve; solid rubber has none. Only a pneumatic tire can be deflated.
+- A pneumatic tire has a valve; solid rubber has none. Only a pneumatic tire can be deflated, and deflated takes the tire on the hero side; the other stays full.
 - Bent puts one sharp kink in the rail on the hero side, about a third of the way up. Snapped breaks a handle end off at the bend, or the axle at one bracket. Flattened is run over. Melted burns the tires off and blackens the frame.
 - A missing wheel leaves it lying on its back or side, as it is usually dumped.
 - The frame pick decides how it ages: painted steel chips and rusts, as the shared lists' Finishes say. Bare aluminum dulls and never rusts.
@@ -131,4 +133,4 @@ None.
 
 ## Open
 
-The tube is unchecked, read only from a search summary, and the depth that follows from the layout hasn't been checked against a truck. The convertible and appliance sizes are unchecked, from search summaries, and so is the appliance wheel diameter. The nose plate share, bend height, strap bow and where the caster bar pivots are estimates. The era is an estimate: no source dates the start of the steel-tube style. Whether the wooden hand truck, with wooden rails and iron wheels, is an early variant or its own object; the tube frame recipe wouldn't cover it. Whether nylon-frame trucks need a material pick.
+The tube is unchecked, read only from a search summary, and the depth that follows from the layout hasn't been checked against a truck. The convertible and appliance sizes are unchecked, from search summaries, and so is the appliance wheel diameter. The nose plate share, bend height, strap bow, the caster bar's place, the guards' angles and the strap, ratchet and stair glide sizes are estimates. The convertible's wheel range starts at the real 10 in wheel, from a search summary. The era is an estimate: no source dates the start of the steel-tube style. Whether the wooden hand truck, with wooden rails and iron wheels, is an early variant or its own object; the tube frame recipe wouldn't cover it. Whether nylon-frame trucks need a material pick.

@@ -51,6 +51,7 @@ Proposed, 2026-12-04, from the drink can, beer bottle and cardboard box. A spec 
 - A probe failure that a shared doc now settles leaves the spec's Open list; don't repeat the rule in the spec.
 - Before merging an old variant into a new one, check whether its standard sizes changed by era.
 - In the reference file, add a dated section for the revision, and keep the lesson numbers running.
+- Don't restate what the recipe page says a state carries, like where a box's tape goes; say only what is the spec's own, so the two can't drift (proposed 2026-12-06, from the second revision of the six older specs, from the cardboard box).
 
 ## Done when
 

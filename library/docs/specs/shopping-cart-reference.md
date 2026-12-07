@@ -156,3 +156,76 @@ Worked from the shares, with the taper and the floor rise: standard about 164 l 
 18. **A part on a moving piece goes on the side that ends up out of the way.** The child seat on the gate's inside ends up on top when the gate swings in. Only about this object. Goes nowhere.
 
 Format 7, 2026-12-05: tints as picks. Frame and basket silver when plated. Unchecked, guessed: red when painted, the handle grip and child seat red, the bumpers gray.
+
+## Revision 0.4, 2026-12-06: second probe report
+
+From the second probe report (`field-guide/probes/shopping-cart/report.md`, probed 2026-12-06 on draft 0.3) and the answers the owner agreed on 2026-12-06. One cart built clean, but a two-cart test found 9 pairs of parts crossing: the level rims, the gate turning about the rim wire, and the shared caster's 89 mm plate.
+
+### What changed
+
+- **The gate owns the back's top wire** (agreed). The basket's rim runs round the sides and front only; the back's top wire is the gate's frame. The gate's sides reach on up to a new hinge rod across the uprights, the gate hinge rise above the rim, so swinging up and in lifts the whole gate above the next rim. Real carts hang the gate from a rod just under the handle, as far as photos go; the rise is an estimate.
+- **A narrower caster plate** (agreed): the cart's casters keep the shared caster but their top plate is only as wide as the tube, so the next cart's plates pass beside this cart's runs.
+- **Nesting shares checked at the corners** (agreed): each part must move in or up from its twin by at least a tube's thickness over one nest step. New shares: front width 0.64 (was 0.7), base front width 0.4 (was 0.45), nest step 0.3 (was 0.25), floor rise 0.16 (was 0.1), basket depth 0.62 (was 0.66), and the tube a share of the width, 0.043 in 0.035 to 0.047 (was 25 mm in 19 to 32). See the corner check below.
+- **Seat flap tied to the hinge drop:** the flap is 0.9 of the drop, so folded it stops below the rim. The drop went up to 0.4 of the depth, so the flap stays about 200 mm deep on the standard cart.
+- **Ad panel place:** on the handle it hangs from the back of the bar's middle, facing the person pushing, and stops a tube above the rim; its height is what is left between the bar's top and that line, 74 mm on the standard cart. On the basket front it hangs from the rim wire, the same size, facing forward.
+- **Where the width is measured:** across the outside of the bottom runs where they end at the bends. With the narrow plates, only the back casters' forks pass it, by a few mm (a fork is a quarter of the caster's 127 mm, a little wider than the tube).
+- **Bumpers** reach just past the front caster plates, not the wheels.
+- **Coin lock:** on the bar's front, its top level with the grip's, so the height still reaches the grip. The probe's lock stood 5 mm over it.
+- **Nesting line** names the hinge rod, handle and ad panel the next rim passes under, the margin, and that carts nest with or without the rack.
+- **Triangle note:** a cart as built at about 1,380 has no step up under 1,500. Only noted in Open; the triangle steps are the shared lists'.
+
+### Nest step, from real carts
+
+Search summaries only, so unchecked: an Australian 180 l trolley nests at 250 mm on 1,120 mm (0.22 of its length); a US 180 l wire cart at 13 5/8 in, 346 mm, on 43 5/8 in, 1,108 mm (0.31); another US cart at 12 in, 305 mm. The new 0.3 sits inside that spread. Sources M and N below.
+
+### Corners, checked by script
+
+Not a build: a short script works each clearance from the shares, at all 64 corners of length, width, height, the tube's share, the rim wire and the gate swing, one nest step apart. It is kept outside the repo with the session notes. The caster is the shared 127 mm, so its top plate is 165 mm up; the grip is a fifth thicker than the tube. Margin is what is left over the required clearance; every one is 0 or more.
+
+| What must clear | Required | Worst margin | At the corner |
+|---|---|---|---|
+| Bottom run beside its twin | a tube of air (moves in two tubes) | 4.4 | length 800, width 450, tube 21 |
+| Caster plate beside the twin run | a tube of air | 4.4 | as above |
+| Basket side inside its twin | moves in a tube | 1.3 | length 1,100, width 450, tube 21 |
+| Floor and rack above their twins | rise a tube | 3.1 | length 800, width 620, height 950, tube 29 |
+| Next rack under this floor | a tube of air | 30 | length 800, width 620, height 950, rim wire 10 |
+| Next base under this rack | a tube of air | 0, by the layout | everywhere |
+| Next rim under the hinge rod | a tube of air | 13 | height 950, tube 29, rim wire 10 |
+| Next rim under the swung gate | a tube of air | 18 | as above, gate swing 95 |
+| Next rim under the handle | a tube of air | 34 | height 950, tube 29 |
+| Ad panel on the handle | at least 40 mm tall | 23 | height 950, tube 29 |
+
+The compact cart's own basket share, 0.72, still leaves the sides 1.0. At the variants' own sizes the runs move in 50 to 63 mm a step, the sides 24 to 30, the floor 33 to 37, against tubes of 21 to 26.
+
+Only one step was checked, as agreed. Two steps on, the carts' casters are farther apart sideways still, so a longer row adds no new pair.
+
+The move for the wire parts is measured middle to middle, as the owner's own numbers compared it (sides 20 against a 25 mm tube); for a rim wire that leaves at least the tube less the wire of air. The bottom runs are tubes, so they were held to a tube of air. Holding the basket sides to a tube of air too would need a front about half the back's width, which no longer looks like a cart.
+
+### Report items
+
+| # | Item | Done |
+|---|---|---|
+| 1, 2 | Level rims; the gate's hinge | The gate owns the back's top wire and hangs from a hinge rod above the rim |
+| 3 | Casters in the nest | The cart's own narrow plate; runs closing in more |
+| 4 | The margin against the shares | Checked at every corner; the tube is now a share of the width |
+| 5 | Seat flap | A share of the hinge drop |
+| 6 | Ad panel | Hangs behind the bar, a tube clear of the next rim |
+| 7 | Width at a bend | Measured at the runs' ends; only the back forks pass it |
+| 8 | Bumpers | Past the plates |
+| 9 | Coin lock | Top level with the grip |
+| 10 | Nesting without the rack | Said in the nesting line |
+| 11 | No step up | Noted in Open |
+| Guesses 4, 4a, 7, 9, 11, 13 to 15, 22 to 31 | Basket place, brackets, "just", grip ends, plate thickness, casters' sides, rack ends, seat and leg holes, ad thickness, lock place, hero side, looks | Left to the build, except the wheelbase (now said: front corners to bends), the lock's place and the ad panel's place |
+
+### What the revision taught us
+
+19. **A nesting margin needs a measure as well as a size.** "Clear by a tube" means a move per step for a thin wire and a gap for a tube, and the two differ by the part's own thickness. Goes to map part 3, beside lesson 14's proposed nesting rule, proposed: an object that nests names its margin, measured middle to middle, and a part as thick as the margin clears its twin by it.
+20. **A margin in the frame's own tube scales only if the tube does.** Tapers scale with the outline but a fixed tube range doesn't, so the smallest cart with the thickest tube broke first. Making the tube a share of the width made every corner the same check. Goes nowhere: the template's rule already says to write one size as a share of the other when their ends can't meet.
+21. **A part at its twin's height can't taper out of the way.** The level rims met whatever the taper; only moving the piece that crosses, the back's top wire, onto the gate solved it. Only about objects that nest at one height. Goes nowhere for now; with lesson 19 if a second nesting object needs it.
+22. **A shared detail can fit one object and clash with its twin.** The shared caster's plate is fine on its own but too wide for nesting; the spec narrows it in the part's phrase, not the shared list. Goes nowhere: the template's trim-size rule covers it.
+23. **A part that must fit inside another is a share of that other.** The seat flap was a share of the basket length but had to fit the hinge drop. Goes nowhere: the template says it. A miss in writing.
+
+### Sources added
+
+- M. Supercart Hybrid Mid 180 l trolley, nesting 250 mm, 1,120 mm long: https://sam-johnston-wcyb.squarespace.com/australian-made-shopping-trolleys (search summary only)
+- N. Unarco M180 and M100 spec sheets, nesting 13 5/8 in and 12 in: https://www.unarco.com/wp-content/uploads/2023/06/M180-Spec-Sheet.pdf and https://www.unarco.com/wp-content/uploads/2021/12/unarco_M100.pdf (search summaries only; PDFs not opened)

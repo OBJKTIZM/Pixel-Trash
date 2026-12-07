@@ -136,3 +136,42 @@ The convertible's lying level and the wheel guards' clearance are rules, so they
 18. **A state that turns the object needs its far end to clear.** Lying back turns "behind" into "below"; anything that reached past the wheels went into the ground. Goes to the tube frame page, step 7, proposed: a state that lays the object on another face checks that nothing reaches past what it rests on.
 
 Format 7, 2026-12-05: tints as picks. The frame green, from source A's paint, painted steel only. Unchecked, guessed: the wheel hubs gray, the handle grips black.
+
+## Revision 0.4, 2026-12-06: second probe report
+
+From the second probe report (`field-guide/probes/hand-truck/report.md`, probed 2026-12-06 on draft 0.3) and the answers the owner agreed on 2026-12-06. Every check passed but one: a convertible with small wheels couldn't lie level on the shared casters, which failed 64 of 128 corners.
+
+### What changed
+
+- **The convertible's wheels start at 250 mm** (agreed). Real convertibles ride on 10 in pneumatic wheels with 5 in swivel casters (source M), so the convertible gets its own wheel range, 250 to 305, and keeps the shared 127 mm caster. The plain trucks keep 150 to 305.
+- **A caster bar whose arms show.** The probe's arms came out 15 mm, because its pivot stood far enough behind the rails for the folded casters to clear the bowed straps. Now the caster bar's cross tube lies against the back of the rails and its arms sit just outside them, hanging down beside the rails when folded, so they never meet the straps. Lying back, the arm is the wheel diameter, the gap between wheel and rail, less half a tube and the caster's 165 mm: worked by hand, 87 mm at the default, 79 at the worst corner (wheel 250, tube 32), 140 at the best (wheel 305, tube 19). The casters, under the arms' ends, stay inside the width at every tire width. The real trucks' mechanism is more involved; this is the simplest frame that lies level, unchecked.
+- **Pivot and top strap apart:** on the convertible the straps stop a tube below the caster bar's cross tube, a layout line of its own.
+- **The convertible's casters swivel,** as the real ones do (M); the probe guessed fixed.
+- **Wheel guards** run from 10° ahead of the wheel's top to 45° behind it, the probe's guess. Lying back, 45° behind turns to 45° above the ground on the far side, so the guard's end clears it by about 0.3 of the wheel's radius plus its gap to the tire. 90° would touch the ground.
+- **Deflated** takes the tire on the hero side; the other stays full. Said in this spec, not the shared lists (agreed).
+- **Strap, ratchet and stair glides** got sizes in their phrases, as trim sizes nobody drags: a 50 × 3 mm strap, a 90 × 60 × 30 mm ratchet, 40 × 3 mm stair glide belts 20 mm off the rail on 40 mm blocks. The strap is a common 2 in ratchet strap width; the rest are the probe's guesses, rounded, unchecked.
+- **The grip's length and the pneumatic tire's shoulder** went to the tube frame recipe, since they hold for any tube frame.
+
+### Report items
+
+| # | Item | Done |
+|---|---|---|
+| 1 | Convertible's casters against small wheels | Its own wheel range from 250 mm (agreed) |
+| 2 | Caster bar pivot against the top strap | The convertible's straps stop a tube below the cross tube |
+| 3 | Guards' end as an angle | 10° ahead of the top to 45° behind |
+| 4 | Which tire deflates | The hero side's, in this spec (agreed) |
+| 5 | Strap, ratchet and stair glide sizes | In their phrases |
+| 6 | Grip length, pneumatic shoulder | The tube frame recipe |
+| Finding 2 | Arms 15 mm | Arms beside the rails, about 87 mm |
+| Guesses 3 to 13, 15, 16, 23 to 25 | Bevel, "just", handle path, channel, axle, sides, section, p-handle, loop grips, bent's way, looks | Left to the build |
+| Guess 17 | Swivel or fixed | Swiveling |
+
+### What the revision taught us
+
+19. **A fixed shared part sets a floor under every size that must meet it.** The shared caster's 165 mm can't shrink with the wheel, so a convertible can only lie level above a certain wheel; the real trucks' 10 in wheels sit just above that floor. Goes nowhere: true of this pairing only.
+20. **Where a folding piece lies decides what it must clear.** Behind the rails, the caster bar had to clear the bowed straps and lost its length; beside them it clears nothing. Goes to the tube frame page, step 4, proposed, next to "a folding assembly names its tubes across": say on which side of the frame a folding piece lies when folded, not only where it pivots.
+21. **An angle tells a builder where a curved part ends better than words do.** "Halfway down its back" read as 45° or 90°, and one of those touched the ground. Goes nowhere: the template's angle rule covers it.
+
+### Sources added
+
+- M. Magliner Gemini Jr convertible, 10 in 4-ply pneumatic wheels, 5 in swivel casters, 18 × 7 1/2 in nose plate: https://www.bhphotovideo.com/c/product/1251066-REG/magliner_gma16ua4_gemini_jr_convertible_hand.html and https://www.uline.com/Product/Detail/H-4938/Hand-Trucks/Magliner-Convertible-Jr-Aluminum-Hand-Truck-Pneumatic-Wheels (search summaries only)

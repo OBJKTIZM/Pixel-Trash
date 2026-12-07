@@ -109,3 +109,23 @@ The shares come from the sources: 686 / 610 = 1.125 for the kitchen bag (A), 991
 18. **On black film, printing an opening adds little.** The inside of a black bag is already dark, so the mouth reads by its shape, the folded-down rim. On light film the print makes it. Proposed for the soft lump page, step 4: the open neck's rim must read on its own.
 
 Format 7, 2026-12-05: tints as picks, film and tie as the old tints said; which film colors go with which bag is a comment, since a variant can't fix a tint. The contractor bag now has `without: [drawstring tied in a bow]` in place of `closure: knotted`, so it is knotted by default and can take a twist tie, which settles lesson 14 and its Open item.
+
+## Revision 0.4, 2026-12-06: the second probe
+
+Draft 0.4. From the second probe (`field-guide/probes/filled-trash-bag/report.md`, built from draft 0.3, every check passing) and the answers the owner agreed on 2026-12-06.
+
+| Change | What the spec now says |
+|---|---|
+| Film colors by variant (suggestion 4; agreed: a variant may set its own colors) | The comment became each variant's `tints`: the kitchen bag black, white or gray, the large bag black or dark green, the contractor bag black. The object's `film` line keeps every color any bag has, as the materials line keeps every material. The contractor bag being black only is what the old comment implied; unchecked |
+| Where the corner reach is measured (suggestion 1, finding 1) | From the filled width, the first lump's side, not from the surface. With press out the surface at +X is dented in, so a reach measured from it passed the filled width by 39 mm instead of 57. Now the point always passes the filled width by the corner reach, so the size a slider sets is the size the outline gains |
+| The tie or knot counts apart (suggestion 3; agreed, now in the shared lists) | Nothing in the block. Exceptions says the knotted contractor bag may now come in under medium's lowest count, which needs no exception, since a range's bottom is a guide (agreed) |
+| The open mouth on black film (finding 3) | Taken off the Open list: the probe found the folded-down rim reads, so the print adding little doesn't matter |
+| Open | New: whether the corner shows from the hero angle; the probe found it barely did at the old base |
+
+**Went to the soft lump page,** proposed 2026-12-06: what `neck` measures on an open bag, and that a wide mouth takes the body's sides (suggestion 2, finding 2); two thirds of the footprint read across (suggestion 5); the gather from a third of the width to the neck's start at a quarter (suggestion 6); and, agreed, the body steps under rule 6.
+
+**Skipped:** the sheet's overlapping rows, the collar where the neck meets the lump, and the three tool suggestions, all for the probe tools.
+
+19. **A size measured from a surface another pick moves has no fixed size.** The corner reach was "out from where the corner sits", and press out moves that spot. Measuring from a size, the filled width, keeps it the same on every lump. Goes to: the template's rules for sizes, proposed: a size measures from another size or a fixed point, never from a surface a pick can move.
+20. **An object's tint line is every color, and each variant narrows it.** With variant colors, the object's own line could have been only the default variant's colors, with other variants adding theirs. Kept as the union, so the texture panel for the object still offers every color, as the materials line lists every material; the default variant, the kitchen bag, then sets its own too, so it is no longer `{}`. Goes to: the template's tints rule, proposed: say whether the object's line is the union or the default's.
+21. **Counting the closure apart can drop the smallest build under its class.** The knot was part of the contractor bag's 322 triangles; without it the bag may fall under 300. The agreed guide-floor rule covers it, so no spec needs an exception for this. Goes to: this file only.

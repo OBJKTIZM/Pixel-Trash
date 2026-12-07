@@ -123,3 +123,27 @@ The shares come from the sources: 660 / 356 = 1.854 for the woven bag (A) and 83
 18. **A must-have that can't read at the judging distance is a detail,** even when it is what the object is made of. Drawing the weave coarser than life was the other choice; creases read better and stay true. Reference only.
 
 Format 7, 2026-12-05: tints as picks, bag, tie cord and sand as the old tints said; which colors go with which bag is a comment, since a variant can't fix a tint. The hessian bag adds `without: [melted]`, which settles lesson 16.
+
+## Revision 0.4, 2026-12-06: the second probe
+
+Draft 0.4. From the second probe (`field-guide/probes/sandbag/report.md`, built from draft 0.3) and the answers the owner agreed on 2026-12-06.
+
+| Change | What the spec now says |
+|---|---|
+| The hessian bag was built white (finding 3, suggestion 3; agreed: a variant may set its own colors) | The hessian bag's `tints` are brown and pale tan, and the woven plastic bag's are the other bag and cord colors. The object's lines keep every color any bag has, as the materials line keeps both materials. Unchecked, as the old comments were |
+| Folded under at 256 triangles (the one failure, suggestion 8; agreed: a range's bottom is a guide) | Exceptions says it comes in under medium's lowest count and needs no exception. No number in the block changed |
+| Folded under and the tie cord (finding 2, suggestion 2) | The cord's phrase says a folded-under bag is untied, the cord tucked under with the neck, neither printed nor marked, as the probe built it (guess 26). Flood guides fill bags untied and fold the top under (E, search summary only); the prose says so |
+| The spill's width (finding 4, suggestion 4) | `sand spill width`, a share of the spill's length, at the probe's 0.6 (guess 13), range 0.4 to 0.8, unchecked. The switch's phrase says the length runs along the bag, so the width is how far it spreads out in front. An oval, not round: it lies under a split that runs along the top |
+
+**Went to the soft lump page,** proposed 2026-12-06, since each is true of every lying bag or every empty sack, not only this one:
+- the neck reading as a stiff spout (finding 6, suggestion 9): lying, the neck bends down from the body's end so the pinch rests on the ground and the frill lies flat beyond it. The neck's share stays 0.2, since the cloth-fit sums of draft 0.3 lean on it;
+- the empty sack reading flat (finding 1, suggestion 1): the folds stand up to a tenth of the flat width, but never under about 6 cm. On this bag that lifts them from 36 to 60 mm;
+- loosen's width (finding 5, suggestion 5): about 0.9, the probe's guess 2;
+- two thirds of the footprint, read across (suggestion 7);
+- and, agreed, the pillow's rounded body steps under rule 6, not rule 5 (suggestion 6).
+
+**Skipped:** the faint creases on white cloth and the shot holes reading by their sand streaks, both the probe's own build; whether the creases read on a pale bag stays Open. The four tool suggestions are for the probe tools.
+
+19. **The neck and the empty sack's folds were the sandbag's problems, but not its own answers.** Each is true of any lying bag or any empty sack, so it went on the recipe page and the spec didn't change. The trash bag gets the fold floor too. Goes to: this file only; the map's table already sends recipe-wide answers to the recipe.
+20. **A fixed detail that one pick choice hides says so in its phrase,** as the corner switch on the trash bag says it goes with press out only. The cord is on every tied bag, so it stays a fixed detail rather than a closure word. Goes to: the template's rule for parts and details, proposed: a detail a pick choice hides or drops names that choice in its phrase.
+21. **Loosen and tamp keep the sand's volume.** Tamp's 0.8 × 1.1 × 1.1 is about 0.97 of the first lump, and loosen's 1.25 × 0.85 × 0.9 about 0.96, so the probe's width guess was right in kind. A move on poured contents should keep about the volume. Goes to: the soft lump page, step 3, proposed, as a check on any new move; written there with loosen's width.

@@ -89,3 +89,26 @@ Skipped report items: 9 (the thin-part rule) and 11 (how far sagged goes) are se
 16. **Once the recipe page exists, the spec's prose shrinks.** The flat sheet, the flap length and the closing of the long sides were three paragraphs of the spec; the folded sheet page holds them for every style. Goes to: nowhere; the playbook already says not to repeat the recipe.
 
 Format 7, 2026-12-05: tints as picks. Board brown, as must-have 1 says. Unchecked, guessed: the tape tan.
+
+## Revision from the third probe, 2026-12-06
+
+From the third probe (`field-guide/probes/cardboard-box/report.md`, built at commit b027428 on draft 0.5) and the answers the owner agreed on 2026-12-06. Draft 0.6. Every size fit, and 0 of 512 range corners broke, so no size changed. The answers that hold for every folded sheet went to the [recipe page](../recipes/folded-sheet.md), marked proposed; the spec took only the box's own.
+
+| Report item | Answer | Where |
+|---|---|---|
+| Failure 1, triangles under the class | Shut 60, open 94 and flat 112, against a floor of 300 (500 for the appliance box), with nothing to step. The floor is a guide (shared lists, agreed 2026-12-06), so no exception; with no steps the slider just shows the count | Spec, Exceptions |
+| Failure 2 and suggestion 2, tape on an open box | Flaps open keeps the tape on its shut bottom. A box being packed or unpacked is taped underneath, and the recipe already tapes every shut end. The probe followed the old spec line (guess 17); the spec now agrees with the recipe | Spec, Goes together; recipe, step 5 |
+| Failure 3 and suggestion 3, the slot | The whole slot is cut from the short flaps, so they are the inside width across and fit between the long walls' extra board. The probe's guess 15, which built cleanly | Recipe, step 2 |
+| Suggestion 5, the extra board | At both ends. The bottom closes as the top does, so without it the long flaps underneath would leave the same slit. The outside stays four boards taller. The probe put it at the top only (guess 20); the bottom was never seen | Recipe, step 3 |
+| Suggestion 4, hole fit | Against the wall's inside sizes, the smaller face, so a hole shows whole on both faces. The probe's guess 16. The handle hole's share is of the inside width already | Recipe, step 5 |
+| Suggestion 6, the wave | One strip, as long as the longest cut edge, with the wave printed along it; each edge maps from its start for its own length, so the wave keeps one size. The probe squeezed shorter edges (guess 18) | Recipe, steps 5 and 6 |
+| Suggestion 7, label art | A placeholder in the recipe's label frame is enough for now (the probe printed one, guess 11). The art stays open | Spec, Labels and Open |
+
+Not taken up: guesses 12 (what the tints look like) and 19 (where each printed detail's marker sits) read well and weren't asked about; the range ends miss (width left at 457 with length 150) and the face-up sheet's front are tool suggestions for the probe.
+
+**What the revision taught us** (proposed; the manager moves them):
+
+17. **When a spec and its recipe both say what a state carries, they drift.** The spec's "the other two states have no tape" restated the recipe and got the open box's bottom wrong. Write a state's details once, on the recipe page, and let the spec say only what is its own. Goes to: the playbook's Revising a spec, as a check that the spec's Goes together doesn't restate the recipe.
+18. **A closing rule written for one end needs to say both.** The extra board was written as the long walls "standing taller", so a build read it as the top only. A box style that closes the same at each end should say so whenever it gives a size at one end. Goes to: nowhere new; the recipe page now says it.
+19. **A detail printed along many edges needs one scale.** Sharing a strip across edges of different lengths squeezes the print unless each edge maps only its own length. Goes to: the shared lists' texture rules, if a second recipe prints along edges (a tube frame's weld seams, a can's rolled rim); until then, the folded sheet page.
+20. **A flat object under its floor isn't a fault.** Three probe rounds marked the box failing at 60 to 112 triangles. With the floor a guide, the spec says so under Exceptions once and the question closes. Goes to: the probe tools, so the triangle check marks "under" rather than failing (the report's tool suggestion 1).

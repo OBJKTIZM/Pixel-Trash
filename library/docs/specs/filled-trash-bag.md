@@ -1,7 +1,7 @@
 ---
 format: 7
 name: Filled trash bag
-status: draft 0.3, 2026-12-05
+status: draft 0.4, 2026-12-06
 reference: filled-trash-bag-reference.md
 also called: [garbage bag, trash sack, garbage sack, bin bag, bin liner, refuse sack, kitchen bag, contractor bag]
 group: Debris
@@ -24,14 +24,14 @@ shape:
     filled width:  {ratio: 0.75, of: flat width}
     filled depth:  {ratio: 0.5, of: flat width}
     neck:          {ratio: 0.15, of: flat length}
-    corner reach:  {ratio: 0.125, range: [0.08, 0.2], of: filled width}   # how far the corner pressing out pokes past the body
+    corner reach:  {ratio: 0.125, range: [0.08, 0.2], of: filled width}   # how far the corner's point passes the filled width, from the first lump's side, not from press out's dented surface
   loose parts: []
   fixed details: []
 
 variants:                    # each one writes only what differs from the object
-  kitchen bag 13 gal:    {}
-  large bag 33 gal:      {flat width: 838, flat length: {ratio: 1.183}}
-  contractor bag 42 gal: {flat width: 838, flat length: {ratio: 1.455}, without: [drawstring tied in a bow]}
+  kitchen bag 13 gal:    {tints: {film: black or white or gray}}
+  large bag 33 gal:      {flat width: 838, flat length: {ratio: 1.183}, tints: {film: black or dark green}}
+  contractor bag 42 gal: {flat width: 838, flat length: {ratio: 1.455}, without: [drawstring tied in a bow], tints: {film: black}}
 each variant:
   - tied
   - open, with no closure and no knot
@@ -40,11 +40,11 @@ picks:
   lump: full and round, press out, slump, or overstuff
   closure: drawstring tied in a bow, knotted, or twist tie
 switches:
-  - corner pressing out, with press out only; one sharp point on the right side (+X) at the widest point, out by the corner reach, so it may pass the filled width
+  - corner pressing out, with press out only; one sharp point on the right side (+X) at the widest point, passing the filled width by the corner reach
 
 damage: [torn, flattened, melted]
 tints:
-  film: black or white or gray or dark green   # white and gray on kitchen bags, dark green on large bags
+  film: black or white or gray or dark green   # every bag's colors; each variant sets its own
   tie: red or white or yellow or green         # the drawstring or twist tie
 labels: false
 
@@ -73,7 +73,7 @@ This is an irregular object: it varies by a few lumps, not by many sizes. It sta
 
 The lump pick says how full and how even the bag is. Full and round is the first lump, the one the filled sizes measure, so it is not a move: a smooth, heavy teardrop with folds but no shapes showing. The others are the recipe's moves from it: press out for boxes and bottles pushing on the film, slump for a bag half full, overstuff for one stretched tight and shiny and only just tied.
 
-The corner pressing out is one hard thing inside, like a box's corner, poking the film out into a sharp point. It sits on the side the hero angle turns toward, so it shows in the outline, and it may reach past the filled width.
+The corner pressing out is one hard thing inside, like a box's corner, poking the film out into a sharp point. It sits on the side the hero angle turns toward, so it shows in the outline. Its reach is measured from the filled width, the first lump's side, so press out's dents there never shorten it: the point always passes the filled width by the corner reach.
 
 Contents are not modeled. Spilled trash round a torn bag is made by the pile builder from library objects.
 
@@ -91,8 +91,8 @@ To add: a row of full bags on a curb, a slumped half-full bag, and a bag torn op
 
 ## Exceptions
 
-None. Every variant is medium.
+None. Every variant is medium. The tie or knot counts its triangles apart, so the knotted contractor bag, the smallest build, may come in under medium's lowest count without its knot; the bottom of a range is a guide, so that needs no exception.
 
 ## Open
 
-The filled sizes, the neck, the flat length's shares and the corner reach are estimates, unchecked. Whether the drawstring needs its own era. Whether the "filled clear bag" in the catalog is its own object, or a see-through look on this one, since its contents show. Whether the "leaf bag" is a variant here, when it is plastic, or another object, when it is a paper sack with a flat bottom. On black film the open mouth's printed floor is only a little darker than the film round it, so the folded-down rim's shape has to tell it from a tied bag; the re-probe should check.
+The filled sizes, the neck, the flat length's shares and the corner reach are estimates, unchecked, and so is the contractor bag being black only. Whether the drawstring needs its own era. Whether the "filled clear bag" in the catalog is its own object, or a see-through look on this one, since its contents show. Whether the "leaf bag" is a variant here, when it is plastic, or another object, when it is a paper sack with a flat bottom. Whether the corner shows from the default hero angle now that it always passes the filled width; the second probe found it barely did.

@@ -1,7 +1,7 @@
 ---
 format: 7
 name: Sandbag
-status: draft 0.3, 2026-12-05
+status: draft 0.4, 2026-12-06
 reference: sandbag-reference.md
 also called: [sand bag, sand sack, flood bag, burlap sandbag, hessian sandbag, poly sandbag]
 group: Military
@@ -27,14 +27,22 @@ shape:
     tie cord thickness: {anchor: 4, range: [2, 6]}
     sand spill length:  {ratio: 0.5, range: [0.3, 0.8], of: filled length}
     sand spill height:  {ratio: 0.3, range: [0.2, 0.5], of: filled height}
+    sand spill width:   {ratio: 0.6, range: [0.4, 0.8], of: sand spill length}   # out from the bag; the length runs along it
   loose parts: []
   fixed details:
-    - tie cord, two turns round the neck's pinch with two loose ends, printed
+    - tie cord, two turns round the neck's pinch with two loose ends, printed; folded under, untied and tucked under the bag with the neck, so neither printed nor marked
     - seam, across the closed end, printed
 
 variants:                    # each one writes only what differs from the object
-  woven plastic bag: {material: woven plastic, era: 1970s to now}
-  hessian bag:       {flat length: {ratio: 2.354}, material: fabric, without: [melted]}
+  woven plastic bag:
+    material: woven plastic
+    era: 1970s to now
+    tints: {bag: white or green or tan or black or orange, tie cord: green or white or black}
+  hessian bag:
+    flat length: {ratio: 2.354}
+    material: fabric
+    without: [melted]
+    tints: {bag: brown, tie cord: pale tan}
 each variant:
   - filled
   - empty, with no lump and no closure, the tie cord hanging loose
@@ -43,12 +51,12 @@ picks:
   lump: laid and tamped, loosen, slump, or set hard with cement
   closure: tied with its cord, or folded under the bag
 switches:
-  - sand spill, a low oval heap in front of a torn or shot bag, under the opening
+  - sand spill, a low oval heap in front of a torn or shot bag, under the opening, its length along the bag
 
 damage: [torn, shot, melted]
 tints:
-  bag: white or green or tan or black or orange or brown   # brown on hessian, the others on woven plastic
-  tie cord: green or white or black or pale tan             # pale tan twine on hessian
+  bag: white or green or tan or black or orange or brown   # every bag's colors; each variant sets its own
+  tie cord: green or white or black or pale tan
   sand: tan or gray-brown                                   # the spill and what shows through openings
 labels: false
 
@@ -75,7 +83,7 @@ This is an irregular object, like the [filled trash bag](filled-trash-bag.md), a
 
 The lump pick says how the bag has settled. Laid and tamped is the first lump, the one the filled sizes measure, so it is not a move: the way bags are laid in a wall. The others are the recipe's moves from it: loosen for a bag just filled and dropped, slump for one half full. Set hard with cement keeps its own words, because it differs from every move: it changes no size, only the surface. The bag was filled with a dry soil and cement mix that has set, so it keeps the laid and tamped shape but is rigid, the weave's pattern pressed into a stone surface where the bag has rotted away.
 
-The tie cord is too thin to model at 2 m, so it is printed. Sand is not modeled inside the bag. A wall of sandbags is made by the pile builder from these bags, laid and tamped.
+The tie cord is too thin to model at 2 m, so it is printed. A bag folded under is untied: flood crews fill it and fold the open end under, so its own weight holds it shut, and any cord goes under with the neck, out of sight. Sand is not modeled inside the bag. A wall of sandbags is made by the pile builder from these bags, laid and tamped.
 
 ## Goes together
 
@@ -91,8 +99,8 @@ To add: a laid sandbag wall seen from the end, a single loose bag, and a row of 
 
 ## Exceptions
 
-None. Both variants are medium.
+None. Both variants are medium. Folded under has no neck standing out, so it comes in under medium's lowest triangle count; the bottom of a range is a guide, so that needs no exception.
 
 ## Open
 
-The filled sizes, the neck, the flat length's shares, the cord thickness, the spill's shares and the woven plastic era are estimates, unchecked. The hessian size is unchecked. Whether the creases read at 2 m on a pale bag. Whether sun shredding is a damage shape. Whether the sandbag wall section is an object, or the pile builder's work.
+The filled sizes, the neck, the flat length's shares, the cord thickness, the spill's shares and the woven plastic era are estimates, unchecked, and so are the colors each variant takes. The hessian size is unchecked. Whether the creases read at 2 m on a pale bag. Whether sun shredding is a damage shape. Whether the sandbag wall section is an object, or the pile builder's work.

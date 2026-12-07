@@ -156,3 +156,39 @@ The maker's sizes alone force the seat slope: a back pivot low enough for the ba
 16. **Which tube sits outside which decides whether a fold collides.** Pivot tubes must be side by side, a leg must stay outside the webbing, and a part crossing others when folded needs a free layer. Goes to the tube frame page, step 4, proposed: an assembly that folds names its tubes across, from outside in, in one layout line.
 
 Format 7, 2026-12-05: tints as picks. The strap colors split the spec's three sets across down straps, cross straps and stripes, with the sets in a comment. Unchecked, guessed: the arm caps white.
+
+## Revision 0.4, 2026-12-06: second probe report
+
+From the second probe report (`field-guide/probes/lawn-chair/report.md`, probed 2026-12-06 on draft 0.3) and the answers the owner agreed on 2026-12-06. Every check passed, all 32 range corners included; the report asked for places the build had to guess.
+
+### What changed
+
+- **Folded thickness, explained.** The bundle's depth is the seat's back tube standing out in front and the back's foot tube behind, each by as much. With the thickness at 2.8 tubes, each stands 0.9 of a tube off its frame's side tubes, middle to middle, as the probe built it. Said in the folding line and the size's comment; the offset isn't a size of its own, since it follows.
+- **The back leg below the pivot** is measured to the bottom of the back base brace, so folded and standing on that brace the bundle is exactly the folded height, as the probe built it.
+- **Arm rest ends and the stop.** The front end is flush with the front leg's front face. The back end reaches just behind the back frame and turns down into a tab that reaches in behind the back frame's side: that tab is the stop the back frame leans on. The probe let the arm rest's end be the stop; but the across line puts the back frame just inside the arm rest, so a plain end would never touch it. The tab is an estimate; real chairs weren't checked for it.
+- **Arm cap** is as long and wide as its arm rest. Its name stays `arm cap` by the map's agreed rule, whatever the arms pick chooses.
+- **Webbing panels placed.** The seat's lies along the underside of its front and back tubes, the back's along the back of its top and foot tubes. Folded, the seat's underside faces forward and the back's back faces backward, so the panels sit on the bundle's two outer faces, at least a tube apart. Through the tubes' middles, as the probe laid them, they came within about 5 mm, worked by hand at the classic's sizes.
+- **Strap counts aren't shared.** Each panel takes as many straps as fit its own width; the back, between the innermost frame, is about two straps narrower. The maker's 6 or 7 across and 5 or 6 down for the back (source B) agrees.
+- **The pivots' markers** name the first meeting part in the layout, by the map's agreed rule: the front and back pivots the seat frame, the arm pivots the front and back legs. Nothing in the spec.
+- **Thin tubes stay at 6 sides going up**, by the shared lists; the chair goes up by bend pieces. Nothing in the spec.
+
+### Report items
+
+| # | Item | Done |
+|---|---|---|
+| 1 | Folded thickness from the two cross tubes | Folding line and size comment |
+| 2 | Back leg below the pivot | To the bottom of the back base brace |
+| 3 | Arm rest ends, the stop | Front flush with the front leg; a tab at the back end |
+| 4 | Arm cap size | Covers its arm rest |
+| 5, 8 | Which name a cap and a joint take | Map part 3, agreed; nothing here |
+| 6 | Where each webbing panel lies | Under the seat's tubes, behind the back's |
+| 7 | Shared strap count | No: each panel's own width |
+| 9, 10 | Tube sides and skipping going up | Shared lists, agreed; nothing here |
+| Findings 1, 4 | Points that move only with shares; the folded front brace in the air | Left: the first is how the chair keeps folding, the second follows from the agreed fold |
+| Guesses 10, 19, 21, 23 | Brace run, rivets, torn straps, tint shades | Left to the build |
+
+### What the revision taught us
+
+17. **Two see-through panels that fold together each need a side, not a middle.** Laid through their tubes' middles, the seat and back panels nearly met when folded; put on the faces that end up outside, they can't. Goes to the tube frame page, step 5, proposed: a panel on a frame that folds lies on the face that ends up outside when folded, not in the tubes' middle plane.
+18. **A stop has to be in the moving part's path.** The across line put the back frame beside the arm rest, so the arm rest's end could never stop it. Checking the across line against each contact finds this. Only about this object. Goes nowhere.
+19. **A measure ending at a part should say which face.** "The back leg below the pivot" was a length the folded height depends on, and only its end at the brace's bottom makes the sum exact. Goes nowhere: the template's sizes rule asks where each size is measured; a miss in writing.

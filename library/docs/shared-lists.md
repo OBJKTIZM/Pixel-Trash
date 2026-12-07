@@ -48,9 +48,9 @@ Defaults for every class:
 - One material and one texture set. Glass is the exception, and so are see-through panels, like wire mesh or webbing: they take their own material, so the rest of the object isn't drawn see-through (agreed 2026-12-04, from the tube frame recipe).
 - Sides on round parts go by the part's own thickness. The table gives the main round parts; thin tubes and rods take 6 (agreed 2026-12-04, from the shopping cart). A spun profile keeps one side count from foot to top, so its rings join (proposed 2026-12-04, from the beer bottle probe).
 - A part thinner than about 3 mm for each meter of its class's judging distance, about 2 mm at arm's length or 6 mm at 2 m, is drawn in the texture, not the mesh: about three pixels on the shared camera (agreed 2026-12-04, from the tube frame recipe). The rule is for thin things like rods, wire and tabs. A sheet that has its own size, like cardboard, keeps its thickness in the mesh (agreed 2026-12-05, from the cardboard box and drink can probes).
-- A closure, like a cap, cork, foil or wax, counts its triangles apart from its object's, with a tiny object's budget: up to 100. Its object keeps its whole class budget for itself (agreed 2026-12-06, from the closures probe, where the corked and waxed bottles went over).
+- A closure, like a cap, cork, foil or wax, or a bag's tie or knot (agreed 2026-12-06, from the re-probe of the six older specs), counts its triangles apart from its object's, with a tiny object's budget: up to 100. Its object keeps its whole class budget for itself (agreed 2026-12-06, from the closures probe, where the corked and waxed bottles went over).
 - Damaged models may use up to twice the top of their class's triangle range. *Proposed 2026-12-04, from the cardboard box probe.*
-- The lower end of a triangle range is a guide, not a rule: a flat or simple object may come in under it. *Proposed 2026-12-04, from the cardboard box probe.*
+- The lower end of a triangle range is a guide, not a rule: a flat or simple object may come in under it, and needs no exception. One with no triangle steps just shows its count. *Proposed 2026-12-04, from the cardboard box probe; agreed 2026-12-06, from the re-probe of the six older specs.*
 - Hero angle: turn 20, tilt 30. A spec stores its own only when another angle reads better. The turn goes toward +X.
 - Camera for the judging distances: 60° vertical field of view, on a 1920 by 1080 frame. *Proposed 2026-12-04, from the drink can probe.*
 - A round part's diameter is measured at the corners of its polygon, so the model's widest point matches the real size. *Proposed 2026-12-04, from the drink can probe.*
@@ -78,7 +78,7 @@ The slider starts at the model as built, which is the spec's default, and runs a
 
 How far each step up goes: *Agreed 2026-12-06, from the probes' triangle steps.*
 - The main round parts go to the class's top side count in one step.
-- Small round parts go back to 12 sides.
+- Small round parts go back to 12 sides. Thin tubes and rods stay at 6: going up, a tube frame gains bend pieces, not sides (agreed 2026-12-06, from the re-probe of the six older specs).
 - A smoother curve gets one ring on each side of its middle.
 
 **Two limits:** *Agreed 2026-12-06, from the probes' triangle steps.*

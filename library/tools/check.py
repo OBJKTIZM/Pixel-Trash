@@ -338,6 +338,15 @@ def check(path, lists, groups):
                 else:
                     problems += recipe_problems({"name": spec.shape.recipe.get("name") if isinstance(spec.shape.recipe, dict) else None, **val}, recipes, f"variant '{vname}'", partial=True)
                 continue
+            if key == "tints":   # a variant sets its own colors for its object's zones, written like the object's (proposed 2026-12-06)
+                zones = spec.tints if isinstance(spec.tints, dict) else {}
+                if not isinstance(val, dict):
+                    problems.append(f"variant '{vname}': tints are written {{<zone>: <default color> or <others>}}")
+                    continue
+                for zone in val:
+                    if zone not in zones:
+                        problems.append(f"variant '{vname}': tint zone '{zone}' is not one of the object's tints: {', '.join(zones) or 'none'}")
+                continue
             if key == "layout":   # a variant changes or adds layout lines by name
                 if not (isinstance(val, dict) and all(isinstance(x, str) for x in val.values())):
                     problems.append(f"variant '{vname}': layout changes are written {{<line name>: <phrase>}}")
