@@ -3,51 +3,67 @@
   "objects": {
     "beer_bottle": {
       "file": "beer-bottle_longneck-12-oz.webp",
-      "from": "6c3409bd9df2"
+      "from": "4f95e32e5cc6"
     },
     "bottle_cap": {
       "file": "bottle-cap_26-mm.webp",
-      "from": "505b90b2d916"
+      "from": "9c673050ba8b"
+    },
+    "car_tire": {
+      "file": "car-tire_passenger.webp",
+      "from": "671f86dfa844"
     },
     "cardboard_box": {
       "file": "cardboard-box_medium-moving-box.webp",
-      "from": "7fa31d3d9565"
+      "from": "46f69a8159f0"
     },
     "drink_can": {
       "file": "drink-can_standard-12-oz.webp",
-      "from": "c9515e85ebcc"
+      "from": "201009bcc1ae"
     },
     "filled_trash_bag": {
       "file": "filled-trash-bag_kitchen-bag-13-gal.webp",
-      "from": "b59f9e1b31a5"
+      "from": "5f2a2edace59"
     },
     "hand_truck": {
       "file": "hand-truck_standard-50-in.webp",
-      "from": "55283cd82344"
+      "from": "fd4b5b1f98b1"
     },
     "lawn_chair": {
       "file": "lawn-chair_classic.webp",
-      "from": "520f96ff77c9"
+      "from": "a50a070d97b5"
+    },
+    "office_chair": {
+      "file": "office-chair_task-chair.webp",
+      "from": "eb963f9c3fb4"
     },
     "paint_can": {
       "file": "paint-can_gallon.webp",
-      "from": "9b34a94e6211"
+      "from": "1c6bcd583ab0"
+    },
+    "pizza_box": {
+      "file": "pizza-box_14-inch.webp",
+      "from": "3442b498ed42"
     },
     "range": {
       "file": "range_freestanding-30-inch.webp",
-      "from": "9b76fde7df75"
+      "from": "eca4166b8e33"
     },
     "refrigerator": {
       "file": "refrigerator_top-freezer.webp",
-      "from": "5452a55ed7cc"
+      "from": "36f2e94437e8"
     },
     "sandbag": {
       "file": "sandbag_woven-plastic-bag.webp",
-      "from": "dfed69f0d617"
+      "from": "29898a46f2c8"
     },
     "shopping_cart": {
       "file": "shopping-cart_standard-cart.webp",
-      "from": "e3a49e12404a"
+      "from": "11571644187a"
+    },
+    "wood_pallet": {
+      "file": "wood-pallet_gma-48-by-40.webp",
+      "from": "8bdbed0d48fc"
     }
   }
 }
