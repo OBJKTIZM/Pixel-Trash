@@ -71,6 +71,7 @@ The defaults marked here are this recipe's, proposed and unchecked: general know
 | Sides | Six on tubes, wire and axles by the shared lists; wheels and casters 12, the small class's count for parts their size |
 | Triangles and texture | The size class in the shared lists; a spec's exception overrides them |
 | Front, hero angle, camera | Map part 3 and the shared lists |
+| "Just" (just inside, just above, just below) | This recipe: about 5 mm, measured edge to edge, unless the spec gives its own number (agreed 2026-12-06, from the lighter rebuild of the ten revised specs) |
 
 ## Style rules
 

@@ -69,12 +69,12 @@ The slider starts at the model as built, which is the spec's default, and runs a
 2. Rings that only smooth a curve drop. Rings that make the outline, are named in the spec, or hold a seam, a label edge or a fold stay.
 3. Small round parts, like tubes, wheels and handles, drop to the fewest sides that still look round: 6. A wheel that is a must-have, like a cart's caster, counts as a main round part instead, under step 6. *Agreed 2026-12-06, from the probes' triangle steps.*
 4. Insides that show through glass or an opening drop to their fewest rings. A label's plain back, seen through the glass, counts as part of the inside: it loses rings with it, but never goes. *Agreed 2026-12-06, from the probes' triangle steps.*
-5. Rounded edges lose pieces a step at a time: four, then two, then one flat bevel, then a hard edge with the round in the normal map. *Agreed 2026-12-06, from the re-probe of the four fixed specs.*
+5. Rounded edges lose pieces a step at a time: four, then three, then two, then one flat bevel, then a hard edge with the round in the normal map. *Agreed 2026-12-06, from the re-probe of the four fixed specs; the three-piece step agreed 2026-12-06, from the lighter rebuild of the ten revised specs, where four to two was a big jump on a large fridge and a panel box's quarter of 12 fell between them.*
 6. The main round parts drop sides, never below the class's lowest count (6 for tiny objects).
 
 **Never goes:** the outline, the must-haves, each named part (one that moves into the texture keeps its name, so a click still finds it), the texture layout, and what a label, seam or fold needs to sit on.
 
-**Going up** runs the same steps backwards: more sides on the main round parts up to the class's top count, rounded edges, smoother curves, and small parts modeled. It stops at the top of the class's range, or at twice the top for damaged models. A step up that would pass the top is skipped, and the smaller steps after it are still tried. *Agreed 2026-12-06, from the re-probe of the four fixed specs.*
+**Going up** runs the same steps backwards: more sides on the main round parts up to the class's top count, rounded edges, smoother curves, and small parts modeled. It stops at the top of the class's range, or at twice the top for damaged models. A step up that would pass the top is skipped, and the smaller steps after it are still tried. *Agreed 2026-12-06, from the re-probe of the four fixed specs.* The top is a ceiling, not a target: an object with nothing left to add, like a large fridge with no round parts, stops below it and needs no exception (agreed 2026-12-06, from the lighter rebuild of the ten revised specs).
 
 How far each step up goes: *Agreed 2026-12-06, from the probes' triangle steps.*
 - The main round parts go to the class's top side count in one step.

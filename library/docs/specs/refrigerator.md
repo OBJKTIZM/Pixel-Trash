@@ -1,7 +1,7 @@
 ---
 format: 7
 name: Refrigerator
-status: draft 0.5, 2026-12-06
+status: draft 0.6, 2026-12-06
 reference: refrigerator-reference.md
 also called: [fridge, fridge-freezer, fridge freezer, refrigerator-freezer, icebox, top-freezer fridge, side-by-side fridge, french door fridge]
 group: Appliances
@@ -40,7 +40,7 @@ shape:
   fixed details:
     - door gasket, a rubber strip about 25 mm wide round the inside edge of each door
     - hinge covers, at the top and bottom corners on the hinge side, about 60 mm wide and 15 mm tall, inside the height
-    - condenser coil, a see-through grid where the coil pick puts it, inside the depth
+    - condenser coil, a see-through grid where the coil pick puts it, inside the depth; on the back, about 15 mm off it, centered across, from about 0.18 of the height up
   layout:
     front: freezer door (side door) over main door (side door) over toe grille (fixed panel)
 

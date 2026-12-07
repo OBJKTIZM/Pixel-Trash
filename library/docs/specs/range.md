@@ -1,7 +1,7 @@
 ---
 format: 7
 name: Range
-status: draft 0.5, 2026-12-06
+status: draft 0.6, 2026-12-06
 reference: range-reference.md
 also called: [stove, cooker, cookstove, oven, kitchen stove, gas stove, electric stove, gas range, electric range, cooking range, stove and oven]
 group: Appliances
@@ -30,7 +30,7 @@ shape:
   loose parts:
     - oven door
     - drawer
-    - handle, a bar handle on the oven door
+    - handle, a bar handle across the top of each oven door, about 0.8 of that door's width, centered
     - knobs, one for each burner and one for each oven, where the knobs pick puts them; on the backguard with the clock on, half each side of it, the odd one on the right
     - burners, on the cooktop, either a gas ring about 18 mm tall under a grate, an open cast iron square with a cross, on four feet, about 30 mm tall; or a coil about 12 mm up over a drip pan about 8 mm tall
     - oven racks, inside the oven
