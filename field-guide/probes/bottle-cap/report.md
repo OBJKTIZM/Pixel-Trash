@@ -51,7 +51,7 @@ Numbers carry over from the first round. Those now settled are left out and list
 | 9 | Which edges are soft | Skirt and shoulder shade smooth together, with a hard edge at the top |
 | 10 | The texture layout | Top print and liner as two discs, the outside and inside walls as two strips, a broken-edge spot (the recipe asks for one) |
 | 11 | One material for steel and a plastic liner | One painted-steel material. The liner differs only in color. |
-| 12 | Tint colors | Placeholders: red cap, gold inside (one the spec names), off-white liner |
+| 12 | Tint colors | The shade for each color word, and the print, are placeholders. The colors themselves now come from the spec (see the note at the end). |
 | 13 | The print | A ring and "PROBE", as big as fits. At 0.6 m it reads as a ring, which the spec now says is enough. |
 | 14 | Bent: "a third of the way in" from the edge, but a third of which width | A third of the skirt top's width |
 | 16 | Flattened: "1.3 times as wide" as what, and what the top does | 1.3 times the skirt top's width, at the frill's tips. The top keeps its width. |
@@ -105,3 +105,9 @@ Number 1 matters most: it is the only place the spec contradicts itself.
 - `probe.js`: the layout check counts the broken-edge spot apart (`inBrokenSpot`), when a build names it with the new `brokenSpot` export.
 - `probe.html`: `show()` passes extra build options through, so a probe can draw a comparison like the 45° fold.
 - `run.mjs`: a hero shot for every damage, not only the first.
+
+## Colors from the spec (2026-12-06)
+
+The owner asked, through the browser session, that the cap read its spec's colors like the other probes. The build now reads them in the same order: a color sent as `tints` (the browser's Texture panel), then a pick by the zone's name, then a variant's own tints, then the spec's. By default the cap is plain metal, the inside lacquer gold and the liner off-white, the first of each zone's words. It was a red placeholder before. The print turns dark on a light cap, so it still reads (guess 12). Shapes, sizes and triangle counts are unchanged:
+
+`bottle-cap: 4 models, range ends broken 0 of 4, triangles pass 4, 4 damaged, 0 pick builds (triangles pass 0), ranges broken 0 of 4, named parts pass 8 of 8, outline points pass 4 of 4, 3 points, 2 dragged, triangle steps pass 4 of 4, 60 to 96 in 3 steps (3 in range), errors 0`

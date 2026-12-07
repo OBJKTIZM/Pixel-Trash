@@ -41,7 +41,7 @@ function rings(s, state) {
   return { outer, inner };
 }
 
-function buildModel(spec, { variant, state = "crimped", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {}, fold = FOLD, step = 0, skip = [] }) {   // fold: only for a comparison shot   // the spec has no picks or switches yet
+function buildModel(spec, { variant, state = "crimped", damage = null, sizes: picks = {}, picks: chosen = {}, switches: flipped = {}, tints: tinted = {}, fold = FOLD, step = 0, skip = [] }) {   // fold: only for a comparison shot   // the spec has no picks or switches yet; tints are its colors
   const facts = spec.facts;
   const detail = damage ? {} : detailAt(ladder, step, skip);   // damaged builds stay as built
   const { sizes: s, material, states } = resolve(facts, variant, picks, { picks: chosen, switches: flipped });
@@ -96,7 +96,7 @@ function buildModel(spec, { variant, state = "crimped", damage = null, sizes: pi
 
   finish(geos);
   const texSize = spec.shared.classTable[cls].texture;
-  const { texture, canvas } = canvasTexture(texSize, (ctx, n) => paint(ctx, n, { s, whole, facts, wallAt, insideAt }));
+  const { texture, canvas } = canvasTexture(texSize, (ctx, n) => paint(ctx, n, { s, whole, facts, wallAt, insideAt, tint: tintsOf(facts, variant, chosen, tinted) }));
   const normal = canvasTexture(texSize, (ctx, n) => flutes(ctx, n, facts, { wallAt, insideAt }));
   normal.texture.colorSpace = THREE.NoColorSpace;
   // guess 11: one painted-steel material for the whole cap, liner included. The flutes are a normal map in the same texture set.
@@ -244,9 +244,21 @@ function mergeAll(geos) {
   return m;
 }
 
-// guess 12: tints and print are placeholders. "gold" for the inside is one of the two the prose names.
-function paint(ctx, n, { s, whole, facts, wallAt, insideAt }) {
-  const tint = { cap: "#b3262e", "inside lacquer": "#b59a55", liner: "#dcd9cf" };
+// Tints, written like picks (format 7): each zone's first color is the default. A variant's own tints replace the object's in those
+// zones; a color chosen comes in `tints` (the browser's Texture panel), or among the picks by its zone's name, unless a pick has
+// that name. guess 12: the shade for each color word and the print are placeholders (the same shades as the beer bottle's).
+const COLOR = { "plain metal": "#b9bcbf", gold: "#c9a23a", clear: "#c4c6c2", "off-white": "#e6e1d4", "pale gray": "#c9cbc8", red: "#a3201b", green: "#2f6b34", blue: "#24508c", black: "#1d1f23", white: "#efe9dc", brown: "#7a4a1c" };
+function tintsOf(facts, variant, picks = {}, tints = {}) {
+  const own = { ...(facts.tints || {}), ...(facts.variants?.[variant]?.tints || {}) }, out = {};
+  for (const [zone, words] of Object.entries(own)) {
+    const word = tints[zone] ?? (facts.picks?.[zone] == null ? picks[zone] : undefined) ?? String(words).split(/\s+or\s+|,\s*/)[0].trim();
+    out[zone] = COLOR[word] ?? (/^#[0-9a-f]{6}$/i.test(word) ? word : "#888888");
+  }
+  return out;
+}
+const lightness = (hex) => [1, 3, 5].reduce((a, i, k) => a + parseInt(hex.slice(i, i + 2), 16) * [0.3, 0.59, 0.11][k], 0) / 255;
+
+function paint(ctx, n, { s, whole, facts, wallAt, insideAt, tint }) {
   ctx.fillStyle = tint.cap; ctx.fillRect(0, n * 0.25, n, n * 0.75);                     // top and outside strip
   ctx.fillStyle = tint["inside lacquer"]; ctx.fillRect(0, 0, n, n * 0.25);              // inside strip
   // The spec: the flutes are shaded dark and light in the color texture, so the skirt reads striped at arm's length.
@@ -269,9 +281,10 @@ function paint(ctx, n, { s, whole, facts, wallAt, insideAt }) {
   ctx.fillStyle = "#8d8f92"; ctx.fillRect(bu0 * n, bv0 * n, (bu1 - bu0) * n, (bv1 - bv0) * n);
   // The print, on the top and centered. Its top points to -Z (-v here), so it is drawn straight onto the flipped canvas.
   const [u, v, r] = LAYOUT.top.polar, topR = whole.outer[2][0], pxPerMM = (r * n) / topR;
-  ctx.strokeStyle = "#f2efe6"; ctx.lineWidth = 1.2 * pxPerMM; ctx.beginPath(); ctx.arc(u * n, v * n, r * n * 0.84, 0, 7); ctx.stroke();
+  const ink = lightness(tint.cap) > 0.55 ? "#3a3c40" : "#f2efe6";   // guess 12: the print stands apart from the cap's color
+  ctx.strokeStyle = ink; ctx.lineWidth = 1.2 * pxPerMM; ctx.beginPath(); ctx.arc(u * n, v * n, r * n * 0.84, 0, 7); ctx.stroke();
   // guess 13: letters as big as fit across the top inside the ring
-  ctx.fillStyle = "#f2efe6"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillStyle = ink; ctx.textAlign = "center"; ctx.textBaseline = "middle";
   ctx.font = "800 20px sans-serif";
   const size = (20 * r * n * 1.5) / ctx.measureText("PROBE").width;
   ctx.font = `800 ${size.toFixed(1)}px sans-serif`;
