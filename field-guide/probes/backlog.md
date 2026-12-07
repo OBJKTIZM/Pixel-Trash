@@ -69,7 +69,7 @@ When each of the last three lands, send the browser session a short note on how 
   - the pivot of a lying bag counts its loose handle (map part 3 keeps loose handles out of the outline);
   - range ends build only the first state, so a size that acts in one state (the bag's `neck`) isn't tried;
   - done 2026-12-07: damaged models over their top show in the summary; a state's piece names (`knot`) pass the names check, and part phrases win over sizes.
-- [x] **First small objects:** the milk carton and chip bag, on their draft 0.2 (agreed by the owner through the spec manager, 2026-12-07). *Done 2026-12-07:* two first probes, each with its own report. See [steps.md](steps.md) and [points.md](points.md), "The milk carton and chip bag".
+- [x] **First small objects:** the milk carton and chip bag, on their draft 0.2 (agreed by the owner through the spec manager, 2026-12-07). *Done 2026-12-07:* two first probes, each with its own report. See [steps.md](steps.md) and [points.md](points.md), "The milk carton and chip bag". Quick checks on draft 0.3 the same day, at the end of each report.
 - [ ] **Tool follow-ups** from the carton and bag (suggestions, not built):
   - run the triangle steps check on pick builds too (the carton's screw cap has a ladder only in its pick);
   - the range ends and corners should try the pick that uses a size (the cap's place against the fin);
@@ -77,5 +77,6 @@ When each of the last three lands, send the browser session a short note on how 
   - the front check could take an "up" front for a print that faces up (the lying chip bag passes only by naming a side fold);
   - damage on each state the build says it goes on (repeats the runner item above; the bag's extra-shots did it by hand);
   - a per-state hero angle or mouth shot, for an opened state whose feature faces away (the chip bag's mouth faces +X);
-  - the range ends could say when a size moves the outline into another class (the large chip bag passes 30 cm).
+  - the range ends could say when a size moves the outline into another class (the large chip bag passes 30 cm);
+  - range ends built in the state and pick that show the size (the carton's spout reach and tip are tried while sealed, where no spout shows).
 - [ ] **Oil drum, rusted through:** the build's look is poor (bright orange blobs, a purple band, holes shaped like "+"), from the first round. A build fix, not a spec gap: redo it at the drum's next round.

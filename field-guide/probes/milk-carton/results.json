@@ -22,7 +22,7 @@
       {
         "size": "height",
         "end": "low",
-        "value": 114,
+        "value": 95,
         "problems": [],
         "triangles": 22,
         "trianglesPass": true
@@ -30,23 +30,7 @@
       {
         "size": "height",
         "end": "high",
-        "value": 332.5,
-        "problems": [],
-        "triangles": 22,
-        "trianglesPass": true
-      },
-      {
-        "size": "roof height",
-        "end": "low",
-        "value": 38,
-        "problems": [],
-        "triangles": 22,
-        "trianglesPass": true
-      },
-      {
-        "size": "roof height",
-        "end": "high",
-        "value": 47.5,
+        "value": 300,
         "problems": [],
         "triangles": 22,
         "trianglesPass": true
@@ -78,7 +62,39 @@
       {
         "size": "cap diameter",
         "end": "high",
-        "value": 38,
+        "value": 34.2,
+        "problems": [],
+        "triangles": 22,
+        "trianglesPass": true
+      },
+      {
+        "size": "spout reach",
+        "end": "low",
+        "value": 14.25,
+        "problems": [],
+        "triangles": 22,
+        "trianglesPass": true
+      },
+      {
+        "size": "spout reach",
+        "end": "high",
+        "value": 23.75,
+        "problems": [],
+        "triangles": 22,
+        "trianglesPass": true
+      },
+      {
+        "size": "spout tip",
+        "end": "low",
+        "value": 28.5,
+        "problems": [],
+        "triangles": 22,
+        "trianglesPass": true
+      },
+      {
+        "size": "spout tip",
+        "end": "high",
+        "value": 40.38,
         "problems": [],
         "triangles": 22,
         "trianglesPass": true
@@ -138,15 +154,15 @@
           },
           {
             "name": "height",
-            "want": 241.3,
-            "got": 241.3,
+            "want": 241,
+            "got": 241,
             "pass": true,
             "part": "the base to the fin's top"
           },
           {
             "name": "wall height",
-            "want": 181.45000000000002,
-            "got": 181.45,
+            "want": 181.15,
+            "got": 181.15,
             "pass": true,
             "part": "the base to the eaves"
           },
@@ -180,15 +196,15 @@
           },
           {
             "name": "front label tall",
-            "want": 136.0875,
-            "got": 136.1,
+            "want": 135.8625,
+            "got": 135.87,
             "pass": true,
             "part": "from the texture, up the front wall"
           },
           {
             "name": "front label from base",
-            "want": 27.2175,
-            "got": 27.21,
+            "want": 27.1725,
+            "got": 27.17,
             "pass": true,
             "part": "from the texture, the base to the label"
           }
@@ -275,15 +291,15 @@
           },
           {
             "name": "height",
-            "want": 241.3,
-            "got": 241.3,
+            "want": 241,
+            "got": 241,
             "pass": true,
             "part": "the base to the fin's top"
           },
           {
             "name": "wall height",
-            "want": 181.45000000000002,
-            "got": 181.45,
+            "want": 181.15,
+            "got": 181.15,
             "pass": true,
             "part": "the base to the eaves"
           },
@@ -317,29 +333,29 @@
           },
           {
             "name": "front label tall",
-            "want": 136.0875,
-            "got": 136.1,
+            "want": 135.8625,
+            "got": 135.87,
             "pass": true,
             "part": "from the texture, up the front wall"
           },
           {
             "name": "front label from base",
-            "want": 27.2175,
-            "got": 27.21,
+            "want": 27.1725,
+            "got": 27.17,
             "pass": true,
             "part": "from the texture, the base to the label"
           },
           {
-            "name": "spout tip out",
+            "name": "spout reach",
             "want": 19,
             "got": 19,
             "pass": true,
             "part": "the spout's tip, out from the right wall"
           },
           {
-            "name": "spout tip above eaves",
+            "name": "spout tip",
             "want": 35.625,
-            "got": 35.63,
+            "got": 35.62,
             "pass": true,
             "part": "the spout's tip, above the eaves"
           }
@@ -367,14 +383,12 @@
           "body",
           "gable end 1",
           "gable end 2",
-          "pull-out spout (by its pick option)",
+          "pull-out spout",
           "fin",
           "front label"
         ],
         "unknown": [],
-        "linkedOnly": [
-          "pull-out spout: pick option"
-        ],
+        "linkedOnly": [],
         "unnamed": [],
         "pass": true
       }
@@ -436,15 +450,15 @@
           },
           {
             "name": "height",
-            "want": 241.3,
-            "got": 241.3,
+            "want": 241,
+            "got": 241,
             "pass": true,
             "part": "the base to the fin's top"
           },
           {
             "name": "wall height",
-            "want": 181.45000000000002,
-            "got": 181.45,
+            "want": 181.15,
+            "got": 181.15,
             "pass": true,
             "part": "the base to the eaves"
           },
@@ -478,23 +492,23 @@
           },
           {
             "name": "front label tall",
-            "want": 136.0875,
-            "got": 136.1,
+            "want": 135.8625,
+            "got": 135.87,
             "pass": true,
             "part": "from the texture, up the front wall"
           },
           {
             "name": "front label from base",
-            "want": 27.2175,
-            "got": 27.21,
+            "want": 27.1725,
+            "got": 27.17,
             "pass": true,
             "part": "from the texture, the base to the label"
           },
           {
             "name": "cap diameter",
-            "want": 34.199999999999996,
-            "corners": 34.2,
-            "flats": 33.03,
+            "want": 31.35,
+            "corners": 31.35,
+            "flats": 30.28,
             "passCorners": true,
             "passFlats": false
           },
@@ -507,16 +521,16 @@
           },
           {
             "name": "screw cap diameter",
-            "want": 34.199999999999996,
-            "corners": 34.2,
-            "flats": 33.03,
+            "want": 31.35,
+            "corners": 31.35,
+            "flats": 30.28,
             "passCorners": true,
             "passFlats": false
           },
           {
             "name": "screw cap height",
-            "want": 17.099999999999998,
-            "got": 17.1,
+            "want": 15.675,
+            "got": 15.68,
             "pass": true,
             "part": "the cap, along the panel's normal"
           }
@@ -607,15 +621,15 @@
           },
           {
             "name": "height",
-            "want": 241.3,
-            "got": 241.3,
+            "want": 241,
+            "got": 241,
             "pass": true,
             "part": "the base to the fin's top"
           },
           {
             "name": "wall height",
-            "want": 181.45000000000002,
-            "got": 181.45,
+            "want": 181.15,
+            "got": 181.15,
             "pass": true,
             "part": "the base to the eaves"
           },
@@ -649,23 +663,23 @@
           },
           {
             "name": "front label tall",
-            "want": 136.0875,
-            "got": 136.1,
+            "want": 135.8625,
+            "got": 135.87,
             "pass": true,
             "part": "from the texture, up the front wall"
           },
           {
             "name": "front label from base",
-            "want": 27.2175,
-            "got": 27.21,
+            "want": 27.1725,
+            "got": 27.17,
             "pass": true,
             "part": "from the texture, the base to the label"
           },
           {
             "name": "cap diameter",
-            "want": 34.199999999999996,
-            "corners": 34.2,
-            "flats": 33.03,
+            "want": 31.35,
+            "corners": 31.35,
+            "flats": 30.28,
             "passCorners": true,
             "passFlats": false
           },
@@ -713,9 +727,9 @@
   "notOffered": [],
   "spec": {
     "file": "library/docs/specs/milk-carton.md",
-    "status": "draft 0.2, 2026-12-07",
+    "status": "draft 0.3, 2026-12-07",
     "specCommit": "",
-    "head": "710a096",
+    "head": "6a24fc6",
     "specSaved": false,
     "sharedSaved": {
       "library/docs/shared-lists.md": false,
@@ -775,15 +789,15 @@
           },
           {
             "name": "height",
-            "want": 241.3,
-            "got": 241.3,
+            "want": 241,
+            "got": 241,
             "pass": true,
             "part": "the base to the fin's top"
           },
           {
             "name": "wall height",
-            "want": 181.45000000000002,
-            "got": 181.45,
+            "want": 181.15,
+            "got": 181.15,
             "pass": true,
             "part": "the base to the eaves"
           },
@@ -817,15 +831,15 @@
           },
           {
             "name": "front label tall",
-            "want": 136.0875,
-            "got": 136.1,
+            "want": 135.8625,
+            "got": 135.87,
             "pass": true,
             "part": "from the texture, up the front wall"
           },
           {
             "name": "front label from base",
-            "want": 27.2175,
-            "got": 27.21,
+            "want": 27.1725,
+            "got": 27.17,
             "pass": true,
             "part": "from the texture, the base to the label"
           }
@@ -985,15 +999,15 @@
           },
           {
             "name": "height",
-            "want": 241.3,
-            "got": 241.3,
+            "want": 241,
+            "got": 241,
             "pass": true,
             "part": "the base to the fin's top"
           },
           {
             "name": "wall height",
-            "want": 181.45000000000002,
-            "got": 181.45,
+            "want": 181.15,
+            "got": 181.15,
             "pass": true,
             "part": "the base to the eaves"
           },
@@ -1027,29 +1041,29 @@
           },
           {
             "name": "front label tall",
-            "want": 136.0875,
-            "got": 136.1,
+            "want": 135.8625,
+            "got": 135.87,
             "pass": true,
             "part": "from the texture, up the front wall"
           },
           {
             "name": "front label from base",
-            "want": 27.2175,
-            "got": 27.21,
+            "want": 27.1725,
+            "got": 27.17,
             "pass": true,
             "part": "from the texture, the base to the label"
           },
           {
-            "name": "spout tip out",
+            "name": "spout reach",
             "want": 19,
             "got": 19,
             "pass": true,
             "part": "the spout's tip, out from the right wall"
           },
           {
-            "name": "spout tip above eaves",
+            "name": "spout tip",
             "want": 35.625,
-            "got": 35.63,
+            "got": 35.62,
             "pass": true,
             "part": "the spout's tip, above the eaves"
           }
@@ -1077,14 +1091,12 @@
           "body",
           "gable end 1",
           "gable end 2",
-          "pull-out spout (by its pick option)",
+          "pull-out spout",
           "fin",
           "front label"
         ],
         "unknown": [],
-        "linkedOnly": [
-          "pull-out spout: pick option"
-        ],
+        "linkedOnly": [],
         "unnamed": [],
         "pass": true
       },
@@ -1479,14 +1491,14 @@
             "part": "from the texture, the base to the label"
           },
           {
-            "name": "spout tip out",
+            "name": "spout reach",
             "want": 14,
             "got": 14,
             "pass": true,
             "part": "the spout's tip, out from the right wall"
           },
           {
-            "name": "spout tip above eaves",
+            "name": "spout tip",
             "want": 26.25,
             "got": 26.25,
             "pass": true,
@@ -1516,14 +1528,12 @@
           "body",
           "gable end 1",
           "gable end 2",
-          "pull-out spout (by its pick option)",
+          "pull-out spout",
           "fin",
           "front label"
         ],
         "unknown": [],
-        "linkedOnly": [
-          "pull-out spout: pick option"
-        ],
+        "linkedOnly": [],
         "unnamed": [],
         "pass": true
       },
@@ -1918,14 +1928,14 @@
             "part": "from the texture, the base to the label"
           },
           {
-            "name": "spout tip out",
+            "name": "spout reach",
             "want": 14,
             "got": 14,
             "pass": true,
             "part": "the spout's tip, out from the right wall"
           },
           {
-            "name": "spout tip above eaves",
+            "name": "spout tip",
             "want": 26.25,
             "got": 26.25,
             "pass": true,
@@ -1955,14 +1965,12 @@
           "body",
           "gable end 1",
           "gable end 2",
-          "pull-out spout (by its pick option)",
+          "pull-out spout",
           "fin",
           "front label"
         ],
         "unknown": [],
-        "linkedOnly": [
-          "pull-out spout: pick option"
-        ],
+        "linkedOnly": [],
         "unnamed": [],
         "pass": true
       },
@@ -2357,14 +2365,14 @@
             "part": "from the texture, the base to the label"
           },
           {
-            "name": "spout tip out",
+            "name": "spout reach",
             "want": 14,
             "got": 14,
             "pass": true,
             "part": "the spout's tip, out from the right wall"
           },
           {
-            "name": "spout tip above eaves",
+            "name": "spout tip",
             "want": 26.25,
             "got": 26.25,
             "pass": true,
@@ -2394,14 +2402,12 @@
           "body",
           "gable end 1",
           "gable end 2",
-          "pull-out spout (by its pick option)",
+          "pull-out spout",
           "fin",
           "front label"
         ],
         "unknown": [],
-        "linkedOnly": [
-          "pull-out spout: pick option"
-        ],
+        "linkedOnly": [],
         "unnamed": [],
         "pass": true
       },
@@ -2511,7 +2517,7 @@
       },
       "layout": {
         "both": 3623,
-        "onlyWhole": 70,
+        "onlyWhole": 69,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
       },
@@ -2647,7 +2653,7 @@
       },
       "layout": {
         "both": 3623,
-        "onlyWhole": 70,
+        "onlyWhole": 69,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
       },
@@ -2766,7 +2772,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 66,
+      "triangles": 74,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -2782,9 +2788,9 @@
         "pass": true
       },
       "layout": {
-        "both": 3469,
-        "onlyWhole": 224,
-        "onlyDamaged": 3389,
+        "both": 3446,
+        "onlyWhole": 246,
+        "onlyDamaged": 3362,
         "inBrokenSpot": 0
       },
       "layoutPass": false
@@ -2800,7 +2806,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 66,
+      "triangles": 74,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -2816,9 +2822,9 @@
         "pass": true
       },
       "layout": {
-        "both": 3004,
-        "onlyWhole": 165,
-        "onlyDamaged": 2968,
+        "both": 2991,
+        "onlyWhole": 178,
+        "onlyDamaged": 2955,
         "inBrokenSpot": 0
       },
       "layoutPass": false
@@ -2834,7 +2840,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 66,
+      "triangles": 74,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -2850,9 +2856,9 @@
         "pass": true
       },
       "layout": {
-        "both": 2877,
-        "onlyWhole": 158,
-        "onlyDamaged": 2804,
+        "both": 2854,
+        "onlyWhole": 181,
+        "onlyDamaged": 2785,
         "inBrokenSpot": 0
       },
       "layoutPass": false
@@ -2868,7 +2874,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 66,
+      "triangles": 74,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -2884,67 +2890,18 @@
         "pass": true
       },
       "layout": {
-        "both": 4875,
-        "onlyWhole": 474,
-        "onlyDamaged": 4620,
+        "both": 4812,
+        "onlyWhole": 537,
+        "onlyDamaged": 4562,
         "inBrokenSpot": 0
       },
       "layoutPass": false
     }
   ],
   "ranges": {
-    "tested": 32,
-    "broken": 4,
-    "examples": [
-      {
-        "picks": {
-          "width": 57,
-          "height": 68.39999999999999,
-          "roof height": 22.8,
-          "fin height": 5.7,
-          "cap diameter": 22.8
-        },
-        "problems": [
-          "the screw cap stands taller than the fin"
-        ]
-      },
-      {
-        "picks": {
-          "width": 100,
-          "height": 120,
-          "roof height": 40,
-          "fin height": 10,
-          "cap diameter": 40
-        },
-        "problems": [
-          "the screw cap stands taller than the fin"
-        ]
-      },
-      {
-        "picks": {
-          "width": 57,
-          "height": 199.5,
-          "roof height": 22.8,
-          "fin height": 5.7,
-          "cap diameter": 22.8
-        },
-        "problems": [
-          "the screw cap stands taller than the fin"
-        ]
-      },
-      {
-        "picks": {
-          "width": 100,
-          "height": 350,
-          "roof height": 40,
-          "fin height": 10,
-          "cap diameter": 40
-        },
-        "problems": [
-          "the screw cap stands taller than the fin"
-        ]
-      }
-    ]
+    "tested": 64,
+    "broken": 0,
+    "examples": []
   },
   "views": {
     "sheet": {
@@ -2954,10 +2911,10 @@
       "models": 4
     },
     "ends": {
-      "models": 10
+      "models": 12
     },
     "near": {
-      "pixelsTall": 420.7,
+      "pixelsTall": 420.3,
       "distance": 0.6,
       "judgedAt": 0.6
     },

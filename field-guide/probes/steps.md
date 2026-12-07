@@ -289,3 +289,7 @@ What the ladders show:
 **What this round found for the rule:**
 1. **"Rings: about half as many as sides"** is too few for a pouch sealed at both ends; the bag needed 9.
 2. **A small object far under the floor** (the carton's 22) is fine by the floor-as-guide answer, but nothing says whether a folded sheet should spend the class's triangles elsewhere.
+
+## Quick checks on the milk carton and chip bag (0.3) (2026-12-07)
+
+Both ladders are as in the first round. The bag's top falls over the last fifth before each seal on about 9 rings, which the first round's 9 already matched.

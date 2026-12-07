@@ -11,20 +11,20 @@ export const showcase = ["snack bag", "large bag"];
 // opened bag's mouth is an inside seen through an opening.
 export const ladder = {
   down: [
-    { rule: 2, what: "the sealed body drops its ring 0.66 of the way from the middle to each seal, which only smooths the pinch; the opened body its ring halfway along; the wad its ring at 0.68 of its height", set: { fewerRings: true } },
+    { rule: 2, what: "the sealed body drops its ring 0.3 of the way from the middle to each seal, which only smooths the near-flat middle; the opened body its ring halfway along; the wad its ring at 0.68 of its height", set: { fewerRings: true } },
     { rule: 4, what: "the opened bag's mouth loses its inner wall ring: the dip runs straight from the lips' base to its dark floor", set: { flatDip: true } },
     { rule: 6, what: "the body goes from 12 sides round to the class's lowest count, 10, the two side folds still among them", set: { sides: "lowest" } },
   ],
   up: [
     { rule: 6, what: "the body goes to the class's top count, 16 sides", set: { sides: "top" } },
-    { rule: 2, what: "a ring each side of the sealed body's middle ring (the opened body: each side of its halfway ring; the wad: one between its two lowest)", set: { moreRings: true } },
+    { rule: 2, what: "a ring each side 0.9 of the way to the seals, rounding the sealed body's fall (the opened body: each side of its halfway ring; the wad: one between its two lowest)", set: { moreRings: true } },
   ],
 };
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const lerp = (a, b, t) => a + (b - a) * t;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-const FACE = mm(0.4);   // guess 9: two faces back to back sit 0.4 mm apart, so the right one wins the depth test
+const FACE = mm(0.4);   // the builder notes (guess 9 settled): two faces back to back sit about 0.4 mm apart
 
 // guess 12: the tint words as colors
 const COLOR = { blue: "#2c55b0", red: "#c0271f", yellow: "#e9c21f", green: "#2c8a3c", orange: "#e46d1c", black: "#1d1d21", silver: "#b8bcc3", white: "#f1f1ec" };
@@ -72,15 +72,25 @@ function lensOf(Wf, Hf) {
   const a = Wf / 2, s = Hf / 2, R = (a * a + s * s) / (2 * s), rho = R / a, q = Math.sqrt(rho * rho - 1);
   return { f: (u) => (Math.sqrt(Math.max(0, rho * rho - u * u)) - q) / (rho - q), R };
 }
-// guess 2: along its length the top rises from the seal (half the filled height) to the middle as (1 - |t|^2.4)^0.6, so the
-// rings crowd toward the seals, where it pinches (the spec). The bottom is the same, 5% fuller, so it lies flat over the middle
-// third of its length (the recipe's puffed ground patch, "about a third").
-const pTop = (t) => Math.pow(Math.max(0, 1 - Math.pow(Math.abs(t), 2.4)), 0.6);
-const pBot = (t) => Math.min(1, 1.05 * pTop(t));
-// The sealed body's rings, as shares of half its length from the middle. guess 3: 9 rings, the seal lines included. The spec:
-// the side folds and the seal lines hold a fold or a seam, so they never go. step guess: the 0.66 rings only smooth the pinch.
-const SEALED_T = [-1, -0.9, -0.66, -0.33, 0, 0.33, 0.66, 0.9, 1];
-const SEALED_SMOOTH = [-0.66, 0.66], SEALED_MORE = [-0.165, 0.165];
+// The spec and the recipe: along its length the top stays near full height over the middle and falls over the last fifth before
+// each seal, so its rings crowd toward the seals. guess 2 (narrowed): "the last fifth" is a fifth of the body, seal line to seal
+// line, so the top falls over the outer 0.4 of each half (t from 0.6 to 1); "near full height" dips to 0.95 of the rise at
+// t = 0.6; the fall is 1 - s^1.5, steepest at the seal, where it pinches. (A fifth of each half, t from 0.8, runs the film short
+// even at the anchor, whatever the curve: see the report.) The bottom is the same, a touch fuller, so it lies flat over the
+// middle third of the length (the recipe's puffed ground patch, "about a third").
+const FALL = 0.6, NEAR = 0.95;
+const pTop = (t) => {
+  const a = Math.abs(t);
+  if (a <= FALL) return 1 - (1 - NEAR) * (a / FALL) ** 2;
+  return NEAR * (1 - Math.min(1, (a - FALL) / (1 - FALL)) ** 1.5);
+};
+const BOT = 1 / pTop(1 / 3);
+const pBot = (t) => Math.min(1, BOT * pTop(t));
+// The sealed body's rings, as shares of half its length from the middle: the recipe's about 9 rings, the seal lines among them
+// (guess 3 settled). The spec: the side folds and the seal lines hold a fold or a seam, so they never go. step guess: the 0.3
+// rings only smooth the near-flat middle; going up, a ring at 0.9 rounds the fall.
+const SEALED_T = [-1, -0.8, -0.6, -0.3, 0, 0.3, 0.6, 0.8, 1];
+const SEALED_SMOOTH = [-0.3, 0.3], SEALED_MORE = [-0.9, 0.9];
 
 // The opened bag (the spec: the recipe's slump, lying; the air gone, the chips pooled at the bottom seal's end, the body there
 // about half the filled height and flatter toward the mouth). t runs from the bottom seal's line (0) to the mouth (1).
@@ -88,8 +98,39 @@ const SEALED_SMOOTH = [-0.66, 0.66], SEALED_MORE = [-0.165, 0.165];
 // sits at half the opened height and the body reaches the ground a tenth of the way along.
 const OPEN_T = [0, 0.1, 0.25, 0.5, 0.75, 1];
 const OPEN_SMOOTH = [0.5], OPEN_MORE = [0.375, 0.625];
+// The spec: highest a quarter of the way from the bottom seal, falling to about 0.6 of that at the mouth
 const topShare = (t) => 0.6 + 0.4 * Math.exp(-(((t - 0.25) / 0.35) ** 2));
 const lensO = (u) => Math.sqrt(Math.max(0, 1 - Math.abs(u) ** 3));   // guess 4: the slack top is flatter than the puffed lens
+// The opened bag's profile, in whatever unit its sizes come in (the spec's opened sizes; guess 7 settled). t runs from the bottom
+// seal's line (0) to the mouth (1). The spec: the bottom lies flat from the bottom seal's end to the mouth. guess 22: the mouth
+// leans back so it faces halfway between up and +X: the upper lip's root (the top's middle at the mouth, still about 0.6 of the
+// opened height) sits back from the lower lip's root, on the ground, by its own height. The top's last band runs straight up to
+// it: "the top film's last stretch lifts with it".
+function openedProfile(Lo, Wo, Ho, sh) {
+  const xj = -Lo / 2 + sh, xm = Lo / 2 - sh, Lb = xm - xj, yp = Ho / 2;   // guess 5: the bottom seal at half the opened height
+  const topMid = (t) => (t < 0.1 ? lerp(yp, topShare(0.1) * Ho, t / 0.1) : topShare(t) * Ho);
+  const botMid = (t) => (t < 0.1 ? lerp(yp, 0, t / 0.1) : 0);
+  const foldY = (t) => botMid(t) + 0.15 * (topMid(t) - botMid(t));   // guess 4: the side folds sit low on a slack bag
+  const yU = topMid(1), back = yU;
+  const xAt = (t, y) => (t < 1 - 1e-9 ? xj + t * Lb : xm - back * clamp(y / yU, 0, 1));   // the mouth ring leans back
+  // the top's middle line, as the film runs: the body's top to the last ring before the mouth, then straight up to the lip's root
+  const topPath = (t) => (t <= 0.75 ? [xj + t * Lb, topMid(t)] : [lerp(xj + 0.75 * Lb, xm - back, (t - 0.75) / 0.25), lerp(topMid(0.75), yU, (t - 0.75) / 0.25)]);
+  return { xj, xm, Lb, yp, topMid, botMid, foldY, yU, back, xAt, topPath, Wo, Ho, Lo, sh };
+}
+// The film the opened bag needs, against what it has (mm): over the top's middle, under the bottom's middle, and round its girth
+function openedFilm(s) {
+  const P = openedProfile(s["opened length"], s["opened width"], s["opened height"], s["seal height"]);
+  const film = s["flat length"] - 2 * s["seal height"];
+  const top = arcLen(P.topPath, 0, 1);
+  const bottom = arcLen((t) => [P.xj + t * P.Lb, P.botMid(t)], 0, 1);
+  let girth = 0;
+  for (let k = 1; k <= 20; k++) {
+    const t = k / 20, top_ = P.topMid(t), bot = P.botMid(t), yf = P.foldY(t), w = P.Wo / 2;
+    const g = arcLen((u) => [w * u, yf + (top_ - yf) * lensO(u)], -1, 1) + arcLen((u) => [w * u, bot + (yf - bot) * clamp((Math.abs(u) - 0.7) / 0.3, 0, 1)], -1, 1);
+    girth = Math.max(girth, g);
+  }
+  return { top: { needs: top, has: film }, bottom: { needs: bottom, has: film }, girth: { needs: girth, has: 2 * s["flat width"] } };
+}
 
 // The wad (empty): [height share, size share], like the shopping bag's heap. guess 6.
 const WAD = [[0, 0.9, 0], [0.12, 1, 1], [0.4, 0.86, 2], [0.68, 0.58, 3], [0.9, 0.24, 4]];
@@ -132,7 +173,7 @@ function buildModel(spec, { variant, state, damage = null, sizes: given = {}, pi
   const finishWord = pickOf("finish");
   const texSize = spec.shared.classTable[cls].texture;
   const tex = textures(texSize, { ...tint.colors, bagWord: tint.words.bag, insideWord: tint.words.inside, finish: finishWord, lay,
-    fade: damage === "shredded", creases: damage === "flattened" ? (kind === "empty" ? "net" : "few") : null });
+    fade: damage === "shredded", melt: damage === "melted", creases: damage === "flattened" ? (kind === "empty" ? "net" : "few") : null });
   // One material. The builder notes: thin film is drawn from both sides; where its two faces differ they are two faces back to back.
   // guess 11: the finish and the silver inside live in one map of how rough and how metal each spot is (map part 6, texture fields).
   const mat = new THREE.MeshStandardMaterial({ map: tex.map, normalMap: tex.normal, roughnessMap: tex.orm, metalnessMap: tex.orm, roughness: 1, metalness: 1, side: THREE.DoubleSide, name: r.material });
@@ -152,7 +193,7 @@ function buildModel(spec, { variant, state, damage = null, sizes: given = {}, pi
   const body = model.parts.find((p) => p.name === "body").geos;
   const frontUV = frontPoint(body, (u, v) => inRect(lay.halves[0], u, v) && v > lerp(lay.halves[0][1], lay.halves[0][3], lay.sigma) && v < lerp(lay.halves[0][1], lay.halves[0][3], 1 - lay.sigma));
   return { group, canvas: tex.canvas, normalCanvas: tex.normalCanvas, ormCanvas: tex.ormCanvas, texSize, named, material: r.material, sizes: damage ? {} : model.sizes, state: kind,
-    sides: n, finish: finishWord, frontUV, frontMesh: "body", notBuilt, info: model.info ?? null };
+    sides: n, finish: finishWord, frontUV, frontMesh: "body", notBuilt, info: model.info ?? null, lipAngle: model.lipAngle ?? null };
 }
 
 // ---------- Sealed: the puffed pouch ----------
@@ -224,29 +265,25 @@ function sealedBag({ s, n, n0, lay, detail, damage }) {
 // The spec: the air gone, the chips pooled at the bottom seal's end, the body there about half the filled height and flatter
 // toward the mouth. The mouth opens between the top seal's two lips, about half the filled height apart at the middle: the
 // recipe's open mouth without the folded-down rim, a shallow dip printed with the silver inside and a darker floor.
-// guess 7: the recipe's slump says the two other sizes are about 1.15 of the first lump's, never past the flat sizes. Lying, those
-// are the length and width, so the opened bag is min(1.15 x filled, flat) long and wide: here both reach the flat sizes.
+// The spec's opened sizes take the place of the slump's shares (guess 7 settled): the opened length from the bottom seal's tip to
+// the lower lip's tip, the opened width across the middle, the opened height at its highest.
 function openedBag({ s, n, n0, lay, detail, damage }) {
-  const W = mm(s["flat width"]), FL = mm(s["flat length"]), sh = mm(s["seal height"]);
-  const Lo = Math.min(1.15 * mm(s["filled length"]), FL), Wo = Math.min(1.15 * mm(s["filled width"]), W), Ho = 0.5 * mm(s["filled height"]);
-  const Lb = Lo - 2 * sh, xj = -Lo / 2 + sh, xm = Lo / 2 - sh, yp = Ho / 2;
+  const sh = mm(s["seal height"]), ang = (s["top seal angle"] * Math.PI) / 180;
+  const P = openedProfile(mm(s["opened length"]), mm(s["opened width"]), mm(s["opened height"]), sh);
+  const { xj, xm, Lb, yp, topMid, botMid, foldY, Wo, Ho, Lo } = P;
   let T = OPEN_T.slice();
   if (detail.fewerRings) T = T.filter((t) => !OPEN_SMOOTH.includes(t));
   if (detail.moreRings) T = [...T, ...OPEN_MORE].sort((a, b) => a - b);
-  const topMid = (t) => (t < 0.1 ? lerp(yp, topShare(0.1) * Ho, t / 0.1) : topShare(t) * Ho);
-  const botMid = (t) => (t < 0.1 ? lerp(yp, 0, t / 0.1) : 0);
-  const foldY = (t) => botMid(t) + 0.15 * (topMid(t) - botMid(t));   // guess 4: the side folds sit low on a slack bag
   const ringAt = (t) => {
-    const x = xj + t * Lb, top = topMid(t), bot = botMid(t), yf = foldY(t);
+    const top = topMid(t), bot = botMid(t), yf = foldY(t);
     return Array.from({ length: n }, (_, j) => {
       const th = (2 * Math.PI * j) / n, sn = Math.sin(th), u = Math.cos(th);
-      if (Math.abs(sn) < 1e-9) return V(x, yf, (Wo / 2) * u);
-      if (sn > 0) return V(x, yf + (top - yf) * lensO(u), (Wo / 2) * u);
-      return V(x, bot + (yf - bot) * clamp((Math.abs(u) - 0.7) / 0.3, 0, 1), (Wo / 2) * u);
+      const y = Math.abs(sn) < 1e-9 ? yf : sn > 0 ? yf + (top - yf) * lensO(u) : bot + (yf - bot) * clamp((Math.abs(u) - 0.7) / 0.3, 0, 1);
+      return V(P.xAt(t, y), y, (Wo / 2) * u);
     });
   };
   const rings = T.map(ringAt), R = rings.length;
-  const vOf = filmV((t) => [xj + t * Lb, topMid(t)], 0, 1, lay.sigma);
+  const vOf = filmV(P.topPath, 0, 1, lay.sigma);
   const halfUV = (h, u, v) => rectUV(lay.halves[h], u, v);
 
   // ---------- Damage cuts on the body ----------
@@ -273,33 +310,35 @@ function openedBag({ s, n, n0, lay, detail, damage }) {
     }
     parts.push({ name: "bottom seal", geos });
   }
-  // The top seal pulled apart into two stiff lips (the recipe, Crimped). guess 8: each lip is the seal height long; the lower lip
-  // lies on the ground; the upper lip rises from the mouth's top to half the filled height at its middle; they meet at the side
-  // folds. Each lip is two faces: outside, its half's seal band; inside, silver.
-  const mouth = rings[R - 1], top1 = topMid(1), yf1 = foldY(1);
+  // The top seal pulled apart into two stiff lips (the recipe, Crimped), each the seal height long, meeting at the side folds. The
+  // spec: the lower lip lies on the ground, pointing +X; the upper lip is tipped back at the top seal angle, past upright, so its
+  // silver inside faces up. Each lip is two faces: outside, its half's seal band; inside, silver.
+  const mouth = rings[R - 1], dirU = V(Math.cos(ang), Math.sin(ang), 0);
   const lipGeos = [], lipInside = [];
+  let lipAngle = null;
   for (const h of [0, 1]) {
     const idx = halfIdx(h, n);
     const base = idx.map((j) => mouth[j % n]);
-    const tip = base.map((p) => {
-      const u = p.z / (Wo / 2), ty = h === 0 ? yf1 + (Ho - yf1) * lensO(u) : yf1 * (1 - lensO(u)), dy = ty - p.y;
-      return V(xm + Math.sqrt(Math.max(0, sh * sh - dy * dy)), ty, p.z);
-    });
+    const tip = base.map((p) => (h === 0 ? p.clone().addScaledVector(dirU, sh) : V(xm + sh, p.y * 0.5, p.z)));
     const fr = fractions(base);
     const out = loft([base, tip], (i, k) => halfUV(h, 1 - fr[k], i ? 1 : 1 - lay.sigma));
-    const dIn = V(0, h ? FACE : -FACE, 0);
+    // the inside face: under the lower lip's top; on the upper lip, the side that faced down before it tipped back
+    const dIn = h ? V(0, FACE, 0) : V(Math.sin(ang), -Math.cos(ang), 0).multiplyScalar(FACE);
     const inn = loft([base.map((p) => p.clone().add(dIn)), tip.map((p) => p.clone().add(dIn))], (i, k) => rectUV(h ? SPOT.lipsLow : SPOT.lipsUp, fr[k], i));
     out.userData.smooth = `lip ${h}`; inn.userData.smooth = `lip in ${h}`;
     lipGeos.push(out); lipInside.push(inn);
+    if (h === 0) { const k = base.reduce((m, p, i) => (Math.abs(p.z) < Math.abs(base[m].z) ? i : m), 0), d = tip[k].clone().sub(base[k]); lipAngle = (Math.atan2(d.y, d.x) * 180) / Math.PI; }
   }
   parts.push({ name: "top seal", geos: lipGeos }, { name: "lips inside", geos: lipInside, data: { inside: true } });
   // The mouth: a shallow dip closing the opening, its wall the silver inside and its floor dark (the spec). guess 8: the dip goes
-  // in 0.3 of the opened height to an inner ring at 0.7 of the opening, then 0.15 more to the floor's middle.
+  // in 0.3 of the opened height to an inner ring at 0.7 of the opening, then 0.15 more to the floor's middle; with the mouth
+  // leaning back (guess 22), "in" runs back and a little down, never under the ground.
   {
-    const c = mouth.reduce((a, p) => a.add(p), V(0, 0, 0)).divideScalar(n);
+    const c = mouth.reduce((a, p) => a.add(p), V(0, 0, 0)).divideScalar(n), inward = V(-0.85, -0.5, 0).normalize();
+    const floorY = (p) => { p.y = Math.max(mm(0.4), p.y); return p; };
     const dd = 0.3 * Ho, ringC = [...mouth, mouth[0]].map((p) => p.clone());
-    const inner = ringC.map((p) => c.clone().add(p.clone().sub(c).multiplyScalar(0.7)).add(V(-dd, 0, 0)));
-    const mid = Array.from({ length: n + 1 }, () => c.clone().add(V(-dd * 1.5, 0, 0)));
+    const inner = ringC.map((p) => floorY(c.clone().add(p.clone().sub(c).multiplyScalar(0.7)).addScaledVector(inward, dd)));
+    const mid = Array.from({ length: n + 1 }, () => floorY(c.clone().addScaledVector(inward, dd * 1.5)));
     const [cu, cv, cr] = SPOT.floor, k = n === n0 ? 1 : Math.cos(Math.PI / n0);   // step guess: another side count draws the floor inside the one as built
     const polar = (j, r) => { const th = (2 * Math.PI * (j % n)) / n; return [cu + Math.cos(th) * r, cv + Math.sin(th) * r]; };
     const geos = [];
@@ -313,34 +352,50 @@ function openedBag({ s, n, n0, lay, detail, damage }) {
 
   // ---------- Damage pieces ----------
   if (torn) {
-    // the gap shows the bottom film's silver inside; two flaps curl out, their silver face showing
+    // the gap shows the bottom film's silver inside. Two flaps curl out, their silver face showing, each split into tongues with a
+    // crease across (the spec; guess 23): three folded back over the top, two laid out on the ground at the +Z side, tips curling up.
     const a = R - 3, b = R - 1, j2 = tornCols.at(-1) + 1;
     const floorQ = [[rings[a][0], rings[a][j2]], [rings[b][0], rings[b][j2]]].map((row) => row.map((p) => V(p.x, botMid(1) + mm(0.6), p.z)));
     parts[0].geos.push(loft(floorQ, (i, k) => rectUV(SPOT.brokenSilver, k, i)));
-    const A = rings[a][j2], B = rings[b][j2], up = V(0, mm(4), mm(-14));
-    parts[0].geos.push(...twoFaced([[A, B], [A.clone().add(up), B.clone().add(up).add(V(mm(-3), mm(2), 0))]], (i, k) => halfUV(0, 1 - 0.1, vOf(T[k ? b : a])), (i, k) => rectUV(SPOT.brokenSilver, k, 0.5 + 0.5 * i), V(0, FACE, 0)));
-    const C = rings[a][0], D = rings[b][0], out = V(0, -mm(6), mm(9));
-    parts[0].geos.push(...twoFaced([[C, D], [C.clone().add(out), D.clone().add(out).add(V(mm(4), mm(-2), mm(3)))]], (i, k) => halfUV(0, 1, vOf(T[k ? b : a])), (i, k) => rectUV(SPOT.brokenSilver, k, 0.5 * i), V(0, 0, FACE)));
+    const va = vOf(T[a]), vb = vOf(T[b]);
+    const A = rings[a][j2], B = rings[b][j2];
+    parts[0].geos.push(...tongues(A, B, V(0, mm(5), mm(-9)), V(mm(-1), mm(-4), mm(-6)), 3, (i, f) => halfUV(0, 0.9, lerp(va, vb, f)), (i, f) => rectUV(SPOT.brokenSilver, f, 0.5 + 0.25 * i), V(0, FACE, 0)));
+    const C = rings[a][0], D = rings[b][0];
+    parts[0].geos.push(...tongues(C, D, V(mm(1), -C.y + mm(0.6), mm(9)), V(mm(1), mm(4), mm(4)), 2, (i, f) => halfUV(0, 1, lerp(va, vb, f)), (i, f) => rectUV(SPOT.brokenSilver, f, 0.25 * i), V(0, FACE, 0)));
   }
   if (shred) parts[0].geos.push(...insideBehind(rings, n, cut, 0.8), ...flakes(Lo, Wo, lay, 5));
 
-  const xAtV = (v) => xOfV(vOf, (t) => xj + t * Lb, 0, 1, v);
+  const xAtV = (v) => xOfV(vOf, (t) => P.topPath(t)[0], 0, 1, v);
   const marks = [["back seal", V(xAtV(0.5), 0.0003, 0), "body"], ["brand mark", V(xAtV(0.675), Ho, 0), "body"], ["food picture", V(xAtV(0.3), Ho * 0.7, 0), "body"]];
-  const sizes = {
-    "opened length (1.15 of the filled length, at most the flat length)": Lo * 1000, "opened width (1.15 of the filled width, at most the flat width)": Wo * 1000,
-    "opened height (half the filled height)": Ho * 1000, "lips apart at the middle (half the filled height)": Ho * 1000, "seal height (bottom seal)": s["seal height"],
-  };
-  const info = { "film over the top's middle, seal to seal (not in the spec)": +(arcLen((t) => [xj + t * Lb, topMid(t)], 0, 1) * 1000).toFixed(1),
-    "film between the seals: flat length less both seals (not in the spec)": +(s["flat length"] - 2 * s["seal height"]).toFixed(1) };
-  return { parts, marks, sizes, info };
+  const sizes = { "opened length": s["opened length"], "opened width": s["opened width"], "opened height": s["opened height"], "top seal angle": s["top seal angle"], "seal height (bottom seal)": s["seal height"] };
+  const f = openedFilm(s), r1 = (x) => +x.toFixed(1);
+  const info = { "film over the top's middle, seal line to the upper lip's root (not in the spec)": r1(f.top.needs), "film under the bottom's middle, seal line to the lower lip's root (not in the spec)": r1(f.bottom.needs),
+    "film between the seals: flat length less both seals (not in the spec)": r1(f.top.has), "girth at its largest (not in the spec)": r1(f.girth.needs), "film round: twice the flat width (not in the spec)": r1(f.girth.has) };
+  return { parts, marks, sizes, info, lipAngle };
+}
+
+// guess 23: a torn flap splits into tongues (the spec: two or three), narrow gaps between them, each creased across at about half its
+// length and bent on from there, its tip a little narrower; their lengths differ, so the edge reads ragged
+function tongues(A, B, out, bend, count, uvOut, uvIn, off) {
+  const geos = [];
+  for (let k = 0; k < count; k++) {
+    const f0 = k / count + 0.05, f1 = (k + 1) / count - 0.05, len = [1, 0.8, 1.15][k % 3], fm = (f0 + f1) / 2;
+    const P0 = A.clone().lerp(B, f0), P1 = A.clone().lerp(B, f1);
+    const c = out.clone().multiplyScalar(len), t = c.clone().add(bend.clone().multiplyScalar(len));
+    const tipF = [lerp(f0, fm, 0.3), lerp(f1, fm, 0.3)];
+    const rows = [[P0, P1], [P0.clone().add(c), P1.clone().add(c)], [A.clone().lerp(B, tipF[0]).add(t), A.clone().lerp(B, tipF[1]).add(t)]];
+    const fs = [[f0, f1], [f0, f1], tipF];
+    geos.push(...twoFaced(rows, (i, j) => uvOut(i, fs[i][j]), (i, j) => uvIn(i, fs[i][j]), off));
+  }
+  return geos;
 }
 
 // ---------- Empty: the wad ----------
 // The spec: a loose wad, about 0.55 of the flat width across, 0.45 of the flat length long and 0.4 of the flat width high; stiff
 // film, so its creases are sharp and few, silver showing where they open; one seal pokes out as a flat fin. Lying, its long side
 // faces +Z (map part 3), so the wad's length runs along x. guess 6: the shopping bag's heap of rings, each point pushed in or out
-// in turn for sharp creases; two flaps folded open show the silver inside; guess 21: the top seal pokes out at +X, tilted up 20 degrees,
-// half the flat width of it showing (the rest crumpled into the wad).
+// in turn for sharp creases; the spec: the top seal pokes out (guess 21 narrowed): at +X, tilted up 20 degrees, half the flat width
+// of it showing (the rest crumpled into the wad).
 function wadBag({ s, n, lay, detail, damage }) {
   const FL = mm(s["flat length"]), W = mm(s["flat width"]), sh = mm(s["seal height"]);
   const Lw = 0.45 * FL, Ww = 0.55 * W, Hw = 0.4 * W;
@@ -377,12 +432,14 @@ function wadBag({ s, n, lay, detail, damage }) {
     : damage === "shredded" ? (h, i, j) => i >= 1 && i <= 2 && (i + j) % 3 === 1 : null;   // damage builds at step 0, so ring indices are fixed
   const body = [0, 1].map((h) => halfLoft(rings, h, n, (hh, i, f) => halfUV(hh, i === hub ? 0.5 : f, vRow[i]), cut, "film"));
   const parts = [{ name: "body", geos: body }];
-  // Two flaps folded open, their silver inside up: one over the front left, one over the front right, higher up
+  // The spec: silver shows only as narrow slivers deep in the folds, darkened by their shadow, not as open patches. guess 24: two
+  // creases each open a thin lip of film along most of a face's edge (its middle 0.7), about 0.035 of the wad's height out, its
+  // silver face up and painted dark (the folds' spot): one over the front left, one over the front right, higher up
   const center = V(0, 0, 0), flapGeos = [];
-  for (const [id, j0, len, uSpot] of [[2, Math.max(1, Math.round(n / 6)), 0.3, 0], [idOf.includes(3) ? 3 : 4, Math.round(n / 3), 0.25, 0.5]]) {
+  for (const [id, j0, len, uSpot] of [[2, Math.max(1, Math.round(n / 6)), 0.035, 0], [idOf.includes(3) ? 3 : 4, Math.round(n / 3), 0.03, 0.5]]) {
     const ri = idOf.indexOf(id);
-    const A = rings[ri][j0], B = rings[ri][(j0 + 1) % n], mid = A.clone().add(B).multiplyScalar(0.5);
-    const outv = V(mid.x - center.x, 0, mid.z - center.z).normalize().multiplyScalar(len * Hw).add(V(0, -0.15 * Hw, 0));
+    const A0 = rings[ri][j0], B0 = rings[ri][(j0 + 1) % n], A = A0.clone().lerp(B0, 0.15), B = A0.clone().lerp(B0, 0.85), mid = A.clone().add(B).multiplyScalar(0.5);
+    const outv = V(mid.x - center.x, 0, mid.z - center.z).normalize().multiplyScalar(len * Hw).add(V(0, -0.02 * Hw, 0));
     const rows = [[A.clone().add(V(0, mm(0.5), 0)), B.clone().add(V(0, mm(0.5), 0))], [A.clone().add(outv), B.clone().add(outv)]];
     flapGeos.push(...twoFaced(rows, (i, k) => halfUV(0, clamp((j0 + k) / (n / 2), 0, 1), vRow[ri]), (i, k) => rectUV(SPOT.folds, uSpot + 0.5 * k, i), V(0, FACE, 0)));   // the silver face on top, folded open
   }
@@ -404,7 +461,7 @@ function wadBag({ s, n, lay, detail, damage }) {
     const floorQ = [rings[i0], rings[i1]].map((rg) => [rg[j0], rg[j1]].map((p) => p.clone().multiply(V(0.8, 0.8, 0.8))));
     parts[0].geos.push(loft(floorQ, (i, kk) => rectUV(SPOT.brokenSilver, kk, i)));
     const A = rings[i1][j0], B = rings[i1][j1], out = V(mm(6), -0.25 * Hw, mm(10));
-    parts[0].geos.push(...twoFaced([[A, B], [A.clone().add(out), B.clone().add(out)]], (i, kk) => halfUV(0, (j0 + kk * (j1 - j0)) / (n / 2), vRow[i0]), (i, kk) => rectUV(SPOT.brokenSilver, kk, i), V(0, 0, FACE)));
+    parts[0].geos.push(...tongues(A, B, out.clone().multiplyScalar(0.6), V(mm(2), mm(-3), mm(5)), 2, (i, f) => halfUV(0, (j0 + f * (j1 - j0)) / (n / 2), vRow[i0]), (i, f) => rectUV(SPOT.brokenSilver, f, i / 2), V(0, 0, FACE)));
   }
   if (damage === "shredded") parts[0].geos.push(...insideBehind(rings.slice(0, -1), n, cut, 0.85, "wad"), ...flakes(Lw, Ww, lay, 4));
   const marks = [["back seal", V(0, Hw * 0.5, -Ww / 2), "body"], ["brand mark", V(0, Hw * 0.8, Ww * 0.2), "body"], ["food picture", V(0, Hw * 0.35, Ww * 0.45), "body"]];
@@ -441,9 +498,11 @@ function flatBag({ s, lay }, kind) {
 }
 
 // ---------- Melted ----------
-// The spec: this film shrinks in heat rather than slumping. The bag draws up to about a third of its flat size, thick, stiff and
-// curled at the edges, its print still showing, shrunk. guess 19: a third of the flat length and width; the height half the
-// state's own; the edges curled up by a quarter of the shrunk width toward the rim; a sealed bag's burst back seal isn't shown.
+// The spec: this film shrinks in heat rather than slumping, to about a third of its flat length and a third of its flat width,
+// about half its state's height, the edges curled up by about a quarter of the shrunk width; puckers, a beaded rim, a browned
+// rim, waxy gloss and beaded holes (in the texture: guess 25). guess 19 (narrowed): the curl rises as the cube of the distance
+// out, waving round the rim; the rim's points also pucker up and down a little (a tenth of the curl), so the outline isn't
+// smooth; a sealed bag's burst back seal isn't shown (underneath).
 function melt(model, s) {
   const geos = model.parts.flatMap((p) => p.geos), b = new THREE.Box3();
   for (const g of geos) { g.computeBoundingBox(); b.union(g.boundingBox); }
@@ -452,7 +511,8 @@ function melt(model, s) {
   const f = (p) => {
     const nx = (p.x - c.x) / ((b.max.x - b.min.x) / 2), nz = (p.z - c.z) / ((b.max.z - b.min.z) / 2), r = Math.min(1, Math.max(Math.abs(nx), Math.abs(nz)));
     const wob = Math.sin(3 * Math.atan2(nx, nz) + 1) * 0.5 + 0.5;
-    return V(c.x + (p.x - c.x) * sx, (p.y - b.min.y) * 0.5 + W * 0.25 * r ** 3 * (0.6 + 0.4 * wob), c.z + (p.z - c.z) * sz);
+    const pucker = Math.sin(11 * Math.atan2(nx, nz) + 7 * nx) * W * 0.025 * r ** 2;
+    return V(c.x + (p.x - c.x) * sx, Math.max(0, (p.y - b.min.y) * 0.5 + W * 0.25 * r ** 3 * (0.6 + 0.4 * wob) + pucker), c.z + (p.z - c.z) * sz);
   };
   for (const g of geos) {
     const p = g.attributes.position, v = V(0, 0, 0);
@@ -591,7 +651,7 @@ function textures(size, opts) {
 const shade = (hex, f) => "#" + [1, 3, 5].map((i) => clamp(Math.round(parseInt(hex.slice(i, i + 2), 16) * f), 0, 255).toString(16).padStart(2, "0")).join("");
 const mix = (hex, to, t) => "#" + [1, 3, 5].map((i) => Math.round(lerp(parseInt(hex.slice(i, i + 2), 16), parseInt(to.slice(i, i + 2), 16), t)).toString(16).padStart(2, "0")).join("");
 
-function paint(ctx, n, { bag, print, inside, lay, fade, creases }) {
+function paint(ctx, n, { bag, print, inside, lay, fade, melt, creases }) {
   const rect = ([u0, v0, u1, v1], c) => { ctx.fillStyle = c; ctx.fillRect(u0 * n, v0 * n, (u1 - u0) * n, (v1 - v0) * n); };
   const ground = fade ? mix(bag, "#c8d4e4", 0.45) : bag;   // the spec, Wear: sun fades the print toward pale and bluish, the ground first
   rect([0, 0, 1, 1], ground);
@@ -600,6 +660,10 @@ function paint(ctx, n, { bag, print, inside, lay, fade, creases }) {
   rect(SPOT.inside, inside);
   ctx.fillStyle = shade(inside, 0.86);
   for (let k = 0; k < 9; k++) ctx.fillRect((i0 + ((i1 - i0) * (k + 0.3)) / 9) * n, j0 * n, 0.012 * n, (j1 - j0) * n);
+  // The wad's slivers (the spec): silver deep in a fold, darkened by its shadow, darkest at the fold
+  { const [f0, g0, f1, g1] = SPOT.folds, gr = ctx.createLinearGradient(0, g0 * n, 0, g1 * n);
+    gr.addColorStop(0, shade(inside, 0.3)); gr.addColorStop(1, shade(inside, 0.62));
+    ctx.fillStyle = gr; ctx.fillRect(f0 * n, g0 * n, (f1 - f0) * n, (g1 - g0) * n); }
   // The mouth's floor, dark, and the spot for broken edges: the far wall's silver, then dark, with a pale torn edge
   const [cu, cv, cr] = SPOT.floor, gr = ctx.createRadialGradient(cu * n, cv * n, 0, cu * n, cv * n, (cr + 0.004) * n);
   gr.addColorStop(0, "#130f0b"); gr.addColorStop(0.7, "#241a12"); gr.addColorStop(1, shade(inside, 0.5));
@@ -637,13 +701,35 @@ function paint(ctx, n, { bag, print, inside, lay, fade, creases }) {
       if (creases === "net") { let seed = 21; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647); for (let k = 0; k < 26; k++) { const a = [rnd(), rnd()], t = rnd() * Math.PI, l = 0.15 + 0.3 * rnd(); lines.push([a[0], a[1], a[0] + Math.cos(t) * l, a[1] + Math.sin(t) * l]); } }
       for (const [a, b, c, d] of lines) { ctx.beginPath(); ctx.moveTo(U(clamp(a, 0, 1)) * n, Vv(clamp(b, 0, 1)) * n); ctx.lineTo(U(clamp(c, 0, 1)) * n, Vv(clamp(d, 0, 1)) * n); ctx.stroke(); }
     }
+    // Melted (the spec): the print darkened toward brown at the rim, a beaded rim, and a few beaded holes. guess 25: the rim is the
+    // half's edges (the side folds and the seals' tips), browned over the outer 0.14, with a pale bead 0.02 wide at the edge;
+    // two holes on each half, each a ragged dark spot in a brown ring with a thin tan bead.
+    if (melt) {
+      const brown = "#4a2c12", W_ = (u1 - u0) * n, H_ = (v1 - v0) * n, d = 0.14;
+      const X0 = u0 * n, Y0 = v0 * n, X1 = u1 * n, Y1 = v1 * n, dw = W_ * d, dh = H_ * d;
+      for (const [gx0, gy0, gx1, gy1, rx, ry, rw, rh] of [[0, Y0, 0, Y0 + dh, X0, Y0, W_, dh], [0, Y1, 0, Y1 - dh, X0, Y1 - dh, W_, dh], [X0, 0, X0 + dw, 0, X0, Y0, dw, H_], [X1, 0, X1 - dw, 0, X1 - dw, Y0, dw, H_]]) {
+        const gr = ctx.createLinearGradient(gx0, gy0, gx1, gy1);
+        gr.addColorStop(0, "rgba(74,44,18,0.85)"); gr.addColorStop(1, "rgba(74,44,18,0)");
+        ctx.fillStyle = gr; ctx.fillRect(rx, ry, rw, rh);
+      }
+      ctx.strokeStyle = "rgba(225,205,170,0.8)"; ctx.lineWidth = Math.max(1.5, 0.012 * W_);
+      ctx.strokeRect(u0 * n + ctx.lineWidth / 2, v0 * n + ctx.lineWidth / 2, W_ - ctx.lineWidth, H_ - ctx.lineWidth);
+      let seed = 31 + h; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+      const blob = (x, y, r, k0) => { ctx.beginPath(); for (let a = 0; a <= 12; a++) { const t = (a / 12) * Math.PI * 2, q = r * (0.7 + 0.45 * Math.abs(Math.sin(a * 2.3 + k0))); ctx[a ? "lineTo" : "moveTo"](x + Math.cos(t) * q * 1.3, y + Math.sin(t) * q); } ctx.closePath(); };
+      for (let k = 0; k < 2; k++) {
+        const x = U(0.15 + 0.7 * rnd()) * n, y = Vv(0.55 + 0.35 * rnd()) * n, r = W_ * (0.02 + 0.015 * rnd());
+        ctx.fillStyle = "rgba(74,44,18,0.7)"; blob(x, y, r * 1.7, k); ctx.fill();
+        ctx.strokeStyle = "rgba(170,140,100,0.8)"; ctx.lineWidth = 1; blob(x, y, r * 1.05, k); ctx.stroke();
+        ctx.fillStyle = "#0c0906"; blob(x, y, r * 0.9, k); ctx.fill();
+      }
+    }
   });
 }
 
 // Heights for the normal map: the crimped seals' fine ridges (the recipe), the back seal's fin folded flat down the middle of the
 // back (the spec, "in the normal map"), and a few soft creases (the puffed bag has almost none). guess 14: ridges every 1.5 mm,
 // running from the body to the tip.
-function heights(ctx, n, { lay, insideWord }) {
+function heights(ctx, n, { lay, insideWord, melt }) {
   ctx.fillStyle = "#808080"; ctx.fillRect(0, 0, n, n);
   lay.halves.forEach(([u0, v0, u1, v1], h) => {
     const U = (f) => lerp(u0, u1, f), Vv = (f) => lerp(v0, v1, f), sg = lay.sigma, px = (u1 - u0) * n;
@@ -657,6 +743,24 @@ function heights(ctx, n, { lay, insideWord }) {
     let seed = 13; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
     ctx.lineWidth = 1;
     for (let k = 0; k < 10; k++) { const a = U(rnd()) * n, b = Vv(sg + rnd() * (1 - 2 * sg)) * n, t = rnd() * Math.PI, l = px * (0.05 + 0.1 * rnd()); ctx.strokeStyle = rnd() > 0.5 ? "rgba(255,255,255,0.35)" : "rgba(0,0,0,0.35)"; ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(a + Math.cos(t) * l, b + Math.sin(t) * l); ctx.stroke(); }
+    // Melted (the spec): the surface puckered into fine wrinkles running in from the edges, and a beaded rim. guess 25: wrinkles
+    // every 1.5% of the half's width or height, from the edge in by 0.1 to 0.3, light and dark side by side; the bead a raised band.
+    if (melt) {
+      const ph = (v1 - v0) * n;
+      for (const side of [0, 1, 2, 3]) {
+        const count = 60;
+        for (let k = 0; k < count; k++) {
+          const f = (k + rnd() * 0.5) / count, l = (0.1 + 0.2 * rnd()) * (side < 2 ? ph : px);
+          const [x, y, dx, dy] = side === 0 ? [U(f) * n, Vv(0) * n, 0, 1] : side === 1 ? [U(f) * n, Vv(1) * n, 0, -1] : side === 2 ? [U(0) * n, Vv(f) * n, 1, 0] : [U(1) * n, Vv(f) * n, -1, 0];
+          const bend = (rnd() - 0.5) * 0.5;
+          ctx.lineWidth = 1.2;
+          ctx.strokeStyle = "rgba(255,255,255,0.55)"; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + (dx + bend * dy) * l, y + (dy + bend * dx) * l); ctx.stroke();
+          ctx.strokeStyle = "rgba(0,0,0,0.55)"; ctx.beginPath(); ctx.moveTo(x + dy * 1.5, y + dx * 1.5); ctx.lineTo(x + dy * 1.5 + (dx + bend * dy) * l, y + dx * 1.5 + (dy + bend * dx) * l); ctx.stroke();
+        }
+      }
+      ctx.strokeStyle = "rgba(255,255,255,0.9)"; ctx.lineWidth = Math.max(2, 0.02 * px);
+      ctx.strokeRect(U(0) * n + ctx.lineWidth / 2, Vv(0) * n + ctx.lineWidth / 2, px - ctx.lineWidth, ph - ctx.lineWidth);
+    }
   });
   // the inside's crinkles, finer
   const [i0, j0, i1, j1] = SPOT.inside;
@@ -666,13 +770,14 @@ function heights(ctx, n, { lay, insideWord }) {
 
 // How rough (green) and how metal (blue) each spot is. guess 11: glossy film 0.22 rough, matte 0.62; the print isn't metal, but a
 // silver ground color is; a silver inside is metal at 0.3 rough, a white one plain film; the floor and broken spot dull.
-function shine(ctx, n, { finish, bagWord, insideWord, lay }) {
-  const rough = finish === "matte" ? 0.62 : 0.22;
+function shine(ctx, n, { finish, bagWord, insideWord, lay, melt }) {
+  // Melted (the spec): the gloss gone waxy. guess 25: 0.7 rough, the silver dulled to half metal
+  const rough = melt ? 0.7 : finish === "matte" ? 0.62 : 0.22;
   const col = (r, m) => `rgb(255, ${Math.round(r * 255)}, ${Math.round(m * 255)})`;
   ctx.fillStyle = col(rough, bagWord === "silver" ? 0.8 : 0); ctx.fillRect(0, 0, n, n);
   const silver = insideWord !== "white";
   const rect = ([u0, v0, u1, v1], c) => { ctx.fillStyle = c; ctx.fillRect(u0 * n, v0 * n, (u1 - u0) * n, (v1 - v0) * n); };
-  rect(SPOT.inside, silver ? col(0.3, 1) : col(0.55, 0));
+  rect(SPOT.inside, silver ? (melt ? col(0.6, 0.5) : col(0.3, 1)) : col(0.55, 0));
   rect(SPOT.broken, col(0.9, 0)); rect(SPOT.brokenSilver, silver ? col(0.35, 1) : col(0.6, 0));
   const [cu, cv, cr] = SPOT.floor;
   ctx.fillStyle = col(0.9, 0); ctx.beginPath(); ctx.arc(cu * n, cv * n, (cr + 0.004) * n, 0, 7); ctx.fill();
@@ -719,11 +824,15 @@ export function measure(model) {
   }
   const all = points(group);
   if (model.state === "opened") {
-    out["opened length (1.15 of the filled length, at most the flat length)"] = { value: span(all, "x"), part: "body" };
-    out["opened width (1.15 of the filled width, at most the flat width)"] = { value: span(all, "z"), part: "body" };
-    out["opened height (half the filled height)"] = { value: Math.max(...all.map((p) => p.y)) * 1000, part: "body" };
-    const lips = of("top seal");
-    out["lips apart at the middle (half the filled height)"] = { value: span(lips, "y"), part: "top seal" };
+    // the opened length runs from the bottom seal's tip to the lower lip's tip; the opened height is the body's highest point
+    out["opened length"] = { value: span(all, "x"), part: "body" };
+    out["opened width"] = { value: span(all, "z"), part: "body" };
+    const body = of("body");
+    out["opened height"] = { value: Math.max(...body.map((p) => p.y)) * 1000, part: "body" };
+    const hi = body.reduce((m, p) => (p.y > m.y ? p : m)), x0 = Math.min(...all.map((p) => p.x));
+    out["the body's highest point, from the bottom seal's tip, share of the opened length (not in the spec)"] = { value: +((hi.x - x0) / (span(all, "x") / 1000)).toFixed(3) };
+    out["top seal angle"] = { value: model.lipAngle, part: "top seal" };
+    out["highest point of all, the upper lip's tip (not in the spec)"] = { value: +(Math.max(...all.map((p) => p.y)) * 1000).toFixed(1) };
     out["seal height (bottom seal)"] = { value: span(of("bottom seal"), "x"), part: "bottom seal" };
   } else {
     out["filled length"] = { value: span(all, "x"), part: "body" };
@@ -738,27 +847,36 @@ export function measure(model) {
   return out;
 }
 
-// Sizes that can't fit together, for the range tests: the soft lump recipe's rules for a puffed pouch sealed at both ends.
+// The film each state needs against what it has, in mm (margin = has - needs; under 0, the film runs short). For the range tests
+// and the extra shots' corner table.
+export function filmMargins(s) {
+  const W = s["flat width"], FL = s["flat length"], sh = s["seal height"], Lf = s["filled length"], Wf = s["filled width"], Hf = s["filled height"];
+  const { R } = lensOf(Wf, Hf), lensGirth = 4 * R * Math.asin(Math.min(1, Wf / 2 / R));
+  const Lb = Lf - 2 * sh, film = FL - 2 * sh;
+  const arc = Lb > 0 ? arcLen((t) => [(t * Lb) / 2, (Hf / 2) * (1 + pTop(t))], -1, 1) : Infinity;
+  const o = openedFilm(s), m = (x) => +(x.has - x.needs).toFixed(2);
+  return { sealed: { length: +(film - arc).toFixed(2), girth: +(2 * W - lensGirth).toFixed(2) }, opened: { top: m(o.top), bottom: m(o.bottom), girth: m(o.girth) } };
+}
+// Sizes that can't fit together, for the range tests: the soft lump recipe's rules for a puffed pouch sealed at both ends, and
+// the opened bag's own sizes (the recipe: "the spec writes the state's own sizes" so its film fits)
 export function fits(spec, given) {
   const { sizes: s } = resolve(spec.facts, null, given);
   const problems = [];
-  const W = s["flat width"], FL = s["flat length"], sh = s["seal height"], Lf = s["filled length"], Wf = s["filled width"], Hf = s["filled height"];
+  const W = s["flat width"], FL = s["flat length"], sh = s["seal height"], Lf = s["filled length"];
   // the recipe: a bag sealed at both ends needs a flat length of only about 1.3 of its flat width
   if (FL < 1.3 * W - 0.5) problems.push(`the flat length (${FL.toFixed(0)}) is under 1.3 of the flat width (${(1.3 * W).toFixed(0)})`);
-  // the recipe: a puffed bag fits round its middle, its girth of twice the flat width covering the lens of its filled width and height
-  const { R } = lensOf(Wf, Hf), lensGirth = 4 * R * Math.asin(Math.min(1, Wf / 2 / R));
-  if (lensGirth > 2 * W + 0.5) problems.push(`the lens round the middle (${lensGirth.toFixed(0)} mm) needs more than twice the flat width (${(2 * W).toFixed(0)})`);
-  // ... and along its length, the film between its seals covering the arc over its body (as built: the top's middle line)
-  const Lb = Lf - 2 * sh;
-  if (Lb <= 0) problems.push("the seals leave no body");
-  else {
-    const arc = arcLen((t) => [(t * Lb) / 2, (Hf / 2) * (1 + pTop(t))], -1, 1), film = FL - 2 * sh;
-    if (arc > film + 0.5) problems.push(`the arc over the body (${arc.toFixed(1)} mm) needs more film than lies between the seals (${film.toFixed(1)})`);
-  }
+  if (Lf - 2 * sh <= 0) { problems.push("the seals leave no body"); return problems; }
+  const m = filmMargins(s);
+  // the recipe: a puffed bag fits round its middle, its girth of twice the flat width covering the lens of its filled width and
+  // height, and along its length, the film between its seals covering the arc over its body (as built: the top's middle line)
+  if (m.sealed.girth < -0.5) problems.push(`sealed: the lens round the middle needs ${(-m.sealed.girth).toFixed(1)} mm more than twice the flat width`);
+  if (m.sealed.length < -0.5) problems.push(`sealed: the arc over the body needs ${(-m.sealed.length).toFixed(1)} mm more film than lies between the seals`);
+  // the opened bag at its own sizes: over the top, under the bottom and round its girth
+  for (const k of ["top", "bottom", "girth"]) if (m.opened[k] < -0.5) problems.push(`opened: the ${k} needs ${(-m.opened[k]).toFixed(1)} mm more film than it has`);
   return problems;
 }
 
-// guess 20: the crimped seals are the bag's own film and must-haves, not closures, so they count with the bag (no userData.closure).
+// The spec and the recipe (guess 20 settled): the crimped seals are the bag's own film, not a closure, so they count with the bag.
 // Named parts (builder notes): the body; the top and bottom seals (fixed details, each a modeled fin, the top one the opened bag's
 // lips and the empty bag's fin); the mouth, a piece a state makes, named for what it is; the flaps and the lips' insides are the
 // film they belong to. The back seal, brand mark and food picture are printed and leave markers.

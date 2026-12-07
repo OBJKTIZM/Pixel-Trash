@@ -4,16 +4,16 @@
    "variant": "snack bag",
    "state": "opened",
    "damage": "torn",
-   "triangles": 230,
+   "triangles": 262,
    "box": [
-    180,
-    27.2,
-    132.4
+    171,
+    21.8,
+    125.8
    ],
    "notBuilt": null,
    "layout": {
-    "both": 11224,
-    "onlyWhole": 938,
+    "both": 11284,
+    "onlyWhole": 878,
     "onlyDamaged": 0,
     "inBrokenSpot": 570
    }
@@ -22,11 +22,11 @@
    "variant": "snack bag",
    "state": "empty",
    "damage": "torn",
-   "triangles": 134,
+   "triangles": 146,
    "box": [
     88.1,
     48,
-    70.8
+    66.9
    ],
    "notBuilt": null,
    "layout": {
@@ -78,14 +78,14 @@
    "damage": "shredded",
    "triangles": 238,
    "box": [
-    184.2,
+    175.2,
     21,
-    151.6
+    144.4
    ],
    "notBuilt": null,
    "layout": {
-    "both": 10150,
-    "onlyWhole": 2012,
+    "both": 9943,
+    "onlyWhole": 2219,
     "onlyDamaged": 0,
     "inBrokenSpot": 126
    }
@@ -115,7 +115,7 @@
    "triangles": 228,
    "box": [
     60,
-    18.4,
+    16.1,
     40
    ],
    "notBuilt": null,
@@ -133,7 +133,7 @@
    "triangles": 132,
    "box": [
     60,
-    23.1,
+    22.3,
     40
    ],
    "notBuilt": null,
@@ -148,16 +148,16 @@
    "variant": "large bag",
    "state": "opened",
    "damage": "torn",
-   "triangles": 230,
+   "triangles": 262,
    "box": [
-    320.1,
-    43,
-    232.4
+    304.1,
+    38.5,
+    219.8
    ],
    "notBuilt": null,
    "layout": {
-    "both": 11349,
-    "onlyWhole": 960,
+    "both": 11397,
+    "onlyWhole": 912,
     "onlyDamaged": 0,
     "inBrokenSpot": 570
    }
@@ -166,11 +166,11 @@
    "variant": "large bag",
    "state": "empty",
    "damage": "torn",
-   "triangles": 134,
+   "triangles": 146,
    "box": [
     159.1,
     88,
-    130
+    121
    ],
    "notBuilt": null,
    "layout": {
@@ -222,14 +222,14 @@
    "damage": "shredded",
    "triangles": 238,
    "box": [
-    324.3,
+    308.3,
     38.5,
-    251.6
+    238.4
    ],
    "notBuilt": null,
    "layout": {
-    "both": 10207,
-    "onlyWhole": 2102,
+    "both": 10069,
+    "onlyWhole": 2240,
     "onlyDamaged": 0,
     "inBrokenSpot": 126
    }
@@ -259,7 +259,7 @@
    "triangles": 228,
    "box": [
     106.7,
-    33.6,
+    29.4,
     73.3
    ],
    "notBuilt": null,
@@ -277,7 +277,7 @@
    "triangles": 132,
    "box": [
     106.7,
-    42.4,
+    41,
     73.3
    ],
    "notBuilt": null,
@@ -334,5 +334,871 @@
   }
  ],
  "flattenedSizes": [],
- "insideSpotShare": 0.099
+ "insideSpotShare": 0.099,
+ "corners": [
+  {
+   "variant": "snack bag",
+   "at": {
+    "flat width": 100,
+    "flat length": 135,
+    "seal height": 5.4,
+    "top seal angle": 100
+   },
+   "margins": {
+    "sealed": {
+     "length": 1.51,
+     "girth": 2.37
+    },
+    "opened": {
+     "top": 14.66,
+     "bottom": 3.85,
+     "girth": -0.32
+    }
+   },
+   "longest": {
+    "sealed": 121.5,
+    "opened": 128.3,
+    "opened, the upper lip over the body's top (mm)": 0,
+    "empty": 62.8
+   },
+   "flatLength": 135
+  },
+  {
+   "variant": "snack bag",
+   "at": {
+    "flat width": 200,
+    "flat length": 270,
+    "seal height": 10.8,
+    "top seal angle": 100
+   },
+   "margins": {
+    "sealed": {
+     "length": 3.02,
+     "girth": 4.74
+    },
+    "opened": {
+     "top": 29.33,
+     "bottom": 7.7,
+     "girth": -0.64
+    }
+   },
+   "longest": {
+    "sealed": 243,
+    "opened": 256.5,
+    "opened, the upper lip over the body's top (mm)": 0,
+    "empty": 128.6
+   },
+   "flatLength": 270
+  },
+  {
+   "variant": "snack bag",
+   "at": {
+    "flat width": 100,
+    "flat length": 165,
+    "seal height": 6.6,
+    "top seal angle": 100
+   },
+   "margins": {
+    "sealed": {
+     "length": 6.24,
+     "girth": 2.37
+    },
+    "opened": {
+     "top": 16.6,
+     "bottom": 5.79,
+     "girth": -0.32
+    }
+   },
+   "longest": {
+    "sealed": 148.5,
+    "opened": 156.7,
+    "opened, the upper lip over the body's top (mm)": 0,
+    "empty": 77.5
+   },
+   "flatLength": 165
+  },
+  {
+   "variant": "snack bag",
+   "at": {
+    "flat width": 200,
+    "flat length": 330,
+    "seal height": 13.2,
+    "top seal angle": 100
+   },
+   "margins": {
+    "sealed": {
+     "length": 12.48,
+     "girth": 4.74
+    },
+    "opened": {
+     "top": 33.2,
+     "bottom": 11.59,
+     "girth": -0.64
+    }
+   },
+   "longest": {
+    "sealed": 297,
+    "opened": 313.5,
+    "opened, the upper lip over the body's top (mm)": 0,
+    "empty": 157.9
+   },
+   "flatLength": 330
+  },
+  {
+   "variant": "snack bag",
+   "at": {
+    "flat width": 100,
+    "flat length": 135,
+    "seal height": 10.8,
+    "top seal angle": 100
+   },
+   "margins": {
+    "sealed": {
+     "length": 0.57,
+     "girth": 2.37
+    },
+    "opened": {
+     "top": 14.44,
+     "bottom": 3.62,
+     "girth": -0.32
+    }
+   },
+   "longest": {
+    "sealed": 121.5,
+    "opened": 128.3,
+    "opened, the upper lip over the body's top (mm)": 3.8,
+    "empty": 67.9
+   },
+   "flatLength": 135
+  },
+  {
+   "variant": "snack bag",
+   "at": {
+    "flat width": 200,
+    "flat length": 270,
+    "seal height": 21.6,
+    "top seal angle": 100
+   },
+   "margins": {
+    "sealed": {
+     "length": 1.14,
+     "girth": 4.74
+    },
+    "opened": {
+     "top": 28.87,
+     "bottom": 7.24,
+     "girth": -0.64
+    }
+   },
+   "longest": {
+    "sealed": 243,
+    "opened": 256.5,
+    "opened, the upper lip over the body's top (mm)": 7.5,
+    "empty": 138.8
+   },
+   "flatLength": 270
+  },
+  {
+   "variant": "snack bag",
+   "at": {
+    "flat width": 100,
+    "flat length": 165,
+    "seal height": 13.2,
+    "top seal angle": 100
+   },
+   "margins": {
+    "sealed": {
+     "length": 5.37,
+     "girth": 2.37
+    },
+    "opened": {
+     "top": 16.4,
+     "bottom": 5.59,
+     "girth": -0.32
+    }
+   },
+   "longest": {
+    "sealed": 148.5,
+    "opened": 156.7,
+    "opened, the upper lip over the body's top (mm)": 6.1,
+    "empty": 83.7
+   },
+   "flatLength": 165
+  },
+  {
+   "variant": "snack bag",
+   "at": {
+    "flat width": 200,
+    "flat length": 330,
+    "seal height": 26.4,
+    "top seal angle": 100
+   },
+   "margins": {
+    "sealed": {
+     "length": 10.74,
+     "girth": 4.74
+    },
+    "opened": {
+     "top": 32.79,
+     "bottom": 11.17,
+     "girth": -0.64
+    }
+   },
+   "longest": {
+    "sealed": 297,
+    "opened": 313.5,
+    "opened, the upper lip over the body's top (mm)": 12.2,
+    "empty": 170.3
+   },
+   "flatLength": 330
+  },
+  {
+   "variant": "snack bag",
+   "at": {
+    "flat width": 100,
+    "flat length": 135,
+    "seal height": 5.4,
+    "top seal angle": 160
+   },
+   "margins": {
+    "sealed": {
+     "length": 1.51,
+     "girth": 2.37
+    },
+    "opened": {
+     "top": 14.66,
+     "bottom": 3.85,
+     "girth": -0.32
+    }
+   },
+   "longest": {
+    "sealed": 121.5,
+    "opened": 128.3,
+    "opened, the upper lip over the body's top (mm)": 0,
+    "empty": 62.8
+   },
+   "flatLength": 135
+  },
+  {
+   "variant": "snack bag",
+   "at": {
+    "flat width": 200,
+    "flat length": 270,
+    "seal height": 10.8,
+    "top seal angle": 160
+   },
+   "margins": {
+    "sealed": {
+     "length": 3.02,
+     "girth": 4.74
+    },
+    "opened": {
+     "top": 29.33,
+     "bottom": 7.7,
+     "girth": -0.64
+    }
+   },
+   "longest": {
+    "sealed": 243,
+    "opened": 256.5,
+    "opened, the upper lip over the body's top (mm)": 0,
+    "empty": 128.6
+   },
+   "flatLength": 270
+  },
+  {
+   "variant": "snack bag",
+   "at": {
+    "flat width": 100,
+    "flat length": 165,
+    "seal height": 6.6,
+    "top seal angle": 160
+   },
+   "margins": {
+    "sealed": {
+     "length": 6.24,
+     "girth": 2.37
+    },
+    "opened": {
+     "top": 16.6,
+     "bottom": 5.79,
+     "girth": -0.32
+    }
+   },
+   "longest": {
+    "sealed": 148.5,
+    "opened": 156.7,
+    "opened, the upper lip over the body's top (mm)": 0,
+    "empty": 77.5
+   },
+   "flatLength": 165
+  },
+  {
+   "variant": "snack bag",
+   "at": {
+    "flat width": 200,
+    "flat length": 330,
+    "seal height": 13.2,
+    "top seal angle": 160
+   },
+   "margins": {
+    "sealed": {
+     "length": 12.48,
+     "girth": 4.74
+    },
+    "opened": {
+     "top": 33.2,
+     "bottom": 11.59,
+     "girth": -0.64
+    }
+   },
+   "longest": {
+    "sealed": 297,
+    "opened": 313.5,
+    "opened, the upper lip over the body's top (mm)": 0,
+    "empty": 157.9
+   },
+   "flatLength": 330
+  },
+  {
+   "variant": "snack bag",
+   "at": {
+    "flat width": 100,
+    "flat length": 135,
+    "seal height": 10.8,
+    "top seal angle": 160
+   },
+   "margins": {
+    "sealed": {
+     "length": 0.57,
+     "girth": 2.37
+    },
+    "opened": {
+     "top": 14.44,
+     "bottom": 3.62,
+     "girth": -0.32
+    }
+   },
+   "longest": {
+    "sealed": 121.5,
+    "opened": 128.3,
+    "opened, the upper lip over the body's top (mm)": 0,
+    "empty": 67.9
+   },
+   "flatLength": 135
+  },
+  {
+   "variant": "snack bag",
+   "at": {
+    "flat width": 200,
+    "flat length": 270,
+    "seal height": 21.6,
+    "top seal angle": 160
+   },
+   "margins": {
+    "sealed": {
+     "length": 1.14,
+     "girth": 4.74
+    },
+    "opened": {
+     "top": 28.87,
+     "bottom": 7.24,
+     "girth": -0.64
+    }
+   },
+   "longest": {
+    "sealed": 243,
+    "opened": 256.5,
+    "opened, the upper lip over the body's top (mm)": 0,
+    "empty": 138.8
+   },
+   "flatLength": 270
+  },
+  {
+   "variant": "snack bag",
+   "at": {
+    "flat width": 100,
+    "flat length": 165,
+    "seal height": 13.2,
+    "top seal angle": 160
+   },
+   "margins": {
+    "sealed": {
+     "length": 5.37,
+     "girth": 2.37
+    },
+    "opened": {
+     "top": 16.4,
+     "bottom": 5.59,
+     "girth": -0.32
+    }
+   },
+   "longest": {
+    "sealed": 148.5,
+    "opened": 156.7,
+    "opened, the upper lip over the body's top (mm)": 0,
+    "empty": 83.7
+   },
+   "flatLength": 165
+  },
+  {
+   "variant": "snack bag",
+   "at": {
+    "flat width": 200,
+    "flat length": 330,
+    "seal height": 26.4,
+    "top seal angle": 160
+   },
+   "margins": {
+    "sealed": {
+     "length": 10.74,
+     "girth": 4.74
+    },
+    "opened": {
+     "top": 32.79,
+     "bottom": 11.17,
+     "girth": -0.64
+    }
+   },
+   "longest": {
+    "sealed": 297,
+    "opened": 313.5,
+    "opened, the upper lip over the body's top (mm)": 0,
+    "empty": 170.3
+   },
+   "flatLength": 330
+  },
+  {
+   "variant": "large bag",
+   "at": {
+    "flat width": 180,
+    "flat length": 243,
+    "seal height": 9.7,
+    "top seal angle": 100
+   },
+   "margins": {
+    "sealed": {
+     "length": 2.71,
+     "girth": 4.26
+    },
+    "opened": {
+     "top": 26.4,
+     "bottom": 6.93,
+     "girth": -0.58
+    }
+   },
+   "longest": {
+    "sealed": 218.7,
+    "opened": 230.8,
+    "opened, the upper lip over the body's top (mm)": 0,
+    "empty": 115.5
+   },
+   "flatLength": 243
+  },
+  {
+   "variant": "large bag",
+   "at": {
+    "flat width": 220,
+    "flat length": 297,
+    "seal height": 11.9,
+    "top seal angle": 100
+   },
+   "margins": {
+    "sealed": {
+     "length": 3.32,
+     "girth": 5.21
+    },
+    "opened": {
+     "top": 32.26,
+     "bottom": 8.47,
+     "girth": -0.71
+    }
+   },
+   "longest": {
+    "sealed": 267.3,
+    "opened": 282.2,
+    "opened, the upper lip over the body's top (mm)": 0,
+    "empty": 141.8
+   },
+   "flatLength": 297
+  },
+  {
+   "variant": "large bag",
+   "at": {
+    "flat width": 180,
+    "flat length": 270,
+    "seal height": 10.8,
+    "top seal angle": 100
+   },
+   "margins": {
+    "sealed": {
+     "length": 7.08,
+     "girth": 4.26
+    },
+    "opened": {
+     "top": 28.17,
+     "bottom": 8.71,
+     "girth": -0.58
+    }
+   },
+   "longest": {
+    "sealed": 243,
+    "opened": 256.5,
+    "opened, the upper lip over the body's top (mm)": 0,
+    "empty": 128.6
+   },
+   "flatLength": 270
+  },
+  {
+   "variant": "large bag",
+   "at": {
+    "flat width": 220,
+    "flat length": 330,
+    "seal height": 13.2,
+    "top seal angle": 100
+   },
+   "margins": {
+    "sealed": {
+     "length": 8.66,
+     "girth": 5.21
+    },
+    "opened": {
+     "top": 34.43,
+     "bottom": 10.64,
+     "girth": -0.71
+    }
+   },
+   "longest": {
+    "sealed": 297,
+    "opened": 313.5,
+    "opened, the upper lip over the body's top (mm)": 0,
+    "empty": 157.9
+   },
+   "flatLength": 330
+  },
+  {
+   "variant": "large bag",
+   "at": {
+    "flat width": 180,
+    "flat length": 243,
+    "seal height": 19.4,
+    "top seal angle": 100
+   },
+   "margins": {
+    "sealed": {
+     "length": 1.03,
+     "girth": 4.26
+    },
+    "opened": {
+     "top": 25.98,
+     "bottom": 6.52,
+     "girth": -0.58
+    }
+   },
+   "longest": {
+    "sealed": 218.7,
+    "opened": 230.8,
+    "opened, the upper lip over the body's top (mm)": 6.7,
+    "empty": 124.6
+   },
+   "flatLength": 243
+  },
+  {
+   "variant": "large bag",
+   "at": {
+    "flat width": 220,
+    "flat length": 297,
+    "seal height": 23.8,
+    "top seal angle": 100
+   },
+   "margins": {
+    "sealed": {
+     "length": 1.26,
+     "girth": 5.21
+    },
+    "opened": {
+     "top": 31.76,
+     "bottom": 7.96,
+     "girth": -0.71
+    }
+   },
+   "longest": {
+    "sealed": 267.3,
+    "opened": 282.2,
+    "opened, the upper lip over the body's top (mm)": 8.2,
+    "empty": 153
+   },
+   "flatLength": 297
+  },
+  {
+   "variant": "large bag",
+   "at": {
+    "flat width": 180,
+    "flat length": 270,
+    "seal height": 21.6,
+    "top seal angle": 100
+   },
+   "margins": {
+    "sealed": {
+     "length": 5.46,
+     "girth": 4.26
+    },
+    "opened": {
+     "top": 27.78,
+     "bottom": 8.32,
+     "girth": -0.58
+    }
+   },
+   "longest": {
+    "sealed": 243,
+    "opened": 256.5,
+    "opened, the upper lip over the body's top (mm)": 8.9,
+    "empty": 138.8
+   },
+   "flatLength": 270
+  },
+  {
+   "variant": "large bag",
+   "at": {
+    "flat width": 220,
+    "flat length": 330,
+    "seal height": 26.4,
+    "top seal angle": 100
+   },
+   "margins": {
+    "sealed": {
+     "length": 6.67,
+     "girth": 5.21
+    },
+    "opened": {
+     "top": 33.96,
+     "bottom": 10.16,
+     "girth": -0.71
+    }
+   },
+   "longest": {
+    "sealed": 297,
+    "opened": 313.5,
+    "opened, the upper lip over the body's top (mm)": 10.8,
+    "empty": 170.3
+   },
+   "flatLength": 330
+  },
+  {
+   "variant": "large bag",
+   "at": {
+    "flat width": 180,
+    "flat length": 243,
+    "seal height": 9.7,
+    "top seal angle": 160
+   },
+   "margins": {
+    "sealed": {
+     "length": 2.71,
+     "girth": 4.26
+    },
+    "opened": {
+     "top": 26.4,
+     "bottom": 6.93,
+     "girth": -0.58
+    }
+   },
+   "longest": {
+    "sealed": 218.7,
+    "opened": 230.8,
+    "opened, the upper lip over the body's top (mm)": 0,
+    "empty": 115.5
+   },
+   "flatLength": 243
+  },
+  {
+   "variant": "large bag",
+   "at": {
+    "flat width": 220,
+    "flat length": 297,
+    "seal height": 11.9,
+    "top seal angle": 160
+   },
+   "margins": {
+    "sealed": {
+     "length": 3.32,
+     "girth": 5.21
+    },
+    "opened": {
+     "top": 32.26,
+     "bottom": 8.47,
+     "girth": -0.71
+    }
+   },
+   "longest": {
+    "sealed": 267.3,
+    "opened": 282.2,
+    "opened, the upper lip over the body's top (mm)": 0,
+    "empty": 141.8
+   },
+   "flatLength": 297
+  },
+  {
+   "variant": "large bag",
+   "at": {
+    "flat width": 180,
+    "flat length": 270,
+    "seal height": 10.8,
+    "top seal angle": 160
+   },
+   "margins": {
+    "sealed": {
+     "length": 7.08,
+     "girth": 4.26
+    },
+    "opened": {
+     "top": 28.17,
+     "bottom": 8.71,
+     "girth": -0.58
+    }
+   },
+   "longest": {
+    "sealed": 243,
+    "opened": 256.5,
+    "opened, the upper lip over the body's top (mm)": 0,
+    "empty": 128.6
+   },
+   "flatLength": 270
+  },
+  {
+   "variant": "large bag",
+   "at": {
+    "flat width": 220,
+    "flat length": 330,
+    "seal height": 13.2,
+    "top seal angle": 160
+   },
+   "margins": {
+    "sealed": {
+     "length": 8.66,
+     "girth": 5.21
+    },
+    "opened": {
+     "top": 34.43,
+     "bottom": 10.64,
+     "girth": -0.71
+    }
+   },
+   "longest": {
+    "sealed": 297,
+    "opened": 313.5,
+    "opened, the upper lip over the body's top (mm)": 0,
+    "empty": 157.9
+   },
+   "flatLength": 330
+  },
+  {
+   "variant": "large bag",
+   "at": {
+    "flat width": 180,
+    "flat length": 243,
+    "seal height": 19.4,
+    "top seal angle": 160
+   },
+   "margins": {
+    "sealed": {
+     "length": 1.03,
+     "girth": 4.26
+    },
+    "opened": {
+     "top": 25.98,
+     "bottom": 6.52,
+     "girth": -0.58
+    }
+   },
+   "longest": {
+    "sealed": 218.7,
+    "opened": 230.8,
+    "opened, the upper lip over the body's top (mm)": 0,
+    "empty": 124.6
+   },
+   "flatLength": 243
+  },
+  {
+   "variant": "large bag",
+   "at": {
+    "flat width": 220,
+    "flat length": 297,
+    "seal height": 23.8,
+    "top seal angle": 160
+   },
+   "margins": {
+    "sealed": {
+     "length": 1.26,
+     "girth": 5.21
+    },
+    "opened": {
+     "top": 31.76,
+     "bottom": 7.96,
+     "girth": -0.71
+    }
+   },
+   "longest": {
+    "sealed": 267.3,
+    "opened": 282.2,
+    "opened, the upper lip over the body's top (mm)": 0,
+    "empty": 153
+   },
+   "flatLength": 297
+  },
+  {
+   "variant": "large bag",
+   "at": {
+    "flat width": 180,
+    "flat length": 270,
+    "seal height": 21.6,
+    "top seal angle": 160
+   },
+   "margins": {
+    "sealed": {
+     "length": 5.46,
+     "girth": 4.26
+    },
+    "opened": {
+     "top": 27.78,
+     "bottom": 8.32,
+     "girth": -0.58
+    }
+   },
+   "longest": {
+    "sealed": 243,
+    "opened": 256.5,
+    "opened, the upper lip over the body's top (mm)": 0,
+    "empty": 138.8
+   },
+   "flatLength": 270
+  },
+  {
+   "variant": "large bag",
+   "at": {
+    "flat width": 220,
+    "flat length": 330,
+    "seal height": 26.4,
+    "top seal angle": 160
+   },
+   "margins": {
+    "sealed": {
+     "length": 6.67,
+     "girth": 5.21
+    },
+    "opened": {
+     "top": 33.96,
+     "bottom": 10.16,
+     "girth": -0.71
+    }
+   },
+   "longest": {
+    "sealed": 297,
+    "opened": 313.5,
+    "opened, the upper lip over the body's top (mm)": 0,
+    "empty": 170.3
+   },
+   "flatLength": 330
+  }
+ ]
 }

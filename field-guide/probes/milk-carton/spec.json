@@ -1,8 +1,8 @@
 {
   "spec": "library/docs/specs/milk-carton.md",
-  "status": "draft 0.2, 2026-12-07",
+  "status": "draft 0.3, 2026-12-07",
   "read": "2026-12-07",
-  "head": "710a096",
+  "head": "6a24fc6",
   "specCommit": "",
   "specSaved": false,
   "sharedSaved": {
@@ -127,7 +127,7 @@
   "facts": {
     "format": 7,
     "name": "Milk carton",
-    "status": "draft 0.2, 2026-12-07",
+    "status": "draft 0.3, 2026-12-07",
     "reference": "milk-carton-reference.md",
     "also called": [
       "gable top carton",
@@ -179,19 +179,14 @@
           ]
         },
         "height": {
-          "ratio": 2.54,
+          "anchor": 241,
           "range": [
-            1.2,
-            3.5
-          ],
-          "of": "width"
+            "width",
+            300
+          ]
         },
         "roof height": {
           "ratio": 0.5,
-          "range": [
-            0.4,
-            0.5
-          ],
           "of": "width"
         },
         "fin height": {
@@ -203,21 +198,39 @@
           "of": "width"
         },
         "cap diameter": {
-          "ratio": 0.36,
+          "ratio": 0.33,
           "range": [
             0.3,
-            0.4
+            0.36
           ],
           "of": "width"
+        },
+        "spout reach": {
+          "ratio": 0.2,
+          "range": [
+            0.15,
+            0.25
+          ],
+          "of": "width"
+        },
+        "spout tip": {
+          "ratio": 0.75,
+          "range": [
+            0.6,
+            0.85
+          ],
+          "of": "roof height"
         }
       },
       "loose parts": [
-        "screw cap, only with a screw cap; on the spout ring, half as tall as it is wide; gone when opened"
+        "screw cap, only with a screw cap; on the spout ring, as wide as the ring and half as tall, its top always under the fin's top; gone when opened"
       ],
       "fixed details": [
         "fin, along the ridge from side to side",
-        "gable ends, the flat triangle on top of each side wall, under the roof's ends; the right one opens",
-        "spout ring, only with a screw cap; a plastic neck through the middle of the front roof panel, the cap diameter wide",
+        "gable ends, the flat triangle on top of each side wall, from its eave corners to the ridge's end",
+        "pull-out spout, only with a pull-out spout; opened, the right gable's top folded out to the tip, its two lower faces from halfway up the gable's sloped edges, its mouth from the ridge's end to the tip, printed dark; the roof panels stay put",
+        "spout ring, only with a screw cap; a plastic neck square to the middle of the front roof panel, the cap diameter wide, in the cap's color; opened, its mouth printed dark across 0.7 of its width",
+        "bottom, folded flat; the front and back flaps, each half the width deep, meet in the middle over the side flaps",
         "front label, on the front wall, from 0.1 to 0.9 across and from 0.15 to 0.9 of its height"
       ]
     },

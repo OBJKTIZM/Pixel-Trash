@@ -1,6 +1,6 @@
 # Probe: Milk carton, first round
 
-- **Spec:** `library/docs/specs/milk-carton.md`, status "draft 0.2, 2026-12-07", format 7.
+- **Spec:** `library/docs/specs/milk-carton.md`, status "draft 0.3, 2026-12-07", format 7 (first round on draft 0.2).
 - **Spec commit:** none yet, the spec is new and not committed. Repo at `710a096`. The probe built from the working tree as it stands. That includes the gable top steps of the folded sheet recipe and the new shared list rows (coated board), all marked *(proposed)*. The probe tools as committed (17b6384).
 - **Why:** the first probe of the milk carton. It is the folded sheet recipe's third object and its first gable top. It is also the first thin sheet and the first small object the recipe carries, so this round tests whether the new gable top steps are enough to build from.
 - **Built:**
@@ -141,3 +141,62 @@ The camera (60° field of view on 1920 by 1080) is the probes' usual guess.
 2. **Range ends with the pick that shows a size.** The cap diameter's ends were built on the default pull-out spout, where nothing uses the size. Build a size at its ends with the first pick option that uses it.
 3. **The layout check against the recipe's layout.** Let a build name the inside half as part of the whole layout, so a damage that is the only thing showing the inside isn't failed.
 4. **Damage on one state only.** Damage is built only on the first state (sealed). Opened cartons can be torn or crushed too; consider one damaged build per state.
+
+## Quick check on draft 0.3 (2026-12-07)
+
+Checked the spec manager's eight fixes on draft 0.3, 2026-12-07 (spec not committed yet), repo at `6a24fc6`, with the probe tools as committed (17b6384). I built from the working tree, including the folded sheet recipe's new gable top steps, the builder notes and the shared lists, all marked *(proposed)*.
+
+`milk-carton: 8 models, range ends broken 0 of 12, triangles pass 8 (8 under), 12 damaged, 4 pick builds (triangles pass 4), ranges broken 0 of 64, named parts pass 24 of 24, outline points none (recipe), triangle steps pass 8 of 8, 22 to 22 in 3 steps (0 in range, 1 under), errors 0`
+
+| Fix | Holds? | Measured or seen |
+|---|---|---|
+| 1. The screw cap stays below the fin at every range corner, square to its roof panel | holds | Range corners: 0 of 64 broken (was 4 of 32). In `extra-shots.mjs`, the cap was built at all 16 corners of width, height, fin height and cap diameter. Its top stays 3.3 mm (worst corner: width 57, fin 0.1, cap 0.36) to 19.7 mm under the fin's top; at the default it is 11.8 mm under. The cap's axis is 0.000° off the roof panel's normal. `screw-cap-corner.png` shows it clear of the fin. The cap is 31.35 across and 15.7 tall on the half gallon. |
+| 2. The pull-out spout opens as the recipe now says | partly | The page now gives the tip as two sizes (19.0 out, 35.6 above the eaves on the half gallon; both measure right) and the halfway points the lower faces start from. It also gives the mouth from the ridge's end to the tip, and says the roof panels and the fin stay put. The tip moves with its sizes (`spout-reach-low.png`, `spout-reach-high.png`). **It can't quite be built from the page alone.** Taken literally, with the two lower faces starting from the line between the halfway points, they lie in one plane: one flat face, not two. Where their shared crease meets the gable is still guess 3. The recipe and the spec also name different parts of the flat sheet for the spout: "the folded-in part" against "the gable's top". Opened is still 28 triangles. |
+| 3. Flattened lies on its back | holds | As the first round built it (guess 15): front up, 229 × 19.5 × 157 mm, 38 triangles. It reads clearly (`hero-half-gallon-flattened.png`). The page now settles the pose; only which way the base points and how far the roof shears are left to guess. |
+| 4. Crushed: the front wall caves in, the sides bulge out | holds | The front corners no longer move back. At half height, 47.5 mm of depth is left at the crease's middle (50%), and the walls bulge to 111.1 mm (117%). 34 triangles. It reads at 0.6 m (`near-crushed.png`); from above, the front's V and the bulging sides show (`crushed-above.png`). |
+| 5. Bottom flaps half the width deep | holds | The front and back flaps, each 47.5 mm deep on the half gallon, meet in the middle (`bottom.png`). Guess 1 is settled. |
+| 6. Roof height fixed at half the width; height range [width, 300] | holds | The roof height has no range now, so the range ends drop it: 12 ends, 0 broken. The scores measure 45.000° and the gable's apex is 0.000 mm from the ridge's end at width 57 and 100, and at height = width and height 300. Guess 2 is settled. At the height's low end (95 on the half gallon, walls 35 mm), the carton reads as a squat box with a roof, not a tall tube (see "What still fails"). |
+| 7. Torn reaches the front roof panel; does the layout check pass now? | partly | The hole now takes the front roof panel's right end, from halfway up its slope to the ridge (guess 18). From the hero angle it reads as a ragged bite at the roof's top right corner (`hero-half-gallon-torn.png`, `near-torn.png`; the screw cap carton too, `near-torn-screw-cap.png`). The inside is mid grey, so the bite reads, but softly. 74 triangles (98 with a screw cap), lowest tear 120.9 mm. **The layout check still fails, 0 of 4**, but only because of how the tool compares damage. All 3,362 new texels (half gallon) lie in the inside half. Counted apart, torn adds 0 new texels. No state shows the inside, and the check compares a damage only against the states. |
+| 8. The thin sheet leaves off the glued, cut-edge and fold strips | holds | The glued strip is gone from the layout and the print; the cut-edge and fold strips were already left out. On the half gallon the texture is still 0.77 texels per mm (quart 0.89, litre 0.84, half pint 1.72). The layout is bound by the sheet's height, not its width, so dropping the 8 mm strip gains nothing. The flat sheet's two halves fill 54% of the 512 texture, and every version together uses 45%, so 55% stays empty. The sheet spans 58% of the usable width. |
+
+Also rerun: `extra-shots.mjs`, for the screw cap's ladder (unchanged: 34, 46, 46 sealed; 22, 22, 56 opened; no new texels) and the cap against the fin at the range corners (now all 16 corners, above).
+
+**Guesses settled:**
+- 1: the bottom flaps.
+- 2: the gable's apex at the ridge's end.
+- 4: the cap as wide as the ring, the ring in the cap's color.
+- 5: the glued strip's print is gone.
+- 8: the mouth across 0.7 of the ring.
+- 13: no edge strips on a thin sheet.
+
+**Guesses narrowed:**
+- 3: now only where the spout's two lower faces meet; I kept a crease from the gable's middle, a quarter of the roof height up, to the tip.
+- 14: now only the bulge's spread, 117% at half height fading to the base and eaves.
+- 15: now only the pose's direction, the base to the left and the roof sheared 0.7 of its height.
+- 16: the hole now leaves the gable's front edge at 0.5 of the roof height and crosses the eaves at 0.2 and 0.8.
+
+**New guess:**
+
+| # | Guess | Why |
+|---|---|---|
+| 18 | Where torn reaches the front roof panel: its right end is torn away from halfway up its slope to the ridge, the ragged edge 0.12 to 0.22 of the width in from the right | The spec says only "the right end of the front roof panel" |
+
+**What still fails:**
+1. **Torn's texture layout, 0 of 4.** The build now follows the builder notes, but the check still fails, because of the tool. Counted apart, the inside half takes every new texel (tool suggestion 5).
+2. **The opened spout isn't fully on the page.** One point is missing (fix 2).
+3. **The height's low end reads as a squat box.** At height = width, the walls are 0.37 of the width. Must-have 1 asks for "a tall, square tube", and the shortest variant, the half pint, is 1.27 times its width.
+
+## What the spec could add
+
+| # | What the probe met | Suggestion | Goes to |
+|---|---|---|---|
+| 1 | Taken literally, the spout's two lower faces lie in one plane | Say where their crease meets the gable (a quarter of the roof height up its middle?), or call it one face | Folded sheet recipe, gable top, Opened |
+| 2 | The recipe gives the spout's faces "the folded-in part", the spec "the gable's top" | Pick one part of the flat sheet for the spout's faces | Milk carton spec, pull-out spout phrase; or the recipe |
+| 3 | At height = width the walls are 0.37 of the width and the carton reads as a squat box | Start the height at about 1.2 times the width | Milk carton spec, sizes |
+| 4 | 55% of the 512 texture stays empty: 0.77 texels per mm on the half gallon | Let the inside, which only a damage shows, take a smaller scale than the outside. Outside at 0.75 of the texture's height would give about 1.2 texels per mm | Builder notes, "One layout for every version"; folded sheet recipe, step 6 |
+| 5 | The torn bite's inside is mid grey and reads softly | Print the inside darker, or give it its own tint (still open from the first round) | Folded sheet recipe, step 5; or the spec's tints |
+
+## Tool suggestions
+
+5. **A kept spot for the inside.** Let a build name the inside's spot, as `brokenSpot` does for broken edges, so a damage that is the only thing showing the inside isn't failed.
+6. **Range ends in the state and pick that show a size.** Extends suggestion 2. `spout reach` and `spout tip` are built at their ends while sealed, where no spout shows, and the cap diameter on the pull-out spout. `extra-shots.mjs` looked at the spout's ends instead.

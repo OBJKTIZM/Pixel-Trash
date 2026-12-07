@@ -1,6 +1,6 @@
 # Probe: Chip bag, first round
 
-- **Spec:** `library/docs/specs/chip-bag.md`, status "draft 0.2, 2026-12-07", format 7.
+- **Spec:** `library/docs/specs/chip-bag.md`, status "draft 0.3, 2026-12-07", format 7 (first round on draft 0.2).
 - **Spec commit:** none yet, the spec is new and not committed. Repo at `710a096`. The shared lists, builder notes, map and template also have unsaved changes; the probe built from the working tree as it stands, with the soft lump recipe's new steps (the crimped seal, the puffed lump, the puffed fit rule, the 1.3 length floor, no lump pick when each state has one shape) and the builder notes' two-faced film, all marked *(proposed)*.
 - **Tools:** The probe tools as committed (17b6384).
 - **Why:** the first probe of the chip bag. It is the soft lump recipe's fourth object, its first lying pouch sealed at both ends and its first puffed with air, so this round tests the recipe's new puffed and crimped steps at a small object's size, two-faced film with a silver inside, the Glossy and Matte finishes, and map part 3's lying bag with its long side to the front.
@@ -119,3 +119,64 @@ Not tested: looks; the sealed bag's burst back seal when melted (underneath); re
 2. **Damage by state.** The runner damages only the first state; here three damages don't go on it at all. It could damage each state the build says a damage goes on, as `extra-shots.mjs` does.
 3. **A per-state hero angle,** or an extra mouth shot, for opened states whose feature faces away.
 4. **The class at the range ends:** the ends could report when a size moves the outline into another class.
+
+## Quick check on draft 0.3 (2026-12-07)
+
+Checked what draft 0.3 changed: the filled length at 0.9 of the flat length with the top's new fall and about 9 rings, the opened bag's own sizes and the top seal angle, the upper lip tipped back, the seals as the bag's own film, melted's new look, the smaller ranges, the print turned 90° accepted, the wad's height and the two-faced film, torn's tongues, and the wad's silver as slivers. Spec status "draft 0.3, 2026-12-07", spec not committed yet. Repo at `6a24fc6`. The probe tools as committed (17b6384). Shared pages read from the working tree: the soft lump recipe, builder notes, shared lists, template.
+
+`chip-bag: 6 models, range ends broken 1 of 8, triangles pass 6, 8 damaged, 6 pick builds (triangles pass 6), ranges broken 8 of 16, named parts pass 20 of 20, outline points none (recipe), triangle steps pass 6 of 6, 160 to 288 in 6 steps (4 in range), errors 0`
+
+All 8 broken checks (the flat width's 200 end and 8 of 16 corners) have one cause: the opened bag's girth. The sealed bag breaks none.
+
+| Fix | Holds? | Measured or seen |
+|---|---|---|
+| 1. Filled length 0.9, the top near full height over the middle and falling over the last fifth, about 9 rings | Partly | Built with 9 rings, at 0, ±0.3, ±0.6, ±0.8 and the seal lines. The snack bag is 162 long; the film over the top needs 154.2 of 158.4 mm (4.2 spare); the large bag 275.6 of 281.7 (6.1 spare). **Worst corner, length:** +0.57 mm (snack bag: flat width 100, flat length 135, seal 10.8); large bag +1.03 (180, 243, 19.4). **Worst corner, girth:** +2.37 mm (flat width 100); large bag +4.26 (180). Every range end and corner passes, but only because of two choices. First, "the last fifth" is read as a fifth of the whole body, so the top falls over the outer 0.4 of each half. Read as a fifth of each half, the film runs short even at the anchor: −2.7 mm with a straight fall. Second, the fall is gentle, 1 − s^1.5. At the worst corner a parabola fall is −0.8 mm, a quarter ellipse −4.2, an S-curve exactly 0. From the side the sealed bag now reads as a flat-topped cushion with shoulders, not a dome (`sealed-from-side.png`). From the hero angle it still reads as a chip bag. |
+| 2. The opened bag's own sizes, and its film fits them | Partly | All five measure right: 171 × 112.8 × 21 on the snack bag; angle 135°; the highest point 0.28 of the way from the bottom seal's tip. **Over the top:** +18.7 mm spare (worst +14.4), so the film is slack, as the recipe allows. **Under the bottom:** +5.7 (worst +3.6). **Round the girth:** −0.4 mm on the snack bag and −0.7 on the large bag (worst −0.71), about 0.3% short. The girth depends on the probe's own cross-section (guess 4: a flat-topped lens, the folds at 0.15 of the height). An opened width of about 0.93 would leave spare. |
+| 3. Upper lip tipped back, the silver inside shows from the hero angle | Yes | The mouth reads now. From the hero angle the tipped-back silver lip frames a dark opening, and the lower lip lies silver on the ground (`mouth-hero.png`). At 0.6 m it plainly reads as an opened bag, not a sealed one (`near-full-opened.png`, `mouth-hero-near.png`). At 160° it reads the same (`mouth-angle-160.png`). One problem: below about 130°, the lip's tip stands above the opened height, which the spec says is at the quarter point. At the anchor seal height it is 2.3 mm over at 100°, and up to 12.2 mm at the top corner (`mouth-angle-100-side.png`). |
+| 4. The crimped seals are the bag's own film, not a closure | Yes | They count with the bag, as before. Guess 20 is settled. |
+| 5. Melted: puckers, a curled beaded rim, darkened print, lost gloss | Partly | Built in the texture: the rim browned over its outer 0.14, a pale bead at the edge, fine wrinkles running in from every edge in the normal map, two ragged holes on each half, gloss to 0.7 rough. The rim's points also pucker up and down a little in the model. Up close it reads as heat-damaged, not small (`hero-snack-bag-melted.png`). At 0.6 m the dark curled rim reads; the wrinkles and holes don't (`damage-melted-sealed-near.png` against `sealed-near-for-melted.png`). At 6 cm long it could still pass for a scorched wrapper. The bead is only printed and in the normal map; the model's rim isn't thickened. |
+| 6. The large range end and 30 cm | Holds as a note | The sealed bag's longest at the top corners is 297 mm for both variants (draft 0.2: 317). The class holds. But the opened length is marked `outline: false`: at the large bag's anchor it is 304 mm, and 313.5 at the top corners. Flattened lies at the flat length: 320 at the large bag's anchor, 330 at the top corner. Neither counts toward the class. |
+| 7. The print turned 90°, accepted | Yes | No longer a failure. The spec's Shape now says the print reads turned 90° from the hero angle, as on a real bag. |
+| 8. The wad's height against the 6 cm floor, and two-faced film 0.4 mm apart | Yes | The recipe now limits the 6 cm floor to a low sheet, and lets thin film wad "at its spec's own height": the wad stays 48 mm high (large bag 88). The builder notes say "about 0.4 mm apart": guess 9 is settled. |
+| Also changed: torn's flaps split into tongues | Partly | Opened bag: three tongues folded back over the top, two laid out at the +Z side, each creased across. Wad: two tongues. Torn is now 262 triangles on the opened bag (was 230) and 146 on the wad (was 134), both inside 600. They read as stiff strips, not sheets of paper, but regular and blocky (`damage-torn-opened.png`, `damage-torn-opened-near.png`). |
+| Also changed: the wad's silver as slivers deep in the folds | Partly | Two thin lips along most of a crease's edge, about 2 mm out, painted dark silver. No more white patches. They read as dark silver lines up close; at 0.6 m they are nearly invisible. Glossy and matte barely differing on the wad is now in the spec. |
+
+Shots: the runner's shots and the first round's extra shots remade, plus `mouth-hero.png`, `mouth-hero-near.png`, `mouth-angle-100.png`, `mouth-angle-160.png`, `mouth-angle-100-side.png`, `sealed-from-side-short.png`, `damage-torn-opened-near.png`, `damage-torn-empty-near.png`, `damage-melted-sealed-near.png`, `damage-melted-opened-near.png`, `damage-melted-empty-near.png`, `sealed-near-for-melted.png`. `damage-by-state.json` now holds the film margins and each state's longest side at every range corner.
+
+**Guesses.**
+- **Settled and dropped:**
+  - 3: about 9 rings, the seal lines among them (recipe, Puffed).
+  - 7: the opened bag's length and width (the spec's opened sizes).
+  - 9: two faces about 0.4 mm apart (builder notes).
+  - 20: a crimped seal is not a closure (spec and recipe).
+- **Narrowed:**
+  - 2: only these are left: what "the last fifth" is a fifth of, "near full height" as 0.95 of the rise, and the fall's curve, 1 − s^1.5.
+  - 4: the peak, the 0.6 at the mouth and the flat bottom are now in the spec. Only the flat-topped cross-section and the folds' height are left.
+  - 8: the lips are now set by the top seal angle. Only the mouth's dip is left.
+  - 19: the melted sizes are now in the spec. Only the curl's shape and the puckers in the model are left.
+  - 21: the top seal pokes out of the wad (spec). Only its 20° tilt and how much shows are left.
+- **New:**
+  - 22: the mouth leans back so it faces halfway between up and +X. The upper lip's root stays at about 0.6 of the opened height and sits that far back from the lower lip's root. The top's last band runs straight up to it: "the top film's last stretch lifts with it".
+  - 23: torn's tongues. Three over the top and two at the side on the opened bag, two on the wad. Each creased across at about half its length, with narrow gaps between, the tip narrower, and lengths 0.8 to 1.15 of each other.
+  - 24: the wad's slivers. The middle 0.7 of a crease's edge, about 0.035 of the wad's height out, silver painted dark: darkest at the fold.
+  - 25: melted's texture. The rim browned over its outer 0.14 with a pale bead 0.02 wide, wrinkles every 1.5% of the edge running 0.1 to 0.3 in, two ragged holes on each half, 0.7 rough, the silver half metal.
+
+**Still fails, or is weak**
+1. The opened bag's girth runs 0.3% short (0.4 to 0.7 mm). It breaks the flat width's 200 end and 8 of 16 corners.
+2. At the top seal angle's low end the upper lip stands above the opened height, up to 12 mm at the top corner, so the opened bag's highest point is the lip's tip, not the quarter point.
+3. The sealed film fits every corner only with a gentle fall (+0.57 mm at the worst corner). The other reading of "the last fifth" runs short at the anchor.
+4. Looks: from the side the sealed bag is a flat-topped cushion. Torn's tongues are blocky. Melted at 0.6 m reads only by its dark rim. The wad's slivers hardly show at 0.6 m.
+5. The opened length (304 mm on the large bag) and flattened (320 mm) pass 30 cm, but neither is counted for the class.
+
+### What the spec could add
+
+| # | What the probe met | Suggestion | Goes to |
+|---|---|---|---|
+| 1 | "The last fifth": of the body, or of each half? Of each half runs the film short even at the anchor | Say "the last fifth of the body's length, seal line to seal line" | Chip bag spec, Shape (Sides and rings); soft lump recipe, Puffed |
+| 2 | At the worst corner (ratio 1.35, seal 0.08) only a gentle fall fits: a parabola is −0.8 mm, a quarter ellipse −4.2 | Say the fall is gentle, close to straight, or raise the flat length's low end to about 1.4 | Chip bag spec, sizes or Shape; soft lump recipe, Puffed |
+| 3 | An opened width of 0.94 leaves the girth 0.3% short with a flat-topped slack section | Use about 0.93, or say how round the opened top is and how high its folds sit | Chip bag spec, sizes |
+| 4 | Below about 130° the upper lip stands above the opened height | Start the angle's range near 130°, or say the lip may stand above the body's highest point | Chip bag spec, sizes (top seal angle) |
+| 5 | "The top film's last stretch lifts with it" doesn't say where the upper lip's root sits | Say how far back and how high the root sits, or how far the mouth leans back | Chip bag spec, Shape (The mouth) |
+| 6 | The opened length (outline: false) and flattened pass 30 cm on the large bag | Say whether a state's or a damage's outline counts for the class | Template, sizes; map part 3 |
+| 7 | Torn's tongues: no width, length or crease position | Give rough shares (for example each a third of the split long, creased at half) | Chip bag spec, Goes together |
+| 8 | Melted's "beaded rim": a modeled bead or only texture? | Say which | Chip bag spec, Goes together |

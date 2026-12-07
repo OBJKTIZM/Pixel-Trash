@@ -110,3 +110,4 @@ Six probes were re-probed on their current drafts. What changed for points and n
 ## The milk carton and chip bag (2026-12-07)
 
 - **Both have none** ("none (recipe)"): a folded sheet and a soft lump name no points.
+- *Draft 0.3 quick checks:* still none.

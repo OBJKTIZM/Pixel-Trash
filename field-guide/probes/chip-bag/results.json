@@ -14,8 +14,10 @@
       {
         "size": "flat width",
         "end": "high",
-        "value": 230,
-        "problems": [],
+        "value": 200,
+        "problems": [
+          "opened: the girth needs 0.6 mm more film than it has"
+        ],
         "triangles": 240,
         "trianglesPass": true
       },
@@ -23,9 +25,7 @@
         "size": "flat length",
         "end": "low",
         "value": 162,
-        "problems": [
-          "the arc over the body (143.1 mm) needs more film than lies between the seals (142.6)"
-        ],
+        "problems": [],
         "triangles": 240,
         "trianglesPass": true
       },
@@ -49,6 +49,22 @@
         "size": "seal height",
         "end": "high",
         "value": 14.4,
+        "problems": [],
+        "triangles": 240,
+        "trianglesPass": true
+      },
+      {
+        "size": "top seal angle",
+        "end": "low",
+        "value": 100,
+        "problems": [],
+        "triangles": 240,
+        "trianglesPass": true
+      },
+      {
+        "size": "top seal angle",
+        "end": "high",
+        "value": 160,
         "problems": [],
         "triangles": 240,
         "trianglesPass": true
@@ -92,8 +108,8 @@
         "rows": [
           {
             "name": "filled length",
-            "want": 165.6,
-            "got": 165.6,
+            "want": 162,
+            "got": 162,
             "pass": true,
             "part": "body"
           },
@@ -134,7 +150,7 @@
           },
           {
             "name": "film over the top's middle, seal to seal (not in the spec)",
-            "info": 156.6
+            "info": 154.2
           },
           {
             "name": "film between the seals: flat length less both seals (not in the spec)",
@@ -196,38 +212,46 @@
       },
       "front": {
         "x": 0,
-        "z": 60,
+        "z": 56.4,
         "pass": true
       },
       "sizes": {
         "rows": [
           {
-            "name": "opened length (1.15 of the filled length, at most the flat length)",
-            "want": 180,
-            "got": 180,
+            "name": "opened length",
+            "want": 171,
+            "got": 171,
             "pass": true,
             "part": "body"
           },
           {
-            "name": "opened width (1.15 of the filled width, at most the flat width)",
-            "want": 120,
-            "got": 120,
+            "name": "opened width",
+            "want": 112.8,
+            "got": 112.8,
             "pass": true,
             "part": "body"
           },
           {
-            "name": "opened height (half the filled height)",
+            "name": "opened height",
             "want": 21,
             "got": 21,
             "pass": true,
             "part": "body"
           },
           {
-            "name": "lips apart at the middle (half the filled height)",
-            "want": 21,
-            "got": 21,
+            "name": "the body's highest point, from the bottom seal's tip, share of the opened length (not in the spec)",
+            "info": 0.282
+          },
+          {
+            "name": "top seal angle",
+            "want": 135,
+            "got": 135,
             "pass": true,
             "part": "top seal"
+          },
+          {
+            "name": "highest point of all, the upper lip's tip (not in the spec)",
+            "info": 21
           },
           {
             "name": "seal height (bottom seal)",
@@ -237,12 +261,24 @@
             "part": "bottom seal"
           },
           {
-            "name": "film over the top's middle, seal to seal (not in the spec)",
-            "info": 161.3
+            "name": "film over the top's middle, seal line to the upper lip's root (not in the spec)",
+            "info": 139.7
+          },
+          {
+            "name": "film under the bottom's middle, seal line to the lower lip's root (not in the spec)",
+            "info": 152.7
           },
           {
             "name": "film between the seals: flat length less both seals (not in the spec)",
             "info": 158.4
+          },
+          {
+            "name": "girth at its largest (not in the spec)",
+            "info": 240.4
+          },
+          {
+            "name": "film round: twice the flat width (not in the spec)",
+            "info": 240
           }
         ],
         "notMeasured": []
@@ -303,7 +339,7 @@
       },
       "front": {
         "x": 0,
-        "z": 28.54,
+        "z": 30.94,
         "pass": true
       },
       "sizes": {
@@ -395,8 +431,8 @@
         "rows": [
           {
             "name": "filled length",
-            "want": 165.6,
-            "got": 165.6,
+            "want": 162,
+            "got": 162,
             "pass": true,
             "part": "body"
           },
@@ -437,7 +473,7 @@
           },
           {
             "name": "film over the top's middle, seal to seal (not in the spec)",
-            "info": 156.6
+            "info": 154.2
           },
           {
             "name": "film between the seals: flat length less both seals (not in the spec)",
@@ -499,38 +535,46 @@
       },
       "front": {
         "x": 0,
-        "z": 60,
+        "z": 56.4,
         "pass": true
       },
       "sizes": {
         "rows": [
           {
-            "name": "opened length (1.15 of the filled length, at most the flat length)",
-            "want": 180,
-            "got": 180,
+            "name": "opened length",
+            "want": 171,
+            "got": 171,
             "pass": true,
             "part": "body"
           },
           {
-            "name": "opened width (1.15 of the filled width, at most the flat width)",
-            "want": 120,
-            "got": 120,
+            "name": "opened width",
+            "want": 112.8,
+            "got": 112.8,
             "pass": true,
             "part": "body"
           },
           {
-            "name": "opened height (half the filled height)",
+            "name": "opened height",
             "want": 21,
             "got": 21,
             "pass": true,
             "part": "body"
           },
           {
-            "name": "lips apart at the middle (half the filled height)",
-            "want": 21,
-            "got": 21,
+            "name": "the body's highest point, from the bottom seal's tip, share of the opened length (not in the spec)",
+            "info": 0.282
+          },
+          {
+            "name": "top seal angle",
+            "want": 135,
+            "got": 135,
             "pass": true,
             "part": "top seal"
+          },
+          {
+            "name": "highest point of all, the upper lip's tip (not in the spec)",
+            "info": 21
           },
           {
             "name": "seal height (bottom seal)",
@@ -540,12 +584,24 @@
             "part": "bottom seal"
           },
           {
-            "name": "film over the top's middle, seal to seal (not in the spec)",
-            "info": 161.3
+            "name": "film over the top's middle, seal line to the upper lip's root (not in the spec)",
+            "info": 139.7
+          },
+          {
+            "name": "film under the bottom's middle, seal line to the lower lip's root (not in the spec)",
+            "info": 152.7
           },
           {
             "name": "film between the seals: flat length less both seals (not in the spec)",
             "info": 158.4
+          },
+          {
+            "name": "girth at its largest (not in the spec)",
+            "info": 240.4
+          },
+          {
+            "name": "film round: twice the flat width (not in the spec)",
+            "info": 240
           }
         ],
         "notMeasured": []
@@ -606,7 +662,7 @@
       },
       "front": {
         "x": 0,
-        "z": 28.54,
+        "z": 30.94,
         "pass": true
       },
       "sizes": {
@@ -666,9 +722,9 @@
   "notOffered": [],
   "spec": {
     "file": "library/docs/specs/chip-bag.md",
-    "status": "draft 0.2, 2026-12-07",
+    "status": "draft 0.3, 2026-12-07",
     "specCommit": "",
-    "head": "710a096",
+    "head": "6a24fc6",
     "specSaved": false,
     "sharedSaved": {
       "library/docs/shared-lists.md": false,
@@ -712,8 +768,8 @@
         "rows": [
           {
             "name": "filled length",
-            "want": 165.6,
-            "got": 165.6,
+            "want": 162,
+            "got": 162,
             "pass": true,
             "part": "body"
           },
@@ -754,7 +810,7 @@
           },
           {
             "name": "film over the top's middle, seal to seal (not in the spec)",
-            "info": 156.6
+            "info": 154.2
           },
           {
             "name": "film between the seals: flat length less both seals (not in the spec)",
@@ -836,7 +892,7 @@
             "step": -1,
             "skip": [],
             "rule": 2,
-            "what": "the sealed body drops its ring 0.66 of the way from the middle to each seal, which only smooths the pinch; the opened body its ring halfway along; the wad its ring at 0.68 of its height",
+            "what": "the sealed body drops its ring 0.3 of the way from the middle to each seal, which only smooths the near-flat middle; the opened body its ring halfway along; the wad its ring at 0.68 of its height",
             "triangles": 192,
             "inRange": true,
             "under": false,
@@ -899,7 +955,7 @@
               1
             ],
             "rule": 2,
-            "what": "a ring each side of the sealed body's middle ring (the opened body: each side of its halfway ring; the wad: one between its two lowest)",
+            "what": "a ring each side 0.9 of the way to the seals, rounding the sealed body's fall (the opened body: each side of its halfway ring; the wad: one between its two lowest)",
             "triangles": 288,
             "inRange": true,
             "under": false,
@@ -960,38 +1016,46 @@
       },
       "front": {
         "x": 0,
-        "z": 60,
+        "z": 56.4,
         "pass": true
       },
       "sizes": {
         "rows": [
           {
-            "name": "opened length (1.15 of the filled length, at most the flat length)",
-            "want": 180,
-            "got": 180,
+            "name": "opened length",
+            "want": 171,
+            "got": 171,
             "pass": true,
             "part": "body"
           },
           {
-            "name": "opened width (1.15 of the filled width, at most the flat width)",
-            "want": 120,
-            "got": 120,
+            "name": "opened width",
+            "want": 112.8,
+            "got": 112.8,
             "pass": true,
             "part": "body"
           },
           {
-            "name": "opened height (half the filled height)",
+            "name": "opened height",
             "want": 21,
             "got": 21,
             "pass": true,
             "part": "body"
           },
           {
-            "name": "lips apart at the middle (half the filled height)",
-            "want": 21,
-            "got": 21,
+            "name": "the body's highest point, from the bottom seal's tip, share of the opened length (not in the spec)",
+            "info": 0.282
+          },
+          {
+            "name": "top seal angle",
+            "want": 135,
+            "got": 135,
             "pass": true,
             "part": "top seal"
+          },
+          {
+            "name": "highest point of all, the upper lip's tip (not in the spec)",
+            "info": 21
           },
           {
             "name": "seal height (bottom seal)",
@@ -1001,12 +1065,24 @@
             "part": "bottom seal"
           },
           {
-            "name": "film over the top's middle, seal to seal (not in the spec)",
-            "info": 161.3
+            "name": "film over the top's middle, seal line to the upper lip's root (not in the spec)",
+            "info": 139.7
+          },
+          {
+            "name": "film under the bottom's middle, seal line to the lower lip's root (not in the spec)",
+            "info": 152.7
           },
           {
             "name": "film between the seals: flat length less both seals (not in the spec)",
             "info": 158.4
+          },
+          {
+            "name": "girth at its largest (not in the spec)",
+            "info": 240.4
+          },
+          {
+            "name": "film round: twice the flat width (not in the spec)",
+            "info": 240
           }
         ],
         "notMeasured": []
@@ -1087,7 +1163,7 @@
             "step": -1,
             "skip": [],
             "rule": 2,
-            "what": "the sealed body drops its ring 0.66 of the way from the middle to each seal, which only smooths the pinch; the opened body its ring halfway along; the wad its ring at 0.68 of its height",
+            "what": "the sealed body drops its ring 0.3 of the way from the middle to each seal, which only smooths the near-flat middle; the opened body its ring halfway along; the wad its ring at 0.68 of its height",
             "triangles": 204,
             "inRange": true,
             "under": false,
@@ -1150,7 +1226,7 @@
               1
             ],
             "rule": 2,
-            "what": "a ring each side of the sealed body's middle ring (the opened body: each side of its halfway ring; the wad: one between its two lowest)",
+            "what": "a ring each side 0.9 of the way to the seals, rounding the sealed body's fall (the opened body: each side of its halfway ring; the wad: one between its two lowest)",
             "triangles": 276,
             "inRange": true,
             "under": false,
@@ -1211,7 +1287,7 @@
       },
       "front": {
         "x": 0,
-        "z": 28.54,
+        "z": 30.94,
         "pass": true
       },
       "sizes": {
@@ -1316,7 +1392,7 @@
             "step": -1,
             "skip": [],
             "rule": 2,
-            "what": "the sealed body drops its ring 0.66 of the way from the middle to each seal, which only smooths the pinch; the opened body its ring halfway along; the wad its ring at 0.68 of its height",
+            "what": "the sealed body drops its ring 0.3 of the way from the middle to each seal, which only smooths the near-flat middle; the opened body its ring halfway along; the wad its ring at 0.68 of its height",
             "triangles": 108,
             "inRange": true,
             "under": false,
@@ -1376,7 +1452,7 @@
             "step": 2,
             "skip": [],
             "rule": 2,
-            "what": "a ring each side of the sealed body's middle ring (the opened body: each side of its halfway ring; the wad: one between its two lowest)",
+            "what": "a ring each side 0.9 of the way to the seals, rounding the sealed body's fall (the opened body: each side of its halfway ring; the wad: one between its two lowest)",
             "triangles": 200,
             "inRange": true,
             "under": false,
@@ -1442,8 +1518,8 @@
         "rows": [
           {
             "name": "filled length",
-            "want": 294.492,
-            "got": 294.49,
+            "want": 288.09000000000003,
+            "got": 288.09,
             "pass": true,
             "part": "body"
           },
@@ -1484,7 +1560,7 @@
           },
           {
             "name": "film over the top's middle, seal to seal (not in the spec)",
-            "info": 279.6
+            "info": 275.6
           },
           {
             "name": "film between the seals: flat length less both seals (not in the spec)",
@@ -1566,7 +1642,7 @@
             "step": -1,
             "skip": [],
             "rule": 2,
-            "what": "the sealed body drops its ring 0.66 of the way from the middle to each seal, which only smooths the pinch; the opened body its ring halfway along; the wad its ring at 0.68 of its height",
+            "what": "the sealed body drops its ring 0.3 of the way from the middle to each seal, which only smooths the near-flat middle; the opened body its ring halfway along; the wad its ring at 0.68 of its height",
             "triangles": 192,
             "inRange": true,
             "under": false,
@@ -1629,7 +1705,7 @@
               1
             ],
             "rule": 2,
-            "what": "a ring each side of the sealed body's middle ring (the opened body: each side of its halfway ring; the wad: one between its two lowest)",
+            "what": "a ring each side 0.9 of the way to the seals, rounding the sealed body's fall (the opened body: each side of its halfway ring; the wad: one between its two lowest)",
             "triangles": 288,
             "inRange": true,
             "under": false,
@@ -1690,38 +1766,46 @@
       },
       "front": {
         "x": 0,
-        "z": 110,
+        "z": 103.4,
         "pass": true
       },
       "sizes": {
         "rows": [
           {
-            "name": "opened length (1.15 of the filled length, at most the flat length)",
-            "want": 320.1,
-            "got": 320.1,
+            "name": "opened length",
+            "want": 304.095,
+            "got": 304.1,
             "pass": true,
             "part": "body"
           },
           {
-            "name": "opened width (1.15 of the filled width, at most the flat width)",
-            "want": 220,
-            "got": 220,
+            "name": "opened width",
+            "want": 206.79999999999998,
+            "got": 206.8,
             "pass": true,
             "part": "body"
           },
           {
-            "name": "opened height (half the filled height)",
+            "name": "opened height",
             "want": 38.5,
             "got": 38.5,
             "pass": true,
             "part": "body"
           },
           {
-            "name": "lips apart at the middle (half the filled height)",
-            "want": 38.5,
-            "got": 38.5,
+            "name": "the body's highest point, from the bottom seal's tip, share of the opened length (not in the spec)",
+            "info": 0.282
+          },
+          {
+            "name": "top seal angle",
+            "want": 135,
+            "got": 135,
             "pass": true,
             "part": "top seal"
+          },
+          {
+            "name": "highest point of all, the upper lip's tip (not in the spec)",
+            "info": 38.5
           },
           {
             "name": "seal height (bottom seal)",
@@ -1731,12 +1815,24 @@
             "part": "bottom seal"
           },
           {
-            "name": "film over the top's middle, seal to seal (not in the spec)",
-            "info": 287.1
+            "name": "film over the top's middle, seal line to the upper lip's root (not in the spec)",
+            "info": 248.1
+          },
+          {
+            "name": "film under the bottom's middle, seal line to the lower lip's root (not in the spec)",
+            "info": 271.9
           },
           {
             "name": "film between the seals: flat length less both seals (not in the spec)",
             "info": 281.7
+          },
+          {
+            "name": "girth at its largest (not in the spec)",
+            "info": 440.7
+          },
+          {
+            "name": "film round: twice the flat width (not in the spec)",
+            "info": 440
           }
         ],
         "notMeasured": []
@@ -1817,7 +1913,7 @@
             "step": -1,
             "skip": [],
             "rule": 2,
-            "what": "the sealed body drops its ring 0.66 of the way from the middle to each seal, which only smooths the pinch; the opened body its ring halfway along; the wad its ring at 0.68 of its height",
+            "what": "the sealed body drops its ring 0.3 of the way from the middle to each seal, which only smooths the near-flat middle; the opened body its ring halfway along; the wad its ring at 0.68 of its height",
             "triangles": 204,
             "inRange": true,
             "under": false,
@@ -1880,7 +1976,7 @@
               1
             ],
             "rule": 2,
-            "what": "a ring each side of the sealed body's middle ring (the opened body: each side of its halfway ring; the wad: one between its two lowest)",
+            "what": "a ring each side 0.9 of the way to the seals, rounding the sealed body's fall (the opened body: each side of its halfway ring; the wad: one between its two lowest)",
             "triangles": 276,
             "inRange": true,
             "under": false,
@@ -1941,7 +2037,7 @@
       },
       "front": {
         "x": 0,
-        "z": 51.66,
+        "z": 56.15,
         "pass": true
       },
       "sizes": {
@@ -2046,7 +2142,7 @@
             "step": -1,
             "skip": [],
             "rule": 2,
-            "what": "the sealed body drops its ring 0.66 of the way from the middle to each seal, which only smooths the pinch; the opened body its ring halfway along; the wad its ring at 0.68 of its height",
+            "what": "the sealed body drops its ring 0.3 of the way from the middle to each seal, which only smooths the near-flat middle; the opened body its ring halfway along; the wad its ring at 0.68 of its height",
             "triangles": 108,
             "inRange": true,
             "under": false,
@@ -2106,7 +2202,7 @@
             "step": 2,
             "skip": [],
             "rule": 2,
-            "what": "a ring each side of the sealed body's middle ring (the opened body: each side of its halfway ring; the wad: one between its two lowest)",
+            "what": "a ring each side 0.9 of the way to the seals, rounding the sealed body's fall (the opened body: each side of its halfway ring; the wad: one between its two lowest)",
             "triangles": 200,
             "inRange": true,
             "under": false,
@@ -2151,7 +2247,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 230,
+      "triangles": 262,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -2169,8 +2265,8 @@
         "pass": true
       },
       "layout": {
-        "both": 11224,
-        "onlyWhole": 938,
+        "both": 11284,
+        "onlyWhole": 878,
         "onlyDamaged": 0,
         "inBrokenSpot": 570
       },
@@ -2187,7 +2283,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 230,
+      "triangles": 262,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -2205,8 +2301,8 @@
         "pass": true
       },
       "layout": {
-        "both": 11349,
-        "onlyWhole": 960,
+        "both": 11397,
+        "onlyWhole": 912,
         "onlyDamaged": 0,
         "inBrokenSpot": 570
       },
@@ -2309,8 +2405,8 @@
         "pass": true
       },
       "layout": {
-        "both": 10150,
-        "onlyWhole": 2012,
+        "both": 9943,
+        "onlyWhole": 2219,
         "onlyDamaged": 0,
         "inBrokenSpot": 126
       },
@@ -2345,8 +2441,8 @@
         "pass": true
       },
       "layout": {
-        "both": 10207,
-        "onlyWhole": 2102,
+        "both": 10069,
+        "onlyWhole": 2240,
         "onlyDamaged": 0,
         "inBrokenSpot": 126
       },
@@ -2424,27 +2520,95 @@
     }
   ],
   "ranges": {
-    "tested": 8,
-    "broken": 2,
+    "tested": 16,
+    "broken": 8,
     "examples": [
       {
         "picks": {
-          "flat width": 100,
-          "flat length": 135,
-          "seal height": 10.8
+          "flat width": 200,
+          "flat length": 270,
+          "seal height": 10.8,
+          "top seal angle": 100
         },
         "problems": [
-          "the arc over the body (114.2 mm) needs more film than lies between the seals (113.4)"
+          "opened: the girth needs 0.6 mm more film than it has"
         ]
       },
       {
         "picks": {
-          "flat width": 230,
-          "flat length": 310.5,
-          "seal height": 24.84
+          "flat width": 200,
+          "flat length": 330,
+          "seal height": 13.200000000000001,
+          "top seal angle": 100
         },
         "problems": [
-          "the arc over the body (262.6 mm) needs more film than lies between the seals (260.8)"
+          "opened: the girth needs 0.6 mm more film than it has"
+        ]
+      },
+      {
+        "picks": {
+          "flat width": 200,
+          "flat length": 270,
+          "seal height": 21.6,
+          "top seal angle": 100
+        },
+        "problems": [
+          "opened: the girth needs 0.6 mm more film than it has"
+        ]
+      },
+      {
+        "picks": {
+          "flat width": 200,
+          "flat length": 330,
+          "seal height": 26.400000000000002,
+          "top seal angle": 100
+        },
+        "problems": [
+          "opened: the girth needs 0.6 mm more film than it has"
+        ]
+      },
+      {
+        "picks": {
+          "flat width": 200,
+          "flat length": 270,
+          "seal height": 10.8,
+          "top seal angle": 160
+        },
+        "problems": [
+          "opened: the girth needs 0.6 mm more film than it has"
+        ]
+      },
+      {
+        "picks": {
+          "flat width": 200,
+          "flat length": 330,
+          "seal height": 13.200000000000001,
+          "top seal angle": 160
+        },
+        "problems": [
+          "opened: the girth needs 0.6 mm more film than it has"
+        ]
+      },
+      {
+        "picks": {
+          "flat width": 200,
+          "flat length": 270,
+          "seal height": 21.6,
+          "top seal angle": 160
+        },
+        "problems": [
+          "opened: the girth needs 0.6 mm more film than it has"
+        ]
+      },
+      {
+        "picks": {
+          "flat width": 200,
+          "flat length": 330,
+          "seal height": 26.400000000000002,
+          "top seal angle": 160
+        },
+        "problems": [
+          "opened: the girth needs 0.6 mm more film than it has"
         ]
       }
     ]
@@ -2457,10 +2621,10 @@
       "models": 2
     },
     "ends": {
-      "models": 6
+      "models": 8
     },
     "near": {
-      "pixelsTall": 190.8,
+      "pixelsTall": 189.8,
       "distance": 0.6,
       "judgedAt": 0.6
     },

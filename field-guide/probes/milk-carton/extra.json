@@ -1,36 +1,36 @@
 {
   "opened-right": {
-    "pixelsTall": 823.9,
+    "pixelsTall": 823.8,
     "distance": null,
     "judgedAt": 0.6
   },
   "opened-front": {
-    "pixelsTall": 779.4,
+    "pixelsTall": 779.2,
     "distance": null,
     "judgedAt": 0.6
   },
   "opened-above": {
-    "pixelsTall": 769.3,
+    "pixelsTall": 769.4,
     "distance": null,
     "judgedAt": 0.6
   },
   "near-opened": {
-    "pixelsTall": 425.8,
+    "pixelsTall": 425.3,
     "distance": 0.6,
     "judgedAt": 0.6
   },
   "near-screw-cap": {
-    "pixelsTall": 422.6,
-    "distance": 0.6,
-    "judgedAt": 0.6
-  },
-  "near-screw-cap-opened": {
     "pixelsTall": 420.7,
     "distance": 0.6,
     "judgedAt": 0.6
   },
+  "near-screw-cap-opened": {
+    "pixelsTall": 420.3,
+    "distance": 0.6,
+    "judgedAt": 0.6
+  },
   "screw-cap-front": {
-    "pixelsTall": 777.9,
+    "pixelsTall": 777.8,
     "distance": null,
     "judgedAt": 0.6
   },
@@ -50,12 +50,12 @@
     "judgedAt": 0.6
   },
   "near-crushed": {
-    "pixelsTall": 425,
+    "pixelsTall": 424.6,
     "distance": 0.6,
     "judgedAt": 0.6
   },
   "crushed-above": {
-    "pixelsTall": 633.2,
+    "pixelsTall": 633.3,
     "distance": null,
     "judgedAt": 0.6
   },
@@ -65,12 +65,12 @@
     "judgedAt": 0.6
   },
   "flattened-side": {
-    "pixelsTall": 195.7,
+    "pixelsTall": 195.9,
     "distance": null,
     "judgedAt": 0.6
   },
   "near-torn": {
-    "pixelsTall": 422.9,
+    "pixelsTall": 422.5,
     "distance": 0.6,
     "judgedAt": 0.6
   },
@@ -80,7 +80,37 @@
     "judgedAt": 0.6
   },
   "torn-screw-cap": {
-    "pixelsTall": 791.6,
+    "pixelsTall": 790.8,
+    "distance": null,
+    "judgedAt": 0.6
+  },
+  "near-torn-screw-cap": {
+    "pixelsTall": 422.9,
+    "distance": 0.6,
+    "judgedAt": 0.6
+  },
+  "crushed-front": {
+    "pixelsTall": 800.6,
+    "distance": null,
+    "judgedAt": 0.6
+  },
+  "bottom": {
+    "pixelsTall": 723.6,
+    "distance": null,
+    "judgedAt": 0.6
+  },
+  "spout-reach-low": {
+    "pixelsTall": 785.4,
+    "distance": null,
+    "judgedAt": 0.6
+  },
+  "spout-reach-high": {
+    "pixelsTall": 773,
+    "distance": null,
+    "judgedAt": 0.6
+  },
+  "screw-cap-corner": {
+    "pixelsTall": 611.2,
     "distance": null,
     "judgedAt": 0.6
   },
@@ -109,7 +139,7 @@
         "changes": true,
         "parts": "body|gable end 1|gable end 2|fin|spout ring|screw cap|front label",
         "newTexels": 0,
-        "cap": "cap diameter 34.20, spout ring proud 3.00, screw cap diameter 34.20, screw cap height 17.10"
+        "cap": "cap diameter 31.35, spout ring proud 3.00, screw cap diameter 31.35, screw cap height 15.68"
       },
       {
         "step": -1,
@@ -119,7 +149,7 @@
         "changes": false,
         "parts": "body|gable end 1|gable end 2|fin|spout ring|screw cap|front label",
         "newTexels": 0,
-        "cap": "cap diameter 34.20, spout ring proud 3.00, screw cap diameter 34.20, screw cap height 17.10"
+        "cap": "cap diameter 31.35, spout ring proud 3.00, screw cap diameter 31.35, screw cap height 15.68"
       },
       {
         "step": 0,
@@ -129,7 +159,7 @@
         "changes": true,
         "parts": "body|gable end 1|gable end 2|fin|spout ring|screw cap|front label",
         "newTexels": 0,
-        "cap": "cap diameter 34.20, spout ring proud 3.00, screw cap diameter 34.20, screw cap height 17.10"
+        "cap": "cap diameter 31.35, spout ring proud 3.00, screw cap diameter 31.35, screw cap height 15.68"
       }
     ],
     "steps opened": [
@@ -161,7 +191,7 @@
         "changes": true,
         "parts": "body|gable end 1|gable end 2|fin|spout ring|front label",
         "newTexels": 0,
-        "cap": "cap diameter 34.20, spout ring proud 3.00"
+        "cap": "cap diameter 31.35, spout ring proud 3.00"
       }
     ],
     "crushed from the side, pull-out spout": {
@@ -170,7 +200,7 @@
       "parts": "body|gable end 1|gable end 2|fin|front label",
       "size": [
         111.1,
-        241.3,
+        241,
         95
       ],
       "minY": 0,
@@ -184,8 +214,8 @@
       "parts": "body|gable end 1|gable end 2|fin|spout ring|screw cap|front label",
       "size": [
         111.1,
-        241.3,
-        97.6
+        241,
+        95.5
       ],
       "minY": 0,
       "midWidth": 111.1,
@@ -197,8 +227,8 @@
       "closure": 0,
       "parts": "body|gable end 2|gable end 1|fin|front label",
       "size": [
-        229,
-        19.4,
+        228.6,
+        19.5,
         156.7
       ],
       "minY": 0,
@@ -211,7 +241,7 @@
       "closure": 34,
       "parts": "body|gable end 2|gable end 1|fin|spout ring|screw cap|front label",
       "size": [
-        229,
+        228.6,
         19.5,
         156.7
       ],
@@ -221,36 +251,84 @@
       "lowestTorn": null
     },
     "torn, pull-out spout": {
-      "triangles": 66,
+      "triangles": 74,
       "closure": 0,
       "parts": "body|gable end 1|gable end 2|fin|front label",
       "size": [
         103.3,
-        241.3,
+        241,
         95
       ],
       "minY": 0,
       "midWidth": null,
       "midDepthAtCentre": null,
-      "lowestTorn": 121.1
+      "lowestTorn": 120.9
     },
     "torn, screw cap": {
-      "triangles": 90,
+      "triangles": 98,
       "closure": 34,
       "parts": "body|gable end 1|gable end 2|fin|spout ring|screw cap|front label",
       "size": [
         103.3,
-        241.3,
-        97.6
+        241,
+        95.5
       ],
       "minY": 0,
       "midWidth": null,
       "midDepthAtCentre": null,
-      "lowestTorn": 121.1
+      "lowestTorn": 120.9
     },
-    "cap top vs fin top, default": -9.8,
-    "cap top vs fin top, corner": 1.3,
-    "texels per mm, half gallon": 0.773,
+    "cap top vs fin top, default": -11.81,
+    "cap top vs fin top, corners": {
+      "count": 16,
+      "highest": -3.32,
+      "lowest": -19.67,
+      "worst": {
+        "width": 57,
+        "height": 57,
+        "fin height": 5.7,
+        "cap diameter": 20.52
+      }
+    },
+    "cap axis vs roof normal, degrees": 0,
+    "scores, {\"width\":57}": {
+      "scoreAngle": 45,
+      "apexToRidge": 0,
+      "wallHeight": 205.1
+    },
+    "scores, {\"width\":100}": {
+      "scoreAngle": 45,
+      "apexToRidge": 0,
+      "wallHeight": 178
+    },
+    "scores, {\"width\":57,\"height\":57}": {
+      "scoreAngle": 45,
+      "apexToRidge": 0,
+      "wallHeight": 21.1
+    },
+    "scores, {\"width\":100,\"height\":300}": {
+      "scoreAngle": 45,
+      "apexToRidge": 0,
+      "wallHeight": 237
+    },
+    "torn new texels": {
+      "both": 3446,
+      "onlyWhole": 478,
+      "onlyDamaged": 3362,
+      "inBrokenSpot": 0
+    },
+    "torn new texels, inside half counted apart": {
+      "both": 3446,
+      "onlyWhole": 478,
+      "onlyDamaged": 0,
+      "inBrokenSpot": 3362
+    },
+    "texture, half gallon": {
+      "usedByAnyVersion": 0.45,
+      "sheetBothHalves": 0.536,
+      "sheetWidthShare": 0.579
+    },
+    "texels per mm, half gallon": 0.774,
     "texels per mm, quart": 0.889,
     "texels per mm, 1 litre": 0.839,
     "texels per mm, half pint": 1.723

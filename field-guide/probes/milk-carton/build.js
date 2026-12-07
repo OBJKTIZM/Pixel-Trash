@@ -1,10 +1,10 @@
-// Probe: milk carton, first round. Builds every variant, both states, both spout picks and three damages from spec.json, and
+// Probe: milk carton, first round, then a quick check on draft 0.3. Builds every variant, both states, both spout picks and three damages from spec.json, and
 // measures them back. Built only from the spec, the shared lists, the builder notes, the map (parts 3, 5 and 6), the template and
 // the folded sheet recipe page (gable top style).
 // Each "guess N" is explained in the report.
 //
 // How it works: the carton is one thin sheet (recipe: under 1 mm, two faces back to back, no edge faces). Every visible piece is a
-// flat polygon on the flat sheet (recipe step 2): four wall panels in a row, back, left, front, right, then the 8 mm glued strip;
+// flat polygon on the flat sheet (recipe step 2): four wall panels in a row, back, left, front, right (a thin sheet leaves the glued strip off);
 // the bottom flaps under them; the roof row above (the front and back roof panels, and each side panel holding its gable end and
 // the folded-in part above it); the fin strip on top. The texture is that flat sheet (recipe step 6). Each piece is placed in 3D by
 // an origin and two directions, so a point's place on the sheet and on the model come from the same numbers, and nothing stretches.
@@ -26,12 +26,12 @@ export const ladder = {
 };
 
 // The texture, in UV terms (recipe step 6): the flat sheet's outside faces on the top half, the inside faces in the same order
-// under them. A thin sheet has no edge faces, so the cut-edge and fold-edge strips and the broken-edge spot have nothing to hold
-// (guess 13): they are left out. The plastic spout ring and screw cap get their own spots in the bottom band (guess 12).
+// under them (builder notes: the layout keeps the inside's spot even where only a damage shows it). A thin sheet leaves off the
+// glued strip, the cut-edge strip and the fold strip (recipe, board thickness; this settles old guesses 5 and 13). The plastic
+// spout ring and screw cap get their own spots in the bottom band (guess 12).
 const OUT = [0.004, 0.53, 0.996, 0.996], IN = [0.004, 0.06, 0.996, 0.526];
 const RING_SIDE = [0.004, 0.006, 0.3, 0.026], CAP_SIDE = [0.004, 0.032, 0.3, 0.052];
 const RING_TOP = [0.34, 0.029, 0.022], CAP_TOP = [0.40, 0.029, 0.022];   // polar spots: [u, v, radius]
-const STRIP = 8;          // recipe Defaults: a thin sheet's glued strip is about 8 mm wide
 const RING_PROUD = 3;     // recipe Defaults: the spout ring stands 3 mm proud of its roof panel
 const SIDES = 12;         // shared lists: the small class is built at 12; small round parts take 12 (builder notes)
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -56,10 +56,9 @@ function dims(s) {
   const W = mm(s.width), H = mm(s.height), R = mm(s["roof height"]), F = mm(s["fin height"]), D = mm(s["cap diameter"]);
   const Hw = H - R - F;                  // recipe, gable top: the walls stand the height less the roof and the fin
   const sl = Math.hypot(W / 2, R);       // a front or back roof panel, eave to ridge, on the flat sheet
-  const b = W / 2;                       // guess 1: the bottom flaps are half the width deep, as on a regular slotted box
-  const strip = mm(STRIP);
-  const sheetW = 4 * W + strip, sheetH = b + Hw + sl + F;
-  return { W, H, R, F, D, Hw, sl, b, strip, sheetW, sheetH };
+  const b = W / 2;                       // the spec and recipe Defaults: the bottom flaps are half the width deep
+  const sheetW = 4 * W, sheetH = b + Hw + sl + F;   // a thin sheet leaves off the glued strip (recipe, board thickness)
+  return { W, H, R, F, D, Hw, sl, b, sheetW, sheetH };
 }
 
 function layoutOf(d) {
@@ -69,7 +68,8 @@ function layoutOf(d) {
 
 // The pieces' frames. A point (a, b) of a piece is O + a ea + b eb in 3D, and (U0 + a, V0 + b) on the flat sheet. ea runs left to
 // right as seen from outside, eb up the sheet, so ea × eb points out. The panels lie on the sheet as back, left, front, right, so
-// the glued strip on the right panel's end joins the back right corner (recipe step 5). Each wall's frame also holds its gable.
+// the right panel's end joins the back right corner (recipe step 5; a thin sheet leaves the glued strip off). Each wall's frame
+// also holds its gable.
 function framesOf(d) {
   const { W, R, Hw, sl, b } = d, h = W / 2;
   return {
@@ -84,7 +84,7 @@ function framesOf(d) {
     // back face the back panel's (recipe: the fin strip above them all).
     finFront: { O: V3(-h, Hw + R, 0), ea: V3(1, 0, 0), eb: V3(0, 1, 0), U0: 2 * W, V0: b + Hw + sl },
     finBack: { O: V3(h, Hw + R, 0), ea: V3(-1, 0, 0), eb: V3(0, 1, 0), U0: 0, V0: b + Hw + sl },
-    // The bottom, folded flat: guess 1, it shows the front and back bottom flaps, each half the width deep, meeting in the middle
+    // The bottom, folded flat (the spec): the front and back flaps, each half the width deep, meet in the middle over the side flaps
     bottomFront: { O: V3(-h, 0, h), ea: V3(1, 0, 0), eb: V3(0, 0, 1), U0: 2 * W, V0: b },
     bottomBack: { O: V3(h, 0, -h), ea: V3(-1, 0, 0), eb: V3(0, 0, -1), U0: 0, V0: b },
   };
@@ -125,27 +125,25 @@ function rect(F, name, f, a0, a1, b0, b1, lay, { nu = 1, nv = 1, out = true, ins
 
 // ---------- Damage ----------
 
-// Crushed from the side (shared lists: the middle squeezed to 40 to 60% across, bulging 15 to 20% the other way, seams and rims
-// stiff; recipe: one wall pushed in along a crease down its middle, the walls beside it leaning in; the spec: the roof and fin
-// stay stiff). guess 14: the front wall takes it, creased down its middle and across at half the wall height; the middle goes in
-// to leave 50% of the depth, the front corners go back 15% of the width (the side walls lean in), and the walls bulge out to 117%
-// of the width at half height. The base and the eaves don't move.
+// Crushed from the side (the spec: the front wall caves in toward the back, creased down its middle and across at half height,
+// leaving about half the depth there, and the side walls bulge out; the base, roof and fin stay put; shared lists: bulging 15 to
+// 20% the other way; recipe: the walls beside it bulging out). guess 14, now only the bulge: the side walls bulge to 117% of the
+// width at half the wall height, fading to nothing at the base and the eaves. The front corners stay put.
 function crushWarp(d) {
   const { W, Hw } = d, h = W / 2;
   return (p) => {
     const f = Math.max(0, 1 - Math.abs(p.y - Hw / 2) / (Hw / 2));
     if (f <= 0) return p;
     const g = Math.max(0, 1 - Math.abs(p.x) / h), onFront = p.z > h - 1e-6;
-    const push = f * (0.15 * W * ((p.z + h) / W) + (onFront ? 0.35 * W * g : 0));
+    const push = onFront ? f * 0.5 * W * g : 0;   // the spec: about half the depth left at the crease's middle
     return V3(p.x * (1 + 0.17 * f), p.y, p.z - push);
   };
 }
-// Flattened (shared lists: down to about a fifth, about 1.3 times as wide; recipe: pressed flat with creases at random; the spec:
-// the carton stepped on or pressed flat for a bin, the roof pressed over to one side and the fin folded down onto it). guess 15:
-// it lies on its back, front label up, its long side to the front (map part 3, as a lying bag does); pressed to a fifth of its
-// lying height (its depth) and 1.3 times as wide; the roof pressed flat the same way and over to the right, sheared 0.7 of its
-// height sideways, with the fin folded down onto the roof's front panel first. The random creases: the front wall's two inner rows
-// of points moved up or down by up to 0.8% of the width.
+// Flattened (the spec and recipe: it lies on its back, front up, pressed to about a fifth of its depth, the roof sheared over to
+// the right and the fin folded down onto it; shared lists: about 1.3 times as wide; recipe: creases at random). guess 15, now
+// only the pose and the amounts: its long side to the front, the base to the left (map part 3, as a lying bag does); the roof
+// sheared 0.7 of its height sideways; the fin folded down onto the roof's front panel first. The random creases: the front wall's
+// two inner rows of points moved up or down by up to 0.8% of the width.
 function flattenWarp(d) {
   const { W, H, Hw, R } = d;
   const jitter = (x, y) => { const s = Math.sin(x * 12.9898e3 + y * 78.233e3) * 43758.5453; return (s - Math.floor(s)) * 2 - 1; };
@@ -159,18 +157,23 @@ function flattenWarp(d) {
   };
 }
 
-// Torn (the spec: the right gable ripped open from the fin down the gable, into the side wall's top by up to 0.25 of the height,
-// so the inside shows; shared lists: a few pieces hanging by one end). guess 16: the hole's ragged outline, in the right panel's
-// (a, b): it leaves the gable's slant edges at 0.8 of the roof height, crosses the eaves at 0.22 and 0.8 of the width, and its
-// ragged bottom runs 0.11 to 0.25 of the height below the eaves. Two torn tabs hang from it.
+// Torn (the spec: a ragged hole from just under the fin down through the right gable and the right end of the front roof panel,
+// crossing the eaves from 0.2 to 0.8 of the width and reaching into the side wall's top by up to 0.25 of the height, with two
+// tabs hanging, so the inside shows; shared lists: a side face's damage reaches round onto the front or top). guess 16: the
+// hole's ragged outline, in the right panel's (a, b): it leaves the gable's back sloped edge at 0.8 of the roof height and its
+// front sloped edge at half the roof height, and its ragged bottom runs 0.11 to 0.25 of the height below the eaves. guess 18:
+// where it reaches onto the front roof panel: the panel's right end is torn away from half way up its slope to the ridge, the
+// ragged edge reaching 0.12 to 0.22 of the width in from the right. Above the hole on the gable nothing is left: the fin stays.
 function tornHole(d) {
-  const { W, H, R, Hw } = d;
+  const { W, H, R, Hw, sl } = d;
   const g = (t) => Hw + R * t;
   return {
-    pl: [0.4 * W, g(0.8)], pr: [0.6 * W, g(0.8)],
+    pl: [(W / 2) * 0.5, g(0.5)], pr: [0.6 * W, g(0.8)],   // on the front and back sloped edges
     backAbove: [[0.7 * W, g(0.45)]], eaveBack: [0.8 * W, Hw],
     below: [[0.84 * W, Hw - 0.08 * H], [0.72 * W, Hw - 0.17 * H], [0.58 * W, Hw - 0.25 * H], [0.47 * W, Hw - 0.2 * H], [0.33 * W, Hw - 0.24 * H], [0.2 * W, Hw - 0.11 * H]],
-    eaveFront: [0.22 * W, Hw], frontAbove: [[0.3 * W, g(0.4)]],
+    eaveFront: [0.2 * W, Hw], frontAbove: [[0.235 * W, g(0.3)]],
+    // The front roof panel, in its own (a, b): its outline with the right end's upper half torn away (guess 18)
+    roof: [[0, 0], [W, 0], [W, 0.5 * sl], [0.88 * W, 0.6 * sl], [0.84 * W, 0.74 * sl], [0.9 * W, 0.83 * sl], [0.78 * W, sl], [0, sl]],
     // [hinge start, hinge end, free corner, turn in degrees]: a tab hanging by one end, turned out about its hinge
     tabs: [[[0.58 * W, Hw - 0.25 * H], [0.47 * W, Hw - 0.2 * H], [0.53 * W, Hw - 0.1 * H], 125], [[0.84 * W, Hw - 0.08 * H], [0.8 * W, Hw], [0.72 * W, Hw - 0.03 * H], 70]],
   };
@@ -215,9 +218,10 @@ function buildModel(spec, { variant, state, damage = null, sizes: given = {}, pi
   // The bottom, folded flat
   rect(Fc, "bottom", fr.bottomFront, 0, W, -b, 0, lay, { inside });
   rect(Fc, "bottom", fr.bottomBack, 0, W, -b, 0, lay, { inside });
-  // The roof: the front and back panels, and a gable end on top of each side wall (must-have 2). guess 2: the gable's apex is
-  // the ridge's end, at the roof height; the recipe's 45 degree scores meet there only when the roof height is half the width.
-  rect(Fc, "front roof", fr.frontRoof, 0, W, 0, sl, lay, { inside });
+  // The roof: the front and back panels, and a gable end on top of each side wall (must-have 2). The gable runs from its eave corners
+  // to the ridge's end (the spec); the recipe's 45 degree scores meet there, since the roof height is fixed at half the width.
+  if (torn) poly(Fc, "front roof", fr.frontRoof, hole.roof, lay, { inside });
+  else rect(Fc, "front roof", fr.frontRoof, 0, W, 0, sl, lay, { inside });
   rect(Fc, "back roof", fr.backRoof, 0, W, 0, sl, lay, { inside });
   poly(Fc, "left gable", fr.left, [[0, Hw], [W, Hw], [W / 2, Hw + R]], lay, { inside });
   if (torn) {
@@ -233,13 +237,14 @@ function buildModel(spec, { variant, state, damage = null, sizes: given = {}, pi
       Fc.tri("torn tab", [order[0], order[2], order[1]].map((k) => Pt[k]), [order[0], order[2], order[1]].map((k) => lay.in(fr.right.U0 + pts[k][0], fr.right.V0 + pts[k][1])));
     }
   } else if (spoutOut) {
-    // Opened (recipe, gable top): the folded-in part pulls out past the wall into a spout, its diamond mouth printed dark, the fin
-    // still sealed above. Recipe Defaults: its tip 0.2 of the width out from the wall, at 0.75 of the roof height. guess 3: the
-    // spout's lower faces start at the gable's slant edges halfway up and at its middle a quarter of the roof height up; the mouth
-    // runs from the ridge's end to the tip. The gable keeps the rest; the roof panels don't move.
+    // Opened (the spec and recipe, gable top): the right gable's top folds out to the tip; its two lower faces run from halfway up
+    // the gable's sloped edges to the tip, its mouth from the ridge's end to the tip, printed dark; the roof panels and the fin stay
+    // put. The tip: the spec's `spout reach` out from the right wall and `spout tip` above the eaves. guess 3, now only this: the
+    // two lower faces meet along a crease from the gable's middle, a quarter of the roof height up, to the tip. Met on the line
+    // between the halfway points, they would lie in one plane: one flat face, not two.
     const Kf = [W / 4, Hw + R / 2], Kb = [(3 * W) / 4, Hw + R / 2], B = [W / 2, Hw + R / 4];
     poly(Fc, "right gable", fr.right, [[0, Hw], [W, Hw], Kb, B, Kf], lay);
-    const S = V3(W / 2 + 0.2 * W, Hw + 0.75 * R, 0), K1 = at(fr.right, ...Kf), K2 = at(fr.right, ...Kb), B3 = at(fr.right, ...B), Rr = V3(W / 2, Hw + R, 0);
+    const S = V3(W / 2 + mm(s["spout reach"]), Hw + mm(s["spout tip"]), 0), K1 = at(fr.right, ...Kf), K2 = at(fr.right, ...Kb), B3 = at(fr.right, ...B), Rr = V3(W / 2, Hw + R, 0);
     // On the sheet, the spout's faces are the folded-in part above the scores: its corners at the panel's top, the apex, and the
     // top of the middle score (guess 3).
     const U0 = fr.right.U0, V0 = fr.right.V0;
@@ -253,8 +258,8 @@ function buildModel(spec, { variant, state, damage = null, sizes: given = {}, pi
   rect(Fc, "fin", fr.finFront, 0, W, 0, F, lay);
   rect(Fc, "fin", fr.finBack, 0, W, 0, F, lay);
 
-  // The spout ring and screw cap (the spec's phrases): a plastic neck through the middle of the front roof panel, the cap diameter
-  // wide, 3 mm proud (recipe Defaults); the cap on it, half as tall as it is wide. guess 4: the cap is as wide as the ring.
+  // The spout ring and screw cap (the spec's phrases): a plastic neck square to the middle of the front roof panel, the cap
+  // diameter wide, in the cap's color, 3 mm proud (recipe Defaults); the cap on it, as wide as the ring and half as tall.
   const n = fr.frontRoof.ea.clone().cross(fr.frontRoof.eb).normalize(), c0 = at(fr.frontRoof, W / 2, sl / 2), e1 = fr.frontRoof.ea.clone(), e2 = fr.frontRoof.eb.clone();
   const ringAt = (rad, h, k, sides) => { const a = (k / sides) * Math.PI * 2; return c0.clone().addScaledVector(e1, rad * Math.cos(a)).addScaledVector(e2, rad * Math.sin(a)).addScaledVector(n, h); };
   const band = (name, r0, h0, h1, sides, rc) => {
@@ -272,7 +277,7 @@ function buildModel(spec, { variant, state, damage = null, sizes: given = {}, pi
   const Dr = d.D / 2, proud = mm(RING_PROUD);
   if (ringModeled) {
     band("spout ring", Dr, 0, proud, ringSides, RING_SIDE);
-    if (!capOn) disk("spout ring", Dr, proud, ringSides, RING_TOP);   // opened: the ring's mouth printed dark; under a cap it is hidden
+    if (!capOn) disk("spout ring", Dr, proud, ringSides, RING_TOP);   // opened: the ring's mouth printed dark (the spec); under a cap it is hidden
   }
   if (capOn) {
     const cb = ringModeled ? proud : 0;   // a closure follows its object's side count
@@ -317,7 +322,7 @@ function buildModel(spec, { variant, state, damage = null, sizes: given = {}, pi
   Object.assign(sizes, { "front label across": 0.8 * s.width, "front label from left": 0.1 * s.width, "front label tall": 0.75 * sizes["wall height"], "front label from base": 0.15 * sizes["wall height"] });
   if (ringModeled) Object.assign(sizes, { "cap diameter": s["cap diameter"], "spout ring proud": RING_PROUD });
   if (capOn) Object.assign(sizes, { "screw cap diameter": s["cap diameter"], "screw cap height": s["cap diameter"] / 2 });
-  if (spoutOut) Object.assign(sizes, { "spout tip out": 0.2 * s.width, "spout tip above eaves": 0.75 * s["roof height"] });
+  if (spoutOut) Object.assign(sizes, { "spout reach": s["spout reach"], "spout tip": s["spout tip"] });
 
   const frontUV = lay.out(fr.front.U0 + W / 2, fr.front.V0 + 0.3 * Hw);
   return { group, canvas, texSize, named: [], material, sizes, state, tint, d, lay, frontUV, frontMesh: "front wall" };
@@ -335,15 +340,13 @@ function sheetCanvas(size, draw) {
 }
 
 function paint(ctx, n, d, lay, { tint, screw }) {
-  const { W, R, Hw, sl, b, F, strip, sheetW, sheetH } = d;
+  const { W, R, Hw, sl, b, F, sheetW, sheetH } = d;
   const inside = shade(tint.board, 0.6);   // guess 11: the inside is the board's color, darker (no shadows are drawn)
   ctx.fillStyle = "#808080"; ctx.fillRect(0, 0, n, n);
   // A rectangle on the sheet, [U0, V0, U1, V1] in metres, on the outside or inside half
   const box = (side, U0, V0, U1, V1, color) => { const [a, c] = side(U0, V0), [e, g] = side(U1, V1); ctx.fillStyle = color; ctx.fillRect(a * n, c * n, (e - a) * n, (g - c) * n); };
   box(lay.out, 0, 0, sheetW, sheetH, tint.board);
   box(lay.in, 0, 0, sheetW, sheetH, inside);
-  // guess 5: the glued strip, printed outside and inside (recipe step 5) as a faint line 8 mm in from the back right corner
-  for (const side of [lay.out, lay.in]) box(side, strip - mm(0.6), b, strip, b + Hw, shade(tint.board, 0.82));
   // The front label (the spec: one ink, the print tint; plain block print in its place for now): a frame from 0.1 to 0.9 across
   // and 0.15 to 0.9 of the front wall's height. guess 6: a 2.5 mm frame, a made-up dairy's name and "WHOLE MILK".
   const fx = 2 * W, L0 = [fx + 0.1 * W, b + 0.15 * Hw], L1 = [fx + 0.9 * W, b + 0.9 * Hw];
@@ -368,11 +371,11 @@ function paint(ctx, n, d, lay, { tint, screw }) {
   ctx.fillStyle = DARK; ctx.beginPath();
   [[0, 0], [W / 2, R], [W, 0], [W, sl], [0, sl]].forEach(([a, y], i) => { const [x, z] = inPt(a, y); i ? ctx.lineTo(x, z) : ctx.moveTo(x, z); });
   ctx.closePath(); ctx.fill();
-  // The plastic parts take the screw cap's color (guess 4: the ring too); the ring's top is the opened mouth, printed dark
+  // The plastic parts take the screw cap's color (the spec: the ring too); the ring's top is the opened mouth, printed dark
   const plastic = tint["screw cap"];
   for (const rc of [RING_SIDE, CAP_SIDE]) { ctx.fillStyle = plastic; ctx.fillRect(rc[0] * n, rc[1] * n, (rc[2] - rc[0]) * n, (rc[3] - rc[1]) * n); }
   const disc = ([cu, cv, cr], color, k = 1) => { ctx.fillStyle = color; ctx.beginPath(); ctx.arc(cu * n, cv * n, cr * k * n, 0, Math.PI * 2); ctx.fill(); };
-  disc(CAP_TOP, plastic, 1.05); disc(RING_TOP, plastic, 1.05); disc(RING_TOP, DARK, 0.7);   // guess 8: the mouth is 0.7 of the ring
+  disc(CAP_TOP, plastic, 1.05); disc(RING_TOP, plastic, 1.05); disc(RING_TOP, DARK, 0.7);   // the spec: the mouth is 0.7 of the ring
   // The spout ring printed on the front roof panel, for the step down where it moves into the texture (under the modeled ring it
   // never shows)
   if (screw) {
@@ -492,8 +495,8 @@ export function measure(model) {
   }
   if (group.getObjectByName("spout")) {
     const sp = extent(group, (nm) => nm === "spout"), tip = sp.P.reduce((a, p) => (p.x > a.x ? p : a));
-    out["spout tip out"] = { value: (tip.x - walls.max.x) * 1000, part: "the spout's tip, out from the right wall" };
-    out["spout tip above eaves"] = { value: (tip.y - walls.max.y) * 1000, part: "the spout's tip, above the eaves" };
+    out["spout reach"] = { value: (tip.x - walls.max.x) * 1000, part: "the spout's tip, out from the right wall" };
+    out["spout tip"] = { value: (tip.y - walls.max.y) * 1000, part: "the spout's tip, above the eaves" };
   }
   return out;
 }

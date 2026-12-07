@@ -1,8 +1,8 @@
 {
   "spec": "library/docs/specs/chip-bag.md",
-  "status": "draft 0.2, 2026-12-07",
+  "status": "draft 0.3, 2026-12-07",
   "read": "2026-12-07",
-  "head": "710a096",
+  "head": "6a24fc6",
   "specCommit": "",
   "specSaved": false,
   "sharedSaved": {
@@ -14,11 +14,11 @@
   "classes": {
     "snack bag": {
       "class": "small",
-      "longest": 166
+      "longest": 162
     },
     "large bag": {
       "class": "small",
-      "longest": 294
+      "longest": 288
     }
   },
   "shared": {
@@ -119,7 +119,7 @@
   "facts": {
     "format": 7,
     "name": "Chip bag",
-    "status": "draft 0.2, 2026-12-07",
+    "status": "draft 0.3, 2026-12-07",
     "reference": "chip-bag-reference.md",
     "also called": [
       "potato chip bag",
@@ -168,7 +168,7 @@
           "anchor": 120,
           "range": [
             100,
-            230
+            200
           ]
         },
         "flat length": {
@@ -189,7 +189,7 @@
           "of": "flat length"
         },
         "filled length": {
-          "ratio": 0.92,
+          "ratio": 0.9,
           "of": "flat length"
         },
         "filled width": {
@@ -199,6 +199,27 @@
         "filled height": {
           "ratio": 0.35,
           "of": "flat width"
+        },
+        "opened length": {
+          "ratio": 0.95,
+          "of": "flat length",
+          "outline": false
+        },
+        "opened width": {
+          "ratio": 0.94,
+          "of": "flat width"
+        },
+        "opened height": {
+          "ratio": 0.5,
+          "of": "filled height"
+        },
+        "top seal angle": {
+          "anchor": 135,
+          "range": [
+            100,
+            160
+          ],
+          "unit": "degrees"
         }
       },
       "loose parts": [],
@@ -213,12 +234,18 @@
     "variants": {
       "snack bag": {},
       "large bag": {
-        "flat width": 220,
+        "flat width": {
+          "anchor": 220,
+          "range": [
+            180,
+            220
+          ]
+        },
         "flat length": {
           "ratio": 1.455,
           "range": [
             1.35,
-            1.65
+            1.5
           ]
         }
       }
