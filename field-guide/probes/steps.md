@@ -269,3 +269,23 @@ What changed:
 
 **What this round found for the rule:**
 1. **Rule 3 can drop a must-have round part below what reads round.** A small round part that is a must-have, or set into a face, may need to keep 12 (or stop at 8).
+
+## The milk carton and chip bag (2026-12-07)
+
+The first small objects on the folded sheet and soft lump recipes. Both on draft 0.2.
+
+| Probe | Down | As built | Up |
+|---|---|---|---|
+| Milk carton, every variant (pull-out spout) | 22 (no change) | **22** *under* (opened 28) | none |
+| Milk carton, screw cap (sealed) | 34 (+16 cap) *under*, 46 (no change) | **46** (+34 cap) *under* | none |
+| Chip bag, sealed | 160, 192 (no change), 192 | **240** | 320 *skipped*, 288 |
+| Chip bag, opened | 150, 180, 204 | **228** | 304 *skipped*, 276 |
+| Chip bag, empty wad | 94 *under*, 108 (no change), 108 | **132** | 168, 200 |
+
+What the ladders show:
+- **A folded sheet has nothing to step.** The carton is flat faces with no rings or rounds, so it sits at 22 triangles, far under the small class's 100. Only the screw cap's ring and cap step (rule 3 to 6 sides, then rule 1 prints the ring). That ladder exists only in a pick, so the runner doesn't check it; the probe's `extra-shots.mjs` did, and it passes.
+- **The bag steps like a round object:** smoothing rings (rule 2), the mouth's inner wall (rule 4), then 12 sides to 10 (rule 6). Its seals and lips follow the body's sides, so 16 sides costs 80 and passes the top on the sealed and opened bags.
+
+**What this round found for the rule:**
+1. **"Rings: about half as many as sides"** is too few for a pouch sealed at both ends; the bag needed 9.
+2. **A small object far under the floor** (the carton's 22) is fine by the floor-as-guide answer, but nothing says whether a folded sheet should spend the class's triangles elsewhere.

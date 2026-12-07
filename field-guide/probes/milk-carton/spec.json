@@ -1,0 +1,263 @@
+{
+  "spec": "library/docs/specs/milk-carton.md",
+  "status": "draft 0.2, 2026-12-07",
+  "read": "2026-12-07",
+  "head": "710a096",
+  "specCommit": "",
+  "specSaved": false,
+  "sharedSaved": {
+    "library/docs/shared-lists.md": false,
+    "library/docs/builder-notes.md": false,
+    "library/docs/map.md": false,
+    "library/docs/specs/template.md": false
+  },
+  "classes": {
+    "half gallon": {
+      "class": "small",
+      "longest": 241
+    },
+    "quart": {
+      "class": "small",
+      "longest": 219
+    },
+    "1 litre": {
+      "class": "small",
+      "longest": 235
+    },
+    "half pint": {
+      "class": "small",
+      "longest": 89
+    }
+  },
+  "shared": {
+    "classTable": {
+      "tiny": {
+        "triangles": [
+          20,
+          100
+        ],
+        "texture": 128,
+        "sides": [
+          6,
+          8
+        ],
+        "judgedAt": 0.6,
+        "text": {
+          "tris": "20 to 100",
+          "tex": "128",
+          "sides": "6 to 8",
+          "judged": "Arm's length, 0.6 m"
+        }
+      },
+      "small": {
+        "triangles": [
+          100,
+          300
+        ],
+        "texture": 512,
+        "sides": [
+          10,
+          16,
+          12
+        ],
+        "judgedAt": 0.6,
+        "text": {
+          "tris": "100 to 300",
+          "tex": "512",
+          "sides": "10 to 16, built at 12",
+          "judged": "Arm's length, 0.6 m"
+        }
+      },
+      "medium": {
+        "triangles": [
+          300,
+          1500
+        ],
+        "texture": 1024,
+        "sides": [
+          12,
+          16
+        ],
+        "judgedAt": 2,
+        "text": {
+          "tris": "300 to 1,500",
+          "tex": "1024",
+          "sides": "12 to 16",
+          "judged": "2 m"
+        }
+      },
+      "large": {
+        "triangles": [
+          500,
+          3000
+        ],
+        "texture": 2048,
+        "sides": [
+          16,
+          24
+        ],
+        "judgedAt": 3,
+        "text": {
+          "tris": "500 to 3,000",
+          "tex": "2048",
+          "sides": "16 to 24",
+          "judged": "3 m"
+        }
+      },
+      "huge": {
+        "triangles": [],
+        "texture": null,
+        "sides": [],
+        "judgedAt": null,
+        "text": {
+          "tris": "Open",
+          "tex": "Open",
+          "sides": "Open",
+          "judged": "Open"
+        }
+      }
+    },
+    "hero": {
+      "turn": 20,
+      "tilt": 30
+    },
+    "damageFactor": 2,
+    "glassFactor": 1.75
+  },
+  "facts": {
+    "format": 7,
+    "name": "Milk carton",
+    "status": "draft 0.2, 2026-12-07",
+    "reference": "milk-carton-reference.md",
+    "also called": [
+      "gable top carton",
+      "milk box",
+      "juice carton",
+      "cream carton",
+      "school milk carton",
+      "half gallon carton",
+      "quart carton"
+    ],
+    "group": "Packaging",
+    "category": "Drinks",
+    "id": null,
+    "goes with": [
+      "milk crate",
+      "cereal box",
+      "drinking straw"
+    ],
+    "tags": {
+      "material": [
+        "coated board",
+        "hard plastic"
+      ],
+      "era": "about 1936 to now",
+      "place": [
+        "kitchen",
+        "cafeteria",
+        "dumpster",
+        "curb",
+        "alley",
+        "roadside",
+        "parking lot",
+        "landfill",
+        "camp"
+      ]
+    },
+    "shape": {
+      "complexity": "single shape",
+      "recipe": {
+        "name": "folded sheet",
+        "style": "gable top"
+      },
+      "sizes": {
+        "width": {
+          "anchor": 95,
+          "range": [
+            57,
+            100
+          ]
+        },
+        "height": {
+          "ratio": 2.54,
+          "range": [
+            1.2,
+            3.5
+          ],
+          "of": "width"
+        },
+        "roof height": {
+          "ratio": 0.5,
+          "range": [
+            0.4,
+            0.5
+          ],
+          "of": "width"
+        },
+        "fin height": {
+          "ratio": 0.13,
+          "range": [
+            0.1,
+            0.18
+          ],
+          "of": "width"
+        },
+        "cap diameter": {
+          "ratio": 0.36,
+          "range": [
+            0.3,
+            0.4
+          ],
+          "of": "width"
+        }
+      },
+      "loose parts": [
+        "screw cap, only with a screw cap; on the spout ring, half as tall as it is wide; gone when opened"
+      ],
+      "fixed details": [
+        "fin, along the ridge from side to side",
+        "gable ends, the flat triangle on top of each side wall, under the roof's ends; the right one opens",
+        "spout ring, only with a screw cap; a plastic neck through the middle of the front roof panel, the cap diameter wide",
+        "front label, on the front wall, from 0.1 to 0.9 across and from 0.15 to 0.9 of its height"
+      ]
+    },
+    "variants": {
+      "half gallon": {},
+      "quart": {
+        "width": 70,
+        "height": 219
+      },
+      "1 litre": {
+        "width": 70,
+        "height": 235
+      },
+      "half pint": {
+        "width": 70,
+        "height": 89,
+        "without": [
+          "screw cap"
+        ]
+      }
+    },
+    "each variant": [
+      "sealed",
+      "opened"
+    ],
+    "picks": {
+      "spout": "pull-out spout or screw cap"
+    },
+    "switches": [],
+    "damage": [
+      "crushed from the side",
+      "flattened",
+      "torn"
+    ],
+    "tints": {
+      "board": "white or brown",
+      "print": "red or blue or green or brown",
+      "screw cap": "blue or white or red"
+    },
+    "labels": true,
+    "exceptions": {}
+  }
+}

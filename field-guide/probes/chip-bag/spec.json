@@ -1,0 +1,249 @@
+{
+  "spec": "library/docs/specs/chip-bag.md",
+  "status": "draft 0.2, 2026-12-07",
+  "read": "2026-12-07",
+  "head": "710a096",
+  "specCommit": "",
+  "specSaved": false,
+  "sharedSaved": {
+    "library/docs/shared-lists.md": false,
+    "library/docs/builder-notes.md": false,
+    "library/docs/map.md": false,
+    "library/docs/specs/template.md": false
+  },
+  "classes": {
+    "snack bag": {
+      "class": "small",
+      "longest": 166
+    },
+    "large bag": {
+      "class": "small",
+      "longest": 294
+    }
+  },
+  "shared": {
+    "classTable": {
+      "tiny": {
+        "triangles": [
+          20,
+          100
+        ],
+        "texture": 128,
+        "sides": [
+          6,
+          8
+        ],
+        "judgedAt": 0.6,
+        "text": {
+          "tris": "20 to 100",
+          "tex": "128",
+          "sides": "6 to 8",
+          "judged": "Arm's length, 0.6 m"
+        }
+      },
+      "small": {
+        "triangles": [
+          100,
+          300
+        ],
+        "texture": 512,
+        "sides": [
+          10,
+          16,
+          12
+        ],
+        "judgedAt": 0.6,
+        "text": {
+          "tris": "100 to 300",
+          "tex": "512",
+          "sides": "10 to 16, built at 12",
+          "judged": "Arm's length, 0.6 m"
+        }
+      },
+      "medium": {
+        "triangles": [
+          300,
+          1500
+        ],
+        "texture": 1024,
+        "sides": [
+          12,
+          16
+        ],
+        "judgedAt": 2,
+        "text": {
+          "tris": "300 to 1,500",
+          "tex": "1024",
+          "sides": "12 to 16",
+          "judged": "2 m"
+        }
+      },
+      "large": {
+        "triangles": [
+          500,
+          3000
+        ],
+        "texture": 2048,
+        "sides": [
+          16,
+          24
+        ],
+        "judgedAt": 3,
+        "text": {
+          "tris": "500 to 3,000",
+          "tex": "2048",
+          "sides": "16 to 24",
+          "judged": "3 m"
+        }
+      },
+      "huge": {
+        "triangles": [],
+        "texture": null,
+        "sides": [],
+        "judgedAt": null,
+        "text": {
+          "tris": "Open",
+          "tex": "Open",
+          "sides": "Open",
+          "judged": "Open"
+        }
+      }
+    },
+    "hero": {
+      "turn": 20,
+      "tilt": 30
+    },
+    "damageFactor": 2,
+    "glassFactor": 1.75
+  },
+  "facts": {
+    "format": 7,
+    "name": "Chip bag",
+    "status": "draft 0.2, 2026-12-07",
+    "reference": "chip-bag-reference.md",
+    "also called": [
+      "potato chip bag",
+      "chips bag",
+      "crisp packet",
+      "crisps bag",
+      "snack bag",
+      "snack pouch",
+      "pillow pouch"
+    ],
+    "group": "Packaging",
+    "category": "Food",
+    "id": null,
+    "goes with": [
+      "drink can",
+      "plastic drink bottle",
+      "candy wrapper",
+      "plastic shopping bag"
+    ],
+    "tags": {
+      "material": "plastic film",
+      "era": "about 1980 to now",
+      "place": [
+        "convenience store",
+        "gas station",
+        "school",
+        "park",
+        "parking lot",
+        "roadside",
+        "ditch",
+        "fence line",
+        "living room",
+        "kitchen",
+        "landfill",
+        "camp"
+      ]
+    },
+    "shape": {
+      "complexity": "irregular",
+      "recipe": {
+        "name": "soft lump",
+        "rests": "lying"
+      },
+      "sizes": {
+        "flat width": {
+          "anchor": 120,
+          "range": [
+            100,
+            230
+          ]
+        },
+        "flat length": {
+          "ratio": 1.5,
+          "range": [
+            1.35,
+            1.65
+          ],
+          "of": "flat width",
+          "outline": false
+        },
+        "seal height": {
+          "ratio": 0.06,
+          "range": [
+            0.04,
+            0.08
+          ],
+          "of": "flat length"
+        },
+        "filled length": {
+          "ratio": 0.92,
+          "of": "flat length"
+        },
+        "filled width": {
+          "ratio": 0.9,
+          "of": "flat width"
+        },
+        "filled height": {
+          "ratio": 0.35,
+          "of": "flat width"
+        }
+      },
+      "loose parts": [],
+      "fixed details": [
+        "top seal, crimped across the +X end",
+        "bottom seal, the same across the −X end",
+        "back seal, a fin about 10 mm wide folded flat down the middle of the back from seal to seal, in the normal map",
+        "brand mark, on the flat bag's front, from 0.5 to 0.85 of its height and 0.1 to 0.9 of its width",
+        "food picture, on the flat bag's front, from 0.15 to 0.45 of its height and 0.2 to 0.8 of its width"
+      ]
+    },
+    "variants": {
+      "snack bag": {},
+      "large bag": {
+        "flat width": 220,
+        "flat length": {
+          "ratio": 1.455,
+          "range": [
+            1.35,
+            1.65
+          ]
+        }
+      }
+    },
+    "each variant": [
+      "sealed, puffed with air, both seals crimped shut",
+      "opened, the top seal pulled apart into a mouth, the air gone",
+      "empty, balled up into a loose wad with no air, a seal sticking out of it"
+    ],
+    "picks": {
+      "finish": "glossy or matte"
+    },
+    "switches": [],
+    "damage": [
+      "torn",
+      "flattened",
+      "shredded",
+      "melted"
+    ],
+    "tints": {
+      "bag": "blue or red or yellow or green or orange or black or silver",
+      "print": "white or yellow or red or black",
+      "inside": "silver or white"
+    },
+    "labels": true,
+    "exceptions": {}
+  }
+}

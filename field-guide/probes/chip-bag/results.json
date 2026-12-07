@@ -1,0 +1,2474 @@
+{
+  "ends": {
+    "variant": "snack bag",
+    "anchor": [],
+    "list": [
+      {
+        "size": "flat width",
+        "end": "low",
+        "value": 100,
+        "problems": [],
+        "triangles": 240,
+        "trianglesPass": true
+      },
+      {
+        "size": "flat width",
+        "end": "high",
+        "value": 230,
+        "problems": [],
+        "triangles": 240,
+        "trianglesPass": true
+      },
+      {
+        "size": "flat length",
+        "end": "low",
+        "value": 162,
+        "problems": [
+          "the arc over the body (143.1 mm) needs more film than lies between the seals (142.6)"
+        ],
+        "triangles": 240,
+        "trianglesPass": true
+      },
+      {
+        "size": "flat length",
+        "end": "high",
+        "value": 198,
+        "problems": [],
+        "triangles": 240,
+        "trianglesPass": true
+      },
+      {
+        "size": "seal height",
+        "end": "low",
+        "value": 7.2,
+        "problems": [],
+        "triangles": 240,
+        "trianglesPass": true
+      },
+      {
+        "size": "seal height",
+        "end": "high",
+        "value": 14.4,
+        "problems": [],
+        "triangles": 240,
+        "trianglesPass": true
+      }
+    ]
+  },
+  "picked": [
+    {
+      "pick": "finish",
+      "option": "glossy",
+      "variant": "snack bag",
+      "state": "sealed, puffed with air, both seals crimped shut",
+      "material": "plastic film",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 240,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 54,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "filled length",
+            "want": 165.6,
+            "got": 165.6,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled width",
+            "want": 108,
+            "got": 108,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled height",
+            "want": 42,
+            "got": 42,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "flat width",
+            "want": 120,
+            "got": 120,
+            "pass": true,
+            "part": "top seal"
+          },
+          {
+            "name": "seal height",
+            "want": 10.799999999999999,
+            "got": 10.8,
+            "pass": true,
+            "part": "top seal"
+          },
+          {
+            "name": "seal height (bottom seal)",
+            "want": 10.799999999999999,
+            "got": 10.8,
+            "pass": true,
+            "part": "bottom seal"
+          },
+          {
+            "name": "film over the top's middle, seal to seal (not in the spec)",
+            "info": 156.6
+          },
+          {
+            "name": "film between the seals: flat length less both seals (not in the spec)",
+            "info": 158.4
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "body 192",
+        "top seal 24",
+        "bottom seal 24",
+        "back seal 0",
+        "brand mark 0",
+        "food picture 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "top seal",
+          "bottom seal",
+          "back seal",
+          "brand mark",
+          "food picture"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "finish",
+      "option": "glossy",
+      "variant": "snack bag",
+      "state": "opened, the top seal pulled apart into a mouth, the air gone",
+      "material": "plastic film",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 228,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 60,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "opened length (1.15 of the filled length, at most the flat length)",
+            "want": 180,
+            "got": 180,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "opened width (1.15 of the filled width, at most the flat width)",
+            "want": 120,
+            "got": 120,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "opened height (half the filled height)",
+            "want": 21,
+            "got": 21,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "lips apart at the middle (half the filled height)",
+            "want": 21,
+            "got": 21,
+            "pass": true,
+            "part": "top seal"
+          },
+          {
+            "name": "seal height (bottom seal)",
+            "want": 10.799999999999999,
+            "got": 10.8,
+            "pass": true,
+            "part": "bottom seal"
+          },
+          {
+            "name": "film over the top's middle, seal to seal (not in the spec)",
+            "info": 161.3
+          },
+          {
+            "name": "film between the seals: flat length less both seals (not in the spec)",
+            "info": 158.4
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "body 120",
+        "bottom seal 24",
+        "top seal 24",
+        "lips inside 24",
+        "mouth 36",
+        "back seal 0",
+        "brand mark 0",
+        "food picture 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "bottom seal",
+          "top seal",
+          "mouth",
+          "back seal",
+          "brand mark",
+          "food picture"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "finish",
+      "option": "glossy",
+      "variant": "snack bag",
+      "state": "empty, balled up into a loose wad with no air, a seal sticking out of it",
+      "material": "plastic film",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 132,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 28.54,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "wad length (0.45 of the flat length)",
+            "want": 81,
+            "got": 81,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "wad width (0.55 of the flat width)",
+            "want": 66,
+            "got": 66,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "wad height (0.4 of the flat width)",
+            "want": 48,
+            "got": 48,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "whole length, the seal out (not in the spec)",
+            "info": 88.1
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "body 108",
+        "flap 8",
+        "top seal 16",
+        "back seal 0",
+        "brand mark 0",
+        "food picture 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "top seal",
+          "back seal",
+          "brand mark",
+          "food picture"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "finish",
+      "option": "matte",
+      "variant": "snack bag",
+      "state": "sealed, puffed with air, both seals crimped shut",
+      "material": "plastic film",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 240,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 54,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "filled length",
+            "want": 165.6,
+            "got": 165.6,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled width",
+            "want": 108,
+            "got": 108,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled height",
+            "want": 42,
+            "got": 42,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "flat width",
+            "want": 120,
+            "got": 120,
+            "pass": true,
+            "part": "top seal"
+          },
+          {
+            "name": "seal height",
+            "want": 10.799999999999999,
+            "got": 10.8,
+            "pass": true,
+            "part": "top seal"
+          },
+          {
+            "name": "seal height (bottom seal)",
+            "want": 10.799999999999999,
+            "got": 10.8,
+            "pass": true,
+            "part": "bottom seal"
+          },
+          {
+            "name": "film over the top's middle, seal to seal (not in the spec)",
+            "info": 156.6
+          },
+          {
+            "name": "film between the seals: flat length less both seals (not in the spec)",
+            "info": 158.4
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "body 192",
+        "top seal 24",
+        "bottom seal 24",
+        "back seal 0",
+        "brand mark 0",
+        "food picture 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "top seal",
+          "bottom seal",
+          "back seal",
+          "brand mark",
+          "food picture"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "finish",
+      "option": "matte",
+      "variant": "snack bag",
+      "state": "opened, the top seal pulled apart into a mouth, the air gone",
+      "material": "plastic film",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 228,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 60,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "opened length (1.15 of the filled length, at most the flat length)",
+            "want": 180,
+            "got": 180,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "opened width (1.15 of the filled width, at most the flat width)",
+            "want": 120,
+            "got": 120,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "opened height (half the filled height)",
+            "want": 21,
+            "got": 21,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "lips apart at the middle (half the filled height)",
+            "want": 21,
+            "got": 21,
+            "pass": true,
+            "part": "top seal"
+          },
+          {
+            "name": "seal height (bottom seal)",
+            "want": 10.799999999999999,
+            "got": 10.8,
+            "pass": true,
+            "part": "bottom seal"
+          },
+          {
+            "name": "film over the top's middle, seal to seal (not in the spec)",
+            "info": 161.3
+          },
+          {
+            "name": "film between the seals: flat length less both seals (not in the spec)",
+            "info": 158.4
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "body 120",
+        "bottom seal 24",
+        "top seal 24",
+        "lips inside 24",
+        "mouth 36",
+        "back seal 0",
+        "brand mark 0",
+        "food picture 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "bottom seal",
+          "top seal",
+          "mouth",
+          "back seal",
+          "brand mark",
+          "food picture"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "finish",
+      "option": "matte",
+      "variant": "snack bag",
+      "state": "empty, balled up into a loose wad with no air, a seal sticking out of it",
+      "material": "plastic film",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 132,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 28.54,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "wad length (0.45 of the flat length)",
+            "want": 81,
+            "got": 81,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "wad width (0.55 of the flat width)",
+            "want": 66,
+            "got": 66,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "wad height (0.4 of the flat width)",
+            "want": 48,
+            "got": 48,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "whole length, the seal out (not in the spec)",
+            "info": 88.1
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "body 108",
+        "flap 8",
+        "top seal 16",
+        "back seal 0",
+        "brand mark 0",
+        "food picture 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "top seal",
+          "back seal",
+          "brand mark",
+          "food picture"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    }
+  ],
+  "notOffered": [],
+  "spec": {
+    "file": "library/docs/specs/chip-bag.md",
+    "status": "draft 0.2, 2026-12-07",
+    "specCommit": "",
+    "head": "710a096",
+    "specSaved": false,
+    "sharedSaved": {
+      "library/docs/shared-lists.md": false,
+      "library/docs/builder-notes.md": false,
+      "library/docs/map.md": false,
+      "library/docs/specs/template.md": false
+    }
+  },
+  "models": [
+    {
+      "variant": "snack bag",
+      "state": "sealed, puffed with air, both seals crimped shut",
+      "material": "plastic film",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 240,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 54,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "filled length",
+            "want": 165.6,
+            "got": 165.6,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled width",
+            "want": 108,
+            "got": 108,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled height",
+            "want": 42,
+            "got": 42,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "flat width",
+            "want": 120,
+            "got": 120,
+            "pass": true,
+            "part": "top seal"
+          },
+          {
+            "name": "seal height",
+            "want": 10.799999999999999,
+            "got": 10.8,
+            "pass": true,
+            "part": "top seal"
+          },
+          {
+            "name": "seal height (bottom seal)",
+            "want": 10.799999999999999,
+            "got": 10.8,
+            "pass": true,
+            "part": "bottom seal"
+          },
+          {
+            "name": "film over the top's middle, seal to seal (not in the spec)",
+            "info": 156.6
+          },
+          {
+            "name": "film between the seals: flat length less both seals (not in the spec)",
+            "info": 158.4
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "body 192",
+        "top seal 24",
+        "bottom seal 24",
+        "back seal 0",
+        "brand mark 0",
+        "food picture 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "top seal",
+          "bottom seal",
+          "back seal",
+          "brand mark",
+          "food picture"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a soft lump"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -3,
+            "skip": [],
+            "rule": 6,
+            "what": "the body goes from 12 sides round to the class's lowest count, 10, the two side folds still among them",
+            "triangles": 160,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "back seal on body",
+              "brand mark on body",
+              "food picture on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -2,
+            "skip": [],
+            "rule": 4,
+            "what": "the opened bag's mouth loses its inner wall ring: the dip runs straight from the lips' base to its dark floor",
+            "triangles": 192,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "back seal on body",
+              "brand mark on body",
+              "food picture on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 2,
+            "what": "the sealed body drops its ring 0.66 of the way from the middle to each seal, which only smooths the pinch; the opened body its ring halfway along; the wad its ring at 0.68 of its height",
+            "triangles": 192,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "back seal on body",
+              "brand mark on body",
+              "food picture on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 240,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "back seal on body",
+              "brand mark on body",
+              "food picture on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 1,
+            "skip": [],
+            "rule": 6,
+            "what": "the body goes to the class's top count, 16 sides",
+            "triangles": 320,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "skipped": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "back seal on body",
+              "brand mark on body",
+              "food picture on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 2,
+            "skip": [
+              1
+            ],
+            "rule": 2,
+            "what": "a ring each side of the sealed body's middle ring (the opened body: each side of its halfway ring; the wad: one between its two lowest)",
+            "triangles": 288,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "back seal on body",
+              "brand mark on body",
+              "food picture on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          100,
+          300
+        ],
+        "inRange": 4,
+        "under": 0,
+        "over": 1,
+        "skipped": [
+          1
+        ],
+        "lowest": 160,
+        "highest": 288,
+        "asBuilt": 240,
+        "order": true,
+        "pass": true
+      }
+    },
+    {
+      "variant": "snack bag",
+      "state": "opened, the top seal pulled apart into a mouth, the air gone",
+      "material": "plastic film",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 228,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 60,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "opened length (1.15 of the filled length, at most the flat length)",
+            "want": 180,
+            "got": 180,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "opened width (1.15 of the filled width, at most the flat width)",
+            "want": 120,
+            "got": 120,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "opened height (half the filled height)",
+            "want": 21,
+            "got": 21,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "lips apart at the middle (half the filled height)",
+            "want": 21,
+            "got": 21,
+            "pass": true,
+            "part": "top seal"
+          },
+          {
+            "name": "seal height (bottom seal)",
+            "want": 10.799999999999999,
+            "got": 10.8,
+            "pass": true,
+            "part": "bottom seal"
+          },
+          {
+            "name": "film over the top's middle, seal to seal (not in the spec)",
+            "info": 161.3
+          },
+          {
+            "name": "film between the seals: flat length less both seals (not in the spec)",
+            "info": 158.4
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "body 120",
+        "bottom seal 24",
+        "top seal 24",
+        "lips inside 24",
+        "mouth 36",
+        "back seal 0",
+        "brand mark 0",
+        "food picture 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "bottom seal",
+          "top seal",
+          "mouth",
+          "back seal",
+          "brand mark",
+          "food picture"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a soft lump"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -3,
+            "skip": [],
+            "rule": 6,
+            "what": "the body goes from 12 sides round to the class's lowest count, 10, the two side folds still among them",
+            "triangles": 150,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "back seal on body",
+              "brand mark on body",
+              "food picture on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -2,
+            "skip": [],
+            "rule": 4,
+            "what": "the opened bag's mouth loses its inner wall ring: the dip runs straight from the lips' base to its dark floor",
+            "triangles": 180,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "back seal on body",
+              "brand mark on body",
+              "food picture on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 2,
+            "what": "the sealed body drops its ring 0.66 of the way from the middle to each seal, which only smooths the pinch; the opened body its ring halfway along; the wad its ring at 0.68 of its height",
+            "triangles": 204,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "back seal on body",
+              "brand mark on body",
+              "food picture on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 228,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "back seal on body",
+              "brand mark on body",
+              "food picture on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 1,
+            "skip": [],
+            "rule": 6,
+            "what": "the body goes to the class's top count, 16 sides",
+            "triangles": 304,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "skipped": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "back seal on body",
+              "brand mark on body",
+              "food picture on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 2,
+            "skip": [
+              1
+            ],
+            "rule": 2,
+            "what": "a ring each side of the sealed body's middle ring (the opened body: each side of its halfway ring; the wad: one between its two lowest)",
+            "triangles": 276,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "back seal on body",
+              "brand mark on body",
+              "food picture on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          100,
+          300
+        ],
+        "inRange": 5,
+        "under": 0,
+        "over": 1,
+        "skipped": [
+          1
+        ],
+        "lowest": 150,
+        "highest": 276,
+        "asBuilt": 228,
+        "order": true,
+        "pass": true
+      }
+    },
+    {
+      "variant": "snack bag",
+      "state": "empty, balled up into a loose wad with no air, a seal sticking out of it",
+      "material": "plastic film",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 132,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 28.54,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "wad length (0.45 of the flat length)",
+            "want": 81,
+            "got": 81,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "wad width (0.55 of the flat width)",
+            "want": 66,
+            "got": 66,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "wad height (0.4 of the flat width)",
+            "want": 48,
+            "got": 48,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "whole length, the seal out (not in the spec)",
+            "info": 88.1
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "body 108",
+        "flap 8",
+        "top seal 16",
+        "back seal 0",
+        "brand mark 0",
+        "food picture 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "top seal",
+          "back seal",
+          "brand mark",
+          "food picture"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a soft lump"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -3,
+            "skip": [],
+            "rule": 6,
+            "what": "the body goes from 12 sides round to the class's lowest count, 10, the two side folds still among them",
+            "triangles": 94,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "back seal on body",
+              "brand mark on body",
+              "food picture on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -2,
+            "skip": [],
+            "rule": 4,
+            "what": "the opened bag's mouth loses its inner wall ring: the dip runs straight from the lips' base to its dark floor",
+            "triangles": 108,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "back seal on body",
+              "brand mark on body",
+              "food picture on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 2,
+            "what": "the sealed body drops its ring 0.66 of the way from the middle to each seal, which only smooths the pinch; the opened body its ring halfway along; the wad its ring at 0.68 of its height",
+            "triangles": 108,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "back seal on body",
+              "brand mark on body",
+              "food picture on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 132,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "back seal on body",
+              "brand mark on body",
+              "food picture on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 1,
+            "skip": [],
+            "rule": 6,
+            "what": "the body goes to the class's top count, 16 sides",
+            "triangles": 168,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "back seal on body",
+              "brand mark on body",
+              "food picture on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 2,
+            "skip": [],
+            "rule": 2,
+            "what": "a ring each side of the sealed body's middle ring (the opened body: each side of its halfway ring; the wad: one between its two lowest)",
+            "triangles": 200,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "back seal on body",
+              "brand mark on body",
+              "food picture on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          100,
+          300
+        ],
+        "inRange": 4,
+        "under": 1,
+        "over": 0,
+        "skipped": [],
+        "lowest": 94,
+        "highest": 200,
+        "asBuilt": 132,
+        "order": true,
+        "pass": true
+      }
+    },
+    {
+      "variant": "large bag",
+      "state": "sealed, puffed with air, both seals crimped shut",
+      "material": "plastic film",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 240,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 99,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "filled length",
+            "want": 294.492,
+            "got": 294.49,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled width",
+            "want": 198,
+            "got": 198,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "filled height",
+            "want": 77,
+            "got": 77,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "flat width",
+            "want": 220,
+            "got": 220,
+            "pass": true,
+            "part": "top seal"
+          },
+          {
+            "name": "seal height",
+            "want": 19.206,
+            "got": 19.21,
+            "pass": true,
+            "part": "top seal"
+          },
+          {
+            "name": "seal height (bottom seal)",
+            "want": 19.206,
+            "got": 19.21,
+            "pass": true,
+            "part": "bottom seal"
+          },
+          {
+            "name": "film over the top's middle, seal to seal (not in the spec)",
+            "info": 279.6
+          },
+          {
+            "name": "film between the seals: flat length less both seals (not in the spec)",
+            "info": 281.7
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "body 192",
+        "top seal 24",
+        "bottom seal 24",
+        "back seal 0",
+        "brand mark 0",
+        "food picture 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "top seal",
+          "bottom seal",
+          "back seal",
+          "brand mark",
+          "food picture"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a soft lump"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -3,
+            "skip": [],
+            "rule": 6,
+            "what": "the body goes from 12 sides round to the class's lowest count, 10, the two side folds still among them",
+            "triangles": 160,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "back seal on body",
+              "brand mark on body",
+              "food picture on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -2,
+            "skip": [],
+            "rule": 4,
+            "what": "the opened bag's mouth loses its inner wall ring: the dip runs straight from the lips' base to its dark floor",
+            "triangles": 192,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "back seal on body",
+              "brand mark on body",
+              "food picture on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 2,
+            "what": "the sealed body drops its ring 0.66 of the way from the middle to each seal, which only smooths the pinch; the opened body its ring halfway along; the wad its ring at 0.68 of its height",
+            "triangles": 192,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "back seal on body",
+              "brand mark on body",
+              "food picture on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 240,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "back seal on body",
+              "brand mark on body",
+              "food picture on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 1,
+            "skip": [],
+            "rule": 6,
+            "what": "the body goes to the class's top count, 16 sides",
+            "triangles": 320,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "skipped": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "back seal on body",
+              "brand mark on body",
+              "food picture on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 2,
+            "skip": [
+              1
+            ],
+            "rule": 2,
+            "what": "a ring each side of the sealed body's middle ring (the opened body: each side of its halfway ring; the wad: one between its two lowest)",
+            "triangles": 288,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "back seal on body",
+              "brand mark on body",
+              "food picture on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          100,
+          300
+        ],
+        "inRange": 4,
+        "under": 0,
+        "over": 1,
+        "skipped": [
+          1
+        ],
+        "lowest": 160,
+        "highest": 288,
+        "asBuilt": 240,
+        "order": true,
+        "pass": true
+      }
+    },
+    {
+      "variant": "large bag",
+      "state": "opened, the top seal pulled apart into a mouth, the air gone",
+      "material": "plastic film",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 228,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 110,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "opened length (1.15 of the filled length, at most the flat length)",
+            "want": 320.1,
+            "got": 320.1,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "opened width (1.15 of the filled width, at most the flat width)",
+            "want": 220,
+            "got": 220,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "opened height (half the filled height)",
+            "want": 38.5,
+            "got": 38.5,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "lips apart at the middle (half the filled height)",
+            "want": 38.5,
+            "got": 38.5,
+            "pass": true,
+            "part": "top seal"
+          },
+          {
+            "name": "seal height (bottom seal)",
+            "want": 19.206,
+            "got": 19.21,
+            "pass": true,
+            "part": "bottom seal"
+          },
+          {
+            "name": "film over the top's middle, seal to seal (not in the spec)",
+            "info": 287.1
+          },
+          {
+            "name": "film between the seals: flat length less both seals (not in the spec)",
+            "info": 281.7
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "body 120",
+        "bottom seal 24",
+        "top seal 24",
+        "lips inside 24",
+        "mouth 36",
+        "back seal 0",
+        "brand mark 0",
+        "food picture 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "bottom seal",
+          "top seal",
+          "mouth",
+          "back seal",
+          "brand mark",
+          "food picture"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a soft lump"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -3,
+            "skip": [],
+            "rule": 6,
+            "what": "the body goes from 12 sides round to the class's lowest count, 10, the two side folds still among them",
+            "triangles": 150,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "back seal on body",
+              "brand mark on body",
+              "food picture on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -2,
+            "skip": [],
+            "rule": 4,
+            "what": "the opened bag's mouth loses its inner wall ring: the dip runs straight from the lips' base to its dark floor",
+            "triangles": 180,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "back seal on body",
+              "brand mark on body",
+              "food picture on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 2,
+            "what": "the sealed body drops its ring 0.66 of the way from the middle to each seal, which only smooths the pinch; the opened body its ring halfway along; the wad its ring at 0.68 of its height",
+            "triangles": 204,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "back seal on body",
+              "brand mark on body",
+              "food picture on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 228,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "back seal on body",
+              "brand mark on body",
+              "food picture on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 1,
+            "skip": [],
+            "rule": 6,
+            "what": "the body goes to the class's top count, 16 sides",
+            "triangles": 304,
+            "inRange": false,
+            "under": false,
+            "over": true,
+            "skipped": true,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "back seal on body",
+              "brand mark on body",
+              "food picture on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 2,
+            "skip": [
+              1
+            ],
+            "rule": 2,
+            "what": "a ring each side of the sealed body's middle ring (the opened body: each side of its halfway ring; the wad: one between its two lowest)",
+            "triangles": 276,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "back seal on body",
+              "brand mark on body",
+              "food picture on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          100,
+          300
+        ],
+        "inRange": 5,
+        "under": 0,
+        "over": 1,
+        "skipped": [
+          1
+        ],
+        "lowest": 150,
+        "highest": 276,
+        "asBuilt": 228,
+        "order": true,
+        "pass": true
+      }
+    },
+    {
+      "variant": "large bag",
+      "state": "empty, balled up into a loose wad with no air, a seal sticking out of it",
+      "material": "plastic film",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 132,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "plastic film"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 51.66,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "wad length (0.45 of the flat length)",
+            "want": 144.04500000000002,
+            "got": 144.04,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "wad width (0.55 of the flat width)",
+            "want": 121.00000000000001,
+            "got": 121,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "wad height (0.4 of the flat width)",
+            "want": 88,
+            "got": 88,
+            "pass": true,
+            "part": "body"
+          },
+          {
+            "name": "whole length, the seal out (not in the spec)",
+            "info": 159.1
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "body 108",
+        "flap 8",
+        "top seal 16",
+        "back seal 0",
+        "brand mark 0",
+        "food picture 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "top seal",
+          "back seal",
+          "brand mark",
+          "food picture"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a soft lump"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -3,
+            "skip": [],
+            "rule": 6,
+            "what": "the body goes from 12 sides round to the class's lowest count, 10, the two side folds still among them",
+            "triangles": 94,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "back seal on body",
+              "brand mark on body",
+              "food picture on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -2,
+            "skip": [],
+            "rule": 4,
+            "what": "the opened bag's mouth loses its inner wall ring: the dip runs straight from the lips' base to its dark floor",
+            "triangles": 108,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "back seal on body",
+              "brand mark on body",
+              "food picture on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 2,
+            "what": "the sealed body drops its ring 0.66 of the way from the middle to each seal, which only smooths the pinch; the opened body its ring halfway along; the wad its ring at 0.68 of its height",
+            "triangles": 108,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "back seal on body",
+              "brand mark on body",
+              "food picture on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 132,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "back seal on body",
+              "brand mark on body",
+              "food picture on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 1,
+            "skip": [],
+            "rule": 6,
+            "what": "the body goes to the class's top count, 16 sides",
+            "triangles": 168,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "back seal on body",
+              "brand mark on body",
+              "food picture on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 2,
+            "skip": [],
+            "rule": 2,
+            "what": "a ring each side of the sealed body's middle ring (the opened body: each side of its halfway ring; the wad: one between its two lowest)",
+            "triangles": 200,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "back seal on body",
+              "brand mark on body",
+              "food picture on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          100,
+          300
+        ],
+        "inRange": 4,
+        "under": 1,
+        "over": 0,
+        "skipped": [],
+        "lowest": 94,
+        "highest": 200,
+        "asBuilt": 132,
+        "order": true,
+        "pass": true
+      }
+    }
+  ],
+  "damaged": [
+    {
+      "damage": "torn",
+      "variant": "snack bag",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 600,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 230,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "bottom seal",
+          "top seal",
+          "mouth",
+          "back seal",
+          "brand mark",
+          "food picture"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 11224,
+        "onlyWhole": 938,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 570
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "torn",
+      "variant": "large bag",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 600,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 230,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "bottom seal",
+          "top seal",
+          "mouth",
+          "back seal",
+          "brand mark",
+          "food picture"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 11349,
+        "onlyWhole": 960,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 570
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "flattened",
+      "variant": "snack bag",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 600,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 72,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "top seal",
+          "back seal",
+          "brand mark",
+          "food picture"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 11149,
+        "onlyWhole": 1013,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "flattened",
+      "variant": "large bag",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 600,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 72,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "top seal",
+          "back seal",
+          "brand mark",
+          "food picture"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 11296,
+        "onlyWhole": 1013,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "shredded",
+      "variant": "snack bag",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 600,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 238,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "bottom seal",
+          "top seal",
+          "mouth",
+          "back seal",
+          "brand mark",
+          "food picture"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 10150,
+        "onlyWhole": 2012,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 126
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "shredded",
+      "variant": "large bag",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 600,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 238,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "bottom seal",
+          "top seal",
+          "mouth",
+          "back seal",
+          "brand mark",
+          "food picture"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 10207,
+        "onlyWhole": 2102,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 126
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "melted",
+      "variant": "snack bag",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 600,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 240,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "top seal",
+          "bottom seal",
+          "back seal",
+          "brand mark",
+          "food picture"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 10413,
+        "onlyWhole": 1749,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "melted",
+      "variant": "large bag",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 600,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 240,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "top seal",
+          "bottom seal",
+          "back seal",
+          "brand mark",
+          "food picture"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 10560,
+        "onlyWhole": 1749,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    }
+  ],
+  "ranges": {
+    "tested": 8,
+    "broken": 2,
+    "examples": [
+      {
+        "picks": {
+          "flat width": 100,
+          "flat length": 135,
+          "seal height": 10.8
+        },
+        "problems": [
+          "the arc over the body (114.2 mm) needs more film than lies between the seals (113.4)"
+        ]
+      },
+      {
+        "picks": {
+          "flat width": 230,
+          "flat length": 310.5,
+          "seal height": 24.84
+        },
+        "problems": [
+          "the arc over the body (262.6 mm) needs more film than lies between the seals (260.8)"
+        ]
+      }
+    ]
+  },
+  "views": {
+    "sheet": {
+      "models": 6
+    },
+    "sheetDamaged": {
+      "models": 2
+    },
+    "ends": {
+      "models": 6
+    },
+    "near": {
+      "pixelsTall": 190.8,
+      "distance": 0.6,
+      "judgedAt": 0.6
+    },
+    "far": {
+      "pixelsTall": 11.3,
+      "distance": 10,
+      "judgedAt": 0.6
+    }
+  },
+  "errors": []
+}

@@ -106,3 +106,7 @@ Six probes were re-probed on their current drafts. What changed for points and n
 - **The oil drum** marks its 12 named rings, all draggable. On the open head, the clamp ring (sealed) or the curl (opened) takes the top chime's two rings.
 - **The car tire and office chair** are as before. The chair's points no longer include the crown's or the curved back's, which draft 0.3 took out.
 - **The shopping bag, pizza box and pallet** have none ("none (recipe)").
+
+## The milk carton and chip bag (2026-12-07)
+
+- **Both have none** ("none (recipe)"): a folded sheet and a soft lump name no points.

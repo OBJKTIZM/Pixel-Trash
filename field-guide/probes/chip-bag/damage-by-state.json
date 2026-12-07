@@ -1,0 +1,338 @@
+{
+ "damage": [
+  {
+   "variant": "snack bag",
+   "state": "opened",
+   "damage": "torn",
+   "triangles": 230,
+   "box": [
+    180,
+    27.2,
+    132.4
+   ],
+   "notBuilt": null,
+   "layout": {
+    "both": 11224,
+    "onlyWhole": 938,
+    "onlyDamaged": 0,
+    "inBrokenSpot": 570
+   }
+  },
+  {
+   "variant": "snack bag",
+   "state": "empty",
+   "damage": "torn",
+   "triangles": 134,
+   "box": [
+    88.1,
+    48,
+    70.8
+   ],
+   "notBuilt": null,
+   "layout": {
+    "both": 8941,
+    "onlyWhole": 3221,
+    "onlyDamaged": 0,
+    "inBrokenSpot": 570
+   }
+  },
+  {
+   "variant": "snack bag",
+   "state": "opened",
+   "damage": "flattened",
+   "triangles": 72,
+   "box": [
+    180,
+    4,
+    120
+   ],
+   "notBuilt": null,
+   "layout": {
+    "both": 11149,
+    "onlyWhole": 1013,
+    "onlyDamaged": 0,
+    "inBrokenSpot": 0
+   }
+  },
+  {
+   "variant": "snack bag",
+   "state": "empty",
+   "damage": "flattened",
+   "triangles": 60,
+   "box": [
+    180,
+    4,
+    120
+   ],
+   "notBuilt": null,
+   "layout": {
+    "both": 10413,
+    "onlyWhole": 1749,
+    "onlyDamaged": 0,
+    "inBrokenSpot": 0
+   }
+  },
+  {
+   "variant": "snack bag",
+   "state": "opened",
+   "damage": "shredded",
+   "triangles": 238,
+   "box": [
+    184.2,
+    21,
+    151.6
+   ],
+   "notBuilt": null,
+   "layout": {
+    "both": 10150,
+    "onlyWhole": 2012,
+    "onlyDamaged": 0,
+    "inBrokenSpot": 126
+   }
+  },
+  {
+   "variant": "snack bag",
+   "state": "empty",
+   "damage": "shredded",
+   "triangles": 140,
+   "box": [
+    92.4,
+    48,
+    97.6
+   ],
+   "notBuilt": null,
+   "layout": {
+    "both": 7515,
+    "onlyWhole": 4647,
+    "onlyDamaged": 0,
+    "inBrokenSpot": 106
+   }
+  },
+  {
+   "variant": "snack bag",
+   "state": "opened",
+   "damage": "melted",
+   "triangles": 228,
+   "box": [
+    60,
+    18.4,
+    40
+   ],
+   "notBuilt": null,
+   "layout": {
+    "both": 11794,
+    "onlyWhole": 368,
+    "onlyDamaged": 0,
+    "inBrokenSpot": 0
+   }
+  },
+  {
+   "variant": "snack bag",
+   "state": "empty",
+   "damage": "melted",
+   "triangles": 132,
+   "box": [
+    60,
+    23.1,
+    40
+   ],
+   "notBuilt": null,
+   "layout": {
+    "both": 9326,
+    "onlyWhole": 2836,
+    "onlyDamaged": 0,
+    "inBrokenSpot": 0
+   }
+  },
+  {
+   "variant": "large bag",
+   "state": "opened",
+   "damage": "torn",
+   "triangles": 230,
+   "box": [
+    320.1,
+    43,
+    232.4
+   ],
+   "notBuilt": null,
+   "layout": {
+    "both": 11349,
+    "onlyWhole": 960,
+    "onlyDamaged": 0,
+    "inBrokenSpot": 570
+   }
+  },
+  {
+   "variant": "large bag",
+   "state": "empty",
+   "damage": "torn",
+   "triangles": 134,
+   "box": [
+    159.1,
+    88,
+    130
+   ],
+   "notBuilt": null,
+   "layout": {
+    "both": 9171,
+    "onlyWhole": 3138,
+    "onlyDamaged": 0,
+    "inBrokenSpot": 570
+   }
+  },
+  {
+   "variant": "large bag",
+   "state": "opened",
+   "damage": "flattened",
+   "triangles": 72,
+   "box": [
+    320.1,
+    4,
+    220
+   ],
+   "notBuilt": null,
+   "layout": {
+    "both": 11296,
+    "onlyWhole": 1013,
+    "onlyDamaged": 0,
+    "inBrokenSpot": 0
+   }
+  },
+  {
+   "variant": "large bag",
+   "state": "empty",
+   "damage": "flattened",
+   "triangles": 60,
+   "box": [
+    320.1,
+    4,
+    220
+   ],
+   "notBuilt": null,
+   "layout": {
+    "both": 10560,
+    "onlyWhole": 1749,
+    "onlyDamaged": 0,
+    "inBrokenSpot": 0
+   }
+  },
+  {
+   "variant": "large bag",
+   "state": "opened",
+   "damage": "shredded",
+   "triangles": 238,
+   "box": [
+    324.3,
+    38.5,
+    251.6
+   ],
+   "notBuilt": null,
+   "layout": {
+    "both": 10207,
+    "onlyWhole": 2102,
+    "onlyDamaged": 0,
+    "inBrokenSpot": 126
+   }
+  },
+  {
+   "variant": "large bag",
+   "state": "empty",
+   "damage": "shredded",
+   "triangles": 140,
+   "box": [
+    163.3,
+    88,
+    152.6
+   ],
+   "notBuilt": null,
+   "layout": {
+    "both": 7759,
+    "onlyWhole": 4550,
+    "onlyDamaged": 0,
+    "inBrokenSpot": 107
+   }
+  },
+  {
+   "variant": "large bag",
+   "state": "opened",
+   "damage": "melted",
+   "triangles": 228,
+   "box": [
+    106.7,
+    33.6,
+    73.3
+   ],
+   "notBuilt": null,
+   "layout": {
+    "both": 11941,
+    "onlyWhole": 368,
+    "onlyDamaged": 0,
+    "inBrokenSpot": 0
+   }
+  },
+  {
+   "variant": "large bag",
+   "state": "empty",
+   "damage": "melted",
+   "triangles": 132,
+   "box": [
+    106.7,
+    42.4,
+    73.3
+   ],
+   "notBuilt": null,
+   "layout": {
+    "both": 9562,
+    "onlyWhole": 2747,
+    "onlyDamaged": 0,
+    "inBrokenSpot": 0
+   }
+  }
+ ],
+ "insides": [
+  {
+   "variant": "snack bag",
+   "state": "sealed",
+   "total": 240,
+   "insideOrDip": 0,
+   "without": 240
+  },
+  {
+   "variant": "snack bag",
+   "state": "opened",
+   "total": 228,
+   "insideOrDip": 60,
+   "without": 168
+  },
+  {
+   "variant": "snack bag",
+   "state": "empty",
+   "total": 132,
+   "insideOrDip": 8,
+   "without": 124
+  },
+  {
+   "variant": "large bag",
+   "state": "sealed",
+   "total": 240,
+   "insideOrDip": 0,
+   "without": 240
+  },
+  {
+   "variant": "large bag",
+   "state": "opened",
+   "total": 228,
+   "insideOrDip": 60,
+   "without": 168
+  },
+  {
+   "variant": "large bag",
+   "state": "empty",
+   "total": 132,
+   "insideOrDip": 8,
+   "without": 124
+  }
+ ],
+ "flattenedSizes": [],
+ "insideSpotShare": 0.099
+}

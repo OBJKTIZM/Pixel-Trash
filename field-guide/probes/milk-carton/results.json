@@ -1,0 +1,2971 @@
+{
+  "ends": {
+    "variant": "half gallon",
+    "anchor": [],
+    "list": [
+      {
+        "size": "width",
+        "end": "low",
+        "value": 57,
+        "problems": [],
+        "triangles": 22,
+        "trianglesPass": true
+      },
+      {
+        "size": "width",
+        "end": "high",
+        "value": 100,
+        "problems": [],
+        "triangles": 22,
+        "trianglesPass": true
+      },
+      {
+        "size": "height",
+        "end": "low",
+        "value": 114,
+        "problems": [],
+        "triangles": 22,
+        "trianglesPass": true
+      },
+      {
+        "size": "height",
+        "end": "high",
+        "value": 332.5,
+        "problems": [],
+        "triangles": 22,
+        "trianglesPass": true
+      },
+      {
+        "size": "roof height",
+        "end": "low",
+        "value": 38,
+        "problems": [],
+        "triangles": 22,
+        "trianglesPass": true
+      },
+      {
+        "size": "roof height",
+        "end": "high",
+        "value": 47.5,
+        "problems": [],
+        "triangles": 22,
+        "trianglesPass": true
+      },
+      {
+        "size": "fin height",
+        "end": "low",
+        "value": 9.5,
+        "problems": [],
+        "triangles": 22,
+        "trianglesPass": true
+      },
+      {
+        "size": "fin height",
+        "end": "high",
+        "value": 17.1,
+        "problems": [],
+        "triangles": 22,
+        "trianglesPass": true
+      },
+      {
+        "size": "cap diameter",
+        "end": "low",
+        "value": 28.5,
+        "problems": [],
+        "triangles": 22,
+        "trianglesPass": true
+      },
+      {
+        "size": "cap diameter",
+        "end": "high",
+        "value": 38,
+        "problems": [],
+        "triangles": 22,
+        "trianglesPass": true
+      }
+    ]
+  },
+  "picked": [
+    {
+      "pick": "spout",
+      "option": "pull-out spout",
+      "variant": "half gallon",
+      "state": "sealed",
+      "material": "coated board and hard plastic",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 22,
+      "under": true,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "coated board and hard plastic"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0,
+        "from": "ground"
+      },
+      "front": {
+        "x": 0,
+        "z": 47.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "width",
+            "want": 95,
+            "got": 95,
+            "pass": true,
+            "part": "the walls, side to side"
+          },
+          {
+            "name": "depth",
+            "want": 95,
+            "got": 95,
+            "pass": true,
+            "part": "the walls, front to back (the body is square)"
+          },
+          {
+            "name": "height",
+            "want": 241.3,
+            "got": 241.3,
+            "pass": true,
+            "part": "the base to the fin's top"
+          },
+          {
+            "name": "wall height",
+            "want": 181.45000000000002,
+            "got": 181.45,
+            "pass": true,
+            "part": "the base to the eaves"
+          },
+          {
+            "name": "roof height",
+            "want": 47.5,
+            "got": 47.5,
+            "pass": true,
+            "part": "the eaves to the ridge"
+          },
+          {
+            "name": "fin height",
+            "want": 12.35,
+            "got": 12.35,
+            "pass": true,
+            "part": "the fin"
+          },
+          {
+            "name": "front label across",
+            "want": 76,
+            "got": 76.01,
+            "pass": true,
+            "part": "from the texture, across the front wall"
+          },
+          {
+            "name": "front label from left",
+            "want": 9.5,
+            "got": 9.49,
+            "pass": true,
+            "part": "from the texture, the wall's left edge to the label"
+          },
+          {
+            "name": "front label tall",
+            "want": 136.0875,
+            "got": 136.1,
+            "pass": true,
+            "part": "from the texture, up the front wall"
+          },
+          {
+            "name": "front label from base",
+            "want": 27.2175,
+            "got": 27.21,
+            "pass": true,
+            "part": "from the texture, the base to the label"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "front wall 2",
+        "back wall 2",
+        "left wall 2",
+        "right wall 2",
+        "bottom 4",
+        "front roof 2",
+        "back roof 2",
+        "left gable 1",
+        "right gable 1",
+        "fin 4",
+        "front label 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "gable end 1",
+          "gable end 2",
+          "fin",
+          "front label"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "spout",
+      "option": "pull-out spout",
+      "variant": "half gallon",
+      "state": "opened",
+      "material": "coated board and hard plastic",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 28,
+      "under": true,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "coated board and hard plastic"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0,
+        "from": "ground"
+      },
+      "front": {
+        "x": 0,
+        "z": 47.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "width",
+            "want": 95,
+            "got": 95,
+            "pass": true,
+            "part": "the walls, side to side"
+          },
+          {
+            "name": "depth",
+            "want": 95,
+            "got": 95,
+            "pass": true,
+            "part": "the walls, front to back (the body is square)"
+          },
+          {
+            "name": "height",
+            "want": 241.3,
+            "got": 241.3,
+            "pass": true,
+            "part": "the base to the fin's top"
+          },
+          {
+            "name": "wall height",
+            "want": 181.45000000000002,
+            "got": 181.45,
+            "pass": true,
+            "part": "the base to the eaves"
+          },
+          {
+            "name": "roof height",
+            "want": 47.5,
+            "got": 47.5,
+            "pass": true,
+            "part": "the eaves to the ridge"
+          },
+          {
+            "name": "fin height",
+            "want": 12.35,
+            "got": 12.35,
+            "pass": true,
+            "part": "the fin"
+          },
+          {
+            "name": "front label across",
+            "want": 76,
+            "got": 76.01,
+            "pass": true,
+            "part": "from the texture, across the front wall"
+          },
+          {
+            "name": "front label from left",
+            "want": 9.5,
+            "got": 9.49,
+            "pass": true,
+            "part": "from the texture, the wall's left edge to the label"
+          },
+          {
+            "name": "front label tall",
+            "want": 136.0875,
+            "got": 136.1,
+            "pass": true,
+            "part": "from the texture, up the front wall"
+          },
+          {
+            "name": "front label from base",
+            "want": 27.2175,
+            "got": 27.21,
+            "pass": true,
+            "part": "from the texture, the base to the label"
+          },
+          {
+            "name": "spout tip out",
+            "want": 19,
+            "got": 19,
+            "pass": true,
+            "part": "the spout's tip, out from the right wall"
+          },
+          {
+            "name": "spout tip above eaves",
+            "want": 35.625,
+            "got": 35.63,
+            "pass": true,
+            "part": "the spout's tip, above the eaves"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "front wall 2",
+        "back wall 2",
+        "left wall 2",
+        "right wall 2",
+        "bottom 4",
+        "front roof 2",
+        "back roof 2",
+        "left gable 1",
+        "right gable 3",
+        "spout 2",
+        "spout mouth 2",
+        "fin 4",
+        "front label 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "gable end 1",
+          "gable end 2",
+          "pull-out spout (by its pick option)",
+          "fin",
+          "front label"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "pull-out spout: pick option"
+        ],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "spout",
+      "option": "screw cap",
+      "variant": "half gallon",
+      "state": "sealed",
+      "material": "coated board and hard plastic",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 46,
+      "under": true,
+      "closure": {
+        "triangles": 34,
+        "top": 100,
+        "pass": true
+      },
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "coated board and hard plastic"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0,
+        "from": "ground"
+      },
+      "front": {
+        "x": 0,
+        "z": 47.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "width",
+            "want": 95,
+            "got": 95,
+            "pass": true,
+            "part": "the walls, side to side"
+          },
+          {
+            "name": "depth",
+            "want": 95,
+            "got": 95,
+            "pass": true,
+            "part": "the walls, front to back (the body is square)"
+          },
+          {
+            "name": "height",
+            "want": 241.3,
+            "got": 241.3,
+            "pass": true,
+            "part": "the base to the fin's top"
+          },
+          {
+            "name": "wall height",
+            "want": 181.45000000000002,
+            "got": 181.45,
+            "pass": true,
+            "part": "the base to the eaves"
+          },
+          {
+            "name": "roof height",
+            "want": 47.5,
+            "got": 47.5,
+            "pass": true,
+            "part": "the eaves to the ridge"
+          },
+          {
+            "name": "fin height",
+            "want": 12.35,
+            "got": 12.35,
+            "pass": true,
+            "part": "the fin"
+          },
+          {
+            "name": "front label across",
+            "want": 76,
+            "got": 76.01,
+            "pass": true,
+            "part": "from the texture, across the front wall"
+          },
+          {
+            "name": "front label from left",
+            "want": 9.5,
+            "got": 9.49,
+            "pass": true,
+            "part": "from the texture, the wall's left edge to the label"
+          },
+          {
+            "name": "front label tall",
+            "want": 136.0875,
+            "got": 136.1,
+            "pass": true,
+            "part": "from the texture, up the front wall"
+          },
+          {
+            "name": "front label from base",
+            "want": 27.2175,
+            "got": 27.21,
+            "pass": true,
+            "part": "from the texture, the base to the label"
+          },
+          {
+            "name": "cap diameter",
+            "want": 34.199999999999996,
+            "corners": 34.2,
+            "flats": 33.03,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "spout ring proud",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "the ring's top above the front roof panel"
+          },
+          {
+            "name": "screw cap diameter",
+            "want": 34.199999999999996,
+            "corners": 34.2,
+            "flats": 33.03,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "screw cap height",
+            "want": 17.099999999999998,
+            "got": 17.1,
+            "pass": true,
+            "part": "the cap, along the panel's normal"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "front wall 2",
+        "back wall 2",
+        "left wall 2",
+        "right wall 2",
+        "bottom 4",
+        "front roof 2",
+        "back roof 2",
+        "left gable 1",
+        "right gable 1",
+        "fin 4",
+        "spout ring 24",
+        "screw cap 34",
+        "front label 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "gable end 1",
+          "gable end 2",
+          "fin",
+          "spout ring",
+          "screw cap",
+          "front label"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "spout",
+      "option": "screw cap",
+      "variant": "half gallon",
+      "state": "opened",
+      "material": "coated board and hard plastic",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 56,
+      "under": true,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "coated board and hard plastic"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0,
+        "from": "ground"
+      },
+      "front": {
+        "x": 0,
+        "z": 47.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "width",
+            "want": 95,
+            "got": 95,
+            "pass": true,
+            "part": "the walls, side to side"
+          },
+          {
+            "name": "depth",
+            "want": 95,
+            "got": 95,
+            "pass": true,
+            "part": "the walls, front to back (the body is square)"
+          },
+          {
+            "name": "height",
+            "want": 241.3,
+            "got": 241.3,
+            "pass": true,
+            "part": "the base to the fin's top"
+          },
+          {
+            "name": "wall height",
+            "want": 181.45000000000002,
+            "got": 181.45,
+            "pass": true,
+            "part": "the base to the eaves"
+          },
+          {
+            "name": "roof height",
+            "want": 47.5,
+            "got": 47.5,
+            "pass": true,
+            "part": "the eaves to the ridge"
+          },
+          {
+            "name": "fin height",
+            "want": 12.35,
+            "got": 12.35,
+            "pass": true,
+            "part": "the fin"
+          },
+          {
+            "name": "front label across",
+            "want": 76,
+            "got": 76.01,
+            "pass": true,
+            "part": "from the texture, across the front wall"
+          },
+          {
+            "name": "front label from left",
+            "want": 9.5,
+            "got": 9.49,
+            "pass": true,
+            "part": "from the texture, the wall's left edge to the label"
+          },
+          {
+            "name": "front label tall",
+            "want": 136.0875,
+            "got": 136.1,
+            "pass": true,
+            "part": "from the texture, up the front wall"
+          },
+          {
+            "name": "front label from base",
+            "want": 27.2175,
+            "got": 27.21,
+            "pass": true,
+            "part": "from the texture, the base to the label"
+          },
+          {
+            "name": "cap diameter",
+            "want": 34.199999999999996,
+            "corners": 34.2,
+            "flats": 33.03,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "spout ring proud",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "the ring's top above the front roof panel"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "front wall 2",
+        "back wall 2",
+        "left wall 2",
+        "right wall 2",
+        "bottom 4",
+        "front roof 2",
+        "back roof 2",
+        "left gable 1",
+        "right gable 1",
+        "fin 4",
+        "spout ring 34",
+        "front label 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "gable end 1",
+          "gable end 2",
+          "fin",
+          "spout ring",
+          "front label"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    }
+  ],
+  "notOffered": [],
+  "spec": {
+    "file": "library/docs/specs/milk-carton.md",
+    "status": "draft 0.2, 2026-12-07",
+    "specCommit": "",
+    "head": "710a096",
+    "specSaved": false,
+    "sharedSaved": {
+      "library/docs/shared-lists.md": false,
+      "library/docs/builder-notes.md": false,
+      "library/docs/map.md": false,
+      "library/docs/specs/template.md": false
+    }
+  },
+  "models": [
+    {
+      "variant": "half gallon",
+      "state": "sealed",
+      "material": "coated board and hard plastic",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 22,
+      "under": true,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "coated board and hard plastic"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0,
+        "from": "ground"
+      },
+      "front": {
+        "x": 0,
+        "z": 47.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "width",
+            "want": 95,
+            "got": 95,
+            "pass": true,
+            "part": "the walls, side to side"
+          },
+          {
+            "name": "depth",
+            "want": 95,
+            "got": 95,
+            "pass": true,
+            "part": "the walls, front to back (the body is square)"
+          },
+          {
+            "name": "height",
+            "want": 241.3,
+            "got": 241.3,
+            "pass": true,
+            "part": "the base to the fin's top"
+          },
+          {
+            "name": "wall height",
+            "want": 181.45000000000002,
+            "got": 181.45,
+            "pass": true,
+            "part": "the base to the eaves"
+          },
+          {
+            "name": "roof height",
+            "want": 47.5,
+            "got": 47.5,
+            "pass": true,
+            "part": "the eaves to the ridge"
+          },
+          {
+            "name": "fin height",
+            "want": 12.35,
+            "got": 12.35,
+            "pass": true,
+            "part": "the fin"
+          },
+          {
+            "name": "front label across",
+            "want": 76,
+            "got": 76.01,
+            "pass": true,
+            "part": "from the texture, across the front wall"
+          },
+          {
+            "name": "front label from left",
+            "want": 9.5,
+            "got": 9.49,
+            "pass": true,
+            "part": "from the texture, the wall's left edge to the label"
+          },
+          {
+            "name": "front label tall",
+            "want": 136.0875,
+            "got": 136.1,
+            "pass": true,
+            "part": "from the texture, up the front wall"
+          },
+          {
+            "name": "front label from base",
+            "want": 27.2175,
+            "got": 27.21,
+            "pass": true,
+            "part": "from the texture, the base to the label"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "front wall 2",
+        "back wall 2",
+        "left wall 2",
+        "right wall 2",
+        "bottom 4",
+        "front roof 2",
+        "back roof 2",
+        "left gable 1",
+        "right gable 1",
+        "fin 4",
+        "front label 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "gable end 1",
+          "gable end 2",
+          "fin",
+          "front label"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a folded sheet"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -2,
+            "skip": [],
+            "rule": 3,
+            "what": "the spout ring, and the screw cap on it, to 6 sides",
+            "triangles": 22,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "front label on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 1,
+            "what": "the spout ring printed on the front roof panel, where no cap sits on it (opened)",
+            "triangles": 22,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "front label on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 22,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "front label on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          100,
+          300
+        ],
+        "inRange": 0,
+        "under": 1,
+        "over": 0,
+        "skipped": [],
+        "lowest": 22,
+        "highest": 22,
+        "asBuilt": 22,
+        "order": true,
+        "pass": true
+      }
+    },
+    {
+      "variant": "half gallon",
+      "state": "opened",
+      "material": "coated board and hard plastic",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 28,
+      "under": true,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "coated board and hard plastic"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0,
+        "from": "ground"
+      },
+      "front": {
+        "x": 0,
+        "z": 47.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "width",
+            "want": 95,
+            "got": 95,
+            "pass": true,
+            "part": "the walls, side to side"
+          },
+          {
+            "name": "depth",
+            "want": 95,
+            "got": 95,
+            "pass": true,
+            "part": "the walls, front to back (the body is square)"
+          },
+          {
+            "name": "height",
+            "want": 241.3,
+            "got": 241.3,
+            "pass": true,
+            "part": "the base to the fin's top"
+          },
+          {
+            "name": "wall height",
+            "want": 181.45000000000002,
+            "got": 181.45,
+            "pass": true,
+            "part": "the base to the eaves"
+          },
+          {
+            "name": "roof height",
+            "want": 47.5,
+            "got": 47.5,
+            "pass": true,
+            "part": "the eaves to the ridge"
+          },
+          {
+            "name": "fin height",
+            "want": 12.35,
+            "got": 12.35,
+            "pass": true,
+            "part": "the fin"
+          },
+          {
+            "name": "front label across",
+            "want": 76,
+            "got": 76.01,
+            "pass": true,
+            "part": "from the texture, across the front wall"
+          },
+          {
+            "name": "front label from left",
+            "want": 9.5,
+            "got": 9.49,
+            "pass": true,
+            "part": "from the texture, the wall's left edge to the label"
+          },
+          {
+            "name": "front label tall",
+            "want": 136.0875,
+            "got": 136.1,
+            "pass": true,
+            "part": "from the texture, up the front wall"
+          },
+          {
+            "name": "front label from base",
+            "want": 27.2175,
+            "got": 27.21,
+            "pass": true,
+            "part": "from the texture, the base to the label"
+          },
+          {
+            "name": "spout tip out",
+            "want": 19,
+            "got": 19,
+            "pass": true,
+            "part": "the spout's tip, out from the right wall"
+          },
+          {
+            "name": "spout tip above eaves",
+            "want": 35.625,
+            "got": 35.63,
+            "pass": true,
+            "part": "the spout's tip, above the eaves"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "front wall 2",
+        "back wall 2",
+        "left wall 2",
+        "right wall 2",
+        "bottom 4",
+        "front roof 2",
+        "back roof 2",
+        "left gable 1",
+        "right gable 3",
+        "spout 2",
+        "spout mouth 2",
+        "fin 4",
+        "front label 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "gable end 1",
+          "gable end 2",
+          "pull-out spout (by its pick option)",
+          "fin",
+          "front label"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "pull-out spout: pick option"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a folded sheet"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -2,
+            "skip": [],
+            "rule": 3,
+            "what": "the spout ring, and the screw cap on it, to 6 sides",
+            "triangles": 28,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "front label on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 1,
+            "what": "the spout ring printed on the front roof panel, where no cap sits on it (opened)",
+            "triangles": 28,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "front label on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 28,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "front label on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          100,
+          300
+        ],
+        "inRange": 0,
+        "under": 1,
+        "over": 0,
+        "skipped": [],
+        "lowest": 28,
+        "highest": 28,
+        "asBuilt": 28,
+        "order": true,
+        "pass": true
+      }
+    },
+    {
+      "variant": "quart",
+      "state": "sealed",
+      "material": "coated board and hard plastic",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 22,
+      "under": true,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "coated board and hard plastic"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0,
+        "from": "ground"
+      },
+      "front": {
+        "x": 0,
+        "z": 35,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "width",
+            "want": 70,
+            "got": 70,
+            "pass": true,
+            "part": "the walls, side to side"
+          },
+          {
+            "name": "depth",
+            "want": 70,
+            "got": 70,
+            "pass": true,
+            "part": "the walls, front to back (the body is square)"
+          },
+          {
+            "name": "height",
+            "want": 219,
+            "got": 219,
+            "pass": true,
+            "part": "the base to the fin's top"
+          },
+          {
+            "name": "wall height",
+            "want": 174.9,
+            "got": 174.9,
+            "pass": true,
+            "part": "the base to the eaves"
+          },
+          {
+            "name": "roof height",
+            "want": 35,
+            "got": 35,
+            "pass": true,
+            "part": "the eaves to the ridge"
+          },
+          {
+            "name": "fin height",
+            "want": 9.1,
+            "got": 9.1,
+            "pass": true,
+            "part": "the fin"
+          },
+          {
+            "name": "front label across",
+            "want": 56,
+            "got": 56.01,
+            "pass": true,
+            "part": "from the texture, across the front wall"
+          },
+          {
+            "name": "front label from left",
+            "want": 7,
+            "got": 6.99,
+            "pass": true,
+            "part": "from the texture, the wall's left edge to the label"
+          },
+          {
+            "name": "front label tall",
+            "want": 131.175,
+            "got": 131.18,
+            "pass": true,
+            "part": "from the texture, up the front wall"
+          },
+          {
+            "name": "front label from base",
+            "want": 26.235,
+            "got": 26.23,
+            "pass": true,
+            "part": "from the texture, the base to the label"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "front wall 2",
+        "back wall 2",
+        "left wall 2",
+        "right wall 2",
+        "bottom 4",
+        "front roof 2",
+        "back roof 2",
+        "left gable 1",
+        "right gable 1",
+        "fin 4",
+        "front label 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "gable end 1",
+          "gable end 2",
+          "fin",
+          "front label"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a folded sheet"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -2,
+            "skip": [],
+            "rule": 3,
+            "what": "the spout ring, and the screw cap on it, to 6 sides",
+            "triangles": 22,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "front label on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 1,
+            "what": "the spout ring printed on the front roof panel, where no cap sits on it (opened)",
+            "triangles": 22,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "front label on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 22,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "front label on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          100,
+          300
+        ],
+        "inRange": 0,
+        "under": 1,
+        "over": 0,
+        "skipped": [],
+        "lowest": 22,
+        "highest": 22,
+        "asBuilt": 22,
+        "order": true,
+        "pass": true
+      }
+    },
+    {
+      "variant": "quart",
+      "state": "opened",
+      "material": "coated board and hard plastic",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 28,
+      "under": true,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "coated board and hard plastic"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0,
+        "from": "ground"
+      },
+      "front": {
+        "x": 0,
+        "z": 35,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "width",
+            "want": 70,
+            "got": 70,
+            "pass": true,
+            "part": "the walls, side to side"
+          },
+          {
+            "name": "depth",
+            "want": 70,
+            "got": 70,
+            "pass": true,
+            "part": "the walls, front to back (the body is square)"
+          },
+          {
+            "name": "height",
+            "want": 219,
+            "got": 219,
+            "pass": true,
+            "part": "the base to the fin's top"
+          },
+          {
+            "name": "wall height",
+            "want": 174.9,
+            "got": 174.9,
+            "pass": true,
+            "part": "the base to the eaves"
+          },
+          {
+            "name": "roof height",
+            "want": 35,
+            "got": 35,
+            "pass": true,
+            "part": "the eaves to the ridge"
+          },
+          {
+            "name": "fin height",
+            "want": 9.1,
+            "got": 9.1,
+            "pass": true,
+            "part": "the fin"
+          },
+          {
+            "name": "front label across",
+            "want": 56,
+            "got": 56.01,
+            "pass": true,
+            "part": "from the texture, across the front wall"
+          },
+          {
+            "name": "front label from left",
+            "want": 7,
+            "got": 6.99,
+            "pass": true,
+            "part": "from the texture, the wall's left edge to the label"
+          },
+          {
+            "name": "front label tall",
+            "want": 131.175,
+            "got": 131.18,
+            "pass": true,
+            "part": "from the texture, up the front wall"
+          },
+          {
+            "name": "front label from base",
+            "want": 26.235,
+            "got": 26.23,
+            "pass": true,
+            "part": "from the texture, the base to the label"
+          },
+          {
+            "name": "spout tip out",
+            "want": 14,
+            "got": 14,
+            "pass": true,
+            "part": "the spout's tip, out from the right wall"
+          },
+          {
+            "name": "spout tip above eaves",
+            "want": 26.25,
+            "got": 26.25,
+            "pass": true,
+            "part": "the spout's tip, above the eaves"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "front wall 2",
+        "back wall 2",
+        "left wall 2",
+        "right wall 2",
+        "bottom 4",
+        "front roof 2",
+        "back roof 2",
+        "left gable 1",
+        "right gable 3",
+        "spout 2",
+        "spout mouth 2",
+        "fin 4",
+        "front label 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "gable end 1",
+          "gable end 2",
+          "pull-out spout (by its pick option)",
+          "fin",
+          "front label"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "pull-out spout: pick option"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a folded sheet"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -2,
+            "skip": [],
+            "rule": 3,
+            "what": "the spout ring, and the screw cap on it, to 6 sides",
+            "triangles": 28,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "front label on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 1,
+            "what": "the spout ring printed on the front roof panel, where no cap sits on it (opened)",
+            "triangles": 28,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "front label on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 28,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "front label on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          100,
+          300
+        ],
+        "inRange": 0,
+        "under": 1,
+        "over": 0,
+        "skipped": [],
+        "lowest": 28,
+        "highest": 28,
+        "asBuilt": 28,
+        "order": true,
+        "pass": true
+      }
+    },
+    {
+      "variant": "1 litre",
+      "state": "sealed",
+      "material": "coated board and hard plastic",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 22,
+      "under": true,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "coated board and hard plastic"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0,
+        "from": "ground"
+      },
+      "front": {
+        "x": 0,
+        "z": 35,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "width",
+            "want": 70,
+            "got": 70,
+            "pass": true,
+            "part": "the walls, side to side"
+          },
+          {
+            "name": "depth",
+            "want": 70,
+            "got": 70,
+            "pass": true,
+            "part": "the walls, front to back (the body is square)"
+          },
+          {
+            "name": "height",
+            "want": 235,
+            "got": 235,
+            "pass": true,
+            "part": "the base to the fin's top"
+          },
+          {
+            "name": "wall height",
+            "want": 190.9,
+            "got": 190.9,
+            "pass": true,
+            "part": "the base to the eaves"
+          },
+          {
+            "name": "roof height",
+            "want": 35,
+            "got": 35,
+            "pass": true,
+            "part": "the eaves to the ridge"
+          },
+          {
+            "name": "fin height",
+            "want": 9.1,
+            "got": 9.1,
+            "pass": true,
+            "part": "the fin"
+          },
+          {
+            "name": "front label across",
+            "want": 56,
+            "got": 56.01,
+            "pass": true,
+            "part": "from the texture, across the front wall"
+          },
+          {
+            "name": "front label from left",
+            "want": 7,
+            "got": 6.99,
+            "pass": true,
+            "part": "from the texture, the wall's left edge to the label"
+          },
+          {
+            "name": "front label tall",
+            "want": 143.175,
+            "got": 143.18,
+            "pass": true,
+            "part": "from the texture, up the front wall"
+          },
+          {
+            "name": "front label from base",
+            "want": 28.635,
+            "got": 28.64,
+            "pass": true,
+            "part": "from the texture, the base to the label"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "front wall 2",
+        "back wall 2",
+        "left wall 2",
+        "right wall 2",
+        "bottom 4",
+        "front roof 2",
+        "back roof 2",
+        "left gable 1",
+        "right gable 1",
+        "fin 4",
+        "front label 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "gable end 1",
+          "gable end 2",
+          "fin",
+          "front label"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a folded sheet"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -2,
+            "skip": [],
+            "rule": 3,
+            "what": "the spout ring, and the screw cap on it, to 6 sides",
+            "triangles": 22,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "front label on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 1,
+            "what": "the spout ring printed on the front roof panel, where no cap sits on it (opened)",
+            "triangles": 22,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "front label on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 22,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "front label on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          100,
+          300
+        ],
+        "inRange": 0,
+        "under": 1,
+        "over": 0,
+        "skipped": [],
+        "lowest": 22,
+        "highest": 22,
+        "asBuilt": 22,
+        "order": true,
+        "pass": true
+      }
+    },
+    {
+      "variant": "1 litre",
+      "state": "opened",
+      "material": "coated board and hard plastic",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 28,
+      "under": true,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "coated board and hard plastic"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0,
+        "from": "ground"
+      },
+      "front": {
+        "x": 0,
+        "z": 35,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "width",
+            "want": 70,
+            "got": 70,
+            "pass": true,
+            "part": "the walls, side to side"
+          },
+          {
+            "name": "depth",
+            "want": 70,
+            "got": 70,
+            "pass": true,
+            "part": "the walls, front to back (the body is square)"
+          },
+          {
+            "name": "height",
+            "want": 235,
+            "got": 235,
+            "pass": true,
+            "part": "the base to the fin's top"
+          },
+          {
+            "name": "wall height",
+            "want": 190.9,
+            "got": 190.9,
+            "pass": true,
+            "part": "the base to the eaves"
+          },
+          {
+            "name": "roof height",
+            "want": 35,
+            "got": 35,
+            "pass": true,
+            "part": "the eaves to the ridge"
+          },
+          {
+            "name": "fin height",
+            "want": 9.1,
+            "got": 9.1,
+            "pass": true,
+            "part": "the fin"
+          },
+          {
+            "name": "front label across",
+            "want": 56,
+            "got": 56.01,
+            "pass": true,
+            "part": "from the texture, across the front wall"
+          },
+          {
+            "name": "front label from left",
+            "want": 7,
+            "got": 6.99,
+            "pass": true,
+            "part": "from the texture, the wall's left edge to the label"
+          },
+          {
+            "name": "front label tall",
+            "want": 143.175,
+            "got": 143.18,
+            "pass": true,
+            "part": "from the texture, up the front wall"
+          },
+          {
+            "name": "front label from base",
+            "want": 28.635,
+            "got": 28.64,
+            "pass": true,
+            "part": "from the texture, the base to the label"
+          },
+          {
+            "name": "spout tip out",
+            "want": 14,
+            "got": 14,
+            "pass": true,
+            "part": "the spout's tip, out from the right wall"
+          },
+          {
+            "name": "spout tip above eaves",
+            "want": 26.25,
+            "got": 26.25,
+            "pass": true,
+            "part": "the spout's tip, above the eaves"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "front wall 2",
+        "back wall 2",
+        "left wall 2",
+        "right wall 2",
+        "bottom 4",
+        "front roof 2",
+        "back roof 2",
+        "left gable 1",
+        "right gable 3",
+        "spout 2",
+        "spout mouth 2",
+        "fin 4",
+        "front label 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "gable end 1",
+          "gable end 2",
+          "pull-out spout (by its pick option)",
+          "fin",
+          "front label"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "pull-out spout: pick option"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a folded sheet"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -2,
+            "skip": [],
+            "rule": 3,
+            "what": "the spout ring, and the screw cap on it, to 6 sides",
+            "triangles": 28,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "front label on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 1,
+            "what": "the spout ring printed on the front roof panel, where no cap sits on it (opened)",
+            "triangles": 28,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "front label on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 28,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "front label on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          100,
+          300
+        ],
+        "inRange": 0,
+        "under": 1,
+        "over": 0,
+        "skipped": [],
+        "lowest": 28,
+        "highest": 28,
+        "asBuilt": 28,
+        "order": true,
+        "pass": true
+      }
+    },
+    {
+      "variant": "half pint",
+      "state": "sealed",
+      "material": "coated board and hard plastic",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 22,
+      "under": true,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "coated board and hard plastic"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0,
+        "from": "ground"
+      },
+      "front": {
+        "x": 0,
+        "z": 35,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "width",
+            "want": 70,
+            "got": 70,
+            "pass": true,
+            "part": "the walls, side to side"
+          },
+          {
+            "name": "depth",
+            "want": 70,
+            "got": 70,
+            "pass": true,
+            "part": "the walls, front to back (the body is square)"
+          },
+          {
+            "name": "height",
+            "want": 89,
+            "got": 89,
+            "pass": true,
+            "part": "the base to the fin's top"
+          },
+          {
+            "name": "wall height",
+            "want": 44.9,
+            "got": 44.9,
+            "pass": true,
+            "part": "the base to the eaves"
+          },
+          {
+            "name": "roof height",
+            "want": 35,
+            "got": 35,
+            "pass": true,
+            "part": "the eaves to the ridge"
+          },
+          {
+            "name": "fin height",
+            "want": 9.1,
+            "got": 9.1,
+            "pass": true,
+            "part": "the fin"
+          },
+          {
+            "name": "front label across",
+            "want": 56,
+            "got": 56.01,
+            "pass": true,
+            "part": "from the texture, across the front wall"
+          },
+          {
+            "name": "front label from left",
+            "want": 7,
+            "got": 7,
+            "pass": true,
+            "part": "from the texture, the wall's left edge to the label"
+          },
+          {
+            "name": "front label tall",
+            "want": 33.675,
+            "got": 33.68,
+            "pass": true,
+            "part": "from the texture, up the front wall"
+          },
+          {
+            "name": "front label from base",
+            "want": 6.734999999999999,
+            "got": 6.73,
+            "pass": true,
+            "part": "from the texture, the base to the label"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "front wall 2",
+        "back wall 2",
+        "left wall 2",
+        "right wall 2",
+        "bottom 4",
+        "front roof 2",
+        "back roof 2",
+        "left gable 1",
+        "right gable 1",
+        "fin 4",
+        "front label 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "gable end 1",
+          "gable end 2",
+          "fin",
+          "front label"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a folded sheet"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -2,
+            "skip": [],
+            "rule": 3,
+            "what": "the spout ring, and the screw cap on it, to 6 sides",
+            "triangles": 22,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "front label on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 1,
+            "what": "the spout ring printed on the front roof panel, where no cap sits on it (opened)",
+            "triangles": 22,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "front label on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 22,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "front label on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          100,
+          300
+        ],
+        "inRange": 0,
+        "under": 1,
+        "over": 0,
+        "skipped": [],
+        "lowest": 22,
+        "highest": 22,
+        "asBuilt": 22,
+        "order": true,
+        "pass": true
+      }
+    },
+    {
+      "variant": "half pint",
+      "state": "opened",
+      "material": "coated board and hard plastic",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 28,
+      "under": true,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "coated board and hard plastic"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0,
+        "from": "ground"
+      },
+      "front": {
+        "x": 0,
+        "z": 35,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "width",
+            "want": 70,
+            "got": 70,
+            "pass": true,
+            "part": "the walls, side to side"
+          },
+          {
+            "name": "depth",
+            "want": 70,
+            "got": 70,
+            "pass": true,
+            "part": "the walls, front to back (the body is square)"
+          },
+          {
+            "name": "height",
+            "want": 89,
+            "got": 89,
+            "pass": true,
+            "part": "the base to the fin's top"
+          },
+          {
+            "name": "wall height",
+            "want": 44.9,
+            "got": 44.9,
+            "pass": true,
+            "part": "the base to the eaves"
+          },
+          {
+            "name": "roof height",
+            "want": 35,
+            "got": 35,
+            "pass": true,
+            "part": "the eaves to the ridge"
+          },
+          {
+            "name": "fin height",
+            "want": 9.1,
+            "got": 9.1,
+            "pass": true,
+            "part": "the fin"
+          },
+          {
+            "name": "front label across",
+            "want": 56,
+            "got": 56.01,
+            "pass": true,
+            "part": "from the texture, across the front wall"
+          },
+          {
+            "name": "front label from left",
+            "want": 7,
+            "got": 7,
+            "pass": true,
+            "part": "from the texture, the wall's left edge to the label"
+          },
+          {
+            "name": "front label tall",
+            "want": 33.675,
+            "got": 33.68,
+            "pass": true,
+            "part": "from the texture, up the front wall"
+          },
+          {
+            "name": "front label from base",
+            "want": 6.734999999999999,
+            "got": 6.73,
+            "pass": true,
+            "part": "from the texture, the base to the label"
+          },
+          {
+            "name": "spout tip out",
+            "want": 14,
+            "got": 14,
+            "pass": true,
+            "part": "the spout's tip, out from the right wall"
+          },
+          {
+            "name": "spout tip above eaves",
+            "want": 26.25,
+            "got": 26.25,
+            "pass": true,
+            "part": "the spout's tip, above the eaves"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "front wall 2",
+        "back wall 2",
+        "left wall 2",
+        "right wall 2",
+        "bottom 4",
+        "front roof 2",
+        "back roof 2",
+        "left gable 1",
+        "right gable 3",
+        "spout 2",
+        "spout mouth 2",
+        "fin 4",
+        "front label 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "gable end 1",
+          "gable end 2",
+          "pull-out spout (by its pick option)",
+          "fin",
+          "front label"
+        ],
+        "unknown": [],
+        "linkedOnly": [
+          "pull-out spout: pick option"
+        ],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a folded sheet"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -2,
+            "skip": [],
+            "rule": 3,
+            "what": "the spout ring, and the screw cap on it, to 6 sides",
+            "triangles": 28,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "front label on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 1,
+            "what": "the spout ring printed on the front roof panel, where no cap sits on it (opened)",
+            "triangles": 28,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "front label on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 28,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "front label on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          100,
+          300
+        ],
+        "inRange": 0,
+        "under": 1,
+        "over": 0,
+        "skipped": [],
+        "lowest": 28,
+        "highest": 28,
+        "asBuilt": 28,
+        "order": true,
+        "pass": true
+      }
+    }
+  ],
+  "damaged": [
+    {
+      "damage": "crushed from the side",
+      "variant": "half gallon",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 600,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 34,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "gable end 1",
+          "gable end 2",
+          "fin",
+          "front label"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 3623,
+        "onlyWhole": 70,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "crushed from the side",
+      "variant": "quart",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 600,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 34,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "gable end 1",
+          "gable end 2",
+          "fin",
+          "front label"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 3130,
+        "onlyWhole": 39,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "crushed from the side",
+      "variant": "1 litre",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 600,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 34,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "gable end 1",
+          "gable end 2",
+          "fin",
+          "front label"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 2991,
+        "onlyWhole": 44,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "crushed from the side",
+      "variant": "half pint",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 600,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 34,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "gable end 1",
+          "gable end 2",
+          "fin",
+          "front label"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 5160,
+        "onlyWhole": 189,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "flattened",
+      "variant": "half gallon",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 600,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 38,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "gable end 2",
+          "gable end 1",
+          "fin",
+          "front label"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 3623,
+        "onlyWhole": 70,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "flattened",
+      "variant": "quart",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 600,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 38,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "gable end 2",
+          "gable end 1",
+          "fin",
+          "front label"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 3130,
+        "onlyWhole": 39,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "flattened",
+      "variant": "1 litre",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 600,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 38,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "gable end 2",
+          "gable end 1",
+          "fin",
+          "front label"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 2991,
+        "onlyWhole": 44,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "flattened",
+      "variant": "half pint",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 600,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 38,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "gable end 2",
+          "gable end 1",
+          "fin",
+          "front label"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 5160,
+        "onlyWhole": 189,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "torn",
+      "variant": "half gallon",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 600,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 66,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "gable end 1",
+          "gable end 2",
+          "fin",
+          "front label"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 3469,
+        "onlyWhole": 224,
+        "onlyDamaged": 3389,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": false
+    },
+    {
+      "damage": "torn",
+      "variant": "quart",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 600,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 66,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "gable end 1",
+          "gable end 2",
+          "fin",
+          "front label"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 3004,
+        "onlyWhole": 165,
+        "onlyDamaged": 2968,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": false
+    },
+    {
+      "damage": "torn",
+      "variant": "1 litre",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 600,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 66,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "gable end 1",
+          "gable end 2",
+          "fin",
+          "front label"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 2877,
+        "onlyWhole": 158,
+        "onlyDamaged": 2804,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": false
+    },
+    {
+      "damage": "torn",
+      "variant": "half pint",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 600,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 66,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "gable end 1",
+          "gable end 2",
+          "fin",
+          "front label"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 4875,
+        "onlyWhole": 474,
+        "onlyDamaged": 4620,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": false
+    }
+  ],
+  "ranges": {
+    "tested": 32,
+    "broken": 4,
+    "examples": [
+      {
+        "picks": {
+          "width": 57,
+          "height": 68.39999999999999,
+          "roof height": 22.8,
+          "fin height": 5.7,
+          "cap diameter": 22.8
+        },
+        "problems": [
+          "the screw cap stands taller than the fin"
+        ]
+      },
+      {
+        "picks": {
+          "width": 100,
+          "height": 120,
+          "roof height": 40,
+          "fin height": 10,
+          "cap diameter": 40
+        },
+        "problems": [
+          "the screw cap stands taller than the fin"
+        ]
+      },
+      {
+        "picks": {
+          "width": 57,
+          "height": 199.5,
+          "roof height": 22.8,
+          "fin height": 5.7,
+          "cap diameter": 22.8
+        },
+        "problems": [
+          "the screw cap stands taller than the fin"
+        ]
+      },
+      {
+        "picks": {
+          "width": 100,
+          "height": 350,
+          "roof height": 40,
+          "fin height": 10,
+          "cap diameter": 40
+        },
+        "problems": [
+          "the screw cap stands taller than the fin"
+        ]
+      }
+    ]
+  },
+  "views": {
+    "sheet": {
+      "models": 8
+    },
+    "sheetDamaged": {
+      "models": 4
+    },
+    "ends": {
+      "models": 10
+    },
+    "near": {
+      "pixelsTall": 420.7,
+      "distance": 0.6,
+      "judgedAt": 0.6
+    },
+    "far": {
+      "pixelsTall": 25.2,
+      "distance": 10,
+      "judgedAt": 0.6
+    }
+  },
+  "errors": []
+}
