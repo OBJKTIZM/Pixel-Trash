@@ -195,7 +195,8 @@ function panelHtml(spec, { facts, from }, probe) {
   for (const [name, def] of Object.entries(worked.defs)) {
     const label = upper(name), value = worked.sizes[name];
     const range = def.ratio == null ? rangeOf(def, worked.sizes) : null;
-    if (range && range.every(end => typeof end === 'number') && value != null) {
+    // A range with no width (the European range's height, 1.0 to 1.0) can't move: it shows as a fixed size
+    if (range && range.every(end => typeof end === 'number') && range[1] > range[0] && value != null) {
       sliders.push(sliderHtml(name, label, value, range[0], range[1], worked.standard[name], { off: !live }));
     } else if (def.ratio != null) {
       rest.push(`<dt data-size-row="${escapeHtml(name)}">${escapeHtml(label)}</dt><dd data-size-row="${escapeHtml(name)}" data-share-of="${escapeHtml(name)}">${shareText(def, worked.sizes[name])}</dd>`);

@@ -53,11 +53,11 @@ function mark() {
     const element = viewer.outlineDot(point.id);
     if (!element) continue;
     const found = known?.object === state.object ? known.points.get(point.id) : null;
-    const ranged = found ? found.sizes.filter(size => size.range) : [];
+    const ranged = found ? found.sizes.filter(size => movable(size) && lineWay(found, size.move)) : [];   // as a drag would use them
     const free = ranged.length || found?.curveMoves;
     element.classList.toggle('held', !!found && !free);
     element.classList.toggle('waiting', !found);
-    element.dataset.title = `${upper(point.id)}${found ? ' · ' + (free ? [...ranged.slice(0, 2).map(size => size.size), ...(found.curveMoves ? ['curve'] : [])].join(', ') : found.sizes[0] ? `follows ${found.sizes[0].of || found.sizes[0].size}` : 'fixed') : ''}`;
+    element.dataset.title = `${upper(point.id)}${found ? ' · ' + (free ? [...ranged.slice(0, 2).map(size => size.size), ...(found.curveMoves ? ['curve'] : [])].join(', ') : follower(found) ? `follows ${follower(found).of || follower(found).size}` : 'fixed') : ''}`;
   }
 }
 
@@ -78,6 +78,12 @@ function screenStep(point, metres) {
   return { x: to.x - from.x, y: to.y - from.y };
 }
 
+// The share a held point follows, if any: a size with no range of its own, moved by its parent
+const follower = found => found.sizes.find(size => !size.range && lineWay(found, size.move));
+
+// A size a drag can change: one with a range that has room (a range of 1.0 to 1.0 has none)
+const movable = size => size.range && size.range[1] > size.range[0];
+
 // Whether a size's move suits the point: a row line goes only up and down, a column line only side to side
 function lineWay(point, [x, y, z]) {
   if (point.kind === 'row') return Math.abs(y) >= Math.max(Math.abs(x), Math.abs(z));
@@ -93,7 +99,7 @@ function moversOf(point) {
   const all = [
     // A panel box's row line moves up and down only, and its column line (a side by side's line between its
     // doors) side to side only: the box's depth carries its front face, not the line
-    ...(point.curveMoves ? [] : point.sizes).filter(size => size.range && values[size.size] != null && lineWay(point, size.move)).map(size => ({
+    ...(point.curveMoves ? [] : point.sizes).filter(size => movable(size) && values[size.size] != null && lineWay(point, size.move)).map(size => ({
       kind: 'size', name: size.size, range: size.range, start: values[size.size], step: .5,
       screen: screenStep(point, size.move.map(value => value / 1000)),
     })),
