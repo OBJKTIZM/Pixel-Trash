@@ -1,6 +1,6 @@
 # Probe: Office chair, first round
 
-- **Spec:** `library/docs/specs/office-chair.md`, status "draft 0.3, 2026-12-07", format 7 (the first round was on draft 0.2; see "Quick check on draft 0.3" at the end).
+- **Spec:** `library/docs/specs/office-chair.md`, status "draft 0.4, 2026-12-07", format 7 (the first round was on draft 0.2; see the quick checks on drafts 0.3 and 0.4 at the end).
 - **Spec commit:** none yet, the spec is new and not committed. Repo at `253aa54`. The shared lists and the map's part 5 changes it relies on (twin-wheel caster, foam and vinyl, a recipe borrowing another's steps for whole named pieces) are also in the working tree, not committed. The probe built from them as they stand. The probe tools were committed (cdddf5f).
 - **Why:** the first probe of a new spec. It is a tube frame whose two cushions borrow the panel box's steps 1 and 2 as whole pieces (map part 5). It is also the first build of the shared twin-wheel caster and of foam and vinyl.
 - **Built:** 3 variants (task chair, high-back executive, mesh back) × lowered, raised and tilted back (9 models); 24 pick builds; "bent" and "snapped" on all 3. Each whole model at every step of its ladder. In `extra-shots.mjs`: side views of every variant and state, a low close view, a view from above, the range corners counted by kind (the executive's own ranges included), and every variant × arms × base combination counted. Probed 2026-12-07.
@@ -253,3 +253,56 @@ Checked the spec manager's fixes on `library/docs/specs/office-chair.md`, status
 | 4 | The column passes the lift + 30 mm by only 3 mm at the tightest corner (seat height 380, seat thickness 100, lift 127). A taller mechanism or caster would break it | Spec (Open), to watch |
 | 5 | The twin caster's stem size and the hood's clearance past the wheels (guess 9) | Shared lists (Caster row) or tube frame defaults |
 | 6 | A torn tab's end (snapped with loop arms) taking the broken-edge spot, as the spine's stub does | Spec (Goes together) |
+
+## Quick check on draft 0.4 (2026-12-07)
+
+Checked the spec manager's fixes on `library/docs/specs/office-chair.md`, status "draft 0.4, 2026-12-07", spec not committed yet. The shared lists, builder notes and tube frame recipe it relies on are in the working tree too, not committed. Repo at `1c97930`, the probe tools as committed (1c97930). Only what the draft changed was rebuilt: the loop arm's tab, the bent arm, the bent spine's direction, the broken ends and the twin caster. The build still sets `group.userData.pivot = "ground"` and `slides`. `extra-shots.mjs` adds close shots of the executive's tab, with the pad left out and magnified four times (`loop-arm-tab-close-x4.png`, `loop-arm-tab-above-x4.png`). It also measures the fixes into `extra.json` ("fixes").
+
+    office-chair: 9 models, range ends broken 0 of 36, triangles pass 9, 6 damaged, 24 pick builds (triangles pass 24), ranges broken 0 of 262144, named parts pass 39 of 39, outline points pass 9 of 9, 26 points, 26 dragged, triangle steps pass 9 of 9, 1000 to 1496 in 9 steps (7 in range), slides pass 33 of 33, errors 0
+
+| Fix | Holds? | What was measured or seen |
+|---|---|---|
+| The loop arm's tab: in until it meets the back shell's side, then back 40 mm flat along the middle of that side, bolted there | partly | The path is now set, and the tab reads as a bracket on the back's side (`loop-arm-tab-close-x4.png`). Its inner face lies on the side's plane: 260.5 mm out on the executive, 222.7 on the task chair and mesh back. But it can't do what the words say. The shell's own side is only 12 mm across, narrower than the 35 mm tab, so the probe reads it as the back's whole side (guess 28). The back round takes the front half of that side: on the executive (90 mm thick, round 45) the 40 mm run starts about 17 mm clear of the rounded edge and only lies flat over its last 4 mm. It ends about 29 mm in front of the shell. On the task chair with loop arms it lies flat for its last 10 mm and ends about 12 mm in front of the shell. On the mesh back it runs 9 mm past the frame's back. On the executive the back is as wide as the seat, so the step in is only 5 mm, shorter than the bar is thick. It is built as a 45° joggle; elsewhere the step is straight in |
+| Where a bent loop arm kinks | holds | Halfway up the +X front upright, 30°, outward. The arm's back end swings out 87 mm past the seat's side (arm out to 347.8 mm, seat 260.5). The pad's inner edge is at 311.9 mm, outside the seat, and its underside is 139 mm over the seat's top. The tab goes with the arm; the back stays. From the hero angle it reads as a broken arm sticking out, no longer a drooping one (`hero-high-back-executive-bent.png`) |
+| How a bent spine splits between sideways and back | holds | Toward halfway between +X and the back (−Z). The back's top edge moves 202 mm toward +X and 181 back, 42° from +X; the lean takes the last 3°. It hangs askew and reads as broken from the front (`hero-task-chair-bent.png`) |
+| Where a loop arm starts: a sixth of the seat depth back from its front | holds | Already built there (old guess 12b, now settled). No change |
+| The twin caster's stem and hood clearance | partly | The stem is now 11 mm across. The hood is 2 mm clear of the wheels at each side, and its flats are 2 mm clear of the wheels' corners above (`caster-side.png`, `caster-close.png`). But that puts the hood's top, where the leg's tip sits, at 54.2 mm, about 1.08 diameters, not the shared lists' "about 1.2". A thicker hood would meet both but costs about 80 triangles. The stem stands a trail ahead of the hood's top, where the hood slopes down, so about 5 mm of it shows between the hood and the leg. It isn't wholly hidden (the same was true on draft 0.3) |
+| Broken ends on the broken-edge spot | holds | The snapped spine's 30 mm stub, both arms' ends where the tabs tore out (snapped with loop arms), and the bent arm's torn tab all end on the broken-edge spot. Damaged layout passes on all 6; no new texels |
+| Triangles: every variant × arms × base under 1,500 | holds | 63 builds counted, and the base picks change nothing. Loop arms: task chair 1,420 (was 1,436), executive 1,420, mesh back 1,440 (was 1,472). Highest anywhere 1,440, so 60 to spare. Bent 1,332 / 1,436 / 1,352; snapped 1,138 / 1,202 / 1,138. The tab's sharp turns cost no more than draft 0.3's tab. Curved turns would add 64 triangles to the executive and can't fit its 5 mm step |
+| The slides check and the lift margin | holds | Slides pass 33 of 33, range ends 36 of 36, corners 0 of 262,144 broken. With the caster's top lower, the column grows 5.8 mm. Spare past lift + 30 mm: task chair 85.8 (was 80), executive 66.8 (was 61), tightest corner (seat height 380, seat thickness 100, lift 127) 8.8 mm (was 3) |
+
+### Guesses
+
+**Settled by the draft:**
+- 9: the stem (11 mm) and the hood's clearance (2 mm), though see guess 27
+- 11: the knob's front flush with the mechanism's
+- 12b: where a loop arm starts
+- 17a: a corner point takes its square corner's texture spot (builder notes, Shared spots)
+- 21: the bent spine's direction, and the 30 mm stub
+- 24: the tab's path, replaced by guess 28 for what the words leave open
+- 25: where and which way a bent loop arm kinks
+- 26: the leg's level run counted from where its bend ends
+
+**Still open:** 14, 17 (the rest of the layout), 18, 20, 23 (the upholstery as one material). On guess 20, the tube frame's Bend row now reads "or a flat bar's own thickness". It doesn't say whether that is once or twice the thickness; the probe keeps twice.
+
+**New:**
+
+| # | What the spec doesn't say | The guess |
+|---|---|---|
+| 27 | Where the hood's 2 mm is measured, and what that does to its top | The hood is one thin face, a half round in four pieces, its flats 2 mm clear of the wheels' corners; its top, a corner, is where the leg sits: 54.2 mm |
+| 28 | Which "side" the tab meets, and how it steps in | The back's whole side, cushion and shell; the 40 mm run level, like the run before it; the tab a bracket with sharp turns, its step straight in, or a 45° joggle where the step is shorter than the bar is thick (the executive's 5 mm) |
+
+### What still fails
+
+- **Nothing in the checks.** Two words in the spec and shared lists don't fit together: the tab can't lie flat on "the back shell's side" (12 mm across, and the back round takes the front half of the back's side). And the caster can't be both 2 mm clear above and about 1.2 diameters tall with a thin hood.
+
+### What the spec could add
+
+| # | What | Goes to |
+|---|---|---|
+| 1 | The tab bolts to the back's side (cushion and shell), not the shell's 12 mm side. Its 40 mm run sits on the flat part behind the back round, which means the level run going back to there, not "just past the back's front". Or the tab runs on the shell's back face | Spec (arms line) |
+| 2 | On the executive, whose back is as wide as the seat, the tab steps in only 5 mm: say it joggles, or keep the back a little narrower than the seat | Spec (arms line or variant) |
+| 3 | The twin caster's height: a thin hood 2 mm clear tops out at about 1.08 diameters, not 1.2. Give the hood a thickness, or drop the height to about 1.1 | Shared lists (Caster row) |
+| 4 | The stem stands a trail ahead of the hood's top, so about 5 mm shows: say whether that's fine, or where the stem sits | Shared lists (Caster row) |
+| 5 | The column's spare length at the tightest corner is now 8.8 mm, not 3, since the caster's top is lower | Spec (Open), to update |
+| 6 | Whether a flat bar bends round once or twice its own thickness | Tube frame recipe (Bend row) |

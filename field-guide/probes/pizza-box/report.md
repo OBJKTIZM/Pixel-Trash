@@ -1,6 +1,6 @@
 # Probe: Pizza box, first round
 
-- **Spec:** `library/docs/specs/pizza-box.md`, status "draft 0.3, 2026-12-07", format 7 (the first round was on draft 0.2; see "Quick check on draft 0.3" at the end).
+- **Spec:** `library/docs/specs/pizza-box.md`, status "draft 0.4, 2026-12-07", format 7 (the first round was on draft 0.2; see the quick checks on drafts 0.3 and 0.4 at the end). The sagged shots the earlier rounds cite were removed with sagged; they are in the history at 1c97930.
 - **Spec commit:** none yet, the spec is new and not committed. Repo at `253aa54`. The probe built from the working tree as it stands, with the folded sheet recipe's mailer steps marked *(proposed)*. The probe tools were committed (cdddf5f).
 - **Why:** the first probe of the pizza box. It is the folded sheet recipe's second object and its first mailer style: a lid on a hinge, with a tuck flap and side flaps. The mailer steps are new, so this round also tests whether they are enough to build from.
 - **Built:** 6 variants × 3 states (shut, lid open at lid angle, unfolded flat): 18 models. "Flattened", "torn" and "sagged" on all 6. Each whole model at every step of its ladder. In `extra-shots.mjs`: the lid at 45° and 180°, the open box from the side, the 10 inch box at 0.6 m, the open box and the step-down box at 2 m, the notch from the front as built and printed, brown board with black print, and the flat sheet from the front. Probed 2026-12-07.
@@ -173,3 +173,39 @@ Summary: `pizza-box: 18 models, range ends broken 0 of 10, triangles pass 18 (16
 | 5 | Torn: "up to 0.4 of the height" gives no lowest depth | Give a range, like 0.1 to 0.4 of the height | Pizza box spec, Goes together |
 | 6 | No rule gives a cut's number of sides | Say a cut takes the small round parts' count, or its own | Builder notes |
 | 7 | The 10 inch shut box now comes in at 82, under the small floor of 100 | Nothing to add: the spec's Exceptions already cover a flat box under its floor | (none) |
+
+## Quick check on draft 0.4 (2026-12-07)
+
+Checked what draft 0.4 changed: sagged dropped, the tuck flap's length, the dark behind the notch run two boards deeper, the recipe's "a cut that is round takes 12 sides", the fold taking up two boards, and torn's strip from 0.1 of the height. Spec status "draft 0.4, 2026-12-07", spec not committed yet. Repo at `c66c9af`. The probe tools as committed (1c97930).
+
+Summary: `pizza-box: 18 models, range ends broken 0 of 10, triangles pass 18 (16 under), 12 damaged, 0 pick builds (triangles pass 0), ranges broken 0 of 32, named parts pass 30 of 30, outline points none (recipe), triangle steps pass 18 of 18, 82 to 82 in 1 steps (0 in range, 1 under), errors 0`
+
+| Fix | Holds? | Measured or seen |
+|---|---|---|
+| Sagged dropped from the spec | Yes | Removed from the build's damages, with its code and its three shots. 12 damaged models now (flattened and torn on all 6), all keeping the texture layout. Named parts 30 of 30, with the same parts as before. |
+| Tuck flap "along the lid's front edge, the inside length long" | Yes | Now measured on every model: 356 on the 14 inch, 254 on the 10 inch, 432 on the 17 by 12 inch. Each equals its length size. Guess 20 is settled. |
+| The dark behind the notch, "in the notch's shape run two boards deeper" | Yes | Now measured on every model: read from the texture down the flap's middle, it reaches 31.5 mm (half the 51 mm height plus two 3 mm boards). That's 6 mm past the notch's bottom. At 2 m from the hero angle the notch still reads shut as a dark half circle (`near-notch-hero.png`). From above (`notch-above.png`, `notch-above-turned.png`, `near-notch-above.png`) there is no white sliver. Straight down, the lid hides the notch. Turned, the notch shows its corrugated cut edges and the dark behind. The flap lies right against the front wall's inner layer, so the eye never sees past the notch's own edge. The extra two boards are a safe margin, not something any view needs. Guess 21 is settled. |
+| Folded sheet recipe: "a cut that is round takes 12 sides" | Yes | The notch is half of a 12-sided circle, 6 pieces, with its flats on the notch's size: 51.0 at the flats on every model. Guess 6 is settled, reading 12 as the whole circle's count. |
+| Folded sheet recipe: the fold takes up the two boards, so the flaps join the lid's edge on the sheet | Yes | That is how it was built. The lid stays 368 × 365 and each flap hangs two boards in. Guess 19 is settled. |
+| Torn: a ragged strip "0.1 to 0.4 of the height deep" | Yes | On the 14 inch the strip now runs 5.1 to 19.2 mm deep (the range is 5.1 to 20.4). It looks as before: a thin ragged ledge along the back wall's top, the inside showing (`hero-14-inch-torn.png`). |
+
+Triangles are unchanged: shut 82, open and flat 224, flattened 404, torn 254.
+
+**Guesses.**
+- **Settled and dropped:** 6 (recipe step 5), 19 (recipe, mailer), 20 and 21 (the spec's fixed details), and 22 (gone with sagged).
+- **Changed:**
+  - 12: only flattened's lid is split now, 6 by 6, for its creases.
+  - 13: only the strip's 12 ragged steps are still a guess.
+- **New:** none.
+
+**Still fails, or is weak**
+- Every shut box is under its floor (82), and so are the open and flat medium boxes (224). This is expected: the spec's Exceptions cover a box of flat panels.
+- At 180° the lid leaves a one-board slit at the hinge (round 0.3). It wasn't rechecked; nothing in this draft touches it.
+
+### What the spec could add
+
+| # | What the probe met | Suggestion | Goes to |
+|---|---|---|---|
+| 1 | "A cut that is round takes 12 sides" leaves a half circle to read as 6 or 12 | Say a part circle takes its share, so a half circle takes 6 | Folded sheet recipe, step 5 |
+| 2 | The recipe says the dark runs "a little past the cut's edge" (every edge), and the spec says "two boards deeper" (only down). With the flap tight behind the wall, neither margin shows. | Pick one wording. Either is safe. | Folded sheet recipe, step 5, or pizza box spec |
+| 3 | Torn's 12 ragged steps are still the probe's own | Give a count, or let the broken-edge rule set it | Builder notes, or folded sheet recipe step 7 |

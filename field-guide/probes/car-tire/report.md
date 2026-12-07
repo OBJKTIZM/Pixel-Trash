@@ -1,6 +1,6 @@
 # Probe: Car tire, first round
 
-- **Spec:** `library/docs/specs/car-tire.md`, status "draft 0.3, 2026-12-07", format 7 (the first round was on draft 0.2; see "Quick check on draft 0.3" at the end).
+- **Spec:** `library/docs/specs/car-tire.md`, status "draft 0.4, 2026-12-07", format 7 (the first round was on draft 0.2; see "Quick check on draft 0.3" and "Quick check on draft 0.4" at the end).
 - **Spec commit:** none yet, the spec is new and not committed. Repo at `253aa54`. The shared lists, map and template it reads also have changes in the working tree that aren't committed; the probe built from them as they stand. The probe tools were committed (cdddf5f).
 - **Why:** the first probe of a new spec. It builds the spun profile closed into a ring (`top: hole through the middle`, proposed), lying flat. It also tests five things new to the rules: variants with their own anchor and range, the `sides: 24` exception, tread in the normal map, molded lettering as relief, and the new Burned damage. The owner asked: are 24 sides needed?
 - **Built:**
@@ -187,3 +187,38 @@ Rebuilt on draft 0.3 (spec not committed yet), repo at `499a09b`, with the probe
 | 4 | Highway ribs have no pitch | Give one, perhaps 30 mm | spec |
 | 5 | The mirrored lower strip puts the lower size code at −X | Accept it, or say so | spec |
 | 6 | Burned's bead wires and lumps sit on the material named "rubber" | Say a burned tire's main material is the steel's, or accept it | spec |
+
+## Quick check on draft 0.4 (2026-12-07)
+
+Rebuilt on draft 0.4 (spec not committed yet), repo at `1c97930`, with the probe tools as committed (1c97930). Changed only what the draft changed: where the lettering and the whitewall sit, and burned's material. Then the lettering from the hero angle at 2 m and 1 m, the bias ply with whitewall and white lettering, and both sidewalls.
+
+`car-tire: 5 models, range ends broken 0 of 10, triangles pass 5, 10 damaged, 3 pick builds (triangles pass 3), ranges broken 0 of 32, named parts pass 18 of 18, outline points pass 5 of 5, 12 points, 12 dragged, triangle steps pass 5 of 5, 336 to 1248 in 7 steps (7 in range), errors 0`
+
+| Fix | Holds? | Measured or seen |
+|---|---|---|
+| Lettering from 0.25 to 0.55 of the sidewall | Yes | From the hero angle the brand at the back reads whole and upright at 2 m and at 1 m. Its tops are no longer cut (`lettering-hero.png`, `lettering-hero-1m.png`). The upper sidewall is highest at the bulge, 0.5 out, then slopes down 10 to 14° toward the shoulder (`extra.json`, `upperSidewall`). That is under the hero angle's 30°, so the letters' tops past the bulge stay in sight. At 1 m on the passenger they sit just inside the tire's back edge. |
+| Whitewall from 0.6 to 0.9, clear of the lettering | Yes | White letters now sit on black between the hole and the white band, and never on white. On the bias ply the gap between the band and the letters is 0.05 of the sidewall, about 8 mm. At the back, from the hero angle, it shrinks to about 1 px at 2 m, but the letters stay whole and readable. The bias ply with whitewall and white lettering reads as both at 2 m and 1 m. Black letters show only faintly, as relief (`lettering-hero-black-1m.png`). The whitewall now reads strongly at the front, as a wide white ring next to the tread. |
+| Builder notes: shared mirrored spots (the lower sidewall) | Yes | Unchanged from draft 0.3. Seen from below and behind, the lower brand reads upright and not mirrored (`sidewalls-below.png`). The lower size code lands at −X, as the notes now say off-center print does. The spec accepts it. |
+| Builder notes: broken ends on the spot for broken edges (torn) | Yes | Already built so. The strip's free end, its torn underside and edges, the casing under it, and the torn end wall at +X all take the spot for broken edges: 276 texels there, no new texel (`hero-passenger-torn.png`). |
+| Torn: which end stays on | Yes | The spec now says it stays on at its front end and peels from its +X end. That is how the probe built it. |
+| Highway ribs' pitch | Yes | About 30 mm in the spec. The probe already used 30. |
+| The lower size code at −X | Yes | Accepted in the spec. Nothing to change. |
+| Burned's remains take the steel's material | Yes | The burned build's materials are now "steel" (the bead wires and the charred lumps) and "steel mesh" (the belt). The look is unchanged by eye (`damage-2m.png`, `burned-1m.png`). |
+
+**Guesses settled:**
+- 7: which end of the torn strip stays on, and how its free end lies, are now in the spec.
+- 15: highway ribs' pitch, about 30 mm.
+- 11 now covers only the whole tire: burned's remains take the steel's material by the spec.
+
+**New guesses:** none. The steel's sheen when burned (a little metallic, mostly rough) falls under guess 19, the burned steel's colors.
+
+**What still fails:** nothing. One thing reads weakly: at the back, from the hero angle at 2 m, the gap between white letters and the whitewall is about 1 px.
+
+**What the spec could add:**
+
+| # | What the probe met | Suggestion | Goes to |
+|---|---|---|---|
+| 1 | The draft puts the white band near the tread and the lettering near the hole. From general knowledge, not the probe's pages (so only a prompt to check): on most real whitewalls the white band sits nearer the rim, and raised letters nearer the tread. The probe didn't read the reference page, so this needs a look at photos. | Check the two bands against a photo. If they are swapped, a white band near the hole keeps the letters on black only if the letters stay where the hero angle can see them. | spec (reference) |
+| 2 | The lettering runs to 0.55, just past the bulge at 0.5. The Shape prose says it "stays inside the bulge". It reads fine from the hero angle, because the far slope is only 10 to 14°. | Say 0.25 to 0.5, or keep 0.55 and drop "inside the bulge" | spec |
+
+**Tool suggestion:** the damaged models' results don't record their material names, so `extra-shots.mjs` checks burned's materials itself.

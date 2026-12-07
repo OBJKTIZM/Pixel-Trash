@@ -5,6 +5,8 @@
 // antialiased edge, and how far it swings. Also the tread picks, the whitewall and white lettering close up, and the damages at 2 m.
 // Quick check on draft 0.3: the hole at its flats at every side count, the lettering from the hero angle, both sidewalls (from
 // above and from below), and burned close up.
+// Quick check on draft 0.4: the lettering (now 0.25 to 0.55 out) from the hero angle at 2 m and 1 m, and the bias ply with the
+// whitewall (now 0.6 to 0.9) and white lettering together.
 // Run after run.mjs: node field-guide/probes/car-tire/extra-shots.mjs
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -126,8 +128,13 @@ try {
     { variant: "bias ply", switches: { whitewall: true }, tints: { lettering: "white" }, label: "bias ply, whitewall and white lettering, 2 m" },
   ], { w: 560, h: 380, distance: 2 });
   await montage("lettering-hero-1m", [
-    { variant: "passenger", tints: { lettering: "white" }, label: "passenger, white lettering, 1.2 m" },
-  ], { w: 1100, h: 700, distance: 1.2 });
+    { variant: "passenger", tints: { lettering: "white" }, label: "passenger, white lettering, 1 m" },
+    { variant: "bias ply", switches: { whitewall: true }, tints: { lettering: "white" }, label: "bias ply, whitewall and white lettering, 1 m" },
+  ], { w: 1000, h: 640, distance: 1 });
+  await montage("lettering-hero-black-1m", [
+    { variant: "passenger", label: "passenger, black lettering, 1 m" },
+    { variant: "bias ply", switches: { whitewall: true }, label: "bias ply, whitewall and black lettering, 1 m" },
+  ], { w: 1000, h: 640, distance: 1 });
   // Both sidewalls share one spot, the lower strip running the other way: seen from the back, above and below, so the brand
   // faces the camera on each side. White lettering alone, and a whitewall with black lettering.
   const both = [
@@ -142,6 +149,21 @@ try {
   await montage("burned-above-2m", [
     { variant: "passenger", damage: "burned", label: "burned, from above, 2 m" },
   ], { w: 560, h: 560, distance: 2, turn: 0, tilt: 70 });
+  // Draft 0.4: the upper sidewall's profile at the front column (x = 0), as a share of the way out from the hole to the tread, with
+  // its height and its slope down toward the tread. From the hero angle (30 degrees down) a back face past the bulge stays in
+  // sight while it slopes less than 30 degrees. Also burned's material names.
+  out.upperSidewall = await c.ev(`(() => {
+    const { spec, kit, P } = window.extra, rows = {};
+    for (const variant of ["passenger", "bias ply", "light truck", "space saver"]) {
+      const m = kit.build(spec, { variant }), body = m.group.getObjectByName("body"), pos = body.geometry.attributes.position;
+      const { R, rh, SW } = m.plan, pts = [];
+      for (let i = 0; i < pos.count; i++) { const x = pos.getX(i) * 1000, y = pos.getY(i) * 1000, z = pos.getZ(i) * 1000; if (Math.abs(x) < 0.01 && z > 0 && y > SW / 2) pts.push([z, y]); }
+      const uniq = [...new Map(pts.map(([r, y]) => [r.toFixed(2), [r, y]])).values()].sort((a, b) => a[0] - b[0]);
+      rows[variant] = uniq.map(([r, y], k) => { const nx = uniq[k + 1]; return { out: +((r - rh) / (R - rh)).toFixed(3), heightMm: +y.toFixed(1), slopeToNextDeg: nx ? +(Math.atan2(y - nx[1], nx[0] - r) * 180 / Math.PI).toFixed(1) : null }; });
+    }
+    return rows;
+  })()`);
+  out.burnedMaterials = await c.ev(`(() => { const { spec, kit, P } = window.extra, m = kit.build(spec, { variant: "passenger", damage: "burned" }); return { returned: m.material, meshes: P.materials(m.group).map((x) => x.name) }; })()`);
   writeFileSync(join(dir, "extra.json"), JSON.stringify(out, null, 2) + "\n");
   console.log(JSON.stringify(out, null, 1));
   if (c.errors.length) console.log("errors:", c.errors);

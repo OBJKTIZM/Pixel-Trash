@@ -63,6 +63,9 @@ function specWords(variant) {
     if (k === "front") String(v).split("(").slice(0, -1).forEach((seg) => put(seg.split(")").pop().split(/\b(?:over|beside|under|above|and|both)\b|[,;]/).pop().trim().replace(/^(?:two|three|four)\s+/, ""), "layout"));
     if (k === "boxes") (String(v).match(/[a-z]+ box\b/g) || []).forEach((b) => put(b, "layout"));
   }
+  // A piece a state makes is named for what it is (builder notes, "Naming and markers"), like a knotted bag's `knot`: a word of
+  // the state's own phrase.
+  for (const st of r.states) for (const w of String(st).toLowerCase().match(/[a-z]{3,}/g) || []) put(w, "state");
   r.switches.forEach((w) => put(w, "switch"));
   for (const k of Object.keys(facts.picks || {})) { put(k, "pick"); P.optionsOf(facts, k).forEach((o) => put(o, "pick option")); }
   // A size names a piece by its leading words (`wheel diameter` → wheel), or by its whole name: a must-have piece of the main
@@ -129,9 +132,11 @@ function partCheck(group, variant) {
   const words = specWords(variant), meshes = [];
   group.traverse((o) => { if (o.isMesh || o.userData.marker) meshes.push(o); });
   const unnamed = meshes.filter((m) => !m.userData.part).map((m) => m.name);
-  const howOf = (base) => words.get(base) ?? words.get(singular(base)) ?? [...words].find(([w]) => singular(w) === base || singular(w) === singular(base))?.[1] ?? null;
+  const strict = new Set(["main shape", "part", "layout", "state"]);
+  // A part phrase or layout line wins over a size or control that starts with the same word (`handle 1` is a handle, not "handle length").
+  const howOf = (base) => { const hits = [...words].filter(([w]) => w === base || w === singular(base) || singular(w) === base || singular(w) === singular(base)).map(([, how]) => how);
+    return hits.find((h) => strict.has(h)) ?? hits[0] ?? null; };
   const parts = [...new Set(meshes.map((m) => m.userData.part).filter(Boolean))].map((part) => ({ part, how: howOf(part.replace(/ \d+$/, "")) }));
-  const strict = new Set(["main shape", "part", "layout"]);
   return { parts: parts.map((x) => `${x.part}${x.how && !strict.has(x.how) ? ` (by its ${x.how})` : ""}`), unknown: parts.filter((x) => !x.how).map((x) => x.part),
     linkedOnly: parts.filter((x) => x.how && !strict.has(x.how)).map((x) => `${x.part}: ${x.how}`), unnamed, pass: !unnamed.length && parts.every((x) => x.how) };
 }

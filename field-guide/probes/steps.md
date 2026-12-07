@@ -252,3 +252,20 @@ What changed in the ladders:
 1. **How many pieces a small round takes as built**, like the pallet's notch corners, isn't said anywhere.
 2. **A closure that follows its object's sides can pass 100.** The drum's two bungs, as closures, are 96 at 16 sides and 120 at 20, the count the drum's probe recommends.
 3. **Neither the tire nor the drum reads round at 16 sides at 2 m:** the tire keeps its 24 by exception, and the drum's probe recommends 20.
+
+## Quick checks on the drum and bag (0.3) and wave 1 (0.4) (2026-12-07)
+
+| Probe | Down | As built | Up |
+|---|---|---|---|
+| Oil drum, 55 gallon (20 sides) | 420, 548, 676 | **712** | 872 |
+| Shopping bag, empty wad | 100, 118 | **122** | 160, 160 (no change), 164 |
+| Office chair, executive | 1064, 1168, 1304, 1384 | **1420** | 1580 *skipped*, 1588 *skipped*, 1580 *skipped*, 1432 |
+
+The other ladders are as in the last round.
+
+What changed:
+- **The drum at 20 sides** (`sides: 20`, the owner agreed) steps down 20, 16, 12, four sides at a time, like the tire.
+- **The bungs are small round parts,** no longer closures. Rule 3 now takes them from 12 to 6 sides at the first step down, where at 1 m they read as hex plugs, against must-have 3's "round cap".
+
+**What this round found for the rule:**
+1. **Rule 3 can drop a must-have round part below what reads round.** A small round part that is a must-have, or set into a face, may need to keep 12 (or stop at 8).

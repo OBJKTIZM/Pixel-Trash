@@ -1,6 +1,6 @@
 # Probe: Plastic shopping bag, first round
 
-- **Spec:** `library/docs/specs/plastic-shopping-bag.md`, status "draft 0.2, 2026-12-07", format 7.
+- **Spec:** `library/docs/specs/plastic-shopping-bag.md`, status "draft 0.3, 2026-12-07", format 7 (the first round was on draft 0.2; see "Quick check on draft 0.3" at the end).
 - **Spec commit:** none yet, the spec is new and not committed. Repo at `499a09b`. The shared lists, builder notes, map and template also have unsaved changes; the probe built from the working tree as it stands, with the soft lump recipe's new steps (handles, gusset, the fit rule, snagged, one closure) marked *(proposed)*. The probe tools were committed (cdddf5f), with changes in the working tree: fixed picks, holes at their flats, slides, a ground pivot, plural names like "notches", and switches a variant drops.
 - **Why:** the first probe of the plastic shopping bag. It is the soft lump recipe's third object and its first bag with handles in place of a neck. The handles, gusset, fit rule, snagged state and one-closure rule are new, so this round also tests whether they are enough to build from, and the builder notes' new lines on soft lump states and thin film.
 - **Built:** 2 variants × 4 states (filled, knotted, empty, snagged): 8 models. 20 pick builds (3 lumps and 2 handle options, each in all 4 states). Torn, snapped, shredded and melted on both variants. Each whole model at every step of its ladder. In `extra-shots.mjs`: full frames at 0.6 m (filled, empty, snagged), each state at 0.6 m, the mouth from above, the loops from the side (leaning in and standing), the snagged bag shredded and snapped, from above and from the side, the empty bag from low down, the lowest and highest steps, black film and blue film. Probed 2026-12-07.
@@ -132,3 +132,75 @@ Not tested: torn and melted on the empty and snagged bags; snapped on the knotte
 6. **Shot names** take the whole state phrase, so files run to 150 characters.
 
 The probe tools were committed (cdddf5f), with changes in the working tree: fixed picks, holes at their flats, slides, a ground pivot, plural names like "notches", and switches a variant drops.
+
+## Quick check on draft 0.3 (2026-12-07)
+
+Checked the spec manager's fixes on draft 0.3, 2026-12-07, spec not committed yet; spec read at `1c97930`, repo at `c66c9af`; the probe tools as committed (1c97930). Read again: the spec's prose, the soft lump recipe (handles, snagged, the empty wad, the gusset's texture halves), the builder notes (`knot` naming) and the shared lists' damage rows. No `-reference.md` file was read.
+
+`plastic-shopping-bag: 8 models, range ends broken 0 of 12, triangles pass 8, 8 damaged, 16 pick builds (triangles pass 16), ranges broken 0 of 64, named parts pass 32 of 32, outline points none (recipe), triangle steps pass 8 of 8, 126 to 304 in 6 steps (5 in range), errors 0`
+
+Every size measures within 1 mm on every whole model and pick. The filled height is 245.3 mm now (0.46). Draft 0.3 drops press out and leaning in: 16 pick builds, not 20. The named-parts check first failed `knot` 6 times (tool suggestion 1). The tools now take a word of a state's own phrase as a piece's name, as the builder notes say, and try part phrases before sizes, so the summary above, from the rerun, passes 32 of 32.
+
+| Fix | Holds? | What was measured or seen |
+|---|---|---|
+| Splayed or standing handles: the hole shows from the hero angle | partly | Each loop is now an arch across its side. Its roots run from the panel's edge one handle width in. It narrows from 73 to 24.3 mm at its top and rises 100.3 mm (0.72 of the handle length; the spec says about 0.75). Splayed, the **−X** loop's hole shows clearly (`near-full-filled.png`), but the +X loop reads as a flat flap. A loop tipped out by 45° has its hole facing up and *in*, toward the mouth, not out. From the hero angle the +X hole is seen almost edge-on (about 82° off the camera's line). Tipped to 70°, the +X hole starts to show (`near-full-splayed-70.png`, not the spec's). Standing: both loops are flaps from the front, holes only from the side. |
+| Snagged by the −X handle, half twist at the hold: reads as caught at 0.6 m | partly | Built as the spec says: −X handle, 20° lean, free loop splayed toward +X, upper half puffed to half the filled depth, lower half flat. It hangs 497 mm below the hold and reaches 400 mm toward +X. The crooked hang and the trailing loop read as hanging, more than in round 1 (`near-full-snagged-front.png`). The twist and the bend over the hold don't show: the cord is 9 mm across there. From the front the held handle is a wedge to a point (`snagged-hold.png`). From the side the free loop's hole shows (`near-full-snagged-side.png`). The open mouth doesn't read: the inside of empty white film is as bright as the outside. |
+| Empty bag as a wad: crumpled, footprint shrinks | yes | 213.3 × 194.7 mm, highest ridge 97.3 mm: the recipe's 2/5 × 2/3 of the flat sizes and a third of the flat width, exactly. It reads as a crumpled heap, not a sheet. The loop lies open with its hole up, so the T-shirt cut shows (`near-full-empty.png`, `empty-low.png`). The "few layers" show only as one big folded flap. |
+| Fit margin at the new 0.46 height | yes | The tightest corner is flat length 1.75, handle length 0.32, gusset 0.6. There, the filled height and half the filled depth leave 8.1 mm (flat width 203) to 12.2 mm (305) inside the flat body. Round 1 had 1.0 to 1.5 mm. The standard bag has 53.4 mm, the small bag 26.6. Ranges broken 0 of 64. |
+| Knotted `neck`, and `knot` naming | yes | The neck measures 104.8 mm on the standard bag (0.75 of the handle length) and 90.6 on the small bag. At the range ends: 83.8 and 125.7, each within 1 mm, and the ears always have room. The pinch sits at a third of the neck; the ears reach its top. The pieces are named `neck` (passes, by its size) and `knot` (the builder notes' new line). The named-parts check doesn't know that line, so `knot` fails 6 of 32 (tool suggestion 1). |
+| Damage by state, as Goes together lists | yes, built | Built on every state listed (the extras, `damage-by-state.json`). Triangles: knotted torn 205, shredded 204, melted 204 (each +44 knot); empty torn 122, snapped 114, shredded 122, melted 122; snagged torn 117, snapped 120, shredded 90. No new texels on any. Shredded keeps the lump and the floor on the filled and knotted bags; its slits show the dark contents and read well. Snapped on the snagged bag takes the free +X loop. Snapped on the wad takes the only loop that shows, so the T-shirt cut goes. Torn reads on the wad (dark gap below the loop's root) but only weakly on the white filled, knotted and snagged bags (a small sliver or flap). |
+| The recipe's handles, snagged, empty wad, gusset halves: which guesses they settle | — | See below |
+
+**Guesses settled:** 1 (the filled height ends at the rim), 7 (each gusseted half is half the film round), 9 (slump folds toward +X), 15 (leaning in: gone; splayed is about 45°), 6 (press out: the lump is dropped). **Narrowed:**
+- 4: the neck's length and the pinch at a third are given; the gather's rings stay a guess.
+- 5 and 19: the snagged bag's handle, lean, twist, puff and trailing loop are given. Left to guess: the ring shares, a 10 mm wire, the cord at 0.12 of the handle width, the half turn spread up the front leg, the front rim dropping a tenth of the body to open the mouth, and the free loop at 45°.
+- 10: the floor is an eighth below the rim; the extra 4% at the middle stays a guess.
+- 11: the ears reach the neck's top; the knot's size, the 25° lean and the ears' widths stay.
+- 14: paler over the body's upper half; that half starts at 0.56 to 0.66 of the way from the seal to the rim, with a soft edge.
+- 16: on the snagged bag the free +X handle snaps; on the filled bag the +X handle is still a guess.
+
+**Replaced:**
+- 12 (roots), by guess 26.
+- 17 (empty grid), by 28.
+- 18 (handles on the empty bag), by 29.
+- 21 (shredded), by 30.
+
+| # | What the spec didn't say | The guess |
+|---|---|---|
+| 26 | Where "the side's corner" is on a filled bag | The panel's edge, half the flat width along the rim from the front's middle. The root's inner edge is one handle width straight across from it. |
+| 27 | How the loop narrows | Evenly along each leg, to a third at the top |
+| 28 | The wad's shape | A heap of 5 rings and a peak a little toward −X, each point pushed in or out in turn for sharp creases, and one folded flap over the front left |
+| 29 | Where the loop pokes out of the wad | At the +X end, toward the front, roots tucked into the side a third of the handle length apart, lying open with its hole up; the other handle is inside |
+| 30 | Shredded that keeps the lump | Every third column of faces between the ground band and the rim's band splits into a slit, and two more faces open as holes, with the dark contents 0.94 of the way out behind them |
+| 31 | Damage on the wad | Torn: the +X end's two lowest bands, under the loop's root. Shredded: slits and a hole in the middle bands. The dark gap is the heap at 0.85. Melted: 0.42 of the height with a skirt, the loop lying out. Snapped: the loop gone, a stub of a fifth of the handle length at each root. |
+| 32 | Torn on the snagged bag | A flap of the front layer at the +X bottom corner, peeled out and down |
+
+**What still fails or reads weakly:**
+1. **The +X loop's hole doesn't show from the hero angle** when splayed 45°. The geometry rules it out: tipping a loop out turns its hole toward the mouth. Only the far (−X) loop shows its hole.
+2. **The snag's sign doesn't show at 0.6 m.** The twist and bend sit on a 9 mm cord. What reads is a bag hanging crooked from a point.
+3. **The snagged bag's open mouth doesn't read:** thin film is one face, drawn from both sides, so its inside is as bright as its outside.
+4. **Torn reads weakly on white film** where nothing dark shows behind the split (filled, knotted and snagged bags).
+5. **Snapped on the wad** removes the only loop that shows, so the T-shirt cut is lost.
+6. The pivot and front checks don't fit the hanging bag (as in round 1). The wad's loose loop moves the tool's pivot 46 mm off the wad's middle (tool suggestion 2).
+
+Not tested: looks, real models, tints beyond the first round's two shots (remade on this build).
+
+**What the spec could add**
+
+| # | What the probe met | Suggestion | Goes to |
+|---|---|---|---|
+| 1 | A loop tipped out 45° has its hole facing up and in; the +X hole is edge-on from the hero angle | Say the −X loop's hole is the one that shows, or tip the loops about 70° so both show | spec, Shape (Splayed) |
+| 2 | The twist and bend at the hold are too small to see at 0.6 m | Give the twisted part a size that shows (the handle's full width twisting below the hold), or say a scene's twig or wire shows the snag | spec, Shape (Snagged); soft lump recipe, Snagged |
+| 3 | An empty bag's open mouth looks closed, since its inside is as bright as its outside | Say whether the inside of an open, empty bag gets a darker shade (inside faces with a spot of their own) | builder notes, Thin film; soft lump recipe, Snagged |
+| 4 | Torn barely shows on white film with nothing dark behind | Give the split a size and gape, or say the gap shows a dark inside | spec, Goes together; shared lists, Torn |
+| 5 | Snapped on the wad can only take the loop that shows, losing the T-shirt cut | Say which loop snaps on the empty bag, or drop snapped there (shared lists: a damage only if it changes how the object reads) | spec, Goes together |
+| 6 | Where the side's corner is on a filled bag (guess 26) | Say the root starts at the front panel's edge, half the flat width from the middle | soft lump recipe, Handles |
+| 7 | "Folded over itself in a few layers" shows only as one flap | Say how many folds show and how (a fold edge standing out) | soft lump recipe, Empty |
+
+**Tool suggestions**
+1. **Named parts:** the builder notes now name a piece a state makes for what it is (`knot`). The check should accept it, for example by reading a state's phrase.
+2. **Pivot of a lying bag with a loose handle:** map part 3 keeps loose handles out of the outline, but `pivotBox` counts the wad's loop. That moves the pivot 46 mm on the standard bag and 40 mm on the small one.
+3. **Hanging states:** still pivot at the hold and trail toward +X; the pivot and front checks don't fit them (round 1, suggestion 1).
+4. **Range ends** build only the first state. The `neck` size only acts on the knotted bag, so its ends were checked in the extra shots.
+5. **Damage only on the first state:** the spec's Goes together now lists damage by state. The runner could build every state it lists, or `damages` could name its states. The extras did it here (`damage-by-state.json`).
+6. **Picks** are still built on the empty and snagged bags, where they don't apply: 8 of 16 pick builds repeat the bag as built.

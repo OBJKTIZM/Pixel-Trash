@@ -1,6 +1,6 @@
 # Probe: Wood pallet, first round
 
-- **Spec:** `library/docs/specs/wood-pallet.md`, status "draft 0.3, 2026-12-07", format 7 (the first round was on draft 0.2; see "Quick check on draft 0.3" at the end).
+- **Spec:** `library/docs/specs/wood-pallet.md`, status "draft 0.4, 2026-12-07", format 7 (the first round was on draft 0.2; see "Quick check on draft 0.3" and "Quick check on draft 0.4" at the end).
 - **Spec commit:** none yet, the spec is new and not committed. Repo at `253aa54`. The probe built from the working tree as it stands; the shared lists, map and template were also uncommitted in the working tree. The probe tools were committed (cdddf5f).
 - **Why:** the first probe of the wood pallet, and the first object on the new [boards](../../../library/docs/recipes/boards.md) recipe, which is proposed as a whole. The main test is whether that page is enough to build both pallets from.
 - **Built:** 2 variants (GMA 48 by 40 stringer pallet, EUR 1200 by 800 block pallet), one state each ("whole"), 4 pick builds (seven and five top boards; bare and painted), and snapped, cracked and burned on both (6 damaged). Each whole model at every step of its ladder. Probed 2026-12-07.
@@ -236,3 +236,45 @@ At 2 m both read: GMA 402 px tall, EUR 349 px. You can see the decks, the dark g
 | 7 | The EUR's bottom chamfer is a cut with no name, so it gets no marker; "7 mm at 45 degrees" was read as 7 mm along each side | Make it a fixed detail, worded like the corner chamfers ("along each side") | Spec |
 | 8 | Where nail heads sit across a board, and on which faces | Say it | Recipe |
 | 9 | What the color words look like | Give swatches | Shared lists |
+
+## Quick check on draft 0.4 (2026-12-07)
+
+Rebuilt on draft 0.4 (spec not committed yet), repo at `c66c9af`, with the probe tools as committed (1c97930). Checked: the notch radius's new cap and default, the EUR width at 800, the EUR's bottom chamfers as a fixed detail, the builder notes' rule 5 on small and hollow rounded corners, singular cut markers, the boards recipe's snapped on the lead board, and the burned cracks in the spec's prose. New shot: `notch-tight-gma-48-by-40.png` (the front stringer alone at the tightest range corner). Looked at again: `notch-{0,-2}-gma-48-by-40.png`, `near-2m-{gma-48-by-40,eur-1200-by-800}.png`, `hero-<variant>-{snapped,burned}.png`.
+
+`wood-pallet: 2 models, range ends broken 0 of 18, triangles pass 2 (1 under), 6 damaged, 4 pick builds (triangles pass 4), ranges broken 0 of 512, named parts pass 12 of 12, outline points none (recipe), triangle steps pass 2 of 2, 266 to 944 in 8 steps (7 in range, 1 under), errors 0`
+
+| Fix | Holds? | Measured or seen |
+|---|---|---|
+| Notch radius 0.5 to 0.75 times the depth, 0.75 by default | Holds | Read from the phrase, no longer the middle of a range. At the anchor: 26.03 mm (0.75 of 34.71), flat top 176.87, the same as before. At the tightest range corner (length 914, bottom middle 0.4, lead boards 152, stringers 121, notch depth 0.45) the flat top is now 28.52 mm at 0.75 (it was 1.3 mm at draft 0.3's top end of 1). Measured from the mesh. The shot shows two clear notches with flat tops and round corners. `fits()` now checks the flat top at the cap: 0 of 512 corners break. |
+| EUR width 800 mm | Holds | Measured 800.00 (was 800.4 from the 0.667 share) |
+| `bottom chamfers` as a fixed detail on the EUR | Holds | Built 7 mm along each side from its own phrase. Six markers, `bottom chamfer 1` to `6`, two on each bottom board at the middle of its chamfered edges, each naming its `bottom deck N`. Present on every damage. |
+| Builder notes' rule 5: a small rounded corner at three pieces; a hollow corner's fewer pieces sit outside the round | Holds | Settles guesses 17 and 19 as built. The spec's phrase also says "three straight pieces as built". Down: two pieces, one bevel, hard. Up: four. At step −2 the pieces sit outside the round, so the corner opens a little rather than filling in. The flat top's straight part grows from 28.52 to 44.77 mm at the tight corner, and the close-up shows the corner sharper but not filled. Triangle steps pass 2 of 2 with the texture layout kept. |
+| Singular cut markers (`notch 1`) | Holds | `notch 1` to `6`, `corner chamfer 1` to `4`, `bottom chamfer 1` to `6`. The parts check reads them (its `singular()` now turns "notches" into "notch"). Named parts pass 12 of 12. Printed details keep their phrase's words: `brand marks 1` to `6`. |
+| Snapped takes the lead board | Holds | The hero side's end top board, a lead board on both pallets, breaks at its middle support, and the part toward the hero is gone. GMA: the +X lead board, gone in front of the middle stringer. EUR: the front lead board, gone past the middle stringer board; its two far corner chamfer markers go with it (3 of 4 left). It reads plainly from the hero angle on both: a jagged stub, and the stringer or stringer board bare beyond it with its nail heads. Triangles: 448 (GMA) and 268 (EUR, was 272). The layout is kept. The recipe's Default and the spec's prose now agree. |
+| Burned boards crack as well as char (prose) | Partly | Built as guess 20: three cracks, printed only. On the GMA they read as thin pale splits on the charred boards. On the EUR they are faint at the hero angle and read as char more than cracks. Triangles unchanged: 988 and 556. |
+| Nail heads: where across, on which faces | No | The recipe's step 4 is unchanged; guess 4 stays |
+
+At 2 m both pallets still read: GMA 402 px tall, EUR 349 px. The EUR's three bottom boards show their chamfers end on. The other damages look as before. Cracked: 420 and 244, layout kept.
+
+**Guesses settled:** 17 (three pieces a corner, now in the spec and the builder notes), 18 (the radius, now "0.75 by default"), 19 (pieces outside the round going down, now rule 5). All three were built the same way.
+
+**Guesses still open:** 4 (nail heads across the board, and on which faces), 5 (which side the GMA stamp's width counts from), 13's remainder (the EUR's bottom boards are drawn end on, so they only char), 16 (what the color words look like).
+
+**New guess:**
+- 20: "a few cracks along the grain in the charred part" is three. They sit on the three top boards still standing with the longest charred run (heat over 0.35 along the board's middle line). Each crack runs 0.8 of that run from its hottest end. Each is printed as an ash-gray edge round a black split, so it shows on char.
+
+**What still fails:**
+- The EUR is under the range (244). The spec expects it ("a pallet is boxes").
+- The burned EUR's cracks barely show at the hero angle. A crack on black char needs either a lighter edge or a normal-map groove to read.
+
+Not tested: one or two snapped boards (built one), a snapped stringer or block (the prose names it, but the recipe has no numbers for it).
+
+### What the spec could add
+
+| # | What the probe met | Suggestion | Goes to |
+|---|---|---|---|
+| 1 | Burned cracks: how many, how long, and how they read on char | Give them numbers in the Burned Default (like "three, along the charred run"), and say whether a crack shows in the normal map | Recipe |
+| 2 | Where nail heads sit across a board, and on which faces | Say it (built: spread across the width; on the top deck's tops and the bottom deck's undersides) | Recipe |
+| 3 | Printed repeated details keep their phrase's words (`brand marks 1`), while rows and cuts go singular | Say whether a printed detail goes singular too (`brand mark 1`) | Builder notes |
+| 4 | A snapped stringer or block, and "one or two" snapped boards | Give a Default for each, or drop them from the prose | Recipe or spec |
+| 5 | What the color words look like | Give swatches | Shared lists |

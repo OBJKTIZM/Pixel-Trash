@@ -1,8 +1,8 @@
 {
   "spec": "library/docs/specs/office-chair.md",
-  "status": "draft 0.3, 2026-12-07",
+  "status": "draft 0.4, 2026-12-07",
   "read": "2026-12-07",
-  "head": "499a09b",
+  "head": "1c97930",
   "specCommit": "",
   "specSaved": false,
   "sharedSaved": {
@@ -123,7 +123,7 @@
   "facts": {
     "format": 7,
     "name": "Office chair",
-    "status": "draft 0.3, 2026-12-07",
+    "status": "draft 0.4, 2026-12-07",
     "reference": "office-chair-reference.md",
     "also called": [
       "desk chair",
@@ -315,7 +315,7 @@
         }
       },
       "loose parts": [
-        "caster, the shared caster, twin wheel, hard plastic, under each leg's tip, its stem in the leg's socket half a tip's width in from the end; each wheel a quarter of its diameter wide, the two touching, under a hood that is half a round over both, open below; on a still model each trails as if last pushed toward the front",
+        "caster, the shared caster, twin wheel, hard plastic, under each leg's tip, its 11 mm stem hidden in the leg's socket half a tip's width in from the end; each wheel a quarter of its diameter wide, the two touching, under a hood that is half a round over both, open below, 2 mm clear of the wheels at each side and above; on a still model each trails as if last pushed toward the front",
         "arm, one each side, by the arms pick, as the arms line says; a t-arm's pad 250 mm long, 75 wide and 25 thick, a loop arm's level run padded the same width and thickness"
       ],
       "fixed details": [
@@ -324,15 +324,15 @@
         "column cover, a plastic sleeve 1.4 columns across over the column, from the hub up to where the lowered column meets the mechanism",
         "mechanism, a flat steel box under the seat's middle, about half the seat depth long, 0.45 of the seat width across and 60 mm tall",
         "lift lever, a flat bar paddle, level, from the mechanism's side on the sitter's right (-X) out to just past the seat's edge, at the mechanism's middle height, an eighth of the seat depth forward of its middle",
-        "tilt knob, the shared knob at 65 mm, hanging under the mechanism's front, its axis upright"
+        "tilt knob, the shared knob at 65 mm, hanging under the mechanism's front, its axis upright, its front flush with the mechanism's"
       ],
       "layout": {
-        "base": "five legs 72 degrees apart, one pointing straight back; each a channel, open side down, the same on every base pick, swept from the hub's top out and down, then level over its caster socket for its last 1.2 tip widths, narrowing to 0.8 of the leg width at the tip; the hub a round boss 2.4 leg widths across at the middle, from level with the tips' undersides up to the hub height",
+        "base": "five legs 72 degrees apart, one pointing straight back; each a channel, open side down, the same on every base pick, swept from the hub's top out and down, then level over its caster socket for its last 1.2 tip widths, counted from where its bend ends, narrowing to 0.8 of the leg width at the tip; the hub a round boss 2.4 leg widths across at the middle, from level with the tips' undersides up to the hub height",
         "column": "upright from the hub's bottom, through the hub, to the mechanism's underside, as long as the seat height leaves; raised, its bare steel tube slides up and shows above the cover by the lift, still at least 30 mm inside the cover and hub",
         "seat": "the seat cushion on its shell, flat on the mechanism, its middle over the column; a plain padded slab borrowing the panel box's steps 1 and 2, box and edge rounds, by the seat round; its top and the back's front take the top half of the texture sheet",
         "spine": "a flat bar twice the tube wide, from the mechanism's back under the seat to just behind its back edge, bending up behind the back to its middle, bolted to the back shell",
         "back": "the back cushion on its shell on the spine, its lowest point the back gap above the seat, leaning back by the back lean, centered on the seat, never wider than it; a plain padded slab borrowing the panel box's steps 1 and 2 like the seat, by the back round",
-        "arms": "t-arms, a flat bar post bolted under the seat shell 60 mm in from each side at the seat's middle front to back, out just past the seat's side, then up to its pad at the arm height, the pad centered over the post, clear of the back, which is never wider than the seat; loop arms, a flat bar each side from under the seat's front third 60 mm in from its side, out and up just outside the seat to the arm height, then level back to just past the back's front, where a tab bends in to bolt it to the back shell's side",
+        "arms": "t-arms, a flat bar post bolted under the seat shell 60 mm in from each side at the seat's middle front to back, out just past the seat's side, then up to its pad at the arm height, the pad centered over the post, clear of the back, which is never wider than the seat; loop arms, a flat bar each side from under the seat 60 mm in from its side and a sixth of the seat depth back from its front, out and up just outside the seat to the arm height, then level back to just past the back's front, where it carries on as a tab, in until it meets the back shell's side, then back 40 mm flat along the middle of that side, bolted there; on the mesh back, the frame's side",
         "tilting": "the seat, back, spine, arms and the mechanism with its lever and knob turn back together by the tilt, about a line across the top of the column; the base and column stay"
       }
     },

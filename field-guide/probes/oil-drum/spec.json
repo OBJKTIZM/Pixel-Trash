@@ -1,8 +1,8 @@
 {
   "spec": "library/docs/specs/oil-drum.md",
-  "status": "draft 0.2, 2026-12-07",
+  "status": "draft 0.3, 2026-12-07",
   "read": "2026-12-07",
-  "head": "499a09b",
+  "head": "1c97930",
   "specCommit": "",
   "specSaved": false,
   "sharedSaved": {
@@ -123,7 +123,7 @@
   "facts": {
     "format": 7,
     "name": "Oil drum",
-    "status": "draft 0.2, 2026-12-07",
+    "status": "draft 0.3, 2026-12-07",
     "reference": "oil-drum-reference.md",
     "also called": [
       "55 gallon drum",
@@ -235,7 +235,7 @@
       ],
       "fixed details": [
         "top chime, the rolled seam joining the top head to the body, its top a flat ring",
-        "bottom chime, the rolled seam joining the bottom head to the body, standing on the floor",
+        "bottom chime, the rolled seam joining the bottom head to the body, standing on the floor, its underside a flat ring",
         "top head, the flat end sunk inside the top chime by the head recess",
         "bottom head, the flat end set up inside the bottom chime by the head recess",
         "lower hoop, a rounded ridge round the body, its middle at the hoop rise",
@@ -258,6 +258,13 @@
         "lid below ring": {
           "anchor": 10
         },
+        "lever length": {
+          "anchor": 180,
+          "range": [
+            150,
+            220
+          ]
+        },
         "without": [
           "large bung",
           "small bung",
@@ -265,11 +272,11 @@
           "top chime"
         ],
         "loose parts": [
-          "lid, a flat steel disc over the curl, pressed with two low rings near its edge; off when opened",
-          "clamp ring, a channel round the lid's edge and the curl, its top at the height, its lever lying flat along the ring across the front; off with the lid"
+          "lid, a flat steel disc over the curl, seen only at its middle's height inside the ring's lip, its two pressed rings in the normal map at 0.86 and 0.93 of its radius; off when opened",
+          "clamp ring, a channel round the lid's edge and the curl, a flat step out at its bottom, its top at the height, its top lip reaching in to the body wall, its lever a flat bar bent to its face, about 25 mm tall and standing 10 mm off it, the lever's middle on the front at the ring's middle height; off with the lid"
         ],
         "fixed details": [
-          "curl, a rolled bead round the open top, standing out as far as a chime, its top 6 mm under the clamp ring's top; opened, it is the drum's top, with the inside wall one sheet in below it"
+          "curl, a rolled bead round the open top, as tall as a chime and standing out as far as one, its top 6 mm under the clamp ring's top; opened, it is the drum's top, with the inside wall one sheet in below it, 1 mm"
         ],
         "each variant": [
           "sealed",
@@ -279,7 +286,11 @@
       "30 gallon": {
         "diameter": 476,
         "height": {
-          "ratio": 1.574
+          "ratio": 1.574,
+          "range": [
+            1.5,
+            1.6
+          ]
         }
       }
     },
@@ -301,6 +312,8 @@
       "inside": "gray or red-brown"
     },
     "labels": true,
-    "exceptions": {}
+    "exceptions": {
+      "sides": 20
+    }
   }
 }

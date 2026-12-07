@@ -6022,9 +6022,9 @@
   "notOffered": [],
   "spec": {
     "file": "library/docs/specs/office-chair.md",
-    "status": "draft 0.3, 2026-12-07",
+    "status": "draft 0.4, 2026-12-07",
     "specCommit": "",
-    "head": "499a09b",
+    "head": "1c97930",
     "specSaved": false,
     "sharedSaved": {
       "library/docs/shared-lists.md": false,
@@ -7651,8 +7651,8 @@
         "problems": []
       },
       "outline": {
-        "points": 30,
-        "dragged": 30,
+        "points": 32,
+        "dragged": 32,
         "follows": 0,
         "fixed": [],
         "curves": [],
@@ -7685,12 +7685,14 @@
           "arm left bend 1: seat height, seat thickness, bar thickness (no range), seat width, seat depth, base diameter, leg width",
           "arm left bend 2: seat height, arm height, seat width, tube, bar thickness (no range), seat depth, base diameter, leg width",
           "arm left bend 3: back lean, arm height, back thickness, seat height, tube, bar thickness (no range), seat width, seat depth, seat thickness, base diameter, leg width",
-          "arm left end 2: back lean, arm height, seat height, tube, seat depth, back width, seat thickness, bar thickness (no range), base diameter, leg width",
+          "arm left bend 4: back lean, arm height, back thickness, seat height, back width, tube, bar thickness (no range), seat width, seat depth, seat thickness, base diameter, leg width",
+          "arm left end 2: back lean, arm height, back thickness, seat height, back width, tube, bar thickness (no range), seat width, seat depth, seat thickness, base diameter, leg width",
           "arm right end 1: seat height, seat thickness, seat width, bar thickness (no range), seat depth, base diameter, leg width",
           "arm right bend 1: seat height, seat thickness, bar thickness (no range), seat width, seat depth, base diameter, leg width",
           "arm right bend 2: seat height, arm height, seat width, tube, bar thickness (no range), seat depth, base diameter, leg width",
           "arm right bend 3: back lean, arm height, back thickness, seat height, tube, bar thickness (no range), seat width, seat depth, seat thickness, base diameter, leg width",
-          "arm right end 2: back lean, arm height, seat height, tube, seat depth, back width, seat thickness, bar thickness (no range), base diameter, leg width"
+          "arm right bend 4: back lean, arm height, back thickness, seat height, back width, tube, bar thickness (no range), seat width, seat depth, seat thickness, base diameter, leg width",
+          "arm right end 2: back lean, arm height, back thickness, seat height, back width, tube, bar thickness (no range), seat width, seat depth, seat thickness, base diameter, leg width"
         ],
         "pass": true
       },
@@ -7832,7 +7834,7 @@
             ],
             "rule": 2,
             "what": "each bend of the legs, spine and arms gets a ring each side of its middle",
-            "triangles": 1612,
+            "triangles": 1580,
             "inRange": false,
             "under": false,
             "over": true,
@@ -8124,8 +8126,8 @@
         "problems": []
       },
       "outline": {
-        "points": 30,
-        "dragged": 30,
+        "points": 32,
+        "dragged": 32,
         "follows": 0,
         "fixed": [],
         "curves": [],
@@ -8158,12 +8160,14 @@
           "arm left bend 1: seat height, lift, seat thickness, bar thickness (no range), seat width, seat depth, base diameter, leg width",
           "arm left bend 2: seat height, lift, arm height, seat width, tube, bar thickness (no range), seat depth, base diameter, leg width",
           "arm left bend 3: back lean, arm height, back thickness, seat height, lift, tube, bar thickness (no range), seat width, seat depth, seat thickness, base diameter, leg width",
-          "arm left end 2: back lean, arm height, seat height, lift, tube, seat depth, back width, seat thickness, bar thickness (no range), base diameter, leg width",
+          "arm left bend 4: back lean, arm height, back thickness, seat height, lift, back width, tube, bar thickness (no range), seat width, seat depth, seat thickness, base diameter, leg width",
+          "arm left end 2: back lean, arm height, back thickness, seat height, lift, back width, tube, bar thickness (no range), seat width, seat depth, seat thickness, base diameter, leg width",
           "arm right end 1: seat height, lift, seat thickness, seat width, bar thickness (no range), seat depth, base diameter, leg width",
           "arm right bend 1: seat height, lift, seat thickness, bar thickness (no range), seat width, seat depth, base diameter, leg width",
           "arm right bend 2: seat height, lift, arm height, seat width, tube, bar thickness (no range), seat depth, base diameter, leg width",
           "arm right bend 3: back lean, arm height, back thickness, seat height, lift, tube, bar thickness (no range), seat width, seat depth, seat thickness, base diameter, leg width",
-          "arm right end 2: back lean, arm height, seat height, lift, tube, seat depth, back width, seat thickness, bar thickness (no range), base diameter, leg width"
+          "arm right bend 4: back lean, arm height, back thickness, seat height, lift, back width, tube, bar thickness (no range), seat width, seat depth, seat thickness, base diameter, leg width",
+          "arm right end 2: back lean, arm height, back thickness, seat height, lift, back width, tube, bar thickness (no range), seat width, seat depth, seat thickness, base diameter, leg width"
         ],
         "pass": true
       },
@@ -8305,7 +8309,7 @@
             ],
             "rule": 2,
             "what": "each bend of the legs, spine and arms gets a ring each side of its middle",
-            "triangles": 1612,
+            "triangles": 1580,
             "inRange": false,
             "under": false,
             "over": true,
@@ -8597,8 +8601,8 @@
         "problems": []
       },
       "outline": {
-        "points": 30,
-        "dragged": 30,
+        "points": 32,
+        "dragged": 32,
         "follows": 0,
         "fixed": [],
         "curves": [],
@@ -8631,12 +8635,14 @@
           "arm left bend 1: tilt, seat height, seat thickness, bar thickness (no range), seat width, seat depth, base diameter, leg width",
           "arm left bend 2: tilt, arm height, seat height, seat width, bar thickness (no range), tube, seat depth, seat thickness, base diameter, leg width",
           "arm left bend 3: tilt, back lean, back thickness, arm height, seat height, tube, bar thickness (no range), seat depth, seat width, seat thickness, base diameter, leg width",
-          "arm left end 2: tilt, back lean, arm height, seat height, tube, back width, seat depth, seat thickness, bar thickness (no range), base diameter, leg width",
+          "arm left bend 4: tilt, back lean, back thickness, arm height, seat height, back width, tube, bar thickness (no range), seat width, seat depth, seat thickness, base diameter, leg width",
+          "arm left end 2: tilt, back lean, back thickness, arm height, seat height, back width, tube, bar thickness (no range), seat width, seat depth, seat thickness, base diameter, leg width",
           "arm right end 1: tilt, seat height, seat thickness, bar thickness (no range), seat width, seat depth, base diameter, leg width",
           "arm right bend 1: tilt, seat height, seat thickness, bar thickness (no range), seat width, seat depth, base diameter, leg width",
           "arm right bend 2: tilt, arm height, seat height, seat width, bar thickness (no range), tube, seat depth, seat thickness, base diameter, leg width",
           "arm right bend 3: tilt, back lean, back thickness, arm height, seat height, tube, bar thickness (no range), seat depth, seat width, seat thickness, base diameter, leg width",
-          "arm right end 2: tilt, back lean, arm height, seat height, tube, back width, seat depth, seat thickness, bar thickness (no range), base diameter, leg width"
+          "arm right bend 4: tilt, back lean, back thickness, arm height, seat height, back width, tube, bar thickness (no range), seat width, seat depth, seat thickness, base diameter, leg width",
+          "arm right end 2: tilt, back lean, back thickness, arm height, seat height, back width, tube, bar thickness (no range), seat width, seat depth, seat thickness, base diameter, leg width"
         ],
         "pass": true
       },
@@ -8778,7 +8784,7 @@
             ],
             "rule": 2,
             "what": "each bend of the legs, spine and arms gets a ring each side of its middle",
-            "triangles": 1612,
+            "triangles": 1580,
             "inRange": false,
             "under": false,
             "over": true,
@@ -10293,7 +10299,7 @@
         "both": 11525,
         "onlyWhole": 0,
         "onlyDamaged": 0,
-        "inBrokenSpot": 0
+        "inBrokenSpot": 60
       },
       "layoutPass": true
     },
@@ -10496,12 +10502,12 @@
       "models": 36
     },
     "near": {
-      "pixelsTall": 608.7,
+      "pixelsTall": 607.3,
       "distance": 2,
       "judgedAt": 2
     },
     "far": {
-      "pixelsTall": 121.2,
+      "pixelsTall": 121,
       "distance": 10,
       "judgedAt": 2
     }

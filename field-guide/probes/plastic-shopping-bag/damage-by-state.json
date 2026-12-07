@@ -1,0 +1,302 @@
+[
+ {
+  "variant": "standard bag",
+  "state": "knotted",
+  "damage": "torn",
+  "triangles": 205,
+  "closure": 44,
+  "notBuilt": null,
+  "layout": {
+   "both": 6557,
+   "onlyWhole": 1580,
+   "onlyDamaged": 0,
+   "inBrokenSpot": 480
+  }
+ },
+ {
+  "variant": "standard bag",
+  "state": "empty",
+  "damage": "torn",
+  "triangles": 122,
+  "closure": 0,
+  "notBuilt": null,
+  "layout": {
+   "both": 5518,
+   "onlyWhole": 2619,
+   "onlyDamaged": 0,
+   "inBrokenSpot": 77
+  }
+ },
+ {
+  "variant": "standard bag",
+  "state": "snagged",
+  "damage": "torn",
+  "triangles": 117,
+  "closure": 0,
+  "notBuilt": null,
+  "layout": {
+   "both": 6821,
+   "onlyWhole": 1316,
+   "onlyDamaged": 0,
+   "inBrokenSpot": 0
+  }
+ },
+ {
+  "variant": "standard bag",
+  "state": "empty",
+  "damage": "snapped",
+  "triangles": 114,
+  "closure": 0,
+  "notBuilt": null,
+  "layout": {
+   "both": 5578,
+   "onlyWhole": 2559,
+   "onlyDamaged": 0,
+   "inBrokenSpot": 0
+  }
+ },
+ {
+  "variant": "standard bag",
+  "state": "snagged",
+  "damage": "snapped",
+  "triangles": 120,
+  "closure": 0,
+  "notBuilt": null,
+  "layout": {
+   "both": 6880,
+   "onlyWhole": 1257,
+   "onlyDamaged": 0,
+   "inBrokenSpot": 0
+  }
+ },
+ {
+  "variant": "standard bag",
+  "state": "knotted",
+  "damage": "shredded",
+  "triangles": 204,
+  "closure": 44,
+  "notBuilt": null,
+  "layout": {
+   "both": 6066,
+   "onlyWhole": 2071,
+   "onlyDamaged": 0,
+   "inBrokenSpot": 84
+  }
+ },
+ {
+  "variant": "standard bag",
+  "state": "empty",
+  "damage": "shredded",
+  "triangles": 122,
+  "closure": 0,
+  "notBuilt": null,
+  "layout": {
+   "both": 5072,
+   "onlyWhole": 3065,
+   "onlyDamaged": 0,
+   "inBrokenSpot": 84
+  }
+ },
+ {
+  "variant": "standard bag",
+  "state": "snagged",
+  "damage": "shredded",
+  "triangles": 90,
+  "closure": 0,
+  "notBuilt": null,
+  "layout": {
+   "both": 4936,
+   "onlyWhole": 3201,
+   "onlyDamaged": 0,
+   "inBrokenSpot": 0
+  }
+ },
+ {
+  "variant": "standard bag",
+  "state": "knotted",
+  "damage": "melted",
+  "triangles": 204,
+  "closure": 44,
+  "notBuilt": null,
+  "layout": {
+   "both": 6782,
+   "onlyWhole": 1355,
+   "onlyDamaged": 0,
+   "inBrokenSpot": 0
+  }
+ },
+ {
+  "variant": "standard bag",
+  "state": "empty",
+  "damage": "melted",
+  "triangles": 122,
+  "closure": 0,
+  "notBuilt": null,
+  "layout": {
+   "both": 5918,
+   "onlyWhole": 2219,
+   "onlyDamaged": 0,
+   "inBrokenSpot": 0
+  }
+ },
+ {
+  "variant": "small bag",
+  "state": "knotted",
+  "damage": "torn",
+  "triangles": 205,
+  "closure": 44,
+  "notBuilt": null,
+  "layout": {
+   "both": 6695,
+   "onlyWhole": 1762,
+   "onlyDamaged": 0,
+   "inBrokenSpot": 480
+  }
+ },
+ {
+  "variant": "small bag",
+  "state": "empty",
+  "damage": "torn",
+  "triangles": 122,
+  "closure": 0,
+  "notBuilt": null,
+  "layout": {
+   "both": 5667,
+   "onlyWhole": 2790,
+   "onlyDamaged": 0,
+   "inBrokenSpot": 77
+  }
+ },
+ {
+  "variant": "small bag",
+  "state": "snagged",
+  "damage": "torn",
+  "triangles": 117,
+  "closure": 0,
+  "notBuilt": null,
+  "layout": {
+   "both": 7133,
+   "onlyWhole": 1324,
+   "onlyDamaged": 0,
+   "inBrokenSpot": 0
+  }
+ },
+ {
+  "variant": "small bag",
+  "state": "empty",
+  "damage": "snapped",
+  "triangles": 114,
+  "closure": 0,
+  "notBuilt": null,
+  "layout": {
+   "both": 5626,
+   "onlyWhole": 2831,
+   "onlyDamaged": 0,
+   "inBrokenSpot": 0
+  }
+ },
+ {
+  "variant": "small bag",
+  "state": "snagged",
+  "damage": "snapped",
+  "triangles": 120,
+  "closure": 0,
+  "notBuilt": null,
+  "layout": {
+   "both": 7200,
+   "onlyWhole": 1257,
+   "onlyDamaged": 0,
+   "inBrokenSpot": 0
+  }
+ },
+ {
+  "variant": "small bag",
+  "state": "knotted",
+  "damage": "shredded",
+  "triangles": 204,
+  "closure": 44,
+  "notBuilt": null,
+  "layout": {
+   "both": 6192,
+   "onlyWhole": 2265,
+   "onlyDamaged": 0,
+   "inBrokenSpot": 94
+  }
+ },
+ {
+  "variant": "small bag",
+  "state": "empty",
+  "damage": "shredded",
+  "triangles": 122,
+  "closure": 0,
+  "notBuilt": null,
+  "layout": {
+   "both": 5266,
+   "onlyWhole": 3191,
+   "onlyDamaged": 0,
+   "inBrokenSpot": 84
+  }
+ },
+ {
+  "variant": "small bag",
+  "state": "snagged",
+  "damage": "shredded",
+  "triangles": 90,
+  "closure": 0,
+  "notBuilt": null,
+  "layout": {
+   "both": 5255,
+   "onlyWhole": 3202,
+   "onlyDamaged": 0,
+   "inBrokenSpot": 0
+  }
+ },
+ {
+  "variant": "small bag",
+  "state": "knotted",
+  "damage": "melted",
+  "triangles": 204,
+  "closure": 44,
+  "notBuilt": null,
+  "layout": {
+   "both": 6902,
+   "onlyWhole": 1555,
+   "onlyDamaged": 0,
+   "inBrokenSpot": 0
+  }
+ },
+ {
+  "variant": "small bag",
+  "state": "empty",
+  "damage": "melted",
+  "triangles": 122,
+  "closure": 0,
+  "notBuilt": null,
+  "layout": {
+   "both": 6086,
+   "onlyWhole": 2371,
+   "onlyDamaged": 0,
+   "inBrokenSpot": 0
+  }
+ },
+ {
+  "variant": "standard bag",
+  "state": "knotted",
+  "neckEnd": "low",
+  "want": 83.8,
+  "got": 83.8,
+  "triangles": 204,
+  "closure": 44,
+  "problems": []
+ },
+ {
+  "variant": "standard bag",
+  "state": "knotted",
+  "neckEnd": "high",
+  "want": 125.7,
+  "got": 125.7,
+  "triangles": 204,
+  "closure": 44,
+  "problems": []
+ }
+]

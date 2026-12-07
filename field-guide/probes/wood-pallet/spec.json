@@ -1,8 +1,8 @@
 {
   "spec": "library/docs/specs/wood-pallet.md",
-  "status": "draft 0.3, 2026-12-07",
+  "status": "draft 0.4, 2026-12-07",
   "read": "2026-12-07",
-  "head": "499a09b",
+  "head": "1c97930",
   "specCommit": "",
   "specSaved": false,
   "sharedSaved": {
@@ -119,7 +119,7 @@
   "facts": {
     "format": 7,
     "name": "Wood pallet",
-    "status": "draft 0.3, 2026-12-07",
+    "status": "draft 0.4, 2026-12-07",
     "reference": "wood-pallet-reference.md",
     "also called": [
       "pallet",
@@ -233,7 +233,7 @@
       },
       "loose parts": [],
       "fixed details": [
-        "notches, two cut up into the bottom edge of every stringer, each centered over the opening between a bottom lead board and the middle bottom boards, 12 mm shorter than that opening along the bottom edge; its top flat, its two top corners rounded to a radius of 0.5 to 1 times the notch depth"
+        "notches, two cut up into the bottom edge of every stringer, each centered over the opening between a bottom lead board and the middle bottom boards, 12 mm shorter than that opening along the bottom edge; its top flat, its two top corners rounded to a radius of 0.5 to 0.75 times the notch depth, 0.75 by default, each corner three straight pieces as built"
       ],
       "layout": {
         "stringers": "three on edge along the length, one under each end of the deck boards with its outer face flush with them, and one down the middle",
@@ -246,9 +246,7 @@
       "eur 1200 by 800": {
         "era": "about 1961 to now",
         "length": 1200,
-        "width": {
-          "ratio": 0.667
-        },
+        "width": 800,
         "board thickness": 22,
         "board width": 100,
         "lead board width": 145,
@@ -271,10 +269,11 @@
           "blocks": "nine, in three rows of three along the length, a row under each long edge and one down the middle, a block at each end of a row and one at its middle, flush with the outside; every block a lead board width along the length, the edge rows' a board width across, the middle row's a lead board width",
           "stringers": "three stringer boards across the width, as thick as the deck boards, lead board wide and laid flat, one on each line of three blocks across, flush with the outside",
           "top deck": "five boards along the length on the stringer boards, flush with the ends; lead boards at both long edges and down the middle, board-width boards between, spread evenly",
-          "bottom deck": "three boards along the length under the block rows, flush with the outside; board-width boards under the edge rows, a lead board under the middle row; each bottom board's two top edges chamfered along its length, 7 mm at 45 degrees"
+          "bottom deck": "three boards along the length under the block rows, flush with the outside; board-width boards under the edge rows, a lead board under the middle row"
         },
         "fixed details": [
           "corner chamfers, each corner of the top deck cut off at 45 degrees, 17 mm along each side",
+          "bottom chamfers, both top edges of each bottom board cut off along its length at 45 degrees, 7 mm along each side",
           "brand marks, burned into the outer face of each block on the long sides, from 0.15 to 0.85 of the face's width and 0.25 to 0.75 of its height; an oval brand on each corner block, a stamped code on the middle one"
         ]
       }

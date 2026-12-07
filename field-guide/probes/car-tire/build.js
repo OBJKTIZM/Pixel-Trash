@@ -1,4 +1,4 @@
-// Probe: car tire, first round and the quick check on draft 0.3. Builds every variant, both damages and every pick from spec.json, and measures them back.
+// Probe: car tire, first round and the quick checks on drafts 0.3 and 0.4. Builds every variant, both damages and every pick from spec.json, and measures them back.
 // Built only from the spec, the shared lists, the builder notes, the map (parts 5 and 6), the spun profile recipe page and the
 // template. Each "guess N" is explained in the report. A variant's differences are read from resolve(): its sizes, picks and
 // `without`. Never from its name.
@@ -176,7 +176,7 @@ function buildModel(spec, { variant, damage = null, sizes = {}, picks = {}, swit
 
     // ---- The tread band, and torn (the spec's Goes together): a strip about a quarter of the way round, starting at the front
     // and running toward +X, peeled off the casing, with the casing's cords printed where it was. The spec: the strip is about
-    // one and a half tread depths thick. guess 7: it stays fixed at the front.
+    // one and a half tread depths thick. The spec (draft 0.4, was guess 7): it stays on at its front end, peeled from its +X end.
     const t = 1.5 * p.TD, j0 = sides / 2, j1 = sides / 2 + Math.round(sides / 4);
     const treadProf = [ring.teL, ring.teU];
     add("tread", spinCols(treadProf, sides, UV.tread, [0, 1], torn ? [[0, j0], [j1, sides]] : all), "outside");
@@ -207,8 +207,10 @@ function buildModel(spec, { variant, damage = null, sizes = {}, picks = {}, swit
   const look = { p, tint, damage, texSize };
   const { color, normal } = textures(look);
   // guess 11: one rubber material for the whole tire (the steel is inside: the beads' wire and the belt are never seen whole).
-  // Burned's bead wires and lumps keep it too, the steel only blackened in the texture.
-  const mat = new THREE.MeshStandardMaterial({ map: color.texture, normalMap: normal, roughness: 0.88, metalness: 0, side: THREE.DoubleSide, name: "rubber" });
+  // The spec (draft 0.4): burned's remains, the bead wires and the lumps on them, take the steel's material, blackened in the
+  // texture, and the belt its own see-through one.
+  const mainMaterial = burned ? "steel" : "rubber";
+  const mat = new THREE.MeshStandardMaterial({ map: color.texture, normalMap: normal, roughness: burned ? 0.8 : 0.88, metalness: burned ? 0.3 : 0, side: THREE.DoubleSide, name: mainMaterial });
   // Burned: the belt is wire mesh, a see-through panel, so it takes its own material on the same texture (the shared lists: glass
   // and see-through panels take their own material). One flat face, seen from both sides (the tube frame's panels).
   const meshMat = burned ? new THREE.MeshStandardMaterial({ map: color.texture, roughness: 0.75, metalness: 0.3, alphaTest: 0.5, side: THREE.DoubleSide, name: "steel mesh" }) : null;
@@ -233,15 +235,16 @@ function buildModel(spec, { variant, damage = null, sizes = {}, picks = {}, swit
   // the whitewall, when its switch is on. Both print over the body, which burned takes away.
   const midOut = (f) => rh + (R - rh) * f;
   const yOnUpper = (rr) => { const prof = upperBody; for (let i = 0; i < prof.length - 1; i++) { const [a, b] = [prof[i], prof[i + 1]]; if ((rr - a[0]) * (rr - b[0]) <= 0 && a[0] !== b[0]) return a[1] + ((b[1] - a[1]) * (rr - a[0])) / (b[0] - a[0]); } return SW; };
-  if (!burned) group.add(marker("sidewall lettering", [0, mm(yOnUpper(midOut(0.5))), -mm(midOut(0.5))], "body"));
-  if (p.whitewall && !burned) group.add(marker("whitewall", [0, mm(yOnUpper(midOut(0.6))), mm(midOut(0.6))], "body"));
+  if (!burned) group.add(marker("sidewall lettering", [0, mm(yOnUpper(midOut(0.4))), -mm(midOut(0.4))], "body"));
+  if (p.whitewall && !burned) group.add(marker("whitewall", [0, mm(yOnUpper(midOut(0.75))), mm(midOut(0.75))], "body"));
 
-  return { group, canvas: color.canvas, texSize, named: [], sides, material: "rubber", sizes: { ...p.s }, frontUV: [0.5, (UV.tread[1] + UV.tread[3]) / 2], frontMesh: "tread", plan: p, tint, treadDepth: p.TD };
+  return { group, canvas: color.canvas, texSize, named: [], sides, material: mainMaterial, sizes: { ...p.s }, frontUV: [0.5, (UV.tread[1] + UV.tread[3]) / 2], frontMesh: "tread", plan: p, tint, treadDepth: p.TD };
 }
 
-// The torn strip: a quarter of the tread band, the tread depth thick, fixed at the front and peeled off toward +X. guess 7: it
-// leaves along the tread's own direction, curls a little away from the tire, sinks to the ground and twists to lie flat, as a
-// loose strip of rubber would on a tire lying flat. Its outer face keeps its own place on the tread's spot.
+// The torn strip: a quarter of the tread band, one and a half tread depths thick, on at the front and peeled off toward +X. The
+// spec (draft 0.4, was guess 7): its free end leaves along the tread's direction, curls a little outward and lies twisted on the
+// ground. Its outer face keeps its own place on the tread's spot; its torn faces and free end take the spot for broken edges
+// (builder notes: a torn tab's end included).
 function strip(p, sides, j0, j1, t) {
   const { R, TW, ring } = p, L = (R * Math.PI * 2 * (j1 - j0)) / sides, k = 0.3 / L, n = 8, lowEdge = ring.teL[1];
   const rows = [];
@@ -381,6 +384,7 @@ const shade = (hex, f) => "#" + [1, 3, 5].map((i) => Math.min(255, Math.round(pa
 // code's steps, 5 mm and 5 percent.
 const sizeCode = (p) => `${Math.round(p.SW / 5) * 5}/${Math.round(((p.OD - p.HD) / 2 / p.SW) * 20) * 5}R${Math.round(p.HD / 25.4)}`;
 
+const LETTERS = [0.25, 0.55];   // the spec (draft 0.4): the lettering's band, as a share of the way out from the hole to the tread
 const HMAX = 16;   // mm of height across the height map's 0 to 255
 const cache = new Map();
 function textures(look) {
@@ -404,8 +408,8 @@ function paint(ctx, n, p, tint, damage, h) {
   const rubber = tint.tire, groove = shade(tint.tire, 0.4), letters = tint.lettering;
   const gray = (mmUp) => { const v = Math.round((mmUp / HMAX) * 255); return `rgb(${v},${v},${v})`; };
   const fill = (rect, color, bleed = 0.008) => { ctx.fillStyle = color; ctx.fillRect(rect[0] * n, (rect[1] - bleed) * n, (rect[2] - rect[0]) * n, (rect[3] - rect[1] + 2 * bleed) * n); };
-  // The spec (draft 0.3): each tread pick has its own pitch. All season about 30 mm; all terrain 45 to 60 mm, built at the middle,
-  // 52.5. guess 15: highway ribs' zigzag, whose pitch the spec doesn't give, keeps 30 mm. Rounded to a whole count round.
+  // The spec: each tread pick has its own pitch. All season about 30 mm; highway ribs' zigzag about 30 mm (draft 0.4, was guess
+  // 15); all terrain 45 to 60 mm, built at the middle, 52.5. Rounded to a whole count round.
   const PITCH = { "all season": 30, "highway ribs": 30, "all terrain": 52.5 };
   const C = Math.PI * p.OD, count = Math.max(1, Math.round(C / (PITCH[p.tread] ?? 30))), pitch = C / count;
   ctx.fillStyle = h ? gray(8) : rubber; ctx.fillRect(0, 0, n, n);
@@ -443,14 +447,15 @@ function paint(ctx, n, p, tint, damage, h) {
     for (let i = 0; i <= count; i++) { const u = (i * pitch) / C; ctx.fillStyle = low; ctx.fillRect(Us(u - 6 / C), Vs(1), Us(u + 6 / C) - Us(u - 6 / C), Vs(0.875) - Vs(1)); }
     if (h) band(0.875, 1, gray(8 - p.TD / 2));
   }
-  if (p.whitewall && !h) band(0.4, 0.8, COLOR.white);   // the spec's switch: a white band from 0.4 to 0.8 of the way out
-  // The lettering (the spec, draft 0.3): molded 1 mm proud from 0.3 to 0.7 of the way out, the letters' tops toward the tread;
+  if (p.whitewall && !h) band(0.6, 0.9, COLOR.white);   // the spec's switch (draft 0.4): a white band from 0.6 to 0.9 of the way out
+  // The lettering (the spec, draft 0.4): molded 1 mm proud from 0.25 to 0.55 of the way out, inside the bulge and clear of the
+  // whitewall, the letters' tops toward the tread;
   // the brand 70 degrees round centered on the back (u 0), the size code 40 degrees round a quarter turn from it toward +X
   // (u 0.75). guess 5, what is left of it: the brand reads "PROBE TIRE".
   const word = (text, uMid, degrees) => {
-    const hPx = Vs(0.3) - Vs(0.7), wPx = (degrees / 360) * (Us(1) - Us(0));
+    const hPx = Vs(LETTERS[0]) - Vs(LETTERS[1]), wPx = (degrees / 360) * (Us(1) - Us(0));
     for (const shift of [0, -1, 1]) {
-      ctx.save(); ctx.translate(Us(uMid + shift), (Vs(0.3) + Vs(0.7)) / 2); ctx.rotate(Math.PI);
+      ctx.save(); ctx.translate(Us(uMid + shift), (Vs(LETTERS[0]) + Vs(LETTERS[1])) / 2); ctx.rotate(Math.PI);
       ctx.font = `700 ${hPx * 1.3}px sans-serif`;
       const w = ctx.measureText(text).width;
       ctx.scale(wPx / w, -1); ctx.textAlign = "center"; ctx.textBaseline = "middle";

@@ -8,12 +8,7 @@
         "end": "low",
         "value": 470,
         "problems": [],
-        "triangles": 512,
-        "closure": {
-          "triangles": 96,
-          "top": 100,
-          "pass": true
-        },
+        "triangles": 712,
         "trianglesPass": true
       },
       {
@@ -21,12 +16,7 @@
         "end": "high",
         "value": 610,
         "problems": [],
-        "triangles": 512,
-        "closure": {
-          "triangles": 96,
-          "top": 100,
-          "pass": true
-        },
+        "triangles": 712,
         "trianglesPass": true
       },
       {
@@ -34,12 +24,7 @@
         "end": "low",
         "value": 833,
         "problems": [],
-        "triangles": 512,
-        "closure": {
-          "triangles": 96,
-          "top": 100,
-          "pass": true
-        },
+        "triangles": 712,
         "trianglesPass": true
       },
       {
@@ -47,12 +32,7 @@
         "end": "high",
         "value": 952,
         "problems": [],
-        "triangles": 512,
-        "closure": {
-          "triangles": 96,
-          "top": 100,
-          "pass": true
-        },
+        "triangles": 712,
         "trianglesPass": true
       },
       {
@@ -60,12 +40,7 @@
         "end": "low",
         "value": 6,
         "problems": [],
-        "triangles": 512,
-        "closure": {
-          "triangles": 96,
-          "top": 100,
-          "pass": true
-        },
+        "triangles": 712,
         "trianglesPass": true
       },
       {
@@ -73,12 +48,7 @@
         "end": "high",
         "value": 12,
         "problems": [],
-        "triangles": 512,
-        "closure": {
-          "triangles": 96,
-          "top": 100,
-          "pass": true
-        },
+        "triangles": 712,
         "trianglesPass": true
       },
       {
@@ -86,12 +56,7 @@
         "end": "low",
         "value": 19,
         "problems": [],
-        "triangles": 512,
-        "closure": {
-          "triangles": 96,
-          "top": 100,
-          "pass": true
-        },
+        "triangles": 712,
         "trianglesPass": true
       },
       {
@@ -99,12 +64,7 @@
         "end": "high",
         "value": 38,
         "problems": [],
-        "triangles": 512,
-        "closure": {
-          "triangles": 96,
-          "top": 100,
-          "pass": true
-        },
+        "triangles": 712,
         "trianglesPass": true
       },
       {
@@ -112,12 +72,7 @@
         "end": "low",
         "value": 262.75,
         "problems": [],
-        "triangles": 512,
-        "closure": {
-          "triangles": 96,
-          "top": 100,
-          "pass": true
-        },
+        "triangles": 712,
         "trianglesPass": true
       },
       {
@@ -125,12 +80,7 @@
         "end": "high",
         "value": 315.3,
         "problems": [],
-        "triangles": 512,
-        "closure": {
-          "triangles": 96,
-          "top": 100,
-          "pass": true
-        },
+        "triangles": 712,
         "trianglesPass": true
       },
       {
@@ -138,12 +88,7 @@
         "end": "low",
         "value": 4.4,
         "problems": [],
-        "triangles": 512,
-        "closure": {
-          "triangles": 96,
-          "top": 100,
-          "pass": true
-        },
+        "triangles": 712,
         "trianglesPass": true
       },
       {
@@ -151,12 +96,7 @@
         "end": "high",
         "value": 8.8,
         "problems": [],
-        "triangles": 512,
-        "closure": {
-          "triangles": 96,
-          "top": 100,
-          "pass": true
-        },
+        "triangles": 712,
         "trianglesPass": true
       },
       {
@@ -164,12 +104,7 @@
         "end": "low",
         "value": 10,
         "problems": [],
-        "triangles": 512,
-        "closure": {
-          "triangles": 96,
-          "top": 100,
-          "pass": true
-        },
+        "triangles": 712,
         "trianglesPass": true
       },
       {
@@ -177,12 +112,7 @@
         "end": "high",
         "value": 16,
         "problems": [],
-        "triangles": 512,
-        "closure": {
-          "triangles": 96,
-          "top": 100,
-          "pass": true
-        },
+        "triangles": 712,
         "trianglesPass": true
       },
       {
@@ -190,12 +120,7 @@
         "end": "low",
         "value": 10,
         "problems": [],
-        "triangles": 512,
-        "closure": {
-          "triangles": 96,
-          "top": 100,
-          "pass": true
-        },
+        "triangles": 712,
         "trianglesPass": true
       },
       {
@@ -203,12 +128,7 @@
         "end": "high",
         "value": 22,
         "problems": [],
-        "triangles": 512,
-        "closure": {
-          "triangles": 96,
-          "top": 100,
-          "pass": true
-        },
+        "triangles": 712,
         "trianglesPass": true
       }
     ]
@@ -217,9 +137,9 @@
   "notOffered": [],
   "spec": {
     "file": "library/docs/specs/oil-drum.md",
-    "status": "draft 0.2, 2026-12-07",
+    "status": "draft 0.3, 2026-12-07",
     "specCommit": "",
-    "head": "499a09b",
+    "head": "1c97930",
     "specSaved": false,
     "sharedSaved": {
       "library/docs/shared-lists.md": false,
@@ -241,12 +161,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 512,
-      "closure": {
-        "triangles": 96,
-        "top": 100,
-        "pass": true
-      },
+      "triangles": 712,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -270,7 +185,7 @@
             "name": "diameter",
             "want": 595,
             "corners": 595,
-            "flats": 583.57,
+            "flats": 587.67,
             "passCorners": true,
             "passFlats": false
           },
@@ -332,15 +247,15 @@
       },
       "named": [],
       "parts": [
-        "bottom head 16",
-        "bottom chime 128",
-        "body 96",
-        "lower hoop 64",
-        "upper hoop 64",
-        "top chime 128",
-        "top head 16",
-        "large bung 48",
-        "small bung 48",
+        "bottom head 20",
+        "bottom chime 160",
+        "body 120",
+        "lower hoop 80",
+        "upper hoop 80",
+        "top chime 160",
+        "top head 20",
+        "large bung 36",
+        "small bung 36",
         "stencil 0"
       ],
       "namedParts": {
@@ -390,11 +305,47 @@
       "steps": {
         "steps": [
           {
-            "step": -1,
+            "step": -3,
             "skip": [],
             "rule": 6,
-            "what": "the drum drops from 16 sides to 12, the medium class's lowest (the bungs follow)",
-            "triangles": 384,
+            "what": "the drum drops from 16 sides to 12, the medium class's lowest",
+            "triangles": 420,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "stencil on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -2,
+            "skip": [],
+            "rule": 6,
+            "what": "the drum drops from 20 sides to 16, the medium class's top",
+            "triangles": 548,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "stencil on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 3,
+            "what": "the bungs drop from 12 sides to 6, the fewest for a small round part",
+            "triangles": 676,
             "inRange": true,
             "under": false,
             "over": false,
@@ -412,7 +363,7 @@
             "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 512,
+            "triangles": 712,
             "inRange": true,
             "under": false,
             "over": false,
@@ -430,7 +381,7 @@
             "skip": [],
             "rule": 2,
             "what": "each hoop gets a ring each side of its peak",
-            "triangles": 640,
+            "triangles": 872,
             "inRange": true,
             "under": false,
             "over": false,
@@ -448,13 +399,13 @@
           300,
           1500
         ],
-        "inRange": 3,
+        "inRange": 5,
         "under": 0,
         "over": 0,
         "skipped": [],
-        "lowest": 384,
-        "highest": 640,
-        "asBuilt": 512,
+        "lowest": 420,
+        "highest": 872,
+        "asBuilt": 712,
         "order": true,
         "pass": true
       }
@@ -471,7 +422,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 528,
+      "triangles": 656,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -482,7 +433,7 @@
       "pivot": {
         "minY": 0,
         "centerX": 0,
-        "centerZ": 3.923
+        "centerZ": 5.056
       },
       "front": {
         "x": 0,
@@ -495,7 +446,7 @@
             "name": "diameter",
             "want": 595,
             "corners": 595,
-            "flats": 583.57,
+            "flats": 587.67,
             "passCorners": true,
             "passFlats": false
           },
@@ -568,19 +519,26 @@
             "got": 10,
             "pass": true,
             "part": "lid"
+          },
+          {
+            "name": "lever length",
+            "want": 180,
+            "got": 180,
+            "pass": true,
+            "part": "lever, along the ring"
           }
         ],
         "notMeasured": []
       },
       "named": [],
       "parts": [
-        "bottom head 16",
-        "bottom chime 128",
-        "body 96",
-        "lower hoop 64",
-        "upper hoop 64",
-        "clamp ring 128",
-        "lid 16",
+        "bottom head 20",
+        "bottom chime 160",
+        "body 120",
+        "lower hoop 80",
+        "upper hoop 80",
+        "clamp ring 160",
+        "lid 20",
         "lever 16",
         "stencil 0"
       ],
@@ -629,10 +587,10 @@
       "steps": {
         "steps": [
           {
-            "step": -1,
+            "step": -3,
             "skip": [],
             "rule": 6,
-            "what": "the drum drops from 16 sides to 12, the medium class's lowest (the bungs follow)",
+            "what": "the drum drops from 16 sides to 12, the medium class's lowest",
             "triangles": 400,
             "inRange": true,
             "under": false,
@@ -647,11 +605,47 @@
             "markersOn": true
           },
           {
+            "step": -2,
+            "skip": [],
+            "rule": 6,
+            "what": "the drum drops from 20 sides to 16, the medium class's top",
+            "triangles": 528,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "stencil on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 3,
+            "what": "the bungs drop from 12 sides to 6, the fewest for a small round part",
+            "triangles": 656,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "stencil on body"
+            ],
+            "markersOn": true
+          },
+          {
             "step": 0,
             "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 528,
+            "triangles": 656,
             "inRange": true,
             "under": false,
             "over": false,
@@ -669,7 +663,7 @@
             "skip": [],
             "rule": 2,
             "what": "each hoop gets a ring each side of its peak",
-            "triangles": 656,
+            "triangles": 816,
             "inRange": true,
             "under": false,
             "over": false,
@@ -687,13 +681,13 @@
           300,
           1500
         ],
-        "inRange": 3,
+        "inRange": 4,
         "under": 0,
         "over": 0,
         "skipped": [],
         "lowest": 400,
-        "highest": 656,
-        "asBuilt": 528,
+        "highest": 816,
+        "asBuilt": 656,
         "order": true,
         "pass": true
       }
@@ -710,7 +704,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 512,
+      "triangles": 640,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -734,7 +728,7 @@
             "name": "diameter",
             "want": 595,
             "corners": 595,
-            "flats": 583.57,
+            "flats": 587.67,
             "passCorners": true,
             "passFlats": false
           },
@@ -792,14 +786,14 @@
       },
       "named": [],
       "parts": [
-        "bottom head 16",
-        "bottom chime 128",
-        "body 96",
-        "lower hoop 64",
-        "upper hoop 64",
-        "curl 96",
-        "inside wall 32",
-        "inside floor 16",
+        "bottom head 20",
+        "bottom chime 160",
+        "body 120",
+        "lower hoop 80",
+        "upper hoop 80",
+        "curl 120",
+        "inside wall 40",
+        "inside floor 20",
         "stencil 0"
       ],
       "namedParts": {
@@ -846,10 +840,10 @@
       "steps": {
         "steps": [
           {
-            "step": -1,
+            "step": -3,
             "skip": [],
             "rule": 6,
-            "what": "the drum drops from 16 sides to 12, the medium class's lowest (the bungs follow)",
+            "what": "the drum drops from 16 sides to 12, the medium class's lowest",
             "triangles": 384,
             "inRange": true,
             "under": false,
@@ -864,11 +858,47 @@
             "markersOn": true
           },
           {
+            "step": -2,
+            "skip": [],
+            "rule": 6,
+            "what": "the drum drops from 20 sides to 16, the medium class's top",
+            "triangles": 512,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "stencil on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 3,
+            "what": "the bungs drop from 12 sides to 6, the fewest for a small round part",
+            "triangles": 640,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": false,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "stencil on body"
+            ],
+            "markersOn": true
+          },
+          {
             "step": 0,
             "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 512,
+            "triangles": 640,
             "inRange": true,
             "under": false,
             "over": false,
@@ -886,7 +916,7 @@
             "skip": [],
             "rule": 2,
             "what": "each hoop gets a ring each side of its peak",
-            "triangles": 640,
+            "triangles": 800,
             "inRange": true,
             "under": false,
             "over": false,
@@ -904,13 +934,13 @@
           300,
           1500
         ],
-        "inRange": 3,
+        "inRange": 4,
         "under": 0,
         "over": 0,
         "skipped": [],
         "lowest": 384,
-        "highest": 640,
-        "asBuilt": 512,
+        "highest": 800,
+        "asBuilt": 640,
         "order": true,
         "pass": true
       }
@@ -927,12 +957,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 512,
-      "closure": {
-        "triangles": 96,
-        "top": 100,
-        "pass": true
-      },
+      "triangles": 712,
       "trianglesPass": true,
       "texture": 1024,
       "texturePass": true,
@@ -956,7 +981,7 @@
             "name": "diameter",
             "want": 476,
             "corners": 476,
-            "flats": 466.85,
+            "flats": 470.14,
             "passCorners": true,
             "passFlats": false
           },
@@ -1018,15 +1043,15 @@
       },
       "named": [],
       "parts": [
-        "bottom head 16",
-        "bottom chime 128",
-        "body 96",
-        "lower hoop 64",
-        "upper hoop 64",
-        "top chime 128",
-        "top head 16",
-        "large bung 48",
-        "small bung 48",
+        "bottom head 20",
+        "bottom chime 160",
+        "body 120",
+        "lower hoop 80",
+        "upper hoop 80",
+        "top chime 160",
+        "top head 20",
+        "large bung 36",
+        "small bung 36",
         "stencil 0"
       ],
       "namedParts": {
@@ -1064,23 +1089,59 @@
           "lower hoop bottom: hoop stand-out, hoop rise, diameter, hoop band",
           "lower hoop peak: hoop rise, diameter",
           "lower hoop top: hoop stand-out, hoop rise, diameter, hoop band",
-          "upper hoop bottom: hoop stand-out, height (no range), hoop rise, diameter, hoop band",
-          "upper hoop peak: height (no range), hoop rise, diameter",
-          "upper hoop top: hoop stand-out, height (no range), hoop rise, diameter, hoop band",
-          "body top: hoop stand-out, chime height, height (no range), diameter",
-          "top chime bottom: hoop stand-out, chime height, height (no range), chime stand-out, diameter",
-          "top chime top: hoop stand-out, height (no range), chime stand-out, diameter"
+          "upper hoop bottom: hoop stand-out, height, hoop rise, diameter, hoop band",
+          "upper hoop peak: height, hoop rise, diameter",
+          "upper hoop top: hoop stand-out, height, hoop rise, diameter, hoop band",
+          "body top: hoop stand-out, chime height, height, diameter",
+          "top chime bottom: hoop stand-out, chime height, height, chime stand-out, diameter",
+          "top chime top: hoop stand-out, height, chime stand-out, diameter"
         ],
         "pass": true
       },
       "steps": {
         "steps": [
           {
-            "step": -1,
+            "step": -3,
             "skip": [],
             "rule": 6,
-            "what": "the drum drops from 16 sides to 12, the medium class's lowest (the bungs follow)",
-            "triangles": 384,
+            "what": "the drum drops from 16 sides to 12, the medium class's lowest",
+            "triangles": 420,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "stencil on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -2,
+            "skip": [],
+            "rule": 6,
+            "what": "the drum drops from 20 sides to 16, the medium class's top",
+            "triangles": 548,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "stencil on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 3,
+            "what": "the bungs drop from 12 sides to 6, the fewest for a small round part",
+            "triangles": 676,
             "inRange": true,
             "under": false,
             "over": false,
@@ -1098,7 +1159,7 @@
             "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 512,
+            "triangles": 712,
             "inRange": true,
             "under": false,
             "over": false,
@@ -1116,7 +1177,7 @@
             "skip": [],
             "rule": 2,
             "what": "each hoop gets a ring each side of its peak",
-            "triangles": 640,
+            "triangles": 872,
             "inRange": true,
             "under": false,
             "over": false,
@@ -1134,13 +1195,13 @@
           300,
           1500
         ],
-        "inRange": 3,
+        "inRange": 5,
         "under": 0,
         "over": 0,
         "skipped": [],
-        "lowest": 384,
-        "highest": 640,
-        "asBuilt": 512,
+        "lowest": 420,
+        "highest": 872,
+        "asBuilt": 712,
         "order": true,
         "pass": true
       }
@@ -1158,12 +1219,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 1760,
-      "closure": {
-        "triangles": 96,
-        "top": 100,
-        "pass": true
-      },
+      "triangles": 2432,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -1183,7 +1239,7 @@
         "pass": true
       },
       "layout": {
-        "both": 9801,
+        "both": 9805,
         "onlyWhole": 0,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
@@ -1201,7 +1257,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 1776,
+      "triangles": 2376,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -1219,8 +1275,8 @@
         "pass": true
       },
       "layout": {
-        "both": 9876,
-        "onlyWhole": 1654,
+        "both": 9888,
+        "onlyWhole": 1660,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
       },
@@ -1237,12 +1293,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 1760,
-      "closure": {
-        "triangles": 96,
-        "top": 100,
-        "pass": true
-      },
+      "triangles": 2432,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -1262,7 +1313,7 @@
         "pass": true
       },
       "layout": {
-        "both": 9801,
+        "both": 9805,
         "onlyWhole": 0,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
@@ -1280,12 +1331,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 800,
-      "closure": {
-        "triangles": 96,
-        "top": 100,
-        "pass": true
-      },
+      "triangles": 1808,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -1305,7 +1351,7 @@
         "pass": true
       },
       "layout": {
-        "both": 9801,
+        "both": 9805,
         "onlyWhole": 0,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
@@ -1323,7 +1369,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 848,
+      "triangles": 1752,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -1341,8 +1387,8 @@
         "pass": true
       },
       "layout": {
-        "both": 9876,
-        "onlyWhole": 1654,
+        "both": 9888,
+        "onlyWhole": 1660,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
       },
@@ -1359,12 +1405,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 800,
-      "closure": {
-        "triangles": 96,
-        "top": 100,
-        "pass": true
-      },
+      "triangles": 1808,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -1384,7 +1425,7 @@
         "pass": true
       },
       "layout": {
-        "both": 9801,
+        "both": 9805,
         "onlyWhole": 0,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
@@ -1402,12 +1443,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 992,
-      "closure": {
-        "triangles": 96,
-        "top": 100,
-        "pass": true
-      },
+      "triangles": 1312,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -1427,7 +1463,7 @@
         "pass": true
       },
       "layout": {
-        "both": 9801,
+        "both": 9805,
         "onlyWhole": 0,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
@@ -1445,7 +1481,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 960,
+      "triangles": 1200,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -1462,8 +1498,8 @@
         "pass": true
       },
       "layout": {
-        "both": 10220,
-        "onlyWhole": 1310,
+        "both": 10232,
+        "onlyWhole": 1316,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
       },
@@ -1480,12 +1516,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 928,
-      "closure": {
-        "triangles": 96,
-        "top": 100,
-        "pass": true
-      },
+      "triangles": 1232,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -1505,7 +1536,7 @@
         "pass": true
       },
       "layout": {
-        "both": 9801,
+        "both": 9805,
         "onlyWhole": 0,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
@@ -1523,12 +1554,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 576,
-      "closure": {
-        "triangles": 96,
-        "top": 100,
-        "pass": true
-      },
+      "triangles": 792,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -1548,7 +1574,7 @@
         "pass": true
       },
       "layout": {
-        "both": 9801,
+        "both": 9805,
         "onlyWhole": 0,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
@@ -1566,7 +1592,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 528,
+      "triangles": 656,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -1584,8 +1610,8 @@
         "pass": true
       },
       "layout": {
-        "both": 9876,
-        "onlyWhole": 1654,
+        "both": 9888,
+        "onlyWhole": 1660,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
       },
@@ -1602,12 +1628,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 576,
-      "closure": {
-        "triangles": 96,
-        "top": 100,
-        "pass": true
-      },
+      "triangles": 792,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -1627,7 +1648,7 @@
         "pass": true
       },
       "layout": {
-        "both": 9801,
+        "both": 9805,
         "onlyWhole": 0,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
@@ -1645,12 +1666,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 1414,
-      "closure": {
-        "triangles": 96,
-        "top": 100,
-        "pass": true
-      },
+      "triangles": 2176,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -1670,8 +1686,8 @@
         "pass": true
       },
       "layout": {
-        "both": 9712,
-        "onlyWhole": 89,
+        "both": 9724,
+        "onlyWhole": 81,
         "onlyDamaged": 0,
         "inBrokenSpot": 117
       },
@@ -1688,7 +1704,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 1430,
+      "triangles": 2120,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -1706,8 +1722,8 @@
         "pass": true
       },
       "layout": {
-        "both": 9787,
-        "onlyWhole": 1743,
+        "both": 9807,
+        "onlyWhole": 1741,
         "onlyDamaged": 0,
         "inBrokenSpot": 117
       },
@@ -1724,12 +1740,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 1474,
-      "closure": {
-        "triangles": 96,
-        "top": 100,
-        "pass": true
-      },
+      "triangles": 2338,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -1749,8 +1760,8 @@
         "pass": true
       },
       "layout": {
-        "both": 9675,
-        "onlyWhole": 126,
+        "both": 9674,
+        "onlyWhole": 131,
         "onlyDamaged": 0,
         "inBrokenSpot": 117
       },
@@ -1767,12 +1778,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 1550,
-      "closure": {
-        "triangles": 96,
-        "top": 100,
-        "pass": true
-      },
+      "triangles": 2210,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -1792,8 +1798,8 @@
         "pass": true
       },
       "layout": {
-        "both": 9776,
-        "onlyWhole": 25,
+        "both": 9781,
+        "onlyWhole": 24,
         "onlyDamaged": 0,
         "inBrokenSpot": 117
       },
@@ -1810,7 +1816,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 1566,
+      "triangles": 2154,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -1828,8 +1834,8 @@
         "pass": true
       },
       "layout": {
-        "both": 9851,
-        "onlyWhole": 1679,
+        "both": 9864,
+        "onlyWhole": 1684,
         "onlyDamaged": 0,
         "inBrokenSpot": 117
       },
@@ -1846,12 +1852,7 @@
         "texture": 1024,
         "judgedAt": 2
       },
-      "triangles": 1532,
-      "closure": {
-        "triangles": 96,
-        "top": 100,
-        "pass": true
-      },
+      "triangles": 2192,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -1871,8 +1872,8 @@
         "pass": true
       },
       "layout": {
-        "both": 9765,
-        "onlyWhole": 36,
+        "both": 9773,
+        "onlyWhole": 32,
         "onlyDamaged": 0,
         "inBrokenSpot": 117
       },

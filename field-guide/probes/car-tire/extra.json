@@ -5,16 +5,16 @@
         {
           "sides": 12,
           "triangles": 432,
-          "radiusPx": 151.44,
-          "swingPx": 5.96,
-          "sdPx": 1.571
+          "radiusPx": 151.45,
+          "swingPx": 5.94,
+          "sdPx": 1.567
         },
         {
           "sides": 16,
           "triangles": 576,
-          "radiusPx": 152.96,
+          "radiusPx": 152.97,
           "swingPx": 3.78,
-          "sdPx": 0.922
+          "sdPx": 0.917
         },
         {
           "sides": 20,
@@ -27,15 +27,15 @@
           "sides": 24,
           "triangles": 864,
           "radiusPx": 154.05,
-          "swingPx": 2.38,
-          "sdPx": 0.497
+          "swingPx": 2.36,
+          "sdPx": 0.496
         },
         {
           "sides": 96,
           "triangles": 3456,
           "radiusPx": 154.88,
           "swingPx": 1.26,
-          "sdPx": 0.336
+          "sdPx": 0.335
         }
       ],
       "1 m": [
@@ -159,35 +159,35 @@
           "triangles": 432,
           "radiusPx": 136.55,
           "swingPx": 5.39,
-          "sdPx": 1.407
+          "sdPx": 1.404
         },
         {
           "sides": 16,
           "triangles": 576,
           "radiusPx": 137.9,
           "swingPx": 3.48,
-          "sdPx": 0.827
+          "sdPx": 0.822
         },
         {
           "sides": 20,
           "triangles": 720,
           "radiusPx": 138.53,
           "swingPx": 2.59,
-          "sdPx": 0.59
+          "sdPx": 0.585
         },
         {
           "sides": 24,
           "triangles": 864,
           "radiusPx": 138.89,
           "swingPx": 2.14,
-          "sdPx": 0.47
+          "sdPx": 0.46
         },
         {
           "sides": 96,
           "triangles": 3456,
-          "radiusPx": 139.63,
-          "swingPx": 1.28,
-          "sdPx": 0.338
+          "radiusPx": 139.61,
+          "swingPx": 1.25,
+          "sdPx": 0.329
         }
       ],
       "1 m": [
@@ -390,5 +390,122 @@
       "corners": 360.32,
       "pass": true
     }
-  ]
+  ],
+  "upperSidewall": {
+    "passenger": [
+      {
+        "out": 0,
+        "heightMm": 191.1,
+        "slopeToNextDeg": -37.7
+      },
+      {
+        "out": 0.25,
+        "heightMm": 212.8,
+        "slopeToNextDeg": -6.3
+      },
+      {
+        "out": 0.5,
+        "heightMm": 215.9,
+        "slopeToNextDeg": 13.6
+      },
+      {
+        "out": 0.938,
+        "heightMm": 204,
+        "slopeToNextDeg": 59.4
+      },
+      {
+        "out": 1,
+        "heightMm": 192.2,
+        "slopeToNextDeg": null
+      }
+    ],
+    "bias ply": [
+      {
+        "out": 0,
+        "heightMm": 176.3,
+        "slopeToNextDeg": -26.1
+      },
+      {
+        "out": 0.25,
+        "heightMm": 196.4,
+        "slopeToNextDeg": -4
+      },
+      {
+        "out": 0.5,
+        "heightMm": 199.2,
+        "slopeToNextDeg": 13.3
+      },
+      {
+        "out": 0.937,
+        "heightMm": 182.3,
+        "slopeToNextDeg": 58.9
+      },
+      {
+        "out": 1,
+        "heightMm": 165.4,
+        "slopeToNextDeg": null
+      }
+    ],
+    "light truck": [
+      {
+        "out": 0,
+        "heightMm": 242.2,
+        "slopeToNextDeg": -34.3
+      },
+      {
+        "out": 0.25,
+        "heightMm": 278.1,
+        "slopeToNextDeg": -5.6
+      },
+      {
+        "out": 0.5,
+        "heightMm": 283.2,
+        "slopeToNextDeg": 9.6
+      },
+      {
+        "out": 0.938,
+        "heightMm": 267.6,
+        "slopeToNextDeg": 49.8
+      },
+      {
+        "out": 1,
+        "heightMm": 252.1,
+        "slopeToNextDeg": null
+      }
+    ],
+    "space saver": [
+      {
+        "out": 0,
+        "heightMm": 118.5,
+        "slopeToNextDeg": -32.2
+      },
+      {
+        "out": 0.25,
+        "heightMm": 131.9,
+        "slopeToNextDeg": -5.1
+      },
+      {
+        "out": 0.5,
+        "heightMm": 133.9,
+        "slopeToNextDeg": 11.1
+      },
+      {
+        "out": 0.937,
+        "heightMm": 126.5,
+        "slopeToNextDeg": 54
+      },
+      {
+        "out": 1,
+        "heightMm": 119.1,
+        "slopeToNextDeg": null
+      }
+    ]
+  },
+  "burnedMaterials": {
+    "returned": "steel",
+    "meshes": [
+      "steel",
+      "steel mesh"
+    ]
+  }
 }

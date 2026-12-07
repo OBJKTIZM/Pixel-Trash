@@ -1,8 +1,8 @@
 {
   "spec": "library/docs/specs/plastic-shopping-bag.md",
-  "status": "draft 0.2, 2026-12-07",
+  "status": "draft 0.3, 2026-12-07",
   "read": "2026-12-07",
-  "head": "499a09b",
+  "head": "1c97930",
   "specCommit": "",
   "specSaved": false,
   "sharedSaved": {
@@ -119,7 +119,7 @@
   "facts": {
     "format": 7,
     "name": "Plastic shopping bag",
-    "status": "draft 0.2, 2026-12-07",
+    "status": "draft 0.3, 2026-12-07",
     "reference": "plastic-shopping-bag-reference.md",
     "also called": [
       "plastic bag",
@@ -209,7 +209,7 @@
           "outline": false
         },
         "filled height": {
-          "ratio": 0.48,
+          "ratio": 0.46,
           "of": "flat length"
         },
         "filled width": {
@@ -219,11 +219,19 @@
         "filled depth": {
           "ratio": 1.15,
           "of": "gusset"
+        },
+        "neck": {
+          "ratio": 0.75,
+          "range": [
+            0.6,
+            0.9
+          ],
+          "of": "handle length"
         }
       },
       "loose parts": [],
       "fixed details": [
-        "handles, two loops of film at the top corners, each the folded gusset with the front and back layers joined by the top seal",
+        "handles, two loops of film at the top corners, each an arch from the front of its side to the back, the front and back layers and the folded gusset joined by the top seal",
         "bottom seal, straight across the bottom, printed",
         "bag print, on the front and back alike, from 0.25 to 0.75 of the body's height and from 0.15 to 0.85 of its width"
       ]
@@ -250,8 +258,8 @@
       "snagged, empty and hanging by one handle from a point above, the body hanging below it half puffed with air"
     ],
     "picks": {
-      "lump": "full and boxy, slump, or press out",
-      "handles": "leaning in or standing"
+      "lump": "full and boxy or slump",
+      "handles": "splayed or standing"
     },
     "switches": [],
     "damage": [

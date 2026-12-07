@@ -1,6 +1,7 @@
 // Extra shots the shared runner doesn't take: the lid at both ends of its angle, the 10 inch box at its own judging distance,
-// the thumb notch from the front (close and at 2 m), another set of tints, the open box from the side, and each damage at 2 m.
-// (The first round's step-down shots are gone: draft 0.3's builder notes keep the notch modeled, so there is no step down.)
+// the thumb notch from the front and from above (close and at 2 m), another set of tints, the open box from the side, and each
+// damage at 2 m. (The first round's step-down shots are gone: draft 0.3's builder notes keep the notch modeled, so there is no
+// step down. Draft 0.4 drops sagged, so its shots are gone too.)
 // Run after run.mjs: node field-guide/probes/pizza-box/extra-shots.mjs
 import { join } from "node:path";
 import { start, root } from "../../tools/chrome.mjs";
@@ -16,11 +17,12 @@ const list = [
   ["near-notch-front", { view: "near", turn: 0, tilt: 12 }, [480, 360]],
   ["near-notch-hero", { view: "near" }, [240, 180]],
   ["notch-front", { turn: 0, tilt: 12 }, 900],
+  ["notch-above", { turn: 0, tilt: 60 }, [1920, 1080]],
+  ["notch-above-turned", { turn: 35, tilt: 50 }, [1920, 1080]],
+  ["near-notch-above", { view: "near", turn: 0, tilt: 50 }, [480, 360]],
   ["notch-open", { state: "lid open at lid angle", turn: 0, tilt: 25 }, 900],
   ["near-flattened", { damage: "flattened", view: "near" }, [480, 360]],
   ["near-torn", { damage: "torn", view: "near" }, [480, 360]],
-  ["near-sagged", { damage: "sagged", view: "near" }, [480, 360]],
-  ["sagged-front", { damage: "sagged", turn: 0, tilt: 8 }, 900],
   ["tints-brown-black", { options: { tints: { outside: "brown", print: "black" } } }, 900],
   ["flat-from-front", { state: "unfolded flat", turn: 0, tilt: 55 }, 900],
 ];

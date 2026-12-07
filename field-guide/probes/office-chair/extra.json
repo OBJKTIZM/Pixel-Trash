@@ -82,63 +82,63 @@
       "arms": "loop arms",
       "base": "black plastic",
       "state": "lowered",
-      "triangles": 1436
+      "triangles": 1420
     },
     {
       "variant": "task chair",
       "arms": "loop arms",
       "base": "black plastic",
       "state": "raised",
-      "triangles": 1436
+      "triangles": 1420
     },
     {
       "variant": "task chair",
       "arms": "loop arms",
       "base": "black plastic",
       "state": "tilted back",
-      "triangles": 1436
+      "triangles": 1420
     },
     {
       "variant": "task chair",
       "arms": "loop arms",
       "base": "polished aluminum",
       "state": "lowered",
-      "triangles": 1436
+      "triangles": 1420
     },
     {
       "variant": "task chair",
       "arms": "loop arms",
       "base": "polished aluminum",
       "state": "raised",
-      "triangles": 1436
+      "triangles": 1420
     },
     {
       "variant": "task chair",
       "arms": "loop arms",
       "base": "polished aluminum",
       "state": "tilted back",
-      "triangles": 1436
+      "triangles": 1420
     },
     {
       "variant": "task chair",
       "arms": "loop arms",
       "base": "chromed steel",
       "state": "lowered",
-      "triangles": 1436
+      "triangles": 1420
     },
     {
       "variant": "task chair",
       "arms": "loop arms",
       "base": "chromed steel",
       "state": "raised",
-      "triangles": 1436
+      "triangles": 1420
     },
     {
       "variant": "task chair",
       "arms": "loop arms",
       "base": "chromed steel",
       "state": "tilted back",
-      "triangles": 1436
+      "triangles": 1420
     },
     {
       "variant": "task chair",
@@ -334,63 +334,63 @@
       "arms": "loop arms",
       "base": "black plastic",
       "state": "lowered",
-      "triangles": 1472
+      "triangles": 1440
     },
     {
       "variant": "mesh back",
       "arms": "loop arms",
       "base": "black plastic",
       "state": "raised",
-      "triangles": 1472
+      "triangles": 1440
     },
     {
       "variant": "mesh back",
       "arms": "loop arms",
       "base": "black plastic",
       "state": "tilted back",
-      "triangles": 1472
+      "triangles": 1440
     },
     {
       "variant": "mesh back",
       "arms": "loop arms",
       "base": "polished aluminum",
       "state": "lowered",
-      "triangles": 1472
+      "triangles": 1440
     },
     {
       "variant": "mesh back",
       "arms": "loop arms",
       "base": "polished aluminum",
       "state": "raised",
-      "triangles": 1472
+      "triangles": 1440
     },
     {
       "variant": "mesh back",
       "arms": "loop arms",
       "base": "polished aluminum",
       "state": "tilted back",
-      "triangles": 1472
+      "triangles": 1440
     },
     {
       "variant": "mesh back",
       "arms": "loop arms",
       "base": "chromed steel",
       "state": "lowered",
-      "triangles": 1472
+      "triangles": 1440
     },
     {
       "variant": "mesh back",
       "arms": "loop arms",
       "base": "chromed steel",
       "state": "raised",
-      "triangles": 1472
+      "triangles": 1440
     },
     {
       "variant": "mesh back",
       "arms": "loop arms",
       "base": "chromed steel",
       "state": "tilted back",
-      "triangles": 1472
+      "triangles": 1440
     },
     {
       "variant": "mesh back",
@@ -455,5 +455,67 @@
       "state": "tilted back",
       "triangles": 1232
     }
-  ]
+  ],
+  "fixes": {
+    "high-back executive, loop arms: tab": {
+      "tabInnerFace": "260.5",
+      "backSideX": "-Infinity",
+      "tabBackEnd": "-216.1",
+      "backBackFaceAtTabHeight": "Infinity",
+      "backFrontAtTabHeight": "-Infinity"
+    },
+    "task chair, loop arms: tab": {
+      "tabInnerFace": "222.7",
+      "backSideX": "222.7",
+      "tabBackEnd": "-215.8",
+      "backBackFaceAtTabHeight": "-240.4",
+      "backFrontAtTabHeight": "-174.3"
+    },
+    "mesh back, loop arms: tab": {
+      "tabInnerFace": "222.7",
+      "backSideX": "211.6",
+      "tabBackEnd": "-249.0",
+      "backBackFaceAtTabHeight": "-240.3",
+      "backFrontAtTabHeight": "-204.6"
+    },
+    "executive bent": {
+      "armMaxX": "347.8",
+      "armMinZ": "-216.1",
+      "seatHalfWidth": "260.5",
+      "seatTop": "432.0",
+      "padLowest": "571.2",
+      "padInnerX": "311.9",
+      "backParts": 558
+    },
+    "executive snapped": {
+      "armMaxX": "273.5",
+      "armMinZ": "-171.1",
+      "seatHalfWidth": "260.5",
+      "seatTop": "432.0",
+      "padLowest": "610.0",
+      "padInnerX": "232.0",
+      "backParts": 0
+    },
+    "task chair bent: the back's top moves": {
+      "towardX": "202.4",
+      "towardBack": "181.5",
+      "degreesFromX": "41.9"
+    },
+    "caster": {
+      "casterTop": "64.2",
+      "legLowest": "54.2",
+      "column": "229.8",
+      "lift": 114,
+      "spare": "85.8"
+    },
+    "tightest corner": {
+      "column": "165.8",
+      "liftPlusKeep": 157,
+      "spare": "8.8"
+    },
+    "executive column": {
+      "column": "217.8",
+      "spare": "66.8"
+    }
+  }
 }

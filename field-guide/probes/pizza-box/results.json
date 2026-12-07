@@ -89,9 +89,9 @@
   "notOffered": [],
   "spec": {
     "file": "library/docs/specs/pizza-box.md",
-    "status": "draft 0.3, 2026-12-07",
+    "status": "draft 0.4, 2026-12-07",
     "specCommit": "",
-    "head": "499a09b",
+    "head": "1c97930",
     "specSaved": false,
     "sharedSaved": {
       "library/docs/shared-lists.md": false,
@@ -221,6 +221,20 @@
             "got": 109.51,
             "pass": true,
             "part": "from the texture, front to back"
+          },
+          {
+            "name": "tuck flap length",
+            "want": 356,
+            "got": 356,
+            "pass": true,
+            "part": "the tuck flap, along the lid's front edge"
+          },
+          {
+            "name": "notch dark depth",
+            "want": 31.5,
+            "got": 31.51,
+            "pass": true,
+            "part": "from the texture, down the tuck flap's middle from its fold"
           },
           {
             "name": "thumb notch width",
@@ -392,6 +406,20 @@
             "got": 109.51,
             "pass": true,
             "part": "from the texture, front to back"
+          },
+          {
+            "name": "tuck flap length",
+            "want": 356,
+            "got": 356,
+            "pass": true,
+            "part": "the tuck flap, along the lid's front edge"
+          },
+          {
+            "name": "notch dark depth",
+            "want": 31.5,
+            "got": 31.51,
+            "pass": true,
+            "part": "from the texture, down the tuck flap's middle from its fold"
           },
           {
             "name": "thumb notch width",
@@ -595,6 +623,20 @@
             "part": "from the texture, front to back"
           },
           {
+            "name": "tuck flap length",
+            "want": 356,
+            "got": 356,
+            "pass": true,
+            "part": "the tuck flap, along the lid's front edge"
+          },
+          {
+            "name": "notch dark depth",
+            "want": 31.5,
+            "got": 31.51,
+            "pass": true,
+            "part": "from the texture, down the tuck flap's middle from its fold"
+          },
+          {
             "name": "thumb notch width",
             "want": 51,
             "corners": 52.8,
@@ -810,6 +852,20 @@
             "part": "from the texture, front to back"
           },
           {
+            "name": "tuck flap length",
+            "want": 254,
+            "got": 254,
+            "pass": true,
+            "part": "the tuck flap, along the lid's front edge"
+          },
+          {
+            "name": "notch dark depth",
+            "want": 31.5,
+            "got": 31.51,
+            "pass": true,
+            "part": "from the texture, down the tuck flap's middle from its fold"
+          },
+          {
             "name": "thumb notch width",
             "want": 51,
             "corners": 52.8,
@@ -978,6 +1034,20 @@
             "got": 78.93,
             "pass": true,
             "part": "from the texture, front to back"
+          },
+          {
+            "name": "tuck flap length",
+            "want": 254,
+            "got": 254,
+            "pass": true,
+            "part": "the tuck flap, along the lid's front edge"
+          },
+          {
+            "name": "notch dark depth",
+            "want": 31.5,
+            "got": 31.51,
+            "pass": true,
+            "part": "from the texture, down the tuck flap's middle from its fold"
           },
           {
             "name": "thumb notch width",
@@ -1180,6 +1250,20 @@
             "part": "from the texture, front to back"
           },
           {
+            "name": "tuck flap length",
+            "want": 254,
+            "got": 254,
+            "pass": true,
+            "part": "the tuck flap, along the lid's front edge"
+          },
+          {
+            "name": "notch dark depth",
+            "want": 31.5,
+            "got": 31.51,
+            "pass": true,
+            "part": "from the texture, down the tuck flap's middle from its fold"
+          },
+          {
             "name": "thumb notch width",
             "want": 51,
             "corners": 52.8,
@@ -1395,6 +1479,20 @@
             "part": "from the texture, front to back"
           },
           {
+            "name": "tuck flap length",
+            "want": 305,
+            "got": 305,
+            "pass": true,
+            "part": "the tuck flap, along the lid's front edge"
+          },
+          {
+            "name": "notch dark depth",
+            "want": 31.5,
+            "got": 31.51,
+            "pass": true,
+            "part": "from the texture, down the tuck flap's middle from its fold"
+          },
+          {
             "name": "thumb notch width",
             "want": 51,
             "corners": 52.8,
@@ -1564,6 +1662,20 @@
             "got": 94.21,
             "pass": true,
             "part": "from the texture, front to back"
+          },
+          {
+            "name": "tuck flap length",
+            "want": 305,
+            "got": 305,
+            "pass": true,
+            "part": "the tuck flap, along the lid's front edge"
+          },
+          {
+            "name": "notch dark depth",
+            "want": 31.5,
+            "got": 31.51,
+            "pass": true,
+            "part": "from the texture, down the tuck flap's middle from its fold"
           },
           {
             "name": "thumb notch width",
@@ -1767,6 +1879,20 @@
             "part": "from the texture, front to back"
           },
           {
+            "name": "tuck flap length",
+            "want": 305,
+            "got": 305,
+            "pass": true,
+            "part": "the tuck flap, along the lid's front edge"
+          },
+          {
+            "name": "notch dark depth",
+            "want": 31.5,
+            "got": 31.51,
+            "pass": true,
+            "part": "from the texture, down the tuck flap's middle from its fold"
+          },
+          {
             "name": "thumb notch width",
             "want": 51,
             "corners": 52.8,
@@ -1982,6 +2108,20 @@
             "part": "from the texture, front to back"
           },
           {
+            "name": "tuck flap length",
+            "want": 406,
+            "got": 406,
+            "pass": true,
+            "part": "the tuck flap, along the lid's front edge"
+          },
+          {
+            "name": "notch dark depth",
+            "want": 31.5,
+            "got": 31.5,
+            "pass": true,
+            "part": "from the texture, down the tuck flap's middle from its fold"
+          },
+          {
             "name": "thumb notch width",
             "want": 51,
             "corners": 52.8,
@@ -2151,6 +2291,20 @@
             "got": 124.51,
             "pass": true,
             "part": "from the texture, front to back"
+          },
+          {
+            "name": "tuck flap length",
+            "want": 406,
+            "got": 406,
+            "pass": true,
+            "part": "the tuck flap, along the lid's front edge"
+          },
+          {
+            "name": "notch dark depth",
+            "want": 31.5,
+            "got": 31.5,
+            "pass": true,
+            "part": "from the texture, down the tuck flap's middle from its fold"
           },
           {
             "name": "thumb notch width",
@@ -2354,6 +2508,20 @@
             "part": "from the texture, front to back"
           },
           {
+            "name": "tuck flap length",
+            "want": 406,
+            "got": 406,
+            "pass": true,
+            "part": "the tuck flap, along the lid's front edge"
+          },
+          {
+            "name": "notch dark depth",
+            "want": 31.5,
+            "got": 31.5,
+            "pass": true,
+            "part": "from the texture, down the tuck flap's middle from its fold"
+          },
+          {
             "name": "thumb notch width",
             "want": 51,
             "corners": 52.8,
@@ -2569,6 +2737,20 @@
             "part": "from the texture, front to back"
           },
           {
+            "name": "tuck flap length",
+            "want": 457,
+            "got": 457,
+            "pass": true,
+            "part": "the tuck flap, along the lid's front edge"
+          },
+          {
+            "name": "notch dark depth",
+            "want": 31.5,
+            "got": 31.51,
+            "pass": true,
+            "part": "from the texture, down the tuck flap's middle from its fold"
+          },
+          {
             "name": "thumb notch width",
             "want": 51,
             "corners": 52.8,
@@ -2738,6 +2920,20 @@
             "got": 139.81,
             "pass": true,
             "part": "from the texture, front to back"
+          },
+          {
+            "name": "tuck flap length",
+            "want": 457,
+            "got": 457,
+            "pass": true,
+            "part": "the tuck flap, along the lid's front edge"
+          },
+          {
+            "name": "notch dark depth",
+            "want": 31.5,
+            "got": 31.51,
+            "pass": true,
+            "part": "from the texture, down the tuck flap's middle from its fold"
           },
           {
             "name": "thumb notch width",
@@ -2941,6 +3137,20 @@
             "part": "from the texture, front to back"
           },
           {
+            "name": "tuck flap length",
+            "want": 457,
+            "got": 457,
+            "pass": true,
+            "part": "the tuck flap, along the lid's front edge"
+          },
+          {
+            "name": "notch dark depth",
+            "want": 31.5,
+            "got": 31.51,
+            "pass": true,
+            "part": "from the texture, down the tuck flap's middle from its fold"
+          },
+          {
             "name": "thumb notch width",
             "want": 51,
             "corners": 52.8,
@@ -3156,6 +3366,20 @@
             "part": "from the texture, front to back"
           },
           {
+            "name": "tuck flap length",
+            "want": 432,
+            "got": 432,
+            "pass": true,
+            "part": "the tuck flap, along the lid's front edge"
+          },
+          {
+            "name": "notch dark depth",
+            "want": 31.5,
+            "got": 31.51,
+            "pass": true,
+            "part": "from the texture, down the tuck flap's middle from its fold"
+          },
+          {
             "name": "thumb notch width",
             "want": 51,
             "corners": 52.8,
@@ -3325,6 +3549,20 @@
             "got": 93.44,
             "pass": true,
             "part": "from the texture, front to back"
+          },
+          {
+            "name": "tuck flap length",
+            "want": 432,
+            "got": 432,
+            "pass": true,
+            "part": "the tuck flap, along the lid's front edge"
+          },
+          {
+            "name": "notch dark depth",
+            "want": 31.5,
+            "got": 31.51,
+            "pass": true,
+            "part": "from the texture, down the tuck flap's middle from its fold"
           },
           {
             "name": "thumb notch width",
@@ -3526,6 +3764,20 @@
             "got": 93.44,
             "pass": true,
             "part": "from the texture, front to back"
+          },
+          {
+            "name": "tuck flap length",
+            "want": 432,
+            "got": 432,
+            "pass": true,
+            "part": "the tuck flap, along the lid's front edge"
+          },
+          {
+            "name": "notch dark depth",
+            "want": 31.5,
+            "got": 31.51,
+            "pass": true,
+            "part": "from the texture, down the tuck flap's middle from its fold"
           },
           {
             "name": "thumb notch width",
@@ -3846,8 +4098,8 @@
         "pass": true
       },
       "layout": {
-        "both": 5906,
-        "onlyWhole": 3511,
+        "both": 5904,
+        "onlyWhole": 3513,
         "onlyDamaged": 0,
         "inBrokenSpot": 150
       },
@@ -3878,8 +4130,8 @@
         "pass": true
       },
       "layout": {
-        "both": 5371,
-        "onlyWhole": 2873,
+        "both": 5370,
+        "onlyWhole": 2874,
         "onlyDamaged": 0,
         "inBrokenSpot": 150
       },
@@ -3910,8 +4162,8 @@
         "pass": true
       },
       "layout": {
-        "both": 5713,
-        "onlyWhole": 3222,
+        "both": 5711,
+        "onlyWhole": 3224,
         "onlyDamaged": 0,
         "inBrokenSpot": 150
       },
@@ -3942,8 +4194,8 @@
         "pass": true
       },
       "layout": {
-        "both": 6096,
-        "onlyWhole": 3791,
+        "both": 6093,
+        "onlyWhole": 3794,
         "onlyDamaged": 0,
         "inBrokenSpot": 150
       },
@@ -4006,208 +4258,10 @@
         "pass": true
       },
       "layout": {
-        "both": 4753,
-        "onlyWhole": 2778,
+        "both": 4745,
+        "onlyWhole": 2786,
         "onlyDamaged": 0,
         "inBrokenSpot": 150
-      },
-      "layoutPass": true
-    },
-    {
-      "damage": "sagged",
-      "variant": "14 inch",
-      "budget": {
-        "class": "medium",
-        "glass": 1,
-        "lo": 300,
-        "hi": 3000,
-        "texture": 1024,
-        "judgedAt": 2
-      },
-      "triangles": 192,
-      "trianglesPass": true,
-      "namedParts": {
-        "parts": [
-          "body",
-          "corrugated edges",
-          "thumb notch",
-          "lid print"
-        ],
-        "unknown": [],
-        "linkedOnly": [],
-        "unnamed": [],
-        "pass": true
-      },
-      "layout": {
-        "both": 3950,
-        "onlyWhole": 5467,
-        "onlyDamaged": 0,
-        "inBrokenSpot": 0
-      },
-      "layoutPass": true
-    },
-    {
-      "damage": "sagged",
-      "variant": "10 inch",
-      "budget": {
-        "class": "small",
-        "glass": 1,
-        "lo": 100,
-        "hi": 600,
-        "texture": 512,
-        "judgedAt": 0.6
-      },
-      "triangles": 192,
-      "trianglesPass": true,
-      "namedParts": {
-        "parts": [
-          "body",
-          "corrugated edges",
-          "thumb notch",
-          "lid print"
-        ],
-        "unknown": [],
-        "linkedOnly": [],
-        "unnamed": [],
-        "pass": true
-      },
-      "layout": {
-        "both": 3343,
-        "onlyWhole": 4901,
-        "onlyDamaged": 0,
-        "inBrokenSpot": 0
-      },
-      "layoutPass": true
-    },
-    {
-      "damage": "sagged",
-      "variant": "12 inch",
-      "budget": {
-        "class": "medium",
-        "glass": 1,
-        "lo": 300,
-        "hi": 3000,
-        "texture": 1024,
-        "judgedAt": 2
-      },
-      "triangles": 192,
-      "trianglesPass": true,
-      "namedParts": {
-        "parts": [
-          "body",
-          "corrugated edges",
-          "thumb notch",
-          "lid print"
-        ],
-        "unknown": [],
-        "linkedOnly": [],
-        "unnamed": [],
-        "pass": true
-      },
-      "layout": {
-        "both": 3671,
-        "onlyWhole": 5264,
-        "onlyDamaged": 0,
-        "inBrokenSpot": 0
-      },
-      "layoutPass": true
-    },
-    {
-      "damage": "sagged",
-      "variant": "16 inch",
-      "budget": {
-        "class": "medium",
-        "glass": 1,
-        "lo": 300,
-        "hi": 3000,
-        "texture": 1024,
-        "judgedAt": 2
-      },
-      "triangles": 192,
-      "trianglesPass": true,
-      "namedParts": {
-        "parts": [
-          "body",
-          "corrugated edges",
-          "thumb notch",
-          "lid print"
-        ],
-        "unknown": [],
-        "linkedOnly": [],
-        "unnamed": [],
-        "pass": true
-      },
-      "layout": {
-        "both": 4198,
-        "onlyWhole": 5689,
-        "onlyDamaged": 0,
-        "inBrokenSpot": 0
-      },
-      "layoutPass": true
-    },
-    {
-      "damage": "sagged",
-      "variant": "18 inch",
-      "budget": {
-        "class": "medium",
-        "glass": 1,
-        "lo": 300,
-        "hi": 3000,
-        "texture": 1024,
-        "judgedAt": 2
-      },
-      "triangles": 192,
-      "trianglesPass": true,
-      "namedParts": {
-        "parts": [
-          "body",
-          "corrugated edges",
-          "thumb notch",
-          "lid print"
-        ],
-        "unknown": [],
-        "linkedOnly": [],
-        "unnamed": [],
-        "pass": true
-      },
-      "layout": {
-        "both": 4349,
-        "onlyWhole": 5899,
-        "onlyDamaged": 0,
-        "inBrokenSpot": 0
-      },
-      "layoutPass": true
-    },
-    {
-      "damage": "sagged",
-      "variant": "17 by 12 inch",
-      "budget": {
-        "class": "medium",
-        "glass": 1,
-        "lo": 300,
-        "hi": 3000,
-        "texture": 1024,
-        "judgedAt": 2
-      },
-      "triangles": 192,
-      "trianglesPass": true,
-      "namedParts": {
-        "parts": [
-          "body",
-          "corrugated edges",
-          "thumb notch",
-          "lid print"
-        ],
-        "unknown": [],
-        "linkedOnly": [],
-        "unnamed": [],
-        "pass": true
-      },
-      "layout": {
-        "both": 3240,
-        "onlyWhole": 4291,
-        "onlyDamaged": 0,
-        "inBrokenSpot": 0
       },
       "layoutPass": true
     }

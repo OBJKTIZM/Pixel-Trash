@@ -1,23 +1,28 @@
-// Probe: oil drum, first round. Builds every variant, every state and all six damages from spec.json, and measures them back.
-// Built only from the spec, the shared lists, the builder notes, the map (parts 5 and 6), the spun profile recipe page and the
-// template. Each "guess N" is explained in the report. A variant's differences are read from resolve() and the spec's facts: its
-// sizes, parts, states, recipe top and `without`. Never from its name.
+// Probe: oil drum, first round and the quick check on draft 0.3. Builds every variant, every state and all six damages from
+// spec.json, and measures them back. Built only from the spec, the shared lists, the builder notes, the map (parts 5 and 6), the
+// spun profile recipe page and the template. Each "guess N" is explained in the report. A variant's differences are read from
+// resolve() and the spec's facts: its sizes, parts, states, recipe top and `without`. Never from its name.
 import { THREE, mm, resolve, finish, points, canvasTexture, nameParts, point, detailAt, smoother, marker } from "../tools/probe.js";
 
 export const damages = ["dented", "crushed from the side", "flattened", "burned", "rusted through", "shot"];
 export const showcase = ["55 gallon", "open head", "30 gallon"];
 
-// The spec's Open: the medium class's 16 sides, kept as the default. The medium class gives 12 to 16 (shared lists).
-export const AS_BUILT_SIDES = 16;
+// The spec's exception (draft 0.3): 20 sides. The medium class gives 12 to 16 (shared lists).
+export const AS_BUILT_SIDES = 20;
+// The builder notes: a small closure set into a face, like a drum's bung, is a small round part at 12 sides
+const BUNG_SIDES = 12;
 
 // Triangle steps, in the builder notes' order. Rule 1: the bungs and the lever are must-haves, the stencil is already printed, so
 // nothing moves into the texture. Rule 2: all twelve rings are named in the Shape prose, so none drops. Rule 3: the bungs are
-// closures (guess 9), which take no steps of their own and follow the drum's side count. Rule 4: the opened inside is already one
-// band and a floor. Rule 5: nothing is built as a rounded edge. Rule 6: the drum goes to the medium class's lowest count, 12.
-// Going up: the drum is already at the class's top count (16), so only the hoops' curves are left.
+// small round parts (builder notes), so they drop to 6 sides. Rule 4: the opened inside is already one band and a floor.
+// Rule 5: nothing is built as a rounded edge. Rule 6: the drum drops to the medium class's top, then its lowest.
+// Going up: the drum is already over the class's top count (16), and the bungs at 12, so only the hoops' curves are left.
 export const ladder = {
   down: [
-    { rule: 6, what: "the drum drops from 16 sides to 12, the medium class's lowest (the bungs follow)", set: { sides: 12 } },
+    { rule: 3, what: "the bungs drop from 12 sides to 6, the fewest for a small round part", set: { bungSides: 6 } },
+    // guess 21: 4 sides a step, as the car tire's ladder does, so the slider stops at the class's top
+    { rule: 6, what: "the drum drops from 20 sides to 16, the medium class's top", set: { sides: 16 } },
+    { rule: 6, what: "the drum drops from 16 sides to 12, the medium class's lowest", set: { sides: 12 } },
   ],
   up: [
     // step guess: a hoop is "a rounded ridge" whose middle is its peak ring, so going up it gets a ring each side of its peak
@@ -61,8 +66,11 @@ function bandOf(text) {   // "from 0.42 to 0.58 of the height, 100 degrees round
 
 // ---------- Sizes ----------
 
-const SHEET = 1;   // guess 4: "one sheet in": the recipe says a sheet under 1 mm; the probe takes 1 mm
-const LEVER = { length: 160, tall: 20, thick: 8 };   // guess 7: the spec gives the lever no size
+const SHEET = 1;   // the spec and the recipe: "one sheet in" is built 1 mm thick
+// The spec: the lever is a flat bar bent to the ring's face, about 25 mm tall, standing 10 mm off it; its length is a size.
+// guess 7 (draft 0.3): "standing 10 mm off" is its outer face's distance from the ring's face; it is solid back to the ring, whose
+// face hides its back.
+const LEVER = { tall: 25, off: 10 };
 
 function plan(spec, { variant, sizes = {}, given = {} }) {
   const facts = spec.facts, r = resolve(facts, variant, sizes, given), s = r.sizes, own = facts.variants?.[variant] || {};
@@ -76,7 +84,8 @@ function plan(spec, { variant, sizes = {}, given = {} }) {
   if (clamp) {
     L.rso = s["ring stand-out"]; L.rh = s["ring height"]; L.lbr = s["lid below ring"];
     L.curlTop = H - num(curlPhrase, /its top (\d+(?:\.\d+)?) mm under/, 6);
-    L.curlH = ch;   // guess 2: the curl's own height isn't given; it takes a chime's height, as it stands out as far as a chime
+    L.curlH = ch;   // the spec: the curl is as tall as a chime
+    L.lever = s["lever length"];
     L.curlBottom = L.curlTop - L.curlH;
   }
   const stencil = bandOf(phrase(r.fixed.includes("stencil") ? facts.shape["fixed details"] : [], "stencil"));
@@ -143,16 +152,19 @@ const evenly = (y0, y1, n) => Array.from({ length: n - 1 }, (_, i) => y0 + ((y1 
 // ---------- Damage plans (guesses 15 to 20) ----------
 // Each gives extra columns (windows), extra rings, cells to leave out (holes) and how points move. Angles: 0 is the front, +X
 // is positive. Everything comes after the whole model is built (builder notes, Damage).
-function damagePlan(damage, L, n, yTop, dentScale = 1) {
+function damagePlan(damage, L, n, yTop, dentScale = 1, dentOnPrint = false) {
   const { H, ch, Rb, hb, lowY, upY } = L, face = (2 * Math.PI) / n;
   const sec1 = [ch, lowY - hb / 2], sec2 = [lowY + hb / 2, upY - hb / 2];
   const out = { windows: [], rings: [], holes: [], chimeHoles: [], inner: false, deform: null, bodyOnly: true };
   if (damage === "dented") {
-    // guess 15: two dents, each a fifth of the body's diameter across and pressed in a tenth of that (shared lists); one between
-    // the hoops a little right of the front, one low on the left, so both show from the hero angle. A cone with a sharp middle,
-    // since a smooth bend reads as design.
-    const rad = (0.2 * 2 * Rb) / 2, depth = 0.2 * 2 * Rb * 0.1 * dentScale;
-    const dents = [{ a: 0.3, y: (sec2[0] + sec2[1]) / 2 }, { a: -0.45, y: (sec1[0] + sec1[1]) / 2 + 10 }];
+    // The shared lists (draft 0.3): each dent a fifth of the diameter across, pressed in a tenth of that, and on a big plain face,
+    // like a drum's side, about three times deeper and darkened inside. The spec: in the body's plain faces, between the hoops and
+    // between a hoop and a chime. guess 15: two dents, across a fifth of the body's diameter (the round body's), so 34 mm deep;
+    // one between the hoops 55 degrees right of the front, just past the stencil (a dent on the print hides under it), one between
+    // the lower hoop and the bottom chime on the left, so both show from the hero angle. A cone with a soft sharp middle, since a
+    // smooth bend reads as design.
+    const rad = (0.2 * 2 * Rb) / 2, depth = 0.2 * 2 * Rb * 0.1 * 3 * dentScale;
+    const dents = [{ a: dentOnPrint ? 0.3 : 0.96, y: (sec2[0] + sec2[1]) / 2 }, { a: -0.45, y: (sec1[0] + sec1[1]) / 2 + 10 }];
     for (const d of dents) { const span = (rad * 1.2) / Rb; out.windows.push({ from: d.a - span, to: d.a + span, step: face / 6 }); out.rings.push(...evenly(d.y - rad * 1.2, d.y + rad * 1.2, 10)); }
     out.dents = dents.map((d) => ({ ...d, rad, depth }));
     out.deform = (p, name) => {
@@ -165,11 +177,30 @@ function damagePlan(damage, L, n, yTop, dentScale = 1) {
     };
   }
   if (damage === "crushed from the side") {
-    // guess 16: the middle squeezed to 50% across X and bulged 17.5% along Z (the middles of the shared ranges), with a kink at
-    // the middle height; the chimes stay stiff (seams and rims). Each body piece gets three extra rings to bend.
-    const t = (y) => Math.min(Math.max((y - ch) / (yTop - ch), 0), 1), w = (y) => 1 - Math.pow(Math.abs(2 * t(y) - 1), 1.3);
-    out.rings.push(...evenly(ch, yTop, 12), ch + (yTop - ch) / 2);
-    out.deform = (p) => [p[0] * (1 - 0.5 * w(p[1])), p[1], p[2] * (1 + 0.175 * w(p[1]))];
+    // The spec (draft 0.3): not squeezed evenly. One side caves in at the middle height, between the hoops, and the hoops kink
+    // inward where they cross the cave; the far side and the chimes stay round. The shared row's 40 to 60% across is measured at
+    // the cave's deepest point only (the probe takes 50% of the diameter), bulging 15 to 20% the other way (17.5%).
+    // guess 16 (draft 0.3): the cave faces 60 degrees right of the front, so the hero angle sees into it and its edge shows on the
+    // outline. It is pushed straight in, across the drum, weighted by cos² round the drum (nothing past a quarter turn either side)
+    // and by a V up the drum: a sharp crease at the middle height, fading to nothing at the chimes. The bulge is the drum's
+    // width the other way, at the crease, on the near half only, fading to nothing by 150 degrees from the cave.
+    const a0 = (60 * Math.PI) / 180, ux = Math.sin(a0), uz = Math.cos(a0), mid = H / 2, half = Math.min(mid - ch, yTop - mid);
+    const push = 2 * Rb - 0.5 * L.D;   // the near wall goes in until the drum is half the diameter across, at the deepest point
+    const wy = (y) => Math.max(0, 1 - Math.abs(y - mid) / half);
+    out.cave = { a0, mid, push };
+    const wStep = face / 3, wSpan = Math.round((Math.PI * 0.55) / wStep) * wStep;   // a column on the cave's middle line
+    out.windows.push({ from: a0 - wSpan, to: a0 + wSpan, step: wStep });
+    out.rings.push(...evenly(mid - half, mid + half, 12), mid);
+    out.splitAt = mid;   // the crease is a hard edge: the body between the hoops is two pieces, meeting at it
+    out.deform = (p, name) => {
+      if (!["body", "lower hoop", "upper hoop"].includes(name)) return p;
+      const [x, y, z] = p, u = x * ux + z * uz, v = x * uz - z * ux, r = Math.hypot(x, z) || 1, c = u / r;
+      let da = Math.atan2(x, z) - a0; da = Math.abs(Math.atan2(Math.sin(da), Math.cos(da)));
+      const w = wy(y), nu = u - push * w * (c > 0 ? c * c : 0);
+      const side = da <= Math.PI / 2 ? 1 : da >= (5 * Math.PI) / 6 ? 0 : 0.5 + 0.5 * Math.cos(((da - Math.PI / 2) / (Math.PI / 3)) * Math.PI);
+      const nv = v * (1 + 0.175 * w * side);
+      return [nu * ux + nv * uz, y, nu * uz - nv * ux];
+    };
     out.bodyOnly = false;
   }
   if (damage === "flattened") {
@@ -240,22 +271,23 @@ function inHole(holes, a, y, Rb) {
   });
 }
 
-function buildModel(spec, { variant, state, damage = null, sizes = {}, picks = {}, switches = {}, step = 0, skip = [], tints = {}, sides: forceSides = null, dentScale = 1 }) {
+function buildModel(spec, { variant, state, damage = null, sizes = {}, picks = {}, switches = {}, step = 0, skip = [], tints = {}, sides: forceSides = null, bungSides: forceBung = null, dentScale = 1, dentDark = true, dentOnPrint = false }) {
   const p = plan(spec, { variant, sizes, given: { picks, switches } });
   const { r, L } = p, { H, ch, rec, R, Rb, Rc, hb, lowY, upY } = L;
   state = state ?? r.states[0];
   const detail = damage ? {} : detailAt(ladder, step, skip);   // damaged models stay as built
   const cls = spec.classes[variant]?.class ?? "medium";
   const [loSides] = spec.shared.classTable[cls].sides;
-  // forceSides and dentScale: the probe's own comparisons of 12, 16, 20 and 24 sides (the spec's Open question); not a spec setting
-  const n = forceSides ?? Math.max(detail.sides ?? AS_BUILT_SIDES, loSides);
+  // forceSides, forceBung, dentScale and dentDark: the probe's own comparisons; not spec settings
+  const n = forceSides ?? Math.max(detail.sides ?? spec.facts.exceptions?.sides ?? AS_BUILT_SIDES, loSides);
+  const nb = forceBung ?? detail.bungSides ?? BUNG_SIDES;   // the bungs' own side count (rule 3)
   // The lid and ring are off when opened; the spec's Goes together: a flattened open head has lost its lid and ring.
   const hasLid = L.clamp && r.loose.includes("lid") && state !== "opened" && damage !== "flattened";
   const hasRing = L.clamp && r.loose.includes("clamp ring") && state !== "opened" && damage !== "flattened";
   const showCurl = L.clamp && r.fixed.includes("curl") && !hasRing;   // under the ring, the curl is wrapped all round: left out
   const closedTop = r.fixed.includes("top chime") && r.fixed.includes("top head");
   // The body's top: the top chime's bottom, the clamp ring's bottom (its rings take the chime's place), or the curl's bottom.
-  // guess 1: sealed, the body under the ring is hidden all round and left out (builder notes, hidden faces).
+  // The spec and the recipe's Defaults: sealed, the body wall stops at the ring's bottom; the wall under it is left out.
   const yTop = closedTop ? H - ch : hasRing ? H - L.rh : L.curlBottom;
   // A missing bung: the template lets every loose part be missing; the probe takes `switches: {"large bung": false}` (guess 12).
   const bungs = p.bungs.map((b) => ({ ...b, missing: switches[b.name] === false }));
@@ -263,15 +295,16 @@ function buildModel(spec, { variant, state, damage = null, sizes = {}, picks = {
   // The spec: spill streaks need the large bung, so they don't come on a drum with it missing, and not on the open head.
   const spill = r.switches.includes("spill streaks") && switches["spill streaks"] === true && largeBung && !largeBung.missing;
   const diamondOn = r.switches.includes("hazard diamond") && switches["hazard diamond"] === true;
-  const dmg = damage ? damagePlan(damage, L, n, yTop, dentScale) : { windows: [], rings: [], holes: [], chimeHoles: [], inner: false, deform: null };
+  const dmg = damage ? damagePlan(damage, L, n, yTop, dentScale, dentOnPrint) : { windows: [], rings: [], holes: [], chimeHoles: [], inner: false, deform: null };
   const fine = anglesFor(n, dmg.windows), base = anglesFor(n), kDisc = n === AS_BUILT_SIDES ? 1 : Math.cos(Math.PI / AS_BUILT_SIDES);
+  const bungCols = anglesFor(nb), kBung = nb === BUNG_SIDES ? 1 : Math.cos(Math.PI / BUNG_SIDES);
 
   // v on the body strip by height, from the bottom chime's top to the top chime's bottom (one mapping for every variant and state)
   const vBody = (y) => (y - ch) / (H - 2 * ch);
   const geos = [];
   const add = (mesh, g, smooth) => { g.userData.mesh = mesh; g.userData.smooth = smooth; geos.push(g); return g; };
   const piece = (mesh, profile, uvKey, opts = {}) => {
-    // step guess: at another side count a disc's UVs shrink inside the 16-sided one, so no step uses a texel the model as built doesn't
+    // step guess: at another side count a disc's UVs shrink inside the as-built one, so no step uses a texel the model as built doesn't
     const uv = UV[uvKey].length === 3 ? { polar: [UV[uvKey][0], UV[uvKey][1], UV[uvKey][2] * kDisc] } : { rect: UV[uvKey] };
     return add(mesh, spinA(profile, opts.cols ?? base, uv, opts), opts.smooth ?? `${mesh}-${geos.length}`);
   };
@@ -283,7 +316,7 @@ function buildModel(spec, { variant, state, damage = null, sizes = {}, picks = {
   // ---- The bottom: the bottom head, set up inside the bottom chime by the head recess, and the chime standing on the floor
   piece("bottom head", [[0, rec], [Rb, rec]], "bottomHead");
   piece("bottom chime", [[Rb, rec], [Rb, 0]], "bottom recess");              // guess 3: the recess wall belongs to the chime
-  piece("bottom chime", [[Rb, 0], [Rc, 0]], "bottom underside");             // guess 3: the chime's bottom is a flat ring, as its top is
+  piece("bottom chime", [[Rb, 0], [Rc, 0]], "bottom underside");             // the spec: its underside a flat ring
   const chimeKeep = dmg.chimeHoles.length ? (i, j) => { const a = (fine[j].a + fine[j + 1].a) / 2; return !dmg.chimeHoles.some((c) => a > c.from + 0.02 && a < c.to - 0.02 && Math.sin(a * 40) > -0.6); } : null;
   piece("bottom chime", [[Rc, 0], [Rc, ch]], "bottom outer", { cols: dmg.chimeHoles.length ? fine : base, keep: chimeKeep });
   piece("bottom chime", [[Rc, ch], [Rb, ch]], "bottom step");
@@ -291,11 +324,11 @@ function buildModel(spec, { variant, state, damage = null, sizes = {}, picks = {
   // ---- The wall: body, lower hoop, body, upper hoop, body. guess 8: each hoop is its three rings, smoothed over its peak so it
   // reads as a rounded ridge, with a hard edge where it meets the body.
   const hoop = (y) => { const lo = [Rb, y - hb / 2], mid = [R, y], hi = [Rb, y + hb / 2]; return detail.smoothHoops ? smoother(lo, mid, hi) : [lo, mid, hi]; };
-  const sec = [[ch, lowY - hb / 2], [lowY + hb / 2, upY - hb / 2], [upY + hb / 2, yTop]];
+  const sec = [[ch, lowY - hb / 2], ...(dmg.splitAt ? [[lowY + hb / 2, dmg.splitAt], [dmg.splitAt, upY - hb / 2]] : [[lowY + hb / 2, upY - hb / 2]]), [upY + hb / 2, yTop]];
   const holesIn = (y0, y1) => dmg.holes.filter((h) => h.y > y0 - 60 && h.y < y1 + 60);
   sec.forEach(([y0, y1]) => { const prof = wall(Rb, y0, y1, dmg.rings); piece("body", prof, "body", bodyOpts(prof, holesIn(y0, y1))); });
-  piece("lower hoop", hoop(lowY), "body", { vOf: (rr, y) => vBody(y), smooth: "lower hoop" });
-  piece("upper hoop", hoop(upY), "body", { vOf: (rr, y) => vBody(y), smooth: "upper hoop" });
+  piece("lower hoop", hoop(lowY), "body", { cols: fine, vOf: (rr, y) => vBody(y), smooth: "lower hoop" });
+  piece("upper hoop", hoop(upY), "body", { cols: fine, vOf: (rr, y) => vBody(y), smooth: "upper hoop" });
 
   // ---- The top
   let headY = null;
@@ -313,10 +346,11 @@ function buildModel(spec, { variant, state, damage = null, sizes = {}, picks = {
     const Rr = Rb + L.rso;
     piece("clamp ring", [[Rb, H - L.rh], [Rr, H - L.rh]], "ring step");
     piece("clamp ring", [[Rr, H - L.rh], [Rr, H]], "ring outer");
-    piece("clamp ring", [[Rr, H], [Rb, H]], "ring top");                       // guess 5: the channel's top lip reaches in to the body wall
+    piece("clamp ring", [[Rr, H], [Rb, H]], "ring top");                       // the spec: its top lip reaches in to the body wall
     piece("clamp ring", [[Rb, H], [Rb, H - L.lbr]], "ring drop");             // and drops to the lid
-    if (hasLid) piece("lid", [[Rb, H - L.lbr], [0, H - L.lbr]], "lid");       // guess 6: flat at its middle's height; the two rings printed
-    add("lever", lever(Rr, H - L.rh / 2, n), "lever");
+    // The spec: the lid is seen only at its middle's height inside the ring's lip; its two pressed rings are in the normal map
+    if (hasLid) piece("lid", [[Rb, H - L.lbr], [0, H - L.lbr]], "lid");
+    add("lever", lever(Rr, H - L.rh / 2, n, L.lever), "lever");
   }
   if (showCurl) {   // opened (or flattened): the curl is the drum's top, the inside wall one sheet in below it
     const ri = Rb - SHEET;
@@ -334,7 +368,7 @@ function buildModel(spec, { variant, state, damage = null, sizes = {}, picks = {
     if (closedTop || hasLid) piece(closedTop ? "inner ceiling head" : "inner ceiling lid", [[0, roof], [ri, roof]], "broken");
   }
 
-  // ---- The bungs (closures, guess 9), on the top head, on a line left to right through its middle
+  // ---- The bungs, small round parts at 12 sides (builder notes), on the top head, on a line left to right through its middle
   const bungAt = [];
   for (const b of bungs) {
     if (!closedTop) continue;
@@ -344,8 +378,8 @@ function buildModel(spec, { variant, state, damage = null, sizes = {}, picks = {
     const y0 = domeY(Math.abs(x) + rb), yt = domeY(Math.abs(x)) + b.h;
     bungAt.push({ ...b, x, y: yt });
     if (b.missing) continue;
-    const side = spinA([[rb, y0], [rb, yt]], base, { rect: UV[key[0]] }), cap = spinA([[rb, yt], [0, yt]], base, { polar: [UV[key[1]][0], UV[key[1]][1], UV[key[1]][2] * kDisc] });
-    for (const g of [side, cap]) { g.translate(x, 0, 0); add(b.name, g, `${b.name}-${geos.length}`).userData.closure = true; }
+    const side = spinA([[rb, y0], [rb, yt]], bungCols, { rect: UV[key[0]] }), cap = spinA([[rb, yt], [0, yt]], bungCols, { polar: [UV[key[1]][0], UV[key[1]][1], UV[key[1]][2] * kBung] });
+    for (const g of [side, cap]) { g.translate(x, 0, 0); add(b.name, g, `${b.name}-${geos.length}`); }
   }
 
   // ---- Damage moves the points
@@ -361,10 +395,10 @@ function buildModel(spec, { variant, state, damage = null, sizes = {}, picks = {
   // ---- Texture and material
   const texSize = spec.shared.classTable[cls].texture;
   const tint = tintsOf(spec.facts, variant, r.picks, tints);
-  const look = { L, n: texSize, tint, stencil: p.stencil, diamond: diamondOn ? p.diamond : null, spill, bungs: bungAt, damage, dmg: { holes: dmg.holes, chimeHoles: dmg.chimeHoles, entry: dmg.entry }, hasLid };
-  const { color } = textures(look);
-  // guess 14: one painted steel material for the whole drum
-  const mat = new THREE.MeshStandardMaterial({ map: color.texture, metalness: 0.35, roughness: 0.55, name: r.material });
+  const look = { L, n: texSize, tint, stencil: p.stencil, diamond: diamondOn ? p.diamond : null, spill, bungs: bungAt, damage, dmg: { holes: dmg.holes, chimeHoles: dmg.chimeHoles, entry: dmg.entry, dents: dentDark ? dmg.dents : null }, hasLid, kDisc };
+  const { color, normal } = textures(look);
+  // guess 14: one painted steel material for the whole drum. The lid's pressed rings are its only normal map.
+  const mat = new THREE.MeshStandardMaterial({ map: color.texture, normalMap: normal, metalness: 0.35, roughness: 0.55, name: r.material });
   const group = new THREE.Group();
   group.name = "oil drum";
   for (const name of [...new Set(geos.map((g) => g.userData.mesh))]) {
@@ -400,37 +434,60 @@ function buildModel(spec, { variant, state, damage = null, sizes = {}, picks = {
   // The sizes this model should have. Opened, the lid and ring are off, so their sizes go with them.
   const want = { ...p.s };
   if (L.clamp && !hasRing) { delete want["ring stand-out"]; delete want["ring height"]; delete want["lid below ring"]; }
-  return { group, canvas: color.canvas, texSize, named: [], sides: n, material: r.material, sizes: want, state, L, hasRing, showCurl, frontUV: inRect(UV.body, 0.5, vBody(H / 2)), frontMesh: "body" };
+  if (L.clamp && !hasRing) delete want["lever length"];
+  return { group, canvas: color.canvas, texSize, named: [], sides: n, bungSides: nb, material: r.material, sizes: want, state, L, hasRing, showCurl, cave: dmg.cave ?? null, frontUV: inRect(UV.body, 0.5, vBody(H / 2)), frontMesh: "body" };
 }
 
-// The clamp ring's lever (guess 7): a flat bar lying along the ring's two faces either side of the front corner, standing off
-// the ring by its thickness, its middle at the ring's middle height. Its back against the ring is hidden and left out.
-function lever(Rr, yMid, n) {
-  const { length, tall, thick } = LEVER, step = (2 * Math.PI) / n, half = length / 2, y0 = yMid - tall / 2, y1 = yMid + tall / 2;
-  const list = [];
-  for (const side of [-1, 1]) {
-    const P0 = [0, Rr], P1 = [Rr * Math.sin(side * step), Rr * Math.cos(step)];
-    const dx = P1[0] - P0[0], dz = P1[1] - P0[1], l = Math.hypot(dx, dz), e = [P0[0] + (dx / l) * half, P0[1] + (dz / l) * half];
-    const mid = [(P0[0] + P1[0]) / 2, (P0[1] + P1[1]) / 2], ml = Math.hypot(...mid), nrm = [mid[0] / ml, mid[1] / ml];   // the face's outward normal
-    const out = (q) => [q[0] + nrm[0] * thick, q[1] + nrm[1] * thick];
-    const s0 = side < 0 ? e : P0, s1 = side < 0 ? P0 : e;   // left to right as seen from the front
-    const o0 = out(s0), o1 = out(s1);
-    const U = UV.lever;
-    list.push([[[o0[0], y0, o0[1]], [o1[0], y0, o1[1]], [o1[0], y1, o1[1]], [o0[0], y1, o0[1]]], [inRect(U, 0, 0), inRect(U, 1, 0), inRect(U, 1, 1), inRect(U, 0, 1)]]);   // face
-    list.push([[[s0[0], y1, s0[1]], [o0[0], y1, o0[1]], [o1[0], y1, o1[1]], [s1[0], y1, s1[1]]], [inRect(U, 0, 0.9), inRect(U, 0, 1), inRect(U, 1, 1), inRect(U, 1, 0.9)]]);   // top
-    list.push([[[s1[0], y0, s1[1]], [o1[0], y0, o1[1]], [o0[0], y0, o0[1]], [s0[0], y0, s0[1]]], [inRect(U, 1, 0), inRect(U, 1, 0.1), inRect(U, 0, 0.1), inRect(U, 0, 0)]]);   // bottom
-    const endQ = side < 0 ? [s0, o0] : [o1, s1];   // the free end
-    list.push([[[endQ[0][0], y0, endQ[0][1]], [endQ[1][0], y0, endQ[1][1]], [endQ[1][0], y1, endQ[1][1]], [endQ[0][0], y1, endQ[0][1]]], [inRect(U, 0, 0), inRect(U, 0.05, 0), inRect(U, 0.05, 1), inRect(U, 0, 1)]]);
+// The clamp ring's lever (the spec, draft 0.3): a flat bar bent to the ring's face, `length` along it, about 25 mm tall and
+// standing 10 mm off it (guess 7), its middle on the front at the ring's middle height. It follows the ring's polygon from the
+// front both ways, bending at each corner it passes. Its back against the ring is hidden and left out.
+function lever(Rr, yMid, n, length) {
+  const { tall, off } = LEVER, step = (2 * Math.PI) / n, half = length / 2, y0 = yMid - tall / 2, y1 = yMid + tall / 2;
+  const corner = (j) => { const a = -Math.PI + j * step; return [Rr * Math.sin(a), Rr * Math.cos(a)]; };
+  const f = Math.floor(Math.PI / step + 1e-9), A = corner(f), B = corner(f + 1);
+  const t = A[0] / (A[0] - B[0]), F = [A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t];   // the front point, on the face at x = 0
+  const walk = (dir) => {   // from the front, along the ring's faces, `half` mm; dir +1 toward +X
+    const pts = [];
+    let at = F, left = half, j = dir > 0 ? f + 1 : t < 1e-9 ? f - 1 : f;
+    while (left > 1e-6) {
+      const c = corner(j), d = Math.hypot(c[0] - at[0], c[1] - at[1]);
+      if (d >= left) { pts.push([at[0] + ((c[0] - at[0]) * left) / d, at[1] + ((c[1] - at[1]) * left) / d]); break; }
+      pts.push(c); left -= d; at = c; j += dir;
+    }
+    return pts;
+  };
+  const path = [...walk(-1).reverse(), F, ...walk(1)].filter((q, i, l) => i === 0 || Math.hypot(q[0] - l[i - 1][0], q[1] - l[i - 1][1]) > 1e-6);
+  // Each segment's outward normal; the outer face's points meet at a miter over each bend
+  const segN = path.slice(1).map((q, i) => { const m = [(q[0] + path[i][0]) / 2, (q[1] + path[i][1]) / 2], l = Math.hypot(...m); return [m[0] / l, m[1] / l]; });
+  const outer = path.map((q, i) => {
+    const na = segN[Math.max(i - 1, 0)], nb = segN[Math.min(i, segN.length - 1)], s2 = [na[0] + nb[0], na[1] + nb[1]], l = Math.hypot(...s2), m = [s2[0] / l, s2[1] / l];
+    const k = off / (m[0] * na[0] + m[1] * na[1]);
+    return [q[0] + m[0] * k, q[1] + m[1] * k];
+  });
+  const along = [0]; for (let i = 1; i < path.length; i++) along.push(along[i - 1] + Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]));
+  const U = UV.lever, uu = (i) => along[i] / along.at(-1), list = [];
+  for (let i = 0; i < path.length - 1; i++) {
+    const s0 = path[i], s1 = path[i + 1], o0 = outer[i], o1 = outer[i + 1], a0 = uu(i), a1 = uu(i + 1);
+    list.push([[[o0[0], y0, o0[1]], [o1[0], y0, o1[1]], [o1[0], y1, o1[1]], [o0[0], y1, o0[1]]], [inRect(U, a0, 0.1), inRect(U, a1, 0.1), inRect(U, a1, 0.9), inRect(U, a0, 0.9)]]);   // face
+    list.push([[[s0[0], y1, s0[1]], [o0[0], y1, o0[1]], [o1[0], y1, o1[1]], [s1[0], y1, s1[1]]], [inRect(U, a0, 0.9), inRect(U, a0, 1), inRect(U, a1, 1), inRect(U, a1, 0.9)]]);   // top
+    list.push([[[s1[0], y0, s1[1]], [o1[0], y0, o1[1]], [o0[0], y0, o0[1]], [s0[0], y0, s0[1]]], [inRect(U, a1, 0), inRect(U, a1, 0.1), inRect(U, a0, 0.1), inRect(U, a0, 0)]]);   // bottom
   }
+  for (const [s0, o0] of [[path[0], outer[0]], [path.at(-1), outer.at(-1)]])   // the two free ends
+    list.push([[[s0[0], y0, s0[1]], [o0[0], y0, o0[1]], [o0[0], y1, o0[1]], [s0[0], y1, s0[1]]], [inRect(U, 0, 0), inRect(U, 0.03, 0), inRect(U, 0.03, 1), inRect(U, 0, 1)]]);
   const g = quads(list);
-  // Each quad was given in its own winding; turn any that faces the axis
-  const pos = g.attributes.position, idx = g.index.array;
-  for (let t = 0; t < idx.length; t += 3) {
-    const v = [0, 1, 2].map((k) => new THREE.Vector3().fromBufferAttribute(pos, idx[t + k]));
+  // Each quad was given in its own winding; turn any that faces the wrong way: tops up, bottoms down, faces outward, ends along
+  const pos = g.attributes.position, idx = g.index.array, ends = [path[0], path.at(-1)], endDir = [[path[0][0] - path[1][0], path[0][1] - path[1][1]], [path.at(-1)[0] - path.at(-2)[0], path.at(-1)[1] - path.at(-2)[1]]];
+  for (let t2 = 0; t2 < idx.length; t2 += 3) {
+    const v = [0, 1, 2].map((k) => new THREE.Vector3().fromBufferAttribute(pos, idx[t2 + k]));
     const nrm = v[1].clone().sub(v[0]).cross(v[2].clone().sub(v[0])), c = v[0].clone().add(v[1]).add(v[2]).multiplyScalar(1 / 3);
-    const wantOut = Math.abs(nrm.y) > Math.hypot(nrm.x, nrm.z) ? Math.sign(c.y - yMid) : 1;   // tops up, bottoms down, the rest outward
-    const dot = Math.abs(nrm.y) > Math.hypot(nrm.x, nrm.z) ? nrm.y : nrm.x * c.x + nrm.z * c.z;
-    if (Math.sign(dot) !== wantOut) { const a = idx[t + 1]; idx[t + 1] = idx[t + 2]; idx[t + 2] = a; }
+    let dot;
+    if (Math.abs(nrm.y) > Math.hypot(nrm.x, nrm.z)) dot = nrm.y * Math.sign(c.y - yMid);
+    else {
+      const e = ends.findIndex((q) => Math.hypot(c.x - q[0], c.z - q[1]) < off * 0.8), cl = Math.hypot(c.x, c.z);
+      const dR = (nrm.x * c.x + nrm.z * c.z) / cl, dE = e >= 0 ? (nrm.x * endDir[e][0] + nrm.z * endDir[e][1]) / Math.hypot(...endDir[e]) : 0;
+      dot = Math.abs(dE) > Math.abs(dR) ? dE : dR;
+    }
+    if (dot < 0) { const a = idx[t2 + 1]; idx[t2 + 1] = idx[t2 + 2]; idx[t2 + 2] = a; }
   }
   return g;
 }
@@ -473,7 +530,7 @@ function textures(look) {
   const key = JSON.stringify(look);
   if (!cache.has(key)) {
     if (cache.size > 30) cache.delete(cache.keys().next().value);
-    cache.set(key, { color: canvasTexture(look.n, (ctx) => paint(ctx, look)) });
+    cache.set(key, { color: canvasTexture(look.n, (ctx) => paint(ctx, look)), normal: look.hasLid ? lidNormal(look) : null });
   }
   return cache.get(key);
 }
@@ -490,10 +547,9 @@ function paint(ctx, { L, n, tint, stencil, diamond, spill, bungs, damage, dmg, h
   ctx.fillStyle = drum; ctx.fillRect(0, 0, n, n);   // guess 14: the whole drum painted, heads, chimes and hoops too
   fill(UV.inside, tint.inside); disc(UV.floor, tint.inside, 1.03);
   fill(UV.lever, shade(drum, 0.8));
-  for (const k of ["largeSide", "smallSide"]) fill(UV[k], "#8f9295");   // guess 11: the bungs bare gray steel
+  for (const k of ["largeSide", "smallSide"]) fill(UV[k], "#8f9295");   // the spec: the bungs are bare plated steel, gray
   disc(UV.largeTop, "#a3a6a9", 1.1); ring(UV.largeTop, 0.6, "#6d7073", 3);
   disc(UV.smallTop, "#a3a6a9", 1.1);
-  ring(UV.lid, 0.86, shade(drum, 0.7), 3); ring(UV.lid, 0.93, shade(drum, 1.25), 3);   // guess 6: the lid's two pressed rings, printed
   fill(UV.broken, "#2a1e17");
   for (let i = 0; i < 40; i++) { const u = UV.broken[0] + ((i * 37) % 100) / 100 * (UV.broken[2] - UV.broken[0]), v = UV.broken[1] + ((i * 53) % 100) / 100 * (UV.broken[3] - UV.broken[1]); ctx.fillStyle = "#5b3a22"; ctx.fillRect(u * n, v * n, 4, 3); }
 
@@ -547,9 +603,41 @@ function paint(ctx, { L, n, tint, stencil, diamond, spill, bungs, damage, dmg, h
     for (const k of ["bottom outer", "bottom underside", "bottom step"]) { const rc = UV[k]; ctx.fillStyle = "rgba(122,58,24,0.75)"; ctx.fillRect(0, rc[1] * n, n, (rc[3] - rc[1]) * n); }
     ctx.fillStyle = "rgba(120,58,26,0.45)"; ctx.fillRect(0, B[1] * n, n, (vOf(ch + 120) - B[1]) * n);
   }
+  if (damage === "dented" && dmg.dents) {   // the shared lists: a dent on a big plain face is darkened inside. guess 15: up to 45%
+    for (const d of dmg.dents) {           // darker at its middle, fading to nothing at its edge
+      ctx.save(); ctx.translate(uOf((d.a * 180) / Math.PI) * n, vOf(d.y) * n); ctx.scale(d.rad * pxRound, d.rad * pxUp);
+      const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+      g.addColorStop(0, "rgba(0,0,0,0.45)"); g.addColorStop(0.5, "rgba(0,0,0,0.25)"); g.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, 1, 0, 7); ctx.fill(); ctx.restore();
+    }
+  }
   if (damage === "shot") {   // bare steel round each entry hole, where the paint flaked off
     for (const e of dmg.entry || []) { ctx.fillStyle = "#9b9a96"; ctx.beginPath(); ctx.ellipse(uOf((e.a * 180) / Math.PI) * n, vOf(e.y) * n, 14 * pxRound, 14 * pxUp, 0, 0, 7); ctx.fill(); ctx.fillStyle = "#1a1512"; ctx.beginPath(); ctx.ellipse(uOf((e.a * 180) / Math.PI) * n, vOf(e.y) * n, 7 * pxRound, 7 * pxUp, 0, 0, 7); ctx.fill(); }
   }
+}
+
+// The lid's two pressed rings (the spec, draft 0.3): in the normal map at 0.86 and 0.93 of its radius. guess 6 (draft 0.3): the
+// lid's own radius reaches the curl's outside, since it lies over the curl; each ring is a raised bead 10 mm wide and 1.5 mm high.
+// Everything else on the sheet is flat.
+function lidNormal({ L, n, kDisc }) {
+  const c = document.createElement("canvas"); c.width = c.height = n;
+  const ctx = c.getContext("2d"), img = ctx.createImageData(n, n), d = img.data;
+  for (let i = 0; i < n * n; i++) { d[i * 4] = 128; d[i * 4 + 1] = 128; d[i * 4 + 2] = 255; d[i * 4 + 3] = 255; }
+  const [cu, cv, rad] = UV.lid, radPx = rad * kDisc * n, mmPerPx = L.Rb / radPx, lidR = L.Rc, beads = [0.86 * lidR, 0.93 * lidR], w = 5, hh = 1.5;
+  for (let row = 0; row < n; row++) for (let x = 0; x < n; x++) {
+    const v = 1 - (row + 0.5) / n, du = (x + 0.5 - cu * n), dv = (v * n - cv * n), rp = Math.hypot(du, dv);
+    if (rp > radPx + 2 || rp < 1) continue;
+    const r = rp * mmPerPx;
+    let dh = 0;   // dh/dr, mm per mm
+    for (const b of beads) if (Math.abs(r - b) < w) dh += -hh * (Math.PI / (2 * w)) * Math.sin((Math.PI * (r - b)) / w);   // h = hh cos²(π(r - b) / 2w)
+    if (!dh) continue;
+    const gx = (dh * du) / rp, gy = (dh * dv) / rp, k = 1 / Math.hypot(gx, gy, 1), o = (row * n + x) * 4;
+    d[o] = (-gx * k * 0.5 + 0.5) * 255; d[o + 1] = (-gy * k * 0.5 + 0.5) * 255; d[o + 2] = (k * 0.5 + 0.5) * 255;
+  }
+  ctx.putImageData(img, 0, 0);
+  const t = new THREE.CanvasTexture(c);   // flipY on, like the color texture, so row 0 is v = 1
+  t.colorSpace = THREE.NoColorSpace;
+  return t;
 }
 
 // ---------- Measuring ----------
@@ -582,6 +670,11 @@ export function measure(model) {
     val("ring height", Math.max(...ringP.map((p) => p.y)) - Math.min(...ringP.map((p) => p.y)), "clamp ring");
     const lid = of("lid");
     if (lid.length) val("lid below ring", Math.max(...ringP.map((p) => p.y)) - Math.max(...lid.map((p) => p.y)), "lid");
+    // The lever's length along the ring: its back edge, the points lying on the ring's polygon, in order round the drum
+    const Rr = Math.max(...ringP.map((p) => p.r)), n = sides, onRing = (q) => { const a = Math.atan2(q.x, q.z), f = Math.floor((a + Math.PI) / ((2 * Math.PI) / n)), mid = -Math.PI + (f + 0.5) * ((2 * Math.PI) / n); return Math.abs(q.r - (Rr * Math.cos(Math.PI / n)) / Math.cos(a - mid)) < 0.0003; };
+    const lev = of("lever"), y0 = Math.min(...lev.map((p) => p.y));
+    const back = [...new Map(lev.filter((q) => Math.abs(q.y - y0) < 1e-6 && onRing(q)).map((q) => [`${q.x.toFixed(5)},${q.z.toFixed(5)}`, q])).values()].sort((a, b) => Math.atan2(a.x, a.z) - Math.atan2(b.x, b.z));
+    if (back.length > 1) val("lever length", back.slice(1).reduce((t, q, i) => t + Math.hypot(q.x - back[i].x, q.z - back[i].z), 0), "lever, along the ring");
   }
   return out;
 }

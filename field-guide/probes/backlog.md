@@ -66,3 +66,7 @@ When each of the last three lands, send the browser session a short note on how 
   - a build has no way to say a loose part is missing (the drum's bungs used a switch);
   - the range ends and corners should also try each variant's own ranges, and an angle in the state that names it;
   - the runner builds damage only on each variant's first state, and picks in states where the spec says they don't apply.
+  - the pivot of a lying bag counts its loose handle (map part 3 keeps loose handles out of the outline);
+  - range ends build only the first state, so a size that acts in one state (the bag's `neck`) isn't tried;
+  - done 2026-12-07: damaged models over their top show in the summary; a state's piece names (`knot`) pass the names check, and part phrases win over sizes.
+- [ ] **Oil drum, rusted through:** the build's look is poor (bright orange blobs, a purple band, holes shaped like "+"), from the first round. A build fix, not a spec gap: redo it at the drum's next round.

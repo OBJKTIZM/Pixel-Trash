@@ -4,40 +4,40 @@
       "2 m": [
         {
           "sides": 12,
-          "triangles": 384,
-          "closure": 72,
+          "triangles": 456,
+          "closure": 0,
           "radiusPx": 171.27,
           "swingPx": 6.49,
           "sdPx": 1.78
         },
         {
           "sides": 16,
-          "triangles": 512,
-          "closure": 96,
+          "triangles": 584,
+          "closure": 0,
           "radiusPx": 172.99,
           "swingPx": 3.89,
           "sdPx": 1.008
         },
         {
           "sides": 20,
-          "triangles": 640,
-          "closure": 120,
+          "triangles": 712,
+          "closure": 0,
           "radiusPx": 173.79,
           "swingPx": 2.65,
           "sdPx": 0.659
         },
         {
           "sides": 24,
-          "triangles": 768,
-          "closure": 144,
+          "triangles": 840,
+          "closure": 0,
           "radiusPx": 174.23,
           "swingPx": 2.06,
           "sdPx": 0.474
         },
         {
           "sides": 96,
-          "triangles": 3072,
-          "closure": 576,
+          "triangles": 3144,
+          "closure": 0,
           "radiusPx": 175.12,
           "swingPx": 0.91,
           "sdPx": 0.181
@@ -46,40 +46,40 @@
       "1 m": [
         {
           "sides": 12,
-          "triangles": 384,
-          "closure": 72,
+          "triangles": 456,
+          "closure": 0,
           "radiusPx": 475.73,
           "swingPx": 13.62,
           "sdPx": 3.547
         },
         {
           "sides": 16,
-          "triangles": 512,
-          "closure": 96,
+          "triangles": 584,
+          "closure": 0,
           "radiusPx": 479.37,
           "swingPx": 9.73,
           "sdPx": 2.01
         },
         {
           "sides": 20,
-          "triangles": 640,
-          "closure": 120,
+          "triangles": 712,
+          "closure": 0,
           "radiusPx": 480.45,
           "swingPx": 9.13,
           "sdPx": 2.099
         },
         {
           "sides": 24,
-          "triangles": 768,
-          "closure": 144,
+          "triangles": 840,
+          "closure": 0,
           "radiusPx": 481.52,
           "swingPx": 8.22,
           "sdPx": 1.841
         },
         {
           "sides": 96,
-          "triangles": 3072,
-          "closure": 576,
+          "triangles": 3144,
+          "closure": 0,
           "radiusPx": 484.13,
           "swingPx": 4.58,
           "sdPx": 1.373
@@ -92,41 +92,41 @@
           "sides": 12,
           "triangles": 400,
           "closure": 0,
-          "radiusPx": 178.14,
-          "swingPx": 9.84,
-          "sdPx": 2.087
+          "radiusPx": 177.92,
+          "swingPx": 12.94,
+          "sdPx": 2.833
         },
         {
           "sides": 16,
           "triangles": 528,
           "closure": 0,
-          "radiusPx": 179.85,
-          "swingPx": 6.96,
-          "sdPx": 1.574
+          "radiusPx": 179.84,
+          "swingPx": 9.01,
+          "sdPx": 2.222
         },
         {
           "sides": 20,
           "triangles": 656,
           "closure": 0,
-          "radiusPx": 180.74,
-          "swingPx": 5.81,
-          "sdPx": 1.432
+          "radiusPx": 180.64,
+          "swingPx": 7.88,
+          "sdPx": 2.172
         },
         {
           "sides": 24,
-          "triangles": 784,
+          "triangles": 796,
           "closure": 0,
-          "radiusPx": 181.18,
-          "swingPx": 5.82,
-          "sdPx": 1.385
+          "radiusPx": 180.85,
+          "swingPx": 7.13,
+          "sdPx": 1.903
         },
         {
           "sides": 96,
-          "triangles": 3088,
+          "triangles": 3136,
           "closure": 0,
-          "radiusPx": 182.19,
-          "swingPx": 5.65,
-          "sdPx": 1.39
+          "radiusPx": 181.74,
+          "swingPx": 5.91,
+          "sdPx": 1.805
         }
       ],
       "1 m": [
@@ -134,41 +134,41 @@
           "sides": 12,
           "triangles": 400,
           "closure": 0,
-          "radiusPx": 494.33,
-          "swingPx": 21.59,
-          "sdPx": 5.376
+          "radiusPx": 495.35,
+          "swingPx": 23.63,
+          "sdPx": 5.851
         },
         {
           "sides": 16,
           "triangles": 528,
           "closure": 0,
-          "radiusPx": 499.26,
-          "swingPx": 15.05,
-          "sdPx": 3.371
+          "radiusPx": 499.8,
+          "swingPx": 22.1,
+          "sdPx": 5.113
         },
         {
           "sides": 20,
           "triangles": 656,
           "closure": 0,
-          "radiusPx": 501.6,
-          "swingPx": 11.69,
-          "sdPx": 2.622
+          "radiusPx": 502.13,
+          "swingPx": 18.97,
+          "sdPx": 4.821
         },
         {
           "sides": 24,
-          "triangles": 784,
+          "triangles": 796,
           "closure": 0,
-          "radiusPx": 502.85,
-          "swingPx": 12.07,
-          "sdPx": 2.275
+          "radiusPx": 503.23,
+          "swingPx": 17.24,
+          "sdPx": 4.591
         },
         {
           "sides": 96,
-          "triangles": 3088,
+          "triangles": 3136,
           "closure": 0,
-          "radiusPx": 505.65,
-          "swingPx": 13.32,
-          "sdPx": 2.909
+          "radiusPx": 505.93,
+          "swingPx": 14.13,
+          "sdPx": 4.578
         }
       ]
     },
@@ -176,82 +176,82 @@
       "2 m": [
         {
           "sides": 12,
-          "triangles": 384,
-          "closure": 72,
+          "triangles": 456,
+          "closure": 0,
           "radiusPx": 131.13,
           "swingPx": 5.25,
           "sdPx": 1.337
         },
         {
           "sides": 16,
-          "triangles": 512,
-          "closure": 96,
+          "triangles": 584,
+          "closure": 0,
           "radiusPx": 132.43,
           "swingPx": 3.09,
-          "sdPx": 0.77
+          "sdPx": 0.771
         },
         {
           "sides": 20,
-          "triangles": 640,
-          "closure": 120,
+          "triangles": 712,
+          "closure": 0,
           "radiusPx": 133.04,
           "swingPx": 2.84,
-          "sdPx": 0.54
+          "sdPx": 0.541
         },
         {
           "sides": 24,
-          "triangles": 768,
-          "closure": 144,
+          "triangles": 840,
+          "closure": 0,
           "radiusPx": 133.36,
           "swingPx": 2.71,
           "sdPx": 0.429
         },
         {
           "sides": 96,
-          "triangles": 3072,
-          "closure": 576,
+          "triangles": 3144,
+          "closure": 0,
           "radiusPx": 134,
-          "swingPx": 2.33,
-          "sdPx": 0.316
+          "swingPx": 2.28,
+          "sdPx": 0.315
         }
       ],
       "1 m": [
         {
           "sides": 12,
-          "triangles": 384,
-          "closure": 72,
+          "triangles": 456,
+          "closure": 0,
           "radiusPx": 339.97,
           "swingPx": 12.84,
           "sdPx": 3.002
         },
         {
           "sides": 16,
-          "triangles": 512,
-          "closure": 96,
+          "triangles": 584,
+          "closure": 0,
           "radiusPx": 342.57,
           "swingPx": 9.22,
           "sdPx": 2.179
         },
         {
           "sides": 20,
-          "triangles": 640,
-          "closure": 120,
+          "triangles": 712,
+          "closure": 0,
           "radiusPx": 344.12,
           "swingPx": 7.45,
           "sdPx": 1.708
         },
         {
           "sides": 24,
-          "triangles": 768,
-          "closure": 144,
+          "triangles": 840,
+          "closure": 0,
           "radiusPx": 345.01,
           "swingPx": 6.13,
           "sdPx": 1.424
         },
         {
           "sides": 96,
-          "triangles": 3072,
-          "closure": 576,
+          "triangles": 3144,
+          "closure": 0,
           "radiusPx": 347.28,
           "swingPx": 3.15,
           "sdPx": 0.798
@@ -265,7 +265,7 @@
       "end": "low",
       "value": 470,
       "state": "sealed",
-      "triangles": 528,
+      "triangles": 668,
       "problems": []
     },
     {
@@ -273,7 +273,7 @@
       "end": "low",
       "value": 470,
       "state": "opened",
-      "triangles": 512,
+      "triangles": 640,
       "problems": []
     },
     {
@@ -281,7 +281,7 @@
       "end": "high",
       "value": 610,
       "state": "sealed",
-      "triangles": 528,
+      "triangles": 656,
       "problems": []
     },
     {
@@ -289,7 +289,7 @@
       "end": "high",
       "value": 610,
       "state": "opened",
-      "triangles": 512,
+      "triangles": 640,
       "problems": []
     },
     {
@@ -297,7 +297,7 @@
       "end": "low",
       "value": 833,
       "state": "sealed",
-      "triangles": 528,
+      "triangles": 656,
       "problems": []
     },
     {
@@ -305,7 +305,7 @@
       "end": "low",
       "value": 833,
       "state": "opened",
-      "triangles": 512,
+      "triangles": 640,
       "problems": []
     },
     {
@@ -313,7 +313,7 @@
       "end": "high",
       "value": 952,
       "state": "sealed",
-      "triangles": 528,
+      "triangles": 656,
       "problems": []
     },
     {
@@ -321,7 +321,7 @@
       "end": "high",
       "value": 952,
       "state": "opened",
-      "triangles": 512,
+      "triangles": 640,
       "problems": []
     },
     {
@@ -329,7 +329,7 @@
       "end": "low",
       "value": 6,
       "state": "sealed",
-      "triangles": 528,
+      "triangles": 656,
       "problems": []
     },
     {
@@ -337,7 +337,7 @@
       "end": "low",
       "value": 6,
       "state": "opened",
-      "triangles": 512,
+      "triangles": 640,
       "problems": []
     },
     {
@@ -345,7 +345,7 @@
       "end": "high",
       "value": 12,
       "state": "sealed",
-      "triangles": 528,
+      "triangles": 656,
       "problems": []
     },
     {
@@ -353,7 +353,7 @@
       "end": "high",
       "value": 12,
       "state": "opened",
-      "triangles": 512,
+      "triangles": 640,
       "problems": []
     },
     {
@@ -361,7 +361,7 @@
       "end": "low",
       "value": 19,
       "state": "sealed",
-      "triangles": 528,
+      "triangles": 656,
       "problems": []
     },
     {
@@ -369,7 +369,7 @@
       "end": "low",
       "value": 19,
       "state": "opened",
-      "triangles": 512,
+      "triangles": 640,
       "problems": []
     },
     {
@@ -377,7 +377,7 @@
       "end": "high",
       "value": 38,
       "state": "sealed",
-      "triangles": 528,
+      "triangles": 656,
       "problems": []
     },
     {
@@ -385,7 +385,7 @@
       "end": "high",
       "value": 38,
       "state": "opened",
-      "triangles": 512,
+      "triangles": 640,
       "problems": []
     },
     {
@@ -393,7 +393,7 @@
       "end": "low",
       "value": 262.8,
       "state": "sealed",
-      "triangles": 528,
+      "triangles": 656,
       "problems": []
     },
     {
@@ -401,7 +401,7 @@
       "end": "low",
       "value": 262.8,
       "state": "opened",
-      "triangles": 512,
+      "triangles": 640,
       "problems": []
     },
     {
@@ -409,7 +409,7 @@
       "end": "high",
       "value": 315.3,
       "state": "sealed",
-      "triangles": 528,
+      "triangles": 656,
       "problems": []
     },
     {
@@ -417,7 +417,7 @@
       "end": "high",
       "value": 315.3,
       "state": "opened",
-      "triangles": 512,
+      "triangles": 640,
       "problems": []
     },
     {
@@ -425,7 +425,7 @@
       "end": "low",
       "value": 4.4,
       "state": "sealed",
-      "triangles": 528,
+      "triangles": 656,
       "problems": []
     },
     {
@@ -433,7 +433,7 @@
       "end": "low",
       "value": 4.4,
       "state": "opened",
-      "triangles": 512,
+      "triangles": 640,
       "problems": []
     },
     {
@@ -441,7 +441,7 @@
       "end": "high",
       "value": 8.8,
       "state": "sealed",
-      "triangles": 528,
+      "triangles": 656,
       "problems": []
     },
     {
@@ -449,7 +449,7 @@
       "end": "high",
       "value": 8.8,
       "state": "opened",
-      "triangles": 512,
+      "triangles": 640,
       "problems": []
     },
     {
@@ -457,7 +457,7 @@
       "end": "low",
       "value": 10,
       "state": "sealed",
-      "triangles": 528,
+      "triangles": 656,
       "problems": []
     },
     {
@@ -465,7 +465,7 @@
       "end": "low",
       "value": 10,
       "state": "opened",
-      "triangles": 512,
+      "triangles": 640,
       "problems": []
     },
     {
@@ -473,7 +473,7 @@
       "end": "high",
       "value": 16,
       "state": "sealed",
-      "triangles": 528,
+      "triangles": 656,
       "problems": []
     },
     {
@@ -481,7 +481,7 @@
       "end": "high",
       "value": 16,
       "state": "opened",
-      "triangles": 512,
+      "triangles": 640,
       "problems": []
     },
     {
@@ -489,7 +489,7 @@
       "end": "low",
       "value": 10,
       "state": "sealed",
-      "triangles": 528,
+      "triangles": 656,
       "problems": []
     },
     {
@@ -497,7 +497,7 @@
       "end": "low",
       "value": 10,
       "state": "opened",
-      "triangles": 512,
+      "triangles": 640,
       "problems": []
     },
     {
@@ -505,7 +505,7 @@
       "end": "high",
       "value": 22,
       "state": "sealed",
-      "triangles": 528,
+      "triangles": 656,
       "problems": []
     },
     {
@@ -513,8 +513,90 @@
       "end": "high",
       "value": 22,
       "state": "opened",
-      "triangles": 512,
+      "triangles": 640,
       "problems": []
+    },
+    {
+      "size": "lever length",
+      "end": "low",
+      "value": 150,
+      "state": "sealed",
+      "triangles": 656,
+      "problems": []
+    },
+    {
+      "size": "lever length",
+      "end": "low",
+      "value": 150,
+      "state": "opened",
+      "triangles": 640,
+      "problems": []
+    },
+    {
+      "size": "lever length",
+      "end": "high",
+      "value": 220,
+      "state": "sealed",
+      "triangles": 668,
+      "problems": []
+    },
+    {
+      "size": "lever length",
+      "end": "high",
+      "value": 220,
+      "state": "opened",
+      "triangles": 640,
+      "problems": []
+    }
+  ],
+  "thirtyGallonEnds": [
+    {
+      "ratio": 1.5,
+      "height": 714,
+      "problems": []
+    },
+    {
+      "ratio": 1.6,
+      "height": 761.6,
+      "problems": []
+    }
+  ],
+  "crushed": [
+    {
+      "variant": "55 gallon",
+      "diameter": 595,
+      "deepestAcrossMm": 292.8,
+      "deepestAcrossShare": 0.492,
+      "caveDepthMm": 278.6,
+      "widestAlongCaveMm": 359.3,
+      "otherWayMm": 668.4,
+      "otherWayShareOfBody": 1.166,
+      "otherWayShareOfDiameter": 1.123,
+      "farSideMovedMm": 6.5
+    },
+    {
+      "variant": "open head",
+      "diameter": 595,
+      "deepestAcrossMm": 292.8,
+      "deepestAcrossShare": 0.492,
+      "caveDepthMm": 278.6,
+      "widestAlongCaveMm": 359.3,
+      "otherWayMm": 668.4,
+      "otherWayShareOfBody": 1.166,
+      "otherWayShareOfDiameter": 1.123,
+      "farSideMovedMm": 6.5
+    },
+    {
+      "variant": "30 gallon",
+      "diameter": 476,
+      "deepestAcrossMm": 234.3,
+      "deepestAcrossShare": 0.492,
+      "caveDepthMm": 218.5,
+      "widestAlongCaveMm": 285.3,
+      "otherWayMm": 529.6,
+      "otherWayShareOfBody": 1.166,
+      "otherWayShareOfDiameter": 1.113,
+      "farSideMovedMm": 5.2
     }
   ]
 }

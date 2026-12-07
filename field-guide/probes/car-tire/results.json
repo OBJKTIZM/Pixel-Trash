@@ -402,9 +402,9 @@
   "notOffered": [],
   "spec": {
     "file": "library/docs/specs/car-tire.md",
-    "status": "draft 0.3, 2026-12-07",
+    "status": "draft 0.4, 2026-12-07",
     "specCommit": "",
-    "head": "499a09b",
+    "head": "1c97930",
     "specSaved": false,
     "sharedSaved": {
       "library/docs/shared-lists.md": false,

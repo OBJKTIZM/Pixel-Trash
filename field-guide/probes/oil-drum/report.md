@@ -1,6 +1,6 @@
 # Probe: Oil drum, first round
 
-- **Spec:** `library/docs/specs/oil-drum.md`, status "draft 0.2, 2026-12-07", format 7.
+- **Spec:** `library/docs/specs/oil-drum.md`, status "draft 0.3, 2026-12-07", format 7 (the first round was on draft 0.2; see "Quick check on draft 0.3" at the end).
 - **Spec commit:** none yet, the spec is new and not committed. Repo at `499a09b`. The shared lists, builder notes, map and template were also read from the working tree, with changes not yet committed. The probe tools were committed (cdddf5f), with changes in the working tree: fixed picks, holes at their flats, slides, a ground pivot, plural names like "notches", and switches a variant drops.
 - **Why:** the first probe of a new spec. It tests the spun profile's new top, `lid under a clamp ring` (proposed). It also tests 16 sides on a drum seen at 2 m (the spec's Open question), the shared lists' new Burned and Rusted through rows, and two switches. The spec has no picks.
 - **Built:** 3 variants: 55 gallon, open head (sealed and opened) and 30 gallon, 4 models in all. All six damages on every variant, 18 damaged models. Each whole model at every step of its ladder. In `extra-shots.mjs`:
@@ -170,3 +170,65 @@ No check failed. What doesn't read, by eye:
 - The runner's damaged models use only each variant's first state. A damage that takes another state's parts, like the flattened open head losing its lid, is checked only because the layout check unions the states.
 - The runner's range ends use only the first variant. The open head's were checked in `extra-shots.mjs`.
 - The probe tools were committed (cdddf5f), with changes in the working tree: fixed picks, holes at their flats, slides, a ground pivot, plural names like "notches", and switches a variant drops.
+
+## Quick check on draft 0.3 (2026-12-07)
+
+Checked what draft 0.3 changed: the `sides: 20` exception; the bungs as small round parts at 12 sides, no longer closures; dents at the shared lists' new depth; the one-sided crush; the clamp ring's curl and lip and the lever's size; no lid bulge on a burned open head; and the spun profile recipe's clamp ring defaults and "one sheet in" at 1 mm. Spec status "draft 0.3, 2026-12-07", spec not committed yet. Spec read at `1c97930`, repo now at `c66c9af`. The probe tools as committed (1c97930). Shared pages read from the working tree: builder notes, shared lists, the spun profile recipe.
+
+`oil-drum: 4 models, range ends broken 0 of 16, triangles pass 4, 18 damaged, 0 pick builds (triangles pass 0), ranges broken 0 of 256, named parts pass 22 of 22, outline points pass 4 of 4, 12 points, 12 dragged, triangle steps pass 4 of 4, 420 to 872 in 5 steps (5 in range), errors 0`
+
+| Fix | Holds? | Measured or seen |
+|---|---|---|
+| `sides: 20` | Yes | Built at 20. Drum 640 + bungs 72 = 712 (closed head and 30 gallon); open head 656 sealed, 640 opened. The top's outline from above at 2 m swings 2.65 px (16: 3.89, 24: 2.06, true circle: 0.91), the same as the first round. At 2 m from the hero angle the top chime and both hoops read round; a faint corner shows only on the near chime rim (`sides-55-gallon-hero-2m.png`, `hero-2m.png`). At 1 m faint kinks show on the hoops. |
+| Ladder at 20 | Yes | Down: bungs 12 to 6 (rule 3), then 20 to 16, then 16 to 12 (rule 6). Up: hoops smoothed. 420, 548, 676, **712**, 872. Every step in range, sizes and parts kept, no new texels. |
+| Bungs: small round parts at 12 sides, not closures | Partly | 12 sides as built and going up: 36 triangles each, counted in the drum's 712 (closure count now 0). But the builder notes' rule 3 drops small round parts to 6, so the first step down makes them 6-sided. At 2 m that still reads; at 1 m the large bung reads as a hex plug, not a round cap (`bungs-sides.png`). So they don't keep 12 at every step. |
+| Dents: between the hoops, about three times deeper, darkened | Yes | 34 mm deep, 115 mm across (a fifth of the body's 573 mm). Both dents read at 2 m and 1 m by shape alone; the darkening makes them plainer (`dent-depths-2m.png`, `dents-crushed-2m.png`, `dents-crushed-1m.png`). The draft 0.2 depth (11 mm) still doesn't show. A dent on the stencil hides under the print, so the upper dent now sits 55° right of the front, just past it. |
+| Crushed from the side: one side caved in, hoops kinked, far side and chimes round | Partly | Measured: across the deepest point 0.49 of the diameter (292.8 mm on 595); cave 279 mm deep; the other way 668 mm (1.17 of the body, 1.12 of the diameter); the far quarter moves at most 6.5 mm; the chimes don't move. From the hero angle it reads as one side pushed in with the hoops bent down across it: damage, not the first round's hourglass (`dents-crushed-2m.png`, `-1m.png`). But the cave is one smooth, even V, so at 2 m it still looks somewhat shaped. Facing the cave, the bulge the other way makes the drum look like a barrel with a fold. |
+| Clamp ring sizes (curl height, ring lip) | Yes | The curl is a chime's 13 mm. The ring's lip reaches in to the body wall. All the ring's sizes measure exactly, sealed and opened. |
+| Lever: flat bar bent to the face, 180 mm (150 to 220), about 25 tall, 10 off, middle on the front | Yes | 180.0 mm measured along the ring, 25 tall, 10 mm out, bent over the front corner: 16 triangles. At 220 it crosses a corner each side: 28 triangles, measures right. At 1 m it reads as a bar across the front at every length and side count (`lever-1m.png`). The bounding box moves 5.1 mm toward +Z (was 3.9), which a loose part may do. The open head's 36 range ends, the lever's included, break nothing; 640 to 668 triangles. |
+| Burned open head: no lid bulge | Yes | Flat lid, its pressed rings and the lever still there; the closed head bulges and its bungs ride on it (`burned-1m.png`, `burned-2m.png`). 656 and 792 triangles. |
+| Spun profile: the clamp ring's hidden parts | Yes | The recipe's default matches what was built: the wall stops at the ring's bottom, the curl is as tall as a chime, the lip reaches the wall, the lid shows only at its middle. |
+| "One sheet in" is built 1 mm thick | Yes | The opened inside wall and the holes' inner band sit 1 mm in. |
+| Lid's pressed rings in the normal map at 0.86 and 0.93 | Yes | Built as the drum's only normal map: two raised beads. They show at 1 m, faintly at 2 m: fainter than round 1's printed rings (`burned-1m.png`, `lever-1m.png`). |
+| 30 gallon height range 1.5 to 1.6 | Yes | Both ends build and measure right (714 and 761.6 mm). The runner's range ends still test only the first variant, so the probe checks this in `extra-shots.mjs`. |
+
+Shots: `hero-2m.png` (every variant at 2 m from the hero angle), `dents-crushed-2m.png` and `-1m.png`, `crushed-above-2m.png`, `dent-depths-2m.png` (the draft 0.2 depth, the new depth plain and darkened, a dent on the print), `lever-1m.png`, `burned-1m.png`, `burned-2m.png`, `bungs-sides.png`, and the runner's and first round's shots remade at 20 sides.
+
+**Guesses.** Settled and dropped:
+- 1: the wall under the ring is left out;
+- 2: the curl's height;
+- 4: a sheet is 1 mm;
+- 5: the ring's channel and lip;
+- 9: the bungs are small round parts at 12 sides, not closures;
+- 11: the bungs are bare plated steel.
+
+Narrowed:
+- 3: only the recess walls belonging to the chimes is left; the bottom chime's flat underside is now in the spec.
+- 6: the lid's own radius reaches the curl's outside; each pressed ring is a raised bead 10 mm wide and 1.5 mm high.
+- 7: "standing 10 mm off" is the lever's outer face, 10 mm from the ring's face, solid back to the ring.
+- 15: two dents, a fifth of the body's diameter across (not over the hoops); darkened up to 45% at the middle; the upper one placed past the stencil.
+- 16: the cave faces 60° right of the front; pushed straight in, weighted cos² round the drum and as a V up it, with a hard crease at the middle height; the bulge only on the near half, fading out by 150°.
+- 20: only the dome's shape is left.
+
+New:
+- 21: the drum steps down 4 sides at a time (20, 16, 12), as the car tire's ladder does.
+
+**What still fails, by eye** (no check failed):
+1. At the first step down the bungs go to 6 sides and read as hex plugs at 1 m: rule 3 of the builder notes against must-have 3 ("reads as a round cap").
+2. The side crush reads as damage but still looks smooth and molded, and the bulge makes the cave side look like a barrel.
+3. A dent on the stencil hides under the print.
+4. The lid's pressed rings in the normal map are faint at 2 m.
+
+**What the spec could add**
+
+| # | Finding | Suggestion | Goes to |
+|---|---|---|---|
+| 1 | Rule 3 drops the bungs to 6 sides at the first step down; at 1 m the large one reads as a hex plug | Say a small round part set into a face keeps 12 (or stops at 8), or that a must-have round part doesn't drop below 12 | builder notes |
+| 2 | The side crush reads as one smooth V | Give the cave two or three creases, or a darker crease line in the texture, as dents now get | spec or shared lists |
+| 3 | The shared row's 15 to 20% bulge the other way makes the cave side look like a barrel, and pulls a little on the far side | Say whether the bulge applies to a drum, and whether it's measured against the body or the diameter | spec |
+| 4 | A dent on the stencil is hidden by the print | Say dents go beside the print, or that the print is darkened with the dent | spec |
+| 5 | The lid's radius isn't given, so "0.86 and 0.93 of its radius" needs a guess | Say the lid reaches the curl's outside (or give a size) | spec |
+| 6 | "Standing 10 mm off" could mean the bar's thickness or a gap behind it | Say "its face 10 mm out from the ring's face" | spec |
+| 7 | The 30 gallon's new height range isn't tested by the runner | (Tool) range ends for every variant with its own ranges | probe tools |
+
+Tool suggestions: the summary line doesn't count damaged models that pass the 3,000 top (a first try here went to 3,996 without showing in the line). The range ends still use only the first variant.
