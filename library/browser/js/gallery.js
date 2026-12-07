@@ -35,12 +35,11 @@ let seenWidth = 0;
 
 // ---- Building it
 
-// One object's picture. Its name sits inside and shows on hover; "detail" is a second, quieter line.
-export function tileHtml(object, detail) {
+// One object's picture. Its name sits inside and shows on hover, alone, in the results too.
+export function tileHtml(object) {
   const name = state.search ? markMatches(object.name, state.search.terms) : escapeHtml(object.name);
   const dot = object.started ? '<span class="spec-dot" title="Spec started"></span>' : '';
-  const detailLine = detail ? `<span class="tile-detail">${escapeHtml(detail)}</span>` : '';
-  return `<button class="tile" data-object="${object.id}" aria-label="${escapeHtml(object.name)}"><span class="tile-picture">${dot}<span class="tile-caption"><span>${name}</span>${detailLine}</span></span></button>`;
+  return `<button class="tile" data-object="${object.id}" aria-label="${escapeHtml(object.name)}"><span class="tile-picture">${dot}<span class="tile-caption"><span>${name}</span></span></span></button>`;
 }
 
 function blockHtml(group, copy) {

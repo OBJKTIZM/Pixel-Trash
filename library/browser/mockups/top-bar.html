@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Top bar mock-ups</title>
+<!-- Mock-ups only, not the app: the real app runs in the frame below, and this page changes it from outside
+     (a stylesheet and a few listeners put into the frame), so every option can be tried for real. Nothing in
+     index.html, app.css or js/ changes. Options: the top bar's text size, the search hidden in the gallery's
+     section heading, and the full page's tabs moved out of the top bar. 2026-12-06. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root { --bg: #fff; --ink: #111; --mute: #5e5e5e; --faint: #8a8a8a; --soft: #f4f4f4; color-scheme: light; }
+:root[data-theme="dark"] { --bg: #0a0a0a; --ink: #f5f5f5; --mute: #999; --faint: #666; --soft: #171717; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 13px/1.45 Inter, system-ui, sans-serif; }
+body { display: flex; flex-direction: column; }
+.bar { flex: none; display: flex; flex-wrap: wrap; gap: 6px 26px; align-items: baseline; padding: 10px 16px 8px; background: var(--soft); }
+.bar b { font-weight: 600; margin-right: 4px; }
+.switch { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.switch span { color: var(--faint); font-size: 12px; }
+.switch button { padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: var(--faint); }
+.switch button:hover { color: var(--mute); }
+.switch button[aria-pressed="true"] { color: var(--ink); }
+.switch button[data-best]::after { content: ' ·'; color: var(--faint); }
+.note { flex-basis: 100%; color: var(--mute); font-size: 12px; min-height: 1.45em; }
+.note i { color: var(--ink); font-style: normal; }
+.copy { margin-left: auto; }
+.frame-box { flex: 1; min-height: 0; position: relative; }
+iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <b>Top bar mock-ups</b>
+  <div class="switch" data-key="show"><span>Show</span><button data-v="main">Main page</button><button data-v="full">Full page</button></div>
+  <div class="switch" data-key="size"><span>Text size</span><button data-v="now">Now (42)</button><button data-v="32">32</button><button data-v="26">26 · recommended</button><button data-v="22">22</button></div>
+  <div class="switch" data-key="search"><span>Search</span><button data-v="corner">Top left, as now</button><button data-v="heading">In the section heading</button></div>
+  <div class="switch" data-key="tabs"><span>Full page's tabs</span><button data-v="top">In the top bar, as now</button><button data-v="words">Words over the small gallery · recommended</button><button data-v="switch">The left column switches</button><button data-v="rail">An icon rail</button></div>
+  <div class="switch" data-key="theme"><span>By</span><button data-v="light">Day</button><button data-v="dark">Night</button></div>
+  <div class="switch copy"><button id="copy">Copy picks</button></div>
+  <div class="note" id="note"></div>
+</div>
+<div class="frame-box"><iframe id="app" title="The library, with the options applied"></iframe></div>
+
+<script>
+const OBJECT = 'containers/chemicals/paint_can';
+const pick = { show: 'main', size: '26', search: 'heading', tabs: 'words', theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light' };
+const NOTES = {
+  size: {
+    now: 'Now: the search, the section heading, its count and the object\'s name are all 42 px (28 on a narrow window), and the tabs 22.',
+    32: '32 px: a step down; still the biggest words on the page after the group words on the left.',
+    26: '26 px, tabs 16: the top bar reads as a label over the pictures, not a headline. The group word on the left stays big, so it is the one strong word on the page.',
+    22: '22 px, tabs 15: quiet, close to a panel heading; the object\'s name starts to lose its weight on the full page.',
+  },
+  search: {
+    corner: 'The search stays in the top left corner, over the group list.',
+    heading: 'Point at the section heading at the top of the gallery (<i>Chemicals</i>): it turns into the search; click and type. Leaving it empty brings the name back. On the full page the top left shows the open object\'s section, and turns into the search the same way.',
+  },
+  tabs: {
+    top: 'The tabs share the top bar with the ✕, as now.',
+    words: 'Versions, Shape, Texture, Export as a short list of quiet words at the top of the left column, over the small gallery. A list grows downward, so more tabs never crowd the top bar. The top bar keeps only the search, the name and the ✕.',
+    switch: 'The left column is the one place for everything beside the picture: <i>Objects</i> (the small gallery), Versions, Shape, Texture, Export. The right column goes, so the picture is wider, but the small gallery and Shape can\'t show at once.',
+    rail: 'A thin rail of icons at the far left, named on hover, picking what the right panel shows. Compact and room for many more, but icons need learning, and the page has no other rail.',
+  },
+};
+
+const frame = document.getElementById('app');
+const doc = () => frame.contentDocument;
+
+function load() {
+  frame.src = `../index.html#${OBJECT}${pick.show === 'full' ? '/open' : ''}`;
+}
+frame.addEventListener('load', () => { apply(); setTimeout(apply, 1500); });
+
+// ---------- What goes into the frame ----------
+const SIZES = { 32: [32, 19], 26: [26, 16], 22: [22, 15] };
+const CSS = `
+/* The search in the section heading */
+.mock-search-heading .sidebar > .search { opacity: 0; pointer-events: none; transition: opacity .15s; }
+.mock-search-heading .sidebar > .search.mock-over { opacity: 1; pointer-events: auto; position: fixed; z-index: 20; padding: 22px 0 18px; background: var(--bg); }
+.mock-search-heading .search-input { font-weight: 300; letter-spacing: -.02em; }
+.mock-search-heading .category h2.mock-under { color: transparent !important; }
+.mock-search-heading .category h2.mock-under small { color: var(--mute) !important; }
+.mock-search-heading .category h2 { cursor: text; }
+.mock-search-heading #full-search .search { opacity: 0; transition: opacity .15s; }
+.mock-search-heading #full-search:is(:hover, :focus-within) .search,
+.mock-search-heading .full-page.searching #full-search .search { opacity: 1; }
+.mock-section-label { display: none; }
+.mock-search-heading .mock-section-label { display: block; position: absolute; inset: 0; padding: 22px 12px 18px var(--edge); font: 200 var(--title-size)/1.15 var(--head); letter-spacing: -.02em;
+  color: color-mix(in srgb, var(--ink) 70%, var(--mute)); white-space: nowrap; overflow: hidden; pointer-events: none; transition: opacity .15s; }
+.mock-search-heading #full-search:is(:hover, :focus-within) .mock-section-label,
+.mock-search-heading .full-page.searching .mock-section-label { opacity: 0; }
+#full-search { cursor: text; }
+
+/* The tabs moved: shared */
+.mock-tabs { display: none; }
+:is(.mock-tabs-words, .mock-tabs-switch) .full-close .tabs,
+.mock-tabs-rail .full-close .tabs { display: none; }
+:is(.mock-tabs-words, .mock-tabs-switch) .full-page { grid-template-rows: var(--top-row) auto minmax(0, 1fr); }
+:is(.mock-tabs-words, .mock-tabs-switch) #full-search { grid-area: 1 / 1; }
+:is(.mock-tabs-words, .mock-tabs-switch) #full-title { grid-area: 1 / 2; }
+:is(.mock-tabs-words, .mock-tabs-switch) .full-close { grid-area: 1 / 3; }
+:is(.mock-tabs-words, .mock-tabs-switch) .mock-tabs { display: flex; grid-area: 2 / 1; flex-direction: column; align-items: flex-start; gap: 3px; padding: 4px var(--split) 22px var(--edge); }
+.mock-tabs button { border: 0; background: none; padding: 0; cursor: pointer; font: 500 var(--head-size)/1.35 Inter, sans-serif; color: var(--faint); transition: color .15s; }
+.mock-tabs button:hover { color: var(--mute); }
+.mock-tabs button.on { color: var(--ink); }
+
+/* Words over the small gallery */
+.mock-tabs-words .small-gallery { grid-area: 3 / 1; }
+.mock-tabs-words .full-view { grid-area: 2 / 2 / 4 / 3; }
+.mock-tabs-words .full-panel { grid-area: 2 / 3 / 4 / 4; }
+
+/* The left column switches: the small gallery is one more view, and the right column goes */
+.mock-tabs-switch .full-page { grid-template-columns: min(var(--full-right, clamp(320px, 27vw, 420px)), 40vw) minmax(0, 1fr) 0; }
+.mock-tabs-switch .full-close { grid-area: 1 / 2; justify-self: end; padding-right: 24px; }
+.mock-tabs-switch .full-view { grid-area: 2 / 2 / 4 / 3; margin-right: 24px; }
+.mock-tabs-switch .small-gallery, .mock-tabs-switch .full-panel { grid-area: 3 / 1; }
+.mock-tabs-switch .full-page:not(.mock-gallery) .small-gallery,
+.mock-tabs-switch .full-page.mock-gallery .full-panel { display: none; }
+.mock-tabs-switch .tab-body { padding: 0 var(--split) 60px var(--edge); }
+
+/* An icon rail at the far left */
+.mock-tabs-rail .full-page { grid-template-columns: 58px min(var(--full-left, clamp(230px, 18vw, 300px)), 30vw) minmax(0, 1fr) min(var(--full-right, clamp(320px, 27vw, 420px)), 45vw); }
+.mock-tabs-rail #full-search { grid-area: 1 / 1 / 2 / 3; }
+.mock-tabs-rail #full-title { grid-area: 1 / 3; }
+.mock-tabs-rail .full-close { grid-area: 1 / 4; }
+.mock-tabs-rail .mock-tabs { display: flex; grid-area: 2 / 1; flex-direction: column; align-items: center; gap: 6px; padding-top: 4px; }
+.mock-tabs-rail .small-gallery { grid-area: 2 / 2; padding-left: 2px; }
+.mock-tabs-rail .full-view { grid-area: 2 / 3; }
+.mock-tabs-rail .full-panel { grid-area: 2 / 4; }
+.mock-tabs-rail .mock-tabs button { position: relative; display: grid; place-items: center; width: 34px; height: 34px; color: var(--mute); }
+.mock-tabs-rail .mock-tabs button:hover, .mock-tabs-rail .mock-tabs button.on { color: var(--ink); }
+.mock-tabs-rail .mock-tabs button span { position: absolute; left: 100%; top: 50%; transform: translateY(-50%); margin-left: 6px; padding: 2px 6px; border-radius: 6px; background: var(--soft);
+  font: 500 var(--small-size) Inter, sans-serif; color: var(--ink); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .12s; z-index: 5; }
+.mock-tabs-rail .mock-tabs button:hover span { opacity: 1; }
+.mock-tabs svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+.mock-tabs svg .fill { fill: currentColor; stroke: none; }
+`;
+
+// The rail's icons, from the picture's cube (js/picture.js)
+const CUBE = 'M12 3L19.8 7.5V16.5L12 21L4.2 16.5V7.5Z M4.2 7.5L12 12L19.8 7.5M12 12V21';
+const icon = paths => `<svg viewBox="0 0 24 24" aria-hidden="true">${paths}</svg>`;
+const small = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s}) translate(-12 -12)"><path d="${CUBE}" vector-effect="non-scaling-stroke"/></g>`;
+const RAIL = {
+  versions: icon(small(7.6, 7.4, .42) + small(16.4, 7.4, .42) + small(7.6, 16.6, .42) + small(16.4, 16.6, .42)),
+  shape: icon('<path d="M4.5 8.5H19.5M4.5 15.5H19.5"/><circle class="fill" cx="9" cy="8.5" r="2.1"/><circle class="fill" cx="15" cy="15.5" r="2.1"/>'),
+  texture: icon(['4.2,7.5 8.1,9.75 8.1,14.25 4.2,12', '8.1,14.25 12,16.5 12,21 8.1,18.75', '15.9,9.75 19.8,7.5 19.8,12 15.9,14.25', '12,16.5 15.9,14.25 15.9,18.75 12,21'].map(p => `<polygon class="fill" points="${p}" fill-opacity=".9"/>`).join('') + `<path d="${CUBE}"/>`),
+  export: icon(small(12, 8.4, .6) + '<path d="M12 15.4V21M9.4 18.6L12 21.2L14.6 18.6"/>'),
+};
+
+function apply() {
+  const d = doc();
+  if (!d?.documentElement || !d.body) return;
+  const root = d.documentElement;
+  root.dataset.theme = pick.theme;
+  let style = d.getElementById('mock-style');
+  if (!style) { style = d.createElement('style'); style.id = 'mock-style'; d.head.append(style); }
+  const size = SIZES[pick.size];
+  style.textContent = CSS + (size ? `:root { --title-size: ${size[0]}px; --tab-size: ${size[1]}px; }` : '');
+  root.classList.toggle('mock-search-heading', pick.search === 'heading');
+  for (const v of ['words', 'switch', 'rail']) root.classList.toggle('mock-tabs-' + v, pick.tabs === v);
+  if (!d.mockWired) wire(d);
+  fillFull(d);
+}
+
+// ---------- The search in the heading (main page) ----------
+function wire(d) {
+  d.mockWired = true;
+  const win = frame.contentWindow;
+  const search = () => d.querySelector('.sidebar > .search');
+  const input = () => d.getElementById('search-input');
+  let under = null;
+  const place = h2 => {
+    const s = search();
+    if (!s || s.parentElement !== d.querySelector('.sidebar')) return;
+    const box = h2.getBoundingClientRect(), count = h2.querySelector('small')?.getBoundingClientRect();
+    Object.assign(s.style, { left: box.left + 'px', top: box.top + 'px', width: ((count ? count.left - 12 : box.right) - box.left) + 'px', height: box.height + 'px' });
+    s.classList.add('mock-over');
+    under?.classList.remove('mock-under');
+    under = h2;
+    h2.classList.add('mock-under');
+  };
+  const release = () => {
+    const s = search(), i = input();
+    if (!s || (i && (i.value || d.activeElement === i))) return;
+    s.classList.remove('mock-over');
+    s.removeAttribute('style');
+    under?.classList.remove('mock-under');
+    under = null;
+  };
+  d.addEventListener('pointerover', e => {
+    if (pick.search !== 'heading') return;
+    const h2 = e.target.closest?.('.gallery .category h2');
+    if (h2) place(h2);
+    else if (!e.target.closest?.('.sidebar > .search')) release();
+  });
+  d.addEventListener('focusout', () => setTimeout(release, 50));
+  d.addEventListener('input', () => { if (pick.search === 'heading' && under && !under.isConnected) { const h2 = d.querySelector('.gallery .category h2'); if (h2) place(h2); } });
+  win.addEventListener('resize', release);
+
+  // ---------- The tabs moved (full page) ----------
+  d.addEventListener('click', e => {
+    const b = e.target.closest?.('.mock-tabs button');
+    if (!b) return;
+    const page = d.querySelector('.full-page');
+    if (b.dataset.v === 'objects') { page.classList.add('mock-gallery'); markTabs(d); return; }
+    page.classList.remove('mock-gallery');
+    d.querySelector(`.full-close [data-tab="${b.dataset.v}"]`)?.click();
+    markTabs(d);
+  });
+  new win.MutationObserver(() => fillFull(d)).observe(d.querySelector('.full-page'), { childList: true });
+}
+
+function fillFull(d) {
+  const page = d.querySelector('.full-page');
+  if (!page || !page.firstChild) return;
+  // The open object's section, in the top left, for the search in the heading
+  const search = d.getElementById('full-search');
+  if (search && !search.querySelector('.mock-section-label')) {
+    const label = d.createElement('div');
+    label.className = 'mock-section-label';
+    search.append(label);
+  }
+  const id = frame.contentWindow.location.hash.slice(1).split('/')[1];
+  const name = d.querySelector(`.gallery [data-category="${id}"] h2`)?.firstChild?.textContent || '';
+  if (search) search.querySelector('.mock-section-label').textContent = name;
+  // The tab words, or the rail
+  let nav = page.querySelector('.mock-tabs');
+  const want = pick.tabs === 'rail' ? 'rail' : pick.tabs === 'switch' ? 'switch' : 'words';
+  if (!nav || nav.dataset.kind !== want) {
+    nav?.remove();
+    nav = d.createElement('nav');
+    nav.className = 'mock-tabs';
+    nav.dataset.kind = want;
+    const names = [...page.querySelectorAll('.full-close [data-tab]')].map(b => [b.dataset.tab, b.textContent]);
+    const items = want === 'switch' ? [['objects', 'Objects'], ...names] : names;
+    nav.innerHTML = items.map(([key, title]) => want === 'rail'
+      ? `<button data-v="${key}" aria-label="${title}">${RAIL[key] || title}<span>${title}</span></button>`
+      : `<button data-v="${key}">${title}</button>`).join('');
+    page.append(nav);
+  }
+  if (want !== 'switch') page.classList.remove('mock-gallery');
+  markTabs(d);
+}
+
+function markTabs(d) {
+  const page = d.querySelector('.full-page');
+  const on = page?.classList.contains('mock-gallery') ? 'objects' : page?.querySelector('.full-close [data-tab].on')?.dataset.tab;
+  page?.querySelectorAll('.mock-tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === on));
+}
+
+// ---------- The switches ----------
+function mark() {
+  document.documentElement.dataset.theme = pick.theme;
+  document.querySelectorAll('.switch[data-key]').forEach(sw => sw.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === pick[sw.dataset.key])));
+  document.getElementById('note').innerHTML = [NOTES.size[pick.size], NOTES.search[pick.search], pick.show === 'full' ? NOTES.tabs[pick.tabs] : 'The tabs options show on the full page.'].join(' &nbsp;·&nbsp; ');
+}
+document.querySelector('.bar').addEventListener('click', e => {
+  const b = e.target.closest('.switch[data-key] button');
+  if (b) {
+    const key = b.closest('.switch').dataset.key;
+    const reload = key === 'show' && pick.show !== b.dataset.v;
+    pick[key] = b.dataset.v;
+    mark();
+    if (reload) load(); else apply();
+    return;
+  }
+  if (e.target.closest('#copy')) {
+    const label = key => document.querySelector(`.switch[data-key="${key}"] button[data-v="${pick[key]}"]`).textContent.replace(' · recommended', '');
+    const text = `Top bar mock-ups, picks: text size ${label('size')}; search ${label('search')}; full page's tabs ${label('tabs')}.`;
+    navigator.clipboard?.writeText(text).then(() => { document.getElementById('note').textContent = 'Copied: ' + text; }, () => {});
+  }
+});
+mark();
+load();
+</script>
+</body>
+</html>

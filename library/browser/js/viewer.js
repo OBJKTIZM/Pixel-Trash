@@ -55,17 +55,8 @@ function setUp() {
   root = new THREE.Group();
   scene.add(root);
 
-  // A soft shadow under the model: a round gradient on the ground, no lights needed.
-  const paint = document.createElement('canvas');
-  paint.width = paint.height = 128;
-  const brush = paint.getContext('2d');
-  const fade = brush.createRadialGradient(64, 64, 0, 64, 64, 64);
-  fade.addColorStop(0, 'rgba(0,0,0,.45)');
-  fade.addColorStop(1, 'rgba(0,0,0,0)');
-  brush.fillStyle = fade;
-  brush.fillRect(0, 0, 128, 128);
-  shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(paint), transparent: true, depthWrite: false }));
-  shadow.rotation.x = -Math.PI / 2;
+  // The shadow on the ground, worked out from each model (see shadowOf)
+  shadow = shadowGround();
   scene.add(shadow);
 
   inkColors();
@@ -144,6 +135,7 @@ function load(source) {
 // A fresh model is let go of once another takes its place: its geometry, materials and texture are freed.
 function letGo(old) {
   if (!old?.fresh) return;
+  shadows.get(old.object)?.texture.dispose();
   old.object.traverse(part => {
     part.geometry?.dispose();
     for (const material of [part.material, part.userData.material].flat()) {
@@ -196,10 +188,7 @@ function place(key, loaded, source = {}) {
   drawNames();
   drawOutline();
 
-  const size = box.getSize(new THREE.Vector3());
-  const ground = Math.max(size.x, size.z) * 1.5;
-  shadow.scale.set(ground, ground, 1);
-  shadow.position.set((box.min.x + box.max.x) / 2, box.min.y + .0002, (box.min.z + box.max.z) / 2);
+  layShadow(shadow, loaded, box);
   redraw();
   fit();
 }
@@ -879,6 +868,87 @@ function turnByHand(canvas) {
 }
 
 
+// ---- The shadow on the ground (picked 2026-12-06 from mockups/shadows.html: "contact, soft")
+// Worked out from the model, not painted on: seen from straight above, each part darkens the ground as much
+// as it is near it (fully where it touches, not at all from 40% of its height up), the darkest kept where
+// parts overlap. Softened, it is laid on the ground under the model: legs leave soft spots, a sack a pad.
+// Made once per model, the first time it is shown or drawn as a still, and kept for it.
+
+const SHADOW_PX = 512;       // the shadow's picture, square
+const SHADOW_SOFT = 14;      // px of softening, in that picture
+const SHADOW_DARK = .7;      // at its darkest, where the model touches
+const NEAR_GROUND = new THREE.ShaderMaterial({
+  uniforms: { ground: { value: 0 }, reach: { value: 1 } },
+  vertexShader: 'uniform float ground; varying float above; void main() { vec4 at = modelMatrix * vec4(position, 1.0); above = at.y - ground; gl_Position = projectionMatrix * viewMatrix * at; }',
+  fragmentShader: 'uniform float reach; varying float above; void main() { gl_FragColor = vec4(0.0, 0.0, 0.0, clamp(1.0 - above / reach, 0.0, 1.0)); }',
+  side: THREE.DoubleSide, depthTest: false, depthWrite: false, transparent: true,
+  blending: THREE.CustomBlending, blendEquation: THREE.MaxEquation, blendEquationAlpha: THREE.MaxEquation,
+});
+let shadowTarget = null;
+const shadows = new WeakMap();   // model → its shadow, {texture, span}: kept apart from userData, which a copy would copy
+
+const shadowGround = () => new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2),
+  new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, opacity: SHADOW_DARK }));
+
+// Puts a model's shadow on a ground, centred under it.
+function layShadow(ground, loaded, box) {
+  const made = shadowOf(loaded, box);
+  if (ground.material.map !== made.texture) {
+    ground.material.map = made.texture;
+    ground.material.needsUpdate = true;
+  }
+  ground.scale.set(made.span, 1, made.span);
+  ground.position.set((box.min.x + box.max.x) / 2, box.min.y + .0002, (box.min.z + box.max.z) / 2);
+}
+
+function shadowOf(loaded, box) {
+  if (shadows.has(loaded)) return shadows.get(loaded);
+  const size = box.getSize(new THREE.Vector3()), center = box.getCenter(new THREE.Vector3());
+  const span = Math.max(size.x, size.z, .01) * 1.6;
+  const above = new THREE.OrthographicCamera(-span / 2, span / 2, span / 2, -span / 2, .001, size.y + 1);
+  above.up.set(0, 0, -1);   // the picture's top is the far side (−z), as the ground's texture lays it
+  above.position.set(center.x, box.max.y + .5, center.z);
+  above.lookAt(center.x, box.min.y, center.z);
+  NEAR_GROUND.uniforms.ground.value = box.min.y;
+  NEAR_GROUND.uniforms.reach.value = Math.max(.04, size.y * .4);
+
+  // Drawn alone, faces only: lines (wires, a lineup's empty places) are hidden for the moment
+  const parent = loaded.parent, hidden = [];
+  loaded.traverse(part => { if ((part.isLine || part.isPoints) && part.visible) { part.visible = false; hidden.push(part); } });
+  const alone = new THREE.Scene();
+  alone.overrideMaterial = NEAR_GROUND;
+  alone.add(loaded);
+  shadowTarget ??= new THREE.WebGLRenderTarget(SHADOW_PX, SHADOW_PX);
+  const clearColor = renderer.getClearColor(new THREE.Color()), clearAlpha = renderer.getClearAlpha();
+  renderer.setRenderTarget(shadowTarget);
+  renderer.setClearColor(0x000000, 0);
+  renderer.clear();
+  renderer.render(alone, above);
+  renderer.setRenderTarget(null);
+  renderer.setClearColor(clearColor, clearAlpha);
+  if (parent) parent.add(loaded);
+  else alone.remove(loaded);
+  hidden.forEach(part => { part.visible = true; });
+
+  // Read back (bottom row first), softened on a canvas
+  const pixels = new Uint8Array(SHADOW_PX * SHADOW_PX * 4), row = SHADOW_PX * 4;
+  renderer.readRenderTargetPixels(shadowTarget, 0, 0, SHADOW_PX, SHADOW_PX, pixels);
+  const sharp = document.createElement('canvas');
+  sharp.width = sharp.height = SHADOW_PX;
+  const image = sharp.getContext('2d').createImageData(SHADOW_PX, SHADOW_PX);
+  for (let y = 0; y < SHADOW_PX; y++) image.data.set(pixels.subarray((SHADOW_PX - 1 - y) * row, (SHADOW_PX - y) * row), y * row);
+  sharp.getContext('2d').putImageData(image, 0, 0);
+  const soft = document.createElement('canvas');
+  soft.width = soft.height = SHADOW_PX;
+  const brush = soft.getContext('2d');
+  brush.filter = `blur(${SHADOW_SOFT}px)`;
+  brush.drawImage(sharp, 0, 0);
+  const made = { texture: new THREE.CanvasTexture(soft), span };
+  shadows.set(loaded, made);
+  return made;
+}
+
+
 // ---- Stills: a picture of a model for a tile, made on the fly. Drawn by a second, small renderer, so the
 // picture's own canvas is never touched. Always textured, at the start angle (the hero angle), on a
 // see-through ground. The same picture, as WebP, is what a saved thumbnail is (js/thumbnails.js).
@@ -900,8 +970,7 @@ function drawStill(loaded, type) {
     drawer.setSize(STILL_SIZE, STILL_SIZE, false);
     const stage = new THREE.Scene();
     stage.environment = new THREE.PMREMGenerator(drawer).fromScene(new RoomEnvironment(), .04).texture;
-    const ground = new THREE.Mesh(shadow.geometry, shadow.material);
-    ground.rotation.x = -Math.PI / 2;
+    const ground = shadowGround();
     stage.add(ground);
     still = { drawer, stage, ground, camera: new THREE.PerspectiveCamera(28, 1, .001, 100) };
   }
@@ -916,10 +985,7 @@ function drawStill(loaded, type) {
   still.stage.add(loaded);
 
   const box = new THREE.Box3().setFromObject(loaded);
-  const size = box.getSize(new THREE.Vector3()), center = box.getCenter(new THREE.Vector3());
-  const ground = Math.max(size.x, size.z) * 1.5;
-  still.ground.scale.set(ground, ground, 1);
-  still.ground.position.set(center.x, box.min.y + .0002, center.z);
+  layShadow(still.ground, loaded, box);
   aimAt(still.camera, box, START[0], START[1], .9, 1);   // a little closer than the picture: a tile has no tools to keep clear of
   still.drawer.render(still.stage, still.camera);
   const picture = still.drawer.domElement.toDataURL(type, .9);
@@ -1002,8 +1068,9 @@ function frame(time) {
 function draw() {
   // The camera stands far enough back for the whole model, whatever way it is turned.
   aimAt(camera, model.frameBox, at.yaw, at.pitch, at.zoom, showSizes ? 1.25 : 1);   // before the sizes are placed, which read it
-  shadow.visible = THREE.MathUtils.degToRad(at.pitch) > -.05;
-  if (grid) grid.visible = shadow.visible;
+  const above = THREE.MathUtils.degToRad(at.pitch) > -.05;
+  shadow.visible = above && !!shadow.material.map;
+  if (grid) grid.visible = above;
   sizesOnScreen();
   namesOnScreen();
   dotsOnScreen();

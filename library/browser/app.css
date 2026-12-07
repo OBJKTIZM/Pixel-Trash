@@ -33,9 +33,9 @@
   --gutter: clamp(16px, 2vw, 28px);                  /* space beside the gallery */
   --split: 14px;                                     /* the gap between the picture and the area beside it, everywhere: the gallery's own gap between pictures */
   --word-size: clamp(34px, 3.5vw, 54px);             /* the group words */
-  --title-size: clamp(28px, 3.4vw, 42px);            /* the search, the headings and an object's name: one size, so the top line reads as one */
+  --title-size: 26px;                                /* the search, the headings and an object's name: one size, so the top line reads as one; small, so the group words lead */
   /* Under the title, the peek and the full page use four more sizes and no others */
-  --tab-size: clamp(18px, 1.55vw, 22px);             /* the right panel's tabs, which share the top line with the ✕ */
+  --tab-size: 16px;                                  /* the right panel's tabs, which share the top line with the ✕ */
   --head-size: 16px;                                 /* a heading inside a panel */
   --text-size: 14px;                                 /* anything you read or press */
   --small-size: 12px;                                /* names on pictures, the small gallery's headings, a slider's ends */
@@ -189,11 +189,35 @@ a {
   left: 0;
   right: 0;
   z-index: 6;
+  isolation: isolate;
   display: flex;
   align-items: center;
   box-sizing: border-box;
   height: var(--top-row);
   padding: 22px 12px 18px var(--edge);
+}
+
+/* Clicked, or holding a query, the search shows a faint box behind its words: square, no outline, a little
+   fainter than a picture. It sweeps in from the left and back out a little quicker. The words never move. */
+.search::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 14px;
+  bottom: 10px;
+  left: calc(var(--edge) - 12px);
+  right: 0;
+  background: color-mix(in srgb, var(--soft) 60%, var(--bg));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .14s cubic-bezier(.4, 0, .6, 1);
+  pointer-events: none;
+}
+
+.search:focus-within::before,
+.searching .search::before {
+  transform: none;
+  transition: transform .2s var(--ease);
 }
 
 .search-input {
@@ -202,46 +226,49 @@ a {
   border: 0;
   background: none;
   padding: 0;
-  font: 600 var(--title-size)/1.15 var(--head);
-  letter-spacing: -.025em;
+  font: 200 var(--title-size)/1.15 var(--head);   /* light, like the gallery's headings */
+  letter-spacing: -.02em;
   color: var(--ink);
   outline: none;
 }
 
 .search-input::placeholder {
   color: var(--faint);
+  transition: color .15s;
 }
 
+/* Pointed at before it is clicked, the word Search lights up fully */
+.search:not(:focus-within):hover .search-input::placeholder {
+  color: var(--ink);
+}
+
+/* Once there is a query, a small ✕ fades in at the box's right end, inside it, and closes the search. Its
+   size is fixed: the query may shrink to fit, the ✕ does not. */
 .search-clear {
+  display: block;
+  margin-left: 10px;
   border: 0;
   background: none;
-  padding: 0 2px;
+  padding: 0;
   cursor: pointer;
-  font-size: 20px;
+  font-size: 18px;
   line-height: 1;
-  color: var(--mute);
+  color: var(--faint);
+  transition: opacity .14s, visibility .14s;
+}
+
+.search-clear[hidden] {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .search-clear:hover {
   color: var(--ink);
 }
 
-/* While searching, a large ✕ before the query closes the search. It is centred on the query's line, and its
-   drawn lines (not its box) line up with the names below. */
-:is(.app, .full-page).searching .search-clear {
-  order: -1;
-  margin: 0 calc(14px - .21em) 0 -.21em;
-  padding: 0;
-  font-size: calc(var(--title-size) * 1.1);
-  color: var(--faint);
-}
-
-:is(.app, .full-page).searching .search-clear:hover {
-  color: var(--ink);
-}
-
-:is(.app, .full-page).searching .search-clear svg {
-  stroke-width: 1.25;
+.search-clear svg {
+  stroke-width: 1.5;
 }
 
 
@@ -534,12 +561,6 @@ a {
 .tile.selected .tile-picture,
 .tile.selected:hover .tile-picture {
   background: var(--lit);
-}
-
-/* Under a match's name: where it lives */
-.tile-detail {
-  font-size: 12px;
-  color: var(--mute);
 }
 
 /* The part of a name that matches the search */
@@ -973,10 +994,19 @@ a {
   visibility: hidden;
 }
 
-/* The search comes along, in the same corner */
+/* The search comes along, in the same corner. Its box ends where the small gallery's pictures end, so the
+   usual gap separates it from the object's name. */
 .full-search {
   position: relative;
   min-width: 0;
+}
+
+.full-search .search {
+  padding-right: calc(var(--split) + 12px);
+}
+
+.full-search .search::before {
+  right: var(--split);
 }
 
 /* The top row's right end holds the right panel's tabs and, at the far right where the plus is on the peek,

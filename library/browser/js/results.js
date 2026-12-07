@@ -75,11 +75,7 @@ export function renderResults() {
     return;
   }
   const found = matchedObjects();
-  const whereOf = object => {
-    const { via, probe } = state.hits.get(object);
-    return object.group.name + ' / ' + object.category.name + (via ? ' · also called ' + via : probe ? ' · has a probe model' : '');
-  };
-  view.innerHTML = `<div class="results"><section class="category"><h2>Found<small>${found.length}</small></h2><div class="tile-grid">${found.map(object => tileHtml(object, whereOf(object))).join('')}</div></section></div>`;
+  view.innerHTML = `<div class="results"><section class="category"><h2>Found<small>${found.length}</small></h2><div class="tile-grid">${found.map(object => tileHtml(object)).join('')}</div></section></div>`;
   pictureTiles(view);
   fillNames();
   leaveBrowsing();
@@ -209,13 +205,13 @@ export function tickSearchBox() {
   }
 }
 
-// The query shrinks to fit the column, and the ✕ shrinks with it.
+// The query shrinks to fit the column. The ✕ keeps its size.
 const ruler = document.createElement('span');
 ruler.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:pre';
 document.body.appendChild(ruler);
 
 export function fitQuery() {
-  input.style.fontSize = clear.style.fontSize = '';
+  input.style.fontSize = '';
   const style = getComputedStyle(input);
   for (const property of ['fontFamily', 'fontWeight', 'fontSize', 'letterSpacing']) ruler.style[property] = style[property];
   ruler.textContent = input.value || input.placeholder;
@@ -223,6 +219,5 @@ export function fitQuery() {
   if (needed > room) {
     const size = Math.max(16, parseFloat(style.fontSize) * room / needed);
     input.style.fontSize = size + 'px';
-    clear.style.fontSize = size * 1.1 + 'px';
   }
 }

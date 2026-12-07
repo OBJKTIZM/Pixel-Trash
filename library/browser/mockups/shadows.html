@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../">
+<title>Shadow mock-ups</title>
+<!-- Mock-ups only, not the app: the probes' own models, drawn here at the hero angle with six ways of
+     grounding them, so the shadows can be compared side by side. Nothing in index.html, app.css or js/
+     changes. 2026-12-06. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root { --bg: #fff; --ink: #111; --mute: #5e5e5e; --faint: #8a8a8a; --soft: #f4f4f4; color-scheme: light; }
+:root[data-theme="dark"] { --bg: #0a0a0a; --ink: #f5f5f5; --mute: #999; --faint: #666; --soft: #171717; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font: 13px/1.45 Inter, system-ui, sans-serif; }
+.bar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 6px 26px; align-items: baseline; padding: 10px 16px 8px; background: var(--soft); }
+.bar b { font-weight: 600; }
+.switch { display: flex; gap: 12px; align-items: baseline; }
+.switch span { color: var(--faint); font-size: 12px; }
+.switch button { padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: var(--faint); }
+.switch button:hover { color: var(--mute); }
+.switch button[aria-pressed="true"] { color: var(--ink); }
+.note { flex-basis: 100%; color: var(--mute); font-size: 12px; }
+.sheet { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; padding: 18px 16px 40px; }
+.head { padding: 0 2px 2px; cursor: pointer; }
+.head b { display: block; font-weight: 600; }
+.head small { display: block; color: var(--mute); font-size: 12px; line-height: 1.35; min-height: 4.1em; }
+.head.picked b::after { content: ' ·  picked'; color: var(--faint); font-weight: 400; }
+.cell { aspect-ratio: 1; border-radius: 14px; background: var(--soft); overflow: hidden; }
+.cell canvas { display: block; width: 100%; height: 100%; }
+.wait { grid-column: 1 / -1; color: var(--mute); }
+</style>
+<script type="importmap">{ "imports": {
+  "three": "./vendor/three-0.187.0/three.module.js",
+  "three/addons/": "./vendor/three-0.187.0/addons/",
+  "./site/vendor/three-0.187.0/": "./vendor/three-0.187.0/"
+} }</script>
+</head>
+<body>
+<div class="bar">
+  <b>Shadow mock-ups</b>
+  <div class="switch" data-key="theme"><span>By</span><button data-v="light">Day</button><button data-v="dark">Night</button></div>
+  <div class="switch" data-key="angle"><span>Seen</span><button data-v="hero">At the hero angle</button><button data-v="low">From lower</button></div>
+  <div class="note">Click a column's name to pick it. The models are the probes' own, drawn on the picture's gray as a tile shows them. The ground grid is left out here, so only the shadow differs.</div>
+</div>
+<div class="sheet" id="sheet"><p class="wait">Building the models…</p></div>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { modelFor } from './js/models.js';
+import { objectById } from './js/catalog.js';
+
+const MODELS = ['sandbag', 'lawn_chair', 'hand_truck', 'paint_can'];
+const STYLES = [
+  { key: 'now', name: 'Now', about: 'A round gray glow, the same for every model, half again as wide as the model.' },
+  { key: 'none', name: 'None', about: 'No shadow. The model floats a little; the grid alone grounds it in the big picture.' },
+  { key: 'fitted', name: 'Fitted glow', about: 'Still a painted glow, but shaped to the footprint (long for a long model) and fainter.' },
+  { key: 'contact', name: 'Contact, soft', about: 'Computed from the model: what is near the ground darkens it, softened. Legs make spots, a sack a pad.' },
+  { key: 'tight', name: 'Contact, tight', about: 'The same, but only the last few centimetres count, barely softened: a crisp line where it touches.' },
+  { key: 'sun', name: 'Light from above', about: 'A real shadow from a light high above and to the left, soft-edged, falling a little to one side.' },
+];
+const pick = { theme: 'light', angle: 'hero', style: localStorage.getItem('pixel-trash-shadow-mock') || '' };
+const SIZE = 480;
+
+// ---------- One renderer for every cell; each picture is copied onto its own canvas ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setSize(SIZE, SIZE, false);
+renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.VSMShadowMap;
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
+const camera = new THREE.PerspectiveCamera(28, 1, .001, 100);
+const PLANE = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
+
+// Now: the app's round gradient (js/viewer.js)
+function glowTexture(stops) {
+  const paint = document.createElement('canvas');
+  paint.width = paint.height = 128;
+  const brush = paint.getContext('2d');
+  const fade = brush.createRadialGradient(64, 64, 0, 64, 64, 64);
+  stops.forEach(([at, alpha]) => fade.addColorStop(at, `rgba(0,0,0,${alpha})`));
+  brush.fillStyle = fade;
+  brush.fillRect(0, 0, 128, 128);
+  return new THREE.CanvasTexture(paint);
+}
+const NOW = glowTexture([[0, .45], [1, 0]]);
+const FITTED = glowTexture([[0, .22], [.55, .12], [1, 0]]);
+
+// Contact: the model seen from straight above, each point as dark as it is near the ground, the darkest
+// kept where parts overlap; then softened on a 2D canvas and laid on the ground.
+const NEAR = new THREE.ShaderMaterial({
+  uniforms: { ground: { value: 0 }, range: { value: 1 } },
+  vertexShader: 'uniform float ground; varying float h; void main() { vec4 w = modelMatrix * vec4(position, 1.0); h = w.y - ground; gl_Position = projectionMatrix * viewMatrix * w; }',
+  fragmentShader: 'uniform float range; varying float h; void main() { float a = clamp(1.0 - h / range, 0.0, 1.0); gl_FragColor = vec4(0.0, 0.0, 0.0, a); }',
+  side: THREE.DoubleSide, depthTest: false, depthWrite: false, transparent: true,
+  blending: THREE.CustomBlending, blendEquation: THREE.MaxEquation, blendEquationAlpha: THREE.MaxEquation,
+});
+const TARGET = new THREE.WebGLRenderTarget(256, 256);
+function contactTexture(model, box, range, blur) {
+  const size = box.getSize(new THREE.Vector3()), center = box.getCenter(new THREE.Vector3());
+  const span = Math.max(size.x, size.z) * 1.6;
+  const top = new THREE.OrthographicCamera(-span / 2, span / 2, span / 2, -span / 2, .001, size.y * 2 + 1);
+  top.up.set(0, 0, -1);
+  top.position.set(center.x, box.max.y + .5, center.z);
+  top.lookAt(center.x, box.min.y, center.z);
+  NEAR.uniforms.ground.value = box.min.y;
+  NEAR.uniforms.range.value = range;
+  const solo = new THREE.Scene();
+  const parent = model.parent;
+  solo.add(model);
+  solo.overrideMaterial = NEAR;
+  renderer.setRenderTarget(TARGET);
+  renderer.setClearColor(0x000000, 0);
+  renderer.clear();
+  renderer.render(solo, top);
+  renderer.setRenderTarget(null);
+  parent.add(model);
+  const pixels = new Uint8Array(256 * 256 * 4);
+  renderer.readRenderTargetPixels(TARGET, 0, 0, 256, 256, pixels);
+  const flat = document.createElement('canvas');
+  flat.width = flat.height = 256;
+  const image = flat.getContext('2d').createImageData(256, 256);
+  for (let row = 0; row < 256; row++) image.data.set(pixels.subarray((255 - row) * 1024, (256 - row) * 1024), row * 1024);   // read bottom up
+  flat.getContext('2d').putImageData(image, 0, 0);
+  const soft = document.createElement('canvas');
+  soft.width = soft.height = 256;
+  const brush = soft.getContext('2d');
+  brush.filter = `blur(${blur}px)`;
+  brush.drawImage(flat, 0, 0);
+  const texture = new THREE.CanvasTexture(soft);
+  return { texture, span, center, flat, soft };
+}
+
+// ---------- The ground for each style ----------
+const ground = new THREE.Mesh(PLANE, new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false }));
+const catcher = new THREE.Mesh(PLANE, new THREE.ShadowMaterial({ opacity: .16, depthWrite: false }));
+catcher.receiveShadow = true;
+const sun = new THREE.DirectionalLight(0xffffff, 0);   // casts the shadow only; the model is lit as in the app
+sun.castShadow = true;
+sun.shadow.mapSize.set(1024, 1024);
+sun.shadow.radius = 10;
+sun.shadow.blurSamples = 16;
+sun.shadow.bias = -.0005;
+scene.add(ground, catcher, sun, sun.target);
+
+function setStyle(style, item) {
+  const { box, contact, tight } = item;
+  const size = box.getSize(new THREE.Vector3()), center = box.getCenter(new THREE.Vector3());
+  const y = box.min.y + .0002;
+  ground.visible = catcher.visible = false;
+  sun.castShadow = false;
+  ground.material.opacity = 1;
+  if (style === 'now') {
+    const s = Math.max(size.x, size.z) * 1.5;
+    Object.assign(ground.material, { map: NOW });
+    ground.scale.set(s, 1, s);
+    ground.position.set(center.x, y, center.z);
+    ground.visible = true;
+  } else if (style === 'fitted') {
+    Object.assign(ground.material, { map: FITTED });
+    ground.scale.set(size.x * 1.35, 1, size.z * 1.35);
+    ground.position.set(center.x, y, center.z);
+    ground.visible = true;
+  } else if (style === 'contact' || style === 'tight') {
+    const c = style === 'contact' ? contact : tight;
+    Object.assign(ground.material, { map: c.texture, opacity: style === 'contact' ? .7 : .8 });
+    ground.scale.set(c.span, 1, c.span);
+    ground.position.set(center.x, y, center.z);
+    ground.visible = true;
+  } else if (style === 'sun') {
+    const s = Math.max(size.x, size.z, size.y) * 3;
+    catcher.scale.set(s, 1, s);
+    catcher.position.set(center.x, y, center.z);
+    catcher.visible = true;
+    sun.castShadow = true;
+    const far = Math.max(size.x, size.y, size.z) * 4;
+    sun.position.set(center.x - far * .35, box.min.y + far, center.z + far * .25);
+    sun.target.position.copy(center);
+    Object.assign(sun.shadow.camera, { left: -s / 2, right: s / 2, top: s / 2, bottom: -s / 2, near: .01, far: far * 2 });
+    sun.shadow.camera.updateProjectionMatrix();
+    sun.shadow.needsUpdate = true;
+  }
+  ground.material.needsUpdate = true;
+}
+
+function aimAt(box, yawDegrees, pitchDegrees) {
+  const center = box.getCenter(new THREE.Vector3());
+  const radius = box.getBoundingSphere(new THREE.Sphere()).radius;
+  const fov = THREE.MathUtils.degToRad(camera.fov) / 2;
+  const distance = radius / Math.sin(fov) * 1.1 * .9;
+  const yaw = THREE.MathUtils.degToRad(yawDegrees), pitch = THREE.MathUtils.degToRad(pitchDegrees);
+  camera.position.set(center.x + distance * Math.cos(pitch) * Math.sin(yaw), center.y + distance * Math.sin(pitch), center.z + distance * Math.cos(pitch) * Math.cos(yaw));
+  camera.lookAt(center);
+  camera.near = distance / 100;
+  camera.far = distance * 10;
+  camera.updateProjectionMatrix();
+}
+
+// ---------- Building the models, then drawing every cell ----------
+const items = [];
+async function build() {
+  for (const id of MODELS) {
+    const object = objectById(id);
+    const found = object && await modelFor(object, { object, variant: 0, damage: 0, look: 0 });
+    if (!found?.source?.make) continue;
+    const model = await Promise.resolve().then(found.source.make);
+    model.traverse(part => { if (part.isMesh) part.castShadow = true; });
+    const holder = new THREE.Group();
+    holder.add(model);
+    scene.add(holder);
+    holder.visible = false;
+    const box = new THREE.Box3().setFromObject(model);
+    const height = box.getSize(new THREE.Vector3()).y;
+    items.push({
+      id, name: object.name, holder, model, box,
+      contact: contactTexture(model, box, Math.max(.04, height * .4), 7),
+      tight: contactTexture(model, box, Math.max(.012, Math.min(.04, height * .1)), 2.5),
+    });
+  }
+}
+
+function draw() {
+  const sheet = document.getElementById('sheet');
+  sheet.innerHTML = STYLES.map(style => `<div class="head${pick.style === style.key ? ' picked' : ''}" data-style="${style.key}"><b>${style.name}</b><small>${style.about}</small></div>`).join('')
+    + items.map(item => STYLES.map(style => `<div class="cell" data-style="${style.key}" title="${item.name}: ${style.name}"><canvas width="${SIZE}" height="${SIZE}"></canvas></div>`).join('')).join('');
+  const cells = [...sheet.querySelectorAll('.cell canvas')];
+  let n = 0;
+  for (const item of items) {
+    items.forEach(other => { other.holder.visible = other === item; });
+    aimAt(item.box, 20, pick.angle === 'hero' ? 30 : 12);
+    for (const style of STYLES) {
+      setStyle(style.key, item);
+      renderer.setClearColor(0x000000, 0);
+      renderer.render(scene, camera);
+      cells[n++].getContext('2d').drawImage(renderer.domElement, 0, 0);
+    }
+  }
+  markPicked();
+}
+
+function markPicked() {
+  document.querySelectorAll('.head').forEach(h => h.classList.toggle('picked', h.dataset.style === pick.style));
+  document.querySelectorAll('.cell').forEach(c => { c.style.outline = c.dataset.style === pick.style ? '1.5px solid var(--faint)' : ''; c.style.outlineOffset = '3px'; });
+}
+
+// ---------- The switches ----------
+function mark() {
+  document.documentElement.dataset.theme = pick.theme;
+  document.querySelectorAll('.switch[data-key]').forEach(sw => sw.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === pick[sw.dataset.key])));
+}
+document.querySelector('.bar').addEventListener('click', e => {
+  const b = e.target.closest('.switch[data-key] button');
+  if (!b) return;
+  pick[b.closest('.switch').dataset.key] = b.dataset.v;
+  mark();
+  if (b.closest('[data-key="angle"]')) draw();
+});
+document.getElementById('sheet').addEventListener('click', e => {
+  const h = e.target.closest('.head');
+  if (!h) return;
+  pick.style = pick.style === h.dataset.style ? '' : h.dataset.style;
+  localStorage.setItem('pixel-trash-shadow-mock', pick.style);
+  markPicked();
+});
+mark();
+window.mock = { items };
+build().then(draw, problem => { document.getElementById('sheet').innerHTML = `<p class="wait">Could not build the models: ${problem}</p>`; console.error(problem); });
+</script>
+</body>
+</html>

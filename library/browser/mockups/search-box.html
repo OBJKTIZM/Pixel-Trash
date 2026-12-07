@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search box mock-ups</title>
+<!-- Mock-ups only, not the app: the real app runs in the frame below, and this page puts a stylesheet into it,
+     so each way of showing the search box can be tried for real. Nothing in index.html, app.css or js/
+     changes. Five ways the box appears when you click the search, and three strengths for its gray.
+     2026-12-06. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root { --bg: #fff; --ink: #111; --mute: #5e5e5e; --faint: #8a8a8a; --soft: #f4f4f4; color-scheme: light; }
+:root[data-theme="dark"] { --bg: #0a0a0a; --ink: #f5f5f5; --mute: #999; --faint: #666; --soft: #171717; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 13px/1.45 Inter, system-ui, sans-serif; }
+body { display: flex; flex-direction: column; }
+.bar { flex: none; display: flex; flex-wrap: wrap; gap: 6px 26px; align-items: baseline; padding: 10px 16px 8px; background: var(--soft); }
+.bar b { font-weight: 600; margin-right: 4px; }
+.switch { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.switch span { color: var(--faint); font-size: 12px; }
+.switch button, .acts button { padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: var(--faint); }
+.switch button:hover, .acts button:hover { color: var(--mute); }
+.switch button[aria-pressed="true"] { color: var(--ink); }
+.acts { display: flex; gap: 14px; margin-left: auto; }
+.acts button { color: var(--mute); }
+.note { flex-basis: 100%; color: var(--mute); font-size: 12px; min-height: 2.9em; }
+.frame-box { flex: 1; min-height: 0; position: relative; }
+iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <b>Search box mock-ups</b>
+  <div class="switch" data-key="way"><span>Way</span>
+    <button data-v="1">1 Wipe</button>
+    <button data-v="2">2 Wipe, ✕ slides in front</button>
+    <button data-v="3">3 Line, then box</button>
+    <button data-v="4">4 Hugs the words</button>
+    <button data-v="5">5 The whole corner</button>
+  </div>
+  <div class="switch" data-key="tone"><span>Gray</span><button data-v="hint">Fainter than the pictures</button><button data-v="tile">Like the pictures</button><button data-v="lift">A step past the pictures</button></div>
+  <div class="switch" data-key="show"><span>Show</span><button data-v="main">Main page</button><button data-v="full">Full page</button></div>
+  <div class="switch" data-key="theme"><span>By</span><button data-v="light">Day</button><button data-v="dark">Night</button></div>
+  <div class="acts"><button id="replay">Replay</button><button id="type">Type a word</button><button id="copy">Copy pick</button></div>
+  <div class="note" id="note"></div>
+</div>
+<div class="frame-box"><iframe id="app" title="The library, with the search box applied"></iframe></div>
+
+<script>
+const OBJECT = 'containers/chemicals/paint_can';
+const pick = { way: '1', tone: 'hint', show: 'main', theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light' };
+const NOTES = {
+  1: 'Wipe: the box sweeps in from the left in a fifth of a second and sweeps back out when you leave it. The words never move. Once you type, a small ✕ fades in at the box\'s right end, inside it. The simplest, and nothing can jump.',
+  2: 'Wipe, ✕ slides in front: the same sweep, and the ✕ stays where it is now, before the words. Instead of popping in and shoving the words, it grows in and the words glide right to make room. Removing the last letter glides them back.',
+  3: 'Line, then box: a thin line draws under the word from the left, then the box rises from it. Two quick steps, a little more of a moment. Leaving reverses it: the box sinks to the line, then the line pulls back.',
+  4: 'Hugs the words: the box is only as wide as what is written. It sweeps in to fit the word Search, then grows and shrinks as you type, a letter at a time. The ✕ sits just after the box, outside it.',
+  5: 'The whole corner: the box fills the whole top-left cell, from the page\'s edge to the gallery and from the top of the window to the line under the search, as if the corner lights up. Sweeps in from the page\'s edge. The ✕ sits at its right end.',
+};
+const TONES = {
+  hint: 'color-mix(in srgb, var(--soft) 60%, var(--bg))',
+  tile: 'var(--soft)',
+  lift: 'color-mix(in srgb, var(--soft) 93%, var(--ink))',
+};
+
+const frame = document.getElementById('app');
+const doc = () => frame.contentDocument;
+
+function load() {
+  frame.src = `../index.html${pick.show === 'full' ? '#' + OBJECT + '/open' : '#containers/chemicals'}`;
+}
+frame.addEventListener('load', () => { apply(); setTimeout(() => { apply(); rest(); }, 900); });
+
+// ---------- What goes into the frame ----------
+// The box is drawn behind the words (the search's ::before). It shows while the search has the focus, or
+// while there is a query. Each way is a class on the frame's root.
+const CSS = `
+:root { --mock-box: var(--soft); --mock-open: .2s; --mock-close: .14s; }
+.search { isolation: isolate; }
+.search::before { content: ''; position: absolute; z-index: -1; pointer-events: none; background: var(--mock-box); }
+.search .search-input { position: relative; }
+.mock-on .search .search-clear { display: block; transition: opacity .14s, visibility .14s; }
+.mock-on .search .search-clear[hidden] { visibility: hidden; opacity: 0; pointer-events: none; }
+
+/* 1 Wipe */
+.mock-1 .search::before { top: 14px; bottom: 10px; left: calc(var(--edge) - 12px); right: 0;
+  transform: scaleX(0); transform-origin: left; transition: transform var(--mock-close) cubic-bezier(.4, 0, .6, 1); }
+.mock-1 .search:is(:focus-within, .mock-active)::before { transform: none; transition: transform var(--mock-open) cubic-bezier(.2, .7, .2, 1); }
+.mock-1 .search .search-clear { order: 1; margin: 0 0 0 10px !important; padding: 0 !important; font-size: 18px !important; color: var(--faint); }
+.mock-1 .search .search-clear svg { stroke-width: 1.5; }
+
+/* 2 Wipe, the ✕ slides in front */
+.mock-2 .search::before { top: 14px; bottom: 10px; left: calc(var(--edge) - 12px); right: 0;
+  transform: scaleX(0); transform-origin: left; transition: transform var(--mock-close) cubic-bezier(.4, 0, .6, 1); }
+.mock-2 .search:is(:focus-within, .mock-active)::before { transform: none; transition: transform var(--mock-open) cubic-bezier(.2, .7, .2, 1); }
+.mock-2 .search .search-clear { order: -1; overflow: hidden; flex: none; padding: 0 !important; color: var(--faint);
+  max-width: 1.2em; margin: 0 calc(14px - .21em) 0 -.21em !important;
+  transition: max-width .2s cubic-bezier(.2, .7, .2, 1), margin .2s cubic-bezier(.2, .7, .2, 1), opacity .16s .04s, visibility .2s; }
+.mock-2 .search .search-clear[hidden] { max-width: 0; margin: 0 !important; transition: max-width .16s cubic-bezier(.4, 0, .6, 1), margin .16s cubic-bezier(.4, 0, .6, 1), opacity .08s, visibility .16s; }
+.mock-2 .search .search-clear svg { stroke-width: 1.25; }
+
+/* 3 A line, then the box */
+.mock-3 .search::before { bottom: 10px; left: calc(var(--edge) - 12px); width: 0; height: 1.5px;
+  transition: height .1s cubic-bezier(.4, 0, .6, 1), width .1s .08s cubic-bezier(.4, 0, .6, 1); }
+.mock-3 .search:is(:focus-within, .mock-active)::before { width: calc(100% - var(--edge) + 12px); height: calc(100% - 24px);
+  transition: width .14s cubic-bezier(.2, .7, .2, 1), height .16s .11s cubic-bezier(.2, .7, .2, 1); }
+.mock-3 .search .search-clear { order: 1; margin: 0 0 0 10px !important; padding: 0 !important; font-size: 18px !important; color: var(--faint); }
+.mock-3 .search .search-clear svg { stroke-width: 1.5; }
+
+/* 4 Hugs the words: the box is the field's own background, as wide as what is written */
+.mock-4 .search::before { display: none; }
+.mock-4 .search .search-input { flex: 0 1 auto; width: calc(var(--mock-w, 4em) + 24px); max-width: calc(100% + 12px);
+  margin-left: -12px; padding: 8px 12px; box-sizing: border-box;
+  background: linear-gradient(var(--mock-box), var(--mock-box)) left / 0% 100% no-repeat;
+  transition: width .12s cubic-bezier(.2, .7, .2, 1), background-size var(--mock-close) cubic-bezier(.4, 0, .6, 1); }
+.mock-4 .search:is(:focus-within, .mock-active) .search-input { background-size: 100% 100%; transition: width .12s cubic-bezier(.2, .7, .2, 1), background-size var(--mock-open) cubic-bezier(.2, .7, .2, 1); }
+.mock-4 .search .search-clear { order: 1; margin: 0 0 0 8px !important; padding: 0 !important; font-size: 18px !important; color: var(--faint); }
+.mock-4 .search .search-clear svg { stroke-width: 1.5; }
+
+/* 5 The whole corner */
+.mock-5 .search::before { inset: 0; transform: scaleX(0); transform-origin: left; transition: transform var(--mock-close) cubic-bezier(.4, 0, .6, 1); }
+.mock-5 .search:is(:focus-within, .mock-active)::before { transform: none; transition: transform .24s cubic-bezier(.2, .7, .2, 1); }
+.mock-5 .search .search-clear { order: 1; margin: 0 0 0 10px !important; padding: 0 !important; font-size: 20px !important; color: var(--faint); }
+.mock-5 .search .search-clear svg { stroke-width: 1.4; }
+`;
+
+function apply() {
+  const d = doc();
+  if (!d?.documentElement || !d.body) return;
+  const root = d.documentElement;
+  root.dataset.theme = pick.theme;
+  let style = d.getElementById('mock-style');
+  if (!style) { style = d.createElement('style'); style.id = 'mock-style'; d.head.append(style); }
+  style.textContent = CSS + `:root { --mock-box: ${TONES[pick.tone]}; }`;
+  root.classList.add('mock-on');
+  for (const v of '12345') root.classList.toggle('mock-' + v, pick.way === v);
+  if (!d.mockWired) wire(d);
+  measure(d);
+}
+
+function wire(d) {
+  d.mockWired = true;
+  const input = d.getElementById('search-input');
+  const search = input.closest('.search');
+  // The box stays while there is a query, even when the field loses the focus
+  const mark = () => search.classList.toggle('mock-active', !!input.value);
+  input.addEventListener('input', () => { mark(); measure(d); });
+  d.getElementById('search-clear').addEventListener('click', () => setTimeout(() => { mark(); measure(d); }, 0));
+  frame.contentWindow.addEventListener('resize', () => measure(d));
+}
+
+// For way 4: how wide the written words (or the word Search) are
+function measure(d) {
+  const input = d.getElementById('search-input');
+  if (!input) return;
+  let ruler = d.getElementById('mock-ruler');
+  if (!ruler) { ruler = d.createElement('span'); ruler.id = 'mock-ruler'; ruler.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:pre'; d.body.append(ruler); }
+  const style = getComputedStyle(input);
+  for (const p of ['fontFamily', 'fontWeight', 'fontSize', 'letterSpacing']) ruler.style[p] = style[p];
+  ruler.textContent = input.value || input.placeholder;
+  input.closest('.search').style.setProperty('--mock-w', ruler.offsetWidth + 6 + 'px');
+}
+
+// A fresh page opens with every group showing and the search faded; using the gallery puts the list to rest.
+function rest() {
+  const d = doc();
+  (d?.getElementById('gallery') || d?.querySelector('.gallery'))?.dispatchEvent(new WheelEvent('wheel'));
+}
+
+// ---------- Replay and type ----------
+function input() { return doc()?.getElementById('search-input'); }
+document.getElementById('replay').addEventListener('click', () => {
+  const i = input();
+  if (!i) return;
+  rest();
+  if (i.value) { i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); }
+  i.blur();
+  setTimeout(() => { frame.contentWindow.focus(); i.focus(); }, 420);
+});
+let typing = 0;
+document.getElementById('type').addEventListener('click', () => {
+  const i = input();
+  if (!i) return;
+  clearInterval(typing);
+  rest();
+  frame.contentWindow.focus();
+  i.focus();
+  i.value = '';
+  i.dispatchEvent(new Event('input', { bubbles: true }));
+  const word = 'paint can';
+  let n = 0;
+  setTimeout(() => {
+    typing = setInterval(() => {
+      i.value = word.slice(0, ++n);
+      i.dispatchEvent(new Event('input', { bubbles: true }));
+      if (n >= word.length) clearInterval(typing);
+    }, 130);
+  }, 320);
+});
+document.getElementById('copy').addEventListener('click', () => {
+  const label = key => document.querySelector(`.switch[data-key="${key}"] button[data-v="${pick[key]}"]`).textContent;
+  const text = `Search box mock-ups, pick: ${label('way')}; gray ${label('tone').toLowerCase()}.`;
+  navigator.clipboard?.writeText(text).then(() => { document.getElementById('note').textContent = 'Copied: ' + text; }, () => {});
+});
+
+// ---------- The switches ----------
+function mark() {
+  document.documentElement.dataset.theme = pick.theme;
+  document.querySelectorAll('.switch[data-key]').forEach(sw => sw.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === pick[sw.dataset.key])));
+  document.getElementById('note').textContent = NOTES[pick.way] + '  Click the search (top left), or use Replay and Type a word.';
+}
+document.querySelector('.bar').addEventListener('click', e => {
+  const b = e.target.closest('.switch[data-key] button');
+  if (!b) return;
+  const key = b.closest('.switch').dataset.key;
+  const reload = key === 'show' && pick.show !== b.dataset.v;
+  pick[key] = b.dataset.v;
+  mark();
+  if (reload) load(); else apply();
+});
+mark();
+load();
+</script>
+</body>
+</html>
