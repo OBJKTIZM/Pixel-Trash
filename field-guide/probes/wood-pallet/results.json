@@ -1,0 +1,1685 @@
+{
+  "ends": {
+    "variant": "gma 48 by 40",
+    "anchor": [],
+    "list": [
+      {
+        "size": "length",
+        "end": "low",
+        "value": 914,
+        "problems": [
+          "the width is more than the length"
+        ],
+        "triangles": 276,
+        "trianglesPass": true
+      },
+      {
+        "size": "length",
+        "end": "high",
+        "value": 1219,
+        "problems": [],
+        "triangles": 276,
+        "trianglesPass": true
+      },
+      {
+        "size": "width",
+        "end": "low",
+        "value": 762,
+        "problems": [],
+        "triangles": 276,
+        "trianglesPass": true
+      },
+      {
+        "size": "width",
+        "end": "high",
+        "value": 1219,
+        "problems": [],
+        "triangles": 276,
+        "trianglesPass": true
+      },
+      {
+        "size": "board thickness",
+        "end": "low",
+        "value": 13,
+        "problems": [],
+        "triangles": 276,
+        "trianglesPass": true
+      },
+      {
+        "size": "board thickness",
+        "end": "high",
+        "value": 22,
+        "problems": [],
+        "triangles": 276,
+        "trianglesPass": true
+      },
+      {
+        "size": "board width",
+        "end": "low",
+        "value": 76,
+        "problems": [],
+        "triangles": 276,
+        "trianglesPass": true
+      },
+      {
+        "size": "board width",
+        "end": "high",
+        "value": 102,
+        "problems": [],
+        "triangles": 276,
+        "trianglesPass": true
+      },
+      {
+        "size": "lead board width",
+        "end": "low",
+        "value": 89,
+        "problems": [],
+        "triangles": 276,
+        "trianglesPass": true
+      },
+      {
+        "size": "lead board width",
+        "end": "high",
+        "value": 152,
+        "problems": [],
+        "triangles": 276,
+        "trianglesPass": true
+      },
+      {
+        "size": "stringer thickness",
+        "end": "low",
+        "value": 29,
+        "problems": [],
+        "triangles": 276,
+        "trianglesPass": true
+      },
+      {
+        "size": "stringer thickness",
+        "end": "high",
+        "value": 38,
+        "problems": [],
+        "triangles": 276,
+        "trianglesPass": true
+      },
+      {
+        "size": "stringer height",
+        "end": "low",
+        "value": 76,
+        "problems": [],
+        "triangles": 276,
+        "trianglesPass": true
+      },
+      {
+        "size": "stringer height",
+        "end": "high",
+        "value": 121,
+        "problems": [],
+        "triangles": 276,
+        "trianglesPass": true
+      },
+      {
+        "size": "bottom middle",
+        "end": "low",
+        "value": 426.65,
+        "problems": [],
+        "triangles": 276,
+        "trianglesPass": true
+      },
+      {
+        "size": "bottom middle",
+        "end": "high",
+        "value": 487.6,
+        "problems": [],
+        "triangles": 276,
+        "trianglesPass": true
+      },
+      {
+        "size": "notch depth",
+        "end": "low",
+        "value": 31.15,
+        "problems": [],
+        "triangles": 276,
+        "trianglesPass": true
+      },
+      {
+        "size": "notch depth",
+        "end": "high",
+        "value": 40.05,
+        "problems": [],
+        "triangles": 276,
+        "trianglesPass": true
+      }
+    ]
+  },
+  "picked": [
+    {
+      "pick": "top boards",
+      "option": "seven",
+      "variant": "gma 48 by 40",
+      "state": "whole",
+      "material": "wood",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 276,
+      "under": true,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "wood"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 508,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "length",
+            "want": 1219,
+            "got": 1219,
+            "pass": true,
+            "part": "whole pallet, along the stringers"
+          },
+          {
+            "name": "width",
+            "want": 1016,
+            "got": 1016,
+            "pass": true,
+            "part": "whole pallet, along the deck boards"
+          },
+          {
+            "name": "board thickness",
+            "want": 16,
+            "got": 16,
+            "pass": true,
+            "part": "top 0"
+          },
+          {
+            "name": "lead board width",
+            "want": 140,
+            "got": 140,
+            "pass": true,
+            "part": "top 0"
+          },
+          {
+            "name": "board width",
+            "want": 89,
+            "got": 89,
+            "pass": true,
+            "part": "top 1"
+          },
+          {
+            "name": "stringer thickness",
+            "want": 35,
+            "got": 35,
+            "pass": true,
+            "part": "stringer 1"
+          },
+          {
+            "name": "stringer height",
+            "want": 89,
+            "got": 89,
+            "pass": true,
+            "part": "stringer 1"
+          },
+          {
+            "name": "notch depth",
+            "want": 38.269999999999996,
+            "got": 38.27,
+            "pass": true,
+            "part": "stringer 1, from its bottom to a notch's top"
+          },
+          {
+            "name": "bottom middle",
+            "want": 457.125,
+            "got": 457.13,
+            "pass": true,
+            "part": "the middle bottom boards' span"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "stringer 0 44",
+        "stringer 1 44",
+        "stringer 2 44",
+        "top 0 12",
+        "top 1 12",
+        "top 2 12",
+        "top 3 12",
+        "top 4 12",
+        "top 5 12",
+        "top 6 12",
+        "bottom 0 12",
+        "bottom 1 12",
+        "bottom 2 12",
+        "bottom 3 12",
+        "bottom 4 12",
+        "notches 0 0",
+        "notches 1 0",
+        "notches 2 0",
+        "notches 3 0",
+        "notches 4 0",
+        "notches 5 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "stringers 1",
+          "stringers 2",
+          "stringers 3",
+          "top deck 1",
+          "top deck 2",
+          "top deck 3",
+          "top deck 4",
+          "top deck 5",
+          "top deck 6",
+          "top deck 7",
+          "bottom deck 1",
+          "bottom deck 2",
+          "bottom deck 3",
+          "bottom deck 4",
+          "bottom deck 5",
+          "notches 1",
+          "notches 2",
+          "notches 3",
+          "notches 4",
+          "notches 5",
+          "notches 6"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "top boards",
+      "option": "five",
+      "variant": "eur 1200 by 800",
+      "state": "whole",
+      "material": "wood",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 244,
+      "under": true,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "wood"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 400,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "length",
+            "want": 1200,
+            "got": 1200,
+            "pass": true,
+            "part": "whole pallet, along the stringers"
+          },
+          {
+            "name": "width",
+            "want": 800,
+            "got": 800,
+            "pass": true,
+            "part": "whole pallet, along the deck boards"
+          },
+          {
+            "name": "board thickness",
+            "want": 22,
+            "got": 22,
+            "pass": true,
+            "part": "top 0"
+          },
+          {
+            "name": "lead board width",
+            "want": 145,
+            "got": 145,
+            "pass": true,
+            "part": "top 0"
+          },
+          {
+            "name": "board width",
+            "want": 100,
+            "got": 100,
+            "pass": true,
+            "part": "top 1"
+          },
+          {
+            "name": "block height",
+            "want": 78,
+            "got": 78,
+            "pass": true,
+            "part": "block 0"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "block 0 8",
+        "block 1 8",
+        "block 2 8",
+        "block 3 8",
+        "block 4 8",
+        "block 5 8",
+        "block 6 8",
+        "block 7 8",
+        "block 8 8",
+        "stringer board 0 12",
+        "stringer board 1 12",
+        "stringer board 2 12",
+        "top 0 20",
+        "top 1 12",
+        "top 2 12",
+        "top 3 12",
+        "top 4 20",
+        "bottom 0 20",
+        "bottom 1 20",
+        "bottom 2 20",
+        "corner chamfers 0 0",
+        "corner chamfers 1 0",
+        "corner chamfers 2 0",
+        "corner chamfers 3 0",
+        "brand marks 4 0",
+        "brand marks 5 0",
+        "brand marks 6 0",
+        "brand marks 7 0",
+        "brand marks 8 0",
+        "brand marks 9 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "blocks 1",
+          "blocks 2",
+          "blocks 3",
+          "blocks 4",
+          "blocks 5",
+          "blocks 6",
+          "blocks 7",
+          "blocks 8",
+          "blocks 9",
+          "stringers 1",
+          "stringers 2",
+          "stringers 3",
+          "top deck 1",
+          "top deck 2",
+          "top deck 3",
+          "top deck 4",
+          "top deck 5",
+          "bottom deck 1",
+          "bottom deck 2",
+          "bottom deck 3",
+          "corner chamfers 1",
+          "corner chamfers 2",
+          "corner chamfers 3",
+          "corner chamfers 4",
+          "brand marks 1",
+          "brand marks 2",
+          "brand marks 3",
+          "brand marks 4",
+          "brand marks 5",
+          "brand marks 6"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "finish",
+      "option": "bare",
+      "variant": "gma 48 by 40",
+      "state": "whole",
+      "material": "wood",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 276,
+      "under": true,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "wood"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 508,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "length",
+            "want": 1219,
+            "got": 1219,
+            "pass": true,
+            "part": "whole pallet, along the stringers"
+          },
+          {
+            "name": "width",
+            "want": 1016,
+            "got": 1016,
+            "pass": true,
+            "part": "whole pallet, along the deck boards"
+          },
+          {
+            "name": "board thickness",
+            "want": 16,
+            "got": 16,
+            "pass": true,
+            "part": "top 0"
+          },
+          {
+            "name": "lead board width",
+            "want": 140,
+            "got": 140,
+            "pass": true,
+            "part": "top 0"
+          },
+          {
+            "name": "board width",
+            "want": 89,
+            "got": 89,
+            "pass": true,
+            "part": "top 1"
+          },
+          {
+            "name": "stringer thickness",
+            "want": 35,
+            "got": 35,
+            "pass": true,
+            "part": "stringer 1"
+          },
+          {
+            "name": "stringer height",
+            "want": 89,
+            "got": 89,
+            "pass": true,
+            "part": "stringer 1"
+          },
+          {
+            "name": "notch depth",
+            "want": 38.269999999999996,
+            "got": 38.27,
+            "pass": true,
+            "part": "stringer 1, from its bottom to a notch's top"
+          },
+          {
+            "name": "bottom middle",
+            "want": 457.125,
+            "got": 457.13,
+            "pass": true,
+            "part": "the middle bottom boards' span"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "stringer 0 44",
+        "stringer 1 44",
+        "stringer 2 44",
+        "top 0 12",
+        "top 1 12",
+        "top 2 12",
+        "top 3 12",
+        "top 4 12",
+        "top 5 12",
+        "top 6 12",
+        "bottom 0 12",
+        "bottom 1 12",
+        "bottom 2 12",
+        "bottom 3 12",
+        "bottom 4 12",
+        "notches 0 0",
+        "notches 1 0",
+        "notches 2 0",
+        "notches 3 0",
+        "notches 4 0",
+        "notches 5 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "stringers 1",
+          "stringers 2",
+          "stringers 3",
+          "top deck 1",
+          "top deck 2",
+          "top deck 3",
+          "top deck 4",
+          "top deck 5",
+          "top deck 6",
+          "top deck 7",
+          "bottom deck 1",
+          "bottom deck 2",
+          "bottom deck 3",
+          "bottom deck 4",
+          "bottom deck 5",
+          "notches 1",
+          "notches 2",
+          "notches 3",
+          "notches 4",
+          "notches 5",
+          "notches 6"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "finish",
+      "option": "painted",
+      "variant": "gma 48 by 40",
+      "state": "whole",
+      "material": "wood",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 276,
+      "under": true,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "wood"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 508,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "length",
+            "want": 1219,
+            "got": 1219,
+            "pass": true,
+            "part": "whole pallet, along the stringers"
+          },
+          {
+            "name": "width",
+            "want": 1016,
+            "got": 1016,
+            "pass": true,
+            "part": "whole pallet, along the deck boards"
+          },
+          {
+            "name": "board thickness",
+            "want": 16,
+            "got": 16,
+            "pass": true,
+            "part": "top 0"
+          },
+          {
+            "name": "lead board width",
+            "want": 140,
+            "got": 140,
+            "pass": true,
+            "part": "top 0"
+          },
+          {
+            "name": "board width",
+            "want": 89,
+            "got": 89,
+            "pass": true,
+            "part": "top 1"
+          },
+          {
+            "name": "stringer thickness",
+            "want": 35,
+            "got": 35,
+            "pass": true,
+            "part": "stringer 1"
+          },
+          {
+            "name": "stringer height",
+            "want": 89,
+            "got": 89,
+            "pass": true,
+            "part": "stringer 1"
+          },
+          {
+            "name": "notch depth",
+            "want": 38.269999999999996,
+            "got": 38.27,
+            "pass": true,
+            "part": "stringer 1, from its bottom to a notch's top"
+          },
+          {
+            "name": "bottom middle",
+            "want": 457.125,
+            "got": 457.13,
+            "pass": true,
+            "part": "the middle bottom boards' span"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "stringer 0 44",
+        "stringer 1 44",
+        "stringer 2 44",
+        "top 0 12",
+        "top 1 12",
+        "top 2 12",
+        "top 3 12",
+        "top 4 12",
+        "top 5 12",
+        "top 6 12",
+        "bottom 0 12",
+        "bottom 1 12",
+        "bottom 2 12",
+        "bottom 3 12",
+        "bottom 4 12",
+        "notches 0 0",
+        "notches 1 0",
+        "notches 2 0",
+        "notches 3 0",
+        "notches 4 0",
+        "notches 5 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "stringers 1",
+          "stringers 2",
+          "stringers 3",
+          "top deck 1",
+          "top deck 2",
+          "top deck 3",
+          "top deck 4",
+          "top deck 5",
+          "top deck 6",
+          "top deck 7",
+          "bottom deck 1",
+          "bottom deck 2",
+          "bottom deck 3",
+          "bottom deck 4",
+          "bottom deck 5",
+          "notches 1",
+          "notches 2",
+          "notches 3",
+          "notches 4",
+          "notches 5",
+          "notches 6"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    }
+  ],
+  "spec": {
+    "file": "library/docs/specs/wood-pallet.md",
+    "status": "draft 0.2, 2026-12-07",
+    "specCommit": "",
+    "head": "253aa54",
+    "specSaved": false,
+    "sharedSaved": {
+      "library/docs/shared-lists.md": false,
+      "library/docs/builder-notes.md": true,
+      "library/docs/map.md": false,
+      "library/docs/specs/template.md": false
+    }
+  },
+  "models": [
+    {
+      "variant": "gma 48 by 40",
+      "state": "whole",
+      "material": "wood",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 276,
+      "under": true,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "wood"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 508,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "length",
+            "want": 1219,
+            "got": 1219,
+            "pass": true,
+            "part": "whole pallet, along the stringers"
+          },
+          {
+            "name": "width",
+            "want": 1016,
+            "got": 1016,
+            "pass": true,
+            "part": "whole pallet, along the deck boards"
+          },
+          {
+            "name": "board thickness",
+            "want": 16,
+            "got": 16,
+            "pass": true,
+            "part": "top 0"
+          },
+          {
+            "name": "lead board width",
+            "want": 140,
+            "got": 140,
+            "pass": true,
+            "part": "top 0"
+          },
+          {
+            "name": "board width",
+            "want": 89,
+            "got": 89,
+            "pass": true,
+            "part": "top 1"
+          },
+          {
+            "name": "stringer thickness",
+            "want": 35,
+            "got": 35,
+            "pass": true,
+            "part": "stringer 1"
+          },
+          {
+            "name": "stringer height",
+            "want": 89,
+            "got": 89,
+            "pass": true,
+            "part": "stringer 1"
+          },
+          {
+            "name": "notch depth",
+            "want": 38.269999999999996,
+            "got": 38.27,
+            "pass": true,
+            "part": "stringer 1, from its bottom to a notch's top"
+          },
+          {
+            "name": "bottom middle",
+            "want": 457.125,
+            "got": 457.13,
+            "pass": true,
+            "part": "the middle bottom boards' span"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "stringer 0 44",
+        "stringer 1 44",
+        "stringer 2 44",
+        "top 0 12",
+        "top 1 12",
+        "top 2 12",
+        "top 3 12",
+        "top 4 12",
+        "top 5 12",
+        "top 6 12",
+        "bottom 0 12",
+        "bottom 1 12",
+        "bottom 2 12",
+        "bottom 3 12",
+        "bottom 4 12",
+        "notches 0 0",
+        "notches 1 0",
+        "notches 2 0",
+        "notches 3 0",
+        "notches 4 0",
+        "notches 5 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "stringers 1",
+          "stringers 2",
+          "stringers 3",
+          "top deck 1",
+          "top deck 2",
+          "top deck 3",
+          "top deck 4",
+          "top deck 5",
+          "top deck 6",
+          "top deck 7",
+          "bottom deck 1",
+          "bottom deck 2",
+          "bottom deck 3",
+          "bottom deck 4",
+          "bottom deck 5",
+          "notches 1",
+          "notches 2",
+          "notches 3",
+          "notches 4",
+          "notches 5",
+          "notches 6"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a boards"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "skip": [],
+            "rule": "boards 9",
+            "what": "the bottom deck's undersides drop: faces nobody sees",
+            "triangles": 266,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "notches 1 on stringers 1",
+              "notches 2 on stringers 1",
+              "notches 3 on stringers 2",
+              "notches 4 on stringers 2",
+              "notches 5 on stringers 3",
+              "notches 6 on stringers 3"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 276,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "notches 1 on stringers 1",
+              "notches 2 on stringers 1",
+              "notches 3 on stringers 2",
+              "notches 4 on stringers 2",
+              "notches 5 on stringers 3",
+              "notches 6 on stringers 3"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 1,
+            "skip": [],
+            "rule": "boards 9",
+            "what": "the top deck's top edges take one flat bevel, 3 mm",
+            "triangles": 332,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "notches 1 on stringers 1",
+              "notches 2 on stringers 1",
+              "notches 3 on stringers 2",
+              "notches 4 on stringers 2",
+              "notches 5 on stringers 3",
+              "notches 6 on stringers 3"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 2,
+            "skip": [],
+            "rule": "boards 9",
+            "what": "splinters at the top deck's board ends: each end cut into four teeth",
+            "triangles": 752,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "notches 1 on stringers 1",
+              "notches 2 on stringers 1",
+              "notches 3 on stringers 2",
+              "notches 4 on stringers 2",
+              "notches 5 on stringers 3",
+              "notches 6 on stringers 3"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 2,
+        "under": 2,
+        "over": 0,
+        "skipped": [],
+        "lowest": 266,
+        "highest": 752,
+        "asBuilt": 276,
+        "order": true,
+        "pass": true
+      }
+    },
+    {
+      "variant": "eur 1200 by 800",
+      "state": "whole",
+      "material": "wood",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 244,
+      "under": true,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "wood"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 400,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "length",
+            "want": 1200,
+            "got": 1200,
+            "pass": true,
+            "part": "whole pallet, along the stringers"
+          },
+          {
+            "name": "width",
+            "want": 800,
+            "got": 800,
+            "pass": true,
+            "part": "whole pallet, along the deck boards"
+          },
+          {
+            "name": "board thickness",
+            "want": 22,
+            "got": 22,
+            "pass": true,
+            "part": "top 0"
+          },
+          {
+            "name": "lead board width",
+            "want": 145,
+            "got": 145,
+            "pass": true,
+            "part": "top 0"
+          },
+          {
+            "name": "board width",
+            "want": 100,
+            "got": 100,
+            "pass": true,
+            "part": "top 1"
+          },
+          {
+            "name": "block height",
+            "want": 78,
+            "got": 78,
+            "pass": true,
+            "part": "block 0"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "block 0 8",
+        "block 1 8",
+        "block 2 8",
+        "block 3 8",
+        "block 4 8",
+        "block 5 8",
+        "block 6 8",
+        "block 7 8",
+        "block 8 8",
+        "stringer board 0 12",
+        "stringer board 1 12",
+        "stringer board 2 12",
+        "top 0 20",
+        "top 1 12",
+        "top 2 12",
+        "top 3 12",
+        "top 4 20",
+        "bottom 0 20",
+        "bottom 1 20",
+        "bottom 2 20",
+        "corner chamfers 0 0",
+        "corner chamfers 1 0",
+        "corner chamfers 2 0",
+        "corner chamfers 3 0",
+        "brand marks 4 0",
+        "brand marks 5 0",
+        "brand marks 6 0",
+        "brand marks 7 0",
+        "brand marks 8 0",
+        "brand marks 9 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "blocks 1",
+          "blocks 2",
+          "blocks 3",
+          "blocks 4",
+          "blocks 5",
+          "blocks 6",
+          "blocks 7",
+          "blocks 8",
+          "blocks 9",
+          "stringers 1",
+          "stringers 2",
+          "stringers 3",
+          "top deck 1",
+          "top deck 2",
+          "top deck 3",
+          "top deck 4",
+          "top deck 5",
+          "bottom deck 1",
+          "bottom deck 2",
+          "bottom deck 3",
+          "corner chamfers 1",
+          "corner chamfers 2",
+          "corner chamfers 3",
+          "corner chamfers 4",
+          "brand marks 1",
+          "brand marks 2",
+          "brand marks 3",
+          "brand marks 4",
+          "brand marks 5",
+          "brand marks 6"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a boards"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "skip": [],
+            "rule": "boards 9",
+            "what": "the bottom deck's undersides drop: faces nobody sees",
+            "triangles": 238,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "corner chamfers 1 on top deck 1",
+              "corner chamfers 2 on top deck 1",
+              "corner chamfers 3 on top deck 5",
+              "corner chamfers 4 on top deck 5",
+              "brand marks 1 on blocks 1",
+              "brand marks 2 on blocks 2",
+              "brand marks 3 on blocks 3",
+              "brand marks 4 on blocks 7",
+              "brand marks 5 on blocks 8",
+              "brand marks 6 on blocks 9"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 244,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "corner chamfers 1 on top deck 1",
+              "corner chamfers 2 on top deck 1",
+              "corner chamfers 3 on top deck 5",
+              "corner chamfers 4 on top deck 5",
+              "brand marks 1 on blocks 1",
+              "brand marks 2 on blocks 2",
+              "brand marks 3 on blocks 3",
+              "brand marks 4 on blocks 7",
+              "brand marks 5 on blocks 8",
+              "brand marks 6 on blocks 9"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 1,
+            "skip": [],
+            "rule": "boards 9",
+            "what": "the top deck's top edges take one flat bevel, 3 mm",
+            "triangles": 292,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "corner chamfers 1 on top deck 1",
+              "corner chamfers 2 on top deck 1",
+              "corner chamfers 3 on top deck 5",
+              "corner chamfers 4 on top deck 5",
+              "brand marks 1 on blocks 1",
+              "brand marks 2 on blocks 2",
+              "brand marks 3 on blocks 3",
+              "brand marks 4 on blocks 7",
+              "brand marks 5 on blocks 8",
+              "brand marks 6 on blocks 9"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 2,
+            "skip": [],
+            "rule": "boards 9",
+            "what": "splinters at the top deck's board ends: each end cut into four teeth",
+            "triangles": 592,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "corner chamfers 1 on top deck 1",
+              "corner chamfers 2 on top deck 1",
+              "corner chamfers 3 on top deck 5",
+              "corner chamfers 4 on top deck 5",
+              "brand marks 1 on blocks 1",
+              "brand marks 2 on blocks 2",
+              "brand marks 3 on blocks 3",
+              "brand marks 4 on blocks 7",
+              "brand marks 5 on blocks 8",
+              "brand marks 6 on blocks 9"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 1,
+        "under": 3,
+        "over": 0,
+        "skipped": [],
+        "lowest": 238,
+        "highest": 592,
+        "asBuilt": 244,
+        "order": true,
+        "pass": true
+      }
+    }
+  ],
+  "damaged": [
+    {
+      "damage": "snapped",
+      "variant": "gma 48 by 40",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 304,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "stringers 1",
+          "stringers 2",
+          "stringers 3",
+          "top deck 1",
+          "top deck 2",
+          "top deck 3",
+          "top deck 4",
+          "top deck 5",
+          "top deck 7",
+          "top deck 6",
+          "bottom deck 1",
+          "bottom deck 2",
+          "bottom deck 3",
+          "bottom deck 4",
+          "bottom deck 5",
+          "notches 1",
+          "notches 2",
+          "notches 3",
+          "notches 4",
+          "notches 5",
+          "notches 6"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 11519,
+        "onlyWhole": 472,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 682
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "snapped",
+      "variant": "eur 1200 by 800",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 272,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "blocks 1",
+          "blocks 2",
+          "blocks 3",
+          "blocks 4",
+          "blocks 5",
+          "blocks 6",
+          "blocks 7",
+          "blocks 8",
+          "blocks 9",
+          "stringers 1",
+          "stringers 2",
+          "stringers 3",
+          "top deck 1",
+          "top deck 2",
+          "top deck 3",
+          "top deck 4",
+          "top deck 5",
+          "bottom deck 1",
+          "bottom deck 2",
+          "bottom deck 3",
+          "corner chamfers 1",
+          "corner chamfers 2",
+          "corner chamfers 3",
+          "corner chamfers 4",
+          "brand marks 1",
+          "brand marks 2",
+          "brand marks 3",
+          "brand marks 4",
+          "brand marks 5",
+          "brand marks 6"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 12279,
+        "onlyWhole": 660,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 682
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "cracked",
+      "variant": "gma 48 by 40",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 276,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "stringers 1",
+          "stringers 2",
+          "stringers 3",
+          "top deck 1",
+          "top deck 2",
+          "top deck 3",
+          "top deck 4",
+          "top deck 5",
+          "top deck 6",
+          "top deck 7",
+          "bottom deck 1",
+          "bottom deck 2",
+          "bottom deck 3",
+          "bottom deck 4",
+          "bottom deck 5",
+          "notches 1",
+          "notches 2",
+          "notches 3",
+          "notches 4",
+          "notches 5",
+          "notches 6"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 11991,
+        "onlyWhole": 0,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "cracked",
+      "variant": "eur 1200 by 800",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 244,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "blocks 1",
+          "blocks 2",
+          "blocks 3",
+          "blocks 4",
+          "blocks 5",
+          "blocks 6",
+          "blocks 7",
+          "blocks 8",
+          "blocks 9",
+          "stringers 1",
+          "stringers 2",
+          "stringers 3",
+          "top deck 1",
+          "top deck 2",
+          "top deck 3",
+          "top deck 4",
+          "top deck 5",
+          "bottom deck 1",
+          "bottom deck 2",
+          "bottom deck 3",
+          "corner chamfers 1",
+          "corner chamfers 2",
+          "corner chamfers 3",
+          "corner chamfers 4",
+          "brand marks 1",
+          "brand marks 2",
+          "brand marks 3",
+          "brand marks 4",
+          "brand marks 5",
+          "brand marks 6"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 12939,
+        "onlyWhole": 0,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "burned",
+      "variant": "gma 48 by 40",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 844,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "stringers 1",
+          "stringers 2",
+          "stringers 3",
+          "top deck 1",
+          "top deck 2",
+          "top deck 3",
+          "top deck 4",
+          "top deck 5",
+          "top deck 6",
+          "bottom deck 1",
+          "bottom deck 2",
+          "bottom deck 3",
+          "bottom deck 4",
+          "bottom deck 5",
+          "notches 1",
+          "notches 2",
+          "notches 3",
+          "notches 4",
+          "notches 5",
+          "notches 6"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 9847,
+        "onlyWhole": 2144,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 682
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "burned",
+      "variant": "eur 1200 by 800",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 556,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "blocks 1",
+          "blocks 2",
+          "blocks 3",
+          "blocks 4",
+          "blocks 5",
+          "blocks 6",
+          "blocks 7",
+          "blocks 8",
+          "blocks 9",
+          "stringers 1",
+          "stringers 2",
+          "stringers 3",
+          "top deck 1",
+          "top deck 2",
+          "top deck 3",
+          "top deck 4",
+          "bottom deck 1",
+          "bottom deck 2",
+          "bottom deck 3",
+          "corner chamfers 1",
+          "corner chamfers 2",
+          "brand marks 1",
+          "brand marks 2",
+          "brand marks 3",
+          "brand marks 4",
+          "brand marks 5",
+          "brand marks 6"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 10353,
+        "onlyWhole": 2586,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 682
+      },
+      "layoutPass": true
+    }
+  ],
+  "ranges": {
+    "tested": 512,
+    "broken": 0,
+    "examples": []
+  },
+  "views": {
+    "sheet": {
+      "models": 2
+    },
+    "sheetDamaged": {
+      "models": 2
+    },
+    "ends": {
+      "models": 18
+    },
+    "near": {
+      "pixelsTall": 401.6,
+      "distance": 2,
+      "judgedAt": 2
+    },
+    "far": {
+      "pixelsTall": 74.2,
+      "distance": 10,
+      "judgedAt": 2
+    }
+  },
+  "errors": []
+}

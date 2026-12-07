@@ -1,0 +1,404 @@
+{
+  "spec": "library/docs/specs/office-chair.md",
+  "status": "draft 0.2, 2026-12-07",
+  "read": "2026-12-07",
+  "head": "253aa54",
+  "specCommit": "",
+  "specSaved": false,
+  "sharedSaved": {
+    "library/docs/shared-lists.md": false,
+    "library/docs/builder-notes.md": true,
+    "library/docs/map.md": false,
+    "library/docs/specs/template.md": false
+  },
+  "classes": {
+    "task chair": {
+      "class": "medium",
+      "longest": 710
+    },
+    "high-back executive": {
+      "class": "medium",
+      "longest": 737
+    },
+    "mesh back": {
+      "class": "medium",
+      "longest": 710
+    }
+  },
+  "shared": {
+    "classTable": {
+      "tiny": {
+        "triangles": [
+          20,
+          100
+        ],
+        "texture": 128,
+        "sides": [
+          6,
+          8
+        ],
+        "judgedAt": 0.6,
+        "text": {
+          "tris": "20 to 100",
+          "tex": "128",
+          "sides": "6 to 8",
+          "judged": "Arm's length, 0.6 m"
+        }
+      },
+      "small": {
+        "triangles": [
+          100,
+          300
+        ],
+        "texture": 512,
+        "sides": [
+          10,
+          16,
+          12
+        ],
+        "judgedAt": 0.6,
+        "text": {
+          "tris": "100 to 300",
+          "tex": "512",
+          "sides": "10 to 16, built at 12",
+          "judged": "Arm's length, 0.6 m"
+        }
+      },
+      "medium": {
+        "triangles": [
+          300,
+          1500
+        ],
+        "texture": 1024,
+        "sides": [
+          12,
+          16
+        ],
+        "judgedAt": 2,
+        "text": {
+          "tris": "300 to 1,500",
+          "tex": "1024",
+          "sides": "12 to 16",
+          "judged": "2 m"
+        }
+      },
+      "large": {
+        "triangles": [
+          500,
+          3000
+        ],
+        "texture": 2048,
+        "sides": [
+          16,
+          24
+        ],
+        "judgedAt": 3,
+        "text": {
+          "tris": "500 to 3,000",
+          "tex": "2048",
+          "sides": "16 to 24",
+          "judged": "3 m"
+        }
+      },
+      "huge": {
+        "triangles": [],
+        "texture": null,
+        "sides": [],
+        "judgedAt": null,
+        "text": {
+          "tris": "Open",
+          "tex": "Open",
+          "sides": "Open",
+          "judged": "Open"
+        }
+      }
+    },
+    "hero": {
+      "turn": 20,
+      "tilt": 30
+    },
+    "damageFactor": 2,
+    "glassFactor": 1.75
+  },
+  "facts": {
+    "format": 7,
+    "name": "Office chair",
+    "status": "draft 0.2, 2026-12-07",
+    "reference": "office-chair-reference.md",
+    "also called": [
+      "desk chair",
+      "task chair",
+      "swivel chair",
+      "computer chair",
+      "rolling chair",
+      "executive chair",
+      "mesh chair"
+    ],
+    "group": "Furniture",
+    "category": "Seating",
+    "id": null,
+    "goes with": [
+      "office desk",
+      "filing cabinet",
+      "CRT monitor",
+      "desktop tower",
+      "desk lamp"
+    ],
+    "tags": {
+      "material": [
+        "fabric",
+        "foam",
+        "vinyl",
+        "hard plastic",
+        "steel",
+        "aluminum"
+      ],
+      "era": "about 1975 to now",
+      "place": [
+        "office",
+        "cubicle",
+        "home office",
+        "school",
+        "warehouse office",
+        "curb",
+        "alley",
+        "dumpster",
+        "junkyard",
+        "camp"
+      ]
+    },
+    "shape": {
+      "complexity": "assembly",
+      "recipe": {
+        "name": "tube frame",
+        "panels": "none",
+        "rolls on": "casters"
+      },
+      "sizes": {
+        "base diameter": {
+          "anchor": 710,
+          "range": [
+            610,
+            740
+          ]
+        },
+        "hub height": {
+          "anchor": 100,
+          "range": [
+            80,
+            115
+          ]
+        },
+        "leg width": {
+          "anchor": 50,
+          "range": [
+            40,
+            60
+          ]
+        },
+        "column": {
+          "anchor": 50
+        },
+        "seat height": {
+          "anchor": 419,
+          "range": [
+            380,
+            460
+          ]
+        },
+        "lift": {
+          "anchor": 114,
+          "range": [
+            75,
+            127
+          ]
+        },
+        "seat width": {
+          "anchor": 495,
+          "range": [
+            430,
+            560
+          ]
+        },
+        "seat depth": {
+          "anchor": 457,
+          "range": [
+            410,
+            510
+          ]
+        },
+        "seat thickness": {
+          "anchor": 75,
+          "range": [
+            50,
+            100
+          ]
+        },
+        "cushion round": {
+          "ratio": 0.5,
+          "range": [
+            0.3,
+            0.5
+          ],
+          "of": "seat thickness"
+        },
+        "back height": {
+          "anchor": 572,
+          "range": [
+            450,
+            650
+          ]
+        },
+        "back width": {
+          "ratio": 0.9,
+          "range": [
+            0.8,
+            1
+          ],
+          "of": "seat width"
+        },
+        "back thickness": {
+          "ratio": 0.9,
+          "range": [
+            0.7,
+            1
+          ],
+          "of": "seat thickness"
+        },
+        "back gap": {
+          "anchor": 130,
+          "range": [
+            60,
+            200
+          ]
+        },
+        "back lean": {
+          "anchor": 12,
+          "range": [
+            5,
+            20
+          ],
+          "unit": "degrees"
+        },
+        "tilt": {
+          "anchor": 15,
+          "range": [
+            10,
+            20
+          ],
+          "unit": "degrees"
+        },
+        "arm height": {
+          "anchor": 203,
+          "range": [
+            180,
+            260
+          ]
+        },
+        "tube": {
+          "anchor": 35,
+          "range": [
+            25,
+            45
+          ]
+        }
+      },
+      "loose parts": [
+        "caster, the shared caster, twin wheel, hard plastic, under each leg's tip, its stem in the leg's socket; on a still model each trails as if last pushed toward the front",
+        "arm, one each side, by the arms pick, as the arms line says; a t-arm's pad about 250 mm long and 75 wide, a loop arm's top padded along its level run"
+      ],
+      "fixed details": [
+        "seat shell, a hard plastic pan under the seat cushion, as wide and deep as it, about 12 mm thick, showing as a dark rim under the upholstery",
+        "back shell, a hard plastic cover over the back cushion's back, as wide and tall as it, about 12 mm thick",
+        "column cover, a plastic sleeve 1.4 columns across over the column, from the hub up to where the lowered column meets the mechanism",
+        "mechanism, a flat steel box under the seat's middle, about half the seat depth long, 0.45 of the seat width across and 60 mm tall",
+        "lift lever, a flat paddle from the mechanism's right side out to just past the seat's edge",
+        "tilt knob, the shared knob at 65 mm, under the seat's front, on the mechanism"
+      ],
+      "layout": {
+        "base": "five legs 72 degrees apart, one pointing straight back; each a channel, open side down, swept from the hub out and down to a caster socket at its tip, narrowing to 0.8 of the leg width; the hub a short round boss at the middle, its top the hub height above the tips",
+        "column": "upright from the hub's middle to the mechanism's underside, as long as the seat height leaves; raised, its bare steel tube shows above the cover by the lift",
+        "seat": "the seat cushion on its shell, flat on the mechanism, its middle over the column; a padded slab borrowing the panel box's steps 1 and 2, box and edge rounds, its top crowned up a fifth of the seat thickness at the middle, its front edge rolled down over the shell's front along the front sixth of the seat depth",
+        "spine": "a flat bar twice the tube wide, from the mechanism's back under the seat to just behind its back edge, bending up behind the back to its middle, bolted to the back shell",
+        "back": "the back cushion on its shell on the spine, its foot the back gap above the seat, leaning back by the back lean, centered on the seat; a padded slab borrowing the panel box's steps 1 and 2 like the seat, crowned toward the person, its sides curving forward by a tenth of its width",
+        "arms": "t-arms, a flat bar post bolted under each side of the seat shell, out just past the seat's side, then up to its pad at the arm height; loop arms, a flat bar each side from under the seat's front third, up outside the seat to the arm height, level back to the back's side and bolted to the back shell",
+        "tilting": "the seat, back, spine and arms turn back together by the tilt, about a line across the top of the column; the base and column stay"
+      }
+    },
+    "variants": {
+      "task chair": {},
+      "high-back executive": {
+        "seat height": 432,
+        "lift": 121,
+        "seat width": 521,
+        "seat depth": 483,
+        "seat thickness": 100,
+        "back height": {
+          "anchor": 737,
+          "range": [
+            650,
+            800
+          ]
+        },
+        "back width": {
+          "ratio": 1,
+          "range": [
+            0.9,
+            1.05
+          ]
+        },
+        "back gap": {
+          "anchor": 20,
+          "range": [
+            0,
+            60
+          ]
+        },
+        "arms": "loop arms",
+        "fixed details": [
+          "back rolls, the back's upholstery stitched across into three or four rolls, each a bulge in the model"
+        ]
+      },
+      "mesh back": {
+        "era": "mid 1990s to now",
+        "recipe": {
+          "panels": "see-through"
+        },
+        "without": [
+          "back thickness"
+        ],
+        "layout": {
+          "back": "a loop of tube round the back's outline on the spine, its foot the back gap above the seat, leaning back by the back lean, the mesh stretched across it as a see-through panel; no back cushion or back shell"
+        },
+        "fixed details": [
+          "lumbar pad, a curved hard plastic strip across the mesh's back at a third of the back's height, as wide as the frame inside"
+        ]
+      }
+    },
+    "each variant": [
+      "lowered",
+      "raised",
+      "tilted back"
+    ],
+    "picks": {
+      "arms": "t-arms, loop arms, or none",
+      "upholstery": "fabric, or vinyl",
+      "base": "black plastic, polished aluminum, or chromed steel"
+    },
+    "switches": [],
+    "damage": [
+      "torn",
+      "cracked",
+      "bent",
+      "snapped",
+      "burned"
+    ],
+    "tints": {
+      "upholstery": "charcoal gray or black or navy blue or burgundy or brown",
+      "plastic": "black or gray",
+      "foam": "pale yellow or orange"
+    },
+    "labels": false,
+    "exceptions": {}
+  }
+}

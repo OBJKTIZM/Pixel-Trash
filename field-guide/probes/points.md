@@ -94,3 +94,9 @@ Six probes were re-probed on their current drafts. What changed for points and n
 - **The hand truck** marks 23 points (29 with the convertible's caster bar), and **the shopping cart** 26: the bends and ends of every tube, strap, rim wire and gate frame. All draggable.
 - **The bags and the cardboard box** have none: a soft lump and a folded sheet name no points ("none (recipe)").
 - **Column lines drag like row lines:** the answer agrees with what the probes already built.
+
+## The first wave (2026-12-07)
+
+- **The car tire** marks the spec's 12 rings, all draggable, with 4 curve middles (each sidewall and each shoulder).
+- **The office chair** marks 26 points on the task chair, 28 on the executive and 30 on the mesh back: the legs, column, spine, arms and the mesh frame's corners. All draggable. Every point also moves with the base diameter and leg width, because the pivot is the middle of the wheels.
+- **The wood pallet and pizza box** have none: neither the boards recipe nor a folded sheet names points ("none (recipe)"). The pallet suggests stringer ends, notch edges and deck edges as candidates.

@@ -1,0 +1,30 @@
+// Extra shots the shared runner doesn't take: each pallet from its end (to see through it), from low in front (the notches and
+// blocks), the block pallet's damages, the stamp switched on, and the block pallet at its judging distance.
+// Run after run.mjs: node field-guide/probes/wood-pallet/extra-shots.mjs
+import { join } from "node:path";
+import { start, root } from "../../tools/chrome.mjs";
+
+const shots = join(root, "probes/wood-pallet/shots");
+const centre = (w, h) => ({ x: (1920 - w) / 2, y: (1080 - h) / 2, width: w, height: h });
+const slug = (t) => t.replace(/\W+/g, "-");
+
+const c = await start({ slot: 1 });
+try {
+  await c.view(1920, 1080);
+  await c.call("Page.navigate", { url: `http://localhost:${c.port}/probes/tools/probe.html?object=wood-pallet` });
+  if (!(await c.until("window.probe && window.probe.ready", 30))) throw new Error(`the probe page didn't start: ${c.errors.join("; ")}`);
+  const shot = async (name, opts, clip = centre(900, 900)) => {
+    console.log(name, JSON.stringify(await c.ev(`window.probe.show(${JSON.stringify(opts)})`)));
+    await c.shot(join(shots, `${name}.png`), { clip: { ...clip, scale: 1 } });
+  };
+  for (const variant of ["gma 48 by 40", "eur 1200 by 800"]) {
+    await shot(`end-${slug(variant)}`, { variant, turn: 90, tilt: 0 });
+    await shot(`low-front-${slug(variant)}`, { variant, turn: 0, tilt: 6 });
+    await shot(`stamp-${slug(variant)}`, { variant, turn: 20, tilt: 15, options: { switches: { "heat-treatment stamp": true } } });
+  }
+  for (const damage of ["snapped", "cracked", "burned"]) await shot(`hero-eur-1200-by-800-${damage}`, { variant: "eur 1200 by 800", damage });
+  await shot("near-eur-1200-by-800", { variant: "eur 1200 by 800", view: "near" }, centre(480, 360));
+  await shot("far-10m-eur-1200-by-800", { variant: "eur 1200 by 800", view: "far" }, centre(160, 120));
+  for (const step of [-1, 1, 2]) await shot(`step-${step}-gma-48-by-40`, { variant: "gma 48 by 40", options: { step } });
+  if (c.errors.length) console.log("errors:", c.errors);
+} finally { c.stop(); }

@@ -1,0 +1,116 @@
+// Probe: car tire. Views the shared runner doesn't take, for the owner's question "are 24 sides needed?":
+// the tire at 12, 16, 20 and 24 sides (and 96, as a true circle to compare with), at the judging distance (2 m) and at 1 m,
+// from the hero angle and from straight above (the outline a tire standing on its tread shows). For each it measures how round
+// the outline is on screen: the outline's distance from the middle, found to a fraction of a pixel along 720 rays from the
+// antialiased edge, and how far it swings. Also the tread picks, the whitewall and white lettering close up, and the damages at 2 m.
+// Run after run.mjs: node field-guide/probes/car-tire/extra-shots.mjs
+import { writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { start, root } from "../../tools/chrome.mjs";
+
+const dir = join(root, "probes/car-tire"), shots = join(dir, "shots");
+const c = await start({ slot: 3 });
+try {
+  await c.view(1920, 1080);
+  await c.call("Page.navigate", { url: `http://localhost:${c.port}/probes/tools/probe.html?object=car-tire` });
+  if (!(await c.until("window.probe && window.probe.ready", 30))) throw new Error(`the probe page didn't start: ${c.errors.join("; ")}`);
+  await c.ev(`(async () => {
+    const P = await import("/probes/tools/probe.js"), kit = await import("/probes/car-tire/build.js");
+    const spec = await (await fetch("/probes/car-tire/spec.json", { cache: "no-store" })).json();
+    const view = document.getElementById("view");
+    const draw = (o, { turn = 20, tilt = 30, distance = 2 } = {}) => {
+      const m = kit.build(spec, o), b = P.box(m.group), target = b.getCenter(new P.THREE.Vector3());
+      P.look(target, { turn, tilt, distance, fit: b, width: 1920, height: 1080 });
+      P.draw([m.group]);
+      return { m, target };
+    };
+    // How round the outline is: from straight above, the distance from the middle to the edge along 720 rays, each found to a
+    // fraction of a pixel from the antialiased edge's coverage.
+    const roundness = (o, distance) => {
+      const { m, target } = draw(o, { turn: 0, tilt: 89.9, distance });
+      const cv = document.createElement("canvas"); cv.width = 1920; cv.height = 1080;
+      const ctx = cv.getContext("2d"); ctx.drawImage(view, 0, 0);
+      const img = ctx.getImageData(0, 0, 1920, 1080).data;
+      const px = (x, y) => { const i = (Math.round(y) * 1920 + Math.round(x)) * 4; return [img[i], img[i + 1], img[i + 2]]; };
+      const bilin = (x, y) => { const x0 = Math.floor(x), y0 = Math.floor(y), fx = x - x0, fy = y - y0, a = px(x0, y0), b = px(x0 + 1, y0), c2 = px(x0, y0 + 1), d = px(x0 + 1, y0 + 1); return a.map((v, k) => v * (1 - fx) * (1 - fy) + b[k] * fx * (1 - fy) + c2[k] * (1 - fx) * fy + d[k] * fx * fy); };
+      const bg = px(4, 4), dist = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
+      return { m, target, img, bilin, bg, dist };
+    };
+    window.extra = { spec, kit, P, draw, view, roundness };
+  })()`);
+  // The camera isn't exported by probe.js, so the middle and the radius on screen are found from the picture itself.
+  const measureRound = async (o, distance) => c.ev(`(() => {
+    const { m, bilin, bg, dist } = window.extra.roundness(${JSON.stringify(o)}, ${distance});
+    const { P } = window.extra;
+    // the middle: the box of every non-background pixel along the middle row and column
+    const isObj = (x, y) => dist(bilin(x, y), bg) > 12;
+    let l = 0, r = 1919, t = 0, b = 1079;
+    while (l < 1919 && !isObj(l, 540)) l++; while (r > 0 && !isObj(r, 540)) r--;
+    while (t < 1079 && !isObj(960, t)) t++; while (b > 0 && !isObj(960, b)) b--;
+    const cx = (l + r) / 2, cy = (t + b) / 2, R0 = (r - l) / 2;
+    const radii = [];
+    for (let k = 0; k < 720; k++) {
+      const a = (k / 720) * Math.PI * 2, ux = Math.cos(a), uy = Math.sin(a);
+      const near = R0 - 14, far = R0 + 10, inside = bilin(cx + ux * (near - 3), cy + uy * (near - 3)), full = Math.max(dist(inside, bg), 1);
+      let e = near;
+      for (let s = near; s < far; s += 0.25) e += 0.25 * Math.min(Math.max(dist(bilin(cx + ux * s, cy + uy * s), bg) / full, 0), 1);
+      radii.push(e);
+    }
+    const mean = radii.reduce((s, v) => s + v, 0) / radii.length;
+    const sd = Math.sqrt(radii.reduce((s, v) => s + (v - mean) ** 2, 0) / radii.length);
+    return { sides: m.sides, triangles: P.triangles(m.group), radiusPx: +mean.toFixed(2), swingPx: +(Math.max(...radii) - Math.min(...radii)).toFixed(2), sdPx: +sd.toFixed(3) };
+  })()`);
+
+  // A row of crops at their real pixel size: each config drawn, then a window round the tire copied into one picture.
+  const montage = async (name, configs, { w, h, distance, turn = 20, tilt = 30 }) => {
+    const url = await c.ev(`(() => {
+      const { draw, view } = window.extra, configs = ${JSON.stringify(configs)}, w = ${w}, h = ${h};
+      const out = document.createElement("canvas"); out.width = w * configs.length; out.height = h;
+      const ctx = out.getContext("2d");
+      configs.forEach((o, i) => {
+        draw(o, { turn: ${turn}, tilt: ${tilt}, distance: ${distance} });
+        ctx.drawImage(view, (1920 - w) / 2, (1080 - h) / 2, w, h, i * w, 0, w, h);
+        ctx.fillStyle = "#222"; ctx.font = "14px sans-serif"; ctx.fillText(o.label, i * w + 8, 18);
+      });
+      return out.toDataURL("image/png");
+    })()`);
+    writeFileSync(join(shots, `${name}.png`), Buffer.from(url.split(",")[1], "base64"));
+  };
+
+  const sidesList = [12, 16, 20, 24];
+  const out = { roundness: {} };
+  for (const variant of ["passenger", "light truck", "space saver"]) {
+    out.roundness[variant] = {};
+    for (const distance of [2, 1]) {
+      out.roundness[variant][`${distance} m`] = [];
+      for (const sides of [...sidesList, 96]) out.roundness[variant][`${distance} m`].push(await measureRound({ variant, sides }, distance));
+    }
+  }
+  const slug = (t) => t.replace(/\W+/g, "-");
+  for (const variant of ["passenger", "light truck"]) {
+    const cfg = sidesList.map((sides) => ({ variant, sides, label: `${sides} sides` }));
+    await montage(`sides-${slug(variant)}-hero-2m`, cfg, { w: 420, h: 300, distance: 2 });
+    await montage(`sides-${slug(variant)}-hero-1m`, cfg, { w: 760, h: 560, distance: 1 });
+    await montage(`sides-${slug(variant)}-above-2m`, cfg, { w: 420, h: 420, distance: 2, turn: 0, tilt: 89.9 });
+    await montage(`sides-${slug(variant)}-low-2m`, cfg, { w: 420, h: 260, distance: 2, turn: 20, tilt: 8 });
+  }
+  await montage("treads-1m", [["passenger", "all season"], ["passenger", "highway ribs"], ["light truck", "all terrain"]].map(([variant, t]) => ({ variant, picks: { tread: t }, label: t })), { w: 760, h: 560, distance: 1 });
+  await montage("treads-2m", [["passenger", "all season"], ["passenger", "highway ribs"], ["light truck", "all terrain"]].map(([variant, t]) => ({ variant, picks: { tread: t }, label: t })), { w: 420, h: 300, distance: 2 });
+  await montage("whitewall-lettering-1m", [
+    { variant: "passenger", label: "plain" },
+    { variant: "bias ply", switches: { whitewall: true }, label: "bias ply, whitewall" },
+    { variant: "light truck", tints: { lettering: "white" }, label: "light truck, white lettering" },
+  ], { w: 760, h: 560, distance: 1.2 });
+  await montage("whitewall-lettering-2m", [
+    { variant: "bias ply", switches: { whitewall: true }, label: "whitewall" },
+    { variant: "light truck", tints: { lettering: "white" }, label: "white lettering" },
+  ], { w: 420, h: 300, distance: 2 });
+  await montage("damage-2m", [
+    { variant: "passenger", damage: "torn", label: "torn" },
+    { variant: "passenger", damage: "burned", label: "burned" },
+  ], { w: 520, h: 380, distance: 2 });
+  await montage("variants-2m", ["passenger", "suv and pickup", "light truck", "space saver", "bias ply"].map((variant) => ({ variant, label: variant })), { w: 420, h: 320, distance: 2 });
+  writeFileSync(join(dir, "extra.json"), JSON.stringify(out, null, 2) + "\n");
+  console.log(JSON.stringify(out, null, 1));
+  if (c.errors.length) console.log("errors:", c.errors);
+} finally { c.stop(); }

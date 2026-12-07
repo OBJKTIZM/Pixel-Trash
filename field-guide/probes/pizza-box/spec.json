@@ -1,0 +1,260 @@
+{
+  "spec": "library/docs/specs/pizza-box.md",
+  "status": "draft 0.2, 2026-12-07",
+  "read": "2026-12-07",
+  "head": "253aa54",
+  "specCommit": "",
+  "specSaved": false,
+  "sharedSaved": {
+    "library/docs/shared-lists.md": false,
+    "library/docs/builder-notes.md": true,
+    "library/docs/map.md": false,
+    "library/docs/specs/template.md": false
+  },
+  "classes": {
+    "14 inch": {
+      "class": "medium",
+      "longest": 356
+    },
+    "10 inch": {
+      "class": "small",
+      "longest": 254
+    },
+    "12 inch": {
+      "class": "medium",
+      "longest": 305
+    },
+    "16 inch": {
+      "class": "medium",
+      "longest": 406
+    },
+    "18 inch": {
+      "class": "medium",
+      "longest": 457
+    },
+    "17 by 12 inch": {
+      "class": "medium",
+      "longest": 432
+    }
+  },
+  "shared": {
+    "classTable": {
+      "tiny": {
+        "triangles": [
+          20,
+          100
+        ],
+        "texture": 128,
+        "sides": [
+          6,
+          8
+        ],
+        "judgedAt": 0.6,
+        "text": {
+          "tris": "20 to 100",
+          "tex": "128",
+          "sides": "6 to 8",
+          "judged": "Arm's length, 0.6 m"
+        }
+      },
+      "small": {
+        "triangles": [
+          100,
+          300
+        ],
+        "texture": 512,
+        "sides": [
+          10,
+          16,
+          12
+        ],
+        "judgedAt": 0.6,
+        "text": {
+          "tris": "100 to 300",
+          "tex": "512",
+          "sides": "10 to 16, built at 12",
+          "judged": "Arm's length, 0.6 m"
+        }
+      },
+      "medium": {
+        "triangles": [
+          300,
+          1500
+        ],
+        "texture": 1024,
+        "sides": [
+          12,
+          16
+        ],
+        "judgedAt": 2,
+        "text": {
+          "tris": "300 to 1,500",
+          "tex": "1024",
+          "sides": "12 to 16",
+          "judged": "2 m"
+        }
+      },
+      "large": {
+        "triangles": [
+          500,
+          3000
+        ],
+        "texture": 2048,
+        "sides": [
+          16,
+          24
+        ],
+        "judgedAt": 3,
+        "text": {
+          "tris": "500 to 3,000",
+          "tex": "2048",
+          "sides": "16 to 24",
+          "judged": "3 m"
+        }
+      },
+      "huge": {
+        "triangles": [],
+        "texture": null,
+        "sides": [],
+        "judgedAt": null,
+        "text": {
+          "tris": "Open",
+          "tex": "Open",
+          "sides": "Open",
+          "judged": "Open"
+        }
+      }
+    },
+    "hero": {
+      "turn": 20,
+      "tilt": 30
+    },
+    "damageFactor": 2,
+    "glassFactor": 1.75
+  },
+  "facts": {
+    "format": 7,
+    "name": "Pizza box",
+    "status": "draft 0.2, 2026-12-07",
+    "reference": "pizza-box-reference.md",
+    "also called": [
+      "pizza carton",
+      "pizza delivery box",
+      "takeout pizza box"
+    ],
+    "group": "Packaging",
+    "category": "Food",
+    "id": null,
+    "goes with": [
+      "pizza slice",
+      "paper napkin",
+      "sauce packet"
+    ],
+    "tags": {
+      "material": "cardboard",
+      "era": "about 1960 to now",
+      "place": [
+        "dumpster",
+        "curb",
+        "alley",
+        "kitchen",
+        "living room",
+        "parking lot",
+        "roadside",
+        "camp"
+      ]
+    },
+    "shape": {
+      "complexity": "single shape",
+      "recipe": {
+        "name": "folded sheet",
+        "style": "mailer"
+      },
+      "sizes": {
+        "length": {
+          "anchor": 356,
+          "range": [
+            178,
+            610
+          ]
+        },
+        "width": {
+          "ratio": 1,
+          "range": [
+            0.7,
+            1
+          ],
+          "of": "length"
+        },
+        "height": {
+          "anchor": 51,
+          "range": [
+            38,
+            64
+          ]
+        },
+        "board": {
+          "anchor": 3,
+          "range": [
+            1.5,
+            4
+          ]
+        },
+        "lid angle": {
+          "anchor": 100,
+          "range": [
+            45,
+            180
+          ],
+          "unit": "degrees"
+        }
+      },
+      "loose parts": [],
+      "fixed details": [
+        "thumb notch, a half circle cut down from the middle of the front wall's top edge, as wide as the box is tall",
+        "lid print, on the lid's top, from 0.2 to 0.8 of its width and from 0.35 to 0.65 of its height from the front edge, reading from the front",
+        "corrugated edges, the wavy board seen at every cut edge"
+      ]
+    },
+    "variants": {
+      "14 inch": {},
+      "10 inch": {
+        "length": 254
+      },
+      "12 inch": {
+        "length": 305
+      },
+      "16 inch": {
+        "length": 406
+      },
+      "18 inch": {
+        "length": 457
+      },
+      "17 by 12 inch": {
+        "length": 432,
+        "width": {
+          "ratio": 0.7
+        }
+      }
+    },
+    "each variant": [
+      "shut",
+      "lid open at lid angle",
+      "unfolded flat"
+    ],
+    "picks": {},
+    "switches": [],
+    "damage": [
+      "flattened",
+      "torn",
+      "sagged"
+    ],
+    "tints": {
+      "outside": "white or brown",
+      "inside": "brown",
+      "print": "red or black or green"
+    },
+    "labels": true,
+    "exceptions": {}
+  }
+}

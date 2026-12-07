@@ -1,0 +1,373 @@
+{
+  "spec": "library/docs/specs/car-tire.md",
+  "status": "draft 0.2, 2026-12-07",
+  "read": "2026-12-07",
+  "head": "253aa54",
+  "specCommit": "",
+  "specSaved": false,
+  "sharedSaved": {
+    "library/docs/shared-lists.md": false,
+    "library/docs/builder-notes.md": true,
+    "library/docs/map.md": false,
+    "library/docs/specs/template.md": false
+  },
+  "classes": {
+    "passenger": {
+      "class": "medium",
+      "longest": 635
+    },
+    "suv and pickup": {
+      "class": "medium",
+      "longest": 808
+    },
+    "light truck": {
+      "class": "medium",
+      "longest": 833
+    },
+    "space saver": {
+      "class": "medium",
+      "longest": 582
+    },
+    "bias ply": {
+      "class": "medium",
+      "longest": 687
+    }
+  },
+  "shared": {
+    "classTable": {
+      "tiny": {
+        "triangles": [
+          20,
+          100
+        ],
+        "texture": 128,
+        "sides": [
+          6,
+          8
+        ],
+        "judgedAt": 0.6,
+        "text": {
+          "tris": "20 to 100",
+          "tex": "128",
+          "sides": "6 to 8",
+          "judged": "Arm's length, 0.6 m"
+        }
+      },
+      "small": {
+        "triangles": [
+          100,
+          300
+        ],
+        "texture": 512,
+        "sides": [
+          10,
+          16,
+          12
+        ],
+        "judgedAt": 0.6,
+        "text": {
+          "tris": "100 to 300",
+          "tex": "512",
+          "sides": "10 to 16, built at 12",
+          "judged": "Arm's length, 0.6 m"
+        }
+      },
+      "medium": {
+        "triangles": [
+          300,
+          1500
+        ],
+        "texture": 1024,
+        "sides": [
+          12,
+          16
+        ],
+        "judgedAt": 2,
+        "text": {
+          "tris": "300 to 1,500",
+          "tex": "1024",
+          "sides": "12 to 16",
+          "judged": "2 m"
+        }
+      },
+      "large": {
+        "triangles": [
+          500,
+          3000
+        ],
+        "texture": 2048,
+        "sides": [
+          16,
+          24
+        ],
+        "judgedAt": 3,
+        "text": {
+          "tris": "500 to 3,000",
+          "tex": "2048",
+          "sides": "16 to 24",
+          "judged": "3 m"
+        }
+      },
+      "huge": {
+        "triangles": [],
+        "texture": null,
+        "sides": [],
+        "judgedAt": null,
+        "text": {
+          "tris": "Open",
+          "tex": "Open",
+          "sides": "Open",
+          "judged": "Open"
+        }
+      }
+    },
+    "hero": {
+      "turn": 20,
+      "tilt": 30
+    },
+    "damageFactor": 2,
+    "glassFactor": 1.75
+  },
+  "facts": {
+    "format": 7,
+    "name": "Car tire",
+    "status": "draft 0.2, 2026-12-07",
+    "reference": "car-tire-reference.md",
+    "also called": [
+      "tyre",
+      "car tyre",
+      "used tire",
+      "scrap tire",
+      "spare tire",
+      "radial",
+      "whitewall"
+    ],
+    "group": "Vehicles",
+    "category": "Wheels",
+    "id": null,
+    "goes with": [
+      "steel rim",
+      "alloy rim",
+      "hubcap",
+      "tire iron",
+      "tire rack"
+    ],
+    "tags": {
+      "material": [
+        "rubber",
+        "steel"
+      ],
+      "era": "about 1900 to now",
+      "place": [
+        "junkyard",
+        "roadside",
+        "ditch",
+        "gas station",
+        "garage",
+        "trailer park yard",
+        "dump",
+        "river bank",
+        "vacant lot"
+      ]
+    },
+    "shape": {
+      "complexity": "single shape",
+      "recipe": {
+        "name": "spun profile",
+        "top": "hole through the middle"
+      },
+      "rings": 12,
+      "sizes": {
+        "outer diameter": {
+          "anchor": 635,
+          "range": [
+            540,
+            730
+          ]
+        },
+        "section width": {
+          "ratio": 0.34,
+          "range": [
+            0.24,
+            0.42
+          ],
+          "of": "outer diameter"
+        },
+        "hole diameter": {
+          "ratio": 0.64,
+          "range": [
+            0.56,
+            0.72
+          ],
+          "of": "outer diameter"
+        },
+        "tread width": {
+          "ratio": 0.78,
+          "range": [
+            0.7,
+            0.85
+          ],
+          "of": "section width"
+        },
+        "bead width": {
+          "ratio": 0.77,
+          "range": [
+            0.7,
+            0.85
+          ],
+          "of": "section width"
+        },
+        "tread depth": {
+          "anchor": 9
+        }
+      },
+      "loose parts": [],
+      "fixed details": [
+        "tread, round the tread band, its pattern by the tread pick",
+        "beads, the two edges of the hole, each a flat face 20 mm across along the axle, where it seats on a rim",
+        "inner liner, the inside, one wall in, 10 mm thick at the sidewalls and 20 mm under the tread; seen through the hole",
+        "sidewall lettering, molded on the upper sidewall from 0.3 to 0.7 of the way out from the hole to the tread, the brand 70 degrees round centered on the front, the size code 40 degrees round at the back"
+      ]
+    },
+    "variants": {
+      "passenger": {},
+      "suv and pickup": {
+        "outer diameter": {
+          "anchor": 808,
+          "range": [
+            700,
+            840
+          ]
+        },
+        "section width": {
+          "ratio": 0.34,
+          "range": [
+            0.3,
+            0.4
+          ]
+        },
+        "hole diameter": {
+          "ratio": 0.53,
+          "range": [
+            0.5,
+            0.62
+          ]
+        },
+        "tread depth": 12,
+        "era": "1990s to now"
+      },
+      "light truck": {
+        "outer diameter": {
+          "anchor": 833,
+          "range": [
+            740,
+            900
+          ]
+        },
+        "section width": {
+          "ratio": 0.34,
+          "range": [
+            0.3,
+            0.4
+          ]
+        },
+        "hole diameter": {
+          "ratio": 0.49,
+          "range": [
+            0.44,
+            0.6
+          ]
+        },
+        "bead width": {
+          "ratio": 0.71,
+          "range": [
+            0.65,
+            0.8
+          ]
+        },
+        "tread depth": 12,
+        "tread": "all terrain",
+        "era": "1980s to now"
+      },
+      "space saver": {
+        "outer diameter": {
+          "anchor": 582,
+          "range": [
+            540,
+            660
+          ]
+        },
+        "section width": {
+          "ratio": 0.23,
+          "range": [
+            0.2,
+            0.27
+          ]
+        },
+        "hole diameter": {
+          "ratio": 0.7,
+          "range": [
+            0.62,
+            0.76
+          ]
+        },
+        "tread depth": 4,
+        "tread": "highway ribs",
+        "without": [
+          "whitewall"
+        ],
+        "era": "1980s to now"
+      },
+      "bias ply": {
+        "outer diameter": {
+          "anchor": 687,
+          "range": [
+            620,
+            760
+          ]
+        },
+        "section width": {
+          "ratio": 0.29,
+          "range": [
+            0.25,
+            0.34
+          ]
+        },
+        "hole diameter": {
+          "ratio": 0.52,
+          "range": [
+            0.46,
+            0.6
+          ]
+        },
+        "tread width": {
+          "ratio": 0.66,
+          "range": [
+            0.6,
+            0.72
+          ]
+        },
+        "tread": "highway ribs",
+        "era": "about 1930 to early 1980s"
+      }
+    },
+    "picks": {
+      "tread": "all season or highway ribs or all terrain"
+    },
+    "switches": [
+      "whitewall, a white band on the upper sidewall, from 0.4 to 0.8 of the way out from the hole to the tread"
+    ],
+    "damage": [
+      "torn",
+      "burned"
+    ],
+    "tints": {
+      "tire": "black",
+      "lettering": "black or white"
+    },
+    "labels": false,
+    "exceptions": {
+      "sides": 24
+    }
+  }
+}

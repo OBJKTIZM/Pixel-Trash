@@ -1,0 +1,141 @@
+# Probe: Car tire, first round
+
+- **Spec:** `library/docs/specs/car-tire.md`, status "draft 0.2, 2026-12-07", format 7.
+- **Spec commit:** none yet, the spec is new and not committed. Repo at `253aa54`. The shared lists, map and template it reads also have changes in the working tree that aren't committed; the probe built from them as they stand. The probe tools were committed (cdddf5f).
+- **Why:** the first probe of a new spec. It builds the spun profile closed into a ring (`top: hole through the middle`, proposed), lying flat. It also tests five things new to the rules: variants with their own anchor and range, the `sides: 24` exception, tread in the normal map, molded lettering as relief, and the new Burned damage. The owner asked: are 24 sides needed?
+- **Built:**
+  - 5 variants, one state each (5 models), and the 3 tread picks;
+  - torn and burned on all 5 variants;
+  - each whole model at all 7 ladder steps;
+  - in `extra-shots.mjs`: the tire at 12, 16, 20 and 24 sides (and 96, as a true circle), with the outline's roundness measured on screen at 2 m and 1 m, plus close shots of the picks, the whitewall, white lettering and the damages.
+  - Probed 2026-12-07.
+- **Evidence:** `results.json`, `extra.json`, `shots/`. To redo: `node field-guide/probes/tools/run.mjs car-tire`, then `node field-guide/probes/car-tire/extra-shots.mjs`.
+- **Pages read** beyond the spec, shared lists, builder notes and map (parts 5 and 6): the [spun profile](../../../library/docs/recipes/spun-profile.md) recipe page (the spec's recipe line) and the [template](../../../library/docs/specs/template.md).
+
+## Result
+
+| Check | Result | Measured |
+|---|---|---|
+| Triangles (medium: 300 to 1,500) | pass | 864 on every variant, at 24 sides. Torn 956, burned 912 (damaged top 3,000). |
+| Texture (medium: 1024, one set) | pass | One 1024 color texture and a 1024 normal map made from one height map |
+| Sizes within 1 mm | pass | Every size on every variant, at the corners. At the flats the outer and hole diameters are 3.5 to 7 mm under (finding 1). The tread depth is the normal map's groove depth, not in the mesh. |
+| Pivot and orientation | pass | Base at y = 0 (the lower bulge), centered; the tread's front point on +Z |
+| One material | pass | Rubber |
+| Readable at 2 m | pass, with notes | 284 px tall. The ring, the hole and the tread band read; the tread pattern reads. The bulge reads only weakly (finding 8). |
+| At 10 m | pass | 56 px: a black ring with a hole |
+| Damage keeps the texture layout | pass, 10 of 10 | No new texel; torn and burned use the spot for broken edges |
+| Picks | pass, 3 of 3 | All season, highway ribs, all terrain. No pick changes the mesh. |
+| Named parts | pass, 18 of 18 | body, tread, beads, inner liner, and markers for the sidewall lettering (and the whitewall when on) |
+| Outline points | pass, 5 of 5 | The spec's 12 rings, all draggable; 4 curve middles |
+| Triangle steps | pass, 5 of 5 | 336 to 1,248 in 7 steps, all in range |
+| Variants from sizes alone | pass | No variant known by its name |
+| Range ends | pass, 0 of 10 broken | Passenger only (tool suggestion 2) |
+| Range corners | pass, 0 of 32 broken | Object ranges only |
+
+Shots:
+- `hero-*` and `top-*` for every variant, and `hero-*-<tread>` for the picks;
+- `hero-passenger-torn.png`, `hero-passenger-burned.png`;
+- `sides-<variant>-hero-2m.png`, `-hero-1m.png`, `-above-2m.png`, `-low-2m.png` (12, 16, 20 and 24 sides side by side, at real pixel size);
+- `treads-1m.png`, `treads-2m.png`, `whitewall-lettering-1m.png`, `whitewall-lettering-2m.png`, `damage-2m.png`, `variants-2m.png`;
+- `sheet.png`, `sheet-damaged.png`, `ends.png`, `near.png`, `far-10m.png`, `texture.png`, and `curve-*` for each curve middle at its straight and round ends.
+
+## What the numbers mean
+
+**The ring.** The profile is one closed loop of the spec's 12 rings:
+- the outside: down the bottom bead's face, out across the bottom, up the tread, in across the top, down the top bead's face;
+- then the inner liner, one wall in, back to the start (guess 1).
+
+The bulges are halfway from the hole to the tread (the recipe's Defaults). The tire is open between the two toes, so the liner shows through the hole.
+
+**Where the triangles go:** 36 per side. The outside's 11 bands make 22, the inner liner's 7 bands make 14. So 864 at 24 sides; the spec estimated about 770.
+
+**The ladder,** the same on every variant:
+
+| Step | What | Triangles |
+|---|---|---|
+| −4 | 16 to 12 sides, the class's lowest (rule 6) | 336 |
+| −3 | 20 to 16, the class's top (rule 6) | 448 |
+| −2 | 24 to 20 sides (rule 6) | 560 |
+| −1 | the inner liner from each toe straight to the tread's inside (rule 4) | 672 |
+| **0** | as built: 24 sides, the spec's 12 rings | **864** |
+| +1 | each shoulder gets a ring each side of its middle (rule 2) | 1,056 |
+| +2 | each sidewall's curve the same (rule 2) | 1,248 |
+
+All 12 outside rings are named in the spec, so rule 2 drops none on the way down. Rule 5 has no rounded edge to take apart, because the shoulders are named rings. Rule 1 has nothing to move: the tread and lettering are already in the normal map. Going up, the sides are already past the class's top, so only smoother curves are left.
+
+### Are 24 sides needed?
+
+The medium class gives 12 to 16 sides. 20 and 24 come only from the exception.
+
+Each column below is how much the outline wobbles on screen, seen from straight above (the outline a tire standing on its tread shows): the spread of 720 edge readings, in pixels. A 96-sided "true circle" shows the measuring noise. "Corner" is how far each corner stands out, worked out from the geometry.
+
+| Sides | Triangles | Corner, passenger | Passenger 2 m | Passenger 1 m | Light truck 2 m | Light truck 1 m |
+|---|---|---|---|---|---|---|
+| 12 | 432 | 10.8 mm | 1.57 | 3.26 | 2.08 | 4.22 |
+| 16 | 576 | 6.1 mm, about 3 px at 2 m | 0.89 | 1.89 | 1.19 | 2.50 |
+| 20 | 720 | 3.9 mm, about 1.9 px | 0.62 | 1.19 | 0.80 | 1.65 |
+| 24 | 864 | 2.7 mm, about 1.3 px | 0.48 | 0.83 | 0.57 | 1.20 |
+| 96 (true circle) | 3,456 | — | 0.37 | 0.18 | 0.30 | 0.26 |
+
+By eye (`sides-*`):
+- **At 2 m, 16 sides:** corners on the outline, and above all on the hole's rim, which is edged against the background. The sidewall shades in bands, and the grooves running round kink at each side edge.
+- **20 sides:** nearly round at 2 m. At 1 m a few corners still show on the hole.
+- **24 sides:** round at 2 m, with only faint corners at 1 m.
+
+**Answer:** more than 16 sides earns its triangles. 20 gives the biggest gain per triangle. 24 costs 144 more (+20%) for a small further gain at 2 m, and a clear one at 1 m and on the light truck, whose corners are a third larger. 864 is 58% of the medium top, so 24 fits easily. **Keep 24; 20 is the fallback if the budget ever matters.**
+
+## Range ends
+
+Each ranged size at its low and high end on the passenger: no problems, no stops, 864 triangles each (`ends.png`). At the range corners, the sidewall height over the section width runs from 0.33 (hole 0.72, width 0.42) to 0.92 (hole 0.56, width 0.24). Both are believable: a low-profile tire and a space-saver shape.
+
+## Guesses
+
+| # | Guess |
+|---|---|
+| 1 | The inside joins the outside at the two toes, so the tire is open between them (a tire off its rim) |
+| 2 | The shoulders' middle rings bow toward the outer diameter like a can's shoulder (halfway up, three quarters out). The Defaults' rule is written only for a sidewall. |
+| 3 | The inner liner keeps the bulges and shoulders. Each inner shoulder sits where the outer one does, between its own inner bulge and tread edge. |
+| 4 | Tread patterns. All season: 4 grooves round, 10 mm wide, blocks cut every pitch by 5 mm grooves. Highway ribs: 5 ribs and 4 zigzag grooves 7 mm wide. All terrain: 3 grooves 14 mm wide, 12 mm gaps, shoulder blocks over the outer 12% of the sidewall. |
+| 5 | The lettering's tops face the tread, raised 1 mm. The brand reads "PROBE TIRE"; the size code is worked out from the sizes. |
+| 6 | Torn: the quarter runs from the front toward +X. The strip is the tread depth thick. |
+| 7 | The torn strip leaves along the tread's direction, curls a little outward, sinks to the ground and twists flat |
+| 8 | Burned: three holes on the upper sidewall, each 30° round, from the sidewall's curve to the shoulder. The beads and tread keep their outline. Charred in the texture with gray ash. |
+| 9 | Burned adds an inner ring under the sidewall's curve, to close the holes' edges |
+| 10 | What "black" and "white" look like |
+| 11 | One rubber material: the steel inside never shows whole |
+| 12 | The texture spots' sizes, with gaps of 20 px or more |
+| 13 | The sidewall's strip takes v by how far out a point is: 0 at the tread's edge, 1 at the hole |
+| 14 | The size code is rounded to 5 mm and 5 percent |
+| step | 4 sides a step going down. Rings added by a smoother curve are kept inside the outline. |
+| camera | 60° field of view on 1920 by 1080, as every probe |
+
+## What failed
+
+Nothing failed. Two things read weakly:
+- the sidewalls' bulge at 2 m (finding 8);
+- all terrain, which reads as thin stripes rather than big blocks (finding 2).
+
+## What the spec could add
+
+| # | What the probe met | Suggestion | Goes to |
+|---|---|---|---|
+| 1 | The hole diameter is measured at the corners, so its flats are 3.5 mm smaller at 24 sides (7.8 at 16). A rim of the code's size wouldn't fit through. | Measure a hole at its flats | builder notes |
+| 2 | "Blocks repeat about every 30 mm" makes all terrain read as stripes, not big blocks with wide gaps | Give each tread pick its own pitch, perhaps 45 to 60 mm for all terrain | spec |
+| 3 | With the letters' tops toward the tread, the front brand reads upside down from the hero angle. White lettering makes it obvious. | Say which way the letters face, or center the brand at the back | spec |
+| 4 | The whitewall is "on one side only", but the lower sidewall shares the upper's spot, so it gets the white band and lettering too | Give the lower sidewall its own spot, or accept both sides | spec |
+| 5 | Burned: the shared row says rubber burns away, but thick parts keep their outline. The spec's References want a burned tire's wires. | Say how much of a tire burns: holes in the sidewall, or all the rubber gone leaving bead wires and the belt | spec, shared lists |
+| 6 | The torn strip's thickness isn't given | Give it, or say "the tread depth" | spec |
+| 7 | Every variant and every range check gives 864 triangles, not the spec's estimated 770. The difference is the inner liner. | Update the estimate | spec |
+| 8 | Must-have 3: the bulge stands only 24 mm above the tread's edges on the passenger, and reads weakly at 2 m | Accept it, or let the bulge sit lower on the sidewall | spec |
+| 9 | Which inner rings the liner keeps, and where it meets the outside, took guesses 1 and 3 | Say so in the tire section's Defaults | recipe |
+| 10 | Deflated: correctly left out, since a loose tire holds no air | Nothing | — |
+
+## Tool suggestions
+
+The probe tools were committed (cdddf5f).
+
+1. `smoother` overshoots the wider end by about 3% of the curve's span when the middle sits 0.75 out, as the Defaults put it. This build keeps the added rings inside the outline. The can's and bottle's up steps may overshoot the same way.
+2. `ends()` and the range corners test only the object's ranges. The SUV's and light truck's own anchor and range aren't tested at their ends.
+3. `resolve` lists the object's switches as on, but the template says a switch starts off. The build turns the whitewall on only when it is asked for.
+4. `probe.js` doesn't export its camera, and `show()` takes no distance, so `extra-shots.mjs` draws its own views and finds the outline from the picture.
+5. No check looks at a normal map. This build makes its own from a height map.

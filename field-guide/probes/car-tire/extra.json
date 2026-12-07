@@ -1,0 +1,232 @@
+{
+  "roundness": {
+    "passenger": {
+      "2 m": [
+        {
+          "sides": 12,
+          "triangles": 432,
+          "radiusPx": 151.48,
+          "swingPx": 5.91,
+          "sdPx": 1.569
+        },
+        {
+          "sides": 16,
+          "triangles": 576,
+          "radiusPx": 153,
+          "swingPx": 3.61,
+          "sdPx": 0.886
+        },
+        {
+          "sides": 20,
+          "triangles": 720,
+          "radiusPx": 153.7,
+          "swingPx": 2.67,
+          "sdPx": 0.62
+        },
+        {
+          "sides": 24,
+          "triangles": 864,
+          "radiusPx": 154.06,
+          "swingPx": 2.34,
+          "sdPx": 0.481
+        },
+        {
+          "sides": 96,
+          "triangles": 3456,
+          "radiusPx": 154.86,
+          "swingPx": 1.96,
+          "sdPx": 0.373
+        }
+      ],
+      "1 m": [
+        {
+          "sides": 12,
+          "triangles": 432,
+          "radiusPx": 316.66,
+          "swingPx": 11.58,
+          "sdPx": 3.259
+        },
+        {
+          "sides": 16,
+          "triangles": 576,
+          "radiusPx": 319.86,
+          "swingPx": 7.61,
+          "sdPx": 1.889
+        },
+        {
+          "sides": 20,
+          "triangles": 720,
+          "radiusPx": 321.36,
+          "swingPx": 4.61,
+          "sdPx": 1.185
+        },
+        {
+          "sides": 24,
+          "triangles": 864,
+          "radiusPx": 322.16,
+          "swingPx": 3.39,
+          "sdPx": 0.832
+        },
+        {
+          "sides": 96,
+          "triangles": 3456,
+          "radiusPx": 323.87,
+          "swingPx": 0.93,
+          "sdPx": 0.178
+        }
+      ]
+    },
+    "light truck": {
+      "2 m": [
+        {
+          "sides": 12,
+          "triangles": 432,
+          "radiusPx": 201.59,
+          "swingPx": 7.82,
+          "sdPx": 2.077
+        },
+        {
+          "sides": 16,
+          "triangles": 576,
+          "radiusPx": 203.61,
+          "swingPx": 4.79,
+          "sdPx": 1.186
+        },
+        {
+          "sides": 20,
+          "triangles": 720,
+          "radiusPx": 204.53,
+          "swingPx": 3.62,
+          "sdPx": 0.803
+        },
+        {
+          "sides": 24,
+          "triangles": 864,
+          "radiusPx": 205.04,
+          "swingPx": 2.63,
+          "sdPx": 0.573
+        },
+        {
+          "sides": 96,
+          "triangles": 3456,
+          "radiusPx": 206.14,
+          "swingPx": 1.41,
+          "sdPx": 0.302
+        }
+      ],
+      "1 m": [
+        {
+          "sides": 12,
+          "triangles": 432,
+          "radiusPx": 427.86,
+          "swingPx": 14.71,
+          "sdPx": 4.224
+        },
+        {
+          "sides": 16,
+          "triangles": 576,
+          "radiusPx": 432.03,
+          "swingPx": 9.43,
+          "sdPx": 2.504
+        },
+        {
+          "sides": 20,
+          "triangles": 720,
+          "radiusPx": 434.07,
+          "swingPx": 6.83,
+          "sdPx": 1.652
+        },
+        {
+          "sides": 24,
+          "triangles": 864,
+          "radiusPx": 435.14,
+          "swingPx": 4.98,
+          "sdPx": 1.2
+        },
+        {
+          "sides": 96,
+          "triangles": 3456,
+          "radiusPx": 437.78,
+          "swingPx": 1.64,
+          "sdPx": 0.26
+        }
+      ]
+    },
+    "space saver": {
+      "2 m": [
+        {
+          "sides": 12,
+          "triangles": 432,
+          "radiusPx": 136.56,
+          "swingPx": 5.38,
+          "sdPx": 1.419
+        },
+        {
+          "sides": 16,
+          "triangles": 576,
+          "radiusPx": 137.9,
+          "swingPx": 3.8,
+          "sdPx": 0.861
+        },
+        {
+          "sides": 20,
+          "triangles": 720,
+          "radiusPx": 138.53,
+          "swingPx": 2.66,
+          "sdPx": 0.597
+        },
+        {
+          "sides": 24,
+          "triangles": 864,
+          "radiusPx": 138.9,
+          "swingPx": 2.19,
+          "sdPx": 0.478
+        },
+        {
+          "sides": 96,
+          "triangles": 3456,
+          "radiusPx": 139.64,
+          "swingPx": 1.43,
+          "sdPx": 0.334
+        }
+      ],
+      "1 m": [
+        {
+          "sides": 12,
+          "triangles": 432,
+          "radiusPx": 280.48,
+          "swingPx": 10.32,
+          "sdPx": 2.89
+        },
+        {
+          "sides": 16,
+          "triangles": 576,
+          "radiusPx": 283.34,
+          "swingPx": 6.08,
+          "sdPx": 1.638
+        },
+        {
+          "sides": 20,
+          "triangles": 720,
+          "radiusPx": 284.65,
+          "swingPx": 4.27,
+          "sdPx": 1.07
+        },
+        {
+          "sides": 24,
+          "triangles": 864,
+          "radiusPx": 285.37,
+          "swingPx": 3.18,
+          "sdPx": 0.763
+        },
+        {
+          "sides": 96,
+          "triangles": 3456,
+          "radiusPx": 286.9,
+          "swingPx": 1.07,
+          "sdPx": 0.263
+        }
+      ]
+    }
+  }
+}

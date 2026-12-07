@@ -1,0 +1,2183 @@
+{
+  "ends": {
+    "variant": "passenger",
+    "anchor": [],
+    "list": [
+      {
+        "size": "outer diameter",
+        "end": "low",
+        "value": 540,
+        "problems": [],
+        "triangles": 864,
+        "trianglesPass": true
+      },
+      {
+        "size": "outer diameter",
+        "end": "high",
+        "value": 730,
+        "problems": [],
+        "triangles": 864,
+        "trianglesPass": true
+      },
+      {
+        "size": "section width",
+        "end": "low",
+        "value": 152.4,
+        "problems": [],
+        "triangles": 864,
+        "trianglesPass": true
+      },
+      {
+        "size": "section width",
+        "end": "high",
+        "value": 266.7,
+        "problems": [],
+        "triangles": 864,
+        "trianglesPass": true
+      },
+      {
+        "size": "hole diameter",
+        "end": "low",
+        "value": 355.6,
+        "problems": [],
+        "triangles": 864,
+        "trianglesPass": true
+      },
+      {
+        "size": "hole diameter",
+        "end": "high",
+        "value": 457.2,
+        "problems": [],
+        "triangles": 864,
+        "trianglesPass": true
+      },
+      {
+        "size": "tread width",
+        "end": "low",
+        "value": 151.13,
+        "problems": [],
+        "triangles": 864,
+        "trianglesPass": true
+      },
+      {
+        "size": "tread width",
+        "end": "high",
+        "value": 183.51,
+        "problems": [],
+        "triangles": 864,
+        "trianglesPass": true
+      },
+      {
+        "size": "bead width",
+        "end": "low",
+        "value": 151.13,
+        "problems": [],
+        "triangles": 864,
+        "trianglesPass": true
+      },
+      {
+        "size": "bead width",
+        "end": "high",
+        "value": 183.51,
+        "problems": [],
+        "triangles": 864,
+        "trianglesPass": true
+      }
+    ]
+  },
+  "picked": [
+    {
+      "pick": "tread",
+      "option": "all season",
+      "variant": "passenger",
+      "state": "whole",
+      "material": "rubber",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 864,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "rubber"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 317.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "outer diameter",
+            "want": 635,
+            "corners": 635,
+            "flats": 629.57,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "hole diameter",
+            "want": 406.40000000000003,
+            "corners": 406.4,
+            "flats": 402.92,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "section width",
+            "want": 215.9,
+            "got": 215.9,
+            "pass": true,
+            "part": "bulge to bulge"
+          },
+          {
+            "name": "tread width",
+            "want": 168.40200000000002,
+            "got": 168.4,
+            "pass": true,
+            "part": "tread"
+          },
+          {
+            "name": "bead width",
+            "want": 166.243,
+            "got": 166.24,
+            "pass": true,
+            "part": "heel to heel"
+          },
+          {
+            "name": "tread depth",
+            "want": 9,
+            "got": 9,
+            "pass": true,
+            "part": "the normal map's grooves, not the mesh"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "beads 96",
+        "body 384",
+        "tread 48",
+        "inner liner 336",
+        "sidewall lettering 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "beads",
+          "body",
+          "tread",
+          "inner liner",
+          "sidewall lettering"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "tread",
+      "option": "highway ribs",
+      "variant": "space saver",
+      "state": "whole",
+      "material": "rubber",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 864,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "rubber"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 291,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "outer diameter",
+            "want": 582,
+            "corners": 582,
+            "flats": 577.02,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "hole diameter",
+            "want": 407.4,
+            "corners": 407.4,
+            "flats": 403.91,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "section width",
+            "want": 133.86,
+            "got": 133.86,
+            "pass": true,
+            "part": "bulge to bulge"
+          },
+          {
+            "name": "tread width",
+            "want": 104.41080000000001,
+            "got": 104.41,
+            "pass": true,
+            "part": "tread"
+          },
+          {
+            "name": "bead width",
+            "want": 103.07220000000001,
+            "got": 103.07,
+            "pass": true,
+            "part": "heel to heel"
+          },
+          {
+            "name": "tread depth",
+            "want": 4,
+            "got": 4,
+            "pass": true,
+            "part": "the normal map's grooves, not the mesh"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "beads 96",
+        "body 384",
+        "tread 48",
+        "inner liner 336",
+        "sidewall lettering 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "beads",
+          "body",
+          "tread",
+          "inner liner",
+          "sidewall lettering"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    },
+    {
+      "pick": "tread",
+      "option": "all terrain",
+      "variant": "light truck",
+      "state": "whole",
+      "material": "rubber",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 864,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "rubber"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 416.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "outer diameter",
+            "want": 833,
+            "corners": 833,
+            "flats": 825.87,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "hole diameter",
+            "want": 408.17,
+            "corners": 408.17,
+            "flats": 404.68,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "section width",
+            "want": 283.22,
+            "got": 283.22,
+            "pass": true,
+            "part": "bulge to bulge"
+          },
+          {
+            "name": "tread width",
+            "want": 220.91160000000002,
+            "got": 220.91,
+            "pass": true,
+            "part": "tread"
+          },
+          {
+            "name": "bead width",
+            "want": 201.08620000000002,
+            "got": 201.09,
+            "pass": true,
+            "part": "heel to heel"
+          },
+          {
+            "name": "tread depth",
+            "want": 12,
+            "got": 12,
+            "pass": true,
+            "part": "the normal map's grooves, not the mesh"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "beads 96",
+        "body 384",
+        "tread 48",
+        "inner liner 336",
+        "sidewall lettering 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "beads",
+          "body",
+          "tread",
+          "inner liner",
+          "sidewall lettering"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      }
+    }
+  ],
+  "spec": {
+    "file": "library/docs/specs/car-tire.md",
+    "status": "draft 0.2, 2026-12-07",
+    "specCommit": "",
+    "head": "253aa54",
+    "specSaved": false,
+    "sharedSaved": {
+      "library/docs/shared-lists.md": false,
+      "library/docs/builder-notes.md": true,
+      "library/docs/map.md": false,
+      "library/docs/specs/template.md": false
+    }
+  },
+  "models": [
+    {
+      "variant": "passenger",
+      "state": "whole",
+      "material": "rubber",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 864,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "rubber"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 317.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "outer diameter",
+            "want": 635,
+            "corners": 635,
+            "flats": 629.57,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "hole diameter",
+            "want": 406.40000000000003,
+            "corners": 406.4,
+            "flats": 402.92,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "section width",
+            "want": 215.9,
+            "got": 215.9,
+            "pass": true,
+            "part": "bulge to bulge"
+          },
+          {
+            "name": "tread width",
+            "want": 168.40200000000002,
+            "got": 168.4,
+            "pass": true,
+            "part": "tread"
+          },
+          {
+            "name": "bead width",
+            "want": 166.243,
+            "got": 166.24,
+            "pass": true,
+            "part": "heel to heel"
+          },
+          {
+            "name": "tread depth",
+            "want": 9,
+            "got": 9,
+            "pass": true,
+            "part": "the normal map's grooves, not the mesh"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "beads 96",
+        "body 384",
+        "tread 48",
+        "inner liner 336",
+        "sidewall lettering 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "beads",
+          "body",
+          "tread",
+          "inner liner",
+          "sidewall lettering"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "points": 12,
+        "dragged": 12,
+        "follows": 0,
+        "fixed": [],
+        "curves": [
+          "lower sidewall curve",
+          "lower shoulder",
+          "upper shoulder",
+          "upper sidewall curve"
+        ],
+        "curveMax": {
+          "lower sidewall curve": 0.8,
+          "lower shoulder": 0.8,
+          "upper shoulder": 0.8,
+          "upper sidewall curve": 0.8
+        },
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "bottom bead toe: section width, hole diameter, bead width",
+          "bottom bead heel: section width, hole diameter, bead width",
+          "lower sidewall curve: hole diameter, outer diameter, bead width, section width",
+          "lower bulge: outer diameter, hole diameter",
+          "lower shoulder: outer diameter, section width, tread width, hole diameter",
+          "tread lower edge: outer diameter, section width, tread width",
+          "tread upper edge: outer diameter, section width, tread width",
+          "upper shoulder: section width, outer diameter, tread width, hole diameter",
+          "upper bulge: section width, outer diameter, hole diameter",
+          "upper sidewall curve: section width, hole diameter, outer diameter, bead width",
+          "top bead heel: section width, hole diameter, bead width",
+          "top bead toe: section width, hole diameter, bead width"
+        ],
+        "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -4,
+            "skip": [],
+            "rule": 6,
+            "what": "16 sides to 12, the medium class's lowest",
+            "triangles": 336,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "sidewall lettering on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -3,
+            "skip": [],
+            "rule": 6,
+            "what": "20 sides to 16, the medium class's top",
+            "triangles": 448,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "sidewall lettering on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -2,
+            "skip": [],
+            "rule": 6,
+            "what": "24 sides to 20",
+            "triangles": 560,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "sidewall lettering on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 4,
+            "what": "the inner liner drops its bulge and shoulder rings: from each toe straight to the tread's inside",
+            "triangles": 672,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "sidewall lettering on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 864,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "sidewall lettering on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 1,
+            "skip": [],
+            "rule": 2,
+            "what": "each shoulder gets a ring each side of its middle",
+            "triangles": 1056,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "sidewall lettering on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 2,
+            "skip": [],
+            "rule": 2,
+            "what": "each sidewall's curve gets a ring each side of its middle",
+            "triangles": 1248,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "sidewall lettering on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 7,
+        "under": 0,
+        "over": 0,
+        "skipped": [],
+        "lowest": 336,
+        "highest": 1248,
+        "asBuilt": 864,
+        "order": true,
+        "pass": true
+      }
+    },
+    {
+      "variant": "suv and pickup",
+      "state": "whole",
+      "material": "rubber",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 864,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "rubber"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 404,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "outer diameter",
+            "want": 808,
+            "corners": 808,
+            "flats": 801.09,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "hole diameter",
+            "want": 428.24,
+            "corners": 428.24,
+            "flats": 424.58,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "section width",
+            "want": 274.72,
+            "got": 274.72,
+            "pass": true,
+            "part": "bulge to bulge"
+          },
+          {
+            "name": "tread width",
+            "want": 214.28160000000003,
+            "got": 214.28,
+            "pass": true,
+            "part": "tread"
+          },
+          {
+            "name": "bead width",
+            "want": 211.53440000000003,
+            "got": 211.53,
+            "pass": true,
+            "part": "heel to heel"
+          },
+          {
+            "name": "tread depth",
+            "want": 12,
+            "got": 12,
+            "pass": true,
+            "part": "the normal map's grooves, not the mesh"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "beads 96",
+        "body 384",
+        "tread 48",
+        "inner liner 336",
+        "sidewall lettering 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "beads",
+          "body",
+          "tread",
+          "inner liner",
+          "sidewall lettering"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "points": 12,
+        "dragged": 12,
+        "follows": 0,
+        "fixed": [],
+        "curves": [
+          "lower sidewall curve",
+          "lower shoulder",
+          "upper shoulder",
+          "upper sidewall curve"
+        ],
+        "curveMax": {
+          "lower sidewall curve": 0.8,
+          "lower shoulder": 0.8,
+          "upper shoulder": 0.8,
+          "upper sidewall curve": 0.8
+        },
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "bottom bead toe: section width, hole diameter, bead width",
+          "bottom bead heel: section width, hole diameter, bead width",
+          "lower sidewall curve: hole diameter, outer diameter, section width, bead width",
+          "lower bulge: outer diameter, hole diameter",
+          "lower shoulder: outer diameter, section width, tread width, hole diameter",
+          "tread lower edge: outer diameter, section width, tread width",
+          "tread upper edge: outer diameter, section width, tread width",
+          "upper shoulder: section width, outer diameter, tread width, hole diameter",
+          "upper bulge: section width, outer diameter, hole diameter",
+          "upper sidewall curve: section width, hole diameter, outer diameter, bead width",
+          "top bead heel: section width, hole diameter, bead width",
+          "top bead toe: section width, hole diameter, bead width"
+        ],
+        "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -4,
+            "skip": [],
+            "rule": 6,
+            "what": "16 sides to 12, the medium class's lowest",
+            "triangles": 336,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "sidewall lettering on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -3,
+            "skip": [],
+            "rule": 6,
+            "what": "20 sides to 16, the medium class's top",
+            "triangles": 448,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "sidewall lettering on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -2,
+            "skip": [],
+            "rule": 6,
+            "what": "24 sides to 20",
+            "triangles": 560,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "sidewall lettering on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 4,
+            "what": "the inner liner drops its bulge and shoulder rings: from each toe straight to the tread's inside",
+            "triangles": 672,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "sidewall lettering on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 864,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "sidewall lettering on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 1,
+            "skip": [],
+            "rule": 2,
+            "what": "each shoulder gets a ring each side of its middle",
+            "triangles": 1056,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "sidewall lettering on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 2,
+            "skip": [],
+            "rule": 2,
+            "what": "each sidewall's curve gets a ring each side of its middle",
+            "triangles": 1248,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "sidewall lettering on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 7,
+        "under": 0,
+        "over": 0,
+        "skipped": [],
+        "lowest": 336,
+        "highest": 1248,
+        "asBuilt": 864,
+        "order": true,
+        "pass": true
+      }
+    },
+    {
+      "variant": "light truck",
+      "state": "whole",
+      "material": "rubber",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 864,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "rubber"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 416.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "outer diameter",
+            "want": 833,
+            "corners": 833,
+            "flats": 825.87,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "hole diameter",
+            "want": 408.17,
+            "corners": 408.17,
+            "flats": 404.68,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "section width",
+            "want": 283.22,
+            "got": 283.22,
+            "pass": true,
+            "part": "bulge to bulge"
+          },
+          {
+            "name": "tread width",
+            "want": 220.91160000000002,
+            "got": 220.91,
+            "pass": true,
+            "part": "tread"
+          },
+          {
+            "name": "bead width",
+            "want": 201.08620000000002,
+            "got": 201.09,
+            "pass": true,
+            "part": "heel to heel"
+          },
+          {
+            "name": "tread depth",
+            "want": 12,
+            "got": 12,
+            "pass": true,
+            "part": "the normal map's grooves, not the mesh"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "beads 96",
+        "body 384",
+        "tread 48",
+        "inner liner 336",
+        "sidewall lettering 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "beads",
+          "body",
+          "tread",
+          "inner liner",
+          "sidewall lettering"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "points": 12,
+        "dragged": 12,
+        "follows": 0,
+        "fixed": [],
+        "curves": [
+          "lower sidewall curve",
+          "lower shoulder",
+          "upper shoulder",
+          "upper sidewall curve"
+        ],
+        "curveMax": {
+          "lower sidewall curve": 0.8,
+          "lower shoulder": 0.8,
+          "upper shoulder": 0.8,
+          "upper sidewall curve": 0.8
+        },
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "bottom bead toe: section width, hole diameter, bead width",
+          "bottom bead heel: section width, hole diameter, bead width",
+          "lower sidewall curve: hole diameter, outer diameter, bead width, section width",
+          "lower bulge: outer diameter, hole diameter",
+          "lower shoulder: outer diameter, section width, tread width, hole diameter",
+          "tread lower edge: outer diameter, section width, tread width",
+          "tread upper edge: outer diameter, section width, tread width",
+          "upper shoulder: section width, outer diameter, tread width, hole diameter",
+          "upper bulge: section width, outer diameter, hole diameter",
+          "upper sidewall curve: section width, hole diameter, outer diameter, bead width",
+          "top bead heel: section width, hole diameter, bead width",
+          "top bead toe: section width, hole diameter, bead width"
+        ],
+        "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -4,
+            "skip": [],
+            "rule": 6,
+            "what": "16 sides to 12, the medium class's lowest",
+            "triangles": 336,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "sidewall lettering on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -3,
+            "skip": [],
+            "rule": 6,
+            "what": "20 sides to 16, the medium class's top",
+            "triangles": 448,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "sidewall lettering on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -2,
+            "skip": [],
+            "rule": 6,
+            "what": "24 sides to 20",
+            "triangles": 560,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "sidewall lettering on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 4,
+            "what": "the inner liner drops its bulge and shoulder rings: from each toe straight to the tread's inside",
+            "triangles": 672,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "sidewall lettering on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 864,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "sidewall lettering on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 1,
+            "skip": [],
+            "rule": 2,
+            "what": "each shoulder gets a ring each side of its middle",
+            "triangles": 1056,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "sidewall lettering on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 2,
+            "skip": [],
+            "rule": 2,
+            "what": "each sidewall's curve gets a ring each side of its middle",
+            "triangles": 1248,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "sidewall lettering on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 7,
+        "under": 0,
+        "over": 0,
+        "skipped": [],
+        "lowest": 336,
+        "highest": 1248,
+        "asBuilt": 864,
+        "order": true,
+        "pass": true
+      }
+    },
+    {
+      "variant": "space saver",
+      "state": "whole",
+      "material": "rubber",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 864,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "rubber"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 291,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "outer diameter",
+            "want": 582,
+            "corners": 582,
+            "flats": 577.02,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "hole diameter",
+            "want": 407.4,
+            "corners": 407.4,
+            "flats": 403.91,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "section width",
+            "want": 133.86,
+            "got": 133.86,
+            "pass": true,
+            "part": "bulge to bulge"
+          },
+          {
+            "name": "tread width",
+            "want": 104.41080000000001,
+            "got": 104.41,
+            "pass": true,
+            "part": "tread"
+          },
+          {
+            "name": "bead width",
+            "want": 103.07220000000001,
+            "got": 103.07,
+            "pass": true,
+            "part": "heel to heel"
+          },
+          {
+            "name": "tread depth",
+            "want": 4,
+            "got": 4,
+            "pass": true,
+            "part": "the normal map's grooves, not the mesh"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "beads 96",
+        "body 384",
+        "tread 48",
+        "inner liner 336",
+        "sidewall lettering 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "beads",
+          "body",
+          "tread",
+          "inner liner",
+          "sidewall lettering"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "points": 12,
+        "dragged": 12,
+        "follows": 0,
+        "fixed": [],
+        "curves": [
+          "lower sidewall curve",
+          "lower shoulder",
+          "upper shoulder",
+          "upper sidewall curve"
+        ],
+        "curveMax": {
+          "lower sidewall curve": 0.8,
+          "lower shoulder": 0.8,
+          "upper shoulder": 0.8,
+          "upper sidewall curve": 0.8
+        },
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "bottom bead toe: section width, hole diameter, bead width",
+          "bottom bead heel: section width, hole diameter, bead width",
+          "lower sidewall curve: hole diameter, outer diameter, section width, bead width",
+          "lower bulge: outer diameter, hole diameter",
+          "lower shoulder: outer diameter, section width, tread width, hole diameter",
+          "tread lower edge: outer diameter, section width, tread width",
+          "tread upper edge: outer diameter, section width, tread width",
+          "upper shoulder: section width, outer diameter, tread width, hole diameter",
+          "upper bulge: section width, outer diameter, hole diameter",
+          "upper sidewall curve: section width, hole diameter, outer diameter, bead width",
+          "top bead heel: section width, hole diameter, bead width",
+          "top bead toe: section width, hole diameter, bead width"
+        ],
+        "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -4,
+            "skip": [],
+            "rule": 6,
+            "what": "16 sides to 12, the medium class's lowest",
+            "triangles": 336,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "sidewall lettering on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -3,
+            "skip": [],
+            "rule": 6,
+            "what": "20 sides to 16, the medium class's top",
+            "triangles": 448,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "sidewall lettering on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -2,
+            "skip": [],
+            "rule": 6,
+            "what": "24 sides to 20",
+            "triangles": 560,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "sidewall lettering on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 4,
+            "what": "the inner liner drops its bulge and shoulder rings: from each toe straight to the tread's inside",
+            "triangles": 672,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "sidewall lettering on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 864,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "sidewall lettering on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 1,
+            "skip": [],
+            "rule": 2,
+            "what": "each shoulder gets a ring each side of its middle",
+            "triangles": 1056,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "sidewall lettering on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 2,
+            "skip": [],
+            "rule": 2,
+            "what": "each sidewall's curve gets a ring each side of its middle",
+            "triangles": 1248,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "sidewall lettering on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 7,
+        "under": 0,
+        "over": 0,
+        "skipped": [],
+        "lowest": 336,
+        "highest": 1248,
+        "asBuilt": 864,
+        "order": true,
+        "pass": true
+      }
+    },
+    {
+      "variant": "bias ply",
+      "state": "whole",
+      "material": "rubber",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 864,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "rubber"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 343.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "outer diameter",
+            "want": 687,
+            "corners": 687,
+            "flats": 681.12,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "hole diameter",
+            "want": 357.24,
+            "corners": 357.24,
+            "flats": 354.18,
+            "passCorners": true,
+            "passFlats": false
+          },
+          {
+            "name": "section width",
+            "want": 199.23,
+            "got": 199.23,
+            "pass": true,
+            "part": "bulge to bulge"
+          },
+          {
+            "name": "tread width",
+            "want": 131.4918,
+            "got": 131.49,
+            "pass": true,
+            "part": "tread"
+          },
+          {
+            "name": "bead width",
+            "want": 153.40709999999999,
+            "got": 153.41,
+            "pass": true,
+            "part": "heel to heel"
+          },
+          {
+            "name": "tread depth",
+            "want": 9,
+            "got": 9,
+            "pass": true,
+            "part": "the normal map's grooves, not the mesh"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "beads 96",
+        "body 384",
+        "tread 48",
+        "inner liner 336",
+        "sidewall lettering 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "beads",
+          "body",
+          "tread",
+          "inner liner",
+          "sidewall lettering"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "points": 12,
+        "dragged": 12,
+        "follows": 0,
+        "fixed": [],
+        "curves": [
+          "lower sidewall curve",
+          "lower shoulder",
+          "upper shoulder",
+          "upper sidewall curve"
+        ],
+        "curveMax": {
+          "lower sidewall curve": 0.8,
+          "lower shoulder": 0.8,
+          "upper shoulder": 0.8,
+          "upper sidewall curve": 0.8
+        },
+        "curveMiss": [],
+        "same": true,
+        "lost": [],
+        "list": [
+          "bottom bead toe: hole diameter, bead width, section width",
+          "bottom bead heel: section width, hole diameter, bead width",
+          "lower sidewall curve: hole diameter, outer diameter, section width, bead width",
+          "lower bulge: outer diameter, hole diameter",
+          "lower shoulder: outer diameter, section width, tread width, hole diameter",
+          "tread lower edge: outer diameter, section width, tread width",
+          "tread upper edge: outer diameter, section width, tread width",
+          "upper shoulder: section width, outer diameter, tread width, hole diameter",
+          "upper bulge: section width, outer diameter, hole diameter",
+          "upper sidewall curve: section width, hole diameter, outer diameter, bead width",
+          "top bead heel: section width, hole diameter, bead width",
+          "top bead toe: hole diameter, section width, bead width"
+        ],
+        "pass": true
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -4,
+            "skip": [],
+            "rule": 6,
+            "what": "16 sides to 12, the medium class's lowest",
+            "triangles": 336,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "sidewall lettering on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -3,
+            "skip": [],
+            "rule": 6,
+            "what": "20 sides to 16, the medium class's top",
+            "triangles": 448,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "sidewall lettering on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -2,
+            "skip": [],
+            "rule": 6,
+            "what": "24 sides to 20",
+            "triangles": 560,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "sidewall lettering on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 4,
+            "what": "the inner liner drops its bulge and shoulder rings: from each toe straight to the tread's inside",
+            "triangles": 672,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "sidewall lettering on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 864,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "sidewall lettering on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 1,
+            "skip": [],
+            "rule": 2,
+            "what": "each shoulder gets a ring each side of its middle",
+            "triangles": 1056,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "sidewall lettering on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 2,
+            "skip": [],
+            "rule": 2,
+            "what": "each sidewall's curve gets a ring each side of its middle",
+            "triangles": 1248,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "sidewall lettering on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 7,
+        "under": 0,
+        "over": 0,
+        "skipped": [],
+        "lowest": 336,
+        "highest": 1248,
+        "asBuilt": 864,
+        "order": true,
+        "pass": true
+      }
+    }
+  ],
+  "damaged": [
+    {
+      "damage": "torn",
+      "variant": "passenger",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 956,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "beads",
+          "body",
+          "tread",
+          "inner liner",
+          "sidewall lettering"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 12902,
+        "onlyWhole": 0,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 276
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "torn",
+      "variant": "suv and pickup",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 956,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "beads",
+          "body",
+          "tread",
+          "inner liner",
+          "sidewall lettering"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 12902,
+        "onlyWhole": 0,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 276
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "torn",
+      "variant": "light truck",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 956,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "beads",
+          "body",
+          "tread",
+          "inner liner",
+          "sidewall lettering"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 12902,
+        "onlyWhole": 0,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 276
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "torn",
+      "variant": "space saver",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 956,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "beads",
+          "body",
+          "tread",
+          "inner liner",
+          "sidewall lettering"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 12902,
+        "onlyWhole": 0,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 276
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "torn",
+      "variant": "bias ply",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 956,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "beads",
+          "body",
+          "tread",
+          "inner liner",
+          "sidewall lettering"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 12902,
+        "onlyWhole": 0,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 276
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "burned",
+      "variant": "passenger",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 912,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "beads",
+          "body",
+          "tread",
+          "inner liner",
+          "sidewall lettering"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 12860,
+        "onlyWhole": 42,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 220
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "burned",
+      "variant": "suv and pickup",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 912,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "beads",
+          "body",
+          "tread",
+          "inner liner",
+          "sidewall lettering"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 12860,
+        "onlyWhole": 42,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 220
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "burned",
+      "variant": "light truck",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 912,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "beads",
+          "body",
+          "tread",
+          "inner liner",
+          "sidewall lettering"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 12860,
+        "onlyWhole": 42,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 220
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "burned",
+      "variant": "space saver",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 912,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "beads",
+          "body",
+          "tread",
+          "inner liner",
+          "sidewall lettering"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 12860,
+        "onlyWhole": 42,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 220
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "burned",
+      "variant": "bias ply",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 912,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "beads",
+          "body",
+          "tread",
+          "inner liner",
+          "sidewall lettering"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 12860,
+        "onlyWhole": 42,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 220
+      },
+      "layoutPass": true
+    }
+  ],
+  "ranges": {
+    "tested": 32,
+    "broken": 0,
+    "examples": []
+  },
+  "views": {
+    "sheet": {
+      "models": 5
+    },
+    "sheetDamaged": {
+      "models": 5
+    },
+    "ends": {
+      "models": 10
+    },
+    "near": {
+      "pixelsTall": 284.1,
+      "distance": 2,
+      "judgedAt": 2
+    },
+    "far": {
+      "pixelsTall": 55.6,
+      "distance": 10,
+      "judgedAt": 2
+    }
+  },
+  "errors": []
+}

@@ -1,0 +1,4306 @@
+{
+  "ends": {
+    "variant": "14 inch",
+    "anchor": [],
+    "list": [
+      {
+        "size": "length",
+        "end": "low",
+        "value": 178,
+        "problems": [],
+        "triangles": 136,
+        "trianglesPass": true
+      },
+      {
+        "size": "length",
+        "end": "high",
+        "value": 610,
+        "problems": [],
+        "triangles": 136,
+        "trianglesPass": true
+      },
+      {
+        "size": "width",
+        "end": "low",
+        "value": 249.2,
+        "problems": [],
+        "triangles": 136,
+        "trianglesPass": true
+      },
+      {
+        "size": "width",
+        "end": "high",
+        "value": 356,
+        "problems": [],
+        "triangles": 136,
+        "trianglesPass": true
+      },
+      {
+        "size": "height",
+        "end": "low",
+        "value": 38,
+        "problems": [],
+        "triangles": 136,
+        "trianglesPass": true
+      },
+      {
+        "size": "height",
+        "end": "high",
+        "value": 64,
+        "problems": [],
+        "triangles": 136,
+        "trianglesPass": true
+      },
+      {
+        "size": "board",
+        "end": "low",
+        "value": 1.5,
+        "problems": [],
+        "triangles": 136,
+        "trianglesPass": true
+      },
+      {
+        "size": "board",
+        "end": "high",
+        "value": 4,
+        "problems": [],
+        "triangles": 136,
+        "trianglesPass": true
+      },
+      {
+        "size": "lid angle",
+        "end": "low",
+        "value": 45,
+        "problems": [],
+        "triangles": 136,
+        "trianglesPass": true
+      },
+      {
+        "size": "lid angle",
+        "end": "high",
+        "value": 180,
+        "problems": [],
+        "triangles": 136,
+        "trianglesPass": true
+      }
+    ]
+  },
+  "picked": [],
+  "spec": {
+    "file": "library/docs/specs/pizza-box.md",
+    "status": "draft 0.2, 2026-12-07",
+    "specCommit": "",
+    "head": "253aa54",
+    "specSaved": false,
+    "sharedSaved": {
+      "library/docs/shared-lists.md": false,
+      "library/docs/builder-notes.md": true,
+      "library/docs/map.md": false,
+      "library/docs/specs/template.md": false
+    }
+  },
+  "models": [
+    {
+      "variant": "14 inch",
+      "state": "shut",
+      "material": "cardboard",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 136,
+      "under": true,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "cardboard"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 182.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "length",
+            "want": 356,
+            "got": 356,
+            "pass": true,
+            "part": "inside, between the side walls"
+          },
+          {
+            "name": "width",
+            "want": 356,
+            "got": 356,
+            "pass": true,
+            "part": "inside, back wall to front wall"
+          },
+          {
+            "name": "height",
+            "want": 51,
+            "got": 51,
+            "pass": true,
+            "part": "inside, floor to lid"
+          },
+          {
+            "name": "board",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "the floor"
+          },
+          {
+            "name": "outside length",
+            "want": 368,
+            "got": 368,
+            "pass": true
+          },
+          {
+            "name": "outside width",
+            "want": 365,
+            "got": 365,
+            "pass": true
+          },
+          {
+            "name": "outside height",
+            "want": 57,
+            "got": 57,
+            "pass": true
+          },
+          {
+            "name": "lid print across",
+            "want": 213.6,
+            "got": 213.62,
+            "pass": true,
+            "part": "from the texture, across the lid"
+          },
+          {
+            "name": "lid print from front",
+            "want": 125.64999999999999,
+            "got": 125.64,
+            "pass": true,
+            "part": "from the texture, the lid's front edge to the band"
+          },
+          {
+            "name": "lid print deep",
+            "want": 107.7,
+            "got": 107.71,
+            "pass": true,
+            "part": "from the texture, front to back"
+          },
+          {
+            "name": "thumb notch width",
+            "want": 51,
+            "got": 51,
+            "pass": true,
+            "part": "the notch's cut edge, across"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "floor 10",
+        "front outer 22",
+        "front outer cut edges 4",
+        "front outer notch 12",
+        "front inner 4",
+        "front inner cut edges 6",
+        "front inner notch 12",
+        "back wall 6",
+        "back wall cut edges 4",
+        "lid 10",
+        "tuck flap 4",
+        "tuck flap cut edges 6",
+        "side outer left 6",
+        "side outer left cut edges 4",
+        "side inner left 2",
+        "side inner left cut edges 6",
+        "side outer right 6",
+        "side outer right cut edges 4",
+        "side inner right 2",
+        "side inner right cut edges 6",
+        "lid print 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges",
+          "thumb notch",
+          "lid print"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a folded sheet"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 1,
+            "what": "the thumb notch moves into the texture, printed dark on the front wall",
+            "triangles": 94,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 10,
+            "markers": [
+              "lid print on body",
+              "thumb notch on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 136,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "lid print on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 0,
+        "under": 2,
+        "over": 0,
+        "skipped": [],
+        "lowest": 94,
+        "highest": 136,
+        "asBuilt": 136,
+        "order": true,
+        "pass": false
+      }
+    },
+    {
+      "variant": "14 inch",
+      "state": "lid open at lid angle",
+      "material": "cardboard",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 228,
+      "under": true,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "cardboard"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": -31.17
+      },
+      "front": {
+        "x": 0,
+        "z": 182.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "length",
+            "want": 356,
+            "got": 356,
+            "pass": true,
+            "part": "inside, between the side walls"
+          },
+          {
+            "name": "width",
+            "want": 356,
+            "got": 356,
+            "pass": true,
+            "part": "inside, back wall to front wall"
+          },
+          {
+            "name": "height",
+            "want": 51,
+            "got": 51,
+            "pass": true,
+            "part": "inside, the back wall's height"
+          },
+          {
+            "name": "board",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "the floor"
+          },
+          {
+            "name": "lid angle",
+            "want": 100,
+            "got": 100,
+            "pass": true,
+            "part": "the lid, degrees from shut"
+          },
+          {
+            "name": "lid print across",
+            "want": 213.6,
+            "got": 213.62,
+            "pass": true,
+            "part": "from the texture, across the lid"
+          },
+          {
+            "name": "lid print from front",
+            "want": 125.64999999999999,
+            "got": 125.64,
+            "pass": true,
+            "part": "from the texture, the lid's front edge to the band"
+          },
+          {
+            "name": "lid print deep",
+            "want": 107.7,
+            "got": 107.71,
+            "pass": true,
+            "part": "from the texture, front to back"
+          },
+          {
+            "name": "thumb notch width",
+            "want": 51,
+            "got": 51,
+            "pass": true,
+            "part": "the notch's cut edge, across"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "floor 12",
+        "front outer 38",
+        "front outer cut edges 4",
+        "front outer notch 12",
+        "front inner 36",
+        "front inner cut edges 6",
+        "front inner notch 12",
+        "back wall 8",
+        "back wall cut edges 4",
+        "lid 12",
+        "tuck flap 6",
+        "tuck flap cut edges 6",
+        "side flap left 6",
+        "side flap left cut edges 6",
+        "side flap right 6",
+        "side flap right cut edges 6",
+        "side outer left 8",
+        "side outer left cut edges 4",
+        "side inner left 6",
+        "side inner left cut edges 6",
+        "side outer right 8",
+        "side outer right cut edges 4",
+        "side inner right 6",
+        "side inner right cut edges 6",
+        "lid print 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges",
+          "thumb notch",
+          "lid print"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a folded sheet"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 1,
+            "what": "the thumb notch moves into the texture, printed dark on the front wall",
+            "triangles": 144,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 39,
+            "markers": [
+              "lid print on body",
+              "thumb notch on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 228,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "lid print on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 0,
+        "under": 2,
+        "over": 0,
+        "skipped": [],
+        "lowest": 144,
+        "highest": 228,
+        "asBuilt": 228,
+        "order": true,
+        "pass": false
+      }
+    },
+    {
+      "variant": "14 inch",
+      "state": "unfolded flat",
+      "material": "cardboard",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 228,
+      "under": true,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "cardboard"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 241.6,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "length",
+            "want": 356,
+            "got": 356,
+            "pass": true,
+            "part": "the lid, across"
+          },
+          {
+            "name": "width",
+            "want": 356,
+            "got": 356,
+            "pass": true,
+            "part": "the floor less three boards (recipe step 1)"
+          },
+          {
+            "name": "height",
+            "want": 51,
+            "got": 51,
+            "pass": true,
+            "part": "the back wall, on the sheet"
+          },
+          {
+            "name": "board",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "the sheet's thickness"
+          },
+          {
+            "name": "flat sheet",
+            "info": "584.0 × 923.8 × 3.0 mm"
+          },
+          {
+            "name": "lid print across",
+            "want": 213.6,
+            "got": 213.62,
+            "pass": true,
+            "part": "from the texture, across the lid"
+          },
+          {
+            "name": "lid print from front",
+            "want": 125.64999999999999,
+            "got": 125.64,
+            "pass": true,
+            "part": "from the texture, the lid's front edge to the band"
+          },
+          {
+            "name": "lid print deep",
+            "want": 107.7,
+            "got": 107.71,
+            "pass": true,
+            "part": "from the texture, front to back"
+          },
+          {
+            "name": "thumb notch width",
+            "want": 51,
+            "got": 51,
+            "pass": true,
+            "part": "the notch's cut edge, across"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "floor 12",
+        "front outer 38",
+        "front outer cut edges 4",
+        "front outer notch 12",
+        "front inner 36",
+        "front inner cut edges 6",
+        "front inner notch 12",
+        "back wall 8",
+        "back wall cut edges 4",
+        "lid 12",
+        "tuck flap 6",
+        "tuck flap cut edges 6",
+        "side flap left 6",
+        "side flap left cut edges 6",
+        "side flap right 6",
+        "side flap right cut edges 6",
+        "side outer left 8",
+        "side outer left cut edges 4",
+        "side inner left 6",
+        "side inner left cut edges 6",
+        "side outer right 8",
+        "side outer right cut edges 4",
+        "side inner right 6",
+        "side inner right cut edges 6",
+        "lid print 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges",
+          "thumb notch",
+          "lid print"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a folded sheet"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 1,
+            "what": "the thumb notch moves into the texture, printed dark on the front wall",
+            "triangles": 144,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 39,
+            "markers": [
+              "lid print on body",
+              "thumb notch on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 228,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "lid print on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 0,
+        "under": 2,
+        "over": 0,
+        "skipped": [],
+        "lowest": 144,
+        "highest": 228,
+        "asBuilt": 228,
+        "order": true,
+        "pass": false
+      }
+    },
+    {
+      "variant": "10 inch",
+      "state": "shut",
+      "material": "cardboard",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 136,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "cardboard"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 131.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "length",
+            "want": 254,
+            "got": 254,
+            "pass": true,
+            "part": "inside, between the side walls"
+          },
+          {
+            "name": "width",
+            "want": 254,
+            "got": 254,
+            "pass": true,
+            "part": "inside, back wall to front wall"
+          },
+          {
+            "name": "height",
+            "want": 51,
+            "got": 51,
+            "pass": true,
+            "part": "inside, floor to lid"
+          },
+          {
+            "name": "board",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "the floor"
+          },
+          {
+            "name": "outside length",
+            "want": 266,
+            "got": 266,
+            "pass": true
+          },
+          {
+            "name": "outside width",
+            "want": 263,
+            "got": 263,
+            "pass": true
+          },
+          {
+            "name": "outside height",
+            "want": 57,
+            "got": 57,
+            "pass": true
+          },
+          {
+            "name": "lid print across",
+            "want": 152.4,
+            "got": 152.41,
+            "pass": true,
+            "part": "from the texture, across the lid"
+          },
+          {
+            "name": "lid print from front",
+            "want": 89.94999999999999,
+            "got": 89.93,
+            "pass": true,
+            "part": "from the texture, the lid's front edge to the band"
+          },
+          {
+            "name": "lid print deep",
+            "want": 77.1,
+            "got": 77.13,
+            "pass": true,
+            "part": "from the texture, front to back"
+          },
+          {
+            "name": "thumb notch width",
+            "want": 51,
+            "got": 51,
+            "pass": true,
+            "part": "the notch's cut edge, across"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "floor 10",
+        "front outer 22",
+        "front outer cut edges 4",
+        "front outer notch 12",
+        "front inner 4",
+        "front inner cut edges 6",
+        "front inner notch 12",
+        "back wall 6",
+        "back wall cut edges 4",
+        "lid 10",
+        "tuck flap 4",
+        "tuck flap cut edges 6",
+        "side outer left 6",
+        "side outer left cut edges 4",
+        "side inner left 2",
+        "side inner left cut edges 6",
+        "side outer right 6",
+        "side outer right cut edges 4",
+        "side inner right 2",
+        "side inner right cut edges 6",
+        "lid print 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges",
+          "thumb notch",
+          "lid print"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a folded sheet"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 1,
+            "what": "the thumb notch moves into the texture, printed dark on the front wall",
+            "triangles": 94,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 17,
+            "markers": [
+              "lid print on body",
+              "thumb notch on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 136,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "lid print on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          100,
+          300
+        ],
+        "inRange": 1,
+        "under": 1,
+        "over": 0,
+        "skipped": [],
+        "lowest": 94,
+        "highest": 136,
+        "asBuilt": 136,
+        "order": true,
+        "pass": false
+      }
+    },
+    {
+      "variant": "10 inch",
+      "state": "lid open at lid angle",
+      "material": "cardboard",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 228,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "cardboard"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": -22.314
+      },
+      "front": {
+        "x": 0,
+        "z": 131.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "length",
+            "want": 254,
+            "got": 254,
+            "pass": true,
+            "part": "inside, between the side walls"
+          },
+          {
+            "name": "width",
+            "want": 254,
+            "got": 254,
+            "pass": true,
+            "part": "inside, back wall to front wall"
+          },
+          {
+            "name": "height",
+            "want": 51,
+            "got": 51,
+            "pass": true,
+            "part": "inside, the back wall's height"
+          },
+          {
+            "name": "board",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "the floor"
+          },
+          {
+            "name": "lid angle",
+            "want": 100,
+            "got": 100,
+            "pass": true,
+            "part": "the lid, degrees from shut"
+          },
+          {
+            "name": "lid print across",
+            "want": 152.4,
+            "got": 152.41,
+            "pass": true,
+            "part": "from the texture, across the lid"
+          },
+          {
+            "name": "lid print from front",
+            "want": 89.94999999999999,
+            "got": 89.93,
+            "pass": true,
+            "part": "from the texture, the lid's front edge to the band"
+          },
+          {
+            "name": "lid print deep",
+            "want": 77.1,
+            "got": 77.13,
+            "pass": true,
+            "part": "from the texture, front to back"
+          },
+          {
+            "name": "thumb notch width",
+            "want": 51,
+            "got": 51,
+            "pass": true,
+            "part": "the notch's cut edge, across"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "floor 12",
+        "front outer 38",
+        "front outer cut edges 4",
+        "front outer notch 12",
+        "front inner 36",
+        "front inner cut edges 6",
+        "front inner notch 12",
+        "back wall 8",
+        "back wall cut edges 4",
+        "lid 12",
+        "tuck flap 6",
+        "tuck flap cut edges 6",
+        "side flap left 6",
+        "side flap left cut edges 6",
+        "side flap right 6",
+        "side flap right cut edges 6",
+        "side outer left 8",
+        "side outer left cut edges 4",
+        "side inner left 6",
+        "side inner left cut edges 6",
+        "side outer right 8",
+        "side outer right cut edges 4",
+        "side inner right 6",
+        "side inner right cut edges 6",
+        "lid print 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges",
+          "thumb notch",
+          "lid print"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a folded sheet"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 1,
+            "what": "the thumb notch moves into the texture, printed dark on the front wall",
+            "triangles": 144,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 59,
+            "markers": [
+              "lid print on body",
+              "thumb notch on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 228,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "lid print on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          100,
+          300
+        ],
+        "inRange": 2,
+        "under": 0,
+        "over": 0,
+        "skipped": [],
+        "lowest": 144,
+        "highest": 228,
+        "asBuilt": 228,
+        "order": true,
+        "pass": false
+      }
+    },
+    {
+      "variant": "10 inch",
+      "state": "unfolded flat",
+      "material": "cardboard",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 300,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 228,
+      "trianglesPass": true,
+      "texture": 512,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "cardboard"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 190.6,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "length",
+            "want": 254,
+            "got": 254,
+            "pass": true,
+            "part": "the lid, across"
+          },
+          {
+            "name": "width",
+            "want": 254,
+            "got": 254,
+            "pass": true,
+            "part": "the floor less three boards (recipe step 1)"
+          },
+          {
+            "name": "height",
+            "want": 51,
+            "got": 51,
+            "pass": true,
+            "part": "the back wall, on the sheet"
+          },
+          {
+            "name": "board",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "the sheet's thickness"
+          },
+          {
+            "name": "flat sheet",
+            "info": "482.0 × 719.8 × 3.0 mm"
+          },
+          {
+            "name": "lid print across",
+            "want": 152.4,
+            "got": 152.41,
+            "pass": true,
+            "part": "from the texture, across the lid"
+          },
+          {
+            "name": "lid print from front",
+            "want": 89.94999999999999,
+            "got": 89.93,
+            "pass": true,
+            "part": "from the texture, the lid's front edge to the band"
+          },
+          {
+            "name": "lid print deep",
+            "want": 77.1,
+            "got": 77.13,
+            "pass": true,
+            "part": "from the texture, front to back"
+          },
+          {
+            "name": "thumb notch width",
+            "want": 51,
+            "got": 51,
+            "pass": true,
+            "part": "the notch's cut edge, across"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "floor 12",
+        "front outer 38",
+        "front outer cut edges 4",
+        "front outer notch 12",
+        "front inner 36",
+        "front inner cut edges 6",
+        "front inner notch 12",
+        "back wall 8",
+        "back wall cut edges 4",
+        "lid 12",
+        "tuck flap 6",
+        "tuck flap cut edges 6",
+        "side flap left 6",
+        "side flap left cut edges 6",
+        "side flap right 6",
+        "side flap right cut edges 6",
+        "side outer left 8",
+        "side outer left cut edges 4",
+        "side inner left 6",
+        "side inner left cut edges 6",
+        "side outer right 8",
+        "side outer right cut edges 4",
+        "side inner right 6",
+        "side inner right cut edges 6",
+        "lid print 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges",
+          "thumb notch",
+          "lid print"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a folded sheet"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 1,
+            "what": "the thumb notch moves into the texture, printed dark on the front wall",
+            "triangles": 144,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 59,
+            "markers": [
+              "lid print on body",
+              "thumb notch on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 228,
+            "inRange": true,
+            "under": false,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "lid print on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          100,
+          300
+        ],
+        "inRange": 2,
+        "under": 0,
+        "over": 0,
+        "skipped": [],
+        "lowest": 144,
+        "highest": 228,
+        "asBuilt": 228,
+        "order": true,
+        "pass": false
+      }
+    },
+    {
+      "variant": "12 inch",
+      "state": "shut",
+      "material": "cardboard",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 136,
+      "under": true,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "cardboard"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 157,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "length",
+            "want": 305,
+            "got": 305,
+            "pass": true,
+            "part": "inside, between the side walls"
+          },
+          {
+            "name": "width",
+            "want": 305,
+            "got": 305,
+            "pass": true,
+            "part": "inside, back wall to front wall"
+          },
+          {
+            "name": "height",
+            "want": 51,
+            "got": 51,
+            "pass": true,
+            "part": "inside, floor to lid"
+          },
+          {
+            "name": "board",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "the floor"
+          },
+          {
+            "name": "outside length",
+            "want": 317,
+            "got": 317,
+            "pass": true
+          },
+          {
+            "name": "outside width",
+            "want": 314,
+            "got": 314,
+            "pass": true
+          },
+          {
+            "name": "outside height",
+            "want": 57,
+            "got": 57,
+            "pass": true
+          },
+          {
+            "name": "lid print across",
+            "want": 183,
+            "got": 183.02,
+            "pass": true,
+            "part": "from the texture, across the lid"
+          },
+          {
+            "name": "lid print from front",
+            "want": 107.8,
+            "got": 107.79,
+            "pass": true,
+            "part": "from the texture, the lid's front edge to the band"
+          },
+          {
+            "name": "lid print deep",
+            "want": 92.39999999999999,
+            "got": 92.41,
+            "pass": true,
+            "part": "from the texture, front to back"
+          },
+          {
+            "name": "thumb notch width",
+            "want": 51,
+            "got": 51,
+            "pass": true,
+            "part": "the notch's cut edge, across"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "floor 10",
+        "front outer 22",
+        "front outer cut edges 4",
+        "front outer notch 12",
+        "front inner 4",
+        "front inner cut edges 6",
+        "front inner notch 12",
+        "back wall 6",
+        "back wall cut edges 4",
+        "lid 10",
+        "tuck flap 4",
+        "tuck flap cut edges 6",
+        "side outer left 6",
+        "side outer left cut edges 4",
+        "side inner left 2",
+        "side inner left cut edges 6",
+        "side outer right 6",
+        "side outer right cut edges 4",
+        "side inner right 2",
+        "side inner right cut edges 6",
+        "lid print 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges",
+          "thumb notch",
+          "lid print"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a folded sheet"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 1,
+            "what": "the thumb notch moves into the texture, printed dark on the front wall",
+            "triangles": 94,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 12,
+            "markers": [
+              "lid print on body",
+              "thumb notch on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 136,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "lid print on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 0,
+        "under": 2,
+        "over": 0,
+        "skipped": [],
+        "lowest": 94,
+        "highest": 136,
+        "asBuilt": 136,
+        "order": true,
+        "pass": false
+      }
+    },
+    {
+      "variant": "12 inch",
+      "state": "lid open at lid angle",
+      "material": "cardboard",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 228,
+      "under": true,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "cardboard"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": -26.742
+      },
+      "front": {
+        "x": 0,
+        "z": 157,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "length",
+            "want": 305,
+            "got": 305,
+            "pass": true,
+            "part": "inside, between the side walls"
+          },
+          {
+            "name": "width",
+            "want": 305,
+            "got": 305,
+            "pass": true,
+            "part": "inside, back wall to front wall"
+          },
+          {
+            "name": "height",
+            "want": 51,
+            "got": 51,
+            "pass": true,
+            "part": "inside, the back wall's height"
+          },
+          {
+            "name": "board",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "the floor"
+          },
+          {
+            "name": "lid angle",
+            "want": 100,
+            "got": 100,
+            "pass": true,
+            "part": "the lid, degrees from shut"
+          },
+          {
+            "name": "lid print across",
+            "want": 183,
+            "got": 183.02,
+            "pass": true,
+            "part": "from the texture, across the lid"
+          },
+          {
+            "name": "lid print from front",
+            "want": 107.8,
+            "got": 107.79,
+            "pass": true,
+            "part": "from the texture, the lid's front edge to the band"
+          },
+          {
+            "name": "lid print deep",
+            "want": 92.39999999999999,
+            "got": 92.41,
+            "pass": true,
+            "part": "from the texture, front to back"
+          },
+          {
+            "name": "thumb notch width",
+            "want": 51,
+            "got": 51,
+            "pass": true,
+            "part": "the notch's cut edge, across"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "floor 12",
+        "front outer 38",
+        "front outer cut edges 4",
+        "front outer notch 12",
+        "front inner 36",
+        "front inner cut edges 6",
+        "front inner notch 12",
+        "back wall 8",
+        "back wall cut edges 4",
+        "lid 12",
+        "tuck flap 6",
+        "tuck flap cut edges 6",
+        "side flap left 6",
+        "side flap left cut edges 6",
+        "side flap right 6",
+        "side flap right cut edges 6",
+        "side outer left 8",
+        "side outer left cut edges 4",
+        "side inner left 6",
+        "side inner left cut edges 6",
+        "side outer right 8",
+        "side outer right cut edges 4",
+        "side inner right 6",
+        "side inner right cut edges 6",
+        "lid print 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges",
+          "thumb notch",
+          "lid print"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a folded sheet"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 1,
+            "what": "the thumb notch moves into the texture, printed dark on the front wall",
+            "triangles": 144,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 51,
+            "markers": [
+              "lid print on body",
+              "thumb notch on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 228,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "lid print on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 0,
+        "under": 2,
+        "over": 0,
+        "skipped": [],
+        "lowest": 144,
+        "highest": 228,
+        "asBuilt": 228,
+        "order": true,
+        "pass": false
+      }
+    },
+    {
+      "variant": "12 inch",
+      "state": "unfolded flat",
+      "material": "cardboard",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 228,
+      "under": true,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "cardboard"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 216.1,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "length",
+            "want": 305,
+            "got": 305,
+            "pass": true,
+            "part": "the lid, across"
+          },
+          {
+            "name": "width",
+            "want": 305,
+            "got": 305,
+            "pass": true,
+            "part": "the floor less three boards (recipe step 1)"
+          },
+          {
+            "name": "height",
+            "want": 51,
+            "got": 51,
+            "pass": true,
+            "part": "the back wall, on the sheet"
+          },
+          {
+            "name": "board",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "the sheet's thickness"
+          },
+          {
+            "name": "flat sheet",
+            "info": "533.0 × 821.8 × 3.0 mm"
+          },
+          {
+            "name": "lid print across",
+            "want": 183,
+            "got": 183.02,
+            "pass": true,
+            "part": "from the texture, across the lid"
+          },
+          {
+            "name": "lid print from front",
+            "want": 107.8,
+            "got": 107.79,
+            "pass": true,
+            "part": "from the texture, the lid's front edge to the band"
+          },
+          {
+            "name": "lid print deep",
+            "want": 92.39999999999999,
+            "got": 92.41,
+            "pass": true,
+            "part": "from the texture, front to back"
+          },
+          {
+            "name": "thumb notch width",
+            "want": 51,
+            "got": 51,
+            "pass": true,
+            "part": "the notch's cut edge, across"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "floor 12",
+        "front outer 38",
+        "front outer cut edges 4",
+        "front outer notch 12",
+        "front inner 36",
+        "front inner cut edges 6",
+        "front inner notch 12",
+        "back wall 8",
+        "back wall cut edges 4",
+        "lid 12",
+        "tuck flap 6",
+        "tuck flap cut edges 6",
+        "side flap left 6",
+        "side flap left cut edges 6",
+        "side flap right 6",
+        "side flap right cut edges 6",
+        "side outer left 8",
+        "side outer left cut edges 4",
+        "side inner left 6",
+        "side inner left cut edges 6",
+        "side outer right 8",
+        "side outer right cut edges 4",
+        "side inner right 6",
+        "side inner right cut edges 6",
+        "lid print 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges",
+          "thumb notch",
+          "lid print"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a folded sheet"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 1,
+            "what": "the thumb notch moves into the texture, printed dark on the front wall",
+            "triangles": 144,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 51,
+            "markers": [
+              "lid print on body",
+              "thumb notch on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 228,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "lid print on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 0,
+        "under": 2,
+        "over": 0,
+        "skipped": [],
+        "lowest": 144,
+        "highest": 228,
+        "asBuilt": 228,
+        "order": true,
+        "pass": false
+      }
+    },
+    {
+      "variant": "16 inch",
+      "state": "shut",
+      "material": "cardboard",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 136,
+      "under": true,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "cardboard"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 207.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "length",
+            "want": 406,
+            "got": 406,
+            "pass": true,
+            "part": "inside, between the side walls"
+          },
+          {
+            "name": "width",
+            "want": 406,
+            "got": 406,
+            "pass": true,
+            "part": "inside, back wall to front wall"
+          },
+          {
+            "name": "height",
+            "want": 51,
+            "got": 51,
+            "pass": true,
+            "part": "inside, floor to lid"
+          },
+          {
+            "name": "board",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "the floor"
+          },
+          {
+            "name": "outside length",
+            "want": 418,
+            "got": 418,
+            "pass": true
+          },
+          {
+            "name": "outside width",
+            "want": 415,
+            "got": 415,
+            "pass": true
+          },
+          {
+            "name": "outside height",
+            "want": 57,
+            "got": 57,
+            "pass": true
+          },
+          {
+            "name": "lid print across",
+            "want": 243.6,
+            "got": 243.61,
+            "pass": true,
+            "part": "from the texture, across the lid"
+          },
+          {
+            "name": "lid print from front",
+            "want": 143.14999999999998,
+            "got": 143.14,
+            "pass": true,
+            "part": "from the texture, the lid's front edge to the band"
+          },
+          {
+            "name": "lid print deep",
+            "want": 122.69999999999999,
+            "got": 122.72,
+            "pass": true,
+            "part": "from the texture, front to back"
+          },
+          {
+            "name": "thumb notch width",
+            "want": 51,
+            "got": 51,
+            "pass": true,
+            "part": "the notch's cut edge, across"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "floor 10",
+        "front outer 22",
+        "front outer cut edges 4",
+        "front outer notch 12",
+        "front inner 4",
+        "front inner cut edges 6",
+        "front inner notch 12",
+        "back wall 6",
+        "back wall cut edges 4",
+        "lid 10",
+        "tuck flap 4",
+        "tuck flap cut edges 6",
+        "side outer left 6",
+        "side outer left cut edges 4",
+        "side inner left 2",
+        "side inner left cut edges 6",
+        "side outer right 6",
+        "side outer right cut edges 4",
+        "side inner right 2",
+        "side inner right cut edges 6",
+        "lid print 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges",
+          "thumb notch",
+          "lid print"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a folded sheet"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 1,
+            "what": "the thumb notch moves into the texture, printed dark on the front wall",
+            "triangles": 94,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 7,
+            "markers": [
+              "lid print on body",
+              "thumb notch on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 136,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "lid print on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 0,
+        "under": 2,
+        "over": 0,
+        "skipped": [],
+        "lowest": 94,
+        "highest": 136,
+        "asBuilt": 136,
+        "order": true,
+        "pass": false
+      }
+    },
+    {
+      "variant": "16 inch",
+      "state": "lid open at lid angle",
+      "material": "cardboard",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 228,
+      "under": true,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "cardboard"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": -35.511
+      },
+      "front": {
+        "x": 0,
+        "z": 207.5,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "length",
+            "want": 406,
+            "got": 406,
+            "pass": true,
+            "part": "inside, between the side walls"
+          },
+          {
+            "name": "width",
+            "want": 406,
+            "got": 406,
+            "pass": true,
+            "part": "inside, back wall to front wall"
+          },
+          {
+            "name": "height",
+            "want": 51,
+            "got": 51,
+            "pass": true,
+            "part": "inside, the back wall's height"
+          },
+          {
+            "name": "board",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "the floor"
+          },
+          {
+            "name": "lid angle",
+            "want": 100,
+            "got": 100,
+            "pass": true,
+            "part": "the lid, degrees from shut"
+          },
+          {
+            "name": "lid print across",
+            "want": 243.6,
+            "got": 243.61,
+            "pass": true,
+            "part": "from the texture, across the lid"
+          },
+          {
+            "name": "lid print from front",
+            "want": 143.14999999999998,
+            "got": 143.14,
+            "pass": true,
+            "part": "from the texture, the lid's front edge to the band"
+          },
+          {
+            "name": "lid print deep",
+            "want": 122.69999999999999,
+            "got": 122.72,
+            "pass": true,
+            "part": "from the texture, front to back"
+          },
+          {
+            "name": "thumb notch width",
+            "want": 51,
+            "got": 51,
+            "pass": true,
+            "part": "the notch's cut edge, across"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "floor 12",
+        "front outer 38",
+        "front outer cut edges 4",
+        "front outer notch 12",
+        "front inner 36",
+        "front inner cut edges 6",
+        "front inner notch 12",
+        "back wall 8",
+        "back wall cut edges 4",
+        "lid 12",
+        "tuck flap 6",
+        "tuck flap cut edges 6",
+        "side flap left 6",
+        "side flap left cut edges 6",
+        "side flap right 6",
+        "side flap right cut edges 6",
+        "side outer left 8",
+        "side outer left cut edges 4",
+        "side inner left 6",
+        "side inner left cut edges 6",
+        "side outer right 8",
+        "side outer right cut edges 4",
+        "side inner right 6",
+        "side inner right cut edges 6",
+        "lid print 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges",
+          "thumb notch",
+          "lid print"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a folded sheet"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 1,
+            "what": "the thumb notch moves into the texture, printed dark on the front wall",
+            "triangles": 144,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 37,
+            "markers": [
+              "lid print on body",
+              "thumb notch on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 228,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "lid print on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 0,
+        "under": 2,
+        "over": 0,
+        "skipped": [],
+        "lowest": 144,
+        "highest": 228,
+        "asBuilt": 228,
+        "order": true,
+        "pass": false
+      }
+    },
+    {
+      "variant": "16 inch",
+      "state": "unfolded flat",
+      "material": "cardboard",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 228,
+      "under": true,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "cardboard"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 266.6,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "length",
+            "want": 406,
+            "got": 406,
+            "pass": true,
+            "part": "the lid, across"
+          },
+          {
+            "name": "width",
+            "want": 406,
+            "got": 406,
+            "pass": true,
+            "part": "the floor less three boards (recipe step 1)"
+          },
+          {
+            "name": "height",
+            "want": 51,
+            "got": 51,
+            "pass": true,
+            "part": "the back wall, on the sheet"
+          },
+          {
+            "name": "board",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "the sheet's thickness"
+          },
+          {
+            "name": "flat sheet",
+            "info": "634.0 × 1023.8 × 3.0 mm"
+          },
+          {
+            "name": "lid print across",
+            "want": 243.6,
+            "got": 243.61,
+            "pass": true,
+            "part": "from the texture, across the lid"
+          },
+          {
+            "name": "lid print from front",
+            "want": 143.14999999999998,
+            "got": 143.14,
+            "pass": true,
+            "part": "from the texture, the lid's front edge to the band"
+          },
+          {
+            "name": "lid print deep",
+            "want": 122.69999999999999,
+            "got": 122.72,
+            "pass": true,
+            "part": "from the texture, front to back"
+          },
+          {
+            "name": "thumb notch width",
+            "want": 51,
+            "got": 51,
+            "pass": true,
+            "part": "the notch's cut edge, across"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "floor 12",
+        "front outer 38",
+        "front outer cut edges 4",
+        "front outer notch 12",
+        "front inner 36",
+        "front inner cut edges 6",
+        "front inner notch 12",
+        "back wall 8",
+        "back wall cut edges 4",
+        "lid 12",
+        "tuck flap 6",
+        "tuck flap cut edges 6",
+        "side flap left 6",
+        "side flap left cut edges 6",
+        "side flap right 6",
+        "side flap right cut edges 6",
+        "side outer left 8",
+        "side outer left cut edges 4",
+        "side inner left 6",
+        "side inner left cut edges 6",
+        "side outer right 8",
+        "side outer right cut edges 4",
+        "side inner right 6",
+        "side inner right cut edges 6",
+        "lid print 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges",
+          "thumb notch",
+          "lid print"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a folded sheet"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 1,
+            "what": "the thumb notch moves into the texture, printed dark on the front wall",
+            "triangles": 144,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 37,
+            "markers": [
+              "lid print on body",
+              "thumb notch on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 228,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "lid print on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 0,
+        "under": 2,
+        "over": 0,
+        "skipped": [],
+        "lowest": 144,
+        "highest": 228,
+        "asBuilt": 228,
+        "order": true,
+        "pass": false
+      }
+    },
+    {
+      "variant": "18 inch",
+      "state": "shut",
+      "material": "cardboard",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 136,
+      "under": true,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "cardboard"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 233,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "length",
+            "want": 457,
+            "got": 457,
+            "pass": true,
+            "part": "inside, between the side walls"
+          },
+          {
+            "name": "width",
+            "want": 457,
+            "got": 457,
+            "pass": true,
+            "part": "inside, back wall to front wall"
+          },
+          {
+            "name": "height",
+            "want": 51,
+            "got": 51,
+            "pass": true,
+            "part": "inside, floor to lid"
+          },
+          {
+            "name": "board",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "the floor"
+          },
+          {
+            "name": "outside length",
+            "want": 469,
+            "got": 469,
+            "pass": true
+          },
+          {
+            "name": "outside width",
+            "want": 466,
+            "got": 466,
+            "pass": true
+          },
+          {
+            "name": "outside height",
+            "want": 57,
+            "got": 57,
+            "pass": true
+          },
+          {
+            "name": "lid print across",
+            "want": 274.2,
+            "got": 274.21,
+            "pass": true,
+            "part": "from the texture, across the lid"
+          },
+          {
+            "name": "lid print from front",
+            "want": 161,
+            "got": 160.99,
+            "pass": true,
+            "part": "from the texture, the lid's front edge to the band"
+          },
+          {
+            "name": "lid print deep",
+            "want": 138,
+            "got": 138.01,
+            "pass": true,
+            "part": "from the texture, front to back"
+          },
+          {
+            "name": "thumb notch width",
+            "want": 51,
+            "got": 51,
+            "pass": true,
+            "part": "the notch's cut edge, across"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "floor 10",
+        "front outer 22",
+        "front outer cut edges 4",
+        "front outer notch 12",
+        "front inner 4",
+        "front inner cut edges 6",
+        "front inner notch 12",
+        "back wall 6",
+        "back wall cut edges 4",
+        "lid 10",
+        "tuck flap 4",
+        "tuck flap cut edges 6",
+        "side outer left 6",
+        "side outer left cut edges 4",
+        "side inner left 2",
+        "side inner left cut edges 6",
+        "side outer right 6",
+        "side outer right cut edges 4",
+        "side inner right 2",
+        "side inner right cut edges 6",
+        "lid print 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges",
+          "thumb notch",
+          "lid print"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a folded sheet"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 1,
+            "what": "the thumb notch moves into the texture, printed dark on the front wall",
+            "triangles": 94,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 6,
+            "markers": [
+              "lid print on body",
+              "thumb notch on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 136,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "lid print on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 0,
+        "under": 2,
+        "over": 0,
+        "skipped": [],
+        "lowest": 94,
+        "highest": 136,
+        "asBuilt": 136,
+        "order": true,
+        "pass": false
+      }
+    },
+    {
+      "variant": "18 inch",
+      "state": "lid open at lid angle",
+      "material": "cardboard",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 228,
+      "under": true,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "cardboard"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": -39.939
+      },
+      "front": {
+        "x": 0,
+        "z": 233,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "length",
+            "want": 457,
+            "got": 457,
+            "pass": true,
+            "part": "inside, between the side walls"
+          },
+          {
+            "name": "width",
+            "want": 457,
+            "got": 457,
+            "pass": true,
+            "part": "inside, back wall to front wall"
+          },
+          {
+            "name": "height",
+            "want": 51,
+            "got": 51,
+            "pass": true,
+            "part": "inside, the back wall's height"
+          },
+          {
+            "name": "board",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "the floor"
+          },
+          {
+            "name": "lid angle",
+            "want": 100,
+            "got": 100,
+            "pass": true,
+            "part": "the lid, degrees from shut"
+          },
+          {
+            "name": "lid print across",
+            "want": 274.2,
+            "got": 274.21,
+            "pass": true,
+            "part": "from the texture, across the lid"
+          },
+          {
+            "name": "lid print from front",
+            "want": 161,
+            "got": 160.99,
+            "pass": true,
+            "part": "from the texture, the lid's front edge to the band"
+          },
+          {
+            "name": "lid print deep",
+            "want": 138,
+            "got": 138.01,
+            "pass": true,
+            "part": "from the texture, front to back"
+          },
+          {
+            "name": "thumb notch width",
+            "want": 51,
+            "got": 51,
+            "pass": true,
+            "part": "the notch's cut edge, across"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "floor 12",
+        "front outer 38",
+        "front outer cut edges 4",
+        "front outer notch 12",
+        "front inner 36",
+        "front inner cut edges 6",
+        "front inner notch 12",
+        "back wall 8",
+        "back wall cut edges 4",
+        "lid 12",
+        "tuck flap 6",
+        "tuck flap cut edges 6",
+        "side flap left 6",
+        "side flap left cut edges 6",
+        "side flap right 6",
+        "side flap right cut edges 6",
+        "side outer left 8",
+        "side outer left cut edges 4",
+        "side inner left 6",
+        "side inner left cut edges 6",
+        "side outer right 8",
+        "side outer right cut edges 4",
+        "side inner right 6",
+        "side inner right cut edges 6",
+        "lid print 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges",
+          "thumb notch",
+          "lid print"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a folded sheet"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 1,
+            "what": "the thumb notch moves into the texture, printed dark on the front wall",
+            "triangles": 144,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 31,
+            "markers": [
+              "lid print on body",
+              "thumb notch on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 228,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "lid print on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 0,
+        "under": 2,
+        "over": 0,
+        "skipped": [],
+        "lowest": 144,
+        "highest": 228,
+        "asBuilt": 228,
+        "order": true,
+        "pass": false
+      }
+    },
+    {
+      "variant": "18 inch",
+      "state": "unfolded flat",
+      "material": "cardboard",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 228,
+      "under": true,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "cardboard"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 292.1,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "length",
+            "want": 457,
+            "got": 457,
+            "pass": true,
+            "part": "the lid, across"
+          },
+          {
+            "name": "width",
+            "want": 457,
+            "got": 457,
+            "pass": true,
+            "part": "the floor less three boards (recipe step 1)"
+          },
+          {
+            "name": "height",
+            "want": 51,
+            "got": 51,
+            "pass": true,
+            "part": "the back wall, on the sheet"
+          },
+          {
+            "name": "board",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "the sheet's thickness"
+          },
+          {
+            "name": "flat sheet",
+            "info": "685.0 × 1125.8 × 3.0 mm"
+          },
+          {
+            "name": "lid print across",
+            "want": 274.2,
+            "got": 274.21,
+            "pass": true,
+            "part": "from the texture, across the lid"
+          },
+          {
+            "name": "lid print from front",
+            "want": 161,
+            "got": 160.99,
+            "pass": true,
+            "part": "from the texture, the lid's front edge to the band"
+          },
+          {
+            "name": "lid print deep",
+            "want": 138,
+            "got": 138.01,
+            "pass": true,
+            "part": "from the texture, front to back"
+          },
+          {
+            "name": "thumb notch width",
+            "want": 51,
+            "got": 51,
+            "pass": true,
+            "part": "the notch's cut edge, across"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "floor 12",
+        "front outer 38",
+        "front outer cut edges 4",
+        "front outer notch 12",
+        "front inner 36",
+        "front inner cut edges 6",
+        "front inner notch 12",
+        "back wall 8",
+        "back wall cut edges 4",
+        "lid 12",
+        "tuck flap 6",
+        "tuck flap cut edges 6",
+        "side flap left 6",
+        "side flap left cut edges 6",
+        "side flap right 6",
+        "side flap right cut edges 6",
+        "side outer left 8",
+        "side outer left cut edges 4",
+        "side inner left 6",
+        "side inner left cut edges 6",
+        "side outer right 8",
+        "side outer right cut edges 4",
+        "side inner right 6",
+        "side inner right cut edges 6",
+        "lid print 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges",
+          "thumb notch",
+          "lid print"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a folded sheet"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 1,
+            "what": "the thumb notch moves into the texture, printed dark on the front wall",
+            "triangles": 144,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 31,
+            "markers": [
+              "lid print on body",
+              "thumb notch on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 228,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "lid print on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 0,
+        "under": 2,
+        "over": 0,
+        "skipped": [],
+        "lowest": 144,
+        "highest": 228,
+        "asBuilt": 228,
+        "order": true,
+        "pass": false
+      }
+    },
+    {
+      "variant": "17 by 12 inch",
+      "state": "shut",
+      "material": "cardboard",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 136,
+      "under": true,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "cardboard"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 155.7,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "length",
+            "want": 432,
+            "got": 432,
+            "pass": true,
+            "part": "inside, between the side walls"
+          },
+          {
+            "name": "width",
+            "want": 302.4,
+            "got": 302.4,
+            "pass": true,
+            "part": "inside, back wall to front wall"
+          },
+          {
+            "name": "height",
+            "want": 51,
+            "got": 51,
+            "pass": true,
+            "part": "inside, floor to lid"
+          },
+          {
+            "name": "board",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "the floor"
+          },
+          {
+            "name": "outside length",
+            "want": 444,
+            "got": 444,
+            "pass": true
+          },
+          {
+            "name": "outside width",
+            "want": 311.4,
+            "got": 311.4,
+            "pass": true
+          },
+          {
+            "name": "outside height",
+            "want": 57,
+            "got": 57,
+            "pass": true
+          },
+          {
+            "name": "lid print across",
+            "want": 259.2,
+            "got": 259.21,
+            "pass": true,
+            "part": "from the texture, across the lid"
+          },
+          {
+            "name": "lid print from front",
+            "want": 106.88999999999999,
+            "got": 106.88,
+            "pass": true,
+            "part": "from the texture, the lid's front edge to the band"
+          },
+          {
+            "name": "lid print deep",
+            "want": 91.61999999999999,
+            "got": 91.63,
+            "pass": true,
+            "part": "from the texture, front to back"
+          },
+          {
+            "name": "thumb notch width",
+            "want": 51,
+            "got": 51,
+            "pass": true,
+            "part": "the notch's cut edge, across"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "floor 10",
+        "front outer 22",
+        "front outer cut edges 4",
+        "front outer notch 12",
+        "front inner 4",
+        "front inner cut edges 6",
+        "front inner notch 12",
+        "back wall 6",
+        "back wall cut edges 4",
+        "lid 10",
+        "tuck flap 4",
+        "tuck flap cut edges 6",
+        "side outer left 6",
+        "side outer left cut edges 4",
+        "side inner left 2",
+        "side inner left cut edges 6",
+        "side outer right 6",
+        "side outer right cut edges 4",
+        "side inner right 2",
+        "side inner right cut edges 6",
+        "lid print 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges",
+          "thumb notch",
+          "lid print"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a folded sheet"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 1,
+            "what": "the thumb notch moves into the texture, printed dark on the front wall",
+            "triangles": 94,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 7,
+            "markers": [
+              "lid print on body",
+              "thumb notch on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 136,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "lid print on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 0,
+        "under": 2,
+        "over": 0,
+        "skipped": [],
+        "lowest": 94,
+        "highest": 136,
+        "asBuilt": 136,
+        "order": true,
+        "pass": false
+      }
+    },
+    {
+      "variant": "17 by 12 inch",
+      "state": "lid open at lid angle",
+      "material": "cardboard",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 228,
+      "under": true,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "cardboard"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": -26.516
+      },
+      "front": {
+        "x": 0,
+        "z": 155.7,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "length",
+            "want": 432,
+            "got": 432,
+            "pass": true,
+            "part": "inside, between the side walls"
+          },
+          {
+            "name": "width",
+            "want": 302.4,
+            "got": 302.4,
+            "pass": true,
+            "part": "inside, back wall to front wall"
+          },
+          {
+            "name": "height",
+            "want": 51,
+            "got": 51,
+            "pass": true,
+            "part": "inside, the back wall's height"
+          },
+          {
+            "name": "board",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "the floor"
+          },
+          {
+            "name": "lid angle",
+            "want": 100,
+            "got": 100,
+            "pass": true,
+            "part": "the lid, degrees from shut"
+          },
+          {
+            "name": "lid print across",
+            "want": 259.2,
+            "got": 259.21,
+            "pass": true,
+            "part": "from the texture, across the lid"
+          },
+          {
+            "name": "lid print from front",
+            "want": 106.88999999999999,
+            "got": 106.88,
+            "pass": true,
+            "part": "from the texture, the lid's front edge to the band"
+          },
+          {
+            "name": "lid print deep",
+            "want": 91.61999999999999,
+            "got": 91.63,
+            "pass": true,
+            "part": "from the texture, front to back"
+          },
+          {
+            "name": "thumb notch width",
+            "want": 51,
+            "got": 51,
+            "pass": true,
+            "part": "the notch's cut edge, across"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "floor 12",
+        "front outer 38",
+        "front outer cut edges 4",
+        "front outer notch 12",
+        "front inner 36",
+        "front inner cut edges 6",
+        "front inner notch 12",
+        "back wall 8",
+        "back wall cut edges 4",
+        "lid 12",
+        "tuck flap 6",
+        "tuck flap cut edges 6",
+        "side flap left 6",
+        "side flap left cut edges 6",
+        "side flap right 6",
+        "side flap right cut edges 6",
+        "side outer left 8",
+        "side outer left cut edges 4",
+        "side inner left 6",
+        "side inner left cut edges 6",
+        "side outer right 8",
+        "side outer right cut edges 4",
+        "side inner right 6",
+        "side inner right cut edges 6",
+        "lid print 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges",
+          "thumb notch",
+          "lid print"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a folded sheet"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 1,
+            "what": "the thumb notch moves into the texture, printed dark on the front wall",
+            "triangles": 144,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 30,
+            "markers": [
+              "lid print on body",
+              "thumb notch on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 228,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "lid print on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 0,
+        "under": 2,
+        "over": 0,
+        "skipped": [],
+        "lowest": 144,
+        "highest": 228,
+        "asBuilt": 228,
+        "order": true,
+        "pass": false
+      }
+    },
+    {
+      "variant": "17 by 12 inch",
+      "state": "unfolded flat",
+      "material": "cardboard",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 1500,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 228,
+      "under": true,
+      "trianglesPass": true,
+      "texture": 1024,
+      "texturePass": true,
+      "materials": 1,
+      "materialNames": [
+        "cardboard"
+      ],
+      "pivot": {
+        "minY": 0,
+        "centerX": 0,
+        "centerZ": 0
+      },
+      "front": {
+        "x": 0,
+        "z": 214.8,
+        "pass": true
+      },
+      "sizes": {
+        "rows": [
+          {
+            "name": "length",
+            "want": 432,
+            "got": 432,
+            "pass": true,
+            "part": "the lid, across"
+          },
+          {
+            "name": "width",
+            "want": 302.4,
+            "got": 302.4,
+            "pass": true,
+            "part": "the floor less three boards (recipe step 1)"
+          },
+          {
+            "name": "height",
+            "want": 51,
+            "got": 51,
+            "pass": true,
+            "part": "the back wall, on the sheet"
+          },
+          {
+            "name": "board",
+            "want": 3,
+            "got": 3,
+            "pass": true,
+            "part": "the sheet's thickness"
+          },
+          {
+            "name": "flat sheet",
+            "info": "660.0 × 816.6 × 3.0 mm"
+          },
+          {
+            "name": "lid print across",
+            "want": 259.2,
+            "got": 259.21,
+            "pass": true,
+            "part": "from the texture, across the lid"
+          },
+          {
+            "name": "lid print from front",
+            "want": 106.88999999999999,
+            "got": 106.88,
+            "pass": true,
+            "part": "from the texture, the lid's front edge to the band"
+          },
+          {
+            "name": "lid print deep",
+            "want": 91.61999999999999,
+            "got": 91.63,
+            "pass": true,
+            "part": "from the texture, front to back"
+          },
+          {
+            "name": "thumb notch width",
+            "want": 51,
+            "got": 51,
+            "pass": true,
+            "part": "the notch's cut edge, across"
+          }
+        ],
+        "notMeasured": []
+      },
+      "named": [],
+      "parts": [
+        "floor 12",
+        "front outer 38",
+        "front outer cut edges 4",
+        "front outer notch 12",
+        "front inner 36",
+        "front inner cut edges 6",
+        "front inner notch 12",
+        "back wall 8",
+        "back wall cut edges 4",
+        "lid 12",
+        "tuck flap 6",
+        "tuck flap cut edges 6",
+        "side flap left 6",
+        "side flap left cut edges 6",
+        "side flap right 6",
+        "side flap right cut edges 6",
+        "side outer left 8",
+        "side outer left cut edges 4",
+        "side inner left 6",
+        "side inner left cut edges 6",
+        "side outer right 8",
+        "side outer right cut edges 4",
+        "side inner right 6",
+        "side inner right cut edges 6",
+        "lid print 0"
+      ],
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges",
+          "thumb notch",
+          "lid print"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "outline": {
+        "pass": null,
+        "note": "the rule names no points for a folded sheet"
+      },
+      "steps": {
+        "steps": [
+          {
+            "step": -1,
+            "skip": [],
+            "rule": 1,
+            "what": "the thumb notch moves into the texture, printed dark on the front wall",
+            "triangles": 144,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 30,
+            "markers": [
+              "lid print on body",
+              "thumb notch on body"
+            ],
+            "markersOn": true
+          },
+          {
+            "step": 0,
+            "skip": [],
+            "rule": null,
+            "what": "as built",
+            "triangles": 228,
+            "inRange": false,
+            "under": true,
+            "over": false,
+            "changes": true,
+            "partsKept": true,
+            "sizesKept": true,
+            "newTexels": 0,
+            "markers": [
+              "lid print on body"
+            ],
+            "markersOn": true
+          }
+        ],
+        "range": [
+          300,
+          1500
+        ],
+        "inRange": 0,
+        "under": 2,
+        "over": 0,
+        "skipped": [],
+        "lowest": 144,
+        "highest": 228,
+        "asBuilt": 228,
+        "order": true,
+        "pass": false
+      }
+    }
+  ],
+  "damaged": [
+    {
+      "damage": "flattened",
+      "variant": "14 inch",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 408,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges",
+          "thumb notch",
+          "lid print"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 9082,
+        "onlyWhole": 0,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "flattened",
+      "variant": "10 inch",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 600,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 408,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges",
+          "thumb notch",
+          "lid print"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 7933,
+        "onlyWhole": 0,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "flattened",
+      "variant": "12 inch",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 408,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges",
+          "thumb notch",
+          "lid print"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 8549,
+        "onlyWhole": 0,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "flattened",
+      "variant": "16 inch",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 408,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges",
+          "thumb notch",
+          "lid print"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 9519,
+        "onlyWhole": 0,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "flattened",
+      "variant": "18 inch",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 408,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges",
+          "thumb notch",
+          "lid print"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 9902,
+        "onlyWhole": 0,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "flattened",
+      "variant": "17 by 12 inch",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 408,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges",
+          "thumb notch",
+          "lid print"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 7335,
+        "onlyWhole": 0,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "torn",
+      "variant": "14 inch",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 258,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges",
+          "thumb notch"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 5817,
+        "onlyWhole": 3265,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 150
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "torn",
+      "variant": "10 inch",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 600,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 258,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges",
+          "thumb notch"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 5303,
+        "onlyWhole": 2630,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 150
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "torn",
+      "variant": "12 inch",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 258,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges",
+          "thumb notch"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 5561,
+        "onlyWhole": 2988,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 150
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "torn",
+      "variant": "16 inch",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 258,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges",
+          "thumb notch"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 6015,
+        "onlyWhole": 3504,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 150
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "torn",
+      "variant": "18 inch",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 258,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges",
+          "thumb notch"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 6155,
+        "onlyWhole": 3747,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 150
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "torn",
+      "variant": "17 by 12 inch",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 258,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges",
+          "thumb notch"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 4752,
+        "onlyWhole": 2583,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 150
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "sagged",
+      "variant": "14 inch",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 532,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges",
+          "thumb notch",
+          "lid print"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 3836,
+        "onlyWhole": 5246,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "sagged",
+      "variant": "10 inch",
+      "budget": {
+        "class": "small",
+        "glass": 1,
+        "lo": 100,
+        "hi": 600,
+        "texture": 512,
+        "judgedAt": 0.6
+      },
+      "triangles": 532,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges",
+          "thumb notch",
+          "lid print"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 3213,
+        "onlyWhole": 4720,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "sagged",
+      "variant": "12 inch",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 532,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges",
+          "thumb notch",
+          "lid print"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 3537,
+        "onlyWhole": 5012,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "sagged",
+      "variant": "16 inch",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 532,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges",
+          "thumb notch",
+          "lid print"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 4081,
+        "onlyWhole": 5438,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "sagged",
+      "variant": "18 inch",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 532,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges",
+          "thumb notch",
+          "lid print"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 4319,
+        "onlyWhole": 5583,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    },
+    {
+      "damage": "sagged",
+      "variant": "17 by 12 inch",
+      "budget": {
+        "class": "medium",
+        "glass": 1,
+        "lo": 300,
+        "hi": 3000,
+        "texture": 1024,
+        "judgedAt": 2
+      },
+      "triangles": 532,
+      "trianglesPass": true,
+      "namedParts": {
+        "parts": [
+          "body",
+          "corrugated edges",
+          "thumb notch",
+          "lid print"
+        ],
+        "unknown": [],
+        "linkedOnly": [],
+        "unnamed": [],
+        "pass": true
+      },
+      "layout": {
+        "both": 3192,
+        "onlyWhole": 4143,
+        "onlyDamaged": 0,
+        "inBrokenSpot": 0
+      },
+      "layoutPass": true
+    }
+  ],
+  "ranges": {
+    "tested": 32,
+    "broken": 0,
+    "examples": []
+  },
+  "views": {
+    "sheet": {
+      "models": 18
+    },
+    "sheetDamaged": {
+      "models": 6
+    },
+    "ends": {
+      "models": 10
+    },
+    "near": {
+      "pixelsTall": 133.9,
+      "distance": 2,
+      "judgedAt": 2
+    },
+    "far": {
+      "pixelsTall": 26.6,
+      "distance": 10,
+      "judgedAt": 2
+    }
+  },
+  "errors": []
+}

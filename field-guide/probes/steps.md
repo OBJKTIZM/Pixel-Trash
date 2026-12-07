@@ -204,3 +204,26 @@ The shopping cart's open rim and new gate cost about 140 fewer triangles, so it 
 1. **Four pieces to two is still a big jump on a large fridge:** 896 to 416, under 500.
 2. **A large fridge can't go up.** It is built at four pieces, the top stage, and has no round parts, so 916 is its most against a 3,000 top.
 3. **Three pieces isn't a stage.** The recipe builds a round of 10 mm or more in a quarter of 12, three pieces, which falls between rule 5's four and two (range and early fridge).
+
+## The first wave (2026-12-07)
+
+The first probes of four new specs, all draft 0.2 and not yet committed: the pizza box, car tire, wood pallet and office chair. Each has its own report. The tools didn't change.
+
+| Probe | Down | As built | Up |
+|---|---|---|---|
+| Car tire (every variant) | 336, 448, 560, 672 | **864** | 1056, 1248 |
+| Wood pallet, GMA | 266 *under* | **276** *under* | 332, 752 |
+| Wood pallet, EUR | 238 *under* | **244** *under* | 292 *under*, 592 |
+| Pizza box, 14 inch shut | 94 *under* | **136** *under* | none |
+| Office chair, task chair | 1034, 1146, 1290, 1338 | **1374** | 1534 *skipped*, 1550 *skipped*, 1634 *skipped*, 1386 |
+
+New in the ladders:
+- **The tire is built at 24 sides,** past the medium class's 16, by the spec's exception. Going down it steps 24, 20, 16, 12; going up only smoother curves are left.
+- **The boards recipe has its own steps** (bottom faces, a bevel, splinters). They have no number in the builder notes' list, so the probe marks them "boards 9".
+- **The chair's cushions** borrow the panel box's rounds: three pieces as built, two, then one bevel. They stop there, because the cushion round is a size the mesh must keep.
+
+**What this round found for the rule:**
+1. **A cut can't move into the texture.** The pizza box's only step is rule 1: print the thumb notch. Printing fills the notch's hole, which uses new texels, so the box fails the steps check 0 of 18. Either a cut that shapes the outline stays modeled, or the layout keeps its area.
+2. **Boards splinters are a big step:** +420 triangles on the GMA, against +56 for the bevel.
+3. **A chair near the top can go up only with its smallest step.** Three of the chair's four up steps pass 1,500 and are skipped; only the knob to 12 sides fits.
+4. **Loop arms with a metal base pass 1,500** on the executive and task chair (1,508 to 1,524). The runner builds each pick on one variant only, so the check doesn't see it.
