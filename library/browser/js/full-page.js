@@ -2,7 +2,7 @@
 // gallery's objects as a small gallery of their own, so you can jump to any of them without leaving.
 // Middle: the picture, as big as it gets. Right: the versions, the shape and the export, one tab at a time.
 // Esc, the ✕ or the browser's back go back to the peek, with the gallery where you left it.
-import { groups, objectById, escapeHtml, editorLink } from './catalog.js';
+import { groups, objectById, escapeHtml, nameHtml, editorLink } from './catalog.js';
 import { state, el, searching } from './state.js';
 import { reducedMotion, SLIDE } from './util.js';
 import { specOf, versionText, changedCount, specMarkdown } from './specs.js';
@@ -219,7 +219,7 @@ export function renderFull() {
   page.querySelector('.tabs').innerHTML = tabsHtml(object);
 
   const name = escapeHtml(object.name);
-  part('full-title').innerHTML = `<div><h1 class="object-name" data-close title="${name}">${name}</h1></div>`;
+  part('full-title').innerHTML = `<div><h1 class="object-name" data-close title="${name}">${nameHtml(object)}</h1></div>`;
   fitName(document.querySelector('#full-title .object-name'));
 
   part('full-view').innerHTML = `<div class="viewport">${pictureHtml()}</div>`;

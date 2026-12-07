@@ -25,7 +25,7 @@ const ICONS = {
 const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
 const keep = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
 
-let tiles = TILES.includes(read(TILES_KEY)) ? read(TILES_KEY) : 'Medium';
+let tiles = TILES.includes(read(TILES_KEY)) ? read(TILES_KEY) : 'Small';   // Small until a choice is kept (the owner, 2026-12-07)
 const nextTiles = () => TILES[(TILES.indexOf(tiles) + 1) % TILES.length];
 
 const corner = el.pageSettings;

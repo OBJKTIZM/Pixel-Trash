@@ -6,6 +6,12 @@ import { loadExperiment } from './experiments.js';
 
 export const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
 export const capitalize = s => (s ? s[0].toUpperCase() + s.slice(1) : s);
+// An object's name as HTML for a title. An experiment's model ends in its level, "(one shot)", which is set
+// quieter: thin and dim (the .level span in app.css).
+export const nameHtml = object => {
+  const [, plain = object.name, level = ''] = /^(.*?)( \([^)]*\))?$/.exec(object.name);
+  return escapeHtml(plain) + (object.experiment && level ? `<span class="level">${escapeHtml(level)}</span>` : escapeHtml(level));
+};
 export const escapeHtml = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 // Other names people search by. A sample, for objects with no spec yet: a spec brings its own list.

@@ -8,7 +8,8 @@ import { fileName } from './experiments.js';
 
 const LEVEL_WORDS = {
   bare: 'Built from one paragraph and nothing else: no card, no spec, no rules.',
-  card: 'The owner\'s Trailer Park Simulator piece, built from a short card of 60 to 100 words and the pack\'s shared rules.',
+  card: 'The owner\'s Trailer Park Simulator piece, built in one shot from a short card of 60 to 100 words and the pack\'s shared rules.',
+  full: 'The probe\'s model, built from the library\'s full spec, at its first variant and state, whole.',
 };
 const RATING_WORDS = { charm: 'Charm', reads: 'Reads as the object' };
 
@@ -23,7 +24,7 @@ export function aboutHtml(object) {
     ['Size', wide ? `${wide} × ${tall} × ${deep} mm` : '—'],
     ['Textures', textures],
     ['Parts', `${result.meshes ?? '—'} ${result.meshes === 1 ? 'mesh' : 'meshes'} · ${result.draws ?? '—'} ${result.draws === 1 ? 'draw' : 'draws'}`],
-    ['Made from', made.level === 'card' ? escapeHtml(result.from || 'the pack') : 'the bare prompt'],
+    ['Made from', made.level === 'bare' ? 'the bare prompt' : escapeHtml(result.from || (made.level === 'card' ? 'the pack' : 'the probes'))],
   ];
   const rated = Object.entries(made.rating).filter(([, value]) => typeof value === 'number');
   const rating = rated.length

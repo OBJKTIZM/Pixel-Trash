@@ -5,7 +5,7 @@
 // texture and the export, as on the full page. The sliders on the picture open and fold that area. Everything else is on the full page, which the name
 // or the plus at the far right opens; the plus turns into its ✕. Its width, and the lower area's height,
 // can be dragged (js/panels.js).
-import { escapeHtml, objectById } from './catalog.js';
+import { escapeHtml, objectById, nameHtml } from './catalog.js';
 import { state, el, searching } from './state.js';
 import { mod, glide, reducedMotion, SLIDE } from './util.js';
 import { AXES, specOf, damageGone } from './specs.js';
@@ -86,7 +86,8 @@ let lastStep = 0;
 function stepPeek() {
   const object = state.object;
   const name = peek.querySelector('.peek-top .object-name');
-  name.textContent = name.title = object.name;
+  name.innerHTML = nameHtml(object);
+  name.title = object.name;
   fitName(name);
   showPeekModel();
   peek.scrollTop = 0;
@@ -154,7 +155,7 @@ export function stepObject(by) {
 function peekHtml(object) {
   const name = escapeHtml(object.name);
   return `<div class="peek-card">
-    <div class="title-row peek-top"><div><h2 class="object-name" data-open-full title="${name}">${name}</h2></div><button class="icon-button open-full" data-open-full aria-label="Open the full page" title="Open">${ICON_OPEN}</button></div>
+    <div class="title-row peek-top"><button class="icon-button close-peek" data-close aria-label="Close, back to the gallery" title="Close">${ICON_CLOSE}</button><div><h2 class="object-name" data-open-full title="${name}">${nameHtml(object)}</h2></div><button class="icon-button open-full" data-open-full aria-label="Open the full page" title="Open">${ICON_OPEN}</button></div>
     <div class="peek-picture">${pictureHtml({ lowerTools: true })}</div>
     <div class="peek-lower">
       <div class="lower-views" role="tablist" aria-label="Under the picture">${lowerViewsOf(object).map(([key, title]) =>

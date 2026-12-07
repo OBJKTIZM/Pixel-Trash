@@ -6,7 +6,7 @@
 <title>Pixel Trash library</title>
 <!-- Day or night and the pictures' size, as last chosen (js/page-settings.js), set before the page draws so it doesn't flash.
      Before the stylesheets: a script after them would wait for the fonts to load -->
-<script>try { const root = document.documentElement; root.dataset.theme = localStorage.getItem('pixel-trash-theme') || ''; root.dataset.tiles = (localStorage.getItem('pixel-trash-tiles') || 'medium').toLowerCase(); if (!root.dataset.theme) delete root.dataset.theme; } catch {}</script>
+<script>try { const root = document.documentElement; root.dataset.theme = localStorage.getItem('pixel-trash-theme') || ''; root.dataset.tiles = (localStorage.getItem('pixel-trash-tiles') || 'small').toLowerCase(); if (!root.dataset.theme) delete root.dataset.theme; } catch {}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
 <link rel="stylesheet" href="app.css">
 </head>
