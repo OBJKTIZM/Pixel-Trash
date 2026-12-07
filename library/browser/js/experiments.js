@@ -1,8 +1,12 @@
 // The spec-weight experiment's models, shown as objects of their own (2026-12-07, the owner's ask): for each
-// object the experiment built, a bare-prompt model, a one-shot model (the pack's card) and a built-to-spec model (the probes'), beside the library's own version
-// with its full spec. Read-only, from experiments/spec-weight/, which serve.mjs serves; from a plain server
-// there is nothing to read, and nothing shows. Nothing is copied here, so a rerun of the experiment's
-// shoot.mjs shows on the next reload.
+// object the experiment built, a bare-prompt model, a one-shot model (the pack's card) and a built-to-spec
+// model (the probes'), beside the library's own version with its full spec. Read-only, from
+// experiments/spec-weight/: serve.mjs serves it locally, and the Pages workflow copies the files this reads
+// (README, "Experiment models"). Where they aren't, nothing shows.
+//
+// What it reads: results/<level>.json and sheets/ratings.json here; the models themselves only when a tile
+// comes near the screen or the object is opened (js/models.js): bare/<object>/model.js, models/card/<object>.glb,
+// or the probe's build.js.
 //
 // - loadExperiment(): the experiment's data, or null: {levels: [{key, name, short, objects: [...]}]}.
 // - modelOnlySpec(object): what stands in for a spec on these objects. They have no variants, damage or
@@ -31,13 +35,17 @@ export async function loadExperiment() {
         slug: fileName(each),
         result: results[key][each],
         rating: ratings?.models?.[`${each}|${key}`] || {},
-        url: `${ROOT}models/${key}/${fileName(each)}.glb`,
+        // Where the model comes from (js/models.js): the builder's code, the experiment's file, or the probe
+        ...(key === 'bare' ? { code: `${ROOT}bare/${fileName(each)}/model.js` }
+          : key === 'card' ? { url: `${ROOT}models/card/${fileName(each)}.glb` }
+          : { probe: String(results[key][each].from || '').replace(/^probes\//, '') || fileName(each) }),
       })),
     })),
   };
 }
 
-// An object made here carries `experiment`: {level, name, short, name of the object, slug, result, rating, url}.
+// An object made here carries `experiment`: {level, levelName, short, name (the object's), slug, result, rating}, and
+// code (bare), url (one shot) or probe (built to spec).
 export const modelOnlySpec = object => ({
   modelOnly: true,
   isTemplate: false,

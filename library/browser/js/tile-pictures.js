@@ -5,6 +5,12 @@
 // - A version tile shows the version it would pick: the open version, with that one choice changed.
 // - A gallery tile, in the main gallery, the search results or the full page's small gallery, shows the
 //   object's first version.
+//
+// A still made on the fly waits until its tile is within half a screen of being seen, and they are made two at a
+// time, so the page never builds every model at once: on a phone the experiment's 42 alone would take
+// seconds and fetch megabytes (README, "Experiment models"). Each still is made once per page load and kept,
+// for every tile that shows the same thing (the viewer keeps them by model; the experiment's, whose models
+// never change, are also kept here by object, so a tile drawn again needn't wait for the screen).
 import { state } from './state.js';
 import { objectById } from './catalog.js';
 import { modelFor, withViewer } from './models.js';
@@ -12,6 +18,7 @@ import { savedThumbnail } from './thumbnails.js';
 
 const FIRST = { variant: 0, damage: 0, look: 0 };
 const latest = new WeakMap();   // tile → its last request, so an old one can't land after a new one
+const made = new Map();         // key → the still being made or made (a promise of its address, or null)
 
 // Gives every tile in this part of the page its picture.
 export function pictureTiles(within) {
@@ -29,10 +36,7 @@ async function paint(where, object, version, saved = false) {
   const mine = {};
   latest.set(where, mine);
   let picture = saved ? await savedThumbnail(object) : null;
-  if (!picture) {
-    const model = await modelFor(object, version);
-    picture = model.source ? await withViewer(viewer => viewer.stillOf(model.source)) : null;
-  }
+  if (!picture) picture = await stillOf(where, object, version, mine);
   if (latest.get(where) !== mine) return;
   let still = where.querySelector(':scope > .still');
   if (!picture) {
@@ -44,4 +48,98 @@ async function paint(where, object, version, saved = false) {
     where.prepend(still);
   }
   if (still.getAttribute('src') !== picture) still.src = picture;
+}
+
+// The still for a tile, made once its tile is near the screen. Null when the tile has gone or been asked for
+// something else first, or there is no model. An experiment's object, whose model never changes, keeps its
+// still here, so a tile drawn again shows it at once; a library object's model can change for the same version
+// (a tint chosen), so it is asked for again, and the viewer answers at once with a still it has made.
+const SKIPPED = Symbol('skipped');
+async function stillOf(where, object, version, mine) {
+  const kept = object.experiment ? object.id : null;
+  for (;;) {
+    if (kept && made.has(kept)) {
+      const picture = await made.get(kept);
+      if (picture !== SKIPPED) return done(where, mine, picture);
+    }
+    await nearScreen(where);
+    if (latest.get(where) !== mine || !where.isConnected) return done(where, mine, null);
+    if (kept && made.has(kept)) continue;
+    const turn = inTurn(async () => {
+      if (!near.has(where)) return SKIPPED;   // scrolled away while it waited its turn: made when it comes back
+      const model = await modelFor(object, version);
+      return model.source ? withViewer(viewer => viewer.stillOf(model.source)) : null;
+    });
+    if (kept) {
+      made.set(kept, turn);
+      turn.then(picture => { if (picture === SKIPPED && made.get(kept) === turn) made.delete(kept); });
+    }
+    const picture = await turn;
+    if (picture !== SKIPPED) return done(where, mine, picture);
+  }
+}
+function done(where, mine, picture) {
+  if (latest.get(where) !== mine) return null;   // a newer request has the tile, and its watching
+  unwatch(where);
+  return picture;
+}
+
+// ---- Near the screen: within half a screen of the part of the page that scrolls it (the gallery, the results, the
+// small gallery), above or below.
+const near = new WeakSet();
+const waiting = new Map();      // tile → what to call once it is near
+const watchers = new Map();     // the box that scrolls → its IntersectionObserver
+const watching = new Map();     // tile → its watcher
+
+function scrollerOf(element) {
+  for (let box = element.parentElement; box && box !== document.body; box = box.parentElement) {
+    if (/(auto|scroll)/.test(getComputedStyle(box).overflowY + getComputedStyle(box).overflowX)) return box;
+  }
+  return null;
+}
+
+function nearScreen(where) {
+  if (near.has(where)) return Promise.resolve();
+  return new Promise(done => {
+    waiting.set(where, done);
+    if (watching.has(where)) return;
+    const root = scrollerOf(where);
+    if (!watchers.has(root)) {
+      watchers.set(root, new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
+        if (!isIntersecting) return near.delete(target);
+        near.add(target);
+        waiting.get(target)?.();
+        waiting.delete(target);
+      }), { root, rootMargin: '50% 50%' }));
+    }
+    watching.set(where, watchers.get(root));
+    watchers.get(root).observe(where);
+  });
+}
+
+function unwatch(where) {
+  watching.get(where)?.unobserve(where);
+  watching.delete(where);
+  near.delete(where);
+}
+
+// ---- Two at a time, with a breath between, so the page keeps scrolling while models are built.
+const AT_ONCE = 2;
+let busy = 0;
+const queue = [];
+function inTurn(work) {
+  return new Promise(done => {
+    queue.push(() => Promise.resolve().then(work).catch(() => null).then(result => {
+      done(result);
+      busy--;
+      setTimeout(next, 0);
+    }));
+    next();
+  });
+}
+function next() {
+  while (busy < AT_ONCE && queue.length) {
+    busy++;
+    queue.shift()();
+  }
 }

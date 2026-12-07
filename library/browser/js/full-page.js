@@ -373,12 +373,19 @@ document.addEventListener('pick-part', ({ detail }) => {
 // ---- Export: the model, as one .glb file with its setting inside (js/export.js, the same as the picture's
 // export icon); then the spec, to copy or download for a generator.
 
+// What an experiment's export is, by level (js/export.js)
+const EXPERIMENT_EXPORT = {
+  bare: 'Built here from the builder\'s code, as the picture shows it: its parts, materials and texture. Inside, which model it is; nothing here can be changed.',
+  card: 'The experiment\'s own file, as it was made: its parts, material and texture. It has no setting to put inside, since nothing here can be changed.',
+  full: 'The probe\'s model, built here as the library\'s own are, at the variant and state the experiment used, whole. Inside, which model it is.',
+};
+
 export function exportHtml(object, spec) {
   if (spec.modelOnly) {
     const { result } = object.experiment;
     return `<div class="export"><dl class="facts"><dt>Format</dt><dd>GLB <small class="faint">glTF binary</small></dd><dt>Triangles</dt><dd>${result.triangles}</dd><dt>File</dt><dd class="export-name">${escapeHtml(exportName(object))}</dd></dl>
       <button class="primary-button" data-export-model>Export model</button>
-      <p class="note export-note">The experiment's own file, as it was made: its parts, material and texture. It has no setting to put inside, since nothing here can be changed.</p></div>`;
+      <p class="note export-note">${EXPERIMENT_EXPORT[object.experiment.level] || ''}</p></div>`;
   }
   const changed = changedCount(object);
   const triangles = spec.triangleRange ? `${spec.triangleRange[0]} to ${spec.triangleRange[2]}` : null;

@@ -38,7 +38,7 @@ function codeOf(changes) {
 
 // The file's name, for the open object at the version chosen: beer-bottle_longneck-12-oz_sealed_snapped.glb
 export function exportName(object = state.object, version = state.version) {
-  if (object.experiment) return words(object.id) + '.glb';   // the experiment's own file
+  if (object.experiment) return words(object.id) + '.glb';   // the experiment's object: one model, one name
   const [variant, damage, look] = versionNames(specOf(object), version);
   const parts = [words(object.id), words(variant)];
   if (version.state) parts.push(words(version.state));
@@ -71,18 +71,35 @@ async function settingFor(object, version) {
   };
 }
 
+// What goes in an experiment's model (js/experiments.js), built here from code: which model it is, as the
+// About panel tells it. Nothing in it can be changed, so there is no setting beyond that.
+function experimentSetting(object) {
+  const { experiment: made } = object, { result } = made;
+  return {
+    library: 'Pixel Trash',
+    experiment: 'spec-weight',
+    level: made.levelName,
+    object: made.name,
+    name: object.name,
+    from: made.level === 'bare' ? `bare/${made.slug}/model.js` : result.from ?? null,
+    ...(made.level === 'full' ? { variant: result.variant ?? null, state: result.state ?? null, damage: 'Whole' } : {}),
+  };
+}
+
 // Exports the model the picture shows. Resolves to the file's name, or a reason there is none.
 export async function exportModel() {
   const object = state.object, version = { ...state.version };
   const viewer = loadedViewer();
-  if (!object || (!object.experiment && !viewer?.canExport())) return { problem: 'No model to export' };
+  const file = object?.experiment?.level === 'card';   // a one-shot model is the experiment's own file, as it is
+  if (!object || (!file && !viewer?.canExport())) return { problem: 'No model to export' };
   const name = exportName(object, version);
-  if (object.experiment) {   // no setting to put inside: the file as it is
+  if (file) {
     const link = Object.assign(document.createElement('a'), { href: new URL(object.experiment.url, document.baseURI).href, download: name });
     link.click();
     return { name };
   }
-  const glb = await viewer.glbOf(await settingFor(object, version), words(object.id));
+  const setting = object.experiment ? experimentSetting(object) : await settingFor(object, version);
+  const glb = await viewer.glbOf(setting, words(object.id));
   const link = document.createElement('a');
   link.href = URL.createObjectURL(new Blob([glb], { type: 'model/gltf-binary' }));
   link.download = name;

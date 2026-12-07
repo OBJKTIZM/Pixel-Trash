@@ -250,13 +250,27 @@ export async function modelFor(object, version = state.version, shape = null) {
   return { missing: fromProbe?.missing || (tests ? 'No test model for this version' : 'No picture yet') };
 }
 
-// An experiment's model (js/experiments.js): its own file, as the experiment made it
-function experimentModel({ experiment }) {
-  const { result } = experiment, [wide, tall, deep] = result.sizeMm || [];
-  return {
-    source: experiment.url,
-    notes: [`${experiment.levelName} model, from the spec-weight experiment`, ...(wide ? [`${result.triangles} triangles · ${wide} × ${tall} × ${deep} mm`] : [])],
-  };
+// An experiment's model (js/experiments.js), each level its own way, so the site carries little (2026-12-07):
+// - Bare prompt: built here from the builder's own code, experiments/spec-weight/bare/<object>/model.js, whose
+//   make() returns the model, its texture drawn on a canvas. The code is loaded the first time it is needed.
+// - One shot: the experiment's file, models/card/<object>.glb (the pack's pieces have no code here).
+// - Built to spec: the probe's own model, built from its build.js as the library's objects are, at the variant
+//   and state the experiment used (results/full.json), whole.
+// Each is a "once" source (js/viewer.js): built for a still or the picture, and let go after, since a phone
+// can't keep 42 models and their textures.
+async function experimentModel({ experiment: made }) {
+  const { result } = made, [wide, tall, deep] = result.sizeMm || [];
+  const notes = [`${made.levelName} model, from the spec-weight experiment`, ...(wide ? [`${result.triangles} triangles · ${wide} × ${tall} × ${deep} mm`] : [])];
+  const key = `experiment:${made.level}:${made.slug}`;
+  if (made.level === 'bare') {
+    const code = new URL(made.code, document.baseURI).href;
+    return { source: { key, once: true, make: () => import(code).then(module => module.default()) }, notes };
+  }
+  if (made.level === 'card') return { source: { key, once: true, url: new URL(made.url, document.baseURI).href }, notes };
+  const probe = made.probe && await probeOf({ id: made.probe.replaceAll('-', '_') });
+  if (!probe) return { missing: 'The probe that built it isn’t here' };
+  const { variant, state } = result;
+  return { source: { key, once: true, make: () => probe.kit.build(probe.spec, { variant, state }).group }, notes: [...notes, `Variant: ${variant} · state: ${state}`] };
 }
 
 // The viewer (js/viewer.js), loaded the first time there is a model to show, since three.js is big.

@@ -79,6 +79,9 @@ function inkColors() {
 
 // Puts the canvas in this picture and shows a model there (or nothing, for none). The model is a file's url,
 // or one built here: {key, make}, where make() returns the model and key names it, so it is made only once.
+// A source with `once` is never kept: {key, once, make} or {key, once, url}, built or loaded for each use and
+// let go after it, for models seldom shown (the experiment's): one for a still is freed once drawn, one in the
+// picture once another takes its place.
 // "settings" can set the surface, the sizes, the grid, the turning and the view: {surface, sizes, grid, spin, view}.
 export function show(viewport, source, changed, settings = {}) {
   if (!renderer) setUp();
@@ -114,16 +117,21 @@ export function show(viewport, source, changed, settings = {}) {
   });
 }
 
-// A model's scene, loaded from its file or built, once. A "fresh" one, built for a slider's step, is not kept.
+// A model's scene, loaded from its file or built, once. A "fresh" one, built for a slider's step, and a "once"
+// one are not kept.
+const fromFile = url => new Promise((done, fail) => loader.load(url, gltf => done(gltf.scene), undefined, fail));
 function load(source) {
   if (!renderer) setUp();
   if (source.fresh) return Promise.resolve().then(source.make);
+  if (source.once) {
+    return Promise.resolve().then(() => (source.url ? fromFile(source.url) : source.make())).catch(problem => {
+      console.warn('The model could not be shown:', source.key, problem);
+      throw problem;
+    });
+  }
   const key = typeof source === 'string' ? source : source.key;
   if (!loads.has(key)) {
-    loads.set(key, (typeof source === 'string'
-      ? new Promise((done, fail) => loader.load(source, gltf => done(gltf.scene), undefined, fail))
-      : Promise.resolve().then(source.make)
-    ).catch(problem => {
+    loads.set(key, (typeof source === 'string' ? fromFile(source) : Promise.resolve().then(source.make)).catch(problem => {
       console.warn('The model could not be shown:', key, problem);
       loads.delete(key);   // tried again next time
       throw problem;
@@ -132,16 +140,17 @@ function load(source) {
   return loads.get(key);
 }
 
-// A fresh model is let go of once another takes its place: its geometry, materials and texture are freed.
+// A fresh or once model is let go of once another takes its place: its geometry, materials and textures are freed.
 function letGo(old) {
-  if (!old?.fresh) return;
+  if (!old?.fresh && !old?.once) return;
   shadows.get(old.object)?.texture.dispose();
+  shadows.delete(old.object);
   old.object.traverse(part => {
     part.geometry?.dispose();
     for (const material of [part.material, part.userData.material].flat()) {
-      if (SHARED.has(material)) continue;
-      material?.map?.dispose();
-      material?.dispose();
+      if (!material || SHARED.has(material)) continue;
+      TEXTURE_SLOTS.forEach(slot => material[slot]?.dispose());
+      material.dispose();
     }
   });
 }
@@ -182,7 +191,7 @@ function place(key, loaded, source = {}) {
   const box = new THREE.Box3().setFromObject(loaded);
   // While a point is dragged (js/outline.js) the camera holds still, so the point stays under the pointer
   const frame = source.frame && model?.frame === source.frame ? (holding ? model.frameBox.clone() : model.frameBox.clone().union(box)) : box;
-  model = { key, object: loaded, fresh: !!source.fresh, frame: source.frame, frameBox: frame, meshes, box, triangles: Math.round(triangles), closure: Math.round(closure), lineup: !!source.lineup };
+  model = { key, object: loaded, fresh: !!source.fresh, once: !!source.once, frame: source.frame, frameBox: frame, meshes, box, triangles: Math.round(triangles), closure: Math.round(closure), lineup: !!source.lineup };
   lit = { pointed: null, chosen: lit.chosen, shownOn: lit.shownOn, marks: [] };   // root.clear() took the old marks; the chosen part stays, by name
   lightPart();
   drawNames();
@@ -959,7 +968,13 @@ const STILL_SIZE = 512;     // px: sharp on a Large tile (about 260 px wide) on 
 
 export function stillOf(source, type = 'image/png') {
   const key = (typeof source === 'string' ? source : source.key) + ' ' + type;
-  if (!stills.has(key)) stills.set(key, load(source).then(loaded => drawStill(loaded, type), () => null));
+  if (!stills.has(key)) {
+    stills.set(key, load(source).then(loaded => {
+      const picture = drawStill(loaded, type);
+      if (source.once) letGo({ object: loaded, once: true });   // built for this picture alone
+      return picture;
+    }, () => null));
+  }
   return stills.get(key);
 }
 
