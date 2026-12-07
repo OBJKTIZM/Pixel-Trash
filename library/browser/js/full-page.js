@@ -15,7 +15,7 @@ import { tileFor } from './gallery.js';
 import { matchedObjects, fitQuery } from './results.js';
 import { openObject, onObjectClick, versionsHtml, fitName, ICON_CLOSE, showPeekModel } from './object.js';
 import { loadedViewer } from './models.js';
-import { pictureHtml, infoHtml, showPicture, nameVersion } from './picture.js';
+import { pictureHtml, showPicture } from './picture.js';
 import { pictureTiles } from './tile-pictures.js';
 import { writeAddress, enterFullStep } from './route.js';
 
@@ -131,7 +131,7 @@ function fly(peekAt, opening, done) {
   const ground = getComputedStyle(page).backgroundColor;
   const fade = (part, keyframes, delay, duration) => moves.push(part.animate(keyframes, { delay, duration, easing: 'ease-out', fill: 'both' }));
   fade(page, { backgroundColor: way(['transparent', ground]) }, opening ? 0 : 150, opening ? 130 : 250);
-  for (const part of page.querySelectorAll((opening ? '' : '.small-gallery, .full-panel, ') + '.tabs, .viewport > *, .full-lower')) {
+  for (const part of page.querySelectorAll((opening ? '' : '.small-gallery, .full-panel, ') + '.tabs, .viewport > *')) {
     fade(part, { opacity: way([0, 1]) }, opening ? 200 : 0, opening ? 220 : 110);
   }
   if (opening) {
@@ -216,8 +216,7 @@ export function renderFull() {
   part('full-title').innerHTML = `<div><h1 class="object-name" data-close title="${name}">${name}</h1></div>`;
   fitName(document.querySelector('#full-title .object-name'));
 
-  part('full-view').innerHTML = `<div class="viewport">${pictureHtml()}</div>
-    <div class="full-lower"><div class="info-below">${infoHtml()}</div></div>`;
+  part('full-view').innerHTML = `<div class="viewport">${pictureHtml()}</div>`;
   addColumnHandles();   // their pills sit on the picture, drawn afresh here
   showFullPicture();
 
@@ -250,16 +249,14 @@ export function renderFull() {
   renderTab();
 }
 
-// The picture, with its info under it
+// The picture, with its tools and info on it
 function showFullPicture() {
-  showPicture(page.querySelector('.viewport'), page.querySelector('.full-lower .info-below'));
+  showPicture(page.querySelector('.viewport'));
 }
 
 // The side columns' widths can be dragged, on the edges they share with the picture: the small gallery from
 // 160 to 420 px, the right panel from 280 to 640 px (and never past a third or so of the window, in app.css).
 // A double-click puts a column back to its first width. Both are kept for the next visit.
-// The info under the picture sizes too, from its pill on the picture's bottom edge, and folds away when
-// dragged right down; the info icon opens and closes it. It starts folded, so the picture is as big as it gets.
 function addColumnHandles() {
   const column = (name, variable, measure) => ({
     name,
@@ -271,25 +268,7 @@ function addColumnHandles() {
   const picture = page.querySelector('.viewport');
   addHandle(picture, { ...column('full-left', '--full-left', () => part('small-gallery').offsetWidth), edge: 'right', at: 'left', min: 160, max: 420 });
   addHandle(picture, { ...column('full-right', '--full-right', () => page.querySelector('.full-panel').offsetWidth), edge: 'left', at: 'right', min: 280, max: 640 });
-  const lower = page.querySelector('.full-lower');
-  lowerHandle = addHandle(picture, {
-    name: 'full-lower', edge: 'top', at: 'bottom',
-    measure: () => lower.offsetHeight,
-    apply: px => (px == null ? page.style.removeProperty('--full-lower') : page.style.setProperty('--full-lower', px + 'px')),
-    min: 140, max: () => part('full-view').clientHeight - 300,
-    fold: { first: true, set: folded => {
-      page.classList.toggle('lower-folded', folded);
-      const info = picture.querySelector('[data-info]');
-      info.classList.toggle('on', !folded);
-      info.setAttribute('aria-pressed', !folded);
-      info.title = folded ? 'Info' : 'Close the info';
-    } },
-  });
 }
-let lowerHandle = null;
-document.addEventListener('info-below', () => {
-  if (state.fullOpen) lowerHandle?.fold?.(!page.classList.contains('lower-folded'));
-});
 
 // The small gallery fades at the top once it has been scrolled from where it started. The fade is shallow:
 // enough to soften the cut edge under the search, not to dim the first name or row.
@@ -361,8 +340,7 @@ let redrawing = false;
 document.addEventListener('shape-changed', ({ detail }) => {
   if (!state.fullOpen) return;
   if (detail.version) {
-    // A preset was chosen, or the sizes went back to standard: the version's name, the picture and the panel
-    nameVersion();
+    // A preset was chosen, or the sizes went back to standard: the picture and the panel
     showFullPicture();
     renderTab();
     return;
@@ -495,12 +473,3 @@ document.addEventListener('toggle', e => {
   if (e.target.matches?.('.spec-preview')) previewOpen = e.target.open;
 }, true);
 
-// Pointing at a version's picture names that version on the big picture, for a moment.
-function nameHovered(e) {
-  if (!state.object) return;
-  const tile = e.target.closest('[data-axis]');
-  const pointedAt = tile && e.type === 'pointerover' ? { ...state.version, [tile.dataset.axis]: +tile.dataset.choice } : state.version;
-  nameVersion(pointedAt);
-}
-page.addEventListener('pointerover', nameHovered);
-page.addEventListener('pointerout', nameHovered);

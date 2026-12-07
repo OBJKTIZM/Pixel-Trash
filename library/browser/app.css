@@ -778,7 +778,7 @@ a {
   padding-bottom: 24px;
 }
 
-.peek.lower-folded :is(.lower-pane, .info-below, .lower-views),
+.peek.lower-folded :is(.lower-pane, .lower-views),
 .peek [data-lower-pane][hidden] {
   display: none;
 }
@@ -1159,25 +1159,8 @@ a {
   color: var(--faint);
 }
 
-/* Under the full page's picture, the info: sized by the pill on the picture's bottom edge, folded at first,
-   and opened and closed by the info icon. Folded, the picture runs down to the foot. */
-.full-lower {
-  flex: none;
-  display: flex;
-  flex-direction: column;
-  height: var(--full-lower, min(240px, 34%));
-  min-height: 0;
-  margin-top: var(--split);
-}
-
-.full-page.lower-folded .full-lower {
-  height: 0;
-  margin-top: 0;
-  overflow: hidden;
-}
-
-/* The picture, in the peek and on the full page (js/picture.js): how you look at it in the top right (the
-   surface, the sizes and the views), what you're looking at in the bottom right (the version, and the triangles). The 3D canvas fills it. */
+/* The picture, in the peek and on the full page (js/picture.js): the tools in three corners and the info in
+   the fourth (the owner's pick from the mock-ups, 2026-12-06). The 3D canvas fills it. */
 .viewer-canvas {
   position: absolute;
   inset: 0;
@@ -1200,116 +1183,115 @@ a {
 
 .viewport:not(.has-model) .viewer-canvas,
 .peek-picture:not(.has-model) .viewer-canvas,
-.viewport:not(.has-model) .picture-tools,
-.peek-picture:not(.has-model) .picture-tools,
+.viewport:not(.has-model) :is(.picture-tools, .picture-info),
+.peek-picture:not(.has-model) :is(.picture-tools, .picture-info),
 .full-page.in-flight .size-label {
   visibility: hidden;
 }
 
-/* The info icon, in the bottom left corner (the owner's asking, 2026-12-05) */
+/* The info, in the bottom left corner: its icon, or, while it is on, the model's numbers in its place. A small
+   stack, a row each, the number first in ink and its name quiet; triangles over the class's range are bold and
+   say "over". No ground and no lines: a soft halo of the picture's own gray keeps it clear of a model behind
+   it. A click on the numbers hides them and brings the icon back. */
 .picture-info {
   position: absolute;
   left: 10px;
   bottom: 10px;
   display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   pointer-events: none;
 }
 
-/* Under the picture, in the peek and on the full page: the info, in three groups (the version, the model's
-   numbers, where it comes from), each a heading over rows of a name and its value, in as many columns as
-   fit. Quiet: the names in the light gray, a note after a value in the fainter one. */
-.info-below {
-  flex: 1;
-  min-height: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-  align-content: start;
-  gap: 18px 32px;
-  overflow-y: auto;
-  scrollbar-width: thin;
-}
-
-.info-below section[hidden] {
+.picture-info:not(.showing) .info-stack,
+.picture-info.showing [data-info] {
   display: none;
 }
 
-.info-below h4 {
-  margin: 0 0 6px;
-  font: 600 var(--small-size) Inter, sans-serif;
-  color: var(--ink);
-}
-
-.info-rows {
+.info-stack {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 3px 14px;
-  margin: 0;
+  grid-template-columns: auto auto;
+  gap: 1px 7px;
+  margin: 0 0 4px 8px;
   font-size: var(--small-size);
-  line-height: 1.4;
+  line-height: 1.45;
+  cursor: pointer;
+  pointer-events: auto;
+  text-shadow: 0 0 3px var(--soft), 0 0 6px var(--soft), 0 0 10px var(--soft);
 }
 
-.info-rows dt {
-  color: var(--mute);
+.info-stack:empty {
+  display: none;
 }
 
-.info-rows dd {
+.info-stack div {
+  display: contents;
+}
+
+.info-stack dd {
   margin: 0;
   text-align: right;
   font-variant-numeric: tabular-nums;
+  color: var(--ink);
 }
 
-.info-rows dd small {
+.info-stack dd b {
+  font-weight: 600;
+}
+
+.info-stack dt {
+  color: var(--mute);
+}
+
+.info-stack dt small {
+  margin-left: 4px;
   font-size: var(--small-size);
   color: var(--faint);
 }
 
-.info-rows dd b {
-  font-weight: 600;
-}
-
-.picture-note {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  font-size: var(--small-size);
-  line-height: 1.4;
-  color: var(--mute);
-}
-
-/* The tools: a column of icons in the top right corner. The surface and the view each step on with a click. */
+/* The tools, in three corners. Top left the surface; top right the view with the sizes, outline and
+   all versions in a column under it; bottom right turning by itself, with the peek's sliders beside it. */
 .picture-tools {
   position: absolute;
-  top: 10px;
-  right: 10px;
   display: flex;
-  flex-direction: column;
-  gap: 14px;   /* between the two groups: how it looks, and what is shown with it */
-}
-
-.tool-group {
-  display: flex;
-  flex-direction: column;
   gap: 4px;
 }
 
-/* Pointing at the surface opens the four as a row to its left, on a soft ground, the one shown lit */
+.picture-tools.at-top-left {
+  top: 10px;
+  left: 10px;
+}
+
+.picture-tools.at-top-right {
+  top: 10px;
+  right: 10px;
+  flex-direction: column;
+}
+
+.picture-tools.at-bottom-right {
+  bottom: 10px;
+  right: 10px;
+}
+
+/* Pointing at the surface opens the four in a column under it, on a soft ground, the one shown lit */
 .surface-pick {
   position: relative;
 }
 
 .surface-row {
   position: absolute;
-  top: 0;
-  right: 100%;
+  top: 100%;
+  left: 0;
   display: flex;
+  flex-direction: column;
   gap: 2px;
-  padding: 0 2px;
+  padding: 2px 0;
   border-radius: 10px;
   background: color-mix(in srgb, var(--soft) 92%, transparent);
   backdrop-filter: blur(8px);
   opacity: 0;
   visibility: hidden;
-  transform: translateX(6px);
+  transform: translateY(-6px);
   transition: opacity .15s, transform .15s var(--ease), visibility 0s .15s;
 }
 
@@ -1339,14 +1321,10 @@ a {
   color: var(--ink);
 }
 
-/* Export on the picture: off on the lineup (one version at a time), and lit for a moment once the file is made */
+/* The outline: off on the lineup (one version at a time) */
 .icon-tool:disabled {
   opacity: .35;
   cursor: default;
-}
-
-.icon-tool.done {
-  color: var(--ink);
 }
 
 .icon-tool svg {

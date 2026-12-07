@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Picture tools mock-ups</title>
+<!-- Mock-ups only, not the app: where the picture's icons and its info could go, in the peek and on the full
+     page, by day and by night. The stills are the app's own pictures of the paint can with its tools hidden
+     (stills/); everything on top of them is drawn here, with the app's icons and colors. 2026-12-06. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #fff; --ink: #111; --mute: #5e5e5e; --faint: #8a8a8a; --soft: #f4f4f4; --pick: #eaeaea; --lit: #dcdcdc;
+  --head: 'Inter Tight', Inter, system-ui, sans-serif;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0a0a0a; --ink: #f5f5f5; --mute: #999; --faint: #666; --soft: #171717; --pick: #262626; --lit: #303030;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 Inter, system-ui, sans-serif; }
+button { font: inherit; color: inherit; }
+
+/* ---------- The page around the mock-ups ---------- */
+.page { max-width: 1680px; margin: 0 auto; padding: 28px 24px 80px; }
+.top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 32px; margin-bottom: 8px; }
+h1 { margin: 0; font: 600 clamp(26px, 3vw, 38px)/1.15 var(--head); letter-spacing: -.025em; }
+.switches { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-left: auto; }
+.switch { display: flex; gap: 14px; align-items: baseline; }
+.switch span { color: var(--faint); font-size: 12px; }
+.switch button { padding: 0; border: 0; background: none; cursor: pointer; color: var(--faint); transition: color .15s; }
+.switch button:hover { color: var(--mute); }
+.switch button[aria-pressed="true"] { color: var(--ink); }
+.lede { max-width: 78ch; margin: 6px 0 26px; color: var(--mute); }
+.lede b { color: var(--ink); font-weight: 500; }
+
+.options { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--card-min, 300px), 1fr)); gap: 40px 28px; }
+body[data-show="full"] .options { --card-min: 440px; }
+.option h2 { margin: 14px 0 2px; font: 600 16px/1.3 Inter, sans-serif; }
+.option h2 small { margin-left: 8px; font: 400 12px Inter, sans-serif; color: var(--mute); }
+.corners { margin: 6px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; font-size: 12px; line-height: 1.45; }
+.corners dt { color: var(--faint); white-space: nowrap; }
+.corners dd { margin: 0; color: var(--mute); }
+.why { margin: 10px 0 0; font-size: 12px; color: var(--mute); }
+.why li { margin-bottom: 3px; }
+.why ul { margin: 0; padding-left: 16px; }
+.pick { margin-top: 10px; padding: 0; border: 0; background: none; cursor: pointer; font-size: 12px; color: var(--faint); display: inline-flex; gap: 6px; align-items: center; }
+.pick:hover { color: var(--mute); }
+.pick::before { content: ''; width: 9px; height: 9px; border: 1.3px solid currentColor; border-radius: 50%; }
+.pick[aria-pressed="true"] { color: var(--ink); }
+.pick[aria-pressed="true"]::before { background: currentColor; }
+
+.notes { margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px 40px; max-width: 1200px; }
+.notes h3 { margin: 0 0 6px; font: 600 16px Inter, sans-serif; }
+.notes p, .notes li { margin: 0 0 6px; font-size: 13px; color: var(--mute); }
+.notes ul { margin: 0; padding-left: 16px; }
+.copy-row { margin-top: 36px; display: flex; gap: 16px; align-items: baseline; font-size: 12px; color: var(--faint); }
+.copy-row button { padding: 0; border: 0; background: none; cursor: pointer; font-size: 14px; color: var(--ink); }
+.copy-row button:hover { color: var(--mute); }
+.copy-row output { color: var(--mute); }
+
+/* ---------- A frame: one still of the app, at its own size, scaled to fit ---------- */
+.frame { position: relative; width: 100%; overflow: hidden; border-radius: 10px; cursor: zoom-in; background: var(--bg); }
+.frame-inner { position: relative; transform-origin: 0 0; background-size: 100% 100%; }
+.frame-inner[data-kind="peek"] { width: 567px; height: 900px; }
+.frame-inner[data-kind="full"] { width: 850px; height: 900px; }
+body[data-show="peek"] .frame[data-kind="full"], body[data-show="full"] .frame[data-kind="peek"] { display: none; }
+
+/* The words under the peek's picture, when they open its tools: a click target over the still's own words */
+.words-hit { position: absolute; border: 0; background: none; padding: 0; cursor: pointer; }
+
+/* ---------- On the picture: drawn as the app draws it (app.css .icon-tool) ---------- */
+.pic { position: absolute; pointer-events: none; }
+.corner { position: absolute; display: flex; gap: 8px; pointer-events: none; }
+.corner.tl { top: 10px; left: 10px; flex-direction: column; align-items: flex-start; }
+.corner.tr { top: 10px; right: 10px; flex-direction: column; align-items: flex-end; }
+.corner.bl { bottom: 10px; left: 10px; flex-direction: column-reverse; align-items: flex-start; }
+.corner.br { bottom: 10px; right: 10px; flex-direction: column-reverse; align-items: flex-end; }
+.tools { display: flex; gap: 4px; }
+.tools.row.left { flex-direction: row; }
+.tools.row.right { flex-direction: row-reverse; }
+.tools.col.top { flex-direction: column; }
+.tools.col.bottom { flex-direction: column-reverse; }
+
+.icon-tool { position: relative; display: grid; place-items: center; width: 34px; height: 34px; border: 0; background: none; padding: 0; cursor: pointer; color: var(--mute); pointer-events: auto; }
+.icon-tool:hover, .icon-tool.on { color: var(--ink); }
+.icon-tool svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+.icon-tool .fill { fill: currentColor; stroke: none; }
+
+/* Pointing at the surface opens the four, toward the middle of the picture, on a soft ground */
+.surface-pick { position: relative; pointer-events: auto; }
+.surface-row { position: absolute; display: flex; gap: 2px; padding: 2px; border-radius: 10px; background: color-mix(in srgb, var(--soft) 92%, transparent); backdrop-filter: blur(8px); opacity: 0; visibility: hidden; transition: opacity .15s, visibility 0s .15s; z-index: 2; }
+.surface-pick:hover .surface-row { opacity: 1; visibility: visible; transition: opacity .18s .08s; }
+.surface-row.to-left { right: 100%; top: -2px; }
+.surface-row.to-right { left: 100%; top: -2px; }
+.surface-row.to-down { top: 100%; left: -2px; flex-direction: column; }
+.surface-row.to-up { bottom: 100%; left: -2px; flex-direction: column; }
+.tr .surface-row.to-down, .br .surface-row.to-up { left: auto; right: -2px; }
+
+/* The info: the model's numbers, a small stack by the info icon, on the picture itself. Numbers first, in ink;
+   their names quiet. No ground, no lines: a soft halo of the picture's own gray keeps them clear of the model. */
+.stack { display: grid; grid-template-columns: auto auto; gap: 1px 7px; margin: 0 8px; padding: 2px 0; font-size: 12px; line-height: 1.45; pointer-events: auto;
+  text-shadow: 0 0 3px var(--soft), 0 0 6px var(--soft), 0 0 10px var(--soft); transition: opacity .18s; }
+.stack[hidden] { display: none; }
+.stack { cursor: pointer; }
+/* While the numbers show, the ⓘ steps aside and the numbers take its corner; a click on them puts it back. In a
+   corner shared with other icons, the ⓘ keeps its place empty so they don't move. */
+.icon-tool[data-tool="info"].showing { display: none; }
+.tools:has(> :not([data-tool="info"])) > [data-tool="info"].showing { display: grid; visibility: hidden; }
+.stack dt { color: var(--mute); }
+.stack dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; color: var(--ink); }
+.stack dd b { font-weight: 600; }
+.stack dt small { margin-left: 4px; font-size: 12px; color: var(--faint); }
+.stack .row { display: contents; }
+.right-side .stack { grid-template-columns: auto auto; }
+
+/* The lightbox: one frame, as big as the window lets it be */
+.zoom { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(6px); cursor: zoom-out; }
+.zoom[hidden] { display: none; }
+.zoom .frame { cursor: default; box-shadow: 0 10px 40px rgb(0 0 0 / .18); }
+.zoom-note { position: fixed; bottom: 14px; left: 0; right: 0; text-align: center; font-size: 12px; color: var(--faint); pointer-events: none; }
+</style>
+</head>
+<body data-show="peek">
+<div class="page">
+  <div class="top">
+    <h1>The picture's tools and info</h1>
+    <div class="switches">
+      <div class="switch"><span>Show</span><button data-show="peek" aria-pressed="true">Peek</button><button data-show="full" aria-pressed="false">Full page</button></div>
+      <div class="switch"><span>Peek's tools open by</span><button data-tools="icon" aria-pressed="true">Sliders on the picture</button><button data-tools="words" aria-pressed="false">Words under the picture</button></div>
+      <div class="switch"><span>By</span><button data-theme="light" aria-pressed="true">Day</button><button data-theme="dark" aria-pressed="false">Night</button></div>
+    </div>
+  </div>
+  <p class="lede">Mock-ups only: stills of the app's paint can, with the icons and info drawn on top. Five ways to spread the icons over the picture's corners. In all of them the <b>ⓘ only shows the model's numbers</b>, a small stack on the picture (the ⓘ steps aside while it shows; click the numbers to hide them and bring the ⓘ back), and the peek's lower tools open by <b>their own control</b>. Point at a corner's icons to see their names; point at the surface icon to see its four. Click a picture to see it bigger.</p>
+
+  <div class="options" id="options"></div>
+
+  <div class="copy-row"><button id="copy">Copy picks</button><output id="picks">Nothing picked yet</output></div>
+
+  <div class="notes">
+    <div>
+      <h3>The info, now a stack</h3>
+      <ul>
+        <li>Only the model's numbers: triangles, vertices, parts, materials, texture. Numbers first, so they line up and read at a glance; the names quiet beside them.</li>
+        <li>Over the size class's budget, the number goes bold and says <i>over</i>. Pointing at a row says the rest (<i>100 to 300 for a small object</i>), so the stack stays short.</li>
+        <li>No ground, no lines: a soft halo in the picture's own gray keeps it clear of a model behind it.</li>
+        <li>On at first? I'd leave it off at first and keep the choice, like the grid. A beginner looks at the model first.</li>
+        <li>Version, measured size, size class, grid square and where the model comes from leave the info. The version is already in the Versions tab; the size shows with the Sizes icon. The grid square could come back as a word by the Grid icon on hover.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>The peek's lower tools</h3>
+      <ul>
+        <li><b>Words under the picture</b>: <i>Versions, Shape, Texture, Export</i> sit as one quiet line under the picture all the time. A click on a word opens the area at that view; a click on the lit word folds it. No new icon to learn, the words say what is there, and it is one click straight to the view you want. It costs about 45 px of picture height.</li>
+        <li><b>An icon on the picture</b>: two sliders, in a bottom corner, near the area it opens. The picture keeps its full height when folded, but it is one more icon on the picture and one more click to reach a view.</li>
+        <li>Either way the ⓘ no longer opens the area, and the area has no Info view any more. The pill on the picture's bottom edge still only sizes it.</li>
+        <li>On the full page there is nothing to add: the tabs are always open on the right.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="zoom" id="zoom" hidden><div id="zoom-slot"></div><div class="zoom-note">Click outside or press Esc to close</div></div>
+
+<script>
+// ---------- The app's icons (js/picture.js), copied unchanged, and one new one ----------
+const CUBE = 'M12 3L19.8 7.5V16.5L12 21L4.2 16.5V7.5Z M4.2 7.5L12 12L19.8 7.5M12 12V21';
+const CUBE_FACES = { Top: '12,3 19.8,7.5 12,12 4.2,7.5', Front: '4.2,7.5 12,12 12,21 4.2,16.5', Side: '12,12 19.8,7.5 19.8,16.5 12,21' };
+const icon = paths => `<svg viewBox="0 0 24 24" aria-hidden="true">${paths}</svg>`;
+const face = (points, strength) => `<polygon class="fill" points="${points}" fill-opacity="${strength}"/>`;
+const inset = (points, by) => {
+  const corners = points.split(' ').map(c => c.split(',').map(Number));
+  const [cx, cy] = [0, 1].map(a => corners.reduce((s, c) => s + c[a], 0) / corners.length);
+  return corners.map(([x, y]) => [cx + (x - cx) * by, cy + (y - cy) * by].map(n => n.toFixed(2)).join(',')).join(' ');
+};
+const ICONS = {
+  Textured: icon(['4.2,7.5 8.1,9.75 8.1,14.25 4.2,12', '8.1,14.25 12,16.5 12,21 8.1,18.75', '15.9,9.75 19.8,7.5 19.8,12 15.9,14.25', '12,16.5 15.9,14.25 15.9,18.75 12,21'].map(s => face(s, .9)).join('') + `<path d="${CUBE}"/>`),
+  Gray: icon(face(CUBE_FACES.Top, .9) + face(CUBE_FACES.Front, .55) + face(CUBE_FACES.Side, .3) + `<path d="${CUBE}"/>`),
+  Wire: icon(`<path d="${CUBE}"/>`),
+  Wireframe: icon(`<path d="${CUBE}"/><path d="M12 3V12M4.2 16.5L12 12L19.8 16.5" stroke-dasharray="1.4 1.6" stroke-opacity=".7"/>`),
+  Grid: icon('<path d="M12 9L19.8 13.5L12 18L4.2 13.5Z M6.8 15L14.6 10.5M9.4 16.5L17.2 12M6.8 12L14.6 16.5M9.4 10.5L17.2 15"/>'),
+  Spin: icon(`<g transform="translate(12 9.6) scale(.5) translate(-12 -12)"><path d="${CUBE}" vector-effect="non-scaling-stroke"/></g><path d="M5.2 13.6A8.5 3.6 0 1 0 18.8 13.6M18.8 13.6L18.9 11.2M18.8 13.6L16.6 13"/>`),
+  Sizes: icon('<path d="M12 13V4M12 13L4.2 17.5M12 13L19.8 17.5M10.6 4H13.4M3.5 16.3L4.9 18.7M20.5 16.3L19.1 18.7"/>'),
+  Export: icon(`<g transform="translate(12 8.4) scale(.6) translate(-12 -12)"><path d="${CUBE}" vector-effect="non-scaling-stroke"/></g><path d="M12 15.4V21M9.4 18.6L12 21.2L14.6 18.6"/>`),
+  All: icon([[7.6, 7.4], [16.4, 7.4], [7.6, 16.6], [16.4, 16.6]].map(([x, y]) => `<g transform="translate(${x} ${y}) scale(.42) translate(-12 -12)"><path d="${CUBE}" vector-effect="non-scaling-stroke"/></g>`).join('')),
+  Outline: icon('<path d="M12 3L19.8 7.5V16.5L12 21L4.2 16.5V7.5Z" stroke-opacity=".55"/>' + [[12, 3], [19.8, 7.5], [19.8, 16.5], [12, 21], [4.2, 16.5], [4.2, 7.5]].map(([x, y]) => `<circle class="fill" cx="${x}" cy="${y}" r="1.7"/>`).join('')),
+  Info: icon('<circle cx="12" cy="12" r="8.5"/><path d="M12 11V16.5"/><circle class="fill" cx="12" cy="7.8" r="1"/>'),
+  View: icon(`<g transform="translate(12 12) scale(1.16) translate(-12 -12)">${Object.values(CUBE_FACES).map(p => face(inset(p, .86), .35)).join('')}</g>`),
+  // New: the peek's lower tools, just two sliders (the model's versions, shape, texture, export)
+  Tools: icon('<path d="M4.5 8.5H19.5M4.5 15.5H19.5"/><circle class="fill" cx="9" cy="8.5" r="2.1"/><circle class="fill" cx="15" cy="15.5" r="2.1"/>'),
+};
+const NAMES = {
+  surface: 'Surface: Textured · click for Gray', view: 'View: turned by hand · click for Front', sizes: 'Sizes, in mm', grid: 'Grid',
+  outline: 'Outline: drag a point to change its sizes', spin: 'Turn by itself', all: 'All versions', export: 'Export this model as a .glb file',
+  info: 'Info: the model\'s numbers', tools: 'Versions, shape, texture and export',
+};
+const SURFACES = ['Textured', 'Gray', 'Wire', 'Wireframe'];
+
+// ---------- The four layouts. Each corner lists its icons from the corner outward ----------
+const OPTIONS = [
+  { key: 'E', name: 'Your refinements', note: 'new',
+    corners: {
+      tr: { dir: 'col', tools: ['view', 'sizes', 'grid', 'outline', 'all'], says: 'The view, then the rest under it, one column for now' },
+      br: { dir: 'row', tools: ['spin'], iconTools: true, says: 'Turn by itself; in the peek, the sliders beside it' },
+      bl: { dir: 'row', tools: ['info'], says: 'The info, its stack rising above it' },
+      tl: { dir: 'row', tools: ['surface'], says: 'The surface: pointing at it opens the four surfaces downward' },
+    },
+    why: ['Built from your picks: info bottom left with its numbers above, the view top right, turning bottom right, export gone for now.',
+      'The sliders sit beside turning, at the bottom, near the area they open. Say if you would rather have them in the column.',
+      'The surface has a corner of its own, its four surfaces opening down the left edge, so the column under the view is five icons.'] },
+  { key: 'A', name: 'By job', note: 'my first pick',
+    corners: {
+      tl: { dir: 'row', tools: ['surface', 'all'], says: 'What is shown: the surface, one version or all' },
+      tr: { dir: 'row', tools: ['view', 'spin'], says: 'The camera: the view, turning by itself' },
+      bl: { dir: 'row', tools: ['info', 'sizes', 'grid', 'outline'], says: 'Drawn over the model: the info, sizes, grid, outline' },
+      br: { dir: 'row', tools: [], iconTools: true, says: 'Empty now export is gone (as an icon, the peek\'s sliders)' },
+    },
+    why: ['Each corner does one job, so where a tool sits follows from what it does.',
+      'The camera stays top right, where the view icon is today and where 3D programs keep their view cube.',
+      'Everything drawn over the model sits with the info, which is drawn over it too: the numbers rise just above the switches.',
+      'Rows along the top and bottom edges leave the model\'s sides clear, which counts in the tall, narrow peek.'] },
+  { key: 'B', name: 'Numbers first',
+    corners: {
+      tl: { dir: 'row', tools: ['info'], says: 'The info, its stack hanging under it, read first like a game\'s stats' },
+      tr: { dir: 'col', tools: ['surface', 'sizes', 'grid', 'outline'], says: 'How it looks and what is drawn on it: today\'s column, shorter' },
+      br: { dir: 'row', tools: ['view', 'spin'], says: 'The camera' },
+      bl: { dir: 'row', tools: ['all'], iconTools: true, says: 'Beyond this one model: all versions' },
+    },
+    why: ['The numbers are the first thing read after the name, at top left.', 'The surface stays where it is today.', 'A column at the right takes room beside the model in the peek.'] },
+  { key: 'C', name: 'By kind of button',
+    corners: {
+      tl: { dir: 'row', tools: ['surface', 'view'], says: 'Steppers: each click goes on to the next surface or view' },
+      tr: { dir: 'row', tools: ['sizes', 'grid', 'outline', 'spin'], says: 'Switches: each one on or off' },
+      bl: { dir: 'row', tools: ['info'], says: 'The info, its stack above it' },
+      br: { dir: 'row', tools: ['all'], iconTools: true, says: 'Actions: show all versions' },
+    },
+    why: ['Tells you how a button behaves before you press it.', 'But a beginner thinks in what a tool is for, not how it clicks, so the camera and the surface share a corner and turning by itself lands among the switches.'] },
+  { key: 'D', name: 'Least change',
+    corners: {
+      tr: { dir: 'col', tools: ['surface', 'view'], says: 'Today\'s first group, in the same place' },
+      br: { dir: 'col', tools: ['sizes', 'grid', 'outline', 'spin'], says: 'Today\'s second group, moved down, read from the bottom' },
+      bl: { dir: 'row', tools: ['info'], says: 'The info, where it is today, its stack above it' },
+      tl: { dir: 'row', tools: ['all'], iconTools: true, says: 'All versions, out of the column' },
+    },
+    why: ['Nothing to relearn: the groups keep their order, only split.', 'The right edge is still crowded, and top left gets two tools that have little to do with each other.'] },
+];
+const CORNER_NAMES = { tl: 'Top left', tr: 'Top right', bl: 'Bottom left', br: 'Bottom right' };
+
+// ---------- Where the picture sits in each still (measured in the app, at 1440 × 900) ----------
+const PIC = {
+  full: { x: 29.19, y: 92.3, w: 792.02, h: 785.7 },
+  'peek-folded': { x: 14.05, y: 92.3, w: 524.95, h: 793.7 },
+  'peek-words': { x: 14.05, y: 92.3, w: 524.95, h: 745.7, words: { y: 852, h: 31 } },
+  'peek-open': { x: 14.05, y: 92.3, w: 524.95, h: 478.47, words: { y: 584.77, h: 31 } },
+};
+
+// ---------- The model's numbers: the paint can, Gallon, whole, as the app counts them ----------
+const STACK = [
+  { n: '<b>308</b>', name: 'triangles', extra: 'over', title: 'Triangles: 308, over the small class\'s 100 to 300' },
+  { n: '362', name: 'vertices', title: 'Vertices, as drawn' },
+  { n: '8', name: 'parts', title: 'Parts (meshes)' },
+  { n: '1', name: 'material', title: 'Materials' },
+  { n: '512', name: 'px texture', title: 'Texture: one, 512 × 512, the small class\'s size' },
+];
+
+let theme = 'light', show = 'peek', toolsBy = 'icon';
+const picks = new Set();
+
+function toolButton(tool, corner, dir) {
+  if (tool === 'surface') {
+    const toward = dir === 'row' ? (corner[0] === 't' ? 'down' : 'up') : (corner[1] === 'l' ? 'right' : 'left');
+    return `<div class="surface-pick"><button class="icon-tool on" title="${NAMES.surface}">${ICONS.Textured}</button>
+      <div class="surface-row to-${toward}">${SURFACES.map((s, i) => `<button class="icon-tool${i ? '' : ' on'}" title="${s}">${ICONS[s]}</button>`).join('')}</div></div>`;
+  }
+  const on = tool === 'grid' ? ' on' : tool === 'info' ? ' showing' : '';
+  return `<button class="icon-tool${on}" data-tool="${tool}" title="${NAMES[tool]}">${ICONS[tool[0].toUpperCase() + tool.slice(1)]}</button>`;
+}
+
+function stackHtml() {
+  return `<dl class="stack" title="Click to hide the info">${STACK.map(r => `<div class="row" title="${r.title}"><dd>${r.n}</dd><dt>${r.name}${r.extra ? `<small>${r.extra}</small>` : ''}</dt></div>`).join('')}</dl>`;
+}
+
+function pictureOverlay(option, kind, still) {
+  const p = PIC[still];
+  const corners = Object.entries(option.corners).map(([corner, c]) => {
+    let tools = [...c.tools];
+    if (kind === 'peek' && toolsBy === 'icon' && c.iconTools) tools = [...tools, 'tools'];
+    const side = corner[1] === 'l' ? 'left' : 'right', end = corner[0] === 't' ? 'top' : 'bottom';
+    const cls = c.dir === 'row' ? `row ${side}` : `col ${end}`;
+    const row = `<div class="tools ${cls}">${tools.map(t => toolButton(t, corner, c.dir)).join('')}</div>`;
+    return `<div class="corner ${corner}">${row}${tools.includes('info') ? stackHtml() : ''}</div>`;
+  }).join('');
+  return `<div class="pic" style="left:${p.x}px;top:${p.y}px;width:${p.w}px;height:${p.h}px">${corners}</div>`;
+}
+
+function stillFor(kind, open) {
+  if (kind === 'full') return 'full';
+  if (open) return 'peek-open';
+  return toolsBy === 'words' ? 'peek-words' : 'peek-folded';
+}
+
+function frameHtml(option, kind, open = false) {
+  const still = stillFor(kind, open);
+  const p = PIC[still];
+  const words = p.words && kind === 'peek' ? `<button class="words-hit" data-words style="left:${p.x}px;top:${p.words.y}px;width:${p.w}px;height:${p.words.h}px" title="${open ? 'Click to fold the tools away' : 'Versions · Shape · Texture · Export: a click opens the area at that view'}"></button>` : '';
+  return `<div class="frame" data-kind="${kind}" data-option="${option.key}" data-open="${open}">
+    <div class="frame-inner" data-kind="${kind}" style="background-image:url(stills/${still}-${theme === 'light' ? 'day' : 'night'}.webp)">
+      ${pictureOverlay(option, kind, still)}${words}
+    </div></div>`;
+}
+
+function render() {
+  document.getElementById('options').innerHTML = OPTIONS.map(o => `
+    <section class="option" data-option="${o.key}">
+      ${frameHtml(o, 'peek')}${frameHtml(o, 'full')}
+      <h2>${o.key} · ${o.name}${o.note ? `<small>${o.note}</small>` : ''}</h2>
+      <dl class="corners">${['tl', 'tr', 'bl', 'br'].map(c => `<dt>${CORNER_NAMES[c]}</dt><dd>${o.corners[c].says}</dd>`).join('')}</dl>
+      <div class="why"><ul>${o.why.map(w => `<li>${w}</li>`).join('')}</ul></div>
+      <button class="pick" data-pick="${o.key}" aria-pressed="${picks.has(o.key)}">Pick ${o.key}</button>
+    </section>`).join('');
+  fit();
+}
+
+// Each still keeps its own size and is scaled to its card
+function fit(root = document) {
+  root.querySelectorAll('.frame').forEach(frame => {
+    const inner = frame.firstElementChild;
+    const w = inner.offsetWidth, h = inner.offsetHeight;
+    const box = frame.closest('#zoom-slot') ? Math.min((innerWidth - 40) / w, (innerHeight - 70) / h) : frame.clientWidth / w;
+    inner.style.transform = `scale(${box})`;
+    frame.style.height = h * box + 'px';
+    if (frame.closest('#zoom-slot')) frame.style.width = w * box + 'px';
+  });
+}
+new ResizeObserver(() => fit()).observe(document.getElementById('options'));
+addEventListener('resize', () => fit(document.getElementById('zoom')));
+
+function updatePicks() {
+  const out = document.getElementById('picks');
+  out.textContent = picksText() || 'Nothing picked yet';
+}
+function picksText() {
+  if (!picks.size) return '';
+  const names = [...picks].sort().map(k => `${k} (${OPTIONS.find(o => o.key === k).name})`).join(', ');
+  return `Picture tools mock-ups, picks: corners ${names}; the peek's tools open by ${toolsBy === 'words' ? 'words under the picture' : 'an icon on the picture'}.`;
+}
+
+document.addEventListener('click', e => {
+  const t = e.target;
+  const sw = t.closest('.switch button');
+  if (sw) {
+    if (sw.dataset.show) { show = sw.dataset.show; document.body.dataset.show = show; }
+    if (sw.dataset.tools) toolsBy = sw.dataset.tools;
+    if (sw.dataset.theme) { theme = sw.dataset.theme; document.documentElement.dataset.theme = theme; }
+    sw.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === sw));
+    render(); updatePicks();
+    return;
+  }
+  const pick = t.closest('[data-pick]');
+  if (pick) { const k = pick.dataset.pick; picks.has(k) ? picks.delete(k) : picks.add(k); pick.setAttribute('aria-pressed', picks.has(k)); updatePicks(); return; }
+  if (t.closest('#copy')) {
+    const text = picksText() || 'Picture tools mock-ups: nothing picked yet.';
+    navigator.clipboard?.writeText(text).then(() => { document.getElementById('picks').textContent = 'Copied: ' + text; }, () => {});
+    return;
+  }
+  const frame = t.closest('.frame');
+  if (frame) {
+    const option = OPTIONS.find(o => o.key === frame.dataset.option), kind = frame.dataset.kind;
+    // The ⓘ shows or hides the stack
+    if (t.closest('[data-tool="info"]') || t.closest('.stack')) {
+      const showing = !!t.closest('[data-tool="info"]');
+      frame.querySelector('[data-tool="info"]').classList.toggle('showing', showing);
+      frame.querySelector('.stack').hidden = !showing;
+      return;
+    }
+    // The peek's tools: the words under the picture, or the icon, open and fold the area
+    if (t.closest('[data-words]') || t.closest('[data-tool="tools"]')) {
+      const open = frame.dataset.open !== 'true';
+      const fresh = document.createRange().createContextualFragment(frameHtml(option, kind, open)).firstElementChild;
+      if (open) fresh.querySelector('[data-tool="tools"]')?.classList.add('on');
+      frame.replaceWith(fresh);
+      fit(fresh.parentElement);
+      return;
+    }
+    // The other switches light, as they would
+    const sw2 = t.closest('[data-tool]');
+    if (sw2) { if (['sizes', 'grid', 'outline', 'spin', 'all'].includes(sw2.dataset.tool)) sw2.classList.toggle('on'); return; }
+    if (t.closest('.icon-tool, .surface-pick, .stack')) return;
+    // Anywhere else on a card's picture: see it bigger
+    if (!frame.closest('#zoom-slot')) {
+      const slot = document.getElementById('zoom-slot');
+      slot.replaceChildren(frame.cloneNode(true));
+      document.getElementById('zoom').hidden = false;
+      fit(slot);
+    }
+    return;
+  }
+  if (t.closest('#zoom')) document.getElementById('zoom').hidden = true;
+});
+addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('zoom').hidden = true; });
+
+if (matchMedia('(prefers-color-scheme: dark)').matches) document.querySelector('[data-theme="dark"]').click();
+render();
+</script>
+</body>
+</html>

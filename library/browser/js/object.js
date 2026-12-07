@@ -1,8 +1,8 @@
 // One object, open. First as a peek: a panel on the right, beside the gallery, which narrows as the panel
 // slides in, so you can compare. Another tile changes what it shows; the open tile again, Esc or the
 // browser's back close it.
-// The peek shows the name, the picture and, under it, an area with four views: the info, the versions, the
-// shape and the export, as on the full page. The picture's info icon opens and closes that area. Everything else is on the full page, which the name
+// The peek shows the name, the picture and, under it, an area with four views: the versions, the shape, the
+// texture and the export, as on the full page. The sliders on the picture open and fold that area. Everything else is on the full page, which the name
 // or the plus at the far right opens; the plus turns into its ✕. Its width, and the lower area's height,
 // can be dragged (js/panels.js).
 import { escapeHtml } from './catalog.js';
@@ -18,7 +18,7 @@ import { fillShape, onShapeInput, onShapeClick } from './shape.js';
 import { fillTexture, onTextureClick } from './texture.js';
 import { orderSections } from './sections.js';
 import { back, writeAddress, enterObjectStep } from './route.js';
-import { pictureHtml, infoHtml, showPicture, nameVersion } from './picture.js';
+import { pictureHtml, showPicture } from './picture.js';
 
 const peek = el.peek, view = el.gallery;
 peek.inert = true;   // closed until an object opens
@@ -154,11 +154,10 @@ function peekHtml(object) {
   const name = escapeHtml(object.name);
   return `<div class="peek-card">
     <div class="title-row peek-top"><div><h2 class="object-name" data-open-full title="${name}">${name}</h2></div><button class="icon-button open-full" data-open-full aria-label="Open the full page" title="Open">${ICON_OPEN}</button></div>
-    <div class="peek-picture">${pictureHtml()}</div>
+    <div class="peek-picture">${pictureHtml({ lowerTools: true })}</div>
     <div class="peek-lower">
       <div class="lower-views" role="tablist" aria-label="Under the picture">${LOWER_VIEWS.map(([key, title]) =>
         `<button role="tab" data-lower-view="${key}">${title}</button>`).join('')}</div>
-      <div class="info-below" role="tabpanel" data-lower-pane="info">${infoHtml()}</div>
       <div class="peek-versions lower-pane" role="tabpanel" data-lower-pane="versions"></div>
       <div class="lower-pane" role="tabpanel" data-lower-pane="shape"></div>
       <div class="lower-pane" role="tabpanel" data-lower-pane="texture"></div>
@@ -167,11 +166,11 @@ function peekHtml(object) {
   </div>`;
 }
 
-// The picture, with its tools, and under it the info and the view shown. Only while the full page is
-// closed: when it is open, all of them are there.
+// The picture, with its tools and info, and under it the view shown. Only while the full page is closed:
+// when it is open, all of them are there.
 export function showPeekModel() {
   if (!state.object || state.fullOpen) return;
-  showPicture(peek.querySelector('.peek-picture'), peek.querySelector('.info-below'));
+  showPicture(peek.querySelector('.peek-picture'));
   fillLower();
 }
 
@@ -230,22 +229,22 @@ function foldPeekLower(folded) {
   markLower();
 }
 
-// The area under the peek's picture (the owner's asking, 2026-12-05): the info, the versions, the shape or
-// the export, picked by the words at its top, the choice kept. The picture's info icon is lit while the
-// area is open, and opens or closes it.
-const LOWER_VIEWS = [['info', 'Info'], ['versions', 'Versions'], ['shape', 'Shape'], ['texture', 'Texture'], ['export', 'Export']];
+// The area under the peek's picture (the owner's asking, 2026-12-05): the versions, the shape, the texture or
+// the export, picked by the words at its top, the choice kept. The sliders on the picture (its bottom right
+// corner, 2026-12-06) are lit while the area is open, and open or fold it. The info is on the picture.
+const LOWER_VIEWS = [['versions', 'Versions'], ['shape', 'Shape'], ['texture', 'Texture'], ['export', 'Export']];
 let lowerHandle = null;
-const lowerView = () => (LOWER_VIEWS.some(([key]) => key === keptFor('peek-lower').view) ? keptFor('peek-lower').view : 'info');
+const lowerView = () => (LOWER_VIEWS.some(([key]) => key === keptFor('peek-lower').view) ? keptFor('peek-lower').view : 'versions');
 
 function markLower() {
   const view = lowerView(), open = !peek.classList.contains('lower-folded');
   peek.querySelectorAll('[data-lower-view]').forEach(tab => tab.setAttribute('aria-selected', tab.dataset.lowerView === view));
   peek.querySelectorAll('[data-lower-pane]').forEach(pane => { pane.hidden = pane.dataset.lowerPane !== view; });
-  const info = peek.querySelector('.peek-picture [data-info]');
-  if (!info) return;
-  info.classList.toggle('on', open);
-  info.setAttribute('aria-pressed', open);
-  info.title = open ? 'Close the info and versions' : 'Info and versions';
+  const sliders = peek.querySelector('.peek-picture [data-lower-tools]');
+  if (!sliders) return;
+  sliders.classList.toggle('on', open);
+  sliders.setAttribute('aria-pressed', open);
+  sliders.title = open ? 'Fold away the versions, shape, texture and export' : 'Versions, shape, texture and export';
 }
 
 // A part picked on the model, in the peek: the area under the picture opens at Shape, where its controls
@@ -260,7 +259,7 @@ document.addEventListener('pick-part', ({ detail }) => {
   fillLower();
 });
 
-document.addEventListener('info-below', () => {
+document.addEventListener('lower-tools', () => {
   if (!state.fullOpen) lowerHandle?.fold?.(!peek.classList.contains('lower-folded'));
 });
 
@@ -293,7 +292,6 @@ function pickVersion(axis, choice) {
     });
   }
   document.querySelectorAll(`[data-axis="${axis}"]`).forEach(tile => tile.classList.toggle('on', +tile.dataset.choice === choice));
-  nameVersion();
   versionPicked();
   showPeekModel();   // the peek's picture and versions, when the full page is closed
 }
@@ -356,7 +354,6 @@ let redrawing = false;
 document.addEventListener('shape-changed', ({ detail }) => {
   if (state.fullOpen || !state.object) return;
   if (detail.version) {
-    nameVersion();
     showPeekModel();
     return;
   }
@@ -364,15 +361,6 @@ document.addEventListener('shape-changed', ({ detail }) => {
   redrawing = true;
   requestAnimationFrame(() => {
     redrawing = false;
-    showPicture(peek.querySelector('.peek-picture'), peek.querySelector('.info-below'));
+    showPicture(peek.querySelector('.peek-picture'));
   });
 });
-
-// Pointing at a version's picture in the peek names that version on the picture, for a moment.
-function nameHovered(e) {
-  if (!state.object || state.fullOpen) return;
-  const tile = e.target.closest('[data-axis]');
-  nameVersion(tile && e.type === 'pointerover' ? { ...state.version, [tile.dataset.axis]: +tile.dataset.choice } : state.version);
-}
-peek.addEventListener('pointerover', nameHovered);
-peek.addEventListener('pointerout', nameHovered);
