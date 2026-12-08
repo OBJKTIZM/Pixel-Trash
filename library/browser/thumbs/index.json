@@ -81,6 +81,78 @@
       "file": "wood-pallet_gma-48-by-40.webp",
       "from": "856173194fff"
     },
+    "candy_wrapper": {
+      "file": "candy-wrapper.webp",
+      "from": "066439dd39d7"
+    },
+    "egg_carton": {
+      "file": "egg-carton.webp",
+      "from": "4b671ba664cd"
+    },
+    "food_can": {
+      "file": "food-can.webp",
+      "from": "ceda7c99b607"
+    },
+    "sardine_tin": {
+      "file": "sardine-tin.webp",
+      "from": "a64534084f6a"
+    },
+    "cereal_box": {
+      "file": "cereal-box.webp",
+      "from": "688c8ee14627"
+    },
+    "jam_jar": {
+      "file": "jam-jar.webp",
+      "from": "f29d19b311c6"
+    },
+    "yogurt_cup": {
+      "file": "yogurt-cup.webp",
+      "from": "284a51898941"
+    },
+    "takeout_carton": {
+      "file": "takeout-carton.webp",
+      "from": "3af8cede962a"
+    },
+    "burger_clamshell": {
+      "file": "burger-clamshell.webp",
+      "from": "d2d96ad309b2"
+    },
+    "squeeze_bottle": {
+      "file": "squeeze-bottle.webp",
+      "from": "ab0ed530cc98"
+    },
+    "ice_cream_tub": {
+      "file": "ice-cream-tub.webp",
+      "from": "2759900d4d3b"
+    },
+    "bread_bag": {
+      "file": "bread-bag.webp",
+      "from": "5c19aaa5a93f"
+    },
+    "flour_sack": {
+      "file": "flour-sack.webp",
+      "from": "0203b6904c17"
+    },
+    "instant_noodle_cup": {
+      "file": "instant-noodle-cup.webp",
+      "from": "2fead0b52bee"
+    },
+    "mason_jar": {
+      "file": "mason-jar.webp",
+      "from": "a46580ddf6ad"
+    },
+    "spice_jar": {
+      "file": "spice-jar.webp",
+      "from": "e484d8e866d4"
+    },
+    "bakery_box": {
+      "file": "bakery-box.webp",
+      "from": "48cbd6afd212"
+    },
+    "meat_tray": {
+      "file": "meat-tray.webp",
+      "from": "125d52875f31"
+    },
     "can_pull_tab": {
       "file": "can-pull-tab.webp",
       "from": "a36e6ce6b3a8"
