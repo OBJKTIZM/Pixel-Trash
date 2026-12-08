@@ -1,0 +1,209 @@
+{
+  "today": {
+    "object": "today",
+    "triangles": 200,
+    "parts": {
+      "coffee-cup_paper": 80,
+      "coffee-cup_card": 40,
+      "coffee-cup_plastic": 80
+    },
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "paper",
+      "card",
+      "plastic"
+    ],
+    "textures": [],
+    "sizeMm": [
+      86,
+      122,
+      86
+    ],
+    "errors": []
+  },
+  "rung 1": {
+    "object": "rung 1",
+    "rung": 1,
+    "sides": 10,
+    "rings": 4,
+    "name": "Fewest",
+    "triangles": 76,
+    "parts": {
+      "cup": 28,
+      "lid": 48
+    },
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "paper cup"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      },
+      {
+        "slot": "normalMap",
+        "size": [
+          512,
+          512
+        ]
+      },
+      {
+        "slot": "roughnessMap",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      87,
+      126,
+      92
+    ],
+    "errors": []
+  },
+  "rung 2": {
+    "object": "rung 2",
+    "rung": 2,
+    "sides": 12,
+    "rings": 5,
+    "name": "Today's cup, done well",
+    "triangles": 116,
+    "parts": {
+      "cup": 34,
+      "lid": 82
+    },
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "paper cup"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      },
+      {
+        "slot": "normalMap",
+        "size": [
+          512,
+          512
+        ]
+      },
+      {
+        "slot": "roughnessMap",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      92,
+      126,
+      92
+    ],
+    "errors": []
+  },
+  "rung 3": {
+    "object": "rung 3",
+    "rung": 3,
+    "sides": 12,
+    "rings": 9,
+    "name": "Sweet spot",
+    "triangles": 212,
+    "parts": {
+      "cup": 82,
+      "lid": 130
+    },
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "paper cup"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      },
+      {
+        "slot": "normalMap",
+        "size": [
+          512,
+          512
+        ]
+      },
+      {
+        "slot": "roughnessMap",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      92,
+      126,
+      92
+    ],
+    "errors": []
+  },
+  "rung 4": {
+    "object": "rung 4",
+    "rung": 4,
+    "sides": 16,
+    "rings": 9,
+    "name": "Rich",
+    "triangles": 284,
+    "parts": {
+      "cup": 110,
+      "lid": 174
+    },
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "paper cup"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      },
+      {
+        "slot": "normalMap",
+        "size": [
+          512,
+          512
+        ]
+      },
+      {
+        "slot": "roughnessMap",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      92,
+      126,
+      92
+    ],
+    "errors": []
+  }
+}
