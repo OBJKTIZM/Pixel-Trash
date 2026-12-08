@@ -46,3 +46,7 @@ export const el = {
 };
 
 export const searching = () => !!state.search;
+
+// A phone: the window as narrow as phone.css is loaded for. The width is set in two places: here, and the
+// <link> for phone.css in index.html. Change both.
+export const phone = matchMedia('(max-width: 700px)');

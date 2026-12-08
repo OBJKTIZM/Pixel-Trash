@@ -3,7 +3,7 @@
 // Middle: the picture, as big as it gets. Right: the versions, the shape and the export, one tab at a time.
 // Esc, the ✕ or the browser's back go back to the peek, with the gallery where you left it.
 import { groups, objectById, escapeHtml, nameHtml, editorLink } from './catalog.js';
-import { state, el, searching } from './state.js';
+import { state, el, searching, phone } from './state.js';
 import { reducedMotion, SLIDE } from './util.js';
 import { specOf, versionText, changedCount, specMarkdown } from './specs.js';
 import { exportName, exportModel } from './export.js';
@@ -150,7 +150,7 @@ function fly(peekAt, opening, done) {
 }
 
 export function openFull(instant) {
-  if (!state.object || state.fullOpen) return;
+  if (!state.object || state.fullOpen || phone.matches) return;   // a phone has no full page: its tools are under the peek's picture
   land();   // a close still running: it finishes first
   state.fullOpen = true;
   enterFullStep();   // a second step in the browser's history, so back goes to the peek first

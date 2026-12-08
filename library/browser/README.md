@@ -124,7 +124,7 @@ The plus, the name (or Enter) opens the object over the whole window. The ✕, t
 - **The place** says where you are, in two rows: every group in the list's big words, and the chosen group's categories under them. The group you are in and the category in view are lit and slid to the left edge, so the top reads as the place, *Packaging* over *Drinks*; the others wait faint to the right. As the gallery scrolls into the next category, or the next group, the rows glide along. Swipe a row and tap: a group goes to its start, a category glides there, and either closes an open object. While searching, the rows step aside.
 - **No headings in the gallery** while browsing: the place rows are its headings, so the section names and counts go, and a small gap parts two categories. Search results keep theirs (*Found*, *Nothing found*).
 - **Hidden for now:** the looping list and its links (the place rows replace them), and the page settings, day or night and the pictures' size, until they have a place on a phone.
-- **The peek** covers the gallery, the full width, until it becomes a panel that rises from the bottom (step 3).
+- **The peek** is the whole screen: the place, the search and the gallery give way to it. Its top row is the name and, at the right where the plus is on a computer, the ✕ that closes it. A phone has no full page: its tools are under the picture, so the plus is gone, the name doesn't open it, and `openFull` (js/full-page.js) does nothing on a phone, even from a link ending in `/open`. The phone's width lives in `js/state.js` (`phone`) and in index.html's `<link>` for phone.css.
 
 ### Experiment models (2026-12-07, the owner's ask)
 

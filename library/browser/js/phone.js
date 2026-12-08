@@ -6,15 +6,17 @@
 // next group, the rows glide along. On a phone the gallery has no headings of its own: these rows are them.
 // The owner's pick, option F of mockups/phone-groups.html (2026-12-07).
 //
-// The phone's width is set in two places: here, and the <link> for phone.css in index.html. Change both.
+// An open object's peek, on a phone, is the whole screen and has no full page (phone.css; full-page.js asks
+// `phone` before opening one). If the window narrows to a phone while the full page is open, it closes.
 import { groups, escapeHtml } from './catalog.js';
-import { state, el } from './state.js';
+import { state, el, phone } from './state.js';
 import { glide } from './util.js';
 import { goToGroup } from './group-list.js';
 import { renderGallery, cancelRender, glideToCategory } from './gallery.js';
 import { closeObject } from './object.js';
+import { back } from './route.js';
 
-export const phone = matchMedia('(max-width: 700px)');
+export { phone };
 
 const place = document.createElement('nav');
 place.className = 'phone-place';
@@ -28,6 +30,7 @@ const categoryRow = place.lastElementChild;
 const showPlace = () => { place.hidden = !phone.matches; shown = ''; fitAboveKeyboard(); };
 let shown = '';   // the group and category the rows were last set for
 phone.addEventListener('change', showPlace);
+phone.addEventListener('change', () => { if (phone.matches && state.fullOpen) back(); });   // no full page on a phone: back to the peek
 
 
 // ---- The keyboard

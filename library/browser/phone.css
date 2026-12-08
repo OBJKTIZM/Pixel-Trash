@@ -178,11 +178,33 @@ body {
 
 
 /* ---------- Peek ----------
-   For now it covers the gallery, the full width. Step 3 makes it a panel that rises from the bottom. */
+   An open object is the whole screen: the place, the search and the gallery all give way to it (the owner,
+   2026-12-07). Its top row is the name, and the ✕ that closes it, at the right where the plus is on a
+   computer. No full page on a phone: the plus is gone, and the name no longer opens it (full-page.js won't
+   either), since the tools it holds are under the picture. Step 3 may yet make it a panel that rises from
+   the bottom. */
 
 .peek {
+  position: fixed;   /* over the whole screen, the place and the search too, not only the gallery */
+  inset: 0;
+  z-index: 25;
   width: 100%;   /* not --peek-width: a width dragged on a computer is kept, and set on the page by the script */
-  padding-left: var(--gutter);
+  padding: env(safe-area-inset-top) var(--gutter) calc(var(--split) + env(safe-area-inset-bottom));
+}
+
+.peek-top .icon-button.open-full {
+  display: none;
+}
+
+/* The ✕ moves to the plus's place: the far right, its drawn arms ending at the picture's right edge */
+.peek-top .icon-button.close-peek {
+  order: 2;
+  margin-left: auto;
+  margin-right: -.125em;
+}
+
+.peek-top .object-name {
+  pointer-events: none;   /* it opens the full page on a computer */
 }
 
 /* The gallery stays the full width under it, so nothing moves while it slides in */
