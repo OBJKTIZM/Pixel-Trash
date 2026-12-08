@@ -6,7 +6,9 @@
 <title>Sheet arrows mock-ups</title>
 <!-- Mock-ups only, not the app: on a phone held upright, arrows in the sheet's head to step to the previous or
      next model without closing it, and bigger tab names (the owner, 2026-12-08). Each frame is the sheet at its
-     middle height over the model, drawn with the app's sizes and colours, one place for the arrows in each. The
+     middle height over the model, drawn with the app's sizes and colours, one place for the arrows in each. E,
+     the arrows on soft circles either side of a name that shrinks to fit, the owner's own idea; the count D had
+     went (the owner). The
      arrows step through a few of the gallery's drinks; a swipe sideways on a frame's head does the same.
      Needs the local server for the pictures (thumbs/). -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600&display=swap">
@@ -64,10 +66,14 @@ main { padding: 8px 24px 60px; max-width: 1640px; }
 :root[data-arrows="small"] .arrow svg { width: 18px; height: 18px; }
 .pair { display: flex; gap: 4px; flex: none; }
 :root[data-arrows="soft"] .pair { gap: 8px; }
-.count { flex: none; font-size: 13px; color: var(--faint); font-variant-numeric: tabular-nums; margin-right: 4px; }
 
 /* B: the name between them, in the middle */
 .set[data-layout="sides"] .name { text-align: center; }
+/* E: either side on soft circles, the name between them shrinking to fit */
+.set[data-layout="circles"] .name-row { gap: 10px; }
+.set[data-layout="circles"] .name { text-align: center; }
+.set[data-layout="circles"] .arrow { background: var(--soft); }
+.set[data-layout="circles"] .arrow:not(:disabled):hover { background: var(--pick); }
 /* C: the arrows beside the handle bar */
 .set[data-layout="handle"] .handle-row { height: 44px; padding: 6px 10px 0; justify-content: space-between; }
 .set[data-layout="handle"] .head { padding-top: 0; }
@@ -90,7 +96,7 @@ main { padding: 8px 24px 60px; max-width: 1640px; }
   <div class="switch" data-key="tabweight"><span>The open tab</span><button data-v="400">Ink</button><button data-v="500">Ink, a little bolder</button></div>
 </header>
 <main>
-  <p class="lead">On a phone held upright, two arrows in the sheet's head step to the previous or next model in the gallery's order, the sheet staying where it is. Four places for them below; the switches above apply to all four. Press an arrow, or swipe sideways on a frame's name, to step. At the first and last model an arrow dims.</p>
+  <p class="lead">On a phone held upright, two arrows in the sheet's head step to the previous or next model in the gallery's order, the sheet staying where it is. Five ways below; the switches above apply to all of them, though E keeps its circles. In every one a name too long for its room shrinks, as in the app. Press an arrow, or swipe sideways on a frame's name, to step. At the first and last model an arrow dims.</p>
   <div class="frames" id="frames"></div>
 </main>
 <script>
@@ -100,6 +106,7 @@ const MODELS = [
   { name: 'Beer bottle', thumb: 'beer-bottle_longneck-12-oz', tabs: ['Versions', 'Shape', 'Texture', 'Export'] },
   { name: 'Cardboard moving box', thumb: 'cardboard-box_medium-moving-box', tabs: ['Versions', 'Shape', 'Texture', 'Export'] },
   { name: 'Chip bag', thumb: 'chip-bag_snack-bag', tabs: ['Versions', 'Shape', 'Texture', 'Export'] },
+  { name: 'Filled trash bag, kitchen 13 gal', thumb: 'filled-trash-bag_kitchen-bag-13-gal', tabs: ['Versions', 'Shape', 'Texture', 'Export'] },
   { name: 'Instant noodle cup', thumb: 'instant-noodle-cup', tabs: ['About', 'Export'] },
   { name: 'Egg carton', thumb: 'egg-carton', tabs: ['About', 'Export'] },
 ];
@@ -111,7 +118,9 @@ const LAYOUTS = [
   { key: 'handle', name: 'C · Beside the handle bar',
     note: 'The arrows ride the sheet\'s top edge, either side of the handle bar; the name and tabs are untouched below. The name keeps its whole width.' },
   { key: 'tabs', name: 'D · At the end of the tab names',
-    note: 'The name alone on its row, the arrows at the right of the tab names with a count. Out of the name\'s way, though they share a row with tabs they aren\'t, and with four tabs at 18 px they no longer fit.' },
+    note: 'The name alone on its row, the arrows at the right of the tab names. Out of the name\'s way, though they share a row with tabs they aren\'t, and with four tabs at 18 px they no longer fit.' },
+  { key: 'circles', name: 'E · Either side, on soft circles',
+    note: 'Back and next on soft circles at the sheet\'s edges, whatever the switch says, the name between them in the middle. A name too long for the room shrinks, to three quarters of its size at most, then is cut short.' },
 ];
 const CHEVRON = { back: 'M14.5 5.5L8 12L14.5 18.5', next: 'M9.5 5.5L16 12L9.5 18.5' };
 const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -123,7 +132,7 @@ const pair = () => `<div class="pair">${arrow('back')}${arrow('next')}</div>`;
 function frame(layout) {
   const k = layout.key;
   const nameRow = k === 'right' ? `<div class="name-row"><h2 class="name"></h2>${pair()}</div>`
-    : k === 'sides' ? `<div class="name-row">${arrow('back')}<h2 class="name"></h2>${arrow('next')}</div>`
+    : k === 'sides' || k === 'circles' ? `<div class="name-row">${arrow('back')}<h2 class="name"></h2>${arrow('next')}</div>`
     : `<div class="name-row"><h2 class="name"></h2></div>`;
   return `<section class="set" data-layout="${k}" data-at="1">
     <h3>${layout.name} <span class="picked"></span></h3>
@@ -142,6 +151,15 @@ function frame(layout) {
   </section>`;
 }
 
+// As the app's fitName (js/object.js): a name too long for its room shrinks, to three quarters at most
+function fit(name) {
+  name.style.fontSize = '';
+  const room = name.clientWidth, needed = name.scrollWidth;
+  if (needed <= room) return;
+  const size = parseFloat(getComputedStyle(name).fontSize);
+  name.style.fontSize = Math.max(size * .75, size * room / needed - .5) + 'px';
+}
+
 function show(set, way = 0) {
   const at = +set.dataset.at, m = MODELS[at];
   const img = set.querySelector('.model img'), name = set.querySelector('.name');
@@ -149,9 +167,10 @@ function show(set, way = 0) {
     img.src = `../thumbs/${m.thumb}.webp`;
     name.textContent = m.name;
     name.title = m.name;
+    fit(name);
     const tabs = set.querySelector('.tabs');
     tabs.innerHTML = m.tabs.map((t, i) => `<button class="${i === 0 ? 'on' : ''}">${t}</button>`).join('')
-      + (set.dataset.layout === 'tabs' ? `<span class="pair"><span class="count">${at + 1} of ${MODELS.length}</span>${arrow('back')}${arrow('next')}</span>` : '');
+      + (set.dataset.layout === 'tabs' ? `<span class="pair">${arrow('back')}${arrow('next')}</span>` : '');
     set.querySelectorAll('[data-step="-1"]').forEach(b => b.disabled = at === 0);
     set.querySelectorAll('[data-step="1"]').forEach(b => b.disabled = at === MODELS.length - 1);
   };
