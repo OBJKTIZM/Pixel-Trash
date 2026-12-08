@@ -27,7 +27,7 @@ Scout more (up to about 50) only if the owner finds something concrete for a spe
 - **The prompt stays word for word spec-weight's.** Date any change.
 - **Real references stay the authority.** A scout model is a sketch to react to. A spec still anchors on real sizes and sources, so it doesn't drift toward the AI's average.
 - **Models are made from code** (`<object>/model.js`, kept) and the GLB files and pictures are ignored by git.
-- **Nothing is published without the owner's go-ahead.** The Pages workflow doesn't copy this folder.
+- **Published 2026-12-07 on the owner's go-ahead.** The Pages workflow copies what the browser reads: `results/scout.json`, `picks.json`, and each folder's `model.js` and `notes.md`. The tools, GLB files, pictures and reference photos stay local.
 
 ## Tools
 
@@ -41,7 +41,7 @@ For each object it writes `models/<object>.glb` and four pictures (hero, back, t
 
 ## In the browser
 
-The library browser shows these as a fourth category, *Scout*, in its Experiments group (`library/browser/js/experiments.js`): the model is built in the page from each folder's `model.js`, and *About* shows the numbers and the builder's notes with its scout sheet. It appears only where `experiments/scout/` is served (`node library/browser/serve.mjs`). The Pages workflow does not copy this folder, so nothing here is published until the owner says so.
+The library browser shows these as a fourth category, *Scout*, in its Experiments group (`library/browser/js/experiments.js`): the model is built in the page from each folder's `model.js`, and *About* shows the numbers and the builder's notes with its scout sheet. Locally it needs `node library/browser/serve.mjs`; online, the Pages workflow copies what it reads (since 2026-12-07). The owner's picks ([picks.json](picks.json)) also show in the library's own Litter category.
 
 ## Files
 
