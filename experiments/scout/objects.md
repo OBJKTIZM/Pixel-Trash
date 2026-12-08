@@ -99,3 +99,28 @@ The owner dropped the **plastic bottle ring** (2026-12-07): not a good enough pi
 The reference photos are kept beside the pictures (`models/gum-wad-ref.png`, `models/rubber-band-ref.png`), ignored by git: their source is unknown, and this repo may become public.
 - **Gum wad take 4** (the owner's go-ahead): take 3 read as a hard pink crystal, as at 100 triangles the chewing folds can only be painted. Take 4 may use **150 to 200 triangles**, over the tiny budget, so the folds can be real valleys in the shape. Same reference photo and facts.
 
+## Fifth batch: food packaging (eighteen, 2026-12-08 at the owner's ask)
+
+The library's Food category (`library/docs/objects.md`, Packaging), less the chip bag and pizza box, which have specs. The same question as the litter: are bare models good enough to be the objects themselves? One change, from the litter's lesson that most fixes were wrong sizes: each builder also gets a line of **real facts**, a rough size and what the thing is (see [builder-brief.md](builder-brief.md)). Glass jars get 1.75 times their class's triangles, as the library's size classes allow.
+
+| Object | Class | Triangles | Texture | Real facts given |
+|---|---|---|---|---|
+| candy wrapper | small | 100 to 300 | 512 | An opened candy-bar wrapper of printed foil-lined plastic film, about 14 by 6 cm flat, usually crumpled or twisted on the ground |
+| egg carton | small | 100 to 300 | 512 | A carton for twelve eggs, moulded grey pulp or foam, about 30 by 10 by 7 cm, a hinged lid over two rows of six cups |
+| food can | small | 100 to 300 | 512 | A steel food can, about 7.5 cm across and 11 cm tall, with rolled rims, ribs on the side and a paper label |
+| sardine tin | small | 100 to 300 | 512 | A flat, rounded-rectangle tin, about 10.5 by 7.5 by 2.5 cm, opened by a ring-pull or key that peels the lid back |
+| cereal box | small | 100 to 300 | 512 | A printed cardboard box, about 30 by 20 by 7 cm, with a folded top flap |
+| jam jar | small | 100 to 500 | 512 | A glass jar, about 7 cm across and 9 cm tall, with a metal twist-off lid and a paper label |
+| yogurt cup | small | 100 to 300 | 512 | A single-serving plastic cup, about 7 cm across at the top, narrowing down, 7 to 8 cm tall, with a peel-off foil lid |
+| takeout carton | small | 100 to 300 | 512 | A folded paperboard oyster pail for Chinese takeout, about 9 cm square at the top, tapering to the base, 9 cm tall, with a thin wire handle |
+| burger clamshell | small | 100 to 300 | 512 | A hinged foam or paperboard burger box, about 14 by 14 by 8 cm closed |
+| squeeze bottle | small | 100 to 300 | 512 | A plastic condiment bottle such as ketchup or mustard, about 20 cm tall and 6 by 4 cm across, with a flip-top cap |
+| ice cream tub | small | 100 to 300 | 512 | A round paperboard or plastic tub, about 17 cm across and 10 cm tall, with a separate lid |
+| bread bag | medium | 300 to 1,500 | 1024 | A clear or printed plastic bag for a sliced loaf, about 45 by 18 cm laid flat, often twisted shut at the open end |
+| flour sack | small | 100 to 300 | 512 | A paper bag of flour, about 25 cm tall and 15 by 9 cm, folded and glued shut at the top |
+| instant noodle cup | small | 100 to 300 | 512 | A foam or paper cup, about 9.5 cm across at the top and 8 to 10 cm tall, with a peel-back paper lid |
+| mason jar | small | 100 to 500 | 512 | A glass canning jar, about 9 cm across and 17 cm tall (a quart; a pint is about 13 cm), with a screw band and a flat lid |
+| spice jar | small | 100 to 500 | 512 | A small glass or plastic jar, about 4.5 cm across and 10 cm tall, with a shaker cap |
+| bakery box | small | 100 to 300 | 512 | A white folding cardboard box for cakes or pastries, about 25 by 25 by 10 cm, sometimes with a window in the lid |
+| meat tray | small | 100 to 300 | 512 | A shallow foam tray, about 23 by 15 by 2 cm, often with torn plastic film and an absorbent pad |
+

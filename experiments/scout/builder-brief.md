@@ -47,3 +47,8 @@ The builder may read the first take's folder and pictures; everything else in th
 
 Third takes (2026-12-07) use the same block, naming every earlier take, and may add: `The owner's reference photo: experiments/scout/models/{slug}-ref.png. Look at it.`
 
+## Real facts (2026-12-08)
+
+From the fifth batch on, the brief adds one line after the prompt, before the mechanics, from [objects.md](objects.md): `Real facts, for reference: {facts}`. The prompt itself is unchanged.
+
+The mechanics also add, for packaging: `Don't use real brand names or logos; invent any printing.` (This repo may become public.)
