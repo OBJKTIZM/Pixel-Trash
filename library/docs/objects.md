@@ -162,7 +162,7 @@ From 2026-12-04 the list grows from [places.md](places.md), and candidates are r
 
 ## 19. Scrap
 
-- **Litter:** bottle cap, can pull-tab, gum wad, cork, rubber band, paper clip, twist tie, ice pop stick, toothpick, earplug, bread clip, plastic bottle ring, sunflower shells, dryer sheet, lint clump, can lid, jar lid
+- **Litter:** bottle cap, can pull-tab, gum wad, cork, rubber band, paper clip, twist tie, ice pop stick, toothpick, earplug, bread clip, sunflower shells, dryer sheet, lint clump, can lid, jar lid
 - **Fragments:** glass shard, ceramic shard, plastic fragment, wood splinter, metal fragment, mirror shard, foam chunk, rubber scrap, cloth rag, torn cardboard piece, paper scrap, cracked tile piece
 - **Scrap metal:** rebar, copper wire bundle, scrap pipe, cable spool, metal shavings, crushed metal cube, sheet scrap, cast iron piece, aluminum ingot, stripped wire tangle, steel cable, spring
 - **Wreckage:** twisted frame, twisted girder, crumpled sheet metal, burst tank, mangled railing, torn ductwork, bent scaffold pipe, bent rail section, fuselage section, aircraft wing piece, helicopter rotor blade, ship hull plate
