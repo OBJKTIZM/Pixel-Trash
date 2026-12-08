@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheet arrows mock-ups</title>
+<!-- Mock-ups only, not the app: on a phone held upright, arrows in the sheet's head to step to the previous or
+     next model without closing it, and bigger tab names (the owner, 2026-12-08). Each frame is the sheet at its
+     middle height over the model, drawn with the app's sizes and colours, one place for the arrows in each. The
+     arrows step through a few of the gallery's drinks; a swipe sideways on a frame's head does the same.
+     Needs the local server for the pictures (thumbs/). -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600&display=swap">
+<style>
+:root { --bg: #fff; --ink: #111; --mute: #5e5e5e; --faint: #8a8a8a; --rule: #d6d6d6; --soft: #f4f4f4; --pick: #eaeaea;
+  --head: 'Inter Tight', Inter, system-ui, sans-serif; --gutter: 16px; --tab: 16px; color-scheme: light; }
+:root[data-theme="dark"] { --bg: #0a0a0a; --ink: #f5f5f5; --mute: #999; --faint: #666; --rule: #3a3a3a; --soft: #171717; --pick: #262626; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.5 Inter, system-ui, sans-serif; }
+header { position: sticky; top: 0; z-index: 9; display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: baseline; padding: 14px 24px; background: var(--bg); border-bottom: 1px solid var(--rule); }
+header h1 { margin: 0 8px 0 0; font: 600 15px Inter, sans-serif; }
+.switch { display: flex; gap: 10px; align-items: baseline; }
+.switch span { color: var(--faint); font-size: 12px; }
+.switch button { padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: var(--faint); }
+.switch button.on { color: var(--ink); }
+main { padding: 8px 24px 60px; max-width: 1640px; }
+.lead { max-width: 74ch; color: var(--mute); }
+.frames { display: flex; flex-wrap: wrap; gap: 36px 28px; }
+.set { width: 360px; }
+.set h3 { margin: 0 0 2px; font: 600 15px Inter, sans-serif; }
+.set h3 .picked { font-weight: 400; color: var(--faint); }
+.set p { margin: 0 0 10px; color: var(--mute); font-size: 13px; min-height: 5.6em; }
+.set .pick { padding: 0; border: 0; background: none; font: inherit; font-size: 13px; color: var(--faint); cursor: pointer; margin-bottom: 10px; }
+.set .pick:hover { color: var(--ink); }
+
+/* A phone: the model the whole screen, the sheet at its middle height */
+.phone { position: relative; width: 360px; height: 640px; overflow: hidden; border-radius: 28px; background: var(--soft); outline: 1px solid var(--rule); }
+.phone .model { position: absolute; left: 0; right: 0; top: 20px; height: 300px; display: grid; place-items: center; }
+.phone .model img { max-width: 72%; max-height: 92%; object-fit: contain; transition: opacity .18s, transform .18s; }
+.phone .model img.out-left { opacity: 0; transform: translateX(-24px); }
+.phone .model img.out-right { opacity: 0; transform: translateX(24px); }
+.phone .x { position: absolute; top: 14px; right: 10px; width: 34px; height: 34px; display: grid; place-items: center; color: var(--ink); }
+.phone .i { position: absolute; top: 14px; left: 10px; width: 34px; height: 34px; display: grid; place-items: center; color: var(--ink); }
+.phone svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.sheet { position: absolute; left: 0; right: 0; top: 340px; bottom: 0; background: var(--bg); border-radius: 16px 16px 0 0; box-shadow: 0 -4px 20px rgb(0 0 0 / .08); }
+.sheet .handle-row { height: 22px; display: flex; align-items: center; justify-content: center; }
+.sheet .handle { width: 36px; height: 5px; border-radius: 3px; background: var(--rule); }
+.head { padding: 4px var(--gutter) 10px; touch-action: pan-y; user-select: none; }
+.name-row { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.name { flex: 1; min-width: 0; margin: 0; font: 600 26px/1.15 var(--head); letter-spacing: -.025em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: opacity .15s; }
+.name.fading { opacity: 0; }
+.tabs { display: flex; align-items: baseline; gap: 20px; padding: 2px var(--gutter) 12px; }
+.tabs button { padding: 0; border: 0; background: none; cursor: pointer; font: 400 var(--tab) Inter, sans-serif; color: var(--faint); }
+.tabs button.on { color: var(--ink); }
+:root[data-tabweight="500"] .tabs button.on { font-weight: 500; }
+.body { padding: 0 var(--gutter); color: var(--mute); }
+.body .bar { height: 10px; margin: 0 0 9px; border-radius: 5px; background: var(--soft); }
+
+/* The arrows */
+.arrow { flex: none; width: 34px; height: 34px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink); cursor: pointer; }
+.arrow svg { width: 22px; height: 22px; stroke-width: 1.6; }
+.arrow:disabled { color: var(--rule); cursor: default; }
+:root[data-arrows="soft"] .arrow { background: var(--soft); }
+:root[data-arrows="soft"] .arrow:not(:disabled):hover { background: var(--pick); }
+:root[data-arrows="small"] .arrow svg { width: 18px; height: 18px; }
+.pair { display: flex; gap: 4px; flex: none; }
+:root[data-arrows="soft"] .pair { gap: 8px; }
+.count { flex: none; font-size: 13px; color: var(--faint); font-variant-numeric: tabular-nums; margin-right: 4px; }
+
+/* B: the name between them, in the middle */
+.set[data-layout="sides"] .name { text-align: center; }
+/* C: the arrows beside the handle bar */
+.set[data-layout="handle"] .handle-row { height: 44px; padding: 6px 10px 0; justify-content: space-between; }
+.set[data-layout="handle"] .head { padding-top: 0; }
+/* D: the arrows at the end of the tab names */
+.set[data-layout="tabs"] .tabs { align-items: center; padding-top: 0; padding-bottom: 8px; }
+.set[data-layout="tabs"] .tabs .pair { margin-left: auto; margin-right: -6px; align-items: center; }
+.tabs .arrow { color: var(--ink); }
+.tabs .arrow:disabled { color: var(--rule); }
+/* The arrows' drawn chevrons line up with the sheet's edges, as the ✕ does */
+.set[data-layout="right"] .name-row .pair { margin-right: -6px; }
+.set[data-layout="sides"] .name-row { margin: 0 -6px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Sheet arrows</h1>
+  <div class="switch" data-key="theme"><span>By</span><button data-v="light">Day</button><button data-v="dark">Night</button></div>
+  <div class="switch" data-key="arrows"><span>Arrows</span><button data-v="bare">Bare</button><button data-v="small">Bare, smaller</button><button data-v="soft">On a soft circle</button></div>
+  <div class="switch" data-key="tab"><span>Tab names</span><button data-v="14px">14 px, now</button><button data-v="16px">16 px, as on a computer</button><button data-v="18px">18 px</button></div>
+  <div class="switch" data-key="tabweight"><span>The open tab</span><button data-v="400">Ink</button><button data-v="500">Ink, a little bolder</button></div>
+</header>
+<main>
+  <p class="lead">On a phone held upright, two arrows in the sheet's head step to the previous or next model in the gallery's order, the sheet staying where it is. Four places for them below; the switches above apply to all four. Press an arrow, or swipe sideways on a frame's name, to step. At the first and last model an arrow dims.</p>
+  <div class="frames" id="frames"></div>
+</main>
+<script>
+const MODELS = [
+  { name: 'Drink can', thumb: 'drink-can_standard-12-oz', tabs: ['Versions', 'Shape', 'Texture', 'Export'] },
+  { name: 'Plastic drink bottle', thumb: 'plastic-drink-bottle', tabs: ['About', 'Export'] },
+  { name: 'Beer bottle', thumb: 'beer-bottle_longneck-12-oz', tabs: ['Versions', 'Shape', 'Texture', 'Export'] },
+  { name: 'Cardboard moving box', thumb: 'cardboard-box_medium-moving-box', tabs: ['Versions', 'Shape', 'Texture', 'Export'] },
+  { name: 'Chip bag', thumb: 'chip-bag_snack-bag', tabs: ['Versions', 'Shape', 'Texture', 'Export'] },
+  { name: 'Instant noodle cup', thumb: 'instant-noodle-cup', tabs: ['About', 'Export'] },
+  { name: 'Egg carton', thumb: 'egg-carton', tabs: ['About', 'Export'] },
+];
+const LAYOUTS = [
+  { key: 'right', name: 'A · At the right of the name',
+    note: 'The name at the left as now, the two arrows together at the right. Easy to reach with a thumb; a long name gives way to them.' },
+  { key: 'sides', name: 'B · Either side of the name',
+    note: 'Back at the left, next at the right, the name between them in the middle. Reads most plainly as "this one, between two others"; the name loses the left edge and some room.' },
+  { key: 'handle', name: 'C · Beside the handle bar',
+    note: 'The arrows ride the sheet\'s top edge, either side of the handle bar; the name and tabs are untouched below. The name keeps its whole width.' },
+  { key: 'tabs', name: 'D · At the end of the tab names',
+    note: 'The name alone on its row, the arrows at the right of the tab names with a count. Out of the name\'s way, though they share a row with tabs they aren\'t, and with four tabs at 18 px they no longer fit.' },
+];
+const CHEVRON = { back: 'M14.5 5.5L8 12L14.5 18.5', next: 'M9.5 5.5L16 12L9.5 18.5' };
+const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const ICON_X = svg('M6 6L18 18M18 6L6 18');
+const ICON_I = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11V16.5"/><circle cx="12" cy="7.8" r=".4" fill="currentColor"/></svg>`;
+const arrow = way => `<button class="arrow" data-step="${way === 'back' ? -1 : 1}" aria-label="${way === 'back' ? 'Previous model' : 'Next model'}">${svg(CHEVRON[way])}</button>`;
+const pair = () => `<div class="pair">${arrow('back')}${arrow('next')}</div>`;
+
+function frame(layout) {
+  const k = layout.key;
+  const nameRow = k === 'right' ? `<div class="name-row"><h2 class="name"></h2>${pair()}</div>`
+    : k === 'sides' ? `<div class="name-row">${arrow('back')}<h2 class="name"></h2>${arrow('next')}</div>`
+    : `<div class="name-row"><h2 class="name"></h2></div>`;
+  return `<section class="set" data-layout="${k}" data-at="1">
+    <h3>${layout.name} <span class="picked"></span></h3>
+    <p>${layout.note}</p>
+    <button class="pick">Pick this one</button>
+    <div class="phone">
+      <div class="model"><img alt=""></div>
+      <span class="i">${ICON_I}</span><span class="x">${ICON_X}</span>
+      <div class="sheet">
+        <div class="handle-row">${k === 'handle' ? arrow('back') : ''}<span class="handle"></span>${k === 'handle' ? arrow('next') : ''}</div>
+        <div class="head">${nameRow}</div>
+        <div class="tabs"></div>
+        <div class="body"><div class="bar" style="width:92%"></div><div class="bar" style="width:84%"></div><div class="bar" style="width:88%"></div><div class="bar" style="width:46%"></div></div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function show(set, way = 0) {
+  const at = +set.dataset.at, m = MODELS[at];
+  const img = set.querySelector('.model img'), name = set.querySelector('.name');
+  const place = () => {
+    img.src = `../thumbs/${m.thumb}.webp`;
+    name.textContent = m.name;
+    name.title = m.name;
+    const tabs = set.querySelector('.tabs');
+    tabs.innerHTML = m.tabs.map((t, i) => `<button class="${i === 0 ? 'on' : ''}">${t}</button>`).join('')
+      + (set.dataset.layout === 'tabs' ? `<span class="pair"><span class="count">${at + 1} of ${MODELS.length}</span>${arrow('back')}${arrow('next')}</span>` : '');
+    set.querySelectorAll('[data-step="-1"]').forEach(b => b.disabled = at === 0);
+    set.querySelectorAll('[data-step="1"]').forEach(b => b.disabled = at === MODELS.length - 1);
+  };
+  if (!way) return place();
+  img.classList.add(way > 0 ? 'out-left' : 'out-right');
+  name.classList.add('fading');
+  setTimeout(() => {
+    place();
+    img.classList.remove('out-left', 'out-right');
+    img.classList.add(way > 0 ? 'out-right' : 'out-left');
+    requestAnimationFrame(() => requestAnimationFrame(() => { img.classList.remove('out-left', 'out-right'); name.classList.remove('fading'); }));
+  }, 160);
+}
+
+function step(set, way) {
+  const at = +set.dataset.at + way;
+  if (at < 0 || at >= MODELS.length) return;
+  set.dataset.at = at;
+  show(set, way);
+}
+
+const frames = document.getElementById('frames');
+frames.innerHTML = LAYOUTS.map(frame).join('');
+frames.querySelectorAll('.set').forEach(set => {
+  show(set);
+  set.addEventListener('click', e => {
+    const b = e.target.closest('[data-step]');
+    if (b) step(set, +b.dataset.step);
+    const t = e.target.closest('.tabs button');
+    if (t) { set.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === t)); }
+    if (e.target.closest('.pick')) {
+      const was = set.classList.contains('picked');
+      frames.querySelectorAll('.set').forEach(s => { s.classList.remove('picked'); s.querySelector('.picked').textContent = ''; });
+      if (!was) { set.classList.add('picked'); set.querySelector('.picked').textContent = '· picked'; }
+    }
+  });
+  // A swipe sideways on the name steps: left for the next, right for the previous
+  const head = set.querySelector('.head');
+  let from = null;
+  head.addEventListener('pointerdown', e => { if (!e.target.closest('button')) from = e.clientX; });
+  addEventListener('pointerup', e => {
+    if (from === null) return;
+    const dx = e.clientX - from; from = null;
+    if (Math.abs(dx) > 40) step(set, dx < 0 ? 1 : -1);
+  });
+});
+
+// The switches
+const root = document.documentElement;
+const apply = (key, v) => {
+  if (key === 'tab') root.style.setProperty('--tab', v); else root.dataset[key] = v;
+  document.querySelectorAll(`[data-key="${key}"] button`).forEach(b => b.classList.toggle('on', b.dataset.v === v));
+};
+const DEFAULTS = { theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light', arrows: 'bare', tab: '16px', tabweight: '400' };
+Object.entries(DEFAULTS).forEach(([k, v]) => apply(k, v));
+document.querySelectorAll('.switch').forEach(s => s.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (b) apply(s.dataset.key, b.dataset.v);
+}));
+</script>
+</body>
+</html>
