@@ -1613,5 +1613,283 @@
       90
     ],
     "errors": []
+  },
+  "candy wrapper": {
+    "level": "bare",
+    "object": "candy wrapper",
+    "from": "candy-wrapper/model.js",
+    "class": "small",
+    "triangles": 192,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          256
+        ]
+      }
+    ],
+    "sizeMm": [
+      108,
+      35,
+      62
+    ],
+    "errors": []
+  },
+  "squeeze bottle": {
+    "level": "bare",
+    "object": "squeeze bottle",
+    "from": "squeeze-bottle/model.js",
+    "class": "small",
+    "triangles": 276,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      63,
+      200,
+      40
+    ],
+    "errors": []
+  },
+  "meat tray": {
+    "level": "bare",
+    "object": "meat tray",
+    "from": "meat-tray/model.js",
+    "class": "small",
+    "triangles": 210,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      248,
+      24,
+      150
+    ],
+    "errors": []
+  },
+  "mason jar": {
+    "level": "bare",
+    "object": "mason jar",
+    "from": "mason-jar/model.js",
+    "class": "small",
+    "triangles": 400,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      90,
+      175,
+      92
+    ],
+    "errors": []
+  },
+  "bread bag": {
+    "level": "bare",
+    "object": "bread bag",
+    "from": "bread-bag/model.js",
+    "class": "medium",
+    "triangles": 732,
+    "meshes": 6,
+    "draws": 6,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      430,
+      119,
+      143
+    ],
+    "errors": []
+  },
+  "spice jar": {
+    "level": "bare",
+    "object": "spice jar",
+    "from": "spice-jar/model.js",
+    "class": "small",
+    "triangles": 374,
+    "meshes": 6,
+    "draws": 6,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      51,
+      102,
+      51
+    ],
+    "errors": []
+  },
+  "flour sack": {
+    "level": "bare",
+    "object": "flour sack",
+    "from": "flour-sack/model.js",
+    "class": "small",
+    "triangles": 194,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      177,
+      248,
+      153
+    ],
+    "errors": []
+  },
+  "bakery box": {
+    "level": "bare",
+    "object": "bakery box",
+    "from": "bakery-box/model.js",
+    "class": "small",
+    "triangles": 128,
+    "meshes": 5,
+    "draws": 5,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      287,
+      137,
+      268
+    ],
+    "errors": []
+  },
+  "ice cream tub": {
+    "level": "bare",
+    "object": "ice cream tub",
+    "from": "ice-cream-tub/model.js",
+    "class": "small",
+    "triangles": 278,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      199,
+      117,
+      205
+    ],
+    "errors": []
+  },
+  "instant noodle cup": {
+    "level": "bare",
+    "object": "instant noodle cup",
+    "from": "instant-noodle-cup/model.js",
+    "class": "small",
+    "triangles": 187,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      101,
+      136,
+      102
+    ],
+    "errors": []
   }
 }

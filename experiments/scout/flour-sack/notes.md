@@ -1,0 +1,9 @@
+I made a 15 x 9 x 25 cm paper flour sack: a swollen body that pinches into a flat glued top with a folded-over flap on the front, side gussets creased inward, and a slight lean with the top slumped forward. It is worn: water stain at the foot, grime, creases, a torn patch low on the front with flour showing, and a small heap of spilled flour on the floor beneath it. Printing is invented ("OLD MILL", self-raising, plain flour, wheat roundel, "keep dry" on the gusset, a barcode on the back). 194 triangles, one 512 px texture, one MeshStandardMaterial, four meshes.
+
+With more time I would crinkle the top and corners (a dog-eared or ripped top corner, a curled flap edge), give the paper a bump or normal map, and add a second variant with a heap of flour spilling out through a split seam.
+
+- Silhouette: a tall soft block that is fat at the belly and pinches to a thin, flat, squared-off top, with narrow gusseted sides; it reads as a bag of powder, not a box.
+- Must show: the folded and glued flap across the front of the top; the big printed label (red title, wheat roundel, bands) on cream paper; the red gusset sides.
+- Damage and variants: given a torn patch at the lower front, a spill of flour at the foot, a water stain at the base, grime and creases, a slight lean. Would add a split or half-empty slumped bag, a plain brown-paper or cloth-sack variant, a bag with the top torn open, and a different brand print.
+- Hard parts: fitting a pinched top, gussets and flap into about 190 triangles; keeping the flap from looking like a floating plate; shading the small flour heap so it reads as a mound and not a flat slab; planning the UV layout so the front gets most of the texture.
+- Change: crumple the top and corners, add a normal map for paper grain, make the flap and tear actual geometry, and give the base a slight bow so it sits less like a perfect block.
