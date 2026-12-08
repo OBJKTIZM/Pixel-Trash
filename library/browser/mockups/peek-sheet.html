@@ -82,11 +82,6 @@ body { display: flex; flex-direction: column; }
     <button data-v="follows">Shrinks to stay in sight</button>
     <button data-v="stays">Stays, the sheet covering it</button>
   </div>
-  <div class="switch" data-key="column"><span>The column at the top right</span>
-    <button data-v="top">Stays at the top</button>
-    <button data-v="two">Two go down to the foot: the view and the sizes</button>
-    <button data-v="all">All four go down, the row spread across</button>
-  </div>
   <div class="switch" data-key="handle"><span>The sheet's top</span>
     <button data-v="none">Its round corners only</button>
     <button data-v="bar">A handle bar</button>
@@ -112,11 +107,11 @@ body { display: flex; flex-direction: column; }
 <script>
 const START = 'play/toys/teddy_bear';
 const pick = {
-  // The owner's picks of 2026-12-08, and the new question: the column at the top right going down
-  title: 'sheet', heights: 'three', opens: 'middle', model: 'follows', column: 'all', handle: 'bar', edge: 'shadow',
+  // The owner's picks of 2026-12-08
+  title: 'sheet', heights: 'three', opens: 'middle', model: 'follows', handle: 'bar', edge: 'shadow',
   theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
 };
-const KEYS = ['title', 'heights', 'opens', 'model', 'column', 'handle', 'edge'];
+const KEYS = ['title', 'heights', 'opens', 'model', 'handle', 'edge'];
 
 // ---------- The notes ----------
 const TITLE = {
@@ -142,12 +137,7 @@ const MODEL = {
 // The owner's changes of 2026-12-08, the same in every option: the foot's tools ride the sheet (the owner's pick);
 // the ✕ on the model's top right; no sliders icon, since the sheet is always open; the info and the surface swap
 // corners, the info at the top left and the surface riding at the foot's left
-const TOOLS = 'The tools at the picture\'s foot, <i>the surface at the left and turning at the right</i>, ride just above the sheet, moving up with it, as Apple Maps\' buttons do. <i>The info</i> has the surface\'s old place at the top left. <i>The ✕</i> sits on the model\'s top right corner. <i>No sliders icon</i>: the sheet is always open, so it had nothing left to open.';
-const COLUMN = {
-  top: 'The column at the top right, <i>the view, the sizes, the outline and all versions</i>, stays where it is, under the ✕, fading as the foot\'s tools come up to it.',
-  two: '<i>The view and the sizes go down</i> to the foot\'s row, before turning: the two used just to look, always at hand above the sheet. The outline and all versions stay at the top right, and fade as the row comes up to them.',
-  all: '<i>All four go down</i> to the foot\'s row, which spreads across the screen: the surface at the left, then the view, the sizes, the outline, all versions and turning. Only the info and the ✕ stay at the top, so the model is clear, and every other tool rides the sheet and stays in sight at every height.',
-};
+const TOOLS = 'The tools ride just above the sheet, moving up with it, as Apple Maps\' buttons do: <i>the surface at the left, the view and turning at the right</i>. <i>The info</i> has the surface\'s old place at the top left, and <i>the ✕</i> the model\'s top right corner, so the top of the model is otherwise clear. <i>No sliders icon</i>: the sheet is always open, so it had nothing left to open. <i>No sizes, outline or all versions</i> on a phone: not needed there (the owner, 2026-12-08).';
 const HANDLE = {
   none: 'The sheet\'s top is <i>its round corners only</i>: the corners and its colour say it lifts.',
   bar: 'A <i>handle bar</i>, small and faint, at the middle of the sheet\'s top, as on an iPhone. It says "drag me" plainly, but it is one more mark.',
@@ -227,9 +217,8 @@ const CSS = `
 .mock-shrunk :is(.size-label, .part-name, .outline-point, .point-name, .lineup-name) { visibility: hidden; }
 .mock-faded { pointer-events: none !important; }
 
-/* All four of the column down: one row across the screen, a gap at its left where the surface sits */
-.mock-row-all .picture-tools.at-bottom-right { left: calc(var(--gutter) - 8px); justify-content: space-between; }
-.mock-row-all .picture-tools.at-bottom-right::before { content: ''; flex: none; width: 34px; }
+/* No sizes, outline or all versions on a phone (the owner, 2026-12-08) */
+.mock-sheet .peek :is([data-sizes], [data-outline], [data-all]) { display: none; }
 
 /* A · the name and ✕ on the model, at the top */
 .mock-title-model .peek-top { position: absolute; z-index: 3; left: 0; right: 0; top: 0; height: auto; padding: calc(var(--mt) + 10px) var(--gutter) 10px; background: none; pointer-events: none; }
@@ -355,10 +344,9 @@ function measureTools() {
 
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
-// The column's tools, moved into the foot's row or back, in their own order. The app finds each tool anywhere
-// in the picture (js/picture.js), so they still work wherever they sit.
-const COLUMN_TOOLS = ['data-view-step', 'data-sizes', 'data-outline', 'data-all'];
-const GOING_DOWN = { top: [], two: ['data-view-step', 'data-sizes'], all: COLUMN_TOOLS };
+// The view goes down to the foot's row, beside turning: the column's other tools are hidden on a phone. The app
+// finds each tool anywhere in the picture (js/picture.js), so it still works there.
+const COLUMN_TOOLS = ['data-view-step'];
 function arrange() {
   const picture = peek?.querySelector('.peek-picture');
   const column = picture?.querySelector('.picture-tools.at-top-right'), foot = picture?.querySelector('.picture-tools.at-bottom-right');
@@ -373,8 +361,7 @@ function arrange() {
     peek.querySelector('.peek-top')?.prepend(close);
     corner.remove();
   }
-  const down = GOING_DOWN[pick.column];
-  root.classList.toggle('mock-row-all', pick.column === 'all');
+  const down = COLUMN_TOOLS;
   const buttons = COLUMN_TOOLS.map(name => picture.querySelector(`[${name}]`)).filter(Boolean);
   const placed = buttons.every(b => b.parentElement === (down.some(name => b.hasAttribute(name)) ? foot : column));
   if (placed) return;
@@ -564,7 +551,7 @@ function mark() {
   document.querySelectorAll('.switch[data-key]').forEach(sw => sw.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === pick[sw.dataset.key])));
   const [title, ...lines] = TITLE[pick.title];
   document.getElementById('note').innerHTML = `<h3>${title}</h3>` + lines.map(line => `<p>${line}</p>`).join('')
-    + [HEIGHTS[pick.heights], OPENS[pick.opens], MODEL[pick.model], TOOLS, COLUMN[pick.column], HANDLE[pick.handle], EDGE[pick.edge]].map(line => `<p>${line}</p>`).join('')
+    + [HEIGHTS[pick.heights], OPENS[pick.opens], MODEL[pick.model], TOOLS, HANDLE[pick.handle], EDGE[pick.edge]].map(line => `<p>${line}</p>`).join('')
     + ALWAYS;
 }
 document.querySelector('.bar').addEventListener('click', e => {
