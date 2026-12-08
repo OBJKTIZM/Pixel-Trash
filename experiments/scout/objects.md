@@ -70,7 +70,6 @@ Every item in the library's Litter group (`library/docs/objects.md`, Scrap) exce
 | toothpick | small | 100 to 300 | 512 |
 | earplug | tiny | 20 to 100 | 128 |
 | bread clip | tiny | 20 to 100 | 128 |
-| plastic bottle ring | tiny | 20 to 100 | 128 |
 | sunflower shells | small | 100 to 300 | 512 |
 | dryer sheet | small | 100 to 300 | 512 |
 | lint clump | tiny | 20 to 100 | 128 |
@@ -87,5 +86,15 @@ The owner found the litter decent, not loved, and named five to improve. Each ge
 | rubber band take 2 | "too evenly curled" | A standard band is about 89 mm laid flat, 3 mm wide, under 1 mm thick; dropped, it lies in a loose, uneven loop with a twist or kink |
 | lint clump take 2 | "could be improved" | Dryer lint is soft felted fibre, grey to blue-grey; a clump is up to 5 cm (the first take was 11 cm, over its class) |
 | bread clip take 2 | "doesn't look accurate" | About 20 to 25 mm across and about 1 mm thick, a square-ish tag with a round hole in the middle and a V slot from one edge into it (the first take was 49 mm and 4 mm thick) |
-| plastic bottle ring take 2 | "not sure what that's even supposed to be" | The tamper ring a screw cap leaves on a bottle neck, not a six-pack ring (that one is in Bags & wraps): about 30 mm across, 4 to 6 mm tall, a thin wall, with small flaps on its inside edge; loose on the ground it is usually cut or torn open |
+
+The owner dropped the **plastic bottle ring** (2026-12-07): not a good enough piece of trash. Both takes are removed here; they stay in git history.
+
+### Litter, the owner's picks and third takes (2026-12-07)
+
+- **Picked:** lint clump, the first take (the second is "just as good", not better); bread clip, the second take.
+- **Gum wad take 3:** the owner's note on take 2: a chewed wad, as in the owner's reference photo, is more accurate than a trodden one. Facts: a chewed lump about 15 to 20 mm long, irregular, with deep folds and wrinkles from chewing; pink, mint green or yellow.
+- **Rubber band take 3:** the owner's note on take 2: "not any better"; it should be more of a ring, and can still look old and damaged, as in the owner's reference photo. Facts: a plain flat ring lying in a slightly uneven oval, 3 to 6 mm wide, under 1 mm thick, about 89 mm laid flat; natural tan or faded colour.
+- **Sunflower shells take 2:** the owner's note: just the seeds, no pad under them.
+
+The reference photos are kept beside the pictures (`models/gum-wad-ref.png`, `models/rubber-band-ref.png`), ignored by git: their source is unknown, and this repo may become public.
 

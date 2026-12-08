@@ -45,3 +45,5 @@ arm's length and true to the real thing's size.
 
 The builder may read the first take's folder and pictures; everything else in the rules above stays.
 
+Third takes (2026-12-07) use the same block, naming every earlier take, and may add: `The owner's reference photo: experiments/scout/models/{slug}-ref.png. Look at it.`
+
