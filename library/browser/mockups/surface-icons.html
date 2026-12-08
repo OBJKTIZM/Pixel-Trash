@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surface icon mock-ups</title>
+<!-- Mock-ups only, not the app: icons for the picture's surface tool, which steps Textured, Textured wire, Wire,
+     Wireframe (the owner's order, 2026-12-08). The owner found the cube icons too complex and detailed and
+     asked for a few concepts, simpler or different. Each row is one set, drawn as the app draws its icons
+     (22 px in a 34 px button, 1.4 px lines, the page's ink), on the picture's soft ground, at its real size and
+     three times bigger. Opens without a server. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root { --bg: #fff; --ink: #111; --mute: #5e5e5e; --faint: #8a8a8a; --soft: #f4f4f4; --rule: #d6d6d6; color-scheme: light; }
+:root[data-theme="dark"] { --bg: #0a0a0a; --ink: #f5f5f5; --mute: #999; --faint: #666; --soft: #171717; --rule: #3a3a3a; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font: 13px/1.45 Inter, system-ui, sans-serif; }
+.bar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 6px 26px; align-items: baseline; padding: 10px 16px 8px; background: var(--soft); }
+.bar b { font-weight: 600; }
+.switch { display: flex; gap: 12px; align-items: baseline; }
+.switch span { color: var(--faint); font-size: 12px; }
+.switch button { padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: var(--faint); }
+.switch button:hover { color: var(--mute); }
+.switch button[aria-pressed="true"] { color: var(--ink); }
+.copy { margin-left: auto; }
+main { max-width: 1080px; margin: 0 auto; padding: 20px 16px 60px; }
+.lead { color: var(--mute); max-width: 720px; margin: 0 0 22px; }
+.set { display: grid; grid-template-columns: 230px 1fr; gap: 10px 28px; align-items: start; padding: 22px 0; border-top: 1px solid var(--rule); }
+.set h3 { margin: 0 0 4px; font-size: 15px; font-weight: 600; }
+.set p { margin: 0 0 8px; color: var(--mute); }
+.set .pick { padding: 0; border: 0; background: none; font: inherit; color: var(--faint); cursor: pointer; }
+.set .pick:hover { color: var(--mute); }
+.set.picked .pick { color: var(--ink); }
+.set.picked h3::after { content: ' · picked'; font-weight: 400; color: var(--faint); }
+.show { display: flex; flex-wrap: wrap; gap: 18px 26px; align-items: flex-end; }
+/* On the picture's ground: the row as on a phone, the surface stepping by a click, the view and turning beside */
+.ground { display: flex; align-items: center; gap: 4px; padding: 10px 10px; border-radius: 12px; background: var(--soft); }
+.ground .gap { width: 120px; }
+.big { display: flex; gap: 14px; }
+.big figure { margin: 0; display: grid; justify-items: center; gap: 6px; }
+.big .tile { display: grid; place-items: center; width: 92px; height: 92px; border-radius: 12px; background: var(--soft); color: var(--ink); }
+.big .tile svg { width: 66px; height: 66px; }
+.big figcaption { font-size: 12px; color: var(--faint); }
+.big figure.now figcaption { color: var(--ink); }
+.big figure.now .tile { outline: 1px solid var(--rule); }
+/* The app's icon button, as in app.css */
+.icon-tool { display: grid; place-items: center; width: 34px; height: 34px; border: 0; background: none; padding: 0; cursor: pointer; color: var(--mute); }
+.icon-tool:hover, .icon-tool.on { color: var(--ink); }
+svg { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+.icon-tool svg { width: 22px; height: 22px; }
+.fill { fill: currentColor; stroke: none; }
+.hint { font-size: 12px; color: var(--faint); }
+@media (max-width: 700px) { .set { grid-template-columns: 1fr; } .big .tile { width: 68px; height: 68px; } .big .tile svg { width: 48px; height: 48px; } }
+</style>
+</head>
+<body>
+<div class="bar">
+  <b>Surface icon mock-ups</b>
+  <div class="switch" data-key="theme"><span>By</span><button data-v="light">Day</button><button data-v="dark">Night</button></div>
+  <div class="switch copy"><button id="copy">Copy pick</button></div>
+</div>
+<main>
+  <p class="lead">The surface tool steps <i>Textured</i>, <i>Textured wire</i>, <i>Wire</i>, <i>Wireframe</i>, and back. In every new set the same two marks say it: <b>a fill is the paint</b> (solid for the model's own paint, faint for the gray) and <b>lines are the triangles</b>. Click an icon on the grey ground to step through it as in the app; the view and turning sit beside it, to judge its weight against them. The lines over a solid fill are cut out of it, so they read at 22 px.</p>
+  <div id="sets"></div>
+</main>
+
+<script>
+const STEPS = ['Textured', 'TexturedWire', 'Wire', 'Wireframe'];
+const WORDS = { Textured: 'Textured', TexturedWire: 'Textured wire', Wire: 'Wire', Wireframe: 'Wireframe' };
+let uid = 0;
+
+// The pieces every set is drawn from. "shape" is an outline's SVG (a path's d, or a polygon's points), "lines"
+// the triangles inside it as a path's d.
+const asShape = (shape, attrs = '') => shape.startsWith('M') ? `<path d="${shape}" ${attrs}/>` : shape.startsWith('<') ? shape.replace('/>', ` ${attrs}/>`) : `<polygon points="${shape}" ${attrs}/>`;
+// Solid paint, the lines (if any) cut out of it
+const solid = (shape, cut = '') => {
+  if (!cut) return asShape(shape, 'class="fill"');
+  const id = 'cut' + (uid++);
+  return `<mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><path d="${cut}" stroke="#000" stroke-width="1.6"/></mask>`
+    + `<g mask="url(#${id})">${asShape(shape, 'class="fill"')}</g>`;
+};
+const faint = (shape, strength = .3) => asShape(shape, `class="fill" fill-opacity="${strength}"`);
+const outline = shape => asShape(shape);
+const lines = (d, attrs = '') => `<path d="${d}" ${attrs}/>`;
+
+// A set from its shape and lines: the paint, the paint with its lines, the gray (faint) with lines, the lines alone
+const byRule = (shape, inner, options = {}) => ({
+  Textured: solid(shape, options.always || ''),
+  TexturedWire: solid(shape, [options.always, inner].filter(Boolean).join(' ')),
+  Wire: faint(shape, options.faint) + outline(shape) + lines(inner),
+  Wireframe: outline(shape) + lines(inner) + (options.hidden ? lines(options.hidden, 'stroke-dasharray="1.4 1.6" stroke-opacity=".7"') : ''),
+});
+
+// ---------- The sets ----------
+// As now: the cube's (js/picture.js)
+const CUBE = 'M12 3L19.8 7.5V16.5L12 21L4.2 16.5V7.5Z M4.2 7.5L12 12L19.8 7.5M12 12V21';
+const CHECKERS = ['4.2,7.5 8.1,9.75 8.1,14.25 4.2,12', '8.1,14.25 12,16.5 12,21 8.1,18.75', '15.9,9.75 19.8,7.5 19.8,12 15.9,14.25', '12,16.5 15.9,14.25 15.9,18.75 12,21'];
+const FACES = { Top: '12,3 19.8,7.5 12,12 4.2,7.5', Front: '4.2,7.5 12,12 12,21 4.2,16.5', Side: '12,12 19.8,7.5 19.8,16.5 12,21' };
+const TRIANGLES = 'M4.2 7.5H19.8M4.2 7.5L12 21M19.8 7.5L12 21';
+const face = (points, strength) => `<polygon class="fill" points="${points}" fill-opacity="${strength}"/>`;
+const NOW = {
+  Textured: CHECKERS.map(s => face(s, .9)).join('') + `<path d="${CUBE}"/>`,
+  TexturedWire: CHECKERS.map(s => face(s, .9)).join('') + `<path d="${CUBE}"/><path d="${TRIANGLES}" stroke-opacity=".8"/>`,
+  Wire: face(FACES.Top, .55) + face(FACES.Front, .35) + face(FACES.Side, .2) + `<path d="${CUBE}"/><path d="${TRIANGLES}" stroke-opacity=".8"/>`,
+  Wireframe: `<path d="${CUBE}"/><path d="M12 3V12M4.2 16.5L12 12L19.8 16.5" stroke-dasharray="1.4 1.6" stroke-opacity=".7"/>`,
+};
+
+const HEX = '12,3.5 19.4,7.75 19.4,16.25 12,20.5 4.6,16.25 4.6,7.75';
+const Y = 'M4.6 7.75L12 12L19.4 7.75M12 12V20.5';
+
+const SETS = [
+  { key: 'now', name: 'As now', icons: NOW,
+    note: 'The cube with checkered sides, then diagonals on the checkers, then shaded with diagonals, then bare edges with the hidden ones dashed. Four different drawings, each with a lot in it at 22 px.' },
+  { key: 'tile', name: 'A · One square', icons: byRule('M5 5H19V19H5Z', 'M5 19L19 5'),
+    note: 'A single face, cut once corner to corner into its two triangles. The plainest: a filled square, the same with its diagonal, a faint one with its diagonal, an empty one with its diagonal.' },
+  { key: 'triangle', name: 'B · One triangle', icons: byRule('12,4 20.5,19 3.5,19', 'M7.75 11.5H16.25M7.75 11.5L12 19L16.25 11.5'),
+    note: 'The low-poly unit itself: a triangle split into four. Says "triangles" most directly, and is a different shape from the cube of the view icon beside it.' },
+  { key: 'cube', name: 'C · A flat cube', icons: byRule(HEX, 'M4.6 7.75H19.4M4.6 7.75L12 20.5M19.4 7.75L12 20.5', { always: Y, hidden: 'M12 3.5V12M4.6 16.25L12 12L19.4 16.25' }),
+    note: 'Keeps the cube, but flat: a solid one (its three faces parted by thin cuts) in place of the checkers, its face diagonals for the wires. The closest to now, much less in it.' },
+  { key: 'ball', name: 'D · A ball', icons: byRule('<circle cx="12" cy="12" r="8"/>', 'M4 12H20M12 4V20M6.3 6.3L17.7 17.7', {}),
+    note: 'A round thing in a few lines: a full disc, the disc with its lines cut, a faint disc with lines, the lines alone. Softest of the sets, and stands apart from the cube icons around it; but the lines are less clearly "triangles".' },
+  { key: 'layers', name: 'E · Two layers', icons: (() => {
+      const low = '12,10.5 20,14.75 12,19 4,14.75', high = '12,5 20,9.25 12,13.5 4,9.25';
+      const grid = 'M4 9.25H20M8 7.1L16 11.4M16 7.1L8 11.4';
+      const cutHigh = 'M12 5L20 9.25L12 13.5L4 9.25Z';
+      return {
+        Textured: solid(low),
+        TexturedWire: solid(low, cutHigh) + outline(high) + lines(grid),
+        Wire: faint(low, .3) + outline(high) + lines(grid),
+        Wireframe: outline(high) + lines(grid),
+      };
+    })(),
+    note: 'A different idea: the paint and the wire as two layers, one over the other. Paint alone; paint with the wire layer on top; the wire over a faint layer; the wire alone. Reads as "what is switched on", not as a model.' },
+];
+
+// The view and turning, as in the app (js/picture.js), to set the icons beside
+const inset = (points, by) => {
+  const corners = points.split(' ').map(c => c.split(',').map(Number));
+  const [cx, cy] = [0, 1].map(axis => corners.reduce((sum, c) => sum + c[axis], 0) / corners.length);
+  return corners.map(([x, y]) => [cx + (x - cx) * by, cy + (y - cy) * by].map(n => n.toFixed(2)).join(',')).join(' ');
+};
+const VIEW = `<g transform="translate(12 12) scale(1.16) translate(-12 -12)">${Object.values(FACES).map(p => face(inset(p, .86), .35)).join('')}</g>`;
+const SPIN = `<g transform="translate(12 9.6) scale(.5) translate(-12 -12)"><path d="${CUBE}" vector-effect="non-scaling-stroke"/></g><path d="M5.2 13.6A8.5 3.6 0 1 0 18.8 13.6M18.8 13.6L18.9 11.2M18.8 13.6L16.6 13"/>`;
+const svg = inner => `<svg viewBox="0 0 24 24" aria-hidden="true">${inner}</svg>`;
+
+const pick = { theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light', set: null };
+const at = {};
+
+function draw() {
+  document.getElementById('sets').innerHTML = SETS.map(set => {
+    const step = at[set.key] || 0;
+    return `<section class="set${pick.set === set.key ? ' picked' : ''}" data-set="${set.key}">
+      <div><h3>${set.name}</h3><p>${set.note}</p>${set.key === 'now' ? '' : '<button class="pick">Pick this one</button>'}</div>
+      <div class="show">
+        <div><div class="ground">
+          <button class="icon-tool on" data-step title="${WORDS[STEPS[step]]} · click for the next">${svg(set.icons[STEPS[step]])}</button>
+          <span class="gap"></span>
+          <button class="icon-tool">${svg(VIEW)}</button><button class="icon-tool">${svg(SPIN)}</button>
+        </div><div class="hint">${WORDS[STEPS[step]]} · click it</div></div>
+        <div class="big">${STEPS.map((name, i) => `<figure class="${i === step ? 'now' : ''}"><div class="tile">${svg(set.icons[name])}</div><figcaption>${WORDS[name]}</figcaption></figure>`).join('')}</div>
+      </div>
+    </section>`;
+  }).join('');
+}
+
+document.getElementById('sets').addEventListener('click', e => {
+  const set = e.target.closest('[data-set]')?.dataset.set;
+  if (!set) return;
+  if (e.target.closest('[data-step]')) { at[set] = ((at[set] || 0) + 1) % STEPS.length; draw(); }
+  else if (e.target.closest('.pick')) { pick.set = pick.set === set ? null : set; draw(); }
+});
+document.querySelector('.bar').addEventListener('click', e => {
+  const b = e.target.closest('.switch[data-key] button');
+  if (b) { pick.theme = b.dataset.v; mark(); return; }
+  if (e.target.closest('#copy')) {
+    const set = SETS.find(s => s.key === pick.set);
+    const text = `Surface icon mock-ups, pick: ${set ? set.name : 'none yet'}.`;
+    navigator.clipboard?.writeText(text);
+  }
+});
+function mark() {
+  document.documentElement.dataset.theme = pick.theme;
+  document.querySelectorAll('.switch[data-key] button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === pick.theme));
+}
+mark();
+draw();
+</script>
+</body>
+</html>
