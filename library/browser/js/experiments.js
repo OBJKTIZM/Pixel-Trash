@@ -57,6 +57,7 @@ export async function loadExperiment() {
         result: scout[each],
         rating: ratings?.models?.[`${each}|scout`] || {},
         experiment: 'scout',
+        base: each.replace(/ take \d+$/, ''),   // a repeat take ("office chair take 2") is still that object
         code: `${SCOUT}${fileName(each)}/model.js`,
         notes: `${SCOUT}${fileName(each)}/notes.md`,
       })),

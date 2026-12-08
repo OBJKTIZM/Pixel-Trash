@@ -46,10 +46,11 @@ export function aboutHtml(object) {
 // The object at its other levels: the library's own (full spec), and the experiment's other models of it
 function* siblings(object) {
   const { experiment: made } = object;
-  const own = objectById(slug(made.name));
+  const base = made.base ?? made.name;   // a repeat take is still its object
+  const own = objectById(slug(base));
   if (own && !own.experiment) yield { id: own.id, label: `${own.name} · the library's, ${own.started ? 'full spec' : 'no spec yet'}` };
   for (const other of objects) {
-    if (other.experiment && other !== object && other.experiment.name === made.name) yield { id: other.id, label: `${other.name} · ${other.experiment.levelName.toLowerCase()}` };
+    if (other.experiment && other !== object && (other.experiment.base ?? other.experiment.name) === base) yield { id: other.id, label: `${other.name} · ${other.experiment.levelName.toLowerCase()}` };
   }
 }
 
