@@ -98,6 +98,10 @@ if (experiment) {
     return category;
   });
   groups.push(group);
+  // The owner's picks: a library object with no spec shows its picked scout model (js/experiments.js)
+  for (const own of groups.flatMap(each => each.categories).flatMap(each => each.objects)) {
+    if (!own.experiment && !own.started && experiment.picked[own.plainName]) own.experiment = experiment.picked[own.plainName];
+  }
 }
 
 export const categories = groups.flatMap(group => group.categories);

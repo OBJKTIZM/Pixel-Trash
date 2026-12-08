@@ -8,6 +8,10 @@
 // models for scouting an object before its spec. Same way: results/scout.json, and each model's own code and
 // notes. It is local only: the Pages workflow doesn't copy it until the owner says so.
 //
+// The owner's picks (2026-12-07): experiments/scout/picks.json names, for objects of the library with no spec yet
+// (the Litter group's), the scout model each shows in its own category. Such an object carries that model's
+// `experiment`, with `picked: true`, so it draws, opens and exports like the scout's; the takes stay in Scout.
+//
 // What it reads: results/<level>.json and sheets/ratings.json here; the models themselves only when a tile
 // comes near the screen or the object is opened (js/models.js): bare/<object>/model.js, models/card/<object>.glb,
 // or the probe's build.js.
@@ -28,7 +32,7 @@ const read = (path, root = ROOT) => fetch(new URL(root + path, document.baseURI)
 export const fileName = name => String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
 export async function loadExperiment() {
-  const [bare, card, full, ratings, scout] = await Promise.all([read('results/bare.json'), read('results/card.json'), read('results/full.json'), read('sheets/ratings.json'), read('results/scout.json', SCOUT)]);
+  const [bare, card, full, ratings, scout, picks] = await Promise.all([read('results/bare.json'), read('results/card.json'), read('results/full.json'), read('sheets/ratings.json'), read('results/scout.json', SCOUT), read('picks.json', SCOUT)]);
   const results = { bare, card, full };
   if (!bare && !card && !full && !scout) return null;
   const order = Object.keys(bare || card || full || {});   // the experiment's own order
@@ -63,7 +67,14 @@ export async function loadExperiment() {
       })),
     });
   }
-  return { levels };
+  // The picks: the library object's name -> its scout model, as above
+  const scoutLevel = levels.find(level => level.key === 'scout');
+  const picked = {};
+  for (const [own, take] of Object.entries(picks?.picks || {})) {
+    const made = scoutLevel?.objects.find(each => each.name === take);
+    if (made) picked[own] = { ...made, level: 'scout', levelName: scoutLevel.name, short: scoutLevel.short, picked: true };
+  }
+  return { levels, picked };
 }
 
 // An object made here carries `experiment`: {level, levelName, short, name (the object's), slug, result, rating}, and
