@@ -2,8 +2,13 @@
 // drawn from the probe's build of the object's default version, by the browser itself (js/thumbnails.js) in a
 // headless Chrome, and kept in thumbs/ under the export's name, with thumbs/index.json saying which file is
 // whose and what it was made from. A thumbnail is made again when what it was made from changes: the
-// probe's folder (its build and its copy of the spec), the probes' shared code, or the spec file. Run from
-// anywhere:
+// probe's folder (its build and its copy of the spec), the probes' shared code, or the spec file.
+//
+// The spec-weight experiment's models have theirs too (2026-12-07, the owner's ask: no gallery tile should
+// build a 3D model on a phone just to show its picture). Each is made again when its own file changes: the
+// bare model's code, the one shot's .glb, or, built to spec, the probe's folder and the probes' shared code.
+// The scout experiment's are left out while it is local only (js/experiments.js): this folder goes online
+// whole. Run from anywhere:
 //
 //   node library/browser/thumbnails.mjs          only what is missing or out of date
 //   node library/browser/thumbnails.mjs --all    every one again (after the way stills are drawn changes)
@@ -18,6 +23,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
+const root = join(here, '../..');   // the repo: an experiment's files are named from here, as the page asks for them
 const probes = join(here, '../../field-guide/probes');
 const specs = join(here, '../docs/specs');
 const thumbs = join(here, 'thumbs');
@@ -41,14 +47,19 @@ function findChrome() {
 
 // What a thumbnail is made from, as one short hash: the probe's folder, the probes' shared code and the spec
 const filesIn = folder => (existsSync(folder) ? readdirSync(folder, { recursive: true }).map(name => join(folder, name)).filter(file => statSync(file).isFile()).sort() : []);
-function madeFrom(id) {
-  const hash = createHash('sha1');
-  const probe = join(probes, id.replaceAll('_', '-'));
-  for (const file of [...filesIn(probe).filter(file => /\.(js|json)$/.test(file)), ...filesIn(join(probes, 'tools')), join(specs, id.replaceAll('_', '-') + '.md')]) {
-    if (existsSync(file)) hash.update(file.slice(probes.length)).update(readFileSync(file));
+const probeFiles = name => [...filesIn(join(probes, name)).filter(file => /\.(js|json)$/.test(file)), ...filesIn(join(probes, 'tools'))];
+function hashOf(files, extra = '', base = probes) {   // each file named from base: the probes' folder, as before
+  const hash = createHash('sha1').update(extra);
+  for (const file of files) {
+    if (existsSync(file)) hash.update(file.slice(base.length)).update(readFileSync(file));
   }
   return hash.digest('hex').slice(0, 12);
 }
+const madeFrom = id => hashOf([...probeFiles(id.replaceAll('_', '-')), join(specs, id.replaceAll('_', '-') + '.md')]);
+// An experiment's model: its code or file, or the probe that built it and the setting it was built at
+const experimentMadeFrom = made => (made.probe
+  ? hashOf(probeFiles(made.probe), `${made.variant}|${made.state}`)
+  : hashOf([join(root, made.code || made.url)], '', root));
 
 // The page, driven over the DevTools protocol
 async function openPage(chrome) {
@@ -94,6 +105,16 @@ try {
   await page.send('Page.navigate', { url: `http://localhost:${PORT}/` });
   await sleep(2500);
   const ids = await page.run(`import('./js/specs-data.js').then(data => Object.keys(data.specs))`);
+  // The experiment's objects, once the page has read them in (js/experiments.js)
+  const listExperiments = `import('./js/catalog.js').then(({ groups }) => groups.flatMap(group => group.categories.flatMap(category => category.objects))
+    .filter(object => object.experiment && object.experiment.experiment !== 'scout')
+    .map(({ id, experiment: made }) => ({ id, code: made.code || null, url: made.url || null, probe: made.probe || null, variant: made.result?.variant ?? null, state: made.result?.state ?? null })))`;
+  let experiments = [];
+  for (let i = 0; i < 20 && !experiments.length; i++) {
+    experiments = await page.run(listExperiments);
+    if (!experiments.length) await sleep(500);
+  }
+  const fromOf = new Map([...ids.map(id => [id, madeFrom(id)]), ...experiments.map(made => [made.id, experimentMadeFrom(made)])]);
 
   mkdirSync(thumbs, { recursive: true });
   const indexFile = join(thumbs, 'index.json');
@@ -101,8 +122,7 @@ try {
   const old = index.objects || {};
   const objects = {};
   const counts = { made: 0, kept: 0, none: 0 };
-  for (const id of ids) {
-    const from = madeFrom(id);
+  for (const [id, from] of fromOf) {
     if (!all && old[id]?.from === from && existsSync(join(thumbs, old[id].file))) {
       objects[id] = old[id];
       counts.kept++;
@@ -126,7 +146,7 @@ try {
       console.log('removed', file);
     }
   }
-  writeFileSync(indexFile, JSON.stringify({ about: 'Made by thumbnails.mjs: each object\'s default version, from its probe. Don\'t edit by hand.', objects }, null, 2) + '\n');
+  writeFileSync(indexFile, JSON.stringify({ about: 'Made by thumbnails.mjs: each object\'s default version, from its probe, and each spec-weight experiment model. Don\'t edit by hand.', objects }, null, 2) + '\n');
   console.log(`${counts.made} made, ${counts.kept} already up to date, ${counts.none} with no model`);
 } finally {
   await page?.close();
