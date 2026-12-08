@@ -203,7 +203,11 @@ const CSS = `
 /* The info and the surface swap corners (the owner, 2026-12-08): the info at the top left, its numbers opening
    down under it; the surface at the foot's left, riding the sheet, its four opening upward */
 .mock-sheet .picture-info { top: 4px; bottom: auto; left: calc(var(--gutter) - 8px); flex-direction: column-reverse; }
-.mock-sheet .picture-info .info-stack { margin: 4px 0 0 8px; }
+.mock-sheet .picture-info .info-stack { margin: 4px 0 0 8px; column-gap: 16px; grid-auto-flow: row dense; }
+/* The word first, at the left edge, the number after it at the right (the owner, 2026-12-08): the app writes
+   the number first, so each is placed in its column; the texture's "px" goes with its number (the script) */
+.mock-sheet .info-stack dt { grid-column: 1; }
+.mock-sheet .info-stack dd { grid-column: 2; }
 .mock-sheet .picture-tools.at-top-left { top: auto; bottom: 12px; left: calc(var(--gutter) - 8px); }
 .mock-sheet .surface-row { top: auto; bottom: 100%; transform: translateY(6px); }
 /* No sliders icon: the sheet is always open (the owner, 2026-12-08) */
@@ -281,7 +285,7 @@ frame.addEventListener('load', () => {
   new w.MutationObserver(() => {
     if (queued) return;
     queued = true;
-    w.requestAnimationFrame(() => { queued = false; if (peek.classList.contains('open')) { arrange(); measureTools(); place(sheetY); } });
+    w.requestAnimationFrame(() => { queued = false; if (peek.classList.contains('open')) { arrange(); unitsAfter(); measureTools(); place(sheetY); } });
   }).observe(peek, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
   // The app's own phone script puts the picture back as it was after a click or a resize (js/phone.js):
   // place it again after it
@@ -343,6 +347,17 @@ function measureTools() {
 }
 
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+
+// The info's numbers: "512 · px texture" reads "texture · 512 px" once the word comes first. The app writes
+// the rows afresh each time, so each new row is mended once.
+function unitsAfter() {
+  peek.querySelectorAll('.info-stack dt').forEach(dt => {
+    const word = dt.firstChild;
+    if (word?.nodeType !== 3 || !word.data.startsWith('px ')) return;
+    word.data = word.data.slice(3);
+    dt.previousElementSibling?.append(' px');
+  });
+}
 
 // The view goes down to the foot's row, beside turning: the column's other tools are hidden on a phone. The app
 // finds each tool anywhere in the picture (js/picture.js), so it still works there.
