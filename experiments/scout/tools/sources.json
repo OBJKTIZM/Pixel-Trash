@@ -67,5 +67,8 @@
   "mason jar":             { "class": "small" },
   "spice jar":             { "class": "small" },
   "bakery box":            { "class": "small" },
-  "meat tray":             { "class": "small" }
+  "meat tray":             { "class": "small" },
+  "egg carton take 2":     { "class": "small" },
+  "flour sack take 2":     { "class": "small" },
+  "mason jar take 2":      { "class": "small" }
 }

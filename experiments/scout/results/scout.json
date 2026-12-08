@@ -1891,5 +1891,88 @@
       102
     ],
     "errors": []
+  },
+  "flour sack take 2": {
+    "level": "bare",
+    "object": "flour sack take 2",
+    "from": "flour-sack-take-2/model.js",
+    "class": "small",
+    "triangles": 170,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      158,
+      248,
+      94
+    ],
+    "errors": []
+  },
+  "mason jar take 2": {
+    "level": "bare",
+    "object": "mason jar take 2",
+    "from": "mason-jar-take-2/model.js",
+    "class": "small",
+    "triangles": 486,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      89,
+      170,
+      90
+    ],
+    "errors": []
+  },
+  "egg carton take 2": {
+    "level": "bare",
+    "object": "egg carton take 2",
+    "from": "egg-carton-take-2/model.js",
+    "class": "small",
+    "triangles": 234,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      311,
+      141,
+      192
+    ],
+    "errors": []
   }
 }

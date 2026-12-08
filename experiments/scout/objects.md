@@ -124,3 +124,13 @@ The library's Food category (`library/docs/objects.md`, Packaging), less the chi
 | bakery box | small | 100 to 300 | 512 | A white folding cardboard box for cakes or pastries, about 25 by 25 by 10 cm, sometimes with a window in the lid |
 | meat tray | small | 100 to 300 | 512 | A shallow foam tray, about 23 by 15 by 2 cm, often with torn plastic film and an absorbent pad |
 
+### Food, second takes (2026-12-08, the owner's notes)
+
+Revision takes, as for the litter: each builder starts from its first take, the owner's note and the same real facts.
+
+| Object | The owner's note |
+|---|---|
+| egg carton take 2 | An extra box at the bottom seems to hide the cute little cups; reduce or refine it |
+| flour sack take 2 | No pile of flour beside it: if the model gets thrown around, it shouldn't have an extra ground piece |
+| mason jar take 2 | Doesn't look very good; the cap is a bit off centre, and the glass shows through it; mason jars don't usually have labels |
+
