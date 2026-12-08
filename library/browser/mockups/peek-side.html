@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phone on its side: mock-ups</title>
+<!-- Mock-ups only, not the app. The real app runs in the sideways phone frame below, with the phone's layout
+     (the address's ?phone gives it at any size), and this page changes its open object from outside: a
+     stylesheet put into the frame. Nothing in index.html, app.css, phone.css or js/ changes. The question
+     (backlog, phase 3, step 6): a phone held on its side is about 844 by 390, too low for the open object's
+     picture over its tabs. 2026-12-07. Opened on a phone held on its side, the frame fills the screen.
+     Kept as a record: the owner's pick (B, half) was built into the app the same day (README, "On a phone"),
+     so B at half now shows as the app itself does, A and three fifths are this page's changes to it, and C
+     shows B, as the app no longer shrinks the picture on a phone on its side. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root { --bg: #fff; --ink: #111; --mute: #5e5e5e; --faint: #8a8a8a; --soft: #f4f4f4; --rule: #d6d6d6; color-scheme: light; }
+:root[data-theme="dark"] { --bg: #0a0a0a; --ink: #f5f5f5; --mute: #999; --faint: #666; --soft: #171717; --rule: #3a3a3a; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--ink); font: 13px/1.45 Inter, system-ui, sans-serif; }
+.bar { display: flex; flex-wrap: wrap; gap: 6px 26px; align-items: baseline; padding: 10px 16px 8px; background: var(--soft); }
+.bar b { font-weight: 600; margin-right: 4px; }
+.switch { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.switch span { color: var(--faint); font-size: 12px; }
+.switch button { padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: var(--faint); }
+.switch button:hover { color: var(--mute); }
+.switch button[aria-pressed="true"] { color: var(--ink); }
+.copy { margin-left: auto; }
+.stage { display: flex; flex-direction: column; align-items: center; gap: 22px; padding: 24px 20px 40px; }
+.phone { position: relative; flex: none; width: 844px; height: 390px; transform-origin: top center; }
+.phone iframe { display: block; width: 844px; height: 390px; border: 1px solid var(--rule); border-radius: 28px; background: var(--bg); }
+.note { max-width: 844px; columns: 2 320px; column-gap: 36px; color: var(--mute); font-size: 13px; }
+.note h3 { margin: 0 0 6px; font-size: 15px; font-weight: 600; color: var(--ink); break-after: avoid; }
+.note p { margin: 0 0 10px; }
+.note i { color: var(--ink); font-style: normal; }
+.note .try { color: var(--faint); }
+.options { display: none; }
+.no-server { position: absolute; inset: 0; display: grid; place-content: center; gap: 10px; padding: 40px; text-align: center; color: var(--mute); font-size: 14px; }
+.no-server b { color: var(--ink); font-weight: 600; }
+.no-server code { font-size: 12px; color: var(--ink); word-break: break-all; }
+/* On a phone on its side: the frame is the whole screen; the switches and notes behind a small button */
+@media (pointer: coarse) and (max-height: 500px) {
+  .stage { padding: 0; display: block; }
+  .phone, .phone iframe { width: 100vw; height: 100dvh; border: 0; border-radius: 0; transform: none !important; margin: 0 !important; }
+  .bar, .note { display: none; }
+  body.showing-options .bar { display: flex; position: fixed; z-index: 10; left: 0; right: 0; top: 0; padding: 12px 16px; font-size: 15px; gap: 12px 20px; }
+  body.showing-options .note { display: block; columns: auto; position: fixed; z-index: 10; left: 0; right: 0; bottom: 0; max-height: 55dvh; overflow: auto; padding: 14px 16px 60px; background: var(--soft); }
+  .options { display: block; position: fixed; z-index: 11; left: 12px; bottom: 14px; border: 0; border-radius: 99px; padding: 6px 12px; font: 500 12px Inter, sans-serif; background: var(--soft); color: var(--mute); opacity: .9; }
+}
+/* On a phone held upright */
+.turn { display: none; }
+@media (pointer: coarse) and (orientation: portrait) and (max-width: 700px) {
+  .turn { display: grid; position: fixed; inset: 0; z-index: 20; place-content: center; padding: 40px; text-align: center; background: var(--bg); color: var(--mute); font-size: 15px; }
+}
+</style>
+</head>
+<body>
+<div class="turn">Turn the phone on its side to try these.</div>
+<div class="bar">
+  <b>Phone on its side</b>
+  <div class="switch" data-key="layout"><span>An open object</span>
+    <button data-v="beside">A · The picture beside the tabs, the name across the top</button>
+    <button data-v="tall">B · The picture the screen's height, the name over the tabs</button>
+    <button data-v="upright">C · As held upright: the picture over the tabs, shrinking</button>
+  </div>
+  <div class="switch" data-key="share"><span>The picture's width</span>
+    <button data-v="half">Half</button>
+    <button data-v="more">Three fifths</button>
+  </div>
+  <div class="switch" data-key="theme"><span>By</span><button data-v="light">Day</button><button data-v="dark">Night</button></div>
+  <div class="switch copy"><button id="copy">Copy pick</button></div>
+</div>
+<button class="options" id="options">Options</button>
+<div class="stage">
+  <div class="phone" id="phone"><iframe id="app" title="The library on a phone on its side, an object open"></iframe></div>
+  <div class="note" id="note"></div>
+</div>
+
+<script>
+const START = 'packaging/drinks/drink_can';
+const pick = { layout: 'tall', share: 'half', theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light' };
+
+const LAYOUT = {
+  beside: ['A · The picture beside the tabs, the name across the top',
+    'The name and ✕ keep the top, as held upright. Under them, the picture on the left stays put, and the tabs on the right scroll, their names sticking at the top of their side.',
+    'The picture loses the top row\'s height, about 60 of the 390 points.'],
+  tall: ['B · The picture the screen\'s height, the name over the tabs',
+    'The picture takes the whole height on the left, from top to bottom. The name and ✕ sit over the tabs on the right, and stay as the tabs scroll under them.',
+    'The tallest picture the screen allows: the model reads best. The name and ✕ are further from the left thumb.'],
+  upright: ['C · As held upright',
+    'The phone\'s layout as it is, only wider: the picture over the tabs, shrinking as they scroll up, to a quarter of the screen.',
+    'For comparing. On a screen this low the picture starts at about 200 points high and shrinks to under 100, and the tabs get a narrow slot.'],
+};
+const SHARE = {
+  half: 'The picture takes <i>half</i> the width, the tabs the other half: the Versions pictures four across.',
+  more: 'The picture takes <i>three fifths</i> of the width: a bigger model, the tabs a little tighter.',
+};
+const ALWAYS = '<h3>In every one</h3>'
+  + '<p><i>The gallery</i> is the phone\'s as held upright, the place at the top and the pictures under it, six across; the groups in the panel from the left. A computer\'s left column would take a quarter of a screen this low.</p>'
+  + '<p><i>Swipe down to close</i>: on the name, or under the picture while the tabs are at the top, as held upright. On the picture a drag turns the model; two fingers pinch it, a double tap takes it back.</p>'
+  + '<p>Turning the phone keeps the open object and its tab.</p>'
+  + '<p class="try">Tap another picture in the gallery to open it. On a computer, drag the name down with the mouse to try the swipe.</p>';
+
+const phoneBox = document.getElementById('phone');
+const frame = document.getElementById('app');
+// Opened as a file, the app can't run (its scripts and data need a server) and the frame stays empty: say so
+const offline = location.protocol === 'file:';
+if (offline) {
+  phoneBox.insertAdjacentHTML('beforeend', '<div class="no-server"><b>The app needs its local server</b>'
+    + '<span>Opened as a file, the phone stays empty. Start the server (the library-browser-probes entry in .claude/launch.json, or node library/browser/serve.mjs) and open</span>'
+    + '<code>http://localhost:8767/mockups/peek-side.html</code></div>');
+} else {
+  frame.src = `../index.html?phone#${START}`;
+}
+
+// Fit the phone to the window's width
+function fit() {
+  if (matchMedia('(pointer: coarse) and (max-height: 500px)').matches) { phoneBox.style.transform = phoneBox.style.margin = ''; return; }
+  const room = document.querySelector('.stage').clientWidth - 40;
+  const scale = Math.max(.4, room / 844);
+  phoneBox.style.transform = room < 844 ? `scale(${scale})` : '';
+  phoneBox.style.marginBottom = room < 844 ? `${390 * scale - 390}px` : '';
+}
+addEventListener('resize', fit);
+fit();
+
+// ---------- What goes into the frame ----------
+// The app's own script (js/phone.js) shrinks the picture as the peek scrolls, by inline styles; A and B undo
+// that with !important, so here the picture only stays put. Only while the frame is on its side.
+const CSS = `
+@media (orientation: landscape) {
+  .mock-side .peek-card { display: grid !important; grid-template-columns: var(--mock-share) minmax(0, 1fr); column-gap: 16px; align-items: start; }
+  .mock-side .peek-picture { clip-path: none !important; height: var(--mock-pic-h) !important; }
+  .mock-side .peek-picture::before { inset: 0 !important; }
+  .mock-side .peek-picture .viewer-canvas,
+  .mock-side .peek-picture :is(.picture-tools.at-bottom-right, .picture-info) { transform: none !important; }
+  .mock-side .peek-picture .picture-tools.at-top-right { opacity: 1 !important; }
+  .mock-side .peek-picture.shrunk :is(.size-label, .part-name, .outline-point, .point-name, .lineup-name) { visibility: inherit !important; }
+  .mock-side .peek-lower { grid-column: 2; min-height: 0 !important; padding-bottom: 24px; }
+  .mock-side .lower-views { top: calc(var(--mock-tabs-top) - 1px) !important; padding-top: 3px !important; }
+
+  /* A: the name across the top, the picture under it on the left */
+  .mock-beside .peek-top { grid-column: 1 / -1; grid-row: 1; position: sticky; z-index: 3; top: 0; background: var(--bg); }
+  .mock-beside .peek-picture { grid-column: 1; grid-row: 2; top: var(--peek-top) !important; }
+  .mock-beside .peek-lower { grid-row: 2; }
+
+  /* B: the picture from top to bottom on the left, the name over the tabs */
+  .mock-tall .peek-top { grid-column: 2; grid-row: 1; position: sticky; z-index: 3; top: 0; background: var(--bg); }
+  .mock-tall .peek-picture { grid-column: 1; grid-row: 1 / 3; top: 12px !important; margin-top: 12px; }
+  .mock-tall .peek-lower { grid-row: 2; }
+}
+`;
+
+let d = null, w = null, root = null, peek = null;
+
+frame.addEventListener('load', () => {
+  if (offline) return;
+  d = frame.contentDocument;
+  w = frame.contentWindow;
+  root = d.documentElement;
+  const style = d.createElement('style');
+  style.textContent = CSS;
+  d.head.append(style);
+  peek = d.getElementById('peek');
+  w.addEventListener('resize', measure);
+  apply();
+});
+
+// The picture's height and where the tabs' names stick: the screen less the name's row (A) or a margin (B)
+function measure() {
+  if (!d) return;
+  const H = w.innerHeight;
+  const top = d.querySelector('.peek-top')?.offsetHeight || 60;
+  root.style.setProperty('--mock-share', pick.share === 'half' ? 'minmax(0, 1fr)' : 'minmax(0, 1.5fr)');
+  root.style.setProperty('--mock-pic-h', (pick.layout === 'tall' ? H - 24 : H - top - 12) + 'px');
+  root.style.setProperty('--mock-tabs-top', top + 'px');
+}
+
+function apply() {
+  if (!d) return;
+  root.dataset.theme = pick.theme;
+  root.classList.toggle('mock-side', pick.layout !== 'upright');
+  root.classList.toggle('mock-beside', pick.layout === 'beside');
+  root.classList.toggle('mock-tall', pick.layout === 'tall');
+  measure();
+  if (peek) peek.scrollTop = 0;
+}
+
+// ---------- The switches ----------
+function mark() {
+  document.documentElement.dataset.theme = pick.theme;
+  document.querySelectorAll('.switch[data-key]').forEach(sw => sw.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === pick[sw.dataset.key])));
+  document.querySelector('.switch[data-key="share"]').style.visibility = pick.layout === 'upright' ? 'hidden' : '';
+  const [title, ...lines] = LAYOUT[pick.layout];
+  document.getElementById('note').innerHTML = `<h3>${title}</h3>` + lines.map(line => `<p>${line}</p>`).join('')
+    + (pick.layout === 'upright' ? '' : `<p>${SHARE[pick.share]}</p>`) + ALWAYS;
+}
+document.querySelector('.bar').addEventListener('click', e => {
+  const b = e.target.closest('.switch[data-key] button');
+  if (b) {
+    pick[b.closest('.switch').dataset.key] = b.dataset.v;
+    mark();
+    apply();
+    return;
+  }
+  if (e.target.closest('#copy')) {
+    const names = ['layout', 'share'].filter(key => key !== 'share' || pick.layout !== 'upright')
+      .map(key => document.querySelector(`.switch[data-key="${key}"] button[data-v="${pick[key]}"]`).textContent);
+    const text = `Phone on its side, pick: ${names.join('; ')}.`;
+    navigator.clipboard?.writeText(text).then(() => { document.getElementById('note').insertAdjacentHTML('beforeend', `<p>Copied: ${text}</p>`); }, () => {});
+  }
+});
+document.getElementById('options').addEventListener('click', () => document.body.classList.toggle('showing-options'));
+mark();
+</script>
+</body>
+</html>

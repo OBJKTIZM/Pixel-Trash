@@ -1,8 +1,9 @@
 /* The library browser on a phone (backlog, phase 3).
 
-   index.html loads this file only below the phone width (its <link> has the media query), after app.css,
-   so every rule here only overrides app.css on a phone. Nothing in it can change the page on a wider window.
-   The width lives in two places: the <link> in index.html, and js/state.js. Change both.
+   index.html loads this file only on a phone, either way up, or a tablet held upright (its <link> has the
+   media query: a narrow window, a touch screen taller than it is wide, or one lower than 500 px), after app.css, so every rule here only overrides
+   app.css there. Nothing in it can change a computer's window wider than 700 px.
+   The query lives in two places: the <link> in index.html, and js/state.js. Change both.
 
    From the top: the place, the group you are in over the category in view, with a magnifier that turns the
    top bar into the search (js/phone.js); and the gallery, the whole rest of the screen, with no headings of
@@ -14,7 +15,9 @@
      2. the groups: where you are at the top, the panel of every group           (done)
      3. the peek: the whole screen, one scroll, a swipe down closes it           (done)
      4. the full page on a phone                                                 (set aside)
-     5. what hover does on a computer, done by touch (begun: the model pinched, a double tap)
+     5. what hover does on a computer, done by touch (the model pinched, a double tap; the rest set aside)
+   6. a tablet held upright: this layout, with more columns and a narrower panel  (done)
+      a phone on its side: this layout, the open object's picture beside its tabs (done)
 
    Order of this file follows app.css: settings, layout, search, the place, the panel, gallery, peek. */
 
@@ -212,7 +215,8 @@ body {
   top: 0;
   bottom: 0;
   left: 0;
-  width: 84%;
+  width: min(84%, 300px);   /* the longest group word, Experiments, with room after it (the owner's ask: a phone on its
+                               side gave it half the screen); js/phone.js works it out the same way */
   background: var(--bg);
   transform: translate3d(-100%, 0, 0);
   will-change: transform;
@@ -290,6 +294,22 @@ body.panel-moving {
 
 .gallery .tile-grid {
   grid-template-columns: repeat(var(--phone-columns), minmax(0, 1fr));
+}
+
+/* A tablet held upright, or a phone on its side, gets this layout too: about the same picture sizes need more
+   columns there (no phone held upright is 600 px wide) */
+@media (min-width: 600px) {
+  :root {
+    --phone-columns: 6;
+  }
+
+  :root[data-tiles="medium"] {
+    --phone-columns: 4;
+  }
+
+  :root[data-tiles="large"] {
+    --phone-columns: 3;
+  }
 }
 
 .gallery.browsing .category h2 {
@@ -419,6 +439,54 @@ body.panel-moving {
 /* The pill that sizes the area under the picture: the scroll does that here */
 .peek .panel-handle {
   display: none;
+}
+
+/* A phone on its side (the owner's pick of mockups/peek-side.html, 2026-12-07: B, half). Too low for the
+   picture over the tabs, so the picture takes the screen's height on the left half, and stays; the name and
+   ✕ sit over the tabs on the right, and the tabs scroll under them. js/phone.js has the same query, and
+   doesn't shrink the picture here. The sliders icon goes: the tools are always in sight beside it. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .peek-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--gutter);
+    align-items: start;
+  }
+
+  .peek-top {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    z-index: 3;
+    top: 0;
+    background: var(--bg);
+  }
+
+  .peek-picture {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    top: 12px;
+    margin-top: 12px;
+    height: calc(var(--peek-height, 100vh) - 24px - env(safe-area-inset-bottom));
+  }
+
+  .peek-lower,
+  .peek.lower-folded .peek-lower {
+    grid-column: 2;
+    grid-row: 2;
+    min-height: 0;
+    padding-bottom: 24px;
+  }
+
+  .lower-views,
+  .peek.lower-folded .lower-views {
+    top: calc(var(--peek-top) - 1px);
+    padding-top: 3px;
+  }
+
+  .peek [data-lower-tools] {
+    display: none;
+  }
 }
 
 .peek-top .icon-button.open-full {

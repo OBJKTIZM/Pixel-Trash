@@ -47,6 +47,9 @@ export const el = {
 
 export const searching = () => !!state.search;
 
-// A phone: the window as narrow as phone.css is loaded for. The width is set in two places: here, and the
-// <link> for phone.css in index.html. Change both.
-export const phone = matchMedia('(max-width: 700px)');
+// A phone, either way up, or a tablet held upright: phone.css is loaded for a narrow window, a touch screen taller
+// than it is wide, or one lower than 500 px, a phone on its side (the owner's calls, 2026-12-07; a computer's
+// window wider than 700 px stays as it was). The query is in two places:
+// here, and the <link> for phone.css in index.html. Change both. The address's ?phone gives the phone's layout
+// at any size, for the mock-ups and tests (index.html does the same for phone.css).
+export const phone = matchMedia(/[?&]phone(&|=|$)/.test(location.search) ? 'all' : '(max-width: 700px), (pointer: coarse) and (orientation: portrait), (pointer: coarse) and (max-height: 500px)');

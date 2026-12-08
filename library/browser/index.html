@@ -10,8 +10,10 @@
 <script>try { const root = document.documentElement; root.dataset.theme = localStorage.getItem('pixel-trash-theme') || ''; root.dataset.tiles = (localStorage.getItem('pixel-trash-tiles') || 'small').toLowerCase(); if (!root.dataset.theme) delete root.dataset.theme; } catch {}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
 <link rel="stylesheet" href="app.css">
-<!-- On a phone, after app.css: only overrides it, and only below this width (phone.css says why). The width is also in js/state.js: change both -->
-<link rel="stylesheet" href="phone.css" media="(max-width: 700px)">
+<!-- On a phone, either way up, or a tablet held upright, after app.css: only overrides it (phone.css says why). The query is also in js/state.js: change both.
+     The address's ?phone gives this layout at any size, for the mock-ups and tests (js/state.js does the same) -->
+<link rel="stylesheet" href="phone.css" media="(max-width: 700px), (pointer: coarse) and (orientation: portrait), (pointer: coarse) and (max-height: 500px)">
+<script>if (/[?&]phone(&|=|$)/.test(location.search)) document.currentScript.previousElementSibling.media = 'all';</script>
 </head>
 <body>
 

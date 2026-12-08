@@ -172,7 +172,7 @@ let closingStep = false;
 // and only their transform and opacity, which a phone moves without laying out or repainting the page.
 // (First built 2026-12-07 with a setting on the page's root and a class there, which made the browser
 // look again at every one of the gallery's ~1,900 tiles each frame: the slide stuttered on a phone.)
-const panelWidth = () => innerWidth * .84;   // phone.css's width, worked out: asking the page would lay it all out first
+const panelWidth = () => Math.min(innerWidth * .84, 300);   // phone.css's width, worked out: asking the page would lay it all out first
 
 function show(value) {
   shown = Math.max(0, Math.min(1, value));
@@ -380,6 +380,9 @@ document.addEventListener('gesturestart', e => { if (phone.matches && e.target.c
 // icon goes to the tools and back. A swipe down on the name, or under the picture while it is whole, closes it.
 
 const peek = el.peek;
+// A phone on its side (the owner's pick of mockups/peek-side.html, 2026-12-07: B, half): the picture beside the
+// tabs, the screen's height, and it doesn't shrink. phone.css has the same query.
+const sideways = matchMedia('(orientation: landscape) and (max-height: 500px)');
 const LEAST = .25;   // the picture at its smallest, of the screen's height
 let pictureHeight = 0, least = 0;
 
@@ -408,7 +411,7 @@ function shrink(scrolled) {
   const canvas = picture.querySelector('.viewer-canvas');
   const foot = picture.querySelectorAll('.picture-tools.at-bottom-right, .picture-info');
   const column = picture.querySelector('.picture-tools.at-top-right');
-  const cut = phone.matches ? Math.max(0, Math.min(pictureHeight - least, scrolled)) : 0;
+  const cut = phone.matches && !sideways.matches ? Math.max(0, Math.min(pictureHeight - least, scrolled)) : 0;
   const seen = pictureHeight - cut;
   // Square, the ground inside it round (phone.css); a pixel lower than its ground, so no hairline of what
   // scrolls under shows between it and the tab names
@@ -436,10 +439,11 @@ peek.addEventListener('click', () => { if (phone.matches) requestAnimationFrame(
 new MutationObserver(() => { if (phone.matches) fitPeek(); }).observe(peek, { childList: true });   // each object draws the peek afresh
 addEventListener('resize', () => { if (phone.matches && state.object) fitPeek(); });
 phone.addEventListener('change', fitPeek);
+sideways.addEventListener('change', fitPeek);
 
 // The sliders icon: to the tools, or back to the whole picture (on a computer it folds the area away; js/object.js)
 document.addEventListener('lower-tools', () => {
-  if (!phone.matches || !state.object) return;
+  if (!phone.matches || sideways.matches || !state.object) return;
   const tools = pictureHeight - least;
   peek.scrollTo({ top: peek.scrollTop < tools / 2 ? tools : 0, behavior: 'smooth' });
 });
