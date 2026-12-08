@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Export tab mock-ups</title>
+<!-- Mock-ups only, not the app. The real app runs in the frame below, an object open on its Export tab, and this
+     page swaps the tab's contents for each option: built from what the app drew (its facts, the spec, the
+     links), with the app's own buttons inside, so Export model, Copy for AI and Download still work. Nothing
+     in index.html, app.css, phone.css or js/ changes. The question (2026-12-08, the owner's ask): the Export
+     tab is long and loosely laid out for the half-screen peek and a phone. On a computer, Export model sits
+     under six facts, below the fold.
+     Kept as a record: the owner picked B (2026-12-08), refined: the downloads first, the preview a row that
+     opens downward, no link to edit the spec. It was built into the app the same day (README, "Export"), so
+     "As now" here shows that, and the options, drawn from the facts the old tab listed, no longer find them. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root { --bg: #fff; --ink: #111; --mute: #5e5e5e; --faint: #8a8a8a; --soft: #f4f4f4; --rule: #d6d6d6; color-scheme: light; }
+:root[data-theme="dark"] { --bg: #0a0a0a; --ink: #f5f5f5; --mute: #999; --faint: #666; --soft: #171717; --rule: #3a3a3a; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 13px/1.45 Inter, system-ui, sans-serif; }
+body { display: flex; flex-direction: column; }
+.bar { flex: none; display: flex; flex-wrap: wrap; gap: 6px 26px; align-items: baseline; padding: 10px 16px 8px; background: var(--soft); }
+.bar b { font-weight: 600; margin-right: 4px; }
+.switch { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.switch span { color: var(--faint); font-size: 12px; }
+.switch button { padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: var(--faint); }
+.switch button:hover { color: var(--mute); }
+.switch button[aria-pressed="true"] { color: var(--ink); }
+.copy { margin-left: auto; }
+.stage { flex: 1; min-height: 0; display: flex; gap: 36px; align-items: center; justify-content: center; padding: 20px; }
+.frame { position: relative; flex: none; transform-origin: center; }
+.frame iframe { display: block; border: 1px solid var(--rule); background: var(--bg); }
+.frame.phone iframe { width: 375px; height: 812px; border-radius: 28px; }
+.frame.computer iframe { width: 1280px; height: 800px; border-radius: 10px; }
+.note { flex: 0 1 340px; color: var(--mute); font-size: 13px; }
+.note h3 { margin: 0 0 6px; font-size: 15px; font-weight: 600; color: var(--ink); }
+.note h3:not(:first-child) { margin-top: 18px; }
+.note p { margin: 0 0 10px; }
+.note i { color: var(--ink); font-style: normal; }
+.note .try { color: var(--faint); }
+.options { display: none; }
+.no-server { position: absolute; inset: 0; display: grid; place-content: center; gap: 10px; padding: 40px; text-align: center; color: var(--mute); font-size: 14px; }
+.no-server b { color: var(--ink); font-weight: 600; }
+.no-server code { font-size: 12px; color: var(--ink); word-break: break-all; }
+@media (max-width: 900px) and (min-width: 601px) { .stage { flex-direction: column; } .note { flex: none; } }
+/* On a phone: the frame is the whole screen; the switches and notes behind a small button */
+@media (max-width: 600px) {
+  .stage { padding: 0; display: block; }
+  .frame, .frame iframe { width: 100vw !important; height: 100dvh !important; border: 0 !important; border-radius: 0 !important; transform: none !important; margin: 0 !important; }
+  .bar, .note { display: none; }
+  body.showing-options .bar { display: flex; position: fixed; z-index: 10; left: 0; right: 0; top: 0; padding: calc(12px + env(safe-area-inset-top)) 16px 12px; font-size: 15px; gap: 12px 20px; }
+  body.showing-options .note { display: block; position: fixed; z-index: 10; left: 0; right: 0; bottom: 0; max-height: 45dvh; overflow: auto; padding: 14px 16px calc(60px + env(safe-area-inset-bottom)); background: var(--soft); }
+  .options { display: block; position: fixed; z-index: 11; left: 12px; bottom: calc(18px + env(safe-area-inset-bottom)); border: 0; border-radius: 99px; padding: 6px 12px; font: 500 12px Inter, sans-serif; background: var(--soft); color: var(--mute); opacity: .9; }
+}
+</style>
+</head>
+<body>
+<div class="bar">
+  <b>Export tab mock-ups</b>
+  <div class="switch" data-key="layout"><span>Export</span>
+    <button data-v="now">As now</button>
+    <button data-v="buttons">A · Two buttons on top, one line under</button>
+    <button data-v="rows">B · A row for each thing to take</button>
+    <button data-v="details">C · As now, the facts folded away</button>
+  </div>
+  <div class="switch" data-key="seen"><span>Seen on</span><button data-v="computer">A computer</button><button data-v="phone">A phone</button></div>
+  <div class="switch" data-key="object"><span>Object</span><button data-v="containers/drums/oil_drum">Oil drum</button><button data-v="packaging/drinks/drink_can">Drink can</button><button data-v="experiments/bare_prompt/drink_can_bare_prompt">An experiment's</button></div>
+  <div class="switch" data-key="theme"><span>By</span><button data-v="light">Day</button><button data-v="dark">Night</button></div>
+  <div class="switch copy"><button id="copy">Copy pick</button></div>
+</div>
+<button class="options" id="options">Options</button>
+<div class="stage">
+  <div class="frame" id="frame"><iframe id="app" title="The library, an object open on its Export tab"></iframe></div>
+  <div class="note" id="note"></div>
+</div>
+
+<script>
+const pick = { layout: 'buttons', seen: 'computer', object: 'containers/drums/oil_drum', theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light' };
+
+const LAYOUT = {
+  now: ['As now',
+    'Two folds, Model and Spec. Model lists six facts, then Export model, then three lines on what the file holds. Spec has a line on what it is, Copy for AI and Download, Preview and Edit the spec file.',
+    'For comparing. On a computer the peek shows Model\'s facts and stops: Export model is below the fold.'],
+  buttons: ['A · Two buttons on top, one line under',
+    '<i>Export model</i> and <i>Copy spec for AI</i> side by side, first thing in the tab. Under them, one line: the file\'s name and the version and sizes it holds. Then the smaller things as links: download the spec, preview it, edit it.',
+    'The shortest: about a fifth of the height of now, so on a computer it all shows without scrolling. What the file holds, said at length now, is on Export model\'s hover.'],
+  rows: ['B · A row for each thing to take',
+    'One card, a row each: <i>Model</i>, the file and the version it holds, a tap downloads it; <i>Spec for AI</i>, a tap copies it; <i>Spec file</i>, a tap downloads the .md. Each row says what it is in one line, with its icon at the right. Preview and Edit the spec file at the foot.',
+    'Like a phone\'s share sheet: big targets for a thumb, and each thing named. A little taller than A.'],
+  details: ['C · As now, the facts folded away',
+    'The layout of now, but each fold starts with its button and a one-line summary; the six facts, and the lines on what the file holds, wait behind <i>Details</i>.',
+    'The least change: everything stays, one tap away.'],
+};
+const ALWAYS = '<h3>In every one</h3>'
+  + '<p>Gone: the triangles\' range and the texture size, which the picture\'s info and Shape already show, and "GLB, glTF binary", which the file\'s name says. Kept: the version and sizes the file holds, since it is made at what you see.</p>'
+  + '<p>An experiment\'s model has no spec: only its model, and the line on where it comes from.</p>'
+  + '<p class="try">The buttons are the app\'s: Export model, Copy and Download really work. Pick another object in the gallery, or another version, and the tab follows.</p>';
+
+// Icons, drawn like the app's: thin strokes
+const ICON = {
+  down: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg>',
+  copy: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg>',
+};
+
+const frameBox = document.getElementById('frame');
+const frame = document.getElementById('app');
+const offline = location.protocol === 'file:';
+if (offline) {
+  frameBox.insertAdjacentHTML('beforeend', '<div class="no-server"><b>The app needs its local server</b>'
+    + '<span>Opened as a file, the frame stays empty. Start the server (the library-browser-probes entry in .claude/launch.json, or node library/browser/serve.mjs) and open</span>'
+    + '<code>http://localhost:8767/mockups/export-tab.html</code></div>');
+}
+
+// Fit the frame to the stage
+function fit() {
+  if (innerWidth <= 600) { frameBox.style.transform = frameBox.style.margin = ''; return; }
+  const [w, h] = pick.seen === 'phone' ? [375, 812] : [1280, 800];
+  const stage = document.querySelector('.stage');
+  const room = { w: stage.clientWidth - 40 - (innerWidth > 900 ? 376 : 0), h: stage.clientHeight - 40 };
+  const scale = Math.min(1, room.w / w, room.h / h);
+  frameBox.style.transform = scale < 1 ? `scale(${scale})` : '';
+  frameBox.style.margin = scale < 1 ? `${(h * scale - h) / 2}px ${(w * scale - w) / 2}px` : '';
+}
+addEventListener('resize', fit);
+
+// ---------- What goes into the frame ----------
+const CSS = `
+.mock-export { display: grid; gap: 14px; }
+.mock-export .primary-button { margin: 0; }
+.mock-export .faint { color: var(--faint); }
+.mock-line { margin: 0; font-size: var(--text-size); line-height: 1.45; color: var(--mute); overflow-wrap: anywhere; }
+.mock-line b { font-weight: 500; color: var(--ink); }
+.mock-links { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; font-size: var(--text-size); }
+.mock-preview pre { margin: 0; max-height: 40vh; overflow: auto; padding: 12px; border-radius: 8px; background: var(--soft); font: 12px/1.5 'JetBrains Mono', ui-monospace, monospace; white-space: pre-wrap; color: var(--mute); }
+
+/* A */
+.mock-buttons .mock-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.mock-buttons .mock-actions .primary-button:nth-child(2) { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--rule); }
+
+/* B */
+.mock-rows .mock-card { border-radius: 12px; background: var(--soft); overflow: hidden; }
+.mock-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 14px; width: 100%; padding: 13px 16px; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.mock-row + .mock-row { box-shadow: inset 0 1px 0 var(--rule); }
+.mock-row:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
+.mock-row:disabled { opacity: .35; cursor: default; }
+.mock-row-name { font-size: var(--text-size); font-weight: 500; }
+.mock-row-what { grid-column: 1; font-size: var(--small-size, 12px); color: var(--mute); overflow-wrap: anywhere; }
+.mock-row svg { grid-column: 2; grid-row: 1 / 3; color: var(--mute); }
+.mock-row-done { grid-column: 2; grid-row: 1 / 3; font-size: var(--small-size, 12px); color: var(--ink); }
+.mock-rows .mock-links { padding: 0 2px; }
+
+/* C */
+.mock-details .card { padding-bottom: 14px; }
+.mock-head { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+.mock-more summary { cursor: pointer; color: var(--mute); font-size: var(--text-size); width: max-content; }
+.mock-more[open] summary { margin-bottom: 10px; }
+.mock-more .facts { margin-bottom: 10px; }
+`;
+
+let d = null, w = null, peek = null, drawing = false;
+
+function load() {
+  if (offline) return;
+  frameBox.className = 'frame ' + pick.seen;
+  fit();
+  frame.src = `../index.html?mock=${Date.now()}#${pick.object}`;
+}
+
+frame.addEventListener('load', () => {
+  if (offline) return;
+  d = frame.contentDocument;
+  w = frame.contentWindow;
+  const style = d.createElement('style');
+  style.textContent = CSS;
+  d.head.append(style);
+  d.documentElement.dataset.theme = pick.theme;
+  peek = d.getElementById('peek');
+  // Each time the app draws Export (an object opened, a version picked), draw the option over it
+  new w.MutationObserver(() => { if (!drawing) w.requestAnimationFrame(redraw); }).observe(peek, { childList: true, subtree: true });
+  // A copy or download in B's rows: the app's own buttons, clicked through
+  d.addEventListener('click', e => {
+    const row = e.target.closest('[data-mock-do]');
+    if (!row) return;
+    const real = d.querySelector(`.mock-hidden [${row.dataset.mockDo}]`);
+    real?.click();
+    const done = row.querySelector('.mock-row-done');
+    if (done && row.dataset.mockDone) {
+      done.hidden = false;
+      row.querySelector('svg').style.display = 'none';
+      setTimeout(() => { done.hidden = true; row.querySelector('svg').style.display = ''; }, 1400);
+    }
+  }, true);
+  showExport();
+});
+
+// Open the Export tab, and on a phone scroll to it
+function showExport(tries = 0) {
+  const tab = d?.querySelector('.peek [data-lower-view="export"]');
+  if (!tab) { if (tries < 40) setTimeout(() => showExport(tries + 1), 250); return; }
+  tab.click();
+  setTimeout(() => {
+    redraw();
+    if (pick.seen === 'phone') peek.scrollTo({ top: peek.scrollHeight });
+  }, 300);
+}
+
+// What the app drew: its facts by name, the preview, the edit link, whether it can be used
+function read(pane) {
+  const facts = {};
+  pane.querySelectorAll('.facts dt').forEach(dt => { facts[dt.textContent.trim()] = dt.nextElementSibling?.innerHTML.trim() || ''; });
+  return {
+    facts,
+    preview: pane.querySelector('.spec-preview pre')?.textContent || '',
+    edit: pane.querySelector('.edit-link')?.getAttribute('href') || '',
+    modelOnly: !pane.querySelector('[data-copy-spec]'),
+    disabled: pane.querySelector('[data-export-model]')?.disabled,
+    template: /template/i.test(pane.querySelector('[data-summary="export-spec"]')?.textContent || ''),
+    note: pane.querySelector('.export-note')?.textContent.trim() || '',
+  };
+}
+
+const plain = html => { const box = d.createElement('div'); box.innerHTML = html; return box.textContent.trim(); };
+
+function holds(x) {
+  if (x.modelOnly) return '';
+  const version = plain(x.facts.Version || '').replaceAll(' · ', ', ').toLowerCase();
+  const sizes = plain(x.facts.Sizes || '');
+  return version + (sizes ? ` · ${sizes === 'Standard' ? 'standard sizes' : sizes.replace(' changed', ' sizes changed')}` : '');
+}
+
+function redraw() {
+  const pane = d?.querySelector('.peek [data-lower-pane="export"]');
+  if (!pane || !pane.querySelector('.export')) return;
+  drawing = true;
+  pane.querySelector('.mock-export')?.remove();
+  const original = pane.querySelector('.export');
+  original.classList.toggle('mock-hidden', pick.layout !== 'now');
+  original.style.display = pick.layout === 'now' ? '' : 'none';
+  if (pick.layout !== 'now') original.insertAdjacentHTML('afterend', optionHtml(read(original)));
+  w.requestAnimationFrame(() => { drawing = false; });
+}
+
+function optionHtml(x) {
+  const off = x.disabled ? ' disabled' : '';
+  const file = plain(x.facts.File || '');
+  const what = holds(x);
+  const title = 'The model as the picture shows it, with its parts, materials and textures, and the setting it was made at inside, so it can be opened again at that setting.';
+  const links = x.modelOnly ? '' : `<div class="mock-links">
+      ${pick.layout === 'rows' ? '' : `<button class="text-link" data-mock-do="data-download-spec"${off}>Download spec (.md)</button>`}
+      <button class="text-link" data-mock-preview>Preview spec</button>
+      <a class="text-link" href="${x.edit}">Edit the spec</a>
+    </div>
+    <div class="mock-preview" hidden><pre>${x.preview.replace(/[&<]/g, c => c === '&' ? '&amp;' : '&lt;')}</pre></div>`;
+
+  if (pick.layout === 'buttons') {
+    return `<div class="mock-export mock-buttons">
+      <div class="mock-actions"><button class="primary-button" data-mock-do="data-export-model" title="${title}"${off}>Export model</button>${x.modelOnly ? '' : `<button class="primary-button" data-mock-do="data-copy-spec"${off}>Copy spec for AI</button>`}</div>
+      <p class="mock-line"><b>${file}</b>${what ? ` <span class="faint">·</span> ${what}` : ''}</p>
+      ${x.modelOnly ? `<p class="mock-line">${x.note}</p>` : links}
+    </div>`;
+  }
+  if (pick.layout === 'rows') {
+    const row = (name, line, act, icon, done) => `<button class="mock-row" data-mock-do="${act}"${done ? ` data-mock-done="1"` : ''}${off}><span class="mock-row-name">${name}</span><span class="mock-row-what">${line}</span>${ICON[icon]}${done ? `<span class="mock-row-done" hidden>${done}</span>` : ''}</button>`;
+    return `<div class="mock-export mock-rows">
+      <div class="mock-card">
+        ${row('Model', `${file}${what ? ` · ${what}` : ''}`, 'data-export-model', 'down', 'Saved')}
+        ${x.modelOnly ? '' : row('Spec for AI', 'Copies the spec, with this version on top', 'data-copy-spec', 'copy', 'Copied')}
+        ${x.modelOnly ? '' : row('Spec file', `${w.location.hash.split('/').pop()}.md`, 'data-download-spec', 'down', 'Saved')}
+      </div>
+      ${x.modelOnly ? `<p class="mock-line">${x.note}</p>` : links}
+    </div>`;
+  }
+  // C
+  const facts = Object.entries(x.facts).map(([name, value]) => `<dt>${name}</dt><dd>${value}</dd>`).join('');
+  return `<div class="mock-export mock-details">
+    <section class="card"><div class="mock-head"><button class="primary-button" data-mock-do="data-export-model"${off}>Export model</button><span class="mock-line"><b>${file}</b></span></div>
+      <details class="mock-more"><summary>Details</summary><dl class="facts">${facts}</dl><p class="note">${x.modelOnly ? x.note : title + ' Other formats wait until a game needs one.'}</p></details></section>
+    ${x.modelOnly ? '' : `<section class="card"><div class="mock-head"><button class="primary-button" data-mock-do="data-copy-spec"${off}>Copy spec for AI</button><button class="text-link" data-mock-do="data-download-spec"${off}>Download (.md)</button></div>
+      <details class="mock-more"><summary>Details</summary><p class="note">What a generator builds from: the spec file, with the version and sizes chosen here on top.</p>${links}</details></section>`}
+  </div>`;
+}
+
+// Preview: a toggle for the box under the links
+function hookPreview() {
+  d?.addEventListener('click', e => {
+    const toggle = e.target.closest('[data-mock-preview]');
+    if (!toggle) return;
+    const box = toggle.closest('.mock-export').querySelector('.mock-preview');
+    if (box) box.hidden = !box.hidden;
+  });
+}
+frame.addEventListener('load', hookPreview);
+
+// ---------- The switches ----------
+function mark() {
+  document.documentElement.dataset.theme = pick.theme;
+  document.querySelectorAll('.switch[data-key]').forEach(sw => sw.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === pick[sw.dataset.key])));
+  const [title, ...lines] = LAYOUT[pick.layout];
+  document.getElementById('note').innerHTML = `<h3>${title}</h3>` + lines.map(line => `<p>${line}</p>`).join('') + (pick.layout === 'now' ? '' : ALWAYS);
+}
+document.querySelector('.bar').addEventListener('click', e => {
+  const b = e.target.closest('.switch[data-key] button');
+  if (b) {
+    const key = b.closest('.switch').dataset.key;
+    pick[key] = b.dataset.v;
+    mark();
+    if (key === 'seen' || key === 'object') load();
+    else {
+      if (d) d.documentElement.dataset.theme = pick.theme;
+      redraw();
+    }
+    return;
+  }
+  if (e.target.closest('#copy')) {
+    const text = `Export tab mock-ups, pick: ${document.querySelector(`.switch[data-key="layout"] button[data-v="${pick.layout}"]`).textContent}.`;
+    navigator.clipboard?.writeText(text).then(() => { document.getElementById('note').insertAdjacentHTML('beforeend', `<p>Copied: ${text}</p>`); }, () => {});
+  }
+});
+document.getElementById('options').addEventListener('click', () => document.body.classList.toggle('showing-options'));
+mark();
+load();
+</script>
+</body>
+</html>

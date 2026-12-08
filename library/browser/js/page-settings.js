@@ -7,7 +7,7 @@ import { reflowGallery, afterRelayout } from './gallery.js';
 
 const THEME_KEY = 'pixel-trash-theme';
 const TILES_KEY = 'pixel-trash-tiles';
-const TILES = ['Small', 'Medium', 'Large'];   // the widths are in app.css (--tile-min)
+const TILES = ['Small', 'Medium', 'Large'];   // the widths are in app.css (.tile-grid), and a phone's in phone.css
 
 const icon = paths => `<svg viewBox="0 0 24 24" aria-hidden="true">${paths}</svg>`;
 const squares = (count, size) => {

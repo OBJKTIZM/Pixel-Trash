@@ -2,7 +2,7 @@
 // gallery's objects as a small gallery of their own, so you can jump to any of them without leaving.
 // Middle: the picture, as big as it gets. Right: the versions, the shape and the export, one tab at a time.
 // Esc, the ✕ or the browser's back go back to the peek, with the gallery where you left it.
-import { groups, objectById, escapeHtml, nameHtml, editorLink } from './catalog.js';
+import { groups, objectById, escapeHtml, nameHtml } from './catalog.js';
 import { state, el, searching, phone } from './state.js';
 import { reducedMotion, SLIDE } from './util.js';
 import { specOf, versionText, changedCount, specMarkdown } from './specs.js';
@@ -370,8 +370,10 @@ document.addEventListener('pick-part', ({ detail }) => {
 });
 
 
-// ---- Export: the model, as one .glb file with its setting inside (js/export.js, the same as the picture's
-// export icon); then the spec, to copy or download for a generator.
+// ---- Export: a row for each thing to take (the owner's pick of mockups/export-tab.html, 2026-12-08: B, the
+// downloads first, the preview a row that opens downward, no link to edit the spec). The model, as one .glb
+// file with its setting inside (js/export.js, the same as the picture's export icon); the spec file; the spec,
+// copied for an AI; and the spec as text. Each row says in one line what it gives.
 
 // What an experiment's export is, by level (js/export.js)
 const EXPERIMENT_EXPORT = {
@@ -379,34 +381,37 @@ const EXPERIMENT_EXPORT = {
   card: 'The experiment\'s own file, as it was made: its parts, material and texture. It has no setting to put inside, since nothing here can be changed.',
   full: 'The probe\'s model, built here as the library\'s own are, at the variant and state the experiment used, whole. Inside, which model it is.',
 };
+const MODEL_TITLE = 'The model as the picture shows it, with its parts, materials and textures, and the setting it was made at inside, so it can be opened again at that setting';
+
+const ICON = {
+  down: '<svg class="export-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg>',
+  copy: '<svg class="export-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg>',
+  open: '<svg class="export-icon export-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>',
+};
+
+// One row: its name, a line on what it gives, and its icon at the right, where "Saved" or "Copied" shows a moment
+const exportRow = (name, line, act, icon, { off = false, title = '', extra = '' } = {}) =>
+  `<button class="export-row" ${act}${off ? ' disabled' : ''}${title ? ` title="${escapeHtml(title)}"` : ''}${extra}>
+    <span class="export-row-name">${name}</span><span class="export-row-line">${line}</span>${ICON[icon]}<span class="export-row-state" hidden></span>
+  </button>`;
 
 export function exportHtml(object, spec) {
+  const file = escapeHtml(exportName(object));
   if (spec.modelOnly) {
-    const { result } = object.experiment;
-    return `<div class="export"><dl class="facts"><dt>Format</dt><dd>GLB <small class="faint">glTF binary</small></dd><dt>Triangles</dt><dd>${result.triangles}</dd><dt>File</dt><dd class="export-name">${escapeHtml(exportName(object))}</dd></dl>
-      <button class="primary-button" data-export-model>Export model</button>
+    return `<div class="export"><div class="export-rows">${exportRow('Model', file, 'data-export-model', 'down')}</div>
       <p class="note export-note">${EXPERIMENT_EXPORT[object.experiment.level] || ''}</p></div>`;
   }
   const changed = changedCount(object);
-  const triangles = spec.triangleRange ? `${spec.triangleRange[0]} to ${spec.triangleRange[2]}` : null;
-  const texture = spec.texture || '—';
-  const unavailable = spec.isTemplate ? ' disabled' : '';
-
-  const model = `<dl class="facts">
-      <dt>Version</dt><dd>${escapeHtml(versionText(spec))}</dd>
-      <dt>Sizes</dt><dd>${changed ? changed + ' changed' : 'Standard'}</dd>
-      <dt>Triangles</dt><dd>${triangles ?? '—'}</dd>
-      <dt>Texture</dt><dd>${escapeHtml(texture)}</dd>
-      <dt>Format</dt><dd>GLB <small class="faint">glTF binary</small></dd>
-      <dt>File</dt><dd class="export-name">${escapeHtml(exportName(object))}</dd>
-    </dl>
-    <button class="primary-button" data-export-model${unavailable}>Export model</button>
-    <p class="note export-note">The model as the picture shows it, with its parts, materials and textures, and the setting it was made at inside, so it can be opened again at that setting. Other formats wait until a game needs one.</p>`;
-  const specPart = `<p class="note before-actions">${spec.isTemplate ? 'No spec yet: below is the template every spec follows.' : 'What a generator builds from: the spec file, with the version and sizes chosen here on top.'}</p>
-    <div class="actions"><button class="primary-button" data-copy-spec${unavailable}>Copy for AI</button><button class="text-link" data-download-spec${unavailable}>Download (.md)</button></div>
-    <details class="spec-preview"${previewOpen ? ' open' : ''}><summary>Preview</summary><pre>${escapeHtml(specMarkdown(object, spec))}</pre></details>
-    <a class="text-link edit-link" href="${editorLink(object)}">Edit the spec file</a>`;
-  return `<div class="export">${foldHtml('export-model', 'Model', `GLB · ${changed ? changed + ' sizes changed' : 'standard sizes'}`, model, { startsOpen: true })}${foldHtml('export-spec', 'Spec', spec.isTemplate ? 'Template' : 'Copy or download', specPart, { startsOpen: true })}</div>`;
+  const holds = `${versionText(spec).toLowerCase().replaceAll(' · ', ', ')} · ${changed ? `${changed} size${changed > 1 ? 's' : ''} changed` : 'standard sizes'}`;
+  const off = !!spec.isTemplate;
+  const specLine = off ? 'No spec yet' : 'With this version on top';
+  return `<div class="export"><div class="export-rows">
+    ${exportRow('Model', `${file} · ${escapeHtml(holds)}`, 'data-export-model', 'down', { off, title: MODEL_TITLE })}
+    ${exportRow('Spec file', `${escapeHtml(object.id)}.md · ${specLine.toLowerCase()}`, 'data-download-spec', 'down', { off })}
+    ${exportRow('Spec for AI', off ? specLine : 'Copies the spec, with this version on top', 'data-copy-spec', 'copy', { off })}
+    ${exportRow('Preview spec', off ? 'The template every spec follows' : 'The spec as it is copied', 'data-preview-spec', 'open', { extra: ` aria-expanded="${previewOpen}"` })}
+    <div class="export-preview"${previewOpen ? '' : ' hidden'}><pre>${escapeHtml(specMarkdown(object, spec))}</pre></div>
+  </div></div>`;
 }
 
 // Copies text, falling back to the older way where the clipboard is not allowed.
@@ -460,36 +465,48 @@ page.addEventListener('click', e => {
   onExportClick(e, renderTab);
 });
 
-// A click in Export, here or in the peek: Export model, Download or Copy for AI. "redraw" draws Export again.
-// True if it was one.
+// For a moment an Export row says how it went, in place of its icon
+function rowSays(row, text, ms) {
+  const says = row.querySelector('.export-row-state');
+  if (!says) return;
+  says.textContent = text;
+  says.hidden = false;
+  row.classList.add('saying');
+  clearTimeout(row.sayTimer);
+  row.sayTimer = setTimeout(() => { says.hidden = true; row.classList.remove('saying'); }, ms);
+}
+
+// A click in Export, here or in the peek: the model, the spec file, the spec for an AI, or the preview.
+// "redraw" draws Export again. True if it was one.
 export function onExportClick(e, redraw) {
   const on = selector => e.target.closest(selector);
   const object = state.object;
-  const exportButton = on('[data-export-model]');
-  if (exportButton) {
+  const exportRowHit = on('[data-export-model]');
+  if (exportRowHit) {
     exportModel().then(({ name, problem }) => {
-      exportButton.textContent = problem || 'Exported';
-      if (name) exportButton.title = name;
-      setTimeout(() => { exportButton.textContent = 'Export model'; }, 1600);
+      rowSays(exportRowHit, problem || 'Saved', 1600);
+      if (name) exportRowHit.title = name;
     });
     return true;
   }
-  if (on('[data-download-spec]')) {
+  const downloadRow = on('[data-download-spec]');
+  if (downloadRow) {
     downloadSpec(object);
+    rowSays(downloadRow, 'Saved', 1400);
     return true;
   }
-  const copyButton = on('[data-copy-spec]');
-  if (copyButton) {
-    copyText(specMarkdown(object, specOf(object))).then(copied => {
-      copyButton.textContent = copied ? 'Copied' : 'Copy failed';
-      setTimeout(() => { copyButton.textContent = 'Copy for AI'; }, 1400);
-    });
+  const copyRow = on('[data-copy-spec]');
+  if (copyRow) {
+    copyText(specMarkdown(object, specOf(object))).then(copied => rowSays(copyRow, copied ? 'Copied' : 'Copy failed', 1400));
+    return true;
+  }
+  const previewRow = on('[data-preview-spec]');
+  if (previewRow) {
+    previewOpen = !previewOpen;
+    previewRow.setAttribute('aria-expanded', previewOpen);
+    const box = previewRow.parentElement.querySelector('.export-preview');
+    if (box) box.hidden = !previewOpen;
     return true;
   }
   return false;
 }
-
-document.addEventListener('toggle', e => {
-  if (e.target.matches?.('.spec-preview')) previewOpen = e.target.open;
-}, true);
-

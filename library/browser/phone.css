@@ -231,6 +231,7 @@ body {
   opacity: 0;
   pointer-events: none;
   will-change: opacity;
+  touch-action: none;   /* a drag on it is the panel's: else the browser took a sideways one for itself, cancelling it (2026-12-08) */
 }
 
 /* Always drawn, though off the screen while shut, so the browser has its words ready before the first swipe
@@ -279,36 +280,33 @@ body.panel-moving {
 }
 
 /* The pictures' size, by a pinch on the gallery (js/phone.js): three columns, two or one. The computer's widths
-   would give two, then one and one, on a phone. The choice is the same kept one as on a computer. */
-:root {
-  --phone-columns: 3;
+   would give two, then one and one, on a phone. The choice is the same kept one as on a computer. Set on the
+   grids alone, as in app.css, so a pinch restyles only them; :root here outranks app.css's sizes. */
+:root .gallery .tile-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-:root[data-tiles="medium"] {
-  --phone-columns: 2;
+:root[data-tiles="medium"] .gallery .tile-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-:root[data-tiles="large"] {
-  --phone-columns: 1;
-}
-
-.gallery .tile-grid {
-  grid-template-columns: repeat(var(--phone-columns), minmax(0, 1fr));
+:root[data-tiles="large"] .gallery .tile-grid {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 /* A tablet held upright, or a phone on its side, gets this layout too: about the same picture sizes need more
    columns there (no phone held upright is 600 px wide) */
 @media (min-width: 600px) {
-  :root {
-    --phone-columns: 6;
+  :root .gallery .tile-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 
-  :root[data-tiles="medium"] {
-    --phone-columns: 4;
+  :root[data-tiles="medium"] .gallery .tile-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  :root[data-tiles="large"] {
-    --phone-columns: 3;
+  :root[data-tiles="large"] .gallery .tile-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
