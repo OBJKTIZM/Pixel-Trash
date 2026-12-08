@@ -19,8 +19,9 @@ const GRAY = new THREE.MeshStandardMaterial({ color: 0x9c9c9c, roughness: .85, m
 const HIDDEN = new THREE.MeshBasicMaterial({ visible: false });   // Wireframe: the faces aren't drawn, only their edges
 const WIRE_ON_GRAY = new THREE.LineBasicMaterial({ color: 0x1a1a1a });
 const WIRE_ALONE = new THREE.LineBasicMaterial();                 // in the page's ink, so it shows by day and by night
+const WIRE_ON_PAINT = new THREE.LineBasicMaterial({ color: 0x111111, transparent: true, opacity: .5 });   // over the model's own paint, faint
 const PLACE = new THREE.LineDashedMaterial({ transparent: true, opacity: .75, dashSize: 1, gapSize: 1 });   // a lineup's empty place, faint
-const SHARED = new Set([GRAY, HIDDEN, WIRE_ON_GRAY, WIRE_ALONE, PLACE]); // never freed with a model
+const SHARED = new Set([GRAY, HIDDEN, WIRE_ON_GRAY, WIRE_ON_PAINT, WIRE_ALONE, PLACE]); // never freed with a model
 const SPIN = 18;          // degrees a second, turning by itself
 
 let renderer, scene, camera, loader, root, shadow, grid, sizeLines;
@@ -202,14 +203,23 @@ function place(key, loaded, source = {}) {
   fit();
 }
 
-// The surface, the sizes and the grid, as chosen. Wire is the gray shape with its triangles drawn on it;
-// Wireframe is the triangles alone, see-through.
+// The surface, the sizes and the grid, as chosen (the owner's order, 2026-12-08): Textured, the model's own
+// paint; Textured wire, its triangles drawn on the paint; Wire, the gray shape with its triangles; Wireframe,
+// the triangles alone, see-through.
 function redraw() {
   if (!model) return;
+  const painted = surface === 'Textured' || surface === 'TexturedWire';
   for (const mesh of model.meshes) {
-    mesh.material = surface === 'Textured' ? mesh.userData.material : surface === 'Wireframe' ? HIDDEN : GRAY;
-    mesh.userData.wire.visible = surface === 'Wire' || surface === 'Wireframe';
-    mesh.userData.wire.material = surface === 'Wireframe' ? WIRE_ALONE : WIRE_ON_GRAY;
+    mesh.material = painted ? mesh.userData.material : surface === 'Wireframe' ? HIDDEN : GRAY;
+    // Its own paint pushed back a hair while the wires are on it, as the gray is, so they sit on top unbroken
+    for (const material of [mesh.userData.material].flat()) {
+      if (!material || material.polygonOffset === (surface === 'TexturedWire')) continue;
+      Object.assign(material, surface === 'TexturedWire'
+        ? { polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }
+        : { polygonOffset: false, polygonOffsetFactor: 0, polygonOffsetUnits: 0 });
+    }
+    mesh.userData.wire.visible = surface !== 'Textured';
+    mesh.userData.wire.material = surface === 'Wireframe' ? WIRE_ALONE : surface === 'TexturedWire' ? WIRE_ON_PAINT : WIRE_ON_GRAY;
   }
   drawSizes();
   drawGrid();

@@ -483,7 +483,7 @@ body.panel-moving {
 }
 
 /* The tools (the owner, 2026-12-08): the info at the top left, its numbers opening down under it, and the ✕
-   at the top right; riding just above the sheet, the surface at the left, its four opening upward, and the
+   at the top right; riding just above the sheet, the surface at the left (a tap steps on), and the
    view and turning at the right. The rest are hidden on a phone (below). */
 .peek.sheet .picture-info {
   top: 4px;
@@ -500,12 +500,6 @@ body.panel-moving {
   top: auto;
   bottom: 12px;
   left: calc(var(--gutter) - 8px);
-}
-
-.peek.sheet .surface-row {
-  top: auto;
-  bottom: 100%;
-  transform: translateY(6px);
 }
 
 .peek.sheet .picture-tools.at-top-right {
@@ -627,6 +621,12 @@ body.panel-moving {
 /* On a phone, either way up (the owner, 2026-12-08): no sizes, outline or all versions on the picture, and no
    sliders icon, since the tabs are always there */
 .peek :is([data-sizes], [data-outline], [data-all], [data-lower-tools]) {
+  display: none;
+}
+
+/* The surface: a tap steps on, textured, textured wire, wire, wireframe (the owner, 2026-12-08). The column
+   of all four that pointing opens on a computer stays shut: a tap opened it each time, over the model. */
+.surface-row {
   display: none;
 }
 

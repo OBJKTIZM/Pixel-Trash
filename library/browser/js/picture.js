@@ -13,14 +13,20 @@ import { modelFor, loadedViewer, withViewer } from './models.js';
 import { setOutlineOn } from './outline.js';
 
 const VIEWS = ['Front', 'Side', 'Top'];   // one button steps through them
-const SURFACES = ['Textured', 'Gray', 'Wire', 'Wireframe'];
-const SURFACE_NAMES = { Textured: 'Textured', Gray: 'Gray: the shape, with no paint', Wire: 'Wire: the gray shape with its triangles', Wireframe: 'Wireframe: its triangles alone, see-through' };
+// The owner's order (2026-12-08): the paint, then its triangles drawn on it, then the paint taken off, then the
+// triangles alone; and back to the paint
+const SURFACES = ['Textured', 'TexturedWire', 'Wire', 'Wireframe'];
+const SURFACE_WORDS = { TexturedWire: 'Textured wire' };   // a surface's name in words, where it isn't its key
+const surfaceWord = name => SURFACE_WORDS[name] || name;
+const SURFACE_NAMES = { Textured: 'Textured', TexturedWire: 'Textured wire: the paint with its triangles', Wire: 'Wire: the gray shape with its triangles', Wireframe: 'Wireframe: its triangles alone, see-through' };
 
-// The icons, all from one isometric cube: the surfaces as a cube with checkered sides, shaded, or bare
-// edges, or its edges with the hidden ones too; the sizes as a corner gauge, three measured arms; the view as
+// The icons, all from one isometric cube: the surfaces as a cube with checkered sides; checkered with a
+// diagonal across each face, its triangles; shaded with the diagonals; or its edges with the hidden ones too; the sizes as a corner gauge, three measured arms; the view as
 // the cube's three faces, with no edges, filled lightly
 // and the one it shows filled in (none when turned by hand); turning as a small cube on its orbit.
 const CUBE = 'M12 3L19.8 7.5V16.5L12 21L4.2 16.5V7.5Z M4.2 7.5L12 12L19.8 7.5M12 12V21';
+const TRIANGLES = 'M4.2 7.5H19.8M4.2 7.5L12 21M19.8 7.5L12 21';   // a diagonal across each face
+const CHECKERS = ['4.2,7.5 8.1,9.75 8.1,14.25 4.2,12', '8.1,14.25 12,16.5 12,21 8.1,18.75', '15.9,9.75 19.8,7.5 19.8,12 15.9,14.25', '12,16.5 15.9,14.25 15.9,18.75 12,21'];
 const CUBE_FACES = {
   Top: '12,3 19.8,7.5 12,12 4.2,7.5',
   Front: '4.2,7.5 12,12 12,21 4.2,16.5',
@@ -29,10 +35,9 @@ const CUBE_FACES = {
 const icon = paths => `<svg viewBox="0 0 24 24" aria-hidden="true">${paths}</svg>`;
 const face = (points, strength) => `<polygon class="fill" points="${points}" fill-opacity="${strength}"/>`;
 const ICONS = {
-  Textured: icon(['4.2,7.5 8.1,9.75 8.1,14.25 4.2,12', '8.1,14.25 12,16.5 12,21 8.1,18.75', '15.9,9.75 19.8,7.5 19.8,12 15.9,14.25', '12,16.5 15.9,14.25 15.9,18.75 12,21']
-    .map(square => face(square, .9)).join('') + `<path d="${CUBE}"/>`),
-  Gray: icon(face(CUBE_FACES.Top, .9) + face(CUBE_FACES.Front, .55) + face(CUBE_FACES.Side, .3) + `<path d="${CUBE}"/>`),
-  Wire: icon(`<path d="${CUBE}"/>`),
+  Textured: icon(CHECKERS.map(square => face(square, .9)).join('') + `<path d="${CUBE}"/>`),
+  TexturedWire: icon(CHECKERS.map(square => face(square, .9)).join('') + `<path d="${CUBE}"/><path d="${TRIANGLES}" stroke-opacity=".8"/>`),
+  Wire: icon(face(CUBE_FACES.Top, .55) + face(CUBE_FACES.Front, .35) + face(CUBE_FACES.Side, .2) + `<path d="${CUBE}"/><path d="${TRIANGLES}" stroke-opacity=".8"/>`),
   Wireframe: icon(`<path d="${CUBE}"/><path d="M12 3V12M4.2 16.5L12 12L19.8 16.5" stroke-dasharray="1.4 1.6" stroke-opacity=".7"/>`),
   Spin: icon(`<g transform="translate(12 9.6) scale(.5) translate(-12 -12)"><path d="${CUBE}" vector-effect="non-scaling-stroke"/></g><path d="M5.2 13.6A8.5 3.6 0 1 0 18.8 13.6M18.8 13.6L18.9 11.2M18.8 13.6L16.6 13"/>`),
   Sizes: icon('<path d="M12 13V4M12 13L4.2 17.5M12 13L19.8 17.5M10.6 4H13.4M3.5 16.3L4.9 18.7M20.5 16.3L19.1 18.7"/>'),
@@ -82,7 +87,7 @@ export function pictureHtml({ lowerTools = false } = {}) {
       <div class="surface-pick">
         <button class="icon-tool on" data-surface-step></button>
         <div class="surface-row" role="group" aria-label="Surface">${SURFACES.map(name =>
-          `<button class="icon-tool" data-surface="${name}" title="${SURFACE_NAMES[name]}" aria-label="${name}">${ICONS[name]}</button>`).join('')}</div>
+          `<button class="icon-tool" data-surface="${name}" title="${SURFACE_NAMES[name]}" aria-label="${surfaceWord(name)}">${ICONS[name]}</button>`).join('')}</div>
       </div>
     </div>
     <div class="picture-tools at-top-right">
@@ -183,8 +188,8 @@ function markTools() {
   const surfaceButton = find('[data-surface-step]');
   if (!surfaceButton) return;
   surfaceButton.innerHTML = ICONS[surface];
-  surfaceButton.title = `${SURFACE_NAMES[surface]} · click for ${nextSurface()}`;
-  surfaceButton.setAttribute('aria-label', `Surface: ${surface}. Show ${nextSurface()}`);
+  surfaceButton.title = `${SURFACE_NAMES[surface]} · click for ${surfaceWord(nextSurface())}`;
+  surfaceButton.setAttribute('aria-label', `Surface: ${surfaceWord(surface)}. Show ${surfaceWord(nextSurface())}`);
   current.querySelectorAll('[data-surface]').forEach(button => {
     button.classList.toggle('on', button.dataset.surface === surface);
     button.setAttribute('aria-pressed', button.dataset.surface === surface);
