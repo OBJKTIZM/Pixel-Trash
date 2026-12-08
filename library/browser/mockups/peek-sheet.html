@@ -197,6 +197,11 @@ const CSS = `
 .mock-sheet .peek-picture { position: absolute; left: 0; right: 0; top: var(--pic-top); height: var(--pic-h); margin: 0; border-radius: 0; background: none; clip-path: none !important; }
 .mock-sheet .peek-picture::before { display: none; }
 .mock-sheet .peek-picture .viewer-canvas { border-radius: 0; }
+/* The model's and the riding tools' places, set by the script as variables on the picture. Important, so the
+   app's phone script, which puts the picture back as it was after any click (js/phone.js, shrink), can't undo
+   them: it did, after every turn of the model, the model jumping for a frame */
+.mock-sheet .peek-picture .viewer-canvas { transform: var(--mock-model, none) !important; }
+.mock-sheet .peek-picture :is(.picture-tools.at-bottom-right, .picture-tools.at-top-left) { transform: var(--mock-ride, none) !important; }
 .mock-sheet .picture-tools.at-top-right { top: 4px; right: calc(var(--gutter) - 8px); }
 .mock-sheet .picture-tools.at-bottom-right { bottom: 12px; right: calc(var(--gutter) - 8px); }
 .mock-sheet .picture-tools, .mock-sheet .picture-info { transition: opacity .15s; }
@@ -287,9 +292,6 @@ frame.addEventListener('load', () => {
     queued = true;
     w.requestAnimationFrame(() => { queued = false; if (peek.classList.contains('open')) { arrange(); unitsAfter(); measureTools(); place(sheetY); } });
   }).observe(peek, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
-  // The app's own phone script puts the picture back as it was after a click or a resize (js/phone.js):
-  // place it again after it
-  peek.addEventListener('click', () => w.requestAnimationFrame(() => w.requestAnimationFrame(() => place(sheetY))));
   w.addEventListener('resize', () => w.requestAnimationFrame(() => { layout(); place(yOf(at)); }));
   hookDrag();
   hookSliders();
@@ -399,16 +401,15 @@ function place(y) {
   // The model: scaled into the room above the sheet, never larger than at the lowest height. The viewer fits
   // the model's round bounds to the box's shorter side (js/viewer.js, aimAt), so the model needs no more
   // height than the screen's width: it only shrinks once the room above the sheet is less than that.
-  const canvas = picture.querySelector('.viewer-canvas');
   const seenTo = Math.min(y, lowest);
   const needs = Math.min(w.innerWidth, lowest - topArea);
   const scale = pick.model === 'follows' ? clamp((seenTo - topArea) / needs, .2, 1) : 1;
-  if (canvas) canvas.style.transform = pick.model === 'follows' && seenTo < lowest - .5 ? `translate3d(0, ${((seenTo - lowest) / 2).toFixed(1)}px, 0) scale(${scale.toFixed(4)})` : '';
+  if (pick.model === 'follows' && seenTo < lowest - .5) picture.style.setProperty('--mock-model', `translate3d(0, ${((seenTo - lowest) / 2).toFixed(1)}px, 0) scale(${scale.toFixed(4)})`);
+  else picture.style.removeProperty('--mock-model');
   root.classList.toggle('mock-shrunk', scale < .999);
   // The foot's tools, the surface at the left and the rest at the right, ride the sheet, and stay: at the high
   // height they are the strip's tools
-  const foot = picture.querySelectorAll('.picture-tools.at-bottom-right, .picture-tools.at-top-left');
-  foot.forEach(el => { el.style.transform = `translate3d(0, ${(y - lowest).toFixed(1)}px, 0)`; });
+  picture.style.setProperty('--mock-ride', `translate3d(0, ${(y - lowest).toFixed(1)}px, 0)`);
   // Tools at the top fade as the riding tools come up to them, rather than running into them
   for (const [el, bottom] of fadeable) {
     const fade = clamp((y - bottom - 52) / 24, 0, 1);
