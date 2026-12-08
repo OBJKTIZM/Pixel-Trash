@@ -2,20 +2,21 @@
 
    index.html loads this file only below the phone width (its <link> has the media query), after app.css,
    so every rule here only overrides app.css on a phone. Nothing in it can change the page on a wider window.
-   The width lives in two places: the <link> in index.html, and js/phone.js. Change both.
+   The width lives in two places: the <link> in index.html, and js/state.js. Change both.
 
-   From the top: the place, two rows that say where you are (js/phone.js); the gallery, with no headings of its
-   own; and the search, at the bottom where the thumb is. The owner's pick, option F of mockups/phone-groups.html
-   (2026-12-07).
+   From the top: the place, the group you are in over the category in view, with a magnifier that turns the
+   top bar into the search (js/phone.js); and the gallery, the whole rest of the screen, with no headings of
+   its own. The groups are in a panel from the left: the computer's looping list, in a drawer. The owner's
+   pick of mockups/side-panel.html (2026-12-07): top iii, opened by a swipe right or a tap (1), panel A.
 
    Built in steps, each one usable on a real phone before the next (backlog, phase 3):
      1. the frame: the gallery the full width                                    (done)
-     2. the groups: the place rows on top, the search at the bottom              (done)
-     3. the peek as a panel that rises from the bottom, drawn up to the full page
-     4. the full page on a phone: the picture over its tabs, touch to turn and pinch
+     2. the groups: where you are at the top, the panel of every group           (done)
+     3. the peek: the whole screen, no full page                                 (begun)
+     4. the full page on a phone                                                 (set aside)
      5. what hover does on a computer, done by touch
 
-   Order of this file follows app.css: settings, layout, search, the place, gallery, peek. */
+   Order of this file follows app.css: settings, layout, search, the place, the panel, gallery, peek. */
 
 
 /* ---------- Settings ---------- */
@@ -28,11 +29,11 @@
 }
 
 
-/* ---------- Layout: the place on top, the gallery, the search at the bottom ---------- */
+/* ---------- Layout: the place on top, then the gallery ---------- */
 
 /* The page holds still in the part of the screen that is seen. With the keyboard up, that is what is left above
-   it: js/phone.js sets --phone-height and --phone-top, so the place stays on top and the search sits on the
-   keyboard. Without them, the whole screen. */
+   it: js/phone.js sets --phone-height and --phone-top, so the top bar stays in sight over the keyboard.
+   Without them, the whole screen. */
 body {
   position: fixed;
   left: 0;
@@ -45,124 +46,224 @@ body {
   flex-direction: column;
 }
 
-.phone-place {
-  order: 0;
-}
-
 /* In a column, the gallery's box must be let shrink below its rows, or it grows to them and never scrolls */
 .content {
-  order: 1;
   min-height: 0;
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
-/* The left column becomes the bottom line, holding only the search */
+/* The left column becomes the top bar's search, shown only while searching (below). The list and its links
+   are in the panel. The page settings (day or night, the pictures' size) are hidden until they have a place
+   on a phone (the owner, 2026-12-07), and so are the matches by name: the found pictures are enough. */
 .sidebar {
-  order: 2;
-  flex: none;
+  position: absolute;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  right: 0;
   width: auto;
-  height: var(--top-row);
-  margin-bottom: env(safe-area-inset-bottom);
+  height: var(--place-height, 84px);
+  overflow: hidden;
+  display: none;
+  background: var(--bg);
 }
 
-/* The looping list and its links are the place rows here. The page settings (day or night, the pictures'
-   size) are hidden until they have a place on a phone (the owner, 2026-12-07). */
+.app:is(.search-open, .searching) .sidebar {
+  display: block;
+}
+
 .group-list,
 .category-links,
-.matches,
-.page-settings {
+.page-settings,
+.app.searching .matches {
   display: none;
 }
 
 
-/* ---------- Search ---------- */
+/* ---------- Search ----------
+   The computer's search, in the top bar: its faint box and light word on the group word's line, and its ✕
+   in the magnifier's exact place and size, so one gives way to the other without a jump. The ✕ always
+   shows, to close it. */
 
-/* On a computer the search fades while the list wakes (js/results.js sets its opacity). With no list here,
-   it always shows; this outranks the script. */
+/* On a computer the search fades while the list wakes (js/results.js sets its opacity). Here it always
+   shows; this outranks the script. */
 .search {
-  padding: 14px 8px 14px var(--edge);
+  top: 0;
+  height: 60px;
+  padding: 0 56px 0 var(--edge);
   opacity: 1 !important;
   pointer-events: auto !important;
 }
 
-
-/* ---------- The place ----------
-   Two rows: every group, in the big words of the list on a computer, and the chosen group's categories. The
-   one you are in is lit and slid to the left edge; the others wait faint to the right, and a row swipes
-   sideways to reach them. While searching, the results are the place, so the rows step aside. */
-
-.phone-place {
-  flex: none;
-  padding: 14px 0 12px;
+.search::before {
+  top: 6px;
+  bottom: 6px;
+  right: 6px;
 }
 
-.phone-place[hidden],
-.app.searching .phone-place {
-  display: none;
-}
-
-.phone-groups,
-.phone-categories {
-  display: flex;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
-  padding: 0 var(--edge);
-  white-space: nowrap;
-}
-
-.phone-groups::-webkit-scrollbar,
-.phone-categories::-webkit-scrollbar {
-  display: none;
-}
-
-/* Room after the last word, so even the last one can slide to the left edge */
-.phone-groups::after,
-.phone-categories::after {
-  content: '';
-  flex: none;
-  width: 70%;
-}
-
-.phone-groups {
-  gap: 20px;
-  padding-bottom: 8px;
-}
-
-.phone-categories {
-  gap: 18px;
-}
-
-.phone-place button {
-  flex: none;
+.search-clear,
+.phone-search-open {
+  position: absolute;
+  top: 8px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
   border: 0;
   background: none;
   padding: 0;
   cursor: pointer;
-  color: var(--faint);
-  transition: color .2s, opacity .2s;
+  color: var(--mute);
 }
 
-.phone-groups button {
+.search-clear svg,
+.phone-search-open svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+
+.search-clear[hidden] {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* As the search opens, the ✕ turns in where the magnifier was */
+.app.search-open .search-clear {
+  animation: phone-turn .2s var(--ease);
+}
+
+@keyframes phone-turn {
+  from { opacity: 0; transform: rotate(-45deg) scale(.8); }
+}
+
+
+/* ---------- The place ----------
+   Where you are, not a way to move about: the group you are in as a big word, the category in view under
+   it, a little grey and lighter, so the word leads. The script slides each new name in. A tap opens the
+   panel; the magnifier at the right, the search. While searching, it keeps its room under the search. */
+
+.phone-place {
+  position: relative;
+  flex: none;
+  padding: 14px 0 12px;
+}
+
+.phone-place[hidden] {
+  display: none;
+}
+
+.app.searching .phone-place {
+  visibility: hidden;
+}
+
+.phone-here {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  padding: 0 56px 0 var(--edge);
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.phone-here span {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.phone-group {
+  padding-bottom: 8px;
   font: 700 28px/1.05 var(--head);
   letter-spacing: -.04em;
-  opacity: .55;
-}
-
-.phone-categories button {
-  font: 500 15px/1.3 Inter, sans-serif;
-  opacity: .7;
-}
-
-.phone-place button.on {
   color: var(--ink);
-  opacity: 1;
+}
+
+.phone-category {
+  font: 400 15px/1.3 Inter, sans-serif;
+  color: var(--mute);
+}
+
+
+/* ---------- The panel of every group ----------
+   The computer's looping list and its category links, moved in by js/phone.js, in a drawer from the left
+   over the dimmed gallery. --panel-shown, 0 to 1, is how far out it is: the script sets it under the
+   finger, and eases it the rest of the way. The sizes the left column gives the list on a computer come
+   along: the words, and the line and indent of the links. */
+
+.phone-panel {
+  --word-size: 44px;
+  --line-x: calc(var(--edge) + var(--word-size) * .07);
+  --text-x: calc(var(--line-x) + 40px);
+  position: absolute;
+  z-index: 40;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 84%;
+  visibility: hidden;
+  background: var(--bg);
+  box-shadow: 0 0 40px rgba(0, 0, 0, calc(var(--panel-shown, 0) * .18));
+  transform: translateX(calc((var(--panel-shown, 0) - 1) * 100%));
+}
+
+.phone-scrim {
+  position: absolute;
+  z-index: 39;
+  inset: 0;
+  background: #000;
+  opacity: calc(var(--panel-shown, 0) * .38);
+  pointer-events: none;
+}
+
+.panel-open .phone-panel {
+  visibility: visible;
+}
+
+.panel-open .phone-scrim {
+  pointer-events: auto;
+}
+
+.panel-easing :is(.phone-panel, .phone-scrim) {
+  transition: transform .32s var(--ease), opacity .32s, box-shadow .32s;
+}
+
+.phone-panel .group-list,
+.phone-panel .category-links {
+  display: block;
+}
+
+/* While a finger drags the panel, nothing under it gets picked or dragged */
+.panel-moving,
+.panel-moving * {
+  user-select: none !important;
+  -webkit-user-select: none !important;
 }
 
 
 /* ---------- Gallery ---------- */
 
-/* Browsing, the place rows name the group and the category, so the gallery's own headings and counts go,
-   and a small gap is all that parts two categories. Search results keep theirs (Found, Nothing found). */
+/* Browsing, the place names the group and the category, so the gallery's own headings and counts go, and a
+   small gap is all that parts two categories. Search results keep theirs (Found, Nothing found). A sideways
+   drag on it is the panel's (js/phone.js), so it only scrolls up and down. */
+.gallery {
+  touch-action: pan-y;
+}
+
+.gallery img {
+  -webkit-user-drag: none;
+}
+
 .gallery.browsing .category h2 {
   display: none;
 }
