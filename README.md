@@ -33,6 +33,5 @@ Except these, which keep their own terms:
 
 | Files | Terms |
 |---|---|
-| `field-guide/assets/extra/` | Models from the owner's Trailer Park Simulator pack, shown in the demos. Not CC0, all rights reserved. |
 | `field-guide/site/vendor/three-0.187.0/` | three.js, [MIT](field-guide/site/vendor/three-0.187.0/LICENSE) |
 | `field-guide/site/fonts/` | Archivo and IBM Plex Sans, [SIL Open Font License 1.1](field-guide/site/fonts/) |
