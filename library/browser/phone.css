@@ -14,7 +14,7 @@
      2. the groups: where you are at the top, the panel of every group           (done)
      3. the peek: the whole screen, one scroll, a swipe down closes it           (done)
      4. the full page on a phone                                                 (set aside)
-     5. what hover does on a computer, done by touch
+     5. what hover does on a computer, done by touch (begun: the model pinched, a double tap)
 
    Order of this file follows app.css: settings, layout, search, the place, the panel, gallery, peek. */
 
@@ -53,8 +53,9 @@ body {
 }
 
 /* The left column becomes the top bar's search, shown only while searching (below). The list and its links
-   are in the panel. The page settings (day or night, the pictures' size) are hidden until they have a place
-   on a phone (the owner, 2026-12-07), and so are the matches by name: the found pictures are enough. */
+   are in the panel. The page settings are hidden: the pictures' size is a pinch on the gallery here, and day
+   or night follows the phone until it has a place (the owner, 2026-12-07). So are the matches by name: the
+   found pictures are enough. */
 .sidebar {
   position: absolute;
   z-index: 20;
@@ -273,6 +274,24 @@ body.panel-moving {
   -webkit-user-drag: none;
 }
 
+/* The pictures' size, by a pinch on the gallery (js/phone.js): three columns, two or one. The computer's widths
+   would give two, then one and one, on a phone. The choice is the same kept one as on a computer. */
+:root {
+  --phone-columns: 3;
+}
+
+:root[data-tiles="medium"] {
+  --phone-columns: 2;
+}
+
+:root[data-tiles="large"] {
+  --phone-columns: 1;
+}
+
+.gallery .tile-grid {
+  grid-template-columns: repeat(var(--phone-columns), minmax(0, 1fr));
+}
+
 .gallery.browsing .category h2 {
   display: none;
 }
@@ -331,12 +350,31 @@ body.panel-moving {
   padding-bottom: 22px;
 }
 
+/* The picture's box is square and the page's own colour, so the tabs' words scrolling under it never show at
+   its corners (the owner saw them, 2026-12-07); its soft rounded ground is drawn inside, and its foot rises
+   with the cut (--cut, set by js/phone.js), so the corners stay round as it shrinks. */
 .peek-picture {
   position: sticky;
   z-index: 2;
   top: var(--peek-top);
   height: var(--picture-height, 60vh);
   margin-top: 0;
+  border-radius: 0;
+  background: var(--bg);
+}
+
+.peek-picture::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 var(--cut, 0px);
+  border-radius: 14px;
+  background: var(--soft);
+  pointer-events: none;
+}
+
+.peek-picture .viewer-canvas {
+  border-radius: 14px;
 }
 
 /* Sizes, part names and the outline's points aren't placed for a scaled picture: they wait until it is whole */
@@ -357,9 +395,9 @@ body.panel-moving {
 .peek.lower-folded .lower-views {
   position: sticky;
   z-index: 1;
-  top: calc(var(--peek-top) + var(--least, 25vh));
+  top: calc(var(--peek-top) + var(--least, 25vh) - 1px);   /* tucked a pixel under the picture: no hairline */
   display: flex;
-  padding-top: calc(var(--split) + 2px);
+  padding-top: calc(var(--split) + 3px);
   background: var(--bg);
 }
 
@@ -370,6 +408,12 @@ body.panel-moving {
 /* Folded away on a computer, it still shows here: the scroll does what folding did */
 .peek.lower-folded .lower-pane:not([hidden]) {
   display: block;
+}
+
+/* A picked part's name, at the top of Shape: it stays in view on a computer, where Shape scrolls on its own.
+   Here the whole peek scrolls, so it scrolls with the rest, or it would cover the tab names. */
+.peek .part-focus {
+  position: static;
 }
 
 /* The pill that sizes the area under the picture: the scroll does that here */

@@ -799,14 +799,41 @@ function dotsOnScreen() {
 
 // ---- Turning it by hand: drag to turn, wheel or pinch to come closer
 
+// By touch (2026-12-07, the owner's ask): two fingers pinch it closer or further, and a double tap takes it back
+// to the start, as a double click does. A single tap waits a moment to be sure it isn't the first of two before
+// it picks a part.
+const DOUBLE_TAP = 280;   // ms between the two taps
+
 function turnByHand(canvas) {
   let pressedAt = null, pointedAt = null;
+  const fingers = new Map();   // the pointers down on it: id → {x, y}
+  let pinch = null;            // two fingers down: {apart, zoom} as they started
+  let lastTap = null, tapTimer = 0;
+  const apart = () => { const [a, b] = fingers.values(); return Math.hypot(a.x - b.x, a.y - b.y) || 1; };
   canvas.addEventListener('pointerdown', e => {
+    fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    try { canvas.setPointerCapture(e.pointerId); } catch {}   // a pointer that is already gone
+    if (fingers.size === 2) {   // a pinch: no turning, and no tap
+      pinch = { apart: apart(), zoom: aim.zoom };
+      dragging = pressedAt = null;
+      return;
+    }
+    if (fingers.size > 2) return;
     dragging = { x: e.clientX, y: e.clientY };
     pressedAt = { x: e.clientX, y: e.clientY };
-    try { canvas.setPointerCapture(e.pointerId); } catch {}   // a pointer that is already gone
   });
   canvas.addEventListener('pointermove', e => {
+    if (fingers.has(e.pointerId)) fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch) {
+      if (fingers.size < 2) return;
+      aim.zoom = Math.max(.35, Math.min(2.5, pinch.zoom * pinch.apart / apart()));   // apart is closer
+      if (view) {
+        view = null;
+        onChange('turned');
+      }
+      wake();
+      return;
+    }
     if (!dragging) {
       // In a lineup, pointing at a version names it
       const version = versionAt(e);
@@ -840,19 +867,49 @@ function turnByHand(canvas) {
     }
     wake();
   });
-  const stop = () => { dragging = null; };
-  canvas.addEventListener('pointerup', e => {
-    // A click that didn't turn it, on a version in a lineup, picks that version
-    const still = pressedAt && Math.hypot(e.clientX - pressedAt.x, e.clientY - pressedAt.y) < 4;
-    pressedAt = null;
-    stop();
-    const version = still && versionAt(e);
-    if (version) onChange('picked', version);
-    // A click that didn't turn it, on one model: the part under it, or none
-    else if (still && model && !model.lineup) {
-      const part = partAt(e);
-      if (part != null || lit.chosen != null) onChange('part', part);
+  // A finger lifted from a pinch: the one left turns it from where it is, without a jump
+  const lift = e => {
+    fingers.delete(e.pointerId);
+    if (!pinch) return false;
+    if (fingers.size < 2) {
+      pinch = null;
+      const [left] = fingers.values();
+      dragging = left ? { ...left } : null;
     }
+    return true;
+  };
+  const stop = e => {
+    if (!lift(e)) dragging = null;
+  };
+  canvas.addEventListener('pointerup', e => {
+    if (lift(e)) return;
+    // A click that didn't turn it, on a version in a lineup, picks that version
+    const still = pressedAt && Math.hypot(e.clientX - pressedAt.x, e.clientY - pressedAt.y) < (e.pointerType === 'touch' ? 10 : 4);
+    pressedAt = null;
+    dragging = null;
+    if (!still) return;
+    const tapped = () => {
+      const version = versionAt(e);
+      if (version) onChange('picked', version);
+      // A click that didn't turn it, on one model: the part under it, or none
+      else if (model && !model.lineup) {
+        const part = partAt(e);
+        if (part != null || lit.chosen != null) onChange('part', part);
+      }
+    };
+    if (e.pointerType !== 'touch') return tapped();
+    // By touch, a second tap soon after, near the first, goes back to the start
+    const now = e.timeStamp, place = { x: e.clientX, y: e.clientY };
+    if (lastTap && now - lastTap.time < DOUBLE_TAP && Math.hypot(place.x - lastTap.x, place.y - lastTap.y) < 40) {
+      clearTimeout(tapTimer);
+      lastTap = null;
+      setView(null);
+      onChange('turned');
+      return;
+    }
+    lastTap = { time: now, ...place };
+    clearTimeout(tapTimer);
+    tapTimer = setTimeout(() => { lastTap = null; if (canvas.isConnected) tapped(); }, DOUBLE_TAP);
   });
   canvas.addEventListener('pointerleave', () => {
     if (pointedAt) onChange('pointed', null);
@@ -870,7 +927,8 @@ function turnByHand(canvas) {
     aim.zoom = Math.max(.35, Math.min(2.5, aim.zoom * Math.exp(e.deltaY * .0015)));
     wake();
   }, { passive: false });
-  canvas.addEventListener('dblclick', () => {
+  canvas.addEventListener('dblclick', e => {
+    if (e.sourceCapabilities?.firesTouchEvents) return;   // a double tap: done above, on its second tap
     setView(null);
     onChange('turned');
   });

@@ -68,5 +68,14 @@ document.documentElement.dataset.tiles = tiles.toLowerCase();
 document.addEventListener('theme-changed', mark);   // the system's changed too, while no choice is kept
 mark();
 
+// One size on, bigger (1) or smaller (-1), stopping at the ends: the pinch on a phone's gallery (js/phone.js).
+// False at an end.
+export function stepTiles(step) {
+  const next = TILES[TILES.indexOf(tiles) + step];
+  if (!next) return false;
+  setTiles(next);
+  return true;
+}
+
 themeButton.addEventListener('click', () => setTheme(isDark() ? 'light' : 'dark'));
 tilesButton.addEventListener('click', () => setTiles(nextTiles()));

@@ -23,6 +23,7 @@ import { state, list, el, phone } from './state.js';
 import { relayoutList, startAwake } from './group-list.js';
 import { fitQuery } from './results.js';
 import { back, writeAddress } from './route.js';
+import { stepTiles } from './page-settings.js';
 
 export { phone };
 
@@ -267,6 +268,16 @@ let drag = null, swiped = false;
 
 document.addEventListener('pointerdown', e => {
   if (e.button || !phone.matches) return;
+  if (drag && drag.id !== e.pointerId) {   // a second finger: a pinch, not a swipe (below)
+    if (drag.sideways) {
+      document.body.classList.remove('panel-moving');
+      if (drag.from) openPanel();
+      else slidePanel(false);
+    }
+    drag = null;
+    return;
+  }
+  if (pinch) return;
   const target = e.target;
   if (!isOpen()) {
     if (!target.closest('.gallery') || state.object || state.search || el.app.classList.contains('search-open')) return;
@@ -327,6 +338,39 @@ document.addEventListener('click', e => {
 }, true);
 
 
+// ---- Pinch the gallery: the pictures' size
+// The owner's pick (2026-12-07), in place of the computer's picture-size icon: fingers apart for bigger
+// pictures (three columns, two, one), together for smaller. Each step as the fingers move far enough, the tiles
+// gliding to their places as on a computer (js/page-settings.js). The page itself never zooms.
+
+let pinch = null;
+const fingersApart = touches => Math.hypot(touches[0].clientX - touches[1].clientX, touches[0].clientY - touches[1].clientY) || 1;
+
+document.addEventListener('touchstart', e => {
+  if (!phone.matches || e.touches.length !== 2 || state.object || isOpen() || !e.target.closest('.gallery')) return;
+  pinch = { apart: fingersApart(e.touches) };
+}, { passive: true, capture: true });
+
+document.addEventListener('touchmove', e => {
+  if (!pinch) return;
+  if (e.touches.length !== 2) return;
+  if (e.cancelable) e.preventDefault();   // no scroll, and no zoom of the page
+  const ratio = fingersApart(e.touches) / pinch.apart;
+  if ((ratio > 1.35 || ratio < .74) && !(e.timeStamp - pinch.stepped < 350)) {   // a step, then a moment to see it
+    stepTiles(ratio > 1 ? 1 : -1);
+    pinch.apart = fingersApart(e.touches);   // the next step from here
+    pinch.stepped = e.timeStamp;
+  }
+}, { passive: false, capture: true });
+
+const endPinch = e => { if (pinch && e.touches.length === 0) pinch = null; };
+document.addEventListener('touchend', endPinch, true);
+document.addEventListener('touchcancel', endPinch, true);
+
+// Safari zooms the page by its own gestures, not only by touches
+document.addEventListener('gesturestart', e => { if (phone.matches && e.target.closest?.('.gallery')) e.preventDefault(); }, { passive: false });
+
+
 // ---- The peek, open
 // The owner's pick of mockups/peek-phone.html (2026-12-07): A, a quarter, resting where left, rising from
 // the bottom. The peek scrolls as one page (phone.css). As the tabs rise, the picture shrinks from the
@@ -366,7 +410,11 @@ function shrink(scrolled) {
   const column = picture.querySelector('.picture-tools.at-top-right');
   const cut = phone.matches ? Math.max(0, Math.min(pictureHeight - least, scrolled)) : 0;
   const seen = pictureHeight - cut;
-  picture.style.clipPath = cut ? `inset(0 0 ${cut}px 0 round 14px)` : '';
+  // Square, the ground inside it round (phone.css); a pixel lower than its ground, so no hairline of what
+  // scrolls under shows between it and the tab names
+  picture.style.clipPath = cut > 1 ? `inset(0 0 ${cut - 1}px 0)` : '';
+  if (cut) picture.style.setProperty('--cut', cut + 'px');
+  else picture.style.removeProperty('--cut');
   if (canvas) canvas.style.transform = cut ? `translate3d(0, ${(-cut / 2).toFixed(1)}px, 0) scale(${(seen / pictureHeight).toFixed(4)})` : '';
   foot.forEach(each => { each.style.transform = cut ? `translate3d(0, ${-cut}px, 0)` : ''; });
   // The column of tools at the top right fades as the foot's tools come up to it
