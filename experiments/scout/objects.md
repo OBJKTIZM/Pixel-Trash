@@ -19,6 +19,17 @@ The size classes and their budgets are the library's (`library/docs/shared-lists
 | plastic flamingo | medium | 300 to 1,500 | 1024 | An object with character, where charm matters most |
 | bicycle | large | 500 to 3,000 | 2048 | The stress test: thin structure that probably breaks the method |
 
-## Second half (waits for the owner's go-ahead)
+## Second half (run 2026-12-07 with the owner's go-ahead)
 
-Mattress, five-gallon bucket, propane tank, metal trash can, hubcap, CRT console TV, and second and third takes of the office chair and drink can (to see whether a good first take was luck).
+| Object | Class | Triangles | Texture | Why it is a good scout |
+|---|---|---|---|---|
+| mattress | large | 500 to 3,000 | 2048 | A big soft slab, and a likely "lump" case |
+| five-gallon bucket | medium | 300 to 1,500 | 1024 | A simple spun shape with a handle and a lid |
+| propane tank | medium | 300 to 1,500 | 1024 | A metal pressure shape with a collar and valve |
+| metal trash can | medium | 300 to 1,500 | 1024 | A tapered body with a lid, dents and handles |
+| hubcap | medium | 300 to 1,500 | 1024 | A shallow dish with fine detail |
+| CRT console TV | medium | 300 to 1,500 | 1024 | A big boxy object with a curved screen |
+| office chair, takes 2 and 3 | medium | 300 to 1,500 | 1024 | The owner's favourite bare model: is a good first take luck, or the method? |
+| drink can, takes 2 and 3 | small | 100 to 300 | 512 | The same question, for the can whose shoulder the owner liked |
+
+The repeat takes are named `office chair take 2` and so on (folders `office-chair-take-2/`). The first take is spec-weight's bare model; a builder here never opens it.

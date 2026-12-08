@@ -1,0 +1,9 @@
+A galvanized steel can, 0.40 m across and 0.57 m tall, with a lid slipped off to one side and tilted so the dark inside shows. It has three pressed ribs, a rolled rim and foot bead, two riveted-plate side handles and an arch handle on the lid. It is dented on the front and crushed at the back rim. One 1024 px texture holds zinc spangle, grime in the grooves, scratches, rust drips from the rim, heavy rust at the foot, and a sooty strip for the inside. 1,396 triangles, 7 meshes, 1 material, 1 texture.
+
+With more time I would add a second lid pose (on, and on the ground), make the dents and the crushed rim from finer geometry, and give the handles and lid lip real thickness.
+
+- Silhouette: a tapered cylinder, a little wider at the top, with a rolled rim, three horizontal ribs and a tilted domed lid with an arch handle, one side handle sticking out.
+- Must show: the pressed ribs (the dark grooves read from far away); the lid slipped askew with its handle, showing a dark open mouth; rust at the foot and drips from the rim.
+- Damage and variants: dented front, crushed and sagging rim at the back, rusted foot, scratched zinc, lid off-centre. Would add: lid on, lid off and lying on the ground, a lid with the handle torn off, a green or black painted can chipped to bare steel, a burn barrel with holes punched in the sides, a bent-in side, a can with a hole rusted through the base.
+- Hard parts: 18 sides is the most the budget allows, so the outline shows facets at the rim and lid edge, and the dents are only a few vertices wide. The ribs, foot and rim profile take most of the triangles, which left little for handle thickness. One texture had to cover body, lid, inside and handles.
+- Change: more sides on the lid and rim (the most visible edge), a lid lip that is double-walled, dents painted in the texture as shading too, rivets on the handle plates, and a separate roughness for worn bright patches against dull rust.

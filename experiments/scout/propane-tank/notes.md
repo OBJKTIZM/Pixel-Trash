@@ -1,0 +1,7 @@
+A 20 lb barbecue propane cylinder, 0.33 x 0.33 x 0.50 m, 1,304 triangles, one 1024 px texture shared by body and steel parts (plus plain brass and red-plastic materials). The body is a lathe with a raised weld seam, a faded cream coat, a stencilled PROPANE, a yellow flame label with a torn corner, and rust runs dripping from the seam. A trodden-flat foot ring, a four-legged collar guard with a bent ring, a brass valve with side relief fitting, and a red triangular hand wheel finish it.
+
+- Silhouette: a squat, round-shouldered drum on a short foot ring, topped by a cage of four legs and a ring that frames the valve and the red triangular wheel.
+- Must show: the collar cage with the red wheel, the horizontal weld seam, and the foot ring.
+- Damage and variants: faded paint with rust blooms, seam drips, peeled label, bent collar ring, a flattened foot-ring section and a (shallow) dent. Variants I would add: orange exchange-cage tank, green or blue-banded camping bottle, a 100 lb tall tank, one with the valve sheared off, a hollow rusted-through one.
+- Hard parts: the collar and the valve had to be thin to read, yet the triangle budget kept the ring at 20 sides; one atlas had to serve both a wrapping body paint and the non-body steel; the dent is too faint at this body resolution (20 segments, few rings) and barely shows.
+- Change: deepen and add real dent geometry, more rings in the cylinder section, a proper collar with handle cut-outs instead of bare legs, a visible data stamp, and a bump or normal feel for the weld seam and label edge.

@@ -1,8 +1,18 @@
 {
-  "couch":               { "class": "large" },
+  "couch":                { "class": "large" },
   "plastic drink bottle": { "class": "small" },
-  "wheelbarrow":         { "class": "medium" },
-  "work boot":           { "class": "small" },
-  "plastic flamingo":    { "class": "medium" },
-  "bicycle":             { "class": "large" }
+  "wheelbarrow":          { "class": "medium" },
+  "work boot":            { "class": "small" },
+  "plastic flamingo":     { "class": "medium" },
+  "bicycle":              { "class": "large" },
+  "mattress":             { "class": "large" },
+  "five-gallon bucket":   { "class": "medium" },
+  "propane tank":         { "class": "medium" },
+  "metal trash can":      { "class": "medium" },
+  "hubcap":               { "class": "medium" },
+  "CRT console TV":       { "class": "medium" },
+  "office chair take 2":  { "class": "medium" },
+  "office chair take 3":  { "class": "medium" },
+  "drink can take 2":     { "class": "small" },
+  "drink can take 3":     { "class": "small" }
 }

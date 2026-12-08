@@ -161,5 +161,284 @@
       1812
     ],
     "errors": []
+  },
+  "mattress": {
+    "level": "bare",
+    "object": "mattress",
+    "from": "mattress/model.js",
+    "class": "large",
+    "triangles": 2118,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          2048,
+          2048
+        ]
+      }
+    ],
+    "sizeMm": [
+      1482,
+      314,
+      1919
+    ],
+    "errors": []
+  },
+  "five-gallon bucket": {
+    "level": "bare",
+    "object": "five-gallon bucket",
+    "from": "five-gallon-bucket/model.js",
+    "class": "medium",
+    "triangles": 1248,
+    "meshes": 5,
+    "draws": 5,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      341,
+      435,
+      321
+    ],
+    "errors": []
+  },
+  "propane tank": {
+    "level": "bare",
+    "object": "propane tank",
+    "from": "propane-tank/model.js",
+    "class": "medium",
+    "triangles": 1304,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      327,
+      496,
+      327
+    ],
+    "errors": []
+  },
+  "metal trash can": {
+    "level": "bare",
+    "object": "metal trash can",
+    "from": "metal-trash-can/model.js",
+    "class": "medium",
+    "triangles": 1396,
+    "meshes": 7,
+    "draws": 7,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      634,
+      704,
+      594
+    ],
+    "errors": []
+  },
+  "hubcap": {
+    "level": "bare",
+    "object": "hubcap",
+    "from": "hubcap/model.js",
+    "class": "medium",
+    "triangles": 1310,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      388,
+      79,
+      381
+    ],
+    "errors": []
+  },
+  "CRT console TV": {
+    "level": "bare",
+    "object": "CRT console TV",
+    "from": "crt-console-tv/model.js",
+    "class": "medium",
+    "triangles": 1180,
+    "meshes": 5,
+    "draws": 5,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      970,
+      1247,
+      848
+    ],
+    "errors": []
+  },
+  "office chair take 2": {
+    "level": "bare",
+    "object": "office chair take 2",
+    "from": "office-chair-take-2/model.js",
+    "class": "medium",
+    "triangles": 948,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      730,
+      1040,
+      655
+    ],
+    "errors": []
+  },
+  "office chair take 3": {
+    "level": "bare",
+    "object": "office chair take 3",
+    "from": "office-chair-take-3/model.js",
+    "class": "medium",
+    "triangles": 1480,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      694,
+      982,
+      788
+    ],
+    "errors": []
+  },
+  "drink can take 2": {
+    "level": "bare",
+    "object": "drink can take 2",
+    "from": "drink-can-take-2/model.js",
+    "class": "small",
+    "triangles": 272,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      62,
+      126,
+      66
+    ],
+    "errors": []
+  },
+  "drink can take 3": {
+    "level": "bare",
+    "object": "drink can take 3",
+    "from": "drink-can-take-3/model.js",
+    "class": "small",
+    "triangles": 248,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      64,
+      115,
+      64
+    ],
+    "errors": []
   }
 }
