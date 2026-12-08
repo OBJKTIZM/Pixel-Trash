@@ -1,0 +1,10 @@
+A faded red desk rotary phone, 265 triangles, one 512 px atlas, one material, about 26 x 17 x 34 cm with the cord. The body is a swollen, chamfered shell with a flat back shelf and a sloped front face. A tilted 12-sided dial sits on the slope with a painted finger plate (ten numbered holes, cream card, finger stop). The arched handset lies across the back, on two cradle blocks. It is junk: the handset is cocked with its left cup lifted off a snapped-down cradle block, the handset cord is torn off and lies on the floor with a bare copper end, a cut line-cord stub trails from the back, and the paint is sun-bleached on top, grimy and rusty near the floor, scratched, chipped and cracked on the dial card.
+
+With more time I would add a real coiled cord, a rounder body and a visible hook switch.
+
+Scout sheet
+- Silhouette: a low chunky block with a high arched handset bridge on top, both cups hanging down, and a round dial tilted on the front slope.
+- Must show: the ten finger holes with their numbers and the finger stop; the handset arch with its two cups; the cord on the floor.
+- Damage and variants: given a cocked handset off a broken cradle block, a torn cord with copper end, a cut line stub, faded paint, grime, scratches, chips and a cracked dial card. Would add: handset missing or on the floor, a smashed or missing dial, other colours (black, green, ivory), a wall phone and a candlestick phone, a cracked body, a melted side.
+- Hard parts: 265 triangles go fast. The cups, the 12-sided dial and the cord tubes eat most of it, so the body is a 10-sided loft with flat faces. The dial's holes, numbers, rim and the grille detail had to be painted. Keeping one atlas for body sides, top, dial and swatches without edge bleed.
+- Change: a coiled cord (a few zigzag segments), rounder corners on the body, a dial that is a real ring with holes, a hook switch plunger, and bottom grilles on the cups. I would also draw a worn paper label under the dial and bake some ambient occlusion into the atlas.

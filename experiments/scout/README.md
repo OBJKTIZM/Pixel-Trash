@@ -13,6 +13,7 @@ In spec-weight the owner rated the 16 bare-prompt models "an A in most cases", a
 - **The prompt is spec-weight's, word for word** ([prompt.md](prompt.md)), so a scout model is comparable to the 16. Only the builder's final answer changes: it adds a **scout sheet** (see [builder-brief.md](builder-brief.md)).
 - **One fresh Sonnet session on high builds each object.** It gets only the brief. It never opens `library/`, `field-guide/`, `spec-weight/` or the pack.
 - **First half: six objects** ([objects.md](objects.md)), picked for different kinds of shape. **Second half** (2026-12-07, the owner's go-ahead): six more objects, and second and third takes of the office chair and drink can, to see whether a good first take is luck.
+- **Third batch** (2026-12-07, the owner's ask: smaller, bucket-sized objects, no more mattresses or bicycles): twelve more objects, picked for different kinds of shape (a spun cone, a soft bear, boxy cans and radios, thin fan wire, an organic gas mask). See [objects.md](objects.md).
 - Every try is kept. Nobody fixes a model afterward.
 
 ## When to go further

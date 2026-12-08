@@ -33,3 +33,22 @@ The size classes and their budgets are the library's (`library/docs/shared-lists
 | drink can, takes 2 and 3 | small | 100 to 300 | 512 | The same question, for the can whose shoulder the owner liked |
 
 The repeat takes are named `office chair take 2` and so on (folders `office-chair-take-2/`). The first take is spec-weight's bare model; a builder here never opens it.
+
+## Third batch (twelve, picked 2026-12-07 at the owner's ask: smaller, bucket-sized, no more mattresses or bicycles)
+
+Everything fits in or near a bucket: the longest side is 20 to 60 cm. None repeats an object already built here, in spec-weight or in the library's specs. Each is picked to test a different kind of shape.
+
+| Object | Class | Triangles | Texture | Shape it tests |
+|---|---|---|---|---|
+| traffic cone | medium | 300 to 1,500 | 1024 | A spun cone with reflective bands: the simplest form, with stripes and scuffs |
+| teddy bear | medium | 300 to 1,500 | 1024 | A soft organic body with character, the weak point of the glove and boot |
+| jerrycan | medium | 300 to 1,500 | 1024 | A boxy pressed-metal can with a handle, spout and embossed ribs |
+| car battery | small | 100 to 300 | 512 | A small block with terminals, a handle and corrosion |
+| boombox | medium | 300 to 1,500 | 1024 | A boxy body with grilles, dials and a handle: lots of small details |
+| rotary phone | small | 100 to 300 | 512 | A curved body and a handset: a character piece with a dial |
+| watering can | medium | 300 to 1,500 | 1024 | A spun body with a long spout, a rose and two handles |
+| fire extinguisher | medium | 300 to 1,500 | 1024 | A spun cylinder with a valve, hose and label: an everyday icon |
+| backpack | medium | 300 to 1,500 | 1024 | A soft bag with straps, zips and pockets |
+| toaster | small | 100 to 300 | 512 | A rounded shiny metal box with slots and a lever |
+| table fan | medium | 300 to 1,500 | 1024 | Thin structure at a small scale (a cage and blades): where the method may stop |
+| gas mask | small | 100 to 300 | 512 | An organic face piece with lenses, a filter and straps: a world-specific icon |
