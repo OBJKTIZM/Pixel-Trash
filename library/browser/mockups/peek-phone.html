@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phone peek mock-ups</title>
+<!-- Mock-ups only, not the app: the real app runs in the phone-sized frame below (so phone.css applies), and
+     this page changes its peek from outside: a stylesheet and a few listeners put into the frame. Nothing in
+     index.html, app.css, phone.css or js/ changes. The question (backlog, phase 3, step 3): on a phone, the
+     open object's tools under the picture get more room as you scroll, the picture shrinking, and a swipe
+     down closes it. 2026-12-07. Opened on a phone, the frame fills the screen, to feel the scroll and the swipe. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root { --bg: #fff; --ink: #111; --mute: #5e5e5e; --faint: #8a8a8a; --soft: #f4f4f4; --rule: #d6d6d6; color-scheme: light; }
+:root[data-theme="dark"] { --bg: #0a0a0a; --ink: #f5f5f5; --mute: #999; --faint: #666; --soft: #171717; --rule: #3a3a3a; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 13px/1.45 Inter, system-ui, sans-serif; }
+body { display: flex; flex-direction: column; }
+.bar { flex: none; display: flex; flex-wrap: wrap; gap: 6px 26px; align-items: baseline; padding: 10px 16px 8px; background: var(--soft); }
+.bar b { font-weight: 600; margin-right: 4px; }
+.switch { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.switch span { color: var(--faint); font-size: 12px; }
+.switch button { padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: var(--faint); }
+.switch button:hover { color: var(--mute); }
+.switch button[aria-pressed="true"] { color: var(--ink); }
+.copy { margin-left: auto; }
+.stage { flex: 1; min-height: 0; display: flex; gap: 36px; align-items: center; justify-content: center; padding: 20px; }
+.phone { flex: none; width: 375px; height: 812px; transform-origin: center; }
+.phone iframe { display: block; width: 375px; height: 812px; border: 1px solid var(--rule); border-radius: 28px; background: var(--bg); }
+.note { flex: 0 1 340px; color: var(--mute); font-size: 13px; }
+.note h3 { margin: 0 0 6px; font-size: 15px; font-weight: 600; color: var(--ink); }
+.note h3 + p { margin-top: 0; }
+.note h3:not(:first-child) { margin-top: 18px; }
+.note p { margin: 0 0 10px; }
+.note i { color: var(--ink); font-style: normal; }
+.note .try { color: var(--faint); }
+.options { display: none; }
+@media (max-width: 800px) and (min-width: 601px) { .stage { flex-direction: column; } .note { flex: none; } }
+/* On a phone: the frame is the whole screen; the switches and notes behind a small button */
+@media (max-width: 600px) {
+  .stage { padding: 0; display: block; }
+  .phone, .phone iframe { width: 100vw; height: 100dvh; border: 0; border-radius: 0; transform: none !important; margin: 0 !important; }
+  .bar, .note { display: none; }
+  body.showing-options .bar { display: flex; position: fixed; z-index: 10; left: 0; right: 0; top: 0; padding: calc(12px + env(safe-area-inset-top)) 16px 12px; font-size: 15px; gap: 12px 20px; }
+  body.showing-options .note { display: block; position: fixed; z-index: 10; left: 0; right: 0; bottom: 0; max-height: 45dvh; overflow: auto; padding: 14px 16px calc(60px + env(safe-area-inset-bottom)); background: var(--soft); }
+  .options { display: block; position: fixed; z-index: 11; left: 12px; bottom: calc(18px + env(safe-area-inset-bottom)); border: 0; border-radius: 99px; padding: 6px 12px; font: 500 12px Inter, sans-serif; background: var(--soft); color: var(--mute); opacity: .9; }
+}
+</style>
+</head>
+<body>
+<div class="bar">
+  <b>Phone peek mock-ups</b>
+  <div class="switch" data-key="picture"><span>As you scroll, the picture</span>
+    <button data-v="now">As now: only the tabs scroll, in their strip</button>
+    <button data-v="whole">A · Shrinks, the model with it</button>
+    <button data-v="crop">B · Shrinks, its empty edges going first</button>
+    <button data-v="cover">C · Stays, the tools slide over it</button>
+  </div>
+  <div class="switch" data-key="least"><span>At its smallest</span>
+    <button data-v="quarter">A quarter of the screen</button>
+    <button data-v="third">A third</button>
+    <button data-v="twofifths">Two fifths</button>
+  </div>
+  <div class="switch" data-key="settle"><span>Let go</span>
+    <button data-v="free">It rests where you leave it</button>
+    <button data-v="snap">It settles: the big picture, or the tools</button>
+  </div>
+  <div class="switch" data-key="opens"><span>Opens</span>
+    <button data-v="rise">Rising from the bottom</button>
+    <button data-v="right">From the right, as now</button>
+  </div>
+  <div class="switch" data-key="theme"><span>By</span><button data-v="light">Day</button><button data-v="dark">Night</button></div>
+  <div class="switch copy"><button id="copy">Copy pick</button></div>
+</div>
+<button class="options" id="options">Options</button>
+<div class="stage">
+  <div class="phone" id="phone"><iframe id="app" title="The library on a phone, an object open"></iframe></div>
+  <div class="note" id="note"></div>
+</div>
+
+<script>
+const START = 'packaging/drinks/drink_can';
+const pick = { picture: 'whole', least: 'third', settle: 'free', opens: 'rise', theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light' };
+const LEAST = { quarter: .25, third: 1 / 3, twofifths: .4 };
+
+const PICTURE = {
+  now: ['As now',
+    'The picture keeps its size, and the tabs get the strip under it, about a third of the screen. Each tab scrolls inside that strip: Shape has about three screens of sliders in it, seen through a slot.',
+    'For comparing. The pill that sizes the strip on a computer shows only on hover, so on a phone the strip can\'t be made taller.'],
+  whole: ['A · The picture shrinks, the model with it',
+    'The whole peek scrolls as one page. <i>Scroll the tabs up</i> and the picture shrinks from the bottom as they rise, the whole model staying in sight, smaller. At its smallest it stops, the tab names stick under it, and the rest scrolls under them. <i>Scroll back down</i> and it grows again.',
+    'The picture is only scaled, not drawn again, so it stays smooth on a phone; the turning, the info and the tools at its foot all move with it. Sizes, part names and the outline\'s points hide while it is smaller, in this mock-up only.'],
+  crop: ['B · The picture shrinks, its empty edges going first',
+    'As A, but the model keeps its size at first while the empty space above and below it is cut away, and only then shrinks. The model stays bigger for longer.',
+    'A tall model, a bottle or a chair, may lose its top and foot for a moment on the way.'],
+  cover: ['C · The picture stays, the tools slide over it',
+    'The picture doesn\'t change at all: the tabs slide up over its lower part, like a card over a photo, and stop at the smallest size. The model stays where it was, its foot hidden.',
+    'The simplest, and the model doesn\'t move as you scroll; but the part covered is lost until you scroll back.'],
+};
+const LEAST_NOTE = {
+  quarter: 'At its smallest, <i>a quarter of the screen</i>: the most room for the sliders. The column of tools at the top right fades, or it would run into the ones at the foot.',
+  third: 'At its smallest, <i>a third of the screen</i>: the model still reads, the tools all fit, and the tabs get about half the screen.',
+  twofifths: 'At its smallest, <i>two fifths of the screen</i>: the model stays large, the tabs get a little under half.',
+};
+const SETTLE = {
+  free: 'Let go and it <i>rests where you leave it</i>, the picture at any size in between.',
+  snap: 'Let go part way and it <i>settles</i> to the nearer of the two: the big picture with the tabs below, or the small picture with the tools. Further down the tools, it scrolls freely.',
+};
+const OPENS = {
+  rise: 'An object <i>rises from the bottom</i> as it opens, and goes back down as it closes, by the ✕ or the swipe, so the two agree.',
+  right: 'An object <i>comes in from the right</i>, as now and as on a computer; the ✕ sends it back there, the swipe down.',
+};
+const ALWAYS = '<h3>In every one</h3><p><i>Swipe down to close</i>: on the name at any time, or anywhere under the picture once it is back at the top, as an iPhone closes a sheet. The peek follows your finger, the gallery showing behind; let go past a quarter of the way, or flick, and it closes, otherwise it springs back. Not on the picture: there a drag turns the model.</p>'
+  + '<p><i>The sliders icon</i> at the picture\'s foot goes to the tools, or back to the big picture, instead of folding the strip away.</p>'
+  + '<p>The name and the ✕ stay at the top while everything under them scrolls.</p>'
+  + '<p class="try">On a computer, drag the name down with the mouse to try the swipe. Tap another picture in the gallery to open it.</p>';
+
+const phoneBox = document.getElementById('phone');
+const frame = document.getElementById('app');
+frame.src = `../index.html#${START}`;
+
+// Fit the phone to the window's height
+function fit() {
+  if (innerWidth <= 600) { phoneBox.style.transform = phoneBox.style.margin = ''; return; }
+  const room = document.querySelector('.stage').clientHeight - 40;
+  const scale = Math.max(.5, room / 812);
+  phoneBox.style.transform = room < 812 ? `scale(${scale})` : '';
+  phoneBox.style.margin = room < 812 ? `${(room - 812) / 2}px ${(375 * scale - 375) / 2}px` : '';
+}
+addEventListener('resize', fit);
+fit();
+
+// ---------- What goes into the frame ----------
+// --pic-h is the picture's full height, --least its smallest, --top its top row: set by the script, in px.
+const CSS = `
+/* One scroll for the whole peek: the top row stays, the picture stays and shrinks (by a clip, set each
+   scroll by the script), the tabs and their panes are one page under it */
+.mock-scroll .peek { padding: 0 var(--gutter) env(safe-area-inset-bottom); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.mock-scroll .peek::-webkit-scrollbar { display: none; }
+.mock-scroll .peek-card { height: auto; min-height: 0; display: block; }
+.mock-scroll .peek-top { height: var(--top); }
+.mock-scroll .peek-picture { position: sticky; z-index: 2; top: var(--top); height: var(--pic-h); margin-top: 0; }
+.mock-scroll .peek-lower { display: block; height: auto; margin: 0; min-height: calc(var(--frame-h) - var(--top) - var(--least)); }
+.mock-scroll .lower-views { position: sticky; z-index: 1; top: calc(var(--top) + var(--least)); padding-top: var(--split); background: var(--bg); }
+.mock-scroll .lower-pane { overflow: visible; }
+.mock-scroll .peek.lower-folded .peek-lower { height: auto; margin: 0; }
+.mock-scroll .peek.lower-folded .lower-views { display: flex; }
+.mock-scroll .peek.lower-folded .lower-pane:not([hidden]) { display: block; }
+.mock-scroll .peek .panel-handle { display: none; }
+.mock-shrunk :is(.size-label, .part-name, .outline-point, .point-name, .lineup-name) { visibility: hidden; }
+.mock-snap .peek { scroll-snap-type: y mandatory; }
+.mock-snap .peek-card { scroll-snap-align: start; }
+.mock-snap .peek-lower { scroll-snap-align: start; scroll-margin-top: calc(var(--top) + var(--least)); }
+
+/* Rising from the bottom */
+.mock-rise .peek { transform: translate3d(0, 102%, 0); }
+.mock-rise .peek.open { transform: none; }
+
+/* While a finger pulls it down */
+.mock-pulling, .mock-pulling * { user-select: none !important; -webkit-user-select: none !important; }
+`;
+
+let d = null, w = null, root = null, peek = null;
+let H = 0, least = 0;
+
+frame.addEventListener('load', () => {
+  d = frame.contentDocument;
+  w = frame.contentWindow;
+  root = d.documentElement;
+  const style = d.createElement('style');
+  style.textContent = CSS;
+  d.head.append(style);
+  peek = d.getElementById('peek');
+  peek.addEventListener('scroll', update, { passive: true });
+  // Each object opened draws the peek afresh: start it at the top, the tabs unfolded
+  new w.MutationObserver(() => {
+    if (!peek.classList.contains('open')) return;
+    if (pick.picture !== 'now' && peek.classList.contains('lower-folded')) d.dispatchEvent(new w.Event('lower-tools'));
+    w.requestAnimationFrame(update);
+  }).observe(peek, { attributes: true, attributeFilter: ['class'], childList: true });
+  hookPull();
+  hookSliders();
+  apply();
+});
+
+// ---------- The sizes ----------
+function measure() {
+  const frameH = w.innerHeight;
+  const top = 60;
+  H = Math.round((frameH - top) * .6);
+  least = Math.round(frameH * LEAST[pick.least]);
+  root.style.setProperty('--frame-h', frameH + 'px');
+  root.style.setProperty('--top', top + 'px');
+  root.style.setProperty('--pic-h', H + 'px');
+  root.style.setProperty('--least', least + 'px');
+}
+
+// ---------- As it scrolls: the picture's visible height, and the model and tools in it ----------
+function update() {
+  const picture = peek?.querySelector('.peek-picture');
+  if (!picture) return;
+  const canvas = picture.querySelector('.viewer-canvas');
+  const foot = picture.querySelectorAll('.picture-tools.at-bottom-right, .picture-info');
+  const column = picture.querySelector('.picture-tools.at-top-right');
+  if (pick.picture === 'now') {
+    picture.style.clipPath = '';
+    if (canvas) canvas.style.transform = '';
+    foot.forEach(each => { each.style.transform = ''; });
+    if (column) column.style.opacity = '';
+    picture.classList.remove('mock-shrunk');
+    return;
+  }
+  const cut = Math.max(0, Math.min(H - least, peek.scrollTop));
+  const seen = H - cut;
+  picture.style.clipPath = cut ? `inset(0 0 ${cut}px 0 round 14px)` : '';
+  picture.classList.toggle('mock-shrunk', cut > 1 && pick.picture !== 'cover');
+  if (canvas) {
+    const scale = pick.picture === 'whole' ? seen / H : Math.min(1, seen / (H * .7));
+    canvas.style.transform = pick.picture === 'cover' || !cut ? '' : `translate3d(0, ${(-cut / 2).toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+  }
+  foot.forEach(each => { each.style.transform = cut ? `translate3d(0, ${-cut}px, 0)` : ''; });
+  if (column) column.style.opacity = Math.max(0, Math.min(1, (seen - 215) / 30)).toFixed(3);
+}
+
+// ---------- The sliders icon: to the tools, or back to the big picture ----------
+function hookSliders() {
+  d.addEventListener('click', e => {
+    if (pick.picture === 'now' || !e.target.closest('.peek [data-lower-tools]')) return;
+    e.stopPropagation();
+    e.preventDefault();
+    const tools = H - least;
+    peek.scrollTo({ top: peek.scrollTop < tools / 2 ? tools : 0, behavior: 'smooth' });
+  }, true);
+}
+
+// ---------- Swipe down to close ----------
+// On the name at any time, or anywhere but the picture while the peek is at its top. A drag that starts
+// downward at the top is the swipe's from the first move, so the page never starts to scroll or bounce.
+let pull = null;
+
+function begin(x, y, t, target) {
+  if (!peek.classList.contains('open') || target.closest('.peek-picture')) return;
+  const onName = !!target.closest('.peek-top');
+  if (!onName && peek.scrollTop > 1) return;
+  pull = { x, y, onName, taken: false, trail: [[t, y]], dy: 0 };
+}
+
+// True if this move is the swipe's (the caller then stops the page from scrolling)
+function follow(x, y, t) {
+  if (!pull) return false;
+  const dx = x - pull.x, dy = y - pull.y;
+  if (!pull.taken) {
+    if (dy < -4 || (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy))) { pull = null; return false; }
+    if (dy <= 0) return true;
+    if (Math.abs(dy) < 6) return true;
+    pull.taken = true;
+    root.classList.add('mock-pulling');
+    peek.style.transition = 'none';
+  }
+  pull.dy = Math.max(0, dy);
+  pull.trail.push([t, y]);
+  if (pull.trail.length > 6) pull.trail.shift();
+  peek.style.transform = `translate3d(0, ${pull.dy.toFixed(1)}px, 0)`;
+  return true;
+}
+
+function end(t) {
+  if (!pull) return;
+  const was = pull;
+  pull = null;
+  if (!was.taken) return;
+  root.classList.remove('mock-pulling');
+  const [t0, y0] = was.trail[0], [t1, y1] = was.trail[was.trail.length - 1];
+  const speed = t - t1 > 80 ? 0 : (y1 - y0) / Math.max(8, t1 - t0);   // px per ms, downward
+  const close = speed > .5 || (speed > -.2 && was.dy > w.innerHeight * .25);
+  peek.style.transition = 'transform .28s cubic-bezier(.2,.8,.2,1)';
+  if (!close) {
+    peek.style.transform = '';
+    setTimeout(() => { peek.style.transition = ''; }, 300);
+    return;
+  }
+  peek.style.transform = 'translate3d(0, 100%, 0)';
+  setTimeout(() => {
+    // The app's own ✕, so the history and the address agree; the peek is already off the screen
+    peek.style.transition = 'none';
+    peek.querySelector('[data-close]')?.click();
+    w.requestAnimationFrame(() => w.requestAnimationFrame(() => { peek.style.transform = ''; peek.style.transition = ''; }));
+  }, 280);
+}
+
+function hookPull() {
+  d.addEventListener('touchstart', e => { if (e.touches.length === 1) begin(e.touches[0].clientX, e.touches[0].clientY, e.timeStamp, e.target); else pull = null; }, { passive: true, capture: true });
+  d.addEventListener('touchmove', e => { if (follow(e.touches[0].clientX, e.touches[0].clientY, e.timeStamp) && e.cancelable) e.preventDefault(); }, { passive: false, capture: true });
+  d.addEventListener('touchend', e => end(e.timeStamp), { capture: true });
+  d.addEventListener('touchcancel', e => end(e.timeStamp), { capture: true });
+  // With a mouse, on the name only
+  d.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && !e.button && e.target.closest('.peek-top')) begin(e.clientX, e.clientY, e.timeStamp, e.target); }, true);
+  d.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') follow(e.clientX, e.clientY, e.timeStamp); }, true);
+  d.addEventListener('pointerup', e => { if (e.pointerType === 'mouse') end(e.timeStamp); }, true);
+  // The click that ends a pull opens nothing
+  d.addEventListener('click', e => { if (root.classList.contains('mock-pulling')) { e.preventDefault(); e.stopPropagation(); } }, true);
+}
+
+function apply() {
+  if (!d) return;
+  root.dataset.theme = pick.theme;
+  root.classList.toggle('mock-scroll', pick.picture !== 'now');
+  root.classList.toggle('mock-snap', pick.picture !== 'now' && pick.settle === 'snap');
+  root.classList.toggle('mock-rise', pick.opens === 'rise');
+  measure();
+  if (peek) peek.scrollTop = 0;
+  update();
+}
+
+// ---------- The switches ----------
+function mark() {
+  document.documentElement.dataset.theme = pick.theme;
+  document.querySelectorAll('.switch[data-key]').forEach(sw => sw.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === pick[sw.dataset.key])));
+  const [title, ...lines] = PICTURE[pick.picture];
+  document.getElementById('note').innerHTML = `<h3>${title}</h3>` + lines.map((line, i) => `<p class="${i && i === lines.length - 1 ? 'try' : ''}">${line}</p>`).join('')
+    + (pick.picture === 'now' ? '' : `<p>${LEAST_NOTE[pick.least]}</p><p>${SETTLE[pick.settle]}</p>`)
+    + `<p>${OPENS[pick.opens]}</p>` + ALWAYS;
+}
+document.querySelector('.bar').addEventListener('click', e => {
+  const b = e.target.closest('.switch[data-key] button');
+  if (b) {
+    pick[b.closest('.switch').dataset.key] = b.dataset.v;
+    mark();
+    apply();
+    return;
+  }
+  if (e.target.closest('#copy')) {
+    const names = ['picture', 'least', 'settle', 'opens'].map(key => document.querySelector(`.switch[data-key="${key}"] button[data-v="${pick[key]}"]`).textContent);
+    const text = `Phone peek mock-ups, pick: ${names.join('; ')}.`;
+    navigator.clipboard?.writeText(text).then(() => { document.getElementById('note').insertAdjacentHTML('beforeend', `<p>Copied: ${text}</p>`); }, () => {});
+  }
+});
+document.getElementById('options').addEventListener('click', () => document.body.classList.toggle('showing-options'));
+mark();
+</script>
+</body>
+</html>
