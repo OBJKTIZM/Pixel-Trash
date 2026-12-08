@@ -658,9 +658,9 @@ body.panel-moving {
   text-align: center;
 }
 
-/* While a finger or the mouse drags the sheet */
-.sheet-dragging,
-.sheet-dragging * {
+/* While the mouse drags the sheet (a finger selects nothing): on the peek alone, not the page's root, which would restyle the whole page */
+.peek.sheet-dragging,
+.peek.sheet-dragging * {
   user-select: none !important;
   -webkit-user-select: none !important;
 }

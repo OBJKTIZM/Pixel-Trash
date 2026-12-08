@@ -470,14 +470,17 @@ let glide = 0;
 function slideTo(name, ms = 320) {
   cancelAnimationFrame(glide);
   at = name;
-  peek.classList.toggle('at-high', name === 'high');
   if (name !== 'high') peek.querySelectorAll('.lower-pane').forEach(pane => { pane.scrollTop = 0; });
+  // Whether the tab scrolls changes once the sheet is there: it lays the tab out again, which at the start
+  // would hold up the glide's first frame
+  const arrive = () => { if (peek.classList.contains('at-high') !== (name === 'high')) peek.classList.toggle('at-high', name === 'high'); };
   const from = sheetY, to = yOf(name), start = performance.now();
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { placeSheet(to); return; }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { placeSheet(to); arrive(); return; }
   const step = now => {
     const t = Math.min(1, (now - start) / ms), eased = 1 - (1 - t) ** 3;
     placeSheet(from + (to - from) * eased);
     if (t < 1) glide = requestAnimationFrame(step);
+    else arrive();
   };
   glide = requestAnimationFrame(step);
 }
@@ -516,12 +519,12 @@ document.addEventListener('pick-part', () => { if (peek.classList.contains('shee
 let grab = null, dragged = false;
 const ON_SLIDER = 'input, textarea, select, [role="slider"], [class*="slider"], [class*="range"]';
 
-function begin(x, y, time, target) {
+function begin(x, y, time, target, mouse = false) {
   grab = null;
   if (!peek.classList.contains('sheet') || !state.object || !target.closest?.('.peek-top, .peek-lower') || target.closest(ON_SLIDER)) return;
   cancelAnimationFrame(glide);
   grab = {
-    x, y, from: sheetY, taken: false, trail: [[time, y]],
+    x, y, from: sheetY, taken: false, mouse, trail: [[time, y]],
     head: !!target.closest('.peek-top, .lower-views'),
     pane: peek.querySelector('.lower-pane:not([hidden])'),
   };
@@ -537,11 +540,12 @@ function follow(x, y, time) {
     if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return true;
     if (Math.abs(dx) > Math.abs(dy)) { grab = null; return false; }   // sideways: not the sheet's
     if (atHigh && !grab.head && dy < 0) { grab = null; return false; }   // up, at the top: the tab scrolls
+    // The sheet follows from where the finger first touched, so it stays under it rather than 6 px behind.
+    // Nothing is changed on the page's root, nor whether the tab scrolls: either restyles or lays out much of
+    // the page, a stall as the drag starts (measured 2026-12-08: 9,207 elements restyled, 40 ms with the CPU
+    // slowed 4×). Only a mouse needs the text kept from being selected (a moved finger selects nothing).
     grab.taken = true;
-    grab.y = y;
-    grab.from = sheetY;
-    root.classList.add('sheet-dragging');
-    peek.classList.remove('at-high');
+    if (grab.mouse) peek.classList.add('sheet-dragging');
   }
   let to = grab.from + (y - grab.y);
   if (to < high) to = high - (high - to) * .25;   // above the highest, it gives a little and springs back
@@ -556,7 +560,7 @@ function end(time) {
   const was = grab;
   grab = null;
   if (!was.taken) return;
-  root.classList.remove('sheet-dragging');
+  if (was.mouse) peek.classList.remove('sheet-dragging');
   dragged = true;
   setTimeout(() => { dragged = false; }, 0);
   const [firstTime, firstY] = was.trail[0], [lastTime, lastY] = was.trail[was.trail.length - 1];
@@ -576,7 +580,7 @@ peek.addEventListener('touchmove', e => {
 peek.addEventListener('touchend', e => end(e.timeStamp));
 peek.addEventListener('touchcancel', e => end(e.timeStamp));
 // With a mouse (a narrow window on a computer), the same
-peek.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && !e.button) begin(e.clientX, e.clientY, e.timeStamp, e.target); });
+peek.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && !e.button) begin(e.clientX, e.clientY, e.timeStamp, e.target, true); });
 addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && grab) follow(e.clientX, e.clientY, e.timeStamp); });
 addEventListener('pointerup', e => { if (e.pointerType === 'mouse') end(e.timeStamp); });
 // The click that ends a grab opens nothing
