@@ -251,7 +251,7 @@ export async function modelFor(object, version = state.version, shape = null) {
 }
 
 // An experiment's model (js/experiments.js), each level its own way, so the site carries little (2026-12-07):
-// - Bare prompt: built here from the builder's own code, experiments/spec-weight/bare/<object>/model.js, whose
+// - Bare prompt (and Scout, from experiments/scout/<object>/model.js): built here from the builder's own code, experiments/spec-weight/bare/<object>/model.js, whose
 //   make() returns the model, its texture drawn on a canvas. The code is loaded the first time it is needed.
 // - One shot: the experiment's file, models/card/<object>.glb (the pack's pieces have no code here).
 // - Built to spec: the probe's own model, built from its build.js as the library's objects are, at the variant
@@ -260,9 +260,9 @@ export async function modelFor(object, version = state.version, shape = null) {
 // can't keep 42 models and their textures.
 async function experimentModel({ experiment: made }) {
   const { result } = made, [wide, tall, deep] = result.sizeMm || [];
-  const notes = [`${made.levelName} model, from the spec-weight experiment`, ...(wide ? [`${result.triangles} triangles · ${wide} × ${tall} × ${deep} mm`] : [])];
+  const notes = [`${made.levelName} model, from the ${made.experiment} experiment`, ...(wide ? [`${result.triangles} triangles · ${wide} × ${tall} × ${deep} mm`] : [])];
   const key = `experiment:${made.level}:${made.slug}`;
-  if (made.level === 'bare') {
+  if (made.code) {   // bare prompt and scout: built here from the builder's own code
     const code = new URL(made.code, document.baseURI).href;
     return { source: { key, once: true, make: () => import(code).then(module => module.default()) }, notes };
   }

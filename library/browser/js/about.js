@@ -4,12 +4,12 @@
 // full spec among them. These objects have no variants, shape or texture to choose, so this and Export are
 // their only panels.
 import { objectById, objects, slug, escapeHtml } from './catalog.js';
-import { fileName } from './experiments.js';
 
 const LEVEL_WORDS = {
   bare: 'Built from one paragraph and nothing else: no card, no spec, no rules.',
   card: 'The owner\'s Trailer Park Simulator piece, built in one shot from a short card of 60 to 100 words and the pack\'s shared rules.',
   full: 'The probe\'s model, built from the library\'s full spec, at its first variant and state, whole.',
+  scout: 'A quick sketch for scouting the object before its spec: the bare prompt\'s wording, one session, no spec, and a scout sheet at the end of its notes.',
 };
 const RATING_WORDS = { charm: 'Charm', reads: 'Reads as the object' };
 
@@ -24,7 +24,7 @@ export function aboutHtml(object) {
     ['Size', wide ? `${wide} × ${tall} × ${deep} mm` : '—'],
     ['Textures', textures],
     ['Parts', `${result.meshes ?? '—'} ${result.meshes === 1 ? 'mesh' : 'meshes'} · ${result.draws ?? '—'} ${result.draws === 1 ? 'draw' : 'draws'}`],
-    ['Made from', made.level === 'bare' ? 'the bare prompt' : escapeHtml(result.from || (made.level === 'card' ? 'the pack' : 'the probes'))],
+    ['Made from', made.level === 'bare' || made.level === 'scout' ? 'the bare prompt' : escapeHtml(result.from || (made.level === 'card' ? 'the pack' : 'the probes'))],
   ];
   const rated = Object.entries(made.rating).filter(([, value]) => typeof value === 'number');
   const rating = rated.length
@@ -33,11 +33,11 @@ export function aboutHtml(object) {
 
   const others = [...siblings(object)];
   return `<div class="about">
-    <p class="note about-what">${escapeHtml(LEVEL_WORDS[made.level] || '')} Part of the spec-weight experiment (<code>experiments/spec-weight/</code>), read from its files.</p>
+    <p class="note about-what">${escapeHtml(LEVEL_WORDS[made.level] || '')} Part of the ${escapeHtml(made.experiment)} experiment (<code>experiments/${escapeHtml(made.experiment)}/</code>), read from its files.</p>
     <dl class="facts">${rows.map(([name, value]) => `<dt>${name}</dt><dd>${value}</dd>`).join('')}</dl>
     <div class="section-head">Your rating</div>
     <dl class="facts">${rating}</dl>
-    ${made.level === 'bare' ? '<div class="section-head">The builder\'s notes</div><p class="note about-notes" data-about-notes>Loading…</p>' : ''}
+    ${made.notes ? `<div class="section-head">${made.level === 'scout' ? 'The builder\'s notes and scout sheet' : 'The builder\'s notes'}</div><p class="note about-notes" data-about-notes>Loading…</p>` : ''}
     <div class="section-head">The same object</div>
     <div class="about-links">${others.map(other => `<button class="text-link" data-open-object="${other.id}">${escapeHtml(other.label)}</button>`).join('') || '<span class="faint">Nothing else yet</span>'}</div>
   </div>`;
@@ -53,12 +53,12 @@ function* siblings(object) {
   }
 }
 
-// The builder's own notes for a bare model, from its folder
+// The builder's own notes for a bare or scout model, from its folder, with the markdown marks taken off
 export async function fillNotes(object, within) {
   const box = within?.querySelector('[data-about-notes]');
-  if (!box || object.experiment.level !== 'bare') return;
-  const text = await fetch(new URL(`experiments/spec-weight/bare/${fileName(object.experiment.name)}/notes.md`, document.baseURI), { cache: 'no-store' })
+  if (!box || !object.experiment.notes) return;
+  const text = await fetch(new URL(object.experiment.notes, document.baseURI), { cache: 'no-store' })
     .then(answer => (answer.ok ? answer.text() : ''))
     .catch(() => '');
-  box.textContent = text.trim() || 'No notes.';
+  box.textContent = text.replace(/^#+\s*/gm, '').replace(/\*\*/g, '').trim() || 'No notes.';
 }

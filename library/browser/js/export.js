@@ -81,7 +81,7 @@ function experimentSetting(object) {
     level: made.levelName,
     object: made.name,
     name: object.name,
-    from: made.level === 'bare' ? `bare/${made.slug}/model.js` : result.from ?? null,
+    from: made.level === 'bare' ? `bare/${made.slug}/model.js` : made.level === 'scout' ? `scout/${made.slug}/model.js` : result.from ?? null,
     ...(made.level === 'full' ? { variant: result.variant ?? null, state: result.state ?? null, damage: 'Whole' } : {}),
   };
 }
