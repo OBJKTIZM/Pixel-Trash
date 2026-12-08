@@ -81,6 +81,66 @@
       "file": "wood-pallet_gma-48-by-40.webp",
       "from": "856173194fff"
     },
+    "can_pull_tab": {
+      "file": "can-pull-tab.webp",
+      "from": "a36e6ce6b3a8"
+    },
+    "gum_wad": {
+      "file": "gum-wad.webp",
+      "from": "8ba52e9fa744"
+    },
+    "cork": {
+      "file": "cork.webp",
+      "from": "8517c03c0983"
+    },
+    "rubber_band": {
+      "file": "rubber-band.webp",
+      "from": "78e0541fb8c9"
+    },
+    "paper_clip": {
+      "file": "paper-clip.webp",
+      "from": "998a0c5c21f7"
+    },
+    "twist_tie": {
+      "file": "twist-tie.webp",
+      "from": "b5ee0549a91d"
+    },
+    "ice_pop_stick": {
+      "file": "ice-pop-stick.webp",
+      "from": "25de1652c27d"
+    },
+    "toothpick": {
+      "file": "toothpick.webp",
+      "from": "a919129844fa"
+    },
+    "earplug": {
+      "file": "earplug.webp",
+      "from": "8c43b43eaf47"
+    },
+    "bread_clip": {
+      "file": "bread-clip.webp",
+      "from": "3a544e24ea0a"
+    },
+    "sunflower_shells": {
+      "file": "sunflower-shells.webp",
+      "from": "77410f6e8759"
+    },
+    "dryer_sheet": {
+      "file": "dryer-sheet.webp",
+      "from": "cff3c17bcf2c"
+    },
+    "lint_clump": {
+      "file": "lint-clump.webp",
+      "from": "9a70efe022d2"
+    },
+    "can_lid": {
+      "file": "can-lid.webp",
+      "from": "8b4bfa005dca"
+    },
+    "jar_lid": {
+      "file": "jar-lid.webp",
+      "from": "59abecbaf466"
+    },
     "oil_drum_bare_prompt": {
       "file": "oil-drum-bare-prompt.webp",
       "from": "90578d70a1f5"
@@ -248,6 +308,210 @@
     "lawn_chair_built_to_spec": {
       "file": "lawn-chair-built-to-spec.webp",
       "from": "dc5933ad7373"
+    },
+    "couch_scout": {
+      "file": "couch-scout.webp",
+      "from": "563d870f45b9"
+    },
+    "plastic_drink_bottle_scout": {
+      "file": "plastic-drink-bottle-scout.webp",
+      "from": "1971870dfc8a"
+    },
+    "wheelbarrow_scout": {
+      "file": "wheelbarrow-scout.webp",
+      "from": "872a7a5278a9"
+    },
+    "work_boot_scout": {
+      "file": "work-boot-scout.webp",
+      "from": "971ec1a6cd85"
+    },
+    "plastic_flamingo_scout": {
+      "file": "plastic-flamingo-scout.webp",
+      "from": "a580337b6811"
+    },
+    "bicycle_scout": {
+      "file": "bicycle-scout.webp",
+      "from": "d779d2c4cfaf"
+    },
+    "mattress_scout": {
+      "file": "mattress-scout.webp",
+      "from": "0454d2571199"
+    },
+    "five_gallon_bucket_scout": {
+      "file": "five-gallon-bucket-scout.webp",
+      "from": "96db866a6259"
+    },
+    "propane_tank_scout": {
+      "file": "propane-tank-scout.webp",
+      "from": "15e9e1766f75"
+    },
+    "metal_trash_can_scout": {
+      "file": "metal-trash-can-scout.webp",
+      "from": "a7efaf6cfcc4"
+    },
+    "hubcap_scout": {
+      "file": "hubcap-scout.webp",
+      "from": "b22e10a378ee"
+    },
+    "crt_console_tv_scout": {
+      "file": "crt-console-tv-scout.webp",
+      "from": "6aacf28c14c5"
+    },
+    "office_chair_take_2_scout": {
+      "file": "office-chair-take-2-scout.webp",
+      "from": "1c74541de0e7"
+    },
+    "office_chair_take_3_scout": {
+      "file": "office-chair-take-3-scout.webp",
+      "from": "4f9d2fd2764f"
+    },
+    "drink_can_take_2_scout": {
+      "file": "drink-can-take-2-scout.webp",
+      "from": "a29341775197"
+    },
+    "drink_can_take_3_scout": {
+      "file": "drink-can-take-3-scout.webp",
+      "from": "f0b5b565e0e1"
+    },
+    "jerrycan_scout": {
+      "file": "jerrycan-scout.webp",
+      "from": "61c95c368c2c"
+    },
+    "car_battery_scout": {
+      "file": "car-battery-scout.webp",
+      "from": "2eb493dcb526"
+    },
+    "teddy_bear_scout": {
+      "file": "teddy-bear-scout.webp",
+      "from": "4f361101d5d7"
+    },
+    "traffic_cone_scout": {
+      "file": "traffic-cone-scout.webp",
+      "from": "372843e8355f"
+    },
+    "boombox_scout": {
+      "file": "boombox-scout.webp",
+      "from": "6771e19dc8f0"
+    },
+    "toaster_scout": {
+      "file": "toaster-scout.webp",
+      "from": "80cd5ebbf947"
+    },
+    "watering_can_scout": {
+      "file": "watering-can-scout.webp",
+      "from": "ae4814a611d7"
+    },
+    "table_fan_scout": {
+      "file": "table-fan-scout.webp",
+      "from": "1a7406f5a5d6"
+    },
+    "fire_extinguisher_scout": {
+      "file": "fire-extinguisher-scout.webp",
+      "from": "808d0ab7005f"
+    },
+    "gas_mask_scout": {
+      "file": "gas-mask-scout.webp",
+      "from": "dfeb15cbf5e8"
+    },
+    "rotary_phone_scout": {
+      "file": "rotary-phone-scout.webp",
+      "from": "edf3fb191a36"
+    },
+    "backpack_scout": {
+      "file": "backpack-scout.webp",
+      "from": "01e632edfeb8"
+    },
+    "dryer_sheet_scout": {
+      "file": "dryer-sheet-scout.webp",
+      "from": "cff3c17bcf2c"
+    },
+    "earplug_scout": {
+      "file": "earplug-scout.webp",
+      "from": "8c43b43eaf47"
+    },
+    "lint_clump_scout": {
+      "file": "lint-clump-scout.webp",
+      "from": "9a70efe022d2"
+    },
+    "cork_scout": {
+      "file": "cork-scout.webp",
+      "from": "8517c03c0983"
+    },
+    "toothpick_scout": {
+      "file": "toothpick-scout.webp",
+      "from": "a919129844fa"
+    },
+    "gum_wad_scout": {
+      "file": "gum-wad-scout.webp",
+      "from": "de073492aea5"
+    },
+    "ice_pop_stick_scout": {
+      "file": "ice-pop-stick-scout.webp",
+      "from": "25de1652c27d"
+    },
+    "rubber_band_scout": {
+      "file": "rubber-band-scout.webp",
+      "from": "243339ac5750"
+    },
+    "can_pull_tab_scout": {
+      "file": "can-pull-tab-scout.webp",
+      "from": "a36e6ce6b3a8"
+    },
+    "bread_clip_scout": {
+      "file": "bread-clip-scout.webp",
+      "from": "ed97f806ec4f"
+    },
+    "paper_clip_scout": {
+      "file": "paper-clip-scout.webp",
+      "from": "998a0c5c21f7"
+    },
+    "sunflower_shells_scout": {
+      "file": "sunflower-shells-scout.webp",
+      "from": "7f1be9b4220f"
+    },
+    "jar_lid_scout": {
+      "file": "jar-lid-scout.webp",
+      "from": "59abecbaf466"
+    },
+    "twist_tie_scout": {
+      "file": "twist-tie-scout.webp",
+      "from": "b5ee0549a91d"
+    },
+    "can_lid_scout": {
+      "file": "can-lid-scout.webp",
+      "from": "8b4bfa005dca"
+    },
+    "gum_wad_take_2_scout": {
+      "file": "gum-wad-take-2-scout.webp",
+      "from": "b377d979e0a3"
+    },
+    "lint_clump_take_2_scout": {
+      "file": "lint-clump-take-2-scout.webp",
+      "from": "5604053f3e23"
+    },
+    "bread_clip_take_2_scout": {
+      "file": "bread-clip-take-2-scout.webp",
+      "from": "3a544e24ea0a"
+    },
+    "rubber_band_take_2_scout": {
+      "file": "rubber-band-take-2-scout.webp",
+      "from": "09bca0a765ee"
+    },
+    "gum_wad_take_3_scout": {
+      "file": "gum-wad-take-3-scout.webp",
+      "from": "3c8cc46d1eb5"
+    },
+    "rubber_band_take_3_scout": {
+      "file": "rubber-band-take-3-scout.webp",
+      "from": "78e0541fb8c9"
+    },
+    "sunflower_shells_take_2_scout": {
+      "file": "sunflower-shells-take-2-scout.webp",
+      "from": "77410f6e8759"
+    },
+    "gum_wad_take_4_scout": {
+      "file": "gum-wad-take-4-scout.webp",
+      "from": "8ba52e9fa744"
     }
   }
 }

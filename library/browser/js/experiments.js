@@ -6,7 +6,7 @@
 //
 // A fourth category, Scout (2026-12-07), comes from a second experiment, experiments/scout/: quick bare-prompt
 // models for scouting an object before its spec. Same way: results/scout.json, and each model's own code and
-// notes. It is local only: the Pages workflow doesn't copy it until the owner says so.
+// notes. Online since 2026-12-07 (the owner's go-ahead): the Pages workflow copies what this reads.
 //
 // The owner's picks (2026-12-07): experiments/scout/picks.json names, for objects of the library with no spec yet
 // (the Litter group's), the scout model each shows in its own category. Such an object carries that model's
