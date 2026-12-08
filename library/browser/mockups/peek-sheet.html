@@ -85,6 +85,11 @@ body { display: flex; flex-direction: column; }
     <button data-v="ride">Ride on the sheet</button>
     <button data-v="join">Join the tools at the top</button>
   </div>
+  <div class="switch" data-key="column"><span>The column at the top right</span>
+    <button data-v="top">Stays at the top</button>
+    <button data-v="two">Two go down to the foot: the view and the sizes</button>
+    <button data-v="all">All four go down, the row spread across</button>
+  </div>
   <div class="switch" data-key="handle"><span>The sheet's top</span>
     <button data-v="none">Its round corners only</button>
     <button data-v="bar">A handle bar</button>
@@ -110,10 +115,11 @@ body { display: flex; flex-direction: column; }
 <script>
 const START = 'play/toys/teddy_bear';
 const pick = {
-  title: 'model', heights: 'three', opens: 'middle', model: 'follows', tools: 'ride', handle: 'none', edge: 'plain',
+  // The owner's picks of 2026-12-08, and the new question: the column at the top right going down
+  title: 'sheet', heights: 'three', opens: 'middle', model: 'follows', tools: 'ride', column: 'all', handle: 'bar', edge: 'shadow',
   theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
 };
-const KEYS = ['title', 'heights', 'opens', 'model', 'tools', 'handle', 'edge'];
+const KEYS = ['title', 'heights', 'opens', 'model', 'tools', 'column', 'handle', 'edge'];
 
 // ---------- The notes ----------
 const TITLE = {
@@ -139,6 +145,12 @@ const MODEL = {
 const TOOLS = {
   ride: 'The tools at the picture\'s foot, the info at the left and turning and the sliders at the right, <i>ride just above the sheet</i>, moving up with it, as Apple Maps\' buttons do. The column at the top right fades as they come up to it, so at the high height the foot\'s tools are the strip\'s only ones, the sliders icon the way back down.',
   join: 'The foot\'s tools <i>move to the top</i>: turning and the sliders under the column at the right, the info under the surface at the left. Nothing moves with the sheet; tools the sheet comes up to fade, so at the high height most of them are gone, the sliders icon too: drag the sheet down.',
+};
+const COLUMN = {
+  top: 'The column at the top right, <i>the view, the sizes, the outline and all versions</i>, stays where it is, fading as the foot\'s tools come up to it.',
+  two: '<i>The view and the sizes go down</i> to the foot\'s row, before the sliders and turning: the two used just to look, always at hand above the sheet. The outline and all versions stay at the top right, and fade as the row comes up to them.',
+  all: '<i>All four go down</i> to the foot\'s row, which spreads across the screen: the info at the left, then the view, the sizes, the outline, all versions, the sliders and turning. Only the surface stays at the top left, so the top of the model is clear, and every tool rides the sheet and stays in sight at every height.',
+  join: 'With the foot\'s tools joining the top, the column stays where it is: this switch does nothing then.',
 };
 const HANDLE = {
   none: 'The sheet\'s top is <i>its round corners only</i>: the corners and its colour say it lifts.',
@@ -210,6 +222,10 @@ const CSS = `
 .mock-shrunk :is(.size-label, .part-name, .outline-point, .point-name, .lineup-name) { visibility: hidden; }
 .mock-faded { pointer-events: none !important; }
 
+/* All four of the column down: one row across the screen, a gap at its left where the info sits */
+.mock-row-all .picture-tools.at-bottom-right { left: calc(var(--gutter) - 8px); justify-content: space-between; }
+.mock-row-all .picture-tools.at-bottom-right::before { content: ''; flex: none; width: 34px; }
+
 /* A · the name and ✕ on the model, at the top */
 .mock-title-model .peek-top { position: absolute; z-index: 3; left: 0; right: 0; top: 0; height: auto; padding: calc(var(--mt) + 10px) var(--gutter) 10px; background: none; pointer-events: none; }
 .mock-title-model .peek-top > * { pointer-events: auto; }
@@ -271,7 +287,7 @@ frame.addEventListener('load', () => {
   new w.MutationObserver(() => {
     if (queued) return;
     queued = true;
-    w.requestAnimationFrame(() => { queued = false; if (peek.classList.contains('open')) { measureTools(); place(sheetY); } });
+    w.requestAnimationFrame(() => { queued = false; if (peek.classList.contains('open')) { arrange(); measureTools(); place(sheetY); } });
   }).observe(peek, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
   // The app's own phone script puts the picture back as it was after a click or a resize (js/phone.js):
   // place it again after it
@@ -284,6 +300,7 @@ frame.addEventListener('load', () => {
 });
 
 function opened() {
+  arrange();
   layout();
   at = pick.opens === 'low' && pick.heights === 'three' ? 'low' : 'middle';
   place(yOf(at));
@@ -337,6 +354,26 @@ function measureTools() {
 }
 
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+
+// The column's tools, moved into the foot's row or back, in their own order. The app finds each tool anywhere
+// in the picture (js/picture.js), so they still work wherever they sit.
+const COLUMN_TOOLS = ['data-view-step', 'data-sizes', 'data-outline', 'data-all'];
+const GOING_DOWN = { top: [], two: ['data-view-step', 'data-sizes'], all: COLUMN_TOOLS };
+function arrange() {
+  const picture = peek?.querySelector('.peek-picture');
+  const column = picture?.querySelector('.picture-tools.at-top-right'), foot = picture?.querySelector('.picture-tools.at-bottom-right');
+  if (!column || !foot) return;
+  const down = pick.tools === 'join' ? [] : GOING_DOWN[pick.column];
+  root.classList.toggle('mock-row-all', pick.tools !== 'join' && pick.column === 'all');
+  const buttons = COLUMN_TOOLS.map(name => picture.querySelector(`[${name}]`)).filter(Boolean);
+  const placed = buttons.every(b => b.parentElement === (down.some(name => b.hasAttribute(name)) ? foot : column));
+  if (placed) return;
+  const first = foot.querySelector('[data-lower-tools]') || foot.firstChild;
+  for (const b of buttons) {
+    if (down.some(name => b.hasAttribute(name))) foot.insertBefore(b, first);
+    else column.append(b);
+  }
+}
 
 // ---------- The sheet at a height: y is its top, from the screen's top ----------
 function place(y) {
@@ -524,6 +561,7 @@ function apply() {
   // Back as the app had them, before placing them again for the choice
   peek.querySelectorAll('.peek-picture :is(.picture-tools, .picture-info)').forEach(el => { el.style.transform = el.style.opacity = ''; el.classList.remove('mock-faded'); });
   if (!peek.classList.contains('open')) return;
+  arrange();
   layout();
   if (pick.heights === 'two' && at === 'low') at = 'middle';
   root.classList.toggle('mock-at-high', at === 'high');
@@ -536,7 +574,7 @@ function mark() {
   document.querySelectorAll('.switch[data-key]').forEach(sw => sw.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === pick[sw.dataset.key])));
   const [title, ...lines] = TITLE[pick.title];
   document.getElementById('note').innerHTML = `<h3>${title}</h3>` + lines.map(line => `<p>${line}</p>`).join('')
-    + [HEIGHTS[pick.heights], OPENS[pick.opens], MODEL[pick.model], TOOLS[pick.tools], HANDLE[pick.handle], EDGE[pick.edge]].map(line => `<p>${line}</p>`).join('')
+    + [HEIGHTS[pick.heights], OPENS[pick.opens], MODEL[pick.model], TOOLS[pick.tools], COLUMN[pick.tools === 'join' ? 'join' : pick.column], HANDLE[pick.handle], EDGE[pick.edge]].map(line => `<p>${line}</p>`).join('')
     + ALWAYS;
 }
 document.querySelector('.bar').addEventListener('click', e => {
