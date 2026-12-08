@@ -1390,5 +1390,228 @@
       11
     ],
     "errors": []
+  },
+  "takeout carton": {
+    "level": "bare",
+    "object": "takeout carton",
+    "from": "takeout-carton/model.js",
+    "class": "small",
+    "triangles": 150,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      98,
+      140,
+      109
+    ],
+    "errors": []
+  },
+  "yogurt cup": {
+    "level": "bare",
+    "object": "yogurt cup",
+    "from": "yogurt-cup/model.js",
+    "class": "small",
+    "triangles": 210,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      75,
+      95,
+      77
+    ],
+    "errors": []
+  },
+  "burger clamshell": {
+    "level": "bare",
+    "object": "burger clamshell",
+    "from": "burger-clamshell/model.js",
+    "class": "small",
+    "triangles": 282,
+    "meshes": 5,
+    "draws": 5,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      140,
+      126,
+      155
+    ],
+    "errors": []
+  },
+  "jam jar": {
+    "level": "bare",
+    "object": "jam jar",
+    "from": "jam-jar/model.js",
+    "class": "small",
+    "triangles": 444,
+    "meshes": 5,
+    "draws": 5,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      73,
+      90,
+      71
+    ],
+    "errors": []
+  },
+  "egg carton": {
+    "level": "bare",
+    "object": "egg carton",
+    "from": "egg-carton/model.js",
+    "class": "small",
+    "triangles": 241,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      303,
+      137,
+      167
+    ],
+    "errors": []
+  },
+  "sardine tin": {
+    "level": "bare",
+    "object": "sardine tin",
+    "from": "sardine-tin/model.js",
+    "class": "small",
+    "triangles": 264,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      105,
+      40,
+      75
+    ],
+    "errors": []
+  },
+  "food can": {
+    "level": "bare",
+    "object": "food can",
+    "from": "food-can/model.js",
+    "class": "small",
+    "triangles": 288,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      89,
+      158,
+      116
+    ],
+    "errors": []
+  },
+  "cereal box": {
+    "level": "bare",
+    "object": "cereal box",
+    "from": "cereal-box/model.js",
+    "class": "small",
+    "triangles": 188,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      200,
+      346,
+      90
+    ],
+    "errors": []
   }
 }

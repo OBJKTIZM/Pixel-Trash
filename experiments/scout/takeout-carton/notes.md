@@ -1,0 +1,8 @@
+A tapered folded-paperboard oyster pail, 98 x 90 x ~109 mm body plus a wire handle arched up to 140 mm. 150 triangles, two draws (paper with one 512 px canvas atlas, plain metal wire), no files loaded. The sides are cream paper with an invented red band and pagoda ("MOON GARDEN, noodles & rice"), the side panels carry a vertical fold crease and a "HOT" mark, and the top is a pyramid of folded flaps with the front flap flipped up, showing a dark opening. One back corner is crushed, and the paper is stained.
+With more time I would add a real glue-seam flap and bottom fold tabs, make the wire ends pass through visible holes with small crimps, and give the flaps some curl and torn edges.
+
+- Silhouette: a box that widens upward (a trapezoid, not a cuboid), with a thin wire arch above it and a folded, peaked top.
+- Must show: the wire handle arc, the taper, and the red print band on the cream front, which is the one colour note against the grey rubble.
+- Damage and variants: given a crushed top corner, an open front flap with dark inside, and stains. Would add a flattened/stomped carton, a torn side, a wire-less one, a plain white one, a kraft-brown one, and a bent or missing handle.
+- Hard parts: a 1.3 mm wire needs a 4-sided tube and 16 segments to look round and still costs about 128 triangles of the 150; the folded top had to be faked with a pyramid of flaps instead of the real tucked folds.
+- Change: spend triangles on the folds (tucked flaps, glue seam, wire holes) and make the wire a thinner and more irregular curve; pick a darker, dirtier paper so it holds up against grime.
