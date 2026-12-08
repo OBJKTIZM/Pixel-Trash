@@ -48,5 +48,6 @@
   "bread clip take 2":     { "class": "tiny" },
   "gum wad take 3":        { "class": "tiny" },
   "rubber band take 3":    { "class": "tiny" },
-  "sunflower shells take 2": { "class": "small" }
+  "sunflower shells take 2": { "class": "small" },
+  "gum wad take 4":        { "class": "tiny" }
 }

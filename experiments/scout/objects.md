@@ -97,4 +97,5 @@ The owner dropped the **plastic bottle ring** (2026-12-07): not a good enough pi
 - **Sunflower shells take 2:** the owner's note: just the seeds, no pad under them.
 
 The reference photos are kept beside the pictures (`models/gum-wad-ref.png`, `models/rubber-band-ref.png`), ignored by git: their source is unknown, and this repo may become public.
+- **Gum wad take 4** (the owner's go-ahead): take 3 read as a hard pink crystal, as at 100 triangles the chewing folds can only be painted. Take 4 may use **150 to 200 triangles**, over the tiny budget, so the folds can be real valleys in the shape. Same reference photo and facts.
 
