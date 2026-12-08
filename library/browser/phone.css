@@ -330,11 +330,10 @@ body.panel-moving {
    computer. No full page on a phone: the plus is gone, and the name no longer opens it (full-page.js won't
    either), since the tools it holds are under the picture.
 
-   It scrolls as one page (the owner's pick of mockups/peek-phone.html, 2026-12-07: A, a quarter, resting
-   where left, rising from the bottom). The top row stays; the picture stays under it and shrinks as the
-   tabs rise, the model shrinking with it, down to a quarter of the screen; then the tab names stick under
-   it and the rest scrolls under them. js/phone.js sets the sizes on the peek (--picture-height, --least,
-   --peek-height) and, as it scrolls, the picture's clip and the model's scale. A swipe down closes it. */
+   Held upright, the model is the whole screen and the tabs sit in a sheet over it (.peek.sheet, below; the
+   owner's pick of mockups/peek-sheet.html, 2026-12-08). On its side, it scrolls as one page, the picture
+   beside the tabs (at the end): the rules here are that page's, the sheet's override them. A swipe down
+   closes it. */
 
 .peek {
   --peek-top: calc(var(--top-row) + 4px + env(safe-area-inset-top));   /* the top row, the notch's room in it */
@@ -439,6 +438,213 @@ body.panel-moving {
   display: none;
 }
 
+/* ---------- Held upright: the model the whole screen, the tabs in a sheet over it ----------
+   The owner's pick of mockups/peek-sheet.html (2026-12-08), after Apple Maps: the model fills the screen, no
+   box round it; the name, the tab names and the tabs sit in a sheet of the page's own colour, round at the top
+   with a handle bar and a soft shadow, no blur or see-through. It rests at three heights, low, middle (where
+   an object opens) and high (a quarter of the screen left for the model), and a drag moves it, until it is at
+   its highest, where its tab scrolls. js/phone.js adds .sheet and sets, in px: --sheet-picture-top and
+   --sheet-picture-height (the picture's box, the room above the sheet at its lowest, so the model is framed
+   for the most room it gets), --sheet-body (the tabs' part of the sheet); and, on the picture as the sheet
+   moves, --model (the model scaled into the room above it) and --ride (the foot's tools riding just above it).
+   Only transforms change as it moves, so nothing is laid out again. */
+.peek.sheet {
+  padding: 0;
+  overflow: clip;
+  background: var(--soft);
+}
+
+.peek.sheet .peek-card {
+  position: absolute;
+  inset: 0;
+  display: block;
+  height: auto;
+  min-height: 0;
+}
+
+.peek.sheet .peek-picture {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--sheet-picture-top, 0px);
+  height: var(--sheet-picture-height, 70%);
+  margin: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.peek.sheet .peek-picture::before {
+  display: none;
+}
+
+.peek.sheet .peek-picture .viewer-canvas {
+  border-radius: 0;
+  transform: var(--model, none);
+}
+
+/* The tools (the owner, 2026-12-08): the info at the top left, its numbers opening down under it, and the ✕
+   at the top right; riding just above the sheet, the surface at the left, its four opening upward, and the
+   view and turning at the right. The rest are hidden on a phone (below). */
+.peek.sheet .picture-info {
+  top: 4px;
+  bottom: auto;
+  left: calc(var(--gutter) - 8px);
+  flex-direction: column-reverse;
+}
+
+.peek.sheet .picture-info .info-stack {
+  margin: 4px 0 0 8px;
+}
+
+.peek.sheet .picture-tools.at-top-left {
+  top: auto;
+  bottom: 12px;
+  left: calc(var(--gutter) - 8px);
+}
+
+.peek.sheet .surface-row {
+  top: auto;
+  bottom: 100%;
+  transform: translateY(6px);
+}
+
+.peek.sheet .picture-tools.at-top-right {
+  top: auto;
+  bottom: 12px;
+  right: calc(var(--gutter) - 8px + 38px);   /* beside turning */
+}
+
+.peek.sheet .picture-tools.at-bottom-right {
+  bottom: 12px;
+  right: calc(var(--gutter) - 8px);
+}
+
+.peek.sheet .picture-tools {
+  transform: var(--ride, none);
+}
+
+.peek.sheet :is(.picture-info, .peek-picture > .close-peek) {
+  transition: opacity .15s;
+}
+
+.peek.sheet .faded {
+  pointer-events: none;
+}
+
+.peek.sheet .peek-picture > .close-peek {
+  display: block;
+  position: absolute;
+  z-index: 3;
+  top: 6px;
+  right: calc(var(--gutter) - 4px);
+  font-size: calc(var(--title-size) * 1.1);
+}
+
+.peek.sheet .peek-picture > .close-peek svg {
+  stroke-width: 1.25;
+}
+
+.peek.sheet .peek-top .close-peek {
+  display: none;
+}
+
+/* The sheet: its top row the name, under a handle bar; then the tab names and the tab, which scrolls only
+   while the sheet is at its highest */
+.peek.sheet .peek-top {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: auto;
+  padding: 26px var(--gutter) 10px;
+  background: var(--bg);
+  border-radius: 16px 16px 0 0;
+  box-shadow: 0 -4px 20px rgb(0 0 0 / .08);
+  will-change: transform;
+}
+
+.peek.sheet .peek-top::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 7px;
+  width: 36px;
+  height: 5px;
+  margin-left: -18px;
+  border-radius: 3px;
+  background: var(--rule);
+}
+
+.peek.sheet .peek-lower,
+.peek.sheet.lower-folded .peek-lower {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  right: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: var(--sheet-body, 75%);
+  min-height: 0;
+  margin: 0;
+  padding: 0 var(--gutter);
+  background: var(--bg);
+  box-shadow: 0 -4px 20px rgb(0 0 0 / .08);
+  will-change: transform;
+}
+
+.peek.sheet .lower-views,
+.peek.sheet.lower-folded .lower-views {
+  position: static;
+  padding: 0 0 12px;
+}
+
+.peek.sheet .lower-pane {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
+}
+
+.peek.sheet .lower-pane::-webkit-scrollbar {
+  display: none;
+}
+
+.peek.sheet:not(.at-high) .lower-pane {
+  overflow-y: hidden;
+}
+
+/* While a finger or the mouse drags the sheet */
+.sheet-dragging,
+.sheet-dragging * {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+/* On a phone, either way up (the owner, 2026-12-08): no sizes, outline or all versions on the picture, and no
+   sliders icon, since the tabs are always there */
+.peek :is([data-sizes], [data-outline], [data-all], [data-lower-tools]) {
+  display: none;
+}
+
+/* The info's numbers word first, against the edge, the number at the right (the owner, 2026-12-08). The
+   picture writes the number first, so each is put in its column. */
+.info-stack {
+  column-gap: 16px;
+  grid-auto-flow: row dense;
+}
+
+.info-stack dt {
+  grid-column: 1;
+}
+
+.info-stack dd {
+  grid-column: 2;
+}
+
 /* A phone on its side (the owner's pick of mockups/peek-side.html, 2026-12-07: B, half). Too low for the
    picture over the tabs, so the picture takes the screen's height on the left half, and stays; the name and
    ✕ sit over the tabs on the right, and the tabs scroll under them. js/phone.js has the same query, and
@@ -480,10 +686,6 @@ body.panel-moving {
   .peek.lower-folded .lower-views {
     top: calc(var(--peek-top) - 1px);
     padding-top: 3px;
-  }
-
-  .peek [data-lower-tools] {
-    display: none;
   }
 }
 

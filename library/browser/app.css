@@ -755,6 +755,11 @@ a {
   margin-right: 0;
 }
 
+/* A second ✕ on the picture's top right corner: a phone's only (phone.css), where the name sits in the sheet */
+.peek-picture > .close-peek {
+  display: none;
+}
+
 /* The plus that opens the full page, at the far right: its drawn arms end at the picture's right edge. As the
    page opens it turns an eighth and becomes the full page's ✕, in the same corner (the script turns it). */
 .peek-top .icon-button.open-full {

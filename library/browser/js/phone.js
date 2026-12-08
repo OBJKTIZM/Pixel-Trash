@@ -16,8 +16,9 @@
 // place. The phone's back, a tap on the dimmed gallery, or a swipe left closes it.
 //
 // An open object's peek, on a phone, is the whole screen and has no full page (phone.css; full-page.js asks
-// `phone` before opening one). If the window narrows to a phone while the full page is open, it closes. It
-// scrolls as one page, the picture shrinking as the tabs rise, and a swipe down closes it (at the end).
+// `phone` before opening one). If the window narrows to a phone while the full page is open, it closes. Held
+// upright, the model is the whole screen and the tabs sit in a sheet over it; on its side, the picture is
+// beside the tabs (at the end).
 import { groups } from './catalog.js';
 import { state, list, el, phone } from './state.js';
 import { relayoutList, startAwake } from './group-list.js';
@@ -372,84 +373,216 @@ document.addEventListener('gesturestart', e => { if (phone.matches && e.target.c
 
 
 // ---- The peek, open
-// The owner's pick of mockups/peek-phone.html (2026-12-07): A, a quarter, resting where left, rising from
-// the bottom. The peek scrolls as one page (phone.css). As the tabs rise, the picture shrinks from the
-// bottom, down to a quarter of the screen, the whole model staying in sight, smaller; the info and the tools
-// at its foot rise with it. Only the picture's clip and the transforms of the model and the tools change as
-// it scrolls, so nothing is laid out again: the model is scaled, not drawn again at a new size. The sliders
-// icon goes to the tools and back. A swipe down on the name, or under the picture while it is whole, closes it.
+// Held upright (the owner's pick of mockups/peek-sheet.html, 2026-12-08, after Apple Maps): the model is the
+// whole screen, and the name and the tabs sit in a sheet over it (phone.css, .peek.sheet). It rests at three
+// heights, low, middle and high; an object opens at the middle. A drag on the sheet moves it, until it is at
+// its highest: there a drag on the tab scrolls it, and pulling down from the tab's top brings the sheet down.
+// Let go and it settles at the nearest height, a flick taking it on; pulled down past its lowest, or flicked
+// down from there, the object closes. As the sheet rises the model shrinks to stay in sight above it, and the
+// foot's tools ride just above it. Only transforms change as it moves, so nothing is laid out again: the
+// model is scaled, not drawn again at a new size.
+// On its side (the owner's pick of mockups/peek-side.html, 2026-12-07: B, half): the picture beside the tabs,
+// the screen's height, the tabs scrolling as a page; a swipe down closes it (at the end).
 
 const peek = el.peek;
-// A phone on its side (the owner's pick of mockups/peek-side.html, 2026-12-07: B, half): the picture beside the
-// tabs, the screen's height, and it doesn't shrink. phone.css has the same query.
 const sideways = matchMedia('(orientation: landscape) and (max-height: 500px)');
-const LEAST = .25;   // the picture at its smallest, of the screen's height
-let pictureHeight = 0, least = 0;
+const asSheet = () => phone.matches && !sideways.matches;
+const MIDDLE = .55, HIGH = .25;   // the sheet's top at the middle and high heights, of the screen's height
+let screenHeight = 0, pictureTop = 0, headHeight = 0, high = 0, middle = 0, low = 0;
+let sheetY = 0, at = 'middle', shownObject = null, fading = [];
 
-// The picture's full height and its least, worked out when an object opens or the screen changes size, and
-// set on the peek alone
+// The phone's own room at the top and foot (the notch, the home bar), where the page reaches under them
+const safe = document.createElement('div');
+safe.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)';
+document.body.append(safe);
+
+const yOf = name => (name === 'high' ? high : name === 'low' ? low : middle);
+const clamp = (x, least, most) => Math.max(least, Math.min(most, x));
+
+// The heights and the picture's box, worked out when an object opens or the screen changes size, and set on
+// the peek alone
 function fitPeek() {
-  if (!phone.matches) {
-    for (const name of ['--picture-height', '--least', '--peek-height']) peek.style.removeProperty(name);
-    shrink(0);
+  const top = peek.querySelector('.peek-top'), lower = peek.querySelector('.peek-lower');
+  const on = asSheet() && !!top && !!lower;
+  peek.classList.toggle('sheet', on);
+  if (!on) {
+    for (const name of ['--sheet-picture-top', '--sheet-picture-height', '--sheet-body']) peek.style.removeProperty(name);
+    for (const part of peek.querySelectorAll('.peek-top, .peek-lower')) part.style.transform = '';
+    const picture = peek.querySelector('.peek-picture');
+    picture?.style.removeProperty('--model');
+    picture?.style.removeProperty('--ride');
+    picture?.classList.remove('shrunk');
+    peek.querySelectorAll('.peek-picture .faded').forEach(each => { each.classList.remove('faded'); each.style.opacity = ''; });
+    peek.classList.remove('at-high');
     return;
   }
-  const height = innerHeight;
-  const top = peek.querySelector('.peek-top')?.offsetHeight || 60;
-  pictureHeight = Math.round((height - top) * .6);
-  least = Math.round(height * LEAST);
-  peek.style.setProperty('--picture-height', pictureHeight + 'px');
-  peek.style.setProperty('--least', least + 'px');
-  peek.style.setProperty('--peek-height', height + 'px');
-  shrink(peek.scrollTop);
+  const room = getComputedStyle(safe);
+  const below = parseFloat(room.paddingBottom) || 0;
+  screenHeight = innerHeight;
+  pictureTop = parseFloat(room.paddingTop) || 0;
+  headHeight = top.offsetHeight;
+  // Low: the name, the tab names and a line under them
+  low = Math.round(screenHeight - (headHeight + (lower.querySelector('.lower-views')?.offsetHeight || 34) + 30 + below));
+  middle = Math.min(Math.round(screenHeight * MIDDLE), low - 60);
+  high = Math.min(Math.max(Math.round(screenHeight * HIGH), pictureTop + 90), middle - 60);
+  peek.style.setProperty('--sheet-picture-top', pictureTop + 'px');
+  peek.style.setProperty('--sheet-picture-height', (low - pictureTop) + 'px');
+  peek.style.setProperty('--sheet-body', (screenHeight - high - headHeight) + 'px');
+  measureFading();
+  placeSheet(yOf(at));
 }
 
-// How far the picture is cut from the bottom, for how far the peek has scrolled
-function shrink(scrolled) {
+// The tools at the top, where they sit untransformed, so they can fade as the riding tools come up to them
+function measureFading() {
   const picture = peek.querySelector('.peek-picture');
   if (!picture) return;
-  const canvas = picture.querySelector('.viewer-canvas');
-  const foot = picture.querySelectorAll('.picture-tools.at-bottom-right, .picture-info');
-  const column = picture.querySelector('.picture-tools.at-top-right');
-  const cut = phone.matches && !sideways.matches ? Math.max(0, Math.min(pictureHeight - least, scrolled)) : 0;
-  const seen = pictureHeight - cut;
-  // Square, the ground inside it round (phone.css); a pixel lower than its ground, so no hairline of what
-  // scrolls under shows between it and the tab names
-  picture.style.clipPath = cut > 1 ? `inset(0 0 ${cut - 1}px 0)` : '';
-  if (cut) picture.style.setProperty('--cut', cut + 'px');
-  else picture.style.removeProperty('--cut');
-  if (canvas) canvas.style.transform = cut ? `translate3d(0, ${(-cut / 2).toFixed(1)}px, 0) scale(${(seen / pictureHeight).toFixed(4)})` : '';
-  foot.forEach(each => { each.style.transform = cut ? `translate3d(0, ${-cut}px, 0)` : ''; });
-  // The column of tools at the top right fades as the foot's tools come up to it
-  if (column) column.style.opacity = cut ? Math.max(0, Math.min(1, (seen - 215) / 30)).toFixed(3) : '';
-  if (picture.classList.contains('shrunk') !== cut > 1) picture.classList.toggle('shrunk', cut > 1);
-  if (phone.matches) markSliders(picture, cut > (pictureHeight - least) / 2);
+  fading = [...picture.querySelectorAll(':scope > .picture-info, :scope > .close-peek')]
+    .map(each => [each, pictureTop + each.offsetTop + Math.min(each.offsetHeight, 240)]);
 }
 
-function markSliders(picture, atTools) {
-  const sliders = picture.querySelector('[data-lower-tools]');
-  if (!sliders || sliders.classList.contains('on') === atTools) return;
-  sliders.classList.toggle('on', atTools);
-  sliders.setAttribute('aria-pressed', atTools);
-  sliders.title = atTools ? 'Back to the picture' : 'Versions, shape, texture and export';
+// The sheet with its top at y, from the screen's top
+function placeSheet(y) {
+  sheetY = y;
+  const top = peek.querySelector('.peek-top'), lower = peek.querySelector('.peek-lower'), picture = peek.querySelector('.peek-picture');
+  if (!top || !lower || !picture || !peek.classList.contains('sheet')) return;
+  top.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
+  lower.style.transform = `translate3d(0, ${(y + headHeight).toFixed(1)}px, 0)`;
+  // The model, scaled into the room above the sheet, never larger than at the lowest height. The viewer fits
+  // the model's round bounds to its box's shorter side (js/viewer.js, aimAt), so the model needs no more height
+  // than the screen's width: it only shrinks once the room above the sheet is less than that.
+  const seen = Math.min(y, low);
+  const scale = clamp((seen - pictureTop) / Math.min(innerWidth, low - pictureTop), .2, 1);
+  const moved = seen < low - .5;
+  if (moved) picture.style.setProperty('--model', `translate3d(0, ${((seen - low) / 2).toFixed(1)}px, 0) scale(${scale.toFixed(4)})`);
+  else picture.style.removeProperty('--model');
+  // Sizes, part names and the outline's points aren't placed for a moved model: they wait until it is back
+  if (picture.classList.contains('shrunk') !== moved) picture.classList.toggle('shrunk', moved);
+  picture.style.setProperty('--ride', `translate3d(0, ${(y - low).toFixed(1)}px, 0)`);
+  for (const [each, bottom] of fading) {
+    const fade = clamp((y - bottom - 52) / 24, 0, 1);
+    each.style.opacity = fade < 1 ? fade.toFixed(3) : '';
+    each.classList.toggle('faded', fade < .5);
+  }
 }
 
-peek.addEventListener('scroll', () => shrink(peek.scrollTop), { passive: true });
-peek.addEventListener('click', () => { if (phone.matches) requestAnimationFrame(() => shrink(peek.scrollTop)); });   // a tab picked marks the sliders afresh (js/object.js)
-new MutationObserver(() => { if (phone.matches) fitPeek(); }).observe(peek, { childList: true });   // each object draws the peek afresh
+let glide = 0;
+function slideTo(name, ms = 320) {
+  cancelAnimationFrame(glide);
+  at = name;
+  peek.classList.toggle('at-high', name === 'high');
+  if (name !== 'high') peek.querySelectorAll('.lower-pane').forEach(pane => { pane.scrollTop = 0; });
+  const from = sheetY, to = yOf(name), start = performance.now();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { placeSheet(to); return; }
+  const step = now => {
+    const t = Math.min(1, (now - start) / ms), eased = 1 - (1 - t) ** 3;
+    placeSheet(from + (to - from) * eased);
+    if (t < 1) glide = requestAnimationFrame(step);
+  };
+  glide = requestAnimationFrame(step);
+}
+
+// Closes it downward, through its own ✕, so the history agrees
+function closeDown() {
+  cancelAnimationFrame(glide);
+  peek.style.transition = 'transform .28s cubic-bezier(.2,.8,.2,1)';
+  peek.style.transform = 'translate3d(0, 100%, 0)';
+  setTimeout(() => {
+    peek.style.transition = 'none';   // already off the screen: it closes without sliding again
+    peek.querySelector('[data-close]')?.click();
+    requestAnimationFrame(() => requestAnimationFrame(() => { peek.style.transform = peek.style.transition = ''; }));
+  }, 280);
+}
+
+// Each object opened draws the peek afresh: the sheet at the middle for a new one, where it was for the same one
+new MutationObserver(() => {
+  if (!phone.matches) return;
+  if (state.object !== shownObject) at = 'middle';
+  shownObject = state.object;
+  peek.classList.toggle('at-high', at === 'high');
+  fitPeek();
+}).observe(peek, { childList: true });
+new MutationObserver(() => { if (!peek.classList.contains('open')) shownObject = null; }).observe(peek, { attributes: true, attributeFilter: ['class'] });
+// The info's numbers change its height: the fade follows
+document.addEventListener('picture-changed', () => { if (peek.classList.contains('sheet')) { measureFading(); placeSheet(sheetY); } });
 addEventListener('resize', () => { if (phone.matches && state.object) fitPeek(); });
 phone.addEventListener('change', fitPeek);
 sideways.addEventListener('change', fitPeek);
-
-// The sliders icon: to the tools, or back to the whole picture (on a computer it folds the area away; js/object.js)
-document.addEventListener('lower-tools', () => {
-  if (!phone.matches || sideways.matches || !state.object) return;
-  const tools = pictureHeight - least;
-  peek.scrollTo({ top: peek.scrollTop < tools / 2 ? tools : 0, behavior: 'smooth' });
-});
+// A part picked on the model brings a low sheet up to the middle, to show its sliders
+document.addEventListener('pick-part', () => { if (peek.classList.contains('sheet') && sheetY > middle + 2) slideTo('middle'); });
 
 
-// ---- Swipe down to close
+// ---- Dragging the sheet
+let grab = null, dragged = false;
+const ON_SLIDER = 'input, textarea, select, [role="slider"], [class*="slider"], [class*="range"]';
+
+function begin(x, y, time, target) {
+  grab = null;
+  if (!peek.classList.contains('sheet') || !state.object || !target.closest?.('.peek-top, .peek-lower') || target.closest(ON_SLIDER)) return;
+  cancelAnimationFrame(glide);
+  grab = {
+    x, y, from: sheetY, taken: false, trail: [[time, y]],
+    head: !!target.closest('.peek-top, .lower-views'),
+    pane: peek.querySelector('.lower-pane:not([hidden])'),
+  };
+}
+
+// True if this move is the sheet's (the caller then stops the page from scrolling)
+function follow(x, y, time) {
+  if (!grab) return false;
+  const dx = x - grab.x, dy = y - grab.y;
+  const atHigh = sheetY <= high + 1;
+  if (!grab.taken) {
+    if (atHigh && !grab.head && grab.pane?.scrollTop > 0) { grab = null; return false; }   // the tab scrolls
+    if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return true;
+    if (Math.abs(dx) > Math.abs(dy)) { grab = null; return false; }   // sideways: not the sheet's
+    if (atHigh && !grab.head && dy < 0) { grab = null; return false; }   // up, at the top: the tab scrolls
+    grab.taken = true;
+    grab.y = y;
+    grab.from = sheetY;
+    root.classList.add('sheet-dragging');
+    peek.classList.remove('at-high');
+  }
+  let to = grab.from + (y - grab.y);
+  if (to < high) to = high - (high - to) * .25;   // above the highest, it gives a little and springs back
+  placeSheet(to);
+  grab.trail.push([time, y]);
+  if (grab.trail.length > 6) grab.trail.shift();
+  return true;
+}
+
+function end(time) {
+  if (!grab) return;
+  const was = grab;
+  grab = null;
+  if (!was.taken) return;
+  root.classList.remove('sheet-dragging');
+  dragged = true;
+  setTimeout(() => { dragged = false; }, 0);
+  const [firstTime, firstY] = was.trail[0], [lastTime, lastY] = was.trail[was.trail.length - 1];
+  const speed = time - lastTime > 80 ? 0 : (lastY - firstY) / Math.max(8, lastTime - firstTime);   // px per ms, downward
+  if (sheetY > low + 70 || (speed > .5 && was.from >= low - 2 && sheetY > low + 8)) { closeDown(); return; }
+  const aim = clamp(sheetY + speed * 220, high, low);
+  slideTo(['high', 'middle', 'low'].reduce((best, name) => (Math.abs(yOf(name) - aim) < Math.abs(yOf(best) - aim) ? name : best)), 280);
+}
+
+peek.addEventListener('touchstart', e => {
+  if (e.touches.length === 1) begin(e.touches[0].clientX, e.touches[0].clientY, e.timeStamp, e.target);
+  else grab = null;
+}, { passive: true });
+peek.addEventListener('touchmove', e => {
+  if (follow(e.touches[0].clientX, e.touches[0].clientY, e.timeStamp) && e.cancelable) e.preventDefault();
+}, { passive: false });
+peek.addEventListener('touchend', e => end(e.timeStamp));
+peek.addEventListener('touchcancel', e => end(e.timeStamp));
+// With a mouse (a narrow window on a computer), the same
+peek.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && !e.button) begin(e.clientX, e.clientY, e.timeStamp, e.target); });
+addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && grab) follow(e.clientX, e.clientY, e.timeStamp); });
+addEventListener('pointerup', e => { if (e.pointerType === 'mouse') end(e.timeStamp); });
+// The click that ends a grab opens nothing
+peek.addEventListener('click', e => { if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; } }, true);
+
+
+// ---- Swipe down to close, on its side
 // On the name at any time, or anywhere but the picture (where a drag turns the model) while the peek is at
 // its top, as an iPhone closes a sheet. A drag that starts downward is the swipe's from its first move, so the
 // page never starts to scroll or bounce. The peek follows the finger, the gallery showing behind; let go past
@@ -459,7 +592,7 @@ let pull = null;
 
 peek.addEventListener('touchstart', e => {
   pull = null;
-  if (!phone.matches || e.touches.length !== 1 || !state.object || e.target.closest('.peek-picture')) return;
+  if (!phone.matches || !sideways.matches || e.touches.length !== 1 || !state.object || e.target.closest('.peek-picture')) return;
   const onName = !!e.target.closest('.peek-top');
   if (!onName && peek.scrollTop > 1) return;
   const touch = e.touches[0];
@@ -498,12 +631,7 @@ function letGoOfPeek(e) {
     setTimeout(() => { peek.style.transition = ''; }, 300);
     return;
   }
-  peek.style.transform = 'translate3d(0, 100%, 0)';
-  setTimeout(() => {
-    peek.style.transition = 'none';   // already off the screen: it closes without sliding again
-    peek.querySelector('[data-close]')?.click();
-    requestAnimationFrame(() => requestAnimationFrame(() => { peek.style.transform = peek.style.transition = ''; }));
-  }, 280);
+  closeDown();
 }
 peek.addEventListener('touchend', letGoOfPeek);
 peek.addEventListener('touchcancel', letGoOfPeek);

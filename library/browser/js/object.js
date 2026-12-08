@@ -156,7 +156,7 @@ function peekHtml(object) {
   const name = escapeHtml(object.name);
   return `<div class="peek-card">
     <div class="title-row peek-top"><button class="icon-button close-peek" data-close aria-label="Close, back to the gallery" title="Close">${ICON_CLOSE}</button><div><h2 class="object-name" data-open-full title="${name}">${nameHtml(object)}</h2></div><button class="icon-button open-full" data-open-full aria-label="Open the full page" title="Open">${ICON_OPEN}</button></div>
-    <div class="peek-picture">${pictureHtml({ lowerTools: true })}</div>
+    <div class="peek-picture">${pictureHtml({ lowerTools: true })}<button class="icon-button close-peek" data-close aria-label="Close, back to the gallery" title="Close">${ICON_CLOSE}</button></div>
     <div class="peek-lower">
       <div class="lower-views" role="tablist" aria-label="Under the picture">${lowerViewsOf(object).map(([key, title]) =>
         `<button role="tab" data-lower-view="${key}">${title}</button>`).join('')}</div>

@@ -245,7 +245,8 @@ function fillInfo() {
     const classTexture = String(spec.texture || '').match(/\d+/)?.[0];
     const many = stats.textures.length;
     const title = many ? `${many > 1 ? `${many} textures` : 'Texture'}: ${[...new Set(stats.textures.map(([w, h]) => `${w} × ${h}`))].join(', ')}${classTexture ? `; the size class's is ${classTexture}` : ''}` : 'No textures';
-    row(many ? sizes[0] : '0', many ? `px ${plural(many, 'texture')}${many > 1 ? ` (${many})` : ''}` : 'textures', title);
+    // The px with its number, so the row reads either way round: "512 px textures" here, "texture 512 px" on a phone
+    row(many ? `${sizes[0]} px` : '0', many ? `${plural(many, 'texture')}${many > 1 ? ` (${many})` : ''}` : 'textures', title);
   }
   box.innerHTML = rows.join('');
   document.dispatchEvent(new Event('picture-changed'));   // the Shape tab shows the count against the budget
