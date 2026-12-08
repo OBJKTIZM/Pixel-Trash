@@ -756,8 +756,9 @@ a {
 }
 
 /* A second ✕ on the picture's top right corner: a phone's only (phone.css), where the name sits in the sheet */
-.peek-picture > .close-peek {
-  display: none;
+.peek-picture > .close-peek,
+.peek-top .step-object {
+  display: none;   /* only in a phone's sheet (phone.css) */
 }
 
 /* The plus that opens the full page, at the far right: its drawn arms end at the picture's right edge. As the

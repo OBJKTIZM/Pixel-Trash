@@ -26,6 +26,10 @@ peek.inert = true;   // closed until an object opens
 
 // Drawn, so their lines stay thin at any size
 export const ICON_CLOSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg>';
+// The arrows either side of the name in a phone's sheet, to the previous and next object (the owner's pick of
+// mockups/sheet-arrows.html, B, 2026-12-08)
+const ICON_BACK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12L14.5 18.5"/></svg>';
+const ICON_NEXT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12L9.5 18.5"/></svg>';
 const ICON_OPEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3V21M3 12H21"/></svg>';   // a plus, its arms as long as the ✕'s strokes look: turned an eighth, it is the ✕
 
 // ---- Opening and closing
@@ -63,7 +67,10 @@ export function openObject(object, tile) {
 function showPeek(previous) {
   if (previous && peek.classList.contains('open')) {
     stepPeek();
-    if (state.openTile && !inView(state.openTile)) state.openTile.scrollIntoView({ block: 'nearest', behavior: glide() });
+    if (state.openTile && !inView(state.openTile)) {
+      if (peek.classList.contains('sheet')) bringIntoView(state.openTile);
+      else state.openTile.scrollIntoView({ block: 'nearest', behavior: glide() });
+    }
     return;
   }
   peek.innerHTML = peekHtml(state.object);
@@ -89,6 +96,10 @@ function stepPeek() {
   name.innerHTML = nameHtml(object);
   name.title = object.name;
   fitName(name);
+  // An object with other tabs (a pack model has About and Export only): its own tab names, and its tab shown
+  const tabs = peek.querySelector('.lower-views');
+  if (tabs && [...tabs.children].map(tab => tab.dataset.lowerView).join() !== lowerViewsOf(object).map(([key]) => key).join()) tabs.innerHTML = lowerTabsHtml(object);
+  markLower();
   showPeekModel();
   peek.scrollTop = 0;
 
@@ -128,6 +139,15 @@ function makeRoom(where) {
   noteWidth();
 }
 
+// Behind a phone's sheet the gallery can't be seen, so it jumps: the tile a third of the way down, but never
+// above its own group's start. Above it is the gallery's copy of the group before, which would take over as
+// the group shown, and the arrows would step through that group instead.
+function bringIntoView(tile) {
+  const frame = view.getBoundingClientRect(), block = tile.closest('.group-block');
+  const top = view.scrollTop + tile.getBoundingClientRect().top - frame.top - frame.height / 3;
+  view.scrollTop = Math.max(block ? block.offsetTop + 2 : 0, top);   // 2 px in: the scroll is rounded, and a part of a pixel above counts as the group before
+}
+
 function inView(tile) {
   const box = tile.getBoundingClientRect(), frame = view.getBoundingClientRect();
   return box.top >= frame.top && box.bottom <= frame.bottom;
@@ -140,7 +160,7 @@ export function markSelected() {
   el.matchNames.querySelectorAll('[data-object]').forEach(name => name.classList.toggle('current', name.dataset.object === state.object?.id));
 }
 
-// The next or previous object, round and round: ← and → while one is open.
+// The next or previous object, round and round: ← and → while one is open, or the arrows in a phone's sheet.
 export function stepObject(by) {
   const all = objectsInView();
   const i = all.indexOf(state.object);
@@ -155,11 +175,10 @@ export function stepObject(by) {
 function peekHtml(object) {
   const name = escapeHtml(object.name);
   return `<div class="peek-card">
-    <div class="title-row peek-top"><button class="icon-button close-peek" data-close aria-label="Close, back to the gallery" title="Close">${ICON_CLOSE}</button><div><h2 class="object-name" data-open-full title="${name}">${nameHtml(object)}</h2></div><button class="icon-button open-full" data-open-full aria-label="Open the full page" title="Open">${ICON_OPEN}</button></div>
+    <div class="title-row peek-top"><button class="icon-button close-peek" data-close aria-label="Close, back to the gallery" title="Close">${ICON_CLOSE}</button><button class="icon-button step-object" data-step-object="-1" aria-label="Previous model" title="Previous">${ICON_BACK}</button><div><h2 class="object-name" data-open-full title="${name}">${nameHtml(object)}</h2></div><button class="icon-button step-object" data-step-object="1" aria-label="Next model" title="Next">${ICON_NEXT}</button><button class="icon-button open-full" data-open-full aria-label="Open the full page" title="Open">${ICON_OPEN}</button></div>
     <div class="peek-picture">${pictureHtml({ lowerTools: true })}<button class="icon-button close-peek" data-close aria-label="Close, back to the gallery" title="Close">${ICON_CLOSE}</button></div>
     <div class="peek-lower">
-      <div class="lower-views" role="tablist" aria-label="Under the picture">${lowerViewsOf(object).map(([key, title]) =>
-        `<button role="tab" data-lower-view="${key}">${title}</button>`).join('')}</div>
+      <div class="lower-views" role="tablist" aria-label="Under the picture">${lowerTabsHtml(object)}</div>
       <div class="peek-versions lower-pane" role="tabpanel" data-lower-pane="versions"></div>
       <div class="lower-pane" role="tabpanel" data-lower-pane="shape"></div>
       <div class="lower-pane" role="tabpanel" data-lower-pane="texture"></div>
@@ -245,6 +264,7 @@ const EXPERIMENT_VIEWS = [['about', 'About'], ['export', 'Export']];
 // A pack model with more than one look (js/experiments.js) shows them under Versions first
 export const lowerViewsOf = object => (!object?.experiment ? LOWER_VIEWS
   : object.experiment.looks?.length > 1 ? [['versions', 'Versions'], ...EXPERIMENT_VIEWS] : EXPERIMENT_VIEWS);
+const lowerTabsHtml = object => lowerViewsOf(object).map(([key, title]) => `<button role="tab" data-lower-view="${key}">${title}</button>`).join('');
 const lowerView = () => {
   const views = lowerViewsOf(state.object), kept = keptFor('peek-lower').view;
   return views.some(([key]) => key === kept) ? kept : views[0][0];
@@ -337,6 +357,11 @@ export function fitNames() {
 // ---- Clicks inside an open object, in the peek or on the full page. True if the click was one of these.
 
 export function onObjectClick(e) {
+  const stepper = e.target.closest('[data-step-object]');
+  if (stepper) {
+    stepObject(+stepper.dataset.stepObject);
+    return true;
+  }
   const link = e.target.closest('[data-open-object]');   // a link to the same object at another level (js/about.js)
   if (link) {
     openObject(objectById(link.dataset.openObject));

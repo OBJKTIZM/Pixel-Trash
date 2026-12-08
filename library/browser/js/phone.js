@@ -25,6 +25,7 @@ import { relayoutList, startAwake } from './group-list.js';
 import { fitQuery } from './results.js';
 import { back, writeAddress } from './route.js';
 import { stepTiles } from './page-settings.js';
+import { stepObject } from './object.js';
 
 export { phone };
 
@@ -580,6 +581,20 @@ addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && grab) fo
 addEventListener('pointerup', e => { if (e.pointerType === 'mouse') end(e.timeStamp); });
 // The click that ends a grab opens nothing
 peek.addEventListener('click', e => { if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; } }, true);
+
+// A swipe sideways on the sheet's head steps to the next object (leftward) or the previous, as its arrows do
+let swipe = null;
+peek.addEventListener('touchstart', e => {
+  const target = e.target;
+  swipe = peek.classList.contains('sheet') && e.touches.length === 1 && target.closest('.peek-top') && !target.closest('button')
+    ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+}, { passive: true });
+peek.addEventListener('touchend', e => {
+  if (!swipe) return;
+  const touch = e.changedTouches[0], dx = touch.clientX - swipe.x, dy = touch.clientY - swipe.y;
+  swipe = null;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > 2 * Math.abs(dy)) stepObject(dx < 0 ? 1 : -1);
+});
 
 
 // ---- Swipe down to close, on its side

@@ -163,7 +163,9 @@ function followGroups() {
 
   // The group whose first heading has taken the top of the gallery: once it has pushed the last group's
   // heading half out (its words then nearly gone), it counts, so the list and the gallery change together.
-  const y = view.scrollTop + (blocks[0].querySelector('h2')?.offsetHeight || 0) / 2;
+  // A pixel's grace: the scroll is rounded, and a gallery resting half a pixel above a group's start (as it can
+  // after going to the group) must still count as in it.
+  const y = view.scrollTop + (blocks[0].querySelector('h2')?.offsetHeight || 0) / 2 + 1;
   let block = blocks[0];
   for (const each of blocks) if (each.offsetTop <= y) block = each;
   const group = groups.find(g => g.id === block.dataset.group);

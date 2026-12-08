@@ -418,6 +418,15 @@ body.panel-moving {
   background: var(--bg);
 }
 
+/* The tab names at the computer's size, not the small text's: 14 px read too small (the owner, 2026-12-08) */
+.lower-views {
+  gap: 20px;
+}
+
+.lower-views button {
+  font-size: var(--tab-size);
+}
+
 .lower-pane {
   overflow: visible;
 }
@@ -609,6 +618,44 @@ body.panel-moving {
 
 .peek.sheet:not(.at-high) .lower-pane {
   overflow-y: hidden;
+}
+
+/* Back and next either side of the name, the name in the middle between them (the owner's pick of
+   mockups/sheet-arrows.html, B, 2026-12-08): the chevrons drawn at the sheet's edges, as the picture's ✕ is.
+   A name too long for the room shrinks (fitName, js/object.js), then is cut short. */
+.peek.sheet .peek-top {
+  gap: 6px;
+}
+
+.peek.sheet .peek-top .step-object {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin: 0;
+  font-size: 22px;
+  color: var(--ink);
+}
+
+.peek.sheet .peek-top .step-object svg {
+  stroke-width: 1.6;
+}
+
+.peek.sheet .peek-top .step-object[data-step-object="-1"] {
+  margin-left: -6px;
+}
+
+.peek.sheet .peek-top .step-object[data-step-object="1"] {
+  margin-right: -6px;
+}
+
+.peek.sheet .peek-top > div {
+  flex: 1;
+  justify-content: center;
+}
+
+.peek.sheet .peek-top .object-name {
+  text-align: center;
 }
 
 /* While a finger or the mouse drags the sheet */
