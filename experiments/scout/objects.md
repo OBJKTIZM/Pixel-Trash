@@ -76,3 +76,16 @@ Every item in the library's Litter group (`library/docs/objects.md`, Scrap) exce
 | lint clump | tiny | 20 to 100 | 128 |
 | can lid | small | 100 to 300 | 512 |
 | jar lid | small | 100 to 300 | 512 |
+
+### Litter, second takes (2026-12-07, the owner's notes on the first takes)
+
+The owner found the litter decent, not loved, and named five to improve. Each gets a **revision take**: a builder starts from its first take, the owner's note and a few real facts (see [builder-brief.md](builder-brief.md)). The first take stays. This is not the bare method any more: it tests whether one round of notes fixes a weak bare model.
+
+| Object | The owner's note | Real facts given |
+|---|---|---|
+| gum wad take 2 | "looks a little odd" | Dropped gum is pressed flat on pavement: a rough disc about 15 to 25 mm, 2 to 4 mm high, pink or white when fresh, grey to black when old |
+| rubber band take 2 | "too evenly curled" | A standard band is about 89 mm laid flat, 3 mm wide, under 1 mm thick; dropped, it lies in a loose, uneven loop with a twist or kink |
+| lint clump take 2 | "could be improved" | Dryer lint is soft felted fibre, grey to blue-grey; a clump is up to 5 cm (the first take was 11 cm, over its class) |
+| bread clip take 2 | "doesn't look accurate" | About 20 to 25 mm across and about 1 mm thick, a square-ish tag with a round hole in the middle and a V slot from one edge into it (the first take was 49 mm and 4 mm thick) |
+| plastic bottle ring take 2 | "not sure what that's even supposed to be" | The tamper ring a screw cap leaves on a bottle neck, not a six-pack ring (that one is in Bags & wraps): about 30 mm across, 4 to 6 mm tall, a thin wall, with small flaps on its inside edge; loose on the ground it is usually cut or torn open |
+

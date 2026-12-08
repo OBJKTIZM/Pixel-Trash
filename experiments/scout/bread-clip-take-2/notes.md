@@ -1,0 +1,7 @@
+I made a faded blue plastic bread clip lying flat, now true to size: 22 x 20 mm and 1 mm thick (the first take was 49 mm and 4 mm). It is one extruded tag with a round hole in the middle and a funnel slot opening from the front edge into a narrow neck, chamfered corners, and the back-right corner snapped off. One 128 px texture gives sun-faded plastic, whitening round the hole, scratches and a little grime; the side walls take a plain darker edge colour so nothing streaks. 88 triangles, one mesh, one material. With more time I would round the corners and make the hole smoother, add the small barbs in the neck, and warp the tag slightly so it does not lie dead flat.
+
+- Silhouette: a small flat square-ish tag with a round hole in the middle and a V slot cut in from one edge into it.
+- Must show: the round hole, the slot funnelling into it from the edge, the bright plastic colour against the ground.
+- Damage and variants: a snapped back corner, scratches, grime and whitening round the hole. I would add a cracked slot arm and a bent tag, and colour variants (white, green, red, yellow) and a bigger rectangular clip with a printed number.
+- Hard parts: at 1 mm thick there is almost no side to see, so the outline and colour carry everything; round hole and corners cost triangles, so the hole is a 8-segment arc and the corners are single chamfers.
+- Change: round corners, a smoother hole, barbs in the neck, a slight warp, a printed number or ribs on a variant.

@@ -42,5 +42,10 @@
   "dryer sheet":           { "class": "small" },
   "lint clump":            { "class": "tiny" },
   "can lid":               { "class": "small" },
-  "jar lid":               { "class": "small" }
+  "jar lid":               { "class": "small" },
+  "gum wad take 2":        { "class": "tiny" },
+  "rubber band take 2":    { "class": "tiny" },
+  "lint clump take 2":     { "class": "tiny" },
+  "bread clip take 2":     { "class": "tiny" },
+  "plastic bottle ring take 2": { "class": "tiny" }
 }

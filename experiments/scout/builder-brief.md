@@ -25,3 +25,23 @@ The scout sheet, under your few lines, five short labelled lines:
 ```
 
 The scout sheet asks for no new design choices. It only has the builder say, in one place, what it noticed.
+
+## Revision takes (2026-12-07)
+
+For the litter's second takes (see [objects.md](objects.md)). The same prompt and mechanics as above, with the folder `{slug}-take-2/` and the object name `{object} take 2` for shoot.mjs, and this added after the prompt:
+
+```
+This is a second take. The first take is in experiments/scout/{first-slug}/ (model.js and notes.md) and its
+pictures are experiments/scout/models/{first-slug}-*.png. Look at them first. You may start from its code or
+write new code. Leave the first take's files as they are.
+
+The owner's note on the first take: "{note}"
+
+Real facts: {facts}
+
+Fix what the note and the facts point at, and anything else you see. The object should be recognisable at
+arm's length and true to the real thing's size.
+```
+
+The builder may read the first take's folder and pictures; everything else in the rules above stays.
+

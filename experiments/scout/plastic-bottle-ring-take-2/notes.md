@@ -1,0 +1,9 @@
+Second take: the tamper ring a screw cap leaves on a bottle neck, now at its true size, 31 mm across and 5 mm tall (the first take was 10 mm tall and read as a wall), with a 0.9 mm wall. It lies flat on its bottom edge in faded cap blue, cut open at a tear with the strip's end peeling outward and up to a point. Nine small flaps angle in and up from the inside bottom edge (one snapped short), the top rim is pale cut plastic with dark broken-bridge scars, the outside has grip ribs, a groove, grime and scuffs, and the ring is slightly out of round. The first take's spike stubs on the rim are gone. 88 triangles, one 128 px texture, one material.
+
+With more time I would thicken the torn ends with a bevel, add more segments or a smooth profile so the curve is not faceted, and curl the tail properly instead of a flat peeled wedge.
+
+- Silhouette: a thin low blue ring, much wider than tall, open at one tear with a pointed strip peeling out of the gap.
+- Must show: the open gap with the peeled pull strip; the small flaps pointing in from the inside edge; the thin wall and pale top rim.
+- Damage and variants: cut open, tail peeled, one flap snapped, scuffed, grimy, faded, slightly squashed. Would add: an intact closed ring, a crushed oval ring, a ring with a bit of cap skirt still on, a ring with the bridges still joined, and other cap colours (white, green, red, clear).
+- Hard parts: at 5 mm tall and 88 triangles the wall is only a few pixels at arm's length, so the gap and flaps carry the read; 12 segments leave a faceted curve; the flaps had to be single triangles and still read as flaps, not spikes; the tail needed three triangles to look peeled, not like a flat shadow.
+- Change: bevelled tear ends, a smooth ring with a real curled tail, a lower inward lip so the flaps have something to hinge from, and a separate crushed variant.

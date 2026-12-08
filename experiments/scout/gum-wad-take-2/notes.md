@@ -1,0 +1,7 @@
+A gum wad stepped flat on pavement: a rough pink disc about 25 x 18 mm and 3 mm high (32 mm with its smear), with a rolled rim, a dished middle printed with shoe-tread ridges and pavement grit, and a short thin smear of gum pulled out on one side. 96 triangles, two meshes, one 128 px texture. The first take was too tall (11 mm) and too wide, a domed pill with a rat-tail; this one is flattened to the real height, the dome is gone, and the grit is kept inside the top so the sides read as clean, soft gum. With more time I would give the outline a real bite and a folded flap, and make the smear join the rim less abruptly.
+
+- Silhouette: a flat, irregular pink patch with a rolled edge, lying almost flush with the ground, and a small tongue of gum pulled out to one side.
+- Must show: the pink against grey ground; the trodden dark middle with parallel tread grooves; the thickened rim and the smear.
+- Damage and variants: trodden flat, shoe-tread print, embedded grit, a pale fresh edge and one lighter wet spot, a pulled smear. Would add a grey-black old wad, a white one, a fresher bright pink domed one, one with a bubble remnant, and several wads on one tile.
+- Hard parts: 100 triangles gives a 12-sided outline, so the bumps are carried by the radius changes rather than extra sides; a top-down texture streaks down the steep sides, so detail had to be kept off the rim; a 3 mm height leaves almost no room for relief.
+- Change: a deeper dimple and a fold flap in the geometry, a lower-roughness wet spot (second material or map), and a grey old-gum recolour.
