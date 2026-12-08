@@ -1,0 +1,7 @@
+A used dryer sheet, 27 x 24 cm, lying crumpled on the ground: one 12 x 10 grid of 240 triangles, double sided, with soft wrinkles, a diagonal crease, and one corner curled up about 5 cm. One 512 px texture with alpha: off-white nonwoven fibres, a faint embossed dot pattern, rows of slits and a torn corner and a bite cut out as real holes, grey grime, a brown water ring and a blue softener streak. With more time I would add a second, folded-over layer and a thickness edge.
+
+- Silhouette: a thin, pale, roughly rectangular sheet, flat on the ground with a wavy outline and one corner lifted, no height to speak of.
+- Must show: the rows of slits (they read as holes with shadow), the pale fibrous colour with grime stains, and the curled corner with the jagged torn edge.
+- Damage and variants: torn corner, bitten edge, grime, water ring, softener streak, crease. Would add: a fresh clean sheet, a balled-up sheet, a sheet stuck to a sock, a sheet dried stiff and brown.
+- Hard parts: a thin sheet at 240 triangles has no room for real wrinkles, so the wrinkles are low (about 1 cm) and the texture carries the rest. Wrinkles below the ground flickered against the floor, so all heights stay above zero. Self-shadowing on a sheet this thin made stripes, so it only casts shadows.
+- Change: a fold-over layer or a rolled-up variant for a stronger silhouette, normal-style wrinkle shading painted into the texture, thickness at the edges, and a lower-alpha, semi-translucent look where the sheet is thin.

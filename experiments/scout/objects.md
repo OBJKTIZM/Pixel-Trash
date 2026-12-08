@@ -4,6 +4,7 @@ The size classes and their budgets are the library's (`library/docs/shared-lists
 
 | Class | Longest side | Triangles | Texture |
 |---|---|---|---|
+| Tiny | Up to 5 cm | 20 to 100 | 128 |
 | Small | Up to 30 cm | 100 to 300 | 512 |
 | Medium | Up to 1.5 m | 300 to 1,500 | 1024 |
 | Large | Up to 3 m | 500 to 3,000 | 2048 |
@@ -52,3 +53,26 @@ Everything fits in or near a bucket: the longest side is 20 to 60 cm. None repea
 | toaster | small | 100 to 300 | 512 | A rounded shiny metal box with slots and a lever |
 | table fan | medium | 300 to 1,500 | 1024 | Thin structure at a small scale (a cage and blades): where the method may stop |
 | gas mask | small | 100 to 300 | 512 | An organic face piece with lenses, a filter and straps: a world-specific icon |
+
+## Fourth batch: litter (sixteen, 2026-12-07 at the owner's ask)
+
+Every item in the library's Litter group (`library/docs/objects.md`, Scrap) except the bottle cap, which has a spec. A different question from the other batches: **are bare models good enough to stand as the litter itself**, with no spec, variants or parts? Tiny things may need no more. The class goes by the item's real size; names are the list's, word for word, so each builder reads them its own way.
+
+| Object | Class | Triangles | Texture |
+|---|---|---|---|
+| can pull-tab | tiny | 20 to 100 | 128 |
+| gum wad | tiny | 20 to 100 | 128 |
+| cork | tiny | 20 to 100 | 128 |
+| rubber band | tiny | 20 to 100 | 128 |
+| paper clip | tiny | 20 to 100 | 128 |
+| twist tie | small | 100 to 300 | 512 |
+| ice pop stick | small | 100 to 300 | 512 |
+| toothpick | small | 100 to 300 | 512 |
+| earplug | tiny | 20 to 100 | 128 |
+| bread clip | tiny | 20 to 100 | 128 |
+| plastic bottle ring | tiny | 20 to 100 | 128 |
+| sunflower shells | small | 100 to 300 | 512 |
+| dryer sheet | small | 100 to 300 | 512 |
+| lint clump | tiny | 20 to 100 | 128 |
+| can lid | small | 100 to 300 | 512 |
+| jar lid | small | 100 to 300 | 512 |

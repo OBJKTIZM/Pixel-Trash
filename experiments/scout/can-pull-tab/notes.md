@@ -1,0 +1,8 @@
+Made a stay-on can pull-tab, 33 x 20 mm, 0.8 mm thick, 92 triangles, one 128x64 canvas texture, one MeshStandardMaterial. It is an extruded teardrop outline (round ring end, narrower nose) with an oval finger hole, a four-sided rivet dome, and the ring end curled up about 3.5 mm off the ground as if bent when pulled. The texture holds brushed aluminium, a pressed rim groove, a dark rivet recess, a crease line, faded red paint, grime, rust specks, scratches and a scuffed nose. With more time I would add a real rivet hole, a rounder finger hole, and a thinner tab.
+
+Scout sheet
+- Silhouette: a teardrop ring with an open oval finger hole at the wide end, tapering to a rounded nose, thin and flat, with the ring end curled up.
+- Must show: the open finger hole; the dark rivet recess with its dome in the middle; the bright metal with a pressed rim around the edge.
+- Damage and variants: given a curled ring end, faded red paint, grime, rust specks and scratches. Would add: tab bent double, broken-off ring, snapped nose, crushed flat, and other tab styles (old ring-pull with a long ring, bottle-cap-style opener, coloured anodised tab).
+- Hard parts: the whole tab is about 33 mm, so at the judging distance it is a few pixels; the budget went on the hole and the sides (the 0.8 mm edge costs two triangles per edge point), leaving little for the pressed ribs; curling a flat strip with so few triangles leaves odd creases and a stray sliver of light near the rivet.
+- Change: cut the outline to fewer points and give the saved triangles to a real rivet hole and a stepped rib; skin the edge thinner; paint the rim groove in a sharper way with a bigger texture share; fix the sliver by choosing the triangle split by hand.

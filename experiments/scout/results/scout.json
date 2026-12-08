@@ -769,5 +769,437 @@
       469
     ],
     "errors": []
+  },
+  "dryer sheet": {
+    "level": "bare",
+    "object": "dryer sheet",
+    "from": "dryer-sheet/model.js",
+    "class": "small",
+    "triangles": 240,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      273,
+      54,
+      244
+    ],
+    "errors": []
+  },
+  "earplug": {
+    "level": "bare",
+    "object": "earplug",
+    "from": "earplug/model.js",
+    "class": "tiny",
+    "triangles": 90,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          128,
+          128
+        ]
+      }
+    ],
+    "sizeMm": [
+      36,
+      12,
+      45
+    ],
+    "errors": []
+  },
+  "lint clump": {
+    "level": "bare",
+    "object": "lint clump",
+    "from": "lint-clump/model.js",
+    "class": "tiny",
+    "triangles": 90,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          128,
+          128
+        ]
+      }
+    ],
+    "sizeMm": [
+      110,
+      50,
+      99
+    ],
+    "errors": []
+  },
+  "cork": {
+    "level": "bare",
+    "object": "cork",
+    "from": "cork/model.js",
+    "class": "tiny",
+    "triangles": 80,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          128,
+          128
+        ]
+      }
+    ],
+    "sizeMm": [
+      51,
+      23,
+      39
+    ],
+    "errors": []
+  },
+  "toothpick": {
+    "level": "bare",
+    "object": "toothpick",
+    "from": "toothpick/model.js",
+    "class": "small",
+    "triangles": 188,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          128
+        ]
+      }
+    ],
+    "sizeMm": [
+      68,
+      2,
+      3
+    ],
+    "errors": []
+  },
+  "gum wad": {
+    "level": "bare",
+    "object": "gum wad",
+    "from": "gum-wad/model.js",
+    "class": "tiny",
+    "triangles": 82,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          128,
+          128
+        ]
+      }
+    ],
+    "sizeMm": [
+      52,
+      11,
+      28
+    ],
+    "errors": []
+  },
+  "ice pop stick": {
+    "level": "bare",
+    "object": "ice pop stick",
+    "from": "ice-pop-stick/model.js",
+    "class": "small",
+    "triangles": 116,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          128
+        ]
+      }
+    ],
+    "sizeMm": [
+      113,
+      3,
+      9
+    ],
+    "errors": []
+  },
+  "plastic bottle ring": {
+    "level": "bare",
+    "object": "plastic bottle ring",
+    "from": "plastic-bottle-ring/model.js",
+    "class": "tiny",
+    "triangles": 81,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          128,
+          128
+        ]
+      }
+    ],
+    "sizeMm": [
+      35,
+      13,
+      32
+    ],
+    "errors": []
+  },
+  "rubber band": {
+    "level": "bare",
+    "object": "rubber band",
+    "from": "rubber-band/model.js",
+    "class": "tiny",
+    "triangles": 96,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          128,
+          128
+        ]
+      }
+    ],
+    "sizeMm": [
+      78,
+      4,
+      63
+    ],
+    "errors": []
+  },
+  "can pull-tab": {
+    "level": "bare",
+    "object": "can pull-tab",
+    "from": "can-pull-tab/model.js",
+    "class": "tiny",
+    "triangles": 92,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          128,
+          64
+        ]
+      }
+    ],
+    "sizeMm": [
+      33,
+      4,
+      20
+    ],
+    "errors": []
+  },
+  "bread clip": {
+    "level": "bare",
+    "object": "bread clip",
+    "from": "bread-clip/model.js",
+    "class": "tiny",
+    "triangles": 88,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          128,
+          128
+        ]
+      }
+    ],
+    "sizeMm": [
+      49,
+      4,
+      31
+    ],
+    "errors": []
+  },
+  "paper clip": {
+    "level": "bare",
+    "object": "paper clip",
+    "from": "paper-clip/model.js",
+    "class": "tiny",
+    "triangles": 98,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          128,
+          128
+        ]
+      }
+    ],
+    "sizeMm": [
+      10,
+      4,
+      34
+    ],
+    "errors": []
+  },
+  "sunflower shells": {
+    "level": "bare",
+    "object": "sunflower shells",
+    "from": "sunflower-shells/model.js",
+    "class": "small",
+    "triangles": 272,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      161,
+      17,
+      194
+    ],
+    "errors": []
+  },
+  "jar lid": {
+    "level": "bare",
+    "object": "jar lid",
+    "from": "jar-lid/model.js",
+    "class": "small",
+    "triangles": 270,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      82,
+      13,
+      78
+    ],
+    "errors": []
+  },
+  "twist tie": {
+    "level": "bare",
+    "object": "twist tie",
+    "from": "twist-tie/model.js",
+    "class": "small",
+    "triangles": 187,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          256
+        ]
+      }
+    ],
+    "sizeMm": [
+      85,
+      12,
+      41
+    ],
+    "errors": []
+  },
+  "can lid": {
+    "level": "bare",
+    "object": "can lid",
+    "from": "can-lid/model.js",
+    "class": "small",
+    "triangles": 240,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      74,
+      32,
+      72
+    ],
+    "errors": []
   }
 }

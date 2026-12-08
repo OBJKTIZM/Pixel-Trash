@@ -1,0 +1,7 @@
+I made a faded blue plastic bread clip lying flat on the ground, 49 x 31 x 4 mm. It is a single extruded keyhole tag (wide mouth funnelling to a narrow neck, ending in a round hole) with chamfered corners, one back corner snapped off, and a raised grip ridge behind the hole. One 128 px texture adds sun-faded plastic, pale stress whitening round the hole, scratches and grime in the edges. 88 triangles, one mesh, one material. With more time I would round the corners and hole properly and give the ridge and slot barbs more relief.
+
+- Silhouette: a small flat tag with a notch cut in from one edge that ends in a round hole, like a keyhole or a horseshoe; chamfered corners, one corner broken off.
+- Must show: the slot funnelling into a round hole, the raised grip ridge, the bright blue plastic against the ground.
+- Damage and variants: a snapped back corner, scratches, grime and stress whitening round the hole. I would add a cracked slot arm, and variants in red, white, yellow or green, a rectangular frame-style clip with a printed number, and a squeezed-flat tab version.
+- Hard parts: at 4 mm thick and 88 triangles, a flat piece has little to show; the slot barbs and rounded hole edge had to go, and the planar texture streaks on the side walls.
+- Change: add a round hole with more segments, thin barbs inside the slot, a slight warp so it does not lie perfectly flat, and a darker grip ridge or printed ribs.

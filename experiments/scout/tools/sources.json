@@ -26,5 +26,21 @@
   "backpack":              { "class": "medium" },
   "toaster":               { "class": "small" },
   "table fan":             { "class": "medium" },
-  "gas mask":              { "class": "small" }
+  "gas mask":              { "class": "small" },
+  "can pull-tab":          { "class": "tiny" },
+  "gum wad":               { "class": "tiny" },
+  "cork":                  { "class": "tiny" },
+  "rubber band":           { "class": "tiny" },
+  "paper clip":            { "class": "tiny" },
+  "twist tie":             { "class": "small" },
+  "ice pop stick":         { "class": "small" },
+  "toothpick":             { "class": "small" },
+  "earplug":               { "class": "tiny" },
+  "bread clip":            { "class": "tiny" },
+  "plastic bottle ring":   { "class": "tiny" },
+  "sunflower shells":      { "class": "small" },
+  "dryer sheet":           { "class": "small" },
+  "lint clump":            { "class": "tiny" },
+  "can lid":               { "class": "small" },
+  "jar lid":               { "class": "small" }
 }

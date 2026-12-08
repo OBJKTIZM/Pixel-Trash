@@ -1,0 +1,7 @@
+A gum wad, chewed and stepped on: a flattened, lumpy pink dome about 34 x 26 x 11 mm, with a stretched strand of gum stuck to the ground on one side (52 mm overall). 82 triangles, two meshes, one 128 px texture. The texture is dirty grey-pink mottling, chew creases, grit specks and the faint grooves of a shoe tread pressed across the top. The bottom is left open, since it sits on the ground. With more time I would swap the clean-edged strand for a shape that thins to a thread, and break up the outline with a deeper bite and a pinched fold.
+
+- Silhouette: a low, rounded, irregular pink blob with a flat underside, and one thin tail of gum trailing along the ground.
+- Must show: the pink colour against grey ground; the stretched strand; the creased, grimy top with tread grooves.
+- Damage and variants: given a trodden-flat shape, a shoe-tread imprint, grit and grime, and a pulled strand. Would add a fresh bright wad, a grey old fossilised one, a wad stuck under a bench or shoe sole, one with a half-peeled wrapper, and a blown-bubble remnant.
+- Hard parts: at about 80 triangles a smooth blob goes diamond-shaped, so the outline needed ten segments and a gentle lumpiness; the strand needed to be thick enough to read; a top-down texture stretches on the sides.
+- Change: model a real pinched fold and a bite-mark notch, give the strand more rings so it thins to a thread, and paint a shinier wet-looking spot with lower roughness.

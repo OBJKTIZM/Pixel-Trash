@@ -1,0 +1,9 @@
+A Gem-type paper clip, 34 x 10 mm, lying on the ground, rusted and sprung. One piece of wire with a 3-sided section and smooth normals (98 triangles, one 128 px texture, one draw). Three nested turns, four legs at 3 mm spacing, so the spiral never crosses itself. The outer loop is tipped up off the floor by about 2 mm, as if it had been pried open, while the inner legs lie flat. The texture is zinc-grey steel with orange-brown rust patches that thicken toward the bends and the two free ends, and a scuffed bright streak along the wire.
+
+What I would change with more time: round the turns with more segments, give the wire a slightly kinked leg.
+
+- Silhouette: a long thin rounded-rectangle loop with a second, narrower loop and a short inner loop nested inside it, the two free ends open at one end. It is the classic double-U spiral.
+- Must show: the three nested turns with the gaps between the legs; the outer loop lifted off the ground so it casts a shadow and reads as springy wire; rust at the ends and bends against grey steel.
+- Damage and variants: given a lifted, sprung outer loop and rust. Would add: a big-clip (jumbo) variant, a vinyl-coated colour clip, a straightened clip bent into a hook or into a plain open wire, a heavily rusted one fused to a clump, and a clip still holding a scrap of paper.
+- Hard parts: wire is about 1 mm, so even a 3-sided section is a thin line at arm's length and the 100-triangle cap leaves only about 16 segments for 3 turns; the turns are visibly faceted. Texture detail is stretched along the wire, so rust reads as bands. In the near picture the whole object is only a few pixels.
+- Change: more segments on the turns, a thicker-than-real wire option for legibility, a small kink and a lifted free end for more character, a fingertip's-width scrap of paper or tag as a second object, and rust shapes drawn to follow the section around the wire.

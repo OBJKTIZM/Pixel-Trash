@@ -1,0 +1,8 @@
+A used wine cork, 45 mm long and about 24 mm across, lying on its side a little askew. It is a ten-sided drum of 80 triangles with one 128 px texture. The ends are slightly eased in, one flat end is clean and porous, and the other end is squashed inward and soaked dark wine-red, with the stain wicking up the side in a ragged edge. A faint ink brand band with block marks runs near the clean end. A few vertices on the upper side are nudged so the outline is not a perfect drum, and the bottom stays flat so it rests without rolling. With more time I would add a real chewed chip and a mushroomed head.
+
+Scout sheet
+- Silhouette: a small tan cylinder about twice as long as it is wide, with slightly eased ends, lying on its side.
+- Must show: the pale tan pitted cork colour with dark pores; the wine-red stain on one end and creeping up the side; the porous end face that proves it is a cork and not a dowel.
+- Damage and variants: given a wine-soaked squashed end, a pale ink stamp band, and slightly irregular upper edges. Would add: a chewed or crumbled chip, a mushroomed bottle-top end, a synthetic plastic cork (smooth, cream or grey, ribbed), a champagne cork with a mushroom head and a wire cage, a split-in-two cork, and a cork cut in a slice.
+- Hard parts: at 80 triangles the roundness is carried by ten sides only, so the end faces look like octagon-ish polygons; the pores and brand marks must be drawn at 128 px, so they come out chunky. Getting the winding of the caps right when building by hand took a try.
+- Change: more sides on the cap rim (or a rounded edge ring), a real bite taken out of one end, finer pore texture with a normal or roughness variation, and a champagne-style mushroom variant for a second silhouette.

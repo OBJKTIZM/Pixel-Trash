@@ -1,0 +1,7 @@
+A used wooden toothpick lying on the ground along X, 65 mm long and about 2 mm thick (188 triangles, one 512x128 texture, one material). One end is a clean long taper to a point; the other is chewed: flattened (wider than tall), stained dark brown with tooth marks, and frayed with four thin splinters. It bows slightly upward and sideways, with wobbly 8-sided rings so it is not a perfect lathe. The texture has grain lines, grime blotches, a scorched sharp tip and a faded red dye ring. With more time I would add a split along the shaft and a second, cleaner variant.
+
+- Silhouette: a very thin straight stick, about 30 times longer than its width, with one long needle point and a blunt, slightly ragged other end.
+- Must show: the long taper to a sharp tip; the dark chewed, flattened end with splinters; the pale straw colour against a grimy ground.
+- Damage and variants: gave it a chewed end with fray and a stained, grimy tip. Would add: snapped in half with a jagged break, clean new, double-pointed unused, flag or frilled-cellophane party pick, bamboo skewer, burnt tip.
+- Hard parts: at 2 mm thick the shape is a few pixels wide, so only length, colour and the point survive; the 188-triangle budget is mostly spent on smooth taper rings, so the chew detail relies on the texture and four tiny splinter triangles.
+- Change: add a longitudinal crack and a flatter, more fibrous chewed end; add a few more splinters (cheap); scale-aware texture with stronger contrast so it reads against dirt; make a snapped variant.
