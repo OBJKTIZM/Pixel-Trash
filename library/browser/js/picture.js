@@ -20,13 +20,17 @@ const SURFACE_WORDS = { TexturedWire: 'Textured wire' };   // a surface's name i
 const surfaceWord = name => SURFACE_WORDS[name] || name;
 const SURFACE_NAMES = { Textured: 'Textured', TexturedWire: 'Textured wire: the paint with its triangles', Wire: 'Wire: the gray shape with its triangles', Wireframe: 'Wireframe: its triangles alone, see-through' };
 
-// The icons, all from one isometric cube: the surfaces as a cube with checkered sides; checkered with a
-// diagonal across each face, its triangles; shaded with the diagonals; or its edges with the hidden ones too; the sizes as a corner gauge, three measured arms; the view as
+// The surfaces as one square face, cut corner to corner into its two triangles (the owner's pick of
+// mockups/surface-icons.html, 2026-12-08): a fill is the paint, solid for the model's own and faint for the gray,
+// and the line is the triangles. Textured, a solid square; Textured wire, the solid square parted along its
+// diagonal (two triangles with a gap, no mask); Wire, a faint square with its edges and diagonal; Wireframe, the
+// edges and diagonal alone. The rest from one isometric cube: the sizes as a corner gauge, three measured arms; the view as
 // the cube's three faces, with no edges, filled lightly
 // and the one it shows filled in (none when turned by hand); turning as a small cube on its orbit.
 const CUBE = 'M12 3L19.8 7.5V16.5L12 21L4.2 16.5V7.5Z M4.2 7.5L12 12L19.8 7.5M12 12V21';
-const TRIANGLES = 'M4.2 7.5H19.8M4.2 7.5L12 21M19.8 7.5L12 21';   // a diagonal across each face
-const CHECKERS = ['4.2,7.5 8.1,9.75 8.1,14.25 4.2,12', '8.1,14.25 12,16.5 12,21 8.1,18.75', '15.9,9.75 19.8,7.5 19.8,12 15.9,14.25', '12,16.5 15.9,14.25 15.9,18.75 12,21'];
+const SQUARE = 'M5 5H19V19H5Z';
+const DIAGONAL = 'M5 19L19 5';
+const HALVES = ['5,5 17.87,5 5,17.87', '19,19 6.13,19 19,6.13'];   // the square's two triangles, 1.6 apart
 const CUBE_FACES = {
   Top: '12,3 19.8,7.5 12,12 4.2,7.5',
   Front: '4.2,7.5 12,12 12,21 4.2,16.5',
@@ -35,10 +39,10 @@ const CUBE_FACES = {
 const icon = paths => `<svg viewBox="0 0 24 24" aria-hidden="true">${paths}</svg>`;
 const face = (points, strength) => `<polygon class="fill" points="${points}" fill-opacity="${strength}"/>`;
 const ICONS = {
-  Textured: icon(CHECKERS.map(square => face(square, .9)).join('') + `<path d="${CUBE}"/>`),
-  TexturedWire: icon(CHECKERS.map(square => face(square, .9)).join('') + `<path d="${CUBE}"/><path d="${TRIANGLES}" stroke-opacity=".8"/>`),
-  Wire: icon(face(CUBE_FACES.Top, .55) + face(CUBE_FACES.Front, .35) + face(CUBE_FACES.Side, .2) + `<path d="${CUBE}"/><path d="${TRIANGLES}" stroke-opacity=".8"/>`),
-  Wireframe: icon(`<path d="${CUBE}"/><path d="M12 3V12M4.2 16.5L12 12L19.8 16.5" stroke-dasharray="1.4 1.6" stroke-opacity=".7"/>`),
+  Textured: icon(`<path class="fill" d="${SQUARE}"/>`),
+  TexturedWire: icon(HALVES.map(half => face(half, 1)).join('')),
+  Wire: icon(`<path class="fill" d="${SQUARE}" fill-opacity=".3"/><path d="${SQUARE}"/><path d="${DIAGONAL}"/>`),
+  Wireframe: icon(`<path d="${SQUARE}"/><path d="${DIAGONAL}"/>`),
   Spin: icon(`<g transform="translate(12 9.6) scale(.5) translate(-12 -12)"><path d="${CUBE}" vector-effect="non-scaling-stroke"/></g><path d="M5.2 13.6A8.5 3.6 0 1 0 18.8 13.6M18.8 13.6L18.9 11.2M18.8 13.6L16.6 13"/>`),
   Sizes: icon('<path d="M12 13V4M12 13L4.2 17.5M12 13L19.8 17.5M10.6 4H13.4M3.5 16.3L4.9 18.7M20.5 16.3L19.1 18.7"/>'),
   All: icon([[7.6, 7.4], [16.4, 7.4], [7.6, 16.6], [16.4, 16.6]].map(([x, y]) =>
