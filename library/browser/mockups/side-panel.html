@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phone side panel mock-ups</title>
+<!-- Mock-ups only, not the app: the real app runs in the phone-sized frame below (so phone.css applies), and
+     this page adds a side panel of every group to it from outside: a stylesheet, a few elements and listeners
+     put into the frame, using the app's own code. Nothing in index.html, app.css, phone.css or js/ changes.
+     The question: on a phone, a panel with the computer's big words for the groups, opened by a swipe as in
+     an app, or by a tap. 2026-12-07. Opened on a phone, the frame fills the screen, to feel the swipe. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root { --bg: #fff; --ink: #111; --mute: #5e5e5e; --faint: #8a8a8a; --soft: #f4f4f4; --rule: #d6d6d6; color-scheme: light; }
+:root[data-theme="dark"] { --bg: #0a0a0a; --ink: #f5f5f5; --mute: #999; --faint: #666; --soft: #171717; --rule: #3a3a3a; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 13px/1.45 Inter, system-ui, sans-serif; }
+body { display: flex; flex-direction: column; }
+.bar { flex: none; display: flex; flex-wrap: wrap; gap: 6px 26px; align-items: baseline; padding: 10px 16px 8px; background: var(--soft); }
+.bar b { font-weight: 600; margin-right: 4px; }
+.switch { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.switch span { color: var(--faint); font-size: 12px; }
+.switch button { padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: var(--faint); }
+.switch button:hover { color: var(--mute); }
+.switch button[aria-pressed="true"] { color: var(--ink); }
+.copy { margin-left: auto; }
+.stage { flex: 1; min-height: 0; display: flex; gap: 36px; align-items: center; justify-content: center; padding: 20px; }
+.phone { flex: none; width: 375px; height: 812px; transform-origin: center; }
+.phone iframe { display: block; width: 375px; height: 812px; border: 1px solid var(--rule); border-radius: 28px; background: var(--bg); }
+.note { flex: 0 1 340px; color: var(--mute); font-size: 13px; }
+.note h3 { margin: 0 0 6px; font-size: 15px; font-weight: 600; color: var(--ink); }
+.note h3 + p { margin-top: 0; }
+.note h3:not(:first-child) { margin-top: 18px; }
+.note p { margin: 0 0 10px; }
+.note i { color: var(--ink); font-style: normal; }
+.note .try { color: var(--faint); }
+.options { display: none; }
+@media (max-width: 800px) and (min-width: 601px) { .stage { flex-direction: column; } .note { flex: none; } }
+/* On a phone: the frame is the whole screen; the switches and notes behind a small button */
+@media (max-width: 600px) {
+  .stage { padding: 0; display: block; }
+  .phone, .phone iframe { width: 100vw; height: 100dvh; border: 0; border-radius: 0; transform: none !important; margin: 0 !important; }
+  .bar, .note { display: none; }
+  body.showing-options .bar { display: flex; position: fixed; z-index: 10; left: 0; right: 0; top: 0; padding: calc(12px + env(safe-area-inset-top)) 16px 12px; font-size: 15px; gap: 12px 20px; }
+  body.showing-options .note { display: block; position: fixed; z-index: 10; left: 0; right: 0; bottom: 0; max-height: 45dvh; overflow: auto; padding: 14px 16px calc(60px + env(safe-area-inset-bottom)); background: var(--soft); }
+  .options { display: block; position: fixed; z-index: 11; right: 12px; bottom: calc(18px + env(safe-area-inset-bottom)); border: 0; border-radius: 99px; padding: 6px 12px; font: 500 12px Inter, sans-serif; background: var(--soft); color: var(--mute); opacity: .9; }
+}
+</style>
+</head>
+<body>
+<div class="bar">
+  <b>Phone side panel mock-ups</b>
+  <div class="switch" data-key="open"><span>Opens by</span>
+    <button data-v="left">1 · Swiping right, from the left</button>
+    <button data-v="right">2 · Swiping left, from the right</button>
+    <button data-v="tap">3 · A tap only</button>
+  </div>
+  <div class="switch" data-key="panel"><span>The panel</span>
+    <button data-v="drawer">A · The computer's list, in a drawer</button>
+    <button data-v="push">B · The computer's list, the page pushed aside</button>
+    <button data-v="plain">C · A plain list, the whole screen</button>
+    <button data-v="fade">D · A's list, fading into the gallery</button>
+  </div>
+  <div class="switch" data-key="top"><span>The top</span>
+    <button data-v="rows">Rows to tap, as now</button>
+    <button data-v="word">i · Where you are, the word over the category</button>
+    <button data-v="line">ii · Where you are, one small line</button>
+    <button data-v="search">iii · i, with the search behind an icon · the pick</button>
+  </div>
+  <div class="switch" data-key="theme"><span>By</span><button data-v="light">Day</button><button data-v="dark">Night</button></div>
+  <div class="switch copy"><button id="copy">Copy pick</button></div>
+</div>
+<button class="options" id="options">Options</button>
+<div class="stage">
+  <div class="phone" id="phone"><iframe id="app" title="The library on a phone, with the side panel added"></iframe></div>
+  <div class="note" id="note"></div>
+</div>
+
+<script>
+const START = 'packaging/drinks';
+const pick = { open: 'left', panel: 'drawer', top: 'search', theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light' };
+const OPEN = {
+  left: ['1 · Swiping right, from the left',
+    'The panel comes in from the left, under your finger, as in many apps. <i>Drag right anywhere on the gallery</i>, not only from the edge, and let go past a third of the way (or flick). <i>Drag it back left</i>, or tap the gallery beside it, to close. Tapping the lit group word at the top opens it too.',
+    'On an iPhone, a swipe that starts right at the left edge is Safari\'s own "back", and the page can\'t stop it; Android\'s gesture navigation does the same at both edges. Starting a little in from the edge (the gallery has no sideways swipe of its own) avoids that. The rows at the top keep their own sideways scroll, and an open object\'s picture keeps its turning.'],
+  right: ['2 · Swiping left, from the right',
+    'The same, from the other side: <i>drag left on the gallery</i> and the panel comes in from the right. The edge "back" is on the left, so this clashes with it least, and the place rows at the top still read from the left.',
+    'The words would sit at the right of the screen, away from where the place rows say where you are, and right-handed thumbs reach them well.'],
+  tap: ['3 · A tap only',
+    '<i>Tap the lit group word</i> at the top (<i>Packaging</i>) and the panel slides in from the left. No swipe on the gallery at all, so nothing can catch a scroll or a back gesture by mistake.',
+    'Plain to find once known, but nothing on the word says it opens anything; it might want a small mark beside it.'],
+};
+const PANEL = {
+  drawer: ['A · The computer\'s list, in a drawer',
+    'The very list from the computer, moved into a panel most of the screen wide, over the gallery dimmed: big words that loop, the chosen one on a line high up, all of them showing while you move it.',
+    '<i>Drag or flick the words</i>, and the gallery behind follows to the group on the line, live. Let go and the list closes in on that word and shows its categories under it, with the line beside them; <i>tap a category</i> to go there, and the panel closes. The day/night and picture-size icons are hidden for now, until they have a place.'],
+  push: ['B · The computer\'s list, the page pushed aside',
+    'The same list, but the page itself slides aside to show it underneath, as in a mail app\'s side menu, with an edge of the gallery left in view.',
+    'Nothing is dimmed or covered: the panel reads as a place beside the gallery rather than over it. <i>Tap the edge</i> of the gallery to slide it back.'],
+  plain: ['C · A plain list, the whole screen',
+    'Not the looping list: every group as a big word in an ordinary list that scrolls like any phone page, the one you are in lit. Takes the whole screen.',
+    '<i>Tap a group</i> to unfold its categories under it, <i>tap it again</i> or tap a category to go. Easier to understand at a glance than the loop, but it is a phone list, not the computer\'s.'],
+  fade: ['D · A\'s list, fading into the gallery',
+    'A\'s list, with no hard edge: the panel is the whole screen, solid behind the words on the left and fading to clear on the right, with the pictures behind it blurred. Where there are no words, a little of the gallery shows through.',
+    'Everything works as in A. <i>Tap the faded part</i> on the right, or drag back, to close. On a phone the blur costs a little power while the panel is out; a phone that can\'t blur shows the fade alone.'],
+};
+const TOP = {
+  rows: ['The top: rows to tap, as now',
+    'Every group and the chosen group\'s categories in two rows that swipe sideways, the ones you are in lit and slid to the left. A second way to move about, beside the panel.'],
+  word: ['The top: i · Where you are, the word over the category',
+    'Only the group you are in, as a big word, and the category in view under it. No other words, nothing to swipe: it says where you are, and the panel is where you go. As the gallery scrolls into the next category or group, the new name slides in, from below going down and from above going up.',
+    '<i>Tap it</i> and the panel opens, the one thing it does. The same height as the rows, so the gallery doesn\'t move.'],
+  line: ['The top: ii · Where you are, one small line',
+    'The group and the category on one line, small, the category fainter: the least room taken, about 40 px back for the pictures. The names slide in as in i.',
+    '<i>Tap it</i> and the panel opens. Quieter than the computer\'s big words; the panel is where they live now.'],
+  search: ['The top: iii · i, with the search behind an icon',
+    'The owner\'s pick put together, 2026-12-07: <i>swipe right</i> or <i>tap the word</i> for A\'s drawer, and the top says where you are, the category under the word a little grey and lighter. The search leaves the bottom: a thin magnifier at the top right stands for it.',
+    '<i>Tap the magnifier</i> and the whole top bar turns into the computer\'s search: the faint box sweeps in behind the light word Search, and you type, the results filling the gallery under it. <i>The ✕</i> closes it, as on the computer; so does tapping away while it is empty. The pictures get the bottom line back.'],
+};
+
+const phoneBox = document.getElementById('phone');
+const frame = document.getElementById('app');
+frame.src = `../index.html#${START}`;
+
+// Fit the phone to the window's height
+function fit() {
+  if (innerWidth <= 600) { phoneBox.style.transform = phoneBox.style.margin = ''; return; }
+  const room = document.querySelector('.stage').clientHeight - 40;
+  const scale = Math.max(.5, room / 812);
+  phoneBox.style.transform = room < 812 ? `scale(${scale})` : '';
+  phoneBox.style.margin = room < 812 ? `${(room - 812) / 2}px ${(375 * scale - 375) / 2}px` : '';
+}
+addEventListener('resize', fit);
+fit();
+
+// ---------- What goes into the frame ----------
+const CSS = `
+/* The list's sizes; the line beside the category links and their indent, set on the sidebar in app.css, come along with it */
+.mock-panel { --word-size: 44px; --line-x: calc(var(--edge) + var(--word-size) * .07); --text-x: calc(var(--line-x) + 40px); position: absolute; z-index: 40; top: 0; bottom: 0; width: var(--panel-w); background: var(--bg); visibility: hidden;
+  padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
+.mock-open .mock-panel, .mock-moving .mock-panel { visibility: visible; }
+.mock-scrim { position: absolute; z-index: 39; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+.mock-open .mock-scrim { pointer-events: auto; }
+.mock-side-left .mock-panel { left: 0; transform: translateX(calc((var(--p, 0) - 1) * 100%)); }
+.mock-side-right .mock-panel { right: 0; transform: translateX(calc((1 - var(--p, 0)) * 100%)); }
+.mock-easing .mock-panel, .mock-easing .mock-scrim, .mock-easing .app { transition: transform .32s cubic-bezier(.2,.8,.2,1), opacity .32s; }
+
+/* A: over the gallery, dimmed */
+.mock-drawer { --panel-w: 84%; }
+.mock-drawer .mock-panel { box-shadow: 0 0 40px rgba(0,0,0,calc(var(--p, 0) * .18)); }
+.mock-drawer .mock-scrim { opacity: calc(var(--p, 0) * .38); }
+/* B: the page slides aside, the panel underneath. Clipped, or the object's panel, waiting off its right edge, would come along over the list */
+.mock-push { --panel-w: 80%; }
+.mock-push .mock-panel { z-index: 0; transform: none; }
+.mock-push .app { position: relative; z-index: 1; overflow: clip; background: var(--bg); box-shadow: 0 0 30px rgba(0,0,0,calc(var(--p, 0) * .2)); }
+.mock-push.mock-side-left .app { transform: translateX(calc(var(--p, 0) * var(--panel-w))); }
+.mock-push.mock-side-right .app { transform: translateX(calc(var(--p, 0) * var(--panel-w) * -1)); }
+.mock-push .mock-scrim { z-index: 2; background: none; }
+.mock-push.mock-side-left .mock-scrim { left: var(--panel-w); }
+.mock-push.mock-side-right .mock-scrim { right: var(--panel-w); }
+/* D: as A, but the whole screen wide, solid behind the words and fading into the blurred gallery on the right */
+.mock-fade { --panel-w: 100%; }
+.mock-fade .mock-panel { background: none; }
+.mock-fade .mock-panel::before { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--bg) 96%, transparent) 0%, color-mix(in srgb, var(--bg) 92%, transparent) 66%, color-mix(in srgb, var(--bg) 55%, transparent) 86%, transparent 100%);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  -webkit-mask-image: linear-gradient(90deg, #000 74%, transparent 100%); mask-image: linear-gradient(90deg, #000 74%, transparent 100%); }
+.mock-fade .mock-reel { right: 22%; }
+.mock-fade .mock-scrim { opacity: calc(var(--p, 0) * .1); }
+/* The top as where you are only (i, ii): the rows give way to the names, which open the panel */
+.mock-here { display: none; position: relative; overflow: hidden; padding: 0 var(--edge); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.mock-here span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink); }
+.mock-top-word .mock-here, .mock-top-line .mock-here { display: block; }
+.mock-top-word :is(.phone-groups, .phone-categories), .mock-top-line :is(.phone-groups, .phone-categories) { display: none; }
+.mock-top-word .mock-here-group { font: 700 28px/1.05 var(--head); letter-spacing: -.04em; padding-bottom: 8px; }
+/* The category under the word: a little grey and lighter, so the word leads (the owner, 2026-12-07) */
+.mock-top-word .mock-here-category { font: 400 15px/1.3 Inter, sans-serif; color: var(--mute); }
+.mock-top-line .mock-here { display: flex; align-items: baseline; gap: 10px; }
+.mock-top-line .mock-here span { flex: none; }
+.mock-top-line .mock-here-group { font: 700 19px/1.2 var(--head); letter-spacing: -.03em; }
+.mock-top-line .mock-here-category { flex: 0 1 auto !important; font: 500 15px/1.2 Inter, sans-serif; color: var(--mute); }
+.mock-top-line .phone-place { padding: 12px 0 10px; }
+/* iii: i, with the search moved from the bottom to the top, behind a thin magnifier at the right. The
+   magnifier turns the whole top bar into the computer's search (its faint box, light word and ✕). */
+.mock-search-icon { display: none; position: absolute; top: 8px; right: 6px; width: 44px; height: 44px; place-items: center; border: 0; background: none; padding: 0; cursor: pointer; color: var(--mute); }
+.mock-search-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; }
+.mock-top-search .phone-place { position: relative; }
+.mock-top-search .mock-search-icon { display: grid; }
+.mock-top-search .mock-here { padding-right: 56px; }
+.mock-top-search .sidebar { display: none; position: absolute; z-index: 20; top: 0; left: 0; right: 0; height: var(--place-h, 84px); margin: 0; background: var(--bg); }
+.mock-top-search.mock-search-open .sidebar { display: block; }
+.mock-top-search .sidebar { overflow: hidden; }
+/* The search sits on the group word's line, its faint box around it, so the word turns into Search in place */
+.mock-top-search .search { position: absolute; top: 0; left: 0; right: 0; height: 60px; padding: 0 56px 0 var(--edge); }
+.mock-top-search .search::before { top: 6px; bottom: 6px; right: 6px; }
+/* The ✕ takes the magnifier's exact place and size, so one gives way to the other without a jump */
+.mock-top-search .search-clear { position: absolute; top: 8px; right: 6px; width: 44px; height: 44px; margin: 0; display: grid; place-items: center; color: var(--mute); }
+.mock-top-search .search-clear svg { width: 22px; height: 22px; stroke-width: 1.2; }
+.mock-top-search.mock-search-open .search-clear[hidden] { visibility: visible; opacity: 1; pointer-events: auto; }   /* the ✕ always, to close */
+.mock-top-search.mock-search-open .search-clear { animation: mock-turn .2s cubic-bezier(.2,.8,.2,1); }
+@keyframes mock-turn { from { opacity: 0; transform: rotate(-45deg) scale(.8); } }
+.mock-top-search .app.searching .phone-place { display: block; visibility: hidden; }   /* keeps its room under the search */
+.mock-top-search .app.searching .matches { display: none; }   /* the computer's matches by name: on a phone the found pictures are enough */
+/* C: the whole screen */
+.mock-plain { --panel-w: 100%; }
+
+/* The computer's list, in the panel (A, B) */
+.mock-reel { position: absolute; inset: 0; }
+.mock-panel .group-list { display: block !important; visibility: visible !important; }
+.mock-panel .category-links { display: block !important; visibility: visible !important; }
+/* The page settings (day/night, picture size) hidden in every panel for now, until they have a place (the owner, 2026-12-07) */
+.mock-panel .page-settings { display: none !important; }
+.mock-plain .mock-reel { display: none; }
+
+/* The plain list (C) */
+.mock-words { display: none; position: absolute; inset: 0; overflow-y: auto; scrollbar-width: none; overscroll-behavior: contain; padding: calc(70px + env(safe-area-inset-top)) 0 90px; }
+.mock-plain .mock-words { display: block; }
+.mock-words > button { display: block; width: 100%; border: 0; background: none; padding: 4px var(--edge); text-align: left; cursor: pointer;
+  font: 700 40px/1.08 var(--head); letter-spacing: -.04em; color: var(--faint); opacity: .5; transition: color .2s, opacity .2s; }
+.mock-words > button.on { color: var(--ink); opacity: 1; }
+.mock-unfold { display: flex; flex-direction: column; align-items: flex-start; padding: 6px 0 14px; margin-left: calc(var(--edge) + 3px); border-left: 1px solid var(--rule); }
+.mock-unfold button { border: 0; background: none; padding: 6px 0 6px 20px; cursor: pointer; font: 500 18px/1.3 Inter, sans-serif; color: var(--mute); }
+.mock-unfold button.on { color: var(--ink); }
+.mock-plain-foot { display: none; position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 10px calc(14px + env(safe-area-inset-bottom)) var(--edge); background: linear-gradient(transparent, var(--bg) 40%);
+  justify-content: space-between; align-items: center; }
+.mock-plain .mock-plain-foot { display: flex; }
+.mock-plain .mock-plain-foot .page-settings { position: static; margin-left: -6px; }
+.mock-close { border: 0; background: none; cursor: pointer; padding: 6px; color: var(--mute); }
+.mock-close svg { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; }
+
+/* While a finger drags the panel, nothing under it gets picked or dragged */
+.mock-moving, .mock-moving * { user-select: none !important; -webkit-user-select: none !important; }
+.gallery { touch-action: pan-y; }
+.gallery img { -webkit-user-drag: none; }
+`;
+
+const CROSS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg>';
+
+// The app's own code, reached from inside the frame: the same modules the page runs.
+const BRIDGE = `
+import { groups } from './js/catalog.js';
+import { state, list, el } from './js/state.js';
+import { goToGroup, relayoutList, startAwake } from './js/group-list.js';
+import { renderGallery, cancelRender } from './js/gallery.js';
+import { closeObject } from './js/object.js';
+window.mockNav = {
+  groups, state, list, el, relayoutList, startAwake,
+  go(group, category) {
+    if (state.search) return;
+    if (state.object) closeObject(true);
+    state.group = group;
+    state.category = category || null;
+    goToGroup(group, true);
+    cancelRender();
+    renderGallery();
+  },
+};
+dispatchEvent(new Event('mocknav'));
+`;
+
+let nav = null, d = null, w = null, root = null, panel = null, unfolded = null;
+let p = 0;   // 0 shut, 1 open
+
+frame.addEventListener('load', () => {
+  d = frame.contentDocument;
+  w = frame.contentWindow;
+  root = d.documentElement;
+  const style = d.createElement('style');
+  style.textContent = CSS;
+  d.head.append(style);
+  w.addEventListener('mocknav', () => { nav = w.mockNav; build(); apply(); }, { once: true });
+  const s = d.createElement('script');
+  s.type = 'module';
+  s.textContent = BRIDGE;
+  d.body.append(s);
+});
+
+const make = (tag, cls, html = '') => { const e = d.createElement(tag); e.className = cls; e.innerHTML = html; return e; };
+const group = id => nav.groups.find(g => g.id === id);
+const width = () => (pick.panel === 'fade' ? w.innerWidth * .8 : panel.getBoundingClientRect().width) || w.innerWidth * .84;
+const side = () => pick.open === 'right' ? 1 : -1;   // the side the panel lives on: -1 left, 1 right
+
+function build() {
+  // The panel: the computer's list moved in (A, B), or a plain list (C); and a dim layer over the page
+  panel = make('nav', 'mock-panel', `<div class="mock-reel"></div><div class="mock-words"></div><div class="mock-plain-foot"><span class="mock-settings-slot"></span><button class="mock-close" aria-label="Close">${CROSS}</button></div>`);
+  panel.setAttribute('aria-label', 'Every group');
+  d.body.append(panel, make('div', 'mock-scrim'));
+  panel.querySelector('.mock-reel').append(nav.el.groupList, nav.el.categoryLinks);
+  // The top as where you are only (i, ii): two names, kept in step with the gallery
+  const here = make('div', 'mock-here', '<span class="mock-here-group"></span><span class="mock-here-category"></span>');
+  here.setAttribute('aria-label', 'Where you are: open every group');
+  d.querySelector('.phone-place').append(here);
+  // iii: the magnifier, and closing the search bar again
+  const icon = make('button', 'mock-search-icon', '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20.5 20.5"/></svg>');
+  icon.setAttribute('aria-label', 'Search');
+  d.querySelector('.phone-place').append(icon);
+  const input = nav.el.searchInput;
+  input.addEventListener('blur', () => setTimeout(() => { if (!input.value && d.activeElement !== input) closeSearchBar(); }, 150));
+  w.requestAnimationFrame(follow);
+
+  // Taps: the lit word at the top opens it; the dim layer, a category, or the cross closes it
+  d.addEventListener('click', e => {
+    if (swiped) { e.preventDefault(); e.stopPropagation(); swiped = false; return; }
+    const t = e.target;
+    if (t.closest('.mock-search-icon')) { e.stopPropagation(); return openSearchBar(); }
+    if (t.closest('.search-clear') && root.classList.contains('mock-search-open')) {
+      // The ✕ closes the search, as on the computer: the app clears the query, then the bar gives the place back
+      if (!nav.el.searchInput.value) e.stopPropagation();
+      setTimeout(() => { nav.el.searchInput.blur(); closeSearchBar(); }, 0);
+      return;
+    }
+    if (t.closest('.phone-groups button.on, .mock-here')) { e.preventDefault(); e.stopPropagation(); return setOpen(1); }
+    if (t.closest('.mock-scrim, .mock-close') || t === panel) return setOpen(0);   // D: the faded part beside the list
+    if (t.closest('.category-links button')) return setTimeout(() => setOpen(0), 120);   // the app glides there; the panel steps aside
+    const word = t.closest('.mock-words > button');
+    if (word) {
+      if (unfolded === word.dataset.group) { nav.go(group(unfolded)); return setOpen(0); }
+      unfolded = word.dataset.group;
+      return fillPlain();
+    }
+    const cat = t.closest('.mock-unfold button');
+    if (cat) { const g = group(cat.dataset.group); nav.go(g, g.categories.find(c => c.id === cat.dataset.category)); setOpen(0); }
+  }, true);
+  d.addEventListener('keydown', e => { if (e.key === 'Escape' && p) setOpen(0); });
+
+  // Swipes
+  d.addEventListener('pointerdown', down, true);
+  d.addEventListener('pointermove', move, true);
+  d.addEventListener('pointerup', up, true);
+  d.addEventListener('pointercancel', up, true);
+}
+
+// ---------- Opening and closing ----------
+function show(value) {
+  p = Math.max(0, Math.min(1, value));
+  root.style.setProperty('--p', p.toFixed(4));
+}
+
+function setOpen(open) {
+  const was = root.classList.contains('mock-open');
+  root.classList.add('mock-easing');
+  if (open) {
+    root.classList.add('mock-open');
+    if (!was) prepare();
+  }
+  show(open ? 1 : 0);
+  clearTimeout(setOpen.timer);
+  setOpen.timer = setTimeout(() => {
+    root.classList.remove('mock-easing');
+    if (!open) root.classList.remove('mock-open');
+  }, 340);
+}
+
+// Before the panel shows: the list measured in its new place with every word showing, or the plain list filled
+function prepare() {
+  if (pick.panel === 'plain') {
+    unfolded = nav.state.group?.id;
+    fillPlain();
+    const on = panel.querySelector('.mock-words > button.on');
+    panel.querySelector('.mock-words').scrollTop = on ? on.offsetTop - 90 : 0;
+  } else {
+    nav.relayoutList();
+    nav.startAwake();
+  }
+}
+
+function fillPlain() {
+  const now = nav.state.group?.id, cat = nav.state.category?.id;
+  panel.querySelector('.mock-words').innerHTML = nav.groups.map(g => `<button data-group="${g.id}" class="${g.id === unfolded ? 'on' : ''}">${g.name}</button>`
+    + (g.id === unfolded ? `<div class="mock-unfold">${g.categories.map(c => `<button data-group="${g.id}" data-category="${c.id}" class="${g.id === now && c.id === cat ? 'on' : ''}">${c.name}</button>`).join('')}</div>` : '')).join('');
+}
+
+// ---------- The search at the top (iii) ----------
+function openSearchBar() {
+  const place = d.querySelector('.phone-place');
+  root.style.setProperty('--place-h', place.offsetHeight + 'px');
+  root.classList.add('mock-search-open');
+  // The app fits the query to its box, and measured none while the bar was hidden (it shrank the word Search
+  // to its smallest): back to the full size, the same as a typed query's
+  if (!nav.el.searchInput.value) nav.el.searchInput.style.fontSize = '';
+  nav.el.searchInput.focus();   // in the tap itself, so a phone raises its keyboard
+}
+function closeSearchBar() {
+  root.classList.remove('mock-search-open');
+}
+
+// ---------- Where you are, at the top (i, ii) ----------
+// A new name slides in from below as the gallery goes down, from above as it goes up.
+let shownGroup = null, shownCategory = null;
+function follow() {
+  w.requestAnimationFrame(follow);
+  const g = nav.state.group, c = nav.state.category;
+  if (!g) return;
+  const groupEl = d.querySelector('.mock-here-group'), categoryEl = d.querySelector('.mock-here-category');
+  const order = (list, item) => list.indexOf(item);
+  if (g !== shownGroup) {
+    const down = !shownGroup || order(nav.groups, g) > order(nav.groups, shownGroup) || (order(nav.groups, shownGroup) === nav.groups.length - 1 && order(nav.groups, g) === 0);
+    slideIn(groupEl, g.name, shownGroup && down);
+    shownGroup = g;
+    shownCategory = null;
+  }
+  const category = c || g.categories[0];
+  if (category !== shownCategory) {
+    const down = !shownCategory || order(g.categories, category) > order(g.categories, shownCategory);
+    slideIn(categoryEl, category.name, shownCategory ? down : null);
+    shownCategory = category;
+  }
+}
+function slideIn(el, text, down) {
+  el.textContent = text;
+  if (down == null) return;   // the first name, as the page opens, just shows
+  el.animate([{ opacity: 0, transform: `translateY(${down ? 10 : -10}px)` }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.2,.8,.2,1)' });
+}
+
+// ---------- The swipe ----------
+// A drag that goes sideways more than down follows the finger; one that goes down is left to the scroll.
+let drag = null, swiped = false;
+
+function down(e) {
+  if (e.button || !nav) return;
+  const t = e.target;
+  const isOpen = root.classList.contains('mock-open');
+  if (!isOpen) {
+    if (pick.open === 'tap') return;
+    if (!t.closest('.gallery') || t.closest('.peek, .full-page, input, button[data-category]')) return;
+    if (nav.state.search) return;
+  } else if (!t.closest('.mock-panel, .mock-scrim')) return;
+  drag = { x: e.clientX, y: e.clientY, from: p, sideways: false, trail: [[e.timeStamp, e.clientX]], listAt: nav.list.position, id: e.pointerId };
+}
+
+function move(e) {
+  if (!drag || e.pointerId !== drag.id) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (!drag.sideways) {
+    if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) { drag = null; return; }   // a scroll, or the list being turned
+    if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+    // Opening goes away from the panel's side, closing towards it
+    const opening = !root.classList.contains('mock-open');
+    if (opening ? Math.sign(dx) !== -side() : Math.sign(dx) !== side()) { drag = null; return; }
+    drag.sideways = true;
+    swiped = true;
+    root.classList.remove('mock-easing');
+    root.classList.add('mock-moving');
+    if (opening) { root.classList.add('mock-open'); prepare(); }
+    // If the finger started on the list, the list lets go of it and stays where it was
+    if (nav.list.dragging) {
+      nav.list.dragging = false;
+      nav.el.groupList.classList.remove('dragging');
+      nav.list.position = nav.list.target = drag.listAt;
+    }
+  }
+  drag.trail.push([e.timeStamp, e.clientX]);
+  if (drag.trail.length > 6) drag.trail.shift();
+  show(drag.from + dx * -side() / width());
+}
+
+function up(e) {
+  if (!drag || e.pointerId !== drag.id) return;
+  const was = drag;
+  drag = null;
+  if (!was.sideways) return;
+  root.classList.remove('mock-moving');
+  const [t0, x0] = was.trail[0], [t1, x1] = was.trail[was.trail.length - 1];
+  const speed = e.timeStamp - t1 > 80 ? 0 : (x1 - x0) / Math.max(8, t1 - t0) * -side();   // px per ms, towards open
+  setOpen(Math.abs(speed) > .4 ? speed > 0 : p > (was.from ? .66 : .34));
+  setTimeout(() => { swiped = false; }, 0);   // the click that ends a swipe is ignored, then taps work again
+}
+
+function apply() {
+  if (!d || !nav) return;
+  root.dataset.theme = pick.theme;
+  root.classList.remove('mock-open', 'mock-easing', 'mock-moving');
+  show(0);
+  for (const v of ['rows', 'word', 'line', 'search']) root.classList.toggle(`mock-top-${v}`, pick.top === v || (v === 'word' && pick.top === 'search'));
+  root.classList.remove('mock-search-open');
+  for (const v of ['drawer', 'push', 'plain', 'fade']) root.classList.toggle(`mock-${v}`, pick.panel === v);
+  root.classList.toggle('mock-side-left', pick.open !== 'right');
+  root.classList.toggle('mock-side-right', pick.open === 'right');
+  // The page settings: at the list's foot (A, B) or beside the cross (C)
+  if (pick.panel === 'plain') panel.querySelector('.mock-settings-slot').append(nav.el.pageSettings);
+  else panel.querySelector('.mock-reel').append(nav.el.pageSettings);
+}
+
+// ---------- The switches ----------
+function mark() {
+  document.documentElement.dataset.theme = pick.theme;
+  document.querySelectorAll('.switch[data-key]').forEach(sw => sw.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === pick[sw.dataset.key])));
+  const part = ([title, ...lines]) => `<h3>${title}</h3>` + lines.map((line, i) => `<p class="${i === lines.length - 1 && i ? 'try' : ''}">${line}</p>`).join('');
+  document.getElementById('note').innerHTML = part(TOP[pick.top]) + part(OPEN[pick.open]) + part(PANEL[pick.panel])
+    + '<p class="try">Built for real, the phone\'s own back would close the panel too.</p>';
+}
+document.querySelector('.bar').addEventListener('click', e => {
+  const b = e.target.closest('.switch[data-key] button');
+  if (b) {
+    pick[b.closest('.switch').dataset.key] = b.dataset.v;
+    mark();
+    apply();
+    return;
+  }
+  if (e.target.closest('#copy')) {
+    const text = `Phone side panel mock-ups, pick: ${OPEN[pick.open][0]}, ${PANEL[pick.panel][0]}, ${TOP[pick.top][0]}.`;
+    navigator.clipboard?.writeText(text).then(() => { document.getElementById('note').insertAdjacentHTML('beforeend', `<p>Copied: ${text}</p>`); }, () => {});
+  }
+});
+document.getElementById('options').addEventListener('click', () => document.body.classList.toggle('showing-options'));
+mark();
+</script>
+</body>
+</html>
