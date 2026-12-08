@@ -2,7 +2,7 @@
 # so both projects go into it:
 #   /           the Field Guide (redirects to site/): its site/, assets/ and data/
 #   /library/   the library browser, with the probes' models beside it under library/probes/, and the
-#               spec-weight experiment's models under library/experiments/spec-weight/
+#               spec-weight and scout experiments' models under library/experiments/
 # Only the files the pages load go online.
 name: Pixel Trash on GitHub Pages
 
@@ -19,6 +19,10 @@ on:
       - "experiments/spec-weight/sheets/ratings.json"
       - "experiments/spec-weight/bare/**"
       - "experiments/spec-weight/models/card/**"
+      - "experiments/scout/results/**"
+      - "experiments/scout/picks.json"
+      - "experiments/scout/*/model.js"
+      - "experiments/scout/*/notes.md"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -79,6 +83,22 @@ jobs:
           cd experiments/spec-weight
           dest=../../_site/library/experiments/spec-weight
           for file in results/*.json sheets/ratings.json bare/*/model.js bare/*/notes.md models/card/*.glb; do
+            mkdir -p "$dest/$(dirname "$file")"
+            cp "$file" "$dest/$file"
+          done
+          du -sh "$dest"
+      - name: Gather the scout experiment's models
+        run: |
+          # Published 2026-12-07 on the owner's go-ahead. What the browser reads (js/experiments.js): the numbers,
+          # the owner's picks (shown in the library's own categories), and each model's code and notes, built in
+          # the page. Its tools, GLBs, pictures and reference photos stay local.
+          cd experiments/scout
+          dest=../../_site/library/experiments/scout
+          mkdir -p "$dest/results"
+          cp results/scout.json "$dest/results/"
+          cp picks.json "$dest/"
+          for file in */model.js */notes.md; do
+            [ "${file%%/*}" = tools ] && continue
             mkdir -p "$dest/$(dirname "$file")"
             cp "$file" "$dest/$file"
           done
