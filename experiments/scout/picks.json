@@ -1,5 +1,5 @@
 {
-  "about": "The owner's picks (2026-12-07): the scout model each object of the library's Litter group shows in the browser, by the object's name in library/docs/objects.md. Takes the owner hasn't commented on are the latest.",
+  "about": "The owner's picks: the scout model each object of the library's Litter (2026-12-07) and Food (2026-12-08) categories shows in the browser, by the object's name in library/docs/objects.md. Takes the owner hasn't commented on are the latest.",
   "picks": {
     "can pull-tab": "can pull-tab",
     "gum wad": "gum wad take 4",
@@ -15,6 +15,24 @@
     "dryer sheet": "dryer sheet",
     "lint clump": "lint clump",
     "can lid": "can lid",
-    "jar lid": "jar lid"
+    "jar lid": "jar lid",
+    "candy wrapper": "candy wrapper",
+    "egg carton": "egg carton take 2",
+    "food can": "food can",
+    "sardine tin": "sardine tin",
+    "cereal box": "cereal box",
+    "jam jar": "jam jar",
+    "yogurt cup": "yogurt cup",
+    "takeout carton": "takeout carton",
+    "burger clamshell": "burger clamshell",
+    "squeeze bottle": "squeeze bottle",
+    "ice cream tub": "ice cream tub",
+    "bread bag": "bread bag",
+    "flour sack": "flour sack take 2",
+    "instant noodle cup": "instant noodle cup",
+    "mason jar": "mason jar take 2",
+    "spice jar": "spice jar",
+    "bakery box": "bakery box",
+    "meat tray": "meat tray"
   }
 }
