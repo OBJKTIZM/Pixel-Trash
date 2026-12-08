@@ -16,7 +16,8 @@
 // place. The phone's back, a tap on the dimmed gallery, or a swipe left closes it.
 //
 // An open object's peek, on a phone, is the whole screen and has no full page (phone.css; full-page.js asks
-// `phone` before opening one). If the window narrows to a phone while the full page is open, it closes.
+// `phone` before opening one). If the window narrows to a phone while the full page is open, it closes. It
+// scrolls as one page, the picture shrinking as the tabs rise, and a swipe down closes it (at the end).
 import { groups } from './catalog.js';
 import { state, list, el, phone } from './state.js';
 import { relayoutList, startAwake } from './group-list.js';
@@ -324,5 +325,135 @@ document.addEventListener('click', e => {
   e.stopPropagation();
   swiped = false;
 }, true);
+
+
+// ---- The peek, open
+// The owner's pick of mockups/peek-phone.html (2026-12-07): A, a quarter, resting where left, rising from
+// the bottom. The peek scrolls as one page (phone.css). As the tabs rise, the picture shrinks from the
+// bottom, down to a quarter of the screen, the whole model staying in sight, smaller; the info and the tools
+// at its foot rise with it. Only the picture's clip and the transforms of the model and the tools change as
+// it scrolls, so nothing is laid out again: the model is scaled, not drawn again at a new size. The sliders
+// icon goes to the tools and back. A swipe down on the name, or under the picture while it is whole, closes it.
+
+const peek = el.peek;
+const LEAST = .25;   // the picture at its smallest, of the screen's height
+let pictureHeight = 0, least = 0;
+
+// The picture's full height and its least, worked out when an object opens or the screen changes size, and
+// set on the peek alone
+function fitPeek() {
+  if (!phone.matches) {
+    for (const name of ['--picture-height', '--least', '--peek-height']) peek.style.removeProperty(name);
+    shrink(0);
+    return;
+  }
+  const height = innerHeight;
+  const top = peek.querySelector('.peek-top')?.offsetHeight || 60;
+  pictureHeight = Math.round((height - top) * .6);
+  least = Math.round(height * LEAST);
+  peek.style.setProperty('--picture-height', pictureHeight + 'px');
+  peek.style.setProperty('--least', least + 'px');
+  peek.style.setProperty('--peek-height', height + 'px');
+  shrink(peek.scrollTop);
+}
+
+// How far the picture is cut from the bottom, for how far the peek has scrolled
+function shrink(scrolled) {
+  const picture = peek.querySelector('.peek-picture');
+  if (!picture) return;
+  const canvas = picture.querySelector('.viewer-canvas');
+  const foot = picture.querySelectorAll('.picture-tools.at-bottom-right, .picture-info');
+  const column = picture.querySelector('.picture-tools.at-top-right');
+  const cut = phone.matches ? Math.max(0, Math.min(pictureHeight - least, scrolled)) : 0;
+  const seen = pictureHeight - cut;
+  picture.style.clipPath = cut ? `inset(0 0 ${cut}px 0 round 14px)` : '';
+  if (canvas) canvas.style.transform = cut ? `translate3d(0, ${(-cut / 2).toFixed(1)}px, 0) scale(${(seen / pictureHeight).toFixed(4)})` : '';
+  foot.forEach(each => { each.style.transform = cut ? `translate3d(0, ${-cut}px, 0)` : ''; });
+  // The column of tools at the top right fades as the foot's tools come up to it
+  if (column) column.style.opacity = cut ? Math.max(0, Math.min(1, (seen - 215) / 30)).toFixed(3) : '';
+  if (picture.classList.contains('shrunk') !== cut > 1) picture.classList.toggle('shrunk', cut > 1);
+  if (phone.matches) markSliders(picture, cut > (pictureHeight - least) / 2);
+}
+
+function markSliders(picture, atTools) {
+  const sliders = picture.querySelector('[data-lower-tools]');
+  if (!sliders || sliders.classList.contains('on') === atTools) return;
+  sliders.classList.toggle('on', atTools);
+  sliders.setAttribute('aria-pressed', atTools);
+  sliders.title = atTools ? 'Back to the picture' : 'Versions, shape, texture and export';
+}
+
+peek.addEventListener('scroll', () => shrink(peek.scrollTop), { passive: true });
+peek.addEventListener('click', () => { if (phone.matches) requestAnimationFrame(() => shrink(peek.scrollTop)); });   // a tab picked marks the sliders afresh (js/object.js)
+new MutationObserver(() => { if (phone.matches) fitPeek(); }).observe(peek, { childList: true });   // each object draws the peek afresh
+addEventListener('resize', () => { if (phone.matches && state.object) fitPeek(); });
+phone.addEventListener('change', fitPeek);
+
+// The sliders icon: to the tools, or back to the whole picture (on a computer it folds the area away; js/object.js)
+document.addEventListener('lower-tools', () => {
+  if (!phone.matches || !state.object) return;
+  const tools = pictureHeight - least;
+  peek.scrollTo({ top: peek.scrollTop < tools / 2 ? tools : 0, behavior: 'smooth' });
+});
+
+
+// ---- Swipe down to close
+// On the name at any time, or anywhere but the picture (where a drag turns the model) while the peek is at
+// its top, as an iPhone closes a sheet. A drag that starts downward is the swipe's from its first move, so the
+// page never starts to scroll or bounce. The peek follows the finger, the gallery showing behind; let go past
+// a quarter of the way, or flick, and it closes through its own ✕ (so the history agrees), else it springs back.
+
+let pull = null;
+
+peek.addEventListener('touchstart', e => {
+  pull = null;
+  if (!phone.matches || e.touches.length !== 1 || !state.object || e.target.closest('.peek-picture')) return;
+  const onName = !!e.target.closest('.peek-top');
+  if (!onName && peek.scrollTop > 1) return;
+  const touch = e.touches[0];
+  pull = { x: touch.clientX, y: touch.clientY, taken: false, dy: 0, trail: [[e.timeStamp, touch.clientY]] };
+}, { passive: true });
+
+peek.addEventListener('touchmove', e => {
+  if (!pull) return;
+  const touch = e.touches[0];
+  const dx = touch.clientX - pull.x, dy = touch.clientY - pull.y;
+  if (!pull.taken) {
+    if (dy < -4 || (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy))) { pull = null; return; }   // a scroll up, or sideways
+    if (e.cancelable) e.preventDefault();
+    if (dy < 6) return;
+    pull.taken = true;
+    peek.style.transition = 'none';
+  }
+  if (e.cancelable) e.preventDefault();
+  pull.dy = Math.max(0, dy);
+  pull.trail.push([e.timeStamp, touch.clientY]);
+  if (pull.trail.length > 6) pull.trail.shift();
+  peek.style.transform = `translate3d(0, ${pull.dy.toFixed(1)}px, 0)`;
+}, { passive: false });
+
+function letGoOfPeek(e) {
+  if (!pull) return;
+  const was = pull;
+  pull = null;
+  if (!was.taken) return;
+  const [firstTime, firstY] = was.trail[0], [lastTime, lastY] = was.trail[was.trail.length - 1];
+  const speed = e.timeStamp - lastTime > 80 ? 0 : (lastY - firstY) / Math.max(8, lastTime - firstTime);   // px per ms, downward
+  const close = speed > .5 || (speed > -.2 && was.dy > innerHeight * .25);
+  peek.style.transition = 'transform .28s cubic-bezier(.2,.8,.2,1)';
+  if (!close) {
+    peek.style.transform = '';
+    setTimeout(() => { peek.style.transition = ''; }, 300);
+    return;
+  }
+  peek.style.transform = 'translate3d(0, 100%, 0)';
+  setTimeout(() => {
+    peek.style.transition = 'none';   // already off the screen: it closes without sliding again
+    peek.querySelector('[data-close]')?.click();
+    requestAnimationFrame(() => requestAnimationFrame(() => { peek.style.transform = peek.style.transition = ''; }));
+  }, 280);
+}
+peek.addEventListener('touchend', letGoOfPeek);
+peek.addEventListener('touchcancel', letGoOfPeek);
 
 fitToWidth(true);

@@ -12,7 +12,7 @@
    Built in steps, each one usable on a real phone before the next (backlog, phase 3):
      1. the frame: the gallery the full width                                    (done)
      2. the groups: where you are at the top, the panel of every group           (done)
-     3. the peek: the whole screen, no full page                                 (begun)
+     3. the peek: the whole screen, one scroll, a swipe down closes it           (done)
      4. the full page on a phone                                                 (set aside)
      5. what hover does on a computer, done by touch
 
@@ -291,15 +291,90 @@ body.panel-moving {
    An open object is the whole screen: the place, the search and the gallery all give way to it (the owner,
    2026-12-07). Its top row is the name, and the ✕ that closes it, at the right where the plus is on a
    computer. No full page on a phone: the plus is gone, and the name no longer opens it (full-page.js won't
-   either), since the tools it holds are under the picture. Step 3 may yet make it a panel that rises from
-   the bottom. */
+   either), since the tools it holds are under the picture.
+
+   It scrolls as one page (the owner's pick of mockups/peek-phone.html, 2026-12-07: A, a quarter, resting
+   where left, rising from the bottom). The top row stays; the picture stays under it and shrinks as the
+   tabs rise, the model shrinking with it, down to a quarter of the screen; then the tab names stick under
+   it and the rest scrolls under them. js/phone.js sets the sizes on the peek (--picture-height, --least,
+   --peek-height) and, as it scrolls, the picture's clip and the model's scale. A swipe down closes it. */
 
 .peek {
+  --peek-top: calc(var(--top-row) + 4px + env(safe-area-inset-top));   /* the top row, the notch's room in it */
   position: fixed;   /* over the whole screen, the place and the search too, not only the gallery */
   inset: 0;
   z-index: 25;
   width: 100%;   /* not --peek-width: a width dragged on a computer is kept, and set on the page by the script */
-  padding: env(safe-area-inset-top) var(--gutter) calc(var(--split) + env(safe-area-inset-bottom));
+  padding: 0 var(--gutter) env(safe-area-inset-bottom);
+  scrollbar-width: none;
+  transform: translate3d(0, 102%, 0);   /* it rises from the bottom, and goes back down */
+}
+
+.peek.open {
+  transform: none;
+}
+
+.peek::-webkit-scrollbar {
+  display: none;
+}
+
+.peek-card {
+  display: block;
+  height: auto;
+  min-height: 0;
+}
+
+/* The top row holds the notch's room too, and 4 px more so nothing shows between it and the picture */
+.peek-top {
+  height: var(--peek-top);
+  padding-top: calc(22px + env(safe-area-inset-top));
+  padding-bottom: 22px;
+}
+
+.peek-picture {
+  position: sticky;
+  z-index: 2;
+  top: var(--peek-top);
+  height: var(--picture-height, 60vh);
+  margin-top: 0;
+}
+
+/* Sizes, part names and the outline's points aren't placed for a scaled picture: they wait until it is whole */
+.peek-picture.shrunk :is(.size-label, .part-name, .outline-point, .point-name, .lineup-name) {
+  visibility: hidden;
+}
+
+/* Under the picture, one page: tall enough that the picture can always shrink to its least */
+.peek-lower,
+.peek.lower-folded .peek-lower {
+  display: block;
+  height: auto;
+  margin: 0;
+  min-height: calc(var(--peek-height, 100vh) - var(--peek-top) - var(--least, 25vh) - env(safe-area-inset-bottom));
+}
+
+.lower-views,
+.peek.lower-folded .lower-views {
+  position: sticky;
+  z-index: 1;
+  top: calc(var(--peek-top) + var(--least, 25vh));
+  display: flex;
+  padding-top: calc(var(--split) + 2px);
+  background: var(--bg);
+}
+
+.lower-pane {
+  overflow: visible;
+}
+
+/* Folded away on a computer, it still shows here: the scroll does what folding did */
+.peek.lower-folded .lower-pane:not([hidden]) {
+  display: block;
+}
+
+/* The pill that sizes the area under the picture: the scroll does that here */
+.peek .panel-handle {
+  display: none;
 }
 
 .peek-top .icon-button.open-full {

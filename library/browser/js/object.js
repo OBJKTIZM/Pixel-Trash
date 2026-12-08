@@ -6,7 +6,7 @@
 // or the plus at the far right opens; the plus turns into its ✕. Its width, and the lower area's height,
 // can be dragged (js/panels.js).
 import { escapeHtml, objectById, nameHtml } from './catalog.js';
-import { state, el, searching } from './state.js';
+import { state, el, searching, phone } from './state.js';
 import { mod, glide, reducedMotion, SLIDE } from './util.js';
 import { AXES, specOf, damageGone } from './specs.js';
 import { goToGroup } from './group-list.js';
@@ -271,8 +271,8 @@ document.addEventListener('pick-part', ({ detail }) => {
   fillLower();
 });
 
-document.addEventListener('lower-tools', () => {
-  if (!state.fullOpen) lowerHandle?.fold?.(!peek.classList.contains('lower-folded'));
+document.addEventListener('lower-tools', () => {   // on a phone the icon scrolls instead (js/phone.js)
+  if (!state.fullOpen && !phone.matches) lowerHandle?.fold?.(!peek.classList.contains('lower-folded'));
 });
 
 // The versions: variant, damage and look, each a column of pictures under its name, on the full page.
