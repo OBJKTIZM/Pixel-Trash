@@ -1,5 +1,5 @@
 {
-  "about": "Made by thumbnails.mjs: each object's default version, from its probe, and each spec-weight experiment model. Don't edit by hand.",
+  "about": "Made by thumbnails.mjs: each object's default version, from its probe, and each experiment model. Don't edit by hand.",
   "objects": {
     "beer_bottle": {
       "file": "beer-bottle_longneck-12-oz.webp",
@@ -512,6 +512,90 @@
     "gum_wad_take_4_scout": {
       "file": "gum-wad-take-4-scout.webp",
       "from": "8ba52e9fa744"
+    },
+    "takeout_carton_scout": {
+      "file": "takeout-carton-scout.webp",
+      "from": "3af8cede962a"
+    },
+    "yogurt_cup_scout": {
+      "file": "yogurt-cup-scout.webp",
+      "from": "284a51898941"
+    },
+    "burger_clamshell_scout": {
+      "file": "burger-clamshell-scout.webp",
+      "from": "d2d96ad309b2"
+    },
+    "jam_jar_scout": {
+      "file": "jam-jar-scout.webp",
+      "from": "f29d19b311c6"
+    },
+    "egg_carton_scout": {
+      "file": "egg-carton-scout.webp",
+      "from": "96a7e212e1e6"
+    },
+    "sardine_tin_scout": {
+      "file": "sardine-tin-scout.webp",
+      "from": "a64534084f6a"
+    },
+    "food_can_scout": {
+      "file": "food-can-scout.webp",
+      "from": "ceda7c99b607"
+    },
+    "cereal_box_scout": {
+      "file": "cereal-box-scout.webp",
+      "from": "688c8ee14627"
+    },
+    "candy_wrapper_scout": {
+      "file": "candy-wrapper-scout.webp",
+      "from": "066439dd39d7"
+    },
+    "squeeze_bottle_scout": {
+      "file": "squeeze-bottle-scout.webp",
+      "from": "ab0ed530cc98"
+    },
+    "meat_tray_scout": {
+      "file": "meat-tray-scout.webp",
+      "from": "125d52875f31"
+    },
+    "mason_jar_scout": {
+      "file": "mason-jar-scout.webp",
+      "from": "39ca83d894f1"
+    },
+    "bread_bag_scout": {
+      "file": "bread-bag-scout.webp",
+      "from": "5c19aaa5a93f"
+    },
+    "spice_jar_scout": {
+      "file": "spice-jar-scout.webp",
+      "from": "e484d8e866d4"
+    },
+    "flour_sack_scout": {
+      "file": "flour-sack-scout.webp",
+      "from": "2588c607cc7d"
+    },
+    "bakery_box_scout": {
+      "file": "bakery-box-scout.webp",
+      "from": "48cbd6afd212"
+    },
+    "ice_cream_tub_scout": {
+      "file": "ice-cream-tub-scout.webp",
+      "from": "2759900d4d3b"
+    },
+    "instant_noodle_cup_scout": {
+      "file": "instant-noodle-cup-scout.webp",
+      "from": "2fead0b52bee"
+    },
+    "flour_sack_take_2_scout": {
+      "file": "flour-sack-take-2-scout.webp",
+      "from": "0203b6904c17"
+    },
+    "mason_jar_take_2_scout": {
+      "file": "mason-jar-take-2-scout.webp",
+      "from": "a46580ddf6ad"
+    },
+    "egg_carton_take_2_scout": {
+      "file": "egg-carton-take-2-scout.webp",
+      "from": "4b671ba664cd"
     }
   }
 }

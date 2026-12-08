@@ -11,9 +11,15 @@
 //
 //   node library/browser/thumbnails.mjs          only what is missing or out of date
 //   node library/browser/thumbnails.mjs --all    every one again (after the way stills are drawn changes)
+//   node library/browser/thumbnails.mjs --check  only says which are missing or out of date, and changes nothing
+//
+// The site makes its own as it is published (.github/workflows/pages.yml runs this before copying the browser),
+// so a probe or model pushed without its thumbnail still shows its own picture there (2026-12-08, the owner's
+// ask). The ones made there aren't saved back here: running this here, and committing thumbs/, catches up.
 //
 // It needs a Chrome: CHROME=/path/to/chrome picks one; otherwise Google Chrome, then a Chromium that
-// Playwright keeps, are looked for. It starts this folder's server on a spare port and stops it after.
+// Playwright keeps, are looked for. On GitHub's machines (CI set) Chrome runs without its sandbox, which they
+// don't allow. It starts this folder's server on a spare port and stops it after.
 import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -27,6 +33,7 @@ const probes = join(here, '../../field-guide/probes');
 const specs = join(here, '../docs/specs');
 const thumbs = join(here, 'thumbs');
 const all = process.argv.includes('--all');
+const check = process.argv.includes('--check');
 const PORT = 8790 + Math.floor(Math.random() * 100), DEBUG = PORT + 200;
 const sleep = ms => new Promise(done => setTimeout(done, ms));
 
@@ -63,7 +70,7 @@ const experimentMadeFrom = made => (made.probe
 // The page, driven over the DevTools protocol
 async function openPage(chrome) {
   const profile = mkdtempSync(join(tmpdir(), 'pixel-trash-thumbs-'));
-  const browser = spawn(chrome, ['--headless=new', `--remote-debugging-port=${DEBUG}`, `--user-data-dir=${profile}`, '--use-angle=swiftshader', '--enable-unsafe-swiftshader', 'about:blank'], { stdio: 'ignore' });
+  const browser = spawn(chrome, ['--headless=new', `--remote-debugging-port=${DEBUG}`, `--user-data-dir=${profile}`, '--use-angle=swiftshader', '--enable-unsafe-swiftshader', ...(process.env.CI ? ['--no-sandbox'] : []), 'about:blank'], { stdio: 'ignore' });
   let targets;
   for (let i = 0; i < 50 && !targets; i++) {
     try { targets = await (await fetch(`http://127.0.0.1:${DEBUG}/json`)).json(); } catch { await sleep(200); }
@@ -121,10 +128,15 @@ try {
   const old = index.objects || {};
   const objects = {};
   const counts = { made: 0, kept: 0, none: 0 };
+  const due = [];
   for (const [id, from] of fromOf) {
     if (!all && old[id]?.from === from && existsSync(join(thumbs, old[id].file))) {
       objects[id] = old[id];
       counts.kept++;
+      continue;
+    }
+    if (check) {
+      due.push(id);
       continue;
     }
     const made = await page.run(`import('./js/thumbnails.js').then(m => m.thumbnailOf(${JSON.stringify(id)}))`);
@@ -137,16 +149,21 @@ try {
     counts.made++;
     console.log('made', made.file);
   }
-  // Pictures no longer anyone's go
-  const kept = new Set(Object.values(objects).map(entry => entry.file));
-  for (const file of readdirSync(thumbs)) {
-    if (file.endsWith('.webp') && !kept.has(file)) {
-      rmSync(join(thumbs, file));
-      console.log('removed', file);
+  if (check) {
+    console.log(due.length ? `${due.length} to make: ${due.join(', ')}` : `All ${counts.kept} up to date`);
+    process.exitCode = due.length ? 1 : 0;
+  } else {
+    // Pictures no longer anyone's go
+    const kept = new Set(Object.values(objects).map(entry => entry.file));
+    for (const file of readdirSync(thumbs)) {
+      if (file.endsWith('.webp') && !kept.has(file)) {
+        rmSync(join(thumbs, file));
+        console.log('removed', file);
+      }
     }
+    writeFileSync(indexFile, JSON.stringify({ about: 'Made by thumbnails.mjs: each object\'s default version, from its probe, and each experiment model. Don\'t edit by hand.', objects }, null, 2) + '\n');
+    console.log(`${counts.made} made, ${counts.kept} already up to date, ${counts.none} with no model`);
   }
-  writeFileSync(indexFile, JSON.stringify({ about: 'Made by thumbnails.mjs: each object\'s default version, from its probe, and each spec-weight experiment model. Don\'t edit by hand.', objects }, null, 2) + '\n');
-  console.log(`${counts.made} made, ${counts.kept} already up to date, ${counts.none} with no model`);
 } finally {
   await page?.close();
   server.kill();

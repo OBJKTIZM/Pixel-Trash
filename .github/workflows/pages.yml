@@ -54,6 +54,16 @@ jobs:
           <meta http-equiv="refresh" content="0; url=site/">
           <a href="site/">Open the Field Guide</a>
           EOF
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Make the gallery's saved thumbnails that are missing or out of date
+        run: |
+          # library/browser/thumbnails.mjs, in a headless Chrome, before the browser is copied: so a probe or model
+          # pushed without its new thumbnail still shows its own picture here (2026-12-08). Made for the site only,
+          # not saved back. If it fails, the site goes up with the saved ones.
+          CHROME="$(command -v google-chrome || command -v chromium || true)" node library/browser/thumbnails.mjs \
+            || echo "::warning::The thumbnails weren't made; the saved ones go up"
       - name: Gather the library browser and the probes' models
         run: |
           # The browser, without its local tools (the build script, the dev server, the spec editor).
