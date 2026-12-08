@@ -38,7 +38,10 @@ function codeOf(changes) {
 
 // The file's name, for the open object at the version chosen: beer-bottle_longneck-12-oz_sealed_snapped.glb
 export function exportName(object = state.object, version = state.version) {
-  if (object.experiment) return words(object.id) + '.glb';   // the experiment's object: one model, one name
+  if (object.experiment) {   // the experiment's object: one model, one name; a pack model's look after it
+    const look = object.experiment.looks?.length > 1 ? object.experiment.looks[version?.look ?? 0] : null;
+    return [words(object.id), look && words(look.name)].filter(Boolean).join('_') + '.glb';
+  }
   const [variant, damage, look] = versionNames(specOf(object), version);
   const parts = [words(object.id), words(variant)];
   if (version.state) parts.push(words(version.state));
@@ -90,11 +93,13 @@ function experimentSetting(object) {
 export async function exportModel() {
   const object = state.object, version = { ...state.version };
   const viewer = loadedViewer();
-  const file = object?.experiment?.level === 'card';   // a one-shot model is the experiment's own file, as it is
+  // A one-shot model is the experiment's own file, as it is; a pack model, the owner's file for the look chosen
+  const file = object?.experiment?.level === 'card' ? object.experiment.url
+    : object?.experiment?.looks ? (object.experiment.looks[version.look ?? 0] || object.experiment.looks[0]).url : null;
   if (!object || (!file && !viewer?.canExport())) return { problem: 'No model to export' };
   const name = exportName(object, version);
   if (file) {
-    const link = Object.assign(document.createElement('a'), { href: new URL(object.experiment.url, document.baseURI).href, download: name });
+    const link = Object.assign(document.createElement('a'), { href: new URL(file, document.baseURI).href, download: name });
     link.click();
     return { name };
   }

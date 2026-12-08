@@ -7,7 +7,8 @@
 // The spec-weight experiment's models have theirs too (2026-12-07, the owner's ask: no gallery tile should
 // build a 3D model on a phone just to show its picture). Each is made again when its own file changes: the
 // bare model's code, the one shot's .glb, or, built to spec, the probe's folder and the probes' shared code.
-// The scout experiment's too, since it went online (2026-12-07), the Litter picks among them. Run from anywhere:
+// The scout experiment's too, since it went online (2026-12-07), the Litter picks among them, and the owner's
+// pack models in pack/ (2026-12-08), each from its first look's file. Run from anywhere:
 //
 //   node library/browser/thumbnails.mjs          only what is missing or out of date
 //   node library/browser/thumbnails.mjs --all    every one again (after the way stills are drawn changes)
@@ -65,6 +66,7 @@ const madeFrom = id => hashOf([...probeFiles(id.replaceAll('_', '-')), join(spec
 // An experiment's model: its code or file, or the probe that built it and the setting it was built at
 const experimentMadeFrom = made => (made.probe
   ? hashOf(probeFiles(made.probe), `${made.variant}|${made.state}`)
+  : made.pack ? hashOf([join(here, made.url)], '', here)   // a pack model's first look, in this folder's pack/
   : hashOf([join(root, made.code || made.url)], '', root));
 
 // The page, driven over the DevTools protocol
@@ -114,7 +116,7 @@ try {
   // The experiment's objects, once the page has read them in (js/experiments.js)
   const listExperiments = `import('./js/catalog.js').then(({ groups }) => groups.flatMap(group => group.categories.flatMap(category => category.objects))
     .filter(object => object.experiment)
-    .map(({ id, experiment: made }) => ({ id, code: made.code || null, url: made.url || null, probe: made.probe || null, variant: made.result?.variant ?? null, state: made.result?.state ?? null })))`;
+    .map(({ id, experiment: made }) => ({ id, code: made.code || null, url: made.url || null, pack: !!made.looks, probe: made.probe || null, variant: made.result?.variant ?? null, state: made.result?.state ?? null })))`;
   let experiments = [];
   for (let i = 0; i < 20 && !experiments.length; i++) {
     experiments = await page.run(listExperiments);

@@ -239,7 +239,7 @@ function probeNotes(probe, spec, state) {
 // "shape" is what was changed in the Shape panel, if anything. A probe comes first; a test model fills in
 // where the probe doesn't build the version.
 export async function modelFor(object, version = state.version, shape = null) {
-  if (object.experiment) return experimentModel(object);
+  if (object.experiment) return experimentModel(object, version);
   const probe = await probeOf(object);
   const fromProbe = probe ? probeModel(probe, object, version, shape) : null;
   if (fromProbe?.source) return fromProbe;
@@ -254,11 +254,13 @@ export async function modelFor(object, version = state.version, shape = null) {
 // - Bare prompt (and Scout, from experiments/scout/<object>/model.js): built here from the builder's own code, experiments/spec-weight/bare/<object>/model.js, whose
 //   make() returns the model, its texture drawn on a canvas. The code is loaded the first time it is needed.
 // - One shot: the experiment's file, models/card/<object>.glb (the pack's pieces have no code here).
+// - Pack: the owner's file in pack/, one for each look (packModel, below).
 // - Built to spec: the probe's own model, built from its build.js as the library's objects are, at the variant
 //   and state the experiment used (results/full.json), whole.
 // Each is a "once" source (js/viewer.js): built for a still or the picture, and let go after, since a phone
 // can't keep 42 models and their textures.
-async function experimentModel({ experiment: made }) {
+async function experimentModel({ experiment: made }, version) {
+  if (made.looks) return packModel(made, version);
   const { result } = made, [wide, tall, deep] = result.sizeMm || [];
   const notes = [`${made.levelName} model, from the ${made.experiment} experiment`, ...(wide ? [`${result.triangles} triangles · ${wide} × ${tall} × ${deep} mm`] : [])];
   const key = `experiment:${made.level}:${made.slug}`;
@@ -271,6 +273,13 @@ async function experimentModel({ experiment: made }) {
   if (!probe) return { missing: 'The probe that built it isn’t here' };
   const { variant, state } = result;
   return { source: { key, once: true, make: () => probe.kit.build(probe.spec, { variant, state }).group }, notes: [...notes, `Variant: ${variant} · state: ${state}`] };
+}
+
+// A pack model (js/experiments.js): the file of the version's look, as it is in pack/.
+function packModel(made, version) {
+  const look = made.looks[version?.look ?? 0] || made.looks[0], [wide, tall, deep] = look.sizeMm || [];
+  const notes = ['Pack model, from the owner\'s Trailer Park Simulator pack', ...(wide ? [`${look.triangles} triangles · ${wide} × ${tall} × ${deep} mm`] : [])];
+  return { source: { key: `experiment:pack:${made.slug}:${look.file}`, once: true, url: new URL(look.url, document.baseURI).href }, notes };
 }
 
 // The viewer (js/viewer.js), loaded the first time there is a model to show, since three.js is big.

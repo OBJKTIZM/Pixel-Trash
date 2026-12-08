@@ -242,7 +242,9 @@ const LOWER_VIEWS = [['versions', 'Versions'], ['shape', 'Shape'], ['texture', '
 let lowerHandle = null;
 // An object the experiment made has no versions, shape or texture to choose: About and Export only (js/about.js)
 const EXPERIMENT_VIEWS = [['about', 'About'], ['export', 'Export']];
-export const lowerViewsOf = object => (object?.experiment ? EXPERIMENT_VIEWS : LOWER_VIEWS);
+// A pack model with more than one look (js/experiments.js) shows them under Versions first
+export const lowerViewsOf = object => (!object?.experiment ? LOWER_VIEWS
+  : object.experiment.looks?.length > 1 ? [['versions', 'Versions'], ...EXPERIMENT_VIEWS] : EXPERIMENT_VIEWS);
 const lowerView = () => {
   const views = lowerViewsOf(state.object), kept = keptFor('peek-lower').view;
   return views.some(([key]) => key === kept) ? kept : views[0][0];
@@ -287,7 +289,9 @@ export function versionsHtml(spec) {
     });
     return `<section class="version-column"><div class="section-head">${axis.title}</div><div class="version-grid">${tiles.join('')}</div></section>`;
   };
-  return `<div class="version-columns">${AXES.map(column).join('')}</div>`;
+  // A pack model (spec.modelOnly) has only its looks to choose: its one variant and damage aren't shown
+  const axes = spec.modelOnly ? AXES.filter(axis => spec[axis.list].length > 1) : AXES;
+  return `<div class="version-columns">${axes.map(column).join('')}</div>`;
 }
 
 // Choosing a variant, damage or look: the big picture names that version.

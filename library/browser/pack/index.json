@@ -1,0 +1,683 @@
+{
+ "about": "The owner's own models from the Trailer Park Simulator pack, shown in the browser's Pack category (js/experiments.js), CC0 like the rest of the library (the owner's go-ahead, 2026-12-08). Copied unchanged from the Field Guide's assets on 2026-12-08, by the library's object names; the pack's pieces already in One shot are left out. Each look is a file.",
+ "models": [
+  {
+   "name": "aerosol can",
+   "damage": "Whole",
+   "looks": [
+    {
+     "name": "Matt yellow spray paint",
+     "file": "aerosol-can_matt-yellow-spray-paint.glb",
+     "from": "field-guide/assets/test/e-aerosol-can.glb",
+     "triangles": 416,
+     "sizeMm": [
+      65,
+      200,
+      65
+     ],
+     "meshes": 3,
+     "draws": 3,
+     "textures": [
+      {
+       "size": [
+        512,
+        512
+       ]
+      }
+     ],
+     "class": "small"
+    },
+    {
+     "name": "Satin white spray paint",
+     "file": "aerosol-can_satin-white-spray-paint.glb",
+     "from": "field-guide/assets/extra/aerosol-can_03.glb",
+     "triangles": 416,
+     "sizeMm": [
+      65,
+      200,
+      65
+     ],
+     "meshes": 3,
+     "draws": 3,
+     "textures": [
+      {
+       "size": [
+        512,
+        512
+       ]
+      }
+     ],
+     "class": "small"
+    },
+    {
+     "name": "Gloss red spray paint",
+     "file": "aerosol-can_gloss-red-spray-paint.glb",
+     "from": "field-guide/assets/extra/aerosol-can_04.glb",
+     "triangles": 416,
+     "sizeMm": [
+      65,
+      200,
+      65
+     ],
+     "meshes": 3,
+     "draws": 3,
+     "textures": [
+      {
+       "size": [
+        512,
+        512
+       ]
+      }
+     ],
+     "class": "small"
+    },
+    {
+     "name": "Cool pine deodorant",
+     "file": "aerosol-can_cool-pine-deodorant.glb",
+     "from": "field-guide/assets/extra/aerosol-can_02.glb",
+     "triangles": 416,
+     "sizeMm": [
+      65,
+      200,
+      65
+     ],
+     "meshes": 3,
+     "draws": 3,
+     "textures": [
+      {
+       "size": [
+        512,
+        512
+       ]
+      }
+     ],
+     "class": "small"
+    },
+    {
+     "name": "Sea mist deodorant",
+     "file": "aerosol-can_sea-mist-deodorant.glb",
+     "from": "field-guide/assets/extra/aerosol-can_05.glb",
+     "triangles": 416,
+     "sizeMm": [
+      65,
+      200,
+      65
+     ],
+     "meshes": 3,
+     "draws": 3,
+     "textures": [
+      {
+       "size": [
+        512,
+        512
+       ]
+      }
+     ],
+     "class": "small"
+    }
+   ]
+  },
+  {
+   "name": "spray bottle",
+   "damage": "Whole",
+   "looks": [
+    {
+     "name": "As made",
+     "file": "spray-bottle.glb",
+     "from": "field-guide/assets/extra/spray-bottle_01.glb",
+     "triangles": 712,
+     "sizeMm": [
+      60,
+      250,
+      100
+     ],
+     "meshes": 3,
+     "draws": 3,
+     "textures": [
+      {
+       "size": [
+        512,
+        256
+       ]
+      }
+     ],
+     "class": "small"
+    }
+   ]
+  },
+  {
+   "name": "mug",
+   "damage": "Broken",
+   "looks": [
+    {
+     "name": "As made",
+     "file": "mug.glb",
+     "from": "field-guide/assets/extra/broken-mug_02.glb",
+     "triangles": 680,
+     "sizeMm": [
+      89,
+      95,
+      82
+     ],
+     "meshes": 2,
+     "draws": 2,
+     "textures": [
+      {
+       "size": [
+        512,
+        256
+       ]
+      }
+     ],
+     "class": "small"
+    }
+   ]
+  },
+  {
+   "name": "cigarette pack",
+   "damage": "Whole",
+   "looks": [
+    {
+     "name": "As made",
+     "file": "cigarette-pack.glb",
+     "from": "field-guide/assets/extra/cigarette-packet_01.glb",
+     "triangles": 206,
+     "sizeMm": [
+      89,
+      24,
+      59
+     ],
+     "meshes": 2,
+     "draws": 2,
+     "textures": [
+      {
+       "size": [
+        512,
+        400
+       ]
+      },
+      {
+       "size": [
+        128,
+        128
+       ]
+      }
+     ],
+     "class": "small"
+    }
+   ]
+  },
+  {
+   "name": "paper cup",
+   "damage": "Whole",
+   "looks": [
+    {
+     "name": "As made",
+     "file": "paper-cup.glb",
+     "from": "field-guide/assets/extra/coffee-cup_01.glb",
+     "triangles": 200,
+     "sizeMm": [
+      86,
+      122,
+      86
+     ],
+     "meshes": 3,
+     "draws": 3,
+     "textures": [],
+     "class": "small"
+    }
+   ]
+  },
+  {
+   "name": "newspaper",
+   "damage": "Whole",
+   "looks": [
+    {
+     "name": "As made",
+     "file": "newspaper.glb",
+     "from": "field-guide/assets/extra/newspaper.glb",
+     "triangles": 12,
+     "sizeMm": [
+      200,
+      18,
+      140
+     ],
+     "meshes": 2,
+     "draws": 2,
+     "textures": [
+      {
+       "size": [
+        512,
+        360
+       ]
+      }
+     ],
+     "class": "small"
+    }
+   ]
+  },
+  {
+   "name": "teddy bear",
+   "damage": "Whole",
+   "looks": [
+    {
+     "name": "As made",
+     "file": "teddy-bear.glb",
+     "from": "field-guide/assets/test/d-teddy-bear.glb",
+     "triangles": 1434,
+     "sizeMm": [
+      240,
+      84,
+      165
+     ],
+     "meshes": 2,
+     "draws": 2,
+     "textures": [
+      {
+       "size": [
+        512,
+        512
+       ]
+      }
+     ],
+     "class": "small"
+    }
+   ]
+  },
+  {
+   "name": "plastic drink bottle",
+   "damage": "Whole",
+   "looks": [
+    {
+     "name": "As made",
+     "file": "plastic-drink-bottle.glb",
+     "from": "field-guide/assets/extra/plastic-bottle_01.glb",
+     "triangles": 336,
+     "sizeMm": [
+      76,
+      232,
+      76
+     ],
+     "meshes": 3,
+     "draws": 3,
+     "textures": [],
+     "class": "small"
+    }
+   ]
+  },
+  {
+   "name": "sneaker",
+   "damage": "Worn",
+   "looks": [
+    {
+     "name": "As made",
+     "file": "sneaker.glb",
+     "from": "field-guide/assets/extra/old-shoe_01.glb",
+     "triangles": 1067,
+     "sizeMm": [
+      287,
+      109,
+      107
+     ],
+     "meshes": 2,
+     "draws": 2,
+     "textures": [
+      {
+       "size": [
+        512,
+        512
+       ]
+      },
+      {
+       "size": [
+        512,
+        256
+       ]
+      }
+     ],
+     "class": "small"
+    }
+   ]
+  },
+  {
+   "name": "CRT tabletop TV",
+   "damage": "Smashed screen",
+   "looks": [
+    {
+     "name": "As made",
+     "file": "crt-tabletop-tv.glb",
+     "from": "field-guide/assets/extra/television.glb",
+     "triangles": 338,
+     "sizeMm": [
+      741,
+      932,
+      490
+     ],
+     "meshes": 4,
+     "draws": 4,
+     "textures": [
+      {
+       "size": [
+        256,
+        512
+       ]
+      },
+      {
+       "size": [
+        640,
+        512
+       ]
+      }
+     ],
+     "class": "medium"
+    }
+   ]
+  },
+  {
+   "name": "chip bag",
+   "damage": "Whole",
+   "looks": [
+    {
+     "name": "Salt and vinegar",
+     "file": "chip-bag_salt-and-vinegar.glb",
+     "from": "field-guide/assets/test/c-crisp-packet.glb",
+     "triangles": 276,
+     "sizeMm": [
+      142,
+      42,
+      195
+     ],
+     "meshes": 1,
+     "draws": 1,
+     "textures": [
+      {
+       "size": [
+        368,
+        512
+       ]
+      }
+     ],
+     "class": "small"
+    },
+    {
+     "name": "Cheese and onion",
+     "file": "chip-bag_cheese-and-onion.glb",
+     "from": "field-guide/assets/extra/crisp-packet_02.glb",
+     "triangles": 276,
+     "sizeMm": [
+      142,
+      42,
+      193
+     ],
+     "meshes": 1,
+     "draws": 1,
+     "textures": [
+      {
+       "size": [
+        368,
+        512
+       ]
+      }
+     ],
+     "class": "small"
+    }
+   ]
+  },
+  {
+   "name": "cardboard box",
+   "damage": "Whole",
+   "looks": [
+    {
+     "name": "As made",
+     "file": "cardboard-box.glb",
+     "from": "field-guide/assets/test/b-parcel.glb",
+     "triangles": 588,
+     "sizeMm": [
+      360,
+      110,
+      270
+     ],
+     "meshes": 5,
+     "draws": 5,
+     "textures": [
+      {
+       "size": [
+        256,
+        256
+       ]
+      },
+      {
+       "size": [
+        512,
+        512
+       ]
+      },
+      {
+       "size": [
+        256,
+        256
+       ]
+      },
+      {
+       "size": [
+        512,
+        512
+       ]
+      },
+      {
+       "size": [
+        512,
+        512
+       ]
+      }
+     ],
+     "class": "medium"
+    }
+   ]
+  },
+  {
+   "name": "milk carton",
+   "damage": "Whole",
+   "looks": [
+    {
+     "name": "As made",
+     "file": "milk-carton.glb",
+     "from": "field-guide/assets/extra/milk-carton_01.glb",
+     "triangles": 36,
+     "sizeMm": [
+      70,
+      178,
+      70
+     ],
+     "meshes": 2,
+     "draws": 2,
+     "textures": [
+      {
+       "size": [
+        128,
+        256
+       ]
+      }
+     ],
+     "class": "small"
+    }
+   ]
+  },
+  {
+   "name": "beer bottle",
+   "damage": "Whole",
+   "looks": [
+    {
+     "name": "As made",
+     "file": "beer-bottle.glb",
+     "from": "field-guide/assets/extra/glass-bottle_02.glb",
+     "triangles": 324,
+     "sizeMm": [
+      65,
+      246,
+      66
+     ],
+     "meshes": 2,
+     "draws": 2,
+     "textures": [
+      {
+       "size": [
+        256,
+        96
+       ]
+      }
+     ],
+     "class": "small"
+    }
+   ]
+  },
+  {
+   "name": "food can",
+   "damage": "Whole",
+   "looks": [
+    {
+     "name": "As made",
+     "file": "food-can.glb",
+     "from": "field-guide/assets/extra/tin-can_01.glb",
+     "triangles": 80,
+     "sizeMm": [
+      74,
+      162,
+      74
+     ],
+     "meshes": 2,
+     "draws": 2,
+     "textures": [
+      {
+       "size": [
+        512,
+        192
+       ]
+      },
+      {
+       "size": [
+        128,
+        128
+       ]
+      },
+      {
+       "size": [
+        128,
+        128
+       ]
+      }
+     ],
+     "class": "small"
+    }
+   ]
+  },
+  {
+   "name": "egg carton",
+   "damage": "Whole",
+   "looks": [
+    {
+     "name": "As made",
+     "file": "egg-carton.glb",
+     "from": "field-guide/assets/extra/egg-carton_01.glb",
+     "triangles": 952,
+     "sizeMm": [
+      161,
+      61,
+      196
+     ],
+     "meshes": 1,
+     "draws": 1,
+     "textures": [
+      {
+       "size": [
+        256,
+        256
+       ]
+      }
+     ],
+     "class": "small"
+    }
+   ]
+  },
+  {
+   "name": "cereal box",
+   "damage": "Whole",
+   "looks": [
+    {
+     "name": "As made",
+     "file": "cereal-box.glb",
+     "from": "field-guide/assets/extra/cereal-box_01.glb",
+     "triangles": 458,
+     "sizeMm": [
+      316,
+      63,
+      208
+     ],
+     "meshes": 2,
+     "draws": 2,
+     "textures": [
+      {
+       "size": [
+        512,
+        512
+       ]
+      }
+     ],
+     "class": "medium"
+    }
+   ]
+  },
+  {
+   "name": "jam jar",
+   "damage": "Whole",
+   "looks": [
+    {
+     "name": "As made",
+     "file": "jam-jar.glb",
+     "from": "field-guide/assets/test/f-jam-jar.glb",
+     "triangles": 1424,
+     "sizeMm": [
+      78,
+      123,
+      81
+     ],
+     "meshes": 3,
+     "draws": 3,
+     "textures": [
+      {
+       "size": [
+        512,
+        320
+       ]
+      },
+      {
+       "size": [
+        512,
+        224
+       ]
+      },
+      {
+       "size": [
+        512,
+        320
+       ]
+      }
+     ],
+     "class": "small"
+    }
+   ]
+  }
+ ],
+ "picks": {
+  "aerosol can": "aerosol can",
+  "spray bottle": "spray bottle",
+  "mug": "mug",
+  "cigarette pack": "cigarette pack",
+  "paper cup": "paper cup",
+  "newspaper": "newspaper",
+  "teddy bear": "teddy bear",
+  "plastic drink bottle": "plastic drink bottle",
+  "sneaker": "sneaker",
+  "CRT tabletop TV": "CRT tabletop TV"
+ }
+}

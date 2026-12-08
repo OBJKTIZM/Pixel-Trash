@@ -56,7 +56,7 @@ async function paint(where, object, version, saved = false) {
 // (a tint chosen), so it is asked for again, and the viewer answers at once with a still it has made.
 const SKIPPED = Symbol('skipped');
 async function stillOf(where, object, version, mine) {
-  const kept = object.experiment ? object.id : null;
+  const kept = object.experiment ? `${object.id}|${version.look ?? 0}` : null;   // a pack model's looks differ
   for (;;) {
     if (kept && made.has(kept)) {
       const picture = await made.get(kept);

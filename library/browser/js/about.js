@@ -9,6 +9,7 @@ const LEVEL_WORDS = {
   bare: 'Built from one paragraph and nothing else: no card, no spec, no rules.',
   card: 'The owner\'s Trailer Park Simulator piece, built in one shot from a short card of 60 to 100 words and the pack\'s shared rules.',
   full: 'The probe\'s model, built from the library\'s full spec, at its first variant and state, whole.',
+  pack: 'The owner\'s own model from the Trailer Park Simulator pack, made before the library\'s specs, as it was made: no spec, no changes.',
   scout: 'A quick sketch for scouting the object before its spec: the bare prompt\'s wording, one session, no spec, and a scout sheet at the end of its notes.',
 };
 const RATING_WORDS = { charm: 'Charm', reads: 'Reads as the object' };
@@ -24,8 +25,9 @@ export function aboutHtml(object) {
     ['Size', wide ? `${wide} × ${tall} × ${deep} mm` : '—'],
     ['Textures', textures],
     ['Parts', `${result.meshes ?? '—'} ${result.meshes === 1 ? 'mesh' : 'meshes'} · ${result.draws ?? '—'} ${result.draws === 1 ? 'draw' : 'draws'}`],
-    ['Made from', made.level === 'bare' || made.level === 'scout' ? 'the bare prompt' : escapeHtml(result.from || (made.level === 'card' ? 'the pack' : 'the probes'))],
+    ['Made from', made.level === 'bare' || made.level === 'scout' ? 'the bare prompt' : made.level === 'pack' ? 'the owner\'s pack' : escapeHtml(result.from || (made.level === 'card' ? 'the pack' : 'the probes'))],
   ];
+  if (made.looks?.length > 1) rows.splice(1, 0, ['Looks', `${made.looks.length} <small class="faint">the same model, its texture and colors changed</small>`]);
   const rated = Object.entries(made.rating).filter(([, value]) => typeof value === 'number');
   const rating = rated.length
     ? rated.map(([key, value]) => `<dt>${escapeHtml(RATING_WORDS[key] || key)}</dt><dd>${value} of 5</dd>`).join('')
@@ -33,10 +35,10 @@ export function aboutHtml(object) {
 
   const others = [...siblings(object)];
   return `<div class="about">
-    <p class="note about-what">${made.picked ? `The owner's pick for the library, from ${escapeHtml(made.name)}. ` : ''}${escapeHtml(LEVEL_WORDS[made.level] || '')} Part of the ${escapeHtml(made.experiment)} experiment (<code>experiments/${escapeHtml(made.experiment)}/</code>), read from its files.</p>
+    <p class="note about-what">${made.picked ? `The owner's pick for the library, from ${escapeHtml(made.name)}. ` : ''}${escapeHtml(LEVEL_WORDS[made.level] || '')} ${made.level === 'pack' ? 'Kept in the browser\'s <code>pack/</code> folder. CC0, like the rest of the library.' : `Part of the ${escapeHtml(made.experiment)} experiment (<code>experiments/${escapeHtml(made.experiment)}/</code>), read from its files.`}</p>
     <dl class="facts">${rows.map(([name, value]) => `<dt>${name}</dt><dd>${value}</dd>`).join('')}</dl>
-    <div class="section-head">Your rating</div>
-    <dl class="facts">${rating}</dl>
+    ${made.level === 'pack' ? '' : `<div class="section-head">Your rating</div>
+    <dl class="facts">${rating}</dl>`}
     ${made.notes ? `<div class="section-head">${made.level === 'scout' ? 'The builder\'s notes and scout sheet' : 'The builder\'s notes'}</div><p class="note about-notes" data-about-notes>Loading…</p>` : ''}
     <div class="section-head">The same object</div>
     <div class="about-links">${others.map(other => `<button class="text-link" data-open-object="${other.id}">${escapeHtml(other.label)}</button>`).join('') || '<span class="faint">Nothing else yet</span>'}</div>

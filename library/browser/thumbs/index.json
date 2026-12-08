@@ -81,6 +81,14 @@
       "file": "wood-pallet_gma-48-by-40.webp",
       "from": "856173194fff"
     },
+    "plastic_drink_bottle": {
+      "file": "plastic-drink-bottle.webp",
+      "from": "1af44f44a0f5"
+    },
+    "paper_cup": {
+      "file": "paper-cup.webp",
+      "from": "ee9cd597ad67"
+    },
     "candy_wrapper": {
       "file": "candy-wrapper.webp",
       "from": "066439dd39d7"
@@ -152,6 +160,38 @@
     "meat_tray": {
       "file": "meat-tray.webp",
       "from": "125d52875f31"
+    },
+    "aerosol_can": {
+      "file": "aerosol-can_matt-yellow-spray-paint.webp",
+      "from": "6a20b8df2b0d"
+    },
+    "spray_bottle": {
+      "file": "spray-bottle.webp",
+      "from": "d1cc9604e28f"
+    },
+    "newspaper": {
+      "file": "newspaper.webp",
+      "from": "9266653f418f"
+    },
+    "crt_tabletop_tv": {
+      "file": "crt-tabletop-tv.webp",
+      "from": "ca2292283065"
+    },
+    "mug": {
+      "file": "mug.webp",
+      "from": "5870054c3bb2"
+    },
+    "sneaker": {
+      "file": "sneaker.webp",
+      "from": "0ee150941124"
+    },
+    "cigarette_pack": {
+      "file": "cigarette-pack.webp",
+      "from": "779a59367a41"
+    },
+    "teddy_bear": {
+      "file": "teddy-bear.webp",
+      "from": "5efd3c8fd572"
     },
     "can_pull_tab": {
       "file": "can-pull-tab.webp",
@@ -668,6 +708,78 @@
     "egg_carton_take_2_scout": {
       "file": "egg-carton-take-2-scout.webp",
       "from": "4b671ba664cd"
+    },
+    "aerosol_can_pack": {
+      "file": "aerosol-can-pack_matt-yellow-spray-paint.webp",
+      "from": "6a20b8df2b0d"
+    },
+    "spray_bottle_pack": {
+      "file": "spray-bottle-pack.webp",
+      "from": "d1cc9604e28f"
+    },
+    "mug_pack": {
+      "file": "mug-pack.webp",
+      "from": "5870054c3bb2"
+    },
+    "cigarette_pack_pack": {
+      "file": "cigarette-pack-pack.webp",
+      "from": "779a59367a41"
+    },
+    "paper_cup_pack": {
+      "file": "paper-cup-pack.webp",
+      "from": "ee9cd597ad67"
+    },
+    "newspaper_pack": {
+      "file": "newspaper-pack.webp",
+      "from": "9266653f418f"
+    },
+    "teddy_bear_pack": {
+      "file": "teddy-bear-pack.webp",
+      "from": "5efd3c8fd572"
+    },
+    "plastic_drink_bottle_pack": {
+      "file": "plastic-drink-bottle-pack.webp",
+      "from": "1af44f44a0f5"
+    },
+    "sneaker_pack": {
+      "file": "sneaker-pack.webp",
+      "from": "0ee150941124"
+    },
+    "crt_tabletop_tv_pack": {
+      "file": "crt-tabletop-tv-pack.webp",
+      "from": "ca2292283065"
+    },
+    "chip_bag_pack": {
+      "file": "chip-bag-pack_salt-and-vinegar.webp",
+      "from": "c9f0fe9b62ff"
+    },
+    "cardboard_box_pack": {
+      "file": "cardboard-box-pack.webp",
+      "from": "3db955a2cb4d"
+    },
+    "milk_carton_pack": {
+      "file": "milk-carton-pack.webp",
+      "from": "e6746342b33b"
+    },
+    "beer_bottle_pack": {
+      "file": "beer-bottle-pack.webp",
+      "from": "3af54d0b03d3"
+    },
+    "food_can_pack": {
+      "file": "food-can-pack.webp",
+      "from": "3c90c05487c2"
+    },
+    "egg_carton_pack": {
+      "file": "egg-carton-pack.webp",
+      "from": "4fa78b7b5868"
+    },
+    "cereal_box_pack": {
+      "file": "cereal-box-pack.webp",
+      "from": "3d9c847fd0f0"
+    },
+    "jam_jar_pack": {
+      "file": "jam-jar-pack.webp",
+      "from": "1f56f2a19bfd"
     }
   }
 }
