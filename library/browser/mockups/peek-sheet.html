@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phone sheet mock-ups</title>
+<!-- Mock-ups only, not the app: the real app runs in the phone-sized frame below (so phone.css applies), and
+     this page changes its open object from outside: a stylesheet and a few listeners put into the frame.
+     Nothing in index.html, app.css, phone.css or js/ changes. The question (backlog, phase 3, step 3, the
+     owner's idea of 2026-12-08, after Apple Maps): on a phone, the model fills the whole screen, with no box
+     round it, and the tabs and their tools sit in a sheet with rounded top corners that slides up over it and
+     rests at set heights. No blur, no see-through: the sheet is the page's own colour. Opened on a phone, the
+     frame fills the screen, to feel the drag. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root { --bg: #fff; --ink: #111; --mute: #5e5e5e; --faint: #8a8a8a; --soft: #f4f4f4; --rule: #d6d6d6; color-scheme: light; }
+:root[data-theme="dark"] { --bg: #0a0a0a; --ink: #f5f5f5; --mute: #999; --faint: #666; --soft: #171717; --rule: #3a3a3a; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 13px/1.45 Inter, system-ui, sans-serif; }
+body { display: flex; flex-direction: column; }
+.bar { flex: none; display: flex; flex-wrap: wrap; gap: 6px 26px; align-items: baseline; padding: 10px 16px 8px; background: var(--soft); }
+.bar b { font-weight: 600; margin-right: 4px; }
+.switch { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.switch span { color: var(--faint); font-size: 12px; }
+.switch button { padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: var(--faint); }
+.switch button:hover { color: var(--mute); }
+.switch button[aria-pressed="true"] { color: var(--ink); }
+.copy { margin-left: auto; }
+.stage { flex: 1; min-height: 0; display: flex; gap: 36px; align-items: center; justify-content: center; padding: 20px; }
+.phone { position: relative; flex: none; width: 375px; height: 812px; transform-origin: center; border-radius: 28px; overflow: hidden; outline: 1px solid var(--rule); }
+.phone iframe { display: block; width: 375px; height: 812px; border: 0; background: var(--bg); }
+/* A drawn phone's status bar and home bar, so the full-screen model shows what it runs under. Only drawn:
+   on a real phone, the phone's own. */
+.status { position: absolute; z-index: 2; left: 0; right: 0; top: 0; height: 47px; pointer-events: none; color: var(--ink); font: 600 15px Inter, sans-serif; }
+.status .time { position: absolute; left: 44px; top: 15px; }
+.status .island { position: absolute; left: 50%; top: 11px; width: 120px; height: 34px; margin-left: -60px; border-radius: 20px; background: #000; }
+.status .battery { position: absolute; right: 34px; top: 18px; width: 24px; height: 12px; border: 1.5px solid currentColor; border-radius: 4px; opacity: .9; }
+.status .battery::after { content: ''; position: absolute; inset: 1.5px 6px 1.5px 1.5px; border-radius: 1.5px; background: currentColor; }
+.home { position: absolute; z-index: 2; left: 50%; bottom: 8px; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: var(--ink); pointer-events: none; }
+.note { flex: 0 1 360px; color: var(--mute); font-size: 13px; max-height: 100%; overflow: auto; }
+.note h3 { margin: 0 0 6px; font-size: 15px; font-weight: 600; color: var(--ink); }
+.note h3 + p { margin-top: 0; }
+.note h3:not(:first-child) { margin-top: 18px; }
+.note p { margin: 0 0 10px; }
+.note i { color: var(--ink); font-style: normal; }
+.note .try { color: var(--faint); }
+.options { display: none; }
+.no-server { position: absolute; inset: 0; z-index: 3; display: grid; place-content: center; gap: 10px; padding: 40px; text-align: center; color: var(--mute); font-size: 14px; background: var(--bg); }
+.no-server b { color: var(--ink); font-weight: 600; }
+.no-server code { font-size: 12px; color: var(--ink); word-break: break-all; }
+@media (max-width: 860px) and (min-width: 601px) { .stage { flex-direction: column; } .note { flex: none; } }
+/* On a phone: the frame is the whole screen; the switches and notes behind a small button */
+@media (max-width: 600px) {
+  .stage { padding: 0; display: block; }
+  .phone, .phone iframe { width: 100vw; height: 100dvh; border: 0; border-radius: 0; outline: 0; transform: none !important; margin: 0 !important; }
+  .status, .home { display: none; }
+  .bar, .note { display: none; }
+  body.showing-options .bar { display: flex; position: fixed; z-index: 10; left: 0; right: 0; top: 0; max-height: 55dvh; overflow: auto; padding: calc(12px + env(safe-area-inset-top)) 16px 12px; font-size: 15px; gap: 12px 20px; }
+  body.showing-options .note { display: block; position: fixed; z-index: 10; left: 0; right: 0; bottom: 0; max-height: 40dvh; overflow: auto; padding: 14px 16px calc(60px + env(safe-area-inset-bottom)); background: var(--soft); }
+  .options { display: block; position: fixed; z-index: 11; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); border: 0; border-radius: 99px; padding: 4px 12px; font: 500 12px Inter, sans-serif; background: var(--soft); color: var(--mute); opacity: .9; }
+}
+#safe { position: fixed; visibility: hidden; pointer-events: none; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+</style>
+</head>
+<body>
+<div class="bar">
+  <b>Phone sheet mock-ups</b>
+  <div class="switch" data-key="title"><span>The name and ✕</span>
+    <button data-v="model">A · On the model, at the top</button>
+    <button data-v="sheet">B · In the sheet's top, as Apple Maps</button>
+  </div>
+  <div class="switch" data-key="heights"><span>The sheet rests at</span>
+    <button data-v="three">Three heights: low, middle, high</button>
+    <button data-v="two">Two: middle and high</button>
+  </div>
+  <div class="switch" data-key="opens"><span>An object opens with the sheet</span>
+    <button data-v="middle">At the middle</button>
+    <button data-v="low">Low, the model big</button>
+  </div>
+  <div class="switch" data-key="model"><span>As it rises, the model</span>
+    <button data-v="follows">Shrinks to stay in sight</button>
+    <button data-v="stays">Stays, the sheet covering it</button>
+  </div>
+  <div class="switch" data-key="tools"><span>The picture's foot tools</span>
+    <button data-v="ride">Ride on the sheet</button>
+    <button data-v="join">Join the tools at the top</button>
+  </div>
+  <div class="switch" data-key="handle"><span>The sheet's top</span>
+    <button data-v="none">Its round corners only</button>
+    <button data-v="bar">A handle bar</button>
+  </div>
+  <div class="switch" data-key="edge"><span>Its edge</span>
+    <button data-v="plain">Plain</button>
+    <button data-v="shadow">A soft shadow</button>
+  </div>
+  <div class="switch" data-key="theme"><span>By</span><button data-v="light">Day</button><button data-v="dark">Night</button></div>
+  <div class="switch copy"><button id="copy">Copy pick</button></div>
+</div>
+<button class="options" id="options">Options</button>
+<div class="stage">
+  <div class="phone" id="phone">
+    <iframe id="app" title="The library on a phone, an object open"></iframe>
+    <div class="status" aria-hidden="true"><span class="time">9:41</span><span class="island"></span><span class="battery"></span></div>
+    <div class="home" aria-hidden="true"></div>
+  </div>
+  <div class="note" id="note"></div>
+</div>
+<div id="safe"></div>
+
+<script>
+const START = 'play/toys/teddy_bear';
+const pick = {
+  title: 'model', heights: 'three', opens: 'middle', model: 'follows', tools: 'ride', handle: 'none', edge: 'plain',
+  theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
+};
+const KEYS = ['title', 'heights', 'opens', 'model', 'tools', 'handle', 'edge'];
+
+// ---------- The notes ----------
+const TITLE = {
+  model: ['A · The name and ✕ on the model',
+    'The name sits large at the top left, over the model, where it sits now, and the ✕ at the top right. The sheet holds only the tab names and what is under them. The most "the model is the page".',
+    'The picture\'s tools start under the name. At the sheet\'s highest the name stays, with a strip of the model under it.'],
+  sheet: ['B · The name and ✕ in the sheet',
+    'The sheet\'s top row is the name and the ✕, as a place\'s card in Apple Maps, and the tab names come under it. Nothing is written on the model: only its tools, from just under the phone\'s clock.',
+    'The name always goes with the info, and at the lowest height the sheet still says what you are looking at.'],
+};
+const HEIGHTS = {
+  three: 'It rests at <i>three heights</i>: low, the tab names and a line, the model nearly the whole screen; middle, a little under half; high, a quarter of the screen left for the model (the quarter picked on 2026-12-07). Let go and it settles at the nearest; a flick takes it on to the next.',
+  two: 'It rests at <i>two heights</i>: middle and high. Fewer stops, but the model is never as big as the low height gives it.',
+};
+const OPENS = {
+  middle: 'An object <i>opens at the middle</i>, as a place opens in Apple Maps: the model and the start of its info both in sight.',
+  low: 'An object <i>opens low</i>: the model first, big, with only the tab names showing. Drag the sheet up for the rest. With two heights it opens at the middle anyway.',
+};
+const MODEL = {
+  follows: 'As the sheet rises <i>the model shrinks</i> and moves up, so the whole of it stays in sight above the sheet. Only scaled, never drawn again, so it stays smooth (as the picture shrinks now). Sizes, part names and the outline\'s points hide while it is smaller.',
+  stays: 'The model <i>stays where it is</i> and the sheet slides over its lower part, as the map stays still in Apple Maps. Simplest, but the high height hides most of it.',
+};
+const TOOLS = {
+  ride: 'The tools at the picture\'s foot, the info at the left and turning and the sliders at the right, <i>ride just above the sheet</i>, moving up with it, as Apple Maps\' buttons do. The column at the top right fades as they come up to it, so at the high height the foot\'s tools are the strip\'s only ones, the sliders icon the way back down.',
+  join: 'The foot\'s tools <i>move to the top</i>: turning and the sliders under the column at the right, the info under the surface at the left. Nothing moves with the sheet; tools the sheet comes up to fade, so at the high height most of them are gone, the sliders icon too: drag the sheet down.',
+};
+const HANDLE = {
+  none: 'The sheet\'s top is <i>its round corners only</i>: the corners and its colour say it lifts.',
+  bar: 'A <i>handle bar</i>, small and faint, at the middle of the sheet\'s top, as on an iPhone. It says "drag me" plainly, but it is one more mark.',
+};
+const EDGE = {
+  plain: 'A <i>plain edge</i>: the sheet is the page\'s colour over the model\'s softer ground. By night it reads well; by day, white over very light grey, it is faint.',
+  shadow: 'A <i>soft shadow</i> above the sheet, faint: the one the page already uses for a section being moved. Mostly for the day, where white over light grey is faint.',
+};
+const ALWAYS = '<h3>In every one</h3>'
+  + '<p><i>On the model</i>, a drag turns it, as now. <i>On the sheet</i>, a drag moves the sheet, until it is at its highest; there its tab scrolls, and pulling down from the tab\'s top brings the sheet down again.</p>'
+  + '<p><i>To close:</i> the ✕, or pull the sheet down past its lowest height (or flick it down from there): the object goes down, as it does now.</p>'
+  + '<p><i>The sliders icon</i> takes the sheet to its highest at Shape, and back to the middle. A part picked on the model brings a low sheet up to the middle, to show its sliders.</p>'
+  + '<p>The phone\'s clock and the island are drawn here; the model runs under them, as on a real phone.</p>'
+  + '<p class="try">On a computer, drag the sheet with the mouse. Close the object and tap another picture to open it.</p>';
+
+const phoneBox = document.getElementById('phone');
+const frame = document.getElementById('app');
+// Opened as a file, the app can't run (its scripts and data need a server) and the frame stays empty: say so
+const offline = location.protocol === 'file:';
+if (offline) {
+  phoneBox.insertAdjacentHTML('beforeend', '<div class="no-server"><b>The app needs its local server</b>'
+    + '<span>Opened as a file, the phone stays empty. Start the server (the library-browser-probes entry in .claude/launch.json, or node library/browser/serve.mjs) and open</span>'
+    + '<code>http://localhost:8767/mockups/peek-sheet.html</code></div>');
+} else {
+  frame.src = `../index.html#${START}`;
+}
+
+// Fit the phone to the window's height
+function fit() {
+  if (innerWidth <= 600) { phoneBox.style.transform = phoneBox.style.margin = ''; return; }
+  const room = document.querySelector('.stage').clientHeight - 40;
+  const scale = Math.max(.5, room / 812);
+  phoneBox.style.transform = room < 812 ? `scale(${scale})` : '';
+  phoneBox.style.margin = room < 812 ? `${(room - 812) / 2}px ${(375 * scale - 375) / 2}px` : '';
+}
+addEventListener('resize', () => { fit(); if (d) apply(); });
+fit();
+
+// The phone's own top and bottom room: drawn ones in the frame on a computer, the real ones on a phone
+function safeRoom() {
+  if (innerWidth > 600) return [47, 34];
+  const probe = getComputedStyle(document.getElementById('safe'));
+  return [parseFloat(probe.paddingTop) || 0, parseFloat(probe.paddingBottom) || 0];
+}
+
+// ---------- What goes into the frame ----------
+// Set by the script, in px: --mt and --mb the phone's own room at the top and foot, --pic-top and --pic-h the
+// picture's box (the room above the sheet at its lowest), --body-h the tabs' part of the sheet, --grab the room
+// at the sheet's top.
+const CSS = `
+/* The whole screen is the model's ground; nothing scrolls but a tab, inside the sheet */
+.mock-sheet .peek { padding: 0; overflow: clip; background: var(--soft); }
+.mock-sheet .peek-card { position: absolute; inset: 0; display: block; height: auto; min-height: 0; }
+
+/* The picture: no box, no corners. Its own box is the room above the sheet at its lowest, so the model is
+   framed for the most room it gets; as the sheet rises, it is scaled down from there. */
+.mock-sheet .peek-picture { position: absolute; left: 0; right: 0; top: var(--pic-top); height: var(--pic-h); margin: 0; border-radius: 0; background: none; clip-path: none !important; }
+.mock-sheet .peek-picture::before { display: none; }
+.mock-sheet .peek-picture .viewer-canvas { border-radius: 0; }
+.mock-sheet .picture-tools.at-top-left { top: 4px; left: calc(var(--gutter) - 8px); }
+.mock-sheet .picture-tools.at-top-right { top: 4px; right: calc(var(--gutter) - 8px); }
+.mock-sheet .picture-tools.at-bottom-right { bottom: 12px; right: calc(var(--gutter) - 8px); }
+.mock-sheet .picture-info { bottom: 12px; left: calc(var(--gutter) - 8px); }
+.mock-sheet .picture-tools, .mock-sheet .picture-info { transition: opacity .15s; }
+.mock-join .picture-tools.at-bottom-right { bottom: auto; top: var(--join-right); flex-direction: column; }
+.mock-join .picture-info { bottom: auto; top: var(--join-left); flex-direction: column-reverse; }
+.mock-join .picture-info .info-stack { margin: 4px 0 0 8px; }
+.mock-shrunk :is(.size-label, .part-name, .outline-point, .point-name, .lineup-name) { visibility: hidden; }
+.mock-faded { pointer-events: none !important; }
+
+/* A · the name and ✕ on the model, at the top */
+.mock-title-model .peek-top { position: absolute; z-index: 3; left: 0; right: 0; top: 0; height: auto; padding: calc(var(--mt) + 10px) var(--gutter) 10px; background: none; pointer-events: none; }
+.mock-title-model .peek-top > * { pointer-events: auto; }
+
+/* The sheet: the page's colour, round at the top. Moved by the script (a transform), never laid out again. */
+.mock-sheet .peek-lower,
+.mock-sheet .peek.lower-folded .peek-lower { position: absolute; z-index: 4; left: 0; right: 0; top: 0; display: flex; flex-direction: column; height: var(--body-h); min-height: 0; margin: 0; padding: 0 var(--gutter); background: var(--bg); will-change: transform; }
+.mock-sheet .lower-views,
+.mock-sheet .peek.lower-folded .lower-views { position: static; display: flex; padding: 0 0 12px; background: none; }
+.mock-sheet .lower-pane { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; padding-bottom: calc(24px + var(--mb)); }
+.mock-sheet .lower-pane::-webkit-scrollbar { display: none; }
+.mock-sheet:not(.mock-at-high) .lower-pane { overflow-y: hidden; }
+.mock-sheet .peek.lower-folded .lower-pane:not([hidden]) { display: block; }
+.mock-sheet .peek .panel-handle { display: none; }
+.mock-title-model .peek-lower { padding-top: var(--grab) !important; border-radius: 16px 16px 0 0; }
+
+/* B · the name and ✕ as the sheet's top row */
+.mock-title-sheet .peek-top { position: absolute; z-index: 5; left: 0; right: 0; top: 0; height: auto; padding: var(--grab) var(--gutter) 10px; background: var(--bg); border-radius: 16px 16px 0 0; will-change: transform; }
+.mock-title-sheet .peek-top .object-name { font-size: var(--title-size); }
+
+/* The handle bar */
+.mock-bar .mock-sheet-top::before { content: ''; position: absolute; left: 50%; top: 7px; width: 36px; height: 5px; margin-left: -18px; border-radius: 3px; background: var(--rule); }
+
+/* Its edge */
+.mock-shadow .mock-sheet-top { box-shadow: 0 -4px 20px rgb(0 0 0 / .08); }
+.mock-shadow .peek-lower { box-shadow: 0 -4px 20px rgb(0 0 0 / .08); }
+
+/* While a finger or the mouse drags the sheet */
+.mock-dragging, .mock-dragging * { user-select: none !important; -webkit-user-select: none !important; }
+.mock-dragging .peek-lower, .mock-dragging .peek-top { cursor: grabbing; }
+`;
+
+let d = null, w = null, root = null, peek = null;
+// The sizes, worked out once an object opens or a switch changes (px, from the screen's top)
+let H = 0, mt = 0, mb = 0, topArea = 0, headH = 0, high = 0, mid = 0, low = 0, lowest = 0, detents = [];
+let sheetY = 0, at = 'middle';
+let fadeable = [];
+
+frame.addEventListener('load', () => {
+  if (offline) return;
+  d = frame.contentDocument;
+  w = frame.contentWindow;
+  root = d.documentElement;
+  const style = d.createElement('style');
+  style.textContent = CSS;
+  d.head.append(style);
+  peek = d.getElementById('peek');
+  root.classList.add('mock-sheet');
+  // Each object opened draws the peek afresh: lay it out, the sheet at its opening height
+  let wasOpen = false;
+  new w.MutationObserver(() => {
+    const open = peek.classList.contains('open');
+    if (open && !wasOpen) w.requestAnimationFrame(() => opened());
+    wasOpen = open;
+  }).observe(peek, { attributes: true, attributeFilter: ['class'] });
+  new w.MutationObserver(() => { if (peek.classList.contains('open')) w.requestAnimationFrame(() => opened()); }).observe(peek, { childList: true });
+  // The model's canvas comes a moment later, and the tools are drawn again as they change: place them afresh
+  let queued = false;
+  new w.MutationObserver(() => {
+    if (queued) return;
+    queued = true;
+    w.requestAnimationFrame(() => { queued = false; if (peek.classList.contains('open')) { measureTools(); place(sheetY); } });
+  }).observe(peek, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+  // The app's own phone script puts the picture back as it was after a click or a resize (js/phone.js):
+  // place it again after it
+  peek.addEventListener('click', () => w.requestAnimationFrame(() => w.requestAnimationFrame(() => place(sheetY))));
+  w.addEventListener('resize', () => w.requestAnimationFrame(() => { layout(); place(yOf(at)); }));
+  hookDrag();
+  hookSliders();
+  apply();
+  if (peek.classList.contains('open')) { wasOpen = true; opened(); }
+});
+
+function opened() {
+  layout();
+  at = pick.opens === 'low' && pick.heights === 'three' ? 'low' : 'middle';
+  place(yOf(at));
+  // Folded away on a computer, the area under the picture would draw nothing: open it
+  if (peek.classList.contains('lower-folded')) d.dispatchEvent(new w.Event('lower-tools'));
+}
+
+const yOf = name => name === 'high' ? high : name === 'low' && pick.heights === 'three' ? low : mid;
+
+// ---------- The sizes ----------
+function layout() {
+  if (!peek) return;
+  const top = peek.querySelector('.peek-top'), lower = peek.querySelector('.peek-lower');
+  if (!top || !lower) return;
+  [mt, mb] = safeRoom();
+  H = w.innerHeight;
+  const grab = pick.handle === 'bar' ? 26 : 18;
+  root.style.setProperty('--mt', mt + 'px');
+  root.style.setProperty('--mb', mb + 'px');
+  root.style.setProperty('--grab', grab + 'px');
+  top.classList.toggle('mock-sheet-top', pick.title === 'sheet');
+  lower.classList.toggle('mock-sheet-top', pick.title === 'model');
+  const tabs = lower.querySelector('.lower-views');
+  headH = pick.title === 'sheet' ? top.offsetHeight : 0;
+  topArea = pick.title === 'model' ? top.offsetHeight : mt;
+  // Low: the sheet's top row or the room for the handle, the tab names, and a line under them
+  const lowSheet = (pick.title === 'sheet' ? headH : grab) + (tabs?.offsetHeight || 34) + 30 + mb;
+  low = Math.round(H - lowSheet);
+  mid = Math.round(H * .55);
+  high = Math.max(Math.round(H * .25), topArea + 90);
+  detents = pick.heights === 'three' ? [high, mid, low] : [high, mid];
+  lowest = Math.max(...detents);
+  root.style.setProperty('--pic-top', topArea + 'px');
+  root.style.setProperty('--pic-h', (lowest - topArea) + 'px');
+  root.style.setProperty('--body-h', (H - high - headH) + 'px');
+  measureTools();
+}
+
+// Where each group of tools sits, untransformed, so it can fade as the sheet comes up to it
+function measureTools() {
+  const picture = peek?.querySelector('.peek-picture');
+  if (!picture) return;
+  const left = picture.querySelector('.picture-tools.at-top-left'), right = picture.querySelector('.picture-tools.at-top-right');
+  if (pick.tools === 'join' && left && right) {
+    root.style.setProperty('--join-right', (right.offsetTop + right.offsetHeight + 4) + 'px');
+    root.style.setProperty('--join-left', (left.offsetTop + left.offsetHeight + 4) + 'px');
+  }
+  const groups = [left, right];
+  if (pick.tools === 'join') groups.push(picture.querySelector('.picture-tools.at-bottom-right'), picture.querySelector('.picture-info'));
+  fadeable = groups.filter(Boolean).map(el => [el, topArea + el.offsetTop + Math.min(el.offsetHeight, 240)]);
+}
+
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+
+// ---------- The sheet at a height: y is its top, from the screen's top ----------
+function place(y) {
+  if (!peek) return;
+  sheetY = y;
+  const top = peek.querySelector('.peek-top'), lower = peek.querySelector('.peek-lower'), picture = peek.querySelector('.peek-picture');
+  if (!top || !lower || !picture) return;
+  if (pick.title === 'sheet') top.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
+  else top.style.transform = '';
+  lower.style.transform = `translate3d(0, ${(y + headH).toFixed(1)}px, 0)`;
+  // The model: scaled into the room above the sheet, never larger than at the lowest height. The viewer fits
+  // the model's round bounds to the box's shorter side (js/viewer.js, aimAt), so the model needs no more
+  // height than the screen's width: it only shrinks once the room above the sheet is less than that.
+  const canvas = picture.querySelector('.viewer-canvas');
+  const seenTo = Math.min(y, lowest);
+  const needs = Math.min(w.innerWidth, lowest - topArea);
+  const scale = pick.model === 'follows' ? clamp((seenTo - topArea) / needs, .2, 1) : 1;
+  if (canvas) canvas.style.transform = pick.model === 'follows' && seenTo < lowest - .5 ? `translate3d(0, ${((seenTo - lowest) / 2).toFixed(1)}px, 0) scale(${scale.toFixed(4)})` : '';
+  root.classList.toggle('mock-shrunk', scale < .999);
+  // The foot's tools ride the sheet, and stay: at the high height they are the strip's only tools, the sliders
+  // icon the way back down
+  const foot = picture.querySelectorAll('.picture-tools.at-bottom-right, .picture-info');
+  foot.forEach(el => { el.style.transform = pick.tools === 'ride' ? `translate3d(0, ${(y - lowest).toFixed(1)}px, 0)` : ''; });
+  // Tools the sheet (or the riding tools) come up to fade, rather than being cut in half or run into
+  const room = pick.tools === 'ride' ? 52 : 6;
+  for (const [el, bottom] of fadeable) {
+    const fade = clamp((y - bottom - room) / 24, 0, 1);
+    el.style.opacity = fade < 1 ? fade.toFixed(3) : '';
+    el.classList.toggle('mock-faded', fade < .5);
+  }
+  // The sliders icon is lit while the sheet is up
+  const sliders = picture.querySelector('[data-lower-tools]');
+  if (sliders) {
+    const up = y <= high + 2;
+    sliders.classList.toggle('on', up);
+    sliders.setAttribute('aria-pressed', up);
+  }
+}
+
+let tween = 0;
+function slideTo(name, ms = 320) {
+  w.cancelAnimationFrame(tween);
+  at = name;
+  const from = sheetY, to = yOf(name), start = w.performance.now();
+  root.classList.toggle('mock-at-high', name === 'high');
+  if (name !== 'high') peek.querySelectorAll('.lower-pane').forEach(pane => { pane.scrollTop = 0; });
+  const step = now => {
+    const t = Math.min(1, (now - start) / ms), e = 1 - (1 - t) ** 3;
+    place(from + (to - from) * e);
+    if (t < 1) tween = w.requestAnimationFrame(step);
+  };
+  tween = w.requestAnimationFrame(step);
+}
+
+function close() {
+  w.cancelAnimationFrame(tween);
+  peek.style.transition = 'transform .28s cubic-bezier(.2,.8,.2,1)';
+  peek.style.transform = 'translate3d(0, 100%, 0)';
+  setTimeout(() => {
+    // The app's own ✕, so the history and the address agree; the object is already off the screen
+    peek.style.transition = 'none';
+    peek.querySelector('[data-close]')?.click();
+    w.requestAnimationFrame(() => w.requestAnimationFrame(() => { peek.style.transform = ''; peek.style.transition = ''; }));
+  }, 280);
+}
+
+// ---------- Dragging the sheet ----------
+// A drag on the sheet moves it, until it is at its highest: there a drag on a tab scrolls the tab, and pulling
+// down from the tab's top brings the sheet down. The sheet's top (the name in B, the tab names) always moves it.
+let drag = null, swallowClick = false;
+const SLIDERS = 'input, textarea, select, [role="slider"], [class*="slider"], [class*="range"]';
+
+function sheetPart(target) {
+  if (!target.closest) return null;
+  if (target.closest('.peek-lower')) return 'lower';
+  if (pick.title === 'sheet' && target.closest('.peek-top')) return 'head';
+  return null;
+}
+
+function begin(x, y, t, target) {
+  drag = null;
+  if (!peek.classList.contains('open')) return;
+  const part = sheetPart(target);
+  if (!part || target.closest(SLIDERS)) return;
+  const head = part === 'head' || !!target.closest('.lower-views') || (pick.title === 'model' && y - sheetY < 22);
+  const pane = peek.querySelector('.lower-pane:not([hidden])');
+  drag = { x, y, from: sheetY, head, pane, taken: false, trail: [[t, y]] };
+}
+
+// True if this move is the sheet's (the caller then stops the page from scrolling)
+function follow(x, y, t) {
+  if (!drag) return false;
+  const dx = x - drag.x, dy = y - drag.y;
+  const atHigh = sheetY <= high + 1;
+  if (!drag.taken) {
+    if (atHigh && !drag.head && drag.pane && drag.pane.scrollTop > 0) { drag = null; return false; }   // the tab scrolls
+    if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return true;
+    if (Math.abs(dx) > Math.abs(dy)) { drag = null; return false; }   // sideways: not the sheet's
+    if (atHigh && !drag.head && dy < 0) { drag = null; return false; }   // up, at the top: the tab scrolls
+    drag.taken = true;
+    drag.y = y;
+    drag.from = sheetY;
+    w.cancelAnimationFrame(tween);
+    root.classList.add('mock-dragging');
+    root.classList.remove('mock-at-high');
+  }
+  let to = drag.from + (y - drag.y);
+  if (to < high) to = high - (high - to) * .25;   // above the highest, it gives a little and springs back
+  place(to);
+  drag.trail.push([t, y]);
+  if (drag.trail.length > 6) drag.trail.shift();
+  return true;
+}
+
+function end(t) {
+  if (!drag) return;
+  const was = drag;
+  drag = null;
+  if (!was.taken) return;
+  root.classList.remove('mock-dragging');
+  swallowClick = true;
+  setTimeout(() => { swallowClick = false; }, 0);
+  const [t0, y0] = was.trail[0], [t1, y1] = was.trail[was.trail.length - 1];
+  const speed = t - t1 > 80 ? 0 : (y1 - y0) / Math.max(8, t1 - t0);   // px per ms, downward
+  // Past the lowest height, or flicked down from it: close
+  if (sheetY > lowest + 70 || (speed > .5 && was.from >= lowest - 2 && sheetY > lowest + 8)) { close(); return; }
+  // Else the nearest height to where the flick would carry it
+  const aim = clamp(sheetY + speed * 220, high, lowest);
+  const names = pick.heights === 'three' ? ['high', 'middle', 'low'] : ['high', 'middle'];
+  let best = names[0];
+  for (const name of names) if (Math.abs(yOf(name) - aim) < Math.abs(yOf(best) - aim)) best = name;
+  slideTo(best, 280);
+}
+
+function hookDrag() {
+  // On the frame's window, first of all: the app's own swipe down (js/phone.js) never sees a touch on the
+  // sheet or the name, so it can't close the object while the sheet is dragged
+  const mine = e => peek.classList.contains('open') && e.target.closest && (e.target.closest('.peek-lower') || e.target.closest('.peek-top'));
+  w.addEventListener('touchstart', e => {
+    if (!mine(e)) return;
+    e.stopPropagation();
+    if (e.touches.length === 1) begin(e.touches[0].clientX, e.touches[0].clientY, e.timeStamp, e.target);
+    else drag = null;
+  }, { capture: true, passive: true });
+  w.addEventListener('touchmove', e => {
+    if (!drag) return;
+    e.stopPropagation();
+    if (follow(e.touches[0].clientX, e.touches[0].clientY, e.timeStamp) && e.cancelable) e.preventDefault();
+  }, { capture: true, passive: false });
+  const finish = e => { if (drag) { e.stopPropagation(); end(e.timeStamp); } };
+  w.addEventListener('touchend', finish, { capture: true });
+  w.addEventListener('touchcancel', finish, { capture: true });
+  // With a mouse, the same
+  w.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && !e.button && mine(e)) begin(e.clientX, e.clientY, e.timeStamp, e.target); }, true);
+  w.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && drag) follow(e.clientX, e.clientY, e.timeStamp); }, true);
+  w.addEventListener('pointerup', e => { if (e.pointerType === 'mouse') end(e.timeStamp); }, true);
+  // The click that ends a drag opens nothing
+  w.addEventListener('click', e => { if (swallowClick) { e.preventDefault(); e.stopPropagation(); swallowClick = false; } }, true);
+}
+
+// ---------- The sliders icon, and a part picked ----------
+function hookSliders() {
+  w.addEventListener('click', e => {
+    if (!e.target.closest?.('.peek [data-lower-tools]')) return;
+    e.stopPropagation();
+    e.preventDefault();
+    if (sheetY > high + 2) {
+      peek.querySelector('[data-lower-view="shape"]')?.click();
+      slideTo('high');
+    } else {
+      slideTo('middle');
+    }
+  }, true);
+  d.addEventListener('pick-part', () => { if (sheetY > mid + 2) slideTo('middle'); });
+}
+
+function apply() {
+  if (!d) return;
+  root.dataset.theme = pick.theme;
+  root.classList.toggle('mock-title-model', pick.title === 'model');
+  root.classList.toggle('mock-title-sheet', pick.title === 'sheet');
+  root.classList.toggle('mock-join', pick.tools === 'join');
+  root.classList.toggle('mock-bar', pick.handle === 'bar');
+  root.classList.toggle('mock-shadow', pick.edge === 'shadow');
+  // Back as the app had them, before placing them again for the choice
+  peek.querySelectorAll('.peek-picture :is(.picture-tools, .picture-info)').forEach(el => { el.style.transform = el.style.opacity = ''; el.classList.remove('mock-faded'); });
+  if (!peek.classList.contains('open')) return;
+  layout();
+  if (pick.heights === 'two' && at === 'low') at = 'middle';
+  root.classList.toggle('mock-at-high', at === 'high');
+  place(yOf(at));
+}
+
+// ---------- The switches ----------
+function mark() {
+  document.documentElement.dataset.theme = pick.theme;
+  document.querySelectorAll('.switch[data-key]').forEach(sw => sw.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === pick[sw.dataset.key])));
+  const [title, ...lines] = TITLE[pick.title];
+  document.getElementById('note').innerHTML = `<h3>${title}</h3>` + lines.map(line => `<p>${line}</p>`).join('')
+    + [HEIGHTS[pick.heights], OPENS[pick.opens], MODEL[pick.model], TOOLS[pick.tools], HANDLE[pick.handle], EDGE[pick.edge]].map(line => `<p>${line}</p>`).join('')
+    + ALWAYS;
+}
+document.querySelector('.bar').addEventListener('click', e => {
+  const b = e.target.closest('.switch[data-key] button');
+  if (b) {
+    pick[b.closest('.switch').dataset.key] = b.dataset.v;
+    mark();
+    apply();
+    return;
+  }
+  if (e.target.closest('#copy')) {
+    const names = KEYS.map(key => {
+      const sw = document.querySelector(`.switch[data-key="${key}"]`);
+      return `${sw.querySelector('span').textContent}: ${sw.querySelector(`button[data-v="${pick[key]}"]`).textContent}`;
+    });
+    const text = `Phone sheet mock-ups, pick: ${names.join('; ')}.`;
+    navigator.clipboard?.writeText(text).then(() => { document.getElementById('note').insertAdjacentHTML('beforeend', `<p>Copied: ${text}</p>`); }, () => {});
+  }
+});
+document.getElementById('options').addEventListener('click', () => document.body.classList.toggle('showing-options'));
+mark();
+</script>
+</body>
+</html>
