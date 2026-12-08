@@ -197,9 +197,10 @@ body {
 
 /* ---------- The panel of every group ----------
    The computer's looping list and its category links, moved in by js/phone.js, in a drawer from the left
-   over the dimmed gallery. --panel-shown, 0 to 1, is how far out it is: the script sets it under the
-   finger, and eases it the rest of the way. The sizes the left column gives the list on a computer come
-   along: the words, and the line and indent of the links. */
+   over the dimmed gallery. The script moves it, under the finger and easing the rest of the way, by its
+   transform and the dim layer's opacity alone, so the page under it is never laid out again while it moves.
+   The sizes the left column gives the list on a computer come along: the words, and the line and indent of
+   the links. */
 
 .phone-panel {
   --word-size: 44px;
@@ -211,10 +212,10 @@ body {
   bottom: 0;
   left: 0;
   width: 84%;
-  visibility: hidden;
   background: var(--bg);
-  box-shadow: 0 0 40px rgba(0, 0, 0, calc(var(--panel-shown, 0) * .18));
-  transform: translateX(calc((var(--panel-shown, 0) - 1) * 100%));
+  transform: translate3d(-100%, 0, 0);
+  will-change: transform;
+  contain: layout paint;   /* what happens in the list stays in the list */
 }
 
 .phone-scrim {
@@ -222,20 +223,29 @@ body {
   z-index: 39;
   inset: 0;
   background: #000;
-  opacity: calc(var(--panel-shown, 0) * .38);
+  opacity: 0;
   pointer-events: none;
+  will-change: opacity;
 }
 
-.panel-open .phone-panel {
-  visibility: visible;
+/* Always drawn, though off the screen while shut, so the browser has its words ready before the first swipe
+   (hidden, the first one stuttered while they were drawn). Its shadow only while out, or it would show at
+   the screen's left edge. */
+.phone-panel.open {
+  box-shadow: 0 0 40px rgba(0, 0, 0, .18);
 }
 
-.panel-open .phone-scrim {
+.phone-panel[hidden] {
+  display: none;
+}
+
+.phone-scrim.open {
   pointer-events: auto;
 }
 
-.panel-easing :is(.phone-panel, .phone-scrim) {
-  transition: transform .32s var(--ease), opacity .32s, box-shadow .32s;
+.phone-panel.easing,
+.phone-scrim.easing {
+  transition: transform .32s var(--ease), opacity .32s;
 }
 
 .phone-panel .group-list,
@@ -243,11 +253,10 @@ body {
   display: block;
 }
 
-/* While a finger drags the panel, nothing under it gets picked or dragged */
-.panel-moving,
-.panel-moving * {
-  user-select: none !important;
-  -webkit-user-select: none !important;
+/* While a finger drags the panel, nothing under it gets picked (the body's choice passes down) */
+body.panel-moving {
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 

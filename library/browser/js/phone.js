@@ -43,6 +43,7 @@ panel.className = 'phone-panel';
 panel.setAttribute('aria-label', 'Every group');
 const scrim = document.createElement('div');
 scrim.className = 'phone-scrim';
+panel.inert = true;
 document.body.append(panel, scrim);
 
 
@@ -134,7 +135,7 @@ place.querySelector('.phone-here').addEventListener('click', () => openPanel());
 // ---- The search at the top
 
 function openSearch() {
-  root.style.setProperty('--place-height', place.offsetHeight + 'px');
+  el.sidebar.style.setProperty('--place-height', place.offsetHeight + 'px');   // on the bar alone: a setting on the root would touch every tile
   el.app.classList.add('search-open');
   fitQuery();   // it was measured while hidden, which shrank the word Search to its smallest
   el.searchInput.focus();   // in the tap itself, so a phone raises its keyboard
@@ -165,27 +166,39 @@ let shown = 0;          // 0 shut, 1 open: how far out the panel is
 let ownStep = false;    // opening added a step to the browser's history, so its back closes the panel
 let closingStep = false;
 
-const panelWidth = () => panel.getBoundingClientRect().width || innerWidth * .84;
+// Light for the browser, as it runs every frame under the finger: only the panel and the dim layer change,
+// and only their transform and opacity, which a phone moves without laying out or repainting the page.
+// (First built 2026-12-07 with a setting on the page's root and a class there, which made the browser
+// look again at every one of the gallery's ~1,900 tiles each frame: the slide stuttered on a phone.)
+const panelWidth = () => innerWidth * .84;   // phone.css's width, worked out: asking the page would lay it all out first
 
 function show(value) {
   shown = Math.max(0, Math.min(1, value));
-  root.style.setProperty('--panel-shown', shown.toFixed(4));
+  panel.style.transform = `translate3d(${((shown - 1) * 100).toFixed(3)}%,0,0)`;
+  scrim.style.opacity = (shown * .38).toFixed(4);
 }
 
-const isOpen = () => root.classList.contains('panel-open');
+// The panel's states, as classes on the panel and the dim layer themselves: open (out, or on its way),
+// easing (gliding on its own), and, on the body, moving (under a finger)
+const mark = (name, on) => {
+  panel.classList.toggle(name, on);
+  scrim.classList.toggle(name, on);
+  if (name === 'open') panel.inert = !on;   // drawn off the screen while shut (phone.css): out of reach of the keys and screen readers
+};
+const isOpen = () => panel.classList.contains('open');
 
 // Glide out or in from wherever the finger left it. Only the look: the history is openPanel's and closePanel's.
 function slidePanel(open) {
-  root.classList.add('panel-easing');
+  mark('easing', true);
   if (open && !isOpen()) {
-    root.classList.add('panel-open');
+    mark('open', true);
     prepare();
   }
   show(open ? 1 : 0);
   clearTimeout(slidePanel.timer);
   slidePanel.timer = setTimeout(() => {
-    root.classList.remove('panel-easing');
-    if (!open) root.classList.remove('panel-open');
+    mark('easing', false);
+    if (!open) mark('open', false);
   }, 340);
 }
 
@@ -204,7 +217,9 @@ function closePanel(instant) {
   if (!isOpen()) return;
   if (instant) {
     clearTimeout(slidePanel.timer);
-    root.classList.remove('panel-open', 'panel-easing', 'panel-moving');
+    mark('open', false);
+    mark('easing', false);
+    document.body.classList.remove('panel-moving');
     show(0);
   } else {
     slidePanel(false);
@@ -216,9 +231,9 @@ function closePanel(instant) {
   }
 }
 
-// Before it shows: the list measured in its place, with every word showing, as a fresh page starts on a computer
+// Before it shows: every word showing, as a fresh page starts on a computer. Not measured again here: that
+// reads every name's width, a pause on a phone; the list is measured when the page or its width changes.
 function prepare() {
-  relayoutList();
   startAwake();
 }
 
@@ -268,10 +283,10 @@ document.addEventListener('pointermove', e => {
     if (opening ? dx < 0 : dx > 0) { drag = null; return; }   // opening goes right, closing left
     drag.sideways = true;
     swiped = true;
-    root.classList.remove('panel-easing');
-    root.classList.add('panel-moving');
+    mark('easing', false);
+    document.body.classList.add('panel-moving');
     if (opening) {
-      root.classList.add('panel-open');
+      mark('open', true);
       prepare();
     }
     // A finger that started on the list: the list lets go of it and stays where it was
@@ -291,7 +306,7 @@ function letGo(e) {
   const was = drag;
   drag = null;
   if (!was.sideways) return;
-  root.classList.remove('panel-moving');
+  document.body.classList.remove('panel-moving');
   const [firstTime, firstX] = was.trail[0], [lastTime, lastX] = was.trail[was.trail.length - 1];
   const speed = e.timeStamp - lastTime > 80 ? 0 : (lastX - firstX) / Math.max(8, lastTime - firstTime);   // px per ms, towards open
   const open = Math.abs(speed) > .4 ? speed > 0 : shown > (was.from ? .66 : .34);
