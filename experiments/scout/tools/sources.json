@@ -1,0 +1,8 @@
+{
+  "couch":               { "class": "large" },
+  "plastic drink bottle": { "class": "small" },
+  "wheelbarrow":         { "class": "medium" },
+  "work boot":           { "class": "small" },
+  "plastic flamingo":    { "class": "medium" },
+  "bicycle":             { "class": "large" }
+}

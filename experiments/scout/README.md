@@ -1,0 +1,55 @@
+# Scout
+
+An experiment, kept apart from the library and the Field Guide. Planned and started 2026-12-07. It grew out of [spec-weight](../spec-weight/README.md).
+
+**The question:** do quick bare-prompt models give a spec session useful shape and design ideas (a silhouette, what must show, the damage and variants a builder reaches for) before the spec is written?
+
+## Why
+
+In spec-weight the owner rated the 16 bare-prompt models "an A in most cases", and liked some better than the library's own: the office chair, and the drink can's upper curves. Each took 2 to 5 minutes and about 70,000 to 100,000 tokens. That suggests bare models are a cheap way to scout an object before its spec. The notes also flag what's hard (7 of 16 wanted a roughness map, 4 stretched their texture on the sides).
+
+## What is run
+
+- **The prompt is spec-weight's, word for word** ([prompt.md](prompt.md)), so a scout model is comparable to the 16. Only the builder's final answer changes: it adds a **scout sheet** (see [builder-brief.md](builder-brief.md)).
+- **One fresh Sonnet session on high builds each object.** It gets only the brief. It never opens `library/`, `field-guide/`, `spec-weight/` or the pack.
+- **First half: six objects** ([objects.md](objects.md)), picked for different kinds of shape. The other six, and second and third takes of the office chair and drink can, wait for the owner's go-ahead after the first half is reviewed.
+- Every try is kept. Nobody fixes a model afterward.
+
+## When to go further
+
+Scout more (up to about 50) only if the owner finds something concrete for a spec in most of the models. If the bicycle or the couch fails, that is a result too: it shows where the method stops.
+
+## Rules
+
+- **Nothing here changes the library, the Field Guide or spec-weight.** Findings go to the owner; ideas move only with the owner's go-ahead.
+- **The prompt stays word for word spec-weight's.** Date any change.
+- **Real references stay the authority.** A scout model is a sketch to react to. A spec still anchors on real sizes and sources, so it doesn't drift toward the AI's average.
+- **Models are made from code** (`<object>/model.js`, kept) and the GLB files and pictures are ignored by git.
+- **Nothing is published without the owner's go-ahead.** The Pages workflow doesn't copy this folder.
+
+## Tools
+
+Copied from spec-weight's, bare level only, so the pictures match: the same three.js, seeded randomness, light, ground and views.
+
+```
+node experiments/scout/tools/shoot.mjs <object ...|all>
+```
+
+For each object it writes `models/<object>.glb` and four pictures (hero, back, top, near), and the measurements into `results/scout.json`. To turn one by hand, run `node experiments/scout/tools/serve.mjs` and open `http://localhost:4191/experiments/scout/tools/stage.html?object=couch`.
+
+## In the browser
+
+The library browser shows these as a fourth category, *Scout*, in its Experiments group (`library/browser/js/experiments.js`): the model is built in the page from each folder's `model.js`, and *About* shows the numbers and the builder's notes with its scout sheet. It appears only where `experiments/scout/` is served (`node library/browser/serve.mjs`). The Pages workflow does not copy this folder, so nothing here is published until the owner says so.
+
+## Files
+
+```
+README.md        this page
+prompt.md        the bare prompt (spec-weight's, unchanged)
+builder-brief.md what each builder is given, and the scout sheet it adds
+objects.md       the objects, their size classes and budgets
+tools/           the stage, the server, shoot.mjs and sources.json
+<object>/        a builder's model.js and notes.md (with its scout sheet)
+results/         measurements (scout.json)
+models/          GLB files and pictures, ignored by git
+```

@@ -1,0 +1,11 @@
+# Bicycle
+
+I made an abandoned city bicycle (about 1.81 m long, 1.05 m high, 2,502 triangles, 2 meshes, 2 materials sharing one 1024 px texture). It has a faded teal diamond frame with rust and paint chips, a wire front basket, a rear rack with a red reflector, a half-broken rear mudguard and a cracked leather saddle. It rests leaned on its kickstand with the front wheel turned. The frame, wheels, spokes, chain, cranks and fork are all real geometry. Everything is textured from one canvas atlas (paint, rubber, steel, leather, plastic, chrome, red, rust).
+
+What I would change with more time: the wheels use about 60% of the triangle budget, so I would model the tyre profile better and make the rim hollow. I would also add a front mudguard, a dynamo lamp and a chain guard, and make the tyre tread read as blocks from the near view.
+
+- Silhouette: two large spoked wheels in a line, a diamond frame between them, swept-back handlebars at the front and a saddle on a post at the back, all tipped sideways on a kickstand.
+- Must show: the two round wheels with thin spokes, the diamond frame with the saddle and bars, and the basket and rack as the bicycle's character. The orange rust patches on teal read well even from far.
+- Damage and variants: flat front tyre, left handlebar end bent down, left pedal snapped off, chain fallen off the ring and hanging, missing spokes, snapped-off front half of the rear mudguard, a bent rack strut and a crushed basket corner, with rust and chipped paint throughout. Variants I would add are a road bike (drop bars, no rack), a kid's bike with stabilisers, a mountain bike (fat tyres, suspension fork) and a stripped frame with no wheels.
+- Hard parts: spokes thin enough to look right but still visible at arm's length (I made them 5 mm across), and getting the fork, steering axis and lean to sit with both tyres on the ground. The flat tyre needed a compressed bottom and a lowered axle. The saddle is an extrusion, and joining non-indexed and indexed geometry before merging needed care.
+- Change: hollow rims and a better tyre profile, a proper chain made of links or a texture-only chain, a front mudguard and lamp, a derailleur and gear cluster, a more convincing saddle with a visible tear, less uniform rust (heavier on low parts and joints), and a ground-contact pass so the flat tyre squashes into the ground.
