@@ -48,7 +48,8 @@ body { display: flex; flex-direction: column; }
 .no-server { position: absolute; inset: 0; z-index: 3; display: grid; place-content: center; gap: 10px; padding: 40px; text-align: center; color: var(--mute); font-size: 14px; background: var(--bg); }
 .no-server b { color: var(--ink); font-weight: 600; }
 .no-server code { font-size: 12px; color: var(--ink); word-break: break-all; }
-@media (max-width: 860px) and (min-width: 601px) { .stage { flex-direction: column; } .note { flex: none; } }
+/* A middling window: the phone at the top, the notes under it, the stage scrolling (centred, a tall stage ran up under the switches) */
+@media (max-width: 860px) and (min-width: 601px) { .stage { flex-direction: column; justify-content: flex-start; overflow: auto; } .phone { flex: none; } .note { flex: none; max-height: none; } }
 /* On a phone: the frame is the whole screen; the switches and notes behind a small button */
 @media (max-width: 600px) {
   .stage { padding: 0; display: block; }
@@ -67,7 +68,7 @@ body { display: flex; flex-direction: column; }
   <b>Phone sheet mock-ups</b>
   <div class="switch" data-key="title"><span>The name and ✕</span>
     <button data-v="model">A · On the model, at the top</button>
-    <button data-v="sheet">B · In the sheet's top, as Apple Maps</button>
+    <button data-v="sheet">B · The name in the sheet's top, the ✕ on the model</button>
   </div>
   <div class="switch" data-key="heights"><span>The sheet rests at</span>
     <button data-v="three">Three heights: low, middle, high</button>
@@ -80,10 +81,6 @@ body { display: flex; flex-direction: column; }
   <div class="switch" data-key="model"><span>As it rises, the model</span>
     <button data-v="follows">Shrinks to stay in sight</button>
     <button data-v="stays">Stays, the sheet covering it</button>
-  </div>
-  <div class="switch" data-key="tools"><span>The picture's foot tools</span>
-    <button data-v="ride">Ride on the sheet</button>
-    <button data-v="join">Join the tools at the top</button>
   </div>
   <div class="switch" data-key="column"><span>The column at the top right</span>
     <button data-v="top">Stays at the top</button>
@@ -116,10 +113,10 @@ body { display: flex; flex-direction: column; }
 const START = 'play/toys/teddy_bear';
 const pick = {
   // The owner's picks of 2026-12-08, and the new question: the column at the top right going down
-  title: 'sheet', heights: 'three', opens: 'middle', model: 'follows', tools: 'ride', column: 'all', handle: 'bar', edge: 'shadow',
+  title: 'sheet', heights: 'three', opens: 'middle', model: 'follows', column: 'all', handle: 'bar', edge: 'shadow',
   theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
 };
-const KEYS = ['title', 'heights', 'opens', 'model', 'tools', 'column', 'handle', 'edge'];
+const KEYS = ['title', 'heights', 'opens', 'model', 'column', 'handle', 'edge'];
 
 // ---------- The notes ----------
 const TITLE = {
@@ -127,7 +124,7 @@ const TITLE = {
     'The name sits large at the top left, over the model, where it sits now, and the ✕ at the top right. The sheet holds only the tab names and what is under them. The most "the model is the page".',
     'The picture\'s tools start under the name. At the sheet\'s highest the name stays, with a strip of the model under it.'],
   sheet: ['B · The name and ✕ in the sheet',
-    'The sheet\'s top row is the name and the ✕, as a place\'s card in Apple Maps, and the tab names come under it. Nothing is written on the model: only its tools, from just under the phone\'s clock.',
+    'The sheet\'s top row is the name, as a place\'s card in Apple Maps, and the tab names come under it. The ✕ sits on the model\'s top right corner (the owner, 2026-12-08). Nothing is written on the model: only its tools, from just under the phone\'s clock.',
     'The name always goes with the info, and at the lowest height the sheet still says what you are looking at.'],
 };
 const HEIGHTS = {
@@ -142,15 +139,14 @@ const MODEL = {
   follows: 'As the sheet rises <i>the model shrinks</i> and moves up, so the whole of it stays in sight above the sheet. Only scaled, never drawn again, so it stays smooth (as the picture shrinks now). Sizes, part names and the outline\'s points hide while it is smaller.',
   stays: 'The model <i>stays where it is</i> and the sheet slides over its lower part, as the map stays still in Apple Maps. Simplest, but the high height hides most of it.',
 };
-const TOOLS = {
-  ride: 'The tools at the picture\'s foot, the info at the left and turning and the sliders at the right, <i>ride just above the sheet</i>, moving up with it, as Apple Maps\' buttons do. The column at the top right fades as they come up to it, so at the high height the foot\'s tools are the strip\'s only ones, the sliders icon the way back down.',
-  join: 'The foot\'s tools <i>move to the top</i>: turning and the sliders under the column at the right, the info under the surface at the left. Nothing moves with the sheet; tools the sheet comes up to fade, so at the high height most of them are gone, the sliders icon too: drag the sheet down.',
-};
+// The owner's changes of 2026-12-08, the same in every option: the foot's tools ride the sheet (the owner's pick);
+// the ✕ on the model's top right; no sliders icon, since the sheet is always open; the info and the surface swap
+// corners, the info at the top left and the surface riding at the foot's left
+const TOOLS = 'The tools at the picture\'s foot, <i>the surface at the left and turning at the right</i>, ride just above the sheet, moving up with it, as Apple Maps\' buttons do. <i>The info</i> has the surface\'s old place at the top left. <i>The ✕</i> sits on the model\'s top right corner. <i>No sliders icon</i>: the sheet is always open, so it had nothing left to open.';
 const COLUMN = {
-  top: 'The column at the top right, <i>the view, the sizes, the outline and all versions</i>, stays where it is, fading as the foot\'s tools come up to it.',
-  two: '<i>The view and the sizes go down</i> to the foot\'s row, before the sliders and turning: the two used just to look, always at hand above the sheet. The outline and all versions stay at the top right, and fade as the row comes up to them.',
-  all: '<i>All four go down</i> to the foot\'s row, which spreads across the screen: the info at the left, then the view, the sizes, the outline, all versions, the sliders and turning. Only the surface stays at the top left, so the top of the model is clear, and every tool rides the sheet and stays in sight at every height.',
-  join: 'With the foot\'s tools joining the top, the column stays where it is: this switch does nothing then.',
+  top: 'The column at the top right, <i>the view, the sizes, the outline and all versions</i>, stays where it is, under the ✕, fading as the foot\'s tools come up to it.',
+  two: '<i>The view and the sizes go down</i> to the foot\'s row, before turning: the two used just to look, always at hand above the sheet. The outline and all versions stay at the top right, and fade as the row comes up to them.',
+  all: '<i>All four go down</i> to the foot\'s row, which spreads across the screen: the surface at the left, then the view, the sizes, the outline, all versions and turning. Only the info and the ✕ stay at the top, so the model is clear, and every other tool rides the sheet and stays in sight at every height.',
 };
 const HANDLE = {
   none: 'The sheet\'s top is <i>its round corners only</i>: the corners and its colour say it lifts.',
@@ -163,7 +159,7 @@ const EDGE = {
 const ALWAYS = '<h3>In every one</h3>'
   + '<p><i>On the model</i>, a drag turns it, as now. <i>On the sheet</i>, a drag moves the sheet, until it is at its highest; there its tab scrolls, and pulling down from the tab\'s top brings the sheet down again.</p>'
   + '<p><i>To close:</i> the ✕, or pull the sheet down past its lowest height (or flick it down from there): the object goes down, as it does now.</p>'
-  + '<p><i>The sliders icon</i> takes the sheet to its highest at Shape, and back to the middle. A part picked on the model brings a low sheet up to the middle, to show its sliders.</p>'
+  + '<p>A part picked on the model brings a low sheet up to the middle, to show its sliders.</p>'
   + '<p>The phone\'s clock and the island are drawn here; the model runs under them, as on a real phone.</p>'
   + '<p class="try">On a computer, drag the sheet with the mouse. Close the object and tap another picture to open it.</p>';
 
@@ -211,18 +207,27 @@ const CSS = `
 .mock-sheet .peek-picture { position: absolute; left: 0; right: 0; top: var(--pic-top); height: var(--pic-h); margin: 0; border-radius: 0; background: none; clip-path: none !important; }
 .mock-sheet .peek-picture::before { display: none; }
 .mock-sheet .peek-picture .viewer-canvas { border-radius: 0; }
-.mock-sheet .picture-tools.at-top-left { top: 4px; left: calc(var(--gutter) - 8px); }
 .mock-sheet .picture-tools.at-top-right { top: 4px; right: calc(var(--gutter) - 8px); }
 .mock-sheet .picture-tools.at-bottom-right { bottom: 12px; right: calc(var(--gutter) - 8px); }
-.mock-sheet .picture-info { bottom: 12px; left: calc(var(--gutter) - 8px); }
 .mock-sheet .picture-tools, .mock-sheet .picture-info { transition: opacity .15s; }
-.mock-join .picture-tools.at-bottom-right { bottom: auto; top: var(--join-right); flex-direction: column; }
-.mock-join .picture-info { bottom: auto; top: var(--join-left); flex-direction: column-reverse; }
-.mock-join .picture-info .info-stack { margin: 4px 0 0 8px; }
+/* The info and the surface swap corners (the owner, 2026-12-08): the info at the top left, its numbers opening
+   down under it; the surface at the foot's left, riding the sheet, its four opening upward */
+.mock-sheet .picture-info { top: 4px; bottom: auto; left: calc(var(--gutter) - 8px); flex-direction: column-reverse; }
+.mock-sheet .picture-info .info-stack { margin: 4px 0 0 8px; }
+.mock-sheet .picture-tools.at-top-left { top: auto; bottom: 12px; left: calc(var(--gutter) - 8px); }
+.mock-sheet .surface-row { top: auto; bottom: 100%; transform: translateY(6px); }
+/* No sliders icon: the sheet is always open (the owner, 2026-12-08) */
+.mock-sheet .peek [data-lower-tools] { display: none; }
+/* The ✕ on the model's top right corner, when the name is in the sheet (the owner, 2026-12-08); the column
+   under it */
+.mock-close { position: absolute; z-index: 3; top: 6px; right: calc(var(--gutter) - 4px); }
+.mock-close .icon-button { display: block; font-size: calc(var(--title-size) * 1.1); }
+.mock-close .icon-button svg { stroke-width: 1.25; }
+.mock-title-sheet .picture-tools.at-top-right { top: 46px; }
 .mock-shrunk :is(.size-label, .part-name, .outline-point, .point-name, .lineup-name) { visibility: hidden; }
 .mock-faded { pointer-events: none !important; }
 
-/* All four of the column down: one row across the screen, a gap at its left where the info sits */
+/* All four of the column down: one row across the screen, a gap at its left where the surface sits */
 .mock-row-all .picture-tools.at-bottom-right { left: calc(var(--gutter) - 8px); justify-content: space-between; }
 .mock-row-all .picture-tools.at-bottom-right::before { content: ''; flex: none; width: 34px; }
 
@@ -343,13 +348,8 @@ function layout() {
 function measureTools() {
   const picture = peek?.querySelector('.peek-picture');
   if (!picture) return;
-  const left = picture.querySelector('.picture-tools.at-top-left'), right = picture.querySelector('.picture-tools.at-top-right');
-  if (pick.tools === 'join' && left && right) {
-    root.style.setProperty('--join-right', (right.offsetTop + right.offsetHeight + 4) + 'px');
-    root.style.setProperty('--join-left', (left.offsetTop + left.offsetHeight + 4) + 'px');
-  }
-  const groups = [left, right];
-  if (pick.tools === 'join') groups.push(picture.querySelector('.picture-tools.at-bottom-right'), picture.querySelector('.picture-info'));
+  // At the top: the info, the column (or what is left of it) and the ✕
+  const groups = ['.picture-info', '.picture-tools.at-top-right', '.mock-close'].map(name => picture.querySelector(name));
   fadeable = groups.filter(Boolean).map(el => [el, topArea + el.offsetTop + Math.min(el.offsetHeight, 240)]);
 }
 
@@ -363,8 +363,18 @@ function arrange() {
   const picture = peek?.querySelector('.peek-picture');
   const column = picture?.querySelector('.picture-tools.at-top-right'), foot = picture?.querySelector('.picture-tools.at-bottom-right');
   if (!column || !foot) return;
-  const down = pick.tools === 'join' ? [] : GOING_DOWN[pick.column];
-  root.classList.toggle('mock-row-all', pick.tools !== 'join' && pick.column === 'all');
+  // The ✕: on the model's top right when the name is in the sheet, else back in the name's row
+  const close = peek.querySelector('[data-close]');
+  let corner = picture.querySelector('.mock-close');
+  if (close && pick.title === 'sheet' && close.parentElement !== corner) {
+    if (!corner) { corner = d.createElement('div'); corner.className = 'mock-close'; picture.append(corner); }
+    corner.append(close);
+  } else if (close && pick.title !== 'sheet' && corner) {
+    peek.querySelector('.peek-top')?.prepend(close);
+    corner.remove();
+  }
+  const down = GOING_DOWN[pick.column];
+  root.classList.toggle('mock-row-all', pick.column === 'all');
   const buttons = COLUMN_TOOLS.map(name => picture.querySelector(`[${name}]`)).filter(Boolean);
   const placed = buttons.every(b => b.parentElement === (down.some(name => b.hasAttribute(name)) ? foot : column));
   if (placed) return;
@@ -393,23 +403,15 @@ function place(y) {
   const scale = pick.model === 'follows' ? clamp((seenTo - topArea) / needs, .2, 1) : 1;
   if (canvas) canvas.style.transform = pick.model === 'follows' && seenTo < lowest - .5 ? `translate3d(0, ${((seenTo - lowest) / 2).toFixed(1)}px, 0) scale(${scale.toFixed(4)})` : '';
   root.classList.toggle('mock-shrunk', scale < .999);
-  // The foot's tools ride the sheet, and stay: at the high height they are the strip's only tools, the sliders
-  // icon the way back down
-  const foot = picture.querySelectorAll('.picture-tools.at-bottom-right, .picture-info');
-  foot.forEach(el => { el.style.transform = pick.tools === 'ride' ? `translate3d(0, ${(y - lowest).toFixed(1)}px, 0)` : ''; });
-  // Tools the sheet (or the riding tools) come up to fade, rather than being cut in half or run into
-  const room = pick.tools === 'ride' ? 52 : 6;
+  // The foot's tools, the surface at the left and the rest at the right, ride the sheet, and stay: at the high
+  // height they are the strip's tools
+  const foot = picture.querySelectorAll('.picture-tools.at-bottom-right, .picture-tools.at-top-left');
+  foot.forEach(el => { el.style.transform = `translate3d(0, ${(y - lowest).toFixed(1)}px, 0)`; });
+  // Tools at the top fade as the riding tools come up to them, rather than running into them
   for (const [el, bottom] of fadeable) {
-    const fade = clamp((y - bottom - room) / 24, 0, 1);
+    const fade = clamp((y - bottom - 52) / 24, 0, 1);
     el.style.opacity = fade < 1 ? fade.toFixed(3) : '';
     el.classList.toggle('mock-faded', fade < .5);
-  }
-  // The sliders icon is lit while the sheet is up
-  const sliders = picture.querySelector('[data-lower-tools]');
-  if (sliders) {
-    const up = y <= high + 2;
-    sliders.classList.toggle('on', up);
-    sliders.setAttribute('aria-pressed', up);
   }
 }
 
@@ -534,19 +536,8 @@ function hookDrag() {
   w.addEventListener('click', e => { if (swallowClick) { e.preventDefault(); e.stopPropagation(); swallowClick = false; } }, true);
 }
 
-// ---------- The sliders icon, and a part picked ----------
+// ---------- A part picked ----------
 function hookSliders() {
-  w.addEventListener('click', e => {
-    if (!e.target.closest?.('.peek [data-lower-tools]')) return;
-    e.stopPropagation();
-    e.preventDefault();
-    if (sheetY > high + 2) {
-      peek.querySelector('[data-lower-view="shape"]')?.click();
-      slideTo('high');
-    } else {
-      slideTo('middle');
-    }
-  }, true);
   d.addEventListener('pick-part', () => { if (sheetY > mid + 2) slideTo('middle'); });
 }
 
@@ -555,11 +546,10 @@ function apply() {
   root.dataset.theme = pick.theme;
   root.classList.toggle('mock-title-model', pick.title === 'model');
   root.classList.toggle('mock-title-sheet', pick.title === 'sheet');
-  root.classList.toggle('mock-join', pick.tools === 'join');
   root.classList.toggle('mock-bar', pick.handle === 'bar');
   root.classList.toggle('mock-shadow', pick.edge === 'shadow');
   // Back as the app had them, before placing them again for the choice
-  peek.querySelectorAll('.peek-picture :is(.picture-tools, .picture-info)').forEach(el => { el.style.transform = el.style.opacity = ''; el.classList.remove('mock-faded'); });
+  peek.querySelectorAll('.peek-picture :is(.picture-tools, .picture-info, .mock-close)').forEach(el => { el.style.transform = el.style.opacity = ''; el.classList.remove('mock-faded'); });
   if (!peek.classList.contains('open')) return;
   arrange();
   layout();
@@ -574,7 +564,7 @@ function mark() {
   document.querySelectorAll('.switch[data-key]').forEach(sw => sw.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === pick[sw.dataset.key])));
   const [title, ...lines] = TITLE[pick.title];
   document.getElementById('note').innerHTML = `<h3>${title}</h3>` + lines.map(line => `<p>${line}</p>`).join('')
-    + [HEIGHTS[pick.heights], OPENS[pick.opens], MODEL[pick.model], TOOLS[pick.tools], COLUMN[pick.tools === 'join' ? 'join' : pick.column], HANDLE[pick.handle], EDGE[pick.edge]].map(line => `<p>${line}</p>`).join('')
+    + [HEIGHTS[pick.heights], OPENS[pick.opens], MODEL[pick.model], TOOLS, COLUMN[pick.column], HANDLE[pick.handle], EDGE[pick.edge]].map(line => `<p>${line}</p>`).join('')
     + ALWAYS;
 }
 document.querySelector('.bar').addEventListener('click', e => {
