@@ -1511,11 +1511,9 @@ a {
   padding: 0 24px 60px var(--split);
 }
 
-/* The groups (Versions, Shape, Texture, Export) follow one another with no heading between them, so their
-   sections read as one stack (the owner's pick of mockups/panel-nav.html, 2026-12-08) */
-.panel-group:not(:empty) ~ .panel-group:not(:empty) {
-  margin-top: 10px;
-}
+/* The groups (Versions, Shape, Texture, Export) follow one another with no heading between them: their sections
+   are one stack, any moving anywhere in it (the owner's pick of mockups/panel-nav.html, 2026-12-08). Each group
+   is drawn first in a hidden box of its own (js/full-page.js). */
 
 /* Versions, a section of the stack: a strip each for the variant, damage and look, their pictures side by
    side, the strip scrolling sideways where they don't fit. The pictures sit a step darker than the panel. */
@@ -2365,7 +2363,7 @@ a {
 }
 
 /* A zone's name may be long ("label background"): it wraps rather than cut */
-.texture-panel .choice-row .slider-name {
+.choice-row:has(.format-choice.tints) .slider-name {
   white-space: normal;
 }
 
@@ -2438,6 +2436,11 @@ a {
   font-size: var(--text-size);
 }
 
+/* In the full page's stack it sits between sections, over Shape's first */
+.panel-stack > .part-focus {
+  margin-top: 4px;
+}
+
 .part-focus small {
   margin-left: 10px;
   font-size: inherit;
@@ -2458,12 +2461,13 @@ a {
   color: var(--ink);
 }
 
-.focused :is(.slider, .choice-row, .facts.fixed-sizes > *):not(.for-part):not(.budget):not(.step-slider) {
+/* On the full page the stack holds the other groups' sections too: only Shape's fade */
+.focused :is(.slider, .choice-row, .facts.fixed-sizes > *):not(.for-part, .budget, .step-slider, [data-group]:not([data-group="shape"]) *) {
   opacity: .32;
   transition: opacity .2s;
 }
 
-.focused :is(.slider, .choice-row, .facts.fixed-sizes > *):not(.for-part):not(.budget):not(.step-slider):hover {
+.focused :is(.slider, .choice-row, .facts.fixed-sizes > *):not(.for-part, .budget, .step-slider, [data-group]:not([data-group="shape"]) *):hover {
   opacity: 1;
 }
 

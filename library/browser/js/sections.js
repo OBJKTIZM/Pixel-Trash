@@ -53,17 +53,21 @@ let order = [];   // section ids, in the order last left; those of every panel, 
 try { order = JSON.parse(localStorage.getItem(KEY))?.order || []; } catch {}
 
 const foldsIn = parent => [...parent.children].filter(child => child.matches('.fold[data-section]'));
-const rank = section => {
-  const at = order.indexOf(section.dataset.section);
-  return at < 0 ? Infinity : at;
-};
 
-// Puts a panel's sections in the order kept. Anything else in the panel (a note) stays where it is.
-// Called by whoever draws a panel, once it is on the page.
+// Puts a panel's sections in the order kept. A section never moved keeps its place after the one drawn before it
+// (so a stack drawn from several groups keeps each group's own order until a section is moved). Anything else
+// in the panel (a note) stays where it is. Called by whoever draws a panel, once it is on the page.
 export function orderSections(parent) {
   const folds = foldsIn(parent);
   if (folds.length < 2) return;
-  const sorted = [...folds].sort((a, b) => rank(a) - rank(b));   // a stable sort: unknown sections keep their place at the end
+  const ranked = [...order];
+  folds.forEach((fold, i) => {
+    const id = fold.dataset.section;
+    if (ranked.includes(id)) return;
+    const before = folds.slice(0, i).reverse().find(each => ranked.includes(each.dataset.section));
+    ranked.splice(before ? ranked.indexOf(before.dataset.section) + 1 : 0, 0, id);
+  });
+  const sorted = [...folds].sort((a, b) => ranked.indexOf(a.dataset.section) - ranked.indexOf(b.dataset.section));
   if (sorted.every((fold, i) => fold === folds[i])) return;
   const marks = folds.map(fold => {
     const mark = document.createComment('');
@@ -73,9 +77,14 @@ export function orderSections(parent) {
   marks.forEach((mark, i) => mark.replaceWith(sorted[i]));
 }
 
+// The panel's sections, in their new order, take the place in the order kept where the first of them was, so
+// a move in the peek's Shape leaves where the full page's stack put Shape among the other groups.
 function keepOrder(parent) {
   const ids = foldsIn(parent).map(fold => fold.dataset.section);
-  order = [...ids, ...order.filter(id => !ids.includes(id))];
+  const first = order.findIndex(id => ids.includes(id));
+  const rest = order.filter(id => !ids.includes(id));
+  rest.splice(first < 0 ? 0 : order.slice(0, first).filter(id => !ids.includes(id)).length, 0, ...ids);
+  order = rest;
   try { localStorage.setItem(KEY, JSON.stringify({ order })); } catch {}
 }
 

@@ -444,8 +444,16 @@ export function focusPart(part) {
   showFocus();
 }
 
+// Where the panel's controls are: the box it was drawn in, or, once the full page has moved its sections into its
+// stack (js/full-page.js), that stack, which holds the other groups' sections too. "own" leaves those out.
+const panelOf = () => {
+  const body = drawn?.body;
+  return body && !body.firstElementChild && body.stackedIn ? body.stackedIn : body;
+};
+const own = element => !element.closest('[data-group]:not([data-group="shape"])');
+
 function showFocus() {
-  const panel = drawn?.body;
+  const panel = panelOf();
   if (!panel?.isConnected) return;
   panel.querySelector('.part-focus')?.remove();
   panel.classList.remove('focused');
@@ -453,9 +461,9 @@ function showFocus() {
   if (!focus || focus.object !== drawn.object || drawn.object !== state.object) return;
 
   const rows = [
-    ...[...panel.querySelectorAll('input[data-shape-size]')].map(input => [input.dataset.shapeSize, [input.closest('.slider')]]),
+    ...[...panel.querySelectorAll('input[data-shape-size]')].filter(own).map(input => [input.dataset.shapeSize, [input.closest('.slider')]]),
     ...[...panel.querySelectorAll('dt[data-size-row]')].map(cell => [cell.dataset.sizeRow, [...panel.querySelectorAll(`[data-size-row="${CSS.escape(cell.dataset.sizeRow)}"]`)]]),
-    ...[...panel.querySelectorAll('.choice-row')].map(row => {
+    ...[...panel.querySelectorAll('.choice-row')].filter(own).map(row => {
       const button = row.querySelector('[data-pick], [data-switch]');
       return button ? [button.dataset.pick ?? button.dataset.switch, [row]] : null;
     }).filter(Boolean),
@@ -464,7 +472,11 @@ function showFocus() {
   const whole = !found.size && /^body\b/.test(focus.part);
   const name = escapeHtml(upper(focus.part));
   const line = whole ? 'The main shape: every size' : found.size ? `${found.size} ${found.size > 1 ? 'controls name it' : 'control names it'}` : 'No size, pick or switch names it';
-  panel.insertAdjacentHTML('afterbegin', `<div class="part-focus"><span><b>${name}</b><small>${line}</small></span><button data-part-clear>Show all</button></div>`);
+  const focusLine = `<div class="part-focus"><span><b>${name}</b><small>${line}</small></span><button data-part-clear>Show all</button></div>`;
+  const shapeFirst = panel.querySelector(':scope > [data-group="shape"]');   // in the full page's stack, over Shape's first
+  if (shapeFirst) shapeFirst.insertAdjacentHTML('beforebegin', focusLine);
+  else panel.insertAdjacentHTML('afterbegin', focusLine);
+  if (shapeFirst) panel.querySelector('.part-focus').dataset.group = 'shape';
   if (whole) return;
   panel.classList.add('focused');
   let first = null;
@@ -543,11 +555,11 @@ export function onShapeInput(e) {
 // The parts of the panel that follow the sizes: each slider's place and value, ranges whose ends are other
 // sizes, the shares, and the count of changes.
 function refresh() {
-  const panel = drawn?.body;
+  const panel = panelOf();
   if (!panel?.isConnected) return;
   const shape = shapeOf(drawn.object) || {};
   const worked = resolve(drawn.facts, drawn.variant, shape.sizes);
-  panel.querySelectorAll('input[data-shape-size]').forEach(input => {
+  [...panel.querySelectorAll('input[data-shape-size]')].filter(own).forEach(input => {
     const name = input.dataset.shapeSize, def = worked.defs[name];
     const range = def && rangeOf(def, worked.sizes);
     const value = worked.sizes[name], standard = worked.standard[name];

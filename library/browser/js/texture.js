@@ -128,7 +128,8 @@ const tintReset = object => `<div class="reset-slot" data-tint-reset-slot>${Obje
 
 // The model's textures, each drawn small with its size. Drawn again whenever the picture's model changes.
 export function drawTextures() {
-  const box = document.querySelector('[data-textures]');
+  // The peek keeps its panes while the full page is open: the one in view is wanted
+  const box = [...document.querySelectorAll('[data-textures]')].find(each => !!each.closest('#full-page') === state.fullOpen);
   if (!box || !state.object) return;
   const spec = specOf(state.object);
   const textures = loadedViewer()?.texturesOf?.() || [];
@@ -170,13 +171,13 @@ export function onTextureClick(e) {
     if (word === tintChoices(specOf(object))[zone]?.[0]) delete chosen[zone];
     else chosen[zone] = word;
     tint.parentElement.querySelectorAll('button').forEach(button => button.classList.toggle('on', button === tint));
-    markTints(tint.closest('.texture-panel'), object);
+    markTints(tint.closest('.fold'), object);
     told({ tints: true });
     return true;
   }
   if (e.target.closest('[data-tint-reset]')) {
     delete state.tints[object.id];
-    const panel = e.target.closest('.texture-panel');
+    const panel = e.target.closest('.fold');   // the tints' section, wherever it is: the full page moves it into its stack
     const on = tintsOf(object);
     panel.querySelectorAll('[data-tint]').forEach(button => button.classList.toggle('on', on[button.dataset.tint] === button.dataset.option));
     markTints(panel, object);
