@@ -6,10 +6,13 @@
 // leaves both. A click or a tap opens and shuts it too (a touch screen can't point). With filters on, how many
 // shows at the right, just before a ✕ that clears them.
 //
-// Three lists, ticked on and off, each choice with how many objects it would show:
+// Five lists, ticked on and off, each choice with how many objects it would show:
 //   Has         Spec, Model
+//   Material    the object's main material, from docs/tags.md (proposed; only Packaging is tagged so far, 2026-12-09)
+//   Size        its size class, from the same list
 //   Group       the library's groups
 //   Model from  where an object's model comes from: Scout, Imported, Probe, Bare prompt, ...
+// An object not tagged yet has no material or size, so ticking one leaves it out.
 // Choices in one list widen it (Scout or Pack); lists narrow each other (a model, in Paper). The gallery, the
 // search's results and names, and the category links show only what is left; a category left empty goes, and
 // when the group in view is left empty the gallery goes to the first group that still has something. The full
@@ -19,8 +22,10 @@ import { state, el } from './state.js';
 import { modelFor } from './models.js';
 import { runSearch } from './results.js';
 
-const LISTS = [['has', 'Has'], ['group', 'Group'], ['from', 'Model from']];
-const chosen = { has: new Set(), group: new Set(), from: new Set() };
+const LISTS = [['has', 'Has'], ['material', 'Material'], ['size', 'Size'], ['group', 'Group'], ['from', 'Model from']];
+const chosen = Object.fromEntries(LISTS.map(([key]) => [key, new Set()]));
+const SIZES = ['Tiny', 'Small', 'Medium', 'Large', 'Huge'];
+const capital = text => (text ? text[0].toUpperCase() + text.slice(1) : null);
 
 // ---- What each object has
 
@@ -31,7 +36,8 @@ const facts = new Map();
 const factsOf = object => {
   if (!facts.has(object)) {
     const made = object.experiment;
-    facts.set(object, { spec: object.started, from: made ? made.levelName : null, group: object.group.name });
+    facts.set(object, { spec: object.started, from: made ? made.levelName : null, group: object.group.name,
+      material: capital(object.tags?.material[0]), size: capital(object.tags?.size) });
   }
   return facts.get(object);
 };
@@ -68,9 +74,14 @@ function setOpen(open) {
 // Each choice with how many objects it would show, given the other lists' choices
 function drawPanel() {
   const all = objects.map(factsOf);
-  const froms = [...new Set(all.map(fact => fact.from).filter(Boolean))];
-  const many = from => all.filter(fact => fact.from === from).length;
-  const choices = { has: ['Spec', 'Model'], group: groups.map(group => group.name), from: froms.sort((a, b) => many(b) - many(a)) };
+  // Each list's values, most first; sizes smallest first. Only what some object has.
+  const byCount = key => {
+    const values = [...new Set(all.map(fact => fact[key]).filter(Boolean))];
+    const many = value => all.filter(fact => fact[key] === value).length;
+    return values.sort((a, b) => many(b) - many(a));
+  };
+  const choices = { has: ['Spec', 'Model'], material: byCount('material'), size: SIZES.filter(size => all.some(fact => fact.size === size)),
+    group: groups.map(group => group.name), from: byCount('from') };
   panel.innerHTML = LISTS.map(([key, title]) => {
     const pool = all.filter(fact => fits(fact, key));
     const rows = choices[key].map(choice => {

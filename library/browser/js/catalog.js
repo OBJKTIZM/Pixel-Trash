@@ -74,6 +74,7 @@ export const groups = data.groups.map(source => {
         group,
         also: specs[id]?.also || ALSO_CALLED[plainName] || [],
         started: !!specs[id],                           // has a spec file: marked with a dot in the galleries
+        tags: data.tags?.[plainName] || null,           // {material: [main, ...], size} from docs/tags.md, for the filters; null where not tagged yet
       };
     });
     return category;
@@ -115,7 +116,7 @@ if (experiment) {
   };
   const besides = (own, plainName, made) => {
     plainName = unique(plainName);
-    const tile = { id: slug(plainName), name: capitalize(plainName), plainName, category: own.category, group: own.group, also: [], started: false, experiment: made };
+    const tile = { id: slug(plainName), name: capitalize(plainName), plainName, category: own.category, group: own.group, also: [], started: false, experiment: made, tags: own.tags };   // another model of the same object: its tags
     const objects = own.category.objects;
     objects.splice(objects.indexOf(after.get(own) || own) + 1, 0, tile);
     after.set(own, tile);
