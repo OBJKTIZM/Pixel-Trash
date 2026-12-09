@@ -6,7 +6,7 @@ import { loadExperiment } from './experiments.js';
 
 export const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
 export const capitalize = s => (s ? s[0].toUpperCase() + s.slice(1) : s);
-// An object's name as HTML for a title. An experiment's model ends in its level, "(one shot)", which is set
+// An object's name as HTML for a title. An experiment's model ends in its level, "(imported)", which is set
 // quieter: thin and dim (the .level span in app.css).
 export const nameHtml = object => {
   const [, plain = object.name, level = ''] = /^(.*?)( \([^)]*\))?$/.exec(object.name);
@@ -86,8 +86,9 @@ export const groups = data.groups.map(source => {
 // - An object shows the owner's pick: a scout model, the cup's ladder, a pack file or, where it showed nothing
 //   else, the pack's code (pack/trailer-park/). A model that is the one its object shows has no tile of its own,
 //   and nor has a probe's built-to-spec model, since the object shows its probe.
-// - Every other model of an object, from the other tests (bare prompt, one shot, the pack, scout models no pick
-//   ruled on), is a tile just after its object, named for itself and its level: "Couch (scout)".
+// - Every other model of an object, from the other tests (bare prompt, imported, scout models no pick
+//   ruled on), is a tile just after its object, named for itself and its level: "Couch (scout)". A second tile
+//   of the same name is numbered: "Traffic cone (imported 2)", as two imported models can share an object.
 // - Review, a group of its own at the end: Duplicates holds the scout takes that lost to a pick (the gum wad's
 //   takes but the fourth), and Not picked yet the scout models that are their object's only model, never picked.
 // The scout's names that the library words differently
@@ -104,7 +105,16 @@ if (experiment) {
   // The pack's code (2026-12-08, the owner's ask): each model on the library object it is for, as its model where
   // the object shows nothing else, or else as a tile just after it
   const after = new Map();   // the object -> the last tile set after it, so tiles keep their order
+  const taken = new Set(library.map(own => own.id));
+  // A tile's name, numbered when one of that name is already there: "Traffic cone (imported 2)"
+  const unique = plainName => {
+    let name = plainName;
+    for (let n = 2; taken.has(slug(name)); n++) name = plainName.replace(/\)$/, ` ${n})`);
+    taken.add(slug(name));
+    return name;
+  };
   const besides = (own, plainName, made) => {
+    plainName = unique(plainName);
     const tile = { id: slug(plainName), name: capitalize(plainName), plainName, category: own.category, group: own.group, also: [], started: false, experiment: made };
     const objects = own.category.objects;
     objects.splice(objects.indexOf(after.get(own) || own) + 1, 0, tile);
@@ -124,11 +134,12 @@ if (experiment) {
   for (const level of experiment.levels) {
     for (const each of level.objects) {
       const made = { ...each, level: level.key, levelName: level.name, short: level.short };
-      const plainName = `${made.name} (${level.short})`;
+      let plainName = `${made.name} (${level.short})`;
       const own = ownOf(made.base ?? made.name);
       const shown = own?.experiment;
       if (level.key === 'full' || (shown && shown.level === made.level && shown.name === made.name)) continue;   // the object shows it
       const into = !own || (!shown && !own.started) ? unpicked : level.key === 'scout' && shown?.level === 'scout' ? duplicates : null;
+      if (into) plainName = unique(plainName);
       if (into) into.objects.push({ id: slug(plainName), name: capitalize(plainName), plainName, category: into, group: review, also: [], started: false, experiment: made });
       else besides(own, plainName, made);
     }

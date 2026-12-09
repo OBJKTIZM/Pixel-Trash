@@ -9,7 +9,7 @@
 // Three lists, ticked on and off, each choice with how many objects it would show:
 //   Has         Spec, Model
 //   Group       the library's groups
-//   Model from  where an object's model comes from: Scout, Trailer Park code, Probe, Pack, ...
+//   Model from  where an object's model comes from: Scout, Imported, Probe, Bare prompt, ...
 // Choices in one list widen it (Scout or Pack); lists narrow each other (a model, in Paper). The gallery, the
 // search's results and names, and the category links show only what is left; a category left empty goes, and
 // when the group in view is left empty the gallery goes to the first group that still has something. The full
@@ -31,7 +31,7 @@ const facts = new Map();
 const factsOf = object => {
   if (!facts.has(object)) {
     const made = object.experiment;
-    facts.set(object, { spec: object.started, from: made ? (made.trailerPark ? 'Trailer Park code' : made.levelName) : null, group: object.group.name });
+    facts.set(object, { spec: object.started, from: made ? made.levelName : null, group: object.group.name });
   }
   return facts.get(object);
 };

@@ -930,7 +930,7 @@ a {
   text-overflow: ellipsis;
 }
 
-/* An experiment model's level, "(one shot)": thin and dim like the plus, so the object's name leads */
+/* An experiment model's level, "(imported)": thin and dim like the plus, so the object's name leads */
 .object-name .level {
   font-weight: 200;
   color: var(--mute);

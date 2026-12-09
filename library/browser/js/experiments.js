@@ -2,7 +2,7 @@
 // the takes that lost to a pick, and the models never picked, in a Review group. Below, how they came, by source.
 //
 // The spec-weight experiment's models, shown as objects of their own (2026-12-07, the owner's ask): for each
-// object the experiment built, a bare-prompt model, a one-shot model (the pack's card) and a built-to-spec
+// object the experiment built, a bare-prompt model, an imported model (the pack's card) and a built-to-spec
 // model (the probes'), beside the library's own version with its full spec. Read-only, from
 // experiments/spec-weight/: serve.mjs serves it locally, and the Pages workflow copies the files this reads
 // (README, "Experiment models"). Where they aren't, nothing shows.
@@ -24,7 +24,7 @@
 // builds them, each a file under code/ that makes its own shape and draws its own print, a little different at each
 // build. pack/trailer-park/objects.json names the library object each is for. They have no category of their own:
 // each shows on its object in the library, as its model where the object shows nothing else, or as a second tile
-// beside it (js/catalog.js). The 21 already here as files (above, and One shot) are left out of the list.
+// beside it (js/catalog.js). The 21 already here as files (above, and the pack's card) are left out of the list.
 //
 // A sixth source, Cup detail (2026-12-08, the owner's ask): experiments/cup-detail/ builds the paper cup at four
 // rungs of triangles from one generator, model.js, whose build(rung) makes each, rebuilt and never cut down. It shows
@@ -45,9 +45,12 @@ const PACK = 'pack/';
 const CUP = 'experiments/cup-detail/';
 // The small size class's triangles (library/docs/shared-lists.md), which the cup's rungs are judged against
 const SMALL = { lo: 100, mid: 200, hi: 300, sizeClass: 'small' };
-// [the experiment's key, the category's name, the word in an object's name]. The owner's names, 2026-12-07:
-// the pack's card is "One shot", the probes' models built from the full specs are "Built to spec".
-const LEVELS = [['bare', 'Bare prompt', 'bare prompt'], ['card', 'One shot', 'one shot'], ['full', 'Built to spec', 'built to spec']];
+// [the experiment's key, the level's name, the word in an object's name]. The owner's names, 2026-12-07: the probes'
+// models built from the full specs are "Built to spec". Since 2026-12-09 (the owner's ask) every model from the
+// Trailer Park Simulator is "Imported", however it came over (the pack's card, once "One shot"; the pack's files;
+// the pack's code), apart from the models built here, each named for how it was made.
+const IMPORTED = { name: 'Imported', short: 'imported' };
+const LEVELS = [['bare', 'Bare prompt', 'bare prompt'], ['card', IMPORTED.name, IMPORTED.short], ['full', 'Built to spec', 'built to spec']];
 
 const read = (path, root = ROOT) => fetch(new URL(root + path, document.baseURI), { cache: 'no-store' })
   .then(answer => (answer.ok ? answer.json() : null))
@@ -94,7 +97,7 @@ export async function loadExperiment() {
   // The owner's pack (pack/index.json): each model's files are its looks; the first look's numbers stand for it
   if (pack?.models?.length) {
     levels.push({
-      key: 'pack', name: 'Pack', short: 'pack',
+      key: 'pack', name: IMPORTED.name, short: IMPORTED.short,
       objects: pack.models.map(model => ({
         name: model.name,
         slug: fileName(model.name),
@@ -127,7 +130,7 @@ export async function loadExperiment() {
     base: model.object,   // the library object it is for, as a scout take's base
     result: model,
     rating: {},
-    experiment: 'pack', level: 'pack', levelName: 'Pack', short: 'trailer park',
+    experiment: 'pack', level: 'pack', levelName: IMPORTED.name, short: IMPORTED.short,
     trailerPark: true,
     code: `${PACK}trailer-park/${model.file}`,
   }));
@@ -152,7 +155,7 @@ function cupLadder(cup) {
 export const rungOf = (made, step = 0) => made?.rungs?.[made.rungs.findIndex(each => each.rung === made.asBuilt) + step] ?? null;
 
 // An object made here carries `experiment`: {level, levelName, short, name (the object's), slug, result, rating}, and
-// code (bare), url (one shot, and the pack's first look) or probe (built to spec). A pack model also has its
+// code (bare), url (the pack's card, and the pack's first look) or probe (built to spec). A pack model also has its
 // looks, each {name, file, url, triangles, ...}, and its damage.
 export const looksOf = object => object?.experiment?.looks || null;
 // A pack model's looks are its files, and its damage the state it was made in ("Broken" for the mug).

@@ -81,13 +81,37 @@
       "file": "wood-pallet_gma-48-by-40.webp",
       "from": "856173194fff"
     },
+    "drink_can_bare_prompt": {
+      "file": "drink-can-bare-prompt.webp",
+      "from": "67ecf1839424"
+    },
+    "drink_can_imported": {
+      "file": "drink-can-imported.webp",
+      "from": "592c05ec10c9"
+    },
+    "drink_can_take_2_scout": {
+      "file": "drink-can-take-2-scout.webp",
+      "from": "a29341775197"
+    },
+    "drink_can_take_3_scout": {
+      "file": "drink-can-take-3-scout.webp",
+      "from": "f0b5b565e0e1"
+    },
     "plastic_drink_bottle": {
       "file": "plastic-drink-bottle.webp",
       "from": "1af44f44a0f5"
     },
+    "plastic_drink_bottle_scout": {
+      "file": "plastic-drink-bottle-scout.webp",
+      "from": "1971870dfc8a"
+    },
     "water_jug": {
       "file": "water-jug.webp",
       "from": "49488c02d9cd"
+    },
+    "beer_bottle_imported": {
+      "file": "beer-bottle-imported.webp",
+      "from": "3af54d0b03d3"
     },
     "wine_bottle": {
       "file": "wine-bottle.webp",
@@ -97,17 +121,21 @@
       "file": "liquor-bottle.webp",
       "from": "6af894ec48ad"
     },
-    "liquor_bottle_trailer_park": {
-      "file": "liquor-bottle-trailer-park.webp",
+    "liquor_bottle_imported": {
+      "file": "liquor-bottle-imported.webp",
       "from": "197aefaca7f2"
     },
     "paper_cup": {
       "file": "paper-cup_rung-3.webp",
       "from": "790e1e4f411d"
     },
-    "paper_cup_trailer_park": {
-      "file": "paper-cup-trailer-park.webp",
+    "paper_cup_imported": {
+      "file": "paper-cup-imported.webp",
       "from": "ba0e36424a4b"
+    },
+    "paper_cup_imported_2": {
+      "file": "paper-cup-imported-2.webp",
+      "from": "ee9cd597ad67"
     },
     "plastic_cup": {
       "file": "plastic-cup.webp",
@@ -121,20 +149,24 @@
       "file": "juice-box.webp",
       "from": "535ccb72f498"
     },
-    "juice_box_trailer_park": {
-      "file": "juice-box-trailer-park.webp",
+    "juice_box_imported": {
+      "file": "juice-box-imported.webp",
       "from": "68e6a88307b0"
     },
     "juice_pouch": {
       "file": "juice-pouch.webp",
       "from": "f98adbe66dac"
     },
+    "milk_carton_imported": {
+      "file": "milk-carton-imported.webp",
+      "from": "e6746342b33b"
+    },
     "drink_pack": {
       "file": "drink-pack.webp",
       "from": "5d1e70dc3de5"
     },
-    "drink_pack_trailer_park": {
-      "file": "drink-pack-trailer-park.webp",
+    "drink_pack_imported": {
+      "file": "drink-pack-imported.webp",
       "from": "a1c2b52cf855"
     },
     "six_pack_carrier": {
@@ -145,40 +177,68 @@
       "file": "milk-jug.webp",
       "from": "52ac1c12568d"
     },
+    "chip_bag_imported": {
+      "file": "chip-bag-imported_salt-and-vinegar.webp",
+      "from": "c9f0fe9b62ff"
+    },
     "candy_wrapper": {
       "file": "candy-wrapper.webp",
       "from": "066439dd39d7"
+    },
+    "pizza_box_bare_prompt": {
+      "file": "pizza-box-bare-prompt.webp",
+      "from": "70218b84d627"
+    },
+    "pizza_box_imported": {
+      "file": "pizza-box-imported.webp",
+      "from": "e902f69237c8"
     },
     "egg_carton": {
       "file": "egg-carton.webp",
       "from": "4b671ba664cd"
     },
+    "egg_carton_imported": {
+      "file": "egg-carton-imported.webp",
+      "from": "4fa78b7b5868"
+    },
     "food_can": {
       "file": "food-can.webp",
       "from": "ceda7c99b607"
+    },
+    "food_can_imported": {
+      "file": "food-can-imported.webp",
+      "from": "3c90c05487c2"
     },
     "sardine_tin": {
       "file": "sardine-tin.webp",
       "from": "a64534084f6a"
     },
-    "sardine_tin_trailer_park": {
-      "file": "sardine-tin-trailer-park.webp",
+    "sardine_tin_imported": {
+      "file": "sardine-tin-imported.webp",
       "from": "4a4718f30689"
     },
     "cereal_box": {
       "file": "cereal-box.webp",
       "from": "688c8ee14627"
     },
+    "cereal_box_imported": {
+      "file": "cereal-box-imported.webp",
+      "from": "3d9c847fd0f0"
+    },
     "jam_jar": {
       "file": "jam-jar.webp",
       "from": "f29d19b311c6"
+    },
+    "jam_jar_imported": {
+      "file": "jam-jar-imported.webp",
+      "from": "1f56f2a19bfd"
     },
     "yogurt_cup": {
       "file": "yogurt-cup.webp",
       "from": "284a51898941"
     },
-    "yogurt_cup_trailer_park": {
-      "file": "yogurt-cup-trailer-park.webp",
+    "yogurt_cup_imported": {
+      "file": "yogurt-cup-imported.webp",
       "from": "a63caeef0dfb"
     },
     "takeout_carton": {
@@ -189,16 +249,16 @@
       "file": "burger-clamshell.webp",
       "from": "d2d96ad309b2"
     },
-    "burger_clamshell_trailer_park": {
-      "file": "burger-clamshell-trailer-park.webp",
+    "burger_clamshell_imported": {
+      "file": "burger-clamshell-imported.webp",
       "from": "ddc1049b88f7"
     },
     "squeeze_bottle": {
       "file": "squeeze-bottle.webp",
       "from": "ab0ed530cc98"
     },
-    "squeeze_bottle_trailer_park": {
-      "file": "squeeze-bottle-trailer-park.webp",
+    "squeeze_bottle_imported": {
+      "file": "squeeze-bottle-imported.webp",
       "from": "2369a7fc35a2"
     },
     "ice_cream_tub": {
@@ -217,8 +277,8 @@
       "file": "instant-noodle-cup.webp",
       "from": "2fead0b52bee"
     },
-    "instant_noodle_cup_trailer_park": {
-      "file": "instant-noodle-cup-trailer-park.webp",
+    "instant_noodle_cup_imported": {
+      "file": "instant-noodle-cup-imported.webp",
       "from": "1a24bc6da096"
     },
     "mason_jar": {
@@ -297,12 +357,16 @@
       "file": "spray-bottle.webp",
       "from": "e3f69767d3c9"
     },
+    "spray_bottle_imported": {
+      "file": "spray-bottle-imported.webp",
+      "from": "d1cc9604e28f"
+    },
     "detergent_jug": {
       "file": "detergent-jug.webp",
       "from": "8e5f0b52f899"
     },
-    "detergent_jug_trailer_park": {
-      "file": "detergent-jug-trailer-park.webp",
+    "detergent_jug_imported": {
+      "file": "detergent-jug-imported.webp",
       "from": "d3e3179d57db"
     },
     "dish_soap_bottle": {
@@ -329,8 +393,8 @@
       "file": "pill-bottle.webp",
       "from": "c0f6bac0ad43"
     },
-    "pill_bottle_trailer_park": {
-      "file": "pill-bottle-trailer-park.webp",
+    "pill_bottle_imported": {
+      "file": "pill-bottle-imported.webp",
       "from": "169bec11e04a"
     },
     "blister_pack": {
@@ -389,17 +453,29 @@
       "file": "diaper-package.webp",
       "from": "216f3b5c38db"
     },
-    "plastic_shopping_bag_trailer_park": {
-      "file": "plastic-shopping-bag-trailer-park.webp",
+    "plastic_shopping_bag_imported": {
+      "file": "plastic-shopping-bag-imported.webp",
       "from": "1e4bc41267b4"
+    },
+    "plastic_shopping_bag_bare_prompt": {
+      "file": "plastic-shopping-bag-bare-prompt.webp",
+      "from": "19e905164ecc"
+    },
+    "plastic_shopping_bag_imported_2": {
+      "file": "plastic-shopping-bag-imported-2.webp",
+      "from": "9f8826e095fd"
     },
     "foil_tray": {
       "file": "foil-tray.webp",
       "from": "388c8c5f3f03"
     },
-    "cardboard_box_trailer_park": {
-      "file": "cardboard-box-trailer-park.webp",
+    "cardboard_box_imported": {
+      "file": "cardboard-box-imported.webp",
       "from": "bca0a0afd028"
+    },
+    "cardboard_box_imported_2": {
+      "file": "cardboard-box-imported-2.webp",
+      "from": "3db955a2cb4d"
     },
     "padded_mailer": {
       "file": "padded-mailer.webp",
@@ -413,8 +489,8 @@
       "file": "newspaper.webp",
       "from": "9266653f418f"
     },
-    "newspaper_trailer_park": {
-      "file": "newspaper-trailer-park.webp",
+    "newspaper_imported": {
+      "file": "newspaper-imported.webp",
       "from": "cb79525e2991"
     },
     "magazine": {
@@ -461,16 +537,44 @@
       "file": "couch.webp",
       "from": "40c0859360cc"
     },
-    "office_chair_trailer_park": {
-      "file": "office-chair-trailer-park.webp",
+    "couch_scout": {
+      "file": "couch-scout.webp",
+      "from": "563d870f45b9"
+    },
+    "office_chair_imported": {
+      "file": "office-chair-imported.webp",
       "from": "636ca4ffc69b"
+    },
+    "office_chair_bare_prompt": {
+      "file": "office-chair-bare-prompt.webp",
+      "from": "3079d825eb41"
+    },
+    "office_chair_imported_2": {
+      "file": "office-chair-imported-2.webp",
+      "from": "f6b573f5621b"
+    },
+    "office_chair_take_2_scout": {
+      "file": "office-chair-take-2-scout.webp",
+      "from": "1c74541de0e7"
+    },
+    "office_chair_take_3_scout": {
+      "file": "office-chair-take-3-scout.webp",
+      "from": "4f9d2fd2764f"
+    },
+    "lawn_chair_bare_prompt": {
+      "file": "lawn-chair-bare-prompt.webp",
+      "from": "bcf5007c0169"
+    },
+    "lawn_chair_imported": {
+      "file": "lawn-chair-imported.webp",
+      "from": "12fc86159e43"
     },
     "filing_cabinet": {
       "file": "filing-cabinet.webp",
       "from": "b762caa72d8c"
     },
-    "range_trailer_park": {
-      "file": "range-trailer-park.webp",
+    "range_imported": {
+      "file": "range-imported.webp",
       "from": "10d0eea5cbc4"
     },
     "crt_tabletop_tv": {
@@ -480,6 +584,14 @@
     "remote_control": {
       "file": "remote-control.webp",
       "from": "9d525ac9b11a"
+    },
+    "tv_remote_bare_prompt": {
+      "file": "tv-remote-bare-prompt.webp",
+      "from": "c87e0065d458"
+    },
+    "tv_remote_imported": {
+      "file": "tv-remote-imported.webp",
+      "from": "10d9d0f02dc5"
     },
     "vhs_tape": {
       "file": "vhs-tape.webp",
@@ -492,6 +604,14 @@
     "frying_pan": {
       "file": "frying-pan.webp",
       "from": "79292a39876f"
+    },
+    "frying_pan_bare_prompt": {
+      "file": "frying-pan-bare-prompt.webp",
+      "from": "d9b1676fc21f"
+    },
+    "frying_pan_imported": {
+      "file": "frying-pan-imported.webp",
+      "from": "5903ee3e6b8a"
     },
     "dinner_plate": {
       "file": "dinner-plate.webp",
@@ -513,6 +633,14 @@
       "file": "flip-flop.webp",
       "from": "8aeceb7e24d3"
     },
+    "flip_flop_bare_prompt": {
+      "file": "flip-flop-bare-prompt.webp",
+      "from": "11b6e364c10b"
+    },
+    "flip_flop_imported": {
+      "file": "flip-flop-imported.webp",
+      "from": "434c31723224"
+    },
     "baseball_cap": {
       "file": "baseball-cap.webp",
       "from": "7b9e83603076"
@@ -520,6 +648,14 @@
     "glove": {
       "file": "glove.webp",
       "from": "779ec4308f51"
+    },
+    "work_glove_bare_prompt": {
+      "file": "work-glove-bare-prompt.webp",
+      "from": "7d1f509dc02e"
+    },
+    "work_glove_imported": {
+      "file": "work-glove-imported.webp",
+      "from": "4751378ffab6"
     },
     "toilet_paper_roll": {
       "file": "toilet-paper-roll.webp",
@@ -536,6 +672,10 @@
     "teddy_bear": {
       "file": "teddy-bear.webp",
       "from": "5efd3c8fd572"
+    },
+    "teddy_bear_scout": {
+      "file": "teddy-bear-scout.webp",
+      "from": "4f361101d5d7"
     },
     "toy_dinosaur": {
       "file": "toy-dinosaur.webp",
@@ -561,6 +701,14 @@
       "file": "hammer.webp",
       "from": "e66c4bc3047b"
     },
+    "claw_hammer_bare_prompt": {
+      "file": "claw-hammer-bare-prompt.webp",
+      "from": "7a2deececd85"
+    },
+    "claw_hammer_imported": {
+      "file": "claw-hammer-imported.webp",
+      "from": "95afc8da2aea"
+    },
     "fuel_can": {
       "file": "fuel-can.webp",
       "from": "750ba70b7d78"
@@ -568,6 +716,10 @@
     "propane_tank": {
       "file": "propane-tank.webp",
       "from": "50ae302acfea"
+    },
+    "propane_tank_scout": {
+      "file": "propane-tank-scout.webp",
+      "from": "15e9e1766f75"
     },
     "carpet_roll": {
       "file": "carpet-roll.webp",
@@ -589,17 +741,61 @@
       "file": "mailbox.webp",
       "from": "541b41c377ba"
     },
+    "car_tire_bare_prompt": {
+      "file": "car-tire-bare-prompt.webp",
+      "from": "863c24d255ab"
+    },
+    "car_tire_imported": {
+      "file": "car-tire-imported.webp",
+      "from": "5d8cba9a2ca5"
+    },
     "hubcap": {
       "file": "hubcap.webp",
       "from": "624488e9a145"
+    },
+    "hubcap_scout": {
+      "file": "hubcap-scout.webp",
+      "from": "b22e10a378ee"
     },
     "bicycle": {
       "file": "bicycle.webp",
       "from": "2df5e2a9badd"
     },
+    "bicycle_scout": {
+      "file": "bicycle-scout.webp",
+      "from": "d779d2c4cfaf"
+    },
+    "shopping_cart_bare_prompt": {
+      "file": "shopping-cart-bare-prompt.webp",
+      "from": "b03bed4cfe85"
+    },
+    "shopping_cart_imported": {
+      "file": "shopping-cart-imported.webp",
+      "from": "fbdeaed869a4"
+    },
     "wheelbarrow": {
       "file": "wheelbarrow.webp",
       "from": "7a835b30350f"
+    },
+    "wheelbarrow_scout": {
+      "file": "wheelbarrow-scout.webp",
+      "from": "872a7a5278a9"
+    },
+    "oil_drum_bare_prompt": {
+      "file": "oil-drum-bare-prompt.webp",
+      "from": "90578d70a1f5"
+    },
+    "oil_drum_imported": {
+      "file": "oil-drum-imported.webp",
+      "from": "d50f517618ad"
+    },
+    "paint_can_bare_prompt": {
+      "file": "paint-can-bare-prompt.webp",
+      "from": "7a34cc919bce"
+    },
+    "paint_can_imported": {
+      "file": "paint-can-imported.webp",
+      "from": "d18d583a6f10"
     },
     "motor_oil_bottle": {
       "file": "motor-oil-bottle.webp",
@@ -609,6 +805,10 @@
       "file": "metal-trash-can.webp",
       "from": "569f05b78a4a"
     },
+    "metal_trash_can_scout": {
+      "file": "metal-trash-can-scout.webp",
+      "from": "a7efaf6cfcc4"
+    },
     "license_plate": {
       "file": "license-plate.webp",
       "from": "d18d63c869cc"
@@ -617,8 +817,20 @@
       "file": "traffic-cone.webp",
       "from": "5435bc7130f3"
     },
-    "bottle_cap_trailer_park": {
-      "file": "bottle-cap-trailer-park.webp",
+    "traffic_cone_bare_prompt": {
+      "file": "traffic-cone-bare-prompt.webp",
+      "from": "217a7677fa9b"
+    },
+    "traffic_cone_imported": {
+      "file": "traffic-cone-imported.webp",
+      "from": "4f37a1c3ccf5"
+    },
+    "traffic_cone_scout": {
+      "file": "traffic-cone-scout.webp",
+      "from": "372843e8355f"
+    },
+    "bottle_cap_imported": {
+      "file": "bottle-cap-imported.webp",
       "from": "1946d4c13f87"
     },
     "can_pull_tab": {
@@ -689,185 +901,73 @@
       "file": "paper-scrap.webp",
       "from": "5f324e17ff22"
     },
-    "oil_drum_bare_prompt": {
-      "file": "oil-drum-bare-prompt.webp",
-      "from": "90578d70a1f5"
-    },
-    "office_chair_bare_prompt": {
-      "file": "office-chair-bare-prompt.webp",
-      "from": "3079d825eb41"
-    },
-    "paint_can_bare_prompt": {
-      "file": "paint-can-bare-prompt.webp",
-      "from": "7a34cc919bce"
-    },
-    "plastic_shopping_bag_bare_prompt": {
-      "file": "plastic-shopping-bag-bare-prompt.webp",
-      "from": "19e905164ecc"
-    },
-    "car_tire_bare_prompt": {
-      "file": "car-tire-bare-prompt.webp",
-      "from": "863c24d255ab"
-    },
-    "shopping_cart_bare_prompt": {
-      "file": "shopping-cart-bare-prompt.webp",
-      "from": "b03bed4cfe85"
-    },
-    "pizza_box_bare_prompt": {
-      "file": "pizza-box-bare-prompt.webp",
-      "from": "70218b84d627"
-    },
-    "drink_can_bare_prompt": {
-      "file": "drink-can-bare-prompt.webp",
-      "from": "67ecf1839424"
-    },
     "filled_trash_bag_bare_prompt": {
       "file": "filled-trash-bag-bare-prompt.webp",
       "from": "3d153693b0a3"
     },
-    "lawn_chair_bare_prompt": {
-      "file": "lawn-chair-bare-prompt.webp",
-      "from": "bcf5007c0169"
-    },
-    "traffic_cone_bare_prompt": {
-      "file": "traffic-cone-bare-prompt.webp",
-      "from": "217a7677fa9b"
-    },
-    "frying_pan_bare_prompt": {
-      "file": "frying-pan-bare-prompt.webp",
-      "from": "d9b1676fc21f"
-    },
-    "claw_hammer_bare_prompt": {
-      "file": "claw-hammer-bare-prompt.webp",
-      "from": "7a2deececd85"
-    },
-    "flip_flop_bare_prompt": {
-      "file": "flip-flop-bare-prompt.webp",
-      "from": "11b6e364c10b"
-    },
-    "work_glove_bare_prompt": {
-      "file": "work-glove-bare-prompt.webp",
-      "from": "7d1f509dc02e"
-    },
-    "tv_remote_bare_prompt": {
-      "file": "tv-remote-bare-prompt.webp",
-      "from": "c87e0065d458"
-    },
-    "oil_drum_one_shot": {
-      "file": "oil-drum-one-shot.webp",
-      "from": "d50f517618ad"
-    },
-    "office_chair_one_shot": {
-      "file": "office-chair-one-shot.webp",
-      "from": "f6b573f5621b"
-    },
-    "paint_can_one_shot": {
-      "file": "paint-can-one-shot.webp",
-      "from": "d18d583a6f10"
-    },
-    "plastic_shopping_bag_one_shot": {
-      "file": "plastic-shopping-bag-one-shot.webp",
-      "from": "9f8826e095fd"
-    },
-    "car_tire_one_shot": {
-      "file": "car-tire-one-shot.webp",
-      "from": "5d8cba9a2ca5"
-    },
-    "shopping_cart_one_shot": {
-      "file": "shopping-cart-one-shot.webp",
-      "from": "fbdeaed869a4"
-    },
-    "pizza_box_one_shot": {
-      "file": "pizza-box-one-shot.webp",
-      "from": "e902f69237c8"
-    },
-    "drink_can_one_shot": {
-      "file": "drink-can-one-shot.webp",
-      "from": "592c05ec10c9"
-    },
-    "filled_trash_bag_one_shot": {
-      "file": "filled-trash-bag-one-shot.webp",
+    "filled_trash_bag_imported": {
+      "file": "filled-trash-bag-imported.webp",
       "from": "640274734d0d"
     },
-    "lawn_chair_one_shot": {
-      "file": "lawn-chair-one-shot.webp",
-      "from": "12fc86159e43"
+    "gum_wad_scout": {
+      "file": "gum-wad-scout.webp",
+      "from": "de073492aea5"
     },
-    "traffic_cone_one_shot": {
-      "file": "traffic-cone-one-shot.webp",
-      "from": "4f37a1c3ccf5"
+    "rubber_band_scout": {
+      "file": "rubber-band-scout.webp",
+      "from": "243339ac5750"
     },
-    "frying_pan_one_shot": {
-      "file": "frying-pan-one-shot.webp",
-      "from": "5903ee3e6b8a"
+    "bread_clip_scout": {
+      "file": "bread-clip-scout.webp",
+      "from": "ed97f806ec4f"
     },
-    "claw_hammer_one_shot": {
-      "file": "claw-hammer-one-shot.webp",
-      "from": "95afc8da2aea"
+    "sunflower_shells_scout": {
+      "file": "sunflower-shells-scout.webp",
+      "from": "7f1be9b4220f"
     },
-    "flip_flop_one_shot": {
-      "file": "flip-flop-one-shot.webp",
-      "from": "434c31723224"
+    "gum_wad_take_2_scout": {
+      "file": "gum-wad-take-2-scout.webp",
+      "from": "b377d979e0a3"
     },
-    "work_glove_one_shot": {
-      "file": "work-glove-one-shot.webp",
-      "from": "4751378ffab6"
+    "lint_clump_take_2_scout": {
+      "file": "lint-clump-take-2-scout.webp",
+      "from": "5604053f3e23"
     },
-    "tv_remote_one_shot": {
-      "file": "tv-remote-one-shot.webp",
-      "from": "10d9d0f02dc5"
+    "rubber_band_take_2_scout": {
+      "file": "rubber-band-take-2-scout.webp",
+      "from": "09bca0a765ee"
     },
-    "oil_drum_built_to_spec": {
-      "file": "oil-drum-built-to-spec.webp",
-      "from": "b596a71f67ef"
+    "gum_wad_take_3_scout": {
+      "file": "gum-wad-take-3-scout.webp",
+      "from": "3c8cc46d1eb5"
     },
-    "office_chair_built_to_spec": {
-      "file": "office-chair-built-to-spec.webp",
-      "from": "dfdd53f3db83"
+    "egg_carton_scout": {
+      "file": "egg-carton-scout.webp",
+      "from": "96a7e212e1e6"
     },
-    "paint_can_built_to_spec": {
-      "file": "paint-can-built-to-spec.webp",
-      "from": "d043a774a85a"
+    "mason_jar_scout": {
+      "file": "mason-jar-scout.webp",
+      "from": "39ca83d894f1"
     },
-    "plastic_shopping_bag_built_to_spec": {
-      "file": "plastic-shopping-bag-built-to-spec.webp",
-      "from": "0b40f27768b2"
+    "flour_sack_scout": {
+      "file": "flour-sack-scout.webp",
+      "from": "2588c607cc7d"
     },
-    "car_tire_built_to_spec": {
-      "file": "car-tire-built-to-spec.webp",
-      "from": "f7232ed9f9a7"
+    "drinking_straw_scout": {
+      "file": "drinking-straw-scout.webp",
+      "from": "ed08be66f631"
     },
-    "shopping_cart_built_to_spec": {
-      "file": "shopping-cart-built-to-spec.webp",
-      "from": "a8d027765795"
+    "water_jug_scout": {
+      "file": "water-jug-scout.webp",
+      "from": "6f456682ed7b"
     },
-    "pizza_box_built_to_spec": {
-      "file": "pizza-box-built-to-spec.webp",
-      "from": "e2bfc2123190"
+    "drink_pack_scout": {
+      "file": "drink-pack-scout.webp",
+      "from": "0cc4a9c2dca7"
     },
-    "drink_can_built_to_spec": {
-      "file": "drink-can-built-to-spec.webp",
-      "from": "b0bd41f3df36"
-    },
-    "filled_trash_bag_built_to_spec": {
-      "file": "filled-trash-bag-built-to-spec.webp",
-      "from": "2db66939693c"
-    },
-    "lawn_chair_built_to_spec": {
-      "file": "lawn-chair-built-to-spec.webp",
-      "from": "dc5933ad7373"
-    },
-    "couch_scout": {
-      "file": "couch-scout.webp",
-      "from": "563d870f45b9"
-    },
-    "plastic_drink_bottle_scout": {
-      "file": "plastic-drink-bottle-scout.webp",
-      "from": "1971870dfc8a"
-    },
-    "wheelbarrow_scout": {
-      "file": "wheelbarrow-scout.webp",
-      "from": "872a7a5278a9"
+    "water_jug_take_2_scout": {
+      "file": "water-jug-take-2-scout.webp",
+      "from": "08150a607b5d"
     },
     "work_boot_scout": {
       "file": "work-boot-scout.webp",
@@ -877,10 +977,6 @@
       "file": "plastic-flamingo-scout.webp",
       "from": "a580337b6811"
     },
-    "bicycle_scout": {
-      "file": "bicycle-scout.webp",
-      "from": "d779d2c4cfaf"
-    },
     "mattress_scout": {
       "file": "mattress-scout.webp",
       "from": "0454d2571199"
@@ -889,37 +985,9 @@
       "file": "five-gallon-bucket-scout.webp",
       "from": "96db866a6259"
     },
-    "propane_tank_scout": {
-      "file": "propane-tank-scout.webp",
-      "from": "15e9e1766f75"
-    },
-    "metal_trash_can_scout": {
-      "file": "metal-trash-can-scout.webp",
-      "from": "a7efaf6cfcc4"
-    },
-    "hubcap_scout": {
-      "file": "hubcap-scout.webp",
-      "from": "b22e10a378ee"
-    },
     "crt_console_tv_scout": {
       "file": "crt-console-tv-scout.webp",
       "from": "6aacf28c14c5"
-    },
-    "office_chair_take_2_scout": {
-      "file": "office-chair-take-2-scout.webp",
-      "from": "1c74541de0e7"
-    },
-    "office_chair_take_3_scout": {
-      "file": "office-chair-take-3-scout.webp",
-      "from": "4f9d2fd2764f"
-    },
-    "drink_can_take_2_scout": {
-      "file": "drink-can-take-2-scout.webp",
-      "from": "a29341775197"
-    },
-    "drink_can_take_3_scout": {
-      "file": "drink-can-take-3-scout.webp",
-      "from": "f0b5b565e0e1"
     },
     "jerrycan_scout": {
       "file": "jerrycan-scout.webp",
@@ -928,14 +996,6 @@
     "car_battery_scout": {
       "file": "car-battery-scout.webp",
       "from": "2eb493dcb526"
-    },
-    "teddy_bear_scout": {
-      "file": "teddy-bear-scout.webp",
-      "from": "4f361101d5d7"
-    },
-    "traffic_cone_scout": {
-      "file": "traffic-cone-scout.webp",
-      "from": "372843e8355f"
     },
     "boombox_scout": {
       "file": "boombox-scout.webp",
@@ -968,442 +1028,6 @@
     "backpack_scout": {
       "file": "backpack-scout.webp",
       "from": "01e632edfeb8"
-    },
-    "dryer_sheet_scout": {
-      "file": "dryer-sheet-scout.webp",
-      "from": "cff3c17bcf2c"
-    },
-    "earplug_scout": {
-      "file": "earplug-scout.webp",
-      "from": "8c43b43eaf47"
-    },
-    "lint_clump_scout": {
-      "file": "lint-clump-scout.webp",
-      "from": "9a70efe022d2"
-    },
-    "cork_scout": {
-      "file": "cork-scout.webp",
-      "from": "8517c03c0983"
-    },
-    "toothpick_scout": {
-      "file": "toothpick-scout.webp",
-      "from": "a919129844fa"
-    },
-    "gum_wad_scout": {
-      "file": "gum-wad-scout.webp",
-      "from": "de073492aea5"
-    },
-    "ice_pop_stick_scout": {
-      "file": "ice-pop-stick-scout.webp",
-      "from": "25de1652c27d"
-    },
-    "rubber_band_scout": {
-      "file": "rubber-band-scout.webp",
-      "from": "243339ac5750"
-    },
-    "can_pull_tab_scout": {
-      "file": "can-pull-tab-scout.webp",
-      "from": "a36e6ce6b3a8"
-    },
-    "bread_clip_scout": {
-      "file": "bread-clip-scout.webp",
-      "from": "ed97f806ec4f"
-    },
-    "paper_clip_scout": {
-      "file": "paper-clip-scout.webp",
-      "from": "998a0c5c21f7"
-    },
-    "sunflower_shells_scout": {
-      "file": "sunflower-shells-scout.webp",
-      "from": "7f1be9b4220f"
-    },
-    "jar_lid_scout": {
-      "file": "jar-lid-scout.webp",
-      "from": "59abecbaf466"
-    },
-    "twist_tie_scout": {
-      "file": "twist-tie-scout.webp",
-      "from": "b5ee0549a91d"
-    },
-    "can_lid_scout": {
-      "file": "can-lid-scout.webp",
-      "from": "8b4bfa005dca"
-    },
-    "gum_wad_take_2_scout": {
-      "file": "gum-wad-take-2-scout.webp",
-      "from": "b377d979e0a3"
-    },
-    "lint_clump_take_2_scout": {
-      "file": "lint-clump-take-2-scout.webp",
-      "from": "5604053f3e23"
-    },
-    "bread_clip_take_2_scout": {
-      "file": "bread-clip-take-2-scout.webp",
-      "from": "3a544e24ea0a"
-    },
-    "rubber_band_take_2_scout": {
-      "file": "rubber-band-take-2-scout.webp",
-      "from": "09bca0a765ee"
-    },
-    "gum_wad_take_3_scout": {
-      "file": "gum-wad-take-3-scout.webp",
-      "from": "3c8cc46d1eb5"
-    },
-    "rubber_band_take_3_scout": {
-      "file": "rubber-band-take-3-scout.webp",
-      "from": "78e0541fb8c9"
-    },
-    "sunflower_shells_take_2_scout": {
-      "file": "sunflower-shells-take-2-scout.webp",
-      "from": "77410f6e8759"
-    },
-    "gum_wad_take_4_scout": {
-      "file": "gum-wad-take-4-scout.webp",
-      "from": "8ba52e9fa744"
-    },
-    "takeout_carton_scout": {
-      "file": "takeout-carton-scout.webp",
-      "from": "3af8cede962a"
-    },
-    "yogurt_cup_scout": {
-      "file": "yogurt-cup-scout.webp",
-      "from": "284a51898941"
-    },
-    "burger_clamshell_scout": {
-      "file": "burger-clamshell-scout.webp",
-      "from": "d2d96ad309b2"
-    },
-    "jam_jar_scout": {
-      "file": "jam-jar-scout.webp",
-      "from": "f29d19b311c6"
-    },
-    "egg_carton_scout": {
-      "file": "egg-carton-scout.webp",
-      "from": "96a7e212e1e6"
-    },
-    "sardine_tin_scout": {
-      "file": "sardine-tin-scout.webp",
-      "from": "a64534084f6a"
-    },
-    "food_can_scout": {
-      "file": "food-can-scout.webp",
-      "from": "ceda7c99b607"
-    },
-    "cereal_box_scout": {
-      "file": "cereal-box-scout.webp",
-      "from": "688c8ee14627"
-    },
-    "candy_wrapper_scout": {
-      "file": "candy-wrapper-scout.webp",
-      "from": "066439dd39d7"
-    },
-    "squeeze_bottle_scout": {
-      "file": "squeeze-bottle-scout.webp",
-      "from": "ab0ed530cc98"
-    },
-    "meat_tray_scout": {
-      "file": "meat-tray-scout.webp",
-      "from": "125d52875f31"
-    },
-    "mason_jar_scout": {
-      "file": "mason-jar-scout.webp",
-      "from": "39ca83d894f1"
-    },
-    "bread_bag_scout": {
-      "file": "bread-bag-scout.webp",
-      "from": "5c19aaa5a93f"
-    },
-    "spice_jar_scout": {
-      "file": "spice-jar-scout.webp",
-      "from": "e484d8e866d4"
-    },
-    "flour_sack_scout": {
-      "file": "flour-sack-scout.webp",
-      "from": "2588c607cc7d"
-    },
-    "bakery_box_scout": {
-      "file": "bakery-box-scout.webp",
-      "from": "48cbd6afd212"
-    },
-    "ice_cream_tub_scout": {
-      "file": "ice-cream-tub-scout.webp",
-      "from": "2759900d4d3b"
-    },
-    "instant_noodle_cup_scout": {
-      "file": "instant-noodle-cup-scout.webp",
-      "from": "2fead0b52bee"
-    },
-    "flour_sack_take_2_scout": {
-      "file": "flour-sack-take-2-scout.webp",
-      "from": "0203b6904c17"
-    },
-    "mason_jar_take_2_scout": {
-      "file": "mason-jar-take-2-scout.webp",
-      "from": "a46580ddf6ad"
-    },
-    "egg_carton_take_2_scout": {
-      "file": "egg-carton-take-2-scout.webp",
-      "from": "4b671ba664cd"
-    },
-    "stir_stick_scout": {
-      "file": "stir-stick-scout.webp",
-      "from": "9ce72edb9a01"
-    },
-    "paper_plate_scout": {
-      "file": "paper-plate-scout.webp",
-      "from": "ca5b91f8513e"
-    },
-    "skewer_scout": {
-      "file": "skewer-scout.webp",
-      "from": "31214facbe11"
-    },
-    "paper_napkin_scout": {
-      "file": "paper-napkin-scout.webp",
-      "from": "938370904990"
-    },
-    "drinking_straw_scout": {
-      "file": "drinking-straw-scout.webp",
-      "from": "ed08be66f631"
-    },
-    "chopsticks_scout": {
-      "file": "chopsticks-scout.webp",
-      "from": "9dfa9629ef5a"
-    },
-    "plastic_fork_scout": {
-      "file": "plastic-fork-scout.webp",
-      "from": "2c8be023daee"
-    },
-    "sauce_packet_scout": {
-      "file": "sauce-packet-scout.webp",
-      "from": "9cc1d303e201"
-    },
-    "food_tray_scout": {
-      "file": "food-tray-scout.webp",
-      "from": "3878a450e240"
-    },
-    "plastic_spoon_scout": {
-      "file": "plastic-spoon-scout.webp",
-      "from": "390928f8da7d"
-    },
-    "plastic_knife_scout": {
-      "file": "plastic-knife-scout.webp",
-      "from": "58c43bf40a56"
-    },
-    "foam_plate_scout": {
-      "file": "foam-plate-scout.webp",
-      "from": "057275597c75"
-    },
-    "drinking_straw_take_2_scout": {
-      "file": "drinking-straw-take-2-scout.webp",
-      "from": "f5466c1b7ef6"
-    },
-    "plastic_cup_scout": {
-      "file": "plastic-cup-scout.webp",
-      "from": "63652a4b2ae7"
-    },
-    "water_jug_scout": {
-      "file": "water-jug-scout.webp",
-      "from": "6f456682ed7b"
-    },
-    "foam_cup_scout": {
-      "file": "foam-cup-scout.webp",
-      "from": "b5755f4c8573"
-    },
-    "wine_bottle_scout": {
-      "file": "wine-bottle-scout.webp",
-      "from": "e9f6db62fab0"
-    },
-    "six_pack_carrier_scout": {
-      "file": "six-pack-carrier-scout.webp",
-      "from": "10ec60bf69d7"
-    },
-    "liquor_bottle_scout": {
-      "file": "liquor-bottle-scout.webp",
-      "from": "6af894ec48ad"
-    },
-    "juice_pouch_scout": {
-      "file": "juice-pouch-scout.webp",
-      "from": "f98adbe66dac"
-    },
-    "drink_pack_scout": {
-      "file": "drink-pack-scout.webp",
-      "from": "0cc4a9c2dca7"
-    },
-    "juice_box_scout": {
-      "file": "juice-box-scout.webp",
-      "from": "535ccb72f498"
-    },
-    "drink_pack_take_2_scout": {
-      "file": "drink-pack-take-2-scout.webp",
-      "from": "5d1e70dc3de5"
-    },
-    "water_jug_take_2_scout": {
-      "file": "water-jug-take-2-scout.webp",
-      "from": "08150a607b5d"
-    },
-    "water_jug_take_3_scout": {
-      "file": "water-jug-take-3-scout.webp",
-      "from": "49488c02d9cd"
-    },
-    "wipes_tub_scout": {
-      "file": "wipes-tub-scout.webp",
-      "from": "88011624b53b"
-    },
-    "dish_soap_bottle_scout": {
-      "file": "dish-soap-bottle-scout.webp",
-      "from": "e8439abf4f82"
-    },
-    "tissue_box_scout": {
-      "file": "tissue-box-scout.webp",
-      "from": "4bf13bab624d"
-    },
-    "diaper_package_scout": {
-      "file": "diaper-package-scout.webp",
-      "from": "216f3b5c38db"
-    },
-    "detergent_box_scout": {
-      "file": "detergent-box-scout.webp",
-      "from": "6c49e27cb2f2"
-    },
-    "spray_bottle_scout": {
-      "file": "spray-bottle-scout.webp",
-      "from": "e3f69767d3c9"
-    },
-    "toilet_bowl_cleaner_bottle_scout": {
-      "file": "toilet-bowl-cleaner-bottle-scout.webp",
-      "from": "4104ee27ebb0"
-    },
-    "soap_box_scout": {
-      "file": "soap-box-scout.webp",
-      "from": "862c3b1a6db9"
-    },
-    "scouring_powder_can_scout": {
-      "file": "scouring-powder-can-scout.webp",
-      "from": "091057170e96"
-    },
-    "detergent_jug_scout": {
-      "file": "detergent-jug-scout.webp",
-      "from": "8e5f0b52f899"
-    },
-    "lotion_pump_bottle_scout": {
-      "file": "lotion-pump-bottle-scout.webp",
-      "from": "cede5fb7ff14"
-    },
-    "mascara_tube_scout": {
-      "file": "mascara-tube-scout.webp",
-      "from": "fdc5087b8dd2"
-    },
-    "cosmetic_jar_scout": {
-      "file": "cosmetic-jar-scout.webp",
-      "from": "d80fa04c277c"
-    },
-    "medicine_bottle_scout": {
-      "file": "medicine-bottle-scout.webp",
-      "from": "cfb5c674b3f1"
-    },
-    "makeup_compact_scout": {
-      "file": "makeup-compact-scout.webp",
-      "from": "4ca0655e05fd"
-    },
-    "perfume_bottle_scout": {
-      "file": "perfume-bottle-scout.webp",
-      "from": "30ac2e3300bd"
-    },
-    "toothpaste_tube_scout": {
-      "file": "toothpaste-tube-scout.webp",
-      "from": "306c81db0c85"
-    },
-    "shampoo_bottle_scout": {
-      "file": "shampoo-bottle-scout.webp",
-      "from": "32a08094fa99"
-    },
-    "deodorant_stick_scout": {
-      "file": "deodorant-stick-scout.webp",
-      "from": "ee012f497de9"
-    },
-    "nail_polish_bottle_scout": {
-      "file": "nail-polish-bottle-scout.webp",
-      "from": "4da12f629fbd"
-    },
-    "pill_bottle_scout": {
-      "file": "pill-bottle-scout.webp",
-      "from": "c0f6bac0ad43"
-    },
-    "blister_pack_scout": {
-      "file": "blister-pack-scout.webp",
-      "from": "2612961cea06"
-    },
-    "aerosol_can_pack": {
-      "file": "aerosol-can-pack_matt-yellow-spray-paint.webp",
-      "from": "6a20b8df2b0d"
-    },
-    "spray_bottle_pack": {
-      "file": "spray-bottle-pack.webp",
-      "from": "d1cc9604e28f"
-    },
-    "mug_pack": {
-      "file": "mug-pack.webp",
-      "from": "5870054c3bb2"
-    },
-    "cigarette_pack_pack": {
-      "file": "cigarette-pack-pack.webp",
-      "from": "779a59367a41"
-    },
-    "paper_cup_pack": {
-      "file": "paper-cup-pack.webp",
-      "from": "ee9cd597ad67"
-    },
-    "newspaper_pack": {
-      "file": "newspaper-pack.webp",
-      "from": "9266653f418f"
-    },
-    "teddy_bear_pack": {
-      "file": "teddy-bear-pack.webp",
-      "from": "5efd3c8fd572"
-    },
-    "plastic_drink_bottle_pack": {
-      "file": "plastic-drink-bottle-pack.webp",
-      "from": "1af44f44a0f5"
-    },
-    "sneaker_pack": {
-      "file": "sneaker-pack.webp",
-      "from": "0ee150941124"
-    },
-    "crt_tabletop_tv_pack": {
-      "file": "crt-tabletop-tv-pack.webp",
-      "from": "ca2292283065"
-    },
-    "chip_bag_pack": {
-      "file": "chip-bag-pack_salt-and-vinegar.webp",
-      "from": "c9f0fe9b62ff"
-    },
-    "cardboard_box_pack": {
-      "file": "cardboard-box-pack.webp",
-      "from": "3db955a2cb4d"
-    },
-    "milk_carton_pack": {
-      "file": "milk-carton-pack.webp",
-      "from": "e6746342b33b"
-    },
-    "beer_bottle_pack": {
-      "file": "beer-bottle-pack.webp",
-      "from": "3af54d0b03d3"
-    },
-    "food_can_pack": {
-      "file": "food-can-pack.webp",
-      "from": "3c90c05487c2"
-    },
-    "egg_carton_pack": {
-      "file": "egg-carton-pack.webp",
-      "from": "4fa78b7b5868"
-    },
-    "cereal_box_pack": {
-      "file": "cereal-box-pack.webp",
-      "from": "3d9c847fd0f0"
-    },
-    "jam_jar_pack": {
-      "file": "jam-jar-pack.webp",
-      "from": "1f56f2a19bfd"
     }
   }
 }
