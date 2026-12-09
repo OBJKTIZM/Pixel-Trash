@@ -115,3 +115,11 @@ Everything else as A. `{target}` is F's: 250 for small objects, 700 for medium. 
 ## Round 3 (2026-12-09)
 
 No new prompt: round 3's detail ladder uses A word for word, with `{triangles}` set to 100 to 300, 300 to 600 or 600 to 1,200 (see [objects.md](objects.md#round-3-a-detail-ladder-2026-12-09)).
+
+## J. Control with a joins line (round 4, added 2026-12-09)
+
+After rounds 2 and 3 the owner's notes kept finding the same fault: parts placed side by side instead of joined (teddy bears' legs floating or barely attached, phones like "three parts stuck together"). J is A with one line added after the style line:
+
+> - Build it the way the real thing is put together: where parts are sewn, glued, welded or moulded together, they meet or overlap with no gap, and nothing floats.
+
+Everything else as A. Written to fit any object, not only bears. Frozen 2026-12-09 on the owner's go-ahead ("let's try the joins line on the teddy bears").

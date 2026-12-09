@@ -42,3 +42,7 @@ The owner's ask, after round 2: the rotary phones all look alike, good in textur
 | 1,200 | 600 to 1,200 | 512 | `rotary phone 1200a`, `1200b`, `1200c` |
 
 The texture stays at 512 px on every rung so only the geometry changes, and every rung is judged from the small class's distance (0.6 m). 7 builds.
+
+## Round 4: the joins line (2026-12-09)
+
+The teddy bear only, the object whose joins the owner called out. J three times (`teddy bear j`, `j2`, `j3`) against three control takes: round 1's A and scout's first take, and one new (`teddy bear a2`). Same budget as round 1: 300 to 1,500 triangles, 1024 px. 4 builds.
