@@ -198,7 +198,7 @@ a {
   padding: 22px 12px 18px var(--edge);
 }
 
-/* Clicked, or holding a query, the search shows a faint box behind its words: square, no outline, a little
+/* Pointed at, clicked, or holding a query, the search shows a faint box behind its words: square, no outline, a little
    fainter than a picture. It sweeps in from the left and back out a little quicker. The words never move. */
 .search::before {
   content: '';
@@ -215,6 +215,7 @@ a {
   pointer-events: none;
 }
 
+.search:hover::before,
 .search:focus-within::before,
 .searching .search::before {
   transform: none;
@@ -238,10 +239,8 @@ a {
   transition: color .15s;
 }
 
-/* Pointed at before it is clicked, the word Search lights up fully */
-.search:not(:focus-within):hover .search-input::placeholder {
-  color: var(--ink);
-}
+/* Pointed at, the search looks as it does clicked, and takes the typing (js/results.js), so there's no need
+   to click it (the owner's ask, 2026-12-08) */
 
 /* Once there is a query, a small ✕ fades in at the box's right end, inside it, and closes the search. Its
    size is fixed: the query may shrink to fit, the ✕ does not. */
@@ -390,14 +389,16 @@ a {
 
 /* ---------- The page's settings ----------
    Bottom left, over the list: day or night, and the size of the gallery's pictures, as two faint icons
-   lit on hover. Like the search, they give way when the list wakes. */
+   lit on hover. Like the search, they give way when the list wakes.
+   Hidden for now, for a clean column, until they find a better place (the owner's ask, 2026-12-08). The
+   choices kept from before still hold, and a phone's pinch still sizes the pictures. */
 
 .page-settings {
   position: absolute;
   left: calc(var(--edge) - 6px);   /* the icons' drawings line up with the search's text */
   bottom: 14px;
   z-index: 6;
-  display: flex;
+  display: none;   /* flex, to bring them back */
   gap: 2px;
 }
 

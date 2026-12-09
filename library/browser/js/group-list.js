@@ -1,7 +1,9 @@
 // The looping list of groups: large words on the left that glide when you scroll, drag or flick them.
 // The word on the line, high in the column, is the chosen group. At rest only that word shows; the rest
-// fade in while the mouse is over the list, or while you drag or use the keys. A fresh page starts with
-// the whole list showing.
+// fade in while you scroll, drag or use the keys, and rest again when you stop or pick one. Pointing at the
+// chosen word opens the list too, and it stays open while the pointer is over it (the owner's ask,
+// 2026-12-08: pointing anywhere else in the column no longer opens it). A fresh page starts with the whole
+// list showing.
 import { groups } from './catalog.js';
 import { state, list, el } from './state.js';
 import { mod, mix, ease, approach } from './util.js';
@@ -196,25 +198,39 @@ export function stepList(rows) {
 const snap = () => { list.target = Math.round(list.target / list.rowHeight) * list.rowHeight; };
 
 
-// ---- Waking the list: the mouse over it, a drag, or the keys (for a moment).
+// ---- Waking the list: the mouse on the chosen word, a scroll, a drag, or the keys (for a moment).
 
 let sleepTimer = 0, hoverTimer = 0;
-let atSearch = false;   // the list went to rest because the pointer went up to where the search sits
+let held = false;       // opened by pointing at the chosen word: stays open while the pointer is over the list
+let onWord = false;     // the pointer is on the chosen word; it opens the list only as it arrives there
 
 function wake(on) {
   clearTimeout(sleepTimer);
+  if (!on) held = false;
   list.wakeTo = on ? 1 : 0;
 }
 
+// Open for a moment, as a scroll or the keys do; then rest, unless pointing at the word has held it open.
 function wakeFor(ms) {
+  held = false;
   wake(true);
-  sleepTimer = setTimeout(() => { if (!reel.matches(':hover') && !list.dragging) wake(false); }, ms);
+  sleepTimer = setTimeout(() => { if (!held && !list.dragging) wake(false); }, ms);
+}
+
+// Whether a point is on the chosen word's letters, on the line.
+function overChosenWord(x, y) {
+  const slot = slots.find(slot => slot.selected);
+  if (!slot) return false;
+  const box = slot.label.getBoundingClientRect();
+  const top = reel.getBoundingClientRect().top + line;
+  return y >= top && y < top + list.rowHeight && x >= box.left - 8 && x <= box.right + 8;
 }
 
 // A fresh page starts with the whole list showing, so the first thing you see is every group. It goes to
 // rest as it always does (the mouse leaving it, a click on a word), or once you use the gallery or type.
 export function startAwake() {
   list.wake = list.wakeTo = 1;
+  held = true;
   if (slots.length) drawList();
 }
 
@@ -225,14 +241,9 @@ el.gallery.addEventListener('wheel', restUnlessOver, { passive: true });
 el.gallery.addEventListener('pointerdown', restUnlessOver);
 el.searchInput.addEventListener('input', restUnlessOver);
 
-reel.addEventListener('pointerenter', e => {
-  if (e.pointerType === 'touch') return;
-  clearTimeout(hoverTimer);
-  hoverTimer = setTimeout(() => wake(true), list.wake > .5 ? 0 : 140);
-});
-
 reel.addEventListener('pointerleave', e => {
   clearTimeout(hoverTimer);
+  onWord = false;
   if (e.pointerType !== 'touch' && !list.dragging && list.wakeTo) wakeFor(100);
 });
 
@@ -241,10 +252,12 @@ reel.addEventListener('pointerleave', e => {
 
 let snapTimer = 0;
 
-// Scrolling opens the list again after a click closed it; it stays open while the mouse is over it.
+// Scrolling opens the list; it rests again once the scrolling stops, wherever the pointer is.
 export function onListWheel(e) {
   e.preventDefault();
   list.following = false;
+  clearTimeout(hoverTimer);
+  onWord = true;   // words pass under the pointer as the list turns: only moving onto the word afterwards opens it
   wakeFor(900);
   const delta = e.deltaMode === 1 ? e.deltaY * list.rowHeight / 2 : e.deltaMode === 2 ? e.deltaY * reel.clientHeight : e.deltaY;
   list.target += delta;
@@ -271,19 +284,21 @@ reel.addEventListener('pointerdown', e => {
 
 reel.addEventListener('pointermove', e => {
   if (!list.dragging) {
-    // The list is up, but the pointer has gone to where the search sits, or the settings in the bottom
-    // corner: the list goes to rest and they come back. Moving back onto the list wakes it again.
     if (e.pointerType === 'touch') return;
-    const overSearch = e.clientY < el.search.getBoundingClientRect().bottom || e.clientY > el.pageSettings.getBoundingClientRect().top;
-    if (overSearch && list.wakeTo) {
+    // The list is up, but the pointer has gone to where the search sits: the list goes to rest and the search comes back.
+    if (e.clientY < el.search.getBoundingClientRect().bottom) {
       clearTimeout(hoverTimer);
-      wake(false);
-      atSearch = true;
-    } else if (!overSearch && atSearch) {
-      atSearch = false;
-      clearTimeout(hoverTimer);
-      hoverTimer = setTimeout(() => wake(true), 140);
+      onWord = false;
+      if (list.wakeTo) wake(false);
+      return;
     }
+    // Arriving on the chosen word at rest opens the list, after a short pause so passing over it doesn't.
+    const over = overChosenWord(e.clientX, e.clientY);
+    if (!list.wakeTo) {
+      if (over && !onWord) hoverTimer = setTimeout(() => { held = true; wake(true); }, 140);
+      else if (!over) clearTimeout(hoverTimer);
+    }
+    onWord = over;
     return;
   }
   const dy = e.clientY - dragFromY;
@@ -314,7 +329,7 @@ function release(e) {
   const speed = e.timeStamp - lastTime > 80 ? 0 : (lastY - firstY) / Math.max(8, lastTime - firstTime);   // px per ms; none if the finger rested
   list.target = list.position - speed * 340;
   snap();
-  if (!reel.matches(':hover') || e.pointerType === 'touch') wakeFor(900);
+  wakeFor(900);   // rests once it settles, like a scroll
 }
 reel.addEventListener('pointerup', release);
 reel.addEventListener('pointercancel', release);

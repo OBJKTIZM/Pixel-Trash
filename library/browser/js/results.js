@@ -178,6 +178,24 @@ clear.addEventListener('click', () => {
   input.focus();
 });
 
+// Pointed at with a mouse, the search takes the typing as if clicked (the owner's ask, 2026-12-08). Left
+// empty and unclicked, it hands the typing back when the pointer goes.
+let typingBefore = null;   // what had the typing, while the search holds it only because it is pointed at
+el.search.addEventListener('pointerenter', e => {
+  if (e.pointerType !== 'mouse' || document.activeElement === input) return;
+  typingBefore = document.activeElement || document.body;
+  input.focus({ preventScroll: true });
+});
+el.search.addEventListener('pointerdown', () => { typingBefore = null; });
+input.addEventListener('input', () => { typingBefore = null; });
+el.search.addEventListener('pointerleave', () => {
+  const before = typingBefore;
+  typingBefore = null;
+  if (!before || input.value || document.activeElement !== input) return;
+  if (before !== document.body && before.isConnected) before.focus({ preventScroll: true });
+  else input.blur();
+});
+
 input.addEventListener('keydown', e => {
   if (e.key === 'Enter') {
     e.preventDefault();
