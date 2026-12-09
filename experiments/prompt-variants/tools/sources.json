@@ -82,5 +82,21 @@
  },
  "teddy bear g": {
   "class": "medium"
+ },
+ "rotary phone s": {
+  "class": "small",
+  "from": "scout/rotary-phone"
+ },
+ "toaster s": {
+  "class": "small",
+  "from": "scout/toaster"
+ },
+ "fire extinguisher s": {
+  "class": "medium",
+  "from": "scout/fire-extinguisher"
+ },
+ "teddy bear s": {
+  "class": "medium",
+  "from": "scout/teddy-bear"
  }
 }

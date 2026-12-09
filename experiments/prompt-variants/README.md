@@ -39,12 +39,13 @@ node experiments/prompt-variants/tools/shoot.mjs "rotary phone a" ...
 node experiments/prompt-variants/tools/shoot.mjs all
 ```
 
-Writes `models/<name>.glb` and four pictures (hero, back, top, near), and the measurements into `results/variants.json`. By hand: `node experiments/prompt-variants/tools/serve.mjs`, then `http://localhost:4192/experiments/prompt-variants/tools/stage.html?object=toaster a`.
+Writes `models/<name>.glb` and four pictures (hero, back, top, near), each also as `-wire` with every triangle's edges drawn over it, and the measurements into `results/variants.json`. Scout's first takes are drawn here too, as `rotary phone s` and so on, read from scout's folders and never changed (`sources.json` says where), so all eight pictures of an object match. By hand: `node experiments/prompt-variants/tools/serve.mjs`, then `http://localhost:4192/experiments/prompt-variants/tools/stage.html?object=toaster a`.
 
 ## Status
 
 - 2026-12-09: planned; the owner gave the go-ahead and prompts.md was frozen. Each builder's exact brief is in `briefs/`.
 - 2026-12-09: **all 28 built**, in two waves of 14, one Sonnet session on high each. None failed and none broke a rule; the D builders say they didn't open their pictures. All re-measured one at a time afterward (`shoot.mjs all`), since builders running at once can overwrite each other's lines in `results/variants.json`. About 2.3 million tokens in all, 59,000 to 104,000 a model ([results/cost.json](results/cost.json)); F cost the most (100,000 on average), G the least (71,000).
+- 2026-12-09 (the owner's ask): the sheets have a **Wireframe** toggle (or W) that shows each picture with its triangles drawn over it, and each card shows its triangle count, to judge how well it is built. The count shows before the reveal, so F's low counts on the medium objects may give it away.
 - **Next: the owner rates the sheets blind.** Findings wait for the ratings, so the README says nothing yet about which looks better. Run `node experiments/prompt-variants/tools/serve.mjs` and open `http://localhost:4192/experiments/prompt-variants/sheets/` (in the Claude app, the `prompt-variants` server).
 
 ### Triangles, measured

@@ -31,13 +31,24 @@ ground.receiveShadow = true;
 scene.add(ground);
 const camera = new THREE.PerspectiveCamera(30, 1, 0.005, 200);
 
-let current = null, info = null;
+let current = null, info = null, wires = [];
+const WIRE = new THREE.LineBasicMaterial({ color: "#111111", transparent: true, opacity: 0.55 });
+// Shows or hides the wireframe; the surfaces are pushed back a little so the lines sit on top of them.
+function wire(on) {
+  for (const lines of wires) lines.visible = on;
+  current?.traverse((o) => {
+    if (!o.isMesh) return;
+    for (const m of [o.material].flat()) Object.assign(m, { polygonOffset: on, polygonOffsetFactor: on ? 1 : 0, polygonOffsetUnits: on ? 1 : 0 });
+  });
+}
 
 async function make(level, name) {
   const src = sources[name];
   if (!src) throw new Error(`no object named "${name}" in sources.json`);
-  const mod = await import(`/experiments/prompt-variants/${slug(name)}/model.js?${Date.now()}`);
-  return { model: mod.default(), from: `${slug(name)}/model.js` };
+  // Scout's first takes ("rotary phone s") are read from scout's own folder, never changed, so they are drawn here alike.
+  const path = src.from ? `/experiments/${src.from}/model.js` : `/experiments/prompt-variants/${slug(name)}/model.js`;
+  const mod = await import(`${path}?${Date.now()}`);
+  return { model: mod.default(), from: src.from ? `../${src.from}/model.js` : `${slug(name)}/model.js` };
 }
 
 function measure(group) {
@@ -75,6 +86,15 @@ async function load({ level, object }) {
   made.model.position.sub(new THREE.Vector3(c.x, box.min.y, c.z));
   holder.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
   scene.add((current = holder));
+  // The wireframe: every triangle's edges, dark and see-through, shown only for the -wire pictures (2026-12-09, the owner's ask).
+  wires = [];
+  holder.traverse((o) => {
+    if (!o.isMesh) return;
+    const lines = new THREE.LineSegments(new THREE.WireframeGeometry(o.geometry), WIRE);
+    lines.visible = false;
+    o.add(lines);
+    wires.push(lines);
+  });
   info = { level, object, from: made.from, variant: made.variant, state: made.state, damage: made.damage, lie: made.lie, class: sources[object].class, ...measure(holder) };
   return info;
 }
@@ -110,7 +130,12 @@ function draw(view, width = 900, height = 900) {
   return renderer.domElement.toDataURL("image/png");
 }
 
-function shoot(view) {
+function shoot(view, withWire = false) {
+  wire(withWire);
+  try { return shootView(view); } finally { wire(false); }
+}
+
+function shootView(view) {
   if (view !== "near") return draw(view);
   draw("near", 1920, 1080);
   const crop = document.createElement("canvas");
@@ -120,6 +145,7 @@ function shoot(view) {
 }
 
 async function glb() {
+  for (const lines of wires) lines.removeFromParent();   // the wireframe isn't part of the model
   const buf = await new GLTFExporter().parseAsync(current, { binary: true });
   let s = "";
   const bytes = new Uint8Array(buf);

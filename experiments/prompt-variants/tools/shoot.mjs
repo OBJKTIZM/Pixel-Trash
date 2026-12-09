@@ -2,7 +2,7 @@
 // Usage, from the repo root:
 //   node experiments/prompt-variants/tools/shoot.mjs couch "work boot"
 //   node experiments/prompt-variants/tools/shoot.mjs all
-// Writes models/<object>.glb and <object>-<view>.png (ignored by git), and each model's measurements into results/variants.json.
+// Writes models/<object>.glb, <object>-<view>.png and <object>-<view>-wire.png (ignored by git), and each model's measurements into results/variants.json.
 // Needs Google Chrome; set CHROME if it isn't in /Applications.
 import { spawn } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync, existsSync, rmSync } from "node:fs";
@@ -66,6 +66,8 @@ try {
       for (const view of await ev("window.stage.views")) {
         const url = await ev(`window.stage.shoot(${JSON.stringify(view)})`);
         writeFileSync(join(out, `${slug(object)}-${view}.png`), Buffer.from(url.split(",")[1], "base64"));
+        const wired = await ev(`window.stage.shoot(${JSON.stringify(view)}, true)`);   // the same view with the wireframe on
+        writeFileSync(join(out, `${slug(object)}-${view}-wire.png`), Buffer.from(wired.split(",")[1], "base64"));
       }
       writeFileSync(join(out, `${slug(object)}.glb`), Buffer.from(await ev("window.stage.glb()"), "base64"));
       results[object] = { ...info, errors: [...errors] };
