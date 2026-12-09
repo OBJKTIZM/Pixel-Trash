@@ -29,6 +29,17 @@ const probeList = () => (probeNames ??= fetch(new URL('probes/index.json', docum
   .then(answer => (answer.ok ? answer.json() : []))
   .catch(() => []));
 
+// Where a library object's model would come from, known from the probes' list alone: 'Probe' where the server
+// lists one for it, 'Test model' where a file stands in, else null. Nothing of a probe is read and three.js
+// isn't loaded, so the filters and the gallery's tiles can ask it for every object as the page opens (until
+// 2026-12-09 the filters asked modelFor, which read every probe and brought three.js in with the gallery).
+// It doesn't know a probe whose code fails, or one that doesn't build the first version: modelFor finds that
+// out when the object opens.
+export const modelSourceOf = async object => ((await probeList()).includes(object.id.replaceAll('_', '-')) ? 'Probe' : TEST_MODELS[object.id] ? 'Test model' : null);
+// Whether an object could have a model at all: an experiment's own, a probe's or a test model. Most of the library
+// has none yet, and its tiles needn't wait for one (js/tile-pictures.js).
+export const mayHaveModel = async object => !!object.experiment || !!(await modelSourceOf(object));
+
 // An object's probe: its spec.json and build.js, read once per page load. Null when it has none.
 const probes = new Map();
 export function probeOf(object) {

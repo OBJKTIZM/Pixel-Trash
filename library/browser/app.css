@@ -1385,6 +1385,22 @@ a {
   cursor: grabbing;
 }
 
+/* The clicked tile's still, standing in for the model while the picture's panel slides in (js/picture.js):
+   in the canvas's place, the script giving its picture the size the model will have */
+.picture-still {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.picture-still img {
+  object-fit: contain;
+  user-select: none;
+}
+
 /* In the lineup of all versions, a model under the pointer can be clicked to pick it; on one model, a part */
 .viewer-canvas.over-version,
 .viewer-canvas.over-part {

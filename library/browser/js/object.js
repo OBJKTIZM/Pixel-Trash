@@ -11,7 +11,7 @@ import { mod, glide, reducedMotion, SLIDE } from './util.js';
 import { AXES, specOf, damageGone } from './specs.js';
 import { goToGroup } from './group-list.js';
 import { renderGallery, cancelRender, tileFor, objectsInView, reflowGallery, noteWidth, afterRelayout } from './gallery.js';
-import { pictureTiles } from './tile-pictures.js';
+import { pictureTiles, holdStills } from './tile-pictures.js';
 import { addHandle, keptFor, keep } from './panels.js';
 import { openFull, closeFull, renderFull, versionPicked, exportHtml, onExportClick } from './full-page.js';
 import { fillShape, fillState, onShapeInput, onShapeClick } from './shape.js';
@@ -75,7 +75,6 @@ function showPeek(previous) {
   }
   peek.innerHTML = peekHtml(state.object);
   addPeekHandles();
-  showPeekModel();
   peek.scrollTop = 0;
   peek.inert = false;
   peek.classList.add('open');
@@ -84,6 +83,9 @@ function showPeek(previous) {
 
   // Once the panel is in, the gallery ends at its edge. (No slide: it was open a moment ago, or motion is off.)
   const slide = peek.getAnimations().find(each => each.transitionProperty === 'transform');
+  // The model, and a phone's version pictures, start once the panel is in: building them mid-slide makes it skip
+  if (slide) holdStills(slide.finished);
+  showPeekModel(slide?.finished);
   if (!slide) makeRoom('beside');
   else slide.finished.then(() => { if (peek.classList.contains('open')) makeRoom('beside'); }, () => {});
 }
@@ -190,9 +192,10 @@ function peekHtml(object) {
 
 // The picture, with its tools and info, and under it the view shown. Only while the full page is closed:
 // when it is open, all of them are there.
-export function showPeekModel() {
+// "after": the peek's slide, still running (js/picture.js waits for it).
+export function showPeekModel(after = null) {
   if (!state.object || state.fullOpen) return;
-  showPicture(peek.querySelector('.peek-picture'));
+  showPicture(peek.querySelector('.peek-picture'), after);
   fillLower();
 }
 

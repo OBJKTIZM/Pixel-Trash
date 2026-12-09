@@ -481,7 +481,8 @@ body.panel-moving {
   display: none;
 }
 
-.peek.sheet .peek-picture .viewer-canvas {
+.peek.sheet .peek-picture .viewer-canvas,
+.peek.sheet .peek-picture .picture-still {
   border-radius: 0;
   transform: var(--model, none);
 }

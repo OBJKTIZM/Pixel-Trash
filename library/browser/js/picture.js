@@ -9,7 +9,7 @@
 import { state } from './state.js';
 import { specOf, versionNames, shapeOf, damageGone } from './specs.js';
 import { escapeHtml } from './catalog.js';
-import { modelFor, loadedViewer, withViewer } from './models.js';
+import { modelFor, mayHaveModel, loadedViewer, withViewer } from './models.js';
 import { setOutlineOn } from './outline.js';
 
 const VIEWS = ['Front', 'Side', 'Top'];   // one button steps through them
@@ -127,7 +127,9 @@ export function pictureHtml() {
 
 // Shows the chosen version's model in this picture, loading the viewer the first time. Finding the model can
 // take a moment the first time (a probe is read).
-export function showPicture(picture) {
+// "after" is a promise for a picture whose panel is still on its way in (the peek sliding in, a phone's sheet
+// rising): nothing of the model starts until it settles, and the open tile's still stands in meanwhile (below).
+export function showPicture(picture, after = null) {
   if (!picture || !state.object) return;
   current = picture;
   if (state.object !== shownObject) {
@@ -139,13 +141,18 @@ export function showPicture(picture) {
   }
   shownObject = state.object;
   markTools();
-  const mine = ++asked;
-  (allOn ? lineupModel(state.object) : modelFor(state.object, state.version, shapeOf(state.object))).then(model => {
-    if (mine !== asked || picture !== current || !picture.isConnected) return;
+  const mine = ++asked, object = state.object;
+  const landed = after ? waitToLand(picture, object, after) : Promise.resolve();
+  landed.then(() => {
+    if (state.object !== object) return void dropStandIn(picture);   // closed while its panel was on its way in
+    return mine !== asked ? null : allOn ? lineupModel(object) : modelFor(object, state.version, shapeOf(object));
+  }).then(model => {
+    if (!model || mine !== asked || picture !== current || !picture.isConnected) return;
     lineupShown = model.lineup || null;
     picture.classList.toggle('has-model', !!model.source);
     picture.querySelector('.no-picture').textContent = model.missing || '';
     fillInfo();
+    if (!model.source) dropStandIn(picture);
     if (!model.source && !loadedViewer()) return;
     withViewer(viewer => {
       if (mine !== asked || picture !== current || !picture.isConnected) return;
@@ -172,10 +179,51 @@ export function showPicture(picture) {
           return;
         }
         fillInfo();
+        // The model is in (or there is none after all): the still leaves in the frame that draws it
+        requestAnimationFrame(() => dropStandIn(picture));
       }, { surface, sizes: sizesOn, grid: true,   // the grid on the ground always shows (the owner's asking, 2026-12-06)
         spin: spinOn, outline: outlineOn && !allOn, ...view });
     });
   });
+}
+
+// ---- While the picture's panel is on its way in
+// The first model of a visit loads three.js and starts the 3D viewer, and every model has to be built: work that
+// stops the page for a moment, which shows as a skip in a panel that is moving and not in one that has landed
+// (measured 2026-12-09, review-2026-12-09.md: one frame of 500 ms mid-slide on a slower computer). So while the
+// peek slides in, or a phone's sheet rises, the picture starts nothing: it shows the still of the tile that was
+// clicked, already on the page, where the model will stand, and the model takes over once the panel is in.
+// The tools show at once. An object with no model has nothing to wait for, and says so at once.
+const STILL_ZOOM = .9;    // a tile's still is drawn that much closer than the picture (js/viewer.js, drawStill)
+const SIZES_ROOM = 1.25;  // and the picture stands that much further back while the sizes show (js/viewer.js, draw)
+
+async function waitToLand(picture, object, after) {
+  if (!await mayHaveModel(object).catch(() => false)) return;
+  if (picture !== current || !picture.isConnected || state.object !== object) return;
+  picture.classList.add('has-model');
+  standIn(picture, object);
+  await after.catch(() => {});   // a slide cut short settles it too
+}
+
+// The clicked tile's still, in the picture, at the size the model will have. Only where it shows what the
+// model will: the first version as the spec has it, in its own paint, from the start angle. Otherwise the
+// picture waits empty.
+function standIn(picture, object) {
+  dropStandIn(picture);
+  const still = state.openTile?.querySelector('.still');
+  const version = state.version || {};
+  const asSaved = !version.variant && !version.damage && !version.look && !version.state && !shapeOf(object) && !Object.keys(state.tints[object.id] || {}).length;
+  if (!still?.complete || !still.naturalWidth || !asSaved || allOn || viewAngle || !(surface === 'Textured' || surface === 'TexturedWire')) return;
+  const box = document.createElement('div');
+  box.className = 'picture-still';
+  const image = Object.assign(new Image(), { src: still.currentSrc || still.src, alt: '', draggable: false });
+  image.style.width = image.style.height = (100 * STILL_ZOOM / (sizesOn ? SIZES_ROOM : 1)).toFixed(1) + '%';
+  box.append(image);
+  picture.prepend(box);
+}
+
+function dropStandIn(picture) {
+  picture.querySelector(':scope > .picture-still')?.remove();
 }
 
 // Every version, as one lineup: a row for each variant, a column for each damage, in the look and state

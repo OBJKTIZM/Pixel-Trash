@@ -19,7 +19,7 @@ import { openObject, onObjectClick, versionsHtml, fitName, ICON_CLOSE, showPeekM
 import { aboutHtml, fillNotes } from './about.js';
 import { loadedViewer } from './models.js';
 import { pictureHtml, showPicture } from './picture.js';
-import { pictureTiles } from './tile-pictures.js';
+import { pictureTiles, holdStills } from './tile-pictures.js';
 import { writeAddress, enterFullStep } from './route.js';
 
 const page = el.fullPage;
@@ -49,6 +49,7 @@ let smallGalleryHome = 0;    // where it was scrolled to when the page opened
 
 const FLIGHT = 420;        // how long the picture takes, in ms
 let flight = null;         // the move still running: {moves, land}
+let landing = Promise.resolve();   // settles when the last move is over, columns and all, or was cut short
 
 // Finish a move at once, where it was going.
 function land() {
@@ -159,7 +160,10 @@ function fly(peekAt, opening, done) {
   }
 
   if (opening) pictureMove.finished.then(() => { if (flight === mine) setDown(); }, () => {});   // the small gallery is still settling
-  Promise.all([...moves.map(move => move.finished), risen]).then(() => { if (flight === mine) land(); }, () => {});
+  landing = Promise.all([...moves.map(move => move.finished), risen]).then(() => { if (flight === mine) land(); }, () => {});
+  // What can wait does, until everything has landed: the version tiles' stills (each builds a model and draws
+  // it), and the rest of the small gallery (fillRest, below). Mid-move, each made the page skip.
+  holdStills(landing);
 }
 
 export function openFull(instant) {
@@ -241,16 +245,25 @@ export function renderFull() {
   const changed = smallGalleryFor !== showing;
   if (changed) {
     smallGalleryFor = showing;
+    smallGalleryTurn++;   // a filling still under way is for the list before
     gallery.innerHTML = smallGalleryHtml();
-    pictureTiles(gallery);
+    if (searching()) pictureTiles(gallery);
   }
   if (changed || opening) {
     gallery.scrollTop = 0;
     // Browsing, it holds every group: it starts at the open object's, with the others above and below.
     const group = searching() ? null : gallery.querySelector(`[data-group="${state.group.id}"]`);
     if (group) {
+      fillGroup(group);
       reserveRoom(gallery, group);
       gallery.scrollTop = group.querySelector('h3').getBoundingClientRect().top - gallery.getBoundingClientRect().top - 4;
+      // The groups that show from there are filled now, to rise with the page; the others once it has landed
+      const frame = gallery.getBoundingClientRect();
+      for (const section of gallery.querySelectorAll('.small-group:not([data-filled])')) {
+        const box = section.getBoundingClientRect();
+        if (box.bottom > frame.top && box.top < frame.bottom) fillGroup(section);
+      }
+      if (changed) fillRest(gallery, group);
     }
     smallGalleryHome = gallery.scrollTop;
     fadeSmallGalleryTop();
@@ -298,7 +311,8 @@ function fadeSmallGalleryTop() {
 // group that is drawn, to measure a name in.
 function reserveRoom(gallery, shown) {
   const style = getComputedStyle(gallery);
-  const width = gallery.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+  // The width to a part of a pixel (clientWidth rounds it, which put a tall group a few pixels out)
+  const width = gallery.getBoundingClientRect().width - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
   const across = Math.max(1, Math.floor((width + 8) / (58 + 8)));   // as .small-grid lays them out: 58px at least, 8px apart
   const tile = (width - 8 * (across - 1)) / across;
   const categoryName = shown.querySelector('h3').offsetHeight + 8;
@@ -309,22 +323,59 @@ function reserveRoom(gallery, shown) {
       height += (i || j ? 22 : 0) + categoryName + rows * tile + Math.max(0, rows - 1) * 8;
     });
     section.style.containIntrinsicBlockSize = `auto ${Math.round(height)}px`;
+    // A group not filled yet holds the same room, so the groups after it are where they will be
+    section.style.height = section.hasAttribute('data-filled') ? '' : `${Math.round(height)}px`;
   });
 }
 
 // Every object, small: group after group, its objects under their category names. The small gallery runs
 // through the whole library, so you can go anywhere from here. While searching, only what was found.
-function smallGalleryHtml() {
-  const grid = objects => `<div class="small-grid">${objects.map(object => {
-    const dot = object.started ? '<span class="spec-dot" title="Spec started"></span>' : '';
-    return `<button class="small-tile${object === state.object ? ' on' : ''}" data-object="${object.id}" aria-label="${escapeHtml(object.name)}"><span class="small-picture">${dot}<span class="small-caption">${escapeHtml(object.name)}</span></span></button>`;
-  }).join('')}</div>`;
+//
+// Browsing, the groups are written empty and filled a few at a time (2026-12-09). Writing all 1,800 tiles as
+// the page opened took its first frames, while the picture was flying: frames of 367, 167 and 117 ms on a
+// slower computer (review-2026-12-09.md). So only the groups that show are filled before the move (fillGroup),
+// and the rest when the page has landed and the browser has a moment (fillRest), each empty one holding its
+// room meanwhile (reserveRoom). Once filled the small gallery is kept, as before.
+const smallGrid = objects => `<div class="small-grid">${objects.map(object => {
+  const dot = object.started ? '<span class="spec-dot" title="Spec started"></span>' : '';
+  return `<button class="small-tile${object === state.object ? ' on' : ''}" data-object="${object.id}" aria-label="${escapeHtml(object.name)}"><span class="small-picture">${dot}<span class="small-caption">${escapeHtml(object.name)}</span></span></button>`;
+}).join('')}</div>`;
 
-  if (!searching()) {
-    return groups.map(group => `<section class="small-group" data-group="${group.id}">${group.categories.map(category => `<h3>${escapeHtml(category.name)}</h3>${grid(category.objects)}`).join('')}</section>`).join('');
-  }
+function smallGalleryHtml() {
+  if (!searching()) return groups.map(group => `<section class="small-group" data-group="${group.id}"></section>`).join('');
   const found = matchedObjects();
-  return found.length ? `<h3>Found</h3>${grid(found)}` : `<p class="note">Nothing called “${escapeHtml(el.searchInput.value.trim())}” yet.</p>`;
+  return found.length ? `<h3>Found</h3>${smallGrid(found)}` : `<p class="note">Nothing called “${escapeHtml(el.searchInput.value.trim())}” yet.</p>`;
+}
+
+// One group's categories and tiles, written into its empty section, and their pictures asked for.
+function fillGroup(section) {
+  if (section.hasAttribute('data-filled')) return;
+  const group = groups.find(each => each.id === section.dataset.group);
+  section.innerHTML = group.categories.map(category => `<h3>${escapeHtml(category.name)}</h3>${smallGrid(category.objects)}`).join('');
+  section.setAttribute('data-filled', '');
+  section.style.height = '';
+  pictureTiles(section);
+}
+
+// The groups not filled yet, nearest the open one first, a group or a few each time the browser is idle, once
+// the opening move is over. They are out of view, so the browser doesn't draw them: filling one is only
+// writing it. Stops if the small gallery came to show another list meanwhile.
+let smallGalleryTurn = 0;
+const whenIdle = work => (window.requestIdleCallback ? requestIdleCallback(work, { timeout: 600 }) : setTimeout(work, 40));
+async function fillRest(gallery, from) {
+  const mine = smallGalleryTurn;
+  await null;      // openFull starts the flight just after drawing the page
+  await landing;
+  const sections = [...gallery.querySelectorAll('.small-group')], start = sections.indexOf(from);
+  const waiting = sections.filter(section => !section.hasAttribute('data-filled'))
+    .sort((a, b) => Math.abs(sections.indexOf(a) - start) - Math.abs(sections.indexOf(b) - start));
+  const some = idle => {
+    if (mine !== smallGalleryTurn) return;
+    if (flight) return void landing.then(() => whenIdle(some));   // the page is closing or opening again: after it
+    do fillGroup(waiting.shift()); while (waiting.length && idle?.timeRemaining?.() > 6);
+    if (waiting.length) whenIdle(some);
+  };
+  if (waiting.length) whenIdle(some);
 }
 
 // ---- The right panel: every group's sections in one stack, Versions and Export folding like the rest, and every

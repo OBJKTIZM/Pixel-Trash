@@ -308,8 +308,10 @@ export function texturesOf() {
 // The grid's square, in mm, while it shows: the info names it, so the grid reads as a scale.
 export const gridSquare = () => (grid ? grid.userData.square : null);
 
-// While the picture flies between the peek and the full page, the canvas rides in the flying picture,
-// drawn again at each size, so the model grows or shrinks with it. Then it goes back to its picture.
+// While the picture flies between the peek and the full page, the canvas rides in the flying picture, so the
+// model grows or shrinks with it. It keeps the pixels it had when it left, stretched to the flying picture by
+// the page, and is drawn again each frame for that picture's shape (see fit). Then it goes back to its
+// picture, where it is resized, once.
 export function pin(element) {
   if (!renderer || !model || !host?.isConnected) return false;
   pinned = element;
@@ -1105,6 +1107,18 @@ function fit() {
   const canvas = renderer.domElement;
   const width = canvas.clientWidth, height = canvas.clientHeight;
   if (!width || !height) return;
+  if (pinned) {
+    // Flying: the canvas isn't resized (a new size makes its drawing surface again, 41 to 55 ms over a flight,
+    // measured 2026-12-09). The camera takes the flying picture's shape, so the picture drawn, stretched over
+    // it by the page, shows the model as it should be; it is a little soft while it grows, for under half a second.
+    if (camera.aspect !== width / height) {
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+      if (model && pinned.isConnected) draw();
+    }
+    wake();
+    return;
+  }
   const size = renderer.getSize(new THREE.Vector2());
   if (size.x !== width || size.y !== height) {
     renderer.setSize(width, height, false);

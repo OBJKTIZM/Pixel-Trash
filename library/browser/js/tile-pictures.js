@@ -11,9 +11,14 @@
 // seconds and fetch megabytes (README, "Experiment models"). Each still is made once per page load and kept,
 // for every tile that shows the same thing (the viewer keeps them by model; the experiment's, whose models
 // never change, are also kept here by object, so a tile drawn again needn't wait for the screen).
+//
+// Only a tile that could get a still is watched for coming near the screen. A gallery tile whose object has no
+// model at all, which is most of the library until its models are made, is left plain at once: the probes'
+// list says so (js/models.js, mayHaveModel). Until 2026-12-09 every tile with no saved thumbnail was watched,
+// about 1,700 in the gallery and as many in the small one, and the browser checked them all on every frame.
 import { state } from './state.js';
 import { objectById } from './catalog.js';
-import { modelFor, withViewer } from './models.js';
+import { modelFor, mayHaveModel, withViewer } from './models.js';
 import { savedThumbnail } from './thumbnails.js';
 
 const FIRST = { variant: 0, damage: 0, look: 0 };
@@ -24,19 +29,25 @@ const made = new Map();         // key → the still being made or made (a promi
 export function pictureTiles(within) {
   if (!within) return;
   if (state.object) {
+    // A version's strip scrolls sideways by itself, so each of its tiles finds its own scrolling box
     within.querySelectorAll('.version-tile[data-axis]').forEach(tile =>
-      paint(tile, state.object, { ...state.version, [tile.dataset.axis]: +tile.dataset.choice }));
+      paint(tile, state.object, { ...state.version, [tile.dataset.axis]: +tile.dataset.choice }, scrollerOf));
   }
+  // A gallery's tiles all scroll in one box: it is looked for once, by the first tile that has to be watched
+  let box;
+  const galleryBox = where => (box === undefined ? (box = scrollerOf(where)) : box);
   within.querySelectorAll('.tile[data-object], .small-tile[data-object]').forEach(tile =>
-    paint(tile.querySelector('.tile-picture, .small-picture'), objectById(tile.dataset.object), FIRST, true));
+    paint(tile.querySelector('.tile-picture, .small-picture'), objectById(tile.dataset.object), FIRST, galleryBox, true));
 }
 
-async function paint(where, object, version, saved = false) {
+// "boxOf" finds the box that scrolls the tile; "gallery" is a gallery's tile, which shows the object's saved
+// thumbnail where there is one, and stays plain, unwatched, where the object has no model.
+async function paint(where, object, version, boxOf, gallery = false) {
   if (!where || !object) return;
   const mine = {};
   latest.set(where, mine);
-  let picture = saved ? await savedThumbnail(object) : null;
-  if (!picture) picture = await stillOf(where, object, version, mine);
+  let picture = gallery ? await savedThumbnail(object) : null;
+  if (!picture && (!gallery || await mayHaveModel(object))) picture = await stillOf(where, object, version, mine, boxOf);
   if (latest.get(where) !== mine) return;
   let still = where.querySelector(':scope > .still');
   if (!picture) {
@@ -55,14 +66,14 @@ async function paint(where, object, version, saved = false) {
 // still here, so a tile drawn again shows it at once; a library object's model can change for the same version
 // (a tint chosen), so it is asked for again, and the viewer answers at once with a still it has made.
 const SKIPPED = Symbol('skipped');
-async function stillOf(where, object, version, mine) {
+async function stillOf(where, object, version, mine, boxOf) {
   const kept = object.experiment ? `${object.id}|${version.look ?? 0}` : null;   // a pack model's looks differ
   for (;;) {
     if (kept && made.has(kept)) {
       const picture = await made.get(kept);
       if (picture !== SKIPPED) return done(where, mine, picture);
     }
-    await nearScreen(where);
+    await nearScreen(where, boxOf);
     if (latest.get(where) !== mine || !where.isConnected) return done(where, mine, null);
     if (kept && made.has(kept)) continue;
     const turn = inTurn(async () => {
@@ -98,12 +109,12 @@ function scrollerOf(element) {
   return null;
 }
 
-function nearScreen(where) {
+function nearScreen(where, boxOf) {
   if (near.has(where)) return Promise.resolve();
   return new Promise(done => {
     waiting.set(where, done);
     if (watching.has(where)) return;
-    const root = scrollerOf(where);
+    const root = boxOf(where);
     if (!watchers.has(root)) {
       watchers.set(root, new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
         if (!isIntersecting) return near.delete(target);
@@ -123,13 +134,33 @@ function unwatch(where) {
   near.delete(where);
 }
 
-// ---- Two at a time, with a breath between, so the page keeps scrolling while models are built.
+// ---- Two at a time, with a breath between, so the page keeps scrolling while models are built. And none
+// while a panel is on its way in (the peek sliding, a phone's sheet rising, the picture flying to the full
+// page): a still builds a model and draws it, a moment in which the move would skip. The first of a visit also
+// starts the stills' own small renderer.
 const AT_ONCE = 2;
 let busy = 0;
 const queue = [];
+let held = Promise.resolve();   // settles when nothing is moving
+// No still starts until this settles (either way: a move cut short has ended too).
+export function holdStills(until) {
+  held = Promise.all([held, until.catch(() => {})]);
+}
+async function nothingMoving() {
+  for (let seen; seen !== held;) await (seen = held);   // a move that started meanwhile is waited for too
+}
+// One still starts a frame, so two made in the same frame don't show as a skip on a slower computer (a still
+// of a model already loaded is made at once: 40 to 70 ms each there). A page out of sight draws no frames: the
+// timer stands in.
+const aFrame = () => new Promise(done => {
+  const late = setTimeout(done, 100);
+  requestAnimationFrame(() => { clearTimeout(late); setTimeout(done, 0); });
+});
+let spaced = Promise.resolve();
+const ownFrame = () => (spaced = spaced.then(aFrame));
 function inTurn(work) {
   return new Promise(done => {
-    queue.push(() => Promise.resolve().then(work).catch(() => null).then(result => {
+    queue.push(() => nothingMoving().then(ownFrame).then(work).catch(() => null).then(result => {
       done(result);
       busy--;
       setTimeout(next, 0);

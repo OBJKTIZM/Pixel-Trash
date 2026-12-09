@@ -19,7 +19,7 @@
 // page's small gallery shows everything. Nothing is kept for the next visit.
 import { groups, objects, escapeHtml } from './catalog.js';
 import { state, el } from './state.js';
-import { modelFor } from './models.js';
+import { modelSourceOf } from './models.js';
 import { runSearch } from './results.js';
 
 const LISTS = [['has', 'Has'], ['material', 'Material'], ['size', 'Size'], ['group', 'Group'], ['from', 'Model from']];
@@ -29,9 +29,9 @@ const capital = text => (text ? text[0].toUpperCase() + text.slice(1) : null);
 
 // ---- What each object has
 
-// Where an object's model comes from. A spec's object has one where its probe (or a test model) builds it,
-// known a moment after the page opens.
-const FIRST = { variant: 0, damage: 0, look: 0 };
+// Where an object's model comes from. A spec's object has one where a probe is served for it (or a test model
+// stands in), known a moment after the page opens from the probes' list alone: no probe is read and no model
+// built to count them (js/models.js, modelSourceOf).
 const facts = new Map();
 const factsOf = object => {
   if (!facts.has(object)) {
@@ -42,8 +42,8 @@ const factsOf = object => {
   return facts.get(object);
 };
 const probesRead = Promise.all(objects.filter(object => object.started && !object.experiment).map(async object => {
-  const made = await modelFor(object, FIRST).catch(() => null);
-  if (made?.source) factsOf(object).from = made.notes?.includes('Test model') ? 'Test model' : 'Probe';
+  const from = await modelSourceOf(object).catch(() => null);
+  if (from) factsOf(object).from = from;
 }));
 
 const hasChoice = (fact, choice) => (choice === 'Spec' ? fact.spec : choice === 'Model' ? !!fact.from : false);
