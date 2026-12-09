@@ -101,3 +101,13 @@ Write it as one JavaScript module for three.js 0.187: `export default function m
 Say in a few lines what you made, and what you would change with more time.
 
 G has no self-check line, but its builder may look at its pictures, as A's does: the mechanics are the same for every prompt but D.
+
+---
+
+## H. Control with a target (round 2, added 2026-12-09)
+
+Round 1 showed the control prompt is best, and that F's target number roughly halved the medium objects' triangles. H is A with one change, the budget line:
+
+> - Game-ready low poly: **{triangles}** triangles, about **{target}** is usually enough, and one texture of at most **{texture}** px.
+
+Everything else as A. `{target}` is F's: 250 for small objects, 700 for medium. Frozen 2026-12-09 on the owner's go-ahead ("Yes, run it").

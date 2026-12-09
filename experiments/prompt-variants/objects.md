@@ -14,3 +14,19 @@ Picked for different kinds of shape, two small and two medium:
 The classes and budgets are the library's (`library/docs/shared-lists.md`), as in scout. F's targets are a guess from what the owner has seen (most small objects read at 250 to 300) and what the scout medium objects spent (1,200 to 1,400 of 1,500, the cone 894).
 
 Each model is named `<object> <prompt>`, as `rotary phone a`, in a folder `rotary-phone-a/`.
+
+## Round 2 (2026-12-09)
+
+A against H (the control with a target, see [prompts.md](prompts.md)), with more than one take of each, since round 1's two control takes differed by up to 1.5 points on one object.
+
+- **Round 1's four objects:** H three times each (`rotary phone h`, `h2`, `h3`). They are judged against the two control takes already rated (A and scout's first take).
+- **Four new objects**, from scout's third batch (built there with the control prompt and no real facts, so scout's take is a third control): A twice and H twice each (`car battery a`, `a2`, `h`, `h2`).
+
+| Object | Class | `{triangles}` | `{target}` | `{texture}` | Scout's take | Why |
+|---|---|---|---|---|---|---|
+| car battery | small | 100 to 300 | 250 | 512 | 250 | A boxy block with terminals and a handle |
+| gas mask | small | 100 to 300 | 250 | 512 | 272 | An organic face piece with lenses and a filter |
+| watering can | medium | 300 to 1,500 | 700 | 1024 | 1,284 | A spun body with a long spout and handles |
+| boombox | medium | 300 to 1,500 | 700 | 1024 | 1,258 | A boxy body with many small details |
+
+28 builds: 12 on the old objects, 16 on the new.

@@ -98,5 +98,105 @@
  "teddy bear s": {
   "class": "medium",
   "from": "scout/teddy-bear"
+ },
+ "rotary phone h": {
+  "class": "small"
+ },
+ "rotary phone h2": {
+  "class": "small"
+ },
+ "rotary phone h3": {
+  "class": "small"
+ },
+ "toaster h": {
+  "class": "small"
+ },
+ "toaster h2": {
+  "class": "small"
+ },
+ "toaster h3": {
+  "class": "small"
+ },
+ "fire extinguisher h": {
+  "class": "medium"
+ },
+ "fire extinguisher h2": {
+  "class": "medium"
+ },
+ "fire extinguisher h3": {
+  "class": "medium"
+ },
+ "teddy bear h": {
+  "class": "medium"
+ },
+ "teddy bear h2": {
+  "class": "medium"
+ },
+ "teddy bear h3": {
+  "class": "medium"
+ },
+ "car battery a": {
+  "class": "small"
+ },
+ "car battery a2": {
+  "class": "small"
+ },
+ "car battery h": {
+  "class": "small"
+ },
+ "car battery h2": {
+  "class": "small"
+ },
+ "car battery s": {
+  "class": "small",
+  "from": "scout/car-battery"
+ },
+ "gas mask a": {
+  "class": "small"
+ },
+ "gas mask a2": {
+  "class": "small"
+ },
+ "gas mask h": {
+  "class": "small"
+ },
+ "gas mask h2": {
+  "class": "small"
+ },
+ "gas mask s": {
+  "class": "small",
+  "from": "scout/gas-mask"
+ },
+ "watering can a": {
+  "class": "medium"
+ },
+ "watering can a2": {
+  "class": "medium"
+ },
+ "watering can h": {
+  "class": "medium"
+ },
+ "watering can h2": {
+  "class": "medium"
+ },
+ "watering can s": {
+  "class": "medium",
+  "from": "scout/watering-can"
+ },
+ "boombox a": {
+  "class": "medium"
+ },
+ "boombox a2": {
+  "class": "medium"
+ },
+ "boombox h": {
+  "class": "medium"
+ },
+ "boombox h2": {
+  "class": "medium"
+ },
+ "boombox s": {
+  "class": "medium",
+  "from": "scout/boombox"
  }
 }
