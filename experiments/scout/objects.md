@@ -356,3 +356,7 @@ What the sheets didn't settle:
 - **Two builders picked the same made-up brand** ("Dewdrop", the wipes tub and the diaper package), as they can't see each other.
 - **The shampoo's open flap** reads from the front as floating over the cap; it is hinged at the back.
 - **Not every answer was taken.** The deodorant stick used 20 sides; several split into four or five materials.
+
+### Products, the owner's picks (2026-12-08)
+
+All twenty-two first takes, as built.

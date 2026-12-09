@@ -1,5 +1,5 @@
 {
-  "about": "The owner's picks: the scout model each object of the library's Litter (2026-12-07), Food, Tableware and Drinks (2026-12-08) categories shows in the browser, by the object's name in library/docs/objects.md. Takes the owner hasn't commented on are the latest.",
+  "about": "The owner's picks: the scout model each object of the library's Litter (2026-12-07), Food, Tableware, Drinks and Products (2026-12-08) categories shows in the browser, by the object's name in library/docs/objects.md. Takes the owner hasn't commented on are the latest.",
   "picks": {
     "can pull-tab": "can pull-tab",
     "gum wad": "gum wad take 4",
@@ -54,6 +54,28 @@
     "juice box": "juice box",
     "juice pouch": "juice pouch",
     "drink pack": "drink pack take 2",
-    "six pack carrier": "six pack carrier"
+    "six pack carrier": "six pack carrier",
+    "spray bottle": "spray bottle",
+    "detergent jug": "detergent jug",
+    "dish soap bottle": "dish soap bottle",
+    "toilet bowl cleaner bottle": "toilet bowl cleaner bottle",
+    "scouring powder can": "scouring powder can",
+    "detergent box": "detergent box",
+    "wipes tub": "wipes tub",
+    "tissue box": "tissue box",
+    "diaper package": "diaper package",
+    "soap box": "soap box",
+    "shampoo bottle": "shampoo bottle",
+    "lotion pump bottle": "lotion pump bottle",
+    "toothpaste tube": "toothpaste tube",
+    "deodorant stick": "deodorant stick",
+    "pill bottle": "pill bottle",
+    "blister pack": "blister pack",
+    "medicine bottle": "medicine bottle",
+    "makeup compact": "makeup compact",
+    "cosmetic jar": "cosmetic jar",
+    "mascara tube": "mascara tube",
+    "nail polish bottle": "nail polish bottle",
+    "perfume bottle": "perfume bottle"
   }
 }
