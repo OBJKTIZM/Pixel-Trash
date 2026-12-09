@@ -1,0 +1,69 @@
+{
+  "started": "2026-12-09T18:41:32.759Z",
+  "order": {
+    "rotary phone": [
+      "h2",
+      "h",
+      "s",
+      "a",
+      "h3"
+    ],
+    "toaster": [
+      "h3",
+      "h2",
+      "a",
+      "h",
+      "s"
+    ],
+    "fire extinguisher": [
+      "h2",
+      "h3",
+      "h",
+      "s",
+      "a"
+    ],
+    "teddy bear": [
+      "h",
+      "h3",
+      "h2",
+      "s",
+      "a"
+    ],
+    "car battery": [
+      "s",
+      "a2",
+      "a",
+      "h",
+      "h2"
+    ],
+    "gas mask": [
+      "a",
+      "a2",
+      "h2",
+      "s",
+      "h"
+    ],
+    "watering can": [
+      "h",
+      "a",
+      "h2",
+      "a2",
+      "s"
+    ],
+    "boombox": [
+      "h",
+      "h2",
+      "a",
+      "s",
+      "a2"
+    ]
+  },
+  "models": {
+    "rotary phone|h2": {},
+    "rotary phone|h": {},
+    "rotary phone|s": {},
+    "rotary phone|a": {},
+    "rotary phone|h3": {}
+  },
+  "revealed": false
+}

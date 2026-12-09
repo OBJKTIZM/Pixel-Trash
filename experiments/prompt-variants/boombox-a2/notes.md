@@ -1,0 +1,10 @@
+A charcoal stereo boombox, 660 x 280 x 170 mm with the antenna up to about 0.59 m, 1,168 triangles, one 1024 atlas on two materials (plastic and a more metallic one for the antenna). It has a rounded-bevel body, two dished speaker cones with raised bezels, a grey faceplate holding a tuner window with a needle, a cassette door hanging open a little on a bad hinge with a cracked window and a chipped corner, and a row of piano keys. The handle has pulled out of its right hinge, and the antenna is bent with its tip kinked. One key and one knob are missing, one key is stuck in, the back has no battery door, and a snapped power cord lies on the ground. Grime, rust drips and scratches are painted into the texture.
+
+With more time I would add real dents and a chipped corner in the body shell, give the cassette door a real window cut-out with tape spools sitting behind it, and make the left speaker's tear a real hole you can see into.
+
+Scout sheet
+- Silhouette: a wide, low box, about 2.4 times wider than tall, with a carry handle arched on top and a thin telescopic antenna sticking up and off to one side.
+- Must show: the two big round speaker cones with bezels at the ends; the lighter faceplate in the middle with a cassette door and a row of keys; the handle.
+- Damage and variants: given a bent antenna, a handle torn from one hinge, a cracked cassette door hanging open, a missing key and knob, a missing battery door, a snapped cord and a torn cone. Would add: a dented or split shell, a melted corner, a cassette stuck half out, a double-deck or CD-player version, a smaller single-speaker radio, a boxy 90s model with a flat handle.
+- Hard parts: spending triangles. The two speaker lathes took about 40 percent of the budget, so everything else (keys, knobs, door) is flat boxes and the details live in the texture. Getting the front art and the raised pieces to line up on one atlas also took care, as did keeping the antenna in scale without it dominating the size.
+- Change: bevel the body edges more softly with smooth normals, cut a real window and tape into the door, add a cassette hanging out, and let the torn speaker cone show a hole.

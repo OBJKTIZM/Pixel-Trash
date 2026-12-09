@@ -930,5 +930,890 @@
       233
     ],
     "errors": []
+  },
+  "car battery h": {
+    "level": "bare",
+    "object": "car battery h",
+    "from": "car-battery-h/model.js",
+    "class": "small",
+    "triangles": 232,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      254,
+      196,
+      188
+    ],
+    "errors": []
+  },
+  "teddy bear h": {
+    "level": "bare",
+    "object": "teddy bear h",
+    "from": "teddy-bear-h/model.js",
+    "class": "medium",
+    "triangles": 1004,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      374,
+      451,
+      315
+    ],
+    "errors": []
+  },
+  "car battery a": {
+    "level": "bare",
+    "object": "car battery a",
+    "from": "car-battery-a/model.js",
+    "class": "small",
+    "triangles": 208,
+    "meshes": 14,
+    "draws": 14,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      282,
+      240,
+      182
+    ],
+    "errors": []
+  },
+  "toaster h": {
+    "level": "bare",
+    "object": "toaster h",
+    "from": "toaster-h/model.js",
+    "class": "small",
+    "triangles": 270,
+    "meshes": 12,
+    "draws": 12,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      280,
+      215,
+      363
+    ],
+    "errors": []
+  },
+  "teddy bear h2": {
+    "level": "bare",
+    "object": "teddy bear h2",
+    "from": "teddy-bear-h2/model.js",
+    "class": "medium",
+    "triangles": 1018,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      375,
+      430,
+      342
+    ],
+    "errors": []
+  },
+  "teddy bear h3": {
+    "level": "bare",
+    "object": "teddy bear h3",
+    "from": "teddy-bear-h3/model.js",
+    "class": "medium",
+    "triangles": 830,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      298,
+      379,
+      245
+    ],
+    "errors": []
+  },
+  "rotary phone h2": {
+    "level": "bare",
+    "object": "rotary phone h2",
+    "from": "rotary-phone-h2/model.js",
+    "class": "small",
+    "triangles": 228,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      421,
+      171,
+      220
+    ],
+    "errors": []
+  },
+  "rotary phone h3": {
+    "level": "bare",
+    "object": "rotary phone h3",
+    "from": "rotary-phone-h3/model.js",
+    "class": "small",
+    "triangles": 268,
+    "meshes": 5,
+    "draws": 5,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      257,
+      207,
+      360
+    ],
+    "errors": []
+  },
+  "fire extinguisher h2": {
+    "level": "bare",
+    "object": "fire extinguisher h2",
+    "from": "fire-extinguisher-h2/model.js",
+    "class": "medium",
+    "triangles": 864,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      242,
+      506,
+      150
+    ],
+    "errors": []
+  },
+  "fire extinguisher h3": {
+    "level": "bare",
+    "object": "fire extinguisher h3",
+    "from": "fire-extinguisher-h3/model.js",
+    "class": "medium",
+    "triangles": 840,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      284,
+      504,
+      228
+    ],
+    "errors": []
+  },
+  "rotary phone h": {
+    "level": "bare",
+    "object": "rotary phone h",
+    "from": "rotary-phone-h/model.js",
+    "class": "small",
+    "triangles": 248,
+    "meshes": 11,
+    "draws": 11,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      253,
+      164,
+      261
+    ],
+    "errors": []
+  },
+  "toaster h3": {
+    "level": "bare",
+    "object": "toaster h3",
+    "from": "toaster-h3/model.js",
+    "class": "small",
+    "triangles": 249,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      300,
+      221,
+      280
+    ],
+    "errors": []
+  },
+  "toaster h2": {
+    "level": "bare",
+    "object": "toaster h2",
+    "from": "toaster-h2/model.js",
+    "class": "small",
+    "triangles": 222,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      300,
+      190,
+      346
+    ],
+    "errors": []
+  },
+  "fire extinguisher h": {
+    "level": "bare",
+    "object": "fire extinguisher h",
+    "from": "fire-extinguisher-h/model.js",
+    "class": "medium",
+    "triangles": 952,
+    "meshes": 13,
+    "draws": 13,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      241,
+      558,
+      140
+    ],
+    "errors": []
+  },
+  "watering can h": {
+    "level": "bare",
+    "object": "watering can h",
+    "from": "watering-can-h/model.js",
+    "class": "medium",
+    "triangles": 896,
+    "meshes": 10,
+    "draws": 10,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      226,
+      392,
+      730
+    ],
+    "errors": []
+  },
+  "watering can h2": {
+    "level": "bare",
+    "object": "watering can h2",
+    "from": "watering-can-h2/model.js",
+    "class": "medium",
+    "triangles": 1064,
+    "meshes": 9,
+    "draws": 9,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      240,
+      382,
+      751
+    ],
+    "errors": []
+  },
+  "car battery h2": {
+    "level": "bare",
+    "object": "car battery h2",
+    "from": "car-battery-h2/model.js",
+    "class": "small",
+    "triangles": 252,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      288,
+      240,
+      182
+    ],
+    "errors": []
+  },
+  "gas mask h2": {
+    "level": "bare",
+    "object": "gas mask h2",
+    "from": "gas-mask-h2/model.js",
+    "class": "small",
+    "triangles": 258,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      205,
+      290,
+      407
+    ],
+    "errors": []
+  },
+  "gas mask a": {
+    "level": "bare",
+    "object": "gas mask a",
+    "from": "gas-mask-a/model.js",
+    "class": "small",
+    "triangles": 276,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      218,
+      255,
+      289
+    ],
+    "errors": []
+  },
+  "car battery a2": {
+    "level": "bare",
+    "object": "car battery a2",
+    "from": "car-battery-a2/model.js",
+    "class": "small",
+    "triangles": 246,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      244,
+      215,
+      176
+    ],
+    "errors": []
+  },
+  "watering can a": {
+    "level": "bare",
+    "object": "watering can a",
+    "from": "watering-can-a/model.js",
+    "class": "medium",
+    "triangles": 1244,
+    "meshes": 9,
+    "draws": 9,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      238,
+      381,
+      772
+    ],
+    "errors": []
+  },
+  "gas mask a2": {
+    "level": "bare",
+    "object": "gas mask a2",
+    "from": "gas-mask-a2/model.js",
+    "class": "small",
+    "triangles": 282,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      366,
+      250,
+      420
+    ],
+    "errors": []
+  },
+  "watering can a2": {
+    "level": "bare",
+    "object": "watering can a2",
+    "from": "watering-can-a2/model.js",
+    "class": "medium",
+    "triangles": 1192,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      254,
+      380,
+      754
+    ],
+    "errors": []
+  },
+  "gas mask h": {
+    "level": "bare",
+    "object": "gas mask h",
+    "from": "gas-mask-h/model.js",
+    "class": "small",
+    "triangles": 276,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      287,
+      225,
+      403
+    ],
+    "errors": []
+  },
+  "boombox h": {
+    "level": "bare",
+    "object": "boombox h",
+    "from": "boombox-h/model.js",
+    "class": "medium",
+    "triangles": 734,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      656,
+      531,
+      451
+    ],
+    "errors": []
+  },
+  "boombox a2": {
+    "level": "bare",
+    "object": "boombox a2",
+    "from": "boombox-a2/model.js",
+    "class": "medium",
+    "triangles": 1168,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      767,
+      588,
+      334
+    ],
+    "errors": []
+  },
+  "boombox h2": {
+    "level": "bare",
+    "object": "boombox h2",
+    "from": "boombox-h2/model.js",
+    "class": "medium",
+    "triangles": 1068,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      762,
+      637,
+      529
+    ],
+    "errors": []
+  },
+  "boombox a": {
+    "level": "bare",
+    "object": "boombox a",
+    "from": "boombox-a/model.js",
+    "class": "medium",
+    "triangles": 1040,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      620,
+      582,
+      336
+    ],
+    "errors": []
+  },
+  "car battery s": {
+    "level": "bare",
+    "object": "car battery s",
+    "from": "../scout/car-battery/model.js",
+    "class": "small",
+    "triangles": 250,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      327,
+      223,
+      178
+    ],
+    "errors": []
+  },
+  "gas mask s": {
+    "level": "bare",
+    "object": "gas mask s",
+    "from": "../scout/gas-mask/model.js",
+    "class": "small",
+    "triangles": 272,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      368,
+      215,
+      380
+    ],
+    "errors": []
+  },
+  "watering can s": {
+    "level": "bare",
+    "object": "watering can s",
+    "from": "../scout/watering-can/model.js",
+    "class": "medium",
+    "triangles": 1284,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      241,
+      391,
+      662
+    ],
+    "errors": []
+  },
+  "boombox s": {
+    "level": "bare",
+    "object": "boombox s",
+    "from": "../scout/boombox/model.js",
+    "class": "medium",
+    "triangles": 1258,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      746,
+      618,
+      201
+    ],
+    "errors": []
   }
 }

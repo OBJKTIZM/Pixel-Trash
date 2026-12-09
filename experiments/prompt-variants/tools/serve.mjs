@@ -1,12 +1,13 @@
 // A static server for the prompt-variants stage and sheets. Serves this repo from its root. Copied from scout (2026-12-09).
-// It writes one file, the blind sheets' ratings, and nowhere else. PORT (default 4192) can be set.
+// It writes only the blind sheets' ratings files, and nowhere else. PORT (default 4192) can be set.
 import { createServer } from "node:http";
 import { readFile, writeFile } from "node:fs/promises";
 import { dirname, extname, join, normalize, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const repo = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
-const RATINGS = "/experiments/prompt-variants/sheets/ratings.json";
+// The blind sheets' ratings files: round 1's and round 2's (2026-12-09).
+const RATINGS = ["/experiments/prompt-variants/sheets/ratings.json", "/experiments/prompt-variants/sheets/ratings-2.json"];
 const types = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json", ".png": "image/png", ".css": "text/css", ".glb": "model/gltf-binary" };
 
 export function serve(port = +(process.env.PORT || 4192)) {
@@ -14,11 +15,11 @@ export function serve(port = +(process.env.PORT || 4192)) {
     let path = decodeURIComponent(new URL(req.url, "http://x").pathname);
     if (path.endsWith("/")) path += "index.html";
     // The one write: the blind sheets save the owner's ratings here.
-    if (req.method === "POST" && path === RATINGS) {
+    if (req.method === "POST" && RATINGS.includes(path)) {
       let body = "";
       for await (const chunk of req) { body += chunk; if (body.length > 1e6) { res.writeHead(413).end(); return; } }
       try { JSON.parse(body); } catch { res.writeHead(400).end(); return; }
-      await writeFile(join(repo, RATINGS.slice(1)), body + "\n");
+      await writeFile(join(repo, path.slice(1)), body + "\n");
       res.writeHead(204).end();
       return;
     }

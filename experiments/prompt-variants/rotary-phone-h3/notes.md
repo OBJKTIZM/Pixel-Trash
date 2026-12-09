@@ -1,0 +1,7 @@
+Made a junked rotary phone in faded oxblood enamel: a low wedge body with a sloped front, a 10-hole dial with a finger stop on that slope, a handset resting askew on two cradle blocks, a looped handset cord and a wall cord torn off and trailing on the floor. 268 triangles, 4 materials sharing one 512 px atlas (body paint, dial face, rubber, metal). Size about 257 x 207 mm footprint and height (360 mm deep with the trailing cord). With more time I would round the body and cups and make the handset read separately from the cradle.
+
+- Silhouette: a low wedge with a hump at the back, a bar-shaped handset arching over it on two cups, and a round dial on the sloped front.
+- Must show: the round dial with ten holes and the finger stop; the handset arch on the cradle; the cord, one end torn off.
+- Damage and variants: faded and dust-covered paint, drip grime, scuffs, a crack on the side, rusty dull metal, handset knocked askew, torn wall cord. Would add: a missing handset, a cracked or half-melted body, wall-mount and candlestick-style variants, other enamel colours.
+- Hard parts: the cups and cradle blocks merge into one lump at this size; round shapes (dial, cups) cost many triangles as 8 to 14 sided polygons; the atlas had to be shared between paint, dial and cord, so the handset cups needed their own UV offset.
+- Change: round the body edges with a few more rings, shape the handset more like a real receiver with a thinner handle and larger cups, coil the cord, and add a bell slot or feet under the base.

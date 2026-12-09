@@ -1,0 +1,7 @@
+I made a rust-spotted green galvanised watering can on a lathe body: rolled bottom rim, one swaged rib, a shoulder sloping up to a short filler neck, a dark open throat, a tapered spout, a rear D-handle and a carry arch over the filler. The spout's rose is torn off, leaving a crushed lip and a dark mouth, and there is a dent in one side. 896 triangles, 3 materials (one 1024 px texture; two plain dark ones for the throat and spout mouth), about 0.23 x 0.39 x 0.73 m. With more time I would shorten the spout, bring the rust out stronger and give the handles a flat strap section.
+
+- Silhouette: a squat tapering drum with one long spout rising forward and a handle loop on each side of the filler, an arch on top and a loop behind, so the outline is lopsided and unmistakable.
+- Must show: the long, upward-sloping spout; the two handles; the open filler neck on top.
+- Damage and variants: rose torn off with a crushed spout lip, a dent in the side, flaking green paint over rust that is heaviest at the bottom, paint-chip flecks. Variants I would add: plain zinc, red enamel, plastic garden type, one with the rose still on, a squashed one with a bent handle.
+- Hard parts: tapered tube spout and handles (swept tubes cost many triangles); keeping rust from looking like polka dots when it is painted on a single texture; the dent without spending extra geometry.
+- Change: shorter, thicker spout (it is ~0.73 m overall, a bit long); stronger rust and bare-metal edges; flat strap handles with rivets; a separate rose with holes as an option; a slightly lopsided body.

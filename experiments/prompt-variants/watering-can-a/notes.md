@@ -1,0 +1,8 @@
+I made a battered 5-litre watering can in faded green enamel: a lathed body with two rolled beads and a rolled lip, dents in the wall, a long tapering curved spout with a collar and a slightly knocked-askew perforated rose, a flat strap handle at the back, a round wire carry bar over the top, and a thin stay strap. One 1024 px canvas texture holds the enamel, rust, grime, an invented stencil ("DRIPWELL 5 LITRE"), the drilled rose face, bare rusty steel and a dark inside. 1,244 triangles, one material, about 24 x 38 x 77 cm.
+With more time I would make the body a slightly oval or tapered shape with a real filler neck, bend the carry bar and break the stay to show damage in the geometry, and give the rose a removable-looking rim.
+
+- Silhouette: a short squat drum with a long upward-curving spout ending in a wide flat rose on one side, and a D-shaped handle on the other, plus a wire arch over the top.
+- Must show: the rose with its drilled holes, the spout's rising curve, and the two handles (strap at the back, wire arch on top).
+- Damage and variants: dents in the wall, rust blooms thickest at the bottom and rim, worn enamel, scratched and half-gone stencil, rose knocked sideways. Variants I would add: galvanized silver, red or yellow plastic, a can with the rose missing, a crushed can, a long-spout garden can.
+- Hard parts: keeping the spout, handles and rose smooth in about 1,200 triangles; getting the lathe seam and dent normals clean; stretching one texture across a cylinder so the stencil text is not squashed.
+- Change: a proper fill neck or funnel on top, an oval plan so the body is not a plain cylinder, geometric damage (bent bar, torn spout tip, crushed bottom edge), and a metal look with more reflection.

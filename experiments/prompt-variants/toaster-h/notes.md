@@ -1,0 +1,7 @@
+A rusted, scorched two-slot toaster, 280 x 215 mm footprint and 170 mm tall (the 363 mm depth includes the trailing cord), 270 triangles, one 512 px canvas texture on the steel body (grime streaks, rust, soot, scratches) and plain plastic parts. The body is a lofted rounded box with bevelled top and bottom edges, a top plate with two real slot holes over a dark floor, black dial and a bent lever stuck half way down, two foot rails, a burnt slice jammed in the back slot, one top corner dented, and a snapped cord with bare copper trailing on the ground. With more time: add the chrome end caps and a crumb tray, and give the slice a crust edge.
+
+- Silhouette: a low, wide rounded box with a bevelled top, two long slots, and one slab of toast sticking out of one of them.
+- Must show: the two slots with the toast sticking up, the black lever knob and the round dial on the front, the rust and soot on the steel.
+- Damage and variants: rust blotches and grime streaks, scorched top, one dented corner, bent lever, burnt slice stuck in the slot, snapped cord with bare wire. Would add: a chrome shiny two-slice, a four-slice long one, a toaster oven with a door, a cracked or missing lever.
+- Hard parts: 270 triangles went fast on the rounded body (72) and the slotted top plate; the slice shape and tube cord cost the rest. Slots needed a dark floor high up or you see the ground through them.
+- Change: chrome end caps, a visible crumb tray under the body, a crust edge on the slice, a dent that reads from the front, not just the top.

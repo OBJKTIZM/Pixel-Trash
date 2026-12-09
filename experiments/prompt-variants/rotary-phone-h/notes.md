@@ -1,0 +1,8 @@
+A faded oxblood rotary phone, 248 triangles, one 512 px atlas, about 216 x 208 x 164 mm without the cords. A convex shell with a sloped dial face sits on a thin base plate. The handset rests on two cradle horns, turned a little off square. The dial is a raised 12-sided finger wheel with ten numbered holes, a hub card and a finger stop, over a metal-rimmed plate. A coiled handset cord runs to the body's side and a torn line cord trails out the back. The paint is scratched, chipped to primer and rust, stained, and cracked. With more time I would round the shell and handset, give the cups real earpiece and mouthpiece detail, and add a dented, missing-handset variant.
+
+Scout sheet
+- Silhouette: a low wedge body with a sloped dial face, topped by a hunched handset whose two cups hang on two horns.
+- Must show: the round dial with ten finger holes (light wheel on dark paint), the arched handset with downturned cups, the coiled cord.
+- Damage and variants: gave it faded paint, scratches, chips to primer, rust spots on the wheel, a crack and a torn line cord. Would add a handset knocked off the cradle, a cracked cup, a missing wheel, a dented shell; other kinds are black desk phones, wall phones, candlestick phones and colour-painted ones.
+- Hard parts: making the dial read with about 50 triangles (the holes and numbers are painted, only the wheel is raised); a rounded body and handset at this budget; keeping coils on the cord without geometry (painted bands on a 3-sided tube).
+- Change: bevel or round the body and handset, model the cups with a visible grille, add a hook switch and plunger, a recessed finger wheel with real holes, and a cord that coils.

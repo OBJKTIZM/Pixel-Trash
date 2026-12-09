@@ -1,5 +1,5 @@
 {
- "about": "Each builder session's tokens and wall-clock seconds, as the session reported them (2026-12-09). Fourteen ran at once in each wave, so seconds include waiting on each other.",
+ "about": "Each builder session's tokens and wall-clock seconds, as the session reported them (2026-12-09; round 1's 28, then round 2's 28). Fourteen ran at once in each wave, so seconds include waiting on each other.",
  "models": {
   "rotary phone a": {
    "tokens": 75881,
@@ -112,6 +112,118 @@
   "teddy bear g": {
    "tokens": 59923,
    "seconds": 39
+  },
+  "car battery h": {
+   "tokens": 69084,
+   "seconds": 97
+  },
+  "teddy bear h": {
+   "tokens": 71753,
+   "seconds": 114
+  },
+  "toaster h": {
+   "tokens": 72024,
+   "seconds": 123
+  },
+  "teddy bear h3": {
+   "tokens": 75963,
+   "seconds": 140
+  },
+  "teddy bear h2": {
+   "tokens": 76858,
+   "seconds": 150
+  },
+  "rotary phone h3": {
+   "tokens": 76974,
+   "seconds": 166
+  },
+  "rotary phone h2": {
+   "tokens": 79662,
+   "seconds": 183
+  },
+  "car battery a": {
+   "tokens": 86040,
+   "seconds": 209
+  },
+  "fire extinguisher h2": {
+   "tokens": 87956,
+   "seconds": 240
+  },
+  "fire extinguisher h3": {
+   "tokens": 89741,
+   "seconds": 246
+  },
+  "toaster h3": {
+   "tokens": 93553,
+   "seconds": 278
+  },
+  "rotary phone h": {
+   "tokens": 96387,
+   "seconds": 305
+  },
+  "fire extinguisher h": {
+   "tokens": 99666,
+   "seconds": 316
+  },
+  "toaster h2": {
+   "tokens": 101132,
+   "seconds": 319
+  },
+  "watering can h2": {
+   "tokens": 68382,
+   "seconds": 82
+  },
+  "watering can h": {
+   "tokens": 69618,
+   "seconds": 82
+  },
+  "car battery a2": {
+   "tokens": 68466,
+   "seconds": 95
+  },
+  "car battery h2": {
+   "tokens": 70399,
+   "seconds": 100
+  },
+  "gas mask a": {
+   "tokens": 76612,
+   "seconds": 132
+  },
+  "gas mask h2": {
+   "tokens": 80827,
+   "seconds": 144
+  },
+  "watering can a": {
+   "tokens": 77589,
+   "seconds": 152
+  },
+  "watering can a2": {
+   "tokens": 85778,
+   "seconds": 209
+  },
+  "gas mask a2": {
+   "tokens": 87830,
+   "seconds": 211
+  },
+  "gas mask h": {
+   "tokens": 96313,
+   "seconds": 270
+  },
+  "boombox h2": {
+   "tokens": 94678,
+   "seconds": 279
+  },
+  "boombox h": {
+   "tokens": 94958,
+   "seconds": 280
+  },
+  "boombox a2": {
+   "tokens": 94867,
+   "seconds": 281
+  },
+  "boombox a": {
+   "tokens": 99753,
+   "seconds": 316
   }
  }
 }

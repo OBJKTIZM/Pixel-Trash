@@ -1,0 +1,8 @@
+A pear-shaped rubber face cup, open at the back, resting on its chin. Two conical eye housings with glass caps (the right lens is cracked), and a round filter canister on a neck at the front with an ID band, a perforated grille and rust. Two strap tabs: the left strap runs out and over the ground to a buckle, the right one is snapped short and lies on the ground. 282 triangles, one 512 px atlas, two materials (rubber/metal/webbing, and a glossier glass), size about 0.37 x 0.25 x 0.42 m with the straps. With more time I would give the face cup a real shape (brow, nose cup, cheeks), a sealing flange round the open back and a hose or a side valve, and let the straps curve.
+
+Scout sheet
+- Silhouette: two big round lenses on a rounded, dark head-shaped cup with a fat cylindrical canister pointing out of the chin, and straps trailing behind.
+- Must show: the two round eye lenses (one cracked); the front canister with its yellow ID band and grille; the open hollow back with strap tabs.
+- Damage and variants: cracked right lens, dry-rot cracks and dust in the rubber, rust and chipped paint on the canister, one strap snapped off. Variants: side-mounted canister, hose and canister kind, one big visor lens, hood-and-mask kind, melted or torn rubber, missing lens.
+- Hard parts: making a sphere cut read as a face and not an egg at about 80 triangles; getting the lens housings to sit on the curved shell without gaps; straps that look slack, not like sticks; the texture stretching over the few big UV faces.
+- Change: shape the cup with a brow, nose cup and cheeks; add a rim flange and inner shading at the back; a corrugated hose or side valve; curved, drooping straps; separate roughness for rubber versus metal.

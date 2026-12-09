@@ -47,6 +47,7 @@ Writes `models/<name>.glb` and four pictures (hero, back, top, near), each also 
 - 2026-12-09: **all 28 built**, in two waves of 14, one Sonnet session on high each. None failed and none broke a rule; the D builders say they didn't open their pictures. All re-measured one at a time afterward (`shoot.mjs all`), since builders running at once can overwrite each other's lines in `results/variants.json`. About 2.3 million tokens in all, 59,000 to 104,000 a model ([results/cost.json](results/cost.json)); F cost the most (100,000 on average), G the least (71,000).
 - 2026-12-09 (the owner's ask): the sheets have a **Wireframe** toggle (or W) that shows each picture with its triangles drawn over it, and each card shows its triangle count, to judge how well it is built. The count shows before the reveal, so F's low counts on the medium objects may give it away.
 - 2026-12-09: **rated blind by the owner. Findings in [findings.md](findings.md).** In short: the bare prompt as it stands is best; the style line carries shape and form, and the story line the texture; "as few triangles as it needs" makes worse models without saving triangles; a target number (F) halves the medium objects' triangles at a modest cost. Next suggested: the control prompt plus a target number. To see the sheets, run `node experiments/prompt-variants/tools/serve.mjs` and open `http://localhost:4192/experiments/prompt-variants/sheets/` (in the Claude app, the `prompt-variants` server).
+- 2026-12-09: **round 2 built** (the owner's go-ahead): prompt H, the control plus "about {target} is usually enough" (250 small, 700 medium), three times on round 1's objects and twice on four new ones, with two more control takes (A) on the new ones. All 28 built in two waves of 14; none failed. All 64 models re-measured in one pass; scout's takes of the new objects are drawn by this stage too. About 2.3 million tokens ([results/cost.json](results/cost.json)). **Waiting for the owner's blind ratings**: the same sheets with `?round=2` (`http://localhost:4192/experiments/prompt-variants/sheets/?round=2`), saved apart in `sheets/ratings-2.json`. The cards show triangle counts, which may give H away on the medium objects.
 
 ### Triangles, measured
 
@@ -65,17 +66,37 @@ Writes `models/<name>.glb` and four pictures (hero, back, top, near), each also 
 - The builders' own notes say B's and G's models came out new or lightly worn more often than the rest (the story line seems to be where the damage comes from). This is from the notes, not a rating.
 - Sizes vary: the teddy bears run 32 to 43 cm tall (scout's 52), and C's fire extinguisher is 44 cm tall where the rest are 45 to 55.
 
+### Round 2 triangles, measured
+
+| Object (max) | Control: A, A2, scout's | H, the control with a target | H against the control |
+|---|---|---|---|
+| Rotary phone (300) | 256, 265 | 248, 228, 268 | 0.95 |
+| Toaster (300) | 268, 282 | 270, 222, 249 | 0.90 |
+| Car battery (300) | 208, 246, 250 | 232, 252 | 1.03 |
+| Gas mask (300) | 276, 282, 272 | 276, 258 | 0.97 |
+| Fire extinguisher (1,500) | 1,220, 1,202 | 952, 864, 840 | 0.73 |
+| Teddy bear (1,500) | 1,410, 1,270 | 1,004, 1,018, 830 | 0.71 |
+| Watering can (1,500) | 1,244, 1,192, 1,284 | 896, 1,064 | 0.79 |
+| Boombox (1,500) | 1,040, 1,168, 1,258 | 734, 1,068 | 0.78 |
+
+Round 1's control takes of the old objects are reused, not rebuilt.
+
+- On the small objects the target changes nothing: the control already lands near 250.
+- On the medium objects H builds about a quarter fewer triangles, but none reaches 700 (closest: a boombox at 734). F's fresh prompt, with the same number, came in at 724 on both. The number alone moves the count part of the way; something else in F moved it further.
+- Two builders reached for three.js add-ons the stage doesn't have (RoundedBoxGeometry, ConvexGeometry) and made do. The stage's copy of three.js is the Field Guide's, which carries only BufferGeometryUtils, SkeletonUtils, loaders and exporters. The same was true for every builder in both rounds, so it favours no prompt.
+- The watering cans run 66 to 77 cm long, spout to handle, under every prompt: long for a 5 to 10 litre can.
+
 ## Files
 
 ```
 README.md         this page
 findings.md       what the owner's ratings say
-prompts.md        the seven prompts
-objects.md        the four objects and their budgets
+prompts.md        the seven prompts, and round 2's H
+objects.md        the objects and their budgets, both rounds
 builder-brief.md  what each builder is given
 briefs/           each builder's exact brief, as it was given
-tools/            the stage, the server and shoot.mjs, copied from scout; sources.json names the 28 models
-sheets/           the blind rating sheets; ratings.json holds the shuffled order and the owner's ratings
+tools/            the stage, the server and shoot.mjs, copied from scout; sources.json names the 64 models
+sheets/           the blind rating sheets; ratings.json holds the shuffled order and the owner's ratings; ratings-2.json, round 2's
 <object>-<prompt>/ a builder's model.js and notes.md
 results/          measurements (variants.json) and each builder's tokens and time (cost.json)
 models/           GLB files and pictures, ignored by git

@@ -58,3 +58,4 @@ h2 { font-size: 16px; font-weight: 600; margin: 26px 0 0; }
 .wire-toggle { float: right; background: none; border: 1px solid var(--line); color: var(--quiet); font: 13px system-ui; padding: 5px 12px; border-radius: 14px; cursor: pointer; }
 .wire-toggle:hover { color: var(--ink); border-color: var(--quiet); }
 .wire-toggle[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.other-round { color: var(--quiet) !important; padding-left: 35px !important; font-size: 13px; }

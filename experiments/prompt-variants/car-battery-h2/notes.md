@@ -1,0 +1,7 @@
+Made a worn-out car battery, 252 triangles, one 512 px texture, 0.26 x 0.17 x 0.2 m (plus end grips and posts). Squat dark case on a bottom ledge, stepped top cover, a raised cell-cap strip with three yellow caps, two lead posts (positive one fatter) on pads at the front edge, and two carry grips on the ends. It is painted as an old one: a faded yellow-and-blue label (invented brand "AMPERA") with a peeled corner and a crack, acid streaks down the sides, grime, and green-white corrosion crust around both posts, thick on the positive. With more time I would bulge the case, break a corner off, and add a cut cable clamp.
+
+- Silhouette: a squat dark box with a stepped top, two stubby posts on the front edge of the top and a raised cap strip behind them, a foot ledge and grips on the ends.
+- Must show: the two posts with pale corrosion crust; the faded yellow/blue label; the row of three yellow caps.
+- Damage and variants: peeled and cracked label, acid streaks, crust on the posts, grime. Variants I would add: a bulged swollen case, a cracked corner with a leak stain, a side-post battery, a taller truck battery, a clean new one.
+- Hard parts: 250 triangles go fast, so the posts, crust, caps, grips and ledge each cost a share; the damage had to be painted, not modelled. Text and marks on the top face needed a check from above to land where I meant.
+- Change: model the bulge and a broken corner, a real handle and a clamp with a cable stub, a bevelled body instead of a stepped one, and a gloss or wet look for the acid.

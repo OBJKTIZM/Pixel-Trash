@@ -1,0 +1,8 @@
+A two-slice toaster in faded mint enamel with a cream stripe and a black base on four feet, 300 x 221 x 280 mm with the snapped cord, 249 triangles, one mesh, one material, one 512 px atlas drawn on a canvas. Front has a cream dial with a red pointer and a bent cream lever in a dark slot. The top is sooty steel with a burnt slice stuck in the front slot, the back-left top corner is crushed in, and the cord is snapped off to a stub with copper showing. Rust creeps up from the bottom edge and in patches, enamel is chipped.
+
+Scout sheet
+- Silhouette: a low, wide, rounded box with a chamfered shoulder, two long slots on top, a lever stub on the front and a slice of toast sticking up.
+- Must show: the two slots with the burnt slice standing out of one; the lever in its slot and the dial on the front; the cream stripe over a black base on feet.
+- Damage and variants: crushed back-left corner, bent lever, snapped cord, rust and chipped enamel, soot around the slots, burnt slice stuck in. Variants I would give it: chrome four-slice, a wide long-slot kind, an oven-style toaster with a drop-down door, with colours from mint to cream to red.
+- Hard parts: 250 triangles go fast: the slot insides, feet and cord took about a third. The crushed corner by lowering three vertices makes long thin triangles across the top. Texture rust had to be built from many small blobs, as big ones read as polka dots. One material means one metalness for enamel, steel and plastic.
+- Change: a bottom-heavy crumb tray, a visible second lever or a side-mounted lever, a real dent with its own vertices, a frayed wire tip, and separate roughness for the steel top versus the enamel.

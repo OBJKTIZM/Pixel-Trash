@@ -2,8 +2,23 @@
 // shuffled order under numbers, with no measurements. The order is drawn once and kept in ratings.json, so it stays
 // put across visits. Ratings save to ratings.json through tools/serve.mjs as they are made. The summary reveals which
 // prompt made which, and averages by prompt. Adapted from spec-weight's sheets (2026-12-09).
-const PROMPTS = { a: "A. Control", b: "B. No story", c: "C. No style line", d: "D. No self-check", e: "E. Fewer triangles", f: "F. Fresh prompt", g: "G. Bare bones", s: "Scout's first take (control)" };
-const OBJECTS = { "rotary phone": "small", toaster: "small", "fire extinguisher": "medium", "teddy bear": "medium" };
+// Round 2 (?round=2, 2026-12-09): the control against the control with a target (H), several takes of each, on
+// round 1's objects and four new ones. Its own ratings file, ratings-2.json; the summary compares the two groups.
+const ROUND = new URLSearchParams(location.search).get("round") === "2" ? 2 : 1;
+const OLD = { "rotary phone": "small", toaster: "small", "fire extinguisher": "medium", "teddy bear": "medium" };
+const ROUNDS = {
+  1: {
+    file: "ratings.json", objects: OLD, keysOf: () => [..."abcdefgs"],
+    names: { a: "A. Control", b: "B. No story", c: "C. No style line", d: "D. No self-check", e: "E. Fewer triangles", f: "F. Fresh prompt", g: "G. Bare bones", s: "Scout's first take (control)" },
+  },
+  2: {
+    file: "ratings-2.json", objects: { ...OLD, "car battery": "small", "gas mask": "small", "watering can": "medium", boombox: "medium" },
+    keysOf: (o) => (o in OLD ? ["a", "s", "h", "h2", "h3"] : ["a", "a2", "s", "h", "h2"]),
+    names: { a: "A. Control", a2: "A. Control, second take", s: "Scout's take (control)", h: "H. Control with a target", h2: "H, second take", h3: "H, third take" },
+    groups: [["Control (A and scout's)", ["a", "a2", "s"]], ["Control with a target (H)", ["h", "h2", "h3"]]],
+  },
+}[ROUND];
+const PROMPTS = ROUNDS.names, OBJECTS = ROUNDS.objects, keysOf = ROUNDS.keysOf;
 const VIEWS = [["hero", "front"], ["back", "back"], ["top", "top"], ["near", null]];
 const JUDGED = { small: "0.6 m", medium: "2 m" };
 const SCALES = [["charm", "Charm"], ["reads", null], ["texture", "Texture"], ["form", "Shape and form"]];
@@ -14,14 +29,14 @@ let wired = false;
 const viewOf = {};   // each card's view, kept when the page redraws
 const pic = (object, key, view) => `../models/${slug(`${object} ${key}`)}-${view}${wired ? "-wire" : ""}.png`;
 
-const objects = Object.keys(OBJECTS), keys = Object.keys(PROMPTS);
+const objects = Object.keys(OBJECTS), keys = Object.keys(PROMPTS);   // keys: every prompt in the round
 const fetchJson = (url) => fetch(url, { cache: "no-store" }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
-const [variants, saved] = await Promise.all([fetchJson("../results/variants.json"), fetchJson("ratings.json")]);
+const [variants, saved] = await Promise.all([fetchJson("../results/variants.json"), fetchJson(ROUNDS.file)]);
 const resultOf = (object, key) => variants[`${object} ${key}`];
 const state = saved?.models ? saved : { started: new Date().toISOString(), order: {}, models: {}, revealed: false };
 for (const o of objects) {
   if (state.order[o]) continue;
-  const order = [...keys];
+  const order = keysOf(o);
   for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
   state.order[o] = order;
 }
@@ -33,7 +48,7 @@ function save() {
   clearTimeout(timer);
   note.textContent = "Saving…";
   timer = setTimeout(async () => {
-    const r = await fetch("ratings.json", { method: "POST", body: JSON.stringify(state, null, 2) }).catch(() => null);
+    const r = await fetch(ROUNDS.file, { method: "POST", body: JSON.stringify(state, null, 2) }).catch(() => null);
     note.textContent = r?.ok ? "Saved" : "Not saved: is tools/serve.mjs running?";
   }, 400);
 }
@@ -42,8 +57,9 @@ save();   // keeps the order drawn on the first visit
 const pages = [...objects.map((o) => ({ kind: "object", object: o })), { kind: "reveal" }];
 const modelKey = (o, k) => `${o}|${k}`;
 const rated = (r) => r && SCALES.every(([s]) => r[s]);
-const objectDone = (o) => keys.every((k) => rated(state.models[modelKey(o, k)]));
-const leftCount = () => objects.reduce((n, o) => n + keys.filter((k) => !rated(state.models[modelKey(o, k)])).length, 0);
+const objectDone = (o) => keysOf(o).every((k) => rated(state.models[modelKey(o, k)]));
+const leftCount = () => objects.reduce((n, o) => n + keysOf(o).filter((k) => !rated(state.models[modelKey(o, k)])).length, 0);
+const total = objects.reduce((n, o) => n + keysOf(o).length, 0);
 
 let at = Math.max(0, pages.findIndex((p) => p.kind === "object" && !objectDone(p.object)));
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter((k) => k != null)); return e; };
@@ -59,6 +75,8 @@ function rail() {
     a.onclick = (e) => { e.preventDefault(); go(i); };
     r.append(a);
   });
+  // The other round's sheets
+  r.append(el("hr"), el("a", { href: ROUND === 2 ? "./" : "./?round=2", className: "other-round" }, ROUND === 2 ? "← Round 1" : "Round 2 →"));
 }
 
 function scale(value, set) {
@@ -82,9 +100,9 @@ function facts(object, key) {
 function objectPage(object) {
   const a = /^[aeiou]/i.test(object) ? "an" : "a";
   const main = el("main", { id: "main" },
-    el("h1", { textContent: object }),
+    el("h1", { textContent: ROUND === 2 ? `${object} · round 2` : object }),
     wireToggle(),
-    el("p", { className: "lead", textContent: `Eight models of ${a} ${object}, in a shuffled order. Rate each on its own, 1 to 5. Click a picture or a view to turn it; "at ${JUDGED[OBJECTS[object]]}" shows it at its real size from the distance it's judged at. Which prompt made which shows on the summary, once you reveal it.` }));
+    el("p", { className: "lead", textContent: `${["Five", "Six", "Seven", "Eight"][keysOf(object).length - 5] || keysOf(object).length} models of ${a} ${object}, in a shuffled order. Rate each on its own, 1 to 5. Click a picture or a view to turn it; "at ${JUDGED[OBJECTS[object]]}" shows it at its real size from the distance it's judged at. Which prompt made which shows on the summary, once you reveal it.` }));
   const grid = el("div", { className: "grid" });
   state.order[object].forEach((key, i) => {
     const tris = resultOf(object, key)?.triangles;
@@ -137,9 +155,10 @@ function revealPage() {
   if (!state.revealed) {
     const button = el("button", { type: "button", className: "reveal", textContent: "Reveal which prompt made which" });
     button.onclick = () => { state.revealed = true; save(); draw(); };
-    main.append(el("p", { className: "lead", textContent: n ? `${n} of ${objects.length * keys.length} models aren't rated yet. Revealing now ends the blind rating for those.` : "Every model is rated." }), button);
+    main.append(el("p", { className: "lead", textContent: n ? `${n} of ${total} models aren't rated yet. Revealing now ends the blind rating for those.` : "Every model is rated." }), button);
     return main;
   }
+  if (ROUNDS.groups) return groupSummary(main, n);
   main.append(el("p", { className: "lead", textContent: n ? `Averages so far: ${n} models aren't rated yet.` : "Every model is rated. Averages over the four objects." }));
   const t = el("table", {}, el("tr", {}, ...["Prompt", "Charm", "Reads as it", "Texture", "Shape and form", "Triangles (median)"].map((h) => el("th", { textContent: h }))));
   for (const k of keys) {
@@ -147,6 +166,29 @@ function revealPage() {
     t.append(el("tr", {}, ...[PROMPTS[k], ...SCALES.map(([s]) => mean(rs.map((r) => r[s]).filter(Boolean))), median(objects.map((o) => resultOf(o, k)?.triangles))].map((v) => el("td", { textContent: v }))));
   }
   main.append(t);
+  return main;
+}
+
+// Round 2: the control's takes against the target's, over every object and then object by object.
+function groupSummary(main, n) {
+  main.append(el("p", { className: "lead", textContent: `${n ? `Averages so far: ${n} models aren't rated yet. ` : "Every model is rated. "}Each group is every take of its prompt; "all" is the four scales together.` }));
+  const all = (r) => SCALES.map(([s]) => r[s]).filter(Boolean);
+  const head = (...hs) => el("tr", {}, ...hs.map((h) => el("th", { textContent: h })));
+  const t = el("table", {}, head("Group", "Charm", "Reads as it", "Texture", "Shape and form", "All", "Triangles, small (median)", "Triangles, medium (median)"));
+  for (const [name, ks] of ROUNDS.groups) {
+    const pairs = objects.flatMap((o) => keysOf(o).filter((k) => ks.includes(k)).map((k) => [o, k]));
+    const rs = pairs.map(([o, k]) => state.models[modelKey(o, k)]).filter(Boolean);
+    t.append(el("tr", {}, ...[name, ...SCALES.map(([s]) => mean(rs.map((r) => r[s]).filter(Boolean))), mean(rs.flatMap(all)), ...["small", "medium"].map((size) => median(pairs.filter(([o]) => OBJECTS[o] === size).map(([o, k]) => resultOf(o, k)?.triangles)))].map((v) => el("td", { textContent: v }))));
+  }
+  const byObject = el("table", {}, head("Object", ...ROUNDS.groups.flatMap(([name]) => [name.replace(/ \(.*/, ""), "triangles"])));
+  for (const o of objects) {
+    const cells = ROUNDS.groups.flatMap(([, ks]) => {
+      const mine = keysOf(o).filter((k) => ks.includes(k));
+      return [mean(mine.flatMap((k) => all(state.models[modelKey(o, k)] || {}))), median(mine.map((k) => resultOf(o, k)?.triangles))];
+    });
+    byObject.append(el("tr", {}, ...[o, ...cells].map((v) => el("td", { textContent: v }))));
+  }
+  main.append(t, el("h2", { textContent: "Object by object" }), byObject);
   return main;
 }
 
