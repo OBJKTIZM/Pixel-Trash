@@ -577,6 +577,122 @@
       "file": "range-imported.webp",
       "from": "10d0eea5cbc4"
     },
+    "toaster": {
+      "file": "toaster.webp",
+      "from": "262df975af68"
+    },
+    "toaster_oven": {
+      "file": "toaster-oven.webp",
+      "from": "a1e9520647e9"
+    },
+    "microwave": {
+      "file": "microwave.webp",
+      "from": "79018c729886"
+    },
+    "blender": {
+      "file": "blender.webp",
+      "from": "0cb1d3cfdb63"
+    },
+    "coffee_maker": {
+      "file": "coffee-maker.webp",
+      "from": "dedb5df09479"
+    },
+    "electric_kettle": {
+      "file": "electric-kettle.webp",
+      "from": "51fdd2d58ed1"
+    },
+    "stand_mixer": {
+      "file": "stand-mixer.webp",
+      "from": "d6b484d998c1"
+    },
+    "hand_mixer": {
+      "file": "hand-mixer.webp",
+      "from": "b5064e5500bf"
+    },
+    "slow_cooker": {
+      "file": "slow-cooker.webp",
+      "from": "f4dc261728a7"
+    },
+    "rice_cooker": {
+      "file": "rice-cooker.webp",
+      "from": "d70fe75ea299"
+    },
+    "waffle_iron": {
+      "file": "waffle-iron.webp",
+      "from": "5a752a0237ca"
+    },
+    "food_processor": {
+      "file": "food-processor.webp",
+      "from": "b193af9252f1"
+    },
+    "popcorn_maker": {
+      "file": "popcorn-maker.webp",
+      "from": "d99d03a57fdd"
+    },
+    "can_opener": {
+      "file": "can-opener.webp",
+      "from": "9ed52202db89"
+    },
+    "hot_plate": {
+      "file": "hot-plate.webp",
+      "from": "c1460608c3e9"
+    },
+    "air_fryer": {
+      "file": "air-fryer.webp",
+      "from": "3d1e8fd89bf9"
+    },
+    "upright_vacuum": {
+      "file": "upright-vacuum.webp",
+      "from": "8c8737d45d28"
+    },
+    "canister_vacuum": {
+      "file": "canister-vacuum.webp",
+      "from": "90a85393afd4"
+    },
+    "handheld_vacuum": {
+      "file": "handheld-vacuum.webp",
+      "from": "a33b30710784"
+    },
+    "wet_dry_vacuum": {
+      "file": "wet-dry-vacuum.webp",
+      "from": "cc40c2259780"
+    },
+    "carpet_cleaner": {
+      "file": "carpet-cleaner.webp",
+      "from": "0624ca9859df"
+    },
+    "floor_polisher": {
+      "file": "floor-polisher.webp",
+      "from": "e87411c81ddd"
+    },
+    "clothes_iron": {
+      "file": "clothes-iron.webp",
+      "from": "71ff6ef9cd33"
+    },
+    "garment_steamer": {
+      "file": "garment-steamer.webp",
+      "from": "cd00e6b05c52"
+    },
+    "robot_vacuum": {
+      "file": "robot-vacuum.webp",
+      "from": "50ab6fc95cfc"
+    },
+    "pressure_washer": {
+      "file": "pressure-washer.webp",
+      "from": "11190a9e68e7"
+    },
+    "carpet_sweeper": {
+      "file": "carpet-sweeper.webp",
+      "from": "0495f805e341"
+    },
+    "vacuum_attachment": {
+      "file": "vacuum-attachment.webp",
+      "from": "a26a666ee601"
+    },
+    "vacuum_bag": {
+      "file": "vacuum-bag.webp",
+      "from": "b102fa60457e"
+    },
     "crt_tabletop_tv": {
       "file": "crt-tabletop-tv.webp",
       "from": "ca2292283065"
@@ -909,6 +1025,10 @@
       "file": "filled-trash-bag-imported.webp",
       "from": "640274734d0d"
     },
+    "toaster_scout": {
+      "file": "toaster-scout.webp",
+      "from": "80cd5ebbf947"
+    },
     "gum_wad_scout": {
       "file": "gum-wad-scout.webp",
       "from": "de073492aea5"
@@ -969,6 +1089,22 @@
       "file": "water-jug-take-2-scout.webp",
       "from": "08150a607b5d"
     },
+    "waffle_iron_scout": {
+      "file": "waffle-iron-scout.webp",
+      "from": "c8930972afd8"
+    },
+    "toaster_oven_scout": {
+      "file": "toaster-oven-scout.webp",
+      "from": "7ba649b8b4b5"
+    },
+    "stand_mixer_scout": {
+      "file": "stand-mixer-scout.webp",
+      "from": "df532c8db0e1"
+    },
+    "hand_mixer_scout": {
+      "file": "hand-mixer-scout.webp",
+      "from": "fdb171fb7ae3"
+    },
     "work_boot_scout": {
       "file": "work-boot-scout.webp",
       "from": "971ec1a6cd85"
@@ -1000,10 +1136,6 @@
     "boombox_scout": {
       "file": "boombox-scout.webp",
       "from": "6771e19dc8f0"
-    },
-    "toaster_scout": {
-      "file": "toaster-scout.webp",
-      "from": "80cd5ebbf947"
     },
     "watering_can_scout": {
       "file": "watering-can-scout.webp",
