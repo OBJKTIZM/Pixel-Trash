@@ -1,0 +1,1919 @@
+{
+  "project": "Trailer Park Simulator",
+  "exported": "2026-12-09",
+  "sourceCommit": "7c7d1da",
+  "three": "0.187.0",
+  "units": "metres, y up; size is across (x), up (y), front to back (z) as it rests",
+  "count": 88,
+  "pieces": [
+    {
+      "name": "aerosol can",
+      "category": "trash",
+      "file": "code/props/trash/aerosol-can.js",
+      "from": "src/props/trash/aerosol-can.js",
+      "copied": "own file",
+      "lie": "side",
+      "size": [
+        0.2,
+        0.065,
+        0.065
+      ],
+      "triangles": 440,
+      "meshes": 2,
+      "draws": 3,
+      "textures": "512 × 512",
+      "madeOf": [
+        "paintedSteel",
+        "tinplate",
+        "plastic"
+      ],
+      "notes": "Spray paint or deodorant, cap gone. Clean print: needs weathering on top. Three draws, one per kind of material."
+    },
+    {
+      "name": "baseball cap",
+      "category": "trash",
+      "file": "code/props/trash/baseball-cap.js",
+      "from": "src/props/trash/baseball-cap.js",
+      "copied": "own file",
+      "lie": "flat",
+      "size": [
+        0.257,
+        0.151,
+        0.21
+      ],
+      "triangles": 668,
+      "meshes": 1,
+      "draws": 2,
+      "textures": "512 × 512, 512 × 256",
+      "madeOf": [
+        "fabric"
+      ],
+      "notes": "A trucker cap (foam front with a patch, mesh back, snap strap) crown up or upside down, crown caved in on one side or not, brim bent up or down. Brim toward +x, turned a little toward +z. One mesh, two draws (front and brim, mesh and strap; both fabric)."
+    },
+    {
+      "name": "beer box",
+      "category": "trash",
+      "file": "code/props/trash/beer-box.js",
+      "from": "src/props/trash/beer-box.js",
+      "copied": "own file",
+      "lie": "flat",
+      "size": [
+        0.44,
+        0.15,
+        0.14
+      ],
+      "triangles": 452,
+      "meshes": 1,
+      "draws": 1,
+      "textures": "512 × 512",
+      "madeOf": [
+        "card"
+      ],
+      "notes": "Empty 12-can fridge pack: dispenser end torn open (flap up, flopped back over the top, or torn off), top caved in, one far corner crushed. Three brands. One mesh, one draw (card, printed outside, plain inside). Which end the flap is at needs no copy of its own: the scene turns it."
+    },
+    {
+      "name": "broken mug",
+      "category": "trash",
+      "file": "code/props/trash/broken-mug.js",
+      "from": "src/props/trash/broken-mug.js",
+      "copied": "own file",
+      "lie": "side",
+      "size": [
+        0.095,
+        0.082,
+        0.082
+      ],
+      "triangles": 680,
+      "meshes": 1,
+      "draws": 2,
+      "textures": "512 × 256",
+      "madeOf": [
+        "ceramic"
+      ],
+      "notes": "China mug, handle snapped to two stubs, a chunk out of the rim. Clean glaze: needs weathering on top. One mesh, two draws (glaze, bare clay)."
+    },
+    {
+      "name": "carrier bag",
+      "category": "trash",
+      "file": "code/props/trash/carrier-bag.js",
+      "from": "src/props/trash/carrier-bag.js",
+      "copied": "own file",
+      "lie": "any",
+      "size": [
+        0.16,
+        0.12,
+        0.14
+      ],
+      "triangles": 1332,
+      "meshes": 1,
+      "draws": 1,
+      "textures": "512 × 256",
+      "madeOf": [
+        "bag"
+      ],
+      "notes": "Knotted, one handle loop and the end of the other sticking out. Opaque thin plastic. One mesh, one draw."
+    },
+    {
+      "name": "cereal box",
+      "category": "trash",
+      "file": "code/props/trash/cereal-box.js",
+      "from": "src/props/trash/cereal-box.js",
+      "copied": "own file",
+      "lie": "flat",
+      "size": [
+        0.3,
+        0.06,
+        0.2
+      ],
+      "triangles": 458,
+      "meshes": 1,
+      "draws": 2,
+      "textures": "512 × 512",
+      "madeOf": [
+        "card",
+        "bag"
+      ],
+      "notes": "Empty, lying on its broad side: bottom end stove in, top flaps torn open, crumpled inner bag poking out. Three brands. One mesh, two draws (card and bag)."
+    },
+    {
+      "name": "christmas lights",
+      "category": "trash",
+      "file": "code/props/trash/christmas-lights.js",
+      "from": "src/props/trash/christmas-lights.js",
+      "copied": "own file",
+      "lie": "flat",
+      "size": [
+        0.295,
+        0.046,
+        0.256
+      ],
+      "triangles": 1348,
+      "meshes": 1,
+      "draws": 2,
+      "textures": "128 × 128",
+      "madeOf": [
+        "bag",
+        "glass"
+      ],
+      "notes": "A tangled string of 21 big cone bulbs (red, green, blue, yellow, orange) in green sockets on green zip wire, plug at one end. Three tangles x two sets of broken bulbs (snapped off at the socket, or gone); the colour order turns per copy through texture clones. One mesh, two draws (green PVC weathered as bag, since as plastic the thin wire chips white; glass); one 64 px texture. Lower than the spec's 0.08: a dumped string lies nearly flat."
+    },
+    {
+      "name": "cigarette packet",
+      "category": "trash",
+      "file": "code/props/trash/cigarette-packet.js",
+      "from": "src/props/trash/cigarette-packet.js",
+      "copied": "own file",
+      "lie": "flat",
+      "size": [
+        0.088,
+        0.022,
+        0.055
+      ],
+      "triangles": 206,
+      "meshes": 1,
+      "draws": 2,
+      "textures": "512 × 400, 128 × 128",
+      "madeOf": [
+        "card",
+        "foil"
+      ],
+      "notes": "Empty flip-top, one end twisted flat in a fist, lid torn round on one corner, foil lining showing. Lies front up. One mesh, two draws (card and foil)."
+    },
+    {
+      "name": "claw hammer",
+      "category": "trash",
+      "file": "code/props/trash/claw-hammer.js",
+      "from": "src/props/trash/claw-hammer.js",
+      "copied": "own file",
+      "lie": "flat",
+      "size": [
+        0.276,
+        0.03,
+        0.13
+      ],
+      "triangles": 400,
+      "meshes": 1,
+      "draws": 2,
+      "textures": "512 × 512",
+      "madeOf": [
+        "wood",
+        "steel"
+      ],
+      "notes": "Hickory-handled 16 oz claw hammer lying on its side. Every copy is spoilt: the handle split up from the end, or snapped short and splintered, or the head knocked loose and askew (on some both). Three woods with a burnt-in maker’s mark, two finishes of head. One mesh, two draws (wood, steel); one texture."
+    },
+    {
+      "name": "detergent jug",
+      "category": "trash",
+      "file": "code/props/trash/detergent-jug.js",
+      "from": "src/props/trash/detergent-jug.js",
+      "copied": "own file",
+      "lie": "flat",
+      "size": [
+        0.295,
+        0.11,
+        0.18
+      ],
+      "triangles": 676,
+      "meshes": 2,
+      "draws": 2,
+      "textures": "512 × 512",
+      "madeOf": [
+        "plastic"
+      ],
+      "notes": "Empty 2.95 L laundry jug lying on its back: handle loop with a hole through it, big measuring cap on (or gone, leaving the bare spout), recessed label panel. Every copy has the label face dented and the handle bent, plus a narrow side kicked in, a bottom corner crushed or the middle stepped flat. One copy in four lies label down. Two draws: the body with its print, and the cap."
+    },
+    {
+      "name": "dog food bag",
+      "category": "trash",
+      "file": "code/props/trash/dog-food-bag.js",
+      "from": "src/props/trash/dog-food-bag.js",
+      "copied": "own file",
+      "lie": "flat",
+      "size": [
+        0.42,
+        0.07,
+        0.46
+      ],
+      "triangles": 688,
+      "meshes": 1,
+      "draws": 1,
+      "textures": "512 × 512",
+      "madeOf": [
+        "paper"
+      ],
+      "notes": "Empty 40 lb paper sack, side gussets tucked in, top torn open ragged (white torn paper edge, kraft inside, mouth open on the crumpled ones). Five prepared shapes: crumpled across the middle (two), folded over once (two), rolled down at the top. The back carries the dog picture the other way up, so a flap folded or rolled onto the front shows the dog upright. Two brands (BIG BARN, RANCH HAND). One mesh, one draw, one texture (two skins, cloned). Seed 1 is the crumpled shape in BIG BARN."
+    },
+    {
+      "name": "egg carton",
+      "category": "trash",
+      "file": "code/props/trash/egg-carton.js",
+      "from": "src/props/trash/egg-carton.js",
+      "copied": "own file",
+      "lie": "flat",
+      "size": [
+        0.16,
+        0.06,
+        0.2
+      ],
+      "triangles": 952,
+      "meshes": 1,
+      "draws": 1,
+      "textures": "256 × 256",
+      "madeOf": [
+        "pulp"
+      ],
+      "notes": "Empty box for six, lid folded back and the hinge part torn. Clean pulp: needs weathering on top. One mesh, one draw."
+    },
+    {
+      "name": "enamel plate",
+      "category": "trash",
+      "file": "code/props/trash/enamel-plate.js",
+      "from": "src/props/trash/enamel-plate.js",
+      "copied": "own file",
+      "lie": "flat",
+      "size": [
+        0.22,
+        0.03,
+        0.22
+      ],
+      "triangles": 1360,
+      "meshes": 1,
+      "draws": 1,
+      "textures": "512 × 512",
+      "madeOf": [
+        "enamel"
+      ],
+      "notes": "Camping plate, rolled rim bent and one edge folded up. White, cream or pale blue with a coloured rim; flower, made-up campsite or just pinstripes. One mesh, one draw. Clean: needs weathering on top."
+    },
+    {
+      "name": "flat football",
+      "category": "trash",
+      "file": "code/props/trash/flat-football.js",
+      "from": "src/props/trash/flat-football.js",
+      "copied": "own file",
+      "lie": "flat",
+      "size": [
+        0.22,
+        0.1,
+        0.22
+      ],
+      "triangles": 780,
+      "meshes": 1,
+      "draws": 1,
+      "textures": "510 × 340",
+      "madeOf": [
+        "plastic"
+      ],
+      "notes": "Deflated ball sitting as a bowl, dent up. Half black and white, three in eight red, navy or green, one in eight a child's ball with a face. One mesh, one draw."
+    },
+    {
+      "name": "flip-flop",
+      "category": "trash",
+      "file": "code/props/trash/flip-flop.js",
+      "from": "src/props/trash/flip-flop.js",
+      "copied": "own file",
+      "lie": "flat",
+      "size": [
+        0.25,
+        0.055,
+        0.1
+      ],
+      "triangles": 370,
+      "meshes": 1,
+      "draws": 2,
+      "textures": "512 × 512, 512 × 128",
+      "madeOf": [
+        "rubber",
+        "plastic"
+      ],
+      "notes": "One rubber flip-flop on its sole, toe toward +x; left or right, four ways broken (toe bent up, a strap side pulled out over the edge or across the footbed, twisted with a bite out of the heel). One mesh, two draws (rubber sole, plastic strap)."
+    },
+    {
+      "name": "foam cooler",
+      "category": "trash",
+      "file": "code/props/trash/foam-cooler.js",
+      "from": "src/props/trash/foam-cooler.js",
+      "copied": "own file",
+      "lie": "flat",
+      "size": [
+        0.91,
+        0.3,
+        0.5
+      ],
+      "triangles": 626,
+      "meshes": 1,
+      "draws": 1,
+      "textures": "512 × 512",
+      "madeOf": [
+        "bag"
+      ],
+      "notes": "White polystyrene 28 qt cooler, 30 mm walls, moulded hand grips in the ends, small blue maker print on the long sides. Every copy has a chunk broken out of a top corner and the lid snapped in two; standing up or knocked on its side, the lid halves lying or leaning beside it (sometimes one half gone). One mesh, one draw (plastic), one texture."
+    },
+    {
+      "name": "foil tray",
+      "category": "trash",
+      "file": "code/props/trash/foil-tray.js",
+      "from": "src/props/trash/foil-tray.js",
+      "copied": "own file",
+      "lie": "flat",
+      "size": [
+        0.2,
+        0.045,
+        0.14
+      ],
+      "triangles": 1055,
+      "meshes": 1,
+      "draws": 3,
+      "textures": "512 × 512, 256 × 128",
+      "madeOf": [
+        "aluminium",
+        "card",
+        "food"
+      ],
+      "notes": "Takeaway tray, one corner crushed, card lid still held at the left end and folded back, dried sauce and rice inside. One mesh, three draws: aluminium, card, food."
+    },
+    {
+      "name": "frying pan",
+      "category": "trash",
+      "file": "code/props/trash/frying-pan.js",
+      "from": "src/props/trash/frying-pan.js",
+      "copied": "own file",
+      "lie": "flat",
+      "size": [
+        0.37,
+        0.098,
+        0.26
+      ],
+      "triangles": 676,
+      "meshes": 1,
+      "draws": 3,
+      "textures": "512 × 256",
+      "madeOf": [
+        "aluminium",
+        "plastic"
+      ],
+      "notes": "Spun aluminium pan, 26 cm, dark non-stick inside, plastic handle on a riveted bracket. Face up or face down; handle bent, snapped to a stub or on; base domed so it sits tipped, rim knocked in. One mesh, three draws (aluminium, coating, plastic); one texture (the maker's stamp underneath, two makers)."
+    },
+    {
+      "name": "gas canister",
+      "category": "trash",
+      "file": "code/props/trash/gas-canister.js",
+      "from": "src/props/trash/gas-canister.js",
+      "copied": "own file",
+      "lie": "side",
+      "size": [
+        0.2,
+        0.102,
+        0.102
+      ],
+      "triangles": 428,
+      "meshes": 1,
+      "draws": 2,
+      "textures": "512 × 512",
+      "madeOf": [
+        "paintedSteel",
+        "steel"
+      ],
+      "notes": "One-pound (16.4 oz) camp-stove propane cylinder, empty: painted steel body with a domed top and a foot ring, brass threaded valve on a short collar, cap gone. Green or blue, two made-up brands. Every copy has the foot ring knocked in on one side; most are dented too. One mesh, two draws (painted steel, brass); one texture. Real ones are about 0.10 across and 0.20 tall with the valve: the spec said 0.29, which is the tall torch cylinder."
+    },
+    {
+      "name": "hubcap",
+      "category": "trash",
+      "file": "code/props/trash/hubcap.js",
+      "from": "src/props/trash/hubcap.js",
+      "copied": "own file",
+      "lie": "flat",
+      "size": [
+        0.38,
+        0.054,
+        0.38
+      ],
+      "triangles": 752,
+      "meshes": 1,
+      "draws": 1,
+      "textures": "512 × 512",
+      "madeOf": [
+        "plastic"
+      ],
+      "notes": "Wheel cover, 15 in. Three designs (eight spokes, a ring of vents, turbine) cut through; a made-up maker badge (four makers) in the middle. Silver-painted plastic or chrome steel (one material, kind per copy). Every copy has a piece of the rim snapped out and an edge bent; face up (on the lip) or face down (on the badge; plastic ones show the bare grey back). 750 to 980 triangles. One mesh, one draw, one texture."
+    },
+    {
+      "name": "jam jar",
+      "category": "trash",
+      "file": "code/props/trash/jam-jar.js",
+      "from": "src/props/trash/jam-jar.js",
+      "copied": "own file",
+      "lie": "side",
+      "size": [
+        0.115,
+        0.075,
+        0.075
+      ],
+      "triangles": 1424,
+      "meshes": 3,
+      "draws": 3,
+      "textures": "2 of 512 × 320, 512 × 224",
+      "madeOf": [
+        "glass",
+        "paper",
+        "paintedSteel"
+      ],
+      "notes": "Glass jam jar, threaded neck, paper label half peeled, jam left inside. Gingham lid on crooked, or gone (about one in three). Up to three draws: glass, paper, painted steel."
+    },
+    {
+      "name": "jerry can",
+      "category": "trash",
+      "file": "code/props/trash/jerry-can.js",
+      "from": "src/props/trash/jerry-can.js",
+      "copied": "own file",
+      "lie": "flat",
+      "size": [
+        0.43,
+        0.23,
+        0.38
+      ],
+      "triangles": 794,
+      "meshes": 2,
+      "draws": 2,
+      "textures": "512 × 512",
+      "madeOf": [
+        "plastic"
+      ],
+      "notes": "Empty plastic five-gallon fuel can lying on a broad face: moulded handle with a hole through it, spout on the front shoulder with a flexible nozzle, a cap or nothing. Every copy has the upper face caved, a narrow side kicked in and a split along a bottom corner. Red GASOLINE mostly, some yellow DIESEL and blue KEROSENE; one texture for all of them. Two meshes, two draws: printed body (plastic), spout (plastic)."
+    },
+    {
+      "name": "juice box",
+      "category": "trash",
+      "file": "code/props/trash/juice-box.js",
+      "from": "src/props/trash/juice-box.js",
+      "copied": "own file",
+      "lie": "flat",
+      "size": [
+        0.11,
+        0.04,
+        0.07
+      ],
+      "triangles": 294,
+      "meshes": 1,
+      "draws": 2,
+      "textures": "512 × 512, 192 × 16",
+      "madeOf": [
+        "card",
+        "plastic"
+      ],
+      "notes": "Small carton squeezed in the middle, corners crushed, bendy straw still in and bent over. Lies front up. One mesh, two draws (card and plastic straw)."
+    },
+    {
+      "name": "licence plate",
+      "category": "trash",
+      "file": "code/props/trash/licence-plate.js",
+      "from": "src/props/trash/licence-plate.js",
+      "copied": "own file",
+      "lie": "flat",
+      "size": [
+        0.281,
+        0.068,
+        0.153
+      ],
+      "triangles": 348,
+      "meshes": 1,
+      "draws": 2,
+      "textures": "512 × 512",
+      "madeOf": [
+        "aluminium"
+      ],
+      "notes": "Car plate of the made-up state of Arroyo (LAND OF DRY HEAT), three numbers, mesa and sun picture strip, year sticker top right. Three bends: a bottom corner folded up through its bolt hole, creased across, the right end rolled up toward the front; it settles on the ground as it would fall. Four real slotted holes, a pressed rim rising to the edge. Lies print up. One mesh, two draws (printed face; bare back and cut edges), 330 to 400 triangles; one 512 px texture."
+    },
+    {
+      "name": "milk jug",
+      "category": "trash",
+      "file": "code/props/trash/milk-jug.js",
+      "from": "src/props/trash/milk-jug.js",
+      "copied": "own file",
+      "lie": "flat",
+      "size": [
+        0.175,
+        0.063,
+        0.222
+      ],
+      "triangles": 660,
+      "meshes": 1,
+      "draws": 2,
+      "textures": "512 × 512",
+      "madeOf": [
+        "plastic",
+        "paper"
+      ],
+      "notes": "Gallon jug trodden flat on its side, label face up, the corner handle on the top edge. Light: could blow about. Cap on three times in four, its colour matching the label. Three draws: plastic body, paper label, plastic cap."
+    },
+    {
+      "name": "motor oil jug",
+      "category": "trash",
+      "file": "code/props/trash/motor-oil-jug.js",
+      "from": "src/props/trash/motor-oil-jug.js",
+      "copied": "own file",
+      "lie": "flat",
+      "size": [
+        0.23,
+        0.07,
+        0.105
+      ],
+      "triangles": 519,
+      "meshes": 1,
+      "draws": 1,
+      "textures": "512 × 512",
+      "madeOf": [
+        "plastic"
+      ],
+      "notes": "Empty quart of motor oil lying on its back label, front up: a face caved in, the body twisted or the neck bent. Cap on or gone. Two meshes, two draws: printed body (plastic), cap (plastic)."
+    },
+    {
+      "name": "noodle cup",
+      "category": "trash",
+      "file": "code/props/trash/noodle-cup.js",
+      "from": "src/props/trash/noodle-cup.js",
+      "copied": "own file",
+      "lie": "side",
+      "size": [
+        0.144,
+        0.095,
+        0.108
+      ],
+      "triangles": 656,
+      "meshes": 3,
+      "draws": 3,
+      "textures": "2 of 512 × 512",
+      "madeOf": [
+        "plastic",
+        "foil",
+        "food"
+      ],
+      "notes": "Polystyrene cup, lid peeled and stood up, laid back or folded over the side; one copy squeezed oval, some with a bite broken out of the rim. Dried noodles inside. Three draws: plastic, foil, food."
+    },
+    {
+      "name": "old shoe",
+      "category": "trash",
+      "file": "code/props/trash/old-shoe.js",
+      "from": "src/props/trash/old-shoe.js",
+      "copied": "own file",
+      "lie": "flat",
+      "size": [
+        0.28,
+        0.11,
+        0.1
+      ],
+      "triangles": 1067,
+      "meshes": 1,
+      "draws": 2,
+      "textures": "512 × 512, 512 × 256",
+      "madeOf": [
+        "fabric",
+        "rubber"
+      ],
+      "notes": "One low canvas trainer on its sole, toe toward +x. One mesh, two draws (canvas, rubber)."
+    },
+    {
+      "name": "paint tin",
+      "category": "trash",
+      "file": "code/props/trash/paint-tin.js",
+      "from": "src/props/trash/paint-tin.js",
+      "copied": "own file",
+      "lie": "side",
+      "size": [
+        0.13,
+        0.11,
+        0.11
+      ],
+      "triangles": 1458,
+      "meshes": 1,
+      "draws": 3,
+      "textures": "512 × 256",
+      "madeOf": [
+        "paper",
+        "tinplate",
+        "plastic"
+      ],
+      "notes": "Opened one-litre tin, lid bent and hanging by dried paint, wire handle flopped, paint runs down the outside. One mesh, three draws: paper, tinplate, paint (plastic)."
+    },
+    {
+      "name": "paintbrush",
+      "category": "trash",
+      "file": "code/props/trash/paintbrush.js",
+      "from": "src/props/trash/paintbrush.js",
+      "copied": "own file",
+      "lie": "flat",
+      "size": [
+        0.23,
+        0.025,
+        0.06
+      ],
+      "triangles": 665,
+      "meshes": 1,
+      "draws": 3,
+      "textures": "512 × 256, 2 of 256 × 256",
+      "madeOf": [
+        "wood",
+        "tinplate",
+        "plastic"
+      ],
+      "notes": "Decorator’s brush thrown out with the paint set hard in it. Lies as built, mark up. One mesh, three draws (wooden handle, tinplate band, dried paint)."
+    },
+    {
+      "name": "paperback book",
+      "category": "trash",
+      "file": "code/props/trash/paperback-book.js",
+      "from": "src/props/trash/paperback-book.js",
+      "copied": "own file",
+      "lie": "flat",
+      "size": [
+        0.195,
+        0.058,
+        0.181
+      ],
+      "triangles": 514,
+      "meshes": 1,
+      "draws": 2,
+      "textures": "512 × 512, 128 × 128",
+      "madeOf": [
+        "card",
+        "paper"
+      ],
+      "notes": "Pulp paperback, rained on and dried: swollen pages, curled and creased cover, a corner torn off. Shut cover up, or splayed open face down. Three covers (western, romance, thriller). One mesh, two draws (card cover, paper pages)."
+    },
+    {
+      "name": "pill bottle",
+      "category": "trash",
+      "file": "code/props/trash/pill-bottle.js",
+      "from": "src/props/trash/pill-bottle.js",
+      "copied": "own file",
+      "lie": "side",
+      "size": [
+        0.104,
+        0.045,
+        0.055
+      ],
+      "triangles": 471,
+      "meshes": 2,
+      "draws": 3,
+      "textures": "512 × 224, 256 × 256, 32 × 32",
+      "madeOf": [
+        "plastic",
+        "paper"
+      ],
+      "notes": "Amber pharmacy bottle, two sizes, paper label round three quarters of it, a corner peeling on some. White child-proof cap lying beside it, pushed half on, or gone. Two meshes, three draws: amber plastic, paper label, white plastic cap."
+    },
+    {
+      "name": "spray bottle",
+      "category": "trash",
+      "file": "code/props/trash/spray-bottle.js",
+      "from": "src/props/trash/spray-bottle.js",
+      "copied": "own file",
+      "lie": "side",
+      "size": [
+        0.25,
+        0.06,
+        0.1
+      ],
+      "triangles": 704,
+      "meshes": 2,
+      "draws": 3,
+      "textures": "512 × 256",
+      "madeOf": [
+        "plastic",
+        "paper"
+      ],
+      "notes": "Empty trigger spray, one side squashed in, trigger bent or snapped short. One copy in four lies back label up. Three draws: plastic body, paper labels, plastic head."
+    },
+    {
+      "name": "squeeze bottle",
+      "category": "trash",
+      "file": "code/props/trash/squeeze-bottle.js",
+      "from": "src/props/trash/squeeze-bottle.js",
+      "copied": "own file",
+      "lie": "side",
+      "size": [
+        0.215,
+        0.052,
+        0.088
+      ],
+      "triangles": 584,
+      "meshes": 2,
+      "draws": 2,
+      "textures": "512 × 512",
+      "madeOf": [
+        "plastic"
+      ],
+      "notes": "Empty ketchup (red, white or dark red cap) or mustard (yellow) squeeze bottle, squeezed flat across the middle and kinked there; flip-top lid shut or standing open off the top. One copy in three lies back label up. Two draws: printed plastic body, plastic cap."
+    },
+    {
+      "name": "teddy bear",
+      "category": "trash",
+      "file": "code/props/trash/teddy-bear.js",
+      "from": "src/props/trash/teddy-bear.js",
+      "copied": "own file",
+      "lie": "flat",
+      "size": [
+        0.24,
+        0.09,
+        0.17
+      ],
+      "triangles": 1438,
+      "meshes": 1,
+      "draws": 2,
+      "textures": "512 × 512",
+      "madeOf": [
+        "fabric",
+        "glass"
+      ],
+      "notes": "Lies on its back, head toward -x. T-shirt or printed ribbon. One mesh, two draws (cloth and the glass button eye)."
+    },
+    {
+      "name": "toy dinosaur",
+      "category": "trash",
+      "file": "code/props/trash/toy-dinosaur.js",
+      "from": "src/props/trash/toy-dinosaur.js",
+      "copied": "own file",
+      "lie": "flat",
+      "size": [
+        0.205,
+        0.053,
+        0.126
+      ],
+      "triangles": 744,
+      "meshes": 1,
+      "draws": 1,
+      "textures": "512 × 512",
+      "madeOf": [
+        "plastic"
+      ],
+      "notes": "Hollow vinyl toy, lying on its side: a two-legged meat-eater (jaws open, little arms) or a long-necked four-legged one, in green, brown or orange with darker sprayed stripes or spots. The tail or one leg is chewed off, the ragged end open. 4 shapes x 2 sides x 3 colours. One mesh, one draw, one texture."
+    },
+    {
+      "name": "traffic cone",
+      "category": "trash",
+      "file": "code/props/trash/traffic-cone.js",
+      "from": "src/props/trash/traffic-cone.js",
+      "copied": "own file",
+      "lie": "flat",
+      "size": [
+        0.7,
+        0.357,
+        0.36
+      ],
+      "triangles": 612,
+      "meshes": 1,
+      "draws": 2,
+      "textures": "512 × 512",
+      "madeOf": [
+        "plastic",
+        "rubber"
+      ],
+      "notes": "Orange PVC road cone, 28 in, two white reflective bands, black rubber base with cut corners; lying knocked over on the base edge and the tip. Tip squashed flat or sawn off, one top corner of the base torn away. Two stencils (road department or a paving firm). One mesh, two draws (orange plastic, rubber); one texture."
+    },
+    {
+      "name": "tv remote",
+      "category": "trash",
+      "file": "code/props/trash/tv-remote.js",
+      "from": "src/props/trash/tv-remote.js",
+      "copied": "own file",
+      "lie": "flat",
+      "size": [
+        0.2,
+        0.028,
+        0.05
+      ],
+      "triangles": 644,
+      "meshes": 1,
+      "draws": 3,
+      "textures": "512 × 512, 512 × 256, 256 × 256",
+      "madeOf": [
+        "plastic",
+        "rubber",
+        "paintedSteel"
+      ],
+      "notes": "A 1990s TV remote, cracked across and a corner chipped off; battery cover on, gone with two AAs showing, or gone and empty. Lies face up or face down. One mesh, two or three draws (case, buttons, batteries)."
+    },
+    {
+      "name": "video cassette",
+      "category": "trash",
+      "file": "code/props/trash/video-cassette.js",
+      "from": "src/props/trash/video-cassette.js",
+      "copied": "own file",
+      "lie": "flat",
+      "size": [
+        0.19,
+        0.03,
+        0.105
+      ],
+      "triangles": 1068,
+      "meshes": 1,
+      "draws": 3,
+      "textures": "512 × 512, 512 × 192",
+      "madeOf": [
+        "plastic",
+        "paper",
+        "bag"
+      ],
+      "notes": "Home tape, back corner cracked off, front flap broken open, a loop of tape pulled out beside its right end. Lies label up. One mesh, three draws (shell, labels, tape)."
+    },
+    {
+      "name": "whiskey flask",
+      "category": "trash",
+      "file": "code/props/trash/whiskey-flask.js",
+      "from": "src/props/trash/whiskey-flask.js",
+      "copied": "own file",
+      "lie": "flat",
+      "size": [
+        0.165,
+        0.039,
+        0.099
+      ],
+      "triangles": 607,
+      "meshes": 3,
+      "draws": 3,
+      "textures": "512 × 512",
+      "madeOf": [
+        "glass",
+        "paper",
+        "aluminium"
+      ],
+      "notes": "Pint (375 mL) flask of cheap whiskey, empty, lying on its curved back. Amber-brown or clear-grey glass (opaque), paper label (OLD RATTLER or MESA GOLD), aluminium screw cap on or gone (its tamper ring left on the neck). Label whole or half torn away; a whole label always has its cap gone. Up to three meshes, three draws; one texture."
+    },
+    {
+      "name": "work glove",
+      "category": "trash",
+      "file": "code/props/trash/work-glove.js",
+      "from": "src/props/trash/work-glove.js",
+      "copied": "own file",
+      "lie": "flat",
+      "size": [
+        0.23,
+        0.06,
+        0.13
+      ],
+      "triangles": 862,
+      "meshes": 1,
+      "draws": 2,
+      "textures": "512 × 512, 512 × 256",
+      "madeOf": [
+        "fabric"
+      ],
+      "notes": "One leather-palm work glove, left or right, dried stiff: lying on its back with the fingers curled up, or face down propped on its curled fingers. A fingertip (or the thumb) is always worn through, the lining showing. Built as 4 shapes x left/right, 9 colourways. One mesh, two draws (canvas, leather: both fabric)."
+    },
+    {
+      "name": "yoghurt pot",
+      "category": "trash",
+      "file": "code/props/trash/yoghurt-pot.js",
+      "from": "src/props/trash/yoghurt-pot.js",
+      "copied": "own file",
+      "lie": "side",
+      "size": [
+        0.08,
+        0.072,
+        0.072
+      ],
+      "triangles": 582,
+      "meshes": 3,
+      "draws": 3,
+      "textures": "512 × 512, 256 × 512",
+      "madeOf": [
+        "plastic",
+        "foil",
+        "food"
+      ],
+      "notes": "Empty pot, one side squashed, foil lid peeled half back and folded over, dregs inside. Three draws: plastic, foil, food."
+    },
+    {
+      "name": "apple core",
+      "category": "trash-classic",
+      "file": "code/props/trash-classic/apple-core.js",
+      "from": "src/props/trash.js",
+      "copied": "split out",
+      "lie": "side",
+      "size": [
+        0.099,
+        0.054,
+        0.054
+      ],
+      "triangles": 188,
+      "meshes": 2,
+      "draws": 2,
+      "textures": "64 × 128",
+      "madeOf": [
+        "food"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "banana peel",
+      "category": "trash-classic",
+      "file": "code/props/trash-classic/banana-peel.js",
+      "from": "src/props/trash.js",
+      "copied": "split out",
+      "lie": "flat",
+      "size": [
+        0.165,
+        0.104,
+        0.173
+      ],
+      "triangles": 536,
+      "meshes": 1,
+      "draws": 1,
+      "textures": "128 × 128",
+      "madeOf": [
+        "food"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "cardboard tube",
+      "category": "trash-classic",
+      "file": "code/props/trash-classic/cardboard-tube.js",
+      "from": "src/props/trashExtra.js",
+      "copied": "split out",
+      "lie": "side",
+      "size": [
+        0.1,
+        0.043,
+        0.024
+      ],
+      "triangles": 28,
+      "meshes": 1,
+      "draws": 1,
+      "textures": "1 × 1",
+      "madeOf": [
+        "card"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "chicken bone",
+      "category": "trash-classic",
+      "file": "code/props/trash-classic/chicken-bone.js",
+      "from": "src/props/trashExtra.js",
+      "copied": "split out",
+      "lie": "side",
+      "size": [
+        0.126,
+        0.036,
+        0.028
+      ],
+      "triangles": 272,
+      "meshes": 1,
+      "draws": 1,
+      "textures": "1 × 1",
+      "madeOf": [
+        "food"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "coffee cup",
+      "category": "trash-classic",
+      "file": "code/props/trash-classic/coffee-cup.js",
+      "from": "src/props/trash.js",
+      "copied": "split out",
+      "lie": "side",
+      "size": [
+        0.122,
+        0.086,
+        0.086
+      ],
+      "triangles": 200,
+      "meshes": 3,
+      "draws": 3,
+      "textures": "2 of 1 × 1",
+      "madeOf": [
+        "paper",
+        "card",
+        "plastic"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "crisp packet",
+      "category": "trash-classic",
+      "file": "code/props/trash-classic/crisp-packet.js",
+      "from": "src/props/trash.js",
+      "copied": "split out",
+      "lie": "flat",
+      "size": [
+        0.143,
+        0.042,
+        0.192
+      ],
+      "triangles": 304,
+      "meshes": 1,
+      "draws": 1,
+      "textures": "368 × 512",
+      "madeOf": [
+        "foil"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "drinks can",
+      "category": "trash-classic",
+      "file": "code/props/trash-classic/drinks-can.js",
+      "from": "src/props/trash.js",
+      "copied": "split out",
+      "lie": "side",
+      "size": [
+        0.118,
+        0.066,
+        0.066
+      ],
+      "triangles": 80,
+      "meshes": 1,
+      "draws": 3,
+      "textures": "256 × 128, 1 × 1",
+      "madeOf": [
+        "aluminium"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "drinks cup",
+      "category": "trash-classic",
+      "file": "code/props/trash-classic/drinks-cup.js",
+      "from": "src/props/trashExtra.js",
+      "copied": "split out",
+      "lie": "side",
+      "size": [
+        0.25,
+        0.091,
+        0.092
+      ],
+      "triangles": 168,
+      "meshes": 3,
+      "draws": 4,
+      "textures": "256 × 128, 1 × 1",
+      "madeOf": [
+        "card",
+        "plastic"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "egg shells",
+      "category": "trash-classic",
+      "file": "code/props/trash-classic/egg-shells.js",
+      "from": "src/props/trashExtra.js",
+      "copied": "split out",
+      "lie": "any",
+      "size": [
+        0.06,
+        0.068,
+        0.064
+      ],
+      "triangles": 210,
+      "meshes": 1,
+      "draws": 1,
+      "textures": "1 × 1",
+      "madeOf": [
+        "food"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "fish bones",
+      "category": "trash-classic",
+      "file": "code/props/trash-classic/fish-bones.js",
+      "from": "src/props/trash.js",
+      "copied": "split out",
+      "lie": "flat",
+      "size": [
+        0.217,
+        0.018,
+        0.062
+      ],
+      "triangles": 136,
+      "meshes": 1,
+      "draws": 1,
+      "textures": "1 × 1",
+      "madeOf": [
+        "food"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "glass bottle",
+      "category": "trash-classic",
+      "file": "code/props/trash-classic/glass-bottle.js",
+      "from": "src/props/trashExtra.js",
+      "copied": "split out",
+      "lie": "side",
+      "size": [
+        0.246,
+        0.065,
+        0.066
+      ],
+      "triangles": 360,
+      "meshes": 2,
+      "draws": 2,
+      "textures": "256 × 96",
+      "madeOf": [
+        "glass",
+        "paper"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "light bulb",
+      "category": "trash-classic",
+      "file": "code/props/trash-classic/light-bulb.js",
+      "from": "src/props/trashExtra.js",
+      "copied": "split out",
+      "lie": "side",
+      "size": [
+        0.112,
+        0.062,
+        0.062
+      ],
+      "triangles": 272,
+      "meshes": 2,
+      "draws": 2,
+      "textures": "2 of 64 × 64",
+      "madeOf": [
+        "glass",
+        "steel"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "melon rind",
+      "category": "trash-classic",
+      "file": "code/props/trash-classic/melon-rind.js",
+      "from": "src/props/trashExtra.js",
+      "copied": "split out",
+      "lie": "flat",
+      "size": [
+        0.085,
+        0.028,
+        0.17
+      ],
+      "triangles": 74,
+      "meshes": 2,
+      "draws": 4,
+      "textures": "256 × 256, 256 × 32",
+      "madeOf": [
+        "food"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "milk carton",
+      "category": "trash-classic",
+      "file": "code/props/trash-classic/milk-carton.js",
+      "from": "src/props/trash.js",
+      "copied": "split out",
+      "lie": "side",
+      "size": [
+        0.178,
+        0.07,
+        0.07
+      ],
+      "triangles": 36,
+      "meshes": 3,
+      "draws": 4,
+      "textures": "128 × 256, 1 × 1",
+      "madeOf": [
+        "card"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "newspaper",
+      "category": "trash-classic",
+      "file": "code/props/trash-classic/newspaper.js",
+      "from": "src/props/trash.js",
+      "copied": "split out",
+      "lie": "flat",
+      "size": [
+        0.2,
+        0.018,
+        0.14
+      ],
+      "triangles": 12,
+      "meshes": 1,
+      "draws": 2,
+      "textures": "512 × 360, 1 × 1",
+      "madeOf": [
+        "paper"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "paper ball",
+      "category": "trash-classic",
+      "file": "code/props/trash-classic/paper-ball.js",
+      "from": "src/props/trash.js",
+      "copied": "split out",
+      "lie": "any",
+      "size": [
+        0.122,
+        0.132,
+        0.117
+      ],
+      "triangles": 1280,
+      "meshes": 1,
+      "draws": 1,
+      "textures": "1 × 1",
+      "madeOf": [
+        "paper"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "pizza box",
+      "category": "trash-classic",
+      "file": "code/props/trash-classic/pizza-box.js",
+      "from": "src/props/trash.js",
+      "copied": "split out",
+      "lie": "flat",
+      "size": [
+        0.27,
+        0.035,
+        0.27
+      ],
+      "triangles": 12,
+      "meshes": 1,
+      "draws": 2,
+      "textures": "512 × 512, 1 × 1",
+      "madeOf": [
+        "card"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "plastic bottle",
+      "category": "trash-classic",
+      "file": "code/props/trash-classic/plastic-bottle.js",
+      "from": "src/props/trash.js",
+      "copied": "split out",
+      "lie": "side",
+      "size": [
+        0.232,
+        0.076,
+        0.076
+      ],
+      "triangles": 376,
+      "meshes": 3,
+      "draws": 3,
+      "textures": "1 × 1",
+      "madeOf": [
+        "plastic",
+        "paper"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "rotten fruit",
+      "category": "trash-classic",
+      "file": "code/props/trash-classic/rotten-fruit.js",
+      "from": "src/props/trashExtra.js",
+      "copied": "split out",
+      "lie": "any",
+      "size": [
+        0.072,
+        0.067,
+        0.071
+      ],
+      "triangles": 212,
+      "meshes": 2,
+      "draws": 2,
+      "textures": "256 × 128",
+      "madeOf": [
+        "food"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "sardine tin",
+      "category": "trash-classic",
+      "file": "code/props/trash-classic/sardine-tin.js",
+      "from": "src/props/trashExtra.js",
+      "copied": "split out",
+      "lie": "flat",
+      "size": [
+        0.105,
+        0.038,
+        0.06
+      ],
+      "triangles": 52,
+      "meshes": 2,
+      "draws": 3,
+      "textures": "256 × 144, 2 of 128 × 128",
+      "madeOf": [
+        "tinplate"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "scratched disc",
+      "category": "trash-classic",
+      "file": "code/props/trash-classic/scratched-disc.js",
+      "from": "src/props/trashExtra.js",
+      "copied": "split out",
+      "lie": "flat",
+      "size": [
+        0.12,
+        0,
+        0.12
+      ],
+      "triangles": 56,
+      "meshes": 1,
+      "draws": 1,
+      "textures": "256 × 256",
+      "madeOf": [
+        "plastic"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "small carton",
+      "category": "trash-classic",
+      "file": "code/props/trash-classic/small-carton.js",
+      "from": "src/props/trash.js",
+      "copied": "split out",
+      "lie": "flat",
+      "size": [
+        0.152,
+        0.057,
+        0.11
+      ],
+      "triangles": 24,
+      "meshes": 2,
+      "draws": 2,
+      "textures": "1 × 1",
+      "madeOf": [
+        "card",
+        "bag"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "takeaway box",
+      "category": "trash-classic",
+      "file": "code/props/trash-classic/takeaway-box.js",
+      "from": "src/props/trash.js",
+      "copied": "split out",
+      "lie": "flat",
+      "size": [
+        0.163,
+        0.055,
+        0.143
+      ],
+      "triangles": 24,
+      "meshes": 2,
+      "draws": 2,
+      "textures": "1 × 1",
+      "madeOf": [
+        "plastic"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "tin can",
+      "category": "trash-classic",
+      "file": "code/props/trash-classic/tin-can.js",
+      "from": "src/props/trash.js",
+      "copied": "split out",
+      "lie": "side",
+      "size": [
+        0.1,
+        0.074,
+        0.074
+      ],
+      "triangles": 60,
+      "meshes": 2,
+      "draws": 2,
+      "textures": "512 × 192, 2 of 128 × 128",
+      "madeOf": [
+        "tinplate",
+        "steel"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "envelope",
+      "category": "mail",
+      "file": "code/props/mail/envelope.js",
+      "from": "src/props/mail.js",
+      "copied": "split out",
+      "lie": "flat",
+      "size": [
+        0.19,
+        0.01,
+        0.125
+      ],
+      "triangles": 136,
+      "meshes": 1,
+      "draws": 3,
+      "textures": "2 of 512 × 288",
+      "madeOf": [
+        "paper"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "magazine",
+      "category": "mail",
+      "file": "code/props/mail/magazine.js",
+      "from": "src/props/mail.js",
+      "copied": "split out",
+      "lie": "flat",
+      "size": [
+        0.26,
+        0.008,
+        0.19
+      ],
+      "triangles": 136,
+      "meshes": 1,
+      "draws": 3,
+      "textures": "512 × 376, 256 × 192",
+      "madeOf": [
+        "paper"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "mailer",
+      "category": "mail",
+      "file": "code/props/mail/mailer.js",
+      "from": "src/props/mail.js",
+      "copied": "split out",
+      "lie": "flat",
+      "size": [
+        0.24,
+        0.032,
+        0.16
+      ],
+      "triangles": 248,
+      "meshes": 1,
+      "draws": 3,
+      "textures": "2 of 512 × 340",
+      "madeOf": [
+        "paper"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "postcard",
+      "category": "mail",
+      "file": "code/props/mail/postcard.js",
+      "from": "src/props/mail.js",
+      "copied": "split out",
+      "lie": "flat",
+      "size": [
+        0.15,
+        0.003,
+        0.105
+      ],
+      "triangles": 76,
+      "meshes": 1,
+      "draws": 3,
+      "textures": "2 of 384 × 256",
+      "madeOf": [
+        "paper"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "rolled newspaper",
+      "category": "mail",
+      "file": "code/props/mail/rolled-newspaper.js",
+      "from": "src/props/mail.js",
+      "copied": "split out",
+      "lie": "flat",
+      "size": [
+        0.3,
+        0.055,
+        0.055
+      ],
+      "triangles": 288,
+      "meshes": 2,
+      "draws": 4,
+      "textures": "512 × 512, 128 × 128",
+      "madeOf": [
+        "paper",
+        "rubber"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "bottle cap",
+      "category": "debris",
+      "file": "code/props/debris/bottle-cap.js",
+      "from": "src/props/debris/bottle-cap.js",
+      "copied": "own file",
+      "lie": "flat",
+      "size": [
+        0.028,
+        0.006,
+        0.028
+      ],
+      "triangles": 40,
+      "meshes": 1,
+      "draws": 1,
+      "textures": "none (plain colours)",
+      "madeOf": [
+        "tinplate"
+      ],
+      "notes": "Lasts longest of the small stuff: it rusts, is pressed into the sand and slowly buried."
+    },
+    {
+      "name": "cigarette end",
+      "category": "debris",
+      "file": "code/props/debris/cigarette-end.js",
+      "from": "src/props/debris/cigarette-end.js",
+      "copied": "own file",
+      "lie": "flat",
+      "size": [
+        0.028,
+        0.008,
+        0.008
+      ],
+      "triangles": 24,
+      "meshes": 1,
+      "draws": 1,
+      "textures": "none (plain colours)",
+      "madeOf": [
+        "paper"
+      ],
+      "notes": "Browns, flattens and works its way into the sand."
+    },
+    {
+      "name": "paper scrap",
+      "category": "debris",
+      "file": "code/props/debris/paper-scrap.js",
+      "from": "src/props/debris/paper-scrap.js",
+      "copied": "own file",
+      "lie": "flat",
+      "size": [
+        0.075,
+        0.008,
+        0.05
+      ],
+      "triangles": 8,
+      "meshes": 1,
+      "draws": 1,
+      "textures": "none (plain colours)",
+      "madeOf": [
+        "paper"
+      ],
+      "notes": "A torn, creased scrap. It bleaches, shrinks and tears away; wet, it turns to pulp in days."
+    },
+    {
+      "name": "bathtub",
+      "category": "junk",
+      "file": "code/props/junk/bathtub.js",
+      "from": "src/props/junk/bathtub.js",
+      "copied": "own file",
+      "lie": "flat",
+      "size": [
+        1.5,
+        0.67,
+        0.73
+      ],
+      "triangles": 1864,
+      "meshes": 3,
+      "draws": 3,
+      "textures": "2 of 512 × 256, 2 of 256 × 256",
+      "madeOf": [
+        "enamel",
+        "paintedSteel",
+        "steel"
+      ],
+      "notes": "Steel bath on its side, the inside toward +z and tipped a little to the sky, tap end to the left. White and 1.5 m long: the biggest pale shape in the set. The rough underside faces -z, so it can back onto the fence or a heap."
+    },
+    {
+      "name": "bicycle",
+      "category": "junk",
+      "file": "code/props/junk/bicycle.js",
+      "from": "src/props/junk/bicycle.js",
+      "copied": "own file",
+      "lie": "flat",
+      "size": [
+        1.68,
+        0.53,
+        0.98
+      ],
+      "triangles": 3224,
+      "meshes": 3,
+      "draws": 3,
+      "textures": "4 of 128 × 128, 1 × 1",
+      "madeOf": [
+        "paintedSteel",
+        "steel",
+        "rubber"
+      ],
+      "notes": "Lying on its left side, chain side up, the wheels toward +z and the handlebars away. Long and low: it reads best seen from above and in front, with clear sand round it. The front wheel is to the right."
+    },
+    {
+      "name": "cooker",
+      "category": "junk",
+      "file": "code/props/junk/cooker.js",
+      "from": "src/props/junk/cooker.js",
+      "copied": "own file",
+      "lie": "flat",
+      "size": [
+        0.73,
+        1.03,
+        1.25
+      ],
+      "triangles": 1724,
+      "meshes": 3,
+      "draws": 3,
+      "textures": "2 of 512 × 512, 4 of 64 × 64",
+      "madeOf": [
+        "enamel",
+        "steel"
+      ],
+      "notes": "Stands upright, tipped a little, facing +z. The oven door hangs open and down toward +z from its left hinge, with a shelf slid out over it, so the body stands over the back half of the footprint (z -0.62 to 0) and the door covers the front half: keep that sand clear. The hob with its burn rings shows from above."
+    },
+    {
+      "name": "filing cabinet",
+      "category": "junk",
+      "file": "code/props/junk/filing-cabinet.js",
+      "from": "src/props/junk/filing-cabinet.js",
+      "copied": "own file",
+      "lie": "flat",
+      "size": [
+        1.38,
+        0.47,
+        1.3
+      ],
+      "triangles": 1240,
+      "meshes": 3,
+      "draws": 3,
+      "textures": "2 of 256 × 256, 2 of 64 × 64",
+      "madeOf": [
+        "paintedSteel",
+        "steel",
+        "paper"
+      ],
+      "notes": "Four-drawer cabinet on its side, its top to the left and the drawer fronts toward +z. One drawer is half out and another ajar, toward +z, with files spilt on the sand in front; one drawer is missing. The cabinet itself is 0.62 m front to back and sits over the back half of the footprint; keep the sand in front of it clear."
+    },
+    {
+      "name": "garden chair",
+      "category": "junk",
+      "file": "code/props/junk/garden-chair.js",
+      "from": "src/props/junk/garden-chair.js",
+      "copied": "own file",
+      "lie": "flat",
+      "size": [
+        1.02,
+        0.67,
+        1.06
+      ],
+      "triangles": 544,
+      "meshes": 1,
+      "draws": 1,
+      "textures": "256 × 256",
+      "madeOf": [
+        "plastic"
+      ],
+      "notes": "White plastic stacking chair on its right side, feet to the left, the seat turned toward +z. One of the two legs in the air is snapped short and the broken piece lies in front. Light and pale: it shows best against something darker."
+    },
+    {
+      "name": "gas bottle",
+      "category": "junk",
+      "file": "code/props/junk/gas-bottle.js",
+      "from": "src/props/junk/gas-bottle.js",
+      "copied": "own file",
+      "lie": "flat",
+      "size": [
+        0.64,
+        0.29,
+        0.53
+      ],
+      "triangles": 1460,
+      "meshes": 2,
+      "draws": 2,
+      "textures": "2 of 512 × 512",
+      "madeOf": [
+        "paintedSteel",
+        "steel"
+      ],
+      "notes": "A 13 kg propane cylinder lying on its side, the collar and valve toward +z and to the right, the rusted foot ring to the left and dug in. Small: it reads from across the yard by its orange, so keep it off anything red or rusty."
+    },
+    {
+      "name": "office chair",
+      "category": "junk",
+      "file": "code/props/junk/office-chair.js",
+      "from": "src/props/junk/office-chair.js",
+      "copied": "own file",
+      "lie": "flat",
+      "size": [
+        1.12,
+        0.59,
+        0.95
+      ],
+      "triangles": 2072,
+      "meshes": 4,
+      "draws": 4,
+      "textures": "512 × 512, 2 of 64 × 64, 1 × 1",
+      "madeOf": [
+        "plastic",
+        "steel",
+        "fabric"
+      ],
+      "notes": "Swivel chair tipped over on its left side, the back toward +z and to the left, the five-star base up at the far right with one arm of it in the air. The torn seat faces front left. Nothing should sit closer than the footprint: the base sticks out."
+    },
+    {
+      "name": "oil drum",
+      "category": "junk",
+      "file": "code/props/junk/oil-drum.js",
+      "from": "src/props/junk/oil-drum.js",
+      "copied": "own file",
+      "lie": "flat",
+      "size": [
+        1.05,
+        0.6,
+        1
+      ],
+      "triangles": 3244,
+      "meshes": 2,
+      "draws": 2,
+      "textures": "2 of 512 × 256, 2 of 128 × 128",
+      "madeOf": [
+        "paintedSteel",
+        "steel"
+      ],
+      "notes": "On its side, the rusted-out bottom end turned toward +z and to the left, so the holes and the dark inside show from the front. Do not stack anything on it."
+    },
+    {
+      "name": "rolled carpet",
+      "category": "junk",
+      "file": "code/props/junk/rolled-carpet.js",
+      "from": "src/props/junk/rolled-carpet.js",
+      "copied": "own file",
+      "lie": "flat",
+      "size": [
+        1.75,
+        1.06,
+        1.64
+      ],
+      "triangles": 1734,
+      "meshes": 1,
+      "draws": 1,
+      "textures": "1024 × 1024",
+      "madeOf": [
+        "fabric"
+      ],
+      "notes": "Leans on the fence: the upper end, 0.78 m to the right of the origin, rests against it between 0.9 and 1.06 m up, so stand it with the fence `leanDepth` (0.82 m) behind the origin and do not turn it. The lower half lies on the sand running forward and to the left, with the loose end spread out pile-up in front. It cannot be used away from the fence."
+    },
+    {
+      "name": "sofa",
+      "category": "junk",
+      "file": "code/props/junk/sofa.js",
+      "from": "src/props/junk/sofa.js",
+      "copied": "own file",
+      "lie": "flat",
+      "size": [
+        1.68,
+        0.81,
+        1
+      ],
+      "triangles": 3695,
+      "meshes": 3,
+      "draws": 3,
+      "textures": "1024 × 1024, 2 of 64 × 64",
+      "madeOf": [
+        "fabric",
+        "wood",
+        "steel"
+      ],
+      "notes": "Two-seater, standing but down at the back left corner. Front faces +z: the missing cushion and bare springs are on the left, the torn arm on the right. Wants open ground in front of it; nothing should stand on the seat."
+    },
+    {
+      "name": "toilet",
+      "category": "junk",
+      "file": "code/props/junk/toilet.js",
+      "from": "src/props/junk/toilet.js",
+      "copied": "own file",
+      "lie": "flat",
+      "size": [
+        0.9,
+        0.46,
+        0.7
+      ],
+      "triangles": 1556,
+      "meshes": 2,
+      "draws": 2,
+      "textures": "1024 × 1024",
+      "madeOf": [
+        "ceramic",
+        "steel"
+      ],
+      "notes": "Tipped over on its side and part buried, the bowl opening turned toward +z and to the left, the cracked cistern lying behind it. No seat or lid."
+    },
+    {
+      "name": "wheelbarrow",
+      "category": "junk",
+      "file": "code/props/junk/wheelbarrow.js",
+      "from": "src/props/junk/wheelbarrow.js",
+      "copied": "own file",
+      "lie": "flat",
+      "size": [
+        1.7,
+        0.62,
+        0.8
+      ],
+      "triangles": 2844,
+      "meshes": 3,
+      "draws": 3,
+      "textures": "2 of 256 × 256, 2 of 128 × 128, 1 × 1",
+      "madeOf": [
+        "paintedSteel",
+        "steel",
+        "rubber"
+      ],
+      "notes": "Over on its side with the inside of the tray toward +z, so the rust holes in its floor show daylight; wheel to the right, handles to the left. Best with open sand behind it rather than hard against the fence."
+    },
+    {
+      "name": "mailbox",
+      "category": "yard",
+      "file": "code/props/yard/mailbox.js",
+      "from": "src/mailbox.js",
+      "copied": "wrapped",
+      "lie": "flat",
+      "size": [
+        0.256,
+        1.33,
+        0.812
+      ],
+      "triangles": 1026,
+      "meshes": 13,
+      "draws": 13,
+      "textures": "256 × 1024, 2 of 512 × 256, 2 of 256 × 256, 4 of 128 × 128",
+      "madeOf": [
+        "wood",
+        "paintedSteel"
+      ],
+      "notes": "The returned `mailbox` has setFlag(up) and update(dt), which swings the flag."
+    },
+    {
+      "name": "trash can",
+      "category": "yard",
+      "file": "code/props/yard/trash-can.js",
+      "from": "src/trashcan.js",
+      "copied": "wrapped",
+      "lie": "flat",
+      "size": [
+        1.238,
+        0.963,
+        0.931
+      ],
+      "triangles": 22800,
+      "meshes": 13,
+      "draws": 13,
+      "textures": "2 of 1024 × 512, 512 × 512, 2 of 512 × 256, 4 of 256 × 256",
+      "madeOf": [
+        "steel"
+      ],
+      "notes": "The lid leans open against its side; createTrashCan({ lidAngle }) turns where. The returned `can` has setGrime(0..1), setFill(height) and update(dt) for the rubbish inside."
+    }
+  ]
+}

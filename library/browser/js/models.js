@@ -284,13 +284,26 @@ async function experimentModel({ experiment: made }, version, shape) {
   const key = `experiment:${made.level}:${made.slug}${rung ? `:${rung.rung}` : ''}`;
   if (made.code) {   // bare prompt and scout: built here from the builder's own code; the cup at its rung
     const code = new URL(made.code, document.baseURI).href;
-    return { source: { key, ...(rung ? { frame: `experiment:${made.slug}` } : {}), once: true, make: () => import(code).then(module => (rung ? module.build(rung.rung) : module.default())) }, notes };
+    const make = made.trailerPark ? () => import(code).then(module => laidDown(module.default())) : () => import(code).then(module => (rung ? module.build(rung.rung) : module.default()));
+    return { source: { key, ...(rung ? { frame: `experiment:${made.slug}` } : {}), once: true, make }, notes };
   }
   if (made.level === 'card') return { source: { key, once: true, url: new URL(made.url, document.baseURI).href }, notes };
   const probe = made.probe && await probeOf({ id: made.probe.replaceAll('-', '_') });
   if (!probe) return { missing: 'The probe that built it isn’t here' };
   const { variant, state } = result;
   return { source: { key, once: true, make: () => probe.kit.build(probe.spec, { variant, state }).group }, notes: [...notes, `Variant: ${variant} · state: ${state}`] };
+}
+
+// A model from the pack's code (pack/trailer-park/) gives {obj, groundY, lie}: `side` means built standing and laid
+// down by a quarter turn about z (its README). The viewer sets it on the ground by its box.
+async function laidDown(made) {
+  const { obj, lie } = await made;
+  if (lie !== 'side') return obj;
+  const { Group } = await import('three');
+  const group = new Group();
+  group.add(obj);
+  group.rotation.z = Math.PI / 2;
+  return group;
 }
 
 // A pack model (js/experiments.js): the file of the version's look, as it is in pack/.

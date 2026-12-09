@@ -40,7 +40,7 @@ export function aboutHtml(object) {
 
   const others = [...siblings(object)];
   return `<div class="about">
-    <p class="note about-what">${made.picked ? (made.rungs ? 'The owner\'s pick for the library. ' : `The owner's pick for the library, from ${escapeHtml(made.name)}. `) : ''}${escapeHtml(LEVEL_WORDS[made.level] || '')} ${made.level === 'pack' ? 'Kept in the browser\'s <code>pack/</code> folder. CC0, like the rest of the library.' : `Part of the ${escapeHtml(made.experiment)} experiment (<code>experiments/${escapeHtml(made.experiment)}/</code>), read from its files.`}</p>
+    <p class="note about-what">${made.picked ? (made.rungs ? 'The owner\'s pick for the library. ' : `The owner's pick for the library, from ${escapeHtml(made.name)}. `) : ''}${escapeHtml(LEVEL_WORDS[made.level] || '')} ${made.trailerPark ? 'Built in the page from its code, so each build can come out a little different. ' : ''}${made.level === 'pack' ? 'Kept in the browser\'s <code>pack/</code> folder. CC0, like the rest of the library.' : `Part of the ${escapeHtml(made.experiment)} experiment (<code>experiments/${escapeHtml(made.experiment)}/</code>), read from its files.`}</p>
     <dl class="facts">${rows.map(([name, value]) => `<dt>${name}</dt><dd>${value}</dd>`).join('')}</dl>
     ${made.level === 'pack' || made.rungs ? '' : `<div class="section-head">Your rating</div>
     <dl class="facts">${rating}</dl>`}

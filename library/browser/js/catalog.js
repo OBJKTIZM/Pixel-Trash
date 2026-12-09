@@ -102,6 +102,20 @@ if (experiment) {
   for (const own of groups.flatMap(each => each.categories).flatMap(each => each.objects)) {
     if (!own.experiment && !own.started && experiment.picked[own.plainName]) own.experiment = experiment.picked[own.plainName];
   }
+  // The pack's code (js/experiments.js, 2026-12-08, the owner's ask): each model on the library object it is for, as
+  // its model where the object shows nothing else, or else as a second tile just after it in the same category
+  const library = groups.filter(each => !each.experiment).flatMap(each => each.categories).flatMap(each => each.objects);
+  for (const made of experiment.trailerPark) {
+    const own = library.find(each => each.plainName === made.base);
+    if (!own) continue;
+    if (!own.experiment && !own.started) {
+      own.experiment = { ...made, picked: true };
+      continue;
+    }
+    const plainName = `${own.plainName} (${made.short})`;
+    const beside = { id: slug(plainName), name: capitalize(plainName), plainName, category: own.category, group: own.group, also: [], started: false, experiment: made };
+    own.category.objects.splice(own.category.objects.indexOf(own) + 1, 0, beside);
+  }
 }
 
 export const categories = groups.flatMap(group => group.categories);

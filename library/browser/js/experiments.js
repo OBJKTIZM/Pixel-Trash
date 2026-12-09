@@ -17,6 +17,12 @@
 // one file has them as its looks (the aerosol can's five labels). pack/index.json's picks name, for objects of the
 // library that show nothing else, the pack model each shows; a scout pick comes first.
 //
+// The pack's code (2026-12-08, the owner's ask): pack/trailer-park/ holds the same game's models as the code that
+// builds them, each a file under code/ that makes its own shape and draws its own print, a little different at each
+// build. pack/trailer-park/objects.json names the library object each is for. They have no category of their own:
+// each shows on its object in the library, as its model where the object shows nothing else, or as a second tile
+// beside it (js/catalog.js). The 21 already here as files (above, and One shot) are left out of the list.
+//
 // A sixth source, Cup detail (2026-12-08, the owner's ask): experiments/cup-detail/ builds the paper cup at four
 // rungs of triangles from one generator, model.js, whose build(rung) makes each, rebuilt and never cut down. It shows
 // in the library's own Paper cup, before the pack's (the owner's pick: "paper cup with slider"), with a Shape tab whose
@@ -47,9 +53,9 @@ const read = (path, root = ROOT) => fetch(new URL(root + path, document.baseURI)
 export const fileName = name => String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
 export async function loadExperiment() {
-  const [bare, card, full, ratings, scout, picks, pack, cup] = await Promise.all([read('results/bare.json'), read('results/card.json'), read('results/full.json'), read('sheets/ratings.json'), read('results/scout.json', SCOUT), read('picks.json', SCOUT), read('index.json', PACK), read('results/cup.json', CUP)]);
+  const [bare, card, full, ratings, scout, picks, pack, cup, coded] = await Promise.all([read('results/bare.json'), read('results/card.json'), read('results/full.json'), read('sheets/ratings.json'), read('results/scout.json', SCOUT), read('picks.json', SCOUT), read('index.json', PACK), read('results/cup.json', CUP), read('trailer-park/objects.json', PACK)]);
   const results = { bare, card, full };
-  if (!bare && !card && !full && !scout && !pack && !cup) return null;
+  if (!bare && !card && !full && !scout && !pack && !cup && !coded) return null;
   const order = Object.keys(bare || card || full || {});   // the experiment's own order
   const levels = LEVELS.filter(([key]) => results[key]).map(([key, name, short]) => ({
       key, name, short,
@@ -111,7 +117,18 @@ export async function loadExperiment() {
   const ladder = cup && cupLadder(cup);
   if (ladder && !picked['paper cup']) picked['paper cup'] = ladder;
   pick('pack', pack?.picks);
-  return { levels, picked };
+  // The pack's code, by the library object each is for (js/catalog.js places them)
+  const trailerPark = (coded?.models || []).map(model => ({
+    name: model.name,
+    slug: fileName(model.name),
+    base: model.object,   // the library object it is for, as a scout take's base
+    result: model,
+    rating: {},
+    experiment: 'pack', level: 'pack', levelName: 'Pack', short: 'trailer park',
+    trailerPark: true,
+    code: `${PACK}trailer-park/${model.file}`,
+  }));
+  return { levels, picked, trailerPark };
 }
 
 // The cup's ladder (experiments/cup-detail/results/cup.json): its rungs in order, each {rung, name, sides, rings,

@@ -67,6 +67,7 @@ const madeFrom = id => hashOf([...probeFiles(id.replaceAll('_', '-')), join(spec
 const experimentMadeFrom = made => (made.probe
   ? hashOf(probeFiles(made.probe), `${made.variant}|${made.state}`)
   : made.pack ? hashOf([join(here, made.url)], '', here)   // a pack model's first look, in this folder's pack/
+  : made.code?.startsWith('pack/') ? hashOf([join(here, made.code)], '', here)   // the pack's code (pack/trailer-park/)
   : hashOf([join(root, made.code || made.url)], '', root));
 
 // The page, driven over the DevTools protocol
