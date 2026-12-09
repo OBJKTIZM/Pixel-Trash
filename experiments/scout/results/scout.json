@@ -3718,5 +3718,116 @@
       261
     ],
     "errors": []
+  },
+  "waffle iron take 2": {
+    "level": "bare",
+    "object": "waffle iron take 2",
+    "from": "waffle-iron-take-2/model.js",
+    "class": "small",
+    "triangles": 292,
+    "meshes": 6,
+    "draws": 6,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      240,
+      417,
+      362
+    ],
+    "errors": []
+  },
+  "toaster take 2": {
+    "level": "bare",
+    "object": "toaster take 2",
+    "from": "toaster-take-2/model.js",
+    "class": "small",
+    "triangles": 268,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      313,
+      194,
+      396
+    ],
+    "errors": []
+  },
+  "stand mixer take 2": {
+    "level": "bare",
+    "object": "stand mixer take 2",
+    "from": "stand-mixer-take-2/model.js",
+    "class": "medium",
+    "triangles": 1354,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      225,
+      361,
+      368
+    ],
+    "errors": []
+  },
+  "hand mixer take 2": {
+    "level": "bare",
+    "object": "hand mixer take 2",
+    "from": "hand-mixer-take-2/model.js",
+    "class": "small",
+    "triangles": 295,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      118,
+      151,
+      248
+    ],
+    "errors": []
   }
 }

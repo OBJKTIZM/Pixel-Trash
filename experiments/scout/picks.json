@@ -1,5 +1,5 @@
 {
-  "about": "The owner's picks: the scout model each object of the library's Litter (2026-12-07), Food, Tableware, Drinks and Products (2026-12-08) categories shows in the browser, by the object's name in library/docs/objects.md. Takes the owner hasn't commented on are the latest.",
+  "about": "The owner's picks: the scout model each object of the library's Litter (2026-12-07), Food, Tableware, Drinks and Products (2026-12-08) and Small appliances (2026-12-09) categories shows in the browser, by the object's name in library/docs/objects.md. Takes the owner hasn't commented on are the latest.",
   "picks": {
     "can pull-tab": "can pull-tab",
     "gum wad": "gum wad take 4",
@@ -76,6 +76,22 @@
     "cosmetic jar": "cosmetic jar",
     "mascara tube": "mascara tube",
     "nail polish bottle": "nail polish bottle",
-    "perfume bottle": "perfume bottle"
+    "perfume bottle": "perfume bottle",
+    "toaster": "toaster take 2",
+    "toaster oven": "toaster oven",
+    "microwave": "microwave",
+    "blender": "blender",
+    "coffee maker": "coffee maker",
+    "electric kettle": "electric kettle",
+    "stand mixer": "stand mixer take 2",
+    "hand mixer": "hand mixer take 2",
+    "slow cooker": "slow cooker",
+    "rice cooker": "rice cooker",
+    "waffle iron": "waffle iron take 2",
+    "food processor": "food processor",
+    "popcorn maker": "popcorn maker",
+    "can opener": "can opener",
+    "hot plate": "hot plate",
+    "air fryer": "air fryer"
   }
 }

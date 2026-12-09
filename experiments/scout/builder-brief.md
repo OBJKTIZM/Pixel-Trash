@@ -95,3 +95,18 @@ From the drinks on (2026-12-08), `{set}` is the batch's name (tableware, drinks)
 The tenth batch's sheet adds a **Shape note** column: one line per object on how its parts belong together as one designed form (see [objects.md](objects.md)). Three standard answers are added to the block: what a shape note means ("build what it describes as one form ... two separate shapes pushed into each other is not what it means"), a power cord cut short, and doors and lids opened from a closed object built to size. The clear plastic answer now covers glass and gives print on a see-through surface a plain back (the products' run). The mechanics add that the stage's three.js has no `geometries/` addons (prompt-variants found builders reaching for RoundedBoxGeometry and ConvexGeometry). The prompt itself is unchanged.
 
 Each builder's exact brief is kept in `briefs/<slug>.md`, from this batch on.
+
+## Rust (2026-12-09, the owner's note on the small appliances)
+
+The owner found the rust on the first toaster and stand mixer "just like spots", not realistic. From the appliances' second takes on, the standard answers add:
+
+```
+- Rust is not spots scattered over a surface. It starts where water sits and where the finish is broken:
+  along bottom edges and feet, in seams and corners, round screws, hinges and handles, at chips and scratches.
+  From there it runs down in streaks and fades out into clean finish. Paint a few ragged patches that grow from
+  those places, dark brown at the heart and orange at the edge, with pitting, and leave most of the surface
+  clean. On paint, rust shows where the paint has chipped. On chrome, it is fine pitting and a brown haze
+  gathered near edges and seams, not blotches.
+```
+
+How to paint it, from the stand mixer's second pass: build each patch from many small, low-opacity dabs or a noise mask, never a polygon outline; mostly dull browns and umber, with orange only as broken flecks; on paint, an irregular chip with a thin pale lifted edge, the rust inside it; thin streaks below, wider at the top and fading out.

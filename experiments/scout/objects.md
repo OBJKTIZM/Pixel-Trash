@@ -436,3 +436,20 @@ What the sheet didn't settle:
 - **Nearly all came out yellowed cream.** Eleven of fifteen, so the set looks samey. The sheet said "yellowed" for a few; builders, who can't see each other, all reached for it. A colour per object in the sheet would vary the set.
 - **The new see-through answer was used.** The blender and coffee maker gave their glass a plain inner surface, so print doesn't show backwards.
 - **The open-lid boxes are tall.** The rice cooker (423) and waffle iron (417) stand far taller than closed; right for their state, but they dwarf the set in a lineup.
+
+### The owner's look and second takes (2026-12-09)
+
+The owner's notes: overall pretty good, decent enough for the site after small changes. The yellowed cream is fine: the set should look like a set, and colour may come later as a texture choice. Four changes:
+- **Waffle iron:** the plates looked red hot, as if switched on; and it wanted old drips down the bottom half. Take 2 has cold, burnt, greasy plates and thin dried runs from the lip (a second pass: the first drips came out as blocks, and the rims' orange edge still read hot).
+- **Hand mixer:** both beaters rather than one, one of them bent. Take 2 has both, the right one bent, and a slimmer nose.
+- **Toaster:** the scout toaster looked copied; one of the earlier toasters was better. Take 2 is prompt-variants' toaster A (the owner's best-rated toaster in rounds 1 and 2) with only its rust repainted.
+- **Rust:** on the toaster and the stand mixer it looked like scattered spots, not real. Builder-brief.md gets a rust answer. The stand mixer needed a second pass: its first repaint put the rust in the right places but still as hard orange polygons; painting each patch from many small low-opacity dabs in dull browns, as chipped paint with rust inside, fixed it.
+
+| Take | Triangles | Size (mm, box) | Tokens |
+|---|---|---|---|
+| toaster take 2 | 268 | 313 x 194 x 396 (crumb tray out) | about 71,000 |
+| hand mixer take 2 | 295 | 118 x 151 x 248 | about 81,000 |
+| waffle iron take 2 | 292 | 240 x 417 x 362 (lid open) | about 82,000 with its second pass |
+| stand mixer take 2 | 1,354 | 225 x 361 x 368 | about 87,000 with its second pass |
+
+The picks (picks.json) put all sixteen small appliances on their library objects, the four takes where there is one. Not changed, but the same fault: the toaster oven's roof still has spotty rust.

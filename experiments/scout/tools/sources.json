@@ -132,5 +132,9 @@
   "stand mixer":           { "class": "medium" },
   "slow cooker":           { "class": "medium" },
   "food processor":        { "class": "medium" },
-  "air fryer":             { "class": "medium" }
+  "air fryer":             { "class": "medium" },
+  "waffle iron take 2":    { "class": "small" },
+  "hand mixer take 2":     { "class": "small" },
+  "stand mixer take 2":    { "class": "medium" },
+  "toaster take 2":        { "class": "small" }
 }
