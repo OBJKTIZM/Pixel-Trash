@@ -14,6 +14,7 @@ import { state } from './state.js';
 import { specOf, versionNames, shapeOf, tintsOf, chosenTints } from './specs.js';
 import { settingOf } from './shape.js';
 import { loadedViewer } from './models.js';
+import { rungOf } from './experiments.js';
 
 const words = text => String(text ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
@@ -40,7 +41,8 @@ function codeOf(changes) {
 export function exportName(object = state.object, version = state.version) {
   if (object.experiment) {   // the experiment's object: one model, one name; a pack model's look after it
     const look = object.experiment.looks?.length > 1 ? object.experiment.looks[version?.look ?? 0] : null;
-    return [words(object.id), look && words(look.name)].filter(Boolean).join('_') + '.glb';
+    const rung = object.experiment.rungs && rungOf(object.experiment, shapeOf(object)?.step ?? 0);   // the cup's ladder: paper-cup_rung-3.glb
+    return [words(object.id), look && words(look.name), rung && `rung-${rung.rung}`].filter(Boolean).join('_') + '.glb';
   }
   const [variant, damage, look] = versionNames(specOf(object), version);
   const parts = [words(object.id), words(variant)];
@@ -78,13 +80,15 @@ async function settingFor(object, version) {
 // About panel tells it. Nothing in it can be changed, so there is no setting beyond that.
 function experimentSetting(object) {
   const { experiment: made } = object, { result } = made;
+  const rung = made.rungs && rungOf(made, shapeOf(object)?.step ?? 0);
   return {
     library: 'Pixel Trash',
-    experiment: 'spec-weight',
+    experiment: made.experiment,
     level: made.levelName,
     object: made.name,
     name: object.name,
-    from: made.level === 'bare' ? `bare/${made.slug}/model.js` : made.level === 'scout' ? `scout/${made.slug}/model.js` : result.from ?? null,
+    from: made.level === 'bare' ? `bare/${made.slug}/model.js` : made.level === 'scout' ? `scout/${made.slug}/model.js` : made.rungs ? 'cup-detail/model.js' : result.from ?? null,
+    ...(rung ? { rung: rung.rung, rungName: rung.name, triangles: rung.triangles } : {}),
     ...(made.level === 'full' ? { variant: result.variant ?? null, state: result.state ?? null, damage: 'Whole' } : {}),
   };
 }

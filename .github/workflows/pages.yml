@@ -2,7 +2,7 @@
 # so both projects go into it:
 #   /           the Field Guide (redirects to site/): its site/, assets/ and data/
 #   /library/   the library browser, with the probes' models beside it under library/probes/, and the
-#               spec-weight and scout experiments' models under library/experiments/
+#               spec-weight, scout and cup detail experiments' models under library/experiments/
 # Only the files the pages load go online.
 name: Pixel Trash on GitHub Pages
 
@@ -23,6 +23,8 @@ on:
       - "experiments/scout/picks.json"
       - "experiments/scout/*/model.js"
       - "experiments/scout/*/notes.md"
+      - "experiments/cup-detail/model.js"
+      - "experiments/cup-detail/results/cup.json"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -112,6 +114,17 @@ jobs:
             mkdir -p "$dest/$(dirname "$file")"
             cp "$file" "$dest/$file"
           done
+          du -sh "$dest"
+      - name: Gather the cup detail experiment's ladder
+        run: |
+          # Published 2026-12-08 on the owner's go-ahead: the library's Paper cup shows it, its Triangles slider
+          # stepping between the rungs (js/experiments.js). The numbers and the generator, built in the page; its
+          # tools, GLBs, pictures and reference photos stay local.
+          cd experiments/cup-detail
+          dest=../../_site/library/experiments/cup-detail
+          mkdir -p "$dest/results"
+          cp model.js "$dest/"
+          cp results/cup.json "$dest/results/"
           du -sh "$dest"
       - name: Tidy
         run: |

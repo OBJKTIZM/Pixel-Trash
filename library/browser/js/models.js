@@ -11,6 +11,7 @@
 //   copied unchanged into test-models/. Used where no probe builds the version.
 import { specOf, buildTints } from './specs.js';
 import { state } from './state.js';
+import { rungOf } from './experiments.js';
 
 // By object, then by damage.
 const TEST_MODELS = {
@@ -185,6 +186,7 @@ export async function outlineOf(object, version = state.version, shape = null) {
 // the build has no ladder. A damaged model ignores the step, so it has none either.
 const ladders = new Map();
 export async function stepsOf(object, version = state.version, shape = null) {
+  if (object.experiment?.rungs) return rungSteps(object.experiment);
   const probe = await probeOf(object);
   if (!probe?.kit.ladder || version.damage) return null;
   const options = buildOptions(probe, object, version, shape);
@@ -206,6 +208,21 @@ export async function stepsOf(object, version = state.version, shape = null) {
     if (ladders.size > 40) ladders.delete(ladders.keys().next().value);
   }
   return ladders.get(key);
+}
+
+// The cup's ladder (js/experiments.js) as steps: each rung a step from as built (rung 3), each rebuilt by the
+// experiment's own build(rung), so the slider works as it does for a probe's ladder.
+const rungLadders = new Map();
+function rungSteps(made) {
+  if (!rungLadders.has(made)) {
+    const base = made.rungs.findIndex(each => each.rung === made.asBuilt);
+    const steps = made.rungs.map((rung, i) => ({
+      step: i - base, triangles: rung.triangles, named: true, changes: i === base ? null : { rung: rung.rung },
+      what: `rung ${rung.rung} of ${made.rungs.length}, ${rung.name.charAt(0).toLowerCase() + rung.name.slice(1)}: ${rung.sides} sides, the cup ${rung.parts?.cup} and the lid ${rung.parts?.lid}`,
+    }));
+    rungLadders.set(made, { steps, range: made.range, stepFor: target => steps.reduce((best, each) => (Math.abs(each.triangles - target) < Math.abs(best.triangles - target) ? each : best)) });
+  }
+  return rungLadders.get(made);
 }
 
 // The version's triangle range, as the probes' budget has it: {lo, hi, sizeClass, glass}
@@ -239,7 +256,7 @@ function probeNotes(probe, spec, state) {
 // "shape" is what was changed in the Shape panel, if anything. A probe comes first; a test model fills in
 // where the probe doesn't build the version.
 export async function modelFor(object, version = state.version, shape = null) {
-  if (object.experiment) return experimentModel(object, version);
+  if (object.experiment) return experimentModel(object, version, shape);
   const probe = await probeOf(object);
   const fromProbe = probe ? probeModel(probe, object, version, shape) : null;
   if (fromProbe?.source) return fromProbe;
@@ -259,14 +276,15 @@ export async function modelFor(object, version = state.version, shape = null) {
 //   and state the experiment used (results/full.json), whole.
 // Each is a "once" source (js/viewer.js): built for a still or the picture, and let go after, since a phone
 // can't keep 42 models and their textures.
-async function experimentModel({ experiment: made }, version) {
+async function experimentModel({ experiment: made }, version, shape) {
   if (made.looks) return packModel(made, version);
-  const { result } = made, [wide, tall, deep] = result.sizeMm || [];
-  const notes = [`${made.levelName} model, from the ${made.experiment} experiment`, ...(wide ? [`${result.triangles} triangles · ${wide} × ${tall} × ${deep} mm`] : [])];
-  const key = `experiment:${made.level}:${made.slug}`;
-  if (made.code) {   // bare prompt and scout: built here from the builder's own code
+  const rung = made.rungs ? rungOf(made, shape?.step ?? 0) || rungOf(made) : null;   // the cup's ladder: the rung the slider is on
+  const result = rung || made.result, [wide, tall, deep] = result.sizeMm || [];
+  const notes = [`${made.levelName} model, from the ${made.experiment} experiment${rung ? `, rung ${rung.rung}` : ''}`, ...(wide ? [`${result.triangles} triangles · ${wide} × ${tall} × ${deep} mm`] : [])];
+  const key = `experiment:${made.level}:${made.slug}${rung ? `:${rung.rung}` : ''}`;
+  if (made.code) {   // bare prompt and scout: built here from the builder's own code; the cup at its rung
     const code = new URL(made.code, document.baseURI).href;
-    return { source: { key, once: true, make: () => import(code).then(module => module.default()) }, notes };
+    return { source: { key, ...(rung ? { frame: `experiment:${made.slug}` } : {}), once: true, make: () => import(code).then(module => (rung ? module.build(rung.rung) : module.default())) }, notes };
   }
   if (made.level === 'card') return { source: { key, once: true, url: new URL(made.url, document.baseURI).href }, notes };
   const probe = made.probe && await probeOf({ id: made.probe.replaceAll('-', '_') });

@@ -262,8 +262,10 @@ let lowerHandle = null;
 // An object the experiment made has no versions, shape or texture to choose: About and Export only (js/about.js)
 const EXPERIMENT_VIEWS = [['about', 'About'], ['export', 'Export']];
 // A pack model with more than one look (js/experiments.js) shows them under Versions first
+// and the cup's ladder its Triangles under Shape (js/experiments.js)
 export const lowerViewsOf = object => (!object?.experiment ? LOWER_VIEWS
-  : object.experiment.looks?.length > 1 ? [['versions', 'Versions'], ...EXPERIMENT_VIEWS] : EXPERIMENT_VIEWS);
+  : object.experiment.looks?.length > 1 ? [['versions', 'Versions'], ...EXPERIMENT_VIEWS]
+  : object.experiment.rungs ? [['shape', 'Shape'], ...EXPERIMENT_VIEWS] : EXPERIMENT_VIEWS);
 const lowerTabsHtml = object => lowerViewsOf(object).map(([key, title]) => `<button role="tab" data-lower-view="${key}">${title}</button>`).join('');
 const lowerView = () => {
   const views = lowerViewsOf(state.object), kept = keptFor('peek-lower').view;

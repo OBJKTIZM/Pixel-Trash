@@ -169,6 +169,14 @@ export async function fillShape(body) {
     body.innerHTML = templateHtml(spec);
     return;
   }
+  if (object.experiment?.rungs) {   // the cup's ladder (js/experiments.js): its triangles alone, a rung a step
+    ++asked;
+    drawn = null;
+    body.innerHTML = foldHtml('triangles', 'Triangles', '', '<div data-triangles></div>', { startsOpen: true })
+      + '<p class="note facts-from">One generator builds the cup at each rung, and every rung shares one 512 px texture set. No spec yet: the sizes are the experiment’s own.</p>';
+    showTriangles();
+    return;
+  }
   const mine = ++asked;
   const [found, probe] = await Promise.all([factsOf(object), probeOf(object)]);
   if (mine !== asked || !body.isConnected || state.object !== object) return;
@@ -282,9 +290,11 @@ const stepWords = step => (step ? `step ${step > 0 ? '+' : '−'}${Math.abs(step
 // A step the build skips (an up step over the top) is never offered; the others are built with their own skip list.
 const offeredOf = (steps, range) => steps.filter(each => !each.skipped && ((each.changes && !(each.over ?? each.triangles > range.hi)) || each.step === 0));
 let stepsAsked = 0;
+// The peek keeps its panes while the full page is open, so each holds a Triangles card: the one in view is wanted
+const inView = selector => [...document.querySelectorAll(selector)].find(each => !!each.closest('#full-page') === state.fullOpen) ?? null;
 
 export function showTriangles() {
-  const card = document.querySelector('[data-triangles]');
+  const card = inView('[data-triangles]');
   const object = state.object, spec = object && specOf(object);
   if (!card || !spec?.triangleRange) return;
   const mine = ++stepsAsked;
@@ -310,7 +320,7 @@ function drawCount(card, spec, range) {
   card.innerHTML = `<div class="slider off budget${over ? ' over' : ''}" style="--v:${along}" title="${fewest} to ${top}">
     <span class="slider-fill"></span><span class="slider-name">This model</span><b>${count == null ? '—' : count.toLocaleString()}</b></div>
     <p class="note budget-note">${rangeWords(range, fewest, most)}${state.version.damage ? `, and a damaged model up to ${top}` : ''}. ${why}${closure ? ` Its closure adds ${closure}, counted apart.` : ''}</p>`;
-  const summary = document.querySelector('[data-summary="triangles"]');
+  const summary = inView('[data-summary="triangles"]');
   if (summary) summary.textContent = count == null ? `${fewest} to ${top}` : `${count.toLocaleString()}${outside(count, { lo: fewest, hi: top }) || ` of ${top}`}`;
 }
 
@@ -350,8 +360,8 @@ function markStep(card, on, along) {
   const shown = card.querySelector('[data-step-count]');
   shown.textContent = on.triangles.toLocaleString();
   shown.classList.toggle('changed', on.step !== 0);
-  card.querySelector('[data-step-what]').textContent = `${upper(stepWords(on.step))}${outside(on.triangles, card.found.range)}${on.step ? `: ${on.what}` : ''}`;
-  const summary = document.querySelector('[data-summary="triangles"]');
+  card.querySelector('[data-step-what]').textContent = `${upper(stepWords(on.step))}${outside(on.triangles, card.found.range)}${on.step || on.named ? `: ${on.what}` : ''}`;   // a named step (a rung) says what it is, as built too
+  const summary = inView('[data-summary="triangles"]');
   const range = card.found.range, out = outside(on.triangles, range);
   if (summary) summary.textContent = `${on.triangles.toLocaleString()}${out || ` of ${range.hi}`}${on.step ? `, ${stepWords(on.step)}` : ''}`;
 }

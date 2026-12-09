@@ -4,19 +4,23 @@
 // full spec among them. These objects have no variants, shape or texture to choose, so this and Export are
 // their only panels.
 import { objectById, objects, slug, escapeHtml } from './catalog.js';
+import { shapeOf } from './specs.js';
+import { rungOf } from './experiments.js';
 
 const LEVEL_WORDS = {
   bare: 'Built from one paragraph and nothing else: no card, no spec, no rules.',
   card: 'The owner\'s Trailer Park Simulator piece, built in one shot from a short card of 60 to 100 words and the pack\'s shared rules.',
   full: 'The probe\'s model, built from the library\'s full spec, at its first variant and state, whole.',
   pack: 'The owner\'s own model from the Trailer Park Simulator pack, made before the library\'s specs, as it was made: no spec, no changes.',
+  cup: 'One generator that builds the cup at four rungs of triangles, each rebuilt, never cut down, all sharing one 512 px texture set (color, normal, roughness). Shape steps between the rungs.',
   scout: 'A quick sketch for scouting the object before its spec: the bare prompt\'s wording, one session, no spec, and a scout sheet at the end of its notes.',
 };
 const RATING_WORDS = { charm: 'Charm', reads: 'Reads as the object' };
 
 // What the panel shows for an object, and fillNotes after it, which adds the builder's notes once they arrive
 export function aboutHtml(object) {
-  const { experiment: made } = object, { result } = made;
+  const { experiment: made } = object;
+  const result = (made.rungs && rungOf(made, shapeOf(object)?.step ?? 0)) || made.result;   // the cup's ladder: the rung shown
   const [wide, tall, deep] = result.sizeMm || [];
   const textures = (result.textures || []).map(texture => `${texture.size?.[0]} px`).join(', ') || '—';
   const rows = [
@@ -25,7 +29,8 @@ export function aboutHtml(object) {
     ['Size', wide ? `${wide} × ${tall} × ${deep} mm` : '—'],
     ['Textures', textures],
     ['Parts', `${result.meshes ?? '—'} ${result.meshes === 1 ? 'mesh' : 'meshes'} · ${result.draws ?? '—'} ${result.draws === 1 ? 'draw' : 'draws'}`],
-    ['Made from', made.level === 'bare' || made.level === 'scout' ? 'the bare prompt' : made.level === 'pack' ? 'the owner\'s pack' : escapeHtml(result.from || (made.level === 'card' ? 'the pack' : 'the probes'))],
+    ...(made.rungs ? [['Rung', `${result.rung} of ${made.rungs.length} <small class="faint">${escapeHtml(result.name)}, ${result.sides} sides</small>`]] : []),
+    ['Made from', made.rungs ? 'the experiment’s generator' : made.level === 'bare' || made.level === 'scout' ? 'the bare prompt' : made.level === 'pack' ? 'the owner\'s pack' : escapeHtml(result.from || (made.level === 'card' ? 'the pack' : 'the probes'))],
   ];
   if (made.looks?.length > 1) rows.splice(1, 0, ['Looks', `${made.looks.length} <small class="faint">the same model, its texture and colors changed</small>`]);
   const rated = Object.entries(made.rating).filter(([, value]) => typeof value === 'number');
@@ -35,9 +40,9 @@ export function aboutHtml(object) {
 
   const others = [...siblings(object)];
   return `<div class="about">
-    <p class="note about-what">${made.picked ? `The owner's pick for the library, from ${escapeHtml(made.name)}. ` : ''}${escapeHtml(LEVEL_WORDS[made.level] || '')} ${made.level === 'pack' ? 'Kept in the browser\'s <code>pack/</code> folder. CC0, like the rest of the library.' : `Part of the ${escapeHtml(made.experiment)} experiment (<code>experiments/${escapeHtml(made.experiment)}/</code>), read from its files.`}</p>
+    <p class="note about-what">${made.picked ? (made.rungs ? 'The owner\'s pick for the library. ' : `The owner's pick for the library, from ${escapeHtml(made.name)}. `) : ''}${escapeHtml(LEVEL_WORDS[made.level] || '')} ${made.level === 'pack' ? 'Kept in the browser\'s <code>pack/</code> folder. CC0, like the rest of the library.' : `Part of the ${escapeHtml(made.experiment)} experiment (<code>experiments/${escapeHtml(made.experiment)}/</code>), read from its files.`}</p>
     <dl class="facts">${rows.map(([name, value]) => `<dt>${name}</dt><dd>${value}</dd>`).join('')}</dl>
-    ${made.level === 'pack' ? '' : `<div class="section-head">Your rating</div>
+    ${made.level === 'pack' || made.rungs ? '' : `<div class="section-head">Your rating</div>
     <dl class="facts">${rating}</dl>`}
     ${made.notes ? `<div class="section-head">${made.level === 'scout' ? 'The builder\'s notes and scout sheet' : 'The builder\'s notes'}</div><p class="note about-notes" data-about-notes>Loading…</p>` : ''}
     <div class="section-head">The same object</div>

@@ -26,7 +26,8 @@ const part = id => document.getElementById(id);   // the page's frame is built e
 const TABS = [['versions', 'Versions'], ['shape', 'Shape'], ['texture', 'Texture'], ['export', 'Export']];
 const EXPERIMENT_TABS = [['about', 'About'], ['export', 'Export']];   // an object the experiment made (js/about.js)
 const tabsOf = object => (!object?.experiment ? TABS   // a pack model with more than one look shows them, as in the peek
-  : object.experiment.looks?.length > 1 ? [['versions', 'Versions'], ...EXPERIMENT_TABS] : EXPERIMENT_TABS);
+  : object.experiment.looks?.length > 1 ? [['versions', 'Versions'], ...EXPERIMENT_TABS]
+  : object.experiment.rungs ? [['shape', 'Shape'], ...EXPERIMENT_TABS] : EXPERIMENT_TABS);   // the cup's ladder: its rungs under Shape
 const tabsHtml = object => tabsOf(object).map(([key, name]) => `<button data-tab="${key}"${key === tab ? ' class="on"' : ''}>${name}</button>`).join('');
 
 let tab = 'versions';        // the open tab
@@ -382,6 +383,7 @@ const EXPERIMENT_EXPORT = {
   card: 'The experiment\'s own file, as it was made: its parts, material and texture. It has no setting to put inside, since nothing here can be changed.',
   pack: 'The owner\'s own file, as it was made, at the look chosen: its parts, materials and textures. CC0, like the rest of the library.',
   full: 'The probe\'s model, built here as the library\'s own are, at the variant and state the experiment used, whole. Inside, which model it is.',
+  cup: 'Built here from the experiment\'s generator at the rung the Shape tab is on: its two parts, one material and its three textures. Inside, which rung it is.',
 };
 const MODEL_TITLE = 'The model as the picture shows it, with its parts, materials and textures, and the setting it was made at inside, so it can be opened again at that setting';
 

@@ -17,6 +17,12 @@
 // one file has them as its looks (the aerosol can's five labels). pack/index.json's picks name, for objects of the
 // library that show nothing else, the pack model each shows; a scout pick comes first.
 //
+// A sixth source, Cup detail (2026-12-08, the owner's ask): experiments/cup-detail/ builds the paper cup at four
+// rungs of triangles from one generator, model.js, whose build(rung) makes each, rebuilt and never cut down. It shows
+// in the library's own Paper cup, before the pack's (the owner's pick: "paper cup with slider"), with a Shape tab whose
+// Triangles slider steps between the rungs, rung 3 as built. Read from results/cup.json and model.js; the pack's cup
+// stays in Pack.
+//
 // What it reads: results/<level>.json and sheets/ratings.json here; the models themselves only when a tile
 // comes near the screen or the object is opened (js/models.js): bare/<object>/model.js, models/card/<object>.glb,
 // or the probe's build.js.
@@ -27,6 +33,9 @@
 const ROOT = 'experiments/spec-weight/';
 const SCOUT = 'experiments/scout/';
 const PACK = 'pack/';
+const CUP = 'experiments/cup-detail/';
+// The small size class's triangles (library/docs/shared-lists.md), which the cup's rungs are judged against
+const SMALL = { lo: 100, mid: 200, hi: 300, sizeClass: 'small' };
 // [the experiment's key, the category's name, the word in an object's name]. The owner's names, 2026-12-07:
 // the pack's card is "One shot", the probes' models built from the full specs are "Built to spec".
 const LEVELS = [['bare', 'Bare prompt', 'bare prompt'], ['card', 'One shot', 'one shot'], ['full', 'Built to spec', 'built to spec']];
@@ -38,9 +47,9 @@ const read = (path, root = ROOT) => fetch(new URL(root + path, document.baseURI)
 export const fileName = name => String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
 export async function loadExperiment() {
-  const [bare, card, full, ratings, scout, picks, pack] = await Promise.all([read('results/bare.json'), read('results/card.json'), read('results/full.json'), read('sheets/ratings.json'), read('results/scout.json', SCOUT), read('picks.json', SCOUT), read('index.json', PACK)]);
+  const [bare, card, full, ratings, scout, picks, pack, cup] = await Promise.all([read('results/bare.json'), read('results/card.json'), read('results/full.json'), read('sheets/ratings.json'), read('results/scout.json', SCOUT), read('picks.json', SCOUT), read('index.json', PACK), read('results/cup.json', CUP)]);
   const results = { bare, card, full };
-  if (!bare && !card && !full && !scout && !pack) return null;
+  if (!bare && !card && !full && !scout && !pack && !cup) return null;
   const order = Object.keys(bare || card || full || {});   // the experiment's own order
   const levels = LEVELS.filter(([key]) => results[key]).map(([key, name, short]) => ({
       key, name, short,
@@ -89,17 +98,38 @@ export async function loadExperiment() {
       })),
     });
   }
-  // The picks: the library object's name -> its scout model, as above, then the pack's where no scout pick is
+  // The picks: the library object's name -> its scout model, as above, then the cup's ladder, then the pack's
   const picked = {};
-  for (const [key, chosen] of [['scout', picks?.picks], ['pack', pack?.picks]]) {
+  const pick = (key, chosen) => {
     const level = levels.find(each => each.key === key);
     for (const [own, name] of Object.entries(chosen || {})) {
       const made = level?.objects.find(each => each.name === name);
       if (made && !picked[own]) picked[own] = { ...made, level: key, levelName: level.name, short: level.short, picked: true };
     }
-  }
+  };
+  pick('scout', picks?.picks);
+  const ladder = cup && cupLadder(cup);
+  if (ladder && !picked['paper cup']) picked['paper cup'] = ladder;
+  pick('pack', pack?.picks);
   return { levels, picked };
 }
+
+// The cup's ladder (experiments/cup-detail/results/cup.json): its rungs in order, each {rung, name, sides, rings,
+// triangles, parts, ...}, and rung 3 as built, as the experiment's own README calls it the sweet spot.
+function cupLadder(cup) {
+  const rungs = Object.values(cup).filter(each => each?.rung && !each.errors?.length).sort((a, b) => a.rung - b.rung);
+  const asBuilt = rungs.find(each => each.rung === 3) || rungs.at(-1);
+  if (!asBuilt) return null;
+  return {
+    name: 'paper cup', slug: 'paper-cup', result: asBuilt, rating: {}, picked: true,
+    experiment: 'cup-detail', level: 'cup', levelName: 'Cup detail', short: 'cup detail',
+    code: CUP + 'model.js', rungs, asBuilt: asBuilt.rung,
+    range: { lo: SMALL.lo, hi: SMALL.hi, sizeClass: SMALL.sizeClass }, triangleRange: [SMALL.lo, SMALL.mid, SMALL.hi],
+  };
+}
+
+// A ladder's rung at a step from as built (0, -1, +1...), or null past its ends
+export const rungOf = (made, step = 0) => made?.rungs?.[made.rungs.findIndex(each => each.rung === made.asBuilt) + step] ?? null;
 
 // An object made here carries `experiment`: {level, levelName, short, name (the object's), slug, result, rating}, and
 // code (bare), url (one shot, and the pack's first look) or probe (built to spec). A pack model also has its
@@ -116,4 +146,5 @@ export const modelOnlySpec = object => ({
   tags: [],
   facts: {},
   source: '',
+  ...(object.experiment.triangleRange ? { triangleRange: object.experiment.triangleRange } : {}),   // the cup's ladder
 });
