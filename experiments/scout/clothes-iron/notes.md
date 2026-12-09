@@ -1,0 +1,7 @@
+A clothes iron as one lofted form: a pointed soleplate, a domed body shell lofted heel to nose, and one handle arch that rises from the heel and comes down into the body's top, with the hand's gap under it. Aged cream plastic with grime, a cloudy water window and a grey dial band painted on, a small spray cap at the nose, a dark cord stub (about 100 mm) off the heel. The soleplate is scorched with dull brown rust growing in from its edges. 294 triangles, one 512 texture, 260 x 110 x 143 mm without the cord (the printed box, 355 long, includes the 100 mm cord stub). It rests on its soleplate, because the sheet's size (140 tall, 260 long) only fits that way, not nose-up on its heel. With more time: fix the texture stretching that streaks the plastic, give the handle a flatter grip shape, and add a heel rest.
+
+- Silhouette: a pointed, tapering plate with a smooth dome and one high handle arch with a gap under it, cord at the heel.
+- Must show: the handle arch and its gap, the pointed soleplate edge, the cut cord stub.
+- Damage and variants: scorched, rusty soleplate, cloudy water window, grime, cut cord. Could also be a steam iron with a larger tank window, or a travel iron.
+- Hard parts: keeping the handle loop, body and soleplate inside 300 triangles with a clean taper; the UV stretch on lofted shapes.
+- Change: even texture mapping, a heel rest, a real dial and button relief, and a more chipped rust pass on the plastic.

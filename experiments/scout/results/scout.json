@@ -3857,5 +3857,363 @@
       583
     ],
     "errors": []
+  },
+  "vacuum attachment": {
+    "level": "bare",
+    "object": "vacuum attachment",
+    "from": "vacuum-attachment/model.js",
+    "class": "small",
+    "triangles": 288,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      280,
+      130,
+      82
+    ],
+    "errors": []
+  },
+  "carpet sweeper": {
+    "level": "bare",
+    "object": "carpet sweeper",
+    "from": "carpet-sweeper/model.js",
+    "class": "small",
+    "triangles": 218,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      340,
+      1150,
+      465
+    ],
+    "errors": []
+  },
+  "clothes iron": {
+    "level": "bare",
+    "object": "clothes iron",
+    "from": "clothes-iron/model.js",
+    "class": "small",
+    "triangles": 294,
+    "meshes": 5,
+    "draws": 5,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      110,
+      143,
+      355
+    ],
+    "errors": []
+  },
+  "vacuum bag": {
+    "level": "bare",
+    "object": "vacuum bag",
+    "from": "vacuum-bag/model.js",
+    "class": "small",
+    "triangles": 220,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      304,
+      77,
+      234
+    ],
+    "errors": []
+  },
+  "carpet cleaner": {
+    "level": "bare",
+    "object": "carpet cleaner",
+    "from": "carpet-cleaner/model.js",
+    "class": "medium",
+    "triangles": 932,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      330,
+      1044,
+      402
+    ],
+    "errors": []
+  },
+  "wet-dry vacuum": {
+    "level": "bare",
+    "object": "wet-dry vacuum",
+    "from": "wet-dry-vacuum/model.js",
+    "class": "medium",
+    "triangles": 1124,
+    "meshes": 38,
+    "draws": 38,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      568,
+      569,
+      494
+    ],
+    "errors": []
+  },
+  "handheld vacuum": {
+    "level": "bare",
+    "object": "handheld vacuum",
+    "from": "handheld-vacuum/model.js",
+    "class": "medium",
+    "triangles": 1004,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      116,
+      182,
+      400
+    ],
+    "errors": []
+  },
+  "upright vacuum": {
+    "level": "bare",
+    "object": "upright vacuum",
+    "from": "upright-vacuum/model.js",
+    "class": "medium",
+    "triangles": 1444,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      326,
+      1113,
+      308
+    ],
+    "errors": []
+  },
+  "floor polisher": {
+    "level": "bare",
+    "object": "floor polisher",
+    "from": "floor-polisher/model.js",
+    "class": "medium",
+    "triangles": 1072,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      479,
+      1150,
+      866
+    ],
+    "errors": []
+  },
+  "garment steamer": {
+    "level": "bare",
+    "object": "garment steamer",
+    "from": "garment-steamer/model.js",
+    "class": "medium",
+    "triangles": 1326,
+    "meshes": 18,
+    "draws": 18,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      347,
+      1443,
+      320
+    ],
+    "errors": []
+  },
+  "pressure washer": {
+    "level": "bare",
+    "object": "pressure washer",
+    "from": "pressure-washer/model.js",
+    "class": "medium",
+    "triangles": 1288,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      354,
+      896,
+      395
+    ],
+    "errors": []
+  },
+  "robot vacuum": {
+    "level": "bare",
+    "object": "robot vacuum",
+    "from": "robot-vacuum/model.js",
+    "class": "medium",
+    "triangles": 849,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      348,
+      90,
+      342
+    ],
+    "errors": []
+  },
+  "canister vacuum": {
+    "level": "bare",
+    "object": "canister vacuum",
+    "from": "canister-vacuum/model.js",
+    "class": "medium",
+    "triangles": 1334,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      280,
+      249,
+      465
+    ],
+    "errors": []
   }
 }

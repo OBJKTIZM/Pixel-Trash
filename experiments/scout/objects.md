@@ -494,3 +494,30 @@ The tenth batch's three (shape notes, a cord cut short, doors and lids), the rus
 - **Never shrink** or shorten the object to make an open part fit; the box grows instead.
 - **A hose** is cut short: a stub of 300 to 600 mm from its socket, curled against the body, a tube of 8 sides at most, its ribs painted on.
 - **A long handle or pole** is a tube of 6 to 8 sides. Its length is part of the size; don't shorten it.
+
+### What the first run showed (2026-12-09)
+
+All thirteen were built at once, each by a fresh builder, in 1 to 7 minutes; about 1.07 million tokens, 66,000 to 108,000 a model (less than the small appliances). All are inside their budgets and within a tenth of their "Build to" sizes. The lineup: `node experiments/scout/tools/lineup.mjs cleaners "upright vacuum" ...`.
+
+| Object | Triangles | Materials | Size (mm, box) |
+|---|---|---|---|
+| upright vacuum | 1,444 | 1 | 326 x 1,113 x 308 |
+| canister vacuum | 1,334 | 1 | 280 x 249 x 465 (hose stub over the nose) |
+| handheld vacuum | 1,004 | 1 | 116 x 182 x 400 |
+| wet-dry vacuum | 1,124 | 1 | 568 x 569 x 494 (a latch swung open) |
+| carpet cleaner | 932 | 1 | 330 x 1,044 x 402 |
+| floor polisher | 1,072 | 3 | 479 x 1,150 x 866 (T bar, leaning handle) |
+| clothes iron | 294 | 1 | 110 x 143 x 355 (cord stub) |
+| garment steamer | 1,326 | 2 | 347 x 1,443 x 320 |
+| robot vacuum | 849 | 2 | 348 x 90 x 342 |
+| pressure washer | 1,288 | 2 | 354 x 896 x 395 |
+| carpet sweeper | 218 | 1 | 340 x 1,150 x 465 (leaning handle) |
+| vacuum attachment | 288 | 1 | 280 x 130 x 82 |
+| vacuum bag | 220 | 3 | 304 x 77 x 234 |
+
+**First look** (before the owner's): the set reads as one set, aged cream and grey with faded teal accents, as the sheet asked. The shape notes carried over: the carpet cleaner's tanks are lofted out of its body, the floor polisher's disc and dome are one lathe, the pressure washer's frame is one bent tube, the canister's lid and body share one outline. The new answers held: hoses are short ribbed stubs (canister, garment steamer), long handles keep their length, and rust sits at feet, seams and chips rather than in spots. Weakest: the carpet sweeper, its handle a bare pole with the grip gone, so it reads as a stick on a box.
+
+What the sheet didn't settle:
+- **The clothes iron's state and size disagree.** The sheet said "standing on its heel" but gave the lying-down size (260 long, 140 tall); the builder laid it flat to match the size. My fault.
+- **The wet-dry vacuum's open latch** swings out as a long orange flap, widening the box from 400 to 568 mm.
+- **One builder still trimmed to the box:** the upright vacuum dropped its cord hooks and switch plate to keep 300 mm deep, though the cord is outside the size.

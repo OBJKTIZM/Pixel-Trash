@@ -1,0 +1,8 @@
+Canister vacuum: one lofted sled (lid and body share one outline, a bumper band and a seam step round the flanks, the lid dipping between the rear motor hump and the nose), two big 12-sided rear wheels half sunk in its flanks, a roller under the nose, a carry strap moulded up from the lid, a chrome socket in the nose with a torn ribbed hose stub (about 320 mm) curled up over the nose onto the lid, a cut cord stub curled on the rear hump, a rewind button and a painted exhaust vent. Cream lid with a faded teal stripe, grey scuffed bumper, a crack across the lid, dust and grime. 1,334 triangles, one mesh, one 1024 texture, 280 x 249 x 465 mm (the hose stub lifts the length about 8% over the 430 mm body).
+With more time: a real wheel-well recess round the wheels, the rear end drawn properly (it is a flat grey cap now), a chunk missing from the cracked lid, a dust-bin latch on the lid, and a second, different variant.
+
+- Silhouette: a long low rounded sled with two big wheels at the back, a strap handle on top and a ribbed hose coming out of the nose.
+- Must show: the big rear wheels, the carry strap, the torn hose stub at the nose socket.
+- Damage and variants: hose torn to a stub, cracked lid, scuffed bumper, cord cut short, dust and yellowing; would add a missing lid chunk, a snapped-off rewind button, or a bag-type with a bag door.
+- Hard parts: keeping one smooth loft with crisp bumper and seam steps in about 450 triangles, and fitting wheels, hose and cord in the budget and the length.
+- Change: the rear end and wheel wells, rounder tyre profile, a pitted dull-chrome socket with a little rust at its seam, and a lid hatch.

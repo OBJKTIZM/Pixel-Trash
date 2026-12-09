@@ -1,0 +1,7 @@
+Built the handheld vacuum as one lofted body: a flat nozzle swells out of the dust cup, a dull chrome collar leads to the motor housing, and the housing runs on into a dark battery pack. A swept loop handle rises off the back with the hand's gap under it, with a ribbed rubber grip. As found: the cup is packed with grey fluff and cracked, and the nozzle's +x corner is chipped. Extras are a faded orange power button, a cup latch and vent slots. One 1024 texture, one material, 1,004 triangles, 116 x 182 x 400 mm. With more time I would give the cup a real see-through look, make the nozzle opening a deeper recessed slot, and add a wrist loop and a stronger wear pattern.
+
+- Silhouette: a long low tapering body with a tall arched handle loop over the back half and a flat slot nozzle at the front.
+- Must show: the arched handle with its dark grip and clear gap, the grey fluff-packed cracked cup, the chipped nozzle tip.
+- Damage and variants: cracked fluff-packed cup, chipped nozzle tip, scuffs and grime; variants could be a pistol-grip model, a stick model, or a model with a crevice tool or a missing battery pack.
+- Hard parts: making the cup, nozzle and motor read as one form within the budget; texture seams on the lofted rings; showing cracks from a distance.
+- Change: a see-through cup with the fluff as a separate inner shape, a recessed nozzle mouth, a rounder underside with feet, and a charging-contact detail.
