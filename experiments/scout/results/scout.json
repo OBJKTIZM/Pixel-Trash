@@ -3284,5 +3284,439 @@
       60
     ],
     "errors": []
+  },
+  "electric kettle": {
+    "level": "bare",
+    "object": "electric kettle",
+    "from": "electric-kettle/model.js",
+    "class": "small",
+    "triangles": 268,
+    "meshes": 5,
+    "draws": 5,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      160,
+      239,
+      234
+    ],
+    "errors": []
+  },
+  "rice cooker": {
+    "level": "bare",
+    "object": "rice cooker",
+    "from": "rice-cooker/model.js",
+    "class": "small",
+    "triangles": 276,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      264,
+      423,
+      374
+    ],
+    "errors": []
+  },
+  "waffle iron": {
+    "level": "bare",
+    "object": "waffle iron",
+    "from": "waffle-iron/model.js",
+    "class": "small",
+    "triangles": 292,
+    "meshes": 6,
+    "draws": 6,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      240,
+      417,
+      362
+    ],
+    "errors": []
+  },
+  "can opener": {
+    "level": "bare",
+    "object": "can opener",
+    "from": "can-opener/model.js",
+    "class": "small",
+    "triangles": 266,
+    "meshes": 6,
+    "draws": 6,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      150,
+      230,
+      107
+    ],
+    "errors": []
+  },
+  "hot plate": {
+    "level": "bare",
+    "object": "hot plate",
+    "from": "hot-plate/model.js",
+    "class": "small",
+    "triangles": 252,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      280,
+      75,
+      258
+    ],
+    "errors": []
+  },
+  "food processor": {
+    "level": "bare",
+    "object": "food processor",
+    "from": "food-processor/model.js",
+    "class": "medium",
+    "triangles": 1024,
+    "meshes": 14,
+    "draws": 14,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      253,
+      381,
+      273
+    ],
+    "errors": []
+  },
+  "toaster oven": {
+    "level": "bare",
+    "object": "toaster oven",
+    "from": "toaster-oven/model.js",
+    "class": "medium",
+    "triangles": 881,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      450,
+      260,
+      583
+    ],
+    "errors": []
+  },
+  "popcorn maker": {
+    "level": "bare",
+    "object": "popcorn maker",
+    "from": "popcorn-maker/model.js",
+    "class": "small",
+    "triangles": 287,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      180,
+      301,
+      301
+    ],
+    "errors": []
+  },
+  "stand mixer": {
+    "level": "bare",
+    "object": "stand mixer",
+    "from": "stand-mixer/model.js",
+    "class": "medium",
+    "triangles": 1354,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      225,
+      361,
+      368
+    ],
+    "errors": []
+  },
+  "microwave": {
+    "level": "bare",
+    "object": "microwave",
+    "from": "microwave/model.js",
+    "class": "medium",
+    "triangles": 954,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      493,
+      280,
+      642
+    ],
+    "errors": []
+  },
+  "slow cooker": {
+    "level": "bare",
+    "object": "slow cooker",
+    "from": "slow-cooker/model.js",
+    "class": "medium",
+    "triangles": 1374,
+    "meshes": 19,
+    "draws": 19,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      389,
+      270,
+      270
+    ],
+    "errors": []
+  },
+  "blender": {
+    "level": "bare",
+    "object": "blender",
+    "from": "blender/model.js",
+    "class": "medium",
+    "triangles": 1331,
+    "meshes": 5,
+    "draws": 5,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      176,
+      400,
+      194
+    ],
+    "errors": []
+  },
+  "air fryer": {
+    "level": "bare",
+    "object": "air fryer",
+    "from": "air-fryer/model.js",
+    "class": "medium",
+    "triangles": 984,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      280,
+      320,
+      338
+    ],
+    "errors": []
+  },
+  "hand mixer": {
+    "level": "bare",
+    "object": "hand mixer",
+    "from": "hand-mixer/model.js",
+    "class": "small",
+    "triangles": 291,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      109,
+      149,
+      260
+    ],
+    "errors": []
+  },
+  "coffee maker": {
+    "level": "bare",
+    "object": "coffee maker",
+    "from": "coffee-maker/model.js",
+    "class": "medium",
+    "triangles": 1129,
+    "meshes": 13,
+    "draws": 13,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      219,
+      350,
+      261
+    ],
+    "errors": []
   }
 }

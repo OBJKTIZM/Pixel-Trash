@@ -404,3 +404,35 @@ The drink can is 66 mm across and 122 mm tall, for scale. The **toaster** (scout
 - **Shape notes.** Each object has one. Build what it describes as one form: a shared or lofted shape, a surface that bends from one part into the next. Two separate shapes pushed into each other is not what it means.
 - **A power cord** is cut short: a stub of 100 to 200 mm from the body, or coiled against it. Nothing trailing across the ground.
 - **Doors and lids** stand at the angle the sheet gives. Build the closed object to size first, then open it.
+
+### What the first run showed (2026-12-09)
+
+All fifteen were built at once, each by a fresh builder, in 3 to 12 minutes; about 1.66 million tokens, 86,000 to 152,000 a model (more than earlier batches, the medium ones most). All are inside their budgets, and every closed body is within a tenth of its "Build to" size. The lineup (`node experiments/scout/tools/lineup.mjs appliances toaster "electric kettle" ...`) shows the set with scout's toaster at one scale.
+
+| Object | Triangles | Materials | Size (mm, box) |
+|---|---|---|---|
+| electric kettle | 268 | 1 | 160 x 239 x 234 |
+| hand mixer | 291 | 1 | 109 x 149 x 260 |
+| rice cooker | 276 | 1 | 264 x 423 x 374 (lid open) |
+| waffle iron | 292 | 1 | 240 x 417 x 362 (lid open) |
+| popcorn maker | 287 | 2 | 180 x 301 x 301 |
+| can opener | 266 | 2 | 150 x 230 x 107 |
+| hot plate | 252 | 3 | 280 x 75 x 258 |
+| toaster oven | 881 | 2 | 450 x 260 x 583 (door open, rack out) |
+| microwave | 954 | 2 | 493 x 280 x 642 (door open) |
+| blender | 1,331 | 5 | 176 x 400 x 194 |
+| coffee maker | 1,129 | 6 | 219 x 350 x 261 |
+| stand mixer | 1,354 | 3 | 225 x 361 x 368 |
+| slow cooker | 1,374 | 5 | 389 x 270 x 270 |
+| food processor | 1,024 | 7 | 253 x 381 x 273 |
+| air fryer | 984 | 3 | 280 x 320 x 338 |
+
+**The shape notes, first look** (before the owner's): every builder says it built its note, and most did it the way the answer asked, as one lofted or extruded form rather than parts pushed together. Where the note describes one outline (the stand mixer's C, the coffee maker's C, the popcorn maker's hood bending into its chute, the air fryer's pod, the can opener's tower, the food processor's handle loop), the model reads as one designed piece. The stand mixer, the hardest character object here, comes out as one flowing body. Weakest: the hand mixer, whose handle loop doesn't read from the usual views (its builder says the nose "reads a little like a computer mouse"), and the kettle, whose spout is a pulled wedge on a faceted shell. The owner's eye decides.
+
+What the sheet didn't settle:
+- **Two builders still shaped the object to the box.** The kettle's body was built shorter so the open lid would fit 240 mm; the air fryer's drawer came out a third of the way, not half, to keep 330 mm deep. The answer ("build the closed object to size first, then open it") wasn't enough. The rice cooker, waffle iron, toaster oven and microwave followed it.
+- **Two answers pulled against each other.** The hot plate left out its cord stub, thinking it would break the depth; the sheet should say the cord is outside the size.
+- **The sheet asked for two things that collide.** The toaster oven's half-out rack passes through its open door's glass. My mistake in the "as found" column.
+- **Nearly all came out yellowed cream.** Eleven of fifteen, so the set looks samey. The sheet said "yellowed" for a few; builders, who can't see each other, all reached for it. A colour per object in the sheet would vary the set.
+- **The new see-through answer was used.** The blender and coffee maker gave their glass a plain inner surface, so print doesn't show backwards.
+- **The open-lid boxes are tall.** The rice cooker (423) and waffle iron (417) stand far taller than closed; right for their state, but they dwarf the set in a lineup.

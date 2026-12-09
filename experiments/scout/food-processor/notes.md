@@ -1,0 +1,8 @@
+Made a found food processor: a rounded, tapering base 200 x 250 x 150 mm with its front sloping back at the top, a printed front panel with a dial and a pulse button, a dark lock collar and a metal stem with two tilted blades, a cloudy scratched bowl (one transparent surface, opacity 0.66, depthWrite off) with its handle swept out of the +x wall as one loop, and a cracked lid whose feed tube rises from the -x side, open because the pusher is gone. The cord is a stub run along the back wall. 1,024 triangles, one 1024 px atlas, 253 x 381 x 273 mm (the width includes the handle, the depth the dial and cord). With more time I would build the bowl and lid as one lofted pair with real wall thickness, add the lid's twist-lock lug and a chip out of the crack, and fix the base texture, which still stretches into dashes on the walls.
+
+Scout sheet
+- Silhouette: a squat base under a wide clear drum, a tall off-centre feed tube on top and a D-shaped handle on the other side.
+- Must show: the feed tube (open, with no pusher), the handle loop on the opposite side, and the blade stem seen through the cloudy bowl.
+- Damage and variants: cloudy yellowed bowl with scratches and a brown ring at the foot, a crack across the lid, no pusher, grimy base, a faded panel, a cut cord stub. A variant could be a mini chopper, one with a missing lid, or a bowl with a broken handle.
+- Hard parts: making the handle and feed tube grow out of the shapes, not sit on them, with 12 sides; keeping the bowl clear but visible at one transparent surface; texture on lathed walls stretched far more along height than around.
+- Change: bowl and lid as a thick-walled lofted pair, a lock lug on the lid, a second smaller feed chute, a proper blade shape, and a sharper body texture.

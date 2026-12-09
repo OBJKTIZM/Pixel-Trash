@@ -1,0 +1,10 @@
+I made a tilt-head stand mixer as found: the head tilted up 27 degrees on its back hinge, the beater gone (only the hub collar and a bare shaft stub hang under the head), the enamel chipped to rust, the steel bowl dented and stained, the cord cut to a short curl at the back. The base and column are one lofted C-shaped body, the head is one lofted shell that wraps the top of the column, and the bowl is a 12-sided lathe with a rolled lip. One 1024 px texture holds the chipped pale-green enamel, brushed steel, small dark and steel patches and an invented badge ("HALCYON"). 1,354 triangles, 3 meshes, size 225 x 361 x 368 mm (wide, tall, long) against 220 x 360 x 360.
+
+With more time: the bowl needs a side handle and a clamp ring, the head needs a raised motor dome and vent slits, and the chips should be placed by form (edges, knocks) instead of at random.
+
+Scout sheet
+- Silhouette: a C-shaped body with a flat foot, a thick column at the back and a heavy head reaching forward and tilted up over a deep round steel bowl; the beater hub hangs from the head's underside.
+- Must show: the tilted head (and the missing beater, only the bare shaft stub), the dented steel bowl standing on its pad, and the chipped enamel with orange-brown rust.
+- Damage and variants: head tilted up, beater gone, bowl dented in three places with brown dried gunk inside and a dented rim, enamel chipped to rust with drip streaks, cord cut short. Variants I would give it: cream, red or black enamel; a bowl-lift model (fixed head, bowl on arms); a bowl with a handle; a glass bowl.
+- Hard parts: making the base, column and head read as one curved form while the head is still a separate tilted part; keeping the bowl round enough at 12 sides while denting it; fitting the lofts, bowl, hub, lever, badges and cord inside 1,500 triangles.
+- Change: a side handle and clamp ring on the bowl; a motor dome and vent slits on the head; chips placed by form; a tilt lock that is visibly at the hinge; a beater shaft with a bent pin.

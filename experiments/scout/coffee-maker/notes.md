@@ -1,0 +1,10 @@
+A drip coffee maker, found as junk: a yellowed cream C-shaped body (base, back column and a wedge-shaped arm that narrows toward its nose, all one rounded extruded outline) with the carafe standing on a rusty warmer plate in the gap. The carafe glass is cracked with a dried brown ring, its black lid and handle scuffed. The filter basket is swung out to the left on its pivot, stained with old grounds. The power cord is cut short and coiled flat against the back. Printing is invented ("DAWN 10"). 1,129 triangles, 6 materials sharing one 1024 px texture atlas, 219 x 350 x 261 mm (sheet: 220 x 350 x 260).
+
+With more time I would give the basket a thumb tab and a clearer hinge so it reads as attached from the front, put the water window and brand where the carafe doesn't hide them, and break up the plain flat plastic with a few real dents and a chipped corner.
+
+Scout sheet
+- Silhouette: A tall back column with a wedge-shaped arm reaching forward over a glass carafe on a low base: a C from the side, with a basket hanging off the arm.
+- Must show: the carafe (cracked glass, cup marks, brown ring and black handle) standing in the gap; the filter basket swung open under the arm; the sloping arm top with its lid line.
+- Damage and variants: Yellowed cream plastic with grime at the bottom, rust on the warmer plate, cracked carafe with a dried brown ring, basket stained with grounds, cord cut short and coiled, worn print. Other kinds: a black-bodied one with a stainless carafe, a single-cup pod machine, a percolator-style tank at the side, a grinder-on-top model.
+- Hard parts: One C-shaped extrusion with a rounded edge, a tapering arm and filleted inner corners in about 440 triangles; glass that is see-through but prints cracks and marks only on its front wall (two shells, outer and inner, 288 triangles); fitting the basket's swing inside the 220 mm width.
+- Change: Tidy how the basket attaches; make the cracks feel like glass chips rather than painted lines; spend triangles on a spout lip on the carafe and a visible hinge for the tank lid; add a drip-tray grille on the warmer plate.

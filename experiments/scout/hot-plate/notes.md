@@ -1,0 +1,10 @@
+# Hot plate (scout)
+
+A single-burner hot plate, 280 x 250 mm body, 75 mm tall (shoot.mjs: 280 x 75 x 258 mm with the knob stub), 252 triangles, one 512 px atlas, 3 materials sharing it. The body is one lofted shell: a rounded-rectangle outline that tapers in slightly toward the top, a small flared foot, and a top that steps down through a 12-sided wall into the round drip pan. The pan is blackened with burnt rings and rust spatter, and a 150 mm flat-ribbon spiral coil (2.25 turns) lies in it, sagging between two small ceramic legs. The knob is gone to a hex stub on the front edge, with a worn dial scale and an invented nameplate ("WARMO HP-1") printed around it. The enamel is yellowed cream with scorching round the pan, rust along the foot and chips. With more time I would add a cord stub, give the coil real round wire, and add small feet.
+
+Scout sheet
+- Silhouette: a low slab with a big round dark dish sunk in its top and a spiral coil inside it, a single knob stub on the front edge.
+- Must show: the spiral coil in the pan, the step down from the flat top into the round pan, the knob stub with its dial marks on the front edge.
+- Damage and variants: as found it has a sagging rusty coil, a blackened pan, a stub where the knob was, yellowed enamel with rust chips along the foot. Other kinds: a two-burner plate, a coil that is flat-topped or a solid cast disc, a camping plate with a pan and a handle, a plate with the coil snapped.
+- Hard parts: the coil. A round wire costs far more triangles than the whole body, so it is a flat ribbon with one outer wall, which reads from above but is not round; also pairing the box outline with the 12-sided pan without ugly triangles, and the print mirroring on the strip until the u direction was flipped.
+- Change: a power cord stub (left out because 100 to 200 mm of it would push the box well past the sheet's 250 mm depth), a cord grommet at the back, four small feet, round-section wire for the coil with a lead going down into the pan, and a dent in the top.

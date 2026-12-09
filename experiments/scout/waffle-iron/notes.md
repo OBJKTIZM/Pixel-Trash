@@ -1,0 +1,9 @@
+A round waffle iron, 240 mm across and 110 mm tall closed, found with its lid open 70 degrees on a back hinge. Both clamshells are the same 12-sided round form: the base has a stepped lip and a sunken grid dish, the lid has a matching rim, a domed back and a grid face; the black handle swells out of the lid's front edge and reaches 120 mm past it, and a small latch tab sits on the base lip below it. A hinge barrel and a cut-off cord stub (about 100 mm) are at the back. One 512 px atlas: yellowed cream enamel with rust at the edges and chips, rusty grids with pockets caked in burnt batter. 292 triangles, one material. The shoot reports 240 x 417 x 362 mm; that is the open box (the lid stands up, leaning forward, with the handle at the top), the closed iron is built to 240 x 110.
+
+With more time I would add real height to the grid ridges, give the handle a hanging loop or finger groove, and bend the lid a little crooked on its hinge.
+
+Silhouette: a round, low, cream-coloured disc with a lid standing open behind it and one long black handle sticking up from the lid's top edge; the two matching rounds on a hinge are what say "waffle iron".
+Must show: the grid on both plates (rust-orange ridges, dark caked pockets); the hinge at the back; the long dark handle with the latch tab on the base lip.
+Damage and variants: lid open 70 degrees, rusty grids, burnt batter caked in clumps, rust on the rim and enamel chips, power cord cut to a stub; variants would be a square iron, a Belgian deep-grid one, a lid hanging off one hinge, or a missing handle.
+Hard parts: spending 292 triangles on two 12-sided clamshells with real rim profiles, a handle, a hinge and a cord stub; the grid detail lives only in the texture, so it flattens at a grazing angle.
+Change: model a few raised ridges in the plate, trim the clamshell profiles to free triangles for a latch and a thicker cord, and bend the damage into the shape (dented rim, crooked lid).
