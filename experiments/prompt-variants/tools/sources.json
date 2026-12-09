@@ -198,5 +198,26 @@
  "boombox s": {
   "class": "medium",
   "from": "scout/boombox"
+ },
+ "rotary phone a3": {
+  "class": "small"
+ },
+ "rotary phone 600a": {
+  "class": "small"
+ },
+ "rotary phone 600b": {
+  "class": "small"
+ },
+ "rotary phone 600c": {
+  "class": "small"
+ },
+ "rotary phone 1200a": {
+  "class": "small"
+ },
+ "rotary phone 1200b": {
+  "class": "small"
+ },
+ "rotary phone 1200c": {
+  "class": "small"
  }
 }

@@ -30,3 +30,15 @@ A against H (the control with a target, see [prompts.md](prompts.md)), with more
 | boombox | medium | 300 to 1,500 | 700 | 1024 | 1,258 | A boxy body with many small details |
 
 28 builds: 12 on the old objects, 16 on the new.
+
+## Round 3: a detail ladder (2026-12-09)
+
+The owner's ask, after round 2: the rotary phones all look alike, good in texture and details, but "three parts stuck together", maybe because 300 triangles is too few for its curves. So the control prompt (A), word for word, on the rotary phone at three budgets, changing only `{triangles}`. Three takes at each rung, since takes of one prompt differ by up to 1.75 points.
+
+| Rung | `{triangles}` | `{texture}` | Takes |
+|---|---|---|---|
+| 300 | 100 to 300 | 512 | `rotary phone a` and scout's first take (round 1), and `rotary phone a3` (new) |
+| 600 | 300 to 600 | 512 | `rotary phone 600a`, `600b`, `600c` |
+| 1,200 | 600 to 1,200 | 512 | `rotary phone 1200a`, `1200b`, `1200c` |
+
+The texture stays at 512 px on every rung so only the geometry changes, and every rung is judged from the small class's distance (0.6 m). 7 builds.

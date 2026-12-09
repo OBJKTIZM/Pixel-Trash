@@ -111,3 +111,7 @@ Round 1 showed the control prompt is best, and that F's target number roughly ha
 > - Game-ready low poly: **{triangles}** triangles, about **{target}** is usually enough, and one texture of at most **{texture}** px.
 
 Everything else as A. `{target}` is F's: 250 for small objects, 700 for medium. Frozen 2026-12-09 on the owner's go-ahead ("Yes, run it").
+
+## Round 3 (2026-12-09)
+
+No new prompt: round 3's detail ladder uses A word for word, with `{triangles}` set to 100 to 300, 300 to 600 or 600 to 1,200 (see [objects.md](objects.md#round-3-a-detail-ladder-2026-12-09)).
