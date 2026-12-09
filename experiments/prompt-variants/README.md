@@ -46,7 +46,7 @@ Writes `models/<name>.glb` and four pictures (hero, back, top, near), each also 
 - 2026-12-09: planned; the owner gave the go-ahead and prompts.md was frozen. Each builder's exact brief is in `briefs/`.
 - 2026-12-09: **all 28 built**, in two waves of 14, one Sonnet session on high each. None failed and none broke a rule; the D builders say they didn't open their pictures. All re-measured one at a time afterward (`shoot.mjs all`), since builders running at once can overwrite each other's lines in `results/variants.json`. About 2.3 million tokens in all, 59,000 to 104,000 a model ([results/cost.json](results/cost.json)); F cost the most (100,000 on average), G the least (71,000).
 - 2026-12-09 (the owner's ask): the sheets have a **Wireframe** toggle (or W) that shows each picture with its triangles drawn over it, and each card shows its triangle count, to judge how well it is built. The count shows before the reveal, so F's low counts on the medium objects may give it away.
-- **Next: the owner rates the sheets blind.** Findings wait for the ratings, so the README says nothing yet about which looks better. Run `node experiments/prompt-variants/tools/serve.mjs` and open `http://localhost:4192/experiments/prompt-variants/sheets/` (in the Claude app, the `prompt-variants` server).
+- 2026-12-09: **rated blind by the owner. Findings in [findings.md](findings.md).** In short: the bare prompt as it stands is best; the style line carries shape and form, and the story line the texture; "as few triangles as it needs" makes worse models without saving triangles; a target number (F) halves the medium objects' triangles at a modest cost. Next suggested: the control prompt plus a target number. To see the sheets, run `node experiments/prompt-variants/tools/serve.mjs` and open `http://localhost:4192/experiments/prompt-variants/sheets/` (in the Claude app, the `prompt-variants` server).
 
 ### Triangles, measured
 
@@ -69,6 +69,7 @@ Writes `models/<name>.glb` and four pictures (hero, back, top, near), each also 
 
 ```
 README.md         this page
+findings.md       what the owner's ratings say
 prompts.md        the seven prompts
 objects.md        the four objects and their budgets
 builder-brief.md  what each builder is given

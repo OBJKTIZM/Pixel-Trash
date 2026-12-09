@@ -43,14 +43,197 @@
     ]
   },
   "models": {
-    "rotary phone|b": {},
-    "rotary phone|s": {},
-    "rotary phone|a": {},
-    "rotary phone|c": {},
-    "rotary phone|f": {},
-    "rotary phone|d": {},
-    "rotary phone|e": {},
-    "rotary phone|g": {}
+    "rotary phone|b": {
+      "form": 1,
+      "texture": 2,
+      "reads": 2,
+      "charm": 2
+    },
+    "rotary phone|s": {
+      "form": 3,
+      "charm": 3,
+      "texture": 3,
+      "reads": 3
+    },
+    "rotary phone|a": {
+      "form": 3,
+      "texture": 3,
+      "reads": 3
+    },
+    "rotary phone|c": {
+      "form": 2,
+      "texture": 1,
+      "reads": 2,
+      "charm": 2
+    },
+    "rotary phone|f": {
+      "form": 2,
+      "charm": 1,
+      "reads": 2,
+      "texture": 2
+    },
+    "rotary phone|d": {
+      "form": 3,
+      "texture": 3,
+      "charm": 3,
+      "reads": 3
+    },
+    "rotary phone|e": {
+      "form": 1,
+      "charm": 2,
+      "reads": 3,
+      "texture": 2
+    },
+    "rotary phone|g": {
+      "form": 1,
+      "charm": 2,
+      "reads": 2,
+      "texture": 1
+    },
+    "toaster|e": {
+      "form": 1,
+      "texture": 1,
+      "reads": 2,
+      "charm": 1
+    },
+    "toaster|g": {
+      "charm": 4,
+      "reads": 3,
+      "texture": 3,
+      "form": 4
+    },
+    "toaster|b": {
+      "reads": 4,
+      "texture": 2,
+      "charm": 4,
+      "form": 4
+    },
+    "toaster|d": {
+      "charm": 4,
+      "reads": 4,
+      "texture": 3,
+      "form": 4
+    },
+    "toaster|c": {
+      "charm": 1,
+      "texture": 1,
+      "reads": 2,
+      "form": 1
+    },
+    "toaster|f": {
+      "charm": 4,
+      "reads": 4,
+      "texture": 4,
+      "form": 4
+    },
+    "toaster|a": {
+      "reads": 4,
+      "charm": 4,
+      "texture": 4,
+      "form": 4
+    },
+    "toaster|s": {
+      "texture": 3,
+      "reads": 3,
+      "charm": 3,
+      "form": 3
+    },
+    "fire extinguisher|b": {
+      "form": 4,
+      "texture": 3,
+      "reads": 5,
+      "charm": 4
+    },
+    "fire extinguisher|a": {
+      "charm": 4,
+      "form": 4,
+      "texture": 4,
+      "reads": 5
+    },
+    "fire extinguisher|c": {
+      "form": 2,
+      "texture": 4,
+      "reads": 4,
+      "charm": 3
+    },
+    "fire extinguisher|d": {
+      "form": 3,
+      "texture": 4,
+      "reads": 5,
+      "charm": 4
+    },
+    "fire extinguisher|s": {
+      "form": 4,
+      "texture": 4,
+      "reads": 5,
+      "charm": 4
+    },
+    "fire extinguisher|e": {
+      "form": 2,
+      "texture": 3,
+      "reads": 3,
+      "charm": 2
+    },
+    "fire extinguisher|f": {
+      "form": 3,
+      "texture": 4,
+      "reads": 4,
+      "charm": 3
+    },
+    "fire extinguisher|g": {
+      "form": 4,
+      "texture": 2,
+      "reads": 5,
+      "charm": 4
+    },
+    "teddy bear|c": {
+      "charm": 2,
+      "form": 1,
+      "texture": 2,
+      "reads": 1
+    },
+    "teddy bear|g": {
+      "charm": 2,
+      "form": 2,
+      "texture": 2,
+      "reads": 2
+    },
+    "teddy bear|f": {
+      "charm": 3,
+      "form": 2,
+      "texture": 4,
+      "reads": 2
+    },
+    "teddy bear|a": {
+      "charm": 4,
+      "form": 3,
+      "texture": 4,
+      "reads": 4
+    },
+    "teddy bear|s": {
+      "charm": 2,
+      "form": 2,
+      "texture": 2,
+      "reads": 3
+    },
+    "teddy bear|d": {
+      "charm": 3,
+      "form": 1,
+      "texture": 2,
+      "reads": 3
+    },
+    "teddy bear|b": {
+      "charm": 2,
+      "form": 1,
+      "texture": 1,
+      "reads": 2
+    },
+    "teddy bear|e": {
+      "charm": 3,
+      "form": 1,
+      "texture": 1,
+      "reads": 3
+    }
   },
   "revealed": false
 }
