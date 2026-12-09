@@ -1,3 +1,6 @@
+// Where these show is js/catalog.js's: since 2026-12-09 (the owner's ask) each in its object's own category, and
+// the takes that lost to a pick, and the models never picked, in a Review group. Below, how they came, by source.
+//
 // The spec-weight experiment's models, shown as objects of their own (2026-12-07, the owner's ask): for each
 // object the experiment built, a bare-prompt model, a one-shot model (the pack's card) and a built-to-spec
 // model (the probes'), beside the library's own version with its full spec. Read-only, from

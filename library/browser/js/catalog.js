@@ -81,40 +81,61 @@ export const groups = data.groups.map(source => {
   return group;
 });
 
-// The spec-weight experiment's models, when the server shows them (js/experiments.js): a group of their own,
-// a category for each level, so the library's own objects and its data stay as they are.
+// The models made so far, outside the specs (js/experiments.js). Since 2026-12-09 (the owner's ask) there is no
+// Experiments group: every model sits in its object's own category, and only what waits for the owner is set apart.
+// - An object shows the owner's pick: a scout model, the cup's ladder, a pack file or, where it showed nothing
+//   else, the pack's code (pack/trailer-park/). A model that is the one its object shows has no tile of its own,
+//   and nor has a probe's built-to-spec model, since the object shows its probe.
+// - Every other model of an object, from the other tests (bare prompt, one shot, the pack, scout models no pick
+//   ruled on), is a tile just after its object, named for itself and its level: "Couch (scout)".
+// - Review, a group of its own at the end: Duplicates holds the scout takes that lost to a pick (the gum wad's
+//   takes but the fourth), and Not picked yet the scout models that are their object's only model, never picked.
+// The scout's names that the library words differently
+const LIBRARY_NAME = { 'claw hammer': 'hammer', 'work glove': 'glove', 'tv remote': 'remote control', 'table fan': 'desk fan' };
 const experiment = await loadExperiment();
 if (experiment) {
-  const group = { id: 'experiments', name: 'Experiments', categories: [], experiment: true };
-  group.categories = experiment.levels.map(level => {
-    const category = { id: slug(level.name), name: level.name, group, objects: [] };
-    category.objects = level.objects.map(made => {
-      const plainName = `${made.name} (${level.short})`;
-      return {
-        id: slug(plainName), name: capitalize(plainName), plainName, category, group, also: [], started: false,
-        experiment: { ...made, level: level.key, levelName: level.name, short: level.short },
-      };
-    });
-    return category;
-  });
-  groups.push(group);
-  // The owner's picks: a library object with no spec shows its picked scout model (js/experiments.js)
-  for (const own of groups.flatMap(each => each.categories).flatMap(each => each.objects)) {
+  const library = groups.flatMap(each => each.categories).flatMap(each => each.objects);
+  const byName = new Map(library.map(own => [own.plainName.toLowerCase(), own]));
+  const ownOf = name => byName.get(LIBRARY_NAME[name.toLowerCase()] ?? name.toLowerCase());
+  // The owner's picks: a library object with no spec shows its picked model
+  for (const own of library) {
     if (!own.experiment && !own.started && experiment.picked[own.plainName]) own.experiment = experiment.picked[own.plainName];
   }
-  // The pack's code (js/experiments.js, 2026-12-08, the owner's ask): each model on the library object it is for, as
-  // its model where the object shows nothing else, or else as a second tile just after it in the same category
-  const library = groups.filter(each => !each.experiment).flatMap(each => each.categories).flatMap(each => each.objects);
+  // The pack's code (2026-12-08, the owner's ask): each model on the library object it is for, as its model where
+  // the object shows nothing else, or else as a tile just after it
+  const after = new Map();   // the object -> the last tile set after it, so tiles keep their order
+  const besides = (own, plainName, made) => {
+    const tile = { id: slug(plainName), name: capitalize(plainName), plainName, category: own.category, group: own.group, also: [], started: false, experiment: made };
+    const objects = own.category.objects;
+    objects.splice(objects.indexOf(after.get(own) || own) + 1, 0, tile);
+    after.set(own, tile);
+  };
   for (const made of experiment.trailerPark) {
-    const own = library.find(each => each.plainName === made.base);
+    const own = ownOf(made.base);
     if (!own) continue;
-    if (!own.experiment && !own.started) {
-      own.experiment = { ...made, picked: true };
-      continue;
+    if (!own.experiment && !own.started) own.experiment = { ...made, picked: true };
+    else besides(own, `${own.plainName} (${made.short})`, made);
+  }
+  // Every other model, by its object
+  const review = { id: 'review', name: 'Review', categories: [] };
+  const duplicates = { id: 'duplicates', name: 'Duplicates', group: review, objects: [] };
+  const unpicked = { id: 'not_picked_yet', name: 'Not picked yet', group: review, objects: [] };
+  review.categories = [duplicates, unpicked];
+  for (const level of experiment.levels) {
+    for (const each of level.objects) {
+      const made = { ...each, level: level.key, levelName: level.name, short: level.short };
+      const plainName = `${made.name} (${level.short})`;
+      const own = ownOf(made.base ?? made.name);
+      const shown = own?.experiment;
+      if (level.key === 'full' || (shown && shown.level === made.level && shown.name === made.name)) continue;   // the object shows it
+      const into = !own || (!shown && !own.started) ? unpicked : level.key === 'scout' && shown?.level === 'scout' ? duplicates : null;
+      if (into) into.objects.push({ id: slug(plainName), name: capitalize(plainName), plainName, category: into, group: review, also: [], started: false, experiment: made });
+      else besides(own, plainName, made);
     }
-    const plainName = `${own.plainName} (${made.short})`;
-    const beside = { id: slug(plainName), name: capitalize(plainName), plainName, category: own.category, group: own.group, also: [], started: false, experiment: made };
-    own.category.objects.splice(own.category.objects.indexOf(own) + 1, 0, beside);
+  }
+  if (review.categories.some(each => each.objects.length)) {
+    review.categories = review.categories.filter(each => each.objects.length);
+    groups.push(review);
   }
 }
 
