@@ -79,3 +79,35 @@ Each group is every take of its prompt; *per object* is every score of its takes
 - **Joins, for the floating and stuck-on parts.** The bear's legs and the phone's handset show the same fault: parts placed side by side, not joined. A test could add one modelling line to the control (parts meet or overlap where they'd be sewn, welded or moulded together; nothing floats) and see whether the bears and phones improve.
 - **A detail ladder on the rotary phone** (250, 500, 1,000 triangles), to see where it stops looking like parts stuck together and whether 300 is too tight a cap for small objects with curves.
 - Nothing here changes the library or scout until the owner says so.
+
+---
+
+# Round 3: a detail ladder on the rotary phone
+
+The control prompt, word for word, on the rotary phone at three budgets (100 to 300, 300 to 600, 600 to 1,200), three takes each, texture kept at 512 px. The owner looked at all nine blind on 2026-12-09 and gave notes instead of scores, then closed the test: no more phone builds. The triangle counts were hidden, but the owner could tell which models had more.
+
+## What the owner picked, matched to the budgets
+
+The sheet's numbers are its shuffled order, kept in [sheets/ratings-3.json](sheets/ratings-3.json).
+
+| Sheet | Model | Budget | Triangles | Owner's note |
+|---|---|---|---|---|
+| 1 | a3 | 300 | 244 | Too minimal |
+| 2 | 600b | 600 | 536 | Looks least like a phone in the body (its builder said it looks like an iron) |
+| 3 | a (round 1) | 300 | 256 | Among the best bodies |
+| 4 | 600c | 600 | 450 | One of the two best dials |
+| 5 | scout's take | 300 | 265 | **Best body shape**, and one of the two best handsets |
+| 6 | 1200c | 1,200 | 1,084 | The most triangles (the only one with real holes cut in the dial), but not better, maybe worse |
+| 7 | 1200b | 1,200 | 984 | One of the two best handsets, among the best bodies |
+| 8 | 1200a | 1,200 | 1,002 | One of the two best dials |
+| 9 | 600a | 600 | 440 | No note |
+
+## What it says
+
+1. **More triangles didn't make a better phone.** "They all look about the same." The best body is a 300-triangle model (scout's first take); the best handsets are one at 300 and one at 1,200; the most expensive model is no better and maybe worse. Only one at 300 was too plain.
+2. **Extra triangles go into the dial, not the body.** With more budget, builders spent it on the finger wheel (the two best dials are at 600 and 1,200), and the body and handset stayed about as they were. Asked for more, they don't fix the shape that made the phones look like "parts stuck together".
+3. **No builder used the whole 1,200**; they stopped at 984 to 1,084.
+4. **The phone looks like an object that needs its own steer.** What the owner wants (a body and handset that look like one designed piece) depends on where triangles go, and a bare budget doesn't say. That is what a spec's "must show" and shape notes are for, so the lesson for the library is that a character object like this needs more than the bare prompt, not a bigger budget. Maybe an edge case; worth checking on another character object before drawing a rule.
+5. **Hiding the counts didn't hide them**: denser models show their density. A blind test of budgets can't fully be blind.
+
+Closed by the owner, 2026-12-09. No more phone builds.
