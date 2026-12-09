@@ -143,6 +143,7 @@ The counts match the plan above exactly. The rungs are two meshes, cup and lid, 
 
 ```
 README.md        this page
+learnings.md     what it taught, for the spec manager to read: research, not rules
 model.js         the generator: build(rung) for rungs 1 to 4, and the texture set they share
 tools/           the stage, the server and shoot.mjs, copied from scout's so the pictures match
 results/cup.json measurements of today's cup and each rung
