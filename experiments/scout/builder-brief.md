@@ -58,7 +58,7 @@ The mechanics also add, for packaging: `Don't use real brand names or logos; inv
 From the sixth batch on, the line of real facts becomes a block, still after the prompt and before the mechanics. The prompt itself is unchanged.
 
 ```
-Your object is the {object}. It is one of a set of tableware, all built at the same time by other builders,
+Your object is the {object}. It is one of a set of {set}, all built at the same time by other builders,
 and found together, so it should fit the others. The whole set, from experiments/scout/objects.md:
 
 <the sheet's table and "How they fit", copied in>
@@ -79,6 +79,13 @@ Standard answers to what builders usually have to settle:
 - Clear plastic: prefer opaque white, black or pale colours. If it must be clear, use one surface,
   transparent, with depthWrite off.
 - Print and words are invented: no real brand names or logos.
+- Which way it stands (added 2026-12-08, from the drinks on): a bottle, cup or box stands upright on its base,
+  unless the sheet's "as found" lays it down. Something lying down lies along X.
+- The printed size is the box around the model (added 2026-12-08, from the drinks on). For something bent,
+  open, crumpled or lying down, the box is not its length: build the real thing to size, then check the box is
+  what that shape would give.
 ```
 
 The standard answers settle how to build, not what to build: the silhouette, details, damage and variants stay the builder's. Each answer comes from the food batch's notes (open lids over their real size, a pile of flour beside the sack, 14 sides eating the budget, stretched labels, glass) or the cup detail experiment's learnings (12 sides, rings over sides).
+
+From the drinks on (2026-12-08), `{set}` is the batch's name (tableware, drinks), and two answers are added from the tableware's run: which way an object stands, and that the printed size is a box, not a length (the straw's second take lengthened itself to make its box read right).

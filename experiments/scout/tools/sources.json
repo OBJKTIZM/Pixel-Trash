@@ -83,5 +83,14 @@
   "chopsticks":            { "class": "small" },
   "skewer":                { "class": "small" },
   "sauce packet":          { "class": "small" },
-  "drinking straw take 2": { "class": "small" }
+  "drinking straw take 2": { "class": "small" },
+  "water jug":             { "class": "small" },
+  "wine bottle":           { "class": "small" },
+  "liquor bottle":         { "class": "small" },
+  "plastic cup":           { "class": "small" },
+  "foam cup":              { "class": "small" },
+  "juice box":             { "class": "small" },
+  "juice pouch":           { "class": "small" },
+  "drink pack":            { "class": "medium" },
+  "six pack carrier":      { "class": "small" }
 }

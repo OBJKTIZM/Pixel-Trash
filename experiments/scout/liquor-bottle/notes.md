@@ -1,0 +1,9 @@
+I made a 750 ml spirits bottle, found as junk: a hazy clear-glass bottle, rectangular with rounded corners that turn round up the shoulder into a short neck, with a crooked, scuffed brass roll-on cap (tamper band and a dent). Its paper label is half gone: a ragged tear, sticky residue where the rest was, and one curl of paper lifting off. The glass is one transparent surface (depthWrite off) with the label and haze painted into one 512 px atlas that the cap and the curl share. It is 496 triangles in 3 meshes and 3 materials, and the printed size is 95 x 251 x 63 mm (the depth is 60 mm of glass plus the label curl). The print is invented ("Cinder Hill").
+With more time I would add a punt dip in the base and a real glass thickness at the lip, make the glass a little less flat on a dark ground, and add a second variant with the cap missing.
+
+Scout sheet
+- Silhouette: a tall slab-sided bottle with square-ish shoulders pinching quickly to a short thin neck, topped by a wide flat cap; wider and shorter than the wine bottle, with flat sides rather than round ones.
+- Must show: the flat-sided body with rounded corners, the short neck under a ridged cap that is wider than the neck, and the half-torn label (cream paper, red bands) on hazy glass.
+- Damage and variants: haze, scuffs, grime from the base, torn label with residue and a lifted curl, a crooked dented rusty cap. Would add: cap missing (open neck), label fully gone, a round or flask-shaped bottle (200 ml, 1.75 L).
+- Hard parts: seeing through glass at this budget (one transparent surface shows its far wall, and it sorts badly with other transparent things); keeping the rounded rectangle readable at 16 sides; fitting the label, glass and cap in one 512 atlas without stretching the text round the corners.
+- Change: make the rim and base thicker in the geometry, add a punt, and add a second, cap-off model rather than one fixed state.

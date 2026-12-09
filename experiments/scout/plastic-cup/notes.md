@@ -1,0 +1,7 @@
+Plastic cup: an 18 oz party cup, one mesh, 264 triangles, one 512 px texture, one MeshStandardMaterial. It is 96 by 120 by 95 mm. Faded red outside, creamy white inside. A 12-sided wall in three tapered bands with two outward ledges, a thin rim, a floor and a flat base. As found: squashed out of round (longer along X, worse toward the rim), one dent on a back-left facet, and the rim split at the front with a crack running down the top band, the two edges stepped apart so the white inside shows through. The texture is sun-faded streaks, half-worn pale dots, scuffs, grime and a dried tide line inside. With more time I would add a second faded colour variant, roll the rim, and make the walls thinner at the edges.
+
+- Silhouette: a tall tapered tub, wide mouth and narrow foot, with two stepped ridges on the side and a thin lip at the top.
+- Must show: the two ledges that step the wall out; the white inside against the coloured outside; the split in the rim.
+- Damage and variants: split rim, squash out of round, one dent, faded colour, scuffs and grime. Would add other colours and a cup with a bitten or missing rim chunk.
+- Hard parts: three bands and two ledges ate most of the budget, so the sides stay at 12; the split is just two displaced seam columns, which needed the inner wall cut in two so it would not poke through the outside.
+- Change: a rolled rim and a visible thin wall edge, softer step ledges, a second colour and a crushed variant, a printed pattern that follows the strip properly.

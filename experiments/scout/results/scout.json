@@ -2325,5 +2325,255 @@
       55
     ],
     "errors": []
+  },
+  "plastic cup": {
+    "level": "bare",
+    "object": "plastic cup",
+    "from": "plastic-cup/model.js",
+    "class": "small",
+    "triangles": 264,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      96,
+      120,
+      95
+    ],
+    "errors": []
+  },
+  "water jug": {
+    "level": "bare",
+    "object": "water jug",
+    "from": "water-jug/model.js",
+    "class": "small",
+    "triangles": 260,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      161,
+      271,
+      161
+    ],
+    "errors": []
+  },
+  "foam cup": {
+    "level": "bare",
+    "object": "foam cup",
+    "from": "foam-cup/model.js",
+    "class": "small",
+    "triangles": 280,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      90,
+      104,
+      86
+    ],
+    "errors": []
+  },
+  "wine bottle": {
+    "level": "bare",
+    "object": "wine bottle",
+    "from": "wine-bottle/model.js",
+    "class": "small",
+    "triangles": 432,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      75,
+      300,
+      75
+    ],
+    "errors": []
+  },
+  "six pack carrier": {
+    "level": "bare",
+    "object": "six pack carrier",
+    "from": "six-pack-carrier/model.js",
+    "class": "small",
+    "triangles": 176,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      197,
+      225,
+      137
+    ],
+    "errors": []
+  },
+  "liquor bottle": {
+    "level": "bare",
+    "object": "liquor bottle",
+    "from": "liquor-bottle/model.js",
+    "class": "small",
+    "triangles": 496,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      95,
+      251,
+      63
+    ],
+    "errors": []
+  },
+  "juice pouch": {
+    "level": "bare",
+    "object": "juice pouch",
+    "from": "juice-pouch/model.js",
+    "class": "small",
+    "triangles": 236,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      160,
+      48,
+      111
+    ],
+    "errors": []
+  },
+  "drink pack": {
+    "level": "bare",
+    "object": "drink pack",
+    "from": "drink-pack/model.js",
+    "class": "medium",
+    "triangles": 1348,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      272,
+      206,
+      401
+    ],
+    "errors": []
+  },
+  "juice box": {
+    "level": "bare",
+    "object": "juice box",
+    "from": "juice-box/model.js",
+    "class": "small",
+    "triangles": 208,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      66,
+      115,
+      44
+    ],
+    "errors": []
   }
 }

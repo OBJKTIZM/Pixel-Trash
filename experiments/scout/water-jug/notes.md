@@ -1,0 +1,7 @@
+I made a one-gallon water jug: a rounded-square body (12 sides, 150 mm across), sloping shoulders into a small neck, a faded blue 8-sided screw cap on, and a hollow loop handle at the back-right corner. The plastic is milky, yellowed and dirty toward the foot, with grip ribs and a faded invented "PURE SPRING 1 GALLON" label with a scrape. The front wall is pushed in. 260 triangles, one 512 px texture, one material. Box 161 x 271 x 161 mm (the handle widens it past the 150 mm body). With more time I would make the dent read better, round the handle and let the plastic show some translucency.
+
+- Silhouette: A tall squared block with sloped shoulders, one tiny neck and cap dead centre, and a loop handle sticking out at one top corner.
+- Must show: The loop handle with daylight through it, the small cap on the narrow neck, and the dent in the front wall.
+- Damage and variants: Given: cloudy yellowed plastic, dirt at the foot, peeled label, front wall pushed in, cap on. Would add: cap gone (open neck), a collapsed jug, a crushed jug with split seam, a clear-blue or green-tinted version.
+- Hard parts: The dent needed enough depth to read through flat lighting and a mostly pale texture; 12 sides leave the corners chamfered; the handle took 40 triangles for a real hole yet stays angular; the print was stretched until the texture's u followed arc length.
+- Change: Add a dent crease as a normal-like shading cue, a round-section handle with a thin web to the shoulder, a visible molded cap skirt, a slightly translucent material, and an open-neck variant.

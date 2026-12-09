@@ -186,3 +186,56 @@ Revision takes, as for the litter and food, with the group sheet and standard an
 | drinking straw take 2 | "Looks too much like a candy cane. Just do a faded lavender straw, put more of an angle in the bend, a little more detail on the crinkled curve design that straws have, and make it a little bit of a fatter straw." | A bendy straw is about 200 mm long. This one is a fatter straw, 8 mm across, plain one-colour plastic faded to a pale, dusty lavender. Its bend is a corrugated section 40 mm from one end, about 18 mm long, of 10 to 12 fine accordion ribs; bent, it turns the short end 70 to 90 degrees, the ribs squashed together on the inside of the bend and pulled apart on the outside. |
 
 The straw's second take turned 80 degrees and lost its stripes. It is 215 mm along its length, not 200: the builder lengthened it so the printed size, which is the box around it, would read near 200. A standard answer that says "check the printed size" should say that a bent or open object's box is not its length.
+
+## Seventh batch: drinks (nine, 2026-12-08 at the owner's ask)
+
+The library's Drinks category (`library/docs/objects.md`, Packaging), less what has a model already: the drink can, beer bottle and milk carton have specs, the plastic drink bottle was scouted in the first half, and the paper cup is the cup detail experiment's (its lid too, left to the library with the tableware). That leaves nine. The same question as the litter, food and tableware: are bare models good enough to be the objects themselves?
+
+Built as the tableware was: each builder gets **the whole sheet below** and the **standard answers** (see [builder-brief.md](builder-brief.md)), with two answers added from the tableware's run. The pieces that hold other drinks (the drink pack, the six pack carrier) are given the sizes of what they hold, so nothing has to wait on another builder. Glass bottles get 1.75 times their class's triangles, as the jars did.
+
+Sizes are rough real ones, not researched to the millimetre.
+
+### The sheet
+
+| Object | Class | Triangles | Texture | Build to | Real range | As found |
+|---|---|---|---|---|---|---|
+| water jug | small | 100 to 300 | 512 | A one-gallon jug, 150 by 150 mm, 270 mm tall to the cap's top, a hollow handle at one back corner | 1 gallon (3.8 L); 250 to 290 mm tall | Thin milky translucent plastic gone cloudy and yellowed, a wall pushed in, the small screw cap on or gone |
+| wine bottle | small | 100 to 525 | 512 | A 750 ml bottle, 75 mm across, 300 mm tall, round shoulders, a punt (a dent) in the base | 72 to 85 mm across; 280 to 320 mm tall | Dark green glass, empty, the paper label peeling, the foil capsule torn and the cork gone |
+| liquor bottle | small | 100 to 525 | 512 | A 750 ml spirits bottle, rectangular with rounded corners, 95 by 60 mm, 250 mm tall, a short neck and a screw cap | From a 200 ml flask (150 mm) to a 1.75 L bottle (310 mm); round or flat-sided | Clear glass gone hazy, empty, the label half gone, the cap on or missing |
+| plastic cup | small | 100 to 300 | 512 | An 18 oz party cup, 95 mm across the rim, 60 mm at the base, 120 mm tall, with stepped rings round its side | 9 to 18 oz; 90 to 100 mm across the rim | Coloured outside, white inside, thin; faded, squashed out of round, the rim split |
+| foam cup | small | 100 to 300 | 512 | A 12 oz foam cup, 90 mm across the rim, 57 mm at the base, 105 mm tall, a rolled bead rim | 8 to 20 oz; 75 to 100 mm across the rim | White polystyrene foam, 2 mm thick, pebbled; stained inside, the rim bitten or crumbled |
+| juice box | small | 100 to 300 | 512 | A 200 ml carton, 64 by 40 by 105 mm, a foil-sealed straw hole on top, a short straw in its wrapper glued to the back | 125 to 250 ml; 85 to 125 mm tall | Printed coated board with fruit art; squeezed, its straw pushed through the hole and bent |
+| juice pouch | small | 100 to 300 | 512 | A 6 oz flat pouch, 105 mm wide, 160 mm tall, a folded gusset in the base, a straw hole near the top | 4 to 10 oz; 140 to 190 mm tall | Shiny printed foil film, empty, lying flat and crumpled, its straw poked through |
+| drink pack | medium | 300 to 1,500 | 1024 | A case of 24 half-litre water bottles, four by six, in a cardboard tray under shrink film: 260 by 390 by 205 mm | 12 to 35 bottles; cans or bottles | The film torn open, some bottles gone, the rest still standing in rows |
+| six pack carrier | small | 100 to 300 | 512 | A paperboard basket for six 12 oz bottles, 190 by 130 mm, its walls 150 mm tall, a centre handle rising to 225 mm with a hand hole | For bottles or cans; 180 to 200 mm long | Printed paperboard, empty, damp-stained and sagging, a corner torn |
+
+### How they fit
+
+What the library has already, for scale: the **drink can** is 66 mm across and 122 mm tall, the **beer bottle** 61 mm across and 229 mm tall, the **plastic drink bottle** (500 ml) 64 mm across and 202 mm tall, the **milk carton** (half gallon) 95 mm square and about 240 mm tall, and the **paper cup** 89 mm across the rim, 58 at the base, 110 mm tall (12 oz).
+
+- **Bottles by height.** The wine bottle is the tallest, just over the water jug, then the liquor bottle, the beer bottle and the plastic drink bottle.
+- **Cups by rim.** The plastic cup's rim is a little wider than the paper cup's, the foam cup's about the same; the foam cup is a little shorter than the paper cup.
+- **The drink pack** holds plastic drink bottles: 24 of them, each 64 by 202 mm, in four rows of six. Its tray is just over 20 mm deep.
+- **The six pack carrier** holds beer bottles: six cells, two rows of three, each just over 61 mm across. A beer bottle in it stands about 80 mm above its walls.
+- **The small ones.** The juice box is about the drink can's width, a little shorter. The juice pouch, flat, is about the size of a hand.
+
+### What the first run showed (2026-12-08)
+
+All nine were built at once, each by a fresh builder, in 2 to 6 minutes. All are inside their budgets and within a tenth of their "Build to" size, with nothing on the ground beside them. The lineup (`node experiments/scout/tools/lineup.mjs drinks "plastic drink bottle" "wine bottle" ...`) shows the bottles in the sheet's height order, the cups beside a drink can, and the pack and carrier at true scale.
+
+| Object | Triangles | Materials | Size (mm) | Against the sheet |
+|---|---|---|---|---|
+| water jug | 260 | 1 | 161 x 271 x 161 | The handle adds 11 mm to the width |
+| wine bottle | 432 | 1 | 75 x 300 x 75 | Exact |
+| liquor bottle | 496 | 3 | 95 x 251 x 63 | A label curl stands 3 mm off the glass |
+| plastic cup | 264 | 1 | 96 x 120 x 95 | Exact, squashed a little out of round |
+| foam cup | 280 | 1 | 90 x 104 x 86 | Exact; 14 sides, not 12 |
+| juice box | 208 | 3 | 66 x 115 x 44 | The bent straw adds 10 mm on top; the carton is 102 |
+| juice pouch | 236 | 2 | 160 x 48 x 111 | Lies flat along X, as the new answer says; the straw stands 48 mm up |
+| drink pack | 1,348 | 3 | 272 x 206 x 401 | 4 percent over; 17 bottles left, 7 gone |
+| six pack carrier | 176 | 1 | 197 x 225 x 137 | The walls bow and lean; its cells fit the beer bottle |
+
+What the sheet didn't settle:
+- **See-through print shows mirrored.** The drink pack's film is printed and transparent, so its far side's words read backwards through the bottles. Printed clear film may need its print on the near side only, or opaque.
+- **The new answers held.** The pouch lay along X, and three builders whose box differed from the sheet (the jug's handle, the box's straw, the bottle's label curl) said why, rather than resizing the object to make the box match.
+- **Not every answer was taken.** The foam cup used 14 sides; the liquor bottle 16 for its rounded corners. The liquor bottle and juice box split into three materials, where most use one.

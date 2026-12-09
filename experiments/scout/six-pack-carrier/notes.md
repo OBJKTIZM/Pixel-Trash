@@ -1,0 +1,8 @@
+I made a printed paperboard basket for six 12 oz bottles in two rows of three, with 62 mm cells, 150 mm walls and a centre divider that rises into a 225 mm handle with a stadium-shaped hand hole. It is found as junk: cream-and-red print (an invented "Old Kestrel Pale Lager") gone brown with damp stains and tide lines, the long walls bowed and leaning, the handle tipped over, and the front-right corner torn away in a jagged bite through both the long wall and the end wall. Each board is a pair of faces 0.8 mm apart, printed outside and plain kraft inside, with the hand hole's edge given thickness. It is 176 triangles, one 512 px texture, one MeshStandardMaterial, and 197 x 225 x 137 mm as printed (the sheet's 190 x 130 x 225; the extra is the lean and bow).
+
+Scout sheet
+- Silhouette: a low open box with a tall central handle sticking up, a stadium hole through it, and two short dividers showing between the walls, all in printed card.
+- Must show: the hand hole in the raised handle; the dividers making cells; the torn, jagged corner.
+- Damage and variants: damp stains, bowed and leaning walls, a drooping handle, one torn corner. Variants to add: a plain kraft carrier, a can carrier with shorter walls, a wet collapsed one, a version with the handle torn off.
+- Hard parts: giving the two faces of each board different looks within 300 triangles (done by pairing faces 0.8 mm apart); keeping print the right proportion on every panel; a torn edge that reads as torn rather than as a modelled notch.
+- Change: give the torn edges real, pale fibre thickness and a hanging flap, add a crease or fold line at the walls' bottom edge, vary the stains per panel, and add a bent-open variant.
