@@ -8,12 +8,12 @@ On 2026-12-02 the groups were regrouped into 20 (see Decisions in catalog.md). T
 
 Each object appears once, in one group. Tags and search cover everywhere else it might belong.
 
-From 2026-12-04 the list grows from [places.md](places.md), and candidates are ranked by [scoring.md](scoring.md) (proposed). The first 306 came from the trailer park's zones and rooms, 55 more from Grok's gas station service bay and junkyard research, and 14 trash-type ones from the rest of Grok's places (types 1 to 5 in [catalog.md](catalog.md)); [candidates.md](../research/places/candidates.md) has their scores and the objects still on hold.
+From 2026-12-04 the list grows from [places.md](places.md), and candidates are ranked by [scoring.md](scoring.md) (proposed). On 2026-12-08 five came from the owner's Trailer Park Simulator models, which had none to show on: milk jug, dog food bag, fish bones, rotten fruit and paper ball. The first 306 came from the trailer park's zones and rooms, 55 more from Grok's gas station service bay and junkyard research, and 14 trash-type ones from the rest of Grok's places (types 1 to 5 in [catalog.md](catalog.md)); [candidates.md](../research/places/candidates.md) has their scores and the objects still on hold.
 
 ## 1. Packaging
 
-- **Drinks:** drink can, plastic drink bottle, water jug, beer bottle, wine bottle, liquor bottle, paper cup, plastic cup, foam cup, juice box, juice pouch, milk carton, drink pack, six pack carrier
-- **Food:** chip bag, candy wrapper, pizza box, egg carton, food can, sardine tin, cereal box, jam jar, yogurt cup, takeout carton, burger clamshell, squeeze bottle, ice cream tub, bread bag, flour sack, instant noodle cup, mason jar, spice jar, bakery box, meat tray
+- **Drinks:** drink can, plastic drink bottle, water jug, beer bottle, wine bottle, liquor bottle, paper cup, plastic cup, foam cup, juice box, juice pouch, milk carton, drink pack, six pack carrier, milk jug
+- **Food:** chip bag, candy wrapper, pizza box, egg carton, food can, sardine tin, cereal box, jam jar, yogurt cup, takeout carton, burger clamshell, squeeze bottle, ice cream tub, bread bag, flour sack, instant noodle cup, mason jar, spice jar, bakery box, meat tray, dog food bag
 - **Tableware:** paper plate, foam plate, plastic fork, plastic knife, plastic spoon, drinking straw, cup lid, stir stick, food tray, paper napkin, chopsticks, skewer, sauce packet
 - **Products:** aerosol can, spray bottle, detergent jug, dish soap bottle, shampoo bottle, lotion pump bottle, toothpaste tube, deodorant stick, pill bottle, blister pack, tissue box, makeup compact, soap box, cosmetic jar, detergent box, mascara tube, medicine bottle, nail polish bottle, perfume bottle, scouring powder can, toilet bowl cleaner bottle, wipes tub, diaper package
 - **Bags & wraps:** plastic shopping bag, paper shopping bag, produce bag, resealable bag, plastic wrap roll, foil ball, foil tray, paper lunch bag, mesh fruit bag, six-pack ring, shrink wrap, ice bag, vacuum storage bag
@@ -28,7 +28,7 @@ From 2026-12-04 the list grows from [places.md](places.md), and candidates are r
 
 ## 3. Organic
 
-- **Scraps:** apple core, banana peel, pizza slice, bread loaf, chicken bone, corn cob, eggshell, orange peel, watermelon rind, french fries, hamburger, coffee grounds, potato
+- **Scraps:** apple core, banana peel, pizza slice, bread loaf, chicken bone, corn cob, eggshell, orange peel, watermelon rind, french fries, hamburger, coffee grounds, potato, fish bones, rotten fruit
 - **Yard waste:** grass clippings pile, dead leaves, dead houseplant, cut branch, tree stump, shrub, pinecone, weed clump, holiday tree, pumpkin, cut flower bouquet, vine tangle, tumbleweed
 - **Carcasses:** dead rat, dead mouse, dead pigeon, dead seagull, dead fish, dead frog, dead snake, flattened roadkill, deer carcass, cattle carcass, dried hide, animal pelt, dead raccoon, dead cockroach, dead armadillo, dead dog
 - **Bones:** animal skull, long bone, rib cage, antler, horn, feather, seashell, fish skeleton, bird nest, wasp nest, turtle shell, snake skin, rodent nest, cobweb, animal skeleton
@@ -162,7 +162,7 @@ From 2026-12-04 the list grows from [places.md](places.md), and candidates are r
 
 ## 19. Scrap
 
-- **Litter:** bottle cap, can pull-tab, gum wad, cork, rubber band, paper clip, twist tie, ice pop stick, toothpick, earplug, bread clip, sunflower shells, dryer sheet, lint clump, can lid, jar lid
+- **Litter:** bottle cap, can pull-tab, gum wad, cork, rubber band, paper clip, twist tie, ice pop stick, toothpick, earplug, bread clip, sunflower shells, dryer sheet, lint clump, can lid, jar lid, paper ball
 - **Fragments:** glass shard, ceramic shard, plastic fragment, wood splinter, metal fragment, mirror shard, foam chunk, rubber scrap, cloth rag, torn cardboard piece, paper scrap, cracked tile piece
 - **Scrap metal:** rebar, copper wire bundle, scrap pipe, cable spool, metal shavings, crushed metal cube, sheet scrap, cast iron piece, aluminum ingot, stripped wire tangle, steel cable, spring
 - **Wreckage:** twisted frame, twisted girder, crumpled sheet metal, burst tank, mangled railing, torn ductwork, bent scaffold pipe, bent rail section, fuselage section, aircraft wing piece, helicopter rotor blade, ship hull plate
