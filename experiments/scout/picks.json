@@ -1,5 +1,5 @@
 {
-  "about": "The owner's picks: the scout model each object of the library's Litter (2026-12-07), Food, Tableware, Drinks and Products (2026-12-08) and Small appliances (2026-12-09) categories shows in the browser, by the object's name in library/docs/objects.md. Takes the owner hasn't commented on are the latest.",
+  "about": "The owner's picks: the scout model each object of the library's Litter (2026-12-07), Food, Tableware, Drinks and Products (2026-12-08) and Small appliances and Cleaners (2026-12-09) categories shows in the browser, by the object's name in library/docs/objects.md. Takes the owner hasn't commented on are the latest.",
   "picks": {
     "can pull-tab": "can pull-tab",
     "gum wad": "gum wad take 4",
@@ -92,6 +92,19 @@
     "popcorn maker": "popcorn maker",
     "can opener": "can opener",
     "hot plate": "hot plate",
-    "air fryer": "air fryer"
+    "air fryer": "air fryer",
+    "upright vacuum": "upright vacuum",
+    "canister vacuum": "canister vacuum",
+    "handheld vacuum": "handheld vacuum",
+    "wet-dry vacuum": "wet-dry vacuum",
+    "carpet cleaner": "carpet cleaner",
+    "floor polisher": "floor polisher",
+    "clothes iron": "clothes iron",
+    "garment steamer": "garment steamer",
+    "robot vacuum": "robot vacuum",
+    "pressure washer": "pressure washer",
+    "carpet sweeper": "carpet sweeper",
+    "vacuum attachment": "vacuum attachment",
+    "vacuum bag": "vacuum bag"
   }
 }

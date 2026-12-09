@@ -521,3 +521,5 @@ What the sheet didn't settle:
 - **The clothes iron's state and size disagree.** The sheet said "standing on its heel" but gave the lying-down size (260 long, 140 tall); the builder laid it flat to match the size. My fault.
 - **The wet-dry vacuum's open latch** swings out as a long orange flap, widening the box from 400 to 568 mm.
 - **One builder still trimmed to the box:** the upright vacuum dropped its cord hooks and switch plate to keep 300 mm deep, though the cord is outside the size.
+
+**The owner's look (2026-12-09):** accepted as they are, no second takes. All thirteen are picked (picks.json).
