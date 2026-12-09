@@ -632,7 +632,7 @@ a {
   padding: 2px 0;
   cursor: pointer;
   text-align: left;
-  font: 500 18px/1.2 Inter, sans-serif;
+  font: 200 18px/1.2 var(--head);   /* thin, like the search and the gallery's headings (the owner's ask, 2026-12-08) */
   color: var(--mute);
   transition: color .2s;
 }
