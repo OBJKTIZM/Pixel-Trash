@@ -70,5 +70,18 @@
   "meat tray":             { "class": "small" },
   "egg carton take 2":     { "class": "small" },
   "flour sack take 2":     { "class": "small" },
-  "mason jar take 2":      { "class": "small" }
+  "mason jar take 2":      { "class": "small" },
+  "paper plate":           { "class": "small" },
+  "foam plate":            { "class": "small" },
+  "plastic fork":          { "class": "small" },
+  "plastic knife":         { "class": "small" },
+  "plastic spoon":         { "class": "small" },
+  "drinking straw":        { "class": "small" },
+  "stir stick":            { "class": "small" },
+  "food tray":             { "class": "small" },
+  "paper napkin":          { "class": "small" },
+  "chopsticks":            { "class": "small" },
+  "skewer":                { "class": "small" },
+  "sauce packet":          { "class": "small" },
+  "drinking straw take 2": { "class": "small" }
 }

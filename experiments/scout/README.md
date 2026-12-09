@@ -16,7 +16,7 @@ In spec-weight the owner rated the 16 bare-prompt models "an A in most cases", a
 - **Third batch** (2026-12-07, the owner's ask: smaller, bucket-sized objects, no more mattresses or bicycles): twelve more objects, picked for different kinds of shape (a spun cone, a soft bear, boxy cans and radios, thin fan wire, an organic gas mask). See [objects.md](objects.md).
 - **Fourth batch, litter** (2026-12-07, the owner's ask): the sixteen unbuilt items of the library's Litter group, to see whether bare models are good enough to be the litter itself, with no spec. Same prompt and brief. See [objects.md](objects.md).
 - **Fifth batch, food packaging** (2026-12-08, the owner's ask): eighteen objects of the library's Food category, each builder also given a line of real facts (a rough size), since most of the litter's fixes were wrong sizes. See [objects.md](objects.md).
-- **Sixth batch, tableware** (drafted 2026-12-08 at the owner's ask, not run yet): the library's Tableware category less the cup lid, twelve objects. Tableware is a set found together, so every builder gets the whole group's sheet of sizes and how the pieces fit, and standard answers to what the food builders each settled alone. See [objects.md](objects.md) and [builder-brief.md](builder-brief.md).
+- **Sixth batch, tableware** (2026-12-08, the owner's ask): the library's Tableware category less the cup lid, twelve objects. Tableware is a set found together, so every builder gets the whole group's sheet of sizes and how the pieces fit, and standard answers to what the food builders each settled alone. See [objects.md](objects.md) and [builder-brief.md](builder-brief.md).
 - Every try is kept. Nobody fixes a model afterward.
 
 ## When to go further

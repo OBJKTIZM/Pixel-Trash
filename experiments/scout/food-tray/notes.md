@@ -1,0 +1,10 @@
+I made a white foam school-lunch tray, 265 x 215 mm and 25 mm deep, with five sections: one large and one medium along the back, three small in a row at the front (the small ones are about 78 x 95 mm at the top, so a sauce packet lies easily in one). It is one mesh of 282 triangles with one 512 px texture on one MeshStandardMaterial. The tray is flat shaded, with a short vertical lip around the rim, a sloped skirt and a flat underside. The texture has a pebbled foam grain, yellowing, gravy, ketchup, a green smear and grease, scuffs, dark creases at the section floors and a crack running in from the bitten corner. The geometry is damaged: the back right corner is bitten away in a jagged edge, and the front left rim is bent down by about 3 mm.
+
+With more time I would give the broken corner real foam thickness so the bite reads as a break and not a ragged outline, and make the bent rim stronger. I would also add a pressed pattern in the section floors and some wall variety (a cracked divider, a flexed floor) if the budget allows.
+
+Scout sheet
+- Silhouette: a flat rectangle with rounded corners and a low wall, split into five unequal open sections by thin ridges, large and medium at the back, three small at the front.
+- Must show: the five distinct sections with divider ridges at rim height; the 2 mm foam wall and lip around the edge; the off-white foam with stains in the sections.
+- Damage and variants: given a bitten and cracked back right corner, a bent front left rim, and food stains (gravy, ketchup, green, grease). Variants I would add: a clean grey moulded-pulp tray, a three-section tray, a tray with a snapped divider, one split across a section.
+- Hard parts: five sections eat the budget (each is 22 triangles); the outline needed 3 points per rounded corner to look soft; keeping stained foam from looking like paint on the walls, which share one plain pebbled strip of the texture.
+- Change: real edge thickness at the break, a texture that looks more like pressed foam (a bump or normal map would do it but is outside the one-texture rule), and a bolder bend so the tray does not read as a perfect new shape.

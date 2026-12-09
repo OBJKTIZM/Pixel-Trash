@@ -53,7 +53,7 @@ From the fifth batch on, the brief adds one line after the prompt, before the me
 
 The mechanics also add, for packaging: `Don't use real brand names or logos; invent any printing.` (This repo may become public.)
 
-## A group sheet and standard answers (drafted 2026-12-08 for the tableware, not run yet)
+## A group sheet and standard answers (2026-12-08, from the tableware on)
 
 From the sixth batch on, the line of real facts becomes a block, still after the prompt and before the mechanics. The prompt itself is unchanged.
 

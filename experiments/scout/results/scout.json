@@ -1974,5 +1974,356 @@
       192
     ],
     "errors": []
+  },
+  "stir stick": {
+    "level": "bare",
+    "object": "stir stick",
+    "from": "stir-stick/model.js",
+    "class": "small",
+    "triangles": 236,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          128
+        ]
+      }
+    ],
+    "sizeMm": [
+      139,
+      2,
+      6
+    ],
+    "errors": []
+  },
+  "paper plate": {
+    "level": "bare",
+    "object": "paper plate",
+    "from": "paper-plate/model.js",
+    "class": "small",
+    "triangles": 220,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      231,
+      19,
+      230
+    ],
+    "errors": []
+  },
+  "skewer": {
+    "level": "bare",
+    "object": "skewer",
+    "from": "skewer/model.js",
+    "class": "small",
+    "triangles": 208,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          128
+        ]
+      }
+    ],
+    "sizeMm": [
+      250,
+      7,
+      5
+    ],
+    "errors": []
+  },
+  "paper napkin": {
+    "level": "bare",
+    "object": "paper napkin",
+    "from": "paper-napkin/model.js",
+    "class": "small",
+    "triangles": 224,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      168,
+      22,
+      164
+    ],
+    "errors": []
+  },
+  "drinking straw": {
+    "level": "bare",
+    "object": "drinking straw",
+    "from": "drinking-straw/model.js",
+    "class": "small",
+    "triangles": 260,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      193,
+      7,
+      35
+    ],
+    "errors": []
+  },
+  "chopsticks": {
+    "level": "bare",
+    "object": "chopsticks",
+    "from": "chopsticks/model.js",
+    "class": "small",
+    "triangles": 224,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      210,
+      6,
+      24
+    ],
+    "errors": []
+  },
+  "plastic fork": {
+    "level": "bare",
+    "object": "plastic fork",
+    "from": "plastic-fork/model.js",
+    "class": "small",
+    "triangles": 224,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          128
+        ]
+      }
+    ],
+    "sizeMm": [
+      25,
+      5,
+      165
+    ],
+    "errors": []
+  },
+  "sauce packet": {
+    "level": "bare",
+    "object": "sauce packet",
+    "from": "sauce-packet/model.js",
+    "class": "small",
+    "triangles": 240,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      66,
+      5,
+      47
+    ],
+    "errors": []
+  },
+  "food tray": {
+    "level": "bare",
+    "object": "food tray",
+    "from": "food-tray/model.js",
+    "class": "small",
+    "triangles": 282,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      265,
+      25,
+      215
+    ],
+    "errors": []
+  },
+  "plastic spoon": {
+    "level": "bare",
+    "object": "plastic spoon",
+    "from": "plastic-spoon/model.js",
+    "class": "small",
+    "triangles": 276,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          128
+        ]
+      }
+    ],
+    "sizeMm": [
+      155,
+      7,
+      27
+    ],
+    "errors": []
+  },
+  "plastic knife": {
+    "level": "bare",
+    "object": "plastic knife",
+    "from": "plastic-knife/model.js",
+    "class": "small",
+    "triangles": 272,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          128
+        ]
+      }
+    ],
+    "sizeMm": [
+      175,
+      7,
+      18
+    ],
+    "errors": []
+  },
+  "foam plate": {
+    "level": "bare",
+    "object": "foam plate",
+    "from": "foam-plate/model.js",
+    "class": "small",
+    "triangles": 246,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      256,
+      22,
+      255
+    ],
+    "errors": []
+  },
+  "drinking straw take 2": {
+    "level": "bare",
+    "object": "drinking straw take 2",
+    "from": "drinking-straw-take-2/model.js",
+    "class": "small",
+    "triangles": 292,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      181,
+      8,
+      55
+    ],
+    "errors": []
   }
 }

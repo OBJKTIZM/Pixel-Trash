@@ -135,7 +135,7 @@ Revision takes, as for the litter: each builder starts from its first take, the 
 | mason jar take 2 | Doesn't look very good; the cap is a bit off centre, and the glass shows through it; mason jars don't usually have labels |
 
 
-## Sixth batch: tableware (drafted 2026-12-08 at the owner's ask, not run yet)
+## Sixth batch: tableware (twelve, 2026-12-08 at the owner's ask)
 
 The library's Tableware category (`library/docs/objects.md`, Packaging), less the **cup lid**: the cup detail experiment has built one already, to fit its paper cup. That leaves twelve. The same question as the litter and food: are bare models good enough to be the objects themselves?
 
@@ -167,3 +167,22 @@ Sizes are rough real ones, given as one number to build to and the range real on
 - **With the paper cup.** The library's paper cup is 89 mm across at the rim, 110 or 133 mm tall. The straw stands about 70 mm above the 16 oz cup. The stir stick is just taller than the 12 oz cup.
 - **Sticks.** The skewer is the longest thing in the set, then the chopsticks, then the cutlery. The stir stick and a chopstick are the same pale wood.
 - **The packet** fits easily in one of the food tray's small sections, and two or three fit in a plate's flat middle.
+
+### What the first run showed (2026-12-08)
+
+All twelve were built at once, each by a fresh builder, in 1 to 4 minutes, at 208 to 282 triangles. Every one landed within a tenth of its "Build to" size on the first try, with nothing on the ground beside it. The lineup (`node experiments/scout/tools/lineup.mjs tableware ...`) shows the set at one scale: the cutlery fits across the plates, the packet fits a tray section, and the sticks run longest to shortest as the sheet asks.
+
+What the sheet didn't settle:
+- **Builders can't see each other.** The fork's builder wrote down its handle's sizes for the knife and spoon, but they were building at the same time. The fork and knife put the rib on top, the spoon underneath. A set that must match may need its first piece built before the rest, which then read it.
+- **Which way long things lie.** The fork lies along Z, the other sticks along X. A standard answer could say.
+- **Not every answer was taken.** The foam plate used 24 sides, the paper plate 32 (for its pleats).
+
+### Tableware, second takes (2026-12-08, the owner's notes)
+
+Revision takes, as for the litter and food, with the group sheet and standard answers as before.
+
+| Object | The owner's note | Real facts given |
+|---|---|---|
+| drinking straw take 2 | "Looks too much like a candy cane. Just do a faded lavender straw, put more of an angle in the bend, a little more detail on the crinkled curve design that straws have, and make it a little bit of a fatter straw." | A bendy straw is about 200 mm long. This one is a fatter straw, 8 mm across, plain one-colour plastic faded to a pale, dusty lavender. Its bend is a corrugated section 40 mm from one end, about 18 mm long, of 10 to 12 fine accordion ribs; bent, it turns the short end 70 to 90 degrees, the ribs squashed together on the inside of the bend and pulled apart on the outside. |
+
+The straw's second take turned 80 degrees and lost its stripes. It is 215 mm along its length, not 200: the builder lengthened it so the printed size, which is the box around it, would read near 200. A standard answer that says "check the printed size" should say that a bent or open object's box is not its length.

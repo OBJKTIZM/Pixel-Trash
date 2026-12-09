@@ -1,0 +1,8 @@
+I made a red sauce packet lying flat, print up: 66 x 47 x 5 mm, 240 triangles, one 512 px texture (print on the top half, silver foil for the back below it). It is one surface, 13 rows across and a few columns along, with a top and a bottom layer. The sealed end at one side is a zigzag crimp; the other end is torn, with a ragged pale edge, the top layer lifted and curled over a shorter bottom layer. The body is squeezed to a thin low bulge with a few wrinkles and a slight bend. The print is red with a yellow band, an invented "PENNYWELL / RED SAUCE" and a tomato; it has scuffs, white crease lines, grime and a dried sauce smear near the mouth. With more time I would give it a darker, more open mouth, and a second variant set (mustard, mayo).
+
+Scout sheet
+- Silhouette: a small flat rectangle with a zigzag crimped end and a ragged torn end, red with a yellow band.
+- Must show: the crimped end, the ragged torn mouth with the lifted top layer, and the red and yellow print.
+- Damage and variants: torn open, squeezed flat, wrinkled, scuffed, with dried sauce at the mouth. Variants would be ketchup red (made), mustard yellow, white mayo or ranch, hot-sauce red-black, and a full unopened packet (a plump pillow).
+- Hard parts: the crimp and the ragged tear within 240 triangles (done by zigzagging the outer edge of the mesh and fanning triangles into it), keeping the print readable where the torn end warps it, and a thin torn mouth that reads from far away.
+- Change: a darker open mouth with the inside of the film showing, a folded corner or a twist, a separate texture region for the film's inner side, and a roughness difference between the foil back and the printed front.
