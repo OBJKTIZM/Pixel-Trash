@@ -658,9 +658,21 @@ body.panel-moving {
   -webkit-user-select: none !important;
 }
 
-/* On a phone, either way up (the owner, 2026-12-08): no sizes, outline or all versions on the picture */
-.peek :is([data-sizes], [data-outline], [data-all]) {
+/* On a phone, either way up (the owner, 2026-12-08): no sizes, outline or all versions on the picture. That
+   leaves turning by itself alone of the gear's tools, so it shows as itself, with no gear to open */
+.peek :is([data-sizes], [data-outline], [data-all], [data-more-tools]) {
   display: none;
+}
+
+.more-row {
+  position: static;
+  padding: 0;
+  background: none;
+  backdrop-filter: none;
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: none;
 }
 
 /* The surface: a tap steps on, textured, textured wire, wire, wireframe (the owner, 2026-12-08). The column

@@ -1,19 +1,22 @@
-// The Texture tab: what the spec says about the object's look, from the texture fields' first version (map
-// part 6, proposed 2026-12-05), in folding sections like the Shape tab's:
-// - Tints: each zone that takes a color, its choices in a row, the default first (format 7). Choosing one
-//   recolors the model where the probe's build reads the spec's tints; elsewhere the choices are stand-ins.
+// The Texture section: what the spec says about the object's look, from the texture fields' first version (map
+// part 6, proposed 2026-12-05). One section, in this order (the owner's pick of mockups/panel-sections.html,
+// 2026-12-09; until then five small sections):
+// - Tints: each zone that has a choice of colors, as a row of dots, the default first (format 7), the color
+//   chosen named under the zone. Choosing one recolors the model where the probe's build reads the spec's
+//   tints; elsewhere the dots are stand-ins. A zone with one color has nothing to choose: those are one line
+//   of facts under the rows. A color with no swatch yet keeps its zone's colors as words.
+// - Finish: the finish pick, where the spec has one. It is chosen here and not among Shape's picks.
+// - Wear: one bar from new to ruined, shown but off: nothing builds wear yet.
 // - Textures: the model's own texture images, small, with their sizes against the size class's.
 // - Label slots: each label the spec places, with its print area worked out in mm from its band and degrees
-//   at the sizes shown, so an image can be fitted.
-// - Finish: the finish pick, where the spec has one. It is the same pick as in the Shape tab.
-// - Wear: one slider from new to ruined, shown but off: nothing builds wear yet.
+//   at the sizes shown, so an image can be fitted. Nothing where the spec places none.
 // Regions, the spots of the texture sheet named like the parts, wait for named parts in the builds.
 import { escapeHtml } from './catalog.js';
 import { state } from './state.js';
 import { specOf, tintChoices, tintsOf } from './specs.js';
 import { probeOf, loadedViewer } from './models.js';
-import { settingOf, picksOf, choosePick, sliderHtml } from './shape.js';
-import { foldHtml, orderSections } from './sections.js';
+import { settingOf, picksOf, choosePick } from './shape.js';
+import { sectionHtml } from './sections.js';
 
 const upper = text => String(text).charAt(0).toUpperCase() + String(text).slice(1);
 const round = number => Math.round(number);
@@ -28,6 +31,7 @@ const SWATCH = {
   green: '#2f6b34', 'dark green': '#2c4a33', avocado: '#7c8a3a', blue: '#2f5f8f', pastel: '#a9d3c9',
   'plain metal': '#b9bcbf', chrome: '#c9ced3', silver: '#b5b9bd',
 };
+const hasSwatch = word => word.toLowerCase() === 'clear' || word.toLowerCase() in SWATCH;
 const swatch = word => {
   const color = SWATCH[word.toLowerCase()];
   if (word.toLowerCase() === 'clear') return '<i class="swatch clear"></i>';
@@ -62,8 +66,8 @@ function labelSlots(facts, sizes) {
   });
 }
 
-function labelsHtml(slots, takesLabels) {
-  if (!slots.length) return `<p class="note">${takesLabels ? 'The spec says it takes labels, but places none in mm yet: see its Labels section.' : 'No labels.'}</p>`;
+function labelsHtml(slots) {
+  if (!slots.length) return '';
   return `<dl class="facts label-slots">${slots.map(slot => {
     const area = slot.width != null && slot.height != null ? `${round(slot.width)} × ${round(slot.height)} mm` : 'Size not given';
     const how = slot.width != null ? (slot.wraps ? 'all the way round, the seam at the back' : 'part way round, centered on the front') : slot.where;
@@ -78,6 +82,7 @@ let asked = 0;
 export async function fillTexture(body) {
   const object = state.object, spec = specOf(object);
   const mine = ++asked;
+  const folds = !!body.stackedIn;   // the full page's stack; a phone's sheet shows the contents alone
   const [probe, setting, picks] = await Promise.all([probeOf(object), settingOf(object), picksOf(object)]);
   if (mine !== asked || !body.isConnected || state.object !== object) return;
   const facts = spec.facts;
@@ -85,67 +90,64 @@ export async function fillTexture(body) {
     body.innerHTML = '<p class="note">No spec facts yet, so nothing to show for the look.</p>';
     return;
   }
-  const parts = [];
 
-  // Tints
-  const choices = Object.entries(tintChoices(spec)), live = !!probe?.readsTints, on = tintsOf(object);
-  if (choices.length) {
-    const rows = choices.map(([zone, words]) => `<div class="choice-row${live ? '' : ' off'}"><span class="slider-name">${escapeHtml(upper(zone))}</span><div class="format-choice tints">${words.map(word =>
-      `<button data-tint="${escapeHtml(zone)}" data-option="${escapeHtml(word)}"${word === on[zone] && words.length > 1 ? ' class="on"' : ''}${live && words.length > 1 ? '' : ' disabled'}>${swatch(word)}${escapeHtml(upper(word))}</button>`).join('')}</div></div>`);
-    const why = live ? '' : `<p class="note stand-in">${probe ? 'Stand-ins: this probe paints its own colors for now.' : 'Stand-ins: no probe builds this object yet.'}</p>`;
-    parts.push(foldHtml('tints', 'Tints', tintsSummary(object), `<div class="${live ? '' : 'stand-ins'}">${why}${rows.join('')}${tintReset(object)}</div>`, { startsOpen: true }));
+  // Tints: a row of dots for each zone with a choice; the zones with one color, as one line
+  const live = !!probe?.readsTints, on = tintsOf(object);
+  const rows = [], one = [];
+  for (const [zone, words] of Object.entries(tintChoices(spec))) {
+    if (words.length < 2) {
+      if (words.length) one.push(`${upper(zone)} ${words[0].toLowerCase()}`);
+      continue;
+    }
+    const dots = words.every(hasSwatch);
+    rows.push(`<div class="choice-row tint-row${live ? '' : ' off'}"><span class="slider-name">${escapeHtml(upper(zone))}${dots ? `<small data-tint-name="${escapeHtml(zone)}">${escapeHtml(upper(on[zone]))}</small>` : ''}</span><div class="format-choice tints${dots ? ' dots' : ''}">${words.map(word =>
+      `<button data-tint="${escapeHtml(zone)}" data-option="${escapeHtml(word)}"${word === on[zone] ? ' class="on"' : ''}${live ? '' : ' disabled'}${dots ? ` title="${escapeHtml(upper(word))}" aria-label="${escapeHtml(upper(word))}"` : ''}>${swatch(word)}${dots ? '' : escapeHtml(upper(word))}</button>`).join('')}</div></div>`);
   }
+  const why = live || !rows.length ? '' : `<p class="note stand-in">${probe ? 'Stand-ins: this probe paints its own colors for now.' : 'Stand-ins: no probe builds this object yet.'}</p>`;
+  const tints = rows.length || one.length ? `<div class="${live ? '' : 'stand-ins'}">${why}${rows.join('')}${one.length ? `<p class="tint-facts">${escapeHtml(one.join(' · '))}</p>` : ''}</div>` : '';
 
-  // Textures: drawn once the model is shown (drawTextures)
-  parts.push(foldHtml('textures', 'Textures', spec.texture ? `Class ${spec.texture}` : '—', '<div data-textures></div>', { startsOpen: true }));
-
-  // Label slots
-  const slots = labelSlots(facts, setting?.sizes || {});
-  if (slots.length || facts.labels) {
-    const summary = slots.length ? `${slots.length} ${slots.length > 1 ? 'slots' : 'slot'}` : facts.labels ? 'Not placed yet' : 'None';
-    parts.push(foldHtml('labels', 'Label slots', summary, labelsHtml(slots, facts.labels)));
-  }
-
-  // Finish
+  // Finish: a variant may fix it
+  let finish = '';
   if (picks.finish) {
-    const { options, on: chosen, fixed } = picks.finish;   // a variant may fix it, as in Shape
-    parts.push(foldHtml('finish', 'Finish', escapeHtml(upper(chosen)), `<div class="choice-row${fixed ? ' fixed" title="Fixed by this variant' : ''}"><span class="slider-name">Finish</span><div class="format-choice">${options.map(option =>
-      `<button data-texture-pick="finish" data-option="${escapeHtml(option)}"${option === chosen ? ' class="on"' : ''}${probe && !(fixed && option !== chosen) ? '' : ' disabled'}>${escapeHtml(upper(option))}</button>`).join('')}</div></div>
-      <p class="note">The same pick as in Shape. How it ages comes from the shared lists’ finishes.</p>`));
+    const { options, on: chosen, fixed } = picks.finish;
+    finish = `<div class="choice-row${fixed ? ' fixed" title="Fixed by this variant' : ''}"><span class="slider-name">Finish</span><div class="format-choice">${options.map(option =>
+      `<button data-texture-pick="finish" data-option="${escapeHtml(option)}"${option === chosen ? ' class="on"' : ''}${probe && !(fixed && option !== chosen) ? '' : ' disabled'}>${escapeHtml(upper(option))}</button>`).join('')}</div></div>`;
   }
 
-  // Wear
-  parts.push(foldHtml('wear', 'Wear', 'Not built yet', `<div class="stand-ins">${sliderHtml('wear', 'New to ruined', 0, 0, 1, 0, { off: true })}</div>
-    <p class="note">One slider, from new to ruined. Nothing builds wear yet: how it looks will come from each material’s and finish’s aging in the shared lists, where its cause acts.</p>`));
+  // Wear: a bar that is off. What it will be, on its hover
+  const wear = `<div class="slider off wear" style="--v:0" title="One slider, from new to ruined. Nothing builds wear yet: how it looks will come from each material’s and finish’s aging in the shared lists, where its cause acts.">
+    <span class="slider-fill"></span><span class="slider-name">Wear</span><small>Not built yet</small></div>`;
 
-  body.innerHTML = `<div class="texture-panel">${parts.join('')}</div>`;
-  orderSections(body.querySelector('.texture-panel'));
+  // Textures: drawn once the model is shown (drawTextures). Then the label slots
+  const labels = labelsHtml(labelSlots(facts, setting?.sizes || {}));
+  // The way back to the default colors sits at the section's foot, as Shape's does: there it moves nothing
+  // above it when it comes and goes
+  const contents = `<div class="texture-panel">${tints}${finish}${wear}<div data-textures></div>${labels}${rows.length ? tintReset(object) : ''}</div>`;
+  body.innerHTML = sectionHtml('texture', 'Texture', contents, { folds });
   drawTextures();
 }
 
-const tintsSummary = object => Object.values(tintsOf(object)).map(upper).join(' · ');
-const tintReset = object => `<div class="reset-slot" data-tint-reset-slot>${Object.keys(state.tints[object.id] || {}).length ? '<button data-tint-reset>Back to defaults</button>' : ''}</div>`;
+const tintReset = object => `<div class="reset-slot" data-tint-reset-slot>${Object.keys(state.tints[object.id] || {}).length ? '<button data-tint-reset>Back to default colors</button>' : ''}</div>`;
 
-// The model's textures, each drawn small with its size. Drawn again whenever the picture's model changes.
+// The model's textures, each drawn small with its size. Shown again whenever the picture's model changes (a
+// tint, a size): the same textures are painted again where they are, so the row doesn't blink.
 export function drawTextures() {
   // The peek keeps its panes while the full page is open: the one in view is wanted
   const box = [...document.querySelectorAll('[data-textures]')].find(each => !!each.closest('#full-page') === state.fullOpen);
   if (!box || !state.object) return;
   const spec = specOf(state.object);
   const textures = loadedViewer()?.texturesOf?.() || [];
-  if (!textures.length) {
-    box.innerHTML = '<p class="note">No textures on the model shown.</p>';
-    return;
-  }
   const classSize = Number.parseInt(spec.texture, 10);
-  box.innerHTML = `<div class="texture-maps">${textures.map((texture, i) => `<figure>
-      <canvas data-texture-map="${i}" width="160" height="160"></canvas>
+  const html = textures.length ? `<div class="texture-maps">${textures.map((texture, i) => `<figure>
+      <canvas data-texture-map="${i}" width="96" height="96"></canvas>
       <figcaption>${escapeHtml(textureName(texture.slots))}<small>${texture.width} × ${texture.height}${classSize && texture.width !== classSize ? `, the class gives ${classSize}` : ''}</small></figcaption>
-    </figure>`).join('')}</div>`;
+    </figure>`).join('')}</div>` : '<p class="note no-textures">No textures on the model shown</p>';
+  if (box.shown !== html) box.innerHTML = box.shown = html;
   textures.forEach((texture, i) => {
     const canvas = box.querySelector(`[data-texture-map="${i}"]`);
     const scale = Math.min(canvas.width / texture.width, canvas.height / texture.height);
-    canvas.height = Math.max(1, Math.round(texture.height * scale));
+    const height = Math.max(1, Math.round(texture.height * scale));
+    if (canvas.height !== height) canvas.height = height;
     try {
       canvas.getContext('2d').drawImage(texture.image, 0, 0, canvas.width, canvas.height);
     } catch {
@@ -171,13 +173,13 @@ export function onTextureClick(e) {
     if (word === tintChoices(specOf(object))[zone]?.[0]) delete chosen[zone];
     else chosen[zone] = word;
     tint.parentElement.querySelectorAll('button').forEach(button => button.classList.toggle('on', button === tint));
-    markTints(tint.closest('.fold'), object);
+    markTints(tint.closest('[data-section]'), object);
     told({ tints: true });
     return true;
   }
   if (e.target.closest('[data-tint-reset]')) {
     delete state.tints[object.id];
-    const panel = e.target.closest('.fold');   // the tints' section, wherever it is: the full page moves it into its stack
+    const panel = e.target.closest('[data-section]');   // Texture, wherever it is: the full page moves it into its stack
     const on = tintsOf(object);
     panel.querySelectorAll('[data-tint]').forEach(button => button.classList.toggle('on', on[button.dataset.tint] === button.dataset.option));
     markTints(panel, object);
@@ -187,19 +189,17 @@ export function onTextureClick(e) {
   const pick = e.target.closest('[data-texture-pick]');
   if (pick && !pick.disabled) {
     pick.parentElement.querySelectorAll('button').forEach(button => button.classList.toggle('on', button === pick));
-    const summary = pick.closest('.fold')?.querySelector('[data-summary]');
-    if (summary) summary.textContent = upper(pick.dataset.option);
     choosePick(object, pick.dataset.texturePick, pick.dataset.option);
     return true;
   }
   return false;
 }
 
-// The tints' folded line and their reset, after a change
+// Each zone's color named under it, and the tints' reset, after a change
 function markTints(panel, object) {
   if (!panel) return;
-  const summary = panel.querySelector('[data-summary="tints"]');
-  if (summary) summary.textContent = tintsSummary(object);
+  const on = tintsOf(object);
+  panel.querySelectorAll('[data-tint-name]').forEach(name => { name.textContent = upper(on[name.dataset.tintName]); });
   const slot = panel.querySelector('[data-tint-reset-slot]');
   if (slot) slot.outerHTML = tintReset(object);
 }

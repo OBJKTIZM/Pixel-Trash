@@ -14,7 +14,7 @@ import { renderGallery, cancelRender, tileFor, objectsInView, reflowGallery, not
 import { pictureTiles } from './tile-pictures.js';
 import { addHandle, keptFor, keep } from './panels.js';
 import { openFull, closeFull, renderFull, versionPicked, exportHtml, onExportClick } from './full-page.js';
-import { fillShape, onShapeInput, onShapeClick } from './shape.js';
+import { fillShape, fillState, onShapeInput, onShapeClick } from './shape.js';
 import { fillTexture, onTextureClick } from './texture.js';
 import { orderSections } from './sections.js';
 import { back, writeAddress, enterObjectStep } from './route.js';
@@ -223,6 +223,7 @@ function showPeekVersions() {
   box.innerHTML = versionsHtml(spec);
   box.scrollTop = keepScroll;
   pictureTiles(box);
+  fillState(box);
 }
 
 // The peek's width: from 340 px to all but a column of the gallery, which reflows beside it as it is dragged,
@@ -298,7 +299,8 @@ export function versionsHtml(spec) {
   };
   // A pack model (spec.modelOnly) has only its looks to choose: its one variant and damage aren't shown
   const axes = spec.modelOnly ? AXES.filter(axis => spec[axis.list].length > 1) : AXES;
-  return `<div class="version-columns">${axes.map(column).join('')}</div>`;
+  // Under the strips, the place for the variant's states, a row of buttons (fillState, js/shape.js)
+  return `<div class="version-columns">${axes.map(column).join('')}</div>${spec.modelOnly ? '' : '<div class="version-state" data-state-row></div>'}`;
 }
 
 // Choosing a variant, damage or look: the big picture names that version.

@@ -1,14 +1,15 @@
 // The full page: the peek's picture grows until the object fills the window. Three columns. Left: the
 // gallery's objects as a small gallery of their own, so you can jump to any of them without leaving.
-// Middle: the picture, as big as it gets. Right: the versions, the shape, the texture and the export, every
-// section in one stack, each folded at first (the owner's pick of mockups/panel-nav.html, 2026-12-08: 1).
+// Middle: the picture, as big as it gets. Right: four sections in one stack, Version, Shape, Texture and
+// Export, each folded at first (the owner's picks of mockups/panel-nav.html, 2026-12-08: 1, and of
+// mockups/panel-sections.html, 2026-12-09: four sections, where there were up to twelve).
 // Esc, the ✕ or the browser's back go back to the peek, with the gallery where you left it.
 import { groups, objectById, escapeHtml, nameHtml } from './catalog.js';
 import { state, el, searching, phone } from './state.js';
 import { reducedMotion, SLIDE } from './util.js';
-import { specOf, versionText, versionNames, changedCount, specMarkdown } from './specs.js';
+import { specOf, versionText, changedCount, specMarkdown } from './specs.js';
 import { exportName, exportModel } from './export.js';
-import { fillShape, onShapeInput, onShapeClick } from './shape.js';
+import { fillShape, fillState, onShapeInput, onShapeClick } from './shape.js';
 import { fillTexture, onTextureClick } from './texture.js';
 import { foldHtml, foldUntouched, orderSections } from './sections.js';
 import { addHandle } from './panels.js';
@@ -27,7 +28,8 @@ const part = id => document.getElementById(id);   // the page's frame is built e
 // The right panel's groups, one after another: their sections make one stack, with no heading between groups
 const GROUPS = ['versions', 'shape', 'texture', 'export'];
 const EXPERIMENT_GROUPS = ['about', 'export'];   // an object the experiment made (js/about.js)
-const groupsOf = object => (!object?.experiment ? GROUPS   // a pack model with more than one look shows them, as in the peek
+// An object with no spec facts yet has nothing to say about its look, so it has no Texture
+const groupsOf = object => (!object?.experiment ? (specOf(object).facts ? GROUPS : GROUPS.filter(key => key !== 'texture'))   // a pack model with more than one look shows them, as in the peek
   : object.experiment.looks?.length > 1 ? ['versions', ...EXPERIMENT_GROUPS]
   : object.experiment.rungs ? ['shape', ...EXPERIMENT_GROUPS] : EXPERIMENT_GROUPS);   // the cup's ladder: its rungs under Shape
 
@@ -87,7 +89,7 @@ function smallGalleryBlocks(gallery) {
   return (sections.length ? sections : [gallery]).flatMap(section => [...section.querySelectorAll('h3, .small-grid, .note')]);
 }
 
-// The right panel's blocks: the sections in its stack (Shape's and Texture's join as they are drawn)
+// The right panel's blocks: the sections in its stack
 function panelBlocks(panel) {
   return [...(panel.querySelector('.panel-stack')?.children || [])];
 }
@@ -139,15 +141,25 @@ function fly(peekAt, opening, done) {
   for (const part of page.querySelectorAll((opening ? '' : '.small-gallery, .full-panel, ') + '.viewport > *')) {
     fade(part, { opacity: way([0, 1]) }, opening ? 200 : 0, opening ? 220 : 110);
   }
+  const mine = flight = { moves, done };
+  let risen = null;
   if (opening) {
     const gallery = page.querySelector('.small-gallery'), panel = page.querySelector('.full-panel');
     rise(smallGalleryBlocks(gallery), gallery, 150, moves);
-    rise(panelBlocks(panel), panel, 240, moves);
+    // The panel's sections rise once all of them are there (Shape and Texture may wait a moment for their
+    // facts), so they come in as one column, each a beat after the one above, and none is there before the rest
+    const began = performance.now();
+    risen = panelReady.then(() => {
+      if (flight !== mine) return null;
+      const late = [];
+      rise(panelBlocks(panel), panel, Math.max(0, 240 - (performance.now() - began)), late);
+      moves.push(...late);
+      return Promise.all(late.map(move => move.finished));
+    });
   }
 
-  const mine = flight = { moves, done };
   if (opening) pictureMove.finished.then(() => { if (flight === mine) setDown(); }, () => {});   // the small gallery is still settling
-  Promise.all(moves.map(move => move.finished)).then(() => { if (flight === mine) land(); }, () => {});
+  Promise.all([...moves.map(move => move.finished), risen]).then(() => { if (flight === mine) land(); }, () => {});
 }
 
 export function openFull(instant) {
@@ -319,11 +331,20 @@ function smallGalleryHtml() {
 // section folded at first, saying on one line what it holds (the owner's pick of mockups/panel-nav.html,
 // 2026-12-08: 1, the versions a strip each). One opened stays open from object to object, as in the peek.
 
-// The panel holds one stack, every section a child of it, so a section moves anywhere in it, across groups (the
-// owner's ask, 2026-12-08). Each group is drawn first in a hidden box of its own, by its own code (js/shape.js,
-// js/texture.js...), and its sections are then moved into the stack, each marked with its group, in the order
-// kept (js/sections.js). Shape still finds its controls there (its box's "stackedIn"). The boxes come before the
-// stack, so while a group draws again, its new parts are the ones found first on the page.
+// The panel holds one stack, every section a child of it, so a section moves anywhere in it (the owner's ask,
+// 2026-12-08). Each group (Version, Shape, Texture, Export, or an experiment's About) is drawn first in a hidden
+// box of its own, by its own code (js/shape.js, js/texture.js...), and its section is then moved into the stack,
+// marked with its group, in the order kept (js/sections.js). Shape still finds its controls there (its box's
+// "stackedIn"). The boxes come before the stack, so while a group draws again, its new parts are the ones found
+// first on the page.
+//
+// The sections arrive together (the owner's report, 2026-12-09: some were there first and others came in after).
+// Shape and Texture wait a moment for their facts, so nothing goes into the stack until every group is drawn:
+// then all of them go in at once, in one frame, and the sections of an object that has others (an experiment's
+// model has only About and Export) leave in that same frame. Until then the panel shows what it showed.
+
+let panelReady = Promise.resolve();   // settles when the panel last asked for is all in its stack
+let panelTurn = 0;
 
 // Lays out the boxes and the stack, then fills them. Another object, or the page opening, starts at the top; the
 // same object again keeps the panel where it was scrolled.
@@ -331,55 +352,91 @@ function renderPanel(opening) {
   const body = part('tab-body');
   if (!body || !state.object) return;
   const object = state.object, keys = groupsOf(object);
-  body.className = 'tab-body' + (specOf(object).isTemplate ? ' is-template' : '');
-  const laidOut = [...body.querySelectorAll(':scope > .panel-group')].map(box => box.dataset.group).join() === keys.join();
-  if (!laidOut) {
-    body.innerHTML = keys.map(key => `<div class="panel-group" data-group="${key}" hidden></div>`).join('') + '<div class="panel-stack"></div>';
-    const stack = stackOf();
-    body.querySelectorAll('.panel-group').forEach(box => { box.stackedIn = stack; });
+  if (!stackOf()) body.innerHTML = '<div class="panel-stack"></div>';
+  const stack = stackOf();
+  body.querySelectorAll(':scope > .panel-group').forEach(box => { if (!keys.includes(box.dataset.group)) box.remove(); });
+  for (const key of keys) {
+    if (groupBox(key)) continue;
+    const box = document.createElement('div');
+    box.className = 'panel-group';
+    box.dataset.group = key;
+    box.hidden = true;
+    box.stackedIn = stack;
+    stack.before(box);
   }
-  if (opening || panelFor !== object) body.scrollTop = 0;
+  const another = opening || panelFor !== object;
   panelFor = object;
-  keys.forEach(fillGroup);
+  stack.inert = another;   // the last object's controls, for the moment they are still shown
+  const mine = ++panelTurn;
+  panelReady = fillGroups(keys, () => {
+    if (mine !== panelTurn) return;
+    body.className = 'tab-body' + (specOf(object).isTemplate ? ' is-template' : '');
+    stack.querySelectorAll(':scope > [data-group]').forEach(item => { if (!keys.includes(item.dataset.group)) item.remove(); });
+    stack.inert = false;
+    if (another) body.scrollTop = 0;
+  });
 }
 
 const groupBox = key => page.querySelector(`.panel-group[data-group="${key}"]`);
 const stackOf = () => page.querySelector('.panel-stack');
-const exportSummary = spec => (spec.modelOnly ? 'The model' : 'Model · spec file · spec for AI');
-const versionsSummary = spec => escapeHtml(spec.modelOnly ? versionNames(spec).at(-1) : versionText(spec));
 
-// One group's sections, drawn into its box, then moved into the stack. Shape and Texture may wait a moment for
-// their facts.
-function fillGroup(key) {
-  const box = groupBox(key);
-  if (!box) return;
-  const object = state.object, spec = specOf(object);
-  if (key === 'versions') {
-    box.innerHTML = foldHtml('versions', 'Versions', versionsSummary(spec), versionsHtml(spec));
-    pictureTiles(box);
-    stackGroup(key);
-  } else if (key === 'about') {
-    box.innerHTML = foldHtml('about', 'About', escapeHtml(object.experiment.levelName), aboutHtml(object));
-    fillNotes(object, box);
-    stackGroup(key);
-  } else if (key === 'export') {
-    box.innerHTML = foldHtml('export', 'Export', exportSummary(spec), exportHtml(object, spec));
-    stackGroup(key);
-  } else if (key === 'shape') {
-    fillShape(box).then(() => stackGroup(key));
-  } else if (key === 'texture') {
-    fillTexture(box).then(() => stackGroup(key));
-  }
+// Draws these groups, each in its box, and once all are drawn moves them into the stack together. "first" runs
+// just before they go in. Settles when they are in, or when the object changed meanwhile and they were dropped.
+function fillGroups(keys, first) {
+  const object = state.object;
+  return Promise.all(keys.map(drawGroup)).catch(() => {}).then(() => {
+    if (state.object !== object || !state.fullOpen) return;
+    first?.();
+    keys.forEach(stackGroup);
+  });
 }
 
-// Moves a group's newly drawn parts into the stack, in place of its old ones: folded unless opened before, after
+// One group's section, drawn into its box. Shape and Texture may wait a moment for their facts.
+function drawGroup(key) {
+  const box = groupBox(key);
+  if (!box) return null;
+  const object = state.object, spec = specOf(object);
+  if (key === 'versions') {
+    box.innerHTML = foldHtml('versions', 'Version', versionsHtml(spec));
+    pictureTiles(box);
+    return fillState(box);
+  }
+  if (key === 'about') {
+    box.innerHTML = foldHtml('about', 'About', aboutHtml(object));
+    fillNotes(object, box);
+  } else if (key === 'export') {
+    const contents = exportHtml(object, spec);
+    box.innerHTML = foldHtml('export', 'Export', contents);
+    box.firstElementChild.drawnFrom = contents;
+  } else if (key === 'shape') {
+    return fillShape(box);
+  } else if (key === 'texture') {
+    return fillTexture(box);
+  }
+  return null;
+}
+
+// Moves a group's newly drawn section into the stack, in place of its old one: folded unless opened before, after
 // the groups that come before it, then every section put in the order kept.
 function stackGroup(key) {
   const box = groupBox(key), stack = stackOf();
   if (!box?.firstElementChild || !stack) return;   // a drawing overtaken by a later one leaves its box empty
+  if (key === 'export') {
+    // Asked for after every change to the shape or the colors. Once in the stack it stays there, and only its
+    // contents change, when what they say has changed: nothing in the panel is taken out and put back
+    const there = stack.querySelector(':scope > [data-section="export"]'), drawn = box.firstElementChild;
+    if (there) {
+      if (there.drawnFrom !== drawn.drawnFrom) {
+        there.querySelector('.fold-content').replaceChildren(...drawn.querySelector('.fold-content').childNodes);
+        there.drawnFrom = drawn.drawnFrom;
+      }
+      box.replaceChildren();
+      return;
+    }
+  }
   foldUntouched(box);
   stack.querySelectorAll(`:scope > [data-group="${key}"]`).forEach(item => item.remove());
-  const items = [...box.children].flatMap(child => (child.matches('.texture-panel') ? [...child.children] : [child]));
+  const items = [...box.children];
   items.forEach(item => { item.dataset.group = key; });
   const keys = groupsOf(state.object);
   const before = [...stack.children].filter(item => keys.indexOf(item.dataset.group) < keys.indexOf(key)).at(-1);
@@ -400,10 +457,10 @@ export function versionPicked() {
   showFullPicture();
   const versions = stackOf()?.querySelector('[data-section="versions"]');
   if (versions) {
-    versions.querySelector('[data-summary="versions"]').innerHTML = versionsSummary(specOf(state.object));
     pictureTiles(versions);
+    fillState(versions);   // a variant has its own states
   }
-  ['shape', 'texture', 'export'].forEach(fillGroup);
+  fillGroups(['shape', 'texture', 'export']);
 }
 
 
@@ -425,7 +482,7 @@ document.addEventListener('shape-changed', ({ detail }) => {
   requestAnimationFrame(() => {
     redrawing = false;
     showFullPicture();
-    fillGroup('export');   // its model's line counts the sizes changed
+    fillGroups(['export']);   // its model's line counts the sizes changed
   });
 });
 

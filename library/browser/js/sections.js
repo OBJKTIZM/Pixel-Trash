@@ -1,6 +1,7 @@
 // The right panel's sections, in Shape, Texture and the full page's stack: each a panel that folds (picked by the owner on 2026-12-05,
-// from a trial page: see backlog.md). The heading is a row on the panel, with a chevron. Folded, the row says on one
-// line what the section holds, so the panel stays short and any section can be open beside another.
+// from a trial page: see backlog.md). The heading is a row on the panel: the section's name and a chevron, and
+// nothing else (the owner's ask, 2026-12-09; until then it also said in grey what the section held). Folded, the
+// panel stays short, and any section can be open beside another.
 // Which sections are open is kept while the page is open, so it holds from object to object.
 //
 // A section moves by its heading: drag it up or down, past the others, and let go (the owner asked for this,
@@ -9,15 +10,20 @@
 
 const open = new Map();   // section id → open or not, once someone has folded or opened it
 
-// One section. "summary" is the folded line; its element carries data-summary="<id>", so the section's owner
-// can change it in place, as the Shape panel does while a slider moves.
-export function foldHtml(id, name, summary, body, { startsOpen = false } = {}) {
+// One section.
+export function foldHtml(id, name, body, { startsOpen = false, title = '' } = {}) {
   const isOpen = open.get(id) ?? startsOpen;
   return `<section class="card fold${isOpen ? ' open' : ''}" data-section="${id}">
-    <button class="fold-head" data-fold="${id}" aria-expanded="${isOpen}"><span class="fold-name">${name}</span><span class="fold-summary" data-summary="${id}">${summary}</span><i class="chevron" aria-hidden="true"></i></button>
+    <button class="fold-head" data-fold="${id}" aria-expanded="${isOpen}"${title ? ` title="${title}"` : ''}><span class="fold-name">${name}</span><i class="chevron" aria-hidden="true"></i></button>
     <div class="fold-body"><div class="fold-inner"><div class="fold-content">${body}</div></div></div>
   </section>`;
 }
+
+// A section as its place wants it. In the full page's stack, a panel that folds. In a phone's sheet, where a
+// tab already names it, its contents alone on a panel.
+export const sectionHtml = (id, name, body, { folds = true, title = '' } = {}) => (folds
+  ? foldHtml(id, name, body, { title })
+  : `<section class="card plain-section" data-section="${id}">${body}</section>`);
 
 // Folds, at once, every section in "parent" that no one has opened or folded yet: on the full page every section
 // starts folded (the owner's pick of mockups/panel-nav.html, 2026-12-08). One whose controls a part picked on the

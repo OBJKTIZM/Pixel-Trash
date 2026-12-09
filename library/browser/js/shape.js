@@ -1,11 +1,14 @@
-// The Shape tab: what the spec lets change, as controls, built from the spec's facts with nothing set by
-// hand, so every object's panel fits it (map part 6, proposed 2026-12-04):
-// - a variant is a preset: choosing one moves every slider to its sizes;
-// - a state is a button (sealed, opened);
+// The Shape section: what the spec lets change, as controls, built from the spec's facts with nothing set by
+// hand, so every object's panel fits it (map part 6, proposed 2026-12-04). One section, in this order (the
+// owner's pick of mockups/panel-sections.html, 2026-12-09; until then five small sections):
 // - a size with a range is a slider from its anchor; a range's end may be another size;
-// - a share follows its parent and shows as text; a fixed size is a plain number;
-// - a pick is a choice and a switch is on or off (on to start, as the probes build it);
-// - the size class's budget sets the triangles: the model's count is shown against it.
+// - a share follows its parent and shows as text, a fixed size is a plain number: both wait behind one line,
+//   "4 more sizes", which opens them;
+// - a pick is a choice and a switch is on or off (on to start, as the probes build it). The finish pick is
+//   chosen in Texture (js/texture.js), so it isn't repeated here;
+// - the size class's budget sets the triangles: the model's count against it, on one last bar.
+// A variant moves every slider to its sizes: it is picked from its pictures in Version, where the variant's
+// states are a row of buttons too (fillState, below).
 // Moving a control rebuilds the model, where its probe's build takes it (see takesSizes in models.js): every
 // probe takes sizes, states, picks, switches and the variant (see probeModel in models.js). Where nothing
 // builds the object, the controls are stand-ins: shown, but plainly off.
@@ -16,7 +19,7 @@ import { escapeHtml } from './catalog.js';
 import { state } from './state.js';
 import { specOf, sizesOf, changedCount, shapeOf } from './specs.js';
 import { probeOf, matching, takesSizes, loadedViewer, stepsOf } from './models.js';
-import { foldHtml, orderSections } from './sections.js';
+import { foldHtml, sectionHtml, orderSections } from './sections.js';
 
 const NOT_SIZES = new Set(['era', 'material', 'without', 'loose parts', 'fixed details', 'switches', 'each variant']);
 const nameOf = choice => (Array.isArray(choice) ? choice[0] : choice);
@@ -113,6 +116,7 @@ export async function choosePick(object, name, option) {
   const standard = pickOn(name, pickOptions(name, facts.picks[name], worked), worked);
   if (option === standard) delete shape.picks[name];
   else shape.picks[name] = option;
+  if (drawn?.object === object) refresh();   // Shape's count of changes
   told({ picks: true });
 }
 
@@ -155,9 +159,7 @@ const fixedBy = variant => `Fixed by the ${variant ? variant + ' ' : ''}variant`
 // Back to standard sits at the foot of the sizes, in a slot filled while any size is changed.
 const resetButton = count => (count ? `<button data-shape-reset>Back to standard (${count})</button>` : '');
 const resetSlot = count => `<div class="reset-slot" data-reset-slot>${resetButton(count)}</div>`;
-const sizesSummary = count => (count ? `${count} changed` : 'Standard');
 // The sizes line counts sizes and curves only; picks, switches and the triangle step have lines of their own
-const sizesChanged = object => { const shape = shapeOf(object); return shape ? Object.keys(shape.sizes).length + Object.keys(shape.curves || {}).length : 0; };
 
 let asked = 0;       // so only the last panel asked for is drawn
 let drawn = null;    // what the panel was drawn from: {object, facts, variant, live, probe}
@@ -165,14 +167,15 @@ let drawn = null;    // what the panel was drawn from: {object, facts, variant, 
 // Fills the Shape tab. It may wait a moment the first time, while a probe's copy of the facts is read.
 export async function fillShape(body) {
   const object = state.object, spec = specOf(object);
+  const folds = !!body.stackedIn;   // the full page's stack; a phone's sheet shows the contents alone
   if (spec.isTemplate) {
-    body.innerHTML = templateHtml(spec);
+    body.innerHTML = templateHtml(spec, folds);
     return;
   }
   if (object.experiment?.rungs) {   // the cup's ladder (js/experiments.js): its triangles alone, a rung a step
     ++asked;
     drawn = null;
-    body.innerHTML = foldHtml('triangles', 'Triangles', '', '<div data-triangles></div>', { startsOpen: true })
+    body.innerHTML = foldHtml('triangles', 'Triangles', '<div data-triangles></div>', { startsOpen: true })
       + '<p class="note facts-from">One generator builds the cup at each rung, and every rung shares one 512 px texture set. No spec yet: the sizes are the experiment’s own.</p>';
     showTriangles();
     return;
@@ -181,36 +184,26 @@ export async function fillShape(body) {
   const [found, probe] = await Promise.all([factsOf(object), probeOf(object)]);
   if (mine !== asked || !body.isConnected || state.object !== object) return;
   if (!found) {
-    body.innerHTML = noFactsHtml(spec);
+    body.innerHTML = noFactsHtml(spec, folds);
     return;
   }
   const { facts } = found;
   const variant = facts.variants ? matching(nameOf(spec.variants[state.version.variant]), Object.keys(facts.variants)) ?? null : null;
-  drawn = { object, facts, variant, probe, live: takesSizes(probe), body };
+  drawn = { object, facts, variant, probe, live: takesSizes(probe), body, folds };
   body.innerHTML = panelHtml(spec, found, probe);
   orderSections(body);   // in the order the sections were last left
   showTriangles();
   showFocus();
 }
 
+let moreOpen = false;   // the sizes that don't slide, shown: kept from object to object, as an open section is
+
 function panelHtml(spec, { facts, from }, probe) {
-  const { object, variant, live } = drawn;
+  const { object, variant, live, folds } = drawn;
   const shape = shapeOf(object) || {};
   const worked = resolve(facts, variant, shape.sizes);
-  const parts = [];
 
-  // Presets: the variants
-  const presets = spec.variants.map((row, i) => `<button data-preset="${i}"${i === state.version.variant ? ' class="on"' : ''}>${escapeHtml(nameOf(row))}</button>`).join('');
-  parts.push(foldHtml('preset', 'Preset', escapeHtml(upper(nameOf(spec.variants[state.version.variant]) ?? '')), `<div class="format-choice presets">${presets}</div>`));
-
-  // States
-  if (worked.states.length) {
-    const on = (state.version.state && worked.states.find(name => name === state.version.state)) || worked.states[0];
-    parts.push(foldHtml('state', 'State', escapeHtml(upper(on)), `<div class="format-choice">${worked.states.map(name =>
-      `<button data-shape-state="${escapeHtml(name)}"${name === on ? ' class="on"' : ''}${probe ? '' : ' disabled'}>${escapeHtml(upper(name))}</button>`).join('')}</div>`));
-  }
-
-  // Sizes: sliders, then shares and fixed sizes
+  // Sizes: sliders, then the shares and fixed sizes behind one line
   const sliders = [], rest = [];
   for (const [name, def] of Object.entries(worked.defs)) {
     const label = upper(name), value = worked.sizes[name];
@@ -224,31 +217,47 @@ function panelHtml(spec, { facts, from }, probe) {
       rest.push(`<dt data-size-row="${escapeHtml(name)}">${escapeHtml(label)}</dt><dd data-size-row="${escapeHtml(name)}">${round(value)}</dd>`);
     }
   }
-  const changed = changedCount(object);
+  const more = rest.length ? `<button class="more-sizes" data-more-sizes aria-expanded="${moreOpen}">${rest.length} ${sliders.length ? 'more ' : ''}size${rest.length > 1 ? 's' : ''}</button>
+    <dl class="facts fixed-sizes${moreOpen ? '' : ' folded'}">${rest.join('')}</dl>` : '';
+
+  // Picks and switches: each a row of choices, the one chosen here or the variant's own lit. The finish is
+  // chosen in Texture, wherever Texture can show it (it reads the spec's own facts)
+  const finishInTexture = !!spec.facts;
+  const rows = [
+    ...Object.entries(facts.picks || {}).filter(([name]) => !(finishInTexture && name === 'finish')).map(([name, words]) => {
+      const options = pickOptions(name, words, worked);
+      return choiceRow(upper(name), options, pickOn(name, options, worked, shape), option => `data-pick="${escapeHtml(name)}" data-option="${escapeHtml(option)}"`, !live,
+        worked.fixed.has(name) ? fixedBy(nameOf(spec.variants?.[state.version.variant]) ?? variant) : null);
+    }),
+    ...worked.switches.map(name => choiceRow(upper(name), ['on', 'off'], shape.switches?.[name] === false ? 'off' : 'on',
+      option => `data-switch="${escapeHtml(name)}" data-option="${option}"`, !live)),
+  ];
+
   const why = live ? '' : `<p class="note stand-in">${probe ? 'Stand-ins: this probe doesn’t take sizes yet.' : 'Stand-ins: no probe builds this object yet.'}</p>`;
-  parts.push(foldHtml('sizes', 'Sizes, mm', sizesSummary(sizesChanged(object)), `<div class="${live ? '' : 'stand-ins'}">${why}${sliders.join('')}${rest.length ? `<dl class="facts fixed-sizes">${rest.join('')}</dl>` : ''}${resetSlot(changed)}</div>`, { startsOpen: true }));
-
-  // Picks and switches: each a row of choices, the one chosen here or the variant's own lit
-  const picks = Object.entries(facts.picks || {});
-  if (picks.length || worked.switches.length) {
-    const rows = [
-      ...picks.map(([name, words]) => {
-        const options = pickOptions(name, words, worked);
-        return choiceRow(upper(name), options, pickOn(name, options, worked, shape), option => `data-pick="${escapeHtml(name)}" data-option="${escapeHtml(option)}"`, !live,
-          worked.fixed.has(name) ? fixedBy(nameOf(spec.variants?.[state.version.variant]) ?? variant) : null);
-      }),
-      ...worked.switches.map(name => choiceRow(upper(name), ['on', 'off'], shape.switches?.[name] === false ? 'off' : 'on',
-        option => `data-switch="${escapeHtml(name)}" data-option="${option}"`, !live)),
-    ];
-    const why = live ? '' : `<p class="note stand-in">${probe ? 'Stand-ins: this probe doesn’t take these yet.' : 'Stand-ins: no probe builds this object yet.'}</p>`;
-    parts.push(foldHtml('picks', 'Picks and switches', escapeHtml(picksSummary(facts, worked, shape)), `<div class="${live ? '' : 'stand-ins'}">${why}${rows.join('')}</div>`));
-  }
-
   // Triangles: the size class's budget, and the model's count against it
-  if (spec.triangleRange) parts.push(foldHtml('triangles', 'Triangles', `${spec.triangleRange[0]} to ${spec.triangleRange[2]}`, '<div data-triangles></div>'));
+  const triangles = spec.triangleRange ? '<div data-triangles></div>' : '';
+  const body = `<div class="shape-controls${live ? '' : ' stand-ins'}">${why}${sliders.join('')}${more}${rows.length ? `<div class="shape-picks">${rows.join('')}</div>` : ''}</div>${triangles}${resetSlot(changedCount(object))}`;
+  const title = from === 'probe' ? `Read from the probe’s copy of the spec (${escapeHtml(probe.spec.status || '')}), until the spec data carries it` : '';
+  return sectionHtml('shape', 'Shape', body, { folds, title });
+}
 
-  if (from === 'probe') parts.push(`<p class="note facts-from">Read from the probe’s copy of the spec (${escapeHtml(probe.spec.status || '')}), until the spec data carries it.</p>`);
-  return parts.join('');
+// ---- The states of the variant open: a row of buttons under the versions' pictures, in Version (js/object.js
+// draws the place for it, "data-state-row"). A state is one of
+// the forms a variant takes (sealed, opened), so it sits with the variant and not with the sizes.
+const variantOf = (facts, spec) => (facts.variants ? matching(nameOf(spec.variants[state.version.variant]), Object.keys(facts.variants)) ?? null : null);
+
+export async function fillState(root) {
+  const object = state.object;
+  const places = [...(root?.querySelectorAll('[data-state-row]') || [])];
+  if (!object || !places.length) return;
+  const spec = specOf(object);
+  const [found, probe] = object.experiment || spec.isTemplate ? [null, null] : await Promise.all([factsOf(object), probeOf(object)]);
+  if (state.object !== object) return;
+  const states = found ? resolve(found.facts, variantOf(found.facts, spec)).states : [];
+  const on = (state.version.state && states.find(name => name === state.version.state)) || states[0];
+  const html = states.length ? `<section class="version-column"><div class="section-head">State</div><div class="format-choice states">${states.map(name =>
+    `<button data-shape-state="${escapeHtml(name)}"${name === on ? ' class="on"' : ''}${probe ? '' : ' disabled'}>${escapeHtml(upper(name))}</button>`).join('')}</div></section>` : '';
+  places.forEach(place => { if (place.innerHTML !== html) place.innerHTML = html; });
 }
 
 // The option a pick shows: the variant's own where it fixes the pick, else the one chosen here (while the variant
@@ -266,13 +275,6 @@ const pickOptions = (name, words, worked) => {
   const own = worked.fixed.has(name) ? pickOn(name, options, worked) : null;
   return own && !options.includes(own) ? [...options, own] : options;
 };
-
-// The picks and switches as one line, for when the section is folded: "Rounded · neck label on".
-function picksSummary(facts, worked, shape = {}) {
-  const picks = Object.entries(facts.picks || {}).map(([name, words]) => upper(pickOn(name, pickOptions(name, words, worked), worked, shape)));
-  const switches = worked.switches.map(name => `${name} ${shape.switches?.[name] === false ? 'off' : 'on'}`);
-  return [...picks, ...switches].join(' · ');
-}
 
 const shareText = (def, value) => `${value == null ? '—' : round(value)}, ${def.ratio} of ${escapeHtml(def.of)}`;
 
@@ -306,28 +308,28 @@ export function showTriangles() {
   });
 }
 
-// The count alone, read only, against the range
+// The count alone, read only, against the range. What the range is, and why the bar doesn't move, on its hover
 function drawCount(card, spec, range) {
-  card.found = null;
+  card.found = card.key = null;
   const [classLow, , classHigh] = spec.triangleRange;
   const fewest = range?.lo ?? classLow, most = range?.hi ?? classHigh;
   const top = state.version.damage ? most * 2 : most;
   const viewer = loadedViewer(), all = viewer?.triangles(), closure = viewer?.closureTriangles?.() || 0;
   const count = all == null ? null : all - closure;
   const along = count == null ? 0 : Math.min(1, Math.max(0, (count - fewest) / (top - fewest)));
-  const over = count != null && count > top;
   const why = state.version.damage ? 'A damaged model takes no steps: it is built as it is.' : 'This build offers no steps.';
-  card.innerHTML = `<div class="slider off budget${over ? ' over' : ''}" style="--v:${along}" title="${fewest} to ${top}">
-    <span class="slider-fill"></span><span class="slider-name">This model</span><b>${count == null ? '—' : count.toLocaleString()}</b></div>
-    <p class="note budget-note">${rangeWords(range, fewest, most)}${state.version.damage ? `, and a damaged model up to ${top}` : ''}. ${why}${closure ? ` Its closure adds ${closure}, counted apart.` : ''}</p>`;
-  const summary = inView('[data-summary="triangles"]');
-  if (summary) summary.textContent = count == null ? `${fewest} to ${top}` : `${count.toLocaleString()}${outside(count, { lo: fewest, hi: top }) || ` of ${top}`}`;
+  const title = `${rangeWords(range, fewest, most)}${state.version.damage ? `, and a damaged model up to ${top}` : ''}. ${why}${closure ? ` Its closure adds ${closure}, counted apart.` : ''}`;
+  const tail = count == null ? '' : outside(count, { lo: fewest, hi: top }) || ` of ${top}`;
+  const html = `<div class="slider off budget" style="--v:${along}" title="${escapeHtml(title)}">
+    <span class="slider-fill"></span><span class="slider-name">Triangles</span><b>${count == null ? '—' : count.toLocaleString()}<small>${tail}</small></b></div>`;
+  if (card.shown !== html) card.innerHTML = card.shown = html;   // drawn again only when it changes
 }
 
 const rangeWords = (range, low, high) => `The ${range?.exception ? 'spec' : 'size class'} allows ${low} to ${high}${range?.glass > 1 ? `, glass ${range.glass} times the class` : ''}`;
 
 // The slider through the steps. Drawn afresh when the steps change (another version or shape), else
-// only moved, so a drag is never interrupted.
+// only moved, so a drag is never interrupted. The steps are compared by what they offer, not by which list
+// they came in: the picture is built again for a tint or a look too, and the bar then stays as it is.
 function drawSteps(card, found) {
   const { steps, range } = found, offered = offeredOf(steps, range);
   const chosen = shapeOf(state.object)?.step ?? 0;
@@ -336,17 +338,21 @@ function drawSteps(card, found) {
   const counts = offered.map(each => each.triangles);
   const low = Math.min(range.lo, ...counts), high = Math.max(range.hi, ...counts);
   const along = alongOf(low, high);
-  if (card.found !== found) {
-    card.found = found;
+  const closure = (state.object && loadedViewer()?.closureTriangles?.()) || 0;
+  const key = JSON.stringify([range, offered.map(each => [each.step, each.triangles, each.what]), closure]);
+  card.found = found;
+  if (card.key !== key) {
+    card.key = key;
+    card.shown = null;
     card.scale = [low, high];
     const asBuilt = steps.find(each => each.step === 0);
-    card.innerHTML = `<label class="slider step-slider" style="--at:${along(asBuilt.triangles)};--v:${along(on.triangles)}" title="${range.lo} to ${range.hi} allowed · as built ${asBuilt.triangles} · double-click for as built">
+    const title = `${rangeWords(range, range.lo, range.hi)} · as built ${asBuilt.triangles} · each dot is a step the build can make · double-click for as built${closure ? ` · its closure adds ${closure}, counted apart` : ''}`;
+    card.innerHTML = `<label class="slider step-slider" style="--at:${along(asBuilt.triangles)};--v:${along(on.triangles)}" title="${escapeHtml(title)}">
       <span class="slider-fill"></span><i class="slider-mark"></i>
       ${offered.map(each => `<i class="step-dot" style="--t:${along(each.triangles)}"></i>`).join('')}
-      <span class="slider-name">This model</span>${resetHtml('Back to as built')}<b data-step-count></b>
+      <span class="slider-name">Triangles</span>${resetHtml('Back to as built')}<b data-step-count></b>
       <input type="range" data-step-slider min="${low}" max="${high}" step="1" value="${on.triangles}" aria-label="Triangles"></label>
-      <p class="note step-what" data-step-what></p>
-      <p class="note budget-note">${rangeWords(range, range.lo, range.hi)}. Each dot is a step the build can make, in the shared lists’ order.${state.object && loadedViewer()?.closureTriangles?.() ? ` Its closure adds ${loadedViewer().closureTriangles()}, counted apart.` : ''}</p>`;
+      <p class="note step-what" data-step-what hidden></p>`;
   }
   markStep(card, on, along);
 }
@@ -354,16 +360,18 @@ function drawSteps(card, found) {
 const alongOf = (low, high) => count => Math.min(1, Math.max(0, (count - low) / (high - low)));
 const outside = (count, range) => (count < range.lo ? `, under ${range.lo}` : count > range.hi ? `, over ${range.hi}` : '');
 
+// The step chosen: the bar's fill, the count against the range's top, and, once a step is taken, what it does
 function markStep(card, on, along) {
   const bar = card.querySelector('.step-slider');
   bar.style.setProperty('--v', along(on.triangles));
-  const shown = card.querySelector('[data-step-count]');
-  shown.textContent = on.triangles.toLocaleString();
+  const range = card.found.range, tail = outside(on.triangles, range) || ` of ${range.hi}`;
+  const shown = card.querySelector('[data-step-count]'), count = `${on.triangles.toLocaleString()}<small>${tail}</small>`;
+  if (shown.innerHTML !== count) shown.innerHTML = count;
   shown.classList.toggle('changed', on.step !== 0);
-  card.querySelector('[data-step-what]').textContent = `${upper(stepWords(on.step))}${outside(on.triangles, card.found.range)}${on.step || on.named ? `: ${on.what}` : ''}`;   // a named step (a rung) says what it is, as built too
-  const summary = inView('[data-summary="triangles"]');
-  const range = card.found.range, out = outside(on.triangles, range);
-  if (summary) summary.textContent = `${on.triangles.toLocaleString()}${out || ` of ${range.hi}`}${on.step ? `, ${stepWords(on.step)}` : ''}`;
+  const what = card.querySelector('[data-step-what]');
+  const says = on.step || on.named ? `${upper(stepWords(on.step))}: ${on.what}` : '';   // a named step (a rung) says what it is, as built too
+  if (what.textContent !== says) what.textContent = says;
+  what.hidden = !says;
 }
 
 // The slider moved: the step nearest the count aimed at, among those offered, is built
@@ -399,14 +407,14 @@ function drawMarked(card) {
 document.addEventListener('picture-changed', showTriangles);
 
 // No spec yet: the template's sizes, as stand-ins.
-function templateHtml(spec) {
-  return foldHtml('sizes', 'Sizes', 'Template', `<div class="stand-ins">${sizesOf(spec).map(size => sliderHtml(String(size.row), size.name, 50, 0, 100, 50, { off: true })).join('')}</div>`, { startsOpen: true });
+function templateHtml(spec, folds) {
+  return sectionHtml('shape', 'Shape', `<div class="stand-ins">${sizesOf(spec).map(size => sliderHtml(String(size.row), size.name, 50, 0, 100, 50, { off: true })).join('')}</div>`, { folds });
 }
 
 // A spec, but no facts to build from: its sizes as stand-ins.
-function noFactsHtml(spec) {
+function noFactsHtml(spec, folds) {
   const rows = sizesOf(spec);
-  return foldHtml('sizes', 'Sizes, mm', 'Stand-ins', `<div class="stand-ins"><p class="note stand-in">Stand-ins: no probe builds this object yet.</p>${rows.filter(size => size.slides).map(size => sliderHtml(size.name, size.name, size.standard, size.low, size.high, size.standard, { off: true })).join('')}</div>`, { startsOpen: true });
+  return sectionHtml('shape', 'Shape', `<div class="stand-ins"><p class="note stand-in">Stand-ins: no probe builds this object yet.</p>${rows.filter(size => size.slides).map(size => sliderHtml(size.name, size.name, size.standard, size.low, size.high, size.standard, { off: true })).join('')}</div>`, { folds });
 }
 
 // ---- A part picked on the model (click to edit; map part 3, Named parts, proposed 2026-12-05)
@@ -583,10 +591,6 @@ function refresh() {
   const changed = changedCount(drawn.object);
   const slot = panel.querySelector('[data-reset-slot]');
   if (slot) slot.innerHTML = resetButton(changed);
-  const sizes = panel.querySelector('[data-summary="sizes"]');
-  if (sizes) sizes.textContent = sizesSummary(sizesChanged(drawn.object));
-  const picks = panel.querySelector('[data-summary="picks"]');
-  if (picks) picks.textContent = picksSummary(drawn.facts, worked, shape);
 }
 
 // A double-click on a slider puts its size back to the standard, as a drag back there would; on the
@@ -609,7 +613,7 @@ function resetSlider(row) {
   input.dispatchEvent(new Event('input', { bubbles: true }));
 }
 
-// A click in the panel: a preset, a state, or back to standard. True if it was one.
+// A click in the panel: a state, a pick or switch, the other sizes' line, or back to standard. True if it was one.
 export function onShapeClick(e) {
   const on = selector => e.target.closest(selector);
   const object = state.object;
@@ -620,19 +624,17 @@ export function onShapeClick(e) {
     resetSlider(reset.closest('.slider'));
     return true;
   }
-  const preset = on('[data-preset]');
-  if (preset) {
-    state.version.variant = +preset.dataset.preset;
-    delete state.shapes[object.id];
-    told({ version: true });
+  const more = on('[data-more-sizes]');
+  if (more) {
+    moreOpen = !moreOpen;
+    more.setAttribute('aria-expanded', moreOpen);
+    more.nextElementSibling?.classList.toggle('folded', !moreOpen);
     return true;
   }
   const stateButton = on('[data-shape-state]');
   if (stateButton && !stateButton.disabled) {
     state.version.state = stateButton.dataset.shapeState;
     stateButton.parentElement.querySelectorAll('button').forEach(button => button.classList.toggle('on', button === stateButton));
-    const summary = stateButton.closest('.fold')?.querySelector('[data-summary]');
-    if (summary) summary.textContent = upper(stateButton.dataset.shapeState);
     told({ state: true });
     return true;
   }

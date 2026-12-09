@@ -1459,8 +1459,9 @@ a {
   color: var(--faint);
 }
 
-/* The tools, in three corners. Top left the surface; top right the view with the sizes, outline and
-   all versions in a column under it; bottom right turning by itself, with the peek's sliders beside it. */
+/* The tools, one icon in each corner (the owner's ask, 2026-12-09). Top left the surface; top right the view;
+   bottom left the info; bottom right a gear, with the sizes, outline, all versions and turning by itself in a
+   column that opens upward over it. */
 .picture-tools {
   position: absolute;
   display: flex;
@@ -1506,6 +1507,38 @@ a {
 }
 
 .surface-pick:is(:hover, :focus-within) .surface-row {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity .18s .08s, transform .18s .08s var(--ease);
+}
+
+/* The gear's tools open in a column over it, on the same soft ground: while it is pointed at, or kept open by
+   a click on it (js/picture.js) */
+.more-tools {
+  position: relative;
+}
+
+.more-row {
+  position: absolute;
+  bottom: 100%;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 2px 0;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--soft) 92%, transparent);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity .15s, transform .15s var(--ease), visibility 0s .15s;
+}
+
+/* Open for the keyboard too, but not for a click's focus: a tool clicked would hold the column open after the
+   pointer had left */
+.more-tools:is(:hover, .open, :has(:focus-visible)) .more-row {
   opacity: 1;
   visibility: visible;
   transform: none;
@@ -2059,7 +2092,7 @@ a {
 }
 
 /* ---------- Folding sections (js/sections.js), in Shape and Export
-   Each section a panel whose heading is a row on it. Folded, the row says what the section holds. */
+   Each section a panel whose heading is a row on it: its name, and a chevron at the right. */
 
 .card.fold {
   padding: 0;
@@ -2081,20 +2114,8 @@ a {
 }
 
 .fold-name {
-  flex: none;
-}
-
-.fold-summary {
   flex: 1;
   min-width: 0;
-  text-align: right;
-  font: 400 var(--text-size) Inter, sans-serif;
-  letter-spacing: 0;
-  color: var(--mute);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  transition: opacity .2s;
 }
 
 /* A section moves by its heading (js/sections.js): a grip shows in the heading's margin on pointing, and the
@@ -2135,10 +2156,6 @@ a {
 .moving-section * {
   cursor: grabbing !important;
   user-select: none;
-}
-
-.fold.open .fold-summary {
-  opacity: 0;
 }
 
 .chevron {
@@ -2254,22 +2271,6 @@ a {
   cursor: default;
 }
 
-.format-choice.presets {
-  flex-wrap: wrap;
-  gap: 8px 16px;
-}
-
-/* The triangles: this model's count on the size class's budget, read only */
-.budget.over b {
-  color: var(--ink);
-}
-
-.budget.over b::after {
-  content: ' over';
-  color: var(--mute);
-  font-weight: 400;
-}
-
 /* The triangle steps: a dot along the bar's foot for each count the build can make */
 .step-dot {
   position: absolute;
@@ -2283,9 +2284,15 @@ a {
   pointer-events: none;
 }
 
+/* What a triangle step did, under the bar once a step is taken */
 .note.step-what {
-  margin: 10px 0 0;
-  color: var(--ink);
+  margin: 8px 0 0;
+  font-size: var(--small-size);
+}
+
+.note.marked-parts {
+  margin: 6px 0 0;
+  font-size: var(--small-size);
 }
 
 .note.marked-parts button {
@@ -2304,7 +2311,6 @@ a {
   text-decoration-color: currentColor;
 }
 
-.note.budget-note,
 .note.facts-from {
   margin: 14px 0 0;
 }
@@ -2561,38 +2567,38 @@ a {
   white-space: normal;
 }
 
-/* A zone with one color: nothing to choose, so it isn't marked */
-.format-choice.tints button:disabled:not(.on) {
-  color: var(--ink);
-}
-
 .choice-row.off .format-choice.tints button:disabled:not(.on) {
   color: var(--faint);
 }
 
-/* The model's textures, small, side by side, each with its name and size under it */
+/* The model's textures, small, side by side, each with its name and size beside it */
 .texture-maps {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
-  gap: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin-top: 12px;
 }
 
 .texture-maps figure {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin: 0;
   min-width: 0;
 }
 
 .texture-maps canvas {
   display: block;
-  width: 100%;
+  flex: none;
+  width: 40px;
   height: auto;
   border-radius: 6px;
-  background: var(--soft);
+  background: var(--bg);
 }
 
 .texture-maps figcaption {
-  margin-top: 6px;
-  font-size: var(--text-size);
+  font-size: var(--small-size);
+  line-height: 1.35;
 }
 
 .texture-maps figcaption small {
@@ -2601,15 +2607,160 @@ a {
   color: var(--mute);
 }
 
+.note.no-textures {
+  margin: 12px 0 0;
+  font-size: var(--small-size);
+}
+
 /* A label slot: its print area, and under it how it lies */
 .facts.label-slots {
   grid-template-columns: clamp(96px, 36%, 132px) 1fr;
   gap: 10px 14px;
+  margin-top: 14px;
 }
 
 .facts.label-slots dd small {
   display: block;
   font-size: var(--small-size);
+}
+
+
+/* ---------- The panel's four sections: Version, Shape, Texture, Export (the owner's pick of
+   mockups/panel-sections.html, 2026-12-09). Each lays out its own controls; no notes, their words on hover. */
+
+/* In a phone's sheet a tab names the section, so its contents sit on a panel with no heading */
+.plain-section {
+  padding: 16px;
+}
+
+/* Version: the variant's states, a row of buttons under the three strips, named as they are */
+.version-state:empty {
+  display: none;
+}
+
+.version-state {
+  margin-top: 12px;
+}
+
+.format-choice.states {
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: var(--text-size);
+}
+
+/* Shape: the sizes that don't slide wait behind one line, unless a part picked on the model owns one */
+.more-sizes {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 10px 0 0;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  font: 400 var(--small-size) Inter, sans-serif;
+  color: var(--mute);
+}
+
+.more-sizes:hover {
+  color: var(--ink);
+}
+
+.more-sizes::after {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-right: 1.3px solid currentColor;
+  border-bottom: 1.3px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.more-sizes[aria-expanded="true"]::after {
+  transform: translateY(1px) rotate(-135deg);
+}
+
+.facts.fixed-sizes.folded:not(:has(.for-part)) {
+  display: none;
+}
+
+.more-sizes:has(+ .fixed-sizes .for-part) {
+  display: none;
+}
+
+.shape-picks {
+  margin-top: 10px;
+}
+
+.shape-controls + [data-triangles] {
+  margin-top: 10px;
+}
+
+/* A count against its range's top, on the triangles' bar: "514 of 1500" */
+.slider b small {
+  font: inherit;
+  font-weight: 400;
+  color: var(--mute);
+}
+
+/* Texture: a zone's colors as a row of dots, the one chosen ringed and named under the zone's name */
+.choice-row.tint-row:has(.dots) {
+  align-items: center;
+}
+
+.tint-row .slider-name small {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--small-size);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.format-choice.tints.dots {
+  gap: 4px;
+  align-items: center;
+}
+
+.format-choice.tints.dots button {
+  padding: 2px;
+  border-radius: 50%;
+  line-height: 0;
+}
+
+.format-choice.tints.dots .swatch {
+  width: 16px;
+  height: 16px;
+}
+
+.format-choice.tints.dots button.on .swatch {
+  outline: 1.5px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.choice-row.off .format-choice.tints.dots button.on .swatch {
+  outline-color: var(--faint);
+}
+
+/* The zones with one color: nothing to choose, so they are a line of facts */
+.tint-facts {
+  margin: 8px 0 0;
+  font-size: var(--small-size);
+  line-height: 1.5;
+  color: var(--mute);
+}
+
+.texture-panel > .choice-row {
+  margin-top: 6px;
+}
+
+/* Wear: a bar that is off, and says so where its value would be */
+.slider.wear {
+  margin-top: 10px;
+}
+
+.slider.wear small {
+  position: relative;
+  font-size: var(--small-size);
+  color: var(--faint);
 }
 
 

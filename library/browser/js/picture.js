@@ -51,6 +51,11 @@ const ICONS = {
   Outline: icon('<path d="M12 3L19.8 7.5V16.5L12 21L4.2 16.5V7.5Z" stroke-opacity=".55"/>' + [[12, 3], [19.8, 7.5], [19.8, 16.5], [12, 21], [4.2, 16.5], [4.2, 7.5]]
     .map(([x, y]) => `<circle class="fill" cx="${x}" cy="${y}" r="1.7"/>`).join('')),
   Info: icon('<circle cx="12" cy="12" r="8.5"/><path d="M12 11V16.5"/><circle class="fill" cx="12" cy="7.8" r="1"/>'),
+  // More tools: a gear, eight teeth round a hole
+  More: icon(`<path d="M${Array.from({ length: 8 }, (_, tooth) => [[6.5, -.3], [8.8, -.17], [8.8, .17], [6.5, .3]].map(([radius, along]) => {
+    const angle = (tooth + along) * Math.PI / 4;
+    return `${(12 + radius * Math.sin(angle)).toFixed(2)} ${(12 - radius * Math.cos(angle)).toFixed(2)}`;
+  }).join('L')).join('L')}Z"/><circle cx="12" cy="12" r="2.7"/>`),
 };
 // The view cube has no edges: its three faces, each drawn a little in from the cube's edges so a thin gap
 // shows between them.
@@ -78,12 +83,19 @@ const nextView = () => (viewAngle ? VIEWS[(VIEWS.indexOf(viewAngle) + 1) % VIEWS
 
 let current = null;     // the picture showing now: the peek's or the full page's
 let shownObject = null; // the object it last showed: another one starts at the chosen view again
+let moreOpen = false;    // the gear's tools, kept open (a click on the gear), from object to object
 let backToView = false;  // a new object is on its way: once its model is found, the camera goes to the chosen view
 let asked = 0;          // counts the models asked for, so only the last one asked for is shown
 
-// What goes inside a picture: the tools in three corners, the info in the fourth, and the note for no model.
+// What goes inside a picture: one icon in each corner, and the note for no model (the owner's ask, 2026-12-09:
+// until then the top right held four icons and the bottom right one). Top left the surface, top right the
+// view, bottom left the info, bottom right a gear for more tools.
 // Pointing at the surface opens the four surfaces in a column under it, to pick one at once; a click on the
 // surface itself still steps on.
+// The gear holds the sizes, the outline, all versions and turning by itself, in a column that opens upward
+// over it: pointing at the gear opens it for as long as the pointer stays, and a click keeps it open, or lets
+// it go. The gear is lit while it is kept open or any of its tools is on, so a tool left on is never hidden
+// without a sign.
 export function pictureHtml() {
   return `<div class="picture-tools at-top-left">
       <div class="surface-pick">
@@ -94,12 +106,17 @@ export function pictureHtml() {
     </div>
     <div class="picture-tools at-top-right">
       <button class="icon-tool view-button" data-view-step></button>
-      <button class="icon-tool" data-sizes title="Sizes, in mm" aria-label="Sizes"></button>
-      <button class="icon-tool" data-outline title="Outline: drag a point to change its sizes" aria-label="Outline"></button>
-      <button class="icon-tool" data-all title="All versions: click one to pick it" aria-label="All versions"></button>
     </div>
     <div class="picture-tools at-bottom-right">
-      <button class="icon-tool" data-spin title="Turn by itself" aria-label="Turn by itself"></button>
+      <div class="more-tools">
+        <div class="more-row" role="group" aria-label="More tools">
+          <button class="icon-tool" data-sizes title="Sizes, in mm" aria-label="Sizes"></button>
+          <button class="icon-tool" data-outline title="Outline: drag a point to change its sizes" aria-label="Outline"></button>
+          <button class="icon-tool" data-all title="All versions: click one to pick it" aria-label="All versions"></button>
+          <button class="icon-tool" data-spin title="Turn by itself" aria-label="Turn by itself"></button>
+        </div>
+        <button class="icon-tool" data-more-tools aria-label="More tools">${ICONS.More}</button>
+      </div>
     </div>
     <span class="no-picture"></span>
     <div class="picture-info">
@@ -209,6 +226,13 @@ function markTools() {
   }
 
   find('[data-outline]').disabled = allOn;   // one version at a time: pick one from the lineup first
+
+  // The gear: its column kept open, and lit while it is or while one of its tools is on
+  const moreButton = find('[data-more-tools]'), anyOn = sizesOn || outlineOn || allOn || spinOn;
+  moreButton.closest('.more-tools').classList.toggle('open', moreOpen);
+  moreButton.classList.toggle('on', moreOpen || anyOn);
+  moreButton.setAttribute('aria-expanded', moreOpen);
+  moreButton.title = moreOpen ? 'More tools · click to fold them away' : 'More tools · click to keep them open';
   const viewButton = find('[data-view-step]'), next = nextView();
   viewButton.classList.toggle('on', !!viewAngle);
   viewButton.innerHTML = cubeIcon(viewAngle);
@@ -285,6 +309,8 @@ document.addEventListener('click', e => {
   } else if (on('[data-spin]')) {
     spinOn = !spinOn;
     loadedViewer()?.setSpin(spinOn);
+  } else if (on('[data-more-tools]')) {
+    moreOpen = !moreOpen;
   } else if (on('[data-info]') || on('[data-info-stack]')) {
     // The icon shows the numbers; a click on the numbers hides them and brings the icon back
     infoOn = !!on('[data-info]');

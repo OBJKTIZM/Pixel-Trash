@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asset panel sections mock-ups</title>
+<!-- Mock-ups only, not the app. The real app runs in the frame below, an object open on its full page, and this
+     page draws the right panel again from the app's own parts: nothing is copied, the app's sections stay in its
+     stack and are restyled and put in order there, so the sliders, picks, tints, version tiles and export rows
+     all work. Nothing in index.html, app.css or js/ changes.
+     The question (2026-12-09, the owner's ask): the panel has 9 to 12 small sections for each object, many
+     with one control, some repeating another, some with no setting at all, and sentences a control panel
+     doesn't need. A review of all 20 objects with a spec found: Preset repeats the Variant strip; Finish repeats
+     a row in Picks and switches; State is one choice; Textures, Label slots and Wear hold no setting; 23 of 59
+     tint rows offer one color; read-only sizes outnumber the sliders on 13 objects.
+     The option here: four sections (Version, Shape, Texture, Export), each with its own layout.
+     Picked 2026-12-09 (the owner): four sections; sections start folded; tints as dots. Built into the app the
+     same day (js/shape.js, js/texture.js, js/full-page.js, js/sections.js), so the frame now shows the panel
+     as built, and this page's "As now" no longer shows the twelve sections it was drawn against. Kept as the
+     record of the pick. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root { --bg: #fff; --ink: #111; --mute: #5e5e5e; --faint: #8a8a8a; --soft: #f4f4f4; --rule: #d6d6d6; color-scheme: light; }
+:root[data-theme="dark"] { --bg: #0a0a0a; --ink: #f5f5f5; --mute: #999; --faint: #666; --soft: #171717; --rule: #3a3a3a; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 13px/1.45 Inter, system-ui, sans-serif; }
+body { display: flex; flex-direction: column; }
+.bar { flex: none; display: flex; flex-wrap: wrap; gap: 6px 26px; align-items: baseline; padding: 10px 16px 8px; background: var(--soft); }
+.bar b { font-weight: 600; margin-right: 4px; }
+.switch { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.switch span { color: var(--faint); font-size: 12px; }
+.switch button { padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: var(--faint); }
+.switch button:hover { color: var(--mute); }
+.switch button[aria-pressed="true"] { color: var(--ink); }
+.switch.off { display: none; }
+.copy { margin-left: auto; }
+.stage { flex: 1; min-height: 0; display: flex; gap: 36px; align-items: center; justify-content: center; padding: 20px; }
+.frame { position: relative; flex: none; transform-origin: center; }
+.frame iframe { display: block; width: 1440px; height: 900px; border: 1px solid var(--rule); border-radius: 10px; background: var(--bg); }
+.note { flex: 0 1 340px; max-height: 100%; overflow: auto; color: var(--mute); font-size: 13px; }
+.note h3 { margin: 0 0 6px; font-size: 15px; font-weight: 600; color: var(--ink); }
+.note h3:not(:first-child) { margin-top: 18px; }
+.note p { margin: 0 0 10px; }
+.note i { color: var(--ink); font-style: normal; }
+.note .try { color: var(--faint); }
+.no-server { position: absolute; inset: 0; display: grid; place-content: center; gap: 10px; padding: 40px; text-align: center; color: var(--mute); font-size: 14px; }
+.no-server b { color: var(--ink); font-weight: 600; }
+.no-server code { font-size: 12px; color: var(--ink); word-break: break-all; }
+/* The panel alone: the app's frame at its full size, cut to its right panel, so the panel is life-size in a
+   narrow window (the Browser pane beside a chat) */
+.frame.panel-only { width: 430px; max-width: 100%; overflow: hidden; border: 1px solid var(--rule); border-radius: 10px; }
+.frame.panel-only iframe { margin: -64px 0 0 -1011px; border: 0; border-radius: 0; }
+/* A narrow window: the frame, then the notes under it, and the page scrolls */
+body.narrow { height: auto; min-height: 100%; }
+body.narrow .stage { flex: none; flex-direction: column; align-items: center; gap: 24px; padding: 16px 12px 32px; }
+body.narrow .note { flex: none; max-height: none; max-width: 430px; }
+body.narrow .copy { margin-left: 0; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <b>Asset panel sections</b>
+  <div class="switch" data-key="panel"><span>Panel</span>
+    <button data-v="now">As now</button>
+    <button data-v="four">Four sections</button>
+  </div>
+  <div class="switch" data-key="start" data-for="four"><span>Sections start</span><button data-v="open">Open</button><button data-v="folded">Folded</button></div>
+  <div class="switch" data-key="tints" data-for="four"><span>Tints as</span><button data-v="dots">Dots</button><button data-v="words">Dots and names, as now</button></div>
+  <div class="switch" data-key="object"><span>Object</span>
+    <button data-v="appliances/large/range">Range</button>
+    <button data-v="packaging/drinks/beer_bottle">Beer bottle</button>
+    <button data-v="furniture/seating/office_chair">Office chair</button>
+    <button data-v="vehicles/bikes_carts/shopping_cart">Shopping cart</button>
+    <button data-v="packaging/shipping/cardboard_box">Cardboard box</button>
+  </div>
+  <div class="switch" data-key="show"><span>Show</span><button data-v="panel">The panel alone</button><button data-v="page">The whole page</button></div>
+  <div class="switch" data-key="theme"><span>By</span><button data-v="light">Day</button><button data-v="dark">Night</button></div>
+  <div class="switch copy"><button id="copy">Copy pick</button></div>
+</div>
+<div class="stage">
+  <div class="frame" id="frame"><iframe id="app" title="The library, an object open on its full page"></iframe></div>
+  <div class="note" id="note"></div>
+</div>
+
+<script>
+const pick = { show: innerWidth <= 1100 ? 'panel' : 'page', panel: 'four', start: 'open', tints: 'dots', object: 'appliances/large/range', theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light' };
+
+const PANEL = {
+  now: ['As now',
+    'One stack of 9 to 12 small sections, every one folded at first: Versions, Preset, State, Sizes, Picks and switches, Triangles, Tints, Textures, Label slots, Finish, Wear, Export.',
+    'For comparing. Open them all on the range and the panel is 3.6 screens tall. Preset is the Variant strip again, Finish is a row of Picks and switches again, and Textures, Label slots and Wear hold nothing to set.'],
+  four: ['Four sections',
+    '<i>Version</i>: the strips for variant, damage and look, with the state as a fourth row. Preset is gone: it was the variant.',
+    '<i>Shape</i>: the size sliders, the sizes that don\'t slide behind one quiet line, then the picks and switches, then the triangles as one last bar.',
+    '<i>Texture</i>: a row of colors for each zone that has a choice, the finish (here only, no longer in the picks too), the wear bar, and the model\'s textures small. Zones with one color are a line of facts. Label slots show only where the spec places one.',
+    '<i>Export</i>: as it is.'],
+};
+const ALWAYS = '<h3>No sentences</h3>'
+  + '<p>The notes are gone from the panel. A bar\'s range is on its hover, as before; the wear\'s note is on its bar\'s hover; a triangle step still says what it did, once the bar is moved off <i>as built</i>.</p>'
+  + '<h3>To decide</h3>'
+  + '<p><i>Triangles</i> sit at the foot of Shape, since they change the mesh. They could go with Export instead.</p>'
+  + '<p><i>Wear</i> stays, as one bar that is off. Hiding it until something builds wear would be tidier.</p>'
+  + '<p><i>Tints as dots</i> leave the names to the one chosen, under the zone\'s name, and to hover. A zone with a color that has no swatch yet keeps its names.</p>'
+  + '<p class="try">Everything in the panel is the app\'s own and works. Moving a section by its heading is off in the mock-up. Pick other objects in the small gallery, or other versions, and the panel follows.</p>';
+
+const frameBox = document.getElementById('frame');
+const frame = document.getElementById('app');
+const offline = location.protocol === 'file:';
+if (offline) {
+  frameBox.insertAdjacentHTML('beforeend', '<div class="no-server"><b>The app needs its local server</b>'
+    + '<span>Opened as a file, the frame stays empty. Start the server (the library-browser-probes entry in .claude/launch.json, or node library/browser/serve.mjs) and open</span>'
+    + '<code>http://localhost:8767/mockups/panel-sections.html</code></div>');
+}
+
+function fit() {
+  const [fw, fh] = [1440, 900];
+  const narrow = innerWidth <= 1100, alone = pick.show === 'panel';
+  document.body.classList.toggle('narrow', narrow);
+  frameBox.classList.toggle('panel-only', alone);
+  if (alone) {
+    // The panel at its own size: as tall as the window leaves, the app's frame that much and its top row taller
+    const tall = Math.max(480, Math.min(fh - 64, innerHeight - document.querySelector('.bar').offsetHeight - 40));
+    frameBox.style.transform = frameBox.style.margin = '';
+    frameBox.style.height = tall + 'px';
+    frame.style.height = tall + 64 + 'px';
+    return;
+  }
+  frameBox.style.height = frame.style.height = '';
+  const stage = document.querySelector('.stage');
+  const room = narrow ? { w: stage.clientWidth - 24, h: Infinity } : { w: stage.clientWidth - 40 - 376, h: stage.clientHeight - 40 };
+  const scale = Math.min(1, room.w / fw, room.h / fh);
+  frameBox.style.transform = scale < 1 ? `scale(${scale})` : '';
+  frameBox.style.margin = scale < 1 ? `${(fh * scale - fh) / 2}px ${(fw * scale - fw) / 2}px` : '';
+}
+addEventListener('resize', fit);
+
+// ---------- What goes into the frame ----------
+// The app's sections stay where the app put them, children of its one stack. The stack becomes a column whose
+// order is set here, a heading and a foot are added for each of the three merged sections, and the app's own
+// small sections lose their headings and their separate grounds, so each run of them reads as one panel.
+const GROUPS = [['version', 'Version'], ['shape', 'Shape'], ['texture', 'Texture']];
+const IN = {
+  version: ['versions', 'state'],
+  shape: ['sizes', 'picks', 'triangles'],
+  texture: ['tints', 'finish', 'wear', 'textures', 'labels'],
+};
+const sections = names => names.map(name => `[data-section="${name}"]`).join(', ');
+const merged = sections(Object.values(IN).flat());
+
+const CSS = `
+.mock-head, .mock-foot, .mock-more, .mock-facts { display: none; }
+
+.mock-four .panel-stack { display: flex; flex-direction: column; }
+.mock-four .panel-stack > * { order: 50; }
+.mock-four .panel-stack > [data-section="about"] { order: 5; }
+.mock-four .panel-stack > [data-section="preset"],
+.mock-four .panel-stack > .note.facts-from { display: none; }
+.mock-four .panel-stack > [data-section="export"],
+.mock-four .panel-stack > [data-section="about"] { margin-top: 10px; }
+.mock-four .panel-stack > [data-group="texture"]:not(.fold) { order: 39; margin: 10px 16px 0; }
+
+${GROUPS.map(([key], g) => `
+.mock-four .panel-stack:has(> :is(${sections(IN[key])})) > .mock-head[data-mock-group="${key}"] { display: flex; order: ${g * 10 + 10}; }
+.mock-four .panel-stack:has(> :is(${sections(IN[key])})) > .mock-foot[data-mock-group="${key}"] { display: block; order: ${g * 10 + 19}; }
+${IN[key].map((name, i) => `.mock-four .panel-stack > [data-section="${name}"] { order: ${g * 10 + 12 + i}; }`).join('\n')}
+.mock-closed-${key} .panel-stack > :is(${sections(IN[key])}),
+.mock-four.mock-closed-${key} .panel-stack > .mock-foot[data-mock-group="${key}"] { display: none; }
+.mock-four.mock-closed-${key} .panel-stack > .mock-head[data-mock-group="${key}"] { border-radius: 14px; }
+`).join('')}
+.mock-four .panel-stack > .part-focus { order: 21; margin: 0; padding: 2px 16px 10px; background: var(--soft); }
+.mock-closed-shape .panel-stack > .part-focus { display: none; }
+
+/* A merged section's heading: the app's own heading row, on the first of its run of panels */
+.mock-four .panel-stack > .mock-head { margin-top: 10px; border-radius: 14px 14px 0 0; background: var(--soft); }
+.mock-four .panel-stack > .mock-head:first-child { margin-top: 0; }
+.mock-head[aria-expanded="true"] .fold-summary { opacity: 0; }
+.mock-head[aria-expanded="true"] .chevron { transform: translateY(1px) rotate(-135deg); }
+.mock-foot { height: 6px; border-radius: 0 0 14px 14px; background: var(--soft); }
+
+/* The app's small sections inside one: no heading, no fold, no ground of their own */
+.mock-four .panel-stack > :is(${merged}) { margin-top: 0; border-radius: 0; }
+.mock-four .panel-stack > :is(${merged}) > .fold-head { display: none; }
+.mock-four .panel-stack > :is(${merged}) > .fold-body { grid-template-rows: 1fr; transition: none; }
+.mock-four .panel-stack > :is(${merged}) .fold-content { visibility: visible; transition: none; padding: 0 16px 12px; }
+.mock-four .mock-hide { display: none !important; }
+.mock-four :is(${merged}) .note:not(.step-what, .marked-parts, .stand-in) { display: none; }
+.mock-four [data-section="picks"] .note.stand-in { display: none; }
+
+/* Version: the state, a fourth row under the three strips, named as they are */
+.mock-four [data-section="state"] .fold-content::before { content: 'State'; display: block; padding: 0 0 6px; font: 400 var(--small-size) Inter, sans-serif; color: var(--mute); }
+.mock-four [data-section="state"] .format-choice { flex-wrap: wrap; gap: 4px 16px; font-size: var(--text-size); }
+
+/* Shape: the sizes that don't slide wait behind one line, unless a part picked on the model owns one */
+.mock-four .mock-more { display: inline-flex; align-items: center; gap: 7px; margin: 10px 0 0; border: 0; padding: 0; background: none; cursor: pointer; font: 400 var(--small-size) Inter, sans-serif; color: var(--mute); }
+.mock-four .mock-more:hover { color: var(--ink); }
+.mock-four .mock-more::after { content: ''; width: 5px; height: 5px; border-right: 1.3px solid currentColor; border-bottom: 1.3px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+.mock-four.mock-show-fixed .mock-more::after { transform: translateY(1px) rotate(-135deg); }
+.mock-four:not(.mock-show-fixed) .facts.fixed-sizes:not(:has(.for-part)) { display: none; }
+.mock-four [data-section="triangles"] .slider-name,
+.mock-four [data-section="wear"] .slider-name { font-size: 0; }
+.mock-four [data-section="triangles"] .slider-name::after { content: 'Triangles'; font-size: var(--text-size); }
+.mock-four [data-section="triangles"] .slider b[data-mock-tail]::after { content: attr(data-mock-tail); font-weight: 400; color: var(--mute); }
+.mock-four [data-section="triangles"] .note.step-what { margin-top: 8px; font-size: var(--small-size); color: var(--mute); }
+.mock-four [data-section="triangles"] .note.marked-parts { margin: 6px 0 0; font-size: var(--small-size); }
+
+/* Texture */
+.mock-four .choice-row:has(.mock-dots) { align-items: center; }
+.mock-four .mock-dots { gap: 4px; align-items: center; }
+.mock-four .mock-dots button { font-size: 0; gap: 0; padding: 2px; border-radius: 50%; }
+.mock-four .mock-dots .swatch { width: 16px; height: 16px; }
+.mock-four .mock-dots button.on .swatch { outline: 1.5px solid var(--ink); outline-offset: 2px; }
+.mock-four .choice-row:has(.mock-dots) .slider-name::after { content: attr(data-mock-on); display: block; font-size: var(--small-size); color: var(--mute); }
+.mock-four .mock-facts:not(:empty) { display: block; margin: 8px 0 0; font-size: var(--small-size); line-height: 1.5; color: var(--mute); }
+.mock-four [data-section="wear"] .slider-name::after { content: 'Wear'; font-size: var(--text-size); }
+.mock-four [data-section="wear"] .slider b { font-size: 0; }
+.mock-four [data-section="wear"] .slider b::after { content: 'Not built yet'; font: 400 var(--small-size) Inter, sans-serif; color: var(--faint); }
+.mock-four [data-section="labels"]:not(:has(dt)) { display: none; }
+.mock-four .texture-maps { display: flex; flex-wrap: wrap; gap: 10px 18px; }
+.mock-four .texture-maps figure { display: flex; align-items: center; gap: 10px; }
+.mock-four .texture-maps canvas { width: 40px; }
+.mock-four .texture-maps figcaption { margin: 0; font-size: var(--small-size); }
+`;
+
+let d = null, w = null, wait = 0, startFor = null;
+const closed = new Set();      // the merged sections folded
+let showFixed = false;         // the sizes that don't slide, shown
+
+function load() {
+  if (offline) return;
+  fit();
+  frame.src = `../index.html?mock=${Date.now()}#${pick.object}/open`;
+}
+
+frame.addEventListener('load', () => {
+  if (offline) return;
+  d = frame.contentDocument;
+  w = frame.contentWindow;
+  const style = d.createElement('style');
+  style.textContent = CSS;
+  d.head.append(style);
+  startFor = null;
+  apply();
+  // Each time the app draws its panel (an object opened, a version picked, a slider let go), dress it again.
+  // Dressing it changes the panel too, so it runs once more after itself, and that time changes nothing.
+  new w.MutationObserver(changes => {
+    if (!changes.some(change => (change.target.nodeType === 1 ? change.target : change.target.parentElement)?.closest('.tab-body'))) return;
+    clearTimeout(wait);
+    wait = setTimeout(decorate, 30);
+  }).observe(d.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class'] });
+  d.addEventListener('click', e => {
+    const head = e.target.closest('.mock-head');
+    if (head) {
+      const key = head.dataset.mockGroup;
+      closed.has(key) ? closed.delete(key) : closed.add(key);
+      apply();
+      return;
+    }
+    if (e.target.closest('.mock-more')) {
+      showFixed = !showFixed;
+      apply();
+    }
+  });
+  decorate();
+});
+
+// The switches' state, as classes on the app's page
+function apply() {
+  if (!d) return;
+  const root = d.documentElement;
+  root.dataset.theme = pick.theme;
+  if (startFor !== pick.start) {
+    startFor = pick.start;
+    closed.clear();
+    if (pick.start === 'folded') GROUPS.forEach(([key]) => closed.add(key));
+  }
+  root.classList.toggle('mock-four', pick.panel === 'four');
+  GROUPS.forEach(([key]) => root.classList.toggle(`mock-closed-${key}`, pick.panel === 'four' && closed.has(key)));
+  root.classList.toggle('mock-show-fixed', showFixed);
+  decorate();
+}
+
+// Setters that change nothing when nothing changes, so dressing the panel twice is the same as once
+const setText = (el, text) => { if (el && el.textContent !== text) el.textContent = text; };
+const setClass = (el, name, on) => { if (el && el.classList.contains(name) !== !!on) el.classList.toggle(name, !!on); };
+const setData = (el, key, value) => { if (el && el.dataset[key] !== value) el.dataset[key] = value; };
+const lower = text => text.charAt(0).toLowerCase() + text.slice(1);
+
+function decorate() {
+  const stack = d?.querySelector('#full-page .panel-stack');
+  if (!stack) return;
+  const section = name => stack.querySelector(`:scope > [data-section="${name}"]`);
+  const summary = name => stack.querySelector(`[data-summary="${name}"]`)?.textContent.trim() || '';
+
+  // A heading and a foot for each merged section, at the start of the stack, where they leave the app's own
+  // order alone; the styles put them in place
+  GROUPS.toReversed().forEach(([key, name]) => {
+    if (stack.querySelector(`:scope > .mock-head[data-mock-group="${key}"]`)) return;
+    stack.insertAdjacentHTML('afterbegin', `<button class="fold-head mock-head" data-mock-group="${key}"><span class="fold-name">${name}</span><span class="fold-summary"></span><i class="chevron" aria-hidden="true"></i></button><div class="mock-foot" data-mock-group="${key}"></div>`);
+  });
+  if (stack.querySelector(':scope > .part-focus') && closed.delete('shape')) d.documentElement.classList.remove('mock-closed-shape');   // a part picked on the model: its controls are in Shape
+  const folded = {
+    version: [summary('versions'), section('state') && summary('state')],
+    shape: [summary('sizes') && `Sizes ${lower(summary('sizes'))}`, summary('triangles') && `${summary('triangles')} triangles`],
+    texture: [summary('tints'), section('finish') && summary('finish')],
+  };
+  GROUPS.forEach(([key]) => {
+    const head = stack.querySelector(`:scope > .mock-head[data-mock-group="${key}"]`);
+    if (head.getAttribute('aria-expanded') !== String(!closed.has(key))) head.setAttribute('aria-expanded', !closed.has(key));
+    setText(head.querySelector('.fold-summary'), folded[key].filter(Boolean).join(' · '));
+  });
+
+  // Shape: the sizes that don't slide, behind one line
+  const fixed = section('sizes')?.querySelector('.facts.fixed-sizes');
+  if (fixed) {
+    let more = fixed.previousElementSibling?.matches('.mock-more') ? fixed.previousElementSibling : null;
+    if (!more) {
+      fixed.insertAdjacentHTML('beforebegin', '<button class="mock-more"></button>');
+      more = fixed.previousElementSibling;
+    }
+    const count = fixed.querySelectorAll('dt').length;
+    setText(more, `${count} more size${count > 1 ? 's' : ''}`);
+    setClass(more, 'mock-hide', !!fixed.querySelector('.for-part'));
+  }
+  // The finish is chosen in Texture alone: its row leaves the picks, and the picks leave if it was their only row
+  const picks = section('picks');
+  if (picks) {
+    const finishRow = section('finish') && picks.querySelector('[data-pick="finish"]')?.closest('.choice-row');
+    setClass(finishRow, 'mock-hide', true);
+    setClass(picks, 'mock-hide', ![...picks.querySelectorAll('.choice-row')].some(row => row !== finishRow));
+  }
+  // The triangles: the count against its range on the bar, and what a step did only once one is taken
+  const triangles = section('triangles');
+  if (triangles) {
+    const value = triangles.querySelector('.slider b'), count = value?.textContent.trim() || '', all = summary('triangles');
+    if (value) setData(value, 'mockTail', count && all.startsWith(count) ? all.slice(count.length).replace(/, step.*$/, '') : '');
+    const what = triangles.querySelector('.step-what');
+    setClass(what, 'mock-hide', what && /^As built[^:]*$/.test(what.textContent.trim()));
+  }
+
+  // Texture: a zone with one color is a fact; the others a row of dots, the chosen one named
+  const tints = section('tints');
+  if (tints) {
+    const facts = [];
+    tints.querySelectorAll('.choice-row').forEach(row => {
+      const box = row.querySelector('.format-choice.tints'), buttons = [...(box?.querySelectorAll('button') || [])];
+      const zone = row.querySelector('.slider-name')?.textContent.trim() || '';
+      setClass(row, 'mock-hide', buttons.length < 2);
+      if (buttons.length < 2) {
+        if (buttons[0]) facts.push(`${zone} ${lower(buttons[0].textContent.trim())}`);
+        return;
+      }
+      buttons.forEach(button => { if (!button.title) button.title = button.textContent.trim(); });
+      setClass(box, 'mock-dots', pick.tints === 'dots' && !box.querySelector('.swatch.unknown'));
+      setData(row.querySelector('.slider-name'), 'mockOn', box.querySelector('button.on')?.textContent.trim() || '');
+    });
+    const holder = tints.querySelector('.reset-slot')?.parentElement || tints.querySelector('.fold-content');
+    let line = tints.querySelector('.mock-facts');
+    if (!line) {
+      line = d.createElement('p');
+      line.className = 'mock-facts';
+      const slot = holder.querySelector(':scope > .reset-slot');
+      slot ? slot.before(line) : holder.append(line);
+    }
+    setText(line, facts.join(' · '));
+  }
+  const wear = section('wear'), wearNote = wear?.querySelector('.note')?.textContent.trim();
+  const wearBar = wear?.querySelector('.slider');
+  if (wearBar && wearNote && wearBar.title !== wearNote) wearBar.title = wearNote;
+}
+
+// ---------- The switches ----------
+function mark() {
+  document.documentElement.dataset.theme = pick.theme;
+  fit();   // the bar may have wrapped to more rows
+  document.querySelectorAll('.switch[data-key]').forEach(sw => {
+    sw.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === pick[sw.dataset.key]));
+    sw.classList.toggle('off', !!sw.dataset.for && sw.dataset.for !== pick.panel);
+  });
+  const [title, ...lines] = PANEL[pick.panel];
+  document.getElementById('note').innerHTML = `<h3>${title}</h3>` + lines.map(line => `<p>${line}</p>`).join('') + (pick.panel === 'four' ? ALWAYS : '');
+}
+document.querySelector('.bar').addEventListener('click', e => {
+  const b = e.target.closest('.switch[data-key] button');
+  if (b) {
+    const key = b.closest('.switch').dataset.key;
+    pick[key] = b.dataset.v;
+    mark();
+    if (key === 'object') load();
+    else if (key === 'show') fit();
+    else apply();
+    return;
+  }
+  if (e.target.closest('#copy')) {
+    const said = key => document.querySelector(`.switch[data-key="${key}"] button[data-v="${pick[key]}"]`).textContent;
+    const text = `Asset panel sections mock-ups, pick: ${said('panel')}${pick.panel === 'four' ? `; sections start ${said('start').toLowerCase()}; tints as ${said('tints').toLowerCase()}` : ''}.`;
+    navigator.clipboard?.writeText(text).then(() => { document.getElementById('note').insertAdjacentHTML('beforeend', `<p>Copied: ${text}</p>`); }, () => {});
+  }
+});
+mark();
+load();
+</script>
+</body>
+</html>
