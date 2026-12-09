@@ -1,0 +1,7 @@
+A faded teal rotary phone, 440 triangles, 12 meshes, one 512 px texture and one material, about 260 x 148 x 300 mm with its cords. It is a sloped wedge body on a thin metal base plate, the dial lying on the slope with a steel bezel and ten numbered holes (drawn into the texture), a rubber finger stop, two rubber cradle horns, and a handset of a round grip and two wide cups, knocked a little crooked. A hanging handset cord and a torn-off wall cord trail from it. The paint is chipped, runny with rust, dirtier toward the bottom, with one hairline crack. With more time I would round the body's corners and give the handset a proper arch, and model the cord as a coil.
+
+- Silhouette: a low wedge with a big round dial on its sloped front and a dumbbell-shaped handset lying across the top on two horns.
+- Must show: the ten-hole dial with its numerals and finger stop; the handset's wide cups on the cradle; the cord leaving it.
+- Damage and variants: crooked handset, chipped and rusting paint, a crack, a torn wall cord. Variants I would add: black bakelite, cream, a wall-mount type with no base, the handset off its cradle, a missing dial.
+- Hard parts: keeping the dial round and readable on a slope with few triangles; making the handset look like one piece rather than three; the body stays a hard-edged wedge at this budget.
+- Change: round the body (a bevelled front and back edge), a real arched handset, a coiled cord, and a texture with grime that follows the form instead of a flat projection.

@@ -6,8 +6,8 @@ import { dirname, extname, join, normalize, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const repo = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
-// The blind sheets' ratings files: round 1's and round 2's (2026-12-09).
-const RATINGS = ["/experiments/prompt-variants/sheets/ratings.json", "/experiments/prompt-variants/sheets/ratings-2.json"];
+// The blind sheets' ratings files: one for each round (2026-12-09).
+const RATINGS = ["/experiments/prompt-variants/sheets/ratings.json", "/experiments/prompt-variants/sheets/ratings-2.json", "/experiments/prompt-variants/sheets/ratings-3.json"];
 const types = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json", ".png": "image/png", ".css": "text/css", ".glb": "model/gltf-binary" };
 
 export function serve(port = +(process.env.PORT || 4192)) {

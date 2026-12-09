@@ -1,0 +1,28 @@
+{
+  "started": "2026-12-09T20:42:01.532Z",
+  "order": {
+    "rotary phone": [
+      "a3",
+      "600b",
+      "a",
+      "600c",
+      "s",
+      "1200c",
+      "1200b",
+      "1200a",
+      "600a"
+    ]
+  },
+  "models": {
+    "rotary phone|a3": {},
+    "rotary phone|600b": {},
+    "rotary phone|a": {},
+    "rotary phone|600c": {},
+    "rotary phone|s": {},
+    "rotary phone|1200c": {},
+    "rotary phone|1200b": {},
+    "rotary phone|1200a": {},
+    "rotary phone|600a": {}
+  },
+  "revealed": false
+}

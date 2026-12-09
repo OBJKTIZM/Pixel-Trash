@@ -4,7 +4,9 @@
 // prompt made which, and averages by prompt. Adapted from spec-weight's sheets (2026-12-09).
 // Round 2 (?round=2, 2026-12-09): the control against the control with a target (H), several takes of each, on
 // round 1's objects and four new ones. Its own ratings file, ratings-2.json; the summary compares the two groups.
-const ROUND = new URLSearchParams(location.search).get("round") === "2" ? 2 : 1;
+// Round 3 (?round=3): a detail ladder, the control on the rotary phone at 300, 600 and 1,200 triangles. Its counts stay
+// hidden until the reveal, since the count is what is being tested.
+const ROUND = { 2: 2, 3: 3 }[new URLSearchParams(location.search).get("round")] || 1;
 const OLD = { "rotary phone": "small", toaster: "small", "fire extinguisher": "medium", "teddy bear": "medium" };
 const ROUNDS = {
   1: {
@@ -16,6 +18,12 @@ const ROUNDS = {
     keysOf: (o) => (o in OLD ? ["a", "s", "h", "h2", "h3"] : ["a", "a2", "s", "h", "h2"]),
     names: { a: "A. Control", a2: "A. Control, second take", s: "Scout's take (control)", h: "H. Control with a target", h2: "H, second take", h3: "H, third take" },
     groups: [["Control (A and scout's)", ["a", "a2", "s"]], ["Control with a target (H)", ["h", "h2", "h3"]]],
+  },
+  3: {
+    file: "ratings-3.json", objects: { "rotary phone": "small" }, keysOf: () => ["a", "s", "a3", "600a", "600b", "600c", "1200a", "1200b", "1200c"],
+    names: { a: "300: A (round 1)", s: "300: scout's take", a3: "300: third take", "600a": "600: first take", "600b": "600: second take", "600c": "600: third take", "1200a": "1,200: first take", "1200b": "1,200: second take", "1200c": "1,200: third take" },
+    groups: [["300 triangles", ["a", "s", "a3"]], ["600 triangles", ["600a", "600b", "600c"]], ["1,200 triangles", ["1200a", "1200b", "1200c"]]],
+    hideCounts: true,
   },
 }[ROUND];
 const PROMPTS = ROUNDS.names, OBJECTS = ROUNDS.objects, keysOf = ROUNDS.keysOf;
@@ -76,7 +84,7 @@ function rail() {
     r.append(a);
   });
   // The other round's sheets
-  r.append(el("hr"), el("a", { href: ROUND === 2 ? "./" : "./?round=2", className: "other-round" }, ROUND === 2 ? "← Round 1" : "Round 2 →"));
+  r.append(el("hr"), ...[1, 2, 3].filter((n) => n !== ROUND).map((n) => el("a", { href: n === 1 ? "./" : `./?round=${n}`, className: "other-round" }, `Round ${n}`)));
 }
 
 function scale(value, set) {
@@ -100,9 +108,9 @@ function facts(object, key) {
 function objectPage(object) {
   const a = /^[aeiou]/i.test(object) ? "an" : "a";
   const main = el("main", { id: "main" },
-    el("h1", { textContent: ROUND === 2 ? `${object} · round 2` : object }),
+    el("h1", { textContent: ROUND > 1 ? `${object} · round ${ROUND}` : object }),
     wireToggle(),
-    el("p", { className: "lead", textContent: `${["Five", "Six", "Seven", "Eight"][keysOf(object).length - 5] || keysOf(object).length} models of ${a} ${object}, in a shuffled order. Rate each on its own, 1 to 5. Click a picture or a view to turn it; "at ${JUDGED[OBJECTS[object]]}" shows it at its real size from the distance it's judged at. Which prompt made which shows on the summary, once you reveal it.` }));
+    el("p", { className: "lead", textContent: `${["Five", "Six", "Seven", "Eight", "Nine"][keysOf(object).length - 5] || keysOf(object).length} models of ${a} ${object}, in a shuffled order. Rate each on its own, 1 to 5. Click a picture or a view to turn it; "at ${JUDGED[OBJECTS[object]]}" shows it at its real size from the distance it's judged at. Which prompt made which shows on the summary, once you reveal it.` }));
   const grid = el("div", { className: "grid" });
   state.order[object].forEach((key, i) => {
     const tris = resultOf(object, key)?.triangles;
@@ -126,7 +134,7 @@ function objectPage(object) {
     for (const [s, word] of SCALES) rate.append(el("span", { textContent: word || `Reads as ${a} ${object}` }), scale(r[s], (n) => (r[s] = n)));
     grid.append(el("div", { className: "card" },
       el("div", { className: "head" }, el("span", { className: "label", textContent: `Model ${i + 1}` }), state.revealed ? el("span", { className: "prompt", textContent: PROMPTS[key] }) : null),
-      box, el("div", { className: "under" }, views, Number.isFinite(tris) ? el("span", { className: "tris", textContent: count(tris, "triangle") }) : null), rate, noteInput,
+      box, el("div", { className: "under" }, views, Number.isFinite(tris) && !(ROUNDS.hideCounts && !state.revealed) ? el("span", { className: "tris", textContent: count(tris, "triangle") }) : null), rate, noteInput,
       state.revealed ? facts(object, key) : null));
   });
   main.append(grid);
