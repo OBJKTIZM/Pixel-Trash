@@ -1,4 +1,4 @@
-// The right panel's sections, in Shape and Export: each a panel that folds (picked by the owner on 2026-12-05,
+// The right panel's sections, in Shape, Texture and the full page's stack: each a panel that folds (picked by the owner on 2026-12-05,
 // from a trial page: see backlog.md). The heading is a row on the panel, with a chevron. Folded, the row says on one
 // line what the section holds, so the panel stays short and any section can be open beside another.
 // Which sections are open is kept while the page is open, so it holds from object to object.
@@ -17,6 +17,21 @@ export function foldHtml(id, name, summary, body, { startsOpen = false } = {}) {
     <button class="fold-head" data-fold="${id}" aria-expanded="${isOpen}"><span class="fold-name">${name}</span><span class="fold-summary" data-summary="${id}">${summary}</span><i class="chevron" aria-hidden="true"></i></button>
     <div class="fold-body"><div class="fold-inner"><div class="fold-content">${body}</div></div></div>
   </section>`;
+}
+
+// Folds, at once, every section in "parent" that no one has opened or folded yet: on the full page every section
+// starts folded (the owner's pick of mockups/panel-nav.html, 2026-12-08). One whose controls a part picked on the
+// model brought forward (js/shape.js) stays open.
+export function foldUntouched(parent) {
+  parent.querySelectorAll('.fold[data-section].open').forEach(section => {
+    if (open.has(section.dataset.section) || section.querySelector('.for-part')) return;
+    const body = section.querySelector(':scope > .fold-body');
+    body.style.transition = 'none';   // no folding to see: it was only just drawn
+    section.classList.remove('open');
+    section.querySelector(':scope > [data-fold]').setAttribute('aria-expanded', 'false');
+    body.offsetHeight;
+    body.style.transition = '';
+  });
 }
 
 // A click on a section's heading folds or opens it, in place: nothing is drawn again.

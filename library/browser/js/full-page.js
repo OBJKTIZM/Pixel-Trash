@@ -1,15 +1,16 @@
 // The full page: the peek's picture grows until the object fills the window. Three columns. Left: the
 // gallery's objects as a small gallery of their own, so you can jump to any of them without leaving.
-// Middle: the picture, as big as it gets. Right: the versions, the shape and the export, one tab at a time.
+// Middle: the picture, as big as it gets. Right: the versions, the shape, the texture and the export, every
+// section in one stack, each folded at first (the owner's pick of mockups/panel-nav.html, 2026-12-08: 1).
 // Esc, the ✕ or the browser's back go back to the peek, with the gallery where you left it.
 import { groups, objectById, escapeHtml, nameHtml } from './catalog.js';
 import { state, el, searching, phone } from './state.js';
 import { reducedMotion, SLIDE } from './util.js';
-import { specOf, versionText, changedCount, specMarkdown } from './specs.js';
+import { specOf, versionText, versionNames, changedCount, specMarkdown } from './specs.js';
 import { exportName, exportModel } from './export.js';
 import { fillShape, onShapeInput, onShapeClick } from './shape.js';
 import { fillTexture, onTextureClick } from './texture.js';
-import { foldHtml, orderSections } from './sections.js';
+import { foldHtml, foldUntouched } from './sections.js';
 import { addHandle } from './panels.js';
 import { tileFor } from './gallery.js';
 import { matchedObjects, fitQuery } from './results.js';
@@ -23,14 +24,14 @@ import { writeAddress, enterFullStep } from './route.js';
 const page = el.fullPage;
 const part = id => document.getElementById(id);   // the page's frame is built each time it opens
 
-const TABS = [['versions', 'Versions'], ['shape', 'Shape'], ['texture', 'Texture'], ['export', 'Export']];
-const EXPERIMENT_TABS = [['about', 'About'], ['export', 'Export']];   // an object the experiment made (js/about.js)
-const tabsOf = object => (!object?.experiment ? TABS   // a pack model with more than one look shows them, as in the peek
-  : object.experiment.looks?.length > 1 ? [['versions', 'Versions'], ...EXPERIMENT_TABS]
-  : object.experiment.rungs ? [['shape', 'Shape'], ...EXPERIMENT_TABS] : EXPERIMENT_TABS);   // the cup's ladder: its rungs under Shape
-const tabsHtml = object => tabsOf(object).map(([key, name]) => `<button data-tab="${key}"${key === tab ? ' class="on"' : ''}>${name}</button>`).join('');
+// The right panel's groups, one after another: their sections make one stack, with no heading between groups
+const GROUPS = ['versions', 'shape', 'texture', 'export'];
+const EXPERIMENT_GROUPS = ['about', 'export'];   // an object the experiment made (js/about.js)
+const groupsOf = object => (!object?.experiment ? GROUPS   // a pack model with more than one look shows them, as in the peek
+  : object.experiment.looks?.length > 1 ? ['versions', ...EXPERIMENT_GROUPS]
+  : object.experiment.rungs ? ['shape', ...EXPERIMENT_GROUPS] : EXPERIMENT_GROUPS);   // the cup's ladder: its rungs under Shape
 
-let tab = 'versions';        // the open tab
+let panelFor = null;         // the object the panel's groups were laid out for
 let previewOpen = false;     // the spec preview stays open or folded as the version changes
 let smallGallery = null;     // the small gallery itself, kept from one opening to the next: with every object in it, it is slow to build
 let smallGalleryFor = null;  // which list it shows: every group, or a search
@@ -86,11 +87,9 @@ function smallGalleryBlocks(gallery) {
   return (sections.length ? sections : [gallery]).flatMap(section => [...section.querySelectorAll('h3, .small-grid, .note')]);
 }
 
-// The right panel's blocks: the tabs, then the parts of the open tab (for the versions, the three columns).
+// The right panel's blocks: its groups (Shape and Texture fill in as they rise)
 function panelBlocks(panel) {
-  const body = panel.querySelector('.tab-body');
-  const only = body.children.length === 1 && body.firstElementChild.matches('.version-columns, .export') ? body.firstElementChild : body;
-  return [...only.children];
+  return [...panel.querySelector('.tab-body').children];
 }
 
 // Where the peek's picture, name and plus are, to fly from or to.
@@ -137,7 +136,7 @@ function fly(peekAt, opening, done) {
   const ground = getComputedStyle(page).backgroundColor;
   const fade = (part, keyframes, delay, duration) => moves.push(part.animate(keyframes, { delay, duration, easing: 'ease-out', fill: 'both' }));
   fade(page, { backgroundColor: way(['transparent', ground]) }, opening ? 0 : 150, opening ? 130 : 250);
-  for (const part of page.querySelectorAll((opening ? '' : '.small-gallery, .full-panel, ') + '.tabs, .viewport > *')) {
+  for (const part of page.querySelectorAll((opening ? '' : '.small-gallery, .full-panel, ') + '.viewport > *')) {
     fade(part, { opacity: way([0, 1]) }, opening ? 200 : 0, opening ? 220 : 110);
   }
   if (opening) {
@@ -191,10 +190,9 @@ export function closeFull(instant) {
 // The frame is built once when the page opens. Stepping to another object fills its parts again, and the
 // small gallery keeps its place, only moving which one is lit.
 function frameHtml() {
-  const tabs = tabsHtml(state.object);
   return `<div class="full-search" id="full-search"></div>
   <div class="title-row" id="full-title"></div>
-  <div class="full-close"><nav class="tabs">${tabs}</nav><button class="icon-button close-full" data-close aria-label="Back to the peek">${ICON_CLOSE}</button></div>
+  <div class="full-close"><button class="icon-button close-full" data-close aria-label="Back to the peek">${ICON_CLOSE}</button></div>
   <nav class="small-gallery" id="small-gallery" aria-label="Objects"></nav>
   <section class="full-view" id="full-view"></section>
   <aside class="full-panel"><div class="tab-body" id="tab-body"></div></aside>`;
@@ -217,8 +215,6 @@ export function renderFull() {
     fitQuery();
   }
   page.classList.toggle('searching', searching());
-  if (!tabsOf(object).some(([key]) => key === tab)) tab = tabsOf(object)[0][0];   // a tab this object doesn't have
-  page.querySelector('.tabs').innerHTML = tabsHtml(object);
 
   const name = escapeHtml(object.name);
   part('full-title').innerHTML = `<div><h1 class="object-name" data-close title="${name}">${nameHtml(object)}</h1></div>`;
@@ -254,7 +250,7 @@ export function renderFull() {
     const tile = lit.getBoundingClientRect(), frame = gallery.getBoundingClientRect();
     if (tile.top < frame.top + 24 || tile.bottom > frame.bottom - frame.height * .2) gallery.scrollTop += tile.top - frame.top - frame.height * .3;
   }
-  renderTab();
+  renderPanel(opening);
 }
 
 // The picture, with its tools and info on it
@@ -319,24 +315,64 @@ function smallGalleryHtml() {
   return found.length ? `<h3>Found</h3>${grid(found)}` : `<p class="note">Nothing called “${escapeHtml(el.searchInput.value.trim())}” yet.</p>`;
 }
 
-function renderTab() {
+// ---- The right panel: every group's sections in one stack, Versions and Export folding like the rest, and every
+// section folded at first, saying on one line what it holds (the owner's pick of mockups/panel-nav.html,
+// 2026-12-08: 1, the versions a strip each). One opened stays open from object to object, as in the peek.
+
+// Lays out a box for each group, then fills them. Another object, or the page opening, starts at the top; the
+// same object again keeps the panel where it was scrolled.
+function renderPanel(opening) {
   const body = part('tab-body');
   if (!body || !state.object) return;
-  const object = state.object, spec = specOf(object);
-  body.className = 'tab-body' + (spec.isTemplate ? ' is-template' : '');
-  body.innerHTML = tab === 'versions' ? versionsHtml(spec) : tab === 'about' ? aboutHtml(object) : tab === 'shape' || tab === 'texture' ? '' : exportHtml(object, spec);
-  if (tab === 'about') fillNotes(object, body);
-  if (tab === 'shape') fillShape(body);
-  if (tab === 'texture') fillTexture(body);
-  if (tab === 'versions') pictureTiles(body);
-  if (tab === 'export') orderSections(body.querySelector('.export'));
+  const object = state.object, keys = groupsOf(object);
+  body.className = 'tab-body' + (specOf(object).isTemplate ? ' is-template' : '');
+  const laidOut = [...body.children].map(box => box.dataset.group).join() === keys.join();
+  if (!laidOut) body.innerHTML = keys.map(key => `<div class="panel-group" data-group="${key}"></div>`).join('');
+  if (opening || panelFor !== object) body.scrollTop = 0;
+  panelFor = object;
+  keys.forEach(fillGroup);
 }
 
-// A version was picked: the Export tab names it, so it is drawn again.
+const groupBox = key => page.querySelector(`.panel-group[data-group="${key}"]`);
+const exportSummary = spec => (spec.modelOnly ? 'The model' : 'Model · spec file · spec for AI');
+const versionsSummary = spec => escapeHtml(spec.modelOnly ? versionNames(spec).at(-1) : versionText(spec));
+
+// One group's sections, drawn into its box. Shape and Texture may wait a moment for their facts.
+function fillGroup(key) {
+  const box = groupBox(key);
+  if (!box) return;
+  const object = state.object, spec = specOf(object);
+  const folded = () => foldUntouched(box);
+  if (key === 'versions') {
+    box.innerHTML = foldHtml('versions', 'Versions', versionsSummary(spec), versionsHtml(spec));
+    pictureTiles(box);
+    folded();
+  } else if (key === 'about') {
+    box.innerHTML = foldHtml('about', 'About', escapeHtml(object.experiment.levelName), aboutHtml(object));
+    fillNotes(object, box);
+    folded();
+  } else if (key === 'export') {
+    box.innerHTML = foldHtml('export', 'Export', exportSummary(spec), exportHtml(object, spec));
+    folded();
+  } else if (key === 'shape') {
+    fillShape(box).then(folded);
+  } else if (key === 'texture') {
+    fillTexture(box).then(folded);
+  }
+}
+
+// A version was picked: each tile shows the open version with one choice changed, and Shape, Texture and
+// Export follow it.
 export function versionPicked() {
-  if (state.fullOpen) showFullPicture();
-  if (state.fullOpen && (tab === 'export' || tab === 'shape' || tab === 'texture')) renderTab();
-  if (state.fullOpen && tab === 'versions') pictureTiles(part('tab-body'));   // each tile shows the open version with one choice changed
+  if (!state.fullOpen) return;
+  showFullPicture();
+  const versions = groupBox('versions');
+  if (versions) {
+    const summary = versions.querySelector('[data-summary="versions"]');
+    if (summary) summary.innerHTML = versionsSummary(specOf(state.object));
+    pictureTiles(versions);
+  }
+  ['shape', 'texture', 'export'].forEach(fillGroup);
 }
 
 
@@ -350,8 +386,7 @@ document.addEventListener('shape-changed', ({ detail }) => {
   if (!state.fullOpen) return;
   if (detail.version) {
     // A preset was chosen, or the sizes went back to standard: the picture and the panel
-    showFullPicture();
-    renderTab();
+    versionPicked();
     return;
   }
   if (redrawing) return;
@@ -359,16 +394,24 @@ document.addEventListener('shape-changed', ({ detail }) => {
   requestAnimationFrame(() => {
     redrawing = false;
     showFullPicture();
+    fillGroup('export');   // its model's line counts the sizes changed
   });
 });
 
 
-// A part picked on the model opens the Shape tab, where its controls are brought forward (js/shape.js)
+// A part picked on the model: Shape brings its controls forward and opens their sections (js/shape.js), and the
+// panel scrolls to Shape's top, where the part is named, or as far as its first control if that is further down.
 document.addEventListener('pick-part', ({ detail }) => {
-  if (!state.fullOpen || state.object?.experiment || detail.part == null || tab === 'shape') return;
-  tab = 'shape';
-  markOnly('data-tab', page.querySelector('[data-tab="shape"]'));
-  renderTab();
+  const box = state.fullOpen && detail.part != null && groupBox('shape');
+  const body = part('tab-body');
+  if (!box || !body) return;
+  requestAnimationFrame(() => {
+    const at = body.getBoundingClientRect().top;
+    const top = box.getBoundingClientRect().top - at;
+    const first = box.querySelector('.for-part')?.getBoundingClientRect();
+    const toFirst = first ? first.bottom - at - body.clientHeight + 24 : -Infinity;   // its first control's foot in view
+    body.scrollTo({ top: body.scrollTop + Math.max(top, toFirst), behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+  });
 });
 
 
@@ -383,7 +426,7 @@ const EXPERIMENT_EXPORT = {
   card: 'The experiment\'s own file, as it was made: its parts, material and texture. It has no setting to put inside, since nothing here can be changed.',
   pack: 'The owner\'s own file, as it was made, at the look chosen: its parts, materials and textures. CC0, like the rest of the library.',
   full: 'The probe\'s model, built here as the library\'s own are, at the variant and state the experiment used, whole. Inside, which model it is.',
-  cup: 'Built here from the experiment\'s generator at the rung the Shape tab is on: its two parts, one material and its three textures. Inside, which rung it is.',
+  cup: 'Built here from the experiment\'s generator at the rung Shape is on: its two parts, one material and its three textures. Inside, which rung it is.',
 };
 const MODEL_TITLE = 'The model as the picture shows it, with its parts, materials and textures, and the setting it was made at inside, so it can be opened again at that setting';
 
@@ -445,8 +488,6 @@ function downloadSpec(object) {
 
 // ---- Clicks and hovers
 
-const markOnly = (attribute, chosen) => page.querySelectorAll(`[${attribute}]`).forEach(button => button.classList.toggle('on', button === chosen));
-
 page.addEventListener('click', e => {
   if (onObjectClick(e)) return;
   const on = selector => e.target.closest(selector);
@@ -458,15 +499,8 @@ page.addEventListener('click', e => {
     if (other !== object) openObject(other, tileFor(other));
     return;
   }
-  const tabButton = on('[data-tab]');
-  if (tabButton) {
-    tab = tabButton.dataset.tab;
-    markOnly('data-tab', tabButton);
-    renderTab();
-    return;
-  }
   if (onShapeClick(e) || onTextureClick(e)) return;
-  onExportClick(e, renderTab);
+  onExportClick(e);
 });
 
 // For a moment an Export row says how it went, in place of its icon

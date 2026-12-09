@@ -35,7 +35,7 @@
   --word-size: clamp(34px, 3.5vw, 54px);             /* the group words */
   --title-size: 26px;                                /* the search, the headings and an object's name: one size, so the top line reads as one; small, so the group words lead */
   /* Under the title, the peek and the full page use four more sizes and no others */
-  --tab-size: 16px;                                  /* the right panel's tabs, which share the top line with the ✕ */
+  --tab-size: 16px;                                  /* the phone sheet's tabs */
   --head-size: 16px;                                 /* a heading inside a panel */
   --text-size: 14px;                                 /* anything you read or press */
   --small-size: 12px;                                /* names on pictures, the small gallery's headings, a slider's ends */
@@ -962,8 +962,8 @@ a {
 
 /* ---------- The full page: the peek's picture grows until the object fills the window ----------
    Three columns, no top bar. Left: the gallery's objects as a small gallery of their own. Middle: the
-   picture, as big as it gets. Right: the versions, the shape and the export, one at a time. Over the three,
-   one top row: the search, the name, then the right panel's tabs and the ✕ at the far right. The script moves the picture,
+   picture, as big as it gets. Right: the versions, the shape, the texture and the export, their sections in one
+   stack. Over the three, one top row: the search, the name, and the ✕ at the far right. The script moves the picture,
    the name and the close between their places in the peek and here, and fades the rest. */
 
 .full-page {
@@ -1021,14 +1021,13 @@ a {
   right: var(--split);
 }
 
-/* The top row's right end holds the right panel's tabs and, at the far right where the plus is on the peek,
-   the ✕: its drawn lines end at the panel's edge. The tabs sit on the title's line: an unseen letter of the
-   title's size gives the row that line. */
+/* The top row's right end holds the ✕, at the far right where the plus is on the peek: its drawn lines end at
+   the panel's edge. An unseen letter of the title's size gives the row the title's line. */
 .full-close {
   display: flex;
   align-items: baseline;
   min-width: 0;
-  padding: 22px 24px 18px var(--split);   /* the tabs line up with the panel */
+  padding: 22px 24px 18px var(--split);
 }
 
 .full-close::before {
@@ -1052,31 +1051,6 @@ a {
 
 .full-close .icon-button.close-full svg {
   stroke-width: 1.25;
-}
-
-/* The tabs: the open one is dark, the others faint, with no line under it */
-.tabs {
-  display: flex;
-  align-items: baseline;
-  gap: clamp(14px, 1.4vw, 22px);
-  min-width: 0;
-  margin-right: 14px;
-}
-
-.tabs button {
-  border: 0;
-  background: none;
-  padding: 0;
-  cursor: pointer;
-  font: 600 var(--tab-size)/1.15 var(--head);
-  letter-spacing: -.02em;
-  color: var(--faint);
-  transition: color .2s;
-}
-
-.tabs button:hover,
-.tabs button.on {
-  color: var(--ink);
 }
 
 /* The small gallery: every object, group after group, under their category names. The open one
@@ -1521,7 +1495,7 @@ a {
   pointer-events: none;
 }
 
-/* The right panel: the open tab, which scrolls. Its top is level with the picture's. */
+/* The right panel: every group's sections in one stack, which scrolls. Its top is level with the picture's. */
 .full-panel {
   display: flex;
   flex-direction: column;
@@ -1535,6 +1509,63 @@ a {
   overflow-y: auto;
   scrollbar-width: thin;
   padding: 0 24px 60px var(--split);
+}
+
+/* The groups (Versions, Shape, Texture, Export) follow one another with no heading between them, so their
+   sections read as one stack (the owner's pick of mockups/panel-nav.html, 2026-12-08) */
+.panel-group:not(:empty) ~ .panel-group:not(:empty) {
+  margin-top: 10px;
+}
+
+/* Versions, a section of the stack: a strip each for the variant, damage and look, their pictures side by
+   side, the strip scrolling sideways where they don't fit. The pictures sit a step darker than the panel. */
+.full-panel .version-columns {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.full-panel .version-column .section-head {
+  position: static;
+  padding: 0 0 6px;
+  background: none;
+  font: 400 var(--small-size) Inter, sans-serif;
+  letter-spacing: 0;
+  color: var(--mute);
+}
+
+.full-panel .version-grid {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: 64px;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.full-panel .version-tile {
+  border-radius: 8px;
+}
+
+/* A name on a strip's picture is as small as a small gallery tile's, which it is as big as */
+.full-panel .version-caption {
+  padding: 14px 5px 5px;
+  border-radius: 0 0 8px 8px;
+  font-size: 10px;
+}
+
+.full-panel .version-caption small {
+  font-size: 10px;
+}
+
+.full-panel .version-tile:not(.on):not(:hover) {
+  background: color-mix(in srgb, var(--bg) 45%, var(--soft));
+}
+
+/* Export, a section of the stack: its rows run to the panel's edges, under a line */
+.full-panel .fold .export-rows {
+  margin: 0 -16px -16px;
+  border-radius: 0 0 14px 14px;
+  box-shadow: inset 0 1px 0 var(--rule);
 }
 
 /* In Shape and Export each section sits on its own panel: the ground a picture has, with its round corners.
