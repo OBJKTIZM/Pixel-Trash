@@ -54,7 +54,8 @@ def read_tags(names):
     path = DOCS / "tags.md"
     if not path.exists():
         return {}
-    known, materials, tags = set(names), shared_materials(), {}
+    known = {name.lower(): name for name in names}   # tags.md capitalizes names its own way ("T-shirt", "Tv stand")
+    materials, tags, unlisted = shared_materials(), {}, {}
     for line in path.read_text(encoding="utf-8").splitlines():
         m = TAG_ROW.match(line)
         if not m:
@@ -62,19 +63,22 @@ def read_tags(names):
         cells = [cell.strip() for cell in m.group(1).split("|")]
         if len(cells) < 3 or cells[2].lower() not in SIZE_CLASSES:
             continue   # a heading row, its rule, or another table
-        name, size = cells[0].lower(), cells[2].lower()
+        name, size = known.get(cells[0].lower()), cells[2].lower()
         found = [part.strip().strip("*").strip().lower() for part in cells[1].split(",") if part.strip()]
         main = re.search(r"\*\*(.+?)\*\*", cells[1])
         if main:   # the main one first, however it was written
             first = main.group(1).strip().lower()
             found = [first] + [each for each in found if each != first]
-        if name not in known:
-            print(f"warning: tags.md tags '{name}', which isn't an object in objects.md")
+        if not name:   # kept under the name as objects.md writes it, which the browser looks it up by
+            print(f"warning: tags.md tags '{cells[0]}', which isn't an object in objects.md")
             continue
         for each in found:
             if each not in materials:
-                print(f"warning: tags.md gives '{name}' the material '{each}', which isn't in the shared lists")
+                unlisted[each] = unlisted.get(each, 0) + 1
         tags[name] = {"material": found, "size": size}
+    # Materials not in the shared lists yet (proposed in tags.md): kept, and named once each
+    for each, count in sorted(unlisted.items()):
+        print(f"note: tags.md uses '{each}' ({count} objects), which isn't in the shared lists' Materials yet")
     return tags
 
 
