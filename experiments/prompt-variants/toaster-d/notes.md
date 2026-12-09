@@ -1,0 +1,8 @@
+A two-slot toaster, worn out and rusty. It has a chamfered chrome body on a recessed base, bakelite end caps, a front dial with a worn badge, a crooked lever on one end, and a charred slice stuck in the back slot. A torn cord is dragged out of the back and ends in bare copper. It is 260 triangles, 2 materials (metal and plastic) sharing one 512 px atlas, and about 0.32 x 0.23 m with the cord out. With more time I would add real dents in the body, a crumb tray, and feet.
+
+Scout sheet
+- Silhouette: a wide, low box with chamfered top edges and two raised slot lips, with a slice of toast sticking up out of one slot and a lever on the end.
+- Must show: the two slot lips on top with the burnt slice in one, the dial and badge on the front face, and the crooked lever with the torn cord trailing away.
+- Damage and variants: rust blooms and grime at the bottom, scorch marks, scratches, a bent lever, a charred slice stuck in the slot, a cut cord with bare copper, chipped bakelite. Variants I would add: a four-slot or long-slot model, a cleaner chrome one, one with a missing end cap or lever, a rounded retro body.
+- Hard parts: slots cannot be cut at this budget, so each is a raised lip plus a black quad. The tilted toast silhouette and the cord took about a quarter of the triangles. One atlas had to serve chrome, bakelite, toast, dial and badge, so projected UVs stretch the brushed texture slightly.
+- Change: dent the body with real geometry, add four feet and a crumb tray, give the lever a visible spring slot, and use roughness and metalness maps from the atlas so rust is matte and chrome is shiny.

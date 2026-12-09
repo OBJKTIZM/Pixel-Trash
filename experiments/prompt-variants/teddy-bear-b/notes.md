@@ -1,0 +1,10 @@
+A well-loved sitting teddy bear, about 0.42 m tall (0.42 x 0.43 x 0.33 m), 1,420 triangles, one 512 px texture. Round pear body with a pale belly, big head tilted a little to one side, pale muzzle with a dark nose and a stitched mouth, round ears with pale insides, arms hanging forward, legs out in front with felt sole pads, a red neck ribbon with a bow, and a small tail nub. The fur is drawn in code as a two-part texture: brown fur on one half, pale worn fur on the other, so the muzzle, belly and ear insides take the pale half and the whole bear stays on one texture. Worn touches: one glossy bead eye and one mismatched sewn-on button eye, a bald scuffed spot on one ear, and a blue patch stitched onto one arm.
+
+What I would change with more time: bend the arms and legs into softer curved shapes instead of single ellipsoids, give the ears a cup shape, add a hanging loose thread, make the patch sit flush with the arm, and add a normal map for fur clumps.
+
+Scout sheet
+- Silhouette: a big round head with two round ears on top of a pear-shaped body, short stubby limbs, and a sitting pose with legs pushed forward.
+- Must show: the pale muzzle with the dark nose, the two ears, and the pale belly; the red ribbon gives a second colour.
+- Damage and variants: given it a mismatched button eye, a scuffed bald ear spot, a stitched arm patch. Would add: a missing or hanging eye, a torn seam with stuffing, a matted or darkened belly, a fur colour change (honey, white, black), a standing or lying pose, a clothes version with a scarf or sweater, and a vintage jointed bear.
+- Hard parts: fitting round forms into about 1,400 triangles with enough segments to read as soft; keeping everything on a single fur texture while still having pale parts (solved by putting both furs in one texture and remapping UVs); keeping small details like the eyes and mouth big enough to see at arm's length.
+- Change: sculpt softer limb shapes, add a fur normal map, and make the pose more characterful (one arm raised, head tilt more).

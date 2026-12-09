@@ -1,0 +1,8 @@
+I made a 5 lb dry-chemical (ABC) fire extinguisher, 0.18 x 0.55 x 0.19 m, 1,094 triangles, one 1024 px canvas texture. The body is one lathe (dished foot, domed shoulder) with a painted label on the front (FIRE header, A/B/C class icons, weight, four pull-aim-squeeze-sweep pictograms) and an inspection tag on the back. The valve head has a gauge with a green zone, a red lever over a black fixed handle, a safety pin with a pull ring, and a brass outlet. A black hose runs down the right side to a nozzle. The paint has light wear: dirt and chips at the foot, a few scratches.
+With more time I would add a wall bracket or a carry strap, a real dent, and a CO2 horn variant.
+
+- Silhouette: a tall red capsule with a small square head, a lever sticking out over a handle, and a hose looping down one side.
+- Must show: the red lever and handle at the top; the hose and nozzle on the side; the cream label panel with its black header band.
+- Damage and variants: gave it chipped paint, dirt and scratches near the foot. Would add a rusted old one, a dented one, a missing pin, an empty gauge needle, and other kinds: CO2 (black horn, no gauge), a water or foam one in silver, a small car one, a large wheeled one.
+- Hard parts: the hose. It covered the label until it ran straight down the side. The label also had to fit the texture so the text stays readable. Getting the round body smooth at 20 segments, with a tube hose and a ring, took most of the triangle budget.
+- Change: a separate small texture or vertex colour for the metal parts, a hose with a clip, a flatter, better shaped fixed handle with a grip hollow, and a variant switch for wear and kind.

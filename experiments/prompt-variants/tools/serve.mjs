@@ -1,17 +1,27 @@
-// A static, read-only server for the prompt-variants stage page. Serves this repo from its root. Copied from scout (2026-12-09).
-// PORT (default 4192) can be set.
+// A static server for the prompt-variants stage and sheets. Serves this repo from its root. Copied from scout (2026-12-09).
+// It writes one file, the blind sheets' ratings, and nowhere else. PORT (default 4192) can be set.
 import { createServer } from "node:http";
-import { readFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { dirname, extname, join, normalize, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const repo = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
+const RATINGS = "/experiments/prompt-variants/sheets/ratings.json";
 const types = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json", ".png": "image/png", ".css": "text/css", ".glb": "model/gltf-binary" };
 
-export function serve(port = +(process.env.PORT || 4191)) {
+export function serve(port = +(process.env.PORT || 4192)) {
   const server = createServer(async (req, res) => {
     let path = decodeURIComponent(new URL(req.url, "http://x").pathname);
     if (path.endsWith("/")) path += "index.html";
+    // The one write: the blind sheets save the owner's ratings here.
+    if (req.method === "POST" && path === RATINGS) {
+      let body = "";
+      for await (const chunk of req) { body += chunk; if (body.length > 1e6) { res.writeHead(413).end(); return; } }
+      try { JSON.parse(body); } catch { res.writeHead(400).end(); return; }
+      await writeFile(join(repo, RATINGS.slice(1)), body + "\n");
+      res.writeHead(204).end();
+      return;
+    }
     if (req.method !== "GET" && req.method !== "HEAD") { res.writeHead(405).end(); return; }
     const file = normalize(join(repo, path.slice(1)));
     if (!file.startsWith(repo) || path.split("/").some((part) => part.startsWith("."))) { res.writeHead(403).end(); return; }
@@ -25,6 +35,6 @@ export function serve(port = +(process.env.PORT || 4191)) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   await serve();
-  console.log(`Sheets: http://localhost:${process.env.PORT || 4191}/experiments/prompt-variants/tools/stage.html`);
-  console.log(`Stage:  http://localhost:${process.env.PORT || 4191}/experiments/prompt-variants/tools/stage.html`);
+  console.log(`Sheets: http://localhost:${process.env.PORT || 4192}/experiments/prompt-variants/sheets/`);
+  console.log(`Stage:  http://localhost:${process.env.PORT || 4192}/experiments/prompt-variants/tools/stage.html`);
 }

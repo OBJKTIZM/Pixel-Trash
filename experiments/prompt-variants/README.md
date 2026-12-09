@@ -43,7 +43,26 @@ Writes `models/<name>.glb` and four pictures (hero, back, top, near), and the me
 
 ## Status
 
-- 2026-12-09: planned. The prompts are a draft, waiting for the owner's go-ahead. Nothing built.
+- 2026-12-09: planned; the owner gave the go-ahead and prompts.md was frozen. Each builder's exact brief is in `briefs/`.
+- 2026-12-09: **all 28 built**, in two waves of 14, one Sonnet session on high each. None failed and none broke a rule; the D builders say they didn't open their pictures. All re-measured one at a time afterward (`shoot.mjs all`), since builders running at once can overwrite each other's lines in `results/variants.json`. About 2.3 million tokens in all, 59,000 to 104,000 a model ([results/cost.json](results/cost.json)); F cost the most (100,000 on average), G the least (71,000).
+- **Next: the owner rates the sheets blind.** Findings wait for the ratings, so the README says nothing yet about which looks better. Run `node experiments/prompt-variants/tools/serve.mjs` and open `http://localhost:4192/experiments/prompt-variants/sheets/` (in the Claude app, the `prompt-variants` server).
+
+### Triangles, measured
+
+| Prompt | Rotary phone (max 300) | Toaster (300) | Fire extinguisher (1,500) | Teddy bear (1,500) |
+|---|---|---|---|---|
+| A. Control | 256 | 268 | 1,220 | 1,410 |
+| B. No story | 248 | 290 | 1,094 | 1,420 |
+| C. No style line | 200 | 276 | 1,104 | 1,364 |
+| D. No self-check | 284 | 260 | 1,244 | 1,380 |
+| E. Fewer triangles | 292 | 278 | 1,080 | 1,492 |
+| F. Fresh prompt (target 250 / 700) | 252 | 270 | 724 | 724 |
+| G. Bare bones | 244 | 152 | 1,020 | 1,304 |
+| Scout's first take (control) | 265 | 282 | 1,202 | 1,270 |
+
+- Only F's target number moved the count much: its medium objects came in at about half the others'. E's "as few as it needs" barely did.
+- The builders' own notes say B's and G's models came out new or lightly worn more often than the rest (the story line seems to be where the damage comes from). This is from the notes, not a rating.
+- Sizes vary: the teddy bears run 32 to 43 cm tall (scout's 52), and C's fire extinguisher is 44 cm tall where the rest are 45 to 55.
 
 ## Files
 
@@ -52,8 +71,10 @@ README.md         this page
 prompts.md        the seven prompts
 objects.md        the four objects and their budgets
 builder-brief.md  what each builder is given
+briefs/           each builder's exact brief, as it was given
 tools/            the stage, the server and shoot.mjs, copied from scout; sources.json names the 28 models
+sheets/           the blind rating sheets; ratings.json holds the shuffled order and the owner's ratings
 <object>-<prompt>/ a builder's model.js and notes.md
-results/          measurements (variants.json)
+results/          measurements (variants.json) and each builder's tokens and time (cost.json)
 models/           GLB files and pictures, ignored by git
 ```

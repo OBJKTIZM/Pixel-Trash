@@ -1,0 +1,56 @@
+{
+  "started": "2026-12-09T16:58:55.693Z",
+  "order": {
+    "rotary phone": [
+      "b",
+      "s",
+      "a",
+      "c",
+      "f",
+      "d",
+      "e",
+      "g"
+    ],
+    "toaster": [
+      "e",
+      "g",
+      "b",
+      "d",
+      "c",
+      "f",
+      "a",
+      "s"
+    ],
+    "fire extinguisher": [
+      "b",
+      "a",
+      "c",
+      "d",
+      "s",
+      "e",
+      "f",
+      "g"
+    ],
+    "teddy bear": [
+      "c",
+      "g",
+      "f",
+      "a",
+      "s",
+      "d",
+      "b",
+      "e"
+    ]
+  },
+  "models": {
+    "rotary phone|b": {},
+    "rotary phone|s": {},
+    "rotary phone|a": {},
+    "rotary phone|c": {},
+    "rotary phone|f": {},
+    "rotary phone|d": {},
+    "rotary phone|e": {},
+    "rotary phone|g": {}
+  },
+  "revealed": false
+}

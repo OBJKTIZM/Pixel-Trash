@@ -1,0 +1,8 @@
+I made a two-slice chrome toaster, 300 x 170 mm and 170 mm deep (about 274 mm with its cord), at 152 triangles, one 512 px texture, three MeshStandardMaterials (chrome, black plastic, a rough dark slot floor). The body is a lofted octagon in three rings with chamfered corners and sloped shoulders. A black top plate has two real slot holes over a dark floor, with scorch marks around them. A black plinth sits under the body. On the front are a 10-sided browning dial with a drawn face, a slightly crooked lever on a painted track, a small button, an invented "CRISPO 2" badge, and a dent. Chrome has brushed lines, scratches, smudges and grime. A cord leaves the back and drops to the floor.
+With more time I would round the body further, add a visible toast slice or crumb tray, and give the lever real travel.
+
+Silhouette: a wide, low chrome box with chamfered shoulders, a flat black top, a side lever and a round dial; the long slots on top say "toaster" from above.
+Must show: the two parallel slots in the black top, the lever on its track, the round dial.
+Damage and variants: scorched top, scratched and smudged chrome, a dent, a crooked lever, a cord. Variants I would add: a four-slice, a cream or red enamel retro, a plastic-bodied cheap one, a burned-out one with a snapped cord.
+Hard parts: the slots needed real holes plus a floor close under them, because a deeper floor let you see through to the ground at low angles; chrome with no env map reads flat, so reflections are painted into the texture; fitting dial, lever and cord into the budget.
+Change: rounder plan view and a bevelled plinth, a toast slice or crumb tray, a lever that sits down in the track, a frayed cord with a plug, and separate texture space for the underside.

@@ -1,0 +1,117 @@
+{
+ "about": "Each builder session's tokens and wall-clock seconds, as the session reported them (2026-12-09). Fourteen ran at once in each wave, so seconds include waiting on each other.",
+ "models": {
+  "rotary phone a": {
+   "tokens": 75881,
+   "seconds": 153
+  },
+  "rotary phone b": {
+   "tokens": 96918,
+   "seconds": 308
+  },
+  "rotary phone c": {
+   "tokens": 67288,
+   "seconds": 79
+  },
+  "rotary phone d": {
+   "tokens": 86804,
+   "seconds": 273
+  },
+  "rotary phone e": {
+   "tokens": 86674,
+   "seconds": 224
+  },
+  "rotary phone f": {
+   "tokens": 104142,
+   "seconds": 428
+  },
+  "rotary phone g": {
+   "tokens": 67970,
+   "seconds": 103
+  },
+  "toaster a": {
+   "tokens": 87031,
+   "seconds": 218
+  },
+  "toaster b": {
+   "tokens": 74866,
+   "seconds": 134
+  },
+  "toaster c": {
+   "tokens": 76258,
+   "seconds": 111
+  },
+  "toaster d": {
+   "tokens": 73508,
+   "seconds": 159
+  },
+  "toaster e": {
+   "tokens": 72144,
+   "seconds": 112
+  },
+  "toaster f": {
+   "tokens": 101380,
+   "seconds": 422
+  },
+  "toaster g": {
+   "tokens": 84528,
+   "seconds": 192
+  },
+  "fire extinguisher a": {
+   "tokens": 90401,
+   "seconds": 237
+  },
+  "fire extinguisher b": {
+   "tokens": 83519,
+   "seconds": 203
+  },
+  "fire extinguisher c": {
+   "tokens": 89313,
+   "seconds": 236
+  },
+  "fire extinguisher d": {
+   "tokens": 91989,
+   "seconds": 296
+  },
+  "fire extinguisher e": {
+   "tokens": 69118,
+   "seconds": 83
+  },
+  "fire extinguisher f": {
+   "tokens": 98413,
+   "seconds": 304
+  },
+  "fire extinguisher g": {
+   "tokens": 70175,
+   "seconds": 103
+  },
+  "teddy bear a": {
+   "tokens": 81426,
+   "seconds": 194
+  },
+  "teddy bear b": {
+   "tokens": 77704,
+   "seconds": 126
+  },
+  "teddy bear c": {
+   "tokens": 65657,
+   "seconds": 68
+  },
+  "teddy bear d": {
+   "tokens": 62029,
+   "seconds": 68
+  },
+  "teddy bear e": {
+   "tokens": 73416,
+   "seconds": 117
+  },
+  "teddy bear f": {
+   "tokens": 96552,
+   "seconds": 286
+  },
+  "teddy bear g": {
+   "tokens": 59923,
+   "seconds": 39
+  }
+ }
+}

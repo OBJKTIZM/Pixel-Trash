@@ -1,0 +1,7 @@
+Made a two-slice toaster, 0.30 x 0.17 x 0.19 m (0.25 m with the slice up), 290 triangles, one 512 px atlas. It has a brushed-steel body with a red plinth and top plate, two dark slots, a golden slice popped up in the front slot, a dial with printed ticks and a red pointer on the front, a cancel button, a black lever in a dark track on the right end, and a cord stub at the back. With more time I would round the body's vertical edges more, add feet, and make the slice fit the slot better.
+
+- Silhouette: a low rounded box with a slice of bread standing out of the top; the stepped plinth, wider than the body, and the red top plate against steel.
+- Must show: the two dark slots in the top, the slice poking out, and the front dial (the lever on the end reads as a lever only from the side).
+- Damage and variants: only a dull scuffed band near the bottom of the steel. Would add: a burnt slice, a dented or rusted body, a missing knob, a cracked top plate, a four-slice long version, a cream retro colourway, a cord that dangles.
+- Hard parts: the 300-triangle budget (slot holes and rounded corners eat it fast; I dropped every hidden face, the body's top and bottom, and the cord and knob backs); making steel read with one flat texture and no environment map; keeping the slice inside the slot width.
+- Change: a toaster whose slots are deeper (real inner walls, not a flat dark floor), a rounded top edge, four small feet, a visible heating-element glow in the slot, a proper brand-free printed label on the front panel, and a cord with a plug.

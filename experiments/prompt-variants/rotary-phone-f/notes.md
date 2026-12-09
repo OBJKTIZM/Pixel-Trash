@@ -1,0 +1,7 @@
+I made a faded red rotary phone, found in the rubble: a tapering wedge shell with the dial on the sloped front, a raised cradle ridge with two pads, and a handset knocked about 5 degrees off true. A torn-off cord stub trails from the back. 252 triangles, one mesh, one 512 px atlas, about 250 x 162 x 265 mm (the cord adds the depth). With more time I would round the shell's corners and coil the cord.
+
+- Silhouette: a low wedge with a flat top, and a handset arched across it with its two flared cups. The round finger wheel on the slope says "phone" even before the numbers can be read.
+- Must show: the finger wheel with its ten holes and the stop at lower right; the handset arch on its two cups; the cord stub at the back.
+- Damage and variants: sun-faded red on the top faces, grime and rain streaks toward the bottom, chipped edges, scratches, rust blooming from the dial rim and the cord hole, a faded centre card and badge, a handset knocked askew, a cut cord. Other variants I would add: a cream or black shell, the handset off the cradle, a cracked cup, a missing finger stop.
+- Hard parts: nothing rounded fits in 250 triangles, so the shell is flat-faced and the dial is a 16-sided drum. The handle sweep needed mitred joints to avoid pinching. Dial holes and numbers had to be painted, with the atlas orientation matched to the stop's position.
+- Change: bevel the shell's vertical corners and bottom edge, give the cups real perforated ends, coil the handset cord, and add a second variant set (colour, missing parts) in the same atlas.

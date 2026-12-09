@@ -1,0 +1,826 @@
+{
+  "toaster c": {
+    "level": "bare",
+    "object": "toaster c",
+    "from": "toaster-c/model.js",
+    "class": "small",
+    "triangles": 276,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      338,
+      172,
+      292
+    ],
+    "errors": []
+  },
+  "rotary phone c": {
+    "level": "bare",
+    "object": "rotary phone c",
+    "from": "rotary-phone-c/model.js",
+    "class": "small",
+    "triangles": 200,
+    "meshes": 11,
+    "draws": 13,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      230,
+      155,
+      220
+    ],
+    "errors": []
+  },
+  "toaster e": {
+    "level": "bare",
+    "object": "toaster e",
+    "from": "toaster-e/model.js",
+    "class": "small",
+    "triangles": 278,
+    "meshes": 12,
+    "draws": 12,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      323,
+      170,
+      328
+    ],
+    "errors": []
+  },
+  "rotary phone g": {
+    "level": "bare",
+    "object": "rotary phone g",
+    "from": "rotary-phone-g/model.js",
+    "class": "small",
+    "triangles": 244,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      263,
+      158,
+      215
+    ],
+    "errors": []
+  },
+  "toaster b": {
+    "level": "bare",
+    "object": "toaster b",
+    "from": "toaster-b/model.js",
+    "class": "small",
+    "triangles": 290,
+    "meshes": 11,
+    "draws": 11,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      328,
+      269,
+      231
+    ],
+    "errors": []
+  },
+  "rotary phone a": {
+    "level": "bare",
+    "object": "rotary phone a",
+    "from": "rotary-phone-a/model.js",
+    "class": "small",
+    "triangles": 256,
+    "meshes": 5,
+    "draws": 5,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      268,
+      190,
+      276
+    ],
+    "errors": []
+  },
+  "toaster g": {
+    "level": "bare",
+    "object": "toaster g",
+    "from": "toaster-g/model.js",
+    "class": "small",
+    "triangles": 152,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      300,
+      170,
+      274
+    ],
+    "errors": []
+  },
+  "toaster d": {
+    "level": "bare",
+    "object": "toaster d",
+    "from": "toaster-d/model.js",
+    "class": "small",
+    "triangles": 260,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      323,
+      231,
+      380
+    ],
+    "errors": []
+  },
+  "toaster a": {
+    "level": "bare",
+    "object": "toaster a",
+    "from": "toaster-a/model.js",
+    "class": "small",
+    "triangles": 268,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      313,
+      194,
+      396
+    ],
+    "errors": []
+  },
+  "rotary phone e": {
+    "level": "bare",
+    "object": "rotary phone e",
+    "from": "rotary-phone-e/model.js",
+    "class": "small",
+    "triangles": 292,
+    "meshes": 10,
+    "draws": 10,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      263,
+      185,
+      313
+    ],
+    "errors": []
+  },
+  "rotary phone d": {
+    "level": "bare",
+    "object": "rotary phone d",
+    "from": "rotary-phone-d/model.js",
+    "class": "small",
+    "triangles": 284,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      331,
+      168,
+      263
+    ],
+    "errors": []
+  },
+  "rotary phone b": {
+    "level": "bare",
+    "object": "rotary phone b",
+    "from": "rotary-phone-b/model.js",
+    "class": "small",
+    "triangles": 248,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      226,
+      169,
+      245
+    ],
+    "errors": []
+  },
+  "rotary phone f": {
+    "level": "bare",
+    "object": "rotary phone f",
+    "from": "rotary-phone-f/model.js",
+    "class": "small",
+    "triangles": 252,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      250,
+      162,
+      265
+    ],
+    "errors": []
+  },
+  "toaster f": {
+    "level": "bare",
+    "object": "toaster f",
+    "from": "toaster-f/model.js",
+    "class": "small",
+    "triangles": 270,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      321,
+      215,
+      317
+    ],
+    "errors": []
+  },
+  "teddy bear g": {
+    "level": "bare",
+    "object": "teddy bear g",
+    "from": "teddy-bear-g/model.js",
+    "class": "medium",
+    "triangles": 1304,
+    "meshes": 20,
+    "draws": 20,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      423,
+      425,
+      306
+    ],
+    "errors": []
+  },
+  "teddy bear c": {
+    "level": "bare",
+    "object": "teddy bear c",
+    "from": "teddy-bear-c/model.js",
+    "class": "medium",
+    "triangles": 1364,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      327,
+      381,
+      272
+    ],
+    "errors": []
+  },
+  "fire extinguisher e": {
+    "level": "bare",
+    "object": "fire extinguisher e",
+    "from": "fire-extinguisher-e/model.js",
+    "class": "medium",
+    "triangles": 1080,
+    "meshes": 9,
+    "draws": 9,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      },
+      {
+        "slot": "map",
+        "size": [
+          64,
+          64
+        ]
+      }
+    ],
+    "sizeMm": [
+      200,
+      546,
+      230
+    ],
+    "errors": []
+  },
+  "teddy bear d": {
+    "level": "bare",
+    "object": "teddy bear d",
+    "from": "teddy-bear-d/model.js",
+    "class": "medium",
+    "triangles": 1380,
+    "meshes": 10,
+    "draws": 10,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      345,
+      410,
+      272
+    ],
+    "errors": []
+  },
+  "teddy bear b": {
+    "level": "bare",
+    "object": "teddy bear b",
+    "from": "teddy-bear-b/model.js",
+    "class": "medium",
+    "triangles": 1420,
+    "meshes": 32,
+    "draws": 32,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      417,
+      429,
+      331
+    ],
+    "errors": []
+  },
+  "fire extinguisher g": {
+    "level": "bare",
+    "object": "fire extinguisher g",
+    "from": "fire-extinguisher-g/model.js",
+    "class": "medium",
+    "triangles": 1020,
+    "meshes": 7,
+    "draws": 7,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          366
+        ]
+      }
+    ],
+    "sizeMm": [
+      189,
+      506,
+      204
+    ],
+    "errors": []
+  },
+  "teddy bear e": {
+    "level": "bare",
+    "object": "teddy bear e",
+    "from": "teddy-bear-e/model.js",
+    "class": "medium",
+    "triangles": 1492,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      257,
+      321,
+      243
+    ],
+    "errors": []
+  },
+  "teddy bear a": {
+    "level": "bare",
+    "object": "teddy bear a",
+    "from": "teddy-bear-a/model.js",
+    "class": "medium",
+    "triangles": 1410,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      311,
+      403,
+      239
+    ],
+    "errors": []
+  },
+  "fire extinguisher b": {
+    "level": "bare",
+    "object": "fire extinguisher b",
+    "from": "fire-extinguisher-b/model.js",
+    "class": "medium",
+    "triangles": 1094,
+    "meshes": 15,
+    "draws": 15,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      179,
+      553,
+      190
+    ],
+    "errors": []
+  },
+  "fire extinguisher a": {
+    "level": "bare",
+    "object": "fire extinguisher a",
+    "from": "fire-extinguisher-a/model.js",
+    "class": "medium",
+    "triangles": 1220,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      188,
+      514,
+      176
+    ],
+    "errors": []
+  },
+  "fire extinguisher c": {
+    "level": "bare",
+    "object": "fire extinguisher c",
+    "from": "fire-extinguisher-c/model.js",
+    "class": "medium",
+    "triangles": 1104,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      138,
+      440,
+      160
+    ],
+    "errors": []
+  },
+  "teddy bear f": {
+    "level": "bare",
+    "object": "teddy bear f",
+    "from": "teddy-bear-f/model.js",
+    "class": "medium",
+    "triangles": 724,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      317,
+      357,
+      244
+    ],
+    "errors": []
+  },
+  "fire extinguisher f": {
+    "level": "bare",
+    "object": "fire extinguisher f",
+    "from": "fire-extinguisher-f/model.js",
+    "class": "medium",
+    "triangles": 724,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      273,
+      510,
+      288
+    ],
+    "errors": []
+  },
+  "fire extinguisher d": {
+    "level": "bare",
+    "object": "fire extinguisher d",
+    "from": "fire-extinguisher-d/model.js",
+    "class": "medium",
+    "triangles": 1244,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      216,
+      452,
+      171
+    ],
+    "errors": []
+  }
+}

@@ -1,0 +1,7 @@
+Made a retro two-slice toaster, 278 triangles, one 512 px canvas texture, 6 materials. Rounded-rectangle steel body (about 280 x 170 x 175 mm without the cord) on a black plinth, two slots along the depth with dark floors, a lever in a groove and a round dial on the front, an invented "TOSTAMATIC DELUXE 2" label, and a cut cord with bare copper lying on the floor. The texture is brushed steel with dirt, rust blooms, drips and scratches, plus the label in the right-hand strip. With more time I would sharpen the dent, add scorch round the slots, and round the corners and bevels properly.
+
+- Silhouette: a squat, rounded steel block with two parallel slots on top, a black base and a lever on the front, with a cord trailing from the back.
+- Must show: the two slots on top, the lever with its groove, the dial and the black plinth.
+- Damage and variants: rust and grime texture, a bent lever, a dented front-left top corner, a cord cut off with bare copper showing. Variants I would add: a four-slice, a chrome retro one, a plastic one with a missing lever.
+- Hard parts: staying under 300 triangles while keeping rounded corners, bevels and slots (the cord and bevel ring cost the most), and keeping all printing and grime in one atlas, so the body's UVs had to be projected by hand to stay out of the label strip.
+- Change: scorch marks and crumbs round the slots, a deeper dent, a bent or missing foot, a smoother rounded profile, a sturdier cord and plug, and a brighter top so it reads as metal against dirt.

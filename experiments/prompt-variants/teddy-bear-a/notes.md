@@ -1,0 +1,8 @@
+A worn sitting teddy bear, about 40 cm tall, legs forward, head tilted and slumped. 1,410 triangles, one merged mesh, one 1024 px canvas atlas, one MeshStandardMaterial. It has one black button eye and crossed thread where the other eye was, a faded red ribbon with a tatty bow, a stitched plaid patch on the belly, a front seam, a drooping right arm that leaks stuffing at the shoulder, and a grimy bottom edge with stains. With more time I would break the silhouette up more (torn ear, thinner neck) and add real fur-clump variation.
+
+Scout sheet
+- Silhouette: round head with two round ears on top, a short muzzle, a pear-shaped body, stubby arms, and fat legs pointing forward.
+- Must show: the muzzle with the dark nose, the single button eye next to the crossed-thread eye, and the ribbon and belly patch. Together they say "loved, then lost".
+- Damage and variants: missing left eye (X of thread), stuffing leaking from the right shoulder seam, belly patch, grime and water stains, mildew spots, faded fur, folded left ear. Other variants: a clean new one, a one-armed bear, a bear with a burnt or chewed face, a bear in a different fur colour (white, pink), a sitting versus a lying bear.
+- Hard parts: the 1,500 triangle budget. The head needs about 190 triangles to be round, so the legs and ears had to stay coarse. Flat-ended legs for the felt pads, and keeping the fur lumpy without breaking the sphere seams.
+- Change: a thinner, more visible neck; a torn or missing ear with a ragged edge; an open seam gap showing stuffing instead of white lumps; a separate roughness map so the eye and nose are glossy against matte fur (it was left out to keep to one texture); a lying-down pose variant.

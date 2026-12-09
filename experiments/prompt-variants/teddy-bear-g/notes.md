@@ -1,0 +1,7 @@
+I made a sitting, brown plush teddy bear, about 0.42 m tall, built from low-segment ellipsoids: pear-shaped body with a cream belly patch, round head with a cream muzzle, dark nose and eyes, two round ears with cream insides, a raised left arm and a lowered right arm, two legs sticking forward with cream foot pads, and a small red bow at the neck. One 512 px canvas fur texture (short strokes) on the brown parts; the cream, dark and red parts are plain colours. 1,304 triangles, 4 materials, 20 meshes. With more time I would shape the pieces with real seams (stitched joins, a sewn-on nose) and weld them into fewer meshes.
+
+- Silhouette: round head with two round ears on top, a pear body, stubby arms out to the sides, and short legs thrust forward, all soft rounded blobs.
+- Must show: the light muzzle with the dark nose, the two eyes, and the cream belly patch; the ears and foot pads help.
+- Damage and variants: none given (a clean bear with a bow). I would add a worn or one-eyed bear, a missing or loose arm, a stitched patch, a stained or matted bear, and other colours, standing or lying poses.
+- Hard parts: keeping every part readable with spheres of 6 to 12 segments, and stopping the cream ear patches from poking through the ear surface (fixed by moving them out).
+- Change: merge the meshes by material, use a lower-poly belly and ears to spend triangles on a mouth and brow, add a stitched seam line and a worn fur texture, and make the pose slightly asymmetric.

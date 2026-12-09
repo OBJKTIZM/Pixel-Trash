@@ -1,0 +1,7 @@
+A faded-red desk rotary phone, 284 triangles, two meshes (painted body, black cord), one 512 px atlas. The base is a sloped wedge with a tilted dial deck at the front. On the deck sit a metal housing, a 12-sided finger wheel with ten numbered holes, and a finger stop. The handset is an arched grip with two flared cups, knocked crooked off its cradle so one end sits up. Its cord hangs down the side, runs across the floor and ends cut off. The atlas holds the dial wheel, scuffed aluminium and sun-bleached, dirty, chipped and rusted paint. The phone is 0.23 m wide and 0.23 m deep, and 0.17 m tall with the handset. With more time I would add a base with real bell-and-hook detail and a coiled cord.
+
+Silhouette: low wedge body, an arched handset lying across the top on two horns, and a round dial tilted toward the front.
+Must show: the round dial with its ten finger holes and finger stop; the arched handset with its two cups; the cord, cut and lying on the floor.
+Damage and variants: faded and chipped red paint, grime and rust low down, a crooked handset and a cut cord. I would also do a black wall-mount, a cream "princess" phone, and one with the handset missing or the dial wheel smashed.
+Hard parts: keeping the dial round and readable at about 24 triangles for the wheel, and fitting a cord, a handset and a sloped deck into 300 triangles. The cord ended up as a three-sided tube.
+Change: coil the cord, add a hook switch and a bell slot at the back, bevel the base edges, and add a cracked-plastic variant with a hole in the casing.

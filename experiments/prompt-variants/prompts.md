@@ -2,7 +2,7 @@
 
 Seven prompts, A to G. The control (A) is the bare prompt from spec-weight and scout, word for word. B to E each change **one thing** in it. F is written from scratch, and G removes everything but the mechanics.
 
-**Draft, 2026-12-09.** Frozen when the owner gives the go-ahead to build; any change after that is dated here.
+**Frozen 2026-12-09**, on the owner's go-ahead to build. Any change after this is dated here.
 
 The blanks are filled from [objects.md](objects.md): `{object}`, `{triangles}` (the size class's range), `{max}` (its top), `{target}` (F only) and `{texture}`.
 
