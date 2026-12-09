@@ -1,0 +1,9 @@
+# Deodorant stick
+
+Made an oval deodorant stick as found: the cap gone, the stick worn down below the rim and scuffed. It is 70 x 40 x 140 mm, with a ribbed twist wheel at the base, a teal-banded body with invented print (OLMARE, front and back), and a chip broken out of the rim at the front left. Inside the collar the cream stick is worn at a slant, higher at the front, with a dished top that sits 6 to 14 mm under the rim. Dried product is crusted down the front from the rim. 280 triangles, one 512 px texture, two materials (plastic and a rougher wax) sharing it; the printed size is 70 x 140 x 40 mm, matching the sheet. With more time: a thin gap between the stick and its collar, a real hole in the wheel's centre, and a cap-seat ridge round the rim.
+
+- Silhouette: a tall, slightly flattened oval tube, open at the top, with a wider ribbed collar at the foot that reads as the twist wheel.
+- Must show: the open rim with the worn stick dished far below it; the ribbed wheel as a wider, darker band at the base; the chipped rim and the faded print.
+- Damage and variants: damage given is the missing cap, the worn slanted stick, the chipped rim, faded and scratched print, dried crust below the rim and grime at the base. Variants to give: other colour bands and brand names, a stick still proud of the rim, a round or clear-bodied tube, a roll-on, and the cap lying nearby as its own object.
+- Hard parts: the 300-triangle ceiling at 20 sides, which left no room for a floor between the stick and the collar or for a bottom chamfer; keeping the 70 x 40 box exact while the wheel's ribs alternate in radius (the front vertex fell in a valley until the wheel's depth was raised); drawing print for the flat face so it doesn't wrap onto the curved ends.
+- Change: a gap and a floor ring round the stick, a rim lip, more worn chunks out of the stick's top, and a separate dull-wax roughness map instead of two materials.

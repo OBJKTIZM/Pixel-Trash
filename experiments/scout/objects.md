@@ -264,3 +264,95 @@ The jug's third take (252 triangles, 146 x 270 x 148 mm) has no handle; its four
 ### Drinks, the owner's picks (2026-12-08)
 
 The drink pack's second take ("the water bottles look good"), the water jug's third, and the first takes of the other seven, which the owner didn't comment on.
+
+## Eighth and ninth batches: products (twenty-two, 2026-12-08 at the owner's ask)
+
+The library's Products category (`library/docs/objects.md`, Packaging), less the aerosol can, which has a model in the pack. Twenty-two objects is more than any batch so far, so it runs as two: household products found under a sink or by a washer, then bathroom and medicine products found in a cabinet. Each has its own sheet and fit, and is built as the drinks were: each builder gets its batch's whole sheet and the standard answers. Glass bottles get 1.75 times their class's triangles.
+
+Sizes are rough real ones, not researched to the millimetre.
+
+### Eighth batch: household products (ten)
+
+| Object | Class | Triangles | Texture | Build to | Real range | As found |
+|---|---|---|---|---|---|---|
+| spray bottle | small | 100 to 300 | 512 | A 32 oz trigger spray bottle: a body 100 by 60 mm, 280 mm tall to the trigger head's top; the head's nozzle reaches 55 mm forward of the body, the trigger hangs under it, and a dip tube runs inside | 500 ml to 1 L; 220 to 300 mm tall | Faded white or coloured plastic, the label peeled, the nozzle turned to off, the trigger cracked |
+| detergent jug | small | 100 to 300 | 512 | A liquid laundry detergent jug, 190 by 120 mm, 270 mm tall to the cap's top: a wide body, a slanted top with a spout under a big measuring cap, and a handle at the back moulded in one surface with the body (its hand hole a gap through the moulding, no separate tube) | 1.5 to 5 L; 200 to 320 mm tall | Bright opaque plastic, sun-faded and scuffed, a dried drip down from the spout, the cap on |
+| dish soap bottle | small | 100 to 300 | 512 | A 600 ml flat oval bottle, 75 by 45 mm, 230 mm tall, narrowing at the waist, with a push-pull cap | 300 ml to 1 L; 180 to 280 mm tall | Tinted see-through plastic (green or yellow), nearly empty, squeezed in, dried soap at the cap |
+| toilet bowl cleaner bottle | small | 100 to 300 | 512 | A 750 ml bottle, a body 90 by 55 mm, 230 mm tall, its neck bent forward like a duck's, a child-proof cap on the nozzle | 500 ml to 1 L; 200 to 260 mm tall | Opaque blue or white plastic, scuffed, the label half gone, a pale crust at the nozzle |
+| scouring powder can | small | 100 to 300 | 512 | A cardboard can with metal ends, 75 mm across, 180 mm tall, a top of shaker holes under a sliding cover | 400 to 600 g; 150 to 190 mm tall | Printed paper wrap, damp-stained and torn, the top dented and rusting, the cover slid open |
+| detergent box | small | 100 to 300 | 512 | A box of washing powder, 200 by 80 mm, 250 mm tall, a perforated pour spout in the top's corner | 1 to 5 kg; 200 to 330 mm tall | Printed board, faded, the spout torn open, the corners crushed, swollen at the base from damp |
+| wipes tub | small | 100 to 300 | 512 | A canister of wipes, 105 mm across, 190 mm tall, a domed lid with a hinged flap over a slot | 75 to 120 mm across; 150 to 210 mm tall | Faded label, the flap open, one dried wipe sticking out of the slot |
+| tissue box | small | 100 to 300 | 512 | A cube box of tissues, 115 by 115 mm, 130 mm tall, an oval opening in the top | Cube or flat (240 by 120 by 90 mm) | Printed board, damp-stained and sagging, a corner crushed, one tissue sticking up |
+| diaper package | small | 100 to 300 | 512 | A soft film pack of diapers, 280 by 130 mm, 220 mm tall, the stacked diapers making the film bulge in rows | 20 to 60 diapers; 200 to 400 mm long | Printed plastic film, torn open along the top, slack, a few diapers left inside |
+| soap box | small | 100 to 300 | 512 | A carton for a bar of soap, 95 by 65 by 35 mm | 85 to 105 mm long | Printed paperboard, one end flap open, empty, squashed a little |
+
+### How the household products fit
+
+The drink can is 66 mm across and 122 mm tall, for scale.
+
+- **Under the sink.** The spray bottle, detergent jug, dish soap bottle and toilet bowl cleaner stand about the same height, 230 to 280 mm; the detergent jug is the widest, the dish soap bottle the slimmest.
+- **Cans and tubs.** The scouring powder can is a little wider than the drink can and half again as tall; the wipes tub is a little taller still, and wider.
+- **Boxes.** The detergent box stands about as tall as the spray bottle. The tissue box is a squat cube; the soap box fits in a hand, about the size of a deck of cards laid flat.
+- **The diaper package** is the biggest thing in the set, about the detergent jug's height and half again as long.
+
+### Ninth batch: bathroom products (twelve)
+
+| Object | Class | Triangles | Texture | Build to | Real range | As found |
+|---|---|---|---|---|---|---|
+| shampoo bottle | small | 100 to 300 | 512 | A 400 ml oval bottle, 75 by 45 mm, 200 mm tall, a flip-top cap | 250 ml to 1 L; 160 to 260 mm tall | Faded printed plastic, the cap's flap open, dried shampoo crusted on it |
+| lotion pump bottle | small | 100 to 300 | 512 | A 500 ml round bottle, 70 mm across, 220 mm tall to the top of the pump, its nozzle reaching 35 mm to one side | 250 ml to 1 L; 180 to 260 mm tall | Scuffed label, the pump head locked down and its nozzle snapped short |
+| toothpaste tube | small | 100 to 300 | 512 | A 150 ml tube, 180 mm long, 50 mm wide at the crimped end, a flat-topped cap 30 mm across that it can stand on | 75 to 200 ml; 140 to 210 mm long | Lying flat, squeezed thin and rolled up from the crimped end, the cap on |
+| deodorant stick | small | 100 to 300 | 512 | An oval stick, 70 by 40 mm, 140 mm tall, a twist wheel in the base and a cap | 120 to 160 mm tall | The cap gone, the stick worn down below the rim, scuffed |
+| pill bottle | small | 100 to 300 | 512 | An amber prescription vial, 35 mm across, 75 mm tall, a white child-proof cap | 30 to 50 mm across; 60 to 100 mm tall | Amber see-through plastic, empty, a printed paper label worn, the cap on |
+| blister pack | small | 100 to 300 | 512 | A card of ten pills, 100 by 60 mm, the bubbles 10 mm across and 5 mm deep in two rows | 6 to 24 pills | Lying flat, bent, most bubbles pushed in and their foil torn, a pill or two left |
+| medicine bottle | small | 100 to 300 | 512 | A cough syrup bottle, 55 mm across, 130 mm tall, a measuring cup over the cap | 100 to 250 ml; 110 to 170 mm tall | Amber plastic, a sticky dark drip down the side, the cup gone |
+| makeup compact | small | 100 to 300 | 512 | A round powder compact, 70 mm across, 15 mm thick, a hinged lid with a mirror inside | 50 to 90 mm across | The lid open about 100 degrees, the mirror cracked, the powder worn down to the pan in the middle |
+| cosmetic jar | small | 100 to 300 | 512 | A face cream jar, 60 mm across, 45 mm tall with its screw lid, thick-walled | 40 to 80 mm across | Heavy opaque plastic, the lid on, the label worn, a little cream dried at the lid's edge |
+| mascara tube | small | 100 to 300 | 512 | A tube 15 mm across, 125 mm long with its cap, the cap holding the brush wand | 110 to 140 mm long | Lying down, the cap on, the print rubbed off at the grip |
+| nail polish bottle | small | 100 to 525 | 512 | A 15 ml glass bottle, a body 35 by 35 mm with rounded corners, 75 mm tall to the top of its tall brush cap | 5 to 15 ml; 55 to 90 mm tall | Thick glass, the polish dried in a crust round the neck and a drip down the side |
+| perfume bottle | small | 100 to 525 | 512 | A 50 ml faceted glass bottle, 60 by 35 mm, 90 mm tall with its spray pump, cap gone | 30 to 100 ml; 70 to 140 mm tall | Clear glass, scuffed, a little dried scent in the bottom, the cap gone |
+
+### How the bathroom products fit
+
+The drink can is 66 mm across and 122 mm tall, for scale.
+
+- **Tall bottles.** The lotion pump bottle is the tallest, then the shampoo bottle; both are a little narrower than the drink can.
+- **Lying down.** The toothpaste tube is the longest thing lying flat, then the mascara tube and the blister pack.
+- **Small ones.** The pill bottle is about half the drink can's width and two thirds its height; the nail polish bottle and the cosmetic jar are shorter still. The makeup compact is the flattest.
+- **Medicine together.** The medicine bottle is a little shorter than the drink can, the pill bottle beside it half its size, the blister pack the size of a hand's palm.
+
+### What the products' run showed (2026-12-08)
+
+All twenty-two were built, each by a fresh builder: the household ten at once, then the bathroom twelve. All are inside their budgets (190 to 300 triangles; the two glass bottles 386 and 388), and every body is within a tenth of its "Build to" size. Where the box differs, an open part says why: the soap box's flap, the compact's raised lid, the shampoo's open flap, the cleaner's bent neck. The lineups (`lineup.mjs household ...`, `lineup.mjs bathroom ...`) show each set at one scale.
+
+| Object | Triangles | Materials | Size (mm) |
+|---|---|---|---|
+| spray bottle | 300 | 1 | 100 x 280 x 118 |
+| detergent jug | 248 | 1 | 190 x 270 x 120 |
+| dish soap bottle | 268 | 3 | 75 x 230 x 45 |
+| toilet bowl cleaner bottle | 270 | 1 | 90 x 231 x 105 |
+| scouring powder can | 280 | 4 | 75 x 180 x 75 |
+| detergent box | 190 | 1 | 205 x 265 x 87 |
+| wipes tub | 214 | 2 | 106 x 192 x 106 |
+| tissue box | 204 | 2 | 117 x 134 x 117 |
+| diaper package | 237 | 2 | 284 x 220 x 133 |
+| soap box | 192 | 1 | 121 x 45 x 67 |
+| shampoo bottle | 292 | 1 | 75 x 201 x 57 |
+| lotion pump bottle | 282 | 1 | 70 x 220 x 70 |
+| toothpaste tube | 256 | 1 | 180 x 30 x 51 |
+| deodorant stick | 280 | 2 | 70 x 140 x 40 |
+| pill bottle | 232 | 4 | 36 x 75 x 36 |
+| blister pack | 257 | 5 | 97 x 21 x 60 |
+| medicine bottle | 270 | 4 | 56 x 130 x 55 |
+| makeup compact | 288 | 2 | 70 x 77 x 89 |
+| cosmetic jar | 256 | 1 | 60 x 45 x 60 |
+| mascara tube | 264 | 1 | 125 x 15 x 15 |
+| nail polish bottle | 386 | 4 | 35 x 75 x 36 |
+| perfume bottle | 388 | 5 | 60 x 90 x 35 |
+
+What the sheets didn't settle:
+- **See-through print, again.** The diaper package's film and the perfume bottle's label show their print backwards from inside or behind. The pill bottle's builder solved it alone: the label's inside is its own plain surface. A standard answer could say so: print on a see-through or open surface gets a plain back.
+- **One box resized itself.** The tissue box was built short (124 mm) so box and tissue would read 130, the thing the new answer warns against. The others built the object to size and explained the box.
+- **Two builders picked the same made-up brand** ("Dewdrop", the wipes tub and the diaper package), as they can't see each other.
+- **The shampoo's open flap** reads from the front as floating over the cap; it is hinged at the back.
+- **Not every answer was taken.** The deodorant stick used 20 sides; several split into four or five materials.

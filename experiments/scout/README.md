@@ -18,6 +18,7 @@ In spec-weight the owner rated the 16 bare-prompt models "an A in most cases", a
 - **Fifth batch, food packaging** (2026-12-08, the owner's ask): eighteen objects of the library's Food category, each builder also given a line of real facts (a rough size), since most of the litter's fixes were wrong sizes. See [objects.md](objects.md).
 - **Sixth batch, tableware** (2026-12-08, the owner's ask): the library's Tableware category less the cup lid, twelve objects. Tableware is a set found together, so every builder gets the whole group's sheet of sizes and how the pieces fit, and standard answers to what the food builders each settled alone. See [objects.md](objects.md) and [builder-brief.md](builder-brief.md).
 - **Seventh batch, drinks** (2026-12-08, the owner's ask): the library's Drinks category less what has a model already (the drink can, beer bottle, milk carton, plastic drink bottle and the cup detail experiment's paper cup), nine objects, built as the tableware was, with two standard answers added. See [objects.md](objects.md).
+- **Eighth and ninth batches, products** (2026-12-08, the owner's ask): the library's Products category less the aerosol can, twenty-two objects in two batches, household products then bathroom products, each with its own sheet. See [objects.md](objects.md).
 - Every try is kept. Nobody fixes a model afterward.
 
 ## When to go further

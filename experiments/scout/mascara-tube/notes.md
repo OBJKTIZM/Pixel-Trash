@@ -1,0 +1,9 @@
+Made a mascara tube lying along X on a flat face of its 12-sided body: 264 triangles, one 512 px texture, 125 x 15 x 15 mm. One lathe in code, twelve profile steps: a rounded plum body with a black shoulder and neck, a flared silver collar, then a long black cap (about 58 mm, the cap holding the wand) with a groove and a chamfered end piece. The print is drawn in millimetres so it keeps real proportions: an invented brand and small lines on the body, a gold word and two thin rings on the cap, a barcode on the back. The cap's print is rubbed down to dull grey plastic at the grip, with fine scratches, and the body has a lighter rubbed patch. Checked in the hero, back and near pictures; size matches the sheet.
+
+With more time: a shallow ribbed grip on the cap, a metalness map so the collar reads as real metal, and a crust of dried mascara at the neck.
+
+- Silhouette: a long thin cylinder in two halves, a short slim plum body, a bright silver collar ring, then a longer, slightly fatter black cap with a flat dark end.
+- Must show: the silver collar ring splitting body from cap; the two-tone body and cap; the worn grey patch of rubbed-off print at the cap's grip.
+- Damage and variants: print rubbed off at the grip and the body, scratches, grime; the cap is on. Other kinds: a brand colour swap (teal, red, white body), a clear-barrel lash-brush tube, a curved or bulb-tipped cap, a pink cap with a gold collar.
+- Hard parts: keeping twelve profile steps inside the budget while still reading as two parts with a collar; making the worn print look soft instead of blocky on a 12-sided round band; keeping the print upright and unmirrored with the seam at the back.
+- Change: a ribbed grip on the cap, a visible wand stub or dried mascara crust at the neck, and a metalness map so the collar reads as real metal rather than painted grey.

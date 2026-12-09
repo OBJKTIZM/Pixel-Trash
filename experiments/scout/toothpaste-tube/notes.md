@@ -1,0 +1,7 @@
+Toothpaste tube, found lying along X: squeezed thin, the crimped end rolled up at -X, the 12-sided flat-topped cap on at +X. A flattened body of eight-point lofted sections, thicker toward the shoulder where paste is left, a shoulder that rises to the cap's axis, a roll skewed about 2.5 degrees with a spiral end face, and one 512 px sheet with an invented name (MINTA) on a teal band, a back panel, grime, creases and dried paste on the cap's lip. 256 triangles, 180 x 30 x 51 mm (sheet: 180 long, 30 cap, 50 wide), 9 meshes, one material. With more time: a paste lump and cracks at the shoulder, and a rounder roll that tapers.
+
+- Silhouette: a long flat strip with a fat round cap at one end and a drum-like roll at the other, the cap standing taller than the rest.
+- Must show: the flat-topped ribbed cap, the rolled-up end with its spiral face, and the teal print band down the flat body.
+- Damage and variants: squeezed flat, rolled, faded and creased print, edge grime, dried paste at the cap lip. Would add a cap-gone version with crusted paste at the nozzle, a split seam, an unrolled crimped end, and a standing-on-its-cap one.
+- Hard parts: the shoulder from a flat strip to a round neck in 8 points, UVs that keep the print unstretched round the body, and keeping the roll's spiral readable at 12 sides.
+- Change: add real wrinkles in the flat body's outline, a tapered roll with a visible outer flap, a flip-top cap variant, and a separate sheet region for the underside print.

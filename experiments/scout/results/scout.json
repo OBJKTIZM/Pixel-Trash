@@ -2663,5 +2663,626 @@
       148
     ],
     "errors": []
+  },
+  "wipes tub": {
+    "level": "bare",
+    "object": "wipes tub",
+    "from": "wipes-tub/model.js",
+    "class": "small",
+    "triangles": 214,
+    "meshes": 6,
+    "draws": 6,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      106,
+      192,
+      106
+    ],
+    "errors": []
+  },
+  "dish soap bottle": {
+    "level": "bare",
+    "object": "dish soap bottle",
+    "from": "dish-soap-bottle/model.js",
+    "class": "small",
+    "triangles": 268,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      75,
+      230,
+      45
+    ],
+    "errors": []
+  },
+  "tissue box": {
+    "level": "bare",
+    "object": "tissue box",
+    "from": "tissue-box/model.js",
+    "class": "small",
+    "triangles": 204,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      117,
+      134,
+      117
+    ],
+    "errors": []
+  },
+  "diaper package": {
+    "level": "bare",
+    "object": "diaper package",
+    "from": "diaper-package/model.js",
+    "class": "small",
+    "triangles": 237,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      284,
+      220,
+      133
+    ],
+    "errors": []
+  },
+  "detergent box": {
+    "level": "bare",
+    "object": "detergent box",
+    "from": "detergent-box/model.js",
+    "class": "small",
+    "triangles": 190,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      205,
+      265,
+      87
+    ],
+    "errors": []
+  },
+  "spray bottle": {
+    "level": "bare",
+    "object": "spray bottle",
+    "from": "spray-bottle/model.js",
+    "class": "small",
+    "triangles": 300,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      100,
+      280,
+      118
+    ],
+    "errors": []
+  },
+  "toilet bowl cleaner bottle": {
+    "level": "bare",
+    "object": "toilet bowl cleaner bottle",
+    "from": "toilet-bowl-cleaner-bottle/model.js",
+    "class": "small",
+    "triangles": 270,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      90,
+      231,
+      105
+    ],
+    "errors": []
+  },
+  "soap box": {
+    "level": "bare",
+    "object": "soap box",
+    "from": "soap-box/model.js",
+    "class": "small",
+    "triangles": 192,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      121,
+      45,
+      67
+    ],
+    "errors": []
+  },
+  "scouring powder can": {
+    "level": "bare",
+    "object": "scouring powder can",
+    "from": "scouring-powder-can/model.js",
+    "class": "small",
+    "triangles": 280,
+    "meshes": 7,
+    "draws": 7,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      75,
+      180,
+      75
+    ],
+    "errors": []
+  },
+  "detergent jug": {
+    "level": "bare",
+    "object": "detergent jug",
+    "from": "detergent-jug/model.js",
+    "class": "small",
+    "triangles": 248,
+    "meshes": 8,
+    "draws": 8,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      190,
+      270,
+      120
+    ],
+    "errors": []
+  },
+  "lotion pump bottle": {
+    "level": "bare",
+    "object": "lotion pump bottle",
+    "from": "lotion-pump-bottle/model.js",
+    "class": "small",
+    "triangles": 282,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      70,
+      220,
+      70
+    ],
+    "errors": []
+  },
+  "mascara tube": {
+    "level": "bare",
+    "object": "mascara tube",
+    "from": "mascara-tube/model.js",
+    "class": "small",
+    "triangles": 264,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      125,
+      15,
+      15
+    ],
+    "errors": []
+  },
+  "cosmetic jar": {
+    "level": "bare",
+    "object": "cosmetic jar",
+    "from": "cosmetic-jar/model.js",
+    "class": "small",
+    "triangles": 256,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      60,
+      45,
+      60
+    ],
+    "errors": []
+  },
+  "medicine bottle": {
+    "level": "bare",
+    "object": "medicine bottle",
+    "from": "medicine-bottle/model.js",
+    "class": "small",
+    "triangles": 270,
+    "meshes": 6,
+    "draws": 6,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      56,
+      130,
+      55
+    ],
+    "errors": []
+  },
+  "makeup compact": {
+    "level": "bare",
+    "object": "makeup compact",
+    "from": "makeup-compact/model.js",
+    "class": "small",
+    "triangles": 288,
+    "meshes": 3,
+    "draws": 8,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      70,
+      77,
+      89
+    ],
+    "errors": []
+  },
+  "perfume bottle": {
+    "level": "bare",
+    "object": "perfume bottle",
+    "from": "perfume-bottle/model.js",
+    "class": "small",
+    "triangles": 388,
+    "meshes": 8,
+    "draws": 8,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      60,
+      90,
+      35
+    ],
+    "errors": []
+  },
+  "toothpaste tube": {
+    "level": "bare",
+    "object": "toothpaste tube",
+    "from": "toothpaste-tube/model.js",
+    "class": "small",
+    "triangles": 256,
+    "meshes": 9,
+    "draws": 9,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      180,
+      30,
+      51
+    ],
+    "errors": []
+  },
+  "shampoo bottle": {
+    "level": "bare",
+    "object": "shampoo bottle",
+    "from": "shampoo-bottle/model.js",
+    "class": "small",
+    "triangles": 292,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      75,
+      201,
+      57
+    ],
+    "errors": []
+  },
+  "deodorant stick": {
+    "level": "bare",
+    "object": "deodorant stick",
+    "from": "deodorant-stick/model.js",
+    "class": "small",
+    "triangles": 280,
+    "meshes": 1,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      70,
+      140,
+      40
+    ],
+    "errors": []
+  },
+  "nail polish bottle": {
+    "level": "bare",
+    "object": "nail polish bottle",
+    "from": "nail-polish-bottle/model.js",
+    "class": "small",
+    "triangles": 386,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      35,
+      75,
+      36
+    ],
+    "errors": []
+  },
+  "pill bottle": {
+    "level": "bare",
+    "object": "pill bottle",
+    "from": "pill-bottle/model.js",
+    "class": "small",
+    "triangles": 232,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      36,
+      75,
+      36
+    ],
+    "errors": []
+  },
+  "blister pack": {
+    "level": "bare",
+    "object": "blister pack",
+    "from": "blister-pack/model.js",
+    "class": "small",
+    "triangles": 257,
+    "meshes": 5,
+    "draws": 5,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      97,
+      21,
+      60
+    ],
+    "errors": []
   }
 }

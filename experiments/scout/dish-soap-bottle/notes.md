@@ -1,0 +1,10 @@
+A flat oval dish soap bottle, 75 x 230 x 45 mm (the sheet's size), 268 triangles, one 512 px texture, 4 meshes. As found: tinted green, see-through plastic (one transparent surface, depth write off, print and soap painted into the texture's alpha), nearly empty, with about 30 mm of yellow-green soap pooled at the bottom and dried streaks above it. It is squeezed in: the left side is caved at the hips and waist, the front dented low, and the waist narrows to 62 mm. The push-pull cap is dirty cream with the spout pulled up and crusted with dried soap, its opening a dark hole, and a dried drip on the cap's skirt. The invented "SUDSY" label is faded and scuffed, with a torn lower corner; the back has small print and a bar code. The oval is a rounded rectangle at 12 sides, so the wide faces read flat.
+
+With more time: slim the cap's step and add the real thread ring under it, show the far wall's thickness through the film, and give the dent a crease in the geometry.
+
+Scout sheet
+- Silhouette: a tall flat oval with a pinched waist and sloping shoulders, topped by a narrow cap with a small pulled-up spout; slimmer than the other bottles under the sink.
+- Must show: the narrow spout on its wider cap collar; the pinched, squeezed-in waist; the pooled soap at the base against the clear green body.
+- Damage and variants: squeezed in on one side and the front, nearly empty, dried soap crust and drip at the cap, scuffed and torn label. Variants: yellow or blue tint, a flip cap instead of the push-pull cap, a ribbed grip, a full bottle, the cap shut.
+- Hard parts: a see-through bottle with one transparent surface, so the far wall's print cannot show; the soap pool and print are painted into the texture instead. Keeping print proportions on an oval needed a u laid out by arc length. The squeeze had to be built from a few ring vertices at 12 sides.
+- Change: a second inner surface a hair apart for a real far wall and plastic thickness; a hinged-style cap detail; a softer, rounder oval from a few more rings.
