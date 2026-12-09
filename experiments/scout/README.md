@@ -19,6 +19,7 @@ In spec-weight the owner rated the 16 bare-prompt models "an A in most cases", a
 - **Sixth batch, tableware** (2026-12-08, the owner's ask): the library's Tableware category less the cup lid, twelve objects. Tableware is a set found together, so every builder gets the whole group's sheet of sizes and how the pieces fit, and standard answers to what the food builders each settled alone. See [objects.md](objects.md) and [builder-brief.md](builder-brief.md).
 - **Seventh batch, drinks** (2026-12-08, the owner's ask): the library's Drinks category less what has a model already (the drink can, beer bottle, milk carton, plastic drink bottle and the cup detail experiment's paper cup), nine objects, built as the tableware was, with two standard answers added. See [objects.md](objects.md).
 - **Eighth and ninth batches, products** (2026-12-08, the owner's ask): the library's Products category less the aerosol can, twenty-two objects in two batches, household products then bathroom products, each with its own sheet. See [objects.md](objects.md).
+- **Tenth batch, small appliances with shape notes** (2026-12-09, the owner's ask): the library's Small appliances less the toaster, fifteen objects, built as the products were, with a shape note for each object saying how its parts belong together as one form. It asks whether an object-specific steer fixes what experiments/prompt-variants found the bare prompt can't: character objects built as parts stuck together. See [objects.md](objects.md); each builder's exact brief is in `briefs/`.
 - Every try is kept. Nobody fixes a model afterward.
 
 ## When to go further
@@ -61,6 +62,7 @@ The library browser shows these as a fourth category, *Scout*, in its Experiment
 README.md        this page
 prompt.md        the bare prompt (spec-weight's, unchanged)
 builder-brief.md what each builder is given, and the scout sheet it adds
+briefs/          each builder's exact brief, from the tenth batch on
 objects.md       the objects, their size classes and budgets
 tools/           the stage, the server, shoot.mjs, sources.json, and the lineup (lineup.mjs, .html, .js)
 <object>/        a builder's model.js and notes.md (with its scout sheet)

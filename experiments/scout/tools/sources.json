@@ -117,5 +117,20 @@
   "cosmetic jar":          { "class": "small" },
   "mascara tube":          { "class": "small" },
   "nail polish bottle":    { "class": "small" },
-  "perfume bottle":        { "class": "small" }
+  "perfume bottle":        { "class": "small" },
+  "electric kettle":       { "class": "small" },
+  "hand mixer":            { "class": "small" },
+  "rice cooker":           { "class": "small" },
+  "waffle iron":           { "class": "small" },
+  "popcorn maker":         { "class": "small" },
+  "can opener":            { "class": "small" },
+  "hot plate":             { "class": "small" },
+  "toaster oven":          { "class": "medium" },
+  "microwave":             { "class": "medium" },
+  "blender":               { "class": "medium" },
+  "coffee maker":          { "class": "medium" },
+  "stand mixer":           { "class": "medium" },
+  "slow cooker":           { "class": "medium" },
+  "food processor":        { "class": "medium" },
+  "air fryer":             { "class": "medium" }
 }

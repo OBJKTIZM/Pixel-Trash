@@ -89,3 +89,9 @@ Standard answers to what builders usually have to settle:
 The standard answers settle how to build, not what to build: the silhouette, details, damage and variants stay the builder's. Each answer comes from the food batch's notes (open lids over their real size, a pile of flour beside the sack, 14 sides eating the budget, stretched labels, glass) or the cup detail experiment's learnings (12 sides, rings over sides).
 
 From the drinks on (2026-12-08), `{set}` is the batch's name (tableware, drinks), and two answers are added from the tableware's run: which way an object stands, and that the printed size is a box, not a length (the straw's second take lengthened itself to make its box read right).
+
+## Shape notes (2026-12-09, from the small appliances on)
+
+The tenth batch's sheet adds a **Shape note** column: one line per object on how its parts belong together as one designed form (see [objects.md](objects.md)). Three standard answers are added to the block: what a shape note means ("build what it describes as one form ... two separate shapes pushed into each other is not what it means"), a power cord cut short, and doors and lids opened from a closed object built to size. The clear plastic answer now covers glass and gives print on a see-through surface a plain back (the products' run). The mechanics add that the stage's three.js has no `geometries/` addons (prompt-variants found builders reaching for RoundedBoxGeometry and ConvexGeometry). The prompt itself is unchanged.
+
+Each builder's exact brief is kept in `briefs/<slug>.md`, from this batch on.
