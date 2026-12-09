@@ -1,0 +1,86 @@
+{
+ "rotary phone a": {
+  "class": "small"
+ },
+ "toaster a": {
+  "class": "small"
+ },
+ "fire extinguisher a": {
+  "class": "medium"
+ },
+ "teddy bear a": {
+  "class": "medium"
+ },
+ "rotary phone b": {
+  "class": "small"
+ },
+ "toaster b": {
+  "class": "small"
+ },
+ "fire extinguisher b": {
+  "class": "medium"
+ },
+ "teddy bear b": {
+  "class": "medium"
+ },
+ "rotary phone c": {
+  "class": "small"
+ },
+ "toaster c": {
+  "class": "small"
+ },
+ "fire extinguisher c": {
+  "class": "medium"
+ },
+ "teddy bear c": {
+  "class": "medium"
+ },
+ "rotary phone d": {
+  "class": "small"
+ },
+ "toaster d": {
+  "class": "small"
+ },
+ "fire extinguisher d": {
+  "class": "medium"
+ },
+ "teddy bear d": {
+  "class": "medium"
+ },
+ "rotary phone e": {
+  "class": "small"
+ },
+ "toaster e": {
+  "class": "small"
+ },
+ "fire extinguisher e": {
+  "class": "medium"
+ },
+ "teddy bear e": {
+  "class": "medium"
+ },
+ "rotary phone f": {
+  "class": "small"
+ },
+ "toaster f": {
+  "class": "small"
+ },
+ "fire extinguisher f": {
+  "class": "medium"
+ },
+ "teddy bear f": {
+  "class": "medium"
+ },
+ "rotary phone g": {
+  "class": "small"
+ },
+ "toaster g": {
+  "class": "small"
+ },
+ "fire extinguisher g": {
+  "class": "medium"
+ },
+ "teddy bear g": {
+  "class": "medium"
+ }
+}
