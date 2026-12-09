@@ -452,4 +452,4 @@ The owner's notes: overall pretty good, decent enough for the site after small c
 | waffle iron take 2 | 292 | 240 x 417 x 362 (lid open) | about 82,000 with its second pass |
 | stand mixer take 2 | 1,354 | 225 x 361 x 368 | about 87,000 with its second pass |
 
-The picks (picks.json) put all sixteen small appliances on their library objects, the four takes where there is one. Not changed, but the same fault: the toaster oven's roof still has spotty rust.
+The picks (picks.json) put all sixteen small appliances on their library objects, the four takes where there is one. The toaster oven's roof had the same spotty rust; at the owner's yes, toaster oven take 2 (881 triangles, about 73,000 tokens) repaints it the same way, in one pass, and is its pick.

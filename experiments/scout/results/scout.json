@@ -3829,5 +3829,33 @@
       248
     ],
     "errors": []
+  },
+  "toaster oven take 2": {
+    "level": "bare",
+    "object": "toaster oven take 2",
+    "from": "toaster-oven-take-2/model.js",
+    "class": "medium",
+    "triangles": 881,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      450,
+      260,
+      583
+    ],
+    "errors": []
   }
 }
