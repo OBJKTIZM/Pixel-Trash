@@ -6,7 +6,8 @@
 // round 1's objects and four new ones. Its own ratings file, ratings-2.json; the summary compares the two groups.
 // Round 3 (?round=3): a detail ladder, the control on the rotary phone at 300, 600 and 1,200 triangles. Its counts stay
 // hidden until the reveal, since the count is what is being tested.
-const ROUND = { 2: 2, 3: 3 }[new URLSearchParams(location.search).get("round")] || 1;
+// Round 4 (?round=4): the joins line (J) against the control, on the teddy bear.
+const ROUND = { 2: 2, 3: 3, 4: 4 }[new URLSearchParams(location.search).get("round")] || 1;
 const OLD = { "rotary phone": "small", toaster: "small", "fire extinguisher": "medium", "teddy bear": "medium" };
 const ROUNDS = {
   1: {
@@ -24,6 +25,11 @@ const ROUNDS = {
     names: { a: "300: A (round 1)", s: "300: scout's take", a3: "300: third take", "600a": "600: first take", "600b": "600: second take", "600c": "600: third take", "1200a": "1,200: first take", "1200b": "1,200: second take", "1200c": "1,200: third take" },
     groups: [["300 triangles", ["a", "s", "a3"]], ["600 triangles", ["600a", "600b", "600c"]], ["1,200 triangles", ["1200a", "1200b", "1200c"]]],
     hideCounts: true,
+  },
+  4: {
+    file: "ratings-4.json", objects: { "teddy bear": "medium" }, keysOf: () => ["a", "s", "a2", "j", "j2", "j3"],
+    names: { a: "A. Control (round 1)", s: "Scout's take (control)", a2: "A. Control, second take", j: "J. Control with a joins line", j2: "J, second take", j3: "J, third take" },
+    groups: [["Control (A and scout's)", ["a", "s", "a2"]], ["Control with a joins line (J)", ["j", "j2", "j3"]]],
   },
 }[ROUND];
 const PROMPTS = ROUNDS.names, OBJECTS = ROUNDS.objects, keysOf = ROUNDS.keysOf;
@@ -84,7 +90,7 @@ function rail() {
     r.append(a);
   });
   // The other round's sheets
-  r.append(el("hr"), ...[1, 2, 3].filter((n) => n !== ROUND).map((n) => el("a", { href: n === 1 ? "./" : `./?round=${n}`, className: "other-round" }, `Round ${n}`)));
+  r.append(el("hr"), ...[1, 2, 3, 4].filter((n) => n !== ROUND).map((n) => el("a", { href: n === 1 ? "./" : `./?round=${n}`, className: "other-round" }, `Round ${n}`)));
 }
 
 function scale(value, set) {

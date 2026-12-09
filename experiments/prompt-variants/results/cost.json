@@ -1,5 +1,5 @@
 {
- "about": "Each builder session's tokens and wall-clock seconds, as the session reported them (2026-12-09; round 1's 28, round 2's 28, then round 3's 7). Fourteen ran at once in each wave, so seconds include waiting on each other.",
+ "about": "Each builder session's tokens and wall-clock seconds, as the session reported them (2026-12-09; round 1's 28, round 2's 28, round 3's 7, then round 4's 4). Fourteen ran at once in each wave, so seconds include waiting on each other.",
  "models": {
   "rotary phone a": {
    "tokens": 75881,
@@ -252,6 +252,22 @@
   "rotary phone 1200c": {
    "tokens": 101833,
    "seconds": 343
+  },
+  "teddy bear j3": {
+   "tokens": 64712,
+   "seconds": 64
+  },
+  "teddy bear a2": {
+   "tokens": 67137,
+   "seconds": 79
+  },
+  "teddy bear j": {
+   "tokens": 69740,
+   "seconds": 107
+  },
+  "teddy bear j2": {
+   "tokens": 78320,
+   "seconds": 159
   }
  }
 }

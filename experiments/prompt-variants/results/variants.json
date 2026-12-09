@@ -2011,5 +2011,121 @@
       210
     ],
     "errors": []
+  },
+  "teddy bear j3": {
+    "level": "bare",
+    "object": "teddy bear j3",
+    "from": "teddy-bear-j3/model.js",
+    "class": "medium",
+    "triangles": 1224,
+    "meshes": 20,
+    "draws": 20,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      309,
+      365,
+      257
+    ],
+    "errors": []
+  },
+  "teddy bear a2": {
+    "level": "bare",
+    "object": "teddy bear a2",
+    "from": "teddy-bear-a2/model.js",
+    "class": "medium",
+    "triangles": 1420,
+    "meshes": 22,
+    "draws": 22,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      471,
+      515,
+      382
+    ],
+    "errors": []
+  },
+  "teddy bear j": {
+    "level": "bare",
+    "object": "teddy bear j",
+    "from": "teddy-bear-j/model.js",
+    "class": "medium",
+    "triangles": 1448,
+    "meshes": 22,
+    "draws": 22,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      361,
+      470,
+      304
+    ],
+    "errors": []
+  },
+  "teddy bear j2": {
+    "level": "bare",
+    "object": "teddy bear j2",
+    "from": "teddy-bear-j2/model.js",
+    "class": "medium",
+    "triangles": 1468,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      297,
+      370,
+      271
+    ],
+    "errors": []
   }
 }

@@ -51,6 +51,7 @@ Writes `models/<name>.glb` and four pictures (hero, back, top, near), each also 
 - 2026-12-09: **round 2 rated blind by the owner** (30 of 40 models; the phones and bears skipped as all alike, with notes). Findings in [findings.md](findings.md#round-2-the-control-with-a-target-number). In short: the target number made models worse (3.32 against the control's 3.89, lower on five of six objects), most of all on small objects whose triangles it didn't change; it saved a quarter of the medium objects' triangles for a small loss. Keep the control as it is. The owner's notes point next at how parts join (floating bear legs, phones like parts stuck together) and at whether 300 is too few for a rotary phone.
 - 2026-12-09: **round 3 built**, a detail ladder (the owner's pick): the control prompt word for word on the rotary phone at 300, 600 and 1,200 triangles, three takes a rung (round 1's A and scout's take plus a third at 300), texture kept at 512 px. Built at 244; 440, 536, 450; 1,002, 984, 1,084. No builder used the whole 1,200. About 610,000 tokens. **Waiting for the owner's blind ratings** at `?round=3`, saved in `sheets/ratings-3.json`; the cards hide their triangle counts until the reveal, since the count is what's tested (the wireframe still shows density).
 - 2026-12-09: **round 3 looked at by the owner and closed**, with notes, not scores ([findings.md](findings.md#round-3-a-detail-ladder-on-the-rotary-phone)). More triangles didn't make a better phone: the best body is a 300-triangle model, the extra budget went into the dial, and the most expensive phone was no better. The phone seems to need its own steer, not a bigger budget. No more phone builds.
+- 2026-12-09: **round 4 built**, the joins line (J, see [prompts.md](prompts.md)) on the teddy bear: J at 1,448, 1,468 and 1,224 triangles against the control's 1,410 and 1,270 (round 1) and a new 1,420. Every J builder says it sank each part into its neighbour; the new control builder did the same unasked. Three of the four new builders went over 1,500 at first and cut back. All four new bears chose a 512 px texture where round 1's two used 1024. About 280,000 tokens. **Waiting for the owner's blind ratings** at `?round=4`, saved in `sheets/ratings-4.json`.
 
 ### Triangles, measured
 
@@ -94,12 +95,12 @@ Round 1's control takes of the old objects are reused, not rebuilt.
 ```
 README.md         this page
 findings.md       what the owner's ratings say
-prompts.md        the seven prompts, and round 2's H
+prompts.md        the seven prompts, and the later H and J
 objects.md        the objects and their budgets, both rounds
 builder-brief.md  what each builder is given
 briefs/           each builder's exact brief, as it was given
 tools/            the stage, the server and shoot.mjs, copied from scout; sources.json names the 64 models
-sheets/           the blind rating sheets; ratings.json holds the shuffled order and the owner's ratings; ratings-2.json and ratings-3.json, rounds 2 and 3
+sheets/           the blind rating sheets; ratings.json holds the shuffled order and the owner's ratings; ratings-2.json to ratings-4.json, rounds 2 to 4
 <object>-<prompt>/ a builder's model.js and notes.md
 results/          measurements (variants.json) and each builder's tokens and time (cost.json)
 models/           GLB files and pictures, ignored by git

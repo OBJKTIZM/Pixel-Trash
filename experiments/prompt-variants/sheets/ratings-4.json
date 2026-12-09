@@ -1,0 +1,22 @@
+{
+  "started": "2026-12-09T21:12:03.755Z",
+  "order": {
+    "teddy bear": [
+      "a",
+      "a2",
+      "j",
+      "j3",
+      "s",
+      "j2"
+    ]
+  },
+  "models": {
+    "teddy bear|a": {},
+    "teddy bear|a2": {},
+    "teddy bear|j": {},
+    "teddy bear|j3": {},
+    "teddy bear|s": {},
+    "teddy bear|j2": {}
+  },
+  "revealed": false
+}
