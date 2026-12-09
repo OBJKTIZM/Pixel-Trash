@@ -34,3 +34,48 @@ Each scale from 1 to 5, averaged over the four objects. *Per object* is the four
 - **Keep the style line and the story line word for word** in any prompt the library uses. They carry the form and the texture.
 - **Real sizes still drift without facts:** the teddy bears ran 32 to 43 cm tall. The scout batches that gave a line of real facts fixed this.
 - Nothing here changes the library or scout until the owner says so.
+
+---
+
+# Round 2: the control with a target number
+
+Rated blind by the owner on 2026-12-09. Prompt H is the control, word for word, with "about {target} is usually enough" added to the budget line (250 small, 700 medium). 40 models on eight objects; the owner rated 30 of them on six objects and skipped the rotary phone and the teddy bear, whose takes "all look pretty much the same". One score is missing on each of two models (control A's toaster, reads; scout's boombox, form). The raw ratings are in [sheets/ratings-2.json](sheets/ratings-2.json).
+
+## The averages
+
+Each group is every take of its prompt; *per object* is every score of its takes averaged.
+
+| | Charm | Reads | Texture | Form | **All** | Small objects | Medium objects |
+|---|---|---|---|---|---|---|---|
+| Control (A, A2, scout's): 17 models | 3.94 | 4.40 | 3.56 | 3.67 | **3.89** | 3.84 | 3.94 |
+| H, control with a target: 13 models | 3.29 | 3.86 | 3.07 | 3.07 | **3.32** | 2.93 | 3.71 |
+
+| Object | Control | H | Each take (control · H) | Triangles, control · H |
+|---|---|---|---|---|
+| Toaster | **4.00** | 3.17 | 4.67, 3.50 · 3.00, 3.50, 3.00 | 268, 282 · 270, 222, 249 |
+| Car battery | **4.17** | 2.62 | 3.75, 4.00, 4.75 · 1.75, 3.50 | 208, 246, 250 · 232, 252 |
+| Gas mask | **3.42** | 2.88 | 4.00, 2.50, 3.75 · 3.00, 2.75 | 276, 282, 272 · 276, 258 |
+| Fire extinguisher | 4.62 | **4.83** | 4.50, 4.75 · 4.75, 4.75, 5.00 | 1,220, 1,202 · 952, 864, 840 |
+| Watering can | **3.33** | 2.00 | 2.25, 4.00, 3.75 · 1.25, 2.75 | 1,244, 1,192, 1,284 · 896, 1,064 |
+| Boombox | **4.09** | 3.75 | 4.50, 4.25, 3.33 · 3.50, 4.00 | 1,040, 1,168, 1,258 · 734, 1,068 |
+
+## What it says
+
+1. **The target number made models worse and saved nothing where it mattered.** H scored lower on five of six objects (3.32 against 3.89 overall) and lower on every scale. The control stays the best prompt.
+2. **On small objects H lost the most, while using the same triangles.** The small objects' counts didn't move (the control already lands near 250), yet H scored 2.93 against 3.84. The likeliest reading is round 1's again: wording about fewer triangles pushes builders toward plainer work even when the count doesn't change ("as few as it needs", E, did the same).
+3. **On medium objects H saved about a quarter of the triangles for a small loss** (3.71 against 3.94). Its fire extinguishers, at 840 to 952, scored as well as or better than the controls at 1,200. So some medium objects have room to spare, but a prompt line isn't a reliable way to find it.
+4. **Takes of one prompt still differ a lot.** The control's gas masks run 2.50 to 4.00 and its watering cans 2.25 to 4.00; H's car batteries 1.75 and 3.50. One take per prompt says little, which is why this round built two or three.
+5. **The watering cans are weak in form under every prompt** (form 1 to 3; every can is 66 to 77 cm long, spout to handle). That's the object, not the prompt.
+
+## The owner's notes on what they skipped
+
+- **Rotary phone:** the texture, layout and details are good, but the phone itself looks like three parts stuck together, not fully modelled. 250 triangles may be too few for a rotary phone's curves.
+- **Teddy bear:** all good in detail and about the same, but where legs meet the body is undeveloped, and sometimes the legs float, not attached at all.
+- Both are modelling faults (how parts join), not prompt faults. Every prompt in both rounds has shown them.
+
+## What to try next
+
+- **Keep the control prompt as it is, with no target number.** If triangles must come down on medium objects, set it in the budget line's maximum instead and test that, or trim afterward.
+- **Joins, for the floating and stuck-on parts.** The bear's legs and the phone's handset show the same fault: parts placed side by side, not joined. A test could add one modelling line to the control (parts meet or overlap where they'd be sewn, welded or moulded together; nothing floats) and see whether the bears and phones improve.
+- **A detail ladder on the rotary phone** (250, 500, 1,000 triangles), to see where it stops looking like parts stuck together and whether 300 is too tight a cap for small objects with curves.
+- Nothing here changes the library or scout until the owner says so.

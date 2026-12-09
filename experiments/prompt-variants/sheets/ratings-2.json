@@ -63,7 +63,190 @@
     "rotary phone|h": {},
     "rotary phone|s": {},
     "rotary phone|a": {},
-    "rotary phone|h3": {}
+    "rotary phone|h3": {},
+    "toaster|h3": {
+      "charm": 3,
+      "form": 3,
+      "texture": 3,
+      "reads": 3
+    },
+    "toaster|h2": {
+      "form": 4,
+      "texture": 3,
+      "reads": 3,
+      "charm": 4
+    },
+    "toaster|a": {
+      "charm": 5,
+      "form": 5,
+      "texture": 4
+    },
+    "toaster|h": {
+      "charm": 3,
+      "form": 3,
+      "texture": 2,
+      "reads": 4
+    },
+    "toaster|s": {
+      "charm": 3,
+      "form": 4,
+      "texture": 3,
+      "reads": 4
+    },
+    "fire extinguisher|h2": {
+      "charm": 5,
+      "reads": 5,
+      "texture": 5,
+      "form": 4
+    },
+    "fire extinguisher|h3": {
+      "charm": 5,
+      "reads": 5,
+      "texture": 5,
+      "form": 5
+    },
+    "fire extinguisher|h": {
+      "charm": 5,
+      "reads": 5,
+      "texture": 5,
+      "form": 4
+    },
+    "fire extinguisher|s": {
+      "charm": 5,
+      "reads": 5,
+      "texture": 5,
+      "form": 4
+    },
+    "fire extinguisher|a": {
+      "charm": 5,
+      "reads": 5,
+      "texture": 4,
+      "form": 4
+    },
+    "teddy bear|h": {},
+    "teddy bear|h3": {},
+    "teddy bear|h2": {},
+    "teddy bear|s": {},
+    "teddy bear|a": {},
+    "car battery|s": {
+      "charm": 5,
+      "reads": 5,
+      "texture": 5,
+      "form": 4
+    },
+    "car battery|a2": {
+      "form": 4,
+      "texture": 4,
+      "reads": 4,
+      "charm": 4
+    },
+    "car battery|a": {
+      "form": 4,
+      "reads": 5,
+      "texture": 3,
+      "charm": 3
+    },
+    "car battery|h": {
+      "form": 2,
+      "texture": 1,
+      "reads": 3,
+      "charm": 1
+    },
+    "car battery|h2": {
+      "texture": 3,
+      "reads": 4,
+      "charm": 3,
+      "form": 4
+    },
+    "gas mask|a": {
+      "form": 4,
+      "texture": 4,
+      "reads": 4,
+      "charm": 4
+    },
+    "gas mask|a2": {
+      "form": 3,
+      "texture": 2,
+      "reads": 3,
+      "charm": 2
+    },
+    "gas mask|h2": {
+      "form": 3,
+      "texture": 2,
+      "reads": 4,
+      "charm": 2
+    },
+    "gas mask|s": {
+      "form": 4,
+      "texture": 3,
+      "reads": 4,
+      "charm": 4
+    },
+    "gas mask|h": {
+      "form": 3,
+      "texture": 2,
+      "reads": 4,
+      "charm": 3
+    },
+    "watering can|h": {
+      "form": 1,
+      "charm": 2,
+      "reads": 1,
+      "texture": 1
+    },
+    "watering can|a": {
+      "form": 1,
+      "charm": 3,
+      "reads": 3,
+      "texture": 2
+    },
+    "watering can|h2": {
+      "form": 1,
+      "charm": 3,
+      "reads": 3,
+      "texture": 4
+    },
+    "watering can|a2": {
+      "form": 2,
+      "charm": 5,
+      "reads": 5,
+      "texture": 4
+    },
+    "watering can|s": {
+      "charm": 4,
+      "reads": 5,
+      "texture": 3,
+      "form": 3
+    },
+    "boombox|h": {
+      "form": 3,
+      "reads": 5,
+      "texture": 3,
+      "charm": 3
+    },
+    "boombox|h2": {
+      "form": 3,
+      "charm": 4,
+      "reads": 5,
+      "texture": 4
+    },
+    "boombox|a": {
+      "form": 5,
+      "charm": 4,
+      "reads": 5,
+      "texture": 4
+    },
+    "boombox|s": {
+      "reads": 4,
+      "texture": 3,
+      "charm": 3
+    },
+    "boombox|a2": {
+      "charm": 4,
+      "reads": 5,
+      "texture": 4,
+      "form": 4
+    }
   },
   "revealed": false
 }
