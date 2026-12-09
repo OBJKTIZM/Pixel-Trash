@@ -3,8 +3,8 @@
 // as you left them when you open or close the full page.
 // The tools sit in the picture's corners (the owner's pick from the mock-ups, 2026-12-06, mockups/picture-tools.html):
 // top left the surface, its four opening downward; top right the view, with the sizes, outline and all
-// versions in a column under it; bottom right turning by itself (and, in the peek, the sliders that open the
-// area under the picture, js/object.js); bottom left the info icon. The info is the model's numbers alone, a
+// versions in a column under it; bottom right turning by itself; bottom left the info icon. (The peek's
+// sliders, which opened an area under its picture, went on 2026-12-08: the full page's panel has it all.) The info is the model's numbers alone, a
 // small stack on the picture that takes the icon's place while it shows; a click on it hides it again.
 import { state } from './state.js';
 import { specOf, versionNames, shapeOf, damageGone } from './specs.js';
@@ -51,8 +51,6 @@ const ICONS = {
   Outline: icon('<path d="M12 3L19.8 7.5V16.5L12 21L4.2 16.5V7.5Z" stroke-opacity=".55"/>' + [[12, 3], [19.8, 7.5], [19.8, 16.5], [12, 21], [4.2, 16.5], [4.2, 7.5]]
     .map(([x, y]) => `<circle class="fill" cx="${x}" cy="${y}" r="1.7"/>`).join('')),
   Info: icon('<circle cx="12" cy="12" r="8.5"/><path d="M12 11V16.5"/><circle class="fill" cx="12" cy="7.8" r="1"/>'),
-  // The peek's lower tools (versions, shape, texture, export): two sliders
-  Sliders: icon('<path d="M4.5 8.5H19.5M4.5 15.5H19.5"/><circle class="fill" cx="9" cy="8.5" r="2.1"/><circle class="fill" cx="15" cy="15.5" r="2.1"/>'),
 };
 // The view cube has no edges: its three faces, each drawn a little in from the cube's edges so a thin gap
 // shows between them.
@@ -85,8 +83,8 @@ let asked = 0;          // counts the models asked for, so only the last one ask
 
 // What goes inside a picture: the tools in three corners, the info in the fourth, and the note for no model.
 // Pointing at the surface opens the four surfaces in a column under it, to pick one at once; a click on the
-// surface itself still steps on. "lowerTools": the peek's sliders, which open the area under its picture.
-export function pictureHtml({ lowerTools = false } = {}) {
+// surface itself still steps on.
+export function pictureHtml() {
   return `<div class="picture-tools at-top-left">
       <div class="surface-pick">
         <button class="icon-tool on" data-surface-step></button>
@@ -101,7 +99,6 @@ export function pictureHtml({ lowerTools = false } = {}) {
       <button class="icon-tool" data-all title="All versions: click one to pick it" aria-label="All versions"></button>
     </div>
     <div class="picture-tools at-bottom-right">
-      ${lowerTools ? `<button class="icon-tool" data-lower-tools title="Versions, shape, texture and export" aria-label="Versions, shape, texture and export">${ICONS.Sliders}</button>` : ''}
       <button class="icon-tool" data-spin title="Turn by itself" aria-label="Turn by itself"></button>
     </div>
     <span class="no-picture"></span>
@@ -292,9 +289,6 @@ document.addEventListener('click', e => {
     // The icon shows the numbers; a click on the numbers hides them and brings the icon back
     infoOn = !!on('[data-info]');
     try { localStorage.setItem(INFO_KEY, infoOn ? 'on' : 'off'); } catch {}
-  } else if (on('[data-lower-tools]')) {
-    document.dispatchEvent(new Event('lower-tools'));   // the peek opens or folds the area under its picture
-    return;
   } else {
     return;
   }

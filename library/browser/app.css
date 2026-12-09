@@ -679,7 +679,6 @@ a {
 
 /* Below this height the panel scrolls */
 .peek-card {
-  --lower: var(--peek-lower, 34%);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -783,22 +782,10 @@ a {
   color: var(--faint);
 }
 
-/* Under the picture: the info or the versions, picked by two quiet words at the top. Drag the pill above
-   to make the area taller or shorter, or right down to fold it away; the picture's info icon opens and
-   closes it too. */
+/* Under the picture: a phone's sheet only (phone.css). On a computer the picture runs down to the peek's foot,
+   and the versions, shape, texture and export are on the full page (the owner's ask, 2026-12-08). */
 .peek-lower {
-  position: relative;
-  flex: none;
-  display: flex;
-  flex-direction: column;
-  height: var(--lower);
-  min-height: 0;
-  margin-top: var(--split);   /* the gap the pill sits in */
-}
-
-.peek.lower-folded .peek-lower {
-  height: 0;
-  margin-top: 0;   /* folded, the picture runs down to the peek's foot */
+  display: none;
 }
 
 /* Versions, Shape and Export, each scrolling in the area's height */
@@ -810,7 +797,6 @@ a {
   padding-bottom: 24px;
 }
 
-.peek.lower-folded :is(.lower-pane, .lower-views),
 .peek [data-lower-pane][hidden] {
   display: none;
 }

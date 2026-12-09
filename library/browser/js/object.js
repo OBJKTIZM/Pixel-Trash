@@ -1,10 +1,10 @@
 // One object, open. First as a peek: a panel on the right, beside the gallery, which narrows as the panel
 // slides in, so you can compare. Another tile changes what it shows; the open tile again, Esc or the
 // browser's back close it.
-// The peek shows the name, the picture and, under it, an area with four views: the versions, the shape, the
-// texture and the export, as on the full page. The sliders on the picture open and fold that area. Everything else is on the full page, which the name
-// or the plus at the far right opens; the plus turns into its ✕. Its width, and the lower area's height,
-// can be dragged (js/panels.js).
+// On a computer the peek shows the name and the picture, nothing under it: the versions, the shape, the texture
+// and the export are on the full page, which the name or the plus at the far right opens; the plus turns into its
+// ✕ (the owner's ask, 2026-12-08, once the full page's panel was one stack). Its width can be dragged
+// (js/panels.js). On a phone the area under the picture stays: its sheet's tabs (js/phone.js).
 import { escapeHtml, objectById, nameHtml } from './catalog.js';
 import { state, el, searching, phone } from './state.js';
 import { mod, glide, reducedMotion, SLIDE } from './util.js';
@@ -176,7 +176,7 @@ function peekHtml(object) {
   const name = escapeHtml(object.name);
   return `<div class="peek-card">
     <div class="title-row peek-top"><button class="icon-button close-peek" data-close aria-label="Close, back to the gallery" title="Close">${ICON_CLOSE}</button><button class="icon-button step-object" data-step-object="-1" aria-label="Previous model" title="Previous">${ICON_BACK}</button><div><h2 class="object-name" data-open-full title="${name}">${nameHtml(object)}</h2></div><button class="icon-button step-object" data-step-object="1" aria-label="Next model" title="Next">${ICON_NEXT}</button><button class="icon-button open-full" data-open-full aria-label="Open the full page" title="Open">${ICON_OPEN}</button></div>
-    <div class="peek-picture">${pictureHtml({ lowerTools: true })}<button class="icon-button close-peek" data-close aria-label="Close, back to the gallery" title="Close">${ICON_CLOSE}</button></div>
+    <div class="peek-picture">${pictureHtml()}<button class="icon-button close-peek" data-close aria-label="Close, back to the gallery" title="Close">${ICON_CLOSE}</button></div>
     <div class="peek-lower">
       <div class="lower-views" role="tablist" aria-label="Under the picture">${lowerTabsHtml(object)}</div>
       <div class="peek-versions lower-pane" role="tabpanel" data-lower-pane="versions"></div>
@@ -197,10 +197,10 @@ export function showPeekModel() {
 }
 
 // The view shown under the picture, drawn for the object and version open. Only that one is drawn; the
-// others wait until they are picked.
+// others wait until they are picked. A phone's only: on a computer the area isn't shown.
 function fillLower() {
   const view = lowerView(), pane = peek.querySelector(`[data-lower-pane="${view}"]`);
-  if (!pane || !state.object) return;
+  if (!pane || !state.object || !phone.matches) return;
   if (view === 'versions') showPeekVersions();
   else if (view === 'shape') fillShape(pane);
   else if (view === 'texture') fillTexture(pane);
@@ -226,8 +226,7 @@ function showPeekVersions() {
 }
 
 // The peek's width: from 340 px to all but a column of the gallery, which reflows beside it as it is dragged,
-// keeping its place. And the lower area's height: dragged below 70 px, it folds away. Both pills sit on the
-// peek's picture, which every peek draws afresh: the width's on its left edge, the height's on its bottom.
+// keeping its place. Its pill sits on the left edge of the peek's picture, which every peek draws afresh.
 function addPeekHandles() {
   const room = () => el.app.querySelector('.content').clientWidth;
   const picture = peek.querySelector('.peek-picture');
@@ -239,26 +238,12 @@ function addPeekHandles() {
     min: 340, max: () => room() - 240,
     moved: () => { afterRelayout(); fitName(); },
   });
-  const lower = peek.querySelector('.peek-lower');
-  lowerHandle = addHandle(picture, {
-    name: 'peek-lower', edge: 'top', at: 'bottom',
-    measure: () => lower.offsetHeight,
-    apply: px => (px == null ? peek.style.removeProperty('--peek-lower') : peek.style.setProperty('--peek-lower', px + 'px')),
-    min: 140, max: () => peek.querySelector('.peek-card').clientHeight - 260,
-    fold: { set: folded => foldPeekLower(folded) },
-  });
 }
 
-function foldPeekLower(folded) {
-  peek.classList.toggle('lower-folded', folded);
-  markLower();
-}
-
-// The area under the peek's picture (the owner's asking, 2026-12-05): the versions, the shape, the texture or
-// the export, picked by the words at its top, the choice kept. The sliders on the picture (its bottom right
-// corner, 2026-12-06) are lit while the area is open, and open or fold it. The info is on the picture.
+// The area under the peek's picture, a phone's sheet: the versions, the shape, the texture or the export,
+// picked by the words at its top, the choice kept. (A computer had it too, under its picture, from 2026-12-05,
+// opened by the sliders on the picture; both went on 2026-12-08, the full page's panel having it all.)
 const LOWER_VIEWS = [['versions', 'Versions'], ['shape', 'Shape'], ['texture', 'Texture'], ['export', 'Export']];
-let lowerHandle = null;
 // An object the experiment made has no versions, shape or texture to choose: About and Export only (js/about.js)
 const EXPERIMENT_VIEWS = [['about', 'About'], ['export', 'Export']];
 // A pack model with more than one look (js/experiments.js) shows them under Versions first
@@ -273,30 +258,30 @@ const lowerView = () => {
 };
 
 function markLower() {
-  const view = lowerView(), open = !peek.classList.contains('lower-folded');
+  const view = lowerView();
   peek.querySelectorAll('[data-lower-view]').forEach(tab => tab.setAttribute('aria-selected', tab.dataset.lowerView === view));
   peek.querySelectorAll('[data-lower-pane]').forEach(pane => { pane.hidden = pane.dataset.lowerPane !== view; });
-  const sliders = peek.querySelector('.peek-picture [data-lower-tools]');
-  if (!sliders) return;
-  sliders.classList.toggle('on', open);
-  sliders.setAttribute('aria-pressed', open);
-  sliders.title = open ? 'Fold away the versions, shape, texture and export' : 'Versions, shape, texture and export';
 }
 
-// A part picked on the model, in the peek: the area under the picture opens at Shape, where its controls
-// are brought forward (js/shape.js)
-document.addEventListener('pick-part', ({ detail }) => {
-  if (state.fullOpen || !state.object || state.object.experiment || detail.part == null) return;
-  const opening = peek.classList.contains('lower-folded');
-  if (lowerView() === 'shape' && !opening) return;
-  keep('peek-lower', { view: 'shape' });
-  if (opening) lowerHandle?.fold?.(false);
+// Turned to a phone's layout (a window narrowed, a tablet turned upright), the sheet's view is drawn
+phone.addEventListener('change', () => {
+  if (!phone.matches || !state.object) return;
   markLower();
   fillLower();
 });
 
-document.addEventListener('lower-tools', () => {   // on a phone the icon scrolls instead (js/phone.js)
-  if (!state.fullOpen && !phone.matches) lowerHandle?.fold?.(!peek.classList.contains('lower-folded'));
+// A part picked on the model, in the peek: where its controls are brought forward (js/shape.js). On a phone,
+// the sheet at Shape; on a computer, the full page, its panel at Shape.
+document.addEventListener('pick-part', ({ detail }) => {
+  if (state.fullOpen || !state.object || state.object.experiment || detail.part == null) return;
+  if (!phone.matches) {
+    openFull();
+    return;
+  }
+  if (lowerView() === 'shape') return;
+  keep('peek-lower', { view: 'shape' });
+  markLower();
+  fillLower();
 });
 
 // The versions: variant, damage and look, each a column of pictures under its name, on the full page.

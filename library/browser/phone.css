@@ -400,16 +400,14 @@ body.panel-moving {
 }
 
 /* Under the picture, one page: tall enough that the picture can always shrink to its least */
-.peek-lower,
-.peek.lower-folded .peek-lower {
+.peek-lower {
   display: block;
   height: auto;
   margin: 0;
   min-height: calc(var(--peek-height, 100vh) - var(--peek-top) - var(--least, 25vh) - env(safe-area-inset-bottom));
 }
 
-.lower-views,
-.peek.lower-folded .lower-views {
+.lower-views {
   position: sticky;
   z-index: 1;
   top: calc(var(--peek-top) + var(--least, 25vh) - 1px);   /* tucked a pixel under the picture: no hairline */
@@ -431,18 +429,13 @@ body.panel-moving {
   overflow: visible;
 }
 
-/* Folded away on a computer, it still shows here: the scroll does what folding did */
-.peek.lower-folded .lower-pane:not([hidden]) {
-  display: block;
-}
-
-/* A picked part's name, at the top of Shape: it stays in view on a computer, where Shape scrolls on its own.
+/* A picked part's name, at the top of Shape: it stays in view on the full page, where the panel scrolls on its own.
    Here the whole peek scrolls, so it scrolls with the rest, or it would cover the tab names. */
 .peek .part-focus {
   position: static;
 }
 
-/* The pill that sizes the area under the picture: the scroll does that here */
+/* No pills to size the peek here: the scroll does that */
 .peek .panel-handle {
   display: none;
 }
@@ -579,8 +572,7 @@ body.panel-moving {
   background: var(--rule);
 }
 
-.peek.sheet .peek-lower,
-.peek.sheet.lower-folded .peek-lower {
+.peek.sheet .peek-lower {
   position: absolute;
   z-index: 4;
   left: 0;
@@ -597,8 +589,7 @@ body.panel-moving {
   will-change: transform;
 }
 
-.peek.sheet .lower-views,
-.peek.sheet.lower-folded .lower-views {
+.peek.sheet .lower-views {
   position: static;
   padding: 0 0 12px;
 }
@@ -665,9 +656,8 @@ body.panel-moving {
   -webkit-user-select: none !important;
 }
 
-/* On a phone, either way up (the owner, 2026-12-08): no sizes, outline or all versions on the picture, and no
-   sliders icon, since the tabs are always there */
-.peek :is([data-sizes], [data-outline], [data-all], [data-lower-tools]) {
+/* On a phone, either way up (the owner, 2026-12-08): no sizes, outline or all versions on the picture */
+.peek :is([data-sizes], [data-outline], [data-all]) {
   display: none;
 }
 
@@ -721,16 +711,14 @@ body.panel-moving {
     height: calc(var(--peek-height, 100vh) - 24px - env(safe-area-inset-bottom));
   }
 
-  .peek-lower,
-  .peek.lower-folded .peek-lower {
+  .peek-lower {
     grid-column: 2;
     grid-row: 2;
     min-height: 0;
     padding-bottom: 24px;
   }
 
-  .lower-views,
-  .peek.lower-folded .lower-views {
+  .lower-views {
     top: calc(var(--peek-top) - 1px);
     padding-top: 3px;
   }
