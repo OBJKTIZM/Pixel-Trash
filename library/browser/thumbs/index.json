@@ -85,9 +85,45 @@
       "file": "plastic-drink-bottle.webp",
       "from": "1af44f44a0f5"
     },
+    "water_jug": {
+      "file": "water-jug.webp",
+      "from": "49488c02d9cd"
+    },
+    "wine_bottle": {
+      "file": "wine-bottle.webp",
+      "from": "e9f6db62fab0"
+    },
+    "liquor_bottle": {
+      "file": "liquor-bottle.webp",
+      "from": "6af894ec48ad"
+    },
     "paper_cup": {
       "file": "paper-cup_rung-3.webp",
       "from": "790e1e4f411d"
+    },
+    "plastic_cup": {
+      "file": "plastic-cup.webp",
+      "from": "63652a4b2ae7"
+    },
+    "foam_cup": {
+      "file": "foam-cup.webp",
+      "from": "b5755f4c8573"
+    },
+    "juice_box": {
+      "file": "juice-box.webp",
+      "from": "535ccb72f498"
+    },
+    "juice_pouch": {
+      "file": "juice-pouch.webp",
+      "from": "f98adbe66dac"
+    },
+    "drink_pack": {
+      "file": "drink-pack.webp",
+      "from": "5d1e70dc3de5"
+    },
+    "six_pack_carrier": {
+      "file": "six-pack-carrier.webp",
+      "from": "10ec60bf69d7"
     },
     "candy_wrapper": {
       "file": "candy-wrapper.webp",
@@ -161,13 +197,145 @@
       "file": "meat-tray.webp",
       "from": "125d52875f31"
     },
+    "paper_plate": {
+      "file": "paper-plate.webp",
+      "from": "ca5b91f8513e"
+    },
+    "foam_plate": {
+      "file": "foam-plate.webp",
+      "from": "057275597c75"
+    },
+    "plastic_fork": {
+      "file": "plastic-fork.webp",
+      "from": "2c8be023daee"
+    },
+    "plastic_knife": {
+      "file": "plastic-knife.webp",
+      "from": "58c43bf40a56"
+    },
+    "plastic_spoon": {
+      "file": "plastic-spoon.webp",
+      "from": "390928f8da7d"
+    },
+    "drinking_straw": {
+      "file": "drinking-straw.webp",
+      "from": "f5466c1b7ef6"
+    },
+    "stir_stick": {
+      "file": "stir-stick.webp",
+      "from": "9ce72edb9a01"
+    },
+    "food_tray": {
+      "file": "food-tray.webp",
+      "from": "3878a450e240"
+    },
+    "paper_napkin": {
+      "file": "paper-napkin.webp",
+      "from": "938370904990"
+    },
+    "chopsticks": {
+      "file": "chopsticks.webp",
+      "from": "9dfa9629ef5a"
+    },
+    "skewer": {
+      "file": "skewer.webp",
+      "from": "31214facbe11"
+    },
+    "sauce_packet": {
+      "file": "sauce-packet.webp",
+      "from": "9cc1d303e201"
+    },
     "aerosol_can": {
       "file": "aerosol-can_matt-yellow-spray-paint.webp",
       "from": "6a20b8df2b0d"
     },
     "spray_bottle": {
       "file": "spray-bottle.webp",
-      "from": "d1cc9604e28f"
+      "from": "e3f69767d3c9"
+    },
+    "detergent_jug": {
+      "file": "detergent-jug.webp",
+      "from": "8e5f0b52f899"
+    },
+    "dish_soap_bottle": {
+      "file": "dish-soap-bottle.webp",
+      "from": "e8439abf4f82"
+    },
+    "shampoo_bottle": {
+      "file": "shampoo-bottle.webp",
+      "from": "32a08094fa99"
+    },
+    "lotion_pump_bottle": {
+      "file": "lotion-pump-bottle.webp",
+      "from": "cede5fb7ff14"
+    },
+    "toothpaste_tube": {
+      "file": "toothpaste-tube.webp",
+      "from": "306c81db0c85"
+    },
+    "deodorant_stick": {
+      "file": "deodorant-stick.webp",
+      "from": "ee012f497de9"
+    },
+    "pill_bottle": {
+      "file": "pill-bottle.webp",
+      "from": "c0f6bac0ad43"
+    },
+    "blister_pack": {
+      "file": "blister-pack.webp",
+      "from": "2612961cea06"
+    },
+    "tissue_box": {
+      "file": "tissue-box.webp",
+      "from": "4bf13bab624d"
+    },
+    "makeup_compact": {
+      "file": "makeup-compact.webp",
+      "from": "4ca0655e05fd"
+    },
+    "soap_box": {
+      "file": "soap-box.webp",
+      "from": "862c3b1a6db9"
+    },
+    "cosmetic_jar": {
+      "file": "cosmetic-jar.webp",
+      "from": "d80fa04c277c"
+    },
+    "detergent_box": {
+      "file": "detergent-box.webp",
+      "from": "6c49e27cb2f2"
+    },
+    "mascara_tube": {
+      "file": "mascara-tube.webp",
+      "from": "fdc5087b8dd2"
+    },
+    "medicine_bottle": {
+      "file": "medicine-bottle.webp",
+      "from": "cfb5c674b3f1"
+    },
+    "nail_polish_bottle": {
+      "file": "nail-polish-bottle.webp",
+      "from": "4da12f629fbd"
+    },
+    "perfume_bottle": {
+      "file": "perfume-bottle.webp",
+      "from": "30ac2e3300bd"
+    },
+    "scouring_powder_can": {
+      "file": "scouring-powder-can.webp",
+      "from": "091057170e96"
+    },
+    "toilet_bowl_cleaner_bottle": {
+      "file": "toilet-bowl-cleaner-bottle.webp",
+      "from": "4104ee27ebb0"
+    },
+    "wipes_tub": {
+      "file": "wipes-tub.webp",
+      "from": "88011624b53b"
+    },
+    "diaper_package": {
+      "file": "diaper-package.webp",
+      "from": "216f3b5c38db"
     },
     "newspaper": {
       "file": "newspaper.webp",
@@ -708,6 +876,194 @@
     "egg_carton_take_2_scout": {
       "file": "egg-carton-take-2-scout.webp",
       "from": "4b671ba664cd"
+    },
+    "stir_stick_scout": {
+      "file": "stir-stick-scout.webp",
+      "from": "9ce72edb9a01"
+    },
+    "paper_plate_scout": {
+      "file": "paper-plate-scout.webp",
+      "from": "ca5b91f8513e"
+    },
+    "skewer_scout": {
+      "file": "skewer-scout.webp",
+      "from": "31214facbe11"
+    },
+    "paper_napkin_scout": {
+      "file": "paper-napkin-scout.webp",
+      "from": "938370904990"
+    },
+    "drinking_straw_scout": {
+      "file": "drinking-straw-scout.webp",
+      "from": "ed08be66f631"
+    },
+    "chopsticks_scout": {
+      "file": "chopsticks-scout.webp",
+      "from": "9dfa9629ef5a"
+    },
+    "plastic_fork_scout": {
+      "file": "plastic-fork-scout.webp",
+      "from": "2c8be023daee"
+    },
+    "sauce_packet_scout": {
+      "file": "sauce-packet-scout.webp",
+      "from": "9cc1d303e201"
+    },
+    "food_tray_scout": {
+      "file": "food-tray-scout.webp",
+      "from": "3878a450e240"
+    },
+    "plastic_spoon_scout": {
+      "file": "plastic-spoon-scout.webp",
+      "from": "390928f8da7d"
+    },
+    "plastic_knife_scout": {
+      "file": "plastic-knife-scout.webp",
+      "from": "58c43bf40a56"
+    },
+    "foam_plate_scout": {
+      "file": "foam-plate-scout.webp",
+      "from": "057275597c75"
+    },
+    "drinking_straw_take_2_scout": {
+      "file": "drinking-straw-take-2-scout.webp",
+      "from": "f5466c1b7ef6"
+    },
+    "plastic_cup_scout": {
+      "file": "plastic-cup-scout.webp",
+      "from": "63652a4b2ae7"
+    },
+    "water_jug_scout": {
+      "file": "water-jug-scout.webp",
+      "from": "6f456682ed7b"
+    },
+    "foam_cup_scout": {
+      "file": "foam-cup-scout.webp",
+      "from": "b5755f4c8573"
+    },
+    "wine_bottle_scout": {
+      "file": "wine-bottle-scout.webp",
+      "from": "e9f6db62fab0"
+    },
+    "six_pack_carrier_scout": {
+      "file": "six-pack-carrier-scout.webp",
+      "from": "10ec60bf69d7"
+    },
+    "liquor_bottle_scout": {
+      "file": "liquor-bottle-scout.webp",
+      "from": "6af894ec48ad"
+    },
+    "juice_pouch_scout": {
+      "file": "juice-pouch-scout.webp",
+      "from": "f98adbe66dac"
+    },
+    "drink_pack_scout": {
+      "file": "drink-pack-scout.webp",
+      "from": "0cc4a9c2dca7"
+    },
+    "juice_box_scout": {
+      "file": "juice-box-scout.webp",
+      "from": "535ccb72f498"
+    },
+    "drink_pack_take_2_scout": {
+      "file": "drink-pack-take-2-scout.webp",
+      "from": "5d1e70dc3de5"
+    },
+    "water_jug_take_2_scout": {
+      "file": "water-jug-take-2-scout.webp",
+      "from": "08150a607b5d"
+    },
+    "water_jug_take_3_scout": {
+      "file": "water-jug-take-3-scout.webp",
+      "from": "49488c02d9cd"
+    },
+    "wipes_tub_scout": {
+      "file": "wipes-tub-scout.webp",
+      "from": "88011624b53b"
+    },
+    "dish_soap_bottle_scout": {
+      "file": "dish-soap-bottle-scout.webp",
+      "from": "e8439abf4f82"
+    },
+    "tissue_box_scout": {
+      "file": "tissue-box-scout.webp",
+      "from": "4bf13bab624d"
+    },
+    "diaper_package_scout": {
+      "file": "diaper-package-scout.webp",
+      "from": "216f3b5c38db"
+    },
+    "detergent_box_scout": {
+      "file": "detergent-box-scout.webp",
+      "from": "6c49e27cb2f2"
+    },
+    "spray_bottle_scout": {
+      "file": "spray-bottle-scout.webp",
+      "from": "e3f69767d3c9"
+    },
+    "toilet_bowl_cleaner_bottle_scout": {
+      "file": "toilet-bowl-cleaner-bottle-scout.webp",
+      "from": "4104ee27ebb0"
+    },
+    "soap_box_scout": {
+      "file": "soap-box-scout.webp",
+      "from": "862c3b1a6db9"
+    },
+    "scouring_powder_can_scout": {
+      "file": "scouring-powder-can-scout.webp",
+      "from": "091057170e96"
+    },
+    "detergent_jug_scout": {
+      "file": "detergent-jug-scout.webp",
+      "from": "8e5f0b52f899"
+    },
+    "lotion_pump_bottle_scout": {
+      "file": "lotion-pump-bottle-scout.webp",
+      "from": "cede5fb7ff14"
+    },
+    "mascara_tube_scout": {
+      "file": "mascara-tube-scout.webp",
+      "from": "fdc5087b8dd2"
+    },
+    "cosmetic_jar_scout": {
+      "file": "cosmetic-jar-scout.webp",
+      "from": "d80fa04c277c"
+    },
+    "medicine_bottle_scout": {
+      "file": "medicine-bottle-scout.webp",
+      "from": "cfb5c674b3f1"
+    },
+    "makeup_compact_scout": {
+      "file": "makeup-compact-scout.webp",
+      "from": "4ca0655e05fd"
+    },
+    "perfume_bottle_scout": {
+      "file": "perfume-bottle-scout.webp",
+      "from": "30ac2e3300bd"
+    },
+    "toothpaste_tube_scout": {
+      "file": "toothpaste-tube-scout.webp",
+      "from": "306c81db0c85"
+    },
+    "shampoo_bottle_scout": {
+      "file": "shampoo-bottle-scout.webp",
+      "from": "32a08094fa99"
+    },
+    "deodorant_stick_scout": {
+      "file": "deodorant-stick-scout.webp",
+      "from": "ee012f497de9"
+    },
+    "nail_polish_bottle_scout": {
+      "file": "nail-polish-bottle-scout.webp",
+      "from": "4da12f629fbd"
+    },
+    "pill_bottle_scout": {
+      "file": "pill-bottle-scout.webp",
+      "from": "c0f6bac0ad43"
+    },
+    "blister_pack_scout": {
+      "file": "blister-pack-scout.webp",
+      "from": "2612961cea06"
     },
     "aerosol_can_pack": {
       "file": "aerosol-can-pack_matt-yellow-spray-paint.webp",
