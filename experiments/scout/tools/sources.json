@@ -92,5 +92,7 @@
   "juice box":             { "class": "small" },
   "juice pouch":           { "class": "small" },
   "drink pack":            { "class": "medium" },
-  "six pack carrier":      { "class": "small" }
+  "six pack carrier":      { "class": "small" },
+  "drink pack take 2":     { "class": "medium" },
+  "water jug take 2":      { "class": "small" }
 }

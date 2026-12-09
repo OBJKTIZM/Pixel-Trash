@@ -2575,5 +2575,63 @@
       44
     ],
     "errors": []
+  },
+  "drink pack take 2": {
+    "level": "bare",
+    "object": "drink pack take 2",
+    "from": "drink-pack-take-2/model.js",
+    "class": "medium",
+    "triangles": 1422,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      268,
+      205,
+      397
+    ],
+    "errors": []
+  },
+  "water jug take 2": {
+    "level": "bare",
+    "object": "water jug take 2",
+    "from": "water-jug-take-2/model.js",
+    "class": "small",
+    "triangles": 288,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      165,
+      271,
+      165
+    ],
+    "errors": []
   }
 }

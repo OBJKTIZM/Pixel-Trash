@@ -239,3 +239,18 @@ What the sheet didn't settle:
 - **See-through print shows mirrored.** The drink pack's film is printed and transparent, so its far side's words read backwards through the bottles. Printed clear film may need its print on the near side only, or opaque.
 - **The new answers held.** The pouch lay along X, and three builders whose box differed from the sheet (the jug's handle, the box's straw, the bottle's label curl) said why, rather than resizing the object to make the box match.
 - **Not every answer was taken.** The foam cup used 14 sides; the liquor bottle 16 for its rounded corners. The liquor bottle and juice box split into three materials, where most use one.
+
+### Drinks, second takes (2026-12-08, the owner's notes)
+
+Revision takes, as for the litter, food and tableware, with the group sheet and standard answers as before.
+
+| Object | The owner's note | Real facts given |
+|---|---|---|
+| drink pack take 2 | "The water bottle lids in the pack of spring water don't look accurate, they look giant like corks. They should be a thinner thickness as far as like height and more like a water bottle." | A half-litre water bottle's cap is short and flat: about 30 mm across and only 9 to 10 mm tall, a little wider than the neck, with fine vertical ribs round its side and a flat top. Under it a thin tamper ring sits on the neck, and below that a small flange; the neck is short, about 12 mm, and the bottle's shoulder curves up into it. The bottle itself is 64 mm across and 202 mm tall. The cap is the bottle's darkest, smallest part: from across the room it should read as a thin coloured disc on top, not a plug. Printed shrink film is printed on its outside, so from the far side its words read backwards through the clear film; where the far side shows through the bottles, its print should not read as mirrored words. |
+| water jug take 2 | "The handle looks a little bit odd and not fully built into the jug. And I think the jug should have a little more transparency. It looks more like it's opaque and not transparent at all." | A gallon water jug is blow-moulded in one piece, so its handle is part of the body: a hollow loop of the same thin plastic, flowing out of the shoulder at the top and back into the body's corner lower down, with no joint or gap where it meets the jug, and the hand hole is a gap through the moulding. Its plastic is thin natural polyethylene, milky and translucent: light comes through it, and you see the shapes of the far wall, the handle's hollow and any water level through it, softened like frosted glass. The printed label is opaque paper or film on the front. |
+
+The drink pack's facts also cover the mirrored print on its film, which the first run noted.
+
+The drink pack's second take (1,422 triangles, 268 x 205 x 397 mm) has caps 30 mm across and 9.5 mm tall, dark blue, on 12.5 mm necks, with the ribs and tamper ring in the texture. The film is two surfaces a hair apart, its inside printed the other way round, so the far side reads the right way through the bottles. The caps' cost left room for 15 bottles, not 17.
+
+The water jug's second take (288 triangles, 165 x 271 x 165 mm) makes the body and handle one thin surface, the loop's ends flaring into the shoulder and a flattened back corner. It is about half see-through, by the texture's alpha: the far wall's ribs, the handle's hollow and the dirt at the foot show through. Two things left: the handle is a six-sided tube and still shows facets, and the label's print shows mirrored from behind, where a real label's back is plain.
