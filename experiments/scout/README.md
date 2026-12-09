@@ -16,6 +16,7 @@ In spec-weight the owner rated the 16 bare-prompt models "an A in most cases", a
 - **Third batch** (2026-12-07, the owner's ask: smaller, bucket-sized objects, no more mattresses or bicycles): twelve more objects, picked for different kinds of shape (a spun cone, a soft bear, boxy cans and radios, thin fan wire, an organic gas mask). See [objects.md](objects.md).
 - **Fourth batch, litter** (2026-12-07, the owner's ask): the sixteen unbuilt items of the library's Litter group, to see whether bare models are good enough to be the litter itself, with no spec. Same prompt and brief. See [objects.md](objects.md).
 - **Fifth batch, food packaging** (2026-12-08, the owner's ask): eighteen objects of the library's Food category, each builder also given a line of real facts (a rough size), since most of the litter's fixes were wrong sizes. See [objects.md](objects.md).
+- **Sixth batch, tableware** (drafted 2026-12-08 at the owner's ask, not run yet): the library's Tableware category less the cup lid, twelve objects. Tableware is a set found together, so every builder gets the whole group's sheet of sizes and how the pieces fit, and standard answers to what the food builders each settled alone. See [objects.md](objects.md) and [builder-brief.md](builder-brief.md).
 - Every try is kept. Nobody fixes a model afterward.
 
 ## When to go further
@@ -40,6 +41,14 @@ node experiments/scout/tools/shoot.mjs <object ...|all>
 
 For each object it writes `models/<object>.glb` and four pictures (hero, back, top, near), and the measurements into `results/scout.json`. To turn one by hand, run `node experiments/scout/tools/serve.mjs` and open `http://localhost:4191/experiments/scout/tools/stage.html?object=couch`.
 
+To judge a batch as a set (added 2026-12-08):
+
+```
+node experiments/scout/tools/lineup.mjs food "food can" "jam jar" ...
+```
+
+The first word names the lineup. It stands the objects side by side at true scale, in lines of seven, with a plain cylinder the size of a drink can (66 by 122 mm) first as a known size and a 10 cm grid on the ground. It writes `models/lineup-<name>-front.png` and `-top.png`, drawn flat (orthographic) with each object's name and measured size under it and a 10 cm bar, and `-hero.png`, a three-quarter view of them all. The front shows heights; the top shows flat things such as plates and cutlery. By hand: `lineup.html?objects=food can,jam jar&view=top`.
+
 ## In the browser
 
 The library browser shows these as a fourth category, *Scout*, in its Experiments group (`library/browser/js/experiments.js`): the model is built in the page from each folder's `model.js`, and *About* shows the numbers and the builder's notes with its scout sheet. Locally it needs `node library/browser/serve.mjs`; online, the Pages workflow copies what it reads (since 2026-12-07). The owner's picks ([picks.json](picks.json)) also show in the library's own Litter category.
@@ -51,7 +60,7 @@ README.md        this page
 prompt.md        the bare prompt (spec-weight's, unchanged)
 builder-brief.md what each builder is given, and the scout sheet it adds
 objects.md       the objects, their size classes and budgets
-tools/           the stage, the server, shoot.mjs and sources.json
+tools/           the stage, the server, shoot.mjs, sources.json, and the lineup (lineup.mjs, .html, .js)
 <object>/        a builder's model.js and notes.md (with its scout sheet)
 results/         measurements (scout.json)
 models/          GLB files and pictures, ignored by git

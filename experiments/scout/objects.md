@@ -134,3 +134,36 @@ Revision takes, as for the litter: each builder starts from its first take, the 
 | flour sack take 2 | No pile of flour beside it: if the model gets thrown around, it shouldn't have an extra ground piece |
 | mason jar take 2 | Doesn't look very good; the cap is a bit off centre, and the glass shows through it; mason jars don't usually have labels |
 
+
+## Sixth batch: tableware (drafted 2026-12-08 at the owner's ask, not run yet)
+
+The library's Tableware category (`library/docs/objects.md`, Packaging), less the **cup lid**: the cup detail experiment has built one already, to fit its paper cup. That leaves twelve. The same question as the litter and food: are bare models good enough to be the objects themselves?
+
+One change, from the food's lesson. A size line per builder fixed most sizes, but tableware is a set: the pieces are found together, so they must also fit each other. Each builder gets **the whole sheet below**, not just its own line, and the **standard answers** (see [builder-brief.md](builder-brief.md)), the answers to what the food builders each had to settle alone. After the batch, [the lineup](README.md#tools) shows the set side by side at true scale.
+
+Sizes are rough real ones, given as one number to build to and the range real ones come in. They are not researched to the millimetre.
+
+### The sheet
+
+| Object | Class | Triangles | Texture | Build to | Real range | As found |
+|---|---|---|---|---|---|---|
+| paper plate | small | 100 to 300 | 512 | 230 mm across, 18 mm deep, a flat middle about 150 mm across | 150 to 260 mm (6 to 10 in) | White coated paper with a fluted rim, 0.5 mm thick; bent, stained, maybe torn |
+| foam plate | small | 100 to 300 | 512 | 255 mm across, 22 mm deep, three sections (one large, two small) | 150 to 260 mm; plain or sectioned | White polystyrene foam, 2 mm thick, pebbled surface; cracked or broken off at the rim |
+| plastic fork | small | 100 to 300 | 512 | 165 mm long, head 25 mm wide, four tines | 150 to 180 mm | Moulded white or clear plastic, handle 10 mm wide with a stiffening rib; a tine may be snapped |
+| plastic knife | small | 100 to 300 | 512 | 175 mm long, blade 18 mm wide with a serrated edge | 160 to 190 mm | The same plastic and handle as the fork |
+| plastic spoon | small | 100 to 300 | 512 | 155 mm long, bowl 38 by 27 mm, 6 mm deep | 140 to 165 mm | The same plastic and handle as the fork |
+| drinking straw | small | 100 to 300 | 512 | 200 mm long, 6 mm across, bendy 40 mm from one end | 195 to 260 mm; 5 to 8 mm across | Plastic or paper; bent, flattened in places, maybe chewed at one end |
+| stir stick | small | 100 to 300 | 512 | 140 mm long, 5 mm wide, 1.5 mm thick, rounded ends | 115 to 180 mm | Birch wood, pale; stained brown at one end |
+| food tray | small | 100 to 300 | 512 | 265 by 215 mm, 25 mm deep, five sections | 220 to 270 mm | A school-lunch tray of white foam or grey moulded pulp, 2 mm thick |
+| paper napkin | small | 100 to 300 | 512 | about 160 mm across, folded in four, then crumpled | 330 mm square opened, 165 mm folded | Thin white or brown paper; stained, crumpled loosely |
+| chopsticks | small | 100 to 300 | 512 | 210 mm long, 12 by 6 mm at the top, tapering to 4 mm; a pair split apart | 200 to 240 mm | Pale wood or bamboo, a ragged split along the inner side; maybe one snapped |
+| skewer | small | 100 to 300 | 512 | 250 mm long, 3 mm across, pointed at one end | 150 to 300 mm | Bamboo, scorched dark in the middle where it was grilled |
+| sauce packet | small | 100 to 300 | 512 | 65 by 45 mm, crimped ends, torn open and squeezed flat | 40 to 50 by 60 to 70 mm | Foil-lined plastic film, printed red, yellow or white |
+
+### How they fit
+
+- **The cutlery is one set.** The fork, knife and spoon share one handle: the same width, rib and plastic, so they read as from one pack. The knife is the longest, then the fork, then the spoon.
+- **On the plates.** The cutlery lies across a plate's flat middle with its ends up on the rim (a fork is longer than the paper plate's 150 mm middle). The paper napkin fits inside the paper plate.
+- **With the paper cup.** The library's paper cup is 89 mm across at the rim, 110 or 133 mm tall. The straw stands about 70 mm above the 16 oz cup. The stir stick is just taller than the 12 oz cup.
+- **Sticks.** The skewer is the longest thing in the set, then the chopsticks, then the cutlery. The stir stick and a chopstick are the same pale wood.
+- **The packet** fits easily in one of the food tray's small sections, and two or three fit in a plate's flat middle.

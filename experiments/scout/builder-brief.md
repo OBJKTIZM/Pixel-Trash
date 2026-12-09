@@ -52,3 +52,33 @@ Third takes (2026-12-07) use the same block, naming every earlier take, and may 
 From the fifth batch on, the brief adds one line after the prompt, before the mechanics, from [objects.md](objects.md): `Real facts, for reference: {facts}`. The prompt itself is unchanged.
 
 The mechanics also add, for packaging: `Don't use real brand names or logos; invent any printing.` (This repo may become public.)
+
+## A group sheet and standard answers (drafted 2026-12-08 for the tableware, not run yet)
+
+From the sixth batch on, the line of real facts becomes a block, still after the prompt and before the mechanics. The prompt itself is unchanged.
+
+```
+Your object is the {object}. It is one of a set of tableware, all built at the same time by other builders,
+and found together, so it should fit the others. The whole set, from experiments/scout/objects.md:
+
+<the sheet's table and "How they fit", copied in>
+
+Standard answers to what builders usually have to settle:
+- Size: build to the "Build to" size, in metres. Before you finish, check the size shoot.mjs prints against it;
+  within about a tenth is right.
+- State: build it as found, in the state the sheet gives. The sheet's sizes are for that state.
+- One piece: the object alone. Nothing on the ground beside or under it (no spills, crumbs, puddles or pads):
+  it will be picked up and thrown around in the game.
+- Round parts: 12 sides is enough at arm's length. Spend spare triangles on rings that change the outline
+  (a rim, a lip, a step), not on more sides.
+- Thin parts, under about 2 mm: one surface drawn from both sides (side: THREE.DoubleSide) is fine. Give an
+  edge real thickness only where it shows in the outline. If the two sides must look different, use two
+  surfaces a hair apart.
+- Print on a round band: lay it out as a straight strip, and draw the art at the band's real proportions so it
+  isn't stretched.
+- Clear plastic: prefer opaque white, black or pale colours. If it must be clear, use one surface,
+  transparent, with depthWrite off.
+- Print and words are invented: no real brand names or logos.
+```
+
+The standard answers settle how to build, not what to build: the silhouette, details, damage and variants stay the builder's. Each answer comes from the food batch's notes (open lids over their real size, a pile of flour beside the sack, 14 sides eating the budget, stretched labels, glass) or the cup detail experiment's learnings (12 sides, rings over sides).
