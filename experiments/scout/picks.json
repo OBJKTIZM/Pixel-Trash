@@ -1,5 +1,5 @@
 {
-  "about": "The owner's picks: the scout model each object of the library's Litter (2026-12-07), Food and Tableware (2026-12-08) categories shows in the browser, by the object's name in library/docs/objects.md. Takes the owner hasn't commented on are the latest.",
+  "about": "The owner's picks: the scout model each object of the library's Litter (2026-12-07), Food, Tableware and Drinks (2026-12-08) categories shows in the browser, by the object's name in library/docs/objects.md. Takes the owner hasn't commented on are the latest.",
   "picks": {
     "can pull-tab": "can pull-tab",
     "gum wad": "gum wad take 4",
@@ -45,6 +45,15 @@
     "chopsticks": "chopsticks",
     "skewer": "skewer",
     "sauce packet": "sauce packet",
-    "drinking straw": "drinking straw take 2"
+    "drinking straw": "drinking straw take 2",
+    "water jug": "water jug take 3",
+    "wine bottle": "wine bottle",
+    "liquor bottle": "liquor bottle",
+    "plastic cup": "plastic cup",
+    "foam cup": "foam cup",
+    "juice box": "juice box",
+    "juice pouch": "juice pouch",
+    "drink pack": "drink pack take 2",
+    "six pack carrier": "six pack carrier"
   }
 }

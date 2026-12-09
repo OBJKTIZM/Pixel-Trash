@@ -254,3 +254,13 @@ The drink pack's facts also cover the mirrored print on its film, which the firs
 The drink pack's second take (1,422 triangles, 268 x 205 x 397 mm) has caps 30 mm across and 9.5 mm tall, dark blue, on 12.5 mm necks, with the ribs and tamper ring in the texture. The film is two surfaces a hair apart, its inside printed the other way round, so the far side reads the right way through the bottles. The caps' cost left room for 15 bottles, not 17.
 
 The water jug's second take (288 triangles, 165 x 271 x 165 mm) makes the body and handle one thin surface, the loop's ends flaring into the shoulder and a flattened back corner. It is about half see-through, by the texture's alpha: the far wall's ribs, the handle's hollow and the dirt at the foot show through. Two things left: the handle is a six-sided tube and still shows facets, and the label's print shows mirrored from behind, where a real label's back is plain.
+
+| Object | The owner's note | Real facts given |
+|---|---|---|
+| water jug take 3 | "Okay, the water bottles look good, but the handle on the jug looks bad. Let's just remove it altogether." | Some gallon water jugs have no handle: a squared, blow-moulded jug carried by its body, sometimes with a shallow grip pressed into two opposite sides. This one has no handle at all, and no hole or stub where one was; its back corners are like its front corners. Its plastic is thin, milky and translucent, as in the second take. A label is printed on its front only: seen through the jug from behind, the label's back is plain white, with no print showing through. |
+
+The jug's third take (252 triangles, 146 x 270 x 148 mm) has no handle; its four corners are alike. The label is two thin patches off the body, printed outside and plain inside, so from behind no print shows through, only a faint pale back.
+
+### Drinks, the owner's picks (2026-12-08)
+
+The drink pack's second take ("the water bottles look good"), the water jug's third, and the first takes of the other seven, which the owner didn't comment on.

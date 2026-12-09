@@ -94,5 +94,6 @@
   "drink pack":            { "class": "medium" },
   "six pack carrier":      { "class": "small" },
   "drink pack take 2":     { "class": "medium" },
-  "water jug take 2":      { "class": "small" }
+  "water jug take 2":      { "class": "small" },
+  "water jug take 3":      { "class": "small" }
 }

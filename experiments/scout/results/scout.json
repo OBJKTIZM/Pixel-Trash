@@ -2633,5 +2633,35 @@
       165
     ],
     "errors": []
+  },
+  "water jug take 3": {
+    "level": "bare",
+    "object": "water jug take 3",
+    "from": "water-jug-take-3/model.js",
+    "class": "small",
+    "triangles": 252,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      146,
+      270,
+      148
+    ],
+    "errors": []
   }
 }
