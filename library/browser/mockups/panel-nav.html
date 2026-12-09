@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full page panel mock-ups</title>
+<!-- Mock-ups only, not the app. The real app runs in the frame below at a computer's size, an object open on its
+     full page, and this page takes the right panel's tabs off the top row and draws the panel again for each option:
+     every group (Versions, Shape, Texture, Export; About for an experiment's model) in the panel at once, built by
+     the app's own code (versionsHtml, fillShape, fillTexture, exportHtml, aboutHtml), so the sliders, picks, version
+     tiles and export rows still work. Nothing in index.html, app.css or js/ changes. The question (2026-12-08, the
+     owner's ask): the tabs in the top bar, one group at a time, go; how to move about the panel instead. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root { --bg: #fff; --ink: #111; --mute: #5e5e5e; --faint: #8a8a8a; --soft: #f4f4f4; --rule: #d6d6d6; color-scheme: light; }
+:root[data-theme="dark"] { --bg: #0a0a0a; --ink: #f5f5f5; --mute: #999; --faint: #666; --soft: #171717; --rule: #3a3a3a; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 13px/1.45 Inter, system-ui, sans-serif; }
+body { display: flex; flex-direction: column; }
+.bar { flex: none; display: flex; flex-wrap: wrap; gap: 6px 26px; align-items: baseline; padding: 10px 16px 8px; background: var(--soft); }
+.bar b { font-weight: 600; margin-right: 4px; }
+.switch { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.switch[hidden] { display: none; }
+.switch span { color: var(--faint); font-size: 12px; }
+.switch button { padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: var(--faint); }
+.switch button:hover { color: var(--mute); }
+.switch button[aria-pressed="true"] { color: var(--ink); }
+.row-break { flex-basis: 100%; height: 0; }
+.copy { margin-left: auto; }
+.stage { flex: 1; min-height: 0; display: flex; gap: 36px; align-items: center; justify-content: center; padding: 20px; }
+.frame { position: relative; flex: none; transform-origin: center; }
+.frame iframe { display: block; width: 1440px; height: 900px; border: 1px solid var(--rule); border-radius: 10px; background: var(--bg); }
+.note { flex: 0 1 340px; color: var(--mute); font-size: 13px; }
+.note h3 { margin: 0 0 6px; font-size: 15px; font-weight: 600; color: var(--ink); }
+.note h3:not(:first-child) { margin-top: 18px; }
+.note p { margin: 0 0 10px; }
+.note i { color: var(--ink); font-style: normal; }
+.note .try { color: var(--faint); }
+.no-server { position: absolute; inset: 0; display: grid; place-content: center; gap: 10px; padding: 40px; text-align: center; color: var(--mute); font-size: 14px; }
+.no-server b { color: var(--ink); font-weight: 600; }
+.no-server code { font-size: 12px; color: var(--ink); word-break: break-all; }
+@media (max-width: 1100px) { .stage { flex-direction: column; justify-content: flex-start; overflow: auto; } .note { flex: none; } }
+</style>
+</head>
+<body>
+<div class="bar">
+  <b>Full page panel mock-ups</b>
+  <div class="switch" data-key="option"><span>Panel</span>
+    <button data-v="1">1 · One stack</button>
+    <button data-v="2">2 · Headings that stick</button>
+    <button data-v="3">3 · A side index</button>
+    <button data-v="4">4 · An icon rail</button>
+    <button data-v="5">5 · Groups that fold</button>
+    <button data-v="6">6 · Split by job</button>
+  </div>
+  <div class="row-break"></div>
+  <div class="switch" data-key="side" data-for="3 4 6i"><span>Index on</span><button data-v="right">The right edge</button><button data-v="left">The left edge</button></div>
+  <div class="switch" data-key="rail" data-for="4"><span>A click</span><button data-v="only">Shows that group alone</button><button data-v="scroll">Scrolls to it</button></div>
+  <div class="switch" data-key="fold" data-for="5"><span>Open</span><button data-v="one">One group at a time</button><button data-v="any">Any number</button></div>
+  <div class="switch" data-key="index" data-for="6"><span>Middle</span><button data-v="heads">Headings that stick</button><button data-v="index">With the side index</button></div>
+  <div class="switch" data-key="versions" data-for="1 2 3 4 5"><span>Versions as</span><button data-v="strip">A strip each</button><button data-v="columns">Three columns, as now</button></div>
+  <div class="switch" data-key="start"><span>Sections start</span><button data-v="app">As the app opens them</button><button data-v="folded">All folded</button></div>
+  <div class="switch" data-key="top"><span>Panel starts</span><button data-v="picture">Level with the picture</button><button data-v="title">On the name's line</button></div>
+  <div class="row-break"></div>
+  <div class="switch" data-key="object"><span>Object</span><button data-v="packaging/drinks/beer_bottle">Beer bottle</button><button data-v="containers/drums/oil_drum">Oil drum</button><button data-v="packaging/drinks/drink_can">Drink can</button><button data-v="experiments/bare_prompt/drink_can_bare_prompt">An experiment's</button></div>
+  <div class="switch" data-key="theme"><span>By</span><button data-v="light">Day</button><button data-v="dark">Night</button></div>
+  <div class="switch copy"><button id="copy">Copy pick</button></div>
+</div>
+<div class="stage">
+  <div class="frame" id="frame"><iframe id="app" title="The library, an object open on its full page"></iframe></div>
+  <div class="note" id="note"></div>
+</div>
+
+<script>
+const pick = {
+  option: '3', side: 'right', rail: 'only', fold: 'one', index: 'heads', versions: 'strip', start: 'app', top: 'picture',
+  object: 'packaging/drinks/beer_bottle', theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
+};
+
+const OPTION = {
+  1: ['1 · One stack, no divisions',
+    'Every section of every group in one list, one after another: the versions, then Shape\'s, Texture\'s and Export\'s. Versions and Export become sections like the others, so each folds and says on one line what it holds.',
+    'The simplest, and folded it reads as an overview of the whole object. The cost: it gets long once a few are open, and nothing says where Shape ends and Texture begins. A section still moves only among its own group\'s, for now.'],
+  2: ['2 · One stack, headings that stick',
+    'The same list, with a quiet heading for each group. A heading stays at the top of the panel while its group scrolls under it, until the next one pushes it out: the push the gallery\'s category headings already use.',
+    'Divisions, and no new kind of control. You always know which group you\'re in, but to reach Export you still scroll past everything.'],
+  3: ['3 · One stack, a side index',
+    'The headings of 2, and the groups\' names stacked at the panel\'s edge, with a line beside them that fills as you scroll: the main page\'s category links and their line, small. The group in view is lit, and a click on a name glides there.',
+    'It looks like the rest of the app, and any group is one click away while the stack stays whole. It takes some of the panel\'s width.'],
+  4: ['4 · An icon rail',
+    'A thin column of icons at the panel\'s edge, one for each group, named on hover, like the tools on the picture. Either a click shows that group alone (the tabs, moved out of the top row and drawn as icons), or the stack stays whole and a click scrolls to it.',
+    'The tidiest look and the narrowest. Icons need learning where words don\'t, and four new ones join the picture\'s.'],
+  5: ['5 · Groups that fold',
+    'Two levels: each group is a big folding row, its name with a line on what it holds, and its sections fold inside it. Either one group is open at a time, opening another folds the rest, or any number at once.',
+    'Clear divisions, and folded the panel is four lines. It\'s a lot of folding, and a fold inside a fold.'],
+  6: ['6 · Split by job',
+    'The versions as a strip pinned at the top (which one am I looking at), Shape and Texture scrolling in the middle (change it), and Export pinned at the foot (take it), the model\'s row in full and the spec\'s three rows side by side.',
+    'The top and foot never scroll away, so picking a version and exporting are always in reach. The middle takes headings that stick, or the side index of 3 for just its groups.'],
+};
+const ALWAYS = '<h3>In every one</h3>'
+  + '<p>The tabs leave the top row, which keeps the name and the ✕. Everything in the panel is the app\'s own: the sliders, picks, version tiles and export rows work, and a part clicked on the model goes to Shape.</p>'
+  + '<p><i>Versions as</i>: a strip for each of variant, damage and look, pictures side by side, or the three columns of now. <i>Panel starts</i>: level with the picture as now, or up on the name\'s line now the tabs have left it.</p>'
+  + '<p class="try">Pick other objects in the small gallery, or other versions, and the panel follows.</p>';
+
+const ICON = {
+  about: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.1"/>',
+  versions: '<rect x="4.5" y="4.5" width="6.5" height="6.5" rx="1.3"/><rect x="13" y="4.5" width="6.5" height="6.5" rx="1.3"/><rect x="4.5" y="13" width="6.5" height="6.5" rx="1.3"/><rect x="13" y="13" width="6.5" height="6.5" rx="1.3"/>',
+  shape: '<path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2" class="knob"/><circle cx="15" cy="12" r="2" class="knob"/><circle cx="7" cy="17" r="2" class="knob"/>',
+  texture: '<rect x="4.5" y="4.5" width="15" height="15" rx="2"/><path d="M4.5 12L12 4.5M4.5 19.5l15-15M12 19.5l7.5-7.5"/>',
+  export: '<path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/>',
+};
+
+const frameBox = document.getElementById('frame');
+const frame = document.getElementById('app');
+const offline = location.protocol === 'file:';
+if (offline) {
+  frameBox.insertAdjacentHTML('beforeend', '<div class="no-server"><b>The app needs its local server</b>'
+    + '<span>Opened as a file, the frame stays empty. Start the server (the library-browser-probes entry in .claude/launch.json, or node library/browser/serve.mjs) and open</span>'
+    + '<code>http://localhost:8767/mockups/panel-nav.html</code></div>');
+}
+
+function fit() {
+  const [fw, fh] = [1440, 900];
+  const stage = document.querySelector('.stage');
+  const room = { w: stage.clientWidth - 40 - (innerWidth > 1100 ? 376 : 0), h: stage.clientHeight - 40 };
+  const scale = Math.min(1, room.w / fw, room.h / fh);
+  frameBox.style.transform = scale < 1 ? `scale(${scale})` : '';
+  frameBox.style.margin = scale < 1 ? `${(fh * scale - fh) / 2}px ${(fw * scale - fw) / 2}px` : '';
+}
+addEventListener('resize', fit);
+
+// ---------- What goes into the frame ----------
+const CSS = `
+.full-page.mock .tabs { display: none; }
+.full-page.mock .tab-body { display: flex; overflow: hidden; padding: 0; }
+.mock-nav { flex: 1; min-width: 0; display: flex; }
+.mock-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.mock-scroll { position: relative; flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; padding: 0 24px 60px var(--split); }
+.mock-nav.has-right .mock-scroll { padding-right: 10px; }
+.mock-nav.has-left .mock-scroll { padding-left: 10px; }
+.mock-group + .mock-group { margin-top: 10px; }
+.mock-nav.headed .mock-group + .mock-group { margin-top: 0; }
+
+/* Group headings: quiet, the tabs' size; in 2, 3, 4 (scrolling) and 6 they stay until the next pushes them out */
+.mock-head { position: sticky; top: 0; z-index: 3; margin: 0; padding: 26px 0 12px; background: var(--bg); font: 600 var(--tab-size)/1.15 var(--head); letter-spacing: -.02em; color: var(--ink); }
+.mock-group:first-child > .mock-head { padding-top: 0; }
+.mock-nav.only .mock-head { display: none; }
+.mock-nav.only .mock-group:not(.shown) { display: none; }
+
+/* Versions as a strip each: variant, damage and look, pictures side by side */
+.mock-versions.strip .version-columns { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.mock-versions.strip .version-column .section-head { position: static; padding: 0 0 6px; background: none; font: 400 var(--small-size) Inter, sans-serif; letter-spacing: 0; color: var(--mute); }
+.mock-versions.strip .version-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 64px; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.mock-versions.strip .version-tile { border-radius: 8px; }
+.mock-versions.strip .version-caption { font-size: 10px; }
+.fold .mock-versions .version-column .section-head { background: var(--soft); }
+.fold .mock-versions .version-tile:not(.on):not(:hover) { background: color-mix(in srgb, var(--bg) 45%, var(--soft)); }
+
+/* An export or about in a fold (option 1 and 5's Versions, Export) */
+.fold .export-rows { margin: 0 -16px -16px; border-radius: 0; box-shadow: inset 0 1px 0 var(--rule); }
+
+/* 3 · the side index: the groups' names, a line beside them that fills as the panel scrolls */
+.mock-index { position: relative; flex: none; width: 112px; padding: 0 24px 0 6px; }
+.mock-nav.has-left .mock-index { order: -1; width: 104px; padding: 0 6px 0 var(--split); }
+.mock-index-list { position: relative; display: flex; flex-direction: column; align-items: flex-start; padding-left: 16px; }
+.mock-index button { border: 0; background: none; padding: 5px 0; text-align: left; cursor: pointer; font: 500 var(--text-size)/1.3 Inter, sans-serif; color: var(--mute); transition: color .2s; }
+.mock-index button:hover, .mock-index button.on { color: var(--ink); }
+.mock-track, .mock-mark { position: absolute; left: 0; top: 8px; pointer-events: none; }
+.mock-track { width: 1px; bottom: 8px; background: var(--rule); }
+.mock-mark { width: 2px; margin-left: -.5px; height: calc(var(--progress, 0) * (100% - 16px)); background: var(--ink); }
+
+/* 4 · the icon rail */
+.mock-rail { flex: none; display: flex; flex-direction: column; gap: 6px; padding: 0 18px 0 4px; }
+.mock-nav.has-left .mock-rail { order: -1; padding: 0 4px 0 calc(var(--split) - 6px); }
+.mock-rail button { position: relative; display: grid; place-items: center; width: 34px; height: 34px; border: 0; padding: 0; background: none; cursor: pointer; color: var(--faint); transition: color .2s; }
+.mock-rail button:hover, .mock-rail button.on { color: var(--ink); }
+.mock-rail svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.mock-rail svg .knob { fill: var(--bg); }
+.mock-rail button::after { content: attr(data-name); position: absolute; right: calc(100% + 4px); top: 50%; transform: translateY(-50%); white-space: nowrap; font: 500 var(--small-size) Inter, sans-serif; color: var(--ink); text-shadow: 0 0 3px var(--bg), 0 0 6px var(--bg); opacity: 0; pointer-events: none; transition: opacity .15s; }
+.mock-nav.has-left .mock-rail button::after { right: auto; left: calc(100% + 4px); }
+.mock-rail button:hover::after { opacity: 1; }
+
+/* 5 · groups that fold */
+.mock-gfold + .mock-gfold { margin-top: 2px; }
+.mock-gfold-head { display: flex; align-items: baseline; gap: 12px; width: 100%; border: 0; background: none; padding: 16px 2px 14px; cursor: pointer; text-align: left; font: 600 var(--tab-size)/1.15 var(--head); letter-spacing: -.02em; color: var(--ink); }
+.mock-gfold:first-child .mock-gfold-head { padding-top: 0; }
+.mock-gfold-sum { flex: 1; min-width: 0; text-align: right; font: 400 var(--text-size) Inter, sans-serif; letter-spacing: 0; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: opacity .2s; }
+.mock-gfold.open .mock-gfold-sum { opacity: 0; }
+.mock-gfold-head .chevron { align-self: center; }
+.mock-gfold.open > .mock-gfold-head .chevron { transform: translateY(1px) rotate(-135deg); }
+.mock-gfold-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s var(--ease); }
+.mock-gfold.open > .mock-gfold-body { grid-template-rows: 1fr; }
+.mock-gfold-inner { min-height: 0; overflow: hidden; }
+.mock-gfold-content { padding-bottom: 14px; }
+.mock-gfold:not(.open) .mock-gfold-content { visibility: hidden; transition: visibility 0s .35s; }
+
+/* 6 · split by job */
+.mock-top { flex: none; padding: 0 24px 16px var(--split); }
+.mock-nav.has-left .mock-top, .mock-nav.has-left .mock-foot { padding-left: 10px; }
+.mock-nav.has-right .mock-top, .mock-nav.has-right .mock-foot { padding-right: 10px; }
+.mock-top .version-columns { gap: 8px; }
+.mock-top .version-grid { grid-auto-columns: 52px; gap: 6px; }
+.mock-top .version-column .section-head { padding-bottom: 4px; }
+.mock-nav.o6 .mock-scroll { padding-bottom: 24px; -webkit-mask-image: linear-gradient(transparent, #000 14px, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(transparent, #000 14px, #000 calc(100% - 28px), transparent); }
+.mock-nav.o6 .mock-scroll .mock-group:first-child > .mock-head { padding-top: 14px; }
+.mock-foot { flex: none; padding: 10px 24px 22px var(--split); }
+.mock-foot .export-rows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mock-foot .export-row:first-child { grid-column: 1 / -1; }
+.mock-foot .export-row:not(:first-child) { grid-template-columns: minmax(0, 1fr); justify-items: center; padding: 11px 6px; }
+.mock-foot .export-row:not(:first-child) .export-icon { display: none; }
+.mock-foot .export-row:not(:first-child) .export-row-state { grid-column: 1; grid-row: 1; }
+.mock-foot .export-row.saying:not(:first-child) .export-row-name { visibility: hidden; }
+.mock-foot .export-row:not(:first-child) .export-row-line { display: none; }
+.mock-foot .export-row:not(:first-child) .export-row-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mock-foot .export-row + .export-row:not(:nth-child(2)) { box-shadow: inset 0 1px 0 var(--rule), inset 1px 0 0 var(--rule); }
+.mock-foot .export-preview { grid-column: 1 / -1; }
+.mock-foot .export-preview pre { max-height: 32vh; }
+
+/* The panel up on the name's line: it runs the page's height, under the ✕, which stays in its corner */
+.full-page.mock.mock-high .full-panel { grid-row: 1 / 3; grid-column: 3; padding-top: 22px; }
+.full-page.mock.mock-high .full-close { position: relative; z-index: 4; grid-column: 3; grid-row: 1; pointer-events: none; }
+.full-page.mock.mock-high .full-close .close-full { pointer-events: auto; }
+.mock-high .mock-nav.has-right .mock-index, .mock-high .mock-nav.has-right .mock-rail { padding-top: calc(var(--top-row) - 12px); }
+.mock-high .mock-nav.clear-x .mock-top { padding-right: 72px; }
+.mock-high .mock-nav.clear-x .mock-scroll:first-child > .mock-group:first-child > :first-child,
+.mock-high .mock-nav.clear-x .mock-scroll:first-child > .mock-gfold:first-child > .mock-gfold-head { width: calc(100% - 48px); }
+.mock-high .mock-nav.clear-x .mock-scroll:first-child { -webkit-mask-image: radial-gradient(circle at var(--x-at, calc(100% - 32px)) var(--y-at, 15px), transparent 22px, #000 34px); mask-image: radial-gradient(circle at var(--x-at, calc(100% - 32px)) var(--y-at, 15px), transparent 22px, #000 34px); }
+`;
+
+let d = null, w = null, M = null, building = false;
+let keepScroll = 0, lastObject = null, shownGroup = null, openGroups = null, jumpAfter = null;
+
+async function modules() {
+  const names = ['state', 'specs', 'catalog', 'sections', 'object', 'tile-pictures', 'shape', 'texture', 'about', 'full-page'];
+  // A module script put into the frame imports them there, so they are the app's own copies
+  const script = d.createElement('script');
+  script.type = 'module';
+  script.textContent = `${names.map((name, i) => `import * as m${i} from './js/${name}.js';`).join('\n')}
+    window.__mockModules = {${names.map((name, i) => `'${name}': m${i}`).join(', ')}};
+    window.dispatchEvent(new Event('mock-modules'));`;
+  const ready = new Promise(resolve => w.addEventListener('mock-modules', resolve, { once: true }));
+  d.body.append(script);
+  await ready;
+  return w.__mockModules;
+}
+
+function load() {
+  if (offline) return;
+  fit();
+  M = null;
+  frame.src = `../index.html?mock=${Date.now()}#${pick.object}/open`;
+}
+
+frame.addEventListener('load', async () => {
+  if (offline) return;
+  d = frame.contentDocument;
+  w = frame.contentWindow;
+  const style = d.createElement('style');
+  style.textContent = CSS;
+  d.head.append(style);
+  d.documentElement.dataset.theme = pick.theme;
+  M = await modules();
+  const page = d.getElementById('full-page');
+  page.classList.add('mock');
+  markFrame();
+  // Each time the app draws its tab (an object, a version or a preset picked), the panel is drawn again over it
+  new w.MutationObserver(() => {
+    const body = d.getElementById('tab-body');
+    if (body && !building && !body.querySelector(':scope > .mock-nav')) w.requestAnimationFrame(() => build());
+  }).observe(page, { childList: true, subtree: true });
+  // A part picked on the model goes to Shape
+  d.addEventListener('pick-part', ({ detail }) => { if (detail?.part != null) { jumpAfter = 'shape'; setTimeout(() => jumpTo('shape'), 60); } });
+  waitForPanel();
+});
+
+// The app's own tab is kept on Export, which it draws again whenever the version changes
+function waitForPanel(tries = 0) {
+  const tab = d?.querySelector('#full-page [data-tab="export"]');
+  if (!tab) { if (tries < 60) setTimeout(() => waitForPanel(tries + 1), 200); return; }
+  tab.click();
+  build();
+}
+
+function markFrame() {
+  const page = d?.getElementById('full-page');
+  if (!page) return;
+  d.documentElement.dataset.theme = pick.theme;
+  page.classList.toggle('mock-high', pick.top === 'title');
+}
+
+const esc = s => M.catalog.escapeHtml(s);
+
+// The groups the app offers this object, as its (hidden) tabs name them
+const groupsOf = () => [...d.querySelectorAll('#full-page .tabs [data-tab]')].map(b => ({ key: b.dataset.tab, name: b.textContent.trim() }));
+
+function summaryOf(key, object, spec, content) {
+  if (key === 'versions') return M.specs.versionText(spec);
+  if (key === 'export') return spec.modelOnly ? 'The model' : 'Model · spec file · spec for AI';
+  if (key === 'about') return object.experiment?.levelName || '';
+  const lines = [...(content?.querySelectorAll('.fold-summary') || [])].slice(0, 2).map(s => s.textContent.trim()).filter(Boolean);
+  return lines.join(' · ');
+}
+
+// One group's own contents, drawn into "box" by the app's code. "asSection": Versions, Export and About become folding sections.
+function fillGroup(key, box, object, spec, { asSection = false, strip = pick.versions === 'strip' } = {}) {
+  const { foldHtml, orderSections } = M.sections;
+  const wrap = (id, name, html, startsOpen = true) => (asSection ? foldHtml(id, name, esc(summaryOf(key, object, spec)), html, { startsOpen }) : html);
+  if (key === 'versions') {
+    box.innerHTML = wrap('mock-versions', 'Versions', `<div class="mock-versions${strip ? ' strip' : ''}">${M.object.versionsHtml(spec)}</div>`);
+    M['tile-pictures'].pictureTiles(box);
+    return Promise.resolve();
+  }
+  if (key === 'export') {
+    box.innerHTML = wrap('mock-export', 'Export', M['full-page'].exportHtml(object, spec));
+    const ex = box.querySelector('.export');
+    if (ex) orderSections(ex);
+    return Promise.resolve();
+  }
+  if (key === 'about') {
+    box.innerHTML = wrap('mock-about', 'About', M.about.aboutHtml(object));
+    return Promise.resolve(M.about.fillNotes(object, box));
+  }
+  if (key === 'shape') return M.shape.fillShape(box);
+  if (key === 'texture') return M.texture.fillTexture(box);
+  return Promise.resolve();
+}
+
+async function build() {
+  const body = d?.getElementById('tab-body');
+  const object = M?.state.state.object;
+  if (!body || !object || building) return;
+  building = true;
+  const spec = M.specs.specOf(object);
+  const opt = pick.option;
+  const newObject = lastObject !== object.id;
+  if (newObject) keepScroll = 0;
+  lastObject = object.id;
+
+  const groups = groupsOf();
+  const keys = groups.map(g => g.key);
+  if (!shownGroup || !keys.includes(shownGroup)) shownGroup = keys[0];
+  if (!openGroups) openGroups = new Set([keys[0]]);
+
+  // Which groups go where: in 6 the versions are pinned at the top and the export at the foot
+  const top = opt === '6' ? groups.filter(g => g.key === 'versions') : [];
+  const foot = opt === '6' ? groups.filter(g => g.key === 'export') : [];
+  const middle = groups.filter(g => !top.includes(g) && !foot.includes(g));
+
+  const index = opt === '3' || (opt === '6' && pick.index === 'index');
+  const rail = opt === '4';
+  const side = index || rail ? pick.side : null;
+  const headed = ['2', '3', '6'].includes(opt) || (opt === '4' && pick.rail === 'scroll');
+
+  const nav = d.createElement('div');
+  nav.className = ['mock-nav', 'o' + opt, side ? `has-${side}` : '', headed ? 'headed' : '', opt === '4' && pick.rail === 'only' ? 'only' : '', side !== 'right' ? 'clear-x' : ''].filter(Boolean).join(' ');
+  const main = d.createElement('div');
+  main.className = 'mock-main';
+  nav.append(main);
+  const fills = [];
+
+  if (top.length) {
+    const box = d.createElement('div');
+    box.className = 'mock-top';
+    fills.push(fillGroup('versions', box, object, spec, { strip: true }));
+    main.append(box);
+  }
+  const scroll = d.createElement('div');
+  scroll.className = 'mock-scroll';
+  main.append(scroll);
+  for (const g of middle) {
+    if (opt === '5') {
+      const fold = d.createElement('section');
+      fold.className = 'mock-gfold' + (openGroups.has(g.key) ? ' open' : '');
+      fold.dataset.group = g.key;
+      fold.innerHTML = `<button class="mock-gfold-head" data-mock-gfold="${g.key}"><span>${esc(g.name)}</span><span class="mock-gfold-sum"></span><i class="chevron" aria-hidden="true"></i></button>
+        <div class="mock-gfold-body"><div class="mock-gfold-inner"><div class="mock-gfold-content"></div></div></div>`;
+      const content = fold.querySelector('.mock-gfold-content');
+      fills.push(fillGroup(g.key, content, object, spec).then(() => {
+        fold.querySelector('.mock-gfold-sum').textContent = summaryOf(g.key, object, spec, content);
+      }));
+      scroll.append(fold);
+      continue;
+    }
+    const section = d.createElement('section');
+    section.className = 'mock-group' + (g.key === shownGroup ? ' shown' : '');
+    section.dataset.group = g.key;
+    section.innerHTML = (headed || (opt === '4')) ? `<h2 class="mock-head">${esc(g.name)}</h2>` : '';
+    const content = d.createElement('div');
+    content.className = 'mock-content';
+    section.append(content);
+    fills.push(fillGroup(g.key, content, object, spec, { asSection: opt === '1' }));
+    scroll.append(section);
+  }
+  if (foot.length) {
+    const box = d.createElement('div');
+    box.className = 'mock-foot';
+    fills.push(fillGroup('export', box, object, spec).then(() => {
+      // Short names for the three side by side
+      const short = { 'Spec file': 'Spec', 'Spec for AI': 'For AI', 'Preview spec': 'Preview' };
+      box.querySelectorAll('.export-row-name').forEach(name => { name.textContent = short[name.textContent] || name.textContent; });
+    }));
+    main.append(box);
+  }
+  if (index) {
+    const box = d.createElement('nav');
+    box.className = 'mock-index';
+    box.innerHTML = `<div class="mock-index-list"><i class="mock-track"></i><i class="mock-mark"></i>${middle.map(g => `<button data-mock-go="${g.key}">${esc(g.name)}</button>`).join('')}</div>`;
+    nav.append(box);
+  }
+  if (rail) {
+    const box = d.createElement('nav');
+    box.className = 'mock-rail';
+    box.innerHTML = middle.map(g => `<button data-mock-go="${g.key}" data-name="${esc(g.name)}" aria-label="${esc(g.name)}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[g.key] || ICON.about}</svg></button>`).join('');
+    nav.append(box);
+  }
+
+  body.replaceChildren(nav);
+  // Where it was scrolled is kept across drawings, but not while a drawing is still filling in (its height is short then)
+  nav.settling = true;
+  scroll.addEventListener('scroll', () => { if (!nav.settling) keepScroll = scroll.scrollTop; follow(nav); }, { passive: true });
+  scroll.scrollTop = keepScroll;
+  building = false;
+  placeClear(nav);
+  follow(nav);
+
+  await Promise.all(fills.map(p => Promise.resolve(p).catch(() => {})));
+  if (!nav.isConnected) return;
+  scroll.scrollTop = keepScroll;   // the panel is its full height again now its groups are drawn
+  nav.settling = false;
+  if (pick.start === 'folded' && newObject) foldAll(nav);
+  follow(nav);
+  if (jumpAfter) { const key = jumpAfter; jumpAfter = null; jumpTo(key); }
+}
+
+// "All folded": each open section's heading is clicked, as a person would, so the app keeps it folded
+function foldAll(nav = d?.querySelector('.mock-nav')) {
+  nav?.querySelectorAll('.fold.open > [data-fold]').forEach(head => head.click());
+}
+
+// Where the ✕ is, for the fade round it when the panel runs up under it
+function placeClear(nav) {
+  const x = d.querySelector('#full-page .close-full')?.getBoundingClientRect();
+  const scroll = nav.querySelector('.mock-scroll');
+  if (!x || !scroll) return;
+  const at = scroll.getBoundingClientRect();
+  scroll.style.setProperty('--x-at', `${x.left + x.width / 2 - at.left}px`);
+  scroll.style.setProperty('--y-at', `${x.top + x.height / 2 - at.top}px`);
+}
+
+// The index and the rail follow the scroll: the group in view lit, the line filled to where you are
+function follow(nav) {
+  const scroll = nav.querySelector('.mock-scroll');
+  if (!scroll) return;
+  const groups = [...scroll.querySelectorAll(':scope > [data-group]')];
+  let current = groups[0]?.dataset.group;
+  const max = scroll.scrollHeight - scroll.clientHeight;
+  if (nav.classList.contains('only')) current = shownGroup;
+  else if (max > 0 && scroll.scrollTop >= max - 2) current = groups.at(-1)?.dataset.group;
+  else for (const g of groups) if (g.offsetTop <= scroll.scrollTop + 30) current = g.dataset.group;
+  nav.querySelectorAll('[data-mock-go]').forEach(b => b.classList.toggle('on', b.dataset.mockGo === current));
+  const progress = max > 0 ? scroll.scrollTop / max : 0;
+  nav.querySelector('.mock-index')?.style.setProperty('--progress', progress.toFixed(4));
+}
+
+function jumpTo(key) {
+  const nav = d?.querySelector('.mock-nav');
+  if (!nav) return;
+  const scroll = nav.querySelector('.mock-scroll');
+  if (nav.classList.contains('only')) {
+    shownGroup = key;
+    scroll.querySelectorAll('[data-group]').forEach(g => g.classList.toggle('shown', g.dataset.group === key));
+    scroll.scrollTop = 0;
+    follow(nav);
+    return;
+  }
+  if (pick.option === '5') {
+    openGroup(key, true);
+    return;
+  }
+  const target = scroll.querySelector(`:scope > [data-group="${key}"]`);
+  if (target) scroll.scrollTo({ top: target.offsetTop, behavior: 'smooth' });
+}
+
+function openGroup(key, open) {
+  const nav = d.querySelector('.mock-nav');
+  nav.querySelectorAll('.mock-gfold').forEach(fold => {
+    const mine = fold.dataset.group === key;
+    if (mine) fold.classList.toggle('open', open);
+    else if (open && pick.fold === 'one') fold.classList.remove('open');
+  });
+  openGroups = new Set([...nav.querySelectorAll('.mock-gfold.open')].map(f => f.dataset.group));
+  const target = nav.querySelector(`.mock-gfold[data-group="${key}"]`);
+  if (open && target) setTimeout(() => nav.querySelector('.mock-scroll').scrollTo({ top: target.offsetTop, behavior: 'smooth' }), pick.fold === 'one' ? 360 : 0);
+}
+
+frame.addEventListener('load', () => {
+  d?.addEventListener('click', e => {
+    const go = e.target.closest('[data-mock-go]');
+    if (go) { jumpTo(go.dataset.mockGo); return; }
+    const head = e.target.closest('[data-mock-gfold]');
+    if (head) openGroup(head.dataset.mockGfold, !head.parentElement.classList.contains('open'));
+  });
+});
+
+// ---------- The switches ----------
+function showSwitches() {
+  const tag = pick.option + (pick.option === '6' && pick.index === 'index' ? ' 6i' : '');
+  document.querySelectorAll('.switch[data-for]').forEach(sw => {
+    sw.hidden = !sw.dataset.for.split(' ').some(v => tag.split(' ').includes(v));
+  });
+}
+function mark() {
+  document.documentElement.dataset.theme = pick.theme;
+  document.querySelectorAll('.switch[data-key]').forEach(sw => sw.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === pick[sw.dataset.key])));
+  showSwitches();
+  const [title, ...lines] = OPTION[pick.option];
+  document.getElementById('note').innerHTML = `<h3>${title}</h3>` + lines.map(line => `<p>${line}</p>`).join('') + ALWAYS;
+}
+document.querySelector('.bar').addEventListener('click', e => {
+  const b = e.target.closest('.switch[data-key] button');
+  if (b) {
+    const key = b.closest('.switch').dataset.key;
+    pick[key] = b.dataset.v;
+    mark();
+    if (key === 'object') { lastObject = null; load(); return; }
+    markFrame();
+    if (key === 'option' || key === 'rail') shownGroup = null;
+    if (key === 'fold' && pick.fold === 'one' && openGroups?.size > 1) openGroups = new Set([...openGroups].slice(0, 1));
+    if (key === 'start') lastObject = pick.start === 'folded' ? null : lastObject;
+    if (M) {
+      const body = d.getElementById('tab-body');
+      body?.replaceChildren();   // drawn again by the observer
+    }
+    return;
+  }
+  if (e.target.closest('#copy')) {
+    const said = key => document.querySelector(`.switch[data-key="${key}"] button[data-v="${pick[key]}"]`)?.textContent;
+    const shown = [...document.querySelectorAll('.switch[data-for]:not([hidden])')].map(sw => `${sw.querySelector('span').textContent.toLowerCase()} ${said(sw.dataset.key).toLowerCase()}`);
+    const text = `Full page panel mock-ups, pick: ${said('option')}${shown.length ? ` (${shown.join(', ')})` : ''}; sections start ${said('start').toLowerCase()}; panel starts ${said('top').toLowerCase()}.`;
+    navigator.clipboard?.writeText(text).then(() => { document.getElementById('note').insertAdjacentHTML('beforeend', `<p>Copied: ${text}</p>`); }, () => {});
+  }
+});
+mark();
+load();
+</script>
+</body>
+</html>
