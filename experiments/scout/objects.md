@@ -453,3 +453,44 @@ The owner's notes: overall pretty good, decent enough for the site after small c
 | stand mixer take 2 | 1,354 | 225 x 361 x 368 | about 87,000 with its second pass |
 
 The picks (picks.json) put all sixteen small appliances on their library objects, the four takes where there is one. The toaster oven's roof had the same spotty rust; at the owner's yes, toaster oven take 2 (881 triangles, about 73,000 tokens) repaints it the same way, in one pass, and is its pick.
+
+## Eleventh batch: cleaners, with shape notes (thirteen, 2026-12-09 at the owner's ask)
+
+The library's Cleaners (`library/docs/objects.md`, Appliances), all thirteen. The owner's order from here: Cleaners, then Shipping, then Bags & wraps. Built as the small appliances were: the whole sheet, a shape note per object, and the standard answers, with what the small appliances taught added (the rust answer, a cord outside the size, never shrinking an object to fit an open part). New here: hoses and long handles, which no batch has had. The prompt is unchanged.
+
+Sizes are rough real ones, not researched to the millimetre. Small objects are judged at 0.6 m, medium at 2 m.
+
+### The sheet
+
+| Object | Class | Triangles | Texture | Build to | As found | Shape note |
+|---|---|---|---|---|---|---|
+| upright vacuum | medium | 300 to 1,500 | 1024 | Standing, 320 wide, 300 deep, 1,100 mm tall to the grip | Standing upright, the dust bag split and grey with dust, the belt gone, one rear wheel missing, the cord cut short | One body: the floor head and the upright housing meet at a pivot knuckle; the bag rides on the housing's front, and the handle is one tube rising from the housing's top into a grip |
+| canister vacuum | medium | 300 to 1,500 | 1024 | A body 430 long, 280 wide, 250 mm tall, with a hose stub | The wand gone, the hose torn to a stub, the lid cracked, the bumper scuffed | A low rounded sled: lid and body share one outline, the big rear wheels sunk into its flanks, the carry handle a loop moulded from the lid; the hose leaves from a socket in the nose |
+| handheld vacuum | medium | 300 to 1,500 | 1024 | 400 mm long, 120 wide, 180 mm tall to the handle's top | The clear dust cup cracked and packed with grey fluff, the nozzle tip chipped, the charging base gone | One body: the nozzle tapers out of the dust cup at the front, the motor housing behind it, and the handle is a loop rising off the back with the hand's gap through it |
+| wet-dry vacuum | medium | 300 to 1,500 | 1024 | A drum 400 mm across on four casters, 560 mm tall to the handle's top | The hose gone, one latch snapped open, the drum dented and streaked with dried muck, the casters rusted | A drum capped by a lid; the motor head is a dome rising from the lid with a carry handle moulded across it, latches bridging lid to drum on two sides, a short inlet collar near the drum's top |
+| carpet cleaner | medium | 300 to 1,500 | 1024 | Standing, 330 wide, 400 deep, 1,050 mm tall | The clear tank cracked with dirty water dried in it, the brush head clogged with fibres, the grip taped | An upright body with the clean and dirty tanks set into its front and back as parts of its shape, not boxes hung on; a wide low floor head, the handle a loop rising from the body |
+| floor polisher | medium | 300 to 1,500 | 1024 | A disc 430 mm across, the handle reaching 1,150 mm tall | The pad worn to its backing, the motor cover dented and chipped to rust, a grip taped | A round motor dome on a wide disc skirt; one tube rises from a yoke on the dome, leaning back, to a T bar with two grips |
+| clothes iron | small | 100 to 300 | 512 | 260 long, 110 wide, 140 mm tall, standing on its heel | Standing on its heel, the soleplate rusted and scorched, the water window cloudy, the cord cut short | The handle and body are one loop: from the heel it arcs over to the nose with the hand's gap under it; the soleplate is a pointed plate under the whole body |
+| garment steamer | medium | 300 to 1,500 | 1024 | A base 300 wide, 300 deep, a pole 1,450 mm tall to its hanger | The tank cloudy with scale, the steam head gone and its hose cut short, the pole bent a little | A low base holding the tank; one pole rises from the base's back to a hanger hook at the top; the hose leaves the base and loops up to a clip on the pole |
+| robot vacuum | medium | 300 to 1,500 | 1024 | A disc 340 mm across, 90 mm tall | Right way up, the bumper cracked, one side brush gone, the lid scratched and grimy | One round puck: the bumper wraps the front half as a band of the same outline; the top is a low dome with a raised button pod |
+| pressure washer | medium | 300 to 1,500 | 1024 | An upright cart, 350 wide, 380 deep, 900 mm tall to the handle | The hose and wand gone, the frame's paint chipped to rust, a tyre flat, the handle bent | A frame of bent tube: two wheels at the back, the handle rising out of the same tube; the motor sits low between them with the pump at its side |
+| carpet sweeper | small | 100 to 300 | 512 | A head 340 wide, 250 deep, 100 mm tall, the handle reaching 1,150 mm tall | The lid cracked, the dust pans jammed, the handle's grip gone | A low rounded box on four small wheels; the handle tube rises from a yoke on its top, leaning back |
+| vacuum attachment | small | 100 to 300 | 512 | A floor brush, 280 wide, 80 deep, 130 mm tall with its neck | The bristles worn and matted with dust, a crack across the neck | The neck tube bends down into the wide flat head as one piece, the bristle strip along its underside |
+| vacuum bag | small | 100 to 300 | 512 | 300 long, 230 wide, 70 mm thick, full | Full and bulging with grey dust, split at one corner, its card collar bent | A paper pillow, its seams crimped flat round the edges; the card collar with its hole is glued flat to one face |
+
+### How they fit
+
+The drink can is 66 mm across and 122 mm tall, for scale. They are found together in one house's closet and garage, so they share a look: aged cream and grey plastics, dull chrome, colour only as faded accents.
+
+- **Standing tall.** The garment steamer is the tallest, at 1.45 m. The floor polisher and carpet sweeper reach 1.15 m with their handles, the upright vacuum 1.1 m, the carpet cleaner a little less.
+- **Waist high.** The pressure washer, about as tall as a kitchen counter.
+- **On the floor.** The wet-dry vacuum's drum is the widest; the canister vacuum is a long low sled; the robot vacuum the flattest.
+- **In the hand.** The handheld vacuum is the longest small thing; the clothes iron, the vacuum bag and the vacuum attachment the smallest.
+
+### Standard answers added for this batch
+
+The tenth batch's three (shape notes, a cord cut short, doors and lids), the rust answer and its painting note (builder-brief.md), and:
+- **The cord stub doesn't count** toward the size.
+- **Never shrink** or shorten the object to make an open part fit; the box grows instead.
+- **A hose** is cut short: a stub of 300 to 600 mm from its socket, curled against the body, a tube of 8 sides at most, its ribs painted on.
+- **A long handle or pole** is a tube of 6 to 8 sides. Its length is part of the size; don't shorten it.

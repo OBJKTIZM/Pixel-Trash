@@ -137,5 +137,18 @@
   "hand mixer take 2":     { "class": "small" },
   "stand mixer take 2":    { "class": "medium" },
   "toaster take 2":        { "class": "small" },
-  "toaster oven take 2":   { "class": "medium" }
+  "toaster oven take 2":   { "class": "medium" },
+  "upright vacuum":        { "class": "medium" },
+  "canister vacuum":       { "class": "medium" },
+  "handheld vacuum":       { "class": "medium" },
+  "wet-dry vacuum":        { "class": "medium" },
+  "carpet cleaner":        { "class": "medium" },
+  "floor polisher":        { "class": "medium" },
+  "clothes iron":          { "class": "small" },
+  "garment steamer":       { "class": "medium" },
+  "robot vacuum":          { "class": "medium" },
+  "pressure washer":       { "class": "medium" },
+  "carpet sweeper":        { "class": "small" },
+  "vacuum attachment":     { "class": "small" },
+  "vacuum bag":            { "class": "small" }
 }
