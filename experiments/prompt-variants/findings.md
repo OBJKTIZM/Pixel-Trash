@@ -111,3 +111,36 @@ The sheet's numbers are its shuffled order, kept in [sheets/ratings-3.json](shee
 5. **Hiding the counts didn't hide them**: denser models show their density. A blind test of budgets can't fully be blind.
 
 Closed by the owner, 2026-12-09. No more phone builds.
+
+---
+
+# Round 4: the joins line on the teddy bear
+
+Prompt J, the control plus one line ("where parts are sewn, glued, welded or moulded together, they meet or overlap with no gap, and nothing floats"), three times on the teddy bear against three control takes. The owner looked at all six blind on 2026-12-09, gave notes instead of scores, and didn't want to go further with it.
+
+| Sheet | Model | Prompt | Triangles | Owner's note |
+|---|---|---|---|---|
+| 1 | a (round 1) | Control | 1,410 | **Wins** for design, pose, look, texture and details |
+| 2 | a2 | Control | 1,420 | Subpar |
+| 3 | j | Joins | 1,448 | Subpar, arms built into the body |
+| 4 | j3 | Joins | 1,224 | Subpar, arms built into the body |
+| 5 | scout's take | Control | 1,270 | Subpar |
+| 6 | j2 | Joins | 1,468 | Subpar, arms built into the body |
+
+## What it says
+
+1. **The joins line did what it said, and no more.** The joins bears' arms look built into the body, but "it just shifted them in rather than changing the design at all." Builders read it as "move the parts closer", not "shape them as one piece".
+2. **The best bear is round 1's control**, the same take the owner rated 3.75 then. It used a 1024 px texture; the four new bears all chose 512, which may be part of why its texture and details won.
+3. **What the owner wants from joins is a design change, not an overlap.** A bear whose legs grow out of the body, or a phone whose handset and body read as one piece, needs the shapes themselves built differently (one lofted form, shared edges), which one prompt line doesn't bring about.
+
+Closed by the owner, 2026-12-09.
+
+---
+
+# Where the four rounds leave it
+
+- **The bare prompt as it stands (A) is the best tried.** Every change lost to it or tied: no story, no style line, no self-check, "as few triangles as it needs", a fresh prompt, a target number, more triangles, a joins line.
+- **The style line carries the form and the story line the texture.** Keep both word for word.
+- **Lines about triangles make builders plainer**, whether or not the count changes. Set the budget by the range alone.
+- **Takes of one prompt differ by up to 1.75 points.** Judge a prompt on several takes, never one.
+- **What the bare prompt can't fix is how character objects are built**: phones like parts stuck together, bears whose limbs are placed rather than grown. Neither a bigger budget nor a joins line changed that. It needs an object-specific steer, the kind a spec gives, or a different way of building the shapes.
