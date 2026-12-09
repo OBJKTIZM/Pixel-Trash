@@ -7,7 +7,7 @@
 
    No divider lines: space, fades and fills separate the parts.
 
-   Order of this file: settings, base, layout, search, group list, category links, page settings, gallery, search results,
+   Order of this file: settings, base, layout, search, group list, category links, page settings, filters, gallery, search results,
    peek, full page, versions, shape, export. */
 
 
@@ -400,6 +400,213 @@ a {
   z-index: 6;
   display: none;   /* flex, to bring them back */
   gap: 2px;
+}
+
+
+/* ---------- The filters ----------
+   Bottom left, under the column: the word Filter, set like the search, light and faint, lit when pointed at.
+   Pointing at it opens the panel of filters over the column, as the search's matches take it (js/filters.js);
+   the group words and category links step aside while it is open. With filters on, the word stays lit and
+   how many shows at the right, just before a ✕ that clears them. Like the search, the word gives way when
+   the list wakes. The owner's pick of mockups/filter-panel.html, 2026-12-08: way 1, opened by pointing. */
+
+.filter {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 7;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--top-row);
+  padding: 18px 12px 22px var(--edge);
+}
+
+/* The search's faint box, behind the words, sweeping in from the left */
+.filter::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 10px;
+  bottom: 14px;
+  left: calc(var(--edge) - 12px);
+  right: 0;
+  background: color-mix(in srgb, var(--soft) 60%, var(--bg));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .14s cubic-bezier(.4, 0, .6, 1);
+  pointer-events: none;
+}
+
+.filter:hover::before,
+.filter-open .filter::before,
+.filter.on::before {
+  transform: none;
+  transition: transform .2s var(--ease);
+}
+
+.filter-word,
+.filter-count {
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  font: 200 var(--title-size)/1.15 var(--head);
+  letter-spacing: -.02em;
+  color: var(--faint);
+  transition: color .15s;
+}
+
+.filter:hover .filter-word,
+.filter-open .filter-word,
+.filter.on .filter-word {
+  color: var(--ink);
+}
+
+.filter-count {
+  margin-left: auto;
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+}
+
+.filter-count:empty {
+  display: none;
+}
+
+.filter-clear {
+  margin-left: 10px;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--faint);
+}
+
+.filter-clear:hover {
+  color: var(--ink);
+}
+
+.filter-clear svg {
+  display: block;
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.filter-clear[hidden] {
+  display: none;
+}
+
+/* The panel: the column from under the search to above the word, rising from the word, its foot fading */
+.filter-panel {
+  position: absolute;
+  top: var(--top-row);
+  bottom: var(--top-row);
+  left: 0;
+  right: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  box-sizing: border-box;
+  padding: 12px 16px 40px var(--edge);
+  overflow-y: auto;
+  scrollbar-width: none;
+  background: var(--bg);
+  visibility: hidden;
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path .16s cubic-bezier(.4, 0, .6, 1), visibility .16s;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 48px), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 48px), transparent);
+}
+
+.filter-panel::-webkit-scrollbar {
+  display: none;
+}
+
+.filter-open .filter-panel {
+  visibility: visible;
+  clip-path: inset(0);
+  transition: clip-path .24s var(--ease);
+}
+
+.filter-open .group-list,
+.filter-open .category-links,
+.filter-open .matches {
+  visibility: hidden;
+}
+
+.filter-panel h3 {
+  margin: 0 0 6px;
+  font: 400 var(--small-size)/1.3 Inter, sans-serif;
+  color: var(--faint);
+}
+
+.filter-choices {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* A choice: a small square, filled when on, its name and how many it would show */
+.filter-choice {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  border: 0;
+  background: none;
+  padding: 4px 0;
+  cursor: pointer;
+  text-align: left;
+  font: 400 var(--text-size)/1.3 Inter, sans-serif;
+  color: var(--mute);
+  transition: color .15s, opacity .15s;
+}
+
+.filter-choice::before {
+  content: '';
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border: 1px solid currentColor;
+  border-radius: 1px;
+  transform: translateY(1px);
+  opacity: .7;
+}
+
+.filter-choice:hover,
+.filter-choice.on {
+  color: var(--ink);
+}
+
+.filter-choice.on::before {
+  background: currentColor;
+  opacity: 1;
+}
+
+.filter-n {
+  margin-left: auto;
+  padding-left: 12px;
+  font-size: var(--small-size);
+  font-variant-numeric: tabular-nums;
+  color: var(--faint);
+}
+
+/* Nothing to show with the other lists' choices */
+.filter-choice:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+.filter-choice:disabled:hover {
+  color: var(--mute);
 }
 
 

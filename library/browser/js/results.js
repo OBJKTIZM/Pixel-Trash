@@ -12,6 +12,7 @@ import { openObject, closeObject, markSelected } from './object.js';
 import { renderFull } from './full-page.js';
 import { writeAddress } from './route.js';
 import { pictureTiles } from './tile-pictures.js';
+import { passes, filtering, filterShowing } from './filters.js';
 
 const input = el.searchInput, clear = el.searchClear;
 const view = el.gallery, panel = el.matches, names = el.matchNames;
@@ -24,6 +25,7 @@ export const matchedObjects = () => state.search.matches.map(match => match.obje
 export function runSearch() {
   const wasSearching = searching();
   state.search = search(input.value);
+  if (state.search && filtering()) state.search = { ...state.search, matches: state.search.matches.filter(match => passes(match.object)) };   // only what the filters leave
   state.hits = state.search ? new Map(state.search.matches.map(match => [match.object, match])) : null;
 
   clear.hidden = !input.value;
@@ -211,9 +213,16 @@ input.addEventListener('keydown', e => {
 
 // The search gives way as the list wakes, gone before the words reach it; while there is a query, or on
 // the full page, it stays.
-let boxOpacity = 1;
+let boxOpacity = 1, wordOpacity = 1;
 export function tickSearchBox() {
   const opacity = input.value || state.fullOpen ? 1 : 1 - ease(Math.min(1, list.wake * 2.5));
+  // So does the word Filter, unless filters are on or its panel is open
+  const filterOpacity = filterShowing() ? 1 : opacity;
+  if (filterOpacity !== wordOpacity) {
+    wordOpacity = filterOpacity;
+    el.filter.style.opacity = filterOpacity.toFixed(3);
+    el.filter.style.pointerEvents = filterOpacity < .5 ? 'none' : '';
+  }
   if (opacity === boxOpacity) return;
   boxOpacity = opacity;
   for (const corner of [el.search, el.pageSettings]) {   // the settings in the bottom corner give way with it

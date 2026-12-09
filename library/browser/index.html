@@ -40,6 +40,13 @@
     </div>
     <!-- Bottom left: day or night, and the size of the gallery's pictures (js/page-settings.js) -->
     <div class="page-settings" id="page-settings"></div>
+    <!-- The filters (js/filters.js): the word Filter in the bottom left corner, and the panel it opens over the column -->
+    <div class="filter-panel" id="filter-panel" aria-label="Filters"></div>
+    <div class="filter" id="filter">
+      <button class="filter-word" id="filter-word" aria-expanded="false" aria-controls="filter-panel">Filter</button>
+      <span class="filter-count" id="filter-count"></span>
+      <button class="filter-clear" id="filter-clear" aria-label="Clear the filters" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg></button>
+    </div>
   </div>
 
   <!-- Right: the gallery, with the peek at one object sliding in beside it. -->

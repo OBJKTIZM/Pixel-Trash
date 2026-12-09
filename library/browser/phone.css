@@ -79,6 +79,8 @@ body {
 .group-list,
 .category-links,
 .page-settings,
+.filter,
+.filter-panel,
 .app.searching .matches {
   display: none;
 }

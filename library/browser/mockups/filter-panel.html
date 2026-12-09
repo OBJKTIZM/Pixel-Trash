@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filter panel mock-ups</title>
+<!-- Mock-ups only, not the app: the real app runs in the frame below, and this page adds a word "Filter" in its
+     bottom left corner and a panel of filters, so they can be tried on the library's real objects. Nothing in
+     index.html, app.css or js/ changes. Three ways the panel opens; the same filters in each. 2026-12-08.
+     Serve with serve.mjs (README) so the scout and the tests' models are there to filter on. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root { --bg: #fff; --ink: #111; --mute: #5e5e5e; --faint: #8a8a8a; --soft: #f4f4f4; color-scheme: light; }
+:root[data-theme="dark"] { --bg: #0a0a0a; --ink: #f5f5f5; --mute: #999; --faint: #666; --soft: #171717; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 13px/1.45 Inter, system-ui, sans-serif; }
+body { display: flex; flex-direction: column; }
+.bar { flex: none; display: flex; flex-wrap: wrap; gap: 6px 26px; align-items: baseline; padding: 10px 16px 8px; background: var(--soft); }
+.bar b { font-weight: 600; margin-right: 4px; }
+.switch { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.switch span { color: var(--faint); font-size: 12px; }
+.switch button, .acts button { padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: var(--faint); }
+.switch button:hover, .acts button:hover { color: var(--mute); }
+.switch button[aria-pressed="true"] { color: var(--ink); }
+.acts { display: flex; gap: 14px; margin-left: auto; }
+.acts button { color: var(--mute); }
+.note { flex-basis: 100%; color: var(--mute); font-size: 12px; min-height: 2.9em; }
+.frame-box { flex: 1; min-height: 0; position: relative; }
+iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <b>Filter panel mock-ups</b>
+  <div class="switch" data-key="way"><span>Way</span>
+    <button data-v="1">1 Takes the column, on pointing</button>
+    <button data-v="2">2 Rises from the word</button>
+    <button data-v="3">3 Beside the column</button>
+  </div>
+  <div class="switch" data-key="theme"><span>By</span><button data-v="light">Day</button><button data-v="dark">Night</button></div>
+  <div class="acts"><button id="open">Open the panel</button><button id="try">Try: has a model</button><button id="copy">Copy pick</button></div>
+  <div class="note" id="note"></div>
+</div>
+<div class="frame-box"><iframe id="app" title="The library, with the filter panel added"></iframe></div>
+<script>
+const pick = { way: '1', theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light' };
+const NOTES = {
+  1: 'Takes the column, opened by pointing: point at the word Filter and the panel takes the left column over, as the search\'s matches do. It stays while the pointer is on the word or the panel, so you can tick filters; move off both and it goes after a quarter second, and the group words come back. Nothing covers the gallery, so you see the pictures narrow as you click. A click (or a tap) still opens and shuts it.',
+  2: 'Rises from the word: the panel grows up out of the word Filter on the search\'s faint box, over the lower part of the column. The group word and its links stay in sight above it. Shorter, so a long list (the groups) scrolls inside it.',
+  3: 'Beside the column: the panel slides out to the right of the column, over the gallery\'s left edge, so the list and the search stay as they are. The most room for the filters, but it covers some pictures.',
+};
+const frame = document.getElementById('app');
+const doc = () => frame.contentDocument;
+const win = () => frame.contentWindow;
+
+function load() { frame.src = '../index.html#packaging/drinks'; }
+frame.addEventListener('load', () => { apply(); setTimeout(() => { apply(); rest(); }, 900); });
+
+// ---------- What goes into the frame ----------
+const CSS = `
+/* The word, bottom left: set like the search, light and faint, lit on hover; a faint box sweeps in behind it */
+.mock-filter { position: absolute; left: 0; right: 0; bottom: 0; z-index: 7; isolation: isolate; display: flex; align-items: center;
+  height: var(--top-row); padding: 18px 12px 22px var(--edge); box-sizing: border-box; }
+.mock-filter::before { content: ''; position: absolute; z-index: -1; top: 10px; bottom: 14px; left: calc(var(--edge) - 12px); right: 0;
+  background: color-mix(in srgb, var(--soft) 60%, var(--bg)); transform: scaleX(0); transform-origin: left;
+  transition: transform .14s cubic-bezier(.4, 0, .6, 1); pointer-events: none; }
+.mock-filter:hover::before, .mock-open .mock-filter::before, .mock-active .mock-filter::before { transform: none; transition: transform .2s var(--ease); }
+.mock-word { border: 0; background: none; padding: 0; cursor: pointer; font: 200 var(--title-size)/1.15 var(--head); letter-spacing: -.02em;
+  color: var(--faint); transition: color .15s; }
+.mock-word:hover, .mock-open .mock-word, .mock-active .mock-word { color: var(--ink); }
+/* With filters on, how many sits at the right, just before the ✕, in the word's own type */
+.mock-count { margin-left: auto; cursor: pointer; font: 200 var(--title-size)/1.15 var(--head); letter-spacing: -.02em; color: var(--mute);
+  font-variant-numeric: tabular-nums; }
+.mock-count:empty { display: none; }
+.mock-clear { margin-left: 10px; border: 0; background: none; padding: 0; cursor: pointer; color: var(--faint); font-size: 18px; line-height: 1; }
+.mock-clear:hover { color: var(--ink); }
+.mock-clear svg { display: block; width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+.mock-clear[hidden] { display: none; }
+
+/* The panel: the same in each way, only where it sits and how it comes in change */
+.mock-panel { position: absolute; z-index: 6; display: flex; flex-direction: column; gap: 22px; overflow-y: auto; scrollbar-width: none;
+  box-sizing: border-box; visibility: hidden; }
+.mock-panel::-webkit-scrollbar { display: none; }
+.mock-panel h3 { margin: 0 0 6px; font: 400 var(--small-size)/1.3 Inter, sans-serif; color: var(--faint); }
+.mock-panel .opts { display: flex; flex-direction: column; align-items: stretch; }
+.mock-opt { display: flex; align-items: baseline; gap: 10px; border: 0; background: none; padding: 4px 0; cursor: pointer; text-align: left;
+  font: 400 var(--text-size)/1.3 Inter, sans-serif; color: var(--mute); transition: color .15s, opacity .15s; }
+.mock-opt::before { content: ''; flex: none; width: 9px; height: 9px; border: 1px solid currentColor; border-radius: 1px; transform: translateY(1px); opacity: .7; }
+.mock-opt:hover { color: var(--ink); }
+.mock-opt.on { color: var(--ink); }
+.mock-opt.on::before { background: currentColor; opacity: 1; }
+.mock-opt .c { margin-left: auto; padding-left: 12px; color: var(--faint); font-variant-numeric: tabular-nums; font-size: var(--small-size); }
+.mock-opt.none { opacity: .35; cursor: default; }
+.mock-opt.none:hover { color: var(--mute); }
+
+/* 1 Takes the column */
+.mock-1 .mock-panel { top: var(--top-row); bottom: var(--top-row); left: 0; right: 0; padding: 12px 16px 40px var(--edge); background: var(--bg);
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 48px), transparent); mask-image: linear-gradient(#000 calc(100% - 48px), transparent);
+  clip-path: inset(100% 0 0 0); transition: clip-path .16s cubic-bezier(.4, 0, .6, 1), visibility .16s; }
+.mock-1.mock-open .mock-panel { visibility: visible; clip-path: inset(0); transition: clip-path .24s var(--ease); }
+.mock-1.mock-open .group-list, .mock-1.mock-open .category-links, .mock-1.mock-open .matches { visibility: hidden; }
+
+/* 2 Rises from the word */
+.mock-2 .mock-panel { bottom: calc(var(--top-row) - 14px); left: calc(var(--edge) - 12px); right: 0; max-height: 62%;
+  padding: 16px 16px 12px 12px; background: color-mix(in srgb, var(--soft) 60%, var(--bg));
+  clip-path: inset(100% 0 0 0); transition: clip-path .16s cubic-bezier(.4, 0, .6, 1), visibility .16s; }
+.mock-2.mock-open .mock-panel { visibility: visible; clip-path: inset(0); transition: clip-path .24s var(--ease); }
+.mock-2.mock-open .mock-filter::before { top: 0; }
+
+/* 3 Beside the column */
+.mock-3 .mock-panel { position: fixed; top: 0; bottom: 0; left: var(--sidebar-width, 300px); width: 280px; z-index: 8; padding: calc(var(--top-row) + 12px) 20px 20px;
+  background: color-mix(in srgb, var(--soft) 60%, var(--bg)); clip-path: inset(0 100% 0 0);
+  transition: clip-path .16s cubic-bezier(.4, 0, .6, 1), visibility .16s; }
+.mock-3.mock-open .mock-panel { visibility: visible; clip-path: inset(0); transition: clip-path .26s var(--ease); }
+
+/* What the filters leave out */
+.mock-out { display: none !important; }
+`;
+
+const FILTER_X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg>';
+let facts = null;                       // object id -> {has: Set, from, group}
+let app = null;                         // the page's own state, groups and list, to move the list
+const chosen = { has: new Set(), from: new Set(), group: new Set() };
+const SECTIONS = [['has', 'Has'], ['group', 'Group'], ['from', 'Model from']];
+
+function apply() {
+  const d = doc();
+  if (!d?.documentElement || !d.body || !d.querySelector('.sidebar')) return;
+  const root = d.documentElement;
+  root.dataset.theme = pick.theme;
+  document.documentElement.dataset.theme = pick.theme;
+  let style = d.getElementById('mock-style');
+  if (!style) { style = d.createElement('style'); style.id = 'mock-style'; d.head.append(style); }
+  style.textContent = CSS;
+  for (const v of '123') root.classList.toggle('mock-' + v, pick.way === v);
+  if (!d.mockWired) wire(d);
+}
+
+async function wire(d) {
+  d.mockWired = true;
+  const sidebar = d.querySelector('.sidebar');
+  sidebar.insertAdjacentHTML('beforeend', `
+    <div class="mock-panel" id="mock-panel" aria-label="Filters"></div>
+    <div class="mock-filter"><button class="mock-word" id="mock-word" aria-expanded="false">Filter</button>
+      <span class="mock-count" id="mock-count"></span><button class="mock-clear" id="mock-clear" aria-label="Clear the filters" hidden>${FILTER_X}</button></div>`);
+  // With a mouse, way 1 is opened by pointing alone: a click then leaves it open
+  const toggle = e => (pick.way === '1' && e.pointerType === 'mouse' ? setOpen(true) : setOpen(!d.documentElement.classList.contains('mock-open')));
+  d.getElementById('mock-word').addEventListener('click', toggle);
+  d.getElementById('mock-count').addEventListener('click', toggle);
+  // Way 1 opens on pointing: pointing at the word (or the number) opens the panel, and it stays while the pointer
+  // is on the word or the panel, so a filter can be picked; leaving both puts it away after a short grace, so
+  // crossing from one to the other, or brushing the edge, doesn't shut it. A click still opens and shuts it (touch).
+  let shut = 0;
+  const hover = e => pick.way === '1' && e.pointerType === 'mouse';
+  const stay = e => { if (!hover(e)) return; clearTimeout(shut); setOpen(true); };
+  const go = e => { if (!hover(e)) return; clearTimeout(shut); shut = setTimeout(() => setOpen(false), 250); };
+  const word = d.querySelector('.mock-filter'), panel = d.getElementById('mock-panel');
+  for (const part of [word, panel]) { part.addEventListener('pointerenter', stay); part.addEventListener('pointerleave', go); }
+  d.getElementById('mock-clear').addEventListener('click', () => { for (const s of Object.values(chosen)) s.clear(); update(); });
+  d.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+  // Ways 2 and 3 cover something: a click elsewhere puts the panel away
+  d.addEventListener('pointerdown', e => {
+    if (pick.way !== '1' && !e.target.closest('.mock-panel, .mock-filter')) setOpen(false);
+  });
+  d.getElementById('mock-panel').addEventListener('click', e => {
+    const opt = e.target.closest('.mock-opt');
+    if (!opt || opt.classList.contains('none')) return;
+    const set = chosen[opt.dataset.s];
+    set.has(opt.dataset.v) ? set.delete(opt.dataset.v) : set.add(opt.dataset.v);
+    update();
+  });
+  // The search draws its results anew as you type: the filters go on them too
+  const again = () => requestAnimationFrame(() => filterPage());
+  new MutationObserver(again).observe(d.getElementById('gallery'), { childList: true });
+  new MutationObserver(again).observe(d.getElementById('match-names'), { childList: true });
+  new MutationObserver(() => requestAnimationFrame(hideLinks)).observe(d.getElementById('category-links-list'), { childList: true });
+  facts = await readFacts();
+  update();
+}
+
+function setOpen(open) {
+  const d = doc();
+  d.documentElement.classList.toggle('mock-open', open);
+  d.getElementById('mock-word')?.setAttribute('aria-expanded', open);
+}
+
+// What each object has, from the app's own modules (the same instances the page runs)
+async function readFacts() {
+  const w = win();
+  // Absolute addresses, so they are the very modules the page loaded, not new copies
+  const at = path => new URL(path, doc().baseURI).href;
+  const { objects } = await w.eval(`import('${at('js/catalog.js')}')`);
+  const { modelFor } = await w.eval(`import('${at('js/models.js')}')`);
+  const [{ state }, { groups }, { goToGroup }] = await Promise.all(['js/state.js', 'js/catalog.js', 'js/group-list.js'].map(path => w.eval(`import('${at(path)}')`)));
+  app = { state, groups, goToGroup };
+  const out = new Map();
+  for (const o of objects) {
+    if (out.has(o.id)) continue;
+    let from = null;
+    if (o.experiment) from = o.experiment.trailerPark ? 'Trailer Park code' : o.experiment.levelName;
+    else if (o.started) {
+      const made = await modelFor(o, { variant: 0, damage: 0, look: 0 }).catch(() => null);
+      if (made?.source) from = made.notes?.includes('Test model') ? 'Test model' : 'Probe';
+    }
+    const has = new Set();
+    if (o.started) has.add('Spec');
+    if (from) has.add('Model');
+    out.set(o.id, { has, from, group: o.group.name });
+  }
+  return out;
+}
+
+const fits = (f, skip) => SECTIONS.every(([key]) => {
+  if (key === skip || !chosen[key].size) return true;
+  return key === 'has' ? [...chosen.has].some(v => f.has.has(v)) : chosen[key].has(f[key]);
+});
+
+function update() {
+  drawPanel();
+  filterPage();
+  const d = doc();
+  const n = Object.values(chosen).reduce((sum, s) => sum + s.size, 0);
+  d.getElementById('mock-count').textContent = n || '';
+  d.getElementById('mock-clear').hidden = !n;
+  d.documentElement.classList.toggle('mock-active', !!n);
+}
+
+// Each option with how many it would show, given the other sections' choices
+function drawPanel() {
+  const d = doc(), all = [...facts.values()];
+  const options = {
+    has: ['Spec', 'Model'],
+    from: [...new Set(all.map(f => f.from).filter(Boolean))].sort((a, b) => all.filter(f => f.from === b).length - all.filter(f => f.from === a).length),
+    group: [...new Set(all.map(f => f.group))],
+  };
+  d.getElementById('mock-panel').innerHTML = SECTIONS.map(([key, title]) => {
+    const pool = all.filter(f => fits(f, key));
+    const rows = options[key].map(v => {
+      const count = pool.filter(f => (key === 'has' ? f.has.has(v) : f[key] === v)).length;
+      const on = chosen[key].has(v);
+      return `<button class="mock-opt${on ? ' on' : ''}${!count && !on ? ' none' : ''}" data-s="${key}" data-v="${v}">${v}<span class="c">${count.toLocaleString()}</span></button>`;
+    }).join('');
+    return `<section><h3>${title}</h3><div class="opts">${rows}</div></section>`;
+  }).join('');
+}
+
+// Hide what doesn't fit, in the gallery, the results and the matches; headings count what's left
+function filterPage() {
+  const d = doc();
+  if (!d || !facts) return;
+  const keep = id => { const f = facts.get(id); return !f || fits(f); };
+  d.querySelectorAll('.tile[data-object], #match-names [data-object]').forEach(t => t.classList.toggle('mock-out', !keep(t.dataset.object)));
+  d.querySelectorAll('#gallery section.category, #gallery .category').forEach(sec => {
+    const shown = sec.querySelectorAll('.tile[data-object]:not(.mock-out)').length;
+    sec.classList.toggle('mock-out', !shown);
+    const small = sec.querySelector('h2 small');
+    if (small) { small.dataset.all ??= small.textContent; small.textContent = shown; }
+  });
+  hideLinks();
+  win().dispatchEvent(new Event('resize'));
+  // When the group in view is left empty, the list on the left goes to the first group that still has something,
+  // and the gallery follows it, as when you pick a group yourself. An empty group keeps its (now empty) block.
+  const { state, groups, goToGroup } = app;
+  if (state.search || !state.group) return;
+  const has = id => d.querySelector(`#gallery .group-block[data-group="${id}"]:not([data-copy]) .category:not(.mock-out)`);
+  if (!has(state.group.id)) {
+    const next = groups.find(group => has(group.id));
+    if (next) goToGroup(next);
+  }
+}
+
+// The chosen group's category links: only those with something left
+function hideLinks() {
+  const d = doc();
+  const id = app?.state.group?.id;
+  if (!d || !id) return;
+  const block = d.querySelector(`#gallery .group-block[data-group="${id}"]:not([data-copy])`);
+  d.querySelectorAll('#category-links-list [data-category]').forEach(link =>
+    link.classList.toggle('mock-out', !!block?.querySelector(`.category[data-category="${link.dataset.category}"].mock-out`)));
+}
+
+// A fresh page opens with every group showing; using the gallery puts the list to rest
+function rest() { doc()?.getElementById('gallery')?.dispatchEvent(new WheelEvent('wheel')); }
+
+// ---------- The bar ----------
+function mark() {
+  document.querySelectorAll('.switch').forEach(sw => sw.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', pick[sw.dataset.key] === b.dataset.v)));
+  document.getElementById('note').textContent = NOTES[pick.way];
+}
+document.querySelectorAll('.switch').forEach(sw => sw.addEventListener('click', e => {
+  const b = e.target.closest('button[data-v]');
+  if (!b) return;
+  pick[sw.dataset.key] = b.dataset.v;
+  mark();
+  apply();
+}));
+document.getElementById('open').addEventListener('click', () => setOpen(true));
+document.getElementById('try').addEventListener('click', () => {
+  for (const s of Object.values(chosen)) s.clear();
+  chosen.has.add('Model');
+  update();
+  setOpen(true);
+});
+document.getElementById('copy').addEventListener('click', e => {
+  navigator.clipboard?.writeText(`filter-panel.html: way ${pick.way} (${e.target.closest('.bar').querySelector(`[data-key="way"] [data-v="${pick.way}"]`).textContent})`);
+  e.target.textContent = 'Copied';
+  setTimeout(() => (e.target.textContent = 'Copy pick'), 1200);
+});
+mark();
+load();
+</script>
+</body>
+</html>

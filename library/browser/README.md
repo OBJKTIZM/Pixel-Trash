@@ -55,6 +55,18 @@ Two faint icons in the bottom left corner, lit on hover. Like the search, they g
 - The left panel lists the matches by name. It scrolls in step with the grid, fades out at its ends like the list, and brings a picture into view when you point at its name.
 - **"probe"** finds every object with a probe model at once (2026-12-06, the owner's ask): a search word, not a category, since a probe says how a model is made so far, not what the object is. An object has one when the server serves its probe (`probes/index.json`) or it has a saved thumbnail (`thumbs/index.json`, so a plain server knows them too). It joins other words: *probe can* finds the drink can and the paint can.
 
+### Filters
+
+Added 2026-12-08, the owner's pick of `mockups/filter-panel.html` (way 1, opened by pointing). `js/filters.js`.
+
+- **The word *Filter*** sits in the bottom left corner, set like *Search* in the top left: light and faint, lit when pointed at, with the same faint box sweeping in behind it. Like the search, it gives way when the list wakes, unless filters are on.
+- **Pointing at it opens the panel**, which takes the column over from under the search to above the word, as the search's matches do; the group words and category links step aside. It stays while the pointer is on the word or the panel, so filters can be ticked, and goes a quarter second after the pointer leaves both. A click or a tap opens and shuts it too, and Esc shuts it.
+- **Three lists**, ticked on and off, each choice with how many objects it would show: *Has* (Spec, Model), *Group* (every group) and *Model from* (Scout, Trailer Park code, Probe, Pack, Bare prompt, One shot, Cup detail, by how many). Choices in one list widen it; the lists narrow each other. A choice that would show nothing is faded. A spec's object counts as having a model where its probe (or a test model) builds it, known a moment after the page opens.
+- **What they leave out goes**: from the gallery, the category links, and the search's results and names. A category with nothing left goes, and when the group in view is left empty the gallery goes to the first group that still has something. The full page's small gallery shows everything. Changing a filter closes the peek, as a new search does.
+- **With filters on**, how many shows at the right of the corner, just before a ✕ that clears them. Nothing is kept for the next visit, and the address doesn't hold them.
+- **The list's strip stops above it**: pointing down the left of the column opens the list only above the word's row, so heading for *Filter* doesn't open the list on the way, and pointing at the word's row puts an open list to rest (`js/group-list.js`).
+- Not on a phone yet (`phone.css` hides it).
+
 ### The peek
 
 One object opens as a card in a panel on the right, running the full height, so you can compare it with the gallery.

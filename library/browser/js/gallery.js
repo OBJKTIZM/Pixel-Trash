@@ -12,6 +12,7 @@ import { renderResults, followNames, matchedObjects } from './results.js';
 import { openObject, closeObject } from './object.js';
 import { back, writeAddress } from './route.js';
 import { pictureTiles } from './tile-pictures.js';
+import { shownCategories, shownObjects } from './filters.js';
 
 const view = el.gallery;
 
@@ -43,7 +44,11 @@ export function tileHtml(object) {
 }
 
 function blockHtml(group, copy) {
-  const sections = group.categories.map(category => `<section class="category" data-category="${category.id}"><h2>${escapeHtml(category.name)}<small>${category.objects.length}</small></h2><div class="tile-grid">${category.objects.map(object => tileHtml(object)).join('')}</div></section>`);
+  // Only what the filters leave (js/filters.js): a category with nothing left goes, and a group with nothing is an empty block
+  const sections = shownCategories(group).map(category => {
+    const shown = shownObjects(category);
+    return `<section class="category" data-category="${category.id}"><h2>${escapeHtml(category.name)}<small>${shown.length}</small></h2><div class="tile-grid">${shown.map(object => tileHtml(object)).join('')}</div></section>`;
+  });
   return `<div class="group-block" data-group="${group.id}"${copy ? ' data-copy' : ''}>${sections.join('')}</div>`;
 }
 
@@ -70,7 +75,7 @@ export function renderGallery() {
   lock = null;
   browse.block = realBlock(state.group);
   browse.sections = sectionsOf(browse.block);
-  const keep = state.category && state.group.categories.includes(state.category) ? state.category.id : null;
+  const keep = state.category && shownCategories(state.group).includes(state.category) ? state.category.id : null;
   view.scrollTo({ top: keep ? sectionTop(keep) : browse.block.offsetTop, behavior: 'instant' });   // also stops a glide still running from before
   anchor = null;
   seenWidth = view.clientWidth;
@@ -100,7 +105,7 @@ export function chooseGroup(group) {
 export const cancelRender = () => clearTimeout(renderTimer);
 
 // The objects you can step through: the search's matches, or the chosen group's.
-export const objectsInView = () => (searching() ? matchedObjects() : state.group.categories.flatMap(category => category.objects));
+export const objectsInView = () => (searching() ? matchedObjects() : shownCategories(state.group).flatMap(shownObjects));
 
 // The tile for an object: in the block in view if it is there, else anywhere but a copy.
 export function tileFor(object) {

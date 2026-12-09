@@ -12,6 +12,7 @@ import { escapeHtml } from './catalog.js';
 import { clamp, ease, approach } from './util.js';
 import { browse, isBrowsing, watchGallery, glideToCategory } from './gallery.js';
 import { onListWheel } from './group-list.js';
+import { shownCategories } from './filters.js';
 
 const links = el.categoryLinks;
 const buttons = () => [...links.querySelectorAll('button')];
@@ -31,7 +32,7 @@ const HAND_OVER = .7;   // how far through a category the next link starts to ta
 
 // Put in the chosen group's links. Done only once the old ones have faded out.
 function fill() {
-  el.categoryLinksList.innerHTML = state.group.categories.map(category => `<button data-category="${category.id}">${escapeHtml(category.name)}</button>`).join('');
+  el.categoryLinksList.innerHTML = shownCategories(state.group).map(category => `<button data-category="${category.id}">${escapeHtml(category.name)}</button>`).join('');
   linksFor = state.group;
   browse.marked = null;
   links.style.removeProperty('--line-top');

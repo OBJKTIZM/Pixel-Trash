@@ -1,0 +1,130 @@
+// The filters: the word Filter in the bottom left corner, under the column, and a panel of filters that takes the
+// column over (the owner's pick of mockups/filter-panel.html, 2026-12-08: way 1, opened by pointing).
+//
+// Pointing at the word opens the panel over the column, as the search's matches take it; it stays while the
+// pointer is on the word or the panel, so filters can be ticked, and goes a quarter second after the pointer
+// leaves both. A click or a tap opens and shuts it too (a touch screen can't point). With filters on, how many
+// shows at the right, just before a ✕ that clears them.
+//
+// Three lists, ticked on and off, each choice with how many objects it would show:
+//   Has         Spec, Model
+//   Group       the library's groups
+//   Model from  where an object's model comes from: Scout, Trailer Park code, Probe, Pack, ...
+// Choices in one list widen it (Scout or Pack); lists narrow each other (a model, in Paper). The gallery, the
+// search's results and names, and the category links show only what is left; a category left empty goes, and
+// when the group in view is left empty the gallery goes to the first group that still has something. The full
+// page's small gallery shows everything. Nothing is kept for the next visit.
+import { groups, objects, escapeHtml } from './catalog.js';
+import { state, el } from './state.js';
+import { modelFor } from './models.js';
+import { runSearch } from './results.js';
+
+const LISTS = [['has', 'Has'], ['group', 'Group'], ['from', 'Model from']];
+const chosen = { has: new Set(), group: new Set(), from: new Set() };
+
+// ---- What each object has
+
+// Where an object's model comes from. A spec's object has one where its probe (or a test model) builds it,
+// known a moment after the page opens.
+const FIRST = { variant: 0, damage: 0, look: 0 };
+const facts = new Map();
+const factsOf = object => {
+  if (!facts.has(object)) {
+    const made = object.experiment;
+    facts.set(object, { spec: object.started, from: made ? (made.trailerPark ? 'Trailer Park code' : made.levelName) : null, group: object.group.name });
+  }
+  return facts.get(object);
+};
+const probesRead = Promise.all(objects.filter(object => object.started && !object.experiment).map(async object => {
+  const made = await modelFor(object, FIRST).catch(() => null);
+  if (made?.source) factsOf(object).from = made.notes?.includes('Test model') ? 'Test model' : 'Probe';
+}));
+
+const hasChoice = (fact, choice) => (choice === 'Spec' ? fact.spec : choice === 'Model' ? !!fact.from : false);
+const fits = (fact, skip) => LISTS.every(([key]) => {
+  if (key === skip || !chosen[key].size) return true;
+  return key === 'has' ? [...chosen.has].some(choice => hasChoice(fact, choice)) : chosen[key].has(fact[key]);
+});
+
+export const filtering = () => LISTS.some(([key]) => chosen[key].size);
+export const passes = object => !filtering() || fits(factsOf(object));
+// A category's objects, and a group's categories, that the filters leave
+export const shownObjects = category => (filtering() ? category.objects.filter(passes) : category.objects);
+export const shownCategories = group => (filtering() ? group.categories.filter(category => category.objects.some(passes)) : group.categories);
+
+
+// ---- The word and the panel
+
+const corner = el.filter, panel = el.filterPanel, word = el.filterWord, count = el.filterCount, clear = el.filterClear;
+const isOpen = () => el.app.classList.contains('filter-open');
+export const filterShowing = () => filtering() || isOpen();
+
+function setOpen(open) {
+  if (open && !isOpen()) drawPanel();
+  el.app.classList.toggle('filter-open', open);
+  word.setAttribute('aria-expanded', open);
+}
+
+// Each choice with how many objects it would show, given the other lists' choices
+function drawPanel() {
+  const all = objects.map(factsOf);
+  const froms = [...new Set(all.map(fact => fact.from).filter(Boolean))];
+  const many = from => all.filter(fact => fact.from === from).length;
+  const choices = { has: ['Spec', 'Model'], group: groups.map(group => group.name), from: froms.sort((a, b) => many(b) - many(a)) };
+  panel.innerHTML = LISTS.map(([key, title]) => {
+    const pool = all.filter(fact => fits(fact, key));
+    const rows = choices[key].map(choice => {
+      const n = pool.filter(fact => (key === 'has' ? hasChoice(fact, choice) : fact[key] === choice)).length;
+      const on = chosen[key].has(choice);
+      return `<button class="filter-choice${on ? ' on' : ''}" data-list="${key}" data-choice="${escapeHtml(choice)}" aria-pressed="${on}"${!n && !on ? ' disabled' : ''}>${escapeHtml(choice)}<span class="filter-n">${n.toLocaleString()}</span></button>`;
+    }).join('');
+    return `<section><h3>${title}</h3><div class="filter-choices">${rows}</div></section>`;
+  }).join('');
+}
+
+// The filters changed: the panel's counts, the corner, and the gallery built again for what is left
+function changed() {
+  drawPanel();
+  const n = LISTS.reduce((sum, [key]) => sum + chosen[key].size, 0);
+  count.textContent = n || '';
+  clear.hidden = !n;
+  corner.classList.toggle('on', !!n);
+  // The group in view left empty: the first group that still has something
+  if (state.group && !shownCategories(state.group).length) state.group = groups.find(group => shownCategories(group).length) || state.group;
+  if (state.category && !shownCategories(state.group).includes(state.category)) state.category = null;
+  runSearch();
+}
+
+panel.addEventListener('click', e => {
+  const button = e.target.closest('.filter-choice');
+  if (!button || button.disabled) return;
+  const set = chosen[button.dataset.list];
+  set.has(button.dataset.choice) ? set.delete(button.dataset.choice) : set.add(button.dataset.choice);
+  changed();
+});
+
+clear.addEventListener('click', () => {
+  for (const [key] of LISTS) chosen[key].clear();
+  changed();
+});
+
+// Pointing opens it, and it stays while the pointer is on the word or the panel; leaving both puts it away
+// after a short grace, so crossing from one to the other doesn't. A click with a mouse only opens it (it is
+// already open from pointing); a tap opens and shuts it.
+let shutTimer = 0;
+const stay = e => { if (e.pointerType !== 'mouse') return; clearTimeout(shutTimer); setOpen(true); };
+const go = e => { if (e.pointerType !== 'mouse') return; clearTimeout(shutTimer); shutTimer = setTimeout(() => setOpen(false), 250); };
+for (const part of [corner, panel]) {
+  part.addEventListener('pointerenter', stay);
+  part.addEventListener('pointerleave', go);
+}
+const toggle = e => setOpen(e.pointerType === 'mouse' || !isOpen());
+word.addEventListener('click', toggle);
+count.addEventListener('click', toggle);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) setOpen(false); });
+
+// Once the probes are known, the counts (and a filter on models already on) take them in
+probesRead.then(() => {
+  if (isOpen()) drawPanel();
+  if (filtering()) changed();
+});

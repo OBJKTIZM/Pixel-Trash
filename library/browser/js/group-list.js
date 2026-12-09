@@ -2,7 +2,7 @@
 // The word on the line, high in the column, is the chosen group. At rest only that word shows; the rest
 // fade in while you scroll, drag or use the keys, and rest again when you stop or pick one. Pointing at the
 // chosen word opens the list too, and so does pointing down the left of the column beside the category
-// links' line, from the word to the bottom; it stays open while the pointer is over it (the owner's asks,
+// links' line, from the word down to the word Filter; it stays open while the pointer is over it (the owner's asks,
 // 2026-12-08: nowhere else in the column opens it, and nothing above the word, on the way to the search).
 // A fresh page starts with the whole list showing.
 import { groups } from './catalog.js';
@@ -227,20 +227,24 @@ function overChosenWord(x, y) {
   return y >= top && y < top + list.rowHeight && x >= box.left - 8 && x <= box.right + 8;
 }
 
+// The top of the word Filter's row in the bottom left corner (js/filters.js), or the column's foot where it isn't shown (a phone)
+const filterTop = () => (el.filter.offsetParent ? el.filter.getBoundingClientRect().top : Infinity);
+
 // Whether a point opens the list at rest: the chosen word, or the strip down the left of the column, from
-// the word's top to the bottom, up to just short of the category links' words (so it takes in their line).
+// the word's top down to the word Filter's row, up to just short of the category links' words (so it takes
+// in their line). It stops above Filter, so heading for it doesn't open the list on the way (2026-12-08).
 function inOpenZone(x, y) {
   if (overChosenWord(x, y)) return true;
   const box = reel.getBoundingClientRect();
   const right = box.left + parseFloat(getComputedStyle(el.categoryLinks).paddingLeft) - 16;
-  return y >= box.top + line && y <= box.bottom && x >= box.left && x < right;
+  return y >= box.top + line && y <= box.bottom && y < filterTop() && x >= box.left && x < right;
 }
 
 // The pointer moving over the column with the list at rest, on the list or on the category links over it.
 function pointAt(e) {
   if (e.pointerType === 'touch') return;
-  // The list is up, but the pointer has gone to where the search sits: the list goes to rest and the search comes back.
-  if (e.clientY < el.search.getBoundingClientRect().bottom) {
+  // The list is up, but the pointer has gone to where the search sits, or the word Filter: the list goes to rest and they come back.
+  if (e.clientY < el.search.getBoundingClientRect().bottom || e.clientY >= filterTop()) {
     clearTimeout(hoverTimer);
     onWord = false;
     if (list.wakeTo) wake(false);
