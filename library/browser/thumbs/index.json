@@ -596,9 +596,59 @@
       "from": "3db955a2cb4d",
       "small": true
     },
+    "mailing_tube": {
+      "file": "mailing-tube.webp",
+      "from": "02dbc5ddf0a6",
+      "small": true
+    },
     "padded_mailer": {
       "file": "padded-mailer.webp",
+      "from": "b07d507ff85e",
+      "small": true
+    },
+    "padded_mailer_imported": {
+      "file": "padded-mailer-imported.webp",
       "from": "0f5f6e418b1b",
+      "small": true
+    },
+    "plastic_pallet": {
+      "file": "plastic-pallet.webp",
+      "from": "a75cccebee6e",
+      "small": true
+    },
+    "foam_packing_block": {
+      "file": "foam-packing-block.webp",
+      "from": "e02f13648049",
+      "small": true
+    },
+    "packing_peanuts": {
+      "file": "packing-peanuts.webp",
+      "from": "0613f420c913",
+      "small": true
+    },
+    "bubble_sheet": {
+      "file": "bubble-sheet.webp",
+      "from": "68f4f45acbde",
+      "small": true
+    },
+    "packing_tape_roll": {
+      "file": "packing-tape-roll.webp",
+      "from": "c58cd1972f3e",
+      "small": true
+    },
+    "bulk_sack": {
+      "file": "bulk-sack.webp",
+      "from": "249d83866632",
+      "small": true
+    },
+    "plastic_strapping": {
+      "file": "plastic-strapping.webp",
+      "from": "f41f34da166d",
+      "small": true
+    },
+    "cardboard_sheet": {
+      "file": "cardboard-sheet.webp",
+      "from": "de1b4ba4e482",
       "small": true
     },
     "paperback_book": {
@@ -1449,6 +1499,26 @@
     "backpack_scout": {
       "file": "backpack-scout.webp",
       "from": "01e632edfeb8",
+      "small": true
+    },
+    "moulded_pulp_insert_scout": {
+      "file": "moulded-pulp-insert-scout.webp",
+      "from": "8de47deea70e",
+      "small": true
+    },
+    "poly_mailer_scout": {
+      "file": "poly-mailer-scout.webp",
+      "from": "b3cb00d34690",
+      "small": true
+    },
+    "tape_gun_scout": {
+      "file": "tape-gun-scout.webp",
+      "from": "96e9066bfc97",
+      "small": true
+    },
+    "tape_gun_take_2_scout": {
+      "file": "tape-gun-take-2-scout.webp",
+      "from": "6726b84cf292",
       "small": true
     }
   }
