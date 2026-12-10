@@ -1181,6 +1181,66 @@
       "from": "d50f517618ad",
       "small": true
     },
+    "milk_crate": {
+      "file": "milk-crate.webp",
+      "from": "ec543d640160",
+      "small": true
+    },
+    "bottle_crate": {
+      "file": "bottle-crate.webp",
+      "from": "8f700adbd138",
+      "small": true
+    },
+    "wood_crate": {
+      "file": "wood-crate.webp",
+      "from": "7347b6fe0206",
+      "small": true
+    },
+    "plastic_tote": {
+      "file": "plastic-tote.webp",
+      "from": "035d1a086b19",
+      "small": true
+    },
+    "storage_bin": {
+      "file": "storage-bin.webp",
+      "from": "1a299e9698be",
+      "small": true
+    },
+    "five_gallon_bucket": {
+      "file": "five-gallon-bucket.webp",
+      "from": "ba49657275f4",
+      "small": true
+    },
+    "metal_pail": {
+      "file": "metal-pail.webp",
+      "from": "aeef0eb5dca6",
+      "small": true
+    },
+    "produce_crate": {
+      "file": "produce-crate.webp",
+      "from": "071beb28430c",
+      "small": true
+    },
+    "bread_tray": {
+      "file": "bread-tray.webp",
+      "from": "f6abfafd032a",
+      "small": true
+    },
+    "wicker_basket": {
+      "file": "wicker-basket.webp",
+      "from": "5c53de957398",
+      "small": true
+    },
+    "parts_bin": {
+      "file": "parts-bin.webp",
+      "from": "c9a19b3c781c",
+      "small": true
+    },
+    "hamper": {
+      "file": "hamper.webp",
+      "from": "d6287320b614",
+      "small": true
+    },
     "paint_can_bare_prompt": {
       "file": "paint-can-bare-prompt.webp",
       "from": "7a34cc919bce",
@@ -1331,6 +1391,11 @@
       "from": "640274734d0d",
       "small": true
     },
+    "five_gallon_bucket_scout": {
+      "file": "five-gallon-bucket-scout.webp",
+      "from": "96db866a6259",
+      "small": true
+    },
     "toaster_scout": {
       "file": "toaster-scout.webp",
       "from": "80cd5ebbf947",
@@ -1431,6 +1496,16 @@
       "from": "fdb171fb7ae3",
       "small": true
     },
+    "hamper_scout": {
+      "file": "hamper-scout.webp",
+      "from": "c2b704df2188",
+      "small": true
+    },
+    "parts_bin_scout": {
+      "file": "parts-bin-scout.webp",
+      "from": "6acc29af3cc5",
+      "small": true
+    },
     "work_boot_scout": {
       "file": "work-boot-scout.webp",
       "from": "971ec1a6cd85",
@@ -1444,11 +1519,6 @@
     "mattress_scout": {
       "file": "mattress-scout.webp",
       "from": "0454d2571199",
-      "small": true
-    },
-    "five_gallon_bucket_scout": {
-      "file": "five-gallon-bucket-scout.webp",
-      "from": "96db866a6259",
       "small": true
     },
     "crt_console_tv_scout": {
