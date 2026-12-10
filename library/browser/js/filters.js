@@ -6,13 +6,17 @@
 // leaves both. A click or a tap opens and shuts it too (a touch screen can't point). With filters on, how many
 // shows at the right, just before a ✕ that clears them.
 //
-// Five lists, ticked on and off, each choice with how many objects it would show:
+// Four lists, ticked on and off, each choice with how many objects it would show:
 //   Has         Spec, Model
-//   Material    the object's main material, from docs/tags.md (proposed; only Packaging is tagged so far, 2026-12-09)
-//   Size        its size class, from the same list
-//   Group       the library's groups
+//   Size        its size class, from docs/tags.md (proposed, 2026-12-09)
 //   Model from  where an object's model comes from: Scout, Imported, Probe, Bare prompt, ...
-// An object not tagged yet has no material or size, so ticking one leaves it out.
+//   Material    the object's main material, from the same list
+// An object not tagged yet has no material or size, so ticking one leaves it out. There is no list of groups:
+// the column already browses them (the owner's asking, 2026-12-09).
+//
+// The lists stand in two columns inside the column's width, so the panel needn't scroll (the owner's asking,
+// 2026-12-09). Material, the long one, comes last and runs on into the second column (split()); the others
+// stay whole. Each number sits just after its name, small and faint.
 // Choices in one list widen it (Scout or Pack); lists narrow each other (a model, in Paper). The gallery, the
 // search's results and names, and the category links show only what is left; a category left empty goes, and
 // when the group in view is left empty the gallery goes to the first group that still has something. The full
@@ -22,7 +26,7 @@ import { state, el } from './state.js';
 import { modelSourceOf } from './models.js';
 import { runSearch } from './results.js';
 
-const LISTS = [['has', 'Has'], ['material', 'Material'], ['size', 'Size'], ['group', 'Group'], ['from', 'Model from']];
+const LISTS = [['has', 'Has'], ['size', 'Size'], ['from', 'Model from'], ['material', 'Material']];
 const chosen = Object.fromEntries(LISTS.map(([key]) => [key, new Set()]));
 const SIZES = ['Tiny', 'Small', 'Medium', 'Large', 'Huge'];
 const capital = text => (text ? text[0].toUpperCase() + text.slice(1) : null);
@@ -36,7 +40,7 @@ const facts = new Map();
 const factsOf = object => {
   if (!facts.has(object)) {
     const made = object.experiment;
-    facts.set(object, { spec: object.started, from: made ? made.levelName : null, group: object.group.name,
+    facts.set(object, { spec: object.started, from: made ? made.levelName : null,
       material: capital(object.tags?.material[0]), size: capital(object.tags?.size) });
   }
   return facts.get(object);
@@ -81,16 +85,33 @@ function drawPanel() {
     return values.sort((a, b) => many(b) - many(a));
   };
   const choices = { has: ['Spec', 'Model'], material: byCount('material'), size: SIZES.filter(size => all.some(fact => fact.size === size)),
-    group: groups.map(group => group.name), from: byCount('from') };
-  panel.innerHTML = LISTS.map(([key, title]) => {
+    from: byCount('from') };
+  panel.innerHTML = '<div class="filter-columns"><div class="filter-column">' + LISTS.map(([key, title]) => {
     const pool = all.filter(fact => fits(fact, key));
     const rows = choices[key].map(choice => {
       const n = pool.filter(fact => (key === 'has' ? hasChoice(fact, choice) : fact[key] === choice)).length;
       const on = chosen[key].has(choice);
-      return `<button class="filter-choice${on ? ' on' : ''}" data-list="${key}" data-choice="${escapeHtml(choice)}" aria-pressed="${on}"${!n && !on ? ' disabled' : ''}>${escapeHtml(choice)}<span class="filter-n">${n.toLocaleString()}</span></button>`;
+      return `<button class="filter-choice${on ? ' on' : ''}" data-list="${key}" data-choice="${escapeHtml(choice)}" aria-pressed="${on}"${!n && !on ? ' disabled' : ''}><span class="filter-name">${escapeHtml(choice)}</span><span class="filter-n">${n.toLocaleString()}</span></button>`;
     }).join('');
-    return `<section><h3>${title}</h3><div class="filter-choices">${rows}</div></section>`;
-  }).join('');
+    return `<section class="filter-list" data-list="${key}"><h3>${title}</h3><div class="filter-choices">${rows}</div></section>`;
+  }).join('') + '</div><div class="filter-column"></div></div>';
+  split();
+}
+
+// Material's rows from about halfway down go on into the second column, so the two are the same height. Each
+// column is then as wide as its own longest choice: two equal halves would leave too little for the longest.
+function split() {
+  const [one, two] = panel.querySelectorAll('.filter-column');
+  const rows = [...one.querySelectorAll('[data-list="material"] .filter-choice')];
+  const top = one.getBoundingClientRect().top, half = one.getBoundingClientRect().height / 2;
+  const from = rows.findIndex(row => row.getBoundingClientRect().bottom - top > half + row.offsetHeight / 2);
+  if (from < 1) return;
+  const rest = document.createElement('section');
+  rest.className = 'filter-list';
+  rest.dataset.list = 'material';
+  rest.innerHTML = '<div class="filter-choices"></div>';
+  rest.firstChild.append(...rows.slice(from));
+  two.append(rest);
 }
 
 // The filters changed: the panel's counts, the corner, and the gallery built again for what is left
