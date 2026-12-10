@@ -1181,6 +1181,71 @@
       "from": "d50f517618ad",
       "small": true
     },
+    "plastic_drum": {
+      "file": "plastic-drum.webp",
+      "from": "f9362a47bf9a",
+      "small": true
+    },
+    "wood_barrel": {
+      "file": "wood-barrel.webp",
+      "from": "0c95080ff90b",
+      "small": true
+    },
+    "water_tank": {
+      "file": "water-tank.webp",
+      "from": "c6607aac496c",
+      "small": true
+    },
+    "gas_cylinder": {
+      "file": "gas-cylinder.webp",
+      "from": "dc3b5d6c8dbf",
+      "small": true
+    },
+    "compressed_air_tank": {
+      "file": "compressed-air-tank.webp",
+      "from": "a766d372fce3",
+      "small": true
+    },
+    "keg": {
+      "file": "keg.webp",
+      "from": "3fdbcaff2293",
+      "small": true
+    },
+    "rain_barrel": {
+      "file": "rain-barrel.webp",
+      "from": "b853619855ba",
+      "small": true
+    },
+    "septic_tank_lid": {
+      "file": "septic-tank-lid.webp",
+      "from": "8e0abbe5c184",
+      "small": true
+    },
+    "intermediate_bulk_tank": {
+      "file": "intermediate-bulk-tank.webp",
+      "from": "be167f07f57e",
+      "small": true
+    },
+    "burn_barrel": {
+      "file": "burn-barrel.webp",
+      "from": "9803d3ed66fc",
+      "small": true
+    },
+    "heating_oil_tank": {
+      "file": "heating-oil-tank.webp",
+      "from": "9f505004e08d",
+      "small": true
+    },
+    "bathtub_water_bladder": {
+      "file": "bathtub-water-bladder.webp",
+      "from": "766702678c6b",
+      "small": true
+    },
+    "waste_oil_tank": {
+      "file": "waste-oil-tank.webp",
+      "from": "9b49ba45416c",
+      "small": true
+    },
     "milk_crate": {
       "file": "milk-crate.webp",
       "from": "ec543d640160",
@@ -1504,6 +1569,16 @@
     "parts_bin_scout": {
       "file": "parts-bin-scout.webp",
       "from": "6acc29af3cc5",
+      "small": true
+    },
+    "water_tank_scout": {
+      "file": "water-tank-scout.webp",
+      "from": "8c856ea2d9c3",
+      "small": true
+    },
+    "bathtub_water_bladder_scout": {
+      "file": "bathtub-water-bladder-scout.webp",
+      "from": "c36a21b06c7c",
       "small": true
     },
     "work_boot_scout": {
