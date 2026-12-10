@@ -682,37 +682,112 @@
       "small": true
     },
     "apple_core": {
-      "file": "apple-core_copy-1.webp",
+      "file": "apple-core.webp",
+      "from": "9cc521ff000d",
+      "small": true
+    },
+    "apple_core_imported": {
+      "file": "apple-core-imported_copy-1.webp",
       "from": "da6c91fb7ac1",
       "small": true
     },
     "banana_peel": {
-      "file": "banana-peel_copy-1.webp",
+      "file": "banana-peel.webp",
+      "from": "caeba912bac4",
+      "small": true
+    },
+    "banana_peel_imported": {
+      "file": "banana-peel-imported_copy-1.webp",
       "from": "bcbec512dc35",
       "small": true
     },
+    "pizza_slice": {
+      "file": "pizza-slice.webp",
+      "from": "a84b72fec664",
+      "small": true
+    },
+    "bread_loaf": {
+      "file": "bread-loaf.webp",
+      "from": "5cd876c30a46",
+      "small": true
+    },
     "chicken_bone": {
-      "file": "chicken-bone_copy-1.webp",
+      "file": "chicken-bone.webp",
+      "from": "b372fd385b3f",
+      "small": true
+    },
+    "chicken_bone_imported": {
+      "file": "chicken-bone-imported_copy-1.webp",
       "from": "2d5df8f50e65",
       "small": true
     },
+    "corn_cob": {
+      "file": "corn-cob.webp",
+      "from": "4bc361291013",
+      "small": true
+    },
     "eggshell": {
-      "file": "eggshell_copy-1.webp",
+      "file": "eggshell.webp",
+      "from": "977b4fd7a7d0",
+      "small": true
+    },
+    "eggshell_imported": {
+      "file": "eggshell-imported_copy-1.webp",
       "from": "3ca8944a26c7",
+      "small": true
+    },
+    "orange_peel": {
+      "file": "orange-peel.webp",
+      "from": "6163f06a7e65",
       "small": true
     },
     "watermelon_rind": {
       "file": "watermelon-rind.webp",
+      "from": "f9a401124a42",
+      "small": true
+    },
+    "watermelon_rind_imported": {
+      "file": "watermelon-rind-imported.webp",
       "from": "9ed1c79ebd56",
+      "small": true
+    },
+    "french_fries": {
+      "file": "french-fries.webp",
+      "from": "850063bda239",
+      "small": true
+    },
+    "hamburger": {
+      "file": "hamburger.webp",
+      "from": "35a132592caa",
+      "small": true
+    },
+    "coffee_grounds": {
+      "file": "coffee-grounds.webp",
+      "from": "b12e4fcf51dd",
+      "small": true
+    },
+    "potato": {
+      "file": "potato.webp",
+      "from": "0984373d7be2",
       "small": true
     },
     "fish_bones": {
       "file": "fish-bones.webp",
+      "from": "103449bfce92",
+      "small": true
+    },
+    "fish_bones_imported": {
+      "file": "fish-bones-imported.webp",
       "from": "9bab308e7e30",
       "small": true
     },
     "rotten_fruit": {
-      "file": "rotten-fruit_copy-1.webp",
+      "file": "rotten-fruit.webp",
+      "from": "c18d7c4f477c",
+      "small": true
+    },
+    "rotten_fruit_imported": {
+      "file": "rotten-fruit-imported_copy-1.webp",
       "from": "003d100a770e",
       "small": true
     },
