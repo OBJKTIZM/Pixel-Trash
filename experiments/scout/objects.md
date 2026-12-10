@@ -867,3 +867,119 @@ All sixteen were built at once, each in 1 to 6 minutes and about 66,000 to 110,0
 Two sizes are wrong without real facts: the shower cap is about twice as wide as a real one and the largest thing in the set after the caddy, and the dental floss container is about twice a real one's footprint. The bath pouf's frills read as stacked flat sheets, and the shower cap is the cleanest of the twenty-eight. The rest read as their objects at arm's length and carry heavy wear. Five builders used cutouts or two materials on their own (hair roller, hair clipper, hair straightener, curling iron, shower caddy).
 
 One builder's notes compared its wear with "the rusty-drum bar", which no brief names. It opened only its own pictures, so the phrase came from the project memory every session loads. That is true of every scout builder, so the bare batches are not quite blind to the project's taste.
+
+## Sixteenth batch: scraps, with shape notes and the wear bar (fifteen, 2026-12-10 at the owner's ask)
+
+**The owner's answers (2026-12-10):** "as suggested" for all seven questions below. The suggestions stand as written, and the sheet already follows them. Question 7 suggested no addition, so none was built: the batch is the fifteen.
+
+The library's Scraps (`library/docs/objects.md`, Organic), all fifteen. None has a spec. Seven show in the browser today as the imported trailer-park pack's "trash-classic" props: apple core, banana peel, chicken bone, egg shells, fish bones, melon rind and rotten fruit (a red apple). The owner found them subpar (2026-12-10): flat, clean colour with no age. The other eight have no model. The owner asked to redo all of them and fill the group. This batch jumps ahead of Bags & wraps.
+
+It is built as Drums was: the whole sheet, a shape note per object, the standard answers and the wear bar. One change: the wear bar was written for paint, rust and plastic, so food gets its own ageing answers below. The prompt is unchanged. Picked takes replace the pack's models in the browser, and the pack's go under Duplicates, as the toilet paper roll's did.
+
+Sizes are rough real ones, not researched to the millimetre. Tiny objects are judged at 0.3 m, small at 0.6 m.
+
+### The owner's questions
+
+1. **Fish bones or fish skeleton.** Bones has a "fish skeleton". Suggested: build Scraps' fish bones as a meal's leftover, a cooked fish's frame with its head and tail. Leave the bigger, sun-dried shore skeleton to Bones.
+2. **Chicken bone or long bone.** Bones has a "long bone". Suggested: they're different enough. The chicken bone is a drumstick from a meal, and the long bone is a big animal's leg bone. Build it here.
+3. **Coffee grounds.** A loose pile can't be one piece you pick up. Kitchenware also lists a "coffee filter". Suggested: the spent filter with its grounds in it, as one slumped piece. Kitchenware's coffee filter can stay a clean or empty one.
+4. **French fries.** Suggested: a clump of eight to ten cold, limp fries stuck together as one piece, with no carton. The carton is packaging.
+5. **Rotten fruit.** One name, many fruits, and the apple and orange are already here as the core and the peel. Suggested: a rotten tomato, collapsing and split, with grey mould, so it reads apart from the apple core and orange peel. Other choices: a peach, a pear, or a whole mouldy orange.
+6. **How old.** Fresh scraps mean someone ate recently. Suggested: everything is days to weeks old, rotting, mouldy, drying and dirty. Bones and shells are older, dry and greyed. Not years old, or the food would be gone.
+7. **Additions, built in scout only** (adding them to the library's list is the spec manager's step). Pick any or none:
+   - **avocado half:** the dark pebbled skin with the pit still in it, the flesh gone black-brown.
+   - **tea bag:** dried, stained brown, its string and paper tag stuck to it.
+   - **wilted lettuce head:** the outer leaves gone limp and yellow-brown, slimy at the base.
+   - **half-eaten sandwich:** a triangle of white bread, a bite out, the filling dried.
+   - **peanut shells:** a few split shells. (The sunflower shells are already picked in Litter.)
+
+### The sheet
+
+| Object | Class | Triangles | Texture | Build to | As found | Shape note |
+|---|---|---|---|---|---|---|
+| apple core | small | 100 to 300 | 512 | 80 mm tall, 55 across the ends, 25 at the waist, lying on its side | Every bitten face browned to rust-brown, the flesh shrivelled and pulled in, the skin left at the ends wrinkled and dull, white mould fuzz in the seed cavity, grit on the side it lies on | One waisted form: the bitten faces scoop in from two caps of skin, their edges scalloped by teeth; the seed cavity opens on one side, dark seeds in it; the stalk at one end, the dried calyx at the other |
+| banana peel | small | 100 to 300 | 512 | Lying, 190 long, its strips spread 150 across, 40 tall at the stalk | Nearly black, yellow-brown only in streaks along the ridges, the strips limp and curling at their tips, the inside grey-brown and stringy, wet-glossy where it touches the ground | One peel: three or four strips split from the stalk end and fall open, each a curved trough that flattens as it reaches the ground; outside and inside two surfaces a hair apart |
+| pizza slice | small | 100 to 300 | 512 | 200 long, 140 across the crust, 25 mm tall | Half eaten from the point, the cheese dried leathery and cracked, one pepperoni curled up, the crust hard and pale, blue-green mould growing from the bitten end | One wedge that droops a little: the crust a rounded bead along the wide end, the topping a thin layer dripping over the edges, the bitten end ragged |
+| bread loaf | small | 100 to 300 | 512 | The last half of a sliced loaf, 150 long, 110 wide, 110 tall | Stale, the crust dulled and cracked, the cut face dry and grey, round colonies of blue-green and white mould, one top corner gnawed | One loaf end: a domed top over straight sides, the heel's crust wrapping round the far end; the cut face flat, the slices' lines painted |
+| chicken bone | small | 100 to 300 | 512 | A drumstick bone, 120 long, its knobs 25 across | Picked nearly clean, dried brown meat and gristle left at the big knob, the shaft greyed, the small knob gnawed open, grit stuck on | One shaft flaring into two knuckles, one bigger; the thin second bone lies along the shaft, joined at its ends |
+| corn cob | small | 100 to 300 | 512 | 170 long, 35 across, lying | Eaten, the cob's rows of empty sockets, a few wrinkled kernels left at one end, browning and blotched with black mould, the stem snapped | One tapering cylinder: the grid of sockets painted, the ends modelled, the snapped stem fibrous |
+| eggshell | tiny | 20 to 100 | 128 | Half a shell, 45 across, 40 tall, tipped on its side | Cracked to a jagged rim, brown-speckled and dirty, a dried yellow stain inside, crushed in on one side | One thin cup with a jagged rim; inside and outside two surfaces a hair apart |
+| orange peel | small | 100 to 300 | 512 | A peel taken off in one spiral, 120 across, 50 tall, lying | Dried hard and curled tight, dull brown-orange, the pith yellowed, a patch of green mould, dirt in the creases | One long strip curling in a loose spiral; the outside dimpled (painted), the pith a thick pale inner side |
+| watermelon rind | small | 100 to 300 | 512 | A wedge's rind, 260 along the arc, 90 from curve to cut, 50 thick, lying | Eaten to the white, the pink left as a faded line, the green skin dull and stained, the cut faces yellow-brown and soft, a few black seeds stuck on | One crescent: the striped skin round the curve, a thick pale band inside it, the eaten face scooped and ragged |
+| french fries | small | 100 to 300 | 512 | A clump of eight to ten, 110 long, 60 wide, 30 tall | Cold and limp, stuck together, grey-yellow, two burnt brown, a dull skin of dried grease | One clump: the fries bend and lie over each other as one mass, square in section, not loose sticks |
+| hamburger | small | 100 to 300 | 512 | 100 across, 60 tall | Half eaten, the bun dry and its top slid aside, the patty grey-brown, a limp lettuce leaf and a hardened cheese slice hanging over the edge, green mould on the bun's cut | One squeezed stack: the bun's two domes pressing the patty, the layers slid off true; the bite a ragged scallop through every layer |
+| coffee grounds | small | 100 to 300 | 512 | A spent filter's load, 100 across, 60 tall, slumped | The paper filter torn and stained brown, the grounds packed in it drying paler and cracked on top, white-green mould on the crust | One cone of pleated filter paper, slumped and torn, holding a dark dome of grounds |
+| potato | small | 100 to 300 | 512 | 110 long, 70 wide, 60 tall | Old and soft, wrinkled, green patches, long pale sprouts, a dark rotten patch underneath, dirt in the eyes | One lumpy oval with shallow eyes; four or five thin pale sprouts curl up out of the eyes |
+| fish bones | small | 100 to 300 | 512 | A cooked fish's frame, 230 long, 70 tall at the head, lying | Head and tail left, the spine and ribs bare, dried and yellowed, skin and dark flesh stuck at the head, the eye gone | One spine from head to tail; ribs curve down from it in a comb, painted where thin, modelled where they make the outline; the head and tail flat solid forms |
+| rotten fruit | small | 100 to 300 | 512 | A tomato, 70 across, collapsed to 45 tall | Collapsing on one side, the skin wrinkled and dull dark red going brown, split and weeping, grey fuzzy mould along the split, flattened where it rests | One sagging dome, lopsided, its base flattened; the split a dark crease; the dried green calyx on top |
+
+### How they fit
+
+The drink can is 66 mm across and 122 mm tall, for scale. They are found together on a tipped-over kitchen bin's floor, at the bottom of a dumpster, at the edge of a camp's fire, so they share a look: food colours gone dull and brown, nothing bright or fresh; bones and shells yellowed cream and grey; mould in white, grey-green, blue-green and black; dark wet stains where they lay. No surface is clean.
+
+- **Longest.** The watermelon rind, then the fish bones, the pizza slice and the banana peel, all about 0.2 m.
+- **In the hand.** The bread loaf, the potato, the corn cob, the chicken bone, the orange peel, the french fries, the coffee grounds.
+- **Round and small.** The hamburger, the apple core and the rotten fruit, all under 0.1 m.
+- **Smallest.** The eggshell, the one tiny object.
+
+### Standard answers for this batch
+
+The Drums answers that fit (shape notes, one piece, round parts, thin parts, the near-picture check), and:
+- **Age and wear for food, the bar for this batch.** The bar is still the library's rusty oil drum: as much going on in the surface. The pack's scraps are what it must not look like, one clean flat colour each. Paint every surface in layers, in this order:
+  1. The base colour, past fresh: duller, browner, yellowed. Never the bright colour of new food.
+  2. Fine grain all over: pores, fibres, seeds, specks, 1 to 4 px, so no area reads as flat colour.
+  3. Browning and bruising: soft brown patches growing from every cut, bitten and touching face, darkest at the heart.
+  4. Mould where it's damp: clusters of fuzzy spots in white, grey-green, blue-green and black, growing out from cuts and from where it touches the ground. Paint them with many small dabs, soft-edged. Make the biggest blooms real bumps.
+  5. Drying: cut edges and thin parts darken, curl and shrivel. Make the big wrinkles in the mesh and paint the fine ones.
+  6. Dirt: grit and dust stuck to the underside and low edges, and a dark wet line where it lay.
+  7. Bites and gnawing: tooth scallops on bitten edges; on bones, gnaw scratches and tooth pits.
+- **Each material ages its own way.** Fruit flesh: browns from the cut, goes soft, then wrinkles. Peel and skin: blackens (banana), leathers and curls (orange), dulls and wrinkles (apple, tomato). Bread: the crust dulls and cracks, mould grows in round colonies with pale rims. Cooked meat: grey-brown, fat yellowed, dried dark at the edges. Bone: gristle dried brown, the bone greyed, cracked ends. Shell: dirty, crazed, stained inside. Paper: brown-stained, soft and torn where wet.
+- **Wet and dry.** Rot and grease are a little glossy, and dried parts are matte. Two materials are fine, a matte one and a wet one. Otherwise keep it matte and paint small highlights on the wet parts.
+- **Soft forms:** no perfect spheres or cylinders. Food is lumpy and sags toward the ground, flattened where it rests.
+- **Layered food** (hamburger, pizza): one squeezed form, the layers slid and drooping, not separate discs stacked.
+- **Cut and bitten faces:** show the inside's own colour and grain, with a thin band of skin or crust at the edge.
+- **Damage in the mesh too:** at least one bite, collapse, curl or crack that changes the outline, as the as-found line asks.
+
+### What the first run showed (2026-12-10)
+
+All fifteen were built at once by fresh Sonnet sessions on high, each in 2 to 9 minutes and about 78,000 to 143,000 tokens, from the briefs in `briefs/`. All are inside their budgets: the small ones 188 to 291 triangles, the eggshell 90. The lineup is `lineup.mjs scraps ...` (`models/lineup-scraps-*.png`).
+
+| Object | Triangles | Size (mm) | What the builder chose |
+|---|---|---|---|
+| apple core | 270 | 85 x 51 x 55 | Two wrinkled skin caps scooped to a waist, bite scallops in the mesh, seeds in a mouldy cavity |
+| banana peel | 272 | 194 x 43 x 154 | Four limp strips from a broken stalk, two flopped outside-up, one torn short |
+| pizza slice | 256 | 211 x 25 x 139 | A drooping wedge bitten at the point, one pepperoni curled up, mould at the bite |
+| bread loaf | 264 | 105 x 113 x 153 | A loaf end, the cut face grey and mouldy, a top corner gnawed; lies along Z, not X |
+| chicken bone | 280 | 120 x 20 x 26 | A drumstick bone, dried meat on the big knuckle, the small end gnawed open |
+| corn cob | 261 | 170 x 30 x 37 | Bowed and eaten, a few kernels left at the tip, the stem snapped, three mould bumps |
+| eggshell | 90 | 44 x 39 x 39 | A half shell on its side, crushed in on top, a dried stain inside |
+| orange peel | 272 | 122 x 49 x 87 | One spiral strip, slumped coils, the tail lifted, two mould bumps |
+| watermelon rind | 284 | 196 x 56 x 89 | A crescent eaten to the white, bites dipping the top edge, seeds stuck on |
+| french fries | 252 | 111 x 33 x 61 | Nine fries in three loose layers, two burnt, one snapped |
+| hamburger | 279 | 105 x 61 x 86 | Top bun slid off, a bite through every layer, cheese hanging off one side |
+| coffee grounds | 274 | 98 x 60 x 89 | A slumped pleated filter, torn at the rim, a cracked dome of grounds |
+| potato | 291 | 113 x 65 x 64 | Lopsided and soft, five pale sprouts at the blunt end, green patches |
+| fish bones | 272 | 231 x 70 x 45 | Head, spine and tail on rib tips; outline ribs modelled, the rest painted on cutout cards |
+| rotten fruit | 188 | 70 x 43 x 67 | A collapsed tomato, split and weeping, fuzz along the split |
+
+**Checked against the bar before the owner's look.** Five first passes went back to their builders:
+- **Pizza slice:** built in millimetres, 1,000 times too big, so its near picture was a blur. Scaled to metres; its pepperoni curl was also lifted.
+- **Chicken bone:** the cleanest of the fifteen, mostly one pale cream. Repainted with mottling, grease, meat and dirt.
+- **Corn cob:** its big round-cornered sockets read as leopard print. Repainted as fourteen straight rows of slots. It now reads a little like a woven grid.
+- **Banana peel:** its strips read as grey wooden planks. Repainted near-black, the strips tapered and bent. The inside still reads a little like bark.
+- **Rotten fruit:** its mould read as bright white cubes. Remade as low lumps in the skin with fuzz painted along the split.
+
+**What the run showed.**
+- **Every model is aged.** None reads as the pack's clean flat colour. Browning, mould, dirt and a wet line at the base came out in all fifteen.
+- **Mould is the hard part.** Five builders said their mould bumps read as cones, pyramids or stickers. Painted fuzz with soft edges reads better than bumps at this budget. A later batch could say so in its answers.
+- **Sizes were right first time** but for the pizza slice's unit slip. The sheet's real sizes did the work they did for Drums.
+- **Weakest at a glance:** the banana peel and the corn cob, as above, and the eggshell, faceted at 90 triangles. The strongest: the watermelon rind, the potato, the rotten fruit, the french fries and the pizza slice.
+
+### The owner's look: more colour (2026-12-10)
+
+The owner: "looks good but it all feels a bit too grey/muted, can you up the color of the food items a bit more". The first answer's "never the bright colour of new food" and the grime layers together read as a grey wash. All fifteen builders got a colour pass in place, in their own sessions: the base colours about a quarter to a third more saturated and warmer, the grime and mould covering a little less, the age kept, and a line per object on its own colours (banana yellow on the ridges, tomato red, green lettuce, orange cheese). The corn cob's slots were also made less regular. Later food batches: wear is marks on the food's own colour, which must still read at a glance. All fifteen came back with the shape, size and triangles unchanged and the age kept; several builders overshot to orange or too fresh on their first try and pulled back. The banana peel now reads as a banana (yellow on its ridges), the main gain; the lettuce and the fries are the brightest and the nearest to fresh. The lineup was remade.
+
+
+### Picked (2026-12-10)
+
+The owner: "Yes, pick all". All fifteen are in `picks.json` as their only takes, after the colour pass. In the browser's Scraps each shows as its object, with the pack's old model beside it where there was one (apple core, banana peel, chicken bone, eggshell, watermelon rind, fish bones, rotten fruit). The browser's saved thumbnails were made for all twenty-two tiles.

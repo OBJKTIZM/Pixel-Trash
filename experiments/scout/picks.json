@@ -1,5 +1,5 @@
 {
-  "about": "The owner's picks: the scout model each object of the library's Litter (2026-12-07), Food, Tableware, Drinks and Products (2026-12-08) and Small appliances, Cleaners, Shipping, Crates and Drums (2026-12-09) and Bathroom (2026-12-10, built with the bare prompt alone) categories shows in the browser, by the object's name in library/docs/objects.md. Takes the owner hasn't commented on are the latest. The poly mailer, moulded pulp insert and tape gun aren't in the library's list yet; their picks wait for it.",
+  "about": "The owner's picks: the scout model each object of the library's Litter (2026-12-07), Food, Tableware, Drinks and Products (2026-12-08) and Small appliances, Cleaners, Shipping, Crates and Drums (2026-12-09), Bathroom (2026-12-10, built with the bare prompt alone) and Scraps (2026-12-10, after a colour pass) categories shows in the browser, by the object's name in library/docs/objects.md. Takes the owner hasn't commented on are the latest. The poly mailer, moulded pulp insert and tape gun aren't in the library's list yet; their picks wait for it.",
   "picks": {
     "can pull-tab": "can pull-tab",
     "gum wad": "gum wad take 4",
@@ -171,6 +171,21 @@
     "shower cap": "shower cap",
     "soap dish": "soap dish",
     "toothbrush holder": "toothbrush holder",
-    "tweezers": "tweezers"
+    "tweezers": "tweezers",
+    "apple core": "apple core",
+    "banana peel": "banana peel",
+    "pizza slice": "pizza slice",
+    "bread loaf": "bread loaf",
+    "chicken bone": "chicken bone",
+    "corn cob": "corn cob",
+    "eggshell": "eggshell",
+    "orange peel": "orange peel",
+    "watermelon rind": "watermelon rind",
+    "french fries": "french fries",
+    "hamburger": "hamburger",
+    "coffee grounds": "coffee grounds",
+    "potato": "potato",
+    "fish bones": "fish bones",
+    "rotten fruit": "rotten fruit"
   }
 }

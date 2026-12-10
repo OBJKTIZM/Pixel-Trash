@@ -221,5 +221,20 @@
   "nail file":             { "class": "small" },
   "shower cap":            { "class": "small" },
   "toothbrush holder":     { "class": "small" },
-  "tweezers":              { "class": "small" }
+  "tweezers":              { "class": "small" },
+  "apple core":           { "class": "small" },
+  "banana peel":          { "class": "small" },
+  "pizza slice":          { "class": "small" },
+  "bread loaf":           { "class": "small" },
+  "chicken bone":         { "class": "small" },
+  "corn cob":             { "class": "small" },
+  "eggshell":             { "class": "tiny" },
+  "orange peel":          { "class": "small" },
+  "watermelon rind":      { "class": "small" },
+  "french fries":         { "class": "small" },
+  "hamburger":            { "class": "small" },
+  "coffee grounds":       { "class": "small" },
+  "potato":               { "class": "small" },
+  "fish bones":           { "class": "small" },
+  "rotten fruit":         { "class": "small" }
 }

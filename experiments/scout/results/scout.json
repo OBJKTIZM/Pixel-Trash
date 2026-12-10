@@ -6210,5 +6210,422 @@
       28
     ],
     "errors": []
+  },
+  "french fries": {
+    "level": "bare",
+    "object": "french fries",
+    "from": "french-fries/model.js",
+    "class": "small",
+    "triangles": 252,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      111,
+      33,
+      61
+    ],
+    "errors": []
+  },
+  "potato": {
+    "level": "bare",
+    "object": "potato",
+    "from": "potato/model.js",
+    "class": "small",
+    "triangles": 291,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      113,
+      65,
+      64
+    ],
+    "errors": []
+  },
+  "rotten fruit": {
+    "level": "bare",
+    "object": "rotten fruit",
+    "from": "rotten-fruit/model.js",
+    "class": "small",
+    "triangles": 188,
+    "meshes": 2,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      70,
+      43,
+      67
+    ],
+    "errors": []
+  },
+  "eggshell": {
+    "level": "bare",
+    "object": "eggshell",
+    "from": "eggshell/model.js",
+    "class": "tiny",
+    "triangles": 90,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          128,
+          128
+        ]
+      }
+    ],
+    "sizeMm": [
+      44,
+      39,
+      39
+    ],
+    "errors": []
+  },
+  "coffee grounds": {
+    "level": "bare",
+    "object": "coffee grounds",
+    "from": "coffee-grounds/model.js",
+    "class": "small",
+    "triangles": 274,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      98,
+      60,
+      89
+    ],
+    "errors": []
+  },
+  "orange peel": {
+    "level": "bare",
+    "object": "orange peel",
+    "from": "orange-peel/model.js",
+    "class": "small",
+    "triangles": 272,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      122,
+      49,
+      87
+    ],
+    "errors": []
+  },
+  "corn cob": {
+    "level": "bare",
+    "object": "corn cob",
+    "from": "corn-cob/model.js",
+    "class": "small",
+    "triangles": 261,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      170,
+      30,
+      37
+    ],
+    "errors": []
+  },
+  "apple core": {
+    "level": "bare",
+    "object": "apple core",
+    "from": "apple-core/model.js",
+    "class": "small",
+    "triangles": 270,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      85,
+      51,
+      55
+    ],
+    "errors": []
+  },
+  "banana peel": {
+    "level": "bare",
+    "object": "banana peel",
+    "from": "banana-peel/model.js",
+    "class": "small",
+    "triangles": 272,
+    "meshes": 1,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      194,
+      43,
+      154
+    ],
+    "errors": []
+  },
+  "chicken bone": {
+    "level": "bare",
+    "object": "chicken bone",
+    "from": "chicken-bone/model.js",
+    "class": "small",
+    "triangles": 280,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      120,
+      20,
+      26
+    ],
+    "errors": []
+  },
+  "bread loaf": {
+    "level": "bare",
+    "object": "bread loaf",
+    "from": "bread-loaf/model.js",
+    "class": "small",
+    "triangles": 264,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      105,
+      113,
+      153
+    ],
+    "errors": []
+  },
+  "watermelon rind": {
+    "level": "bare",
+    "object": "watermelon rind",
+    "from": "watermelon-rind/model.js",
+    "class": "small",
+    "triangles": 284,
+    "meshes": 1,
+    "draws": 4,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      196,
+      56,
+      89
+    ],
+    "errors": []
+  },
+  "hamburger": {
+    "level": "bare",
+    "object": "hamburger",
+    "from": "hamburger/model.js",
+    "class": "small",
+    "triangles": 279,
+    "meshes": 1,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      105,
+      61,
+      86
+    ],
+    "errors": []
+  },
+  "pizza slice": {
+    "level": "bare",
+    "object": "pizza slice",
+    "from": "pizza-slice/model.js",
+    "class": "small",
+    "triangles": 256,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      211,
+      25,
+      139
+    ],
+    "errors": []
+  },
+  "fish bones": {
+    "level": "bare",
+    "object": "fish bones",
+    "from": "fish-bones/model.js",
+    "class": "small",
+    "triangles": 272,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      231,
+      70,
+      45
+    ],
+    "errors": []
   }
 }

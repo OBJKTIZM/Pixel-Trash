@@ -1,0 +1,10 @@
+I made one clump of nine cold fries, stuck together and lying over each other in three loose layers, each a square-section stick bent in three segments, 252 triangles, two materials (dry matte, wet glossy) sharing one 512 px texture. Size 111 x 33 x 61 mm against 110 x 30 x 60. Painted in layers: grey-yellow base, lengthwise potato streaks, fine grain, brown blotches and browned arrises, dark grease grime, dirt and a wet line on the lower fries and undersides, mould dabs on three fries, and cut-end patches. Two fries are burnt brown, one is snapped on a slant, and the top fries droop over the ones below. With more time I would smooth the bends and make the mould real bumps.
+
+A colour pass followed the owner's note that the scraps felt too grey and muted: base colour moved from grey-yellow to a golden yellow, grease patches to amber, the burnt fries to a richer dark brown, and the grey grime and mould now cover less, so they read as marks on coloured food. Shape, wear and triangle count are unchanged (252, 111 x 33 x 61 mm).
+
+Scout sheet
+- Silhouette: a low heap of short, square-ended sticks crossing at angles, a bent one draped over the top, all the one dull grey-yellow.
+- Must show: the square cut ends, the sticks kinked and lying over each other, and the two burnt dark-brown ones among the pale.
+- Damage and variants: two burnt brown, one snapped on a slant, one drooping off the pile, blue-green and white mould on three, dirt and a dark wet line on the bottom layer. Other variants: a smaller clump of four or five, a single limp fry, a clump with a squashed fry still showing its skin edge.
+- Hard parts: three segments per fry make the bends read as hard kinks, not soft curls; nine fries use the whole budget, so none could be smoothed or given mould bumps. Fitting a square stick's four faces into the texture left each face a thin 24 px band.
+- Change: four segments on the top fries for soft bends, a few real mould lumps, a separate grease film joining neighbours, and a pair of fries fused along their length.
