@@ -1,5 +1,5 @@
 {
-  "about": "The owner's picks: the scout model each object of the library's Litter (2026-12-07), Food, Tableware, Drinks and Products (2026-12-08) and Small appliances, Cleaners, Shipping, Crates and Drums (2026-12-09) categories shows in the browser, by the object's name in library/docs/objects.md. Takes the owner hasn't commented on are the latest. The poly mailer, moulded pulp insert and tape gun aren't in the library's list yet; their picks wait for it.",
+  "about": "The owner's picks: the scout model each object of the library's Litter (2026-12-07), Food, Tableware, Drinks and Products (2026-12-08) and Small appliances, Cleaners, Shipping, Crates and Drums (2026-12-09) and Bathroom (2026-12-10, built with the bare prompt alone) categories shows in the browser, by the object's name in library/docs/objects.md. Takes the owner hasn't commented on are the latest. The poly mailer, moulded pulp insert and tape gun aren't in the library's list yet; their picks wait for it.",
   "picks": {
     "can pull-tab": "can pull-tab",
     "gum wad": "gum wad take 4",
@@ -143,6 +143,34 @@
     "intermediate bulk tank": "intermediate bulk tank",
     "waste oil tank": "waste oil tank",
     "septic tank lid": "septic tank lid",
-    "bathtub water bladder": "bathtub water bladder take 2"
+    "bathtub water bladder": "bathtub water bladder take 2",
+    "toothbrush": "toothbrush",
+    "razor": "razor",
+    "hairbrush": "hairbrush",
+    "comb": "comb",
+    "hair dryer": "hair dryer",
+    "curling iron": "curling iron",
+    "nail clippers": "nail clippers",
+    "bar of soap": "bar of soap",
+    "toilet paper roll": "toilet paper roll",
+    "lipstick": "lipstick",
+    "cotton swab": "cotton swab",
+    "bathroom scale": "bathroom scale",
+    "shower caddy": "shower caddy",
+    "tampon applicator": "tampon applicator",
+    "bath pouf": "bath pouf",
+    "contact lens case": "contact lens case",
+    "cotton ball": "cotton ball",
+    "dental floss container": "dental floss container",
+    "electric shaver": "electric shaver",
+    "hair clipper": "hair clipper",
+    "hair roller": "hair roller",
+    "hair straightener": "hair straightener",
+    "makeup brush": "makeup brush",
+    "nail file": "nail file",
+    "shower cap": "shower cap",
+    "soap dish": "soap dish",
+    "toothbrush holder": "toothbrush holder",
+    "tweezers": "tweezers"
   }
 }
