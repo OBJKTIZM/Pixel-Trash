@@ -678,3 +678,100 @@ The notes, which the owner agreed to: the hamper woven all over, no stakes or ba
 The hamper now reads as wicker: one lofted shell with soft corners, a rolled rim and foot, and a weave of long strands over three and under one, lit on top and dark in the gaps. One texture. The parts bin is long from front to back, its scoop at the front, dust settled in the bottom and corners. About 167,000 tokens for both.
 
 **The owner's look (2026-12-09):** accepted, the hamper and the parts bin as their second takes and the five-gallon bucket as its second take; the first takes are under Duplicates. All twelve are picked (picks.json). Drums next.
+
+## Fourteenth batch: drums, with shape notes and the wear bar (thirteen, 2026-12-09 at the owner's ask)
+
+The library's Drums (`library/docs/objects.md`, Containers), the second of the two batches the owner picked from Containers. Thirteen of the fourteen: the oil drum has its spec and is skipped. The propane tank (Energy) is not built again: scout's first take already reads as an old, rusted bottle. Built as Crates was, with one change the owner asked for: **more age and wear.** The owner found the recent batches "a little clean" next to the library's rusty oil drum (spec-weight's bare oil drum), so this sheet sets that drum as the bar and adds a wear answer that covers the whole surface. The old rust answer's "leave most of the surface clean" is dropped for this batch. The prompt is unchanged.
+
+Sizes are rough real ones, not researched to the millimetre. Medium objects are judged at 2 m.
+
+### The sheet
+
+| Object | Class | Triangles | Texture | Build to | As found | Shape note |
+|---|---|---|---|---|---|---|
+| burn barrel | medium | 300 to 1,500 | 1024 | 585 mm across, 880 mm tall | A steel drum with its top cut out, burnt to black and brown scale from the middle up, a band of old blue paint left low down, rusted through in a few holes near the foot, a ring of air holes punched round the bottom, the cut top edge ragged and bent | The oil drum's body, open: a straight cylinder with two rolling hoops and a rolled chime at the foot; the top is a ragged cut edge with the wall's thickness showing; the air holes are punched inward in one ring near the bottom; the inside shows, black and flaking |
+| plastic drum | medium | 300 to 1,500 | 1024 | 580 mm across, 900 mm tall | Blue plastic gone chalky and pale where the sun hit, scuffed white on the rolling rings, one bung missing, dirt and dead leaves in the top's dish, a hazard label torn and bleached | A closed drum whose two rolling rings bulge out of the wall as part of it; the top is dished inside a raised rim, with two screw bungs moulded in |
+| rain barrel | medium | 300 to 1,500 | 1024 | 600 mm across, 920 mm tall | Dark green plastic faded grey-green on top, the mesh in its bowl torn, green-black algae streaks running from the overflow, the tap gone green and crusted, mud splashed up the bottom | A tall barrel whose top sinks into a wide shallow bowl with a mesh screen at its centre; an overflow fitting under the rim; a tap low on the front |
+| wood barrel | medium | 300 to 1,500 | 1024 | 600 mm across at the middle, 900 mm tall | Oak gone grey and dry, the staves shrunk with dark gaps between, one hoop slipped down and loose, the hoops rusted black and brown, one stave of the head gone | Staves that bulge out from narrow ends to a wide middle, as one curved shell; iron hoops hug the bulge, two near each end; the head sits in a groove just inside the top |
+| keg | medium | 300 to 1,500 | 1024 | 410 mm across, 590 mm tall | Steel dulled and scratched grey, dented at the bottom skirt, dried sticky stains run from the valve, grime in the ribs, the valve's coupler gone | A straight drum with two raised rolling ribs; at the top and bottom the wall rises into a deep skirt, the top one cut with two hand holes; the valve sits in the dished top |
+| gas cylinder | medium | 300 to 1,500 | 1024 | 230 mm across, 1,400 mm tall with its cap | Faded maroon paint chipped down to rust in long scrapes where it was dragged, its painted shoulder band nearly gone, the valve cap dented, the foot rusted | A tall steel bottle with a round shoulder narrowing into a neck collar; a threaded cap covers the valve; a flat foot ring under a rounded base |
+| compressed air tank | medium | 300 to 1,500 | 1024 | 600 mm long, 300 mm tall with its handle | Red paint chipped and rusted at the seams, the welds and the feet, the gauge's glass cracked, the hose cut short, dirt on the underside | A steel cylinder lying down with domed ends; a tube handle arches over it from end to end; the valve and gauge on one end; two small feet under it |
+| water tank | medium | 300 to 1,500 | 1024 | 1,100 mm across, 950 mm tall | Green plastic gone chalky, sun-cracked on top, black algae at the outlet and in the ribs, the screw lid's edge chewed, a fitting snapped off | A squat cylinder whose wall is corrugated in horizontal ribs, rising into a domed top with a screw lid at its centre; an outlet at the foot |
+| heating oil tank | large | 500 to 3,000 | 2048 | 1,520 mm long, 700 mm wide, 1,400 mm tall on its legs | Grey-green paint faded and peeling, rust bleeding from every seam and the feet of the legs, the gauge's dome gone cloudy, a black oil stain run down one end | A long tank whose ends are flat ovals: straight sides with rounded top and bottom; four steel pipe legs screwed into flanges under it; filler, vent and gauge on top |
+| intermediate bulk tank | medium | 300 to 1,500 | 1024 | 1,200 mm long, 1,000 mm wide, 1,160 mm tall | The tank's milky white gone yellow-grey, green with algae low down, grimy; the cage's galvanised tubes with white and brown rust at the welds, one bar bent in; a corner of the pallet broken | A squarish plastic tank with soft corners, a screw lid on top and a tap at the foot of one side; a cage of tubes round it, welded where they cross, on a steel pallet |
+| waste oil tank | medium | 300 to 1,500 | 1024 | 700 mm long, 450 mm wide, 1,300 mm tall to the funnel's rim | Black oil over the funnel and down its pipe, the tank's red paint chipped and rusted, one castor gone so it sits tilted, the drain hose cut short | A low tank on four castors with a push handle; from its top a pipe rises to a wide shallow funnel with a screen in it |
+| septic tank lid | medium | 300 to 1,500 | 1024 | 600 mm across, 100 mm thick | Green plastic sun-faded, moss and dried mud in the ribs, cracked across one rib, one bolt missing from its hole | A round lid with a raised rim; ribs on top run out from the centre and round in a ring; bolt holes round the edge; a moulded finger grip |
+| bathtub water bladder | medium | 300 to 1,500 | 1024 | 1,400 mm long, 600 mm wide, 250 mm tall, slumped | Out of the tub, half full and slumped, the blue plastic cloudy and creased, dusty in the folds, its fill cap on, the pump tube cut short | One long bag in the shape of a tub's inside, rounded at the ends; the water pools low and the empty end creases and folds over; the fill spout and cap at one end |
+
+### How they fit
+
+The drink can is 66 mm across and 122 mm tall, for scale. They are found together in one yard, one shed and one service bay, and they have stood out in the weather for years, so they share a look: steel under chipped paint in dull reds, blues, greens and maroon, rusted at every rim and foot; sun-chalked plastics in green, blue and white gone yellow; grey dry wood; black oil stains. No surface is clean.
+
+- **Big.** The intermediate bulk tank and the heating oil tank, the largest, then the water tank, the gas cylinder and the waste oil tank.
+- **Barrels.** The burn barrel, the plastic drum, the rain barrel and the wood barrel, all about 0.6 m across and 0.9 m tall: they must tell apart by colour, material and their details, not by size.
+- **Smaller.** The keg, the compressed air tank and the septic tank lid.
+- **Soft.** The bathtub water bladder, the one bendy shape.
+
+### Standard answers added for this batch
+
+The Crates answers that fit (shape notes, never shrinking to fit an open part, many small repeated shapes painted, see-through grids for the cage, open containers for the burn barrel), the rust answer without "leave most of the surface clean", and:
+- **Age and wear, the bar for this batch.** Everything here has stood outdoors for years. The bar is the library's rusty oil drum: no palm-sized area of it is one flat colour. Paint every surface in layers, in this order:
+  1. The base colour, faded: paler where the sun hits the top and the front, darker low down, with broad soft blotches of fade and dirt.
+  2. Fine grain all over: thousands of specks, 1 to 4 px, a little lighter and darker than the base, so no area reads as flat colour.
+  3. Grime where water and dirt collect: the lower third, under rims and hoops, in seams, ribs and grooves, round every fitting.
+  4. Worn edges: every rim, hoop, chime, corner and handle is worn through to what is under the finish (bare steel, rust, pale plastic, raw wood) in a broken band, not a line of dots.
+  5. Rust on steel, by the rust answer, but far along: the foot and the top rim mostly rust; runs streaking down from every rim, hoop, seam and fitting, dozens of them, thin, some long.
+  6. Scratches and scuffs: a hundred or more short thin strokes, pale on paint, dark on bare metal, most of them low down and on the side it was dragged on.
+  7. Print and labels chipped all through, not only at one corner; labels torn, bleached and peeling at their edges.
+- **Each material ages its own way.** Painted steel: chips, rust in the chips and at the edges, runs. Bare or stainless steel: dull grey, fine scratches, dark grime in the creases, dents. Galvanised steel: a dull mottled grey with white rust at the welds and joins, brown rust where the zinc is gone. Plastic: chalky and pale where the sun hits, grubby and stained low down, crazed or cracked, algae or moss where water stood. Wood: grey, the end grain dark, split along the grain, black stains round iron. Burnt steel: black soot and brown-grey scale flaking off, the paint gone except where the fire did not reach. Oil: black, glossy at the heart, running down and pooling at the low edges.
+- **Damage in the mesh too:** at least one dent, crushed rim, bent part or slump that changes the outline, as the as-found line asks.
+- **Check it against the bar:** in the near picture, any palm-sized area that is one flat colour is not done.
+- **Round bodies:** these barrels and tanks are the whole silhouette, so 16 to 24 sides is right here; still spend spare triangles on rims, hoops and ribs first.
+- **Hoses and tubes cut short:** a hand's length, the cut end showing.
+
+### What the first run showed (2026-12-09)
+
+All thirteen were built at once, each by a fresh builder, in 1.5 to 9 minutes. That came to about 1.3 million tokens with the repaints, 73,000 to 141,000 a model. All are inside their budgets. The lineup: `node experiments/scout/tools/lineup.mjs drums "burn barrel" ...`.
+
+| Object | Triangles | Meshes | Materials | Size (mm, box) |
+|---|---|---|---|---|
+| burn barrel | 1,200 | 1 | 1 | 584 x 880 x 585 |
+| plastic drum | 1,032 | 11 | 7 | 578 x 901 x 578 |
+| rain barrel | 1,448 | 2 | 2 | 706 x 922 x 697 (the overflow and the tap stick out) |
+| wood barrel | 1,090 | 8 | 1 | 597 x 900 x 612 (the slipped hoop) |
+| keg | 1,116 | 7 | 1 | 410 x 600 x 410 |
+| gas cylinder | 1,400 | 1 | 1 | 230 x 1,400 x 230 |
+| compressed air tank | 1,308 | 1 | 1 | 629 x 299 x 230 |
+| water tank | 1,376 | 3 | 1 | 1,084 x 950 x 1,160 (the snapped stubs) |
+| heating oil tank | 2,778 | 1 | 1 | 1,528 x 1,414 x 714 |
+| intermediate bulk tank | 1,410 | 1 | 1 | 1,200 x 1,160 x 1,020 |
+| waste oil tank | 1,460 | 32 | 3 | 680 x 1,300 x 475 |
+| septic tank lid | 1,014 | 1 | 1 | 600 x 106 x 600 |
+| bathtub water bladder | 1,054 | 8 | 1 | 1,408 x 252 x 558 |
+
+**Held to the bar.** Each model's close-up was put beside the oil drum's before it was shown to the owner. Eight first passes fell short and went back to their builder for a texture-only repaint, the plastic drum and the gas cylinder twice. What fell short repeats from earlier batches, so the answers should keep it:
+- **Wear drawn as separate shapes.** Ovals of scale (burn barrel), round rust spots (gas cylinder, heating oil tank), white dashes for scuffs (plastic drum), fringed strokes that read as grass (gas cylinder's drag scrapes). Wear that reads works as continuous mottling from noise or tiny dabs, with angular chips and long runs.
+- **Plastic coming out mint and clean.** The rain barrel, the water tank and the septic tank lid all came out pale mint at first. Each needed its base colour darkened and dull before grime would show. The plastic drum went the other way on its first repaint: so chalky it lost its blue. Faded but still its colour is the aim.
+- **Plain wood.** The wood barrel's first staves were one even grey with regular black gaps. Weathered wood needs a tone for each stave, iron stains and damp low down.
+
+**First look** (before the owner's): the set reads as one yard, and every model is far more worn than Crates or Shipping. The barrels tell apart by colour and detail: burnt black over blue, faded blue, dark green, grey wood and dull steel. Strongest: the burn barrel, the keg, the intermediate bulk tank (the cage is cutout texture over a stained tank on a rusted pallet), the heating oil tank, the compressed air tank and the waste oil tank. Weakest:
+- **The bathtub water bladder.** It reads as a blue slug, not a slumped bag: the shape is a smooth lump with contour-like fold lines painted on, the repair patch reads as a hole and the print is still crisp and bright. It needs a second take for its shape.
+- **The water tank.** It is aged now, but its streaked grain makes it read soft, like canvas over a frame, not hard plastic. The wall texture repeats twice round, so the outlet's black stain shows again on the back, where there is no outlet.
+- **Smaller:** the plastic drum uses 7 materials on one texture; the gas cylinder's cream band is chipped in round blobs; the rain barrel's top third is still light.
+
+### The wood barrel's gaps, and the bladder's and water tank's second takes (2026-12-09, at the owner's go-ahead)
+
+**The owner's note on the wood barrel:** the gaps between the staves looked far too big to be real. Every joint was a wide black stripe, so it read as slats over a dark core. The same builder closed them as a fix, not a new take. The staves now meet edge to edge, and three have shrunk open 2 to 4 mm. Each joint is painted as a thin dark line with worn edges and dirt in it. 1,090 triangles, unchanged.
+
+**The second takes.** The notes, which the owner agreed to, were the bladder's slug shape and painted contour folds, and the water tank's canvas look and repeated stains. The briefs (`briefs/bathtub-water-bladder-take-2.md`, `briefs/water-tank-take-2.md`) added the real facts:
+- the bladder: water finds its level in a low, wide pillow, the empty end lies flat and folds back, the big folds are modelled and the fine wrinkles painted as light and shadow;
+- the water tank: hard rotomoulded plastic, sharp-edged ribs, no fibre in the grain, age in the dirt and algae, the wall painted once round.
+
+| Take | Triangles | Meshes | Materials | Size (mm, box) |
+|---|---|---|---|---|
+| water tank take 2 | 1,376 | 3 | 1 | 1,084 x 950 x 1,160 |
+| bathtub water bladder take 2 | 1,343 | 10 | 1 | 1,434 x 253 x 621 |
+
+The water tank reads hard now: flat-faced ribs with a shadow under each, a smooth dome chalked on its crown, and algae and dirt where water runs. Each stain sits once. One tweak was needed: its first rain streaks were evenly spaced thin lines that made the dome look like a melon. The bladder is now a low, flat-topped pillow on a welded flange, with modelled folds and a flap folded back at the empty end. It is faded and dusty, with a pale patch whose corner lifts. It reads as a bag, though the fold-over is still soft, the sides are streaky where the texture stretches, and the cap's knurling reads like wicker. Soft shapes stay the hardest kind for scout. About 290,000 tokens for the two takes and the barrel's fix.
+
+**The owner's look (2026-12-09):** accepted. All thirteen are picked (picks.json), the water tank and the bathtub water bladder as their second takes; the first takes are under Duplicates. The wear answers carry on to the next batches. Bags & wraps next.

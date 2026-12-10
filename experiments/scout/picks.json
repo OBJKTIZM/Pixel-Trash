@@ -1,5 +1,5 @@
 {
-  "about": "The owner's picks: the scout model each object of the library's Litter (2026-12-07), Food, Tableware, Drinks and Products (2026-12-08) and Small appliances, Cleaners, Shipping and Crates (2026-12-09) categories shows in the browser, by the object's name in library/docs/objects.md. Takes the owner hasn't commented on are the latest. The poly mailer, moulded pulp insert and tape gun aren't in the library's list yet; their picks wait for it.",
+  "about": "The owner's picks: the scout model each object of the library's Litter (2026-12-07), Food, Tableware, Drinks and Products (2026-12-08) and Small appliances, Cleaners, Shipping, Crates and Drums (2026-12-09) categories shows in the browser, by the object's name in library/docs/objects.md. Takes the owner hasn't commented on are the latest. The poly mailer, moulded pulp insert and tape gun aren't in the library's list yet; their picks wait for it.",
   "picks": {
     "can pull-tab": "can pull-tab",
     "gum wad": "gum wad take 4",
@@ -130,6 +130,19 @@
     "bread tray": "bread tray",
     "wicker basket": "wicker basket",
     "hamper": "hamper take 2",
-    "parts bin": "parts bin take 2"
+    "parts bin": "parts bin take 2",
+    "burn barrel": "burn barrel",
+    "plastic drum": "plastic drum",
+    "rain barrel": "rain barrel",
+    "wood barrel": "wood barrel",
+    "keg": "keg",
+    "gas cylinder": "gas cylinder",
+    "compressed air tank": "compressed air tank",
+    "water tank": "water tank take 2",
+    "heating oil tank": "heating oil tank",
+    "intermediate bulk tank": "intermediate bulk tank",
+    "waste oil tank": "waste oil tank",
+    "septic tank lid": "septic tank lid",
+    "bathtub water bladder": "bathtub water bladder take 2"
   }
 }

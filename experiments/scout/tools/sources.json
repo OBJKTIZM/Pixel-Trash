@@ -178,5 +178,20 @@
   "hamper":                { "class": "medium" },
   "parts bin":             { "class": "small" },
   "hamper take 2":         { "class": "medium" },
-  "parts bin take 2":      { "class": "small" }
+  "parts bin take 2":      { "class": "small" },
+  "burn barrel":           { "class": "medium" },
+  "plastic drum":          { "class": "medium" },
+  "rain barrel":           { "class": "medium" },
+  "wood barrel":           { "class": "medium" },
+  "keg":                   { "class": "medium" },
+  "gas cylinder":          { "class": "medium" },
+  "compressed air tank":   { "class": "medium" },
+  "water tank":            { "class": "medium" },
+  "heating oil tank":      { "class": "large" },
+  "intermediate bulk tank": { "class": "medium" },
+  "waste oil tank":        { "class": "medium" },
+  "septic tank lid":       { "class": "medium" },
+  "bathtub water bladder": { "class": "medium" },
+  "bathtub water bladder take 2": { "class": "medium" },
+  "water tank take 2":     { "class": "medium" }
 }

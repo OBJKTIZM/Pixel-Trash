@@ -1,0 +1,11 @@
+Made an intermediate bulk tank to the sheet: a soft-cornered plastic tank lofted as one shell (slight bulge in the walls, rounded shoulder into the top), a screw lid and a small vent on top, a low tap at the front left, a galvanised cage of welded tubes (corner posts, six rings, vertical bars), all on a rusted steel pallet. One front bar is bent in between two rings with a dent pressed into the tank wall behind it, and the pallet's front-right deck is broken away with a piece hanging down. One 1024 atlas, one material, 1,410 triangles, 1200 x 1020 x 1160 mm. With more time: more rust and white rust on the cage away from the welds, a heavier cracked look on the lid, and a view-checked close-up of the broken pallet corner.
+
+| Object | Class | Triangles | Texture | Build to | As found | Shape note |
+|---|---|---|---|---|---|---|
+| intermediate bulk tank | medium | 300 to 1,500 | 1024 | 1,200 mm long, 1,000 mm wide, 1,160 mm tall | The tank's milky white gone yellow-grey, green with algae low down, grimy; the cage's galvanised tubes with white and brown rust at the welds, one bar bent in; a corner of the pallet broken | A squarish plastic tank with soft corners, a screw lid on top and a tap at the foot of one side; a cage of tubes round it, welded where they cross, on a steel pallet |
+
+- Silhouette: a squarish soft-cornered white tank inside a grid cage of thin tubes, standing on a low pallet with fork gaps, a round lid on top.
+- Must show: the cage grid over a milky tank; the pallet's forklift gaps; the round lid and the low tap.
+- Damage and variants: one cage bar bent in with a dent in the tank behind it, a broken pallet corner with a hanging piece, algae low on the tank, rust at welds and the pallet. Other variants: a clean tank in a blue or black shell, a tank with the cage crushed on one side, a wooden pallet, a tank with the lid gone.
+- Hard parts: tube count against the triangle budget (about 50 six-sided tubes took half of it), and lining up painted weld rust with where tubes cross by choosing texture coordinates from height or position along each tube.
+- Change: model a few welds as small bulges, add a top rail across the cage, give the tank real ribs and a drain valve plate, and make the cage rust less uniform along each tube.

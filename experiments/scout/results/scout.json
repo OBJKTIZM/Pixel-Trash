@@ -5035,5 +5035,419 @@
       453
     ],
     "errors": []
+  },
+  "burn barrel": {
+    "level": "bare",
+    "object": "burn barrel",
+    "from": "burn-barrel/model.js",
+    "class": "medium",
+    "triangles": 1200,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      584,
+      880,
+      585
+    ],
+    "errors": []
+  },
+  "gas cylinder": {
+    "level": "bare",
+    "object": "gas cylinder",
+    "from": "gas-cylinder/model.js",
+    "class": "medium",
+    "triangles": 1400,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      230,
+      1400,
+      230
+    ],
+    "errors": []
+  },
+  "plastic drum": {
+    "level": "bare",
+    "object": "plastic drum",
+    "from": "plastic-drum/model.js",
+    "class": "medium",
+    "triangles": 1032,
+    "meshes": 11,
+    "draws": 11,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      578,
+      901,
+      578
+    ],
+    "errors": []
+  },
+  "keg": {
+    "level": "bare",
+    "object": "keg",
+    "from": "keg/model.js",
+    "class": "medium",
+    "triangles": 1116,
+    "meshes": 7,
+    "draws": 7,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      410,
+      600,
+      410
+    ],
+    "errors": []
+  },
+  "rain barrel": {
+    "level": "bare",
+    "object": "rain barrel",
+    "from": "rain-barrel/model.js",
+    "class": "medium",
+    "triangles": 1448,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      706,
+      922,
+      697
+    ],
+    "errors": []
+  },
+  "wood barrel": {
+    "level": "bare",
+    "object": "wood barrel",
+    "from": "wood-barrel/model.js",
+    "class": "medium",
+    "triangles": 1090,
+    "meshes": 8,
+    "draws": 8,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      597,
+      900,
+      610
+    ],
+    "errors": []
+  },
+  "water tank": {
+    "level": "bare",
+    "object": "water tank",
+    "from": "water-tank/model.js",
+    "class": "medium",
+    "triangles": 1376,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      1084,
+      950,
+      1160
+    ],
+    "errors": []
+  },
+  "septic tank lid": {
+    "level": "bare",
+    "object": "septic tank lid",
+    "from": "septic-tank-lid/model.js",
+    "class": "medium",
+    "triangles": 1014,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      600,
+      106,
+      600
+    ],
+    "errors": []
+  },
+  "bathtub water bladder": {
+    "level": "bare",
+    "object": "bathtub water bladder",
+    "from": "bathtub-water-bladder/model.js",
+    "class": "medium",
+    "triangles": 1054,
+    "meshes": 8,
+    "draws": 8,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      1408,
+      252,
+      558
+    ],
+    "errors": []
+  },
+  "compressed air tank": {
+    "level": "bare",
+    "object": "compressed air tank",
+    "from": "compressed-air-tank/model.js",
+    "class": "medium",
+    "triangles": 1308,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      629,
+      299,
+      230
+    ],
+    "errors": []
+  },
+  "intermediate bulk tank": {
+    "level": "bare",
+    "object": "intermediate bulk tank",
+    "from": "intermediate-bulk-tank/model.js",
+    "class": "medium",
+    "triangles": 1410,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      1200,
+      1160,
+      1020
+    ],
+    "errors": []
+  },
+  "waste oil tank": {
+    "level": "bare",
+    "object": "waste oil tank",
+    "from": "waste-oil-tank/model.js",
+    "class": "medium",
+    "triangles": 1460,
+    "meshes": 32,
+    "draws": 32,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      680,
+      1300,
+      475
+    ],
+    "errors": []
+  },
+  "heating oil tank": {
+    "level": "bare",
+    "object": "heating oil tank",
+    "from": "heating-oil-tank/model.js",
+    "class": "large",
+    "triangles": 2778,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          2048,
+          2048
+        ]
+      }
+    ],
+    "sizeMm": [
+      1528,
+      1414,
+      714
+    ],
+    "errors": []
+  },
+  "water tank take 2": {
+    "level": "bare",
+    "object": "water tank take 2",
+    "from": "water-tank-take-2/model.js",
+    "class": "medium",
+    "triangles": 1376,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      1084,
+      950,
+      1160
+    ],
+    "errors": []
+  },
+  "bathtub water bladder take 2": {
+    "level": "bare",
+    "object": "bathtub water bladder take 2",
+    "from": "bathtub-water-bladder-take-2/model.js",
+    "class": "medium",
+    "triangles": 1343,
+    "meshes": 10,
+    "draws": 10,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      1434,
+      253,
+      621
+    ],
+    "errors": []
   }
 }
