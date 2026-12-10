@@ -87,6 +87,13 @@ function inkColors() {
 export function show(viewport, source, changed, settings = {}) {
   if (!renderer) setUp();
   onChange = changed || (() => {});
+  const key = typeof source === 'string' ? source : source?.key;
+  // Another picture (the peek built again for the next object, or the full page) and another model: the old
+  // one leaves before the canvas moves in. The canvas keeps its last frame wherever it goes, so it would
+  // stand there, behind the clicked tile's still, until the new model is in (seen 2026-12-10: the air fryer's
+  // model under the blender's name while the blender's code loaded). In the same picture the old model stays
+  // until the new one takes its place, so a slider or a new version swaps without an empty frame between.
+  if (viewport !== host && model && model.key !== key) letGoOfModel();
   host = viewport;
   if ('surface' in settings) surface = settings.surface;
   if ('sizes' in settings) showSizes = settings.sizes;
@@ -101,7 +108,6 @@ export function show(viewport, source, changed, settings = {}) {
   labels.forEach(label => viewport.append(label.element));
   names.forEach(name => viewport.append(name.element));
   dots.forEach(dot => viewport.append(dot.element));
-  const key = typeof source === 'string' ? source : source?.key;
   wanted = key;
   if (!key) {
     clear();
@@ -157,15 +163,22 @@ function letGo(old) {
 }
 
 function clear() {
+  letGoOfModel();
+  drawGrid();
+  onChange();
+  if (renderer && host?.isConnected) renderer.clear();
+}
+
+// The model leaves the scene, and its last frame leaves the canvas, with nothing said to the page: the clicked
+// tile's still stays in the picture until the next model is in.
+function letGoOfModel() {
   root.clear();
   letGo(model);
   model = null;
   drawNames();
   drawOutline();
   drawSizes();
-  drawGrid();
-  onChange();
-  if (renderer && host?.isConnected) renderer.clear();
+  renderer.clear();
 }
 
 // A new model: kept as loaded, with its wires ready for each part, and the camera fitted round
