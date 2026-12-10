@@ -68,7 +68,7 @@ These are for search and description only. Detailed simulation data stays parked
 | What | Where | Size now | Loads |
 |---|---|---|---|
 | The catalog: groups, categories, object names | `docs/objects.md`, written into `browser/js/catalog-data.js` by `build.py` | 28 KB for 1,701 objects, about 16 bytes each | All at once |
-| Specs and their facts | `docs/specs/<object>.md`, written into `browser/js/specs-data.js` | 178 KB for 12 specs, about 15 KB each | All at once |
+| Specs and their facts | `docs/specs/<object>.md`, written by `build.py` into one file each, `browser/specs/<object>.json`, and a small index, `browser/js/specs-index.js` | 10 to 25 KB a spec; the index 3 KB for 20 specs | The index at once; a spec when its object opens |
 | Shared lists and recipes | `docs/shared-lists.md`, `docs/recipes/` | Small | Read by the build |
 | Models | Built live in the page by each probe's `build.js`; a few test models as `.glb` | Code only | One object at a time, when opened |
 | Thumbnails | `browser/thumbs/`, with an index | About 30 KB each | Only the tiles on screen |
@@ -76,7 +76,7 @@ These are for search and description only. Detailed simulation data stays parked
 **At the goal's size:**
 
 - **The catalog stays one file loaded at once.** 10,000 names come to about 170 KB, and a few tags each, like size class and material, to under 1 MB. Search, filters and regrouping need every object at hand, and that size loads in a moment.
-- **Specs split into one file each.** 15 KB a spec means 15 MB at 1,000 specs, too much to load up front. The build writes a small line per spec into the catalog file, saying it has one, its status and its size class, and one file per spec, `browser/specs/<object>.json`, loaded when the object is opened. Worth doing once there are about 50 specs; today all of them load in a blink.
+- **Specs are one file each.** 15 KB a spec means 15 MB at 1,000 specs, too much to load up front. So the build writes one file per spec, `browser/specs/<object>.json`, loaded when the object is opened, and a small index, `browser/js/specs-index.js`, with a line per spec: that it has one and its other names for search. Done 2026-12-09, from the browser review, in place of the one `specs-data.js` that held them all.
 - **Not every model is stored.** An object with 5 variants, 3 states and 6 damages has 90 models, so 10,000 objects would mean close to a million. The spec and its recipe are the lasting part, and a model is one setting of them. So the library keeps only what someone saved: exports, and each object's approved default version. Every other version is built when asked for.
 - **Thumbnails load only for tiles on screen**, as now. One per object's default version is about 300 MB at 10,000 objects, on disk but never loaded at once.
 - **Folders follow the flat pool.** Files are named by the object, and by its permanent ID once IDs exist, never by group or category, so re-sorting never moves a file.

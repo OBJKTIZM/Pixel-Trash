@@ -12,7 +12,8 @@ specs       library/tools/
 specs       library/research/
 specs       library/browser/build.py
 specs       library/browser/js/catalog-data.js
-specs       library/browser/js/specs-data.js
+specs       library/browser/js/specs-index.js
+specs       library/browser/specs/
 specs       library/browser/editor.html
 
 probes      field-guide/probes/
