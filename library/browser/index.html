@@ -6,14 +6,50 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
 <title>Pixel Trash library</title>
 <!-- Day or night and the pictures' size, as last chosen (js/page-settings.js), set before the page draws so it doesn't flash.
-     Before the stylesheets: a script after them would wait for the fonts to load -->
+     Before the stylesheets: a script after them would wait for them to load -->
 <script>try { const root = document.documentElement; root.dataset.theme = localStorage.getItem('pixel-trash-theme') || ''; root.dataset.tiles = (localStorage.getItem('pixel-trash-tiles') || 'small').toLowerCase(); if (!root.dataset.theme) delete root.dataset.theme; } catch {}</script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<!-- The fonts are this site's own (app.css, Fonts): the two the first screen draws with are asked for at once -->
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="app.css">
 <!-- On a phone, either way up, or a tablet held upright, after app.css: only overrides it (phone.css says why). The query is also in js/state.js: change both.
      The address's ?phone gives this layout at any size, for the mock-ups and tests (js/state.js does the same) -->
 <link rel="stylesheet" href="phone.css" media="(max-width: 700px), (pointer: coarse) and (orientation: portrait), (pointer: coarse) and (max-height: 500px)">
 <script>if (/[?&]phone(&|=|$)/.test(location.search)) document.currentScript.previousElementSibling.media = 'all';</script>
+<!-- Every module the page starts with, asked for at once (2026-12-09): otherwise the browser finds them a round at a time, each
+     module's imports only once it has arrived. All that js/main.js imports, directly or not; not js/viewer.js, loaded when a model
+     first shows. A new module goes here too: one missing still loads, only later -->
+<link rel="modulepreload" href="js/main.js">
+<link rel="modulepreload" href="js/state.js">
+<link rel="modulepreload" href="js/catalog-data.js">
+<link rel="modulepreload" href="js/specs-index.js">
+<link rel="modulepreload" href="js/experiments.js">
+<link rel="modulepreload" href="js/catalog.js">
+<link rel="modulepreload" href="js/util.js">
+<link rel="modulepreload" href="js/search.js">
+<link rel="modulepreload" href="js/spec-template.js">
+<link rel="modulepreload" href="js/specs.js">
+<link rel="modulepreload" href="js/models.js">
+<link rel="modulepreload" href="js/sections.js">
+<link rel="modulepreload" href="js/shape.js">
+<link rel="modulepreload" href="js/export.js">
+<link rel="modulepreload" href="js/thumbnails.js">
+<link rel="modulepreload" href="js/tile-pictures.js">
+<link rel="modulepreload" href="js/panels.js">
+<link rel="modulepreload" href="js/texture.js">
+<link rel="modulepreload" href="js/about.js">
+<link rel="modulepreload" href="js/outline.js">
+<link rel="modulepreload" href="js/picture.js">
+<link rel="modulepreload" href="js/route.js">
+<link rel="modulepreload" href="js/full-page.js">
+<link rel="modulepreload" href="js/object.js">
+<link rel="modulepreload" href="js/results.js">
+<link rel="modulepreload" href="js/filters.js">
+<link rel="modulepreload" href="js/category-links.js">
+<link rel="modulepreload" href="js/gallery.js">
+<link rel="modulepreload" href="js/group-list.js">
+<link rel="modulepreload" href="js/page-settings.js">
+<link rel="modulepreload" href="js/phone.js">
 </head>
 <body>
 
@@ -65,9 +101,13 @@
 <!-- three.js, for the full page's 3D picture: a copy of the Field Guide's, loaded only when a model shows -->
 <!-- The probes' code (served by serve.mjs, or online under probes/) asks for the Field Guide's copy of three.js by path: it gets this one, so there is only one.
      The key is relative so it still matches when the browser is served from a subfolder (objk.dev/Pixel-Trash/library/) -->
+<!-- The small files (three.*.min.js, 2026-12-09): the same three.js, made smaller once with esbuild (README, Loading and moving); every way
+     of asking for it gets them, so there is still only one copy -->
 <script type="importmap">{ "imports": {
-  "three": "./vendor/three-0.187.0/three.module.js",
+  "three": "./vendor/three-0.187.0/three.module.min.js",
   "three/addons/": "./vendor/three-0.187.0/addons/",
+  "./site/vendor/three-0.187.0/three.module.js": "./vendor/three-0.187.0/three.module.min.js",
+  "./vendor/three-0.187.0/three.module.js": "./vendor/three-0.187.0/three.module.min.js",
   "./site/vendor/three-0.187.0/": "./vendor/three-0.187.0/"
 } }</script>
 <script type="module" src="js/main.js"></script>

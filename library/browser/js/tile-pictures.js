@@ -16,6 +16,11 @@
 // model at all, which is most of the library until its models are made, is left plain at once: the probes'
 // list says so (js/models.js, mayHaveModel). Until 2026-12-09 every tile with no saved thumbnail was watched,
 // about 1,700 in the gallery and as many in the small one, and the browser checked them all on every frame.
+//
+// The smallest tiles show the saved thumbnail's 256 px copy (2026-12-09, the owner's pick): the full page's small
+// gallery, and the gallery and search results while the pictures are Small. At about 110 to 150 px, even on a
+// sharp screen, it looks all but the same and weighs 40% as much. Medium and Large show the 512 px one; a change
+// of size swaps the address of every saved picture already on the page (smallSize).
 import { state } from './state.js';
 import { objectById } from './catalog.js';
 import { modelFor, mayHaveModel, withViewer } from './models.js';
@@ -46,7 +51,9 @@ async function paint(where, object, version, boxOf, gallery = false) {
   if (!where || !object) return;
   const mine = {};
   latest.set(where, mine);
-  let picture = gallery ? await savedThumbnail(object) : null;
+  const small = gallery && smallSize(where);
+  let picture = gallery ? await savedThumbnail(object, small) : null;
+  const saved = !!picture;
   if (!picture && (!gallery || await mayHaveModel(object))) picture = await stillOf(where, object, version, mine, boxOf);
   if (latest.get(where) !== mine) return;
   let still = where.querySelector(':scope > .still');
@@ -59,7 +66,17 @@ async function paint(where, object, version, boxOf, gallery = false) {
     where.prepend(still);
   }
   if (still.getAttribute('src') !== picture) still.src = picture;
+  if (saved) still.dataset.saved = object.id;
+  else delete still.dataset.saved;
 }
+
+// Whether a gallery tile is one of the smallest: the small gallery's always, the others while the pictures are Small
+const smallSize = where => where.classList.contains('small-picture') || document.documentElement.dataset.tiles === 'small';
+document.addEventListener('tiles-changed', () =>
+  document.querySelectorAll('.tile-picture > .still[data-saved]').forEach(async still => {
+    const picture = await savedThumbnail(objectById(still.dataset.saved), smallSize(still.parentElement));
+    if (picture && still.getAttribute('src') !== picture) still.src = picture;
+  }));
 
 // The still for a tile, made once its tile is near the screen. Null when the tile has gone or been asked for
 // something else first, or there is no model. An experiment's object, whose model never changes, keeps its

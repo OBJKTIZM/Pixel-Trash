@@ -18,8 +18,12 @@ const wordsFor = new Map(objects.map(object => [object, {
 // a probe says how an object's model is made so far, not what the object is.
 const PROBE_WORDS = ['probe'];
 const probed = new Set();
-const readJson = path => fetch(new URL(path, document.baseURI), { cache: 'no-store' }).then(answer => (answer.ok ? answer.json() : null)).catch(() => null);
-export const probesKnown = Promise.all([readJson('probes/index.json'), readJson('thumbs/index.json')]).then(([served, thumbs]) => {
+const readJson = path => fetch(new URL(path, document.baseURI)).then(answer => (answer.ok ? answer.json() : null)).catch(() => null);
+// The probes' list and the saved thumbnails' list, each asked for once for the page: js/models.js and
+// js/thumbnails.js read the same answers
+export const servedProbes = readJson('probes/index.json');
+export const savedThumbs = readJson('thumbs/index.json');
+export const probesKnown = Promise.all([servedProbes, savedThumbs]).then(([served, thumbs]) => {
   const ids = new Set(objects.map(object => object.id));
   for (const name of [...(Array.isArray(served) ? served : []), ...Object.keys(thumbs?.objects || {})]) {
     const id = name.replaceAll('-', '_');

@@ -1,6 +1,6 @@
 // What the page shows for an object with no spec yet, so the layout can be reviewed.
 // The words say what goes in each part. Written by hand: it is the page's placeholder, not data.
-// Real specs are in specs-data.js, which build.py writes.
+// Real specs are in specs/, one file each, which build.py writes (js/specs.js reads them).
 export const template = {
   isTemplate: true,
   description: 'One or two sentences: what it is, what it is for, and why it turns up in a ruined world.',

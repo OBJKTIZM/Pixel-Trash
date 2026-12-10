@@ -52,7 +52,7 @@ const SMALL = { lo: 100, mid: 200, hi: 300, sizeClass: 'small' };
 const IMPORTED = { name: 'Imported', short: 'imported' };
 const LEVELS = [['bare', 'Bare prompt', 'bare prompt'], ['card', IMPORTED.name, IMPORTED.short], ['full', 'Built to spec', 'built to spec']];
 
-const read = (path, root = ROOT) => fetch(new URL(root + path, document.baseURI), { cache: 'no-store' })
+const read = (path, root = ROOT) => fetch(new URL(root + path, document.baseURI))
   .then(answer => (answer.ok ? answer.json() : null))
   .catch(() => null);
 

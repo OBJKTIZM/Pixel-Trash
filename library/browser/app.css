@@ -7,8 +7,30 @@
 
    No divider lines: space, fades and fills separate the parts.
 
-   Order of this file: settings, base, layout, search, group list, category links, page settings, filters, gallery, search results,
+   Order of this file: fonts, settings, base, layout, search, group list, category links, page settings, filters, gallery, search results,
    peek, full page, versions, shape, export. */
+
+
+/* ---------- Fonts ---------- */
+
+/* Served from this site (fonts/, 2026-12-09, the owner's pick): no second site to reach before the page can
+   start, and no visitor's address sent to a font service. Each family is one variable file per alphabet, the
+   weights the styles use inside it; the latin-ext file loads only if a letter outside plain latin shows.
+   Taken from Google Fonts; their licenses (SIL Open Font License) are beside them. index.html preloads the
+   two latin files the first screen uses. */
+
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 600; font-display: swap;
+  src: url(fonts/inter-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 600; font-display: swap;
+  src: url(fonts/inter-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 200 700; font-display: swap;
+  src: url(fonts/inter-tight-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 200 700; font-display: swap;
+  src: url(fonts/inter-tight-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(fonts/jetbrains-mono-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(fonts/jetbrains-mono-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 
 
 /* ---------- Settings ---------- */
@@ -667,6 +689,19 @@ a {
   --heading: calc(22px + var(--title-size) * 1.15 + 18px);   /* the heading's height */
   padding: 0 var(--gutter) 26px;
   view-timeline: --category block;
+}
+
+/* A category of the browsing gallery is laid out and drawn only near the screen (2026-12-09, review piece 8):
+   out of sight it is an empty box of the height js/gallery.js works out for it (sizeSections), so a change of
+   width lays out the few in view, not all ~2,000 tiles. While its tiles glide to new places it is drawn in full
+   (.drawn), since one drawn only near the screen cuts off whatever moves outside its own box. */
+.group-block > .category {
+  content-visibility: auto;
+  contain-intrinsic-block-size: 600px;
+}
+
+.group-block > .category.drawn {
+  content-visibility: visible;
 }
 
 /* Only the words fade: the heading's ground stays, so nothing shows through it */

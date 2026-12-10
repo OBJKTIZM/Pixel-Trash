@@ -89,8 +89,7 @@ export function showAddress(address) {
   const object = objectIn(address);
   if (!canOpen(object)) return;
   writeAddress();   // this step of the history is the gallery; the object and the full page each add their own
-  openObject(object);
-  if (address.full) openFull(true);
+  openObject(object).then(() => { if (address.full && state.object === object) openFull(true); });
 }
 
 // The browser moved through the history: back, forward, or a new address typed in.
@@ -122,6 +121,6 @@ addEventListener('popstate', () => {
   // Forward again, to an object or full page that was closed: open what that step's address names.
   if (address.query.trim() !== el.searchInput.value.trim()) setQuery(address.query);
   const object = objectIn(address);
-  if (canOpen(object) && object !== state.object) openObject(object);
-  if (step === 2 && state.object && !state.fullOpen) openFull();
+  const opened = canOpen(object) && object !== state.object ? openObject(object) : Promise.resolve();
+  opened.then(() => { if (step === 2 && state.object && !state.fullOpen) openFull(); });
 });

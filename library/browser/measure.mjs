@@ -94,11 +94,13 @@ async function loading(label, address, phone) {
   const found = await run(`
     const page = performance.getEntriesByType('navigation')[0], files = performance.getEntriesByType('resource'), kb = n => Math.round(n / 1024);
     const kind = file => { const path = new URL(file.name).pathname;
-      return /fonts\\.g/.test(file.name) ? 'fonts' : /\\/thumbs\\//.test(path) ? 'thumbnails' : /\\/vendor\\//.test(path) ? 'three.js' : /\\/probes\\//.test(path) ? 'probes'
+      return /fonts\\.g|\\/fonts\\//.test(file.name) ? 'fonts' : /\\/thumbs\\//.test(path) ? 'thumbnails' : /\\/vendor\\//.test(path) ? 'three.js' : /\\/probes\\//.test(path) ? 'probes'
         : /\\/experiments\\/|\\/pack\\//.test(path) ? 'experiments and pack' : /data\\.js$/.test(path) ? 'data' : /\\.js$/.test(path) ? 'scripts' : /\\.css$/.test(path) ? 'styles' : 'other'; };
     const by = {};
     files.forEach(file => { const row = by[kind(file)] ??= [0, 0, 0]; row[0]++; row[1] += file.transferSize || 0; row[2] += file.decodedBodySize || 0; });
-    return { firstDrawMs: window.__lcp, scriptsRunMs: Math.round(page.domContentLoadedEventEnd), lastFileMs: Math.round(Math.max(...files.map(file => file.responseEnd))),
+    // When the page's own code begins to load: before 2026-12-09 it waited for the fonts' stylesheet (review piece 6)
+    const main = files.find(file => /\\/js\\/main\\.js$/.test(file.name));
+    return { firstDrawMs: window.__lcp, scriptsStartMs: main ? Math.round(main.startTime) : null, scriptsRunMs: Math.round(page.domContentLoadedEventEnd), lastFileMs: Math.round(Math.max(...files.map(file => file.responseEnd))),
       requests: files.length, sentKB: kb(files.reduce((sum, file) => sum + (file.transferSize || 0), 0)), unpackedKB: kb(files.reduce((sum, file) => sum + (file.decodedBodySize || 0), 0)),
       byKind: Object.fromEntries(Object.entries(by).map(([name, [n, sent, size]]) => [name, n + ' files, ' + kb(sent) + ' KB sent, ' + kb(size) + ' KB unpacked'])),
       longTasks: window.__long.length + ', ' + window.__long.reduce((sum, ms) => sum + ms, 0) + ' ms in all, worst ' + Math.max(0, ...window.__long) + ' ms',

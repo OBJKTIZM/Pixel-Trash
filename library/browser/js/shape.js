@@ -13,7 +13,7 @@
 // probe takes sizes, states, picks, switches and the variant (see probeModel in models.js). Where nothing
 // builds the object, the controls are stand-ins: shown, but plainly off.
 //
-// The facts come from the spec data (js/specs-data.js) once the spec build writes them there. Until then,
+// The facts come from the spec data (specs/<object id>.json) once the spec build writes them there. Until then,
 // from the copy each probe reads from the same spec file (its spec.json).
 import { escapeHtml } from './catalog.js';
 import { state } from './state.js';

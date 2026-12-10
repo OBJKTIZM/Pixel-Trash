@@ -1,0 +1,134 @@
+
+## Loading: the gallery, on a computer
+{
+ "firstDrawMs": 596,
+ "scriptsStartMs": 3,
+ "scriptsRunMs": 354,
+ "lastFileMs": 586,
+ "requests": 161,
+ "sentKB": 3491,
+ "unpackedKB": 3464,
+ "byKind": {
+  "fonts": "1 files, 1 KB sent, 22 KB unpacked",
+  "styles": "2 files, 87 KB sent, 86 KB unpacked",
+  "scripts": "29 files, 339 KB sent, 330 KB unpacked",
+  "data": "2 files, 453 KB sent, 452 KB unpacked",
+  "experiments and pack": "9 files, 147 KB sent, 145 KB unpacked",
+  "probes": "2 files, 1 KB sent, 1 KB unpacked",
+  "thumbnails": "115 files, 2462 KB sent, 2429 KB unpacked",
+  "other": "1 files, 0 KB sent, 0 KB unpacked"
+ },
+ "longTasks": "0, 0 ms in all, worst 0 ms",
+ "elements": 8940,
+ "tiles": 1973,
+ "tilesWithNoSavedThumbnail": "none"
+}
+
+## Loading: straight to an object's full page, on a computer
+{
+ "firstDrawMs": 552,
+ "scriptsStartMs": 15,
+ "scriptsRunMs": 316,
+ "lastFileMs": 582,
+ "requests": 80,
+ "sentKB": 3947,
+ "unpackedKB": 3945,
+ "byKind": {
+  "styles": "2 files, 87 KB sent, 86 KB unpacked",
+  "fonts": "1 files, 1 KB sent, 22 KB unpacked",
+  "scripts": "30 files, 392 KB sent, 383 KB unpacked",
+  "data": "2 files, 453 KB sent, 452 KB unpacked",
+  "experiments and pack": "9 files, 147 KB sent, 145 KB unpacked",
+  "thumbnails": "21 files, 466 KB sent, 460 KB unpacked",
+  "probes": "6 files, 143 KB sent, 142 KB unpacked",
+  "other": "3 files, 1 KB sent, 0 KB unpacked",
+  "three.js": "6 files, 2257 KB sent, 2255 KB unpacked"
+ },
+ "longTasks": "2, 104 ms in all, worst 53 ms",
+ "elements": 15397,
+ "tiles": 1973,
+ "tilesWithNoSavedThumbnail": "none"
+}
+
+## Loading: the gallery, as a phone (4 times slower, fast 4G)
+{
+ "firstDrawMs": 2740,
+ "scriptsStartMs": 160,
+ "scriptsRunMs": 1667,
+ "lastFileMs": 4991,
+ "requests": 127,
+ "sentKB": 2831,
+ "unpackedKB": 2815,
+ "byKind": {
+  "fonts": "1 files, 1 KB sent, 22 KB unpacked",
+  "scripts": "29 files, 339 KB sent, 330 KB unpacked",
+  "styles": "2 files, 87 KB sent, 86 KB unpacked",
+  "data": "2 files, 453 KB sent, 452 KB unpacked",
+  "experiments and pack": "9 files, 147 KB sent, 145 KB unpacked",
+  "other": "1 files, 0 KB sent, 0 KB unpacked",
+  "probes": "2 files, 1 KB sent, 1 KB unpacked",
+  "thumbnails": "81 files, 1803 KB sent, 1779 KB unpacked"
+ },
+ "longTasks": "1, 108 ms in all, worst 108 ms",
+ "elements": 8942,
+ "tiles": 1973,
+ "tilesWithNoSavedThumbnail": "none"
+}
+
+Moving, on a computer 4 times slower than this one:
+
+## Moving: the peek opens, first time
+  frames 91, late (over 34 ms) 2, the worst 133, 100, 33, 33 ms
+  late: 100 ms at 0.01 s, 133 ms at 0.61 s
+  FireAnimationFrame 81 ms (worst 39) · FunctionCall 76 ms (worst 39) · PrePaint 70 ms (worst 25) · EventDispatch 67 ms (worst 66) · Paint 59 ms (worst 9) · UpdateLayoutTree 57 ms (worst 10) · Layout 55 ms (worst 33) · GPUTask 48 ms (worst 4) · Commit 42 ms (worst 5) · Layerize 31 ms (worst 2) · IntersectionObserver 21 ms (worst 2) · MajorGC 13 ms (worst 9)
+
+## Moving: the peek, to another object
+  frames 95, late (over 34 ms) 1, the worst 50, 17, 17, 17 ms
+  late: 50 ms at 0.04 s
+  Commit 68 ms (worst 8) · FireAnimationFrame 61 ms (worst 7) · Paint 56 ms (worst 3) · FunctionCall 51 ms (worst 7) · IntersectionObserver 40 ms (worst 2) · Layerize 29 ms (worst 2) · Layout 25 ms (worst 1) · PrePaint 23 ms (worst 2) · UpdateLayoutTree 18 ms (worst 1) · EventDispatch 13 ms (worst 10) · GPUTask 10 ms (worst 2) · MajorGC 6 ms (worst 6)
+
+## Moving: the full page opens, first time
+  frames 100, late (over 34 ms) 7, the worst 117, 100, 83, 50 ms
+  late: 83 ms at 0.00 s, 117 ms at 0.12 s, 100 ms at 1.22 s, 50 ms at 1.35 s, 50 ms at 1.40 s, 50 ms at 1.60 s, 50 ms at 1.65 s
+  TimerFire 316 ms (worst 92) · Commit 156 ms (worst 3) · IntersectionObserver 131 ms (worst 3) · Paint 108 ms (worst 6) · GPUTask 104 ms (worst 7) · FunctionCall 83 ms (worst 7) · Layout 66 ms (worst 7) · Layerize 55 ms (worst 2) · PrePaint 54 ms (worst 4) · FireAnimationFrame 53 ms (worst 7) · UpdateLayoutTree 51 ms (worst 3) · EventDispatch 43 ms (worst 41) · MajorGC 36 ms (worst 6) · ImageDecodeTask 20 ms (worst 2) · ParseHTML 13 ms (worst 1)
+
+## Moving: the full page, to another object
+  frames 79, late (over 34 ms) 6, the worst 100, 67, 50, 50 ms
+  late: 50 ms at 0.08 s, 67 ms at 0.13 s, 50 ms at 0.26 s, 50 ms at 0.46 s, 50 ms at 0.51 s, 100 ms at 1.10 s
+  TimerFire 249 ms (worst 47) · GPUTask 91 ms (worst 26) · Layout 69 ms (worst 40) · Commit 50 ms (worst 3) · IntersectionObserver 46 ms (worst 2) · Paint 39 ms (worst 3) · UpdateLayoutTree 31 ms (worst 16) · EventDispatch 28 ms (worst 24) · FireAnimationFrame 26 ms (worst 6) · Layerize 26 ms (worst 2) · FunctionCall 19 ms (worst 6) · PrePaint 16 ms (worst 2) · MajorGC 11 ms (worst 6) · MinorGC 6 ms (worst 2)
+
+## Moving: the full page closes
+  frames 96, late (over 34 ms) 1, the worst 50, 17, 17, 17 ms
+  late: 50 ms at 0.46 s
+  Commit 89 ms (worst 6) · FunctionCall 73 ms (worst 9) · Paint 69 ms (worst 4) · IntersectionObserver 66 ms (worst 3) · FireAnimationFrame 53 ms (worst 7) · Layerize 45 ms (worst 2) · Layout 26 ms (worst 1) · GPUTask 25 ms (worst 1) · UpdateLayoutTree 22 ms (worst 3) · PrePaint 16 ms (worst 2) · MajorGC 6 ms (worst 6)
+
+## Moving: the full page opens again
+  frames 116, late (over 34 ms) 2, the worst 83, 67, 17, 17 ms
+  late: 67 ms at 0.01 s, 83 ms at 1.11 s
+  Commit 178 ms (worst 4) · IntersectionObserver 160 ms (worst 3) · Paint 117 ms (worst 7) · Layout 96 ms (worst 36) · Layerize 70 ms (worst 2) · UpdateLayoutTree 58 ms (worst 15) · FunctionCall 56 ms (worst 5) · FireAnimationFrame 50 ms (worst 5) · PrePaint 48 ms (worst 4) · EventDispatch 36 ms (worst 34) · GPUTask 27 ms (worst 1) · TimerFire 14 ms (worst 1) · MajorGC 12 ms (worst 12)
+
+## Moving: the peek closes
+  frames 92, late (over 34 ms) 1, the worst 100, 33, 17, 17 ms
+  late: 100 ms at 0.02 s
+  FunctionCall 100 ms (worst 59) · Paint 87 ms (worst 14) · PrePaint 75 ms (worst 24) · Commit 61 ms (worst 7) · Layerize 59 ms (worst 4) · UpdateLayoutTree 56 ms (worst 9) · Layout 52 ms (worst 35) · FireAnimationFrame 51 ms (worst 8) · IntersectionObserver 35 ms (worst 2) · GPUTask 9 ms (worst 1)
+
+## Moving: the gallery scrolls 3000 px
+  frames 103, late (over 34 ms) 0, the worst 33, 17, 17, 17 ms
+  FireAnimationFrame 234 ms (worst 7) · FunctionCall 225 ms (worst 7) · Paint 186 ms (worst 6) · Commit 136 ms (worst 7) · Layerize 135 ms (worst 3) · IntersectionObserver 100 ms (worst 2) · PrePaint 92 ms (worst 5) · Layout 90 ms (worst 6) · UpdateLayoutTree 73 ms (worst 2) · ImageDecodeTask 26 ms (worst 2) · GPUTask 15 ms (worst 1) · EventDispatch 9 ms (worst 1)
+
+Moving, as a phone 4 times slower than this machine:
+
+## Moving: the sheet rises, first time
+  frames 77, late (over 34 ms) 3, the worst 317, 100, 50, 33 ms
+  late: 100 ms at 0.01 s, 317 ms at 0.58 s, 50 ms at 0.91 s
+  GPUTask 110 ms (worst 6) · PrePaint 96 ms (worst 24) · EventDispatch 78 ms (worst 73) · FunctionCall 70 ms (worst 42) · TimerFire 70 ms (worst 37) · FireAnimationFrame 68 ms (worst 42) · Layout 65 ms (worst 41) · Commit 53 ms (worst 3) · Paint 49 ms (worst 8) · IntersectionObserver 44 ms (worst 2) · UpdateLayoutTree 30 ms (worst 4) · MajorGC 18 ms (worst 13) · Layerize 14 ms (worst 1) · MinorGC 8 ms (worst 2)
+
+## Moving: the sheet closes
+  frames 92, late (over 34 ms) 1, the worst 67, 17, 17, 17 ms
+  late: 67 ms at 0.02 s
+  PrePaint 92 ms (worst 21) · FunctionCall 74 ms (worst 51) · Commit 54 ms (worst 5) · Layout 42 ms (worst 38) · IntersectionObserver 35 ms (worst 1) · FireAnimationFrame 33 ms (worst 3) · Paint 21 ms (worst 6) · UpdateLayoutTree 18 ms (worst 3) · GPUTask 6 ms (worst 1) · Layerize 5 ms (worst 2)
+
+## Moving: the sheet rises again
+  frames 95, late (over 34 ms) 2, the worst 83, 50, 17, 17 ms
+  late: 83 ms at 0.01 s, 50 ms at 0.56 s
+  PrePaint 100 ms (worst 22) · EventDispatch 66 ms (worst 63) · TimerFire 56 ms (worst 54) · Commit 56 ms (worst 3) · Layout 53 ms (worst 38) · IntersectionObserver 45 ms (worst 2) · Paint 40 ms (worst 6) · FireAnimationFrame 35 ms (worst 5) · FunctionCall 28 ms (worst 5) · GPUTask 24 ms (worst 8) · UpdateLayoutTree 23 ms (worst 3) · Layerize 14 ms (worst 2) · MajorGC 8 ms (worst 8)

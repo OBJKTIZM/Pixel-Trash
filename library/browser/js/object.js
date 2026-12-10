@@ -8,7 +8,7 @@
 import { escapeHtml, objectById, nameHtml } from './catalog.js';
 import { state, el, searching, phone } from './state.js';
 import { mod, glide, reducedMotion, SLIDE } from './util.js';
-import { AXES, specOf, damageGone } from './specs.js';
+import { AXES, specOf, damageGone, loadSpec, specReady } from './specs.js';
 import { goToGroup } from './group-list.js';
 import { renderGallery, cancelRender, tileFor, objectsInView, reflowGallery, noteWidth, afterRelayout } from './gallery.js';
 import { pictureTiles, holdStills } from './tile-pictures.js';
@@ -34,8 +34,14 @@ const ICON_OPEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3V21
 
 // ---- Opening and closing
 
+// Its spec is read first if it isn't yet (js/specs.js): the peek then opens a moment later, and only if no
+// other object was asked for meanwhile. The answer is a promise, kept once it has opened, for what must follow
+// it (the full page, from an address).
+let wanted = null;
 export function openObject(object, tile) {
-  if (!object) return;
+  if (!object) return Promise.resolve();
+  wanted = object;
+  if (!specReady(object)) return loadSpec(object).then(() => { if (wanted === object) return openObject(object, tile); });
   const previous = state.object, stayFull = state.fullOpen;
 
   // An object from another group: the gallery goes to its group first.
@@ -59,7 +65,16 @@ export function openObject(object, tile) {
   markSelected();
   if (stayFull && !state.fullOpen) openFull(true);   // stepping on the full page stays on it
   else if (state.fullOpen) renderFull();
+  // The next and the previous, read ahead: the arrows step to them
+  const all = objectsInView(), i = all.indexOf(object);
+  if (i >= 0) [all[mod(i + 1, all.length)], all[mod(i - 1, all.length)]].forEach(loadSpec);
+  return Promise.resolve();
 }
+
+// A tile pointed at or focused: its spec is read ahead, so a click opens it at once
+const readAhead = e => { const id = e.target.closest?.('[data-object]')?.dataset.object; if (id) loadSpec(objectById(id)); };
+document.addEventListener('pointerover', readAhead, { passive: true });
+document.addEventListener('focusin', readAhead);
 
 // The panel slides in beside the gallery, which narrows as it comes: the tiles glide into fewer columns, and
 // the chosen tile stays at its height. With an object open already, only the name changes; the panel

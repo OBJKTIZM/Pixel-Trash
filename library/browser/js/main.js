@@ -4,7 +4,7 @@
 // The parts, each in its own file:
 //   catalog.js         the groups, categories and objects (from catalog-data.js, which build.py writes)
 //   search.js          which objects match a query
-//   specs.js           reading a spec (from specs-data.js)
+//   specs.js           reading a spec (the index in specs-index.js; each spec from specs/, when its object opens)
 //   state.js           what the page is showing, shared by all the parts
 //   group-list.js      the looping list of groups on the left
 //   category-links.js  the chosen group's categories, as links under its word

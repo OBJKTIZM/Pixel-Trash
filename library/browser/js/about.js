@@ -66,7 +66,7 @@ function* siblings(object) {
 export async function fillNotes(object, within) {
   const box = within?.querySelector('[data-about-notes]');
   if (!box || !object.experiment.notes) return;
-  const text = await fetch(new URL(object.experiment.notes, document.baseURI), { cache: 'no-store' })
+  const text = await fetch(new URL(object.experiment.notes, document.baseURI))
     .then(answer => (answer.ok ? answer.text() : ''))
     .catch(() => '');
   box.textContent = text.replace(/^#+\s*/gm, '').replace(/\*\*/g, '').trim() || 'No notes.';

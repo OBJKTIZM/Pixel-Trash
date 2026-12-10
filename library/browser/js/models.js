@@ -9,9 +9,10 @@
 //   session shows on the next reload. They are work in progress, and the info says so.
 // - Test models: the owner's models from the Field Guide's shared set (field-guide/docs/test-assets.md),
 //   copied unchanged into test-models/. Used where no probe builds the version.
-import { specOf, buildTints } from './specs.js';
+import { specOf, buildTints, loadSpec } from './specs.js';
 import { state } from './state.js';
 import { rungOf } from './experiments.js';
+import { servedProbes } from './search.js';
 
 // By object, then by damage.
 const TEST_MODELS = {
@@ -25,9 +26,7 @@ const plain = text => String(text).toLowerCase().trim();
 
 // The probes served beside the browser, by folder name ("drink-can"). None from a plain server.
 let probeNames = null;
-const probeList = () => (probeNames ??= fetch(new URL('probes/index.json', document.baseURI), { cache: 'no-store' })
-  .then(answer => (answer.ok ? answer.json() : []))
-  .catch(() => []));
+const probeList = () => (probeNames ??= servedProbes.then(names => (Array.isArray(names) ? names : [])));
 
 // Where a library object's model would come from, known from the probes' list alone: 'Probe' where the server
 // lists one for it, 'Test model' where a file stands in, else null. Nothing of a probe is read and three.js
@@ -48,8 +47,11 @@ export function probeOf(object) {
     probes.set(object.id, probeList().then(async names => {
       if (!names.includes(name)) return null;
       const at = path => new URL(`probes/${name}/${path}`, document.baseURI).href;
-      const [spec, kit, code] = await Promise.all([fetch(at('spec.json'), { cache: 'no-store' }).then(answer => answer.json()), import(at('build.js')),
-        fetch(at('build.js')).then(answer => answer.text()).catch(() => '')]);
+      // The build's text is asked for once it has run, so a site that lets the browser keep files (online, for ten
+      // minutes) answers from the copy it has just loaded, not with a second download (2026-12-09)
+      const running = import(at('build.js'));
+      const [spec, kit, code] = await Promise.all([fetch(at('spec.json')).then(answer => answer.json()), running,
+        running.then(() => fetch(at('build.js'))).then(answer => answer.text()).catch(() => '')]);
       // Whether the build colors the model from the spec's tints, rather than painting its own placeholders
       const readsTints = /facts\.tints/.test(code);
       return { name, spec, kit, readsTints, variants: Object.keys(spec.facts.variants || {}), states: spec.facts['each variant'] || [null] };
@@ -154,6 +156,7 @@ function probeModel(probe, object, version, shape) {
 // the same way, for how far it moves per step of its "out" and "up". Null where nothing gives points.
 const outlines = new Map();
 export async function outlineOf(object, version = state.version, shape = null) {
+  await loadSpec(object);
   const probe = await probeOf(object);
   if (!probe || version.damage) return null;   // damaged models carry no points
   const options = buildOptions(probe, object, version, shape);
@@ -197,6 +200,7 @@ export async function outlineOf(object, version = state.version, shape = null) {
 // the build has no ladder. A damaged model ignores the step, so it has none either.
 const ladders = new Map();
 export async function stepsOf(object, version = state.version, shape = null) {
+  await loadSpec(object);
   if (object.experiment?.rungs) return rungSteps(object.experiment);
   const probe = await probeOf(object);
   if (!probe?.kit.ladder || version.damage) return null;
@@ -267,6 +271,7 @@ function probeNotes(probe, spec, state) {
 // "shape" is what was changed in the Shape panel, if anything. A probe comes first; a test model fills in
 // where the probe doesn't build the version.
 export async function modelFor(object, version = state.version, shape = null) {
+  await loadSpec(object);   // a tile's still can ask before its object has opened
   if (object.experiment) return experimentModel(object, version, shape);
   const probe = await probeOf(object);
   const fromProbe = probe ? probeModel(probe, object, version, shape) : null;

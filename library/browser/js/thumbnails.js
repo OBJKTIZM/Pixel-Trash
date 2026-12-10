@@ -4,10 +4,13 @@
 // whose. thumbnails.mjs, beside this folder's server, makes them and makes them again when a probe's build
 // or the spec changes.
 // - thumbnailOf(id): draws one, for that script: a 512 px square WebP, see-through, from the hero angle.
-// - savedThumbnail(object): the saved one's address, for the gallery (js/tile-pictures.js), or null.
+// - savedThumbnail(object, small): the saved one's address, for the gallery (js/tile-pictures.js), or null. Small
+//   asks for its 256 px copy (thumbs/256/, made from the 512 px one by thumbnails.mjs, 2026-12-09, the owner's
+//   pick), for the smallest tiles; the 512 px one where there is no copy.
 import { objectById } from './catalog.js';
 import { modelFor, withViewer } from './models.js';
 import { exportName } from './export.js';
+import { savedThumbs } from './search.js';
 
 export const DEFAULT_VERSION = { variant: 0, damage: 0, look: 0, state: null };
 
@@ -22,11 +25,28 @@ export async function thumbnailOf(id) {
 }
 
 let index = null;
-const savedIndex = () => (index ??= fetch(new URL('thumbs/index.json', document.baseURI), { cache: 'no-store' })
-  .then(answer => (answer.ok ? answer.json() : {}))
-  .catch(() => ({})));
+const savedIndex = () => (index ??= savedThumbs.then(found => found || {}));
 
-export async function savedThumbnail(object) {
+export async function savedThumbnail(object, small = false) {
   const entry = (await savedIndex()).objects?.[object.id];
-  return entry ? new URL(`thumbs/${entry.file}`, document.baseURI).href : null;
+  if (!entry) return null;
+  return new URL(`thumbs/${small && entry.small ? `${SMALL}/` : ''}${entry.file}`, document.baseURI).href;
+}
+
+// The small copy's size, and its folder's name in thumbs/: thumbnails.mjs reads it from here
+export const SMALL = 256;
+
+// A 512 px saved thumbnail made small, for thumbnails.mjs: a WebP at the same quality as the stills
+export async function smallCopyOf(file) {
+  const answer = await fetch(new URL(`thumbs/${file}`, document.baseURI), { cache: 'no-store' });
+  if (!answer.ok) return null;
+  const picture = await createImageBitmap(await answer.blob());
+  const canvas = new OffscreenCanvas(SMALL, SMALL), drawer = canvas.getContext('2d');
+  drawer.imageSmoothingQuality = 'high';
+  drawer.drawImage(picture, 0, 0, SMALL, SMALL);
+  const blob = await canvas.convertToBlob({ type: 'image/webp', quality: .9 });
+  const bytes = new Uint8Array(await blob.arrayBuffer());
+  let text = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) text += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(text);
 }

@@ -1,7 +1,7 @@
 // The catalog: groups, their categories, and the objects in each. Built from catalog-data.js,
 // which build.py writes from docs/objects.md.
 import data from './catalog-data.js';
-import { specs } from './specs-data.js';
+import { specIndex } from './specs-index.js';
 import { loadExperiment } from './experiments.js';
 
 export const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
@@ -72,8 +72,8 @@ export const groups = data.groups.map(source => {
         plainName,                                      // as written in objects.md
         category,
         group,
-        also: specs[id]?.also || ALSO_CALLED[plainName] || [],
-        started: !!specs[id],                           // has a spec file: marked with a dot in the galleries
+        also: specIndex[id]?.also || ALSO_CALLED[plainName] || [],
+        started: Object.hasOwn(specIndex, id),                          // has a spec file: marked with a dot in the galleries
         tags: data.tags?.[plainName] || null,           // {material: [main, ...], size} from docs/tags.md, for the filters; null where not tagged yet
       };
     });

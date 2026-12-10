@@ -1,10 +1,29 @@
 // Reading a spec: its versions, its sizes, and the spec as text for a generator.
-import { specs } from './specs-data.js';
+import { specIndex } from './specs-index.js';
 import { template } from './spec-template.js';
 import { state } from './state.js';
 import { modelOnlySpec } from './experiments.js';
 
-export const specOf = object => specs[object.id] || (object.experiment ? modelOnlySpec(object) : template);
+// The page starts with the specs' index alone (js/specs-index.js: which objects have a spec, and their other
+// names, for search); each spec is its own file (specs/<object id>.json), read when its object is about to open
+// (2026-12-09, review piece 10; build.py writes both). Until then every spec came in one file with the gallery,
+// 324 KB for 20. loadSpec(object) reads it, once; specOf(object) answers from what is read, so whatever opens an
+// object waits for loadSpec first (js/object.js, openObject; js/models.js, for the models and tiles' stills).
+const loaded = new Map(), asked = new Map();
+export const hasSpec = id => Object.hasOwn(specIndex, id);
+export const specReady = object => !object || !hasSpec(object.id) || loaded.has(object.id);
+export function loadSpec(object) {
+  if (specReady(object)) return Promise.resolve();
+  if (!asked.has(object.id)) {
+    const file = new URL(`specs/${object.id}.json?v=${specIndex[object.id].v}`, document.baseURI);   // v: a changed spec is never an old copy
+    asked.set(object.id, fetch(file).then(answer => (answer.ok ? answer.json() : null))
+      .then(spec => { if (spec) loaded.set(object.id, spec); else asked.delete(object.id); })
+      .catch(() => asked.delete(object.id)));   // asked again next time
+  }
+  return asked.get(object.id);
+}
+
+export const specOf = object => loaded.get(object.id) || (object.experiment ? modelOnlySpec(object) : template);
 
 // The three ways one object varies. "list" is where the spec keeps the choices.
 export const AXES = [

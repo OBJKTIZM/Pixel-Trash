@@ -18,6 +18,10 @@
 // so a probe or model pushed without its thumbnail still shows its own picture there (2026-12-08, the owner's
 // ask). The ones made there aren't saved back here: running this here, and committing thumbs/, catches up.
 //
+// Each also has a 256 px copy in thumbs/256/ (2026-12-09, the owner's pick: the smallest tiles are about 110 to
+// 150 px wide, and the copy weighs 40% of the 512 px one). It is made from the 512 px picture, again whenever
+// that one is made, and thumbs/index.json marks it (small: true) so the page asks for it only where it exists.
+//
 // It needs a Chrome: CHROME=/path/to/chrome picks one; otherwise Google Chrome, then a Chromium that
 // Playwright keeps, are looked for. On GitHub's machines (CI set) Chrome runs without its sandbox, which they
 // don't allow. It starts this folder's server on a spare port and stops it after.
@@ -113,7 +117,7 @@ try {
   page = await openPage(findChrome());
   await page.send('Page.navigate', { url: `http://localhost:${PORT}/` });
   await sleep(2500);
-  const ids = await page.run(`import('./js/specs-data.js').then(data => Object.keys(data.specs))`);
+  const ids = await page.run(`import('./js/specs-index.js').then(data => Object.keys(data.specIndex))`);
   // The experiment's objects, once the page has read them in (js/experiments.js)
   const listExperiments = `import('./js/catalog.js').then(({ groups }) => groups.flatMap(group => group.categories.flatMap(category => category.objects))
     .filter(object => object.experiment)
@@ -152,16 +156,39 @@ try {
     counts.made++;
     console.log('made', made.file);
   }
+  // The small copies: made again with their 512 px picture, or where one is missing
+  const SMALL = await page.run(`import('./js/thumbnails.js').then(m => m.SMALL)`);
+  const smallThumbs = join(thumbs, String(SMALL));
+  const smallDue = Object.entries(objects).filter(([id, entry]) => all || !old[id] || old[id].file !== entry.file || old[id].from !== entry.from
+    || !old[id].small || !existsSync(join(smallThumbs, entry.file)));
   if (check) {
-    console.log(due.length ? `${due.length} to make: ${due.join(', ')}` : `All ${counts.kept} up to date`);
-    process.exitCode = due.length ? 1 : 0;
+    const both = [...new Set([...due, ...smallDue.map(([id]) => id)])];
+    const toMake = [due.length && `${due.length} to make: ${due.join(', ')}`, smallDue.length && `${smallDue.length} ${SMALL} px copies to make`].filter(Boolean);
+    console.log(both.length ? toMake.join(' · ') : `All ${counts.kept} up to date, with their ${SMALL} px copies`);
+    process.exitCode = both.length ? 1 : 0;
   } else {
+    mkdirSync(smallThumbs, { recursive: true });
+    let smallMade = 0;
+    for (const [id, entry] of Object.entries(objects)) {
+      if (!smallDue.some(([due]) => due === id)) continue;
+      const data = await page.run(`import('./js/thumbnails.js').then(m => m.smallCopyOf(${JSON.stringify(entry.file)}))`);
+      if (!data) continue;
+      writeFileSync(join(smallThumbs, entry.file), Buffer.from(data, 'base64'));
+      smallMade++;
+    }
+    for (const entry of Object.values(objects)) {
+      if (existsSync(join(smallThumbs, entry.file))) entry.small = true;
+      else delete entry.small;
+    }
+    if (smallMade) console.log(`${smallMade} ${SMALL} px copies made`);
     // Pictures no longer anyone's go
     const kept = new Set(Object.values(objects).map(entry => entry.file));
-    for (const file of readdirSync(thumbs)) {
-      if (file.endsWith('.webp') && !kept.has(file)) {
-        rmSync(join(thumbs, file));
-        console.log('removed', file);
+    for (const folder of [thumbs, smallThumbs]) {
+      for (const file of readdirSync(folder)) {
+        if (file.endsWith('.webp') && !kept.has(file)) {
+          rmSync(join(folder, file));
+          console.log('removed', join(folder, file).slice(thumbs.length + 1));
+        }
       }
     }
     writeFileSync(indexFile, JSON.stringify({ about: 'Made by thumbnails.mjs: each object\'s default version, from its probe, and each experiment model. Don\'t edit by hand.', objects }, null, 2) + '\n');

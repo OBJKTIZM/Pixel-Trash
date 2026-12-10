@@ -58,6 +58,7 @@ function setTiles(name) {
   mark();
   reflowGallery(() => {
     document.documentElement.dataset.tiles = name.toLowerCase();
+    document.dispatchEvent(new Event('tiles-changed'));   // the saved pictures' size (js/tile-pictures.js)
     afterRelayout();
   }, state.openTile);
 }

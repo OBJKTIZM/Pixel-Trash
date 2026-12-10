@@ -74,6 +74,7 @@ export function renderGallery() {
   }
   lock = null;
   browse.block = realBlock(state.group);
+  sizeSections(browse.block);
   browse.sections = sectionsOf(browse.block);
   const keep = state.category && shownCategories(state.group).includes(state.category) ? state.category.id : null;
   view.scrollTo({ top: keep ? sectionTop(keep) : browse.block.offsetTop, behavior: 'instant' });   // also stops a glide still running from before
@@ -220,6 +221,7 @@ view.addEventListener('scrollend', () => {
 // place in the same category, and for a moment don't count the jump as a scroll.
 
 export function holdPlace() {
+  if (view.clientWidth !== seenWidth) sizeSections();
   seenWidth = view.clientWidth;
   holdUntil = performance.now() + 300;
   if (anchor?.section.isConnected) view.scrollTop = anchor.section.offsetTop + anchor.fraction * anchor.section.offsetHeight;
@@ -244,6 +246,38 @@ export function afterRelayout() {
 }
 
 
+// ---- Drawing only the part in view
+// Each category is laid out and drawn only while it is near the screen (app.css, content-visibility). One out of
+// sight stands as an empty box of the height it would have, worked out here from its number of tiles and the
+// columns and tile size of one category that is drawn, so the gallery's length and every category's place are
+// what they would be with all drawn: the group list, the category links and the loop's copies measure them. Done
+// again whenever the columns may change (a new width, the pictures' size, the fonts arriving). Until 2026-12-09
+// every tile, about 2,000, was laid out again at each change of width: when the peek opened or closed, a frame
+// of 67 to 100 ms at the click (review-2026-12-09.md, piece 8).
+export function sizeSections(near = browse.block) {
+  if (!isBrowsing()) return;
+  const sample = [...(near || view).querySelectorAll('.category')].find(section => section.querySelector('.tile'));
+  if (!sample) return;
+  const was = sample.style.contentVisibility;
+  sample.style.contentVisibility = 'visible';   // laid out, to be measured, if it was out of sight
+  // The columns and a row's height to a part of a pixel, as the grid has them (a tile's offsetHeight is rounded,
+  // which over 60 rows put a category 10 px out); the heading, as what the category holds besides its grid. The
+  // height given stands for what is inside the padding: the browser adds the padding to it.
+  const grid = sample.querySelector('.tile-grid'), style = getComputedStyle(grid), outer = getComputedStyle(sample);
+  const across = style.gridTemplateColumns.split(' ').length;
+  const tile = parseFloat(style.gridTemplateRows), gap = parseFloat(style.rowGap) || 0;
+  const rest = sample.getBoundingClientRect().height - parseFloat(outer.paddingTop) - parseFloat(outer.paddingBottom) - grid.getBoundingClientRect().height;
+  sample.style.contentVisibility = was;
+  if (!across || !tile) return;
+  for (const section of view.querySelectorAll('.group-block .category')) {
+    const rows = Math.ceil(section.lastElementChild.childElementCount / across);
+    const height = `${(rest + rows * tile + Math.max(0, rows - 1) * gap).toFixed(2)}px`;
+    if (section.style.containIntrinsicBlockSize !== height) section.style.containIntrinsicBlockSize = height;
+  }
+}
+document.fonts?.ready.then(() => { if (isBrowsing()) sizeSections(); });   // the headings' height, in the real font
+
+
 // ---- Changing width with the peek
 // The peek opens or closes beside the gallery, and the tiles fall into other columns. Nothing jumps and no
 // two tiles cross: each part is measured before and after the change, and those in view move from where
@@ -255,6 +289,8 @@ export function afterRelayout() {
 // another place.
 
 let glides = [];   // the moves still running
+let drawn = [];    // the categories kept drawn while their tiles glide: one drawn only near the screen cuts off what glides outside it
+let drawnTimer = 0;
 
 export function reflowGallery(change, keep) {
   const frame = view.getBoundingClientRect();
@@ -265,15 +301,18 @@ export function reflowGallery(change, keep) {
   // Where each part is now. Mid-move, that is where it has got to and how faded it is, so one move can take
   // over from another. Only the categories within a few screens are measured: nothing further off can end up in view.
   const near = box => box.bottom > frame.top - 3 * frame.height && box.top < frame.bottom + 3 * frame.height;
-  const parts = (stays || !keep) && !reducedMotion.matches
-    ? [...view.querySelectorAll('.category')].filter(section => near(section.getBoundingClientRect()))
-      .flatMap(section => [...section.querySelectorAll('.tile, h2, h2 small')]).map(part => [part, part.getBoundingClientRect()])
-    : [];
+  const sections = (stays || !keep) && !reducedMotion.matches ? [...view.querySelectorAll('.category')].filter(section => near(section.getBoundingClientRect())) : [];
+  drawn.forEach(section => section.classList.remove('drawn'));
+  drawn = sections.filter(section => section.closest('.group-block'));
+  drawn.forEach(section => section.classList.add('drawn'));
+  clearTimeout(drawnTimer);
+  const parts = sections.flatMap(section => [...section.querySelectorAll('.tile, h2, h2 small')]).map(part => [part, part.getBoundingClientRect()]);
   const faded = new Map(glides.map(each => [each.effect.target, +getComputedStyle(each.effect.target).opacity]));
   glides.forEach(each => each.cancel());
   glides = [];
 
   change();
+  sizeSections();
 
   if (stays) view.scrollTop += keep.getBoundingClientRect().top - keepBox.top;
   else if (keepBox) keep.scrollIntoView({ block: 'center', behavior: 'instant' });
@@ -313,6 +352,7 @@ export function reflowGallery(change, keep) {
       glides.push(part.animate([{ ...there, ...onTop, opacity }, { ...here, ...onTop, opacity: 1 }], SLIDE));
     }
   }
+  drawnTimer = setTimeout(() => { drawn.forEach(section => section.classList.remove('drawn')); drawn = []; }, SLIDE.duration + 50);
 }
 
 
