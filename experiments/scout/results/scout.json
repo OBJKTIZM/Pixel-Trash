@@ -5449,5 +5449,766 @@
       621
     ],
     "errors": []
+  },
+  "razor": {
+    "level": "bare",
+    "object": "razor",
+    "from": "razor/model.js",
+    "class": "small",
+    "triangles": 236,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      128,
+      15,
+      47
+    ],
+    "errors": []
+  },
+  "bar of soap": {
+    "level": "bare",
+    "object": "bar of soap",
+    "from": "bar-of-soap/model.js",
+    "class": "small",
+    "triangles": 168,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      91,
+      30,
+      59
+    ],
+    "errors": []
+  },
+  "comb": {
+    "level": "bare",
+    "object": "comb",
+    "from": "comb/model.js",
+    "class": "small",
+    "triangles": 209,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      157,
+      4,
+      29
+    ],
+    "errors": []
+  },
+  "hairbrush": {
+    "level": "bare",
+    "object": "hairbrush",
+    "from": "hairbrush/model.js",
+    "class": "small",
+    "triangles": 258,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      70,
+      46,
+      235
+    ],
+    "errors": []
+  },
+  "electric shaver": {
+    "level": "bare",
+    "object": "electric shaver",
+    "from": "electric-shaver/model.js",
+    "class": "small",
+    "triangles": 260,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      85,
+      144,
+      110
+    ],
+    "errors": []
+  },
+  "soap dish": {
+    "level": "bare",
+    "object": "soap dish",
+    "from": "soap-dish/model.js",
+    "class": "small",
+    "triangles": 260,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      123,
+      24,
+      86
+    ],
+    "errors": []
+  },
+  "toilet paper roll": {
+    "level": "bare",
+    "object": "toilet paper roll",
+    "from": "toilet-paper-roll/model.js",
+    "class": "small",
+    "triangles": 256,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      121,
+      102,
+      387
+    ],
+    "errors": []
+  },
+  "toothbrush": {
+    "level": "bare",
+    "object": "toothbrush",
+    "from": "toothbrush/model.js",
+    "class": "small",
+    "triangles": 242,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      21,
+      21,
+      193
+    ],
+    "errors": []
+  },
+  "curling iron": {
+    "level": "bare",
+    "object": "curling iron",
+    "from": "curling-iron/model.js",
+    "class": "small",
+    "triangles": 281,
+    "meshes": 11,
+    "draws": 11,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      415,
+      55,
+      95
+    ],
+    "errors": []
+  },
+  "bathroom scale": {
+    "level": "bare",
+    "object": "bathroom scale",
+    "from": "bathroom-scale/model.js",
+    "class": "small",
+    "triangles": 227,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      300,
+      58,
+      312
+    ],
+    "errors": []
+  },
+  "shower caddy": {
+    "level": "bare",
+    "object": "shower caddy",
+    "from": "shower-caddy/model.js",
+    "class": "medium",
+    "triangles": 1136,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      281,
+      715,
+      221
+    ],
+    "errors": []
+  },
+  "hair dryer": {
+    "level": "bare",
+    "object": "hair dryer",
+    "from": "hair-dryer/model.js",
+    "class": "small",
+    "triangles": 268,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      132,
+      213,
+      252
+    ],
+    "errors": []
+  },
+  "cotton ball": {
+    "level": "bare",
+    "object": "cotton ball",
+    "from": "cotton-ball/model.js",
+    "class": "tiny",
+    "triangles": 80,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          128,
+          128
+        ]
+      }
+    ],
+    "sizeMm": [
+      36,
+      23,
+      38
+    ],
+    "errors": []
+  },
+  "cotton swab": {
+    "level": "bare",
+    "object": "cotton swab",
+    "from": "cotton-swab/model.js",
+    "class": "small",
+    "triangles": 236,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          256
+        ]
+      }
+    ],
+    "sizeMm": [
+      75,
+      6,
+      9
+    ],
+    "errors": []
+  },
+  "shower cap": {
+    "level": "bare",
+    "object": "shower cap",
+    "from": "shower-cap/model.js",
+    "class": "small",
+    "triangles": 260,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      471,
+      108,
+      418
+    ],
+    "errors": []
+  },
+  "dental floss container": {
+    "level": "bare",
+    "object": "dental floss container",
+    "from": "dental-floss-container/model.js",
+    "class": "tiny",
+    "triangles": 98,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          128,
+          128
+        ]
+      }
+    ],
+    "sizeMm": [
+      70,
+      52,
+      61
+    ],
+    "errors": []
+  },
+  "nail clippers": {
+    "level": "bare",
+    "object": "nail clippers",
+    "from": "nail-clippers/model.js",
+    "class": "small",
+    "triangles": 204,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      15,
+      15,
+      89
+    ],
+    "errors": []
+  },
+  "makeup brush": {
+    "level": "bare",
+    "object": "makeup brush",
+    "from": "makeup-brush/model.js",
+    "class": "small",
+    "triangles": 265,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      175,
+      29,
+      90
+    ],
+    "errors": []
+  },
+  "nail file": {
+    "level": "bare",
+    "object": "nail file",
+    "from": "nail-file/model.js",
+    "class": "small",
+    "triangles": 168,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      171,
+      12,
+      19
+    ],
+    "errors": []
+  },
+  "tweezers": {
+    "level": "bare",
+    "object": "tweezers",
+    "from": "tweezers/model.js",
+    "class": "small",
+    "triangles": 180,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      11,
+      26,
+      116
+    ],
+    "errors": []
+  },
+  "bath pouf": {
+    "level": "bare",
+    "object": "bath pouf",
+    "from": "bath-pouf/model.js",
+    "class": "small",
+    "triangles": 224,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      167,
+      99,
+      143
+    ],
+    "errors": []
+  },
+  "toothbrush holder": {
+    "level": "bare",
+    "object": "toothbrush holder",
+    "from": "toothbrush-holder/model.js",
+    "class": "small",
+    "triangles": 246,
+    "meshes": 13,
+    "draws": 13,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      99,
+      237,
+      94
+    ],
+    "errors": []
+  },
+  "tampon applicator": {
+    "level": "bare",
+    "object": "tampon applicator",
+    "from": "tampon-applicator/model.js",
+    "class": "small",
+    "triangles": 284,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      18,
+      17,
+      111
+    ],
+    "errors": []
+  },
+  "hair straightener": {
+    "level": "bare",
+    "object": "hair straightener",
+    "from": "hair-straightener/model.js",
+    "class": "small",
+    "triangles": 248,
+    "meshes": 8,
+    "draws": 8,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      98,
+      71,
+      361
+    ],
+    "errors": []
+  },
+  "lipstick": {
+    "level": "bare",
+    "object": "lipstick",
+    "from": "lipstick/model.js",
+    "class": "small",
+    "triangles": 280,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      101,
+      81,
+      56
+    ],
+    "errors": []
+  },
+  "hair roller": {
+    "level": "bare",
+    "object": "hair roller",
+    "from": "hair-roller/model.js",
+    "class": "small",
+    "triangles": 262,
+    "meshes": 11,
+    "draws": 11,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      128,
+      38,
+      102
+    ],
+    "errors": []
+  },
+  "hair clipper": {
+    "level": "bare",
+    "object": "hair clipper",
+    "from": "hair-clipper/model.js",
+    "class": "small",
+    "triangles": 204,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      95,
+      185,
+      109
+    ],
+    "errors": []
+  },
+  "contact lens case": {
+    "level": "bare",
+    "object": "contact lens case",
+    "from": "contact-lens-case/model.js",
+    "class": "small",
+    "triangles": 286,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      85,
+      24,
+      28
+    ],
+    "errors": []
   }
 }

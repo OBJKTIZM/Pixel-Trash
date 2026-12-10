@@ -1,0 +1,3 @@
+Dental floss container, about 70 x 45 mm footprint, 52 mm tall with the lid propped open (98 triangles, one 128 px texture, one material).
+A chamfered-box tub with a hollow well and dark inner walls, a hinged lid left ajar at the back, a six-sided spool of wound floss inside, and a loose strand of floss drooping out over the front edge. The front wall has a printed cutter slot with teeth. The faded teal plastic is grimy and scratched, with a crack across the lid, a brown stain, and an invented "MINTLY waxed floss" label.
+With more time: a real moulded hinge and thumb notch (the triangle budget is spent), a rounder body, a snapped-off lid corner or missing chunk for heavier wear, and a sharper texture, since the label and slot are blurry at 128 px.

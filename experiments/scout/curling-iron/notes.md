@@ -1,0 +1,3 @@
+A one-inch curling iron lying on its side, 281 triangles, one 512 px atlas, two materials (metal and plastic, same texture). About 415 x 55 x 95 mm with the cord. The barrel is flaked graphite ceramic with rust and scorch, on a dark plastic cool tip and collar. The faded teal handle has printed "CURLWAVE 25" lettering, an orange slider switch and grip ribs. The rusty clamp arm hangs open with its thumb lever, and the cord is snapped off on the floor with copper strands fraying out.
+
+With more time: the clamp would curve round the barrel and have a visible pad, the cord's bends would be smoother (it is only seven segments), and the barrel would get a dent or a melted tip, plus a bent stand foot at the handle end.

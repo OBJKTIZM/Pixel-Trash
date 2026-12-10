@@ -775,3 +775,95 @@ All thirteen were built at once, each by a fresh builder, in 1.5 to 9 minutes. T
 The water tank reads hard now: flat-faced ribs with a shadow under each, a smooth dome chalked on its crown, and algae and dirt where water runs. Each stain sits once. One tweak was needed: its first rain streaks were evenly spaced thin lines that made the dome look like a melon. The bladder is now a low, flat-topped pillow on a welded flange, with modelled folds and a flap folded back at the empty end. It is faded and dusty, with a pale patch whose corner lifts. It reads as a bag, though the fold-over is still soft, the sides are streaky where the texture stretches, and the cap's knurling reads like wicker. Soft shapes stay the hardest kind for scout. About 290,000 tokens for the two takes and the barrel's fix.
 
 **The owner's look (2026-12-09):** accepted. All thirteen are picked (picks.json), the water tank and the bathtub water bladder as their second takes; the first takes are under Duplicates. The wear answers carry on to the next batches. Bags & wraps next.
+
+## Fifteenth batch: bathroom, the bare prompt alone (twelve, then the other sixteen, 2026-12-10 at the owner's ask)
+
+The owner asked for the library's Bathroom group (`library/docs/objects.md`, Personal) to be built the way spec-weight's bare level was, not the way scout's recent batches are: no real facts, no set sheet, no standard answers, no shape notes, no wear bar and no scout sheet. Each builder gets spec-weight's builder text word for word, with only the paths changed to scout's folder and tool, and the line on brand names added. Each exact brief is in `briefs/`. It shows what the bare prompt does now, next to the scout batches that carry more.
+
+First, twelve of the group's twenty-eight, picked for different kinds of shape and leaving the very small ones for later. None had a spec or a model.
+
+| Object | Class | Triangles | Texture |
+|---|---|---|---|
+| toothbrush | small | 100 to 300 | 512 |
+| razor | small | 100 to 300 | 512 |
+| hairbrush | small | 100 to 300 | 512 |
+| comb | small | 100 to 300 | 512 |
+| hair dryer | small | 100 to 300 | 512 |
+| curling iron | small | 100 to 300 | 512 |
+| bar of soap | small | 100 to 300 | 512 |
+| toilet paper roll | small | 100 to 300 | 512 |
+| bathroom scale | small | 100 to 300 | 512 |
+| shower caddy | medium | 300 to 1,500 | 1024 |
+| soap dish | small | 100 to 300 | 512 |
+| electric shaver | small | 100 to 300 | 512 |
+
+### What the first run showed (2026-12-10)
+
+All twelve were built at once, each by a fresh builder in 1.5 to 4.5 minutes and about 70,000 to 94,000 tokens. Every one is inside its budget: the small ones 168 to 281 triangles, the shower caddy 1,136. Eleven use one material; the curling iron uses two (metal and plastic) on one texture, and the shower caddy uses three. The lineup (`lineup.mjs bathroom ...`) shows them at one scale.
+
+| Object | Triangles | Size (mm) | What the builder chose |
+|---|---|---|---|
+| toothbrush | 242 | 21 x 21 x 193 | Teal, lying flat, the neck bent, eight splayed tufts |
+| razor | 236 | 128 x 15 x 47 | A double-edge safety razor on its side, the head knocked askew, the blade rusty |
+| hairbrush | 258 | 70 x 46 x 235 | A teal paddle brush on its back, 30 pyramid tufts, three missing |
+| comb | 209 | 157 x 4 x 29 | Black, flat, teeth snapped, missing and bent, a broken corner |
+| hair dryer | 268 | 132 x 213 x 252 | Teal, standing on its grip, the nozzle crushed and scorched, the cord torn |
+| curling iron | 281 | 415 x 55 x 95 | On its side, the clamp hanging open, the cord snapped with copper showing |
+| bar of soap | 168 | 91 x 30 x 59 | Yellowed, a dished top worn by use, chipped corners, a half-gone stamp |
+| toilet paper roll | 256 | 121 x 102 x 387 | Lying down, squashed, a mildewed tail of paper run out along the ground |
+| bathroom scale | 227 | 300 x 58 x 312 | A cream steel dial scale, the glass top cracked and a corner broken off |
+| shower caddy | 1,136 | 281 x 715 x 221 | Three wire baskets on four feet, rusty cutout grids, the top basket sagging |
+| soap dish | 260 | 123 x 24 x 86 | Ceramic, a drain notch, a chipped corner, a cracked sliver of soap on ribs |
+| electric shaver | 260 | 85 x 144 x 110 | A three-head rotary shaver standing up, the head askew, one cover torn off |
+
+Without the wear bar, every builder still aged its object heavily on its own: rust, mildew, grime, chips and damage in the mesh (the comb's teeth, the scale's corner, the caddy's sag). Four came out teal by chance (toothbrush, hairbrush, hair dryer, curling iron). The soft parts are the weakest: the toothbrush's and hairbrush's bristles read as blocks and spikes, as both builders said. Real sizes are close without any facts given, though the hair dryer, curling iron and toilet paper roll measure larger because of their cords and the paper's tail.
+
+### The other sixteen (2026-12-10, at the owner's go-ahead)
+
+After the first twelve, the owner asked for the rest of the Bathroom group, built the same way. The tiny ones take the tiny class's budget.
+
+| Object | Class | Triangles | Texture |
+|---|---|---|---|
+| nail clippers | small | 100 to 300 | 512 |
+| lipstick | small | 100 to 300 | 512 |
+| cotton swab | small | 100 to 300 | 512 |
+| tampon applicator | small | 100 to 300 | 512 |
+| bath pouf | small | 100 to 300 | 512 |
+| contact lens case | small | 100 to 300 | 512 |
+| cotton ball | tiny | 20 to 100 | 128 |
+| dental floss container | tiny | 20 to 100 | 128 |
+| hair clipper | small | 100 to 300 | 512 |
+| hair roller | small | 100 to 300 | 512 |
+| hair straightener | small | 100 to 300 | 512 |
+| makeup brush | small | 100 to 300 | 512 |
+| nail file | small | 100 to 300 | 512 |
+| shower cap | small | 100 to 300 | 512 |
+| toothbrush holder | small | 100 to 300 | 512 |
+| tweezers | small | 100 to 300 | 512 |
+
+### What the sixteen showed (2026-12-10)
+
+All sixteen were built at once, each in 1 to 6 minutes and about 66,000 to 110,000 tokens. All are inside their budgets: the small ones 168 to 286 triangles, the cotton ball 80 and the dental floss container 98. The lineups `lineup.mjs bathroom-2 ...` (these sixteen) and `lineup.mjs bathroom-all ...` (all twenty-eight) show them at one scale.
+
+| Object | Triangles | Size (mm) | What the builder chose |
+|---|---|---|---|
+| nail clippers | 204 | 15 x 15 x 89 | Lever clippers on their side, the file swung out, rust blooms |
+| lipstick | 280 | 101 x 81 x 56 | Standing, the bullet chipped and leaning, the brass cap lying beside it |
+| cotton swab | 236 | 75 x 6 x 9 | Kinked paper shaft, one tip stained brown, one grimy |
+| tampon applicator | 284 | 18 x 17 x 111 | Mauve barrel, the plunger pushed out and bent |
+| bath pouf | 224 | 167 x 99 x 143 | Four layers of net frills, lopsided, petals torn, the net painted |
+| contact lens case | 286 | 85 x 24 x 28 | One cap on crooked, one lying open, a dried lens in the well |
+| cotton ball | 80 | 36 x 23 x 38 | Squashed, lumpy, yellowed |
+| dental floss container | 98 | 70 x 52 x 61 | Teal, the lid ajar, a strand drooping out |
+| hair clipper | 204 | 95 x 185 x 109 | Standing, cutout teeth with one snapped, the cord frayed |
+| hair roller | 262 | 128 x 38 x 102 | Pink mesh with cutout holes, one end crushed, its pin and hair beside it |
+| hair straightener | 248 | 98 x 71 x 361 | Half open and twisted at the hinge, the cord torn |
+| makeup brush | 265 | 175 x 29 x 90 | Rose handle chipped to wood, the head drooping |
+| nail file | 168 | 171 x 12 x 19 | Bowed emery board, the tip snapped, the grit peeling |
+| shower cap | 260 | 471 x 108 x 418 | Flower print on pale blue, slumped, the brim torn |
+| toothbrush holder | 246 | 99 x 237 x 94 | Teal ceramic tumbler, an old brush in one hole |
+| tweezers | 180 | 11 x 26 x 116 | Sprung open, one tip snapped and bent |
+
+Two sizes are wrong without real facts: the shower cap is about twice as wide as a real one and the largest thing in the set after the caddy, and the dental floss container is about twice a real one's footprint. The bath pouf's frills read as stacked flat sheets, and the shower cap is the cleanest of the twenty-eight. The rest read as their objects at arm's length and carry heavy wear. Five builders used cutouts or two materials on their own (hair roller, hair clipper, hair straightener, curling iron, shower caddy).
+
+One builder's notes compared its wear with "the rusty-drum bar", which no brief names. It opened only its own pictures, so the phrase came from the project memory every session loads. That is true of every scout builder, so the bare batches are not quite blind to the project's taste.

@@ -1,0 +1,3 @@
+A used cotton swab, 75 mm long, lying on the ground along X. It is one mesh of 236 triangles with one 512x256 texture, and one MeshStandardMaterial. The paper shaft has a kink where it was bent, a spiral seam and yellowing. The two cotton tips are lumpy and slightly different from each other: one is stained brown from the end, the other is smeared dark with grime.
+
+With more time I would add a frayed, pulled-out wisp of cotton on one tip and a flattened, crushed tip. I would also add a normal map for the fibres and split the shaft into its own texture panel at higher resolution. The near picture shows it as a very small object, so the dirt colour matters more than the detail.

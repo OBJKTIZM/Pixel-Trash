@@ -1,0 +1,3 @@
+A double-edge safety razor lying on its side: knurled, ringed 8-sided handle (about 90 mm), thin neck, and a head of baseplate, steel blade and rounded top cap with a screw stud, knocked about 6 degrees askew from the handle. The blade's two long edges stick out beyond the cap and read as sharp edges. 236 triangles, one 512 px canvas atlas (worn chrome, rusty blade steel with dark slots, tarnished knurled handle), 128 x 15 x 47 mm, origin under the middle, head toward +X.
+
+With more time: cut real comb teeth and a notch in the guard bar (needs a few more triangles or a cutout texture), break a corner off the blade, give the cap a proper hole and bow, and add a bit of dirt and a soap scum film where the head meets the neck.

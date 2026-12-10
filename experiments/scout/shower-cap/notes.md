@@ -1,0 +1,3 @@
+A discarded elastic shower cap lying on the ground: one 260-triangle double-sided sheet, about 470 x 108 x 418 mm, one 512 px canvas texture. It is a slumped dome with one side crushed flat, a puckered elastic gather ring, and a wavy ruffled brim with a torn notch. The texture is a faded printed flower and dot pattern on pale blue plastic, yellowed and brown-stained, with mud at the brim, a darker elastic band line and crease marks.
+
+With more time: give the brim a thickness or a real inner side (the inside shows only the same print), add a visible hem where the elastic is sewn, make the dome crumple with a couple of real folds instead of one dent, and add a second, wrinkled-up variant. The overall width is a little large for a real cap, so I would trim the brim.
