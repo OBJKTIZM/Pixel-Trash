@@ -983,3 +983,147 @@ The owner: "looks good but it all feels a bit too grey/muted, can you up the col
 ### Picked (2026-12-10)
 
 The owner: "Yes, pick all". All fifteen are in `picks.json` as their only takes, after the colour pass. In the browser's Scraps each shows as its object, with the pack's old model beside it where there was one (apple core, banana peel, chicken bone, eggshell, watermelon rind, fish bones, rotten fruit). The browser's saved thumbnails were made for all twenty-two tiles.
+
+
+## Seventeenth batch: bags & wraps, a test of cheap bags (fourteen, 2026-12-10 at the owner's ask)
+
+**The owner's answers (2026-12-10):** "Yes, as suggested" for the six questions below and for the wind preview. The suggestions stand as written, and the sheet already follows them. No additions beyond the two tests.
+
+The library's Bags & wraps (`library/docs/objects.md`, Packaging), the last of the order the owner set on 2026-12-09 (Cleaners, Shipping, Bags & wraps). The owner asked for more than a batch (2026-12-10): bags blow in the wind, shift and crinkle; they are paper, plastic or see-through; and round, bulky bags cost a lot of triangles. So this batch is also a test. Each object has a job, one or two of five ways to get the look without the triangles, and together they cover what makes bags differ.
+
+Twelve of the library's thirteen, and two added in scout only. The plastic shopping bag keeps its spec model; a snagged one is built here as a wind test, and doesn't replace it. The produce bag is built twice, its crinkles in the mesh and in the bump map, for one direct comparison. The foil tray shows the imported pack's model today; ours would go beside it, as with Scraps.
+
+The rest is as Scraps and Drums: the whole sheet, a shape note per object, the standard answers and the wear bar. The prompt is unchanged. Sizes are rough real ones. Small objects are judged at 0.6 m, medium at 2 m.
+
+### What makes bags differ
+
+| What changes | From | To |
+|---|---|---|
+| Material and light | Solid (paper) | Milky, clear, shiny (foil), full of holes (net) |
+| Stiffness | Keeps sharp folds (paper) | Crinkles all over (film), crumples to facets (foil), stretches (net) |
+| Pose | Flat | Crumpled, slumped, full, puffed with air, snagged |
+| Motion | Lies still | Shifts when kicked, flutters in place, blows away |
+
+Motion is the one that changes the mesh: what flaps needs points along it. What only gets kicked can be a solid lump.
+
+### The five ways, and who tests them
+
+1. **Crinkles in the bump map.** The mesh carries only the outline and the big folds. The fine creases are a normal map (a second texture that tells the light where small bumps are), painted on a canvas like the colour. The field guide's detail split: outline in the mesh, bumps in normals, print in colour.
+2. **Flat shading for crumples.** A few big flat-lit facets are the crumples.
+3. **Smooth shading for puff.** A rough lump of few triangles, smooth-lit, reads round. Only the outline needs more.
+4. **Cutouts.** Holes and ragged edges are transparent pixels, not mesh.
+5. **Motion kept with the model.** A wind mask in the vertex colours says which parts are pinned and which flap. A second shape on the same mesh (a morph target) lets the game blend between two states. The game brings the wind; the model only carries the data.
+
+And one question of light: clear film can draw in the wrong order where it overlaps, so a milky film that is mostly solid may be the safer choice.
+
+| Test | Objects | Target | What it shows |
+|---|---|---|---|
+| Stiff folds, few triangles | paper shopping bag, paper lunch bag | under 100 | A paper bag reads with sharp folds and smooth sides, no crinkle |
+| Crinkles in the bump map | produce bag, ice bag, resealable bag | 60 to 120 | How low a film bag goes before it stops reading |
+| The same bag twice | produce bag take 2, crinkles in the mesh | about 250 | Against take 1: what the bump map saves, and what it loses |
+| Flat-shaded crumple | foil ball, foil tray | 40 to 80, 80 to 150 | Facets standing in for crumples |
+| Cutouts | six-pack ring, mesh fruit bag | 2 to 20, 40 to 80 | A flat sheet and a texture is enough |
+| Wind mask | snagged plastic shopping bag, shrink wrap, produce bag | 100 to 200, 150 to 300 | Which parts flap, kept with the model |
+| Two shapes | vacuum storage bag (flat, puffed), ice bag (flat, half-filled with air) | 100 to 200 | The game blending between states |
+| Milky or clear | resealable bag (clear), ice bag (milky) | | Which film reads, and which draws wrong |
+| Folded box, printed | plastic wrap roll | under 100 | A cardboard box with its torn lid and a tail of film |
+
+The targets are below the class ranges on purpose: they are the test. A builder who can't reach one says why in the notes.
+
+### The owner's questions
+
+1. **Which foil tray.** Suggested: a takeout container with no lid, 220 by 160 by 50 mm. Other choice: a roasting pan, 330 by 230 mm.
+2. **Plastic wrap roll.** Suggested: the roll in its long cardboard box, the lid torn, a tail of film hanging out. A bare roll reads as a tube.
+3. **Shrink wrap.** Suggested: the stretch film cut off a pallet, one tangle about 0.9 m long, twisted to rope in places, sheet in others, its loose ends masked to flap. Other choice: still wrapped round the shape of a stack that's gone.
+4. **Full or empty.** Suggested: the ice bag empty, with a second shape half-filled with air. The vacuum storage bag holding a squashed duvet, its second shape breathed back full. The rest empty.
+5. **How old.** Suggested: years outdoors. Film sun-brittled, crazed and shredding at its edges, print faded but its colour readable. Paper wet and dried hard again. Foil dull grey with dark spots and white bloom.
+6. **Additions beyond the two tests.** Suggested: none. Choices: a foil roll box, a dry cleaning bag, a gift bag, a woven feed sack.
+
+### The sheet
+
+| Object | Class | Target | Texture | Build to | As found | Shape note |
+|---|---|---|---|---|---|---|
+| paper shopping bag | medium | under 100 | 1024 | Standing, 305 wide, 180 deep, 430 mm tall | Slumped on one side where it got wet and dried, a split down one corner, the kraft darkened in a tide-marked stain, the store print faded, the top rolled over once | An open box of paper with a flat bottom; the sides crease in as a V. Hard edges at every fold, the panels between them flat or gently bowed. The split is a cutout |
+| paper lunch bag | small | under 100 | 512 | Standing, 140 wide, 85 deep, 230 mm tall with its top rolled down | Top rolled down twice, crumpled, grease spots soaked through, a water stain up from the bottom, one side torn | A narrow paper box, V-creased sides, the top a thick rolled band. The crumples are big bent panels, not crinkle |
+| produce bag | small | 60 to 120 | 512 | Lying, a loose lump about 250 long and 120 across, knotted at the neck | Empty, crumpled, milky and scuffed, dirt caught in the folds, torn where it came off the roll | A puffed body narrowing to a twisted neck and a small knot with two ears. The big folds in the mesh, every crinkle in the normal map. Wind mask: the knot pinned, the body free |
+| produce bag take 2 | small | about 250 | 512 | As take 1 | As take 1 | As take 1, but its crinkles in the mesh, with no normal map. Same colour, same mask |
+| resealable bag | small | 60 to 120 | 512 | Lying flat, 180 wide, 200 long | The zip half open, the film fogged and creased, a dried brown smear inside along the bottom, one corner torn | A flat pouch puffing a little in the middle; the zip a raised double ridge under the top edge. Clear film, see-through by alpha; creases in the normal map |
+| ice bag | medium | 60 to 120 | 1024 | Lying, 330 wide, 550 long | Empty, torn open across the top, crumpled flat, the blue print faded, water spots and grit inside | A flat bag with a few big creases, the torn mouth ragged. Milky film, mostly solid. Second shape: the same mesh half-filled with air, rounded and lifting. The print on the near side only |
+| snagged plastic shopping bag | small | 100 to 200 | 512 | Hanging, about 400 long from its snag, 300 across, the snag point at the top | Caught by one handle on a wire, the body hanging and half full of air, shredded into ribbons at the bottom, grey-white, sun-brittled, the print faded | One handle a loop round the snag; the body hangs from it, puffed. Ribbons at the bottom as cutouts on a few strips. Wind mask: the snag 0, rising to 1 at the ribbons' tips |
+| shrink wrap | medium | 150 to 300 | 1024 | A tangle about 900 long, 400 wide, 150 mm tall | Cut off a pallet and dropped, grey with dirt, torn in strips, twisted to rope in places, leaves and grit caught in its folds | A long twisted rope opening into crumpled sheets at both ends and in the middle; layers painted where they overlap, torn edges as cutouts. Wind mask: the rope pinned, the sheets free |
+| foil ball | small | 40 to 80 | 512 | A crumpled ball 65 mm across | Squashed flatter on one side, dull grey, dark grease and burn marks, a torn flap sticking out | A lumpy ball of big flat facets meeting at sharp creases, flat-shaded; no crinkle texture needed for the shape |
+| foil tray | small | 80 to 150 | 512 | A takeout container, 220 long, 160 wide, 50 mm tall, no lid | One side crushed in, the rim bent up at a corner, the inside crusted with burnt dark food, dull and spotted grey | A shallow open pan with sloped sides and a flat rolled rim; the crushed side a few flat-shaded facets, the walls' ribs in the normal map |
+| six-pack ring | small | 2 to 20 | 512 | Lying flat, 200 long, 130 wide | Two rings snapped open, one stretched, the plastic yellowed and dirty, scratched dull | One flat sheet with six rounded holes in two rows, the holes and the snapped gaps all cutouts. A few more triangles only if a snapped end curls up |
+| mesh fruit bag | small | 40 to 80 | 512 | Lying, about 280 long, 120 across | Empty and stretched, tangled on itself, the label band at the top faded and torn, the clip still on, a dried leaf caught in the net | A limp, flattened, twisted sleeve of net, closed at the clip end; the net is cutouts, the label band and clip solid |
+| vacuum storage bag | medium | 100 to 200 | 1024 | Lying, 800 long, 600 wide, 120 mm thick | Flat over a squashed duvet going mildewed, the film scuffed milky, the valve cap gone, the zip track split at one corner | A soft slab, the duvet's big folds in the mesh, the fine creases of film in the normal map; the valve a low disc, the zip a ridge along one end. Second shape: breathed back, puffed to about 220 mm |
+| plastic wrap roll | small | under 100 | 512 | A box 300 long, 50 square at the ends | The lid flap torn half off, the box crushed in at one end and water-stained, the cutting strip rusted, the roll nearly used up, a crumpled tail of film hanging over the edge | One long box with a hinged lid along its length, hard edges; the roll shows through the open lid; the tail a short wrinkled ribbon of film |
+
+### How they fit
+
+The drink can is 66 mm across and 122 mm tall, for scale. They are found together blown against a fence, in a kitchen drawer, in a car's back seat, so they share a look: milky and greyed films, kraft gone dark and tide-marked, foil dulled to grey, print faded but each bag's colour still readable. Wear is sun-brittling, dirt in the creases, water stains and tears; rust only on metal (the wrap box's cutting strip).
+
+- **Biggest.** The vacuum storage bag, then the shrink wrap's tangle and the ice bag, all over half a metre.
+- **Standing or hanging.** The paper shopping bag and the snagged bag, both about 0.4 m, and the paper lunch bag.
+- **Lying flat.** The resealable bag, the six-pack ring, the mesh fruit bag.
+- **In the hand.** The plastic wrap roll, the foil tray, the produce bag. The foil ball is the smallest.
+
+### Standard answers for this batch
+
+The Scraps answers that fit (shape notes, one piece, damage in the mesh, the near-picture check, layers of age), the see-through grid answer from Crates, the plain back for print on see-through film, and how to build the five ways in three.js:
+- **Normal map on a canvas.** Paint a grey height canvas (light is raised, dark is sunk), turn it into a normal map in code by comparing each pixel with its neighbours, and set it as the material's `normalMap` with `colorSpace` left as `THREE.NoColorSpace`. Crinkles are many short, sharp creases at every angle; folds are longer and softer. Set `normalScale` so they read at the near picture without looking like hammered metal.
+- **Hard and soft edges.** Flat shading: `flatShading: true`, or each face its own points. Smooth: shared points and `computeVertexNormals()`. Both in one object (a paper bag's sharp folds between bowed panels): split the points along the folds only.
+- **Thin film and paper.** One surface, `side: THREE.DoubleSide`, no thickness.
+- **Cutouts.** The texture's alpha, `alphaTest: 0.5`, not `transparent`.
+- **See-through film.** Clear: `transparent: true` with the alpha in the texture, about 0.3 to 0.5 in the open film and more where it's creased or dirty, and `depthWrite: false`. Milky: mostly solid, alpha 0.8 to 0.9 or none. Say in the notes if any part draws wrong from some angle.
+- **Wind mask.** A `color` attribute on the geometry, its red channel from 0 (pinned) to 1 (flaps most), and the material without `vertexColors`, so it ships hidden, as the field guide's wind-mask demo does. The parts that flap need enough points along them to bend: put the triangles there.
+- **Second shape.** `geometry.morphAttributes.position = [ ... ]`, the same points moved; the model loads in its first shape (influence 0).
+- **Paper that was wet.** Tide-marked stains with darker rims, wrinkled where it dried, softened and torn at the wet edge, never flat clean kraft.
+- **Foil.** Dull grey, not chrome: metalness about 0.6 to 0.8 and roughness about 0.5, smoother only in small streaks along creases; dark spots, white bloom, burnt food.
+- **Age and wear, the bar for this batch.** The rusty oil drum is still the bar. Wear sits on each object's own colour, never a grey wash: the produce bag faintly green-white, the ice bag's print blue, the six-pack ring yellowed.
+- **Say what you did.** The scout sheet adds a line: which of the five ways the model uses, where its triangles went, and whether it met its target.
+
+### The wind preview (built 2026-12-10, before the run)
+
+Scout's tools took still pictures only. `shoot.mjs` now also checks each model for a wind mask or second shapes. A model with either gets `models/<object>-wind.png`, six frames of a preview wind over two seconds (blending to the second shape across the frames, if it has one), and `-mask.png`, the mask drawn red (flaps) to black (pinned). It also reads the exported GLB back and prints whether it kept the mask and the shapes. The wind lives in the stage only, after the field guide's wind-mask demo, worked out on the CPU so shadows follow; the model carries just the data. A model with second shapes is measured in its first shape. Tested on a throwaway sheet pinned along its top: the free edge flutters, and the GLB kept both.
+
+### What the run showed (2026-12-10)
+
+All fourteen were built at once by fresh Sonnet sessions on high, each in 2 to 9 minutes and about 83,000 to 137,000 tokens, from the briefs in `briefs/`. Every one met its target. The lineup is `lineup.mjs bags ...` (`models/lineup-bags-*.png`); the wind strips are `models/<object>-wind.png`.
+
+| Object | Target | Triangles | Size (mm) | Ways used | What the builder chose |
+|---|---|---|---|---|---|
+| paper shopping bag | under 100 | 68 | 314 x 437 x 194 | hard folds, gentle normal map, cutouts | Slumped on its wet side, cuffed once, the split a gap you see into, one rope handle up, one torn |
+| paper lunch bag | under 100 | 84 | 140 x 231 x 85 | hard folds, smooth roll, cutouts | Folded shut, the roll a squashed log across the top, tide stain and grease spots |
+| produce bag | 60 to 120 | 100 | 259 x 73 x 118 | normal-map crinkles, smooth puff, cutouts, wind mask | A smooth lump to a twisted neck and knot; every crinkle in the normal map |
+| produce bag take 2 | about 250 | 236 | 257 x 62 x 134 | flat-shaded facets, cutouts, wind mask | The same bag, its crinkles as big facets in the mesh, no normal map |
+| resealable bag | 60 to 120 | 100 | 180 x 19 x 200 | normal map, smooth puff, cutouts; clear film | Two clear layers, the zip half open, the brown smear inside showing through |
+| ice bag | 60 to 120 | 96 | 550 x 44 x 330 | normal map, cutouts, wind mask, second shape | Two milky layers open at the torn mouth; its second shape half full of air |
+| snagged plastic shopping bag | 100 to 200 | 164 | 302 x 418 x 181 | normal map, smooth puff, cutouts, wind mask | One handle over a wire stub, the body puffed, a shredded fringe masked to flap most |
+| shrink wrap | 150 to 300 | 220 | 931 x 154 x 408 | flat shading, normal map, cutouts, wind mask | One twisted rope in an S, three sheets folded low off it, the rope pinned |
+| foil ball | 40 to 80 | 66 | 63 x 60 x 56 | flat-shaded facets, normal map, cutout flap | A jittered lattice of facets, flattened below, a torn flap |
+| foil tray | 80 to 150 | 136 | 225 x 72 x 160 | flat-shaded crush, normal map, cutout tear | One long side caved in to facets, a corner bent up, burnt crust inside |
+| six-pack ring | 2 to 20 | 10 | 202 x 27 x 130 | cutouts, normal map | Five strips; every hole and snapped gap is alpha; two corners curl |
+| mesh fruit bag | 40 to 80 | 66 | 290 x 36 x 123 | cutouts, wind mask | A wrung, flattened sleeve of net, label band and clip solid |
+| vacuum storage bag | 100 to 200 | 180 | 800 x 120 x 600 | normal map, smooth puff, cutouts, second shape | Flat over a striped duvet; its second shape breathes it up to about 222 mm |
+| plastic wrap roll | under 100 | 82 | 300 x 102 x 99 | flat facets, smooth roll, cutouts, wind mask on the tail | A crushed teal box, the lid torn in two, a rusted cutting strip, a film tail |
+
+**Checked against the bar before the owner's look.** Four first passes went back:
+- **Produce bag:** its bump-map crinkles read as wandering worm lines, the film engraved, not creased. Repainted as about 1,100 short straight creases with stars and zigzags; it now reads as creased film, a little busy.
+- **Shrink wrap:** read as scattered grey bits, not one tangle; the ropes too short and thin, the sheets standing up as bowls. Rebuilt as one 40 mm twisted rope with low folded sheets.
+- **Snagged plastic shopping bag:** its ten ribbons hung apart like legs. Remade as wide, overlapping, uneven strips growing from a torn hem; the print faded further.
+- **Paper lunch bag:** read as a carton with wood grain. On the second pass its roll became two square moulded rings: the sheet's "rolled into a thick band" was ambiguous. A lunch bag's top folds down toward the front into one log across its width, closing it. Third pass built that, and it reads.
+
+**What the run showed.**
+- **The targets held.** Every model met a target below its class range: a paper shopping bag at 68, a six-pack ring at 10, film bags near 100. Cutouts and textures did the rest. The old plastic shopping bag probe was 120 to 204.
+- **The comparison.** The produce bag at 100 with crinkles in the normal map carries the fine creases but a smooth, lumpy outline. At 236 with facets in the mesh it has the better crumpled outline but film that looks smooth up close. Neither is right alone: big crumples in the mesh, fine crinkles in the map.
+- **Crinkles are a pattern problem.** Wandering lines read as engraving or twigs. Only short, straight, sharp creases at every angle read as film.
+- **The wind mask works and survives the GLB.** All seven masks and both second shapes came back from the exported file. The preview shows the ice bag's mouth flapping and the vacuum bag breathing up.
+- **Where the mask goes matters.** The produce bag pins only its knot, so the whole lying body lifts in the wind. A bag lying on the ground should be pinned where it touches the ground and free at its top and loose ends.
+- **Clear film draws wrong, as feared.** The resealable bag's two clear layers are right from above and swap from below. Milky film that is mostly solid (the ice bag, the vacuum bag) has no such trouble.
+- **Cutout nets thin out at a distance.** The mesh bag's builder made the strands thicker, because the texture's smaller copies blur thin strands below the 0.5 cutoff.
+- **A snagged thing has no ground to stand on.** The stage stands every model on its lowest point, so the snagged bag rests on its fringe with its wire stub in mid-air. In the game, the wire is part of a fence.
+- **Insides through tears.** The paper lunch bag and the ice bag show their outside print through a tear, for want of a separate inside surface.
+
+### Picked (2026-12-10)
+
+The owner: "Pick all, commit". The twelve library objects are in `picks.json`. The produce bag's pick is take 2, its crinkles in the mesh, for its better outline; take 1 stays built beside it. The plastic shopping bag keeps its spec model, and the snagged plastic shopping bag isn't in the library's list, so its pick waits, as the poly mailer's does. In the browser's Bags & wraps all twelve show as their objects, the pack's foil tray beside ours. The browser's saved thumbnails were made for the fifteen new models.

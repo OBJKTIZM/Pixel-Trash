@@ -236,5 +236,19 @@
   "coffee grounds":       { "class": "small" },
   "potato":               { "class": "small" },
   "fish bones":           { "class": "small" },
-  "rotten fruit":         { "class": "small" }
+  "rotten fruit":         { "class": "small" },
+  "paper shopping bag":   { "class": "medium" },
+  "paper lunch bag":      { "class": "small" },
+  "produce bag":          { "class": "small" },
+  "produce bag take 2":   { "class": "small" },
+  "resealable bag":       { "class": "small" },
+  "ice bag":              { "class": "medium" },
+  "snagged plastic shopping bag": { "class": "small" },
+  "shrink wrap":          { "class": "medium" },
+  "foil ball":            { "class": "small" },
+  "foil tray":            { "class": "small" },
+  "six-pack ring":        { "class": "small" },
+  "mesh fruit bag":       { "class": "small" },
+  "vacuum storage bag":   { "class": "medium" },
+  "plastic wrap roll":    { "class": "small" }
 }

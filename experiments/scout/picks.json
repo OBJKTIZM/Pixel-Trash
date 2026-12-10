@@ -1,5 +1,5 @@
 {
-  "about": "The owner's picks: the scout model each object of the library's Litter (2026-12-07), Food, Tableware, Drinks and Products (2026-12-08) and Small appliances, Cleaners, Shipping, Crates and Drums (2026-12-09), Bathroom (2026-12-10, built with the bare prompt alone) and Scraps (2026-12-10, after a colour pass) categories shows in the browser, by the object's name in library/docs/objects.md. Takes the owner hasn't commented on are the latest. The poly mailer, moulded pulp insert and tape gun aren't in the library's list yet; their picks wait for it.",
+  "about": "The owner's picks: the scout model each object of the library's Litter (2026-12-07), Food, Tableware, Drinks and Products (2026-12-08) and Small appliances, Cleaners, Shipping, Crates and Drums (2026-12-09), Bathroom (2026-12-10, built with the bare prompt alone) Scraps (2026-12-10, after a colour pass) and Bags & wraps (2026-12-10, a test of cheap bags; the plastic shopping bag keeps its spec model) categories shows in the browser, by the object's name in library/docs/objects.md. Takes the owner hasn't commented on are the latest. The poly mailer, moulded pulp insert, tape gun and snagged plastic shopping bag aren't in the library's list yet; their picks wait for it. The produce bag was built twice for a comparison; the picked take 2 has its crinkles in the mesh.",
   "picks": {
     "can pull-tab": "can pull-tab",
     "gum wad": "gum wad take 4",
@@ -186,6 +186,18 @@
     "coffee grounds": "coffee grounds",
     "potato": "potato",
     "fish bones": "fish bones",
-    "rotten fruit": "rotten fruit"
+    "rotten fruit": "rotten fruit",
+    "paper shopping bag": "paper shopping bag",
+    "produce bag": "produce bag take 2",
+    "resealable bag": "resealable bag",
+    "plastic wrap roll": "plastic wrap roll",
+    "foil ball": "foil ball",
+    "foil tray": "foil tray",
+    "paper lunch bag": "paper lunch bag",
+    "mesh fruit bag": "mesh fruit bag",
+    "six-pack ring": "six-pack ring",
+    "shrink wrap": "shrink wrap",
+    "ice bag": "ice bag",
+    "vacuum storage bag": "vacuum storage bag"
   }
 }

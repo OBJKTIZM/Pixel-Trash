@@ -3,6 +3,7 @@
 //   node experiments/scout/tools/shoot.mjs couch "work boot"
 //   node experiments/scout/tools/shoot.mjs all
 // Writes models/<object>.glb and <object>-<view>.png (ignored by git), and each model's measurements into results/scout.json.
+// A model with a wind mask or second shapes also gets <object>-wind.png (six frames of wind) and <object>-mask.png.
 // Needs Google Chrome; set CHROME if it isn't in /Applications.
 import { spawn } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync, existsSync, rmSync } from "node:fs";
@@ -68,9 +69,17 @@ try {
         writeFileSync(join(out, `${slug(object)}-${view}.png`), Buffer.from(url.split(",")[1], "base64"));
       }
       writeFileSync(join(out, `${slug(object)}.glb`), Buffer.from(await ev("window.stage.glb()"), "base64"));
+      // A model with a wind mask or second shapes also gets a wind strip and a picture of its mask (2026-12-10).
+      const motion = await ev("window.stage.motion()");
+      if (motion.masked || motion.shapes) {
+        motion.glbKeeps = await ev("window.stage.keeps()");
+        writeFileSync(join(out, `${slug(object)}-wind.png`), Buffer.from((await ev("window.stage.wind()")).split(",")[1], "base64"));
+        if (motion.masked) writeFileSync(join(out, `${slug(object)}-mask.png`), Buffer.from((await ev("window.stage.mask()")).split(",")[1], "base64"));
+        info.motion = motion;
+      }
       results[object] = { ...info, errors: [...errors] };
       const t = info.textures.map((x) => x.size.join("x")).join(", ") || "none";
-      console.log(`${level} / ${object}: ${info.triangles} triangles, ${info.meshes} meshes, ${info.draws} draws, ${info.materials.length} materials, textures ${t}, size ${info.sizeMm.join(" x ")} mm${errors.length ? `, ${errors.length} errors` : ""}`);
+      console.log(`${level} / ${object}: ${info.triangles} triangles, ${info.meshes} meshes, ${info.draws} draws, ${info.materials.length} materials, textures ${t}, size ${info.sizeMm.join(" x ")} mm${info.motion ? `, mask on ${info.motion.masked} meshes, ${info.motion.shapes} second shapes (GLB keeps ${info.motion.glbKeeps.masked} and ${info.motion.glbKeeps.shapes})` : ""}${errors.length ? `, ${errors.length} errors` : ""}`);
     } catch (err) {
       failed++;
       results[object] = { level, object, failed: String(err.message || err).split("\n")[0], errors: [...errors] };

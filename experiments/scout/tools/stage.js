@@ -4,6 +4,7 @@
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { GLTFExporter } from "three/addons/exporters/GLTFExporter.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
 const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const sources = await (await fetch("sources.json")).json();
@@ -33,6 +34,13 @@ const camera = new THREE.PerspectiveCamera(30, 1, 0.005, 200);
 
 let current = null, info = null;
 
+// A model's box in its first shape: a mesh's own box would reach out to its second shapes, so those are measured point by point.
+function boxOf(o) {
+  let shaped = false;
+  o.traverse((m) => { if (m.isMesh && m.geometry.morphAttributes.position?.length) shaped = true; });
+  return new THREE.Box3().setFromObject(o, shaped);
+}
+
 async function make(level, name) {
   const src = sources[name];
   if (!src) throw new Error(`no object named "${name}" in sources.json`);
@@ -59,7 +67,7 @@ function measure(group) {
       }
     }
   });
-  const box = new THREE.Box3().setFromObject(group), size = box.getSize(new THREE.Vector3());
+  const box = boxOf(group), size = box.getSize(new THREE.Vector3());
   return {
     triangles: Math.round(triangles), meshes, draws, materials: [...materials].map((m) => m.name || m.type),
     textures: [...textures.values()], sizeMm: size.toArray().map((v) => Math.round(v * 1000)),
@@ -71,7 +79,7 @@ async function load({ level, object }) {
   const made = await make(level, object);
   // Every model stands with its lowest point on the ground, centred: only its own pose is kept.
   const holder = new THREE.Group().add(made.model);
-  const box = new THREE.Box3().setFromObject(holder), c = box.getCenter(new THREE.Vector3());
+  const box = boxOf(holder), c = box.getCenter(new THREE.Vector3());
   made.model.position.sub(new THREE.Vector3(c.x, box.min.y, c.z));
   holder.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
   scene.add((current = holder));
@@ -85,7 +93,7 @@ const VIEWS = { hero: [35, 22], back: [215, 22], top: [35, 62] };
 function draw(view, width = 900, height = 900) {
   renderer.setSize(width, height, false);
   camera.aspect = width / height;
-  const box = new THREE.Box3().setFromObject(current), sphere = box.getBoundingSphere(new THREE.Sphere());
+  const box = boxOf(current), sphere = box.getBoundingSphere(new THREE.Sphere());
   const r = Math.max(sphere.radius, 0.02);
   let turn, up, dist;
   if (view === "near") {
@@ -119,15 +127,117 @@ function shoot(view) {
   return crop.toDataURL("image/png");
 }
 
+// Motion, for bags and wraps (2026-12-10): a model may carry a wind mask, the red channel of a `color` attribute its
+// material doesn't show (0 pinned, 1 flaps most), and second shapes, as morph targets. The model only carries the data;
+// the wind here is a preview, worked out on the CPU so shadows follow it, after the field guide's wind-mask demo.
+function moving() {
+  const meshes = [];
+  current.traverse((o) => { if (o.isMesh && o.visible && (o.geometry.attributes.color || o.geometry.morphAttributes.position?.length)) meshes.push(o); });
+  return meshes;
+}
+
+function motion() {
+  const meshes = moving();
+  return { masked: meshes.filter((o) => o.geometry.attributes.color).length, shapes: Math.max(0, ...meshes.map((o) => o.geometry.morphAttributes.position?.length || 0)) };
+}
+
+// Puts every moving mesh at time t (seconds) and second-shape blend k (0 to 1), from its rest positions.
+function pose(meshes, r, t, k) {
+  const W = 0.5 * r, lean = 0.3 + 0.1 * Math.sin(t * 0.9) + 0.05 * Math.sin(t * 1.7 + 1);
+  const v = new THREE.Vector3(), d = new THREE.Vector3(), inv = new THREE.Matrix4();
+  for (const o of meshes) {
+    const g = o.geometry, rest = (g.userData.rest ||= g.attributes.position.array.slice()), pos = g.attributes.position;
+    const target = g.morphAttributes.position?.[0], rel = g.morphTargetsRelative, mask = g.attributes.color;
+    if (o.morphTargetInfluences) o.morphTargetInfluences.fill(0);
+    inv.copy(o.matrixWorld).invert();
+    for (let i = 0; i < pos.count; i++) {
+      v.fromArray(rest, i * 3);
+      if (target && k) { d.fromBufferAttribute(target, i); v.addScaledVector(rel ? d : d.sub(v), k); }
+      const m = mask ? mask.getX(i) : 0;
+      if (m > 0) {
+        const p = v.clone().applyMatrix4(o.matrixWorld), q = p.clone().divideScalar(r);
+        const a = Math.sin(q.x * 3.1 - t * 4.2 + q.y * 1.3), b = Math.sin(q.x * 6.3 + q.z * 4.4 - t * 7.1), c = Math.sin(q.y * 7.5 + q.z * 2 + t * 5.6);
+        const z = W * m * (lean * 1.8 + 0.35 * a + 0.15 * b + 0.07 * c), side = 0.25 * W * m * b;
+        // Downwind is across the hero view, to its right; it lifts as it leans and flutters sideways.
+        p.add(d.set(z * 0.82 + side * 0.57, (0.42 * z * z) / W, -z * 0.57 + side * 0.82));
+        v.copy(p.applyMatrix4(inv));
+      }
+      pos.setXYZ(i, v.x, v.y, v.z);
+    }
+    pos.needsUpdate = true;
+    g.computeBoundingSphere();
+  }
+}
+
+// Back to the first shape, still.
+function rest(meshes) {
+  for (const o of meshes) { const g = o.geometry; if (g.userData.rest) { g.attributes.position.array.set(g.userData.rest); g.attributes.position.needsUpdate = true; g.computeBoundingSphere(); } }
+}
+
+// Six frames over two seconds of wind, side by side; with a second shape, the frames also blend from the first to it.
+function wind(frames = 6, size = 420) {
+  const meshes = moving(), still = { ...VIEWS };
+  const sphere = boxOf(current).getBoundingSphere(new THREE.Sphere()), r = Math.max(sphere.radius, 0.02);
+  const strip = document.createElement("canvas"), ctx = strip.getContext("2d");
+  strip.width = size * frames; strip.height = size;
+  const shapes = motion().shapes;
+  for (let f = 0; f < frames; f++) {
+    pose(meshes, r, f * 0.4, shapes ? f / (frames - 1) : 0);
+    frame(sphere, r * 1.45, size);
+    ctx.drawImage(renderer.domElement, f * size, 0);
+  }
+  rest(meshes);
+  Object.assign(VIEWS, still);
+  return strip.toDataURL("image/png");
+}
+
+// The mask itself: red flaps, black stays put; meshes with no mask are dark grey.
+function mask(size = 700) {
+  const sphere = boxOf(current).getBoundingSphere(new THREE.Sphere()), kept = new Map();
+  const shown = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide }), none = new THREE.MeshBasicMaterial({ color: "#333", side: THREE.DoubleSide });
+  current.traverse((o) => { if (o.isMesh) { kept.set(o, o.material); o.material = o.geometry.attributes.color ? shown : none; } });
+  frame(sphere, sphere.radius, size);
+  const url = renderer.domElement.toDataURL("image/png");
+  for (const [o, m] of kept) o.material = m;
+  return url;
+}
+
+// The hero view on a fixed sphere, so the frames line up.
+function frame(sphere, radius, size) {
+  renderer.setSize(size, size, false);
+  camera.aspect = 1; camera.fov = 30;
+  const [turn, up] = VIEWS.hero, t = THREE.MathUtils.degToRad(turn), u = THREE.MathUtils.degToRad(up);
+  const dist = (Math.max(radius, 0.02) / Math.sin(THREE.MathUtils.degToRad(15))) * 1.08, c = sphere.center;
+  camera.position.set(c.x + dist * Math.sin(t) * Math.cos(u), c.y + dist * Math.sin(u), c.z + dist * Math.cos(t) * Math.cos(u));
+  camera.near = Math.max(dist / 1000, 0.001); camera.far = dist * 20;
+  camera.lookAt(c); camera.updateProjectionMatrix();
+  sun.position.copy(c).add(new THREE.Vector3(-1, 1.6, 1.2).normalize().multiplyScalar(radius * 6 + 1));
+  sun.target.position.copy(c);
+  const s = sun.shadow.camera, e = radius * 2.5;
+  Object.assign(s, { left: -e, right: e, top: e, bottom: -e, near: 0.01, far: radius * 12 + 4 });
+  s.updateProjectionMatrix();
+  renderer.render(scene, camera);
+}
+
+// Whether the exported GLB still holds the mask and the second shapes.
+let lastGlb = null;
+async function keeps() {
+  const gltf = await new GLTFLoader().parseAsync(lastGlb, "");
+  let masked = 0, shapes = 0;
+  gltf.scene.traverse((o) => { if (o.isMesh) { if (o.geometry.attributes.color) masked++; shapes = Math.max(shapes, o.geometry.morphAttributes.position?.length || 0); } });
+  return { masked, shapes };
+}
+
 async function glb() {
   const buf = await new GLTFExporter().parseAsync(current, { binary: true });
+  lastGlb = buf;
   let s = "";
   const bytes = new Uint8Array(buf);
   for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
   return btoa(s);
 }
 
-window.stage = { load, shoot, glb, views: [...Object.keys(VIEWS), "near"], ready: true };
+window.stage = { load, shoot, glb, motion, wind, mask, keeps, views: [...Object.keys(VIEWS), "near"], ready: true };
 
 // By hand: ?level=card&object=traffic cone opens one model. Drag across the page to turn round it.
 const q = new URLSearchParams(location.search);

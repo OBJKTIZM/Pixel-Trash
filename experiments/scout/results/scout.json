@@ -6627,5 +6627,518 @@
       45
     ],
     "errors": []
+  },
+  "foil ball": {
+    "level": "bare",
+    "object": "foil ball",
+    "from": "foil-ball/model.js",
+    "class": "small",
+    "triangles": 66,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      },
+      {
+        "slot": "normalMap",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      63,
+      60,
+      56
+    ],
+    "errors": []
+  },
+  "produce bag take 2": {
+    "level": "bare",
+    "object": "produce bag take 2",
+    "from": "produce-bag-take-2/model.js",
+    "class": "small",
+    "triangles": 236,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      257,
+      62,
+      134
+    ],
+    "motion": {
+      "masked": 1,
+      "shapes": 0,
+      "glbKeeps": {
+        "masked": 1,
+        "shapes": 0
+      }
+    },
+    "errors": []
+  },
+  "shrink wrap": {
+    "level": "bare",
+    "object": "shrink wrap",
+    "from": "shrink-wrap/model.js",
+    "class": "medium",
+    "triangles": 220,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "slot": "normalMap",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      931,
+      154,
+      408
+    ],
+    "motion": {
+      "masked": 1,
+      "shapes": 0,
+      "glbKeeps": {
+        "masked": 1,
+        "shapes": 0
+      }
+    },
+    "errors": []
+  },
+  "produce bag": {
+    "level": "bare",
+    "object": "produce bag",
+    "from": "produce-bag/model.js",
+    "class": "small",
+    "triangles": 100,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      },
+      {
+        "slot": "normalMap",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      259,
+      73,
+      118
+    ],
+    "motion": {
+      "masked": 1,
+      "shapes": 0,
+      "glbKeeps": {
+        "masked": 1,
+        "shapes": 0
+      }
+    },
+    "errors": []
+  },
+  "six-pack ring": {
+    "level": "bare",
+    "object": "six-pack ring",
+    "from": "six-pack-ring/model.js",
+    "class": "small",
+    "triangles": 10,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          323
+        ]
+      },
+      {
+        "slot": "normalMap",
+        "size": [
+          512,
+          323
+        ]
+      }
+    ],
+    "sizeMm": [
+      202,
+      27,
+      130
+    ],
+    "errors": []
+  },
+  "paper lunch bag": {
+    "level": "bare",
+    "object": "paper lunch bag",
+    "from": "paper-lunch-bag/model.js",
+    "class": "small",
+    "triangles": 84,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      140,
+      231,
+      85
+    ],
+    "errors": []
+  },
+  "mesh fruit bag": {
+    "level": "bare",
+    "object": "mesh fruit bag",
+    "from": "mesh-fruit-bag/model.js",
+    "class": "small",
+    "triangles": 66,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      290,
+      36,
+      123
+    ],
+    "motion": {
+      "masked": 1,
+      "shapes": 0,
+      "glbKeeps": {
+        "masked": 1,
+        "shapes": 0
+      }
+    },
+    "errors": []
+  },
+  "ice bag": {
+    "level": "bare",
+    "object": "ice bag",
+    "from": "ice-bag/model.js",
+    "class": "medium",
+    "triangles": 96,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "slot": "normalMap",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      550,
+      44,
+      330
+    ],
+    "motion": {
+      "masked": 1,
+      "shapes": 1,
+      "glbKeeps": {
+        "masked": 1,
+        "shapes": 1
+      }
+    },
+    "errors": []
+  },
+  "snagged plastic shopping bag": {
+    "level": "bare",
+    "object": "snagged plastic shopping bag",
+    "from": "snagged-plastic-shopping-bag/model.js",
+    "class": "small",
+    "triangles": 164,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      },
+      {
+        "slot": "normalMap",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      302,
+      418,
+      181
+    ],
+    "motion": {
+      "masked": 2,
+      "shapes": 0,
+      "glbKeeps": {
+        "masked": 2,
+        "shapes": 0
+      }
+    },
+    "errors": []
+  },
+  "resealable bag": {
+    "level": "bare",
+    "object": "resealable bag",
+    "from": "resealable-bag/model.js",
+    "class": "small",
+    "triangles": 100,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      },
+      {
+        "slot": "normalMap",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      180,
+      19,
+      200
+    ],
+    "errors": []
+  },
+  "plastic wrap roll": {
+    "level": "bare",
+    "object": "plastic wrap roll",
+    "from": "plastic-wrap-roll/model.js",
+    "class": "small",
+    "triangles": 82,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      300,
+      102,
+      99
+    ],
+    "motion": {
+      "masked": 1,
+      "shapes": 0,
+      "glbKeeps": {
+        "masked": 1,
+        "shapes": 0
+      }
+    },
+    "errors": []
+  },
+  "vacuum storage bag": {
+    "level": "bare",
+    "object": "vacuum storage bag",
+    "from": "vacuum-storage-bag/model.js",
+    "class": "medium",
+    "triangles": 180,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "slot": "normalMap",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      800,
+      120,
+      600
+    ],
+    "motion": {
+      "masked": 0,
+      "shapes": 1,
+      "glbKeeps": {
+        "masked": 0,
+        "shapes": 1
+      }
+    },
+    "errors": []
+  },
+  "foil tray": {
+    "level": "bare",
+    "object": "foil tray",
+    "from": "foil-tray/model.js",
+    "class": "small",
+    "triangles": 136,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      },
+      {
+        "slot": "normalMap",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      225,
+      72,
+      160
+    ],
+    "errors": []
+  },
+  "paper shopping bag": {
+    "level": "bare",
+    "object": "paper shopping bag",
+    "from": "paper-shopping-bag/model.js",
+    "class": "medium",
+    "triangles": 68,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "slot": "normalMap",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      314,
+      437,
+      194
+    ],
+    "errors": []
   }
 }
