@@ -1,5 +1,5 @@
 {
-  "about": "The owner's picks: the scout model each object of the library's Litter (2026-12-07), Food, Tableware, Drinks and Products (2026-12-08) and Small appliances and Cleaners (2026-12-09) categories shows in the browser, by the object's name in library/docs/objects.md. Takes the owner hasn't commented on are the latest.",
+  "about": "The owner's picks: the scout model each object of the library's Litter (2026-12-07), Food, Tableware, Drinks and Products (2026-12-08) and Small appliances, Cleaners and Shipping (2026-12-09) categories shows in the browser, by the object's name in library/docs/objects.md. Takes the owner hasn't commented on are the latest. The poly mailer, moulded pulp insert and tape gun aren't in the library's list yet; their picks wait for it.",
   "picks": {
     "can pull-tab": "can pull-tab",
     "gum wad": "gum wad take 4",
@@ -105,6 +105,19 @@
     "pressure washer": "pressure washer",
     "carpet sweeper": "carpet sweeper",
     "vacuum attachment": "vacuum attachment",
-    "vacuum bag": "vacuum bag"
+    "vacuum bag": "vacuum bag",
+    "mailing tube": "mailing tube",
+    "padded mailer": "padded mailer",
+    "plastic pallet": "plastic pallet",
+    "foam packing block": "foam packing block",
+    "packing peanuts": "packing peanuts",
+    "bubble sheet": "bubble sheet",
+    "packing tape roll": "packing tape roll",
+    "bulk sack": "bulk sack",
+    "plastic strapping": "plastic strapping",
+    "cardboard sheet": "cardboard sheet",
+    "poly mailer": "poly mailer",
+    "moulded pulp insert": "moulded pulp insert",
+    "tape gun": "tape gun take 2"
   }
 }

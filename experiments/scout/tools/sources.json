@@ -150,5 +150,19 @@
   "pressure washer":       { "class": "medium" },
   "carpet sweeper":        { "class": "small" },
   "vacuum attachment":     { "class": "small" },
-  "vacuum bag":            { "class": "small" }
+  "vacuum bag":            { "class": "small" },
+  "mailing tube":          { "class": "medium" },
+  "padded mailer":         { "class": "small" },
+  "plastic pallet":        { "class": "medium" },
+  "foam packing block":    { "class": "small" },
+  "packing peanuts":       { "class": "tiny" },
+  "bubble sheet":          { "class": "medium" },
+  "packing tape roll":     { "class": "small" },
+  "bulk sack":             { "class": "medium" },
+  "plastic strapping":     { "class": "medium" },
+  "cardboard sheet":       { "class": "medium" },
+  "poly mailer":           { "class": "small" },
+  "moulded pulp insert":   { "class": "small" },
+  "tape gun":              { "class": "small" },
+  "tape gun take 2":       { "class": "small" }
 }

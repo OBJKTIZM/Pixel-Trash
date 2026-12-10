@@ -1,0 +1,9 @@
+Made a 1,200 x 1,000 mm plastic pallet, 157 mm tall (150 deck-and-feet plus a 7 mm raised lip), 492 triangles, one 1024 px texture, one material. The deck is one extruded plate with the four big openings between the feet cut through it. Nine tapered cups hang under it, open at the bottom, with real wall thickness. The deck's small square holes, the pressed foot tops, the stencilled print, the grime, mildew, the water stains and the cracks are all painted. The front-right corner foot is snapped off to a jagged stub, and the deck sags there (the mesh bends, so it leans a little). A crack runs from that corner across the deck, with a pale stressed halo and two branches.
+With more time: bend the cracked deck so it is visibly split with a small step, cut the real openings for the end-to-end forklift slots, add ribs under the deck, break the lip near the damaged corner, and give the feet a rounded rim.
+
+Scout sheet
+- Silhouette: a thin flat slab with a raised lip, riding on a three by three grid of tapered, wide-topped feet, with big square openings between them.
+- Must show: the nine feet (one snapped off, the corner sagging); the painted grid of small holes over the big cut openings; the crack across the deck.
+- Damage and variants: one corner foot snapped to a jagged stub, deck sagging, crack with branches, sun-faded grey with grime, mildew and a water stain. Variants to add: a three-runner forklift pallet, a closed-deck pallet, a coloured (blue or black) one, and a half-pallet.
+- Hard parts: making the feet read as hollow cups at 492 triangles (only visible from below); keeping the hole grid painted yet convincing at arm's length; the sag, since the deck has few vertices to bend.
+- Change: split the deck along the crack in geometry, add underside ribs and the forklift slots, and use a second texture region for a darker, cleaner underside.

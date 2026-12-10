@@ -523,3 +523,81 @@ What the sheet didn't settle:
 - **One builder still trimmed to the box:** the upright vacuum dropped its cord hooks and switch plate to keep 300 mm deep, though the cord is outside the size.
 
 **The owner's look (2026-12-09):** accepted as they are, no second takes. All thirteen are picked (picks.json).
+
+## Twelfth batch: shipping, with shape notes (thirteen, 2026-12-09 at the owner's ask)
+
+The library's Shipping (`library/docs/objects.md`, Packaging) without the cardboard box and the wood pallet, which have specs and models, as the bottle cap was left out of the litter. Three objects not in the library's list were added at the owner's go-ahead: the poly mailer, the moulded pulp insert and the tape gun. They are built here only; adding them to the library's list is the spec manager's step, if the owner wants it. Packing peanuts are one peanut, not a pile: the game can scatter them. Built as the cleaners were: the whole sheet, a shape note per object, and the standard answers. New here: thin board, bendy sheets and straps, and surfaces covered in small repeated shapes (bubbles, a grid, ribs). The prompt is unchanged.
+
+Sizes are rough real ones, not researched to the millimetre. Tiny objects are judged at 0.3 m, small at 0.6 m, medium at 2 m.
+
+### The sheet
+
+| Object | Class | Triangles | Texture | Build to | As found | Shape note |
+|---|---|---|---|---|---|---|
+| mailing tube | medium | 300 to 1,500 | 1024 | A tube 76 mm across and 760 mm long, lying on its side | One plastic end cap gone, crushed flat and kinked about a third along, the label half peeled, a water stain spreading from the open end | One spiral-wound tube; the crushed part pinches to a flat oval and bends there, as the same surface; the cap left in the other end is a flanged plug |
+| padded mailer | small | 100 to 300 | 512 | 230 wide, 290 long, 14 mm thick, lying flat | Torn open across the top, the bubble lining showing at the rip, the kraft yellowed and water-stained, the address label half peeled | One envelope that swells a little in the middle and pinches to crimped seams at its edges; the tear is a ragged opening along the top with the bubble layer curling out of it |
+| plastic pallet | medium | 300 to 1,500 | 1024 | A deck 1,200 long and 1,000 wide, 150 mm tall on its feet | One corner foot snapped off so it leans a little, a crack across the deck, sun-faded and grimy | A flat deck on nine feet in a three by three grid. The deck's grid of small holes is painted; only the big openings between the feet are cut. The feet are tapered hollow cups pressed out of the deck, not blocks set under it |
+| foam packing block | small | 100 to 300 | 512 | An L-shaped corner block, 300 long, 200 wide, 150 mm tall | The end of one arm broken off, dented, yellowed, grime packed in its grooves | One L of white foam with a pocket moulded into its inside corner where the product sat, and ribs on its outside faces; the broken end is a rough crumbled face |
+| packing peanuts | tiny | 20 to 100 | 128 | One peanut, 30 long, 18 wide, 12 mm thick | One peanut, dirty off-white, squashed a little at one end | One S-shaped curl with rounded ends, a shallow groove running along its length |
+| bubble sheet | medium | 300 to 1,500 | 1024 | A piece 450 long and 350 wide, loosely folded, 120 mm tall | Folded over on itself in soft folds, dusty, a patch of bubbles popped flat, one edge torn | One sheet folded over on itself two or three times, not a ball. The bubbles are painted with light and shadow; real bumps only on the outline. Popped ones are flat wrinkled circles |
+| packing tape roll | small | 100 to 300 | 512 | 90 mm across, 48 mm tall, lying on one face | Nearly used up, a thin band of tape left on the core, the loose end lifted and folded back on itself, dust stuck to the tape's edge | A ring: the cardboard core with the tape a thin amber band wound over it; the loose end is a short tab peeling off the band and folding back |
+| bulk sack | medium | 300 to 1,500 | 1024 | Standing, 950 square at the base, 700 mm tall, the loops reaching 850 | Half empty and slumped, the woven plastic sun-faded and frayed at one corner, the fill spout tied off, two loops standing and two flopped over | One sagging cube: square at the base, the walls bellying out and slumping, the top caving in to the spout. The four loops are flat straps sewn on at the top corners, part of the bag |
+| plastic strapping | medium | 300 to 1,500 | 1024 | A loose coil about 600 mm across and 150 mm tall; the strap 12 mm wide | Cut once and sprung into a loose coil of two or three overlapping loops, faded and scuffed, the metal seal still crimped on | One flat ribbon swept along a loose spiral, both sides drawn; the seal is a small crimped sleeve round two overlapping ends |
+| cardboard sheet | medium | 300 to 1,500 | 1024 | A flattened box, 1,200 long and 800 wide, lying, its edges curling up to 80 mm | Laid flat as someone's bed, water-stained, one end soft and torn, its corners curling, the printed arrows faded | One board folded flat: the box's panels and flaps lie in one plane with creases between them, the edges curling up where it got wet |
+| poly mailer | small | 100 to 300 | 512 | 250 wide, 300 long, 8 mm thick, lying flat | Slit open along the top and empty, wrinkled, grey plastic scuffed, the label torn half away | One flat bag; the self-seal flap folds over the back at the top. The big wrinkles bend the sheet itself; small ones are painted |
+| moulded pulp insert | small | 100 to 300 | 512 | A tray 250 long, 180 wide, 70 mm tall | Grey, water-softened and stained, one corner torn away | One thin pressed sheet folded into pockets and ribs, hollow underneath like an egg carton; its thickness shows only at the edge |
+| tape gun | small | 100 to 300 | 512 | 260 long, 80 wide, 200 mm tall, standing on its base | An empty core still on the hub, the toothed blade rusted, the grip cracked, the frame's paint chipped | A pistol grip rising into one bent frame that holds the roll's hub; the toothed blade across the front, a roller under it |
+
+### How they fit
+
+The drink can is 66 mm across and 122 mm tall, for scale. They are found together on one loading dock and in its back room, so they share a look: kraft brown, off-white foam, milky and grey plastics, faded print in one or two dull colours. Wear is water stains, mildew, sun-bleaching and grime; rust only on metal.
+
+- **On the floor, big.** The plastic pallet and the cardboard sheet are the longest, at 1.2 m. The bulk sack is the tallest, its loops at 0.85 m. The plastic strapping's coil is the widest of the rest.
+- **Long.** The mailing tube, 0.76 m.
+- **Lying flat.** The bubble sheet, the padded mailer and the poly mailer.
+- **In the hand.** The foam packing block, the tape gun, the moulded pulp insert and the packing tape roll. The packing peanut is the smallest of all.
+
+### Standard answers added for this batch
+
+The cleaners' answers that fit (shape notes, never shrinking an object to fit an open part, the rust answer and its painting note), and:
+- **Board and paper:** one surface or two a hair apart. Show the thickness, and the corrugated flutes, only at cut and torn edges that show.
+- **Bendy things** (sheets, bags, straps): bend the surface itself where a fold, sag or wrinkle changes the outline; paint the small ones.
+- **Many small repeated shapes** (bubbles, a grid of holes, ribs): paint them with light and shadow; model only the ones that change the outline.
+
+### What the first run showed (2026-12-09)
+
+All thirteen were built at once, each by a fresh builder, in under 1 to 4.5 minutes; about 0.98 million tokens, 64,000 to 94,000 a model, the least per model of any batch with shape notes. All are inside their budgets and within a tenth of their "Build to" sizes. The lineup: `node experiments/scout/tools/lineup.mjs shipping "mailing tube" ...`.
+
+| Object | Triangles | Materials | Size (mm, box) |
+|---|---|---|---|
+| mailing tube | 1,136 | 4 | 753 x 110 x 248 (the kink widens the box) |
+| padded mailer | 216 | 1 | 230 x 22 x 318 (the lining curls out past the tear) |
+| plastic pallet | 492 | 1 | 1,200 x 157 x 1,000 |
+| foam packing block | 150 | 1 | 304 x 150 x 205 |
+| packing peanuts | 84 | 1 | 31 x 11 x 17 |
+| bubble sheet | 1,344 | 1 | 449 x 123 x 353 |
+| packing tape roll | 210 | 1 | 90 x 48 x 100 (the tab) |
+| bulk sack | 1,038 | 1 | 968 x 837 x 962 |
+| plastic strapping | 888 | 3 | 602 x 141 x 540 |
+| cardboard sheet | 1,136 | 1 | 1,186 x 75 x 800 |
+| poly mailer | 208 | 1 | 252 x 8 x 302 |
+| moulded pulp insert | 227 | 1 | 250 x 70 x 180 |
+| tape gun | 207 | 3 | 80 x 200 x 261 |
+
+**First look** (before the owner's): the set reads as one set, kraft brown, off-white and grey with faded blue print, as the sheet asked. The new answers held: the pallet's grid of holes is painted with only the big openings cut, the bubbles are painted on a folded sheet, and the bendy things bend their own surface (the bulk sack's slump, the bubble sheet's folds, the cardboard sheet's curling edges). Strongest: the bulk sack, the plastic pallet, the mailers and the bubble sheet. Weakest:
+- **The tape gun** is one flat side plate with the core and grip stuck on; it doesn't read as a tool you hold. The builder said a real frame cost too many triangles at 300.
+- **The packing peanut** reads as a lump, not an S, at 84 triangles.
+- **The plastic strapping** reads as a thin wire coil from across a room; close up it is a strap.
+- **The cardboard sheet's water stains** are round rings, the spotty look the owner turned down for rust.
+
+### The tape gun's second take (2026-12-09, at the owner's go-ahead)
+
+The note, which the owner agreed to: give the frame two side plates joined over the hub, the core between them, and make the grip grow out of the frame as one form. The brief (`briefs/tape-gun-take-2.md`) added the real layout: the grip leaning back below the hub with the hand's gap showing, the roller and toothed blade low at the front between the plates.
+
+| Take | Triangles | Materials | Size (mm, box) |
+|---|---|---|---|
+| tape gun take 2 | 297 | 3 | 82 x 200 x 264 |
+
+It now reads as a tool: two plates with round windows, the empty core and tension knob showing through them, the blade over the roller at the front. The first pass painted the rust as round blotches again; a second pass repainted it from the edges, window rims and chips, in dabs and streaks, as the rust answer says. The grip is still close to a plain block, and it joins the plates by eye rather than as one surface: at 300 triangles, the two windows and the plates took most of the budget. About 102,000 tokens over both passes.
+
+**The owner's look (2026-12-09):** accepted, the tape gun as its second take; the first take is under Duplicates. All thirteen are picked (picks.json). The poly mailer, moulded pulp insert and tape gun aren't in the library's list, so their picks show nothing on an object until the spec manager adds them, if the owner wants that.

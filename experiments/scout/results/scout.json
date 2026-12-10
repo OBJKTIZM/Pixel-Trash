@@ -4215,5 +4215,399 @@
       465
     ],
     "errors": []
+  },
+  "packing peanuts": {
+    "level": "bare",
+    "object": "packing peanuts",
+    "from": "packing-peanuts/model.js",
+    "class": "tiny",
+    "triangles": 84,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          128,
+          128
+        ]
+      }
+    ],
+    "sizeMm": [
+      31,
+      11,
+      17
+    ],
+    "errors": []
+  },
+  "plastic strapping": {
+    "level": "bare",
+    "object": "plastic strapping",
+    "from": "plastic-strapping/model.js",
+    "class": "medium",
+    "triangles": 888,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          64
+        ]
+      },
+      {
+        "slot": "map",
+        "size": [
+          128,
+          128
+        ]
+      }
+    ],
+    "sizeMm": [
+      602,
+      141,
+      540
+    ],
+    "errors": []
+  },
+  "moulded pulp insert": {
+    "level": "bare",
+    "object": "moulded pulp insert",
+    "from": "moulded-pulp-insert/model.js",
+    "class": "small",
+    "triangles": 227,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      250,
+      70,
+      180
+    ],
+    "errors": []
+  },
+  "poly mailer": {
+    "level": "bare",
+    "object": "poly mailer",
+    "from": "poly-mailer/model.js",
+    "class": "small",
+    "triangles": 208,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      252,
+      8,
+      302
+    ],
+    "errors": []
+  },
+  "packing tape roll": {
+    "level": "bare",
+    "object": "packing tape roll",
+    "from": "packing-tape-roll/model.js",
+    "class": "small",
+    "triangles": 210,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      90,
+      48,
+      100
+    ],
+    "errors": []
+  },
+  "padded mailer": {
+    "level": "bare",
+    "object": "padded mailer",
+    "from": "padded-mailer/model.js",
+    "class": "small",
+    "triangles": 216,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      230,
+      22,
+      318
+    ],
+    "errors": []
+  },
+  "foam packing block": {
+    "level": "bare",
+    "object": "foam packing block",
+    "from": "foam-packing-block/model.js",
+    "class": "small",
+    "triangles": 150,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      304,
+      150,
+      205
+    ],
+    "errors": []
+  },
+  "cardboard sheet": {
+    "level": "bare",
+    "object": "cardboard sheet",
+    "from": "cardboard-sheet/model.js",
+    "class": "medium",
+    "triangles": 1136,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      1186,
+      75,
+      800
+    ],
+    "errors": []
+  },
+  "tape gun": {
+    "level": "bare",
+    "object": "tape gun",
+    "from": "tape-gun/model.js",
+    "class": "small",
+    "triangles": 207,
+    "meshes": 7,
+    "draws": 7,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      80,
+      200,
+      261
+    ],
+    "errors": []
+  },
+  "plastic pallet": {
+    "level": "bare",
+    "object": "plastic pallet",
+    "from": "plastic-pallet/model.js",
+    "class": "medium",
+    "triangles": 492,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      1200,
+      157,
+      1000
+    ],
+    "errors": []
+  },
+  "mailing tube": {
+    "level": "bare",
+    "object": "mailing tube",
+    "from": "mailing-tube/model.js",
+    "class": "medium",
+    "triangles": 1136,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      753,
+      110,
+      248
+    ],
+    "errors": []
+  },
+  "bulk sack": {
+    "level": "bare",
+    "object": "bulk sack",
+    "from": "bulk-sack/model.js",
+    "class": "medium",
+    "triangles": 1038,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      968,
+      837,
+      962
+    ],
+    "errors": []
+  },
+  "bubble sheet": {
+    "level": "bare",
+    "object": "bubble sheet",
+    "from": "bubble-sheet/model.js",
+    "class": "medium",
+    "triangles": 1344,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      449,
+      123,
+      353
+    ],
+    "errors": []
+  },
+  "tape gun take 2": {
+    "level": "bare",
+    "object": "tape gun take 2",
+    "from": "tape-gun-take-2/model.js",
+    "class": "small",
+    "triangles": 297,
+    "meshes": 9,
+    "draws": 9,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      82,
+      200,
+      264
+    ],
+    "errors": []
   }
 }
