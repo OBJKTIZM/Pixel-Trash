@@ -1016,9 +1016,149 @@
       "from": "4751378ffab6",
       "small": true
     },
+    "toothbrush": {
+      "file": "toothbrush.webp",
+      "from": "6cba95f23858",
+      "small": true
+    },
+    "razor": {
+      "file": "razor.webp",
+      "from": "591dd1e89796",
+      "small": true
+    },
+    "hairbrush": {
+      "file": "hairbrush.webp",
+      "from": "892a0c019eb8",
+      "small": true
+    },
+    "comb": {
+      "file": "comb.webp",
+      "from": "823ae520afe5",
+      "small": true
+    },
+    "hair_dryer": {
+      "file": "hair-dryer.webp",
+      "from": "b1f96b14583b",
+      "small": true
+    },
+    "curling_iron": {
+      "file": "curling-iron.webp",
+      "from": "cd8d76e4a91c",
+      "small": true
+    },
+    "nail_clippers": {
+      "file": "nail-clippers.webp",
+      "from": "ed5784bf71cc",
+      "small": true
+    },
+    "bar_of_soap": {
+      "file": "bar-of-soap.webp",
+      "from": "a3f7c95519d7",
+      "small": true
+    },
     "toilet_paper_roll": {
-      "file": "toilet-paper-roll_copy-1.webp",
+      "file": "toilet-paper-roll.webp",
+      "from": "5ca821a4b335",
+      "small": true
+    },
+    "toilet_paper_roll_imported": {
+      "file": "toilet-paper-roll-imported_copy-1.webp",
       "from": "de204a9a0fce",
+      "small": true
+    },
+    "lipstick": {
+      "file": "lipstick.webp",
+      "from": "aeb736b6085c",
+      "small": true
+    },
+    "cotton_swab": {
+      "file": "cotton-swab.webp",
+      "from": "1e80eeee4883",
+      "small": true
+    },
+    "bathroom_scale": {
+      "file": "bathroom-scale.webp",
+      "from": "c5ba5b5652ce",
+      "small": true
+    },
+    "shower_caddy": {
+      "file": "shower-caddy.webp",
+      "from": "ca0ea2c2d271",
+      "small": true
+    },
+    "tampon_applicator": {
+      "file": "tampon-applicator.webp",
+      "from": "5114e819ba42",
+      "small": true
+    },
+    "bath_pouf": {
+      "file": "bath-pouf.webp",
+      "from": "ffecc1684d1d",
+      "small": true
+    },
+    "contact_lens_case": {
+      "file": "contact-lens-case.webp",
+      "from": "769b81823ab2",
+      "small": true
+    },
+    "cotton_ball": {
+      "file": "cotton-ball.webp",
+      "from": "e3a410d931cf",
+      "small": true
+    },
+    "dental_floss_container": {
+      "file": "dental-floss-container.webp",
+      "from": "253326a083f0",
+      "small": true
+    },
+    "electric_shaver": {
+      "file": "electric-shaver.webp",
+      "from": "98629c8a5fb7",
+      "small": true
+    },
+    "hair_clipper": {
+      "file": "hair-clipper.webp",
+      "from": "17957ee8aa19",
+      "small": true
+    },
+    "hair_roller": {
+      "file": "hair-roller.webp",
+      "from": "459509c6a938",
+      "small": true
+    },
+    "hair_straightener": {
+      "file": "hair-straightener.webp",
+      "from": "81b5ea0bdb68",
+      "small": true
+    },
+    "makeup_brush": {
+      "file": "makeup-brush.webp",
+      "from": "07b692891be5",
+      "small": true
+    },
+    "nail_file": {
+      "file": "nail-file.webp",
+      "from": "b354b59adcde",
+      "small": true
+    },
+    "shower_cap": {
+      "file": "shower-cap.webp",
+      "from": "ca872af933f8",
+      "small": true
+    },
+    "soap_dish": {
+      "file": "soap-dish.webp",
+      "from": "12ae25d428a2",
+      "small": true
+    },
+    "toothbrush_holder": {
+      "file": "toothbrush-holder.webp",
+      "from": "7bb0ec5c990e",
+      "small": true
+    },
+    "tweezers": {
+      "file": "tweezers.webp",
+      "from": "9ba32a9dbfa3",
       "small": true
     },
     "cigarette_butt": {
