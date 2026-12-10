@@ -99,7 +99,7 @@ export async function exportModel() {
   const viewer = loadedViewer();
   // A one-shot model is the experiment's own file, as it is; a pack model, the owner's file for the look chosen
   const file = object?.experiment?.level === 'card' ? object.experiment.url
-    : object?.experiment?.looks ? (object.experiment.looks[version.look ?? 0] || object.experiment.looks[0]).url : null;
+    : object?.experiment?.looks && !object.experiment.trailerPark ? (object.experiment.looks[version.look ?? 0] || object.experiment.looks[0]).url : null;   // a copy of the pack's code is built: the build shown
   if (!object || (!file && !viewer?.canExport())) return { problem: 'No model to export' };
   const name = exportName(object, version);
   if (file) {

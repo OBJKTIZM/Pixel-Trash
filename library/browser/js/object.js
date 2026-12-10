@@ -306,6 +306,7 @@ document.addEventListener('pick-part', ({ detail }) => {
 // The versions: variant, damage and look, each a column of pictures under its name, on the full page.
 export function versionsHtml(spec) {
   const column = axis => {
+    if (spec.copies && axis.key === 'look') axis = { ...axis, title: 'Copies' };   // the pack's code: its copies differ in shape too
     const tiles = spec[axis.list].map((choice, i) => {
       const [name, size] = Array.isArray(choice) ? choice : [choice];
       const chosen = state.version[axis.key] === i ? ' on' : '';

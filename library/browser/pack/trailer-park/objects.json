@@ -1,5 +1,5 @@
 {
- "about": "The owner's Trailer Park Simulator models as code (2026-12-08, the owner's ask): each builds itself in the page from its file in code/, and each build can come out a little different. Shown on the library object it names (js/experiments.js): as that object's model where it shows nothing else, or as a second tile beside it. The 21 pieces already here as GLB files (pack/index.json, and One shot) are left out. Copied unchanged from the game's asset export; README.md and WEATHERING.md are its own notes, manifest.json its measurements.",
+ "about": "The owner's Trailer Park Simulator models as code (2026-12-08, the owner's ask): each builds itself in the page from its file in code/, and each build can come out a little different. Shown on the library object it names (js/experiments.js): as that object's model where it shows nothing else, or as a second tile beside it. The 21 pieces already here as GLB files (pack/index.json, and One shot) are left out. Copied unchanged from the game's asset export; README.md and WEATHERING.md are its own notes, manifest.json its measurements. Each piece picks its shape, colors and damage by chance as it builds, so the page builds it with a seed (js/models.js): `copies` are its seeds, up to eight that came out different when seeds 1 to 300 were tried, built and compared by shape, material and texture (2026-12-09, the owner's ask). The first is its thumbnail; with more than one they show as its versions. One seed where the only changes are speckles or slight wobbles.",
  "models": [
   {
    "name": "baseball cap",
@@ -28,7 +28,17 @@
    ],
    "notes": "A trucker cap (foam front with a patch, mesh back, snap strap) crown up or upside down, crown caved in on one side or not, brim bent up or down. Brim toward +x, turned a little toward +z. One mesh, two draws (front and brim, mesh and strap; both fabric).",
    "meshes": 1,
-   "draws": 2
+   "draws": 2,
+   "copies": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9
+   ]
   },
   {
    "name": "beer box",
@@ -51,7 +61,17 @@
    ],
    "notes": "Empty 12-can fridge pack: dispenser end torn open (flap up, flopped back over the top, or torn off), top caved in, one far corner crushed. Three brands. One mesh, one draw (card, printed outside, plain inside). Which end the flap is at needs no copy of its own: the scene turns it.",
    "meshes": 1,
-   "draws": 1
+   "draws": 1,
+   "copies": [
+    1,
+    4,
+    5,
+    7,
+    8,
+    9,
+    11,
+    12
+   ]
   },
   {
    "name": "carrier bag",
@@ -74,7 +94,17 @@
    ],
    "notes": "Knotted, one handle loop and the end of the other sticking out. Opaque thin plastic. One mesh, one draw.",
    "meshes": 1,
-   "draws": 1
+   "draws": 1,
+   "copies": [
+    1,
+    2,
+    4,
+    5,
+    7,
+    8,
+    9,
+    10
+   ]
   },
   {
    "name": "christmas lights",
@@ -97,7 +127,17 @@
    ],
    "notes": "A tangled string of 21 big cone bulbs (red, green, blue, yellow, orange) in green sockets on green zip wire, plug at one end. Three tangles x two sets of broken bulbs (snapped off at the socket, or gone); the colour order turns per copy through texture clones. One mesh, two draws (green PVC weathered as bag, since as plastic the thin wire chips white; glass); one 64 px texture. Lower than the spec's 0.08: a dumped string lies nearly flat.",
    "meshes": 1,
-   "draws": 2
+   "draws": 2,
+   "copies": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
   },
   {
    "name": "claw hammer",
@@ -120,7 +160,17 @@
    ],
    "notes": "Hickory-handled 16 oz claw hammer lying on its side. Every copy is spoilt: the handle split up from the end, or snapped short and splintered, or the head knocked loose and askew (on some both). Three woods with a burnt-in maker’s mark, two finishes of head. One mesh, two draws (wood, steel); one texture.",
    "meshes": 1,
-   "draws": 2
+   "draws": 2,
+   "copies": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
   },
   {
    "name": "detergent jug",
@@ -143,7 +193,17 @@
    ],
    "notes": "Empty 2.95 L laundry jug lying on its back: handle loop with a hole through it, big measuring cap on (or gone, leaving the bare spout), recessed label panel. Every copy has the label face dented and the handle bent, plus a narrow side kicked in, a bottom corner crushed or the middle stepped flat. One copy in four lies label down. Two draws: the body with its print, and the cap.",
    "meshes": 2,
-   "draws": 2
+   "draws": 2,
+   "copies": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
   },
   {
    "name": "dog food bag",
@@ -166,7 +226,17 @@
    ],
    "notes": "Empty 40 lb paper sack, side gussets tucked in, top torn open ragged (white torn paper edge, kraft inside, mouth open on the crumpled ones). Five prepared shapes: crumpled across the middle (two), folded over once (two), rolled down at the top. The back carries the dog picture the other way up, so a flap folded or rolled onto the front shows the dog upright. Two brands (BIG BARN, RANCH HAND). One mesh, one draw, one texture (two skins, cloned). Seed 1 is the crumpled shape in BIG BARN.",
    "meshes": 1,
-   "draws": 1
+   "draws": 1,
+   "copies": [
+    1,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    12
+   ]
   },
   {
    "name": "enamel plate",
@@ -189,7 +259,17 @@
    ],
    "notes": "Camping plate, rolled rim bent and one edge folded up. White, cream or pale blue with a coloured rim; flower, made-up campsite or just pinstripes. One mesh, one draw. Clean: needs weathering on top.",
    "meshes": 1,
-   "draws": 1
+   "draws": 1,
+   "copies": [
+    1,
+    2,
+    4,
+    5,
+    7,
+    8,
+    9,
+    10
+   ]
   },
   {
    "name": "flat football",
@@ -212,7 +292,17 @@
    ],
    "notes": "Deflated ball sitting as a bowl, dent up. Half black and white, three in eight red, navy or green, one in eight a child's ball with a face. One mesh, one draw.",
    "meshes": 1,
-   "draws": 1
+   "draws": 1,
+   "copies": [
+    1,
+    4,
+    5,
+    7,
+    8,
+    9,
+    10,
+    11
+   ]
   },
   {
    "name": "flip-flop",
@@ -241,7 +331,17 @@
    ],
    "notes": "One rubber flip-flop on its sole, toe toward +x; left or right, four ways broken (toe bent up, a strap side pulled out over the edge or across the footbed, twisted with a bite out of the heel). One mesh, two draws (rubber sole, plastic strap).",
    "meshes": 1,
-   "draws": 2
+   "draws": 2,
+   "copies": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
   },
   {
    "name": "foam cooler",
@@ -264,7 +364,13 @@
    ],
    "notes": "White polystyrene 28 qt cooler, 30 mm walls, moulded hand grips in the ends, small blue maker print on the long sides. Every copy has a chunk broken out of a top corner and the lid snapped in two; standing up or knocked on its side, the lid halves lying or leaning beside it (sometimes one half gone). One mesh, one draw (plastic), one texture.",
    "meshes": 1,
-   "draws": 1
+   "draws": 1,
+   "copies": [
+    1,
+    4,
+    7,
+    12
+   ]
   },
   {
    "name": "foil tray",
@@ -293,7 +399,17 @@
    ],
    "notes": "Takeaway tray, one corner crushed, card lid still held at the left end and folded back, dried sauce and rice inside. One mesh, three draws: aluminium, card, food.",
    "meshes": 1,
-   "draws": 3
+   "draws": 3,
+   "copies": [
+    1,
+    4,
+    5,
+    7,
+    8,
+    9,
+    11,
+    12
+   ]
   },
   {
    "name": "frying pan",
@@ -316,7 +432,17 @@
    ],
    "notes": "Spun aluminium pan, 26 cm, dark non-stick inside, plastic handle on a riveted bracket. Face up or face down; handle bent, snapped to a stub or on; base domed so it sits tipped, rim knocked in. One mesh, three draws (aluminium, coating, plastic); one texture (the maker's stamp underneath, two makers).",
    "meshes": 1,
-   "draws": 3
+   "draws": 3,
+   "copies": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
   },
   {
    "name": "gas canister",
@@ -339,7 +465,17 @@
    ],
    "notes": "One-pound (16.4 oz) camp-stove propane cylinder, empty: painted steel body with a domed top and a foot ring, brass threaded valve on a short collar, cap gone. Green or blue, two made-up brands. Every copy has the foot ring knocked in on one side; most are dented too. One mesh, two draws (painted steel, brass); one texture. Real ones are about 0.10 across and 0.20 tall with the valve: the spec said 0.29, which is the tall torch cylinder.",
    "meshes": 1,
-   "draws": 2
+   "draws": 2,
+   "copies": [
+    1,
+    2,
+    5,
+    7,
+    8,
+    9,
+    11,
+    14
+   ]
   },
   {
    "name": "hubcap",
@@ -362,7 +498,17 @@
    ],
    "notes": "Wheel cover, 15 in. Three designs (eight spokes, a ring of vents, turbine) cut through; a made-up maker badge (four makers) in the middle. Silver-painted plastic or chrome steel (one material, kind per copy). Every copy has a piece of the rim snapped out and an edge bent; face up (on the lip) or face down (on the badge; plastic ones show the bare grey back). 750 to 980 triangles. One mesh, one draw, one texture.",
    "meshes": 1,
-   "draws": 1
+   "draws": 1,
+   "copies": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
   },
   {
    "name": "jerry can",
@@ -385,7 +531,17 @@
    ],
    "notes": "Empty plastic five-gallon fuel can lying on a broad face: moulded handle with a hole through it, spout on the front shoulder with a flexible nozzle, a cap or nothing. Every copy has the upper face caved, a narrow side kicked in and a split along a bottom corner. Red GASOLINE mostly, some yellow DIESEL and blue KEROSENE; one texture for all of them. Two meshes, two draws: printed body (plastic), spout (plastic).",
    "meshes": 2,
-   "draws": 2
+   "draws": 2,
+   "copies": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
   },
   {
    "name": "juice box",
@@ -414,7 +570,17 @@
    ],
    "notes": "Small carton squeezed in the middle, corners crushed, bendy straw still in and bent over. Lies front up. One mesh, two draws (card and plastic straw).",
    "meshes": 1,
-   "draws": 2
+   "draws": 2,
+   "copies": [
+    1,
+    2,
+    4,
+    5,
+    7,
+    8,
+    9,
+    10
+   ]
   },
   {
    "name": "licence plate",
@@ -437,7 +603,17 @@
    ],
    "notes": "Car plate of the made-up state of Arroyo (LAND OF DRY HEAT), three numbers, mesa and sun picture strip, year sticker top right. Three bends: a bottom corner folded up through its bolt hole, creased across, the right end rolled up toward the front; it settles on the ground as it would fall. Four real slotted holes, a pressed rim rising to the edge. Lies print up. One mesh, two draws (printed face; bare back and cut edges), 330 to 400 triangles; one 512 px texture.",
    "meshes": 1,
-   "draws": 2
+   "draws": 2,
+   "copies": [
+    1,
+    2,
+    5,
+    7,
+    8,
+    9,
+    10,
+    11
+   ]
   },
   {
    "name": "milk jug",
@@ -460,7 +636,17 @@
    ],
    "notes": "Gallon jug trodden flat on its side, label face up, the corner handle on the top edge. Light: could blow about. Cap on three times in four, its colour matching the label. Three draws: plastic body, paper label, plastic cap.",
    "meshes": 1,
-   "draws": 2
+   "draws": 2,
+   "copies": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
   },
   {
    "name": "motor oil jug",
@@ -483,7 +669,17 @@
    ],
    "notes": "Empty quart of motor oil lying on its back label, front up: a face caved in, the body twisted or the neck bent. Cap on or gone. Two meshes, two draws: printed body (plastic), cap (plastic).",
    "meshes": 1,
-   "draws": 1
+   "draws": 1,
+   "copies": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
   },
   {
    "name": "noodle cup",
@@ -512,7 +708,17 @@
    ],
    "notes": "Polystyrene cup, lid peeled and stood up, laid back or folded over the side; one copy squeezed oval, some with a bite broken out of the rim. Dried noodles inside. Three draws: plastic, foil, food.",
    "meshes": 3,
-   "draws": 3
+   "draws": 3,
+   "copies": [
+    1,
+    4,
+    5,
+    7,
+    8,
+    9,
+    11,
+    12
+   ]
   },
   {
    "name": "paintbrush",
@@ -547,7 +753,17 @@
    ],
    "notes": "Decorator’s brush thrown out with the paint set hard in it. Lies as built, mark up. One mesh, three draws (wooden handle, tinplate band, dried paint).",
    "meshes": 1,
-   "draws": 3
+   "draws": 3,
+   "copies": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
   },
   {
    "name": "paperback book",
@@ -576,7 +792,17 @@
    ],
    "notes": "Pulp paperback, rained on and dried: swollen pages, curled and creased cover, a corner torn off. Shut cover up, or splayed open face down. Three covers (western, romance, thriller). One mesh, two draws (card cover, paper pages).",
    "meshes": 1,
-   "draws": 2
+   "draws": 2,
+   "copies": [
+    1,
+    4,
+    5,
+    7,
+    8,
+    9,
+    11,
+    12
+   ]
   },
   {
    "name": "pill bottle",
@@ -611,7 +837,17 @@
    ],
    "notes": "Amber pharmacy bottle, two sizes, paper label round three quarters of it, a corner peeling on some. White child-proof cap lying beside it, pushed half on, or gone. Two meshes, three draws: amber plastic, paper label, white plastic cap.",
    "meshes": 2,
-   "draws": 3
+   "draws": 3,
+   "copies": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
   },
   {
    "name": "squeeze bottle",
@@ -634,7 +870,17 @@
    ],
    "notes": "Empty ketchup (red, white or dark red cap) or mustard (yellow) squeeze bottle, squeezed flat across the middle and kinked there; flip-top lid shut or standing open off the top. One copy in three lies back label up. Two draws: printed plastic body, plastic cap.",
    "meshes": 2,
-   "draws": 2
+   "draws": 2,
+   "copies": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10
+   ]
   },
   {
    "name": "toy dinosaur",
@@ -657,7 +903,17 @@
    ],
    "notes": "Hollow vinyl toy, lying on its side: a two-legged meat-eater (jaws open, little arms) or a long-necked four-legged one, in green, brown or orange with darker sprayed stripes or spots. The tail or one leg is chewed off, the ragged end open. 4 shapes x 2 sides x 3 colours. One mesh, one draw, one texture.",
    "meshes": 1,
-   "draws": 1
+   "draws": 1,
+   "copies": [
+    1,
+    2,
+    3,
+    5,
+    7,
+    8,
+    9,
+    10
+   ]
   },
   {
    "name": "traffic cone",
@@ -680,7 +936,17 @@
    ],
    "notes": "Orange PVC road cone, 28 in, two white reflective bands, black rubber base with cut corners; lying knocked over on the base edge and the tip. Tip squashed flat or sawn off, one top corner of the base torn away. Two stencils (road department or a paving firm). One mesh, two draws (orange plastic, rubber); one texture.",
    "meshes": 1,
-   "draws": 2
+   "draws": 2,
+   "copies": [
+    1,
+    2,
+    5,
+    7,
+    8,
+    9,
+    10,
+    11
+   ]
   },
   {
    "name": "tv remote",
@@ -715,7 +981,17 @@
    ],
    "notes": "A 1990s TV remote, cracked across and a corner chipped off; battery cover on, gone with two AAs showing, or gone and empty. Lies face up or face down. One mesh, two or three draws (case, buttons, batteries).",
    "meshes": 1,
-   "draws": 3
+   "draws": 3,
+   "copies": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9
+   ]
   },
   {
    "name": "video cassette",
@@ -744,7 +1020,17 @@
    ],
    "notes": "Home tape, back corner cracked off, front flap broken open, a loop of tape pulled out beside its right end. Lies label up. One mesh, three draws (shell, labels, tape).",
    "meshes": 1,
-   "draws": 3
+   "draws": 3,
+   "copies": [
+    1,
+    2,
+    3,
+    5,
+    7,
+    8,
+    9,
+    10
+   ]
   },
   {
    "name": "whiskey flask",
@@ -767,7 +1053,17 @@
    ],
    "notes": "Pint (375 mL) flask of cheap whiskey, empty, lying on its curved back. Amber-brown or clear-grey glass (opaque), paper label (OLD RATTLER or MESA GOLD), aluminium screw cap on or gone (its tamper ring left on the neck). Label whole or half torn away; a whole label always has its cap gone. Up to three meshes, three draws; one texture.",
    "meshes": 3,
-   "draws": 3
+   "draws": 3,
+   "copies": [
+    1,
+    2,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
   },
   {
    "name": "work glove",
@@ -796,7 +1092,17 @@
    ],
    "notes": "One leather-palm work glove, left or right, dried stiff: lying on its back with the fingers curled up, or face down propped on its curled fingers. A fingertip (or the thumb) is always worn through, the lining showing. Built as 4 shapes x left/right, 9 colourways. One mesh, two draws (canvas, leather: both fabric).",
    "meshes": 1,
-   "draws": 2
+   "draws": 2,
+   "copies": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
   },
   {
    "name": "yoghurt pot",
@@ -825,7 +1131,17 @@
    ],
    "notes": "Empty pot, one side squashed, foil lid peeled half back and folded over, dregs inside. Three draws: plastic, foil, food.",
    "meshes": 3,
-   "draws": 3
+   "draws": 3,
+   "copies": [
+    1,
+    2,
+    4,
+    5,
+    7,
+    8,
+    9,
+    11
+   ]
   },
   {
    "name": "apple core",
@@ -848,7 +1164,11 @@
    ],
    "notes": "",
    "meshes": 2,
-   "draws": 2
+   "draws": 2,
+   "copies": [
+    1,
+    7
+   ]
   },
   {
    "name": "banana peel",
@@ -871,7 +1191,15 @@
    ],
    "notes": "",
    "meshes": 1,
-   "draws": 1
+   "draws": 1,
+   "copies": [
+    1,
+    2,
+    5,
+    7,
+    8,
+    10
+   ]
   },
   {
    "name": "cardboard tube",
@@ -894,7 +1222,11 @@
    ],
    "notes": "",
    "meshes": 1,
-   "draws": 1
+   "draws": 1,
+   "copies": [
+    1,
+    7
+   ]
   },
   {
    "name": "chicken bone",
@@ -917,7 +1249,11 @@
    ],
    "notes": "",
    "meshes": 1,
-   "draws": 1
+   "draws": 1,
+   "copies": [
+    1,
+    2
+   ]
   },
   {
    "name": "drinks cup",
@@ -946,7 +1282,17 @@
    ],
    "notes": "",
    "meshes": 3,
-   "draws": 4
+   "draws": 4,
+   "copies": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9
+   ]
   },
   {
    "name": "egg shells",
@@ -969,7 +1315,17 @@
    ],
    "notes": "",
    "meshes": 1,
-   "draws": 1
+   "draws": 1,
+   "copies": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
   },
   {
    "name": "fish bones",
@@ -992,7 +1348,10 @@
    ],
    "notes": "",
    "meshes": 1,
-   "draws": 1
+   "draws": 1,
+   "copies": [
+    1
+   ]
   },
   {
    "name": "light bulb",
@@ -1021,7 +1380,11 @@
    ],
    "notes": "",
    "meshes": 2,
-   "draws": 2
+   "draws": 2,
+   "copies": [
+    1,
+    7
+   ]
   },
   {
    "name": "melon rind",
@@ -1050,7 +1413,10 @@
    ],
    "notes": "",
    "meshes": 2,
-   "draws": 4
+   "draws": 4,
+   "copies": [
+    1
+   ]
   },
   {
    "name": "paper ball",
@@ -1073,7 +1439,17 @@
    ],
    "notes": "",
    "meshes": 1,
-   "draws": 1
+   "draws": 1,
+   "copies": [
+    1,
+    2,
+    4,
+    5,
+    7,
+    8,
+    9,
+    10
+   ]
   },
   {
    "name": "rotten fruit",
@@ -1096,7 +1472,17 @@
    ],
    "notes": "",
    "meshes": 2,
-   "draws": 2
+   "draws": 2,
+   "copies": [
+    1,
+    2,
+    5,
+    7,
+    8,
+    9,
+    10,
+    11
+   ]
   },
   {
    "name": "sardine tin",
@@ -1131,7 +1517,12 @@
    ],
    "notes": "",
    "meshes": 2,
-   "draws": 3
+   "draws": 3,
+   "copies": [
+    1,
+    2,
+    7
+   ]
   },
   {
    "name": "scratched disc",
@@ -1154,7 +1545,11 @@
    ],
    "notes": "",
    "meshes": 1,
-   "draws": 1
+   "draws": 1,
+   "copies": [
+    1,
+    7
+   ]
   },
   {
    "name": "small carton",
@@ -1177,7 +1572,10 @@
    ],
    "notes": "",
    "meshes": 2,
-   "draws": 2
+   "draws": 2,
+   "copies": [
+    1
+   ]
   },
   {
    "name": "takeaway box",
@@ -1200,7 +1598,10 @@
    ],
    "notes": "",
    "meshes": 2,
-   "draws": 2
+   "draws": 2,
+   "copies": [
+    1
+   ]
   },
   {
    "name": "envelope",
@@ -1229,7 +1630,17 @@
    ],
    "notes": "",
    "meshes": 1,
-   "draws": 3
+   "draws": 3,
+   "copies": [
+    1,
+    2,
+    3,
+    5,
+    7,
+    8,
+    9,
+    10
+   ]
   },
   {
    "name": "magazine",
@@ -1258,7 +1669,14 @@
    ],
    "notes": "",
    "meshes": 1,
-   "draws": 3
+   "draws": 3,
+   "copies": [
+    1,
+    4,
+    6,
+    7,
+    12
+   ]
   },
   {
    "name": "mailer",
@@ -1287,7 +1705,12 @@
    ],
    "notes": "",
    "meshes": 1,
-   "draws": 3
+   "draws": 3,
+   "copies": [
+    1,
+    2,
+    7
+   ]
   },
   {
    "name": "postcard",
@@ -1316,7 +1739,12 @@
    ],
    "notes": "",
    "meshes": 1,
-   "draws": 3
+   "draws": 3,
+   "copies": [
+    1,
+    2,
+    7
+   ]
   },
   {
    "name": "rolled newspaper",
@@ -1345,7 +1773,12 @@
    ],
    "notes": "",
    "meshes": 2,
-   "draws": 4
+   "draws": 4,
+   "copies": [
+    1,
+    4,
+    6
+   ]
   },
   {
    "name": "bottle cap",
@@ -1361,7 +1794,16 @@
    "textures": [],
    "notes": "Lasts longest of the small stuff: it rusts, is pressed into the sand and slowly buried.",
    "meshes": 1,
-   "draws": 1
+   "draws": 1,
+   "copies": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    8,
+    16
+   ]
   },
   {
    "name": "cigarette end",
@@ -1377,7 +1819,12 @@
    "textures": [],
    "notes": "Browns, flattens and works its way into the sand.",
    "meshes": 1,
-   "draws": 1
+   "draws": 1,
+   "copies": [
+    1,
+    4,
+    6
+   ]
   },
   {
    "name": "paper scrap",
@@ -1393,7 +1840,17 @@
    "textures": [],
    "notes": "A torn, creased scrap. It bleaches, shrinks and tears away; wet, it turns to pulp in days.",
    "meshes": 1,
-   "draws": 1
+   "draws": 1,
+   "copies": [
+    1,
+    3,
+    4,
+    5,
+    7,
+    12,
+    13,
+    25
+   ]
   },
   {
    "name": "bathtub",
@@ -1434,7 +1891,10 @@
    ],
    "notes": "Steel bath on its side, the inside toward +z and tipped a little to the sky, tap end to the left. White and 1.5 m long: the biggest pale shape in the set. The rough underside faces -z, so it can back onto the fence or a heap.",
    "meshes": 3,
-   "draws": 3
+   "draws": 3,
+   "copies": [
+    1
+   ]
   },
   {
    "name": "bicycle",
@@ -1481,7 +1941,10 @@
    ],
    "notes": "Lying on its left side, chain side up, the wheels toward +z and the handlebars away. Long and low: it reads best seen from above and in front, with clear sand round it. The front wheel is to the right.",
    "meshes": 3,
-   "draws": 3
+   "draws": 3,
+   "copies": [
+    1
+   ]
   },
   {
    "name": "cooker",
@@ -1534,7 +1997,10 @@
    ],
    "notes": "Stands upright, tipped a little, facing +z. The oven door hangs open and down toward +z from its left hinge, with a shelf slid out over it, so the body stands over the back half of the footprint (z -0.62 to 0) and the door covers the front half: keep that sand clear. The hob with its burn rings shows from above.",
    "meshes": 3,
-   "draws": 3
+   "draws": 3,
+   "copies": [
+    1
+   ]
   },
   {
    "name": "filing cabinet",
@@ -1575,7 +2041,10 @@
    ],
    "notes": "Four-drawer cabinet on its side, its top to the left and the drawer fronts toward +z. One drawer is half out and another ajar, toward +z, with files spilt on the sand in front; one drawer is missing. The cabinet itself is 0.62 m front to back and sits over the back half of the footprint; keep the sand in front of it clear.",
    "meshes": 3,
-   "draws": 3
+   "draws": 3,
+   "copies": [
+    1
+   ]
   },
   {
    "name": "gas bottle",
@@ -1604,7 +2073,10 @@
    ],
    "notes": "A 13 kg propane cylinder lying on its side, the collar and valve toward +z and to the right, the rusted foot ring to the left and dug in. Small: it reads from across the yard by its orange, so keep it off anything red or rusty.",
    "meshes": 2,
-   "draws": 2
+   "draws": 2,
+   "copies": [
+    1
+   ]
   },
   {
    "name": "office chair",
@@ -1645,7 +2117,10 @@
    ],
    "notes": "Swivel chair tipped over on its left side, the back toward +z and to the left, the five-star base up at the far right with one arm of it in the air. The torn seat faces front left. Nothing should sit closer than the footprint: the base sticks out.",
    "meshes": 4,
-   "draws": 4
+   "draws": 4,
+   "copies": [
+    1
+   ]
   },
   {
    "name": "rolled carpet",
@@ -1668,7 +2143,10 @@
    ],
    "notes": "Leans on the fence: the upper end, 0.78 m to the right of the origin, rests against it between 0.9 and 1.06 m up, so stand it with the fence `leanDepth` (0.82 m) behind the origin and do not turn it. The lower half lies on the sand running forward and to the left, with the loose end spread out pile-up in front. It cannot be used away from the fence.",
    "meshes": 1,
-   "draws": 1
+   "draws": 1,
+   "copies": [
+    1
+   ]
   },
   {
    "name": "sofa",
@@ -1703,7 +2181,10 @@
    ],
    "notes": "Two-seater, standing but down at the back left corner. Front faces +z: the missing cushion and bare springs are on the left, the torn arm on the right. Wants open ground in front of it; nothing should stand on the seat.",
    "meshes": 3,
-   "draws": 3
+   "draws": 3,
+   "copies": [
+    1
+   ]
   },
   {
    "name": "toilet",
@@ -1726,7 +2207,10 @@
    ],
    "notes": "Tipped over on its side and part buried, the bowl opening turned toward +z and to the left, the cracked cistern lying behind it. No seat or lid.",
    "meshes": 2,
-   "draws": 2
+   "draws": 2,
+   "copies": [
+    1
+   ]
   },
   {
    "name": "wheelbarrow",
@@ -1773,7 +2257,10 @@
    ],
    "notes": "Over on its side with the inside of the tray toward +z, so the rust holes in its floor show daylight; wheel to the right, handles to the left. Best with open sand behind it rather than hard against the fence.",
    "meshes": 3,
-   "draws": 3
+   "draws": 3,
+   "copies": [
+    1
+   ]
   },
   {
    "name": "mailbox",
@@ -1844,7 +2331,10 @@
    ],
    "notes": "The returned `mailbox` has setFlag(up) and update(dt), which swings the flag.",
    "meshes": 13,
-   "draws": 13
+   "draws": 13,
+   "copies": [
+    1
+   ]
   },
   {
    "name": "trash can",
@@ -1915,7 +2405,10 @@
    ],
    "notes": "The lid leans open against its side; createTrashCan({ lidAngle }) turns where. The returned `can` has setGrime(0..1), setFill(height) and update(dt) for the rubbish inside.",
    "meshes": 13,
-   "draws": 13
+   "draws": 13,
+   "copies": [
+    1
+   ]
   }
  ]
 }

@@ -21,8 +21,8 @@
 // library that show nothing else, the pack model each shows; a scout pick comes first.
 //
 // The pack's code (2026-12-08, the owner's ask): pack/trailer-park/ holds the same game's models as the code that
-// builds them, each a file under code/ that makes its own shape and draws its own print, a little different at each
-// build. pack/trailer-park/objects.json names the library object each is for. They have no category of their own:
+// builds them, each a file under code/ that makes its own shape and draws its own print, picking some of it by chance:
+// each is built from a seed, its copies (js/models.js). pack/trailer-park/objects.json names the library object each is for. They have no category of their own:
 // each shows on its object in the library, as its model where the object shows nothing else, or as a second tile
 // beside it (js/catalog.js). The 21 already here as files (above, and the pack's card) are left out of the list.
 //
@@ -133,6 +133,10 @@ export async function loadExperiment() {
     experiment: 'pack', level: 'pack', levelName: IMPORTED.name, short: IMPORTED.short,
     trailerPark: true,
     code: `${PACK}trailer-park/${model.file}`,
+    // Each build picks its shape, colors and damage by chance: objects.json's copies are seeds that come out
+    // different (2026-12-09, the owner's ask), shown as its versions, each the same every time (js/models.js)
+    seed: model.copies?.[0] ?? 1,
+    ...(model.copies?.length > 1 ? { looks: model.copies.map((seed, i) => ({ name: `Copy ${i + 1}`, seed, copy: true })) } : {}),
   }));
   return { levels, picked, trailerPark };
 }
@@ -165,6 +169,7 @@ export const modelOnlySpec = object => ({
   variants: [object.experiment.levelName],
   damage: [object.experiment.damage || 'Whole'],
   looks: object.experiment.looks?.map(look => look.name) || ['New'],
+  ...(object.experiment.looks?.[0]?.copy ? { copies: true } : {}),   // the pack's code: its looks are copies (js/object.js)
   sizes: [],
   tags: [],
   facts: {},

@@ -293,14 +293,15 @@ export async function modelFor(object, version = state.version, shape = null) {
 // Each is a "once" source (js/viewer.js): built for a still or the picture, and let go after, since a phone
 // can't keep 42 models and their textures.
 async function experimentModel({ experiment: made }, version, shape) {
-  if (made.looks) return packModel(made, version);
+  if (made.looks && !made.trailerPark) return packModel(made, version);
   const rung = made.rungs ? rungOf(made, shape?.step ?? 0) || rungOf(made) : null;   // the cup's ladder: the rung the slider is on
   const result = rung || made.result, [wide, tall, deep] = result.sizeMm || [];
   const notes = [`${made.levelName} model, from the ${made.experiment} experiment${rung ? `, rung ${rung.rung}` : ''}`, ...(wide ? [`${result.triangles} triangles · ${wide} × ${tall} × ${deep} mm`] : [])];
-  const key = `experiment:${made.level}:${made.slug}${rung ? `:${rung.rung}` : ''}`;
+  const copy = made.trailerPark ? copyOf(made, version) : null;   // the pack's code: the copy chosen, and its seed
+  const key = `experiment:${made.level}:${made.slug}${rung ? `:${rung.rung}` : ''}${copy ? `:seed-${copy.seed}` : ''}`;
   if (made.code) {   // bare prompt and scout: built here from the builder's own code; the cup at its rung
     const code = new URL(made.code, document.baseURI).href;
-    const make = made.trailerPark ? () => import(code).then(module => laidDown(module.default())) : () => import(code).then(module => (rung ? module.build(rung.rung) : module.default()));
+    const make = copy ? () => packBuild(code, copy.seed) : () => import(code).then(module => (rung ? module.build(rung.rung) : module.default()));
     return { source: { key, ...(rung ? { frame: `experiment:${made.slug}` } : {}), once: true, make }, notes };
   }
   if (made.level === 'card') return { source: { key, once: true, url: new URL(made.url, document.baseURI).href }, notes };
@@ -308,6 +309,57 @@ async function experimentModel({ experiment: made }, version, shape) {
   if (!probe) return { missing: 'The probe that built it isn’t here' };
   const { variant, state } = result;
   return { source: { key, once: true, make: () => probe.kit.build(probe.spec, { variant, state }).group }, notes: [...notes, `Variant: ${variant} · state: ${state}`] };
+}
+
+// The pack's code rolls Math.random as it builds, so each build of a piece could differ, and the saved thumbnail
+// showed one roll while the peek showed another (the owner saw it, 2026-12-09: the toy dinosaur, the chicken bone).
+// So a piece builds with Math.random giving a seed's numbers: each copy its own seed (objects.json's `copies`,
+// js/experiments.js), and reading the piece's file in one seed from its name. A copy comes out the same every time,
+// in its thumbnail, the peek and Export. One piece at a time, so two never share the numbers. Nothing runs ahead of
+// time: it is the same build as before, opened when it was. The pack's code itself is unchanged.
+const copyOf = (made, version) => made.looks?.[version?.look ?? 0] || made.looks?.[0] || { seed: made.seed ?? 1 };
+let packTurn = Promise.resolve(), packShared = null;
+function packBuild(code, seed) {
+  const built = packTurn.then(async () => {
+    // The pieces' shared code rolls too as it is read in (props/common.js), so it is read in first, on its own seed,
+    // whichever piece opens first
+    const base = code.slice(0, code.indexOf('/code/') + '/code/'.length);
+    packShared ??= withSeed(seedOfText('/code/props/'), async () => {
+      for (const file of ['props/wear.js', 'props/common.js']) await import(base + file);   // one after the other, in one order
+    }).catch(problem => { packShared = null; throw problem; });
+    await packShared;
+    const module = await withSeed(seedOfText(code.slice(code.indexOf('/code/'))), () => import(code));
+    const made = await withSeed(seed, () => module.default());
+    freshIds(made.obj, (await import('three')).MathUtils.generateUUID);
+    return made;
+  });
+  packTurn = built.catch(() => {});
+  return built.then(laidDown);
+}
+// Math.random as a seed's numbers (mulberry32) while `run` runs, then the browser's own again
+async function withSeed(seed, run) {
+  const own = Math.random;
+  let s = seed >>> 0;
+  Math.random = () => {
+    s = (s + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(s ^ (s >>> 15), s | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  try { return await run(); } finally { Math.random = own; }
+}
+const seedOfText = text => [...text].reduce((hash, char) => Math.imul(hash ^ char.charCodeAt(0), 0x01000193), 0x811c9dc5) >>> 0;
+// three.js names each mesh, shape, material and texture from Math.random, so two builds of one copy would share
+// names, and its shadow pass keeps materials by name: each build gets new ones, from the browser's own numbers.
+function freshIds(obj, uuid) {
+  obj?.traverse(part => {
+    part.uuid = uuid();
+    if (part.geometry) part.geometry.uuid = uuid();
+    for (const material of [].concat(part.material || [])) {
+      material.uuid = uuid();
+      for (const value of Object.values(material)) if (value?.isTexture) value.uuid = uuid();
+    }
+  });
 }
 
 // A model from the pack's code (pack/trailer-park/) gives {obj, groundY, lie}: `side` means built standing and laid

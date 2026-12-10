@@ -71,7 +71,7 @@ const madeFrom = id => hashOf([...probeFiles(id.replaceAll('_', '-')), join(spec
 const experimentMadeFrom = made => (made.probe
   ? hashOf(probeFiles(made.probe), `${made.variant}|${made.state}`)
   : made.pack ? hashOf([join(here, made.url)], '', here)   // a pack model's first look, in this folder's pack/
-  : made.code?.startsWith('pack/') ? hashOf([join(here, made.code)], '', here)   // the pack's code (pack/trailer-park/)
+  : made.code?.startsWith('pack/') ? hashOf([join(here, made.code)], `seeded ${made.seed}`, here)   // the pack's code (pack/trailer-park/), its first copy's seed (js/models.js)
   : hashOf([join(root, made.code || made.url)], '', root));
 
 // The page, driven over the DevTools protocol
@@ -121,7 +121,7 @@ try {
   // The experiment's objects, once the page has read them in (js/experiments.js)
   const listExperiments = `import('./js/catalog.js').then(({ groups }) => groups.flatMap(group => group.categories.flatMap(category => category.objects))
     .filter(object => object.experiment)
-    .map(({ id, experiment: made }) => ({ id, code: made.code || null, url: made.url || null, pack: !!made.looks, probe: made.probe || null, variant: made.result?.variant ?? null, state: made.result?.state ?? null })))`;
+    .map(({ id, experiment: made }) => ({ id, code: made.code || null, url: made.url || null, pack: !!made.looks && !made.trailerPark, seed: made.trailerPark ? made.seed : null, probe: made.probe || null, variant: made.result?.variant ?? null, state: made.result?.state ?? null })))`;
   let experiments = [];
   for (let i = 0; i < 20 && !experiments.length; i++) {
     experiments = await page.run(listExperiments);

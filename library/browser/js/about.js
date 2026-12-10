@@ -32,7 +32,9 @@ export function aboutHtml(object) {
     ...(made.rungs ? [['Rung', `${result.rung} of ${made.rungs.length} <small class="faint">${escapeHtml(result.name)}, ${result.sides} sides</small>`]] : []),
     ['Made from', made.rungs ? 'the experiment’s generator' : made.level === 'bare' || made.level === 'scout' ? 'the bare prompt' : made.level === 'pack' ? 'the owner\'s pack' : escapeHtml(result.from || (made.level === 'card' ? 'the pack' : 'the probes'))],
   ];
-  if (made.looks?.length > 1) rows.splice(1, 0, ['Looks', `${made.looks.length} <small class="faint">the same model, its texture and colors changed</small>`]);
+  if (made.looks?.length > 1) rows.splice(1, 0, made.trailerPark
+    ? ['Copies', `${made.looks.length} <small class="faint">built from one piece of code, its shape, colors or damage picked by chance</small>`]
+    : ['Looks', `${made.looks.length} <small class="faint">the same model, its texture and colors changed</small>`]);
   const rated = Object.entries(made.rating).filter(([, value]) => typeof value === 'number');
   const rating = rated.length
     ? rated.map(([key, value]) => `<dt>${escapeHtml(RATING_WORDS[key] || key)}</dt><dd>${value} of 5</dd>`).join('')
@@ -40,7 +42,7 @@ export function aboutHtml(object) {
 
   const others = [...siblings(object)];
   return `<div class="about">
-    <p class="note about-what">${made.picked ? (made.rungs ? 'The owner\'s pick for the library. ' : `The owner's pick for the library, from ${escapeHtml(made.name)}. `) : ''}${escapeHtml(LEVEL_WORDS[made.level] || '')} ${made.trailerPark ? 'Built in the page from its code, so each build can come out a little different. ' : ''}${made.level === 'pack' ? 'Kept in the browser\'s <code>pack/</code> folder. CC0, like the rest of the library.' : `Part of the ${escapeHtml(made.experiment)} experiment (<code>experiments/${escapeHtml(made.experiment)}/</code>), read from its files.`}</p>
+    <p class="note about-what">${made.picked ? (made.rungs ? 'The owner\'s pick for the library. ' : `The owner's pick for the library, from ${escapeHtml(made.name)}. `) : ''}${escapeHtml(LEVEL_WORDS[made.level] || '')} ${made.trailerPark ? (made.looks?.length > 1 ? 'Built in the page from its code, which picks by chance: each copy is one pick, the same every time. ' : 'Built in the page from its code, the same every time. ') : ''}${made.level === 'pack' ? 'Kept in the browser\'s <code>pack/</code> folder. CC0, like the rest of the library.' : `Part of the ${escapeHtml(made.experiment)} experiment (<code>experiments/${escapeHtml(made.experiment)}/</code>), read from its files.`}</p>
     <dl class="facts">${rows.map(([name, value]) => `<dt>${name}</dt><dd>${value}</dd>`).join('')}</dl>
     ${made.level === 'pack' || made.rungs ? '' : `<div class="section-head">Your rating</div>
     <dl class="facts">${rating}</dl>`}
