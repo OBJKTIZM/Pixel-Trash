@@ -581,9 +581,69 @@
       "from": "9f8826e095fd",
       "small": true
     },
+    "paper_shopping_bag": {
+      "file": "paper-shopping-bag.webp",
+      "from": "9342750543c1",
+      "small": true
+    },
+    "produce_bag": {
+      "file": "produce-bag.webp",
+      "from": "ee1d8704a8e7",
+      "small": true
+    },
+    "resealable_bag": {
+      "file": "resealable-bag.webp",
+      "from": "df62184e5b11",
+      "small": true
+    },
+    "plastic_wrap_roll": {
+      "file": "plastic-wrap-roll.webp",
+      "from": "9ff21e0f7289",
+      "small": true
+    },
+    "foil_ball": {
+      "file": "foil-ball.webp",
+      "from": "7195a634c575",
+      "small": true
+    },
     "foil_tray": {
-      "file": "foil-tray_copy-1.webp",
+      "file": "foil-tray.webp",
+      "from": "0de533450c81",
+      "small": true
+    },
+    "foil_tray_imported": {
+      "file": "foil-tray-imported_copy-1.webp",
       "from": "f1e7716877d9",
+      "small": true
+    },
+    "paper_lunch_bag": {
+      "file": "paper-lunch-bag.webp",
+      "from": "1827fbf5c5c2",
+      "small": true
+    },
+    "mesh_fruit_bag": {
+      "file": "mesh-fruit-bag.webp",
+      "from": "35163a64565a",
+      "small": true
+    },
+    "six_pack_ring": {
+      "file": "six-pack-ring.webp",
+      "from": "5515e106b436",
+      "small": true
+    },
+    "shrink_wrap": {
+      "file": "shrink-wrap.webp",
+      "from": "59badda226f3",
+      "small": true
+    },
+    "ice_bag": {
+      "file": "ice-bag.webp",
+      "from": "979a00f32a1b",
+      "small": true
+    },
+    "vacuum_storage_bag": {
+      "file": "vacuum-storage-bag.webp",
+      "from": "2b652b47a3e5",
       "small": true
     },
     "cardboard_box_imported": {
@@ -1796,6 +1856,11 @@
       "from": "c36a21b06c7c",
       "small": true
     },
+    "produce_bag_scout": {
+      "file": "produce-bag-scout.webp",
+      "from": "1d8c46a2eab6",
+      "small": true
+    },
     "work_boot_scout": {
       "file": "work-boot-scout.webp",
       "from": "971ec1a6cd85",
@@ -1879,6 +1944,11 @@
     "tape_gun_take_2_scout": {
       "file": "tape-gun-take-2-scout.webp",
       "from": "6726b84cf292",
+      "small": true
+    },
+    "snagged_plastic_shopping_bag_scout": {
+      "file": "snagged-plastic-shopping-bag-scout.webp",
+      "from": "f07209032418",
       "small": true
     }
   }
