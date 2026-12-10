@@ -601,3 +601,80 @@ The note, which the owner agreed to: give the frame two side plates joined over 
 It now reads as a tool: two plates with round windows, the empty core and tension knob showing through them, the blade over the roller at the front. The first pass painted the rust as round blotches again; a second pass repainted it from the edges, window rims and chips, in dabs and streaks, as the rust answer says. The grip is still close to a plain block, and it joins the plates by eye rather than as one surface: at 300 triangles, the two windows and the plates took most of the budget. About 102,000 tokens over both passes.
 
 **The owner's look (2026-12-09):** accepted, the tape gun as its second take; the first take is under Duplicates. All thirteen are picked (picks.json). The poly mailer, moulded pulp insert and tape gun aren't in the library's list, so their picks show nothing on an object until the spec manager adds them, if the owner wants that.
+
+## Thirteenth batch: crates, with shape notes (twelve, 2026-12-09 at the owner's ask)
+
+The library's Crates (`library/docs/objects.md`, Containers), all twelve, the first of two batches the owner picked from Containers: Crates, then Drums. Built as Shipping was. The five-gallon bucket was built in the second batch, before shape notes and set looks, and never picked; it is built again here as "five-gallon bucket take 2", fresh, to fit the set. "Storage bin" overlapped the plastic tote, so it is built as a three-drawer plastic unit (the owner's go-ahead). New here: see-through grids drawn with a cutout texture, not triangles; the insides of open containers; and a woven surface. The prompt is unchanged.
+
+Sizes are rough real ones, not researched to the millimetre. Small objects are judged at 0.6 m, medium at 2 m.
+
+### The sheet
+
+| Object | Class | Triangles | Texture | Build to | As found | Shape note |
+|---|---|---|---|---|---|---|
+| milk crate | medium | 300 to 1,500 | 1024 | 330 square, 280 mm tall | Faded red, one top corner split, scuffed white at the edges, an invented dairy's name moulded on the side | An open box whose four sides and floor are a see-through grid; a solid band rings the top with a hand slot in each side; the corners are thick posts that run from the floor to the band |
+| bottle crate | medium | 300 to 1,500 | 1024 | 400 long, 300 wide, 290 mm tall | Empty, faded blue, grimy in the cells, one divider snapped | An open box divided inside into four rows of six square cells for bottles; the dividers rise from the floor as one moulded grid, lower than the walls; a hand slot in each short end |
+| wood crate | medium | 300 to 1,500 | 1024 | 600 long, 400 wide, 400 mm tall, closed | Its lid levered half off and resting crooked, one side board split, the wood weathered grey, stencilled print faded | A box of nailed boards with a cleat round each end; the lid is boards on two battens, levered off at one end and resting on the rim at the other |
+| produce crate | medium | 300 to 1,500 | 1024 | 500 long, 300 wide, 250 mm tall | One end slat gone, a wire band snapped and sprung loose, the paper label torn and sun-bleached | Thin slats with gaps between them on the sides and floor, held by square end blocks and wire bands round the outside; the label is pasted on one end |
+| plastic tote | medium | 300 to 1,500 | 1024 | 690 long, 450 wide, 380 mm tall with its lid | Black with a yellow lid, the lid warped and sitting crooked, one of its clips snapped off, scuffed grey at the corners | A box that tapers wider to the top, with a lip round its rim; the lid is a shallow tray that sits on the lip, with clip tabs moulded at its ends |
+| storage bin | medium | 300 to 1,500 | 1024 | A three-drawer plastic unit, 380 wide, 300 deep, 610 mm tall | Cloudy white plastic yellowed with age, the middle drawer pulled half out and cracked, a castor gone so it leans a little | A frame of three slots, one above another; each drawer is an open box with a finger pull in its front, sliding in its slot |
+| five-gallon bucket | medium | 300 to 1,500 | 1024 | 300 mm across the top, 370 mm tall with its lid | Faded white, the lid on with one tab snapped off, the wire handle lying down against the side, dried grey paint run down one side | A tapered drum with stacking rings near the top and a deep rim; the lid snaps over the rim with tear tabs round its edge; the wire handle hooks into two lugs on the side |
+| metal pail | small | 100 to 300 | 512 | 290 mm across the top, 250 mm tall, the handle lying down | Galvanised, dented, white rust at the bottom seam, the wire handle's wooden grip gone | A tapered drum with a rolled rim and a rolled foot; the wire handle hooks into two ears riveted under the rim |
+| bread tray | medium | 300 to 1,500 | 1024 | 650 long, 560 wide, 150 mm tall | Faded green, its sides cracked at one corner, an invented bakery's name moulded on the side | A low open tray whose sides are a see-through grid; solid corner posts and a solid top band with hand slots in the ends; the floor is a grid too |
+| wicker basket | medium | 300 to 1,500 | 1024 | A round basket 350 mm across, 200 mm deep, its handle reaching 350 mm | Grey and dry, a few strands broken and sticking out, the handle's wrapping unwound in one place | A round woven bowl with a thick rolled rim; one arched handle springs from the rim on two sides |
+| hamper | medium | 300 to 1,500 | 1024 | 450 wide, 350 deep, 600 mm tall, its lid askew | Grey and dry, the lid knocked askew, a hole worn through low on one side | A tall woven box, a little wider at the top, with a thick rim; the lid is a woven slab with a rim of its own and a loop for a handle |
+| parts bin | small | 100 to 300 | 512 | 280 long, 150 wide, 130 mm tall | Faded blue, the front lip cracked, its label holder empty, grime in the bottom | An open box whose front is cut low and sweeps out into a scoop lip; the back is tall, with a hanging hook on top |
+
+### How they fit
+
+The drink can is 66 mm across and 122 mm tall, for scale. They are found together round one trailer, on its porch, in its back room and in its yard, so they share a look: sun-faded plastics in a few dull colours (faded red, blue, green, black, white gone yellow), grey weathered wood and wicker, galvanised metal. Wear is scuffs, grime in corners and cells, cracks, sun-bleaching; rust only on metal.
+
+- **Big.** The plastic tote and the bread tray are the longest, at about 0.7 m; the storage bin and the hamper are the tallest, at about 0.6 m. The wood crate is the heaviest-looking.
+- **Crate sized.** The bottle crate, the milk crate and the produce crate.
+- **Buckets and baskets.** The five-gallon bucket, the wicker basket and the metal pail.
+- **In the hand.** The parts bin, the smallest.
+
+### Standard answers added for this batch
+
+The Shipping answers that fit (shape notes, never shrinking an object to fit an open part, the rust answer and its painting note, many small repeated shapes painted), and:
+- **See-through grids** (a crate's sides, a tray's floor): one surface whose texture has the holes as transparent pixels. A `MeshStandardMaterial` with `alphaTest: 0.5` and `side: THREE.DoubleSide`, not `transparent`. Model the solid parts round it (posts, bands, rims) as geometry; the grid's bars are painted. Where you can't see through (a closed floor), paint the holes.
+- **Open containers:** the inside shows. Give it its own surface, darker and grimier than the outside, and show the wall's thickness at the rim.
+- **Woven surfaces:** paint the weave; model the rim, the handle and a few broken strands that stick out of the outline.
+
+### What the first run showed (2026-12-09)
+
+All twelve were built at once, each by a fresh builder, in 1 to 7 minutes; about 0.97 million tokens, 68,000 to 113,000 a model. All are inside their budgets. The lineup: `node experiments/scout/tools/lineup.mjs crates "milk crate" ...`.
+
+| Object | Triangles | Meshes | Materials | Size (mm, box) |
+|---|---|---|---|---|
+| milk crate | 394 | 7 | 2 | 344 x 285 x 343 (the sprung split corner) |
+| bottle crate | 532 | 1 | 1 | 400 x 290 x 300 |
+| wood crate | 472 | 2 | 1 | 665 x 526 x 485 (the lid levered up; the body 600 x 400 x 400) |
+| produce crate | 551 | 3 | 3 | 502 x 253 x 369 (the sprung wire band) |
+| plastic tote | 788 | 2 | 1 | 705 x 380 x 461 |
+| storage bin | 804 | 55 | 1 | 414 x 632 x 474 (the drawer out and the lean) |
+| five-gallon bucket take 2 | 1,008 | 11 | 2 | 324 x 370 x 332 |
+| metal pail | 268 | 4 | 2 | 314 x 250 x 310 (the handle lying out) |
+| bread tray | 504 | 1 | 1 | 650 x 150 x 560 |
+| wicker basket | 1,368 | 15 | 3 | 353 x 350 x 351 |
+| hamper | 460 | 30 | 7 | 480 x 613 x 401 (the lid askew) |
+| parts bin | 138 | 1 | 1 | 280 x 130 x 154 |
+
+**First look** (before the owner's): the set reads as one set, faded red, blue, green and black plastics, grey wood and wicker, galvanised metal. The new answers held: the milk crate's and bread tray's grids are cutout textures, see-through from the side at a few hundred triangles; the open containers have darker, grimier insides; the wicker basket's weave is painted with a few strands sticking out. Strongest: the milk crate, the bottle crate, the wood crate, the produce crate, the plastic tote, the storage bin and the five-gallon bucket's second take (its grey paint run reads from across the room). Weakest:
+- **The hamper's weave** reads as a checkerboard of tiles, and its frame of stakes and bands looks like a wooden cabinet. It also broke "one texture": 7 materials and 6 textures.
+- **The parts bin** lies the wrong way: the sheet said "280 long" without saying which way, and the builder ran the length side to side, so the scoop faces the long side and it reads as a trough. A real bin is long from front to back. My fault.
+- **The storage bin** is 55 meshes; fine to look at, but heavy to draw. Its lean barely shows.
+- **The bread tray's builder** saw paler squares through the floor holes in the top picture; they are the ground and the shadow showing through, as they should.
+
+### The hamper's and parts bin's second takes (2026-12-09, at the owner's go-ahead)
+
+The notes, which the owner agreed to: the hamper woven all over, no stakes or bands, the weave as strands not tiles, on one texture; the parts bin long from front to back, its grime as dust, not spots. The briefs (`briefs/hamper-take-2.md`, `briefs/parts-bin-take-2.md`) added the real facts, and the parts bin's brief said which way the 280 mm runs.
+
+| Take | Triangles | Meshes | Materials | Size (mm, box) |
+|---|---|---|---|---|
+| hamper take 2 | 934 | 2 | 1 | 517 x 627 x 453 (the lid askew and strands; the body 416 x 316 at the rim) |
+| parts bin take 2 | 138 | 1 | 1 | 150 x 130 x 280 |
+
+The hamper now reads as wicker: one lofted shell with soft corners, a rolled rim and foot, and a weave of long strands over three and under one, lit on top and dark in the gaps. One texture. The parts bin is long from front to back, its scoop at the front, dust settled in the bottom and corners. About 167,000 tokens for both.
+
+**The owner's look (2026-12-09):** accepted, the hamper and the parts bin as their second takes and the five-gallon bucket as its second take; the first takes are under Duplicates. All twelve are picked (picks.json). Drums next.

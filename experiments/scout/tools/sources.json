@@ -164,5 +164,19 @@
   "poly mailer":           { "class": "small" },
   "moulded pulp insert":   { "class": "small" },
   "tape gun":              { "class": "small" },
-  "tape gun take 2":       { "class": "small" }
+  "tape gun take 2":       { "class": "small" },
+  "milk crate":            { "class": "medium" },
+  "bottle crate":          { "class": "medium" },
+  "wood crate":            { "class": "medium" },
+  "produce crate":         { "class": "medium" },
+  "plastic tote":          { "class": "medium" },
+  "storage bin":           { "class": "medium" },
+  "five-gallon bucket take 2": { "class": "medium" },
+  "metal pail":            { "class": "small" },
+  "bread tray":            { "class": "medium" },
+  "wicker basket":         { "class": "medium" },
+  "hamper":                { "class": "medium" },
+  "parts bin":             { "class": "small" },
+  "hamper take 2":         { "class": "medium" },
+  "parts bin take 2":      { "class": "small" }
 }

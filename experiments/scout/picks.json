@@ -1,5 +1,5 @@
 {
-  "about": "The owner's picks: the scout model each object of the library's Litter (2026-12-07), Food, Tableware, Drinks and Products (2026-12-08) and Small appliances, Cleaners and Shipping (2026-12-09) categories shows in the browser, by the object's name in library/docs/objects.md. Takes the owner hasn't commented on are the latest. The poly mailer, moulded pulp insert and tape gun aren't in the library's list yet; their picks wait for it.",
+  "about": "The owner's picks: the scout model each object of the library's Litter (2026-12-07), Food, Tableware, Drinks and Products (2026-12-08) and Small appliances, Cleaners, Shipping and Crates (2026-12-09) categories shows in the browser, by the object's name in library/docs/objects.md. Takes the owner hasn't commented on are the latest. The poly mailer, moulded pulp insert and tape gun aren't in the library's list yet; their picks wait for it.",
   "picks": {
     "can pull-tab": "can pull-tab",
     "gum wad": "gum wad take 4",
@@ -118,6 +118,18 @@
     "cardboard sheet": "cardboard sheet",
     "poly mailer": "poly mailer",
     "moulded pulp insert": "moulded pulp insert",
-    "tape gun": "tape gun take 2"
+    "tape gun": "tape gun take 2",
+    "milk crate": "milk crate",
+    "bottle crate": "bottle crate",
+    "wood crate": "wood crate",
+    "produce crate": "produce crate",
+    "plastic tote": "plastic tote",
+    "storage bin": "storage bin",
+    "five-gallon bucket": "five-gallon bucket take 2",
+    "metal pail": "metal pail",
+    "bread tray": "bread tray",
+    "wicker basket": "wicker basket",
+    "hamper": "hamper take 2",
+    "parts bin": "parts bin take 2"
   }
 }

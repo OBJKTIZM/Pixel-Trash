@@ -1,0 +1,9 @@
+A tall grey wicker hamper, second take: walls are one lofted shell with rounded corners (no stakes or bands), widening from 380 x 280 at the foot to 416 x 316 at the top, with a thick rolled rim, a rolled foot band, and a woven lid with its own rolled rim and a rope loop, knocked askew (turned, one side riding up on the rim). One 1024 px canvas holds everything: the weave is painted as continuous horizontal strands passing over three upright stakes and under one, lit on top and dark in the gaps, with a darker inner layer, the lid weave, a twisted rope strip and a dark floor. A ragged hole is worn low on the front, see-through in both layers (alphaTest), with snapped strand ends, and a few broken strands stick out of the rim, lid and hole. 934 triangles, one material, one 1024 px texture. Printed size 517 x 627 x 453 mm against 450 x 350 x 600: height is right, width and depth read larger because of the askew lid and the sticking-out strands (the body alone is about 416 x 316).
+
+I would change: make the weave a little less regular (two strand widths, some strands lifted), add a rim split, and show the wall's thickness at the hole.
+
+- Silhouette: a tall box widening to the top, soft rounded corners, a thick rolled rim, a flat woven lid sitting crooked with a loop on it.
+- Must show: the crooked lid and its loop; the rolled rim; the worn dark hole low on the front.
+- Damage and variants: lid knocked askew, ragged hole low on the front, broken strands at the rim and hole, grime toward the bottom. Would add a split rim and a lid-less one.
+- Hard parts: painting a weave that reads as strands and not tiles (long over-three strands with a twill step fixed it); keeping the corners soft at 16 points per ring; keeping the box near 450 wide with a tilted lid and sticking-out strands.
+- Change: two-width weave with lifted strands, bowed walls, a rim split, a second hole-edge layer of bent strands, a lid that rests on one edge with a visible gap.

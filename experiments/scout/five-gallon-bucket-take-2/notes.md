@@ -1,0 +1,9 @@
+I made a faded-white (gone yellow) five-gallon bucket with its lid on: a tapered drum with a stepped foot, two stacking rings and a deep flared rim, each built as one lathed profile. The lid is a second profile that overlaps the rim, with a raised centre panel and a channel. Six tear tabs sit round the lid edge, one snapped to a stub. Two lugs on the sides hold a thin wire handle lying down along the front. The texture (one 1024 canvas) has a faded invented print (NORDVALE), grime in the ring grooves and under the rim, scuffs, a dirty foot, and a dried grey paint run with drips down the right side, with spatter on the lid. 1,008 triangles, 370 mm tall; the box is 324 x 332 mm because of the tabs, lugs and the handle, and the lid itself is about 305 mm across.
+
+With more time I would add the handle's plastic grip, thicken the stacking rings and the foot so they show more at distance, add a small crack at the rim, and give the lid an underside and the body an inside so the lid could come off.
+
+- Silhouette: a tapered drum, a bit wider at the top, with a flat lid that overhangs a ribbed deep rim, and a thin wire arc against the side.
+- Must show: the lid's overhanging skirt with tear tabs (one missing), the stacking rings under it, and the lug-and-wire handle on the side; the grey paint run reads from across the room.
+- Damage and variants: tab snapped off, handle down, dried grey paint run and spatter, yellowed white plastic with grime and scuffs. Would also give: other bucket colours (faded red, blue, black), a cracked rim, a dented side, a bucket with the lid off or a pour-spout lid.
+- Hard parts: keeping the rings and the foot as real outline steps with only 14 sides and about a thousand triangles; hard edges between profile steps while staying smooth around; the paint drips lining up on the lathe's UVs.
+- Change: a handle grip, a rim crack, bolder rings, and a real inside with a separate lid.

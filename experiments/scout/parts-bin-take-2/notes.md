@@ -1,0 +1,7 @@
+I made the parts bin the right way round: 150 wide x 130 tall x 280 mm deep from front to back (shoot.mjs prints 150 x 130 x 280), 138 triangles, one 512 px texture, one material. The two long sides slope down from the tall back to a low front; one ribbon runs along the floor and up the front into the scoop lip, which carries the empty label holder and a painted crack. A hanging hook sits on top of the back. The inside has its own darker skin, now with soft grey-brown dust and grit settled along the bottom and in the corners instead of brown spots. With more time I would cut the crack as a real notch in the lip, add stacking ribs and a thicker rim, and soften the streaky grit on the floor.
+
+- Silhouette: a tall back sloping down along both sides to a low front that sweeps out into a scoop lip, long from front to back, with a hook on top of the back.
+- Must show: the scoop lip with the empty label holder and the crack, the hook on the back, the grimy inside.
+- Damage and variants: cracked front lip, empty label holder, dust and grit in the bottom and corners. Other variants: other dull colours, a card in the holder, a divider, a chipped corner.
+- Hard parts: keeping the sloped sides, floor and scoop one clean shape in about 140 triangles; the crack is still only paint, and the hook is a simple plate with a tab.
+- Change: model the crack as a notch, add stacking ribs and a thicker rolled rim, give the hook an arch, and make the floor grit less streaky.

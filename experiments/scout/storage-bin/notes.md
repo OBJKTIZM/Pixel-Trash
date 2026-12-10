@@ -1,0 +1,9 @@
+A three-drawer plastic storage unit in cloudy white plastic yellowed with age, built to 380 x 300 x 610 mm for the frame. The frame is a shell of sides, back, base, top and two dividers, with stacking lugs on top. Each drawer is an open box with a panel front, a finger-pull hole cut through it with a dark cup behind, and a label card. The middle drawer is pulled half out (140 mm) and slightly crooked, its front cracked down both sides of the pull with the right part sprung out of line. The front-left castor is gone, leaving a stub, and the unit rocks about 5 degrees on the diagonal of the other two. 804 triangles, one 1024 texture, size printed 414 x 632 x 474 mm (the box grows with the drawer out and the lean).
+
+With more time: round the frame's corners and drawer lips, give the castors more shape, and add a second damage variant (a missing drawer, a snapped runner).
+
+- Silhouette: a tall narrow box of three stacked drawer fronts under a flat top with four small lugs, one drawer sticking out and the whole unit tilted.
+- Must show: the finger-pull hole and label card on each front; the half-open drawer with its dark grimy inside; the crack through the middle front; the missing castor and the lean.
+- Damage and variants: cracked middle front, half-open and crooked drawer, yellowed and grimy plastic, scuffed edges, a stub where the castor broke. Other variants: clear-front drawers, a different colour (faded blue or green), a drawer missing or tipped out, all four castors present.
+- Hard parts: the finger pull as a real hole, built from four panel pieces so it reads in the outline; keeping the crack believable (a split front piece offset and painted); the lean at the right angle with small castors; fitting three drawers, frame and castors in about 800 triangles.
+- Change: bevel the frame and drawer edges, put real ribs and vent slots on the sides, model the drawer runners, and make the castors larger and more detailed.

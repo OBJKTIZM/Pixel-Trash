@@ -4609,5 +4609,431 @@
       264
     ],
     "errors": []
+  },
+  "hamper": {
+    "level": "bare",
+    "object": "hamper",
+    "from": "hamper/model.js",
+    "class": "medium",
+    "triangles": 460,
+    "meshes": 30,
+    "draws": 31,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      },
+      {
+        "slot": "map",
+        "size": [
+          256,
+          256
+        ]
+      },
+      {
+        "slot": "map",
+        "size": [
+          128,
+          128
+        ]
+      },
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      480,
+      613,
+      401
+    ],
+    "errors": []
+  },
+  "metal pail": {
+    "level": "bare",
+    "object": "metal pail",
+    "from": "metal-pail/model.js",
+    "class": "small",
+    "triangles": 268,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      314,
+      250,
+      310
+    ],
+    "errors": []
+  },
+  "wicker basket": {
+    "level": "bare",
+    "object": "wicker basket",
+    "from": "wicker-basket/model.js",
+    "class": "medium",
+    "triangles": 1368,
+    "meshes": 15,
+    "draws": 15,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      353,
+      350,
+      351
+    ],
+    "errors": []
+  },
+  "milk crate": {
+    "level": "bare",
+    "object": "milk crate",
+    "from": "milk-crate/model.js",
+    "class": "medium",
+    "triangles": 394,
+    "meshes": 7,
+    "draws": 7,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      344,
+      285,
+      343
+    ],
+    "errors": []
+  },
+  "parts bin": {
+    "level": "bare",
+    "object": "parts bin",
+    "from": "parts-bin/model.js",
+    "class": "small",
+    "triangles": 138,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      280,
+      130,
+      154
+    ],
+    "errors": []
+  },
+  "five-gallon bucket take 2": {
+    "level": "bare",
+    "object": "five-gallon bucket take 2",
+    "from": "five-gallon-bucket-take-2/model.js",
+    "class": "medium",
+    "triangles": 1008,
+    "meshes": 11,
+    "draws": 11,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      324,
+      370,
+      332
+    ],
+    "errors": []
+  },
+  "wood crate": {
+    "level": "bare",
+    "object": "wood crate",
+    "from": "wood-crate/model.js",
+    "class": "medium",
+    "triangles": 472,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      665,
+      526,
+      485
+    ],
+    "errors": []
+  },
+  "produce crate": {
+    "level": "bare",
+    "object": "produce crate",
+    "from": "produce-crate/model.js",
+    "class": "medium",
+    "triangles": 551,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      502,
+      253,
+      369
+    ],
+    "errors": []
+  },
+  "bottle crate": {
+    "level": "bare",
+    "object": "bottle crate",
+    "from": "bottle-crate/model.js",
+    "class": "medium",
+    "triangles": 532,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      400,
+      290,
+      300
+    ],
+    "errors": []
+  },
+  "storage bin": {
+    "level": "bare",
+    "object": "storage bin",
+    "from": "storage-bin/model.js",
+    "class": "medium",
+    "triangles": 804,
+    "meshes": 55,
+    "draws": 55,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      414,
+      632,
+      474
+    ],
+    "errors": []
+  },
+  "plastic tote": {
+    "level": "bare",
+    "object": "plastic tote",
+    "from": "plastic-tote/model.js",
+    "class": "medium",
+    "triangles": 788,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      705,
+      380,
+      461
+    ],
+    "errors": []
+  },
+  "bread tray": {
+    "level": "bare",
+    "object": "bread tray",
+    "from": "bread-tray/model.js",
+    "class": "medium",
+    "triangles": 504,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      650,
+      150,
+      560
+    ],
+    "errors": []
+  },
+  "parts bin take 2": {
+    "level": "bare",
+    "object": "parts bin take 2",
+    "from": "parts-bin-take-2/model.js",
+    "class": "small",
+    "triangles": 138,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      150,
+      130,
+      280
+    ],
+    "errors": []
+  },
+  "hamper take 2": {
+    "level": "bare",
+    "object": "hamper take 2",
+    "from": "hamper-take-2/model.js",
+    "class": "medium",
+    "triangles": 934,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      517,
+      627,
+      453
+    ],
+    "errors": []
   }
 }
