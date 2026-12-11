@@ -1596,14 +1596,69 @@
       "from": "c964f75bafd9",
       "small": true
     },
+    "dumpster": {
+      "file": "dumpster.webp",
+      "from": "8c518b7d8eaf",
+      "small": true
+    },
     "metal_trash_can": {
       "file": "metal-trash-can.webp",
+      "from": "1af78c801aea",
+      "small": true
+    },
+    "metal_trash_can_imported": {
+      "file": "metal-trash-can-imported.webp",
       "from": "b0357d98cf0a",
       "small": true
     },
-    "metal_trash_can_scout": {
-      "file": "metal-trash-can-scout.webp",
-      "from": "a7efaf6cfcc4",
+    "plastic_trash_can": {
+      "file": "plastic-trash-can.webp",
+      "from": "948c6271c47b",
+      "small": true
+    },
+    "wheeled_trash_bin": {
+      "file": "wheeled-trash-bin.webp",
+      "from": "e2d723bef7e6",
+      "small": true
+    },
+    "recycling_bin": {
+      "file": "recycling-bin.webp",
+      "from": "07f6d6c1e496",
+      "small": true
+    },
+    "wastebasket": {
+      "file": "wastebasket.webp",
+      "from": "cbf1d0b03c9e",
+      "small": true
+    },
+    "step_trash_can": {
+      "file": "step-trash-can.webp",
+      "from": "a248e2b28c3b",
+      "small": true
+    },
+    "street_litter_bin": {
+      "file": "street-litter-bin.webp",
+      "from": "d200a7e100aa",
+      "small": true
+    },
+    "skip_bin": {
+      "file": "skip-bin.webp",
+      "from": "c975842e20be",
+      "small": true
+    },
+    "trash_can_lid": {
+      "file": "trash-can-lid.webp",
+      "from": "a002c9b91d68",
+      "small": true
+    },
+    "compost_bin": {
+      "file": "compost-bin.webp",
+      "from": "b240beeb4888",
+      "small": true
+    },
+    "ash_can": {
+      "file": "ash-can.webp",
+      "from": "45524846946a",
       "small": true
     },
     "license_plate": {
@@ -1734,6 +1789,11 @@
     "five_gallon_bucket_scout": {
       "file": "five-gallon-bucket-scout.webp",
       "from": "96db866a6259",
+      "small": true
+    },
+    "metal_trash_can_scout": {
+      "file": "metal-trash-can-scout.webp",
+      "from": "a7efaf6cfcc4",
       "small": true
     },
     "toaster_scout": {
