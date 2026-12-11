@@ -1127,3 +1127,91 @@ All fourteen were built at once by fresh Sonnet sessions on high, each in 2 to 9
 ### Picked (2026-12-10)
 
 The owner: "Pick all, commit". The twelve library objects are in `picks.json`. The produce bag's pick is take 2, its crinkles in the mesh, for its better outline; take 1 stays built beside it. The plastic shopping bag keeps its spec model, and the snagged plastic shopping bag isn't in the library's list, so its pick waits, as the poly mailer's does. In the browser's Bags & wraps all twelve show as their objects, the pack's foil tray beside ours. The browser's saved thumbnails were made for the fifteen new models.
+
+## Eighteenth batch: trash cans, with shape notes and the wear bar (twelve, 2026-12-10 at the owner's ask)
+
+**The owner's answers (2026-12-10):** "Yes, as suggested" for all seven questions below. The suggestions stand as written, and the sheet already follows them. No additions.
+
+The library's Trash cans (`library/docs/objects.md`, Containers), all twelve, finishing Containers after Crates and Drums. None has a spec or a pick. The metal trash can has two models already, neither picked: spec-weight's bare one and scout's from the first batch, both from before shape notes and the wear bar. It is built again here as "metal trash can take 2", fresh, as the five-gallon bucket was.
+
+Built as Drums was: the whole sheet, a shape note per object, the standard answers and the wear bar, plus what Bags & wraps taught where it fits (cutouts for perforations, thin film for liners, report where the triangles went). The prompt is unchanged. Sizes are rough real ones. Medium objects are judged at 2 m, large at 3 m.
+
+### The owner's questions
+
+1. **The metal trash can.** Suggested: build it again as take 2, so it matches the set. Its old takes stay as they are.
+2. **Lids.** Suggested: a loose lid is off and is its own object: the trash can lid is the metal can's, dented and lying upside down. The plastic trash can's lid is gone. A hinged lid (the wheeled bin, the dumpster, the step can, the compost bin's hatch) is part of the model, but its own mesh named "lid", with its origin on the hinge line, so the game can swing it. As found, each is part open.
+3. **Which ash can.** One name, two things. Suggested: a smokers' ash urn, the tall steel cylinder with a sand-filled bowl on top that stands by a building's door. Other choice: the old galvanised can for coal ashes, which would nearly double the metal trash can.
+4. **Full or empty.** Suggested: empty, with dark grime, stains and a little loose dirt inside; the game can fill them. A torn liner bag still hangs over the rim of the wastebasket, the step can and the street litter bin, as thin film.
+5. **Triangles.** The bags met targets well under their range. Hard round things need their sides, but the outline is where they go. Suggested: the lower half of each class (medium 300 to 800, large 500 to 1,500), rims, lids and handles first, and each builder says where the triangles went.
+6. **How old.** Suggested: years outdoors, the wear bar as Drums had it. Painted steel chipped and rusting from every seam and foot; galvanised steel dull and mottled with white rust; plastic sun-chalked and faded, cracked at its handles and lid. Each one's own colour stays readable.
+7. **Additions, built in scout only.** Suggested: none. Choices: a dog waste bin on a post, a bear-proof bin, a glass recycling bell, a hospital waste bin.
+
+### The sheet
+
+| Object | Class | Triangles | Texture | Build to | As found | Shape note |
+|---|---|---|---|---|---|---|
+| dumpster | large | 500 to 1,500 | 2048 | A front-load bin, 1,830 wide, 1,300 deep, 1,500 tall at the back, sloping to 1,100 at the front | Painted dark green, chipped and rusted through at the foot and seams, graffiti faded on the front, one plastic lid flipped back and cracked, the other gone, the fork pockets bent | A steel box with a sloping front, flat sides with a rolled top rail; the fork pockets are hollow channels down each side; the lids are their own meshes hinged at the back rail |
+| metal trash can take 2 | medium | 300 to 800 | 1024 | A galvanised can, 500 across the top, 450 at the foot, 650 tall, no lid | Dull grey mottled with white rust, brown rust at the foot ring and seams, dented in on one side, one side handle bent | A tapered drum with two or three raised corrugation rings round it and a rolled rim; the foot a pressed ring; the handles two bent bails riveted on |
+| plastic trash can | medium | 300 to 800 | 1024 | A round can, 560 across, 690 tall, no lid | Grey, sun-chalked on top, cracked at one handle, scuffed and stained low, its venting channels choked with dirt | A tapered round body with four vertical ribs down the sides and two moulded handles near the rim; the rim a thick lip |
+| wheeled trash bin | medium | 300 to 800 | 1024 | A wheeled cart, 640 wide, 860 deep, 1,080 tall | Faded green body, the lid half open and its hinge cracked, one wheel gone so it leans, a painted house number flaking | A tall tapered box with a lip all round its top, a handle bar along the back over the axle, two wheels at the back; the lid its own mesh on the back hinge |
+| recycling bin | medium | 300 to 800 | 1024 | An open curbside tub, 580 long, 400 wide, 380 tall | Faded blue, a corner split, the moulded loop-of-arrows mark worn, rainwater dirt in the bottom | A tapered open tub with a thick rolled rim, hand grips moulded into the ends; the inside shows, darker and grimier |
+| wastebasket | medium | 300 to 800 | 1024 | A small office bin, 280 across the top, 230 at the foot, 330 tall | Black plastic faded grey, a crack down one side, a torn liner bag hanging over the rim | A tapered round bin with a plain rim; the liner one thin film draped over the rim and down into the bin, torn |
+| step trash can | medium | 300 to 800 | 1024 | A pedal bin, 300 across, 450 tall | Brushed steel gone dull and scratched, rust at the foot, the pedal bent, the lid stuck half open, a torn liner showing | A round can with a flat domed lid hinged at the back, a pedal at the front foot; the lid its own mesh |
+| street litter bin | medium | 300 to 800 | 1024 | A round steel bin, 600 across, 900 tall with its hood | Black paint chipped to rust, its base torn from the pavement so it tilts, the hood dented, a liner hanging out of the slot | A round perforated drum (the holes are cutouts) under a domed rain hood on short posts, the opening a slot between them; a base plate at the foot |
+| skip bin | large | 500 to 1,500 | 2048 | A builder's skip, 3,660 long at the top, 2,600 at the floor, 1,680 wide, 1,220 tall | Yellow paint chipped and rusted, dented everywhere, the chain lugs rusted, the hire firm's name faded off | An open steel box whose ends slope out from a short floor; heavy ribs down the sides and four lugs at the corners; the inside shows |
+| trash can lid | medium | 300 to 800 | 1024 | A galvanised lid, 520 across, 90 tall with its handle, lying upside down | Dented in, white rust and brown rust in the creases, the handle bent | A shallow dome with raised rings and a rolled edge; the handle a bent strap riveted to the top |
+| compost bin | medium | 300 to 800 | 1024 | A black plastic cone, 800 across at the foot, 600 at the top, 900 tall | Sun-faded grey-black, the lid gone, the access hatch at the foot hanging open, green algae low down | A tapered round body with vertical ribs, a rim at the top; the hatch its own small mesh on its hinge |
+| ash can | medium | 300 to 800 | 1024 | A smokers' urn, 300 across, 650 tall | Painted steel chipped to rust, the sand bowl full of grey sand and stubs, dented, rusted at the foot | A plain cylinder with a shallow bowl set in its top and a heavier foot ring; the stubs painted on the sand, a few real |
+
+### How they fit
+
+The drink can is 66 mm across and 122 mm tall, for scale. They are found together behind one row of shops and up its back alley, so they share a look: dull green, grey, blue and black plastics gone chalky; galvanised steel grey and mottled; painted steel chipped to rust; grime, stains and graffiti. No surface is clean.
+
+- **Huge.** The skip bin and the dumpster, by far the largest.
+- **Tall.** The wheeled trash bin and the compost bin, about a metre; the street litter bin just under.
+- **Cans.** The metal and plastic trash cans, about 0.65 m.
+- **Small.** The ash can, the step can, the recycling bin and the wastebasket.
+- **Flat.** The trash can lid, lying on its own.
+
+### Standard answers for this batch
+
+The Drums answers (age and wear in seven layers, each material ageing its own way, rust, damage in the mesh, the near-picture check, open containers' insides, round bodies), and:
+- **Lids:** as the owner's answer to question 2.
+- **Perforations:** cutouts, as the see-through grids; holes big enough to survive at a distance, as the mesh fruit bag showed.
+- **Liners:** one thin surface, both sides drawn, milky and mostly solid, torn.
+- **Where the triangles went:** each builder's scout sheet says it, as for Bags & wraps.
+
+### What the run showed (2026-12-10)
+
+All twelve were built at once by fresh Sonnet sessions on high, each in 6 to 13 minutes and about 107,000 to 176,000 tokens, from the briefs in `briefs/`. All are inside the lowered targets (medium 300 to 800, large 500 to 1,500). The lineup is `lineup.mjs cans ...` (`models/lineup-cans-*.png`).
+
+| Object | Triangles | Size (mm) | What the builder chose |
+|---|---|---|---|
+| dumpster | 1,310 | 1,848 x 2,853 x 1,561 | Dark green, fork pockets bent and crushed, rust-through holes at the foot as cutouts; the left lid its own mesh flipped up and cracked, the right gone. The box's height is the open lid |
+| metal trash can take 2 | 728 | 663 x 650 x 521 | Galvanised, three beads, a front dent pushing in the second bead, one bail bent, rust at rim and foot, white rust in the creases |
+| plastic trash can | 720 | 584 x 690 x 560 | Grey, four ribs, a front dent, the rim slumped, the left handle snapped, vents choked with dirt |
+| wheeled trash bin | 766 | 764 x 1,543 x 909 | Faded green, the lid its own mesh propped open on a snapped hinge lug, the right wheel gone so it leans, a flaking "42" |
+| recycling bin | 660 | 577 x 383 x 404 | Faded blue tub, a split corner, the far rim slumped, a worn loop-of-arrows mark |
+| wastebasket | 764 | 305 x 344 x 307 | Black faded to grey, cracked, the rim dropped, a torn milky liner over the rim |
+| step trash can | 738 | 336 x 696 x 422 | Dull steel, the lid its own mesh stuck half open, the pedal bent, a torn liner, rust at the foot |
+| street litter bin | 730 | 658 x 936 x 666 | Perforated drum (cutouts, a dark inner wall seen through them) under a sagging hood; leaning, its base torn up; a liner out of the slot |
+| skip bin | 1,168 | 3,744 x 1,231 x 1,677 | Yellow, raked ends, pressed ribs, two big dents and a crushed corner, four lugs |
+| trash can lid | 695 | 516 x 203 x 498 | Upside down, tipped on its rim and handle, two raised rings, a crushed stretch of rim |
+| compost bin | 658 | 785 x 905 x 1,068 | Black plastic cone, algae low, the hatch its own mesh hanging open, one crushed bite in the rim |
+| ash can | 775 | 300 x 643 x 300 | Green steel urn, a sand bowl with five real stubs, a waist dent, the rim crushed, "PUT IT OUT" chipped |
+
+**Checked against the bar before the owner's look.** Three first passes went back:
+- **Skip bin:** up close its chips were big flat shards spread evenly, so the yellow read as camouflage. Repainted with small chips where it was struck and rust grown from the rim, foot, ribs, lugs and dents, with many thin runs.
+- **Trash can lid:** it lay nearly flat and shallow and read as a pie plate. Deepened to 66 mm and tipped 20 degrees on its rim and handle. It reads better, but an upside-down lid is a dish by nature; a lid lying the right way up, dome and handle on top, would read more as a trash can lid.
+- **Compost bin:** its crushed rim formed two ears, a heart from above. Remade as one crushed bite in a round rim.
+
+**What the run showed.**
+- **The lower half of the range was enough.** Every can came in at 650 to 780 triangles, the two big bins at 1,168 and 1,310, with rims, lids, handles and dents where the triangles went.
+- **Lids on hinges worked.** The dumpster, wheeled bin, step can and compost bin each have a mesh named "lid" on its hinge line, posed part open. The open lid grows the measured box (the dumpster to 2.85 m tall); the bins themselves are built to size.
+- **Cutouts carried over from the bags.** The street bin's perforations and the dumpster's rust-through holes are alpha cutouts, with a dark inner wall seen through them.
+- **Liners still read stiff.** The wastebasket's, step can's and street bin's liners read as a collar or a sheet of paper more than as film. The bags' lesson (big folds in the mesh, crinkles in a normal map) wasn't in the brief; a liner needs a few real folds.
+- **Wear was right first time** but for the skip's chips. Rust grown from rims, feet and seams, galvanised grey with white rust, plastics chalky: each kept its own colour.
+
+### Picked (2026-12-10)
+
+The owner: "Pick all, commit". All twelve are in `picks.json`, the metal trash can's pick being take 2; the first scout take and the pack's imported can stay beside it. In the browser's Trash cans all twelve show as their objects. The browser's saved thumbnails were made for the twelve and the imported metal can.

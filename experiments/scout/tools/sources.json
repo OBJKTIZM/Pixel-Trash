@@ -250,5 +250,17 @@
   "six-pack ring":        { "class": "small" },
   "mesh fruit bag":       { "class": "small" },
   "vacuum storage bag":   { "class": "medium" },
-  "plastic wrap roll":    { "class": "small" }
+  "plastic wrap roll":    { "class": "small" },
+  "dumpster":             { "class": "large" },
+  "metal trash can take 2": { "class": "medium" },
+  "plastic trash can":    { "class": "medium" },
+  "wheeled trash bin":    { "class": "medium" },
+  "recycling bin":        { "class": "medium" },
+  "wastebasket":          { "class": "medium" },
+  "step trash can":       { "class": "medium" },
+  "street litter bin":    { "class": "medium" },
+  "skip bin":             { "class": "large" },
+  "trash can lid":        { "class": "medium" },
+  "compost bin":          { "class": "medium" },
+  "ash can":              { "class": "medium" }
 }

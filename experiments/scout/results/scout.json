@@ -7140,5 +7140,335 @@
       194
     ],
     "errors": []
+  },
+  "skip bin": {
+    "level": "bare",
+    "object": "skip bin",
+    "from": "skip-bin/model.js",
+    "class": "large",
+    "triangles": 1168,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          2048,
+          2048
+        ]
+      }
+    ],
+    "sizeMm": [
+      3744,
+      1231,
+      1677
+    ],
+    "errors": []
+  },
+  "plastic trash can": {
+    "level": "bare",
+    "object": "plastic trash can",
+    "from": "plastic-trash-can/model.js",
+    "class": "medium",
+    "triangles": 720,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      584,
+      690,
+      560
+    ],
+    "errors": []
+  },
+  "wastebasket": {
+    "level": "bare",
+    "object": "wastebasket",
+    "from": "wastebasket/model.js",
+    "class": "medium",
+    "triangles": 764,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      305,
+      344,
+      307
+    ],
+    "errors": []
+  },
+  "ash can": {
+    "level": "bare",
+    "object": "ash can",
+    "from": "ash-can/model.js",
+    "class": "medium",
+    "triangles": 775,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      300,
+      643,
+      300
+    ],
+    "errors": []
+  },
+  "step trash can": {
+    "level": "bare",
+    "object": "step trash can",
+    "from": "step-trash-can/model.js",
+    "class": "medium",
+    "triangles": 738,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      336,
+      696,
+      422
+    ],
+    "errors": []
+  },
+  "trash can lid": {
+    "level": "bare",
+    "object": "trash can lid",
+    "from": "trash-can-lid/model.js",
+    "class": "medium",
+    "triangles": 695,
+    "meshes": 7,
+    "draws": 7,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      516,
+      203,
+      498
+    ],
+    "errors": []
+  },
+  "recycling bin": {
+    "level": "bare",
+    "object": "recycling bin",
+    "from": "recycling-bin/model.js",
+    "class": "medium",
+    "triangles": 660,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      577,
+      383,
+      404
+    ],
+    "errors": []
+  },
+  "metal trash can take 2": {
+    "level": "bare",
+    "object": "metal trash can take 2",
+    "from": "metal-trash-can-take-2/model.js",
+    "class": "medium",
+    "triangles": 728,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      663,
+      650,
+      521
+    ],
+    "errors": []
+  },
+  "compost bin": {
+    "level": "bare",
+    "object": "compost bin",
+    "from": "compost-bin/model.js",
+    "class": "medium",
+    "triangles": 658,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      785,
+      905,
+      1068
+    ],
+    "errors": []
+  },
+  "wheeled trash bin": {
+    "level": "bare",
+    "object": "wheeled trash bin",
+    "from": "wheeled-trash-bin/model.js",
+    "class": "medium",
+    "triangles": 766,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      764,
+      1543,
+      909
+    ],
+    "errors": []
+  },
+  "street litter bin": {
+    "level": "bare",
+    "object": "street litter bin",
+    "from": "street-litter-bin/model.js",
+    "class": "medium",
+    "triangles": 730,
+    "meshes": 16,
+    "draws": 16,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      658,
+      936,
+      666
+    ],
+    "errors": []
+  },
+  "dumpster": {
+    "level": "bare",
+    "object": "dumpster",
+    "from": "dumpster/model.js",
+    "class": "large",
+    "triangles": 1310,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          2048,
+          2048
+        ]
+      }
+    ],
+    "sizeMm": [
+      1848,
+      2853,
+      1561
+    ],
+    "errors": []
   }
 }
