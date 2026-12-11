@@ -220,8 +220,10 @@ a {
   padding: 22px 12px 18px var(--edge);
 }
 
-/* Pointed at, clicked, or holding a query, the search shows a faint box behind its words: square, no outline, a little
-   fainter than a picture. It sweeps in from the left and back out a little quicker. The words never move. */
+/* Pointed at, clicked, or holding a query, the search shows a faint box behind its words: rounded like a tile
+   (12 px, the owner's ask 2026-12-11; square before), no outline, a little fainter than a picture. It sweeps in from
+   the left and back out a little quicker, uncovered rather than stretched so its corners keep their round. The
+   words never move. */
 .search::before {
   content: '';
   position: absolute;
@@ -230,18 +232,18 @@ a {
   bottom: 10px;
   left: calc(var(--edge) - 12px);
   right: 0;
+  border-radius: 12px;
   background: color-mix(in srgb, var(--soft) 60%, var(--bg));
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform .14s cubic-bezier(.4, 0, .6, 1);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path .14s cubic-bezier(.4, 0, .6, 1);
   pointer-events: none;
 }
 
 .search:hover::before,
 .search:focus-within::before,
 .searching .search::before {
-  transform: none;
-  transition: transform .2s var(--ease);
+  clip-path: inset(0);
+  transition: clip-path .2s var(--ease);
 }
 
 .search-input {
@@ -446,7 +448,7 @@ a {
   padding: 18px 12px 22px var(--edge);
 }
 
-/* The search's faint box, behind the words, sweeping in from the left */
+/* The search's faint box, behind the words, sweeping in from the left, rounded the same */
 .filter::before {
   content: '';
   position: absolute;
@@ -455,18 +457,18 @@ a {
   bottom: 14px;
   left: calc(var(--edge) - 12px);
   right: 0;
+  border-radius: 12px;
   background: color-mix(in srgb, var(--soft) 60%, var(--bg));
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform .14s cubic-bezier(.4, 0, .6, 1);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path .14s cubic-bezier(.4, 0, .6, 1);
   pointer-events: none;
 }
 
 .filter:hover::before,
 .filter-open .filter::before,
 .filter.on::before {
-  transform: none;
-  transition: transform .2s var(--ease);
+  clip-path: inset(0);
+  transition: clip-path .2s var(--ease);
 }
 
 .filter-word,
@@ -711,9 +713,16 @@ a {
   padding-right: var(--split);
 }
 
-/* With the peek open, the counts go: at the heading's right end they would sit against the peek's ✕ */
+/* With the peek open, the counts go: at the heading's right end they would sit against the peek's ✕. They fade
+   out quickly as the peek comes, and back in place once the tiles have settled after it goes (the owner,
+   2026-12-11): they never glide (js/gallery.js, reflowGallery), so none slides across the screen. */
+.category h2 small {
+  transition: opacity .3s ease .38s;   /* the delay is the tiles' glide, SLIDE in js/util.js */
+}
+
 .gallery:is(.under-peek, .beside-peek) .category h2 small {
-  display: none;
+  opacity: 0;
+  transition: opacity .12s ease;
 }
 
 /* At the top of the gallery, a category's heading sits on the search's line. It stays there while its

@@ -49,7 +49,7 @@ Two faint icons in the bottom left corner, lit on hover. Like the search, they g
 ### Search
 
 - The search sits small in the top left corner, over the list. It fades when the list wakes, and comes back when the list rests, when you point at its corner, or as you type.
-- Pointed at, the word *Search* lights to full white (black by day). Clicked, or holding a query, a faint square box sweeps in behind it from the left in a fifth of a second and back out a little quicker; the words never move. With a query, a small ✕ at the box's end clears it. On the full page the box ends where the small gallery's pictures end. Top-line text is 26 px.
+- Pointed at, the word *Search* lights to full white (black by day). Clicked, or holding a query, a faint box, rounded like a tile (12 px), sweeps in behind it from the left in a fifth of a second and back out a little quicker, uncovered rather than stretched so its corners stay round; the words never move. With a query, a small ✕ at the box's end clears it. On the full page the box ends where the small gallery's pictures end. Top-line text is 26 px.
 - The results are one grid, best match first, titled "Found" with the count on the right.
 - The left panel lists the matches by name, scrolls in step with the grid, fades out at its ends like the list, and brings a picture into view when you point at its name.
 - **"probe"** finds every object with a probe model. It is a search word, not a category, since a probe says how a model is made so far, not what the object is. An object has one when the server serves its probe (`probes/index.json`) or it has a saved thumbnail (`thumbs/index.json`, so a plain server knows them too). It joins other words: *probe can*.
@@ -58,7 +58,7 @@ Two faint icons in the bottom left corner, lit on hover. Like the search, they g
 
 `js/filters.js`.
 
-- **The word *Filter*** sits in the bottom left corner, set like *Search*, and gives way when the list wakes, unless filters are on.
+- **The word *Filter*** sits in the bottom left corner, set like *Search*, with the same rounded box, and gives way when the list wakes, unless filters are on.
 - **Pointing at it opens the panel**, which takes the column from under the search to above the word; the group words and category links step aside. It stays while the pointer is on the word or the panel, and goes a quarter second after it leaves both. A click or tap opens and shuts it too; Esc shuts it.
 - **Four lists**, each choice with how many objects it would show: *Has* (Spec, Model), *Size* (the size class), *Model from* (Scout, Imported, Probe, Bare prompt, Cup detail) and *Material*. No list of groups: the column already browses them. Choices in one list widen it; the lists narrow each other. A choice that would show nothing is faded.
 - **No scrolling.** The lists stand in two columns inside the left column's own width. Material, the long one, comes last and runs on into the second column, split so the two come out the same height; each column is as wide as its own longest choice. Each number sits just after its name, small and faint. Everything fits whole from a 1440 × 800 window up; a narrower window trims the longest names (Hard plastic, Woven plastic, ...) with an ellipsis, and a very short one scrolls the panel a little.
@@ -73,7 +73,7 @@ Two faint icons in the bottom left corner, lit on hover. Like the search, they g
 
 One object opens as a card in a panel on the right, running the full height, so you can compare it with the gallery.
 
-- **Opening and closing.** The gallery narrows as the panel slides in, its rows parting into fewer columns. A tile that changes column fades out and back in at its new place. The chosen tile stays at its height. Closing is the same in reverse.
+- **Opening and closing.** The gallery narrows as the panel slides in, its rows parting into fewer columns. A tile that changes column fades out and back in at its new place. The chosen tile stays at its height. Closing is the same in reverse. The categories' counts don't glide: they fade out as the panel comes, and back in at their place once the tiles have settled after it goes.
 - While the panel slides in, the picture shows the clicked tile's still; the 3D viewer starts once the panel has landed. A version, shape, paint or surface with no matching still shows an empty picture for that moment. The model shown before never shows there: when the viewer's canvas moves to another picture for another model, the old model is let go and the canvas wiped first (`js/viewer.js`, `show`). In the same picture the old model stays until the new one takes its place, so a slider or a new version swaps without an empty frame.
 - Another tile changes the name on the card. The open tile again, Esc, back or a click on the group word closes it.
 - **What it shows**, on one screen with no scrolling: a top row on the search's line with the name (a long one shrinks a little) and a plus at the far right, either opening the full page; and the picture, down to the peek's foot, the same as the full page's, with the same tools. The surface, sizes and view carry between the two.

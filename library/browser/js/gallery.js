@@ -306,7 +306,7 @@ export function reflowGallery(change, keep) {
   drawn = sections.filter(section => section.closest('.group-block'));
   drawn.forEach(section => section.classList.add('drawn'));
   clearTimeout(drawnTimer);
-  const parts = sections.flatMap(section => [...section.querySelectorAll('.tile, h2, h2 small')]).map(part => [part, part.getBoundingClientRect()]);
+  const parts = sections.flatMap(section => [...section.querySelectorAll('.tile, h2')]).map(part => [part, part.getBoundingClientRect()]);   // not the counts: they fade instead (app.css)
   const faded = new Map(glides.map(each => [each.effect.target, +getComputedStyle(each.effect.target).opacity]));
   glides.forEach(each => each.cancel());
   glides = [];
@@ -330,8 +330,7 @@ export function reflowGallery(change, keep) {
     if (inFrame(was) || inFrame(now)) moves.set(part, { x: was.left - now.left, y: was.top - now.top, wide: was.width / now.width, tall: was.height / now.height, width: now.width });
   }
   for (const [part, move] of moves) {
-    const heading = moves.get(part.parentElement);   // a count rides in its heading, which is moving too
-    const x = move.x - (heading?.x ?? 0), y = move.y - (heading?.y ?? 0);
+    const { x, y } = move;
     const isTile = part.matches('.tile');
     const resized = isTile && (Math.abs(move.wide - 1) > .001 || Math.abs(move.tall - 1) > .001);
     const opacity = faded.get(part) ?? 1;
