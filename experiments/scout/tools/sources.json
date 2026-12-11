@@ -262,5 +262,18 @@
   "skip bin":             { "class": "large" },
   "trash can lid":        { "class": "medium" },
   "compost bin":          { "class": "medium" },
-  "ash can":              { "class": "medium" }
+  "ash can":              { "class": "medium" },
+  "car tire":             { "class": "medium" },
+  "truck tire":           { "class": "medium" },
+  "tractor tire":         { "class": "large" },
+  "motorcycle tire":      { "class": "medium" },
+  "bicycle tire":         { "class": "medium" },
+  "steel rim":            { "class": "medium" },
+  "alloy rim":            { "class": "medium" },
+  "hubcap take 2":        { "class": "medium" },
+  "wheel with tire":      { "class": "medium" },
+  "trailer wheel":        { "class": "medium" },
+  "inner tube":           { "class": "medium" },
+  "tire chain":           { "class": "medium" },
+  "wheel chock":          { "class": "small" }
 }

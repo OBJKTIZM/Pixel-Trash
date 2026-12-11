@@ -1215,3 +1215,96 @@ All twelve were built at once by fresh Sonnet sessions on high, each in 6 to 13 
 ### Picked (2026-12-10)
 
 The owner: "Pick all, commit". All twelve are in `picks.json`, the metal trash can's pick being take 2; the first scout take and the pack's imported can stay beside it. In the browser's Trash cans all twelve show as their objects. The browser's saved thumbnails were made for the twelve and the imported metal can.
+
+## Nineteenth batch: wheels, with shape notes and the wear bar (thirteen, 2026-12-11 at the owner's go-ahead)
+
+The library's Wheels (`library/docs/objects.md`, Vehicles), all thirteen. The car tire has a spec and three models already: the spec's probe model (accurate, five variants and their ranges, but clean and flat black), spec-weight's bare one (worn, sagging, readable lettering, the owner's favourite look) and the pack's imported one. It is built here as "car tire", so the set matches; which car tire the library shows is the owner's choice. The hubcap's first take came before shape notes and the wear bar, so it is built again as "hubcap take 2".
+
+Built as Trash cans was: the whole sheet, a shape note per object, the standard answers and the wear bar, and lowered triangle targets. The prompt is unchanged. The set's answers carry what the three car tires taught: from the spec and its probe, 20 to 24 sides on a tire's ring, lying flat as a loose tire rests, sizes read from the tire's code, tread in the normal map, and the lettering's tops toward the tread; from the bare tire, wear that changes the shape (a slump, a bubble, a worn patch) and age layered on the rubber.
+
+The owner said "Yes, start it" to this setup; the choices below are the session's, open to change at the owner's look.
+
+- **How they lie.** A loose tire, rim or tube lies flat, its axle upright, as the spec's car tire does. The wheel with tire stands on its flat tire, to show the one thing only a wheel can: a deflated tire squashed on its rim.
+- **Which ones.** The truck tire is a semi's drive tire, the tractor tire a rear one with chevron lugs, the motorcycle tire a street rear with a round crown, the bicycle tire a mountain bike's with tan sidewalls, the trailer wheel a small utility trailer's, the inner tube a car's, the tire chain a car's snow chain, the wheel chock a rubber one.
+- **Triangles.** Medium 300 to 800, large 500 to 1,500, as Trash cans, but the two wheels and the alloy rim 400 to 1,000, being two parts or spokes. Each builder says where the triangles went.
+
+### The sheet
+
+| Object | Class | Triangles | Texture | Build to | As found | Shape note |
+|---|---|---|---|---|---|---|
+| car tire | medium | 300 to 800 | 1024 | A passenger tire, 205/55R16: 632 across, 205 tall lying flat, the hole 406 | Lying flat, dusty and sun-chalked, the sidewalls crazed with fine cracks, the tread worn bald on one side, a bubble bulging from the upper sidewall, a cut showing the cords | One spun ring: the tread band with rounded shoulders, sidewalls that bulge out then curl in to the beads at the hole; the tread pattern in the normal map |
+| truck tire | medium | 300 to 800 | 1024 | A semi's drive tire, 295/75R22.5: 1,014 across, 298 tall lying flat, the hole 572 | Lying flat, a retread cap half peeled off and curling away from the casing, deep blocky drive tread worn low, cracked, mud packed in the grooves | A tall square-shouldered ring, the sidewalls nearly straight; the shoulder blocks step the outline; the peeled cap its own thick strip lifting off the tread |
+| tractor tire | large | 500 to 1,500 | 2048 | A rear tractor tire, 18.4-38: 1,750 across, 470 tall lying flat, the hole 965 | Lying flat, sun-cracked deep, the lugs worn round at their tips, dried dirt and grass packed between them, one sidewall split showing the cords | A round-crowned ring carrying big chevron lugs that stand 40 mm proud, angled in a V, each wrapping onto the shoulder; the lugs are mesh, they make the outline |
+| motorcycle tire | medium | 300 to 800 | 1024 | A street rear, 130/90-16: 640 across, 130 tall lying flat, the hole 406 | Lying flat, the crown worn flat down the middle, the sidewalls cracked and faded, grit in the grooves | A narrow ring whose tread is a round crown, almost a half circle in section, running down into short sidewalls; slanted grooves in the normal map |
+| bicycle tire | medium | 300 to 800 | 1024 | A mountain bike tire, 26 by 2.1: 667 across, 54 tall lying flat, the hole 550 | Lying flat but kinked: off its rim it has gone out of round, one side folded into a wave; tan sidewalls stained grey, the knobs worn off on top | A thin round-section ring, a tube more than a tire, with small knobs; floppy, so the ring wanders up and down |
+| steel rim | medium | 300 to 800 | 1024 | A 15 by 6 inch steel wheel: 415 across the flanges, 180 tall lying flat | Lying flat, face up, black paint chipped and blistered, rust heavy on the bead seats and round the lug holes, one flange bent | A pressed steel barrel with a flange each end, a dished centre disc welded inside, five lug holes round a centre bore and round vent holes between; the holes go through |
+| alloy rim | medium | 400 to 1,000 | 1024 | A 17 by 7 inch five-spoke alloy wheel: 470 across the flanges, 205 tall lying flat | Lying face up, the clear coat peeling into milky patches, white powdery corrosion, curb rash along the flange, brake dust baked brown-black at the centre, one spoke cracked | A cast barrel whose front flange flows into five spokes that run down into the hub; the spokes are mesh, the gaps open |
+| hubcap take 2 | medium | 300 to 800 | 1024 | A 15 inch pressed steel wheel cover: 388 across, 80 tall, lying face up | Its chrome gone dull and hazed, rust at the rim and in the vents, dented, the rim bent up where it was struck, the retaining clips rusted | A shallow spun dish, its rim rolled, a raised ring, vents between ribs, a dome at the centre |
+| wheel with tire | medium | 400 to 1,000 | 1024 | A car wheel, a 195/65R15 tire on the 15 inch steel rim: 634 across, 195 wide, standing on its tread | Standing up, the tire flat: squashed 40 mm at the bottom, its sidewalls bulging out there; the rim rusty black, the tire cracked and dusty | The tire and rim as one wheel: the tire's beads seat on the rim's flanges; the flat spot is the tire's ring pushed up from the ground, the rim untouched |
+| trailer wheel | medium | 400 to 1,000 | 1024 | A utility trailer wheel, 4.80-12 on a 12 inch rim: 525 across, 122 tall lying flat | Lying flat, the tire dry-rotted, cracks all over its sidewalls, its plain rib tread barely used; the rim painted white, flaking to rust | A small fat bias tire on a small pressed rim with four lug holes; the rim's centre sits proud of the tire's face |
+| inner tube | medium | 300 to 800 | 1024 | A car's inner tube, for a 15 inch tire: about 620 across, 90 tall half flat | Half flat and slumped, wrinkled where it sags, two red patches glued on, a valve stem sticking up from the inside of the ring | A soft torus gone limp: its section a flattened oval, lower on one side; the valve stem a short rubber stalk |
+| tire chain | medium | 300 to 800 | 1024 | A car's snow chain, heaped on the ground: about 650 by 500, 80 tall | Rusted solid, lying in a loose tangle, the two side chains looping round, the cross chains between them, a hook at one end | A ladder of chain: two side chains with cross chains between them, laid in loose loops and overlapping; the links are cutouts on thin strips, the strips follow the loops |
+| wheel chock | small | 100 to 300 | 512 | A rubber wheel chock, 250 long, 150 wide, 130 tall | Black rubber gone grey, a chewed corner, its yellow stripe worn, a frayed rope tied through its eyelet | A wedge whose sloped face is curved to fit a tire, ribbed underneath, a cast eyelet at the tall end |
+
+### How they fit
+
+The drink can is 66 mm across and 122 mm tall, for scale. They are found together in the yard of a dead tire shop: tires heaped by the fence, rims stacked by the wall, everything years out in sun and rain. They share a look: rubber black to charcoal, chalky where the sun hit, dust caught in every groove; steel painted black or white, chipped and rusting from every edge; alloy grey gone milky and white with corrosion. No surface is clean, and nothing is a flat grey.
+
+- **What fits what.** The car tire's hole (406) is a 16 inch rim's. The steel rim, the hubcap and the wheel with tire are 15 inch and fit each other: the hubcap covers that rim's face. The alloy rim is 17 inch. The inner tube fits a 15 inch tire. The tire chain fits a car tire.
+- **Huge.** The tractor tire, 1.75 m across, by far the largest.
+- **Big.** The truck tire, a metre across.
+- **Car size.** The car, motorcycle and bicycle tires, the wheel with tire and the inner tube, about 0.6 to 0.67 m.
+- **Small.** The rims, the hubcap, the trailer wheel and the tire chain, 0.4 to 0.65 m.
+- **Tiny.** The wheel chock.
+
+### Standard answers for this batch
+
+The Trash cans answers (age and wear in seven layers, each material ageing its own way, rust, damage in the mesh, the near-picture check, not a grey wash, cutouts), and from the three car tires:
+- **Rings and sides.** A tire, rim or tube is one round ring that is most of its outline. 20 to 24 sides: at 16 the corners show at 2 m, above all on the hole's rim. Spend the rest on rings across the section (shoulders, bulges, beads, flanges).
+- **Tread.** The tread pattern goes in a normal map from the same canvas, unless the lugs stand proud enough to change the outline (the tractor's, the truck's shoulder blocks).
+- **Lettering.** Moulded, raised about 1 mm, the rubber's own colour: it reads by light and by dust caught at its edges, not by paint. The letters' tops face the tread. Lying flat, the brand sits on the upper sidewall at the back, so it reads upright from the front. Check it isn't upside down or mirrored. Brands are invented.
+- **Rubber ages its own way.** Dull, with a grey-brown chalky bloom where the sun hits; fine crazing cracks running round the sidewall; cracks in the bottom of the grooves; dust in every groove and on the top face; mud low down; bald patches worn smoother; cords showing where it is cut or worn through. Rubber stays nearly black: the wear is marks on it, not a grey wash.
+- **Wheels.** Painted steel chips and rusts, heaviest on the bead seats, round the lug holes and on the flanges. Alloy doesn't rust: its clear coat peels into milky patches, it grows white powdery corrosion, the flange is scraped bright by kerbs, and brake dust bakes brown-black round the centre.
+- **Wear that changes the shape.** At least one: a slump, a bulge, a peel, a kink, a bent flange, a chewed corner.
+
+### What the run showed (2026-12-11)
+
+All thirteen were built at once by fresh Sonnet sessions on high, each in 6 to 17 minutes and about 100,000 to 160,000 tokens (the truck tire about 260,000 with its rework), from the briefs in `briefs/`. All are inside their targets. The lineup is `lineup.mjs wheels ...` (`models/lineup-wheels-*.png`).
+
+| Object | Triangles | Size (mm) | What the builder chose |
+|---|---|---|---|
+| car tire | 720 | 632 x 224 x 632 | Charcoal, a bubble on the upper sidewall, a cut with cords, the upper shoulder worn bald, bold moulded brand; the hole open |
+| truck tire | 712 | 1,191 x 493 x 1,010 | Drive tread with shoulder teeth in the mesh, half the retread cap peeled up and out; the peel grows the box |
+| tractor tire | 1,228 | 1,735 x 470 x 1,724 | 44 chevron lugs in the mesh, earth and straw packed between, the crown crushed, the sidewall split |
+| motorcycle tire | 768 | 640 x 136 x 640 | Round crown worn flat down the middle, a crushed spot and a blister, slanted grooves in the normal map |
+| bicycle tire | 760 | 667 x 64 x 665 | Amber gum walls, black knobby band, an open U section, out of round with one crease |
+| steel rim | 702 | 415 x 180 x 415 | Black paint, rust on the lips and round the holes, real lug holes and vents, one flange crushed |
+| alloy rim | 914 | 470 x 205 x 470 | Five spokes with open gaps, peeling clear coat, curb rash, one spoke cracked |
+| hubcap take 2 | 684 | 390 x 81 x 384 | Dull hazed steel, five small teardrop vents (cutouts), the rim bent up, rusted clips |
+| wheel with tire | 960 | 632 x 594 x 228 | Standing on its flat, the tire squashed 40 mm; rusty black rim, vents and lug holes as cutouts |
+| trailer wheel | 876 | 521 x 122 x 529 | Dry-rotted bias tire on a white rim flaking to rust, four lug holes through |
+| inner tube | 696 | 640 x 90 x 623 | Half collapsed to a flat double layer with creases, two red patches, a brass-tipped valve |
+| tire chain | 426 | 673 x 89 x 535 | A rusted ladder chain in loose loops, links as cutouts on strips, a snapped rung, the hook bent open |
+| wheel chock | 253 | 155 x 131 x 249 | Rubber wedge with grip ridges, a worn yellow stripe, a chewed corner, a rope through the eyelet |
+
+**Checked against the bar before the owner's look.** Eight first passes went back, more than any batch before:
+- **Hubcap:** its vents filled the dish, so it read as a steering wheel. Made five small teardrops in a solid dish.
+- **Bicycle tire:** pale cream walls with streaks read as a wooden bangle. Made amber gum rubber, the black tread wrapping over the shoulders, an open U section and a sharper crease.
+- **Steel rim:** rust speckle all over hid the black paint, and thick flanges made a spool. Paint kept, rust grown from the lips and holes, flanges thinned.
+- **Inner tube:** a full donut covered in pale lines like hair. Half of it collapsed flat, the surface made smooth satin butyl.
+- **Car tire:** its liner closed the hole into a bowl, and pale grooves and long cracks read as wood. The hole opened, the rubber moved to charcoal, the cracks made short, the brand made bold.
+- **Wheel chock:** tan rib stripes and white scratches read as a wooden ramp. Ribs made raised rubber, scratches cut, the rope and bite made to show.
+- **Alloy rim:** its hub sat deep in a bowl and the corrosion was round white blobs. The face raised near the lip, the corrosion made milky peeling patches.
+- **Truck tire:** read as a log with bark and a flat ribbon. Drive teeth added to the outline and the bark removed; the peel still reads as a plank more than a curl. Left as the weakest of the set for the owner's look.
+
+**What the run showed.**
+- **Rubber reads as wood unless told otherwise.** Four builders (car, truck, bicycle, chock) first painted rubber with long streaks or tan grooves that read as wood grain. Short ring crazing, dark sunk grooves and grey bloom fixed it. Worth a standard answer for any rubber object.
+- **Holes through a tire.** A ring closed with a liner reads as a bowl. Open between the beads, a tire lying flat still shows its dark inside wall from the hero angle, which is true: at 22 degrees up a 205 mm tire hides the ground behind its own wall.
+- **Lugs in the mesh worked.** The tractor tire's chevrons and the truck tire's shoulder teeth make the outline; the finer treads read in the normal map.
+- **20 to 24 sides held** on every ring, at 700 to 960 triangles; only the tractor tire needed the large range.
+- **Wear that changes the shape** came easily for soft rubber (the bubble, the flat tube, the crease, the squashed wheel) and was harder to read for a peeled strip.
+- **Still weak, for the owner's look:** the truck tire's peel, the wheel chock's stiff rope, the steel rim's plain barrel, the bicycle tire's orange walls, and the tractor tire's sidewall rings leaning toward grain. The wheel with tire's flat spot is built but hidden from the four standard views.
+
+### Picked (2026-12-11)
+
+The owner: "Pick all, commit". All thirteen are in `picks.json`, the hubcap's pick being take 2. The car tire is picked too, but it has a spec, so the library's Wheels still shows the spec model there, as the plastic shopping bag does; the scout car tire shows under Scout. The browser's saved thumbnails for the twelve new picks are not made yet.

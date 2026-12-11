@@ -7470,5 +7470,447 @@
       1561
     ],
     "errors": []
+  },
+  "hubcap take 2": {
+    "level": "bare",
+    "object": "hubcap take 2",
+    "from": "hubcap-take-2/model.js",
+    "class": "medium",
+    "triangles": 684,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      390,
+      81,
+      384
+    ],
+    "errors": []
+  },
+  "tire chain": {
+    "level": "bare",
+    "object": "tire chain",
+    "from": "tire-chain/model.js",
+    "class": "medium",
+    "triangles": 426,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      673,
+      89,
+      535
+    ],
+    "motion": {
+      "masked": 1,
+      "shapes": 0,
+      "glbKeeps": {
+        "masked": 1,
+        "shapes": 0
+      }
+    },
+    "errors": []
+  },
+  "bicycle tire": {
+    "level": "bare",
+    "object": "bicycle tire",
+    "from": "bicycle-tire/model.js",
+    "class": "medium",
+    "triangles": 760,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "slot": "normalMap",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      667,
+      64,
+      665
+    ],
+    "motion": {
+      "masked": 1,
+      "shapes": 0,
+      "glbKeeps": {
+        "masked": 1,
+        "shapes": 0
+      }
+    },
+    "errors": []
+  },
+  "car tire": {
+    "level": "bare",
+    "object": "car tire",
+    "from": "car-tire/model.js",
+    "class": "medium",
+    "triangles": 720,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "slot": "normalMap",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      632,
+      224,
+      632
+    ],
+    "errors": []
+  },
+  "steel rim": {
+    "level": "bare",
+    "object": "steel rim",
+    "from": "steel-rim/model.js",
+    "class": "medium",
+    "triangles": 702,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "slot": "normalMap",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      415,
+      180,
+      415
+    ],
+    "errors": []
+  },
+  "motorcycle tire": {
+    "level": "bare",
+    "object": "motorcycle tire",
+    "from": "motorcycle-tire/model.js",
+    "class": "medium",
+    "triangles": 768,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "slot": "normalMap",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      640,
+      136,
+      640
+    ],
+    "errors": []
+  },
+  "inner tube": {
+    "level": "bare",
+    "object": "inner tube",
+    "from": "inner-tube/model.js",
+    "class": "medium",
+    "triangles": 696,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "slot": "normalMap",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      640,
+      90,
+      623
+    ],
+    "errors": []
+  },
+  "alloy rim": {
+    "level": "bare",
+    "object": "alloy rim",
+    "from": "alloy-rim/model.js",
+    "class": "medium",
+    "triangles": 914,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      470,
+      205,
+      470
+    ],
+    "errors": []
+  },
+  "wheel chock": {
+    "level": "bare",
+    "object": "wheel chock",
+    "from": "wheel-chock/model.js",
+    "class": "small",
+    "triangles": 253,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      },
+      {
+        "slot": "normalMap",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      155,
+      131,
+      249
+    ],
+    "errors": []
+  },
+  "trailer wheel": {
+    "level": "bare",
+    "object": "trailer wheel",
+    "from": "trailer-wheel/model.js",
+    "class": "medium",
+    "triangles": 876,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "slot": "normalMap",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      521,
+      122,
+      529
+    ],
+    "errors": []
+  },
+  "wheel with tire": {
+    "level": "bare",
+    "object": "wheel with tire",
+    "from": "wheel-with-tire/model.js",
+    "class": "medium",
+    "triangles": 960,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "slot": "normalMap",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      632,
+      594,
+      228
+    ],
+    "errors": []
+  },
+  "truck tire": {
+    "level": "bare",
+    "object": "truck tire",
+    "from": "truck-tire/model.js",
+    "class": "medium",
+    "triangles": 712,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "slot": "normalMap",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      1191,
+      493,
+      1010
+    ],
+    "errors": []
+  },
+  "tractor tire": {
+    "level": "bare",
+    "object": "tractor tire",
+    "from": "tractor-tire/model.js",
+    "class": "large",
+    "triangles": 1228,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          2048,
+          2048
+        ]
+      },
+      {
+        "slot": "normalMap",
+        "size": [
+          2048,
+          2048
+        ]
+      }
+    ],
+    "sizeMm": [
+      1735,
+      470,
+      1724
+    ],
+    "errors": []
   }
 }

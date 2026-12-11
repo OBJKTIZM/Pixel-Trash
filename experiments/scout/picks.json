@@ -1,5 +1,5 @@
 {
-  "about": "The owner's picks: the scout model each object of the library's Litter (2026-12-07), Food, Tableware, Drinks and Products (2026-12-08) and Small appliances, Cleaners, Shipping, Crates and Drums (2026-12-09), Bathroom (2026-12-10, built with the bare prompt alone) Scraps (2026-12-10, after a colour pass) Bags & wraps (2026-12-10, a test of cheap bags; the plastic shopping bag keeps its spec model) and Trash cans (2026-12-10) categories shows in the browser, by the object's name in library/docs/objects.md. Takes the owner hasn't commented on are the latest. The poly mailer, moulded pulp insert, tape gun and snagged plastic shopping bag aren't in the library's list yet; their picks wait for it. The produce bag was built twice for a comparison; the picked take 2 has its crinkles in the mesh.",
+  "about": "The owner's picks: the scout model each object of the library's Litter (2026-12-07), Food, Tableware, Drinks and Products (2026-12-08) and Small appliances, Cleaners, Shipping, Crates and Drums (2026-12-09), Bathroom (2026-12-10, built with the bare prompt alone) Scraps (2026-12-10, after a colour pass) Bags & wraps (2026-12-10, a test of cheap bags; the plastic shopping bag keeps its spec model) Trash cans (2026-12-10) and Wheels (2026-12-11; the car tire is picked, but has a spec, so its spec model still shows there) categories shows in the browser, by the object's name in library/docs/objects.md. Takes the owner hasn't commented on are the latest. The poly mailer, moulded pulp insert, tape gun and snagged plastic shopping bag aren't in the library's list yet; their picks wait for it. The produce bag was built twice for a comparison; the picked take 2 has its crinkles in the mesh.",
   "picks": {
     "can pull-tab": "can pull-tab",
     "gum wad": "gum wad take 4",
@@ -210,6 +210,19 @@
     "skip bin": "skip bin",
     "trash can lid": "trash can lid",
     "compost bin": "compost bin",
-    "ash can": "ash can"
+    "ash can": "ash can",
+    "car tire": "car tire",
+    "truck tire": "truck tire",
+    "tractor tire": "tractor tire",
+    "motorcycle tire": "motorcycle tire",
+    "bicycle tire": "bicycle tire",
+    "steel rim": "steel rim",
+    "alloy rim": "alloy rim",
+    "wheel with tire": "wheel with tire",
+    "trailer wheel": "trailer wheel",
+    "inner tube": "inner tube",
+    "tire chain": "tire chain",
+    "wheel chock": "wheel chock",
+    "hubcap": "hubcap take 2"
   }
 }
