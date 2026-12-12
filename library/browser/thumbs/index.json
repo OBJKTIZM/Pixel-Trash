@@ -1406,14 +1406,74 @@
       "from": "5d8cba9a2ca5",
       "small": true
     },
+    "car_tire_scout": {
+      "file": "car-tire-scout.webp",
+      "from": "d6f21a81fcce",
+      "small": true
+    },
+    "truck_tire": {
+      "file": "truck-tire.webp",
+      "from": "e5ca81e337d4",
+      "small": true
+    },
+    "tractor_tire": {
+      "file": "tractor-tire.webp",
+      "from": "9144f18f4a9d",
+      "small": true
+    },
+    "motorcycle_tire": {
+      "file": "motorcycle-tire.webp",
+      "from": "0f4cc53d9626",
+      "small": true
+    },
+    "bicycle_tire": {
+      "file": "bicycle-tire.webp",
+      "from": "53ff61085a61",
+      "small": true
+    },
+    "steel_rim": {
+      "file": "steel-rim.webp",
+      "from": "ad100e50585d",
+      "small": true
+    },
+    "alloy_rim": {
+      "file": "alloy-rim.webp",
+      "from": "c917052f52ed",
+      "small": true
+    },
     "hubcap": {
-      "file": "hubcap_copy-1.webp",
+      "file": "hubcap.webp",
+      "from": "2b149a41971f",
+      "small": true
+    },
+    "hubcap_imported": {
+      "file": "hubcap-imported_copy-1.webp",
       "from": "edac2a16f4cd",
       "small": true
     },
-    "hubcap_scout": {
-      "file": "hubcap-scout.webp",
-      "from": "b22e10a378ee",
+    "wheel_with_tire": {
+      "file": "wheel-with-tire.webp",
+      "from": "100a450a04f7",
+      "small": true
+    },
+    "trailer_wheel": {
+      "file": "trailer-wheel.webp",
+      "from": "4f4e9686b731",
+      "small": true
+    },
+    "inner_tube": {
+      "file": "inner-tube.webp",
+      "from": "63e5ffecc204",
+      "small": true
+    },
+    "tire_chain": {
+      "file": "tire-chain.webp",
+      "from": "0a2ca31e30c1",
+      "small": true
+    },
+    "wheel_chock": {
+      "file": "wheel-chock.webp",
+      "from": "65c0dbbd73e1",
       "small": true
     },
     "bicycle": {
@@ -1794,6 +1854,11 @@
     "metal_trash_can_scout": {
       "file": "metal-trash-can-scout.webp",
       "from": "a7efaf6cfcc4",
+      "small": true
+    },
+    "hubcap_scout": {
+      "file": "hubcap-scout.webp",
+      "from": "b22e10a378ee",
       "small": true
     },
     "toaster_scout": {
