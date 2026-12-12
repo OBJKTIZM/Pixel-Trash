@@ -67,7 +67,7 @@ body { display: flex; flex-direction: column; }
 </div>
 
 <script>
-const pick = { tools: 'B', search: 'kept', heads: 'scroll', name: 'picture', object: 'containers/drums/oil_drum', theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light' };
+const pick = { tools: 'B', search: 'kept', heads: 'scroll', name: 'row', object: 'containers/drums/oil_drum', theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light' };
 
 const TOOLS = {
   now: ['As now',
@@ -89,8 +89,9 @@ const SEARCH = {
   gone: '<i>The search goes</i> with the list, and the gallery rises to the top. Step back to the peek to search.',
 };
 const ALWAYS = '<h3>The other switches</h3>'
+  + '<p><i>The plus</i>, in A, B and C, sits at the top of the icons\' column, on the name\'s line. A click opens the tools; it turns an eighth into their ✕ without moving, so a second click in the same spot closes them.</p>'
   + '<p><i>Category headings that scroll away</i> leave no band over the gallery: the pictures run to the window\'s top. Which category you\'re in is the lit name in the list on the left.</p>'
-  + '<p><i>The name and ✕ on the picture</i>: the picture rises to the top, the ✕ and name in its top left corner, the plus in its top right. The picture\'s own tools in those corners move down a row.</p>'
+  + '<p><i>The name and ✕ on the picture</i>: the picture rises to the top, the ✕ and name in its top left corner. The picture\'s own tools in that corner move down a row.</p>'
   + '<p><i>The filters</i>: in B they go with the list. Changing a filter closes the open object today, so deeper in they would be a way out, not a tool; they come back with the list.</p>'
   + '<p class="try">All of it is the app: turn the model, open a section, drag a slider, click another tile. The headings and name switches apply to the gallery and the peek in every option.</p>';
 
@@ -142,9 +143,8 @@ html.mock-name-pic .mock-pic-top { position: absolute; z-index: 4; top: 12px; le
 html.mock-name-pic :is(.peek-picture, .viewport) > .picture-tools:is(.at-top-left, .at-top-right) { top: 58px; }
 html.mock-name-pic .full-page #full-title,
 html.mock-name-pic .full-page .full-close { display: none; }
-html.mock-name-pic .full-page :is(.full-view, .full-panel) { grid-row: 1 / 3; }
+html.mock-name-pic .full-page .full-view { grid-row: 1 / 3; }
 html.mock-name-pic .full-page .full-view { padding-top: var(--split); }
-html.mock-name-pic .full-page .full-panel { padding-top: var(--split); }
 html.mock-deep .mock-pic-top [data-open-full],
 .full-page .mock-pic-top [data-open-full] { display: none; }
 
@@ -160,10 +160,21 @@ html.mock-deep .mock-pic-top [data-open-full],
 html.mock-rail .peek { padding-right: calc(var(--gutter) + 46px); }
 .mock-rail-col { display: none; }
 html.mock-rail .mock-rail-col { position: absolute; z-index: 4; top: calc(var(--top-row) + 4px); right: -46px; width: 46px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding-top: 2px; }
-html.mock-rail.mock-name-pic .mock-rail-col { top: var(--split); }
 .mock-rail-col button { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--mute); cursor: pointer; transition: color .15s, background .15s; }
 .mock-rail-col button:hover { color: var(--ink); background: var(--soft); }
 .mock-rail-col svg { width: 22px; height: 22px; }
+
+/* A, B and C: the plus at the top of the icons' column, on the name's line, where it was in height (the owner's ask,
+   2026-12-11). Its place is marked in the peek; the plus itself is on top of everything, so when the tools open it
+   stays put and turns an eighth into their ✕, and a second click in the same spot closes them. */
+.mock-toggle-spot { position: absolute; top: 22px; right: -46px; width: 46px; height: calc(var(--title-size) * 1.15); pointer-events: none; }
+html.mock-rail .peek-top .open-full,
+html.mock-rail .full-close .close-full { visibility: hidden; }
+html.mock-rail .mock-pic-top > button[data-open-full] { display: none; }
+.mock-toggle { position: fixed; z-index: 40; display: none; place-items: center; width: 40px; height: 40px; margin: -20px 0 0 -20px; font-size: calc(var(--title-size) * 1.1); }
+html.mock-rail .mock-toggle.shown { display: grid; }
+.mock-toggle svg { stroke-width: 1.25; transition: transform .38s var(--ease); }
+.mock-toggle.open svg { transform: rotate(45deg); }
 
 /* B and C: the full page as one more step of the peek. No ground and no small gallery: the window's gallery shows
    through on the left and takes the clicks there. */
@@ -206,6 +217,7 @@ frame.addEventListener('load', async () => {
   // B and C close with no flight: the app's own "reduced motion" answer, for that moment only
   const real = w.matchMedia('(prefers-reduced-motion: reduce)');
   Object.defineProperty(util.reducedMotion, 'matches', { configurable: true, get: () => forceInstant || real.matches });
+  addToggle();
   apply();
   d.addEventListener('click', onClick, true);
   d.addEventListener('keydown', onKey, true);
@@ -251,8 +263,39 @@ function decorate() {
   }
   const card = d.querySelector('.peek .peek-card');
   if (card && !card.querySelector('.mock-rail-col')) {
-    card.insertAdjacentHTML('beforeend', `<div class="mock-rail-col">${Object.keys(ICON).map(key => `<button data-mock-tool="${key}" title="${TOOL_NAMES[key]}" aria-label="${TOOL_NAMES[key]}">${ICON[key]}</button>`).join('')}</div>`);
+    card.insertAdjacentHTML('beforeend', `<div class="mock-toggle-spot"></div><div class="mock-rail-col">${Object.keys(ICON).map(key => `<button data-mock-tool="${key}" title="${TOOL_NAMES[key]}" aria-label="${TOOL_NAMES[key]}">${ICON[key]}</button>`).join('')}</div>`);
   }
+}
+
+// The plus over the icons' column: it follows its place in the peek as the peek slides, and holds still while the
+// tools are open, a ✕ then
+function addToggle() {
+  const toggle = d.createElement('button');
+  toggle.className = 'icon-button mock-toggle';
+  toggle.setAttribute('aria-label', 'Open or close the tools');
+  toggle.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3V21M3 12H21"/></svg>';
+  d.body.append(toggle);
+  toggle.addEventListener('click', () => {
+    if (!M.state.fullOpen) openTools();
+    else if (deep) closeDeeper();
+    else M.route.back();
+  });
+  const mine = w;
+  const track = () => {
+    if (w !== mine) return;   // the frame was loaded again
+    const open = M.state.fullOpen;
+    toggle.classList.toggle('open', open);
+    toggle.classList.toggle('shown', open || M.el.peek.classList.contains('open'));
+    toggle.title = open ? 'Close' : 'Open';
+    const spot = !open && d.querySelector('.peek .mock-toggle-spot');
+    if (spot) {
+      const box = spot.getBoundingClientRect();
+      toggle.style.left = box.left + box.width / 2 + 'px';
+      toggle.style.top = box.top + box.height / 2 + 'px';
+    }
+    w.requestAnimationFrame(track);
+  };
+  track();
 }
 
 // ---------- Opening further (B and C) ----------
