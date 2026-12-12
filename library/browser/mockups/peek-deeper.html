@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peek and tools mock-ups</title>
+<!-- Mock-ups only, not the app. The real app runs in the frame below, and this page changes how it opens an object's
+     tools and how much room its top takes, with the app's own parts: the gallery, the peek, the picture and the full
+     page's panel of Version, Shape, Texture and Export all still work. Nothing in index.html, app.css, phone.css or
+     js/ changes. The questions (the owner's list of 2026-12-11, backlog.md, items 2 and 3):
+     2. Going from the peek to the full page feels like a different page: the screen goes dark, the picture flies,
+        the side columns build in. Can opening the tools feel like opening further instead?
+     3. The dark band at the top (the category's heading, the object's name, the ✕ and the plus) takes too much room.
+        Headings that scroll away, and the name and ✕ on the picture, which rises to the top.
+     B and C here use the full page itself, laid out as one more step of the peek (no small gallery, the window's
+     gallery showing through on the left), and opened with no flight: its picture slides over from the peek's place. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root { --bg: #fff; --ink: #111; --mute: #5e5e5e; --faint: #8a8a8a; --soft: #f4f4f4; --rule: #d6d6d6; color-scheme: light; }
+:root[data-theme="dark"] { --bg: #0a0a0a; --ink: #f5f5f5; --mute: #999; --faint: #666; --soft: #171717; --rule: #3a3a3a; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 13px/1.45 Inter, system-ui, sans-serif; }
+body { display: flex; flex-direction: column; }
+.bar { flex: none; display: flex; flex-wrap: wrap; gap: 6px 26px; align-items: baseline; padding: 10px 16px 8px; background: var(--soft); }
+.bar b { font-weight: 600; margin-right: 4px; }
+.switch { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.switch span { color: var(--faint); font-size: 12px; }
+.switch button { padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: var(--faint); }
+.switch button:hover { color: var(--mute); }
+.switch button[aria-pressed="true"] { color: var(--ink); }
+.switch button:disabled { opacity: .35; cursor: default; }
+.copy { margin-left: auto; }
+.stage { flex: 1; min-height: 0; display: flex; gap: 32px; align-items: center; justify-content: center; padding: 20px; }
+.frame { position: relative; flex: none; transform-origin: center; }
+.frame iframe { display: block; width: 1440px; height: 900px; border: 1px solid var(--rule); border-radius: 10px; background: var(--bg); }
+.note { flex: 0 1 330px; color: var(--mute); font-size: 13px; max-height: 100%; overflow: auto; }
+.note h3 { margin: 0 0 6px; font-size: 15px; font-weight: 600; color: var(--ink); }
+.note h3:not(:first-child) { margin-top: 18px; }
+.note p { margin: 0 0 10px; }
+.note i { color: var(--ink); font-style: normal; }
+.note .try { color: var(--faint); }
+.no-server { position: absolute; inset: 0; display: grid; place-content: center; gap: 10px; padding: 40px; text-align: center; color: var(--mute); font-size: 14px; }
+.no-server b { color: var(--ink); font-weight: 600; }
+.no-server code { font-size: 12px; color: var(--ink); word-break: break-all; }
+@media (max-width: 1100px) { .stage { flex-direction: column; } .note { flex: none; max-height: none; } }
+</style>
+</head>
+<body>
+<div class="bar">
+  <b>Peek and tools</b>
+  <div class="switch" data-key="tools"><span>The tools</span>
+    <button data-v="now">As now</button>
+    <button data-v="A">A · Icons on the peek</button>
+    <button data-v="B">B · The peek opens further</button>
+    <button data-v="C">C · The tools join the peek</button>
+  </div>
+  <div class="switch" data-key="search"><span>Deeper in, the search</span><button data-v="kept">Stays</button><button data-v="gone">Goes</button></div>
+  <div class="switch" data-key="heads"><span>Category headings</span><button data-v="stick">Stick (as now)</button><button data-v="scroll">Scroll away</button></div>
+  <div class="switch" data-key="name"><span>Name and ✕</span><button data-v="row">In a top row (as now)</button><button data-v="picture">On the picture</button></div>
+  <div class="switch" data-key="object"><span>Object</span><button data-v="containers/drums/oil_drum">Oil drum</button><button data-v="packaging/drinks/drink_can">Drink can</button></div>
+  <div class="switch" data-key="theme"><span>By</span><button data-v="light">Day</button><button data-v="dark">Night</button></div>
+  <div class="switch copy"><button id="copy">Copy pick</button></div>
+</div>
+<div class="stage">
+  <div class="frame" id="frame"><iframe id="app" title="The library, an object open in the peek"></iframe></div>
+  <div class="note" id="note"></div>
+</div>
+
+<script>
+const pick = { tools: 'B', search: 'kept', heads: 'scroll', name: 'picture', object: 'containers/drums/oil_drum', theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light' };
+
+const TOOLS = {
+  now: ['As now',
+    'The plus, the name or Enter opens the full page: the screen goes dark, the picture flies to the middle, the small gallery and the panel build in from the bottom.',
+    'For comparing.'],
+  A: ['A · Icons on the peek',
+    'A thin column of the tools\' icons beside the peek\'s picture: Version, Shape, Texture, Export. A click opens today\'s full page with that section open.',
+    'The least change. The tools can be found from the peek, but the jump to another page stays.'],
+  B: ['B · The peek opens further',
+    'No other page. The plus, the name, Enter or an icon: the list of groups on the left slides away, the gallery moves over and narrows (its tiles glide as they do when the peek opens), the picture slides left at the same size, and the panel slides in where the icons were. Nothing goes dark and nothing builds in from the bottom.',
+    'The gallery is the same one, scrolled where you left it: a click on another tile changes the object and keeps the tools open. The full page\'s small gallery isn\'t needed.',
+    'The ✕ or Esc slides it all back to the peek.'],
+  C: ['C · The tools join the peek',
+    'As B, but the list of groups stays: the peek takes the panel\'s room from the gallery, which is left a column or two (more with a narrower peek, its edge dragged).',
+    'Shows what B buys by moving the list away.'],
+};
+const SEARCH = {
+  kept: '<i>The search stays</i> on its line, over the gallery, which starts under it. Typing still finds; a click on a found tile changes the object.',
+  gone: '<i>The search goes</i> with the list, and the gallery rises to the top. Step back to the peek to search.',
+};
+const ALWAYS = '<h3>The other switches</h3>'
+  + '<p><i>Category headings that scroll away</i> leave no band over the gallery: the pictures run to the window\'s top. Which category you\'re in is the lit name in the list on the left.</p>'
+  + '<p><i>The name and ✕ on the picture</i>: the picture rises to the top, the ✕ and name in its top left corner, the plus in its top right. The picture\'s own tools in those corners move down a row.</p>'
+  + '<p><i>The filters</i>: in B they go with the list. Changing a filter closes the open object today, so deeper in they would be a way out, not a tool; they come back with the list.</p>'
+  + '<p class="try">All of it is the app: turn the model, open a section, drag a slider, click another tile. The headings and name switches apply to the gallery and the peek in every option.</p>';
+
+const ICON = {
+  versions: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><rect x="4" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M8.5 5h8.5a2 2 0 0 1 2 2v8.5"/></svg>',
+  shape: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M4 7.5h9M18 7.5h2M4 16.5h3M11 16.5h9"/><circle cx="15.5" cy="7.5" r="2.2"/><circle cx="9" cy="16.5" r="2.2"/></svg>',
+  texture: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M4.5 13.5l9-9M10.5 19.5l9-9M4.5 19.5l15-15" stroke-width="1.1"/></svg>',
+  export: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg>',
+};
+const TOOL_NAMES = { versions: 'Version', shape: 'Shape', texture: 'Texture', export: 'Export' };
+
+const frameBox = document.getElementById('frame');
+const frame = document.getElementById('app');
+const offline = location.protocol === 'file:';
+if (offline) {
+  frameBox.insertAdjacentHTML('beforeend', '<div class="no-server"><b>The app needs its local server</b>'
+    + '<span>Opened as a file, the frame stays empty. Start the server (the library-browser-probes entry in .claude/launch.json, or node library/browser/serve.mjs) and open</span>'
+    + '<code>http://localhost:8767/mockups/peek-deeper.html</code></div>');
+}
+
+function fit() {
+  const stage = document.querySelector('.stage');
+  const side = innerWidth > 1100 ? 362 : 0;
+  const room = { w: stage.clientWidth - 40 - side, h: stage.clientHeight - 40 - (side ? 0 : 200) };
+  const scale = Math.min(1, room.w / 1440, room.h / 900);
+  frameBox.style.transform = scale < 1 ? `scale(${scale})` : '';
+  frameBox.style.margin = scale < 1 ? `${(900 * scale - 900) / 2}px ${(1440 * scale - 1440) / 2}px` : '';
+}
+addEventListener('resize', fit);
+
+// ---------- What goes into the frame ----------
+const CSS = `
+/* Item 3: headings that scroll away, with no ground of their own */
+html.mock-scroll-heads .category h2 { position: relative; top: auto; background: none; animation: none; }
+html.mock-scroll-heads .category h2 small { animation: none; }
+
+/* Item 3: the name and ✕ on the picture, which rises to the top */
+html.mock-name-pic .peek-top { display: none; }
+html.mock-name-pic .peek-card { padding-top: var(--split); }
+html.mock-name-pic .peek-picture { margin-top: 0; }
+.mock-pic-top { display: none; }
+html.mock-name-pic .mock-pic-top { position: absolute; z-index: 4; top: 12px; left: 14px; right: 14px; display: flex; align-items: center; gap: 10px; pointer-events: none; }
+.mock-pic-top > * { pointer-events: auto; }
+.mock-pic-top .object-name { font-size: calc(var(--title-size) * .85); min-width: 0; cursor: pointer; }
+.mock-pic-top .icon-button { flex: none; font-size: calc(var(--title-size) * .95); color: var(--mute); }
+.mock-pic-top .icon-button:hover { color: var(--ink); }
+.mock-pic-top .icon-button svg { stroke-width: 1.25; }
+.mock-pic-top > button[data-open-full] { margin-left: auto; }
+html.mock-name-pic :is(.peek-picture, .viewport) > .picture-tools:is(.at-top-left, .at-top-right) { top: 58px; }
+html.mock-name-pic .full-page #full-title,
+html.mock-name-pic .full-page .full-close { display: none; }
+html.mock-name-pic .full-page :is(.full-view, .full-panel) { grid-row: 1 / 3; }
+html.mock-name-pic .full-page .full-view { padding-top: var(--split); }
+html.mock-name-pic .full-page .full-panel { padding-top: var(--split); }
+html.mock-deep .mock-pic-top [data-open-full],
+.full-page .mock-pic-top [data-open-full] { display: none; }
+
+/* The full page's parts each in their own cell, so the picture and panel can take the top row's height too */
+.full-page .full-search { grid-column: 1; grid-row: 1; }
+.full-page #full-title { grid-column: 2; grid-row: 1; }
+.full-page .full-close { grid-column: 3; grid-row: 1; }
+.full-page .small-gallery { grid-column: 1; grid-row: 2; }
+.full-page .full-view { grid-column: 2; grid-row: 2; }
+.full-page .full-panel { grid-column: 3; grid-row: 2; }
+
+/* A, B and C: the tools' icons, a thin column beside the peek's picture */
+html.mock-rail .peek { padding-right: calc(var(--gutter) + 46px); }
+.mock-rail-col { display: none; }
+html.mock-rail .mock-rail-col { position: absolute; z-index: 4; top: calc(var(--top-row) + 4px); right: -46px; width: 46px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding-top: 2px; }
+html.mock-rail.mock-name-pic .mock-rail-col { top: var(--split); }
+.mock-rail-col button { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--mute); cursor: pointer; transition: color .15s, background .15s; }
+.mock-rail-col button:hover { color: var(--ink); background: var(--soft); }
+.mock-rail-col svg { width: 22px; height: 22px; }
+
+/* B and C: the full page as one more step of the peek. No ground and no small gallery: the window's gallery shows
+   through on the left and takes the clicks there. */
+html.mock-deep .full-page { grid-template-columns: var(--mock-left) var(--mock-pic) var(--mock-panel); background: transparent; pointer-events: none; }
+html.mock-deep .full-page > * { pointer-events: auto; }
+html.mock-deep .full-page .small-gallery { display: none; }
+html.mock-deep .full-page :is(.full-view, .full-panel, #full-title, .full-close) { background: var(--bg); }
+html.mock-deep .full-page .full-view { padding-bottom: var(--split); }
+html.mock-deep .full-page .tab-body { padding-bottom: var(--split); }
+html.mock-deep .full-page .full-search { background: var(--bg); }
+html.mock-deep-c .full-page .full-search { background: none; pointer-events: none; }
+html.mock-deep-c .full-page .full-search .search { right: auto; width: var(--sidebar-width, 300px); pointer-events: auto; background: var(--bg); }
+html.mock-deep.mock-search-gone .full-page .full-search { visibility: hidden; }
+html.mock-peek-hidden .peek { visibility: hidden; }
+html.mock-sidebar-gone .sidebar { margin-left: calc(-1 * var(--mock-sidebar)); visibility: hidden; }
+html.mock-sidebar-gone.mock-search-kept .gallery-frame { margin-top: var(--top-row); }
+`;
+
+let d = null, w = null, M = null;
+let deep = false, closing = false, forceInstant = false;
+
+function load() {
+  if (offline) return;
+  deep = closing = false;
+  fit();
+  frame.src = `../index.html?mock=${Date.now()}#${pick.object}`;
+}
+
+frame.addEventListener('load', async () => {
+  if (offline) return;
+  d = frame.contentDocument;
+  w = frame.contentWindow;
+  const style = d.createElement('style');
+  style.textContent = CSS;
+  d.head.append(style);
+  // The app's own modules, the same copies it runs
+  const imp = path => w.eval(`import('${new URL('../js/' + path, location.href)}')`);   // the address the app loaded it from, so it is the same copy
+  const [full, gallery, util, route, st] = await Promise.all(['full-page.js', 'gallery.js', 'util.js', 'route.js', 'state.js'].map(imp));
+  M = { full, gallery, util, route, state: st.state, el: st.el };
+  // B and C close with no flight: the app's own "reduced motion" answer, for that moment only
+  const real = w.matchMedia('(prefers-reduced-motion: reduce)');
+  Object.defineProperty(util.reducedMotion, 'matches', { configurable: true, get: () => forceInstant || real.matches });
+  apply();
+  d.addEventListener('click', onClick, true);
+  d.addEventListener('keydown', onKey, true);
+  // Each time the app draws the peek or the full page, add the mock's parts to it
+  const again = () => w.requestAnimationFrame(decorate);
+  new w.MutationObserver(again).observe(M.el.peek, { childList: true, subtree: true });
+  new w.MutationObserver(again).observe(M.el.fullPage, { childList: true, subtree: true });
+  new w.MutationObserver(fullChanged).observe(M.el.fullPage, { attributes: true, attributeFilter: ['hidden'] });
+  // The object, once its spec is in
+  const open = (tries = 0) => { if (!M.state.object && tries < 40) setTimeout(() => open(tries + 1), 150); else decorate(); };
+  open();
+});
+
+// The switches' classes on the app's page
+function apply() {
+  if (!d) return;
+  const root = d.documentElement;
+  root.dataset.theme = pick.theme;
+  root.classList.toggle('mock-scroll-heads', pick.heads === 'scroll');
+  root.classList.toggle('mock-name-pic', pick.name === 'picture');
+  root.classList.toggle('mock-rail', pick.tools !== 'now');
+  root.classList.toggle('mock-search-kept', pick.search === 'kept');
+  root.classList.toggle('mock-search-gone', pick.search === 'gone');
+  decorate();
+}
+
+// The name and ✕ on the picture, and the icons beside it
+function decorate() {
+  if (!d) return;
+  const name = M.state.object ? M.state.object.name.replace(/[&<]/g, c => (c === '&' ? '&amp;' : '&lt;')) : '';
+  const close = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg>';
+  const plus = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3V21M3 12H21"/></svg>';
+  for (const picture of d.querySelectorAll('.peek-picture, .full-page .viewport')) {
+    let top = picture.querySelector(':scope > .mock-pic-top');
+    const inFull = !!picture.closest('.full-page');
+    if (!top) {
+      top = d.createElement('div');
+      top.className = 'mock-pic-top';
+      picture.append(top);
+    }
+    const html = `<button class="icon-button" data-close aria-label="Close" title="Close">${close}</button><h2 class="object-name" ${inFull ? 'data-close' : 'data-open-full'} title="${name}">${name}</h2>${inFull ? '' : `<button class="icon-button" data-open-full aria-label="Open" title="Open">${plus}</button>`}`;
+    if (top.dataset.for !== html) { top.innerHTML = html; top.dataset.for = html; }
+  }
+  const card = d.querySelector('.peek .peek-card');
+  if (card && !card.querySelector('.mock-rail-col')) {
+    card.insertAdjacentHTML('beforeend', `<div class="mock-rail-col">${Object.keys(ICON).map(key => `<button data-mock-tool="${key}" title="${TOOL_NAMES[key]}" aria-label="${TOOL_NAMES[key]}">${ICON[key]}</button>`).join('')}</div>`);
+  }
+}
+
+// ---------- Opening further (B and C) ----------
+const deeper = () => pick.tools === 'B' || pick.tools === 'C';
+
+function onClick(e) {
+  const tool = e.target.closest('[data-mock-tool]');
+  const opener = e.target.closest('.peek [data-open-full]');
+  if (tool || opener) {
+    if (!deeper() && !tool) return;   // as now: the app's own full page
+    e.preventDefault();
+    e.stopPropagation();
+    openTools(tool?.dataset.mockTool);
+    return;
+  }
+  if (deep && e.target.closest('#full-page [data-close]')) {
+    e.preventDefault();
+    e.stopPropagation();
+    closeDeeper();
+  }
+}
+
+function onKey(e) {
+  if (e.target.closest?.('input,select,textarea')) return;
+  if (deep && (e.key === 'Escape' || e.key === 'Backspace')) {
+    e.preventDefault();
+    e.stopPropagation();
+    closeDeeper();
+  } else if (deeper() && e.key === 'Enter' && M.state.object && !M.state.fullOpen) {
+    e.preventDefault();
+    e.stopPropagation();
+    openTools();
+  }
+}
+
+function openTools(section) {
+  if (!M.state.object) return;
+  if (M.state.fullOpen) { openSection(section); return; }
+  if (!deeper()) {   // A: today's full page, at that section
+    M.full.openFull();
+    openSection(section);
+    return;
+  }
+  openDeeper(section);
+}
+
+// The section asked for, opened once the panel has it, and brought into view
+function openSection(key, tries = 0) {
+  if (!key) return;
+  const head = d.querySelector(`.full-page .panel-stack > [data-group="${key}"] > [data-fold]`)
+    || (key === 'versions' && d.querySelector('.full-page .panel-stack > [data-group="versions"]'));
+  if (!head) { if (tries < 60) setTimeout(() => openSection(key, tries + 1), 60); return; }
+  const section = head.closest('[data-group]');
+  if (head.matches('[data-fold]') && !section.classList.contains('open')) head.click();
+  setTimeout(() => section.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 80);
+}
+
+function openDeeper(section) {
+  const { util, gallery } = M;
+  const root = d.documentElement, page = M.el.fullPage, view = M.el.gallery;
+  const W = root.clientWidth;
+  const sidebar = d.querySelector('.sidebar'), S = sidebar.offsetWidth;
+  const peekPicture = d.querySelector('.peek-picture').getBoundingClientRect();
+  const P = Math.round(Math.min(Math.max(320, W * .27), 420));
+  const goes = pick.tools === 'B';
+  // The picture keeps its width, unless that leaves the gallery under two columns (C)
+  let pic = Math.round(peekPicture.width + parseFloat(getComputedStyle(root).getPropertyValue('--split')));
+  const least = (goes ? 0 : S) + 300;
+  if (W - P - pic < least) pic = Math.max(360, W - P - least);
+  const left = W - P - pic;
+
+  deep = true;
+  root.style.setProperty('--mock-left', left + 'px');
+  root.style.setProperty('--mock-pic', pic + 'px');
+  root.style.setProperty('--mock-panel', P + 'px');
+  root.style.setProperty('--mock-sidebar', S + 'px');
+  root.classList.add('mock-deep', 'mock-peek-hidden');
+  root.classList.toggle('mock-deep-c', !goes);
+  M.full.openFull(true);   // no flight: the slide is below
+
+  // The gallery: the list's room and the panel's, its tiles gliding there
+  gallery.reflowGallery(() => {
+    root.classList.toggle('mock-sidebar-gone', goes);
+    view.style.marginRight = (W - left) + 'px';
+  }, M.state.openTile);
+
+  const timing = { duration: util.SLIDE.duration, easing: util.SLIDE.easing };
+  if (goes) sidebar.animate([{ transform: `translateX(${S}px)`, opacity: 1, visibility: 'visible' }, { transform: 'none', opacity: 0, visibility: 'visible' }], timing);
+  const picture = page.querySelector('.full-view'), now = picture.querySelector('.viewport').getBoundingClientRect();
+  picture.animate([{ transform: `translate(${peekPicture.left - now.left}px, ${peekPicture.top - now.top}px)` }, { transform: 'none' }], timing);
+  for (const part of page.querySelectorAll('.full-panel, .full-close')) {
+    part.animate([{ transform: `translateX(${Math.round(P * .5)}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { ...timing, duration: timing.duration + 80, delay: 40, fill: 'backwards' });
+  }
+  const title = page.querySelector('#full-title');
+  if (title) title.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: 120, fill: 'backwards' });
+  openSection(section);
+}
+
+// The way back: the panel slides out, the picture slides back to the peek's place, the list comes back
+function closeDeeper() {
+  if (!deep || closing) return;
+  closing = true;
+  const { util } = M;
+  const page = M.el.fullPage;
+  const peekPicture = d.querySelector('.peek-picture').getBoundingClientRect();
+  const timing = { duration: util.SLIDE.duration * .85, easing: util.SLIDE.easing, fill: 'forwards' };
+  const P = page.querySelector('.full-panel').offsetWidth;
+  for (const part of page.querySelectorAll('.full-panel, .full-close, #full-title')) {
+    part.animate([{ transform: 'none', opacity: 1 }, { transform: `translateX(${Math.round(P * .5)}px)`, opacity: 0 }], { ...timing, duration: 200 });
+  }
+  const picture = page.querySelector('.full-view'), now = picture.querySelector('.viewport').getBoundingClientRect();
+  const slide = picture.animate([{ transform: 'none' }, { transform: `translate(${peekPicture.left - now.left}px, ${peekPicture.top - now.top}px)` }], timing);
+  restoreGallery();
+  slide.finished.then(() => {
+    forceInstant = true;   // the app's own close, with no flight
+    M.route.back();
+  });
+}
+
+function restoreGallery() {
+  const root = d.documentElement, view = M.el.gallery, sidebar = d.querySelector('.sidebar');
+  const wasGone = root.classList.contains('mock-sidebar-gone');
+  M.gallery.reflowGallery(() => {
+    root.classList.remove('mock-sidebar-gone');
+    view.style.marginRight = '';
+  }, M.state.openTile);
+  if (wasGone) {
+    const S = sidebar.offsetWidth;
+    sidebar.animate([{ transform: `translateX(${-S}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: M.util.SLIDE.duration, easing: M.util.SLIDE.easing });
+  }
+}
+
+// The full page closed (by the mock, or the browser's back): the peek is back as it was
+function fullChanged() {
+  if (!M.el.fullPage.hidden || !deep) return;
+  if (!closing) restoreGallery();   // the browser's back, with no slide of the picture
+  const root = d.documentElement;
+  root.classList.remove('mock-deep', 'mock-deep-c', 'mock-peek-hidden');
+  deep = closing = false;
+  forceInstant = false;
+  decorate();
+}
+
+// ---------- The switches ----------
+function mark() {
+  document.documentElement.dataset.theme = pick.theme;
+  document.querySelectorAll('.switch[data-key]').forEach(sw => sw.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === pick[sw.dataset.key])));
+  document.querySelectorAll('.switch[data-key="search"] button').forEach(b => { b.disabled = pick.tools !== 'B'; });
+  const [title, ...lines] = TOOLS[pick.tools];
+  document.getElementById('note').innerHTML = `<h3>${title}</h3>` + lines.map(line => `<p>${line}</p>`).join('')
+    + (pick.tools === 'B' ? `<p>${SEARCH[pick.search]}</p>` : '') + ALWAYS;
+}
+document.querySelector('.bar').addEventListener('click', e => {
+  const b = e.target.closest('.switch[data-key] button');
+  if (b && !b.disabled) {
+    const key = b.closest('.switch').dataset.key;
+    pick[key] = b.dataset.v;
+    mark();
+    if (key === 'object' || key === 'tools' || (key === 'search' && deep)) load();   // a fresh start, the object in the peek
+    else apply();
+    return;
+  }
+  if (e.target.closest('#copy')) {
+    const said = key => document.querySelector(`.switch[data-key="${key}"] button[data-v="${pick[key]}"]`).textContent;
+    const text = `Peek and tools mock-ups, pick: ${said('tools')}${pick.tools === 'B' ? `; the search ${said('search').toLowerCase()}` : ''}; headings ${said('heads').toLowerCase()}; name and ✕ ${said('name').toLowerCase()}.`;
+    navigator.clipboard?.writeText(text).then(() => { document.getElementById('note').insertAdjacentHTML('beforeend', `<p>Copied: ${text}</p>`); }, () => {});
+  }
+});
+mark();
+load();
+</script>
+</body>
+</html>
