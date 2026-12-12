@@ -15,8 +15,8 @@
 // Android's edge swipe is the browser's back, which a page can't stop), under the finger, or a tap on the
 // place. The phone's back, a tap on the dimmed gallery, or a swipe left closes it.
 //
-// An open object's peek, on a phone, is the whole screen and has no full page (phone.css; full-page.js asks
-// `phone` before opening one). If the window narrows to a phone while the full page is open, it closes. Held
+// An open object's peek, on a phone, is the whole screen and has no tools beside its picture (phone.css; full-page.js
+// asks `phone` before opening them). If the window narrows to a phone while they are open, they close. Held
 // upright, the model is the whole screen and the tabs sit in a sheet over it; on its side, the picture is
 // beside the tabs (at the end).
 import { groups } from './catalog.js';
@@ -71,7 +71,7 @@ function fitToWidth(initial) {
 }
 
 phone.addEventListener('change', () => fitToWidth());
-phone.addEventListener('change', () => { if (phone.matches && state.fullOpen) back(); });   // no full page on a phone: back to the peek
+phone.addEventListener('change', () => { if (phone.matches && state.fullOpen) back(); });   // no tools beside the picture on a phone: back to the peek
 
 
 // ---- The keyboard

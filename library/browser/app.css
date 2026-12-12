@@ -2,13 +2,13 @@
 
    Left: the groups as a list of large words that loops forever. The word on the line is the chosen group,
    with its categories as links under it. Right: the gallery, which runs on from group to group and loops too.
-   Searching sets the list aside for the matches. An object opens as a peek beside the gallery, then as a
-   full page.
+   Searching sets the list aside for the matches. An object opens as a peek beside the gallery, and its tools
+   open beside its picture, the list sliding away.
 
    No divider lines: space, fades and fills separate the parts.
 
    Order of this file: fonts, settings, base, layout, search, group list, category links, page settings, filters, gallery, search results,
-   peek, full page, versions, shape, export. */
+   peek, the tools, versions, shape, export. */
 
 
 /* ---------- Fonts ---------- */
@@ -56,13 +56,15 @@
   --split: 14px;                                     /* the gap between the picture and the area beside it, everywhere: the gallery's own gap between pictures */
   --word-size: clamp(34px, 3.5vw, 54px);             /* the group words */
   --title-size: 26px;                                /* the search, the headings and an object's name: one size, so the top line reads as one; small, so the group words lead */
-  /* Under the title, the peek and the full page use four more sizes and no others */
+  /* Under the title, the peek and its tools use four more sizes and no others */
   --tab-size: 16px;                                  /* the phone sheet's tabs */
   --head-size: 16px;                                 /* a heading inside a panel */
   --text-size: 14px;                                 /* anything you read or press */
-  --small-size: 12px;                                /* names on pictures, the small gallery's headings, a slider's ends */
+  --small-size: 12px;                                /* names on pictures, a slider's ends */
   --top-row: calc(var(--title-size) * 1.15 + 40px);  /* the height of that top line */
   --peek-width: clamp(400px, 48%, 860px);            /* the peek, and the room the gallery makes for it */
+  --rail: 46px;                                      /* the peek's right column: the plus over the tools' icons */
+  --tools-width: min(clamp(320px, 27vw, 420px), 45vw);   /* the tools' panel, beside the picture (dragged: js/object.js) */
 }
 
 /* Day or night, chosen in the bottom left corner; with no choice made, the system's */
@@ -725,16 +727,12 @@ a {
   transition: opacity .12s ease;
 }
 
-/* At the top of the gallery, a category's heading sits on the search's line. It stays there while its
-   pictures scroll under it, until the next category's heading comes up and pushes it out (the owner's
-   test, 2026-12-05), so you always know which category you're in. The heading's own ground hides the
-   pictures going under it, with a clean edge and no fade, and its last row is fully under it by the time it
-   leaves. As it is pushed out it fades, timed by its category's own scrolling (a browser that can't keep
-   that time only pushes it). */
+/* A category's heading sits on the search's line at the gallery's top, and scrolls away with its pictures (the
+   owner's pick of mockups/peek-deeper.html, 2026-12-11; it stuck at the top from 2026-12-05), so no band
+   of ground sits over the gallery and the pictures run to the window's top. Which category you're in is the lit
+   name in the list on the left. */
 .category {
-  --heading: calc(22px + var(--title-size) * 1.15 + 18px);   /* the heading's height */
   padding: 0 var(--gutter) 26px;
-  view-timeline: --category block;
 }
 
 /* A category of the browsing gallery is laid out and drawn only near the screen (2026-12-09, review piece 8):
@@ -750,33 +748,15 @@ a {
   content-visibility: visible;
 }
 
-/* Only the words fade: the heading's ground stays, so nothing shows through it */
-@keyframes heading-out {
-  to { color: transparent; }
-}
-
 .category h2 {
-  position: sticky;
-  top: 0;
-  z-index: 3;
   display: flex;
   align-items: baseline;
   gap: 10px;
   margin: 0;
   padding: 22px 0 18px;
-  background: var(--bg);
   font: 200 var(--title-size)/1.15 var(--head);   /* light, like its count: the bold words are the group and the open object */
   letter-spacing: -.02em;
   color: color-mix(in srgb, var(--ink) 70%, var(--mute));   /* a little gray, still brighter than the count */
-}
-
-/* The heading's words fade from when the category's end reaches the heading's foot (the push starts) until
-   it has gone two thirds of the way up */
-.category h2,
-.category h2 small {
-  animation: heading-out linear both;
-  animation-timeline: --category;
-  animation-range: cover calc(100% - 26px - var(--heading)) cover calc(100% - 26px - var(--heading) / 3);
 }
 
 /* The count sits at the right, as big and as light as the title, in the quieter gray */
@@ -946,7 +926,7 @@ a {
   bottom: 0;
   z-index: 5;
   width: var(--peek-width);
-  padding: 0 var(--gutter) var(--split) 0;   /* on the left, the gallery's gutter beside it is the gap (--split) */
+  padding: 0 calc(var(--gutter) + var(--rail)) var(--split) 0;   /* on the left, the gallery's gutter beside it is the gap (--split); on the right, the tools' column */
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
@@ -976,7 +956,7 @@ a {
   min-height: 460px;
 }
 
-/* The top row, here and on the full page */
+/* The top row, on the search's line */
 .title-row {
   display: flex;
   align-items: center;
@@ -1026,15 +1006,13 @@ a {
   background: var(--bg);
 }
 
-/* A click on the name opens the full page, as the plus does; on the full page it goes back to the peek, as the ✕ does */
-.peek-top .object-name,
-.full-page .object-name {
+/* A click on the name opens the tools, as the plus does, and with them open closes them */
+.peek-top .object-name {
   cursor: pointer;
   transition: color .2s;
 }
 
-.peek-top .object-name:hover,
-.full-page .object-name:hover {
+.peek-top .object-name:hover {
   color: var(--mute);
 }
 
@@ -1047,13 +1025,6 @@ a {
 .peek-picture > .close-peek,
 .peek-top .step-object {
   display: none;   /* only in a phone's sheet (phone.css) */
-}
-
-/* The plus that opens the full page, at the far right: its drawn arms end at the picture's right edge. As the
-   page opens it turns an eighth and becomes the full page's ✕, in the same corner (the script turns it). */
-.peek-top .icon-button.open-full {
-  margin-left: auto;
-  margin-right: -.125em;
 }
 
 .peek-picture {
@@ -1072,7 +1043,7 @@ a {
 }
 
 /* Under the picture: a phone's sheet only (phone.css). On a computer the picture runs down to the peek's foot,
-   and the versions, shape, texture and export are on the full page (the owner's ask, 2026-12-08). */
+   and the versions, shape, texture and export are its tools, beside it (the owner's ask, 2026-12-08). */
 .peek-lower {
   display: none;
 }
@@ -1135,8 +1106,8 @@ a {
 
 /* ---------- Panels you can size (js/panels.js) ----------
    Every panel that sizes touches the picture, so its handle is a short pill just inside the picture's edge:
-   the peek's width on its left, the versions' height on its bottom, the full page's columns on its left and
-   right (the owner's choice, 2026-12-05). The pills show while the pointer is over the picture, quiet, and
+   the peek's width on its left, the versions' height on its bottom, and with the tools open their panel's width
+   on its right (the owner's choice, 2026-12-05). The pills show while the pointer is over the picture, quiet, and
    brighten on the pill itself and while dragged; the rest of the picture still turns the model. A soft halo
    keeps a pill clear of a model behind it. Between two areas, only a narrow gap (--split), and no lines. */
 
@@ -1149,15 +1120,14 @@ a {
   transition: opacity .2s;
 }
 
-:is(.peek-picture, .viewport):not(:hover) > .panel-handle:not(.dragging, :focus-visible) {
+.peek-picture:not(:hover) > .panel-handle:not(.dragging, :focus-visible) {
   opacity: 0;
 }
 
-/* While the picture flies between the peek and the full page, the pills wait */
-.full-page.in-flight .panel-handle,
-.peek.lifted .panel-handle {
-  opacity: 0;
-  transition: none;
+/* The peek's pill sizes the peek while its tools are closed, the panel's sizes the panel while they are open */
+.peek.tools-open .peek-picture > .panel-handle-at-left,
+.peek:not(.tools-open) .peek-picture > .panel-handle-at-right {
+  display: none;
 }
 
 .panel-handle:hover,
@@ -1235,222 +1205,166 @@ a {
 }
 
 
-/* ---------- The full page: the peek's picture grows until the object fills the window ----------
-   Three columns, no top bar. Left: the gallery's objects as a small gallery of their own. Middle: the
-   picture, as big as it gets. Right: the versions, the shape, the texture and the export, their sections in one
-   stack. Over the three, one top row: the search, the name, and the ✕ at the far right. The script moves the picture,
-   the name and the close between their places in the peek and here, and fades the rest. */
+/* ---------- The tools: an object's versions, shape, texture and export, beside its picture in the peek ----------
+   (the owner's pick of mockups/peek-deeper.html, 2026-12-11: B). At the peek's right, a column: the plus on the
+   name's line, over the tools' icons. Opening them (js/full-page.js), the list of groups slides away and the search
+   comes over the gallery, on its line; the peek widens by the panel's width, its picture keeping its own (the
+   script sets --tools-card to it), and the panel takes the right, where the icons were. The plus stays where it is
+   and turns an eighth: their ✕. */
 
-.full-page {
-  position: fixed;
-  inset: 0;
-  z-index: 30;
-  display: grid;
-  /* The side columns' widths can be dragged (js/panels.js), never past a third of the window or so */
-  grid-template-columns: min(var(--full-left, clamp(230px, 18vw, 300px)), 30vw) minmax(0, 1fr) min(var(--full-right, clamp(320px, 27vw, 420px)), 45vw);
-  grid-template-rows: var(--top-row) minmax(0, 1fr);
-  background: var(--bg);
+/* The peek's body is drawn for each object (js/object.js); it lays out as the peek's own */
+.peek-body {
+  display: contents;
 }
 
-.full-page[hidden] {
-  display: none;
+.peek-rail {
+  position: absolute;
+  top: 0;
+  right: var(--gutter);
+  z-index: 6;   /* over the panel: the plus is its ✕ too */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: var(--rail);
 }
 
-/* While the picture is on its way between the peek and here, a stand-in flies and both real ones wait empty.
-   It is the page's first part, so the words on the picture show over it and the columns under it. */
-.picture-in-flight {
-  position: fixed;
+/* The plus, on the name's line: its middle where the name's is */
+.tools-toggle-row {
+  box-sizing: border-box;
   display: flex;
   align-items: center;
-  justify-content: center;
-  background: var(--soft);
-  font-size: var(--text-size);
-  color: var(--faint);
+  height: var(--top-row);
+  padding: 22px 0 18px;
+}
+
+.tools-toggle {
+  font-size: calc(var(--title-size) * 1.1);
+}
+
+.tools-toggle svg {
+  stroke-width: 1.25;
+  transition: transform .38s var(--ease);
+}
+
+.peek.tools-open .tools-toggle svg {
+  transform: rotate(45deg);
+}
+
+/* The icons, from the picture's top down, as thin as the picture's own tools */
+.rail-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+  transition: opacity .15s;
+}
+
+.peek.tools-open .rail-tools {
+  opacity: 0;
   pointer-events: none;
 }
 
-/* the model rides in the stand-in (js/viewer.js pins it there), so the real pictures show none */
-.full-page.in-flight .viewport {
-  background: none;
-  color: transparent;
-}
-
-.peek.lifted .peek-picture,
-.peek.lifted .peek-top .close-peek,
-.peek.lifted .peek-top .object-name {
-  visibility: hidden;
-}
-
-/* The search comes along, in the same corner. Its box ends where the small gallery's pictures end, so the
-   usual gap separates it from the object's name. */
-.full-search {
-  position: relative;
-  min-width: 0;
-}
-
-.full-search .search {
-  padding-right: calc(var(--split) + 12px);
-}
-
-.full-search .search::before {
-  right: var(--split);
-}
-
-/* The top row's right end holds the ✕, at the far right where the plus is on the peek: its drawn lines end at
-   the panel's edge. An unseen letter of the title's size gives the row the title's line. */
-.full-close {
-  display: flex;
-  align-items: baseline;
-  min-width: 0;
-  padding: 22px 24px 18px var(--split);
-}
-
-.full-close::before {
-  content: '\200b';
-  font: 600 var(--title-size)/1.15 var(--head);
-}
-
-.full-close .icon-button.close-full {
-  align-self: center;
-  margin-left: auto;
-  margin-right: -.21em;
-  border: 0;
+.rail-tool {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
   padding: 0;
-  font-size: calc(var(--title-size) * 1.1);
+  border: 0;
+  border-radius: 10px;
+  background: none;
   color: var(--mute);
+  cursor: pointer;
+  transition: color .15s, background .15s;
 }
 
-.full-close .icon-button.close-full:hover {
-  color: var(--ink);
-}
-
-.full-close .icon-button.close-full svg {
-  stroke-width: 1.25;
-}
-
-/* The small gallery: every object, group after group, under their category names. The open one
-   is lit. It fades at the top (once scrolled) and the bottom, like the lists; as the page opens, its blocks
-   rise out of the fade at the bottom (the script moves them). */
-.small-gallery {
-  min-height: 0;
-  overflow-y: auto;
-  scrollbar-width: none;
-  padding: 4px var(--split) 40vh var(--edge);
-  -webkit-mask-image: linear-gradient(transparent, #000 var(--top-fade, 0px), #000 calc(100% - 20vh), transparent);
-  mask-image: linear-gradient(transparent, #000 var(--top-fade, 0px), #000 calc(100% - 20vh), transparent);
-}
-
-.small-gallery::-webkit-scrollbar {
+.rail-tool[hidden] {
   display: none;
 }
 
-/* A group. Only the groups in view are drawn; the script gives each of the others the height it will have. */
-.small-group {
-  content-visibility: auto;
-  contain-intrinsic-block-size: auto 600px;
-}
-
-/* A category's name. The groups have none here: one runs on into the next. */
-.small-gallery h3 {
-  margin: 22px 0 8px;
-  font: 600 var(--small-size) var(--head);   /* the panels' heading face, small */
-  letter-spacing: .01em;
-  color: var(--faint);
-}
-
-.small-gallery > h3:first-child,
-.small-group:first-child > h3:first-child {
-  margin-top: 0;
-}
-
-.small-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(58px, 1fr));
-  gap: 8px;
-}
-
-.small-tile {
-  display: block;
-  border: 0;
-  background: none;
-  padding: 0;
-  cursor: pointer;
-  border-radius: 8px;
-}
-
-.small-picture {
-  position: relative;
-  display: block;
-  aspect-ratio: 1;
-  background: var(--soft);
-  border-radius: 8px;
-  overflow: hidden;
-  transition: background-color .15s;
-}
-
-.small-picture .spec-dot {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  width: 4px;
-  height: 4px;
-  margin: 0;
-}
-
-.small-caption {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 16px 6px 5px;
-  font-size: 10px;   /* the one size outside the five: at 12px one name in seven would not fit a tile this small */
-  line-height: 1.2;
-  text-align: left;
+.rail-tool:hover,
+.rail-tool:focus-visible {
   color: var(--ink);
-  background: linear-gradient(transparent, color-mix(in srgb, var(--bg) 80%, transparent));
-  opacity: 0;
-  transform: translateY(4px);
-  transition: opacity .2s, transform .25s var(--ease);
+  background: var(--soft);
+  outline: none;
 }
 
-.small-tile:hover .small-caption,
-.small-tile:focus-visible .small-caption {
-  opacity: 1;
-  transform: none;
+.rail-tool svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.small-tile:hover .small-picture {
-  background: var(--pick);
+.rail-tool svg .thin {
+  stroke-width: 1.1;
 }
 
-.small-tile.on .small-picture,
-.small-tile.on:hover .small-picture {
-  background: var(--lit);
+/* Open: the list goes, its room the gallery's; the peek widens by the panel, the picture keeping its width */
+.app.tools-open .sidebar {
+  margin-left: calc(-1 * var(--sidebar-width, 300px));
+  visibility: hidden;
 }
 
-/* The picture (later the model, to turn and look at), with the chosen version's name and the view angles on it */
-.full-view {
+.peek.tools-open {
+  width: calc(var(--tools-card) + var(--tools-width));
+  padding-right: var(--tools-width);
+}
+
+.app.tools-open .gallery.beside-peek {
+  margin-right: calc(var(--tools-card) + var(--tools-width));
+}
+
+/* The search, on its line over the gallery, which starts under it */
+.tools-search {
+  display: none;
+  position: relative;
+  flex: none;
+  height: var(--top-row);
+  margin-right: calc(var(--tools-card) + var(--tools-width));
+}
+
+.app.tools-open .tools-search {
+  display: block;
+}
+
+/* Its box ends where the gallery's pictures end, the usual gap short of the peek's ✕ */
+.tools-search .search {
+  padding-right: calc(var(--split) + 12px);
+}
+
+.tools-search .search::before {
+  right: var(--split);
+}
+
+/* The panel: its sections from the picture's top, the plus's ✕ over it on the name's line */
+.tools-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: var(--split);
+  z-index: 5;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  min-width: 0;
-  min-height: 0;
-  padding: 4px 0 22px;
+  width: var(--tools-width);
+  padding-top: calc(var(--top-row) + 4px);
 }
 
-.viewport {
-  position: relative;
+.tools-panel[hidden] {
+  display: none;
+}
+
+.tools-panel .full-panel {
   flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   min-height: 0;
-  background: var(--soft);
-  border-radius: 16px;
-  font-size: var(--text-size);
-  color: var(--faint);
+  padding-top: 0;
 }
 
-/* The picture, in the peek and on the full page (js/picture.js): the tools in three corners and the info in
+/* The picture, in the peek (js/picture.js): the tools in three corners and the info in
    the fourth (the owner's pick from the mock-ups, 2026-12-06). The 3D canvas fills it. */
 .viewer-canvas {
   position: absolute;
@@ -1488,11 +1402,8 @@ a {
   cursor: pointer;
 }
 
-.viewport:not(.has-model) .viewer-canvas,
 .peek-picture:not(.has-model) .viewer-canvas,
-.viewport:not(.has-model) :is(.picture-tools, .picture-info),
-.peek-picture:not(.has-model) :is(.picture-tools, .picture-info),
-.full-page.in-flight .size-label {
+.peek-picture:not(.has-model) :is(.picture-tools, .picture-info) {
   visibility: hidden;
 }
 
@@ -1705,11 +1616,6 @@ a {
   line-height: 1.25;
 }
 
-.full-page.in-flight .lineup-name,
-.peek.lifted .lineup-name {
-  visibility: hidden;
-}
-
 /* The part under the pointer, named beside it (js/viewer.js) */
 .part-name {
   position: absolute;
@@ -1722,11 +1628,6 @@ a {
   background: color-mix(in srgb, var(--bg) 82%, transparent);
   white-space: nowrap;
   pointer-events: none;
-}
-
-.full-page.in-flight .part-name,
-.peek.lifted .part-name {
-  visibility: hidden;
 }
 
 /* The outline's points (js/outline.js): a small dot on each, drawn over the model. Filled, it drags; hollow,
@@ -1803,11 +1704,6 @@ a {
   pointer-events: none;
 }
 
-.full-page.in-flight :is(.outline-point, .point-name),
-.peek.lifted :is(.outline-point, .point-name) {
-  visibility: hidden;
-}
-
 /* A size on the picture, beside its line */
 .size-label {
   position: absolute;
@@ -1868,7 +1764,7 @@ a {
   border-radius: 8px;
 }
 
-/* A name on a strip's picture is as small as a small gallery tile's, which it is as big as */
+/* A name on a strip's picture is small, as the strip's pictures are */
 .full-panel .version-caption {
   padding: 14px 5px 5px;
   border-radius: 0 0 8px 8px;
@@ -1926,10 +1822,6 @@ a {
   font-size: var(--text-size);
   line-height: 1.5;
   color: var(--mute);
-}
-
-.small-gallery .note {
-  margin: 0;
 }
 
 .section-head {
@@ -2878,7 +2770,7 @@ a {
   font-size: var(--text-size);
 }
 
-/* In the full page's stack it sits between sections, over Shape's first */
+/* In the tools' stack it sits between sections, over Shape's first */
 .panel-stack > .part-focus {
   margin-top: 4px;
 }
@@ -2903,7 +2795,7 @@ a {
   color: var(--ink);
 }
 
-/* On the full page the stack holds the other groups' sections too: only Shape's fade */
+/* In the tools the stack holds the other groups' sections too: only Shape's fade */
 .focused :is(.slider, .choice-row, .facts.fixed-sizes > *):not(.for-part, .budget, .step-slider, [data-group]:not([data-group="shape"]) *) {
   opacity: .32;
   transition: opacity .2s;

@@ -167,7 +167,7 @@ let drawn = null;    // what the panel was drawn from: {object, facts, variant, 
 // Fills the Shape tab. It may wait a moment the first time, while a probe's copy of the facts is read.
 export async function fillShape(body) {
   const object = state.object, spec = specOf(object);
-  const folds = !!body.stackedIn;   // the full page's stack; a phone's sheet shows the contents alone
+  const folds = !!body.stackedIn;   // the tools' stack; a phone's sheet shows the contents alone
   if (spec.isTemplate) {
     body.innerHTML = templateHtml(spec, folds);
     return;
@@ -292,7 +292,7 @@ const stepWords = step => (step ? `step ${step > 0 ? '+' : '−'}${Math.abs(step
 // A step the build skips (an up step over the top) is never offered; the others are built with their own skip list.
 const offeredOf = (steps, range) => steps.filter(each => !each.skipped && ((each.changes && !(each.over ?? each.triangles > range.hi)) || each.step === 0));
 let stepsAsked = 0;
-// The peek keeps its panes while the full page is open, so each holds a Triangles card: the one in view is wanted
+// A phone's sheet and the tools' panel can each hold a Triangles card: the one in view is wanted
 const inView = selector => [...document.querySelectorAll(selector)].find(each => !!each.closest('#full-page') === state.fullOpen) ?? null;
 
 export function showTriangles() {
@@ -452,7 +452,7 @@ export function focusPart(part) {
   showFocus();
 }
 
-// Where the panel's controls are: the box it was drawn in, or, once the full page has moved its sections into its
+// Where the panel's controls are: the box it was drawn in, or, once the tools have moved its sections into their
 // stack (js/full-page.js), that stack, which holds the other groups' sections too. "own" leaves those out.
 const panelOf = () => {
   const body = drawn?.body;
@@ -481,7 +481,7 @@ function showFocus() {
   const name = escapeHtml(upper(focus.part));
   const line = whole ? 'The main shape: every size' : found.size ? `${found.size} ${found.size > 1 ? 'controls name it' : 'control names it'}` : 'No size, pick or switch names it';
   const focusLine = `<div class="part-focus"><span><b>${name}</b><small>${line}</small></span><button data-part-clear>Show all</button></div>`;
-  const shapeFirst = panel.querySelector(':scope > [data-group="shape"]');   // in the full page's stack, over Shape's first
+  const shapeFirst = panel.querySelector(':scope > [data-group="shape"]');   // in the tools' stack, over Shape's first
   if (shapeFirst) shapeFirst.insertAdjacentHTML('beforebegin', focusLine);
   else panel.insertAdjacentHTML('afterbegin', focusLine);
   if (shapeFirst) panel.querySelector('.part-focus').dataset.group = 'shape';

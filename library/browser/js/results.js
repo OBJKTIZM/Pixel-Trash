@@ -30,7 +30,7 @@ export function runSearch() {
 
   clear.hidden = !input.value;
   el.app.classList.toggle('searching', searching());
-  if (state.object && !state.fullOpen) closeObject(true);   // on the full page the object stays open
+  if (state.object && !state.fullOpen) closeObject(true);   // with its tools open the object stays open
   if (!state.group) state.group = groups[0];
 
   // The gallery is built again.
@@ -211,8 +211,8 @@ input.addEventListener('keydown', e => {
   }
 });
 
-// The search gives way as the list wakes, gone before the words reach it; while there is a query, or on
-// the full page, it stays.
+// The search gives way as the list wakes, gone before the words reach it; while there is a query, or with an
+// object's tools open (the list gone), it stays.
 let boxOpacity = 1, wordOpacity = 1;
 export function tickSearchBox() {
   const opacity = input.value || state.fullOpen ? 1 : 1 - ease(Math.min(1, list.wake * 2.5));

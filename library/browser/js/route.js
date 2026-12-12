@@ -1,9 +1,9 @@
 // The address and the browser's history.
 //
 // The address always says what the page shows: ?q=words#group/category/object, with /open at the end for
-// the full page. Opening an object adds one step to the history, and the full page a second, so the
-// browser's back button (or a swipe) goes full page → peek → gallery, and forward goes the other way.
-// Each step remembers its depth: 0 the gallery, 1 an object, 2 its full page.
+// its tools. Opening an object adds one step to the history, and its tools a second, so the browser's back
+// button (or a swipe) goes tools → peek → gallery, and forward goes the other way.
+// Each step remembers its depth: 0 the gallery, 1 an object, 2 its tools (once a full page of their own).
 import { groups } from './catalog.js';
 import { state, el, searching } from './state.js';
 import { goToGroup } from './group-list.js';
@@ -13,7 +13,7 @@ import { openObject, closeObject } from './object.js';
 import { openFull, closeFull } from './full-page.js';
 
 let onObjectStep = false;   // the history holds our step for an open object
-let onFullStep = false;     // ...and our step for the full page
+let onFullStep = false;     // ...and our step for its tools
 
 // This page load starts at the gallery, whatever was in the history before a reload.
 try { history.replaceState({ step: 0 }, ''); } catch (e) {}
@@ -35,7 +35,7 @@ export function enterFullStep() {
   if (!onFullStep) onFullStep = addStep(2);
 }
 
-// Go back one level: full page → peek → gallery. Through the browser's history when opening added a step,
+// Go back one level: tools → peek → gallery. Through the browser's history when opening added a step,
 // so the ✕, Esc, the back button and a swipe all agree.
 export function back() {
   if (state.fullOpen) {
@@ -45,6 +45,13 @@ export function back() {
     if (onObjectStep) history.back();
     else closeObject();
   }
+}
+
+// Close the object, and its tools if they are open: back two steps at once (the peek's ✕ with the tools open).
+export function backOut() {
+  const steps = (onFullStep ? 1 : 0) + (onObjectStep ? 1 : 0);
+  if (steps) history.go(-steps);
+  else if (state.object) closeObject();
 }
 
 // Write what the page shows into the address, without adding a step.
@@ -88,7 +95,7 @@ export function showAddress(address) {
 
   const object = objectIn(address);
   if (!canOpen(object)) return;
-  writeAddress();   // this step of the history is the gallery; the object and the full page each add their own
+  writeAddress();   // this step of the history is the gallery; the object and its tools each add their own
   openObject(object).then(() => { if (address.full && state.object === object) openFull(true); });
 }
 
@@ -118,7 +125,7 @@ addEventListener('popstate', () => {
     return;
   }
 
-  // Forward again, to an object or full page that was closed: open what that step's address names.
+  // Forward again, to an object or its tools, closed: open what that step's address names.
   if (address.query.trim() !== el.searchInput.value.trim()) setQuery(address.query);
   const object = objectIn(address);
   const opened = canOpen(object) && object !== state.object ? openObject(object) : Promise.resolve();

@@ -19,8 +19,8 @@
 // stay whole. Each number sits just after its name, small and faint.
 // Choices in one list widen it (Scout or Pack); lists narrow each other (a model, in Paper). The gallery, the
 // search's results and names, and the category links show only what is left; a category left empty goes, and
-// when the group in view is left empty the gallery goes to the first group that still has something. The full
-// page's small gallery shows everything. Nothing is kept for the next visit.
+// when the group in view is left empty the gallery goes to the first group that still has something. Nothing
+// is kept for the next visit.
 import { groups, objects, escapeHtml } from './catalog.js';
 import { state, el } from './state.js';
 import { modelSourceOf } from './models.js';

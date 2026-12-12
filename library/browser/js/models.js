@@ -1,4 +1,4 @@
-// Which model a version shows, and the 3D viewer that shows it, shared by the peek and the full page. There
+// Which model a version shows, and the 3D viewer that shows it, shared by the peek and its tools. There
 // is one viewer: its picture moves to whichever of the two is showing, and rides along as one grows into
 // the other.
 //

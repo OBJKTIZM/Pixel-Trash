@@ -2,7 +2,7 @@
 // before (review-2026-12-09.md has the first numbers). It opens the site in a headless Chrome with its real
 // graphics card, and prints:
 //   - loading: the requests and their weight by kind, when the page first draws, the long tasks, the page's size;
-//   - moving: for the peek and the full page opening and closing, on a computer and as a phone, the frames
+//   - moving: for the peek and its tools opening and closing, on a computer and as a phone, the frames
 //     that came late and when, counted from the click, and what the browser spent its time on (layout, paint,
 //     scripts, the graphics card).
 // The moving part runs four times slower than this machine (a mid-range laptop or phone), since a fast one
@@ -149,7 +149,7 @@ const tile = OBJECT.split('/').at(-1), group = OBJECT.split('/').slice(0, 2).joi
 try {
   if (only !== 'moving') {
     await loading('the gallery, on a computer', '', false);
-    await loading('straight to an object\'s full page, on a computer', `#${OBJECT}/open`, false);
+    await loading('straight to an object\'s tools, on a computer', `#${OBJECT}/open`, false);
     await loading('the gallery, as a phone (4 times slower, fast 4G)', '', true);
   }
   if (only !== 'load') {
@@ -160,11 +160,11 @@ try {
     console.log(`\nMoving, on a computer ${SLOWER} times slower than this one:`);
     await moving('the peek opens, first time', click(`.tile[data-object="${tile}"]`));
     await moving('the peek, to another object', click(`.tile[data-object="${OTHER}"]`));
-    await moving('the full page opens, first time', click('#peek [data-open-full]'), 1800);
-    await moving('the full page, to another object', click(`#full-page .small-tile[data-object="${tile}"]`));
-    await moving('the full page closes', click('#full-page [data-close]'));
-    await moving('the full page opens again', click('#peek [data-open-full]'), 1800);
-    await run(click('#full-page [data-close]')); await sleep(2500);
+    await moving('the tools open, first time', click('#peek [data-tools-toggle]'), 1800);
+    await moving('the tools, to another object', click(`.tile[data-object="${tile}"]`));
+    await moving('the tools close', click('#peek [data-tools-toggle]'));
+    await moving('the tools open again', click('#peek [data-tools-toggle]'), 1800);
+    await run(click('#peek [data-tools-toggle]')); await sleep(2500);
     await moving('the peek closes', click('#peek .close-peek'));
     await moving('the gallery scrolls 3000 px', `document.querySelector('#gallery').scrollBy({ top: 3000, behavior: 'smooth' })`);
 

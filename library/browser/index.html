@@ -85,18 +85,33 @@
     </div>
   </div>
 
-  <!-- Right: the gallery, with the peek at one object sliding in beside it. -->
+  <!-- Right: the gallery, with the peek at one object sliding in beside it. With its tools open, the list above
+       slides away and the search comes here, on its line over the gallery. -->
   <div class="content">
+    <div class="tools-search" id="tools-search"></div>
     <div class="gallery-frame">
       <main class="gallery" id="gallery" tabindex="-1"></main>
     </div>
-    <aside class="peek" id="peek" aria-label="Object"></aside>
+    <!-- The peek (js/object.js draws its body for each object): the name, the picture, and a phone's sheet; at its
+         right the tools' column, the plus over their icons; and the tools' panel, which opens beside the picture
+         (js/full-page.js) -->
+    <aside class="peek" id="peek" aria-label="Object">
+      <div class="peek-body" id="peek-body"></div>
+      <div class="tools-panel" id="full-page" aria-label="Tools" hidden></div>
+      <div class="peek-rail">
+        <div class="tools-toggle-row"><button class="icon-button tools-toggle" data-tools-toggle aria-label="Open the tools" title="Open the tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3V21M3 12H21"/></svg></button></div>
+        <div class="rail-tools">
+          <button class="rail-tool" data-tool="versions" title="Version" aria-label="Version"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M8.5 5h8.5a2 2 0 0 1 2 2v8.5"/></svg></button>
+          <button class="rail-tool" data-tool="shape" title="Shape" aria-label="Shape"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h9M18 7.5h2M4 16.5h3M11 16.5h9"/><circle cx="15.5" cy="7.5" r="2.2"/><circle cx="9" cy="16.5" r="2.2"/></svg></button>
+          <button class="rail-tool" data-tool="texture" title="Texture" aria-label="Texture"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path class="thin" d="M4.5 13.5l9-9M10.5 19.5l9-9M4.5 19.5l15-15"/></svg></button>
+          <button class="rail-tool" data-tool="about" title="About" aria-label="About"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8v.01"/></svg></button>
+          <button class="rail-tool" data-tool="export" title="Export" aria-label="Export"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg></button>
+        </div>
+      </div>
+    </aside>
   </div>
 
 </div>
-
-<!-- One object, filling the window. -->
-<div class="full-page" id="full-page" role="dialog" aria-label="Object" hidden></div>
 
 <!-- three.js, for the full page's 3D picture: a copy of the Field Guide's, loaded only when a model shows -->
 <!-- The probes' code (served by serve.mjs, or online under probes/) asks for the Field Guide's copy of three.js by path: it gets this one, so there is only one.

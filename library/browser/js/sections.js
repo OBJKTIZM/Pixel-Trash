@@ -1,4 +1,4 @@
-// The right panel's sections, in Shape, Texture and the full page's stack: each a panel that folds (picked by the owner on 2026-12-05,
+// The right panel's sections, in Shape, Texture and the tools' stack: each a panel that folds (picked by the owner on 2026-12-05,
 // from a trial page: see backlog.md). The heading is a row on the panel: the section's name and a chevron, and
 // nothing else (the owner's ask, 2026-12-09; until then it also said in grey what the section held). Folded, the
 // panel stays short, and any section can be open beside another.
@@ -19,13 +19,13 @@ export function foldHtml(id, name, body, { startsOpen = false, title = '' } = {}
   </section>`;
 }
 
-// A section as its place wants it. In the full page's stack, a panel that folds. In a phone's sheet, where a
+// A section as its place wants it. In the tools' stack, a panel that folds. In a phone's sheet, where a
 // tab already names it, its contents alone on a panel.
 export const sectionHtml = (id, name, body, { folds = true, title = '' } = {}) => (folds
   ? foldHtml(id, name, body, { title })
   : `<section class="card plain-section" data-section="${id}">${body}</section>`);
 
-// Folds, at once, every section in "parent" that no one has opened or folded yet: on the full page every section
+// Folds, at once, every section in "parent" that no one has opened or folded yet: in the tools every section
 // starts folded (the owner's pick of mockups/panel-nav.html, 2026-12-08). One whose controls a part picked on the
 // model brought forward (js/shape.js) stays open.
 export function foldUntouched(parent) {
@@ -84,7 +84,7 @@ export function orderSections(parent) {
 }
 
 // The panel's sections, in their new order, take the place in the order kept where the first of them was, so
-// a move in the peek's Shape leaves where the full page's stack put Shape among the other groups.
+// a move in the peek's Shape leaves where the tools' stack put Shape among the other groups.
 function keepOrder(parent) {
   const ids = foldsIn(parent).map(fold => fold.dataset.section);
   const first = order.findIndex(id => ids.includes(id));

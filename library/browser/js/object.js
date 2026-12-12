@@ -1,10 +1,11 @@
 // One object, open. First as a peek: a panel on the right, beside the gallery, which narrows as the panel
 // slides in, so you can compare. Another tile changes what it shows; the open tile again, Esc or the
 // browser's back close it.
-// On a computer the peek shows the name and the picture, nothing under it: the versions, the shape, the texture
-// and the export are on the full page, which the name or the plus at the far right opens; the plus turns into its
-// ✕ (the owner's ask, 2026-12-08, once the full page's panel was one stack). Its width can be dragged
-// (js/panels.js). On a phone the area under the picture stays: its sheet's tabs (js/phone.js).
+// On a computer the peek shows the name and the picture, nothing under it, and at its right a column with a plus
+// over the tools' icons. The versions, the shape, the texture and the export are its tools, which open beside the
+// picture (js/full-page.js): the plus, the name or an icon opens them, and the plus turns into their ✕ in the
+// same place (the owner's picks, 2026-12-11). Its width can be dragged (js/panels.js). On a phone the area under
+// the picture stays: its sheet's tabs (js/phone.js).
 import { escapeHtml, objectById, nameHtml } from './catalog.js';
 import { state, el, searching, phone } from './state.js';
 import { mod, glide, reducedMotion, SLIDE } from './util.js';
@@ -13,11 +14,11 @@ import { goToGroup } from './group-list.js';
 import { renderGallery, cancelRender, tileFor, objectsInView, reflowGallery, noteWidth, afterRelayout } from './gallery.js';
 import { pictureTiles, holdStills } from './tile-pictures.js';
 import { addHandle, keptFor, keep } from './panels.js';
-import { openFull, closeFull, renderFull, versionPicked, exportHtml, onExportClick } from './full-page.js';
+import { openFull, closeFull, renderFull, versionPicked, exportHtml, onExportClick, groupsOf } from './full-page.js';
 import { fillShape, fillState, onShapeInput, onShapeClick } from './shape.js';
 import { fillTexture, onTextureClick } from './texture.js';
 import { orderSections } from './sections.js';
-import { back, writeAddress, enterObjectStep } from './route.js';
+import { back, backOut, writeAddress, enterObjectStep } from './route.js';
 import { pictureHtml, showPicture } from './picture.js';
 import { aboutHtml, fillNotes } from './about.js';
 
@@ -25,18 +26,17 @@ const peek = el.peek, view = el.gallery;
 peek.inert = true;   // closed until an object opens
 
 // Drawn, so their lines stay thin at any size
-export const ICON_CLOSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg>';
+const ICON_CLOSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg>';
 // The arrows either side of the name in a phone's sheet, to the previous and next object (the owner's pick of
 // mockups/sheet-arrows.html, B, 2026-12-08)
 const ICON_BACK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12L14.5 18.5"/></svg>';
 const ICON_NEXT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12L9.5 18.5"/></svg>';
-const ICON_OPEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3V21M3 12H21"/></svg>';   // a plus, its arms as long as the ✕'s strokes look: turned an eighth, it is the ✕
 
 // ---- Opening and closing
 
 // Its spec is read first if it isn't yet (js/specs.js): the peek then opens a moment later, and only if no
 // other object was asked for meanwhile. The answer is a promise, kept once it has opened, for what must follow
-// it (the full page, from an address).
+// it (the tools, from an address).
 let wanted = null;
 export function openObject(object, tile) {
   if (!object) return Promise.resolve();
@@ -46,7 +46,7 @@ export function openObject(object, tile) {
 
   // An object from another group: the gallery goes to its group first.
   if (!searching() && object.group !== state.group) {
-    if (previous) closeObject(true, stayFull);   // on the full page, only the peek underneath starts again
+    if (previous) closeObject(true, stayFull);   // with the tools open, they stay; only the peek starts again
     state.group = object.group;
     goToGroup(object.group, true);
     state.category = object.category;
@@ -63,7 +63,7 @@ export function openObject(object, tile) {
 
   showPeek(previous);
   markSelected();
-  if (stayFull && !state.fullOpen) openFull(true);   // stepping on the full page stays on it
+  if (stayFull && !state.fullOpen) openFull(true);   // stepping with the tools open keeps them open
   else if (state.fullOpen) renderFull();
   // The next and the previous, read ahead: the arrows step to them
   const all = objectsInView(), i = all.indexOf(object);
@@ -88,7 +88,8 @@ function showPeek(previous) {
     }
     return;
   }
-  peek.innerHTML = peekHtml(state.object);
+  el.peekBody.innerHTML = peekHtml(state.object);
+  markRail();
   addPeekHandles();
   peek.scrollTop = 0;
   peek.inert = false;
@@ -117,6 +118,7 @@ function stepPeek() {
   const tabs = peek.querySelector('.lower-views');
   if (tabs && [...tabs.children].map(tab => tab.dataset.lowerView).join() !== lowerViewsOf(object).map(([key]) => key).join()) tabs.innerHTML = lowerTabsHtml(object);
   markLower();
+  markRail();
   showPeekModel();
   peek.scrollTop = 0;
 
@@ -128,21 +130,25 @@ function stepPeek() {
 }
 
 // The reverse of opening: the gallery widens as the panel leaves. "instant" when the page is changing anyway;
-// "keepFull" when the full page is staying open for another object.
+// "keepFull" when the tools are staying open for another object.
 export function closeObject(instant, keepFull) {
   if (!state.object) return;
   const tile = state.openTile;
   state.object = null;
   state.openTile = null;
-  if (!keepFull) closeFull(true);
+  // The tools close with it, unless they stay for another object; with the peek open, in the same glide
+  const room = () => {
+    if (!keepFull) closeFull(true);
+    makeRoom();
+  };
   if (peek.classList.contains('open')) {
     const focusInside = peek.contains(document.activeElement);
     peek.classList.remove('open');
     peek.inert = true;   // out of sight: its buttons are out of reach too
     if (focusInside) (tile || view).focus({ preventScroll: true });
-    if (instant) makeRoom();
-    else reflowGallery(makeRoom, tile);
-  }
+    if (instant) room();
+    else reflowGallery(room, tile);
+  } else if (!keepFull) closeFull(true);
   markSelected();
   writeAddress();
 }
@@ -192,7 +198,7 @@ export function stepObject(by) {
 function peekHtml(object) {
   const name = escapeHtml(object.name);
   return `<div class="peek-card">
-    <div class="title-row peek-top"><button class="icon-button close-peek" data-close aria-label="Close, back to the gallery" title="Close">${ICON_CLOSE}</button><button class="icon-button step-object" data-step-object="-1" aria-label="Previous model" title="Previous">${ICON_BACK}</button><div><h2 class="object-name" data-open-full title="${name}">${nameHtml(object)}</h2></div><button class="icon-button step-object" data-step-object="1" aria-label="Next model" title="Next">${ICON_NEXT}</button><button class="icon-button open-full" data-open-full aria-label="Open the full page" title="Open">${ICON_OPEN}</button></div>
+    <div class="title-row peek-top"><button class="icon-button close-peek" data-close aria-label="Close, back to the gallery" title="Close">${ICON_CLOSE}</button><button class="icon-button step-object" data-step-object="-1" aria-label="Previous model" title="Previous">${ICON_BACK}</button><div><h2 class="object-name" data-open-full title="${name}">${nameHtml(object)}</h2></div><button class="icon-button step-object" data-step-object="1" aria-label="Next model" title="Next">${ICON_NEXT}</button></div>
     <div class="peek-picture">${pictureHtml()}<button class="icon-button close-peek" data-close aria-label="Close, back to the gallery" title="Close">${ICON_CLOSE}</button></div>
     <div class="peek-lower">
       <div class="lower-views" role="tablist" aria-label="Under the picture">${lowerTabsHtml(object)}</div>
@@ -205,11 +211,10 @@ function peekHtml(object) {
   </div>`;
 }
 
-// The picture, with its tools and info, and under it the view shown. Only while the full page is closed:
-// when it is open, all of them are there.
+// The picture, with its tools and info, and under it a phone's view.
 // "after": the peek's slide, still running (js/picture.js waits for it).
 export function showPeekModel(after = null) {
-  if (!state.object || state.fullOpen) return;
+  if (!state.object) return;
   showPicture(peek.querySelector('.peek-picture'), after);
   fillLower();
 }
@@ -231,7 +236,7 @@ function fillLower() {
   }
 }
 
-// The versions: variant, damage and look, a row of small pictures each, as on the full page's Versions tab.
+// The versions: variant, damage and look, a row of small pictures each, as in the tools' Version.
 // Each picture is a still of the version it would pick.
 function showPeekVersions() {
   const box = peek.querySelector('.peek-versions');
@@ -257,17 +262,33 @@ function addPeekHandles() {
     min: 340, max: () => room() - 240,
     moved: () => { afterRelayout(); fitName(); },
   });
+  // With the tools open, their panel's width, on the picture's right edge (app.css shows each pill in its own
+  // case: the peek's while the tools are closed, the panel's while they are open)
+  addHandle(picture, {
+    name: 'full-right', edge: 'left', at: 'right',
+    measure: () => el.fullPage.offsetWidth,
+    apply: px => (px == null ? document.documentElement.style.removeProperty('--tools-width')
+      : document.documentElement.style.setProperty('--tools-width', `min(${px}px, 45vw)`)),
+    min: 280, max: 640,
+    moved: () => { afterRelayout(); fitName(); },
+  });
+}
+
+// The tools' icons in the peek's right column: those of the groups this object has
+function markRail() {
+  const groups = state.object ? groupsOf(state.object) : [];
+  peek.querySelectorAll('[data-tool]').forEach(icon => { icon.hidden = !groups.includes(icon.dataset.tool); });
 }
 
 // The area under the peek's picture, a phone's sheet: the versions, the shape, the texture or the export,
 // picked by the words at its top, the choice kept. (A computer had it too, under its picture, from 2026-12-05,
-// opened by the sliders on the picture; both went on 2026-12-08, the full page's panel having it all.)
+// opened by the sliders on the picture; both went on 2026-12-08, the tools' panel having it all.)
 const LOWER_VIEWS = [['versions', 'Versions'], ['shape', 'Shape'], ['texture', 'Texture'], ['export', 'Export']];
 // An object the experiment made has no versions, shape or texture to choose: About and Export only (js/about.js)
 const EXPERIMENT_VIEWS = [['about', 'About'], ['export', 'Export']];
 // A pack model with more than one look (js/experiments.js) shows them under Versions first
 // and the cup's ladder its Triangles under Shape (js/experiments.js)
-export const lowerViewsOf = object => (!object?.experiment ? LOWER_VIEWS
+const lowerViewsOf = object => (!object?.experiment ? LOWER_VIEWS
   : object.experiment.looks?.length > 1 ? [['versions', 'Versions'], ...EXPERIMENT_VIEWS]
   : object.experiment.rungs ? [['shape', 'Shape'], ...EXPERIMENT_VIEWS] : EXPERIMENT_VIEWS);
 const lowerTabsHtml = object => lowerViewsOf(object).map(([key, title]) => `<button role="tab" data-lower-view="${key}">${title}</button>`).join('');
@@ -290,7 +311,7 @@ phone.addEventListener('change', () => {
 });
 
 // A part picked on the model, in the peek: where its controls are brought forward (js/shape.js). On a phone,
-// the sheet at Shape; on a computer, the full page, its panel at Shape.
+// the sheet at Shape; on a computer, the tools, at Shape.
 document.addEventListener('pick-part', ({ detail }) => {
   if (state.fullOpen || !state.object || state.object.experiment || detail.part == null) return;
   if (!phone.matches) {
@@ -303,7 +324,7 @@ document.addEventListener('pick-part', ({ detail }) => {
   fillLower();
 });
 
-// The versions: variant, damage and look, each a column of pictures under its name, on the full page.
+// The versions: variant, damage and look, each a column of pictures under its name, in the tools.
 export function versionsHtml(spec) {
   const column = axis => {
     if (spec.copies && axis.key === 'look') axis = { ...axis, title: 'Copies' };   // the pack's code: its copies differ in shape too
@@ -337,7 +358,7 @@ function pickVersion(axis, choice) {
   }
   document.querySelectorAll(`[data-axis="${axis}"]`).forEach(tile => tile.classList.toggle('on', +tile.dataset.choice === choice));
   versionPicked();
-  showPeekModel();   // the peek's picture and versions, when the full page is closed
+  showPeekModel();   // the picture, and a phone's versions
 }
 
 // A version clicked in the picture's lineup of all versions (js/picture.js): picked as if from its tiles
@@ -345,7 +366,7 @@ document.addEventListener('pick-version', ({ detail }) => {
   for (const axis of ['variant', 'damage']) pickVersion(axis, detail[axis]);
 });
 
-// A long name, in the peek or on the full page, shrinks to fit its row, down to three quarters of its size;
+// A long name, in the peek, shrinks to fit its row, down to three quarters of its size;
 // past that it ends in "…".
 export function fitName(name = peek.querySelector('.peek-top .object-name')) {
   if (!name) return;
@@ -358,13 +379,12 @@ export function fitName(name = peek.querySelector('.peek-top .object-name')) {
 
 export function fitNames() {
   fitName();
-  fitName(document.querySelector('#full-title .object-name'));
 }
 
 
-// ---- Clicks inside an open object, in the peek or on the full page. True if the click was one of these.
+// ---- Clicks inside an open object, in the peek or its tools. True if the click was one of these.
 
-export function onObjectClick(e) {
+function onObjectClick(e) {
   const stepper = e.target.closest('[data-step-object]');
   if (stepper) {
     stepObject(+stepper.dataset.stepObject);
@@ -388,12 +408,21 @@ export function onObjectClick(e) {
     pickVersion(version.dataset.axis, +version.dataset.choice);
     return true;
   }
+  // The peek's ✕ closes the object, its tools too if they are open; the plus over the icons, or the name, opens
+  // the tools or, open, closes them; an icon opens them at its section
   if (e.target.closest('[data-close]')) {
-    back();
+    if (state.fullOpen) backOut();
+    else back();
     return true;
   }
-  if (e.target.closest('[data-open-full]')) {
-    openFull();
+  if (e.target.closest('[data-open-full], [data-tools-toggle]')) {
+    if (state.fullOpen) back();
+    else openFull();
+    return true;
+  }
+  const tool = e.target.closest('[data-tool]');
+  if (tool) {
+    openFull(false, tool.dataset.tool);
     return true;
   }
   return false;
@@ -406,7 +435,7 @@ peek.addEventListener('input', onShapeInput);
 // standard also names the version and draws the view again.
 let redrawing = false;
 document.addEventListener('shape-changed', ({ detail }) => {
-  if (state.fullOpen || !state.object) return;
+  if (!state.object) return;
   if (detail.version) {
     showPeekModel();
     return;

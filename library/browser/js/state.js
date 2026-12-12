@@ -7,7 +7,7 @@ export const state = {
   category: null,    // the category in view
   object: null,      // the open object
   openTile: null,    // the tile the open object came from, to go back to
-  fullOpen: false,   // the open object fills the window
+  fullOpen: false,   // the open object's tools are open, beside its picture in the peek (the full page, until 2026-12-11)
   version: null,     // the version the big picture shows: {object, variant, damage, look}, as places in the spec's lists,
                      // and the state chosen in the Shape tab by name (null for the variant's first)
   shapes: {},        // what was changed in the Shape tab, per object id: {variant, sizes, picks, switches} (see shapeOf)
@@ -47,7 +47,9 @@ export const el = {
   filterClear: byId('filter-clear'),
   gallery: byId('gallery'),
   peek: byId('peek'),
-  fullPage: byId('full-page'),
+  peekBody: byId('peek-body'),
+  fullPage: byId('full-page'),   // the tools' panel in the peek (a page of its own until 2026-12-11, hence its name)
+  toolsSearch: byId('tools-search'),
 };
 
 export const searching = () => !!state.search;

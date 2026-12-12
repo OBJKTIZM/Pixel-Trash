@@ -3,8 +3,7 @@
 // with no 3D model built; otherwise, and on every version tile, the still is made on the fly. A tile with no
 // model stays plain.
 // - A version tile shows the version it would pick: the open version, with that one choice changed.
-// - A gallery tile, in the main gallery, the search results or the full page's small gallery, shows the
-//   object's first version.
+// - A gallery tile, in the gallery or the search results, shows the object's first version.
 //
 // A still made on the fly waits until its tile is within half a screen of being seen, and they are made two at a
 // time, so the page never builds every model at once: on a phone the experiment's 42 alone would take
@@ -15,10 +14,11 @@
 // Only a tile that could get a still is watched for coming near the screen. A gallery tile whose object has no
 // model at all, which is most of the library until its models are made, is left plain at once: the probes'
 // list says so (js/models.js, mayHaveModel). Until 2026-12-09 every tile with no saved thumbnail was watched,
-// about 1,700 in the gallery and as many in the small one, and the browser checked them all on every frame.
+// about 1,700 in the gallery and as many in the full page's small one, and the browser checked them all on
+// every frame.
 //
-// The smallest tiles show the saved thumbnail's 256 px copy (2026-12-09, the owner's pick): the full page's small
-// gallery, and the gallery and search results while the pictures are Small. At about 110 to 150 px, even on a
+// The smallest tiles show the saved thumbnail's 256 px copy (2026-12-09, the owner's pick): the gallery and
+// search results while the pictures are Small. At about 110 to 150 px, even on a
 // sharp screen, it looks all but the same and weighs 40% as much. Medium and Large show the 512 px one; a change
 // of size swaps the address of every saved picture already on the page (smallSize).
 import { state } from './state.js';
@@ -41,8 +41,8 @@ export function pictureTiles(within) {
   // A gallery's tiles all scroll in one box: it is looked for once, by the first tile that has to be watched
   let box;
   const galleryBox = where => (box === undefined ? (box = scrollerOf(where)) : box);
-  within.querySelectorAll('.tile[data-object], .small-tile[data-object]').forEach(tile =>
-    paint(tile.querySelector('.tile-picture, .small-picture'), objectById(tile.dataset.object), FIRST, galleryBox, true));
+  within.querySelectorAll('.tile[data-object]').forEach(tile =>
+    paint(tile.querySelector('.tile-picture'), objectById(tile.dataset.object), FIRST, galleryBox, true));
 }
 
 // "boxOf" finds the box that scrolls the tile; "gallery" is a gallery's tile, which shows the object's saved
@@ -70,8 +70,8 @@ async function paint(where, object, version, boxOf, gallery = false) {
   else delete still.dataset.saved;
 }
 
-// Whether a gallery tile is one of the smallest: the small gallery's always, the others while the pictures are Small
-const smallSize = where => where.classList.contains('small-picture') || document.documentElement.dataset.tiles === 'small';
+// Whether a gallery tile is one of the smallest: while the pictures are Small
+const smallSize = () => document.documentElement.dataset.tiles === 'small';
 document.addEventListener('tiles-changed', () =>
   document.querySelectorAll('.tile-picture > .still[data-saved]').forEach(async still => {
     const picture = await savedThumbnail(objectById(still.dataset.saved), smallSize(still.parentElement));
@@ -112,8 +112,8 @@ function done(where, mine, picture) {
   return picture;
 }
 
-// ---- Near the screen: within half a screen of the part of the page that scrolls it (the gallery, the results, the
-// small gallery), above or below.
+// ---- Near the screen: within half a screen of the part of the page that scrolls it (the gallery, the results, a
+// section of the tools), above or below.
 const near = new WeakSet();
 const waiting = new Map();      // tile → what to call once it is near
 const watchers = new Map();     // the box that scrolls → its IntersectionObserver

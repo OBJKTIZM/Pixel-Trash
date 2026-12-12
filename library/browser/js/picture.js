@@ -1,10 +1,10 @@
-// The picture: the chosen version's model in 3D, with a few tools on it. The peek and the full page show the
-// same picture, one at a time, so they share how you look at it: the surface, the sizes and the view stay
-// as you left them when you open or close the full page.
+// The picture: the chosen version's model in 3D, with a few tools on it, in the peek. How you look at it is
+// kept: the surface, the sizes and the view stay as you left them when the tools open or close, or the
+// object changes.
 // The tools sit in the picture's corners (the owner's pick from the mock-ups, 2026-12-06, mockups/picture-tools.html):
 // top left the surface, its four opening downward; top right the view, with the sizes, outline and all
 // versions in a column under it; bottom right turning by itself; bottom left the info icon. (The peek's
-// sliders, which opened an area under its picture, went on 2026-12-08: the full page's panel has it all.) The info is the model's numbers alone, a
+// sliders, which opened an area under its picture, went on 2026-12-08: the tools' panel has it all.) The info is the model's numbers alone, a
 // small stack on the picture that takes the icon's place while it shows; a click on it hides it again.
 import { state } from './state.js';
 import { specOf, versionNames, shapeOf, damageGone } from './specs.js';
@@ -67,7 +67,7 @@ const inset = (points, by) => {
 // Drawn a size up, so its faces reach as far as the edges of the outlined cubes above it.
 const cubeIcon = view => icon(`<g transform="translate(12 12) scale(1.16) translate(-12 -12)">${Object.entries(CUBE_FACES).map(([name, points]) => face(inset(points, .86), name === view ? 1 : .35)).join('')}</g>`);
 
-// How you look at it, shared by the peek and the full page.
+// How you look at it, kept as you go from object to object.
 let surface = 'Textured';
 let sizesOn = false;
 let spinOn = false;
@@ -81,7 +81,7 @@ try { infoOn = localStorage.getItem(INFO_KEY) === 'on'; } catch {}
 const nextSurface = () => SURFACES[(SURFACES.indexOf(surface) + 1) % SURFACES.length];
 const nextView = () => (viewAngle ? VIEWS[(VIEWS.indexOf(viewAngle) + 1) % VIEWS.length] : 'Front');
 
-let current = null;     // the picture showing now: the peek's or the full page's
+let current = null;     // the picture showing now: the peek's
 let shownObject = null; // the object it last showed: another one starts at the chosen view again
 let moreOpen = false;    // the gear's tools, kept open (a click on the gear), from object to object
 let backToView = false;  // a new object is on its way: once its model is found, the camera goes to the chosen view

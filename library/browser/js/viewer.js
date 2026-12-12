@@ -1,4 +1,4 @@
-// The picture in 3D, in the peek and on the full page: one model you can turn, seen as it is, plain gray,
+// The picture in 3D, in the peek: one model you can turn, seen as it is, plain gray,
 // gray with its triangles, or its triangles alone, on a grid, with its sizes on it if you want them, turning
 // by itself if you want. Loaded only when there is a model to show, since three.js is big.
 //
@@ -25,8 +25,7 @@ const SHARED = new Set([GRAY, HIDDEN, WIRE_ON_GRAY, WIRE_ON_PAINT, WIRE_ALONE, P
 const SPIN = 18;          // degrees a second, turning by itself
 
 let renderer, scene, camera, loader, root, shadow, grid, sizeLines;
-let host = null;          // the picture the model belongs in: the peek's or the full page's
-let pinned = null;        // where the canvas is held for now instead: the picture flying between the two
+let host = null;          // the picture the model belongs in: the peek's
 let model = null;         // {key, meshes, box, triangles}
 let wanted = null;        // the model last asked for, so a slow load can't land on another object
 const loads = new Map();  // key → the loaded or built scene, as a promise, so each is loaded once
@@ -88,7 +87,7 @@ export function show(viewport, source, changed, settings = {}) {
   if (!renderer) setUp();
   onChange = changed || (() => {});
   const key = typeof source === 'string' ? source : source?.key;
-  // Another picture (the peek built again for the next object, or the full page) and another model: the old
+  // Another picture (the peek built again for the next object) and another model: the old
   // one leaves before the canvas moves in. The canvas keeps its last frame wherever it goes, so it would
   // stand there, behind the clicked tile's still, until the new model is in (seen 2026-12-10: the air fryer's
   // model under the blender's name while the blender's code loaded). In the same picture the old model stays
@@ -101,10 +100,8 @@ export function show(viewport, source, changed, settings = {}) {
   if ('spin' in settings) spinning = settings.spin;
   if ('outline' in settings) showOutline = settings.outline;
   if ('view' in settings) setView(settings.view);
-  if (!pinned) {
-    viewport.prepend(renderer.domElement);
-    fit();   // sized to this picture now: moved between two pictures, the canvas may not be told it changed
-  }
+  viewport.prepend(renderer.domElement);
+  fit();   // sized to this picture now: moved between two pictures, the canvas may not be told it changed
   labels.forEach(label => viewport.append(label.element));
   names.forEach(name => viewport.append(name.element));
   dots.forEach(dot => viewport.append(dot.element));
@@ -320,24 +317,6 @@ export function texturesOf() {
 
 // The grid's square, in mm, while it shows: the info names it, so the grid reads as a scale.
 export const gridSquare = () => (grid ? grid.userData.square : null);
-
-// While the picture flies between the peek and the full page, the canvas rides in the flying picture, so the
-// model grows or shrinks with it. It keeps the pixels it had when it left, stretched to the flying picture by
-// the page, and is drawn again each frame for that picture's shape (see fit). Then it goes back to its
-// picture, where it is resized, once.
-export function pin(element) {
-  if (!renderer || !model || !host?.isConnected) return false;
-  pinned = element;
-  element.prepend(renderer.domElement);
-  return true;
-}
-
-export function unpin() {
-  if (!pinned) return;
-  pinned = null;
-  if (host?.isConnected) host.prepend(renderer.domElement);
-  fit();
-}
 
 export function setSurface(name) {
   surface = name;
@@ -1116,22 +1095,10 @@ function aimAt(eye, box, yawDegrees, pitchDegrees, zoom, room) {
 // ---- Drawing
 
 function fit() {
-  if (!renderer || !(pinned || host)) return;
+  if (!renderer || !host) return;
   const canvas = renderer.domElement;
   const width = canvas.clientWidth, height = canvas.clientHeight;
   if (!width || !height) return;
-  if (pinned) {
-    // Flying: the canvas isn't resized (a new size makes its drawing surface again, 41 to 55 ms over a flight,
-    // measured 2026-12-09). The camera takes the flying picture's shape, so the picture drawn, stretched over
-    // it by the page, shows the model as it should be; it is a little soft while it grows, for under half a second.
-    if (camera.aspect !== width / height) {
-      camera.aspect = width / height;
-      camera.updateProjectionMatrix();
-      if (model && pinned.isConnected) draw();
-    }
-    wake();
-    return;
-  }
   const size = renderer.getSize(new THREE.Vector2());
   if (size.x !== width || size.y !== height) {
     renderer.setSize(width, height, false);
@@ -1139,7 +1106,7 @@ function fit() {
     camera.updateProjectionMatrix();
     // A new size wipes the canvas, and the browser may show it before the next frame is drawn: as the
     // picture grows or shrinks, the model would blink. So it is drawn again at once.
-    if (model && (pinned || host).isConnected) draw();
+    if (model && host.isConnected) draw();
   }
   wake();
 }
@@ -1154,7 +1121,7 @@ function wake() {
 function frame(time) {
   const dt = Math.min(.05, (time - (lastTime || time)) / 1000);
   lastTime = time;
-  const shownIn = pinned || host;
+  const shownIn = host;
   if (!shownIn?.isConnected || !model) {
     running = false;
     if (shownIn?.isConnected) renderer.clear();

@@ -82,7 +82,7 @@ let asked = 0;
 export async function fillTexture(body) {
   const object = state.object, spec = specOf(object);
   const mine = ++asked;
-  const folds = !!body.stackedIn;   // the full page's stack; a phone's sheet shows the contents alone
+  const folds = !!body.stackedIn;   // the tools' stack; a phone's sheet shows the contents alone
   const [probe, setting, picks] = await Promise.all([probeOf(object), settingOf(object), picksOf(object)]);
   if (mine !== asked || !body.isConnected || state.object !== object) return;
   const facts = spec.facts;
@@ -132,7 +132,7 @@ const tintReset = object => `<div class="reset-slot" data-tint-reset-slot>${Obje
 // The model's textures, each drawn small with its size. Shown again whenever the picture's model changes (a
 // tint, a size): the same textures are painted again where they are, so the row doesn't blink.
 export function drawTextures() {
-  // The peek keeps its panes while the full page is open: the one in view is wanted
+  // A phone's sheet and the tools' panel can each hold one: the one in view is wanted
   const box = [...document.querySelectorAll('[data-textures]')].find(each => !!each.closest('#full-page') === state.fullOpen);
   if (!box || !state.object) return;
   const spec = specOf(state.object);
@@ -179,7 +179,7 @@ export function onTextureClick(e) {
   }
   if (e.target.closest('[data-tint-reset]')) {
     delete state.tints[object.id];
-    const panel = e.target.closest('[data-section]');   // Texture, wherever it is: the full page moves it into its stack
+    const panel = e.target.closest('[data-section]');   // Texture, wherever it is: the tools move it into their stack
     const on = tintsOf(object);
     panel.querySelectorAll('[data-tint]').forEach(button => button.classList.toggle('on', on[button.dataset.tint] === button.dataset.option));
     markTints(panel, object);

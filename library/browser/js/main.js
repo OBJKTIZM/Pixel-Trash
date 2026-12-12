@@ -11,7 +11,7 @@
 //   gallery.js         the gallery on the right
 //   results.js         the search box, and the results
 //   object.js          one object open, as a peek beside the gallery
-//   full-page.js       the open object filling the window
+//   full-page.js       the open object's tools, beside its picture in the peek
 //   route.js           the address and the browser's back and forward
 //   page-settings.js   day or night, and the size of the gallery's pictures, in the bottom left corner
 //   filters.js         the filters, opened from the word Filter in the bottom left corner
@@ -63,7 +63,7 @@ document.addEventListener('keydown', e => {
     return;
   }
 
-  // With an object open: ← → step through the objects, Enter opens the full page, Esc goes back.
+  // With an object open: ← → step through the objects, Enter opens its tools, Esc goes back.
   if (state.object) {
     if (key === 'ArrowRight' || key === 'ArrowLeft') {
       e.preventDefault();
