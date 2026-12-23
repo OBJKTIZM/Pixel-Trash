@@ -9,29 +9,27 @@ A material page says how one material ages and breaks, in more detail than the [
 Food and the leftovers of meals: fruit and vegetables, bread, cooked meat, and the bone and shell left over. It carries all fifteen of the Scraps (Organic group). Others could borrow it:
 
 - **Yard waste:** the pumpkin rots as fruit does.
-- **Bones:** its bone kind is the start for the long bone and the animal skull, which are older and sun-dried. *(open)*
+- **Bones:** its bone and shell kind is the start for the long bone and the animal skull, which are older and sun-dried. *(open)*
 - **Carcasses:** raw flesh, fur and feathers are not food, and would want their own page. *(open)*
 
 Paper, cardboard, film and plastic around food keep their own materials. A coffee filter is paper; a pizza box's grease is the box's own wear, written in its spec.
 
 ## The kinds
 
-Food is not one material. Each kind ages its own way, and a spec names the kinds it has, like `materials: fruit flesh, peel` for an apple core.
+Food is not one material, but four kinds cover it. A kind is its own row only when it ages a different way: soft against hard, wet against dry, rotting against drying. A different color is the object's tint, not a kind. A spec names the kinds it has, like `materials: produce` for an apple core, or `materials: bread, cooked food, produce` for a hamburger, its lettuce the produce. (Agreed by the owner, 2026-12-10: four kinds, not ten.)
 
-| Kind | Breaks by | Ages by | Color it keeps | Wet or dry |
+| Kind | Covers | Breaks by | Ages by | Wet or dry |
 |---|---|---|---|---|
-| Fruit flesh | Bitten, squashed, splits | Browns from every cut face, goes soft, then wrinkles and shrivels | Its own, under the browning: apple cream, melon pink | Wet where rotting |
-| Peel and skin | Tears, curls | Each fruit its own way: banana blackens, citrus dries hard and curls, apple and tomato dull and wrinkle | Banana yellow on the ridges, orange, tomato red | Dry outside, wet underneath |
-| Vegetable | Bruises, splits | Soft and wrinkled, green patches, pale sprouts from the eyes, a dark rot where it rests | Its own skin color | Dry, the rot wet |
-| Leaf | Tears, goes limp | Wilts, yellows then browns, slimy at the base | Green going yellow | Wet |
-| Bread and baked | Tears, crumbles, gnawed | The crust dulls and cracks, the cut face dries gray, mold grows in round colonies with pale rims | Golden crust, pale crumb | Dry |
-| Cooked meat and cheese | Tears, bitten | Meat grays to gray-brown, fat yellows, edges dry dark; cheese hardens, cracks and goes leathery | Brown meat, orange or yellow cheese | Greasy |
-| Fried | Bends, snaps | Goes cold and limp, sticks together, a dull skin of dried grease; a few burnt | Yellow, some brown | Greasy |
-| Grounds and grains | Crumbles | Dries paler and cracks on top, mold on the crust | Dark brown | Damp underneath |
-| Bone | Snaps, splinters, gnawed | Gristle dries brown, the bone grays, ends crack; tooth pits and scratches | Cream going gray | Dry |
-| Shell | Cracks, crushes | Dirty, crazed, stained inside | Its own: brown or white, speckled | Dry |
+| Produce | Fruit flesh and peel, vegetables, leaves, coffee grounds | Bitten, squashed, splits, tears | Goes soft, browns from every cut face, wrinkles and shrivels, rots dark where it rests, fuzzy mold | Wet where rotting, peel and cut edges drying |
+| Bread | Loaves, buns, crusts | Tears, crumbles, gnawed | Dries hard: the crust dulls and cracks, the cut face dries gray, mold grows in round colonies with pale rims | Dry |
+| Cooked food | Meat, cheese, fries, pizza topping | Tears, bitten, bends, snaps | Goes cold and greasy, meat grays to gray-brown and fat yellows, then edges dry dark and leathery; cheese hardens and cracks | Greasy, drying at the edges |
+| Bone and shell | Bones, eggshell | Snaps, splinters, cracks, crushes, gnawed | Already dry: grays or yellows, cracks, stains; gristle dries brown on bone, shell crazes and stains inside | Dry |
 
-None rusts. All burn, char black first. Fruit, peel, bread and shell float for a while.
+None rusts. All burn, char black first. Produce, bread and shell float for a while.
+
+**What a spec writes itself.** One food's own way of ageing goes in its spec's Wear section, as the [template](../specs/template.md) says for any object that wears in its own way: a banana peel blackens, an orange peel dries hard and curls, a potato greens and sprouts, lettuce goes limp and slimy at the base, fries stick together.
+
+**The next kind to split out**, if builds show it's needed, is peel: flesh goes soft and wet while peel dries hard and curls, and peel is thin and two-sided. Add it only when a build gets peel wrong in a way its own row would have fixed. *(open)*
 
 ## How old
 
@@ -89,8 +87,7 @@ Fifteen food objects, 2026-12-10. Five first passes went back:
 
 ## Open
 
-- **How fine the kinds go.** Ten kinds here. Fewer, like fruit, bread, meat, bone, would be lighter; more, like each fruit its own, would be heavier. *(open)*
-- **Names the check accepts.** Specs' materials must match the shared lists. Once the kinds are agreed, they join the [materials table](../shared-lists.md#materials) as short rows pointing here. *(open)*
+- **Names the check accepts.** Specs' materials must match the shared lists. Once the page is agreed, the four kinds join the [materials table](../shared-lists.md#materials) as short rows pointing here. *(open)*
 - **Age as a look.** "Days to weeks" is one age. A generator might offer a few, like fresh, days, weeks, as looks of the same model. *(open)*
 - **Whether material pages are a part of their own** in the map, next to recipe pages, or stay inside the shared lists. *(open)*
 - **How to test this page:** rebuild a few food objects from it alone, some outside Scraps, like the pumpkin, and compare them with the scout picks. *(open)*
