@@ -200,3 +200,26 @@ Also rerun: `extra-shots.mjs`, for the screw cap's ladder (unchanged: 34, 46, 46
 
 5. **A kept spot for the inside.** Let a build name the inside's spot, as `brokenSpot` does for broken edges, so a damage that is the only thing showing the inside isn't failed.
 6. **Range ends in the state and pick that show a size.** Extends suggestion 2. `spout reach` and `spout tip` are built at their ends while sealed, where no spout shows, and the cap diameter on the pull-out spout. `extra-shots.mjs` looked at the spout's ends instead.
+
+## The bottom as one square (2026-12-23)
+
+The owner asked for the fewest triangles the shape allows. The bottom's front and back flaps lie in one plane, so they are now one square of 2 triangles instead of two rectangles of 4. The numbers above are from before this change.
+
+| Model | Before | Now |
+|---|---|---|
+| Sealed, every variant | 22 | **20** |
+| Opened, pull-out spout | 28 | 26 |
+| Screw cap, sealed (+34 for the cap) | 46 | 44 |
+| Screw cap, opened | 56 | 54 |
+| Crushed from the side | 34 | 32 |
+| Flattened | 38 | 36 |
+| Torn (its inside bottom is one square too) | 74 | 70 |
+
+**20 is the fewest for this shape.** A closed surface has twice its corners less four triangles, and the sealed carton has 12 corners: 4 at the base, 4 at the eaves, 2 at the ridge and 2 at the fin's top. Fewer would mean dropping a corner, like the fin's, or drawing the fin from both sides.
+
+- **The look:** the same from every side. The line where the flaps meet is now drawn, in the color and the normal map (`bottom.png`).
+- **Checks:** the same results as before. Torn still fails the layout check for the tool's reason (tool suggestion 5).
+
+| # | Guess | Why |
+|---|---|---|
+| 19 | The square takes the middle of the front flap's place on the texture, at half the scale both ways, with a 1.5 mm line across it where the flaps meet | The flaps' row on the flat sheet is only half the width deep, so the whole square doesn't fit at full scale. The bottom is plain board, so it loses nothing but sharpness |

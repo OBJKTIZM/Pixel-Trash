@@ -8,7 +8,7 @@
         "end": "low",
         "value": 57,
         "problems": [],
-        "triangles": 22,
+        "triangles": 20,
         "trianglesPass": true
       },
       {
@@ -16,7 +16,7 @@
         "end": "high",
         "value": 100,
         "problems": [],
-        "triangles": 22,
+        "triangles": 20,
         "trianglesPass": true
       },
       {
@@ -24,7 +24,7 @@
         "end": "low",
         "value": 95,
         "problems": [],
-        "triangles": 22,
+        "triangles": 20,
         "trianglesPass": true
       },
       {
@@ -32,7 +32,7 @@
         "end": "high",
         "value": 300,
         "problems": [],
-        "triangles": 22,
+        "triangles": 20,
         "trianglesPass": true
       },
       {
@@ -40,7 +40,7 @@
         "end": "low",
         "value": 9.5,
         "problems": [],
-        "triangles": 22,
+        "triangles": 20,
         "trianglesPass": true
       },
       {
@@ -48,7 +48,7 @@
         "end": "high",
         "value": 17.1,
         "problems": [],
-        "triangles": 22,
+        "triangles": 20,
         "trianglesPass": true
       },
       {
@@ -56,7 +56,7 @@
         "end": "low",
         "value": 28.5,
         "problems": [],
-        "triangles": 22,
+        "triangles": 20,
         "trianglesPass": true
       },
       {
@@ -64,7 +64,7 @@
         "end": "high",
         "value": 34.2,
         "problems": [],
-        "triangles": 22,
+        "triangles": 20,
         "trianglesPass": true
       },
       {
@@ -72,7 +72,7 @@
         "end": "low",
         "value": 14.25,
         "problems": [],
-        "triangles": 22,
+        "triangles": 20,
         "trianglesPass": true
       },
       {
@@ -80,7 +80,7 @@
         "end": "high",
         "value": 23.75,
         "problems": [],
-        "triangles": 22,
+        "triangles": 20,
         "trianglesPass": true
       },
       {
@@ -88,7 +88,7 @@
         "end": "low",
         "value": 28.5,
         "problems": [],
-        "triangles": 22,
+        "triangles": 20,
         "trianglesPass": true
       },
       {
@@ -96,7 +96,7 @@
         "end": "high",
         "value": 40.38,
         "problems": [],
-        "triangles": 22,
+        "triangles": 20,
         "trianglesPass": true
       }
     ]
@@ -116,7 +116,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 22,
+      "triangles": 20,
       "under": true,
       "trianglesPass": true,
       "texture": 512,
@@ -217,7 +217,7 @@
         "back wall 2",
         "left wall 2",
         "right wall 2",
-        "bottom 4",
+        "bottom 2",
         "front roof 2",
         "back roof 2",
         "left gable 1",
@@ -253,7 +253,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 28,
+      "triangles": 26,
       "under": true,
       "trianglesPass": true,
       "texture": 512,
@@ -368,7 +368,7 @@
         "back wall 2",
         "left wall 2",
         "right wall 2",
-        "bottom 4",
+        "bottom 2",
         "front roof 2",
         "back roof 2",
         "left gable 1",
@@ -407,7 +407,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 46,
+      "triangles": 44,
       "under": true,
       "closure": {
         "triangles": 34,
@@ -543,7 +543,7 @@
         "back wall 2",
         "left wall 2",
         "right wall 2",
-        "bottom 4",
+        "bottom 2",
         "front roof 2",
         "back roof 2",
         "left gable 1",
@@ -583,7 +583,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 56,
+      "triangles": 54,
       "under": true,
       "trianglesPass": true,
       "texture": 512,
@@ -699,7 +699,7 @@
         "back wall 2",
         "left wall 2",
         "right wall 2",
-        "bottom 4",
+        "bottom 2",
         "front roof 2",
         "back roof 2",
         "left gable 1",
@@ -751,7 +751,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 22,
+      "triangles": 20,
       "under": true,
       "trianglesPass": true,
       "texture": 512,
@@ -852,7 +852,7 @@
         "back wall 2",
         "left wall 2",
         "right wall 2",
-        "bottom 4",
+        "bottom 2",
         "front roof 2",
         "back roof 2",
         "left gable 1",
@@ -884,7 +884,7 @@
             "skip": [],
             "rule": 3,
             "what": "the spout ring, and the screw cap on it, to 6 sides",
-            "triangles": 22,
+            "triangles": 20,
             "inRange": false,
             "under": true,
             "over": false,
@@ -902,7 +902,7 @@
             "skip": [],
             "rule": 1,
             "what": "the spout ring printed on the front roof panel, where no cap sits on it (opened)",
-            "triangles": 22,
+            "triangles": 20,
             "inRange": false,
             "under": true,
             "over": false,
@@ -920,7 +920,7 @@
             "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 22,
+            "triangles": 20,
             "inRange": false,
             "under": true,
             "over": false,
@@ -942,9 +942,9 @@
         "under": 1,
         "over": 0,
         "skipped": [],
-        "lowest": 22,
-        "highest": 22,
-        "asBuilt": 22,
+        "lowest": 20,
+        "highest": 20,
+        "asBuilt": 20,
         "order": true,
         "pass": true
       }
@@ -961,7 +961,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 28,
+      "triangles": 26,
       "under": true,
       "trianglesPass": true,
       "texture": 512,
@@ -1076,7 +1076,7 @@
         "back wall 2",
         "left wall 2",
         "right wall 2",
-        "bottom 4",
+        "bottom 2",
         "front roof 2",
         "back roof 2",
         "left gable 1",
@@ -1111,7 +1111,7 @@
             "skip": [],
             "rule": 3,
             "what": "the spout ring, and the screw cap on it, to 6 sides",
-            "triangles": 28,
+            "triangles": 26,
             "inRange": false,
             "under": true,
             "over": false,
@@ -1129,7 +1129,7 @@
             "skip": [],
             "rule": 1,
             "what": "the spout ring printed on the front roof panel, where no cap sits on it (opened)",
-            "triangles": 28,
+            "triangles": 26,
             "inRange": false,
             "under": true,
             "over": false,
@@ -1147,7 +1147,7 @@
             "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 28,
+            "triangles": 26,
             "inRange": false,
             "under": true,
             "over": false,
@@ -1169,9 +1169,9 @@
         "under": 1,
         "over": 0,
         "skipped": [],
-        "lowest": 28,
-        "highest": 28,
-        "asBuilt": 28,
+        "lowest": 26,
+        "highest": 26,
+        "asBuilt": 26,
         "order": true,
         "pass": true
       }
@@ -1188,7 +1188,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 22,
+      "triangles": 20,
       "under": true,
       "trianglesPass": true,
       "texture": 512,
@@ -1289,7 +1289,7 @@
         "back wall 2",
         "left wall 2",
         "right wall 2",
-        "bottom 4",
+        "bottom 2",
         "front roof 2",
         "back roof 2",
         "left gable 1",
@@ -1321,7 +1321,7 @@
             "skip": [],
             "rule": 3,
             "what": "the spout ring, and the screw cap on it, to 6 sides",
-            "triangles": 22,
+            "triangles": 20,
             "inRange": false,
             "under": true,
             "over": false,
@@ -1339,7 +1339,7 @@
             "skip": [],
             "rule": 1,
             "what": "the spout ring printed on the front roof panel, where no cap sits on it (opened)",
-            "triangles": 22,
+            "triangles": 20,
             "inRange": false,
             "under": true,
             "over": false,
@@ -1357,7 +1357,7 @@
             "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 22,
+            "triangles": 20,
             "inRange": false,
             "under": true,
             "over": false,
@@ -1379,9 +1379,9 @@
         "under": 1,
         "over": 0,
         "skipped": [],
-        "lowest": 22,
-        "highest": 22,
-        "asBuilt": 22,
+        "lowest": 20,
+        "highest": 20,
+        "asBuilt": 20,
         "order": true,
         "pass": true
       }
@@ -1398,7 +1398,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 28,
+      "triangles": 26,
       "under": true,
       "trianglesPass": true,
       "texture": 512,
@@ -1513,7 +1513,7 @@
         "back wall 2",
         "left wall 2",
         "right wall 2",
-        "bottom 4",
+        "bottom 2",
         "front roof 2",
         "back roof 2",
         "left gable 1",
@@ -1548,7 +1548,7 @@
             "skip": [],
             "rule": 3,
             "what": "the spout ring, and the screw cap on it, to 6 sides",
-            "triangles": 28,
+            "triangles": 26,
             "inRange": false,
             "under": true,
             "over": false,
@@ -1566,7 +1566,7 @@
             "skip": [],
             "rule": 1,
             "what": "the spout ring printed on the front roof panel, where no cap sits on it (opened)",
-            "triangles": 28,
+            "triangles": 26,
             "inRange": false,
             "under": true,
             "over": false,
@@ -1584,7 +1584,7 @@
             "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 28,
+            "triangles": 26,
             "inRange": false,
             "under": true,
             "over": false,
@@ -1606,9 +1606,9 @@
         "under": 1,
         "over": 0,
         "skipped": [],
-        "lowest": 28,
-        "highest": 28,
-        "asBuilt": 28,
+        "lowest": 26,
+        "highest": 26,
+        "asBuilt": 26,
         "order": true,
         "pass": true
       }
@@ -1625,7 +1625,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 22,
+      "triangles": 20,
       "under": true,
       "trianglesPass": true,
       "texture": 512,
@@ -1726,7 +1726,7 @@
         "back wall 2",
         "left wall 2",
         "right wall 2",
-        "bottom 4",
+        "bottom 2",
         "front roof 2",
         "back roof 2",
         "left gable 1",
@@ -1758,7 +1758,7 @@
             "skip": [],
             "rule": 3,
             "what": "the spout ring, and the screw cap on it, to 6 sides",
-            "triangles": 22,
+            "triangles": 20,
             "inRange": false,
             "under": true,
             "over": false,
@@ -1776,7 +1776,7 @@
             "skip": [],
             "rule": 1,
             "what": "the spout ring printed on the front roof panel, where no cap sits on it (opened)",
-            "triangles": 22,
+            "triangles": 20,
             "inRange": false,
             "under": true,
             "over": false,
@@ -1794,7 +1794,7 @@
             "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 22,
+            "triangles": 20,
             "inRange": false,
             "under": true,
             "over": false,
@@ -1816,9 +1816,9 @@
         "under": 1,
         "over": 0,
         "skipped": [],
-        "lowest": 22,
-        "highest": 22,
-        "asBuilt": 22,
+        "lowest": 20,
+        "highest": 20,
+        "asBuilt": 20,
         "order": true,
         "pass": true
       }
@@ -1835,7 +1835,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 28,
+      "triangles": 26,
       "under": true,
       "trianglesPass": true,
       "texture": 512,
@@ -1950,7 +1950,7 @@
         "back wall 2",
         "left wall 2",
         "right wall 2",
-        "bottom 4",
+        "bottom 2",
         "front roof 2",
         "back roof 2",
         "left gable 1",
@@ -1985,7 +1985,7 @@
             "skip": [],
             "rule": 3,
             "what": "the spout ring, and the screw cap on it, to 6 sides",
-            "triangles": 28,
+            "triangles": 26,
             "inRange": false,
             "under": true,
             "over": false,
@@ -2003,7 +2003,7 @@
             "skip": [],
             "rule": 1,
             "what": "the spout ring printed on the front roof panel, where no cap sits on it (opened)",
-            "triangles": 28,
+            "triangles": 26,
             "inRange": false,
             "under": true,
             "over": false,
@@ -2021,7 +2021,7 @@
             "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 28,
+            "triangles": 26,
             "inRange": false,
             "under": true,
             "over": false,
@@ -2043,9 +2043,9 @@
         "under": 1,
         "over": 0,
         "skipped": [],
-        "lowest": 28,
-        "highest": 28,
-        "asBuilt": 28,
+        "lowest": 26,
+        "highest": 26,
+        "asBuilt": 26,
         "order": true,
         "pass": true
       }
@@ -2062,7 +2062,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 22,
+      "triangles": 20,
       "under": true,
       "trianglesPass": true,
       "texture": 512,
@@ -2163,7 +2163,7 @@
         "back wall 2",
         "left wall 2",
         "right wall 2",
-        "bottom 4",
+        "bottom 2",
         "front roof 2",
         "back roof 2",
         "left gable 1",
@@ -2195,7 +2195,7 @@
             "skip": [],
             "rule": 3,
             "what": "the spout ring, and the screw cap on it, to 6 sides",
-            "triangles": 22,
+            "triangles": 20,
             "inRange": false,
             "under": true,
             "over": false,
@@ -2213,7 +2213,7 @@
             "skip": [],
             "rule": 1,
             "what": "the spout ring printed on the front roof panel, where no cap sits on it (opened)",
-            "triangles": 22,
+            "triangles": 20,
             "inRange": false,
             "under": true,
             "over": false,
@@ -2231,7 +2231,7 @@
             "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 22,
+            "triangles": 20,
             "inRange": false,
             "under": true,
             "over": false,
@@ -2253,9 +2253,9 @@
         "under": 1,
         "over": 0,
         "skipped": [],
-        "lowest": 22,
-        "highest": 22,
-        "asBuilt": 22,
+        "lowest": 20,
+        "highest": 20,
+        "asBuilt": 20,
         "order": true,
         "pass": true
       }
@@ -2272,7 +2272,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 28,
+      "triangles": 26,
       "under": true,
       "trianglesPass": true,
       "texture": 512,
@@ -2387,7 +2387,7 @@
         "back wall 2",
         "left wall 2",
         "right wall 2",
-        "bottom 4",
+        "bottom 2",
         "front roof 2",
         "back roof 2",
         "left gable 1",
@@ -2422,7 +2422,7 @@
             "skip": [],
             "rule": 3,
             "what": "the spout ring, and the screw cap on it, to 6 sides",
-            "triangles": 28,
+            "triangles": 26,
             "inRange": false,
             "under": true,
             "over": false,
@@ -2440,7 +2440,7 @@
             "skip": [],
             "rule": 1,
             "what": "the spout ring printed on the front roof panel, where no cap sits on it (opened)",
-            "triangles": 28,
+            "triangles": 26,
             "inRange": false,
             "under": true,
             "over": false,
@@ -2458,7 +2458,7 @@
             "skip": [],
             "rule": null,
             "what": "as built",
-            "triangles": 28,
+            "triangles": 26,
             "inRange": false,
             "under": true,
             "over": false,
@@ -2480,9 +2480,9 @@
         "under": 1,
         "over": 0,
         "skipped": [],
-        "lowest": 28,
-        "highest": 28,
-        "asBuilt": 28,
+        "lowest": 26,
+        "highest": 26,
+        "asBuilt": 26,
         "order": true,
         "pass": true
       }
@@ -2500,7 +2500,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 34,
+      "triangles": 32,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -2516,7 +2516,7 @@
         "pass": true
       },
       "layout": {
-        "both": 3623,
+        "both": 3371,
         "onlyWhole": 69,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
@@ -2534,7 +2534,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 34,
+      "triangles": 32,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -2550,7 +2550,7 @@
         "pass": true
       },
       "layout": {
-        "both": 3130,
+        "both": 2946,
         "onlyWhole": 39,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
@@ -2568,7 +2568,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 34,
+      "triangles": 32,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -2584,7 +2584,7 @@
         "pass": true
       },
       "layout": {
-        "both": 2991,
+        "both": 2837,
         "onlyWhole": 44,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
@@ -2602,7 +2602,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 34,
+      "triangles": 32,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -2618,7 +2618,7 @@
         "pass": true
       },
       "layout": {
-        "both": 5160,
+        "both": 4485,
         "onlyWhole": 189,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
@@ -2636,7 +2636,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 38,
+      "triangles": 36,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -2652,7 +2652,7 @@
         "pass": true
       },
       "layout": {
-        "both": 3623,
+        "both": 3371,
         "onlyWhole": 69,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
@@ -2670,7 +2670,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 38,
+      "triangles": 36,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -2686,7 +2686,7 @@
         "pass": true
       },
       "layout": {
-        "both": 3130,
+        "both": 2946,
         "onlyWhole": 39,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
@@ -2704,7 +2704,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 38,
+      "triangles": 36,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -2720,7 +2720,7 @@
         "pass": true
       },
       "layout": {
-        "both": 2991,
+        "both": 2837,
         "onlyWhole": 44,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
@@ -2738,7 +2738,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 38,
+      "triangles": 36,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -2754,7 +2754,7 @@
         "pass": true
       },
       "layout": {
-        "both": 5160,
+        "both": 4485,
         "onlyWhole": 189,
         "onlyDamaged": 0,
         "inBrokenSpot": 0
@@ -2772,7 +2772,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 74,
+      "triangles": 70,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -2788,9 +2788,9 @@
         "pass": true
       },
       "layout": {
-        "both": 3446,
+        "both": 3194,
         "onlyWhole": 246,
-        "onlyDamaged": 3362,
+        "onlyDamaged": 3110,
         "inBrokenSpot": 0
       },
       "layoutPass": false
@@ -2806,7 +2806,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 74,
+      "triangles": 70,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -2822,9 +2822,9 @@
         "pass": true
       },
       "layout": {
-        "both": 2991,
+        "both": 2807,
         "onlyWhole": 178,
-        "onlyDamaged": 2955,
+        "onlyDamaged": 2794,
         "inBrokenSpot": 0
       },
       "layoutPass": false
@@ -2840,7 +2840,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 74,
+      "triangles": 70,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -2856,9 +2856,9 @@
         "pass": true
       },
       "layout": {
-        "both": 2854,
+        "both": 2700,
         "onlyWhole": 181,
-        "onlyDamaged": 2785,
+        "onlyDamaged": 2631,
         "inBrokenSpot": 0
       },
       "layoutPass": false
@@ -2874,7 +2874,7 @@
         "texture": 512,
         "judgedAt": 0.6
       },
-      "triangles": 74,
+      "triangles": 70,
       "trianglesPass": true,
       "namedParts": {
         "parts": [
@@ -2890,9 +2890,9 @@
         "pass": true
       },
       "layout": {
-        "both": 4812,
+        "both": 4137,
         "onlyWhole": 537,
-        "onlyDamaged": 4562,
+        "onlyDamaged": 3887,
         "inBrokenSpot": 0
       },
       "layoutPass": false

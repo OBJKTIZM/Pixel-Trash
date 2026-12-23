@@ -5,9 +5,11 @@
 //
 // How it works: the carton is one thin sheet (recipe: under 1 mm, two faces back to back, no edge faces). Every visible piece is a
 // flat polygon on the flat sheet (recipe step 2): four wall panels in a row, back, left, front, right (a thin sheet leaves the glued strip off);
-// the bottom flaps under them; the roof row above (the front and back roof panels, and each side panel holding its gable end and
+// the bottom under them, one square for its two flaps; the roof row above (the front and back roof panels, and each side panel holding its gable end and
 // the folded-in part above it); the fin strip on top. The texture is that flat sheet (recipe step 6). Each piece is placed in 3D by
 // an origin and two directions, so a point's place on the sheet and on the model come from the same numbers, and nothing stretches.
+// Sealed is 20 triangles, the fewest the shape allows: a closed surface has twice its corners less four, and the carton has 12
+// (4 at the base, 4 at the eaves, 2 at the ridge, 2 at the fin's top).
 import { THREE, mm, resolve, optionsFor, points, upright, nameParts, marker, detailAt } from "../tools/probe.js";
 
 export const damages = ["crushed from the side", "flattened", "torn"];   // all three the spec gives
@@ -66,7 +68,8 @@ function layoutOf(d) {
   return { sc, out: (U, V) => [OUT[0] + U * sc, OUT[1] + V * sc], in: (U, V) => [IN[0] + U * sc, IN[1] + V * sc] };
 }
 
-// The pieces' frames. A point (a, b) of a piece is O + a ea + b eb in 3D, and (U0 + a, V0 + b) on the flat sheet. ea runs left to
+// The pieces' frames. A point (a, b) of a piece is O + a ea + b eb in 3D, and (U0 + k a, V0 + k b) on the flat sheet, where k is
+// the piece's scale there: 1, but for the bottom. ea runs left to
 // right as seen from outside, eb up the sheet, so ea × eb points out. The panels lie on the sheet as back, left, front, right, so
 // the right panel's end joins the back right corner (recipe step 5; a thin sheet leaves the glued strip off). Each wall's frame
 // also holds its gable.
@@ -84,9 +87,10 @@ function framesOf(d) {
     // back face the back panel's (recipe: the fin strip above them all).
     finFront: { O: V3(-h, Hw + R, 0), ea: V3(1, 0, 0), eb: V3(0, 1, 0), U0: 2 * W, V0: b + Hw + sl },
     finBack: { O: V3(h, Hw + R, 0), ea: V3(-1, 0, 0), eb: V3(0, 1, 0), U0: 0, V0: b + Hw + sl },
-    // The bottom, folded flat (the spec): the front and back flaps, each half the width deep, meet in the middle over the side flaps
-    bottomFront: { O: V3(-h, 0, h), ea: V3(1, 0, 0), eb: V3(0, 0, 1), U0: 2 * W, V0: b },
-    bottomBack: { O: V3(h, 0, -h), ea: V3(-1, 0, 0), eb: V3(0, 0, -1), U0: 0, V0: b },
+    // The bottom, folded flat (the spec): the front and back flaps lie in one plane, so they are one square, and the line where
+    // they meet is drawn (the owner's ask, 2026-12-23: the fewest triangles the shape allows). guess 19: the square takes the
+    // middle of the front flap's place on the sheet, which is half as deep, at half the scale both ways, so it doesn't stretch.
+    bottom: { O: V3(-h, 0, h), ea: V3(1, 0, 0), eb: V3(0, 0, 1), U0: 2.25 * W, V0: b, k: 0.5 },
   };
 }
 
@@ -107,12 +111,12 @@ const area2 = (p) => p.reduce((s, q, i) => s + q[0] * p[(i + 1) % p.length][1] -
 // A flat polygon of a piece, [a, b] points counterclockwise, on its outside face, its inside face, or both.
 function poly(F, name, f, pts, lay, { out = true, inside = false } = {}) {
   const contour = pts.map(([a, b]) => new THREE.Vector2(a, b));
-  const tris = THREE.ShapeUtils.triangulateShape(contour, []);
+  const tris = THREE.ShapeUtils.triangulateShape(contour, []), { k: scale = 1 } = f;
   for (let [i, j, k] of tris) {
     if (area2([pts[i], pts[j], pts[k]]) < 0) [j, k] = [k, j];   // counterclockwise in (a, b): faces out
     const P = [i, j, k].map((n) => at(f, ...pts[n]));
-    if (out) F.tri(name, P, [i, j, k].map((n) => lay.out(f.U0 + pts[n][0], f.V0 + pts[n][1])));
-    if (inside) F.tri(`${name} inside`, [P[0], P[2], P[1]], [i, k, j].map((n) => lay.in(f.U0 + pts[n][0], f.V0 + pts[n][1])));
+    if (out) F.tri(name, P, [i, j, k].map((n) => lay.out(f.U0 + scale * pts[n][0], f.V0 + scale * pts[n][1])));
+    if (inside) F.tri(`${name} inside`, [P[0], P[2], P[1]], [i, k, j].map((n) => lay.in(f.U0 + scale * pts[n][0], f.V0 + scale * pts[n][1])));
   }
 }
 // A rectangle of a piece, split nu by nv so a damage can bend it along its crease lines.
@@ -216,8 +220,7 @@ function buildModel(spec, { variant, state, damage = null, sizes: given = {}, pi
   if (!torn) rect(Fc, "right wall", fr.right, 0, W, 0, Hw, lay, { nv });
   else poly(Fc, "right wall", fr.right, [[0, 0], [W, 0], [W, Hw], hole.eaveBack, ...hole.below, hole.eaveFront, [0, Hw]], lay, { inside });
   // The bottom, folded flat
-  rect(Fc, "bottom", fr.bottomFront, 0, W, -b, 0, lay, { inside });
-  rect(Fc, "bottom", fr.bottomBack, 0, W, -b, 0, lay, { inside });
+  rect(Fc, "bottom", fr.bottom, 0, W, -W, 0, lay, { inside });
   // The roof: the front and back panels, and a gable end on top of each side wall (must-have 2). The gable runs from its eave corners
   // to the ridge's end (the spec); the recipe's 45 degree scores meet there, since the roof height is fixed at half the width.
   if (torn) poly(Fc, "front roof", fr.frontRoof, hole.roof, lay, { inside });
@@ -366,6 +369,10 @@ function paint(ctx, n, d, lay, { tint, screw }) {
   // of the front and back roof panels
   for (const U of [0, W, 3 * W]) box(lay.out, U, b + 0.75 * Hw, U + W, b + 0.88 * Hw, tint.print);
   for (const U of [0, 2 * W]) box(lay.out, U, b + Hw + sl / 3, U + W, b + Hw + (2 * sl) / 3, tint.print);
+  // The line where the bottom's front and back flaps meet, across the middle of the bottom's square (guess 19: about 1.5 mm wide,
+  // the board's color a little darker)
+  const seam = mm(1.5) * 0.5;
+  box(lay.out, 2.25 * W, b / 2 - seam / 2, 2.75 * W, b / 2 + seam / 2, shade(tint.board, 0.6));
   // The opened spout's diamond mouth, printed dark (recipe): on the inside of the right panel's folded-in part, above the scores
   const U0 = 3 * W, V0 = b + Hw, inPt = (a, y) => lay.in(U0 + a, V0 + y).map((v) => v * n);
   ctx.fillStyle = DARK; ctx.beginPath();
@@ -399,6 +406,11 @@ function paintFolds(ctx, n, d, lay) {
     }
     for (const V of [b, b + Hw, b + Hw + sl]) {   // across
       const [u0, v] = side(0, V), [u1] = side(sheetW, V);
+      ctx.fillStyle = color(0, tilt); ctx.fillRect(u0 * n, v * n - g, (u1 - u0) * n, g);
+      ctx.fillStyle = color(0, -tilt); ctx.fillRect(u0 * n, v * n, (u1 - u0) * n, g);
+    }
+    if (side === lay.out) {   // where the bottom's flaps meet, on the bottom's square
+      const [u0, v] = side(2.25 * W, b / 2), [u1] = side(2.75 * W, b / 2);
       ctx.fillStyle = color(0, tilt); ctx.fillRect(u0 * n, v * n - g, (u1 - u0) * n, g);
       ctx.fillStyle = color(0, -tilt); ctx.fillRect(u0 * n, v * n, (u1 - u0) * n, g);
     }

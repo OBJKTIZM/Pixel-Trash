@@ -134,7 +134,7 @@
       {
         "step": -2,
         "what": "the spout ring, and the screw cap on it, to 6 sides",
-        "triangles": 34,
+        "triangles": 32,
         "closure": 16,
         "changes": true,
         "parts": "body|gable end 1|gable end 2|fin|spout ring|screw cap|front label",
@@ -144,7 +144,7 @@
       {
         "step": -1,
         "what": "the spout ring printed on the front roof panel, where no cap sits on it (opened)",
-        "triangles": 46,
+        "triangles": 44,
         "closure": 34,
         "changes": false,
         "parts": "body|gable end 1|gable end 2|fin|spout ring|screw cap|front label",
@@ -154,7 +154,7 @@
       {
         "step": 0,
         "what": "as built",
-        "triangles": 46,
+        "triangles": 44,
         "closure": 34,
         "changes": true,
         "parts": "body|gable end 1|gable end 2|fin|spout ring|screw cap|front label",
@@ -166,7 +166,7 @@
       {
         "step": -2,
         "what": "the spout ring, and the screw cap on it, to 6 sides",
-        "triangles": 22,
+        "triangles": 20,
         "closure": 0,
         "changes": false,
         "parts": "body|gable end 1|gable end 2|fin|front label|spout ring",
@@ -176,7 +176,7 @@
       {
         "step": -1,
         "what": "the spout ring printed on the front roof panel, where no cap sits on it (opened)",
-        "triangles": 22,
+        "triangles": 20,
         "closure": 0,
         "changes": true,
         "parts": "body|gable end 1|gable end 2|fin|front label|spout ring",
@@ -186,7 +186,7 @@
       {
         "step": 0,
         "what": "as built",
-        "triangles": 56,
+        "triangles": 54,
         "closure": 0,
         "changes": true,
         "parts": "body|gable end 1|gable end 2|fin|spout ring|front label",
@@ -195,7 +195,7 @@
       }
     ],
     "crushed from the side, pull-out spout": {
-      "triangles": 34,
+      "triangles": 32,
       "closure": 0,
       "parts": "body|gable end 1|gable end 2|fin|front label",
       "size": [
@@ -209,7 +209,7 @@
       "lowestTorn": null
     },
     "crushed from the side, screw cap": {
-      "triangles": 58,
+      "triangles": 56,
       "closure": 34,
       "parts": "body|gable end 1|gable end 2|fin|spout ring|screw cap|front label",
       "size": [
@@ -223,7 +223,7 @@
       "lowestTorn": null
     },
     "flattened, pull-out spout": {
-      "triangles": 38,
+      "triangles": 36,
       "closure": 0,
       "parts": "body|gable end 2|gable end 1|fin|front label",
       "size": [
@@ -237,7 +237,7 @@
       "lowestTorn": null
     },
     "flattened, screw cap": {
-      "triangles": 62,
+      "triangles": 60,
       "closure": 34,
       "parts": "body|gable end 2|gable end 1|fin|spout ring|screw cap|front label",
       "size": [
@@ -251,7 +251,7 @@
       "lowestTorn": null
     },
     "torn, pull-out spout": {
-      "triangles": 74,
+      "triangles": 70,
       "closure": 0,
       "parts": "body|gable end 1|gable end 2|fin|front label",
       "size": [
@@ -265,7 +265,7 @@
       "lowestTorn": 120.9
     },
     "torn, screw cap": {
-      "triangles": 98,
+      "triangles": 94,
       "closure": 34,
       "parts": "body|gable end 1|gable end 2|fin|spout ring|screw cap|front label",
       "size": [
@@ -312,19 +312,19 @@
       "wallHeight": 237
     },
     "torn new texels": {
-      "both": 3446,
+      "both": 3194,
       "onlyWhole": 478,
-      "onlyDamaged": 3362,
+      "onlyDamaged": 3110,
       "inBrokenSpot": 0
     },
     "torn new texels, inside half counted apart": {
-      "both": 3446,
+      "both": 3194,
       "onlyWhole": 478,
       "onlyDamaged": 0,
-      "inBrokenSpot": 3362
+      "inBrokenSpot": 3110
     },
     "texture, half gallon": {
-      "usedByAnyVersion": 0.45,
+      "usedByAnyVersion": 0.419,
       "sheetBothHalves": 0.536,
       "sheetWidthShare": 0.579
     },
