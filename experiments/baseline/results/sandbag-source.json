@@ -1,0 +1,45 @@
+{
+ "object": "sandbag",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 324,
+   "vertices": 624,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024",
+    "normalMap 1024x1024"
+   ],
+   "sizeMm": [
+    528,
+    117,
+    249
+   ],
+   "parts": [
+    [
+     "body",
+     252
+    ],
+    [
+     "neck",
+     72
+    ]
+   ],
+   "unseen": {
+    "total": 7,
+    "by": {
+     "neck": 7
+    }
+   },
+   "spareFlat": {
+    "total": 32,
+    "by": {
+     "body": 32
+    }
+   }
+  }
+ },
+ "errors": []
+}

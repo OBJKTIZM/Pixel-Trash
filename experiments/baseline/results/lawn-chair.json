@@ -1,0 +1,289 @@
+{
+ "object": "lawn chair",
+ "folder": "lawn-chair",
+ "made": {
+  "source": {
+   "triangles": 628,
+   "vertices": 588,
+   "meshes": 12,
+   "draws": 12,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024",
+    "metalnessMap 1024x1024"
+   ],
+   "sizeMm": [
+    520,
+    748,
+    605
+   ],
+   "parts": [
+    [
+     "front brace",
+     108
+    ],
+    [
+     "front legs",
+     32
+    ],
+    [
+     "back brace",
+     108
+    ],
+    [
+     "back legs",
+     32
+    ],
+    [
+     "seat frame",
+     136
+    ],
+    [
+     "back frame",
+     136
+    ],
+    [
+     "arm rests",
+     24
+    ],
+    [
+     "arm stops",
+     24
+    ],
+    [
+     "arm cap left",
+     12
+    ],
+    [
+     "arm cap right",
+     12
+    ],
+    [
+     "seat webbing",
+     2
+    ],
+    [
+     "back webbing",
+     2
+    ]
+   ],
+   "unseen": {
+    "total": 8,
+    "by": {
+     "arm rests": 4,
+     "arm cap left": 2,
+     "arm cap right": 2
+    }
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "baseline": {
+   "triangles": 228,
+   "vertices": 264,
+   "meshes": 12,
+   "draws": 12,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024",
+    "metalnessMap 1024x1024"
+   ],
+   "sizeMm": [
+    520,
+    748,
+    608
+   ],
+   "parts": [
+    [
+     "front legs",
+     12
+    ],
+    [
+     "front brace",
+     30
+    ],
+    [
+     "back legs",
+     12
+    ],
+    [
+     "back brace",
+     30
+    ],
+    [
+     "seat frame",
+     52
+    ],
+    [
+     "back frame",
+     52
+    ],
+    [
+     "arm rests",
+     4
+    ],
+    [
+     "arm cap left",
+     10
+    ],
+    [
+     "arm stops",
+     12
+    ],
+    [
+     "arm cap right",
+     10
+    ],
+    [
+     "seat webbing",
+     2
+    ],
+    [
+     "back webbing",
+     2
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 5.99,
+    "averageOver2": 2.11,
+    "averageFarthest": 7.42,
+    "worst": [
+     {
+      "turn": 95,
+      "up": 8,
+      "differ": 5.93,
+      "over2": 1.16,
+      "farthest": 9.5
+     },
+     {
+      "turn": 230,
+      "up": 8,
+      "differ": 9.66,
+      "over2": 3.74,
+      "farthest": 9.5
+     },
+     {
+      "turn": 230,
+      "up": 30,
+      "differ": 8.84,
+      "over2": 4.36,
+      "farthest": 9.2
+     }
+    ]
+   }
+  },
+  "under": {
+   "triangles": 204,
+   "vertices": 248,
+   "meshes": 12,
+   "draws": 12,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024",
+    "metalnessMap 1024x1024"
+   ],
+   "sizeMm": [
+    520,
+    748,
+    608
+   ],
+   "parts": [
+    [
+     "front legs",
+     12
+    ],
+    [
+     "front brace",
+     18
+    ],
+    [
+     "back legs",
+     12
+    ],
+    [
+     "back brace",
+     18
+    ],
+    [
+     "seat frame",
+     52
+    ],
+    [
+     "back frame",
+     52
+    ],
+    [
+     "arm rests",
+     4
+    ],
+    [
+     "arm cap left",
+     10
+    ],
+    [
+     "arm stops",
+     12
+    ],
+    [
+     "arm cap right",
+     10
+    ],
+    [
+     "seat webbing",
+     2
+    ],
+    [
+     "back webbing",
+     2
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 6.01,
+    "averageOver2": 2.12,
+    "averageFarthest": 8.13,
+    "worst": [
+     {
+      "turn": 95,
+      "up": 8,
+      "differ": 5.97,
+      "over2": 1.18,
+      "farthest": 10.9
+     },
+     {
+      "turn": 230,
+      "up": 30,
+      "differ": 8.8,
+      "over2": 4.37,
+      "farthest": 10.5
+     },
+     {
+      "turn": 140,
+      "up": 30,
+      "differ": 8.29,
+      "over2": 4.36,
+      "farthest": 10
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

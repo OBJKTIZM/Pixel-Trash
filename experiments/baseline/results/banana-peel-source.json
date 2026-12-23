@@ -1,0 +1,38 @@
+{
+ "object": "banana peel",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 272,
+   "vertices": 218,
+   "meshes": 1,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 512x512"
+   ],
+   "sizeMm": [
+    194,
+    43,
+    154
+   ],
+   "parts": [
+    [
+     "banana peel",
+     272
+    ]
+   ],
+   "unseen": {
+    "total": 3,
+    "by": {
+     "banana peel": 3
+    }
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  }
+ },
+ "errors": []
+}

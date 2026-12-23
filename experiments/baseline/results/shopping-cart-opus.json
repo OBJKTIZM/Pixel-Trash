@@ -1,0 +1,432 @@
+{
+ "object": "shopping cart",
+ "folder": "shopping-cart-opus",
+ "made": {
+  "source": {
+   "triangles": 1246,
+   "vertices": 1590,
+   "meshes": 27,
+   "draws": 27,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    619,
+    1016,
+    1016
+   ],
+   "parts": [
+    [
+     "side tube left",
+     68
+    ],
+    [
+     "side tube right",
+     68
+    ],
+    [
+     "base front",
+     20
+    ],
+    [
+     "handle bar",
+     20
+    ],
+    [
+     "handle grip",
+     20
+    ],
+    [
+     "rim wire",
+     116
+    ],
+    [
+     "corner wires",
+     80
+    ],
+    [
+     "basket sides",
+     4
+    ],
+    [
+     "basket floor",
+     2
+    ],
+    [
+     "basket front",
+     2
+    ],
+    [
+     "basket brackets",
+     48
+    ],
+    [
+     "hinge rod",
+     20
+    ],
+    [
+     "back gate",
+     116
+    ],
+    [
+     "gate top wire",
+     20
+    ],
+    [
+     "back gate panel",
+     2
+    ],
+    [
+     "child seat",
+     12
+    ],
+    [
+     "ad panel",
+     12
+    ],
+    [
+     "corner bumper left",
+     20
+    ],
+    [
+     "corner bumper right",
+     20
+    ],
+    [
+     "caster wheel front left",
+     96
+    ],
+    [
+     "caster fork front left",
+     60
+    ],
+    [
+     "caster wheel front right",
+     96
+    ],
+    [
+     "caster fork front right",
+     60
+    ],
+    [
+     "caster wheel rear left",
+     96
+    ],
+    [
+     "caster fork rear left",
+     36
+    ],
+    [
+     "caster wheel rear right",
+     96
+    ],
+    [
+     "caster fork rear right",
+     36
+    ]
+   ],
+   "unseen": {
+    "total": 96,
+    "by": {
+     "side tube left": 6,
+     "side tube right": 5,
+     "base front": 8,
+     "handle bar": 2,
+     "rim wire": 4,
+     "corner wires": 2,
+     "basket brackets": 14,
+     "hinge rod": 8,
+     "back gate": 7,
+     "gate top wire": 8,
+     "corner bumper left": 4,
+     "corner bumper right": 4,
+     "caster wheel front left": 2,
+     "caster fork front left": 6,
+     "caster wheel front right": 2,
+     "caster fork front right": 6,
+     "caster fork rear left": 4,
+     "caster fork rear right": 4
+    }
+   },
+   "spareFlat": {
+    "total": 24,
+    "by": {
+     "caster wheel front left": 4,
+     "caster fork front left": 4,
+     "caster wheel front right": 4,
+     "caster fork front right": 4,
+     "caster wheel rear left": 4,
+     "caster wheel rear right": 4
+    }
+   }
+  },
+  "baseline": {
+   "triangles": 194,
+   "vertices": 354,
+   "meshes": 20,
+   "draws": 20,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    619,
+    1015,
+    1018
+   ],
+   "parts": [
+    [
+     "side tube left",
+     25
+    ],
+    [
+     "side tube right",
+     25
+    ],
+    [
+     "handle bar",
+     6
+    ],
+    [
+     "base front",
+     6
+    ],
+    [
+     "basket sides",
+     4
+    ],
+    [
+     "basket floor",
+     2
+    ],
+    [
+     "basket front",
+     2
+    ],
+    [
+     "back gate",
+     2
+    ],
+    [
+     "rim wire",
+     8
+    ],
+    [
+     "basket brackets",
+     4
+    ],
+    [
+     "child seat",
+     2
+    ],
+    [
+     "ad panel",
+     4
+    ],
+    [
+     "caster wheel front left",
+     20
+    ],
+    [
+     "caster fork front left",
+     6
+    ],
+    [
+     "caster wheel front right",
+     20
+    ],
+    [
+     "caster fork front right",
+     6
+    ],
+    [
+     "caster wheel rear left",
+     20
+    ],
+    [
+     "caster fork rear left",
+     6
+    ],
+    [
+     "caster wheel rear right",
+     20
+    ],
+    [
+     "caster fork rear right",
+     6
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 27.91,
+    "averageOver2": 4.42,
+    "averageFarthest": 9.19,
+    "worst": [
+     {
+      "turn": 5,
+      "up": 60,
+      "differ": 17.03,
+      "over2": 2.59,
+      "farthest": 15
+     },
+     {
+      "turn": 275,
+      "up": 30,
+      "differ": 20.34,
+      "over2": 1.89,
+      "farthest": 14
+     },
+     {
+      "turn": 50,
+      "up": 60,
+      "differ": 43.92,
+      "over2": 10.91,
+      "farthest": 13.3
+     }
+    ]
+   }
+  },
+  "under": {
+   "triangles": 178,
+   "vertices": 322,
+   "meshes": 20,
+   "draws": 20,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    619,
+    1015,
+    1018
+   ],
+   "parts": [
+    [
+     "side tube left",
+     25
+    ],
+    [
+     "side tube right",
+     25
+    ],
+    [
+     "handle bar",
+     6
+    ],
+    [
+     "base front",
+     6
+    ],
+    [
+     "basket sides",
+     4
+    ],
+    [
+     "basket floor",
+     2
+    ],
+    [
+     "basket front",
+     2
+    ],
+    [
+     "back gate",
+     2
+    ],
+    [
+     "rim wire",
+     8
+    ],
+    [
+     "basket brackets",
+     4
+    ],
+    [
+     "child seat",
+     2
+    ],
+    [
+     "ad panel",
+     4
+    ],
+    [
+     "caster wheel front left",
+     16
+    ],
+    [
+     "caster fork front left",
+     6
+    ],
+    [
+     "caster wheel front right",
+     16
+    ],
+    [
+     "caster fork front right",
+     6
+    ],
+    [
+     "caster wheel rear left",
+     16
+    ],
+    [
+     "caster fork rear left",
+     6
+    ],
+    [
+     "caster wheel rear right",
+     16
+    ],
+    [
+     "caster fork rear right",
+     6
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 27.92,
+    "averageOver2": 4.43,
+    "averageFarthest": 9.19,
+    "worst": [
+     {
+      "turn": 5,
+      "up": 60,
+      "differ": 17.01,
+      "over2": 2.59,
+      "farthest": 15
+     },
+     {
+      "turn": 275,
+      "up": 30,
+      "differ": 20.33,
+      "over2": 1.9,
+      "farthest": 14
+     },
+     {
+      "turn": 50,
+      "up": 60,
+      "differ": 43.95,
+      "over2": 10.92,
+      "farthest": 13.3
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

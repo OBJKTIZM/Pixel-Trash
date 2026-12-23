@@ -1,0 +1,322 @@
+{
+ "object": "wood pallet",
+ "folder": "wood-pallet",
+ "made": {
+  "source": {
+   "triangles": 420,
+   "vertices": 1260,
+   "meshes": 15,
+   "draws": 15,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    1219,
+    121,
+    1016
+   ],
+   "parts": [
+    [
+     "stringer 0",
+     92
+    ],
+    [
+     "stringer 1",
+     92
+    ],
+    [
+     "stringer 2",
+     92
+    ],
+    [
+     "top 0",
+     12
+    ],
+    [
+     "top 1",
+     12
+    ],
+    [
+     "top 2",
+     12
+    ],
+    [
+     "top 3",
+     12
+    ],
+    [
+     "top 4",
+     12
+    ],
+    [
+     "top 5",
+     12
+    ],
+    [
+     "top 6",
+     12
+    ],
+    [
+     "bottom 0",
+     12
+    ],
+    [
+     "bottom 1",
+     12
+    ],
+    [
+     "bottom 2",
+     12
+    ],
+    [
+     "bottom 3",
+     12
+    ],
+    [
+     "bottom 4",
+     12
+    ]
+   ],
+   "unseen": {
+    "total": 6,
+    "by": {
+     "stringer 0": 2,
+     "stringer 1": 2,
+     "stringer 2": 2
+    }
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "baseline": {
+   "triangles": 280,
+   "vertices": 840,
+   "meshes": 15,
+   "draws": 15,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    1219,
+    121,
+    1016
+   ],
+   "parts": [
+    [
+     "stringer 0",
+     48
+    ],
+    [
+     "stringer 1",
+     40
+    ],
+    [
+     "stringer 2",
+     48
+    ],
+    [
+     "top 0",
+     12
+    ],
+    [
+     "top 1",
+     12
+    ],
+    [
+     "top 2",
+     12
+    ],
+    [
+     "top 3",
+     12
+    ],
+    [
+     "top 4",
+     12
+    ],
+    [
+     "top 5",
+     12
+    ],
+    [
+     "top 6",
+     12
+    ],
+    [
+     "bottom 0",
+     12
+    ],
+    [
+     "bottom 1",
+     12
+    ],
+    [
+     "bottom 2",
+     12
+    ],
+    [
+     "bottom 3",
+     12
+    ],
+    [
+     "bottom 4",
+     12
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 0.04,
+    "averageOver2": 0,
+    "averageFarthest": 2.46,
+    "worst": [
+     {
+      "turn": 140,
+      "up": 8,
+      "differ": 0.07,
+      "over2": 0.01,
+      "farthest": 4
+     },
+     {
+      "turn": 320,
+      "up": 8,
+      "differ": 0.07,
+      "over2": 0.01,
+      "farthest": 4
+     },
+     {
+      "turn": 5,
+      "up": 30,
+      "differ": 0.08,
+      "over2": 0.01,
+      "farthest": 3.8
+     }
+    ]
+   }
+  },
+  "under": {
+   "triangles": 264,
+   "vertices": 792,
+   "meshes": 15,
+   "draws": 15,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    1219,
+    121,
+    1016
+   ],
+   "parts": [
+    [
+     "stringer 0",
+     40
+    ],
+    [
+     "stringer 1",
+     40
+    ],
+    [
+     "stringer 2",
+     40
+    ],
+    [
+     "top 0",
+     12
+    ],
+    [
+     "top 1",
+     12
+    ],
+    [
+     "top 2",
+     12
+    ],
+    [
+     "top 3",
+     12
+    ],
+    [
+     "top 4",
+     12
+    ],
+    [
+     "top 5",
+     12
+    ],
+    [
+     "top 6",
+     12
+    ],
+    [
+     "bottom 0",
+     12
+    ],
+    [
+     "bottom 1",
+     12
+    ],
+    [
+     "bottom 2",
+     12
+    ],
+    [
+     "bottom 3",
+     12
+    ],
+    [
+     "bottom 4",
+     12
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 0.04,
+    "averageOver2": 0,
+    "averageFarthest": 2.65,
+    "worst": [
+     {
+      "turn": 5,
+      "up": 8,
+      "differ": 0.09,
+      "over2": 0.02,
+      "farthest": 4.8
+     },
+     {
+      "turn": 185,
+      "up": 8,
+      "differ": 0.09,
+      "over2": 0.02,
+      "farthest": 4.8
+     },
+     {
+      "turn": 5,
+      "up": 30,
+      "differ": 0.09,
+      "over2": 0.01,
+      "farthest": 4.2
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

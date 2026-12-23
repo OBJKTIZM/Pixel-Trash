@@ -1,0 +1,480 @@
+{
+ "object": "shopping cart",
+ "folder": "shopping-cart",
+ "made": {
+  "source": {
+   "triangles": 1246,
+   "vertices": 1590,
+   "meshes": 27,
+   "draws": 27,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    619,
+    1016,
+    1016
+   ],
+   "parts": [
+    [
+     "side tube left",
+     68
+    ],
+    [
+     "side tube right",
+     68
+    ],
+    [
+     "base front",
+     20
+    ],
+    [
+     "handle bar",
+     20
+    ],
+    [
+     "handle grip",
+     20
+    ],
+    [
+     "rim wire",
+     116
+    ],
+    [
+     "corner wires",
+     80
+    ],
+    [
+     "basket sides",
+     4
+    ],
+    [
+     "basket floor",
+     2
+    ],
+    [
+     "basket front",
+     2
+    ],
+    [
+     "basket brackets",
+     48
+    ],
+    [
+     "hinge rod",
+     20
+    ],
+    [
+     "back gate",
+     116
+    ],
+    [
+     "gate top wire",
+     20
+    ],
+    [
+     "back gate panel",
+     2
+    ],
+    [
+     "child seat",
+     12
+    ],
+    [
+     "ad panel",
+     12
+    ],
+    [
+     "corner bumper left",
+     20
+    ],
+    [
+     "corner bumper right",
+     20
+    ],
+    [
+     "caster wheel front left",
+     96
+    ],
+    [
+     "caster fork front left",
+     60
+    ],
+    [
+     "caster wheel front right",
+     96
+    ],
+    [
+     "caster fork front right",
+     60
+    ],
+    [
+     "caster wheel rear left",
+     96
+    ],
+    [
+     "caster fork rear left",
+     36
+    ],
+    [
+     "caster wheel rear right",
+     96
+    ],
+    [
+     "caster fork rear right",
+     36
+    ]
+   ],
+   "unseen": {
+    "total": 96,
+    "by": {
+     "side tube left": 6,
+     "side tube right": 5,
+     "base front": 8,
+     "handle bar": 2,
+     "rim wire": 4,
+     "corner wires": 2,
+     "basket brackets": 14,
+     "hinge rod": 8,
+     "back gate": 7,
+     "gate top wire": 8,
+     "corner bumper left": 4,
+     "corner bumper right": 4,
+     "caster wheel front left": 2,
+     "caster fork front left": 6,
+     "caster wheel front right": 2,
+     "caster fork front right": 6,
+     "caster fork rear left": 4,
+     "caster fork rear right": 4
+    }
+   },
+   "spareFlat": {
+    "total": 24,
+    "by": {
+     "caster wheel front left": 4,
+     "caster fork front left": 4,
+     "caster wheel front right": 4,
+     "caster fork front right": 4,
+     "caster wheel rear left": 4,
+     "caster wheel rear right": 4
+    }
+   }
+  },
+  "baseline": {
+   "triangles": 322,
+   "vertices": 528,
+   "meshes": 26,
+   "draws": 26,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    619,
+    1016,
+    1016
+   ],
+   "parts": [
+    [
+     "side tube left",
+     24
+    ],
+    [
+     "corner bumper left",
+     7
+    ],
+    [
+     "side tube right",
+     24
+    ],
+    [
+     "corner bumper right",
+     7
+    ],
+    [
+     "base front",
+     6
+    ],
+    [
+     "handle bar",
+     8
+    ],
+    [
+     "handle grip",
+     6
+    ],
+    [
+     "rim wire",
+     18
+    ],
+    [
+     "gate top wire",
+     6
+    ],
+    [
+     "back gate",
+     18
+    ],
+    [
+     "hinge rod",
+     6
+    ],
+    [
+     "basket sides",
+     4
+    ],
+    [
+     "basket floor",
+     2
+    ],
+    [
+     "basket front",
+     2
+    ],
+    [
+     "back gate panel",
+     2
+    ],
+    [
+     "basket brackets",
+     8
+    ],
+    [
+     "child seat",
+     2
+    ],
+    [
+     "ad panel",
+     4
+    ],
+    [
+     "caster wheel front left",
+     36
+    ],
+    [
+     "caster fork front left",
+     6
+    ],
+    [
+     "caster wheel front right",
+     36
+    ],
+    [
+     "caster fork front right",
+     6
+    ],
+    [
+     "caster wheel rear left",
+     36
+    ],
+    [
+     "caster fork rear left",
+     6
+    ],
+    [
+     "caster wheel rear right",
+     36
+    ],
+    [
+     "caster fork rear right",
+     6
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 7.65,
+    "averageOver2": 1.33,
+    "averageFarthest": 7.08,
+    "worst": [
+     {
+      "turn": 5,
+      "up": 60,
+      "differ": 7.84,
+      "over2": 0.57,
+      "farthest": 11
+     },
+     {
+      "turn": 95,
+      "up": 30,
+      "differ": 8.94,
+      "over2": 2.38,
+      "farthest": 9.5
+     },
+     {
+      "turn": 50,
+      "up": 60,
+      "differ": 9.88,
+      "over2": 2.3,
+      "farthest": 8.1
+     }
+    ]
+   }
+  },
+  "under": {
+   "triangles": 310,
+   "vertices": 504,
+   "meshes": 26,
+   "draws": 26,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    619,
+    1016,
+    1016
+   ],
+   "parts": [
+    [
+     "side tube left",
+     18
+    ],
+    [
+     "corner bumper left",
+     7
+    ],
+    [
+     "side tube right",
+     18
+    ],
+    [
+     "corner bumper right",
+     7
+    ],
+    [
+     "base front",
+     6
+    ],
+    [
+     "handle bar",
+     8
+    ],
+    [
+     "handle grip",
+     6
+    ],
+    [
+     "rim wire",
+     18
+    ],
+    [
+     "gate top wire",
+     6
+    ],
+    [
+     "back gate",
+     18
+    ],
+    [
+     "hinge rod",
+     6
+    ],
+    [
+     "basket sides",
+     4
+    ],
+    [
+     "basket floor",
+     2
+    ],
+    [
+     "basket front",
+     2
+    ],
+    [
+     "back gate panel",
+     2
+    ],
+    [
+     "basket brackets",
+     8
+    ],
+    [
+     "child seat",
+     2
+    ],
+    [
+     "ad panel",
+     4
+    ],
+    [
+     "caster wheel front left",
+     36
+    ],
+    [
+     "caster fork front left",
+     6
+    ],
+    [
+     "caster wheel front right",
+     36
+    ],
+    [
+     "caster fork front right",
+     6
+    ],
+    [
+     "caster wheel rear left",
+     36
+    ],
+    [
+     "caster fork rear left",
+     6
+    ],
+    [
+     "caster wheel rear right",
+     36
+    ],
+    [
+     "caster fork rear right",
+     6
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 7.69,
+    "averageOver2": 1.36,
+    "averageFarthest": 7.29,
+    "worst": [
+     {
+      "turn": 5,
+      "up": 60,
+      "differ": 7.84,
+      "over2": 0.57,
+      "farthest": 11
+     },
+     {
+      "turn": 185,
+      "up": 8,
+      "differ": 7.31,
+      "over2": 1.83,
+      "farthest": 9.5
+     },
+     {
+      "turn": 95,
+      "up": 30,
+      "differ": 9.04,
+      "over2": 2.44,
+      "farthest": 9.5
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

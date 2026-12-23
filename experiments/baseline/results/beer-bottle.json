@@ -1,0 +1,230 @@
+{
+ "object": "beer bottle",
+ "folder": "beer-bottle",
+ "made": {
+  "source": {
+   "triangles": 492,
+   "vertices": 455,
+   "meshes": 8,
+   "draws": 8,
+   "materials": 2,
+   "textures": [
+    "map 512x512"
+   ],
+   "sizeMm": [
+    61,
+    229,
+    61
+   ],
+   "parts": [
+    [
+     "glass",
+     180
+    ],
+    [
+     "lip",
+     24
+    ],
+    [
+     "glass inside",
+     132
+    ],
+    [
+     "label",
+     24
+    ],
+    [
+     "label back",
+     24
+    ],
+    [
+     "neck label",
+     24
+    ],
+    [
+     "neck label back",
+     24
+    ],
+    [
+     "cap",
+     60
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 6,
+    "by": {
+     "glass": 2,
+     "glass inside": 2,
+     "cap": 2
+    }
+   }
+  },
+  "baseline": {
+   "triangles": 266,
+   "vertices": 289,
+   "meshes": 7,
+   "draws": 7,
+   "materials": 2,
+   "textures": [
+    "map 512x512"
+   ],
+   "sizeMm": [
+    61,
+    229,
+    61
+   ],
+   "parts": [
+    [
+     "glass",
+     118
+    ],
+    [
+     "lip",
+     46
+    ],
+    [
+     "label",
+     20
+    ],
+    [
+     "label back",
+     10
+    ],
+    [
+     "neck label",
+     16
+    ],
+    [
+     "neck label back",
+     8
+    ],
+    [
+     "cap",
+     48
+    ]
+   ],
+   "unseen": {
+    "total": 18,
+    "by": {
+     "lip": 18
+    }
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 1.9,
+    "averageOver2": 0.13,
+    "averageFarthest": 3.17,
+    "worst": [
+     {
+      "turn": 140,
+      "up": 60,
+      "differ": 2.76,
+      "over2": 0.39,
+      "farthest": 4
+     },
+     {
+      "turn": 320,
+      "up": 60,
+      "differ": 2.76,
+      "over2": 0.39,
+      "farthest": 4
+     },
+     {
+      "turn": 140,
+      "up": 8,
+      "differ": 2.3,
+      "over2": 0.27,
+      "farthest": 3.8
+     }
+    ]
+   }
+  },
+  "under": {
+   "triangles": 258,
+   "vertices": 279,
+   "meshes": 6,
+   "draws": 6,
+   "materials": 2,
+   "textures": [
+    "map 512x512"
+   ],
+   "sizeMm": [
+    61,
+    229,
+    61
+   ],
+   "parts": [
+    [
+     "glass",
+     118
+    ],
+    [
+     "lip",
+     46
+    ],
+    [
+     "label",
+     20
+    ],
+    [
+     "label back",
+     10
+    ],
+    [
+     "neck label",
+     16
+    ],
+    [
+     "cap",
+     48
+    ]
+   ],
+   "unseen": {
+    "total": 18,
+    "by": {
+     "lip": 18
+    }
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 1.9,
+    "averageOver2": 0.13,
+    "averageFarthest": 3.17,
+    "worst": [
+     {
+      "turn": 140,
+      "up": 60,
+      "differ": 2.76,
+      "over2": 0.39,
+      "farthest": 4
+     },
+     {
+      "turn": 320,
+      "up": 60,
+      "differ": 2.76,
+      "over2": 0.39,
+      "farthest": 4
+     },
+     {
+      "turn": 140,
+      "up": 8,
+      "differ": 2.3,
+      "over2": 0.27,
+      "farthest": 3.8
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

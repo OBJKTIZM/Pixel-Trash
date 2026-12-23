@@ -1,0 +1,49 @@
+{
+ "object": "car tire",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 864,
+   "vertices": 600,
+   "meshes": 4,
+   "draws": 4,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024",
+    "normalMap 1024x1024"
+   ],
+   "sizeMm": [
+    635,
+    216,
+    635
+   ],
+   "parts": [
+    [
+     "beads",
+     96
+    ],
+    [
+     "body",
+     384
+    ],
+    [
+     "tread",
+     48
+    ],
+    [
+     "inner liner",
+     336
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  }
+ },
+ "errors": []
+}

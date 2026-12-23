@@ -1,0 +1,85 @@
+{
+ "object": "lawn chair",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 628,
+   "vertices": 588,
+   "meshes": 12,
+   "draws": 12,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024",
+    "metalnessMap 1024x1024"
+   ],
+   "sizeMm": [
+    520,
+    748,
+    605
+   ],
+   "parts": [
+    [
+     "front brace",
+     108
+    ],
+    [
+     "front legs",
+     32
+    ],
+    [
+     "back brace",
+     108
+    ],
+    [
+     "back legs",
+     32
+    ],
+    [
+     "seat frame",
+     136
+    ],
+    [
+     "back frame",
+     136
+    ],
+    [
+     "arm rests",
+     24
+    ],
+    [
+     "arm stops",
+     24
+    ],
+    [
+     "arm cap left",
+     12
+    ],
+    [
+     "arm cap right",
+     12
+    ],
+    [
+     "seat webbing",
+     2
+    ],
+    [
+     "back webbing",
+     2
+    ]
+   ],
+   "unseen": {
+    "total": 8,
+    "by": {
+     "arm rests": 4,
+     "arm cap left": 2,
+     "arm cap right": 2
+    }
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  }
+ },
+ "errors": []
+}

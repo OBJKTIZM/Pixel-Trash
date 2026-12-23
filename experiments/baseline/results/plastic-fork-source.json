@@ -1,0 +1,36 @@
+{
+ "object": "plastic fork",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 224,
+   "vertices": 672,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 512x128"
+   ],
+   "sizeMm": [
+    25,
+    5,
+    165
+   ],
+   "parts": [
+    [
+     "plastic fork",
+     224
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  }
+ },
+ "errors": []
+}

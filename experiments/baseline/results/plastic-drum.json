@@ -1,0 +1,210 @@
+{
+ "object": "plastic drum",
+ "folder": "plastic-drum",
+ "made": {
+  "source": {
+   "triangles": 1032,
+   "vertices": 762,
+   "meshes": 11,
+   "draws": 11,
+   "materials": 7,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    578,
+    901,
+    578
+   ],
+   "parts": [
+    [
+     "unnamed",
+     840
+    ],
+    [
+     "unnamed",
+     48
+    ],
+    [
+     "unnamed",
+     48
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     48
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     8
+    ],
+    [
+     "unnamed",
+     4
+    ],
+    [
+     "unnamed",
+     4
+    ],
+    [
+     "unnamed",
+     4
+    ],
+    [
+     "unnamed",
+     4
+    ]
+   ],
+   "unseen": {
+    "total": 38,
+    "by": {
+     "unnamed": 38
+    }
+   },
+   "spareFlat": {
+    "total": 47,
+    "by": {
+     "unnamed": 47
+    }
+   }
+  },
+  "baseline": {
+   "triangles": 484,
+   "vertices": 341,
+   "meshes": 3,
+   "draws": 3,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    577,
+    901,
+    573
+   ],
+   "parts": [
+    [
+     "drum",
+     412
+    ],
+    [
+     "bung with plug",
+     47
+    ],
+    [
+     "open bung",
+     25
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 0.56,
+    "averageOver2": 0.11,
+    "averageFarthest": 4.72,
+    "worst": [
+     {
+      "turn": 185,
+      "up": 30,
+      "differ": 0.68,
+      "over2": 0.16,
+      "farthest": 6
+     },
+     {
+      "turn": 230,
+      "up": 60,
+      "differ": 0.51,
+      "over2": 0.18,
+      "farthest": 6
+     },
+     {
+      "turn": 275,
+      "up": 60,
+      "differ": 0.51,
+      "over2": 0.14,
+      "farthest": 6
+     }
+    ]
+   }
+  },
+  "under": {
+   "triangles": 468,
+   "vertices": 332,
+   "meshes": 3,
+   "draws": 3,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    575,
+    901,
+    575
+   ],
+   "parts": [
+    [
+     "drum",
+     396
+    ],
+    [
+     "bung with plug",
+     47
+    ],
+    [
+     "open bung",
+     25
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 0.62,
+    "averageOver2": 0.13,
+    "averageFarthest": 5.45,
+    "worst": [
+     {
+      "turn": 50,
+      "up": 8,
+      "differ": 0.76,
+      "over2": 0.13,
+      "farthest": 6
+     },
+     {
+      "turn": 140,
+      "up": 8,
+      "differ": 0.83,
+      "over2": 0.18,
+      "farthest": 6
+     },
+     {
+      "turn": 230,
+      "up": 8,
+      "differ": 0.74,
+      "over2": 0.1,
+      "farthest": 6
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

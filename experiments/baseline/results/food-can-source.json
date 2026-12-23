@@ -1,0 +1,36 @@
+{
+ "object": "food can",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 288,
+   "vertices": 354,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 512x512"
+   ],
+   "sizeMm": [
+    89,
+    158,
+    116
+   ],
+   "parts": [
+    [
+     "food-can",
+     288
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  }
+ },
+ "errors": []
+}

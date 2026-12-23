@@ -1,0 +1,248 @@
+{
+ "object": "wood barrel",
+ "folder": "wood-barrel",
+ "made": {
+  "source": {
+   "triangles": 1090,
+   "vertices": 970,
+   "meshes": 8,
+   "draws": 8,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    597,
+    900,
+    608
+   ],
+   "parts": [
+    [
+     "unnamed",
+     440
+    ],
+    [
+     "unnamed",
+     120
+    ],
+    [
+     "unnamed",
+     20
+    ],
+    [
+     "unnamed",
+     30
+    ],
+    [
+     "unnamed",
+     120
+    ],
+    [
+     "unnamed",
+     120
+    ],
+    [
+     "unnamed",
+     120
+    ],
+    [
+     "unnamed",
+     120
+    ]
+   ],
+   "unseen": {
+    "total": 12,
+    "by": {
+     "unnamed": 12
+    }
+   },
+   "spareFlat": {
+    "total": 6,
+    "by": {
+     "unnamed": 6
+    }
+   }
+  },
+  "baseline": {
+   "triangles": 420,
+   "vertices": 476,
+   "meshes": 9,
+   "draws": 9,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024",
+    "normalMap 512x512"
+   ],
+   "sizeMm": [
+    597,
+    900,
+    607
+   ],
+   "parts": [
+    [
+     "staves",
+     170
+    ],
+    [
+     "rim",
+     34
+    ],
+    [
+     "inside",
+     34
+    ],
+    [
+     "bottom head",
+     15
+    ],
+    [
+     "top head",
+     13
+    ],
+    [
+     "top hoop",
+     34
+    ],
+    [
+     "second hoop",
+     34
+    ],
+    [
+     "foot hoop",
+     34
+    ],
+    [
+     "loose hoop",
+     52
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 1.46,
+    "averageOver2": 0.47,
+    "averageFarthest": 8.5,
+    "worst": [
+     {
+      "turn": 95,
+      "up": 8,
+      "differ": 1.5,
+      "over2": 0.55,
+      "farthest": 10.4
+     },
+     {
+      "turn": 185,
+      "up": 8,
+      "differ": 1.38,
+      "over2": 0.47,
+      "farthest": 10.1
+     },
+     {
+      "turn": 5,
+      "up": 60,
+      "differ": 2.32,
+      "over2": 0.77,
+      "farthest": 10
+     }
+    ]
+   }
+  },
+  "under": {
+   "triangles": 376,
+   "vertices": 430,
+   "meshes": 9,
+   "draws": 9,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024",
+    "normalMap 512x512"
+   ],
+   "sizeMm": [
+    597,
+    900,
+    607
+   ],
+   "parts": [
+    [
+     "staves",
+     150
+    ],
+    [
+     "rim",
+     30
+    ],
+    [
+     "inside",
+     30
+    ],
+    [
+     "bottom head",
+     13
+    ],
+    [
+     "top head",
+     11
+    ],
+    [
+     "top hoop",
+     30
+    ],
+    [
+     "second hoop",
+     30
+    ],
+    [
+     "foot hoop",
+     30
+    ],
+    [
+     "loose hoop",
+     52
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 1.81,
+    "averageOver2": 0.78,
+    "averageFarthest": 9.1,
+    "worst": [
+     {
+      "turn": 140,
+      "up": 8,
+      "differ": 2.81,
+      "over2": 1.73,
+      "farthest": 12.2
+     },
+     {
+      "turn": 5,
+      "up": 8,
+      "differ": 2.43,
+      "over2": 1.36,
+      "farthest": 11.8
+     },
+     {
+      "turn": 185,
+      "up": 60,
+      "differ": 2.4,
+      "over2": 1.23,
+      "farthest": 11.4
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

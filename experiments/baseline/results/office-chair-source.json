@@ -1,0 +1,186 @@
+{
+ "object": "office chair",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 1324,
+   "vertices": 3972,
+   "meshes": 30,
+   "draws": 30,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    688,
+    991,
+    676
+   ],
+   "parts": [
+    [
+     "leg 1",
+     26
+    ],
+    [
+     "leg 2",
+     26
+    ],
+    [
+     "leg 3",
+     26
+    ],
+    [
+     "leg 4",
+     26
+    ],
+    [
+     "leg 5",
+     26
+    ],
+    [
+     "hub",
+     48
+    ],
+    [
+     "caster wheels 1",
+     72
+    ],
+    [
+     "caster hood 1",
+     28
+    ],
+    [
+     "caster wheels 2",
+     72
+    ],
+    [
+     "caster hood 2",
+     28
+    ],
+    [
+     "caster wheels 3",
+     72
+    ],
+    [
+     "caster hood 3",
+     28
+    ],
+    [
+     "caster wheels 4",
+     72
+    ],
+    [
+     "caster hood 4",
+     28
+    ],
+    [
+     "caster wheels 5",
+     72
+    ],
+    [
+     "caster hood 5",
+     28
+    ],
+    [
+     "column",
+     24
+    ],
+    [
+     "column cover",
+     48
+    ],
+    [
+     "mechanism",
+     10
+    ],
+    [
+     "lift lever",
+     12
+    ],
+    [
+     "tilt knob",
+     24
+    ],
+    [
+     "seat cushion",
+     134
+    ],
+    [
+     "seat shell",
+     52
+    ],
+    [
+     "spine",
+     44
+    ],
+    [
+     "back cushion",
+     134
+    ],
+    [
+     "back shell",
+     52
+    ],
+    [
+     "arm bar left",
+     44
+    ],
+    [
+     "arm pad left",
+     12
+    ],
+    [
+     "arm bar right",
+     44
+    ],
+    [
+     "arm pad right",
+     12
+    ]
+   ],
+   "unseen": {
+    "total": 169,
+    "by": {
+     "caster wheels 1": 16,
+     "caster hood 1": 4,
+     "caster wheels 2": 16,
+     "caster hood 2": 4,
+     "caster wheels 3": 16,
+     "caster hood 3": 4,
+     "caster wheels 4": 16,
+     "caster hood 4": 4,
+     "caster wheels 5": 16,
+     "caster hood 5": 4,
+     "column": 24,
+     "column cover": 24,
+     "lift lever": 2,
+     "spine": 5,
+     "arm bar left": 7,
+     "arm bar right": 7
+    }
+   },
+   "spareFlat": {
+    "total": 200,
+    "by": {
+     "hub": 4,
+     "caster wheels 1": 28,
+     "caster hood 1": 2,
+     "caster wheels 2": 28,
+     "caster hood 2": 2,
+     "caster wheels 3": 28,
+     "caster hood 3": 2,
+     "caster wheels 4": 28,
+     "caster hood 4": 2,
+     "caster wheels 5": 28,
+     "caster hood 5": 2,
+     "tilt knob": 2,
+     "seat cushion": 16,
+     "seat shell": 6,
+     "back cushion": 16,
+     "back shell": 6
+    }
+   }
+  }
+ },
+ "errors": []
+}

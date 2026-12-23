@@ -1,0 +1,40 @@
+{
+ "object": "couch",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 2164,
+   "vertices": 6492,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 2048x2048"
+   ],
+   "sizeMm": [
+    2137,
+    918,
+    1344
+   ],
+   "parts": [
+    [
+     "couch",
+     2164
+    ]
+   ],
+   "unseen": {
+    "total": 711,
+    "by": {
+     "couch": 711
+    }
+   },
+   "spareFlat": {
+    "total": 505,
+    "by": {
+     "couch": 505
+    }
+   }
+  }
+ },
+ "errors": []
+}

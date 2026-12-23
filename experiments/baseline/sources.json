@@ -1,0 +1,158 @@
+{
+  "food can": {
+    "class": "small",
+    "module": "/experiments/scout/food-can/model.js"
+  },
+  "lawn chair": {
+    "class": "medium",
+    "probe": "lawn-chair",
+    "variant": "classic",
+    "state": "open"
+  },
+  "milk carton": {
+    "class": "small",
+    "probe": "milk-carton",
+    "variant": "half gallon",
+    "state": "sealed"
+  },
+  "pizza box": {
+    "class": "medium",
+    "probe": "pizza-box",
+    "variant": "14 inch",
+    "state": "shut"
+  },
+  "beer bottle": {
+    "class": "small",
+    "probe": "beer-bottle",
+    "variant": "longneck 12 oz",
+    "state": "sealed"
+  },
+  "sandbag": {
+    "class": "medium",
+    "probe": "sandbag",
+    "variant": "woven plastic bag",
+    "state": "filled"
+  },
+  "car tire": {
+    "class": "medium",
+    "probe": "car-tire",
+    "variant": "passenger",
+    "state": "whole"
+  },
+  "shopping cart": {
+    "class": "medium",
+    "probe": "shopping-cart",
+    "variant": "standard cart",
+    "state": "seat folded"
+  },
+  "office chair": {
+    "class": "medium",
+    "probe": "office-chair",
+    "variant": "task chair",
+    "state": "lowered"
+  },
+  "work boot": {
+    "class": "small",
+    "module": "/experiments/scout/work-boot/model.js"
+  },
+  "couch": {
+    "class": "large",
+    "module": "/experiments/scout/couch/model.js"
+  },
+  "refrigerator": {
+    "class": "large",
+    "probe": "refrigerator",
+    "variant": "top freezer",
+    "state": "closed"
+  },
+  "wood pallet": {
+    "class": "medium",
+    "probe": "wood-pallet",
+    "variant": "gma 48 by 40",
+    "state": "whole"
+  },
+  "bicycle": {
+    "class": "large",
+    "module": "/experiments/scout/bicycle/model.js"
+  },
+  "table fan": {
+    "class": "medium",
+    "module": "/experiments/scout/table-fan/model.js"
+  },
+  "teddy bear": {
+    "class": "medium",
+    "module": "/experiments/scout/teddy-bear/model.js"
+  },
+  "upright vacuum": {
+    "class": "medium",
+    "module": "/experiments/scout/upright-vacuum/model.js"
+  },
+  "wicker basket": {
+    "class": "medium",
+    "module": "/experiments/scout/wicker-basket/model.js"
+  },
+  "metal trash can": {
+    "class": "medium",
+    "module": "/experiments/scout/metal-trash-can-take-2/model.js"
+  },
+  "banana peel": {
+    "class": "small",
+    "module": "/experiments/scout/banana-peel/model.js"
+  },
+  "plastic fork": {
+    "class": "small",
+    "module": "/experiments/scout/plastic-fork/model.js"
+  },
+  "plastic drum": {
+    "class": "medium",
+    "module": "/experiments/scout/plastic-drum/model.js"
+  },
+  "wood barrel": {
+    "class": "medium",
+    "module": "/experiments/scout/wood-barrel/model.js"
+  },
+  "water tank": {
+    "class": "medium",
+    "module": "/experiments/scout/water-tank-take-2/model.js"
+  },
+  "gas cylinder": {
+    "class": "medium",
+    "module": "/experiments/scout/gas-cylinder/model.js"
+  },
+  "compressed air tank": {
+    "class": "medium",
+    "module": "/experiments/scout/compressed-air-tank/model.js"
+  },
+  "keg": {
+    "class": "medium",
+    "module": "/experiments/scout/keg/model.js"
+  },
+  "rain barrel": {
+    "class": "medium",
+    "module": "/experiments/scout/rain-barrel/model.js"
+  },
+  "septic tank lid": {
+    "class": "medium",
+    "module": "/experiments/scout/septic-tank-lid/model.js"
+  },
+  "intermediate bulk tank": {
+    "class": "medium",
+    "module": "/experiments/scout/intermediate-bulk-tank/model.js"
+  },
+  "burn barrel": {
+    "class": "medium",
+    "module": "/experiments/scout/burn-barrel/model.js"
+  },
+  "heating oil tank": {
+    "class": "large",
+    "module": "/experiments/scout/heating-oil-tank/model.js"
+  },
+  "bathtub water bladder": {
+    "class": "medium",
+    "module": "/experiments/scout/bathtub-water-bladder-take-2/model.js"
+  },
+  "waste oil tank": {
+    "class": "medium",
+    "module": "/experiments/scout/waste-oil-tank/model.js"
+  }
+}

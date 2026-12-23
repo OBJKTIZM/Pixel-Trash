@@ -1,0 +1,218 @@
+{
+ "object": "keg",
+ "folder": "keg",
+ "made": {
+  "source": {
+   "triangles": 1116,
+   "vertices": 810,
+   "meshes": 7,
+   "draws": 7,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    410,
+    600,
+    410
+   ],
+   "parts": [
+    [
+     "unnamed",
+     920
+    ],
+    [
+     "unnamed",
+     20
+    ],
+    [
+     "unnamed",
+     48
+    ],
+    [
+     "unnamed",
+     40
+    ],
+    [
+     "unnamed",
+     32
+    ],
+    [
+     "unnamed",
+     32
+    ],
+    [
+     "unnamed",
+     24
+    ]
+   ],
+   "unseen": {
+    "total": 52,
+    "by": {
+     "unnamed": 52
+    }
+   },
+   "spareFlat": {
+    "total": 22,
+    "by": {
+     "unnamed": 22
+    }
+   }
+  },
+  "baseline": {
+   "triangles": 436,
+   "vertices": 388,
+   "meshes": 6,
+   "draws": 6,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    414,
+    600,
+    414
+   ],
+   "parts": [
+    [
+     "keg",
+     340
+    ],
+    [
+     "valve boss",
+     28
+    ],
+    [
+     "valve collar",
+     25
+    ],
+    [
+     "valve neck",
+     14
+    ],
+    [
+     "valve stub",
+     19
+    ],
+    [
+     "valve pin",
+     10
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 1.22,
+    "averageOver2": 0.1,
+    "averageFarthest": 4.03,
+    "worst": [
+     {
+      "turn": 50,
+      "up": 30,
+      "differ": 1.4,
+      "over2": 0.19,
+      "farthest": 6
+     },
+     {
+      "turn": 50,
+      "up": 8,
+      "differ": 1.14,
+      "over2": 0.1,
+      "farthest": 5
+     },
+     {
+      "turn": 50,
+      "up": 60,
+      "differ": 1.36,
+      "over2": 0.1,
+      "farthest": 5
+     }
+    ]
+   }
+  },
+  "under": {
+   "triangles": 400,
+   "vertices": 362,
+   "meshes": 6,
+   "draws": 6,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    396,
+    600,
+    416
+   ],
+   "parts": [
+    [
+     "keg",
+     304
+    ],
+    [
+     "valve boss",
+     28
+    ],
+    [
+     "valve collar",
+     25
+    ],
+    [
+     "valve neck",
+     14
+    ],
+    [
+     "valve stub",
+     19
+    ],
+    [
+     "valve pin",
+     10
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 1.54,
+    "averageOver2": 0.29,
+    "averageFarthest": 5.63,
+    "worst": [
+     {
+      "turn": 5,
+      "up": 8,
+      "differ": 1.9,
+      "over2": 0.62,
+      "farthest": 6
+     },
+     {
+      "turn": 185,
+      "up": 8,
+      "differ": 1.91,
+      "over2": 0.62,
+      "farthest": 6
+     },
+     {
+      "turn": 320,
+      "up": 8,
+      "differ": 2.01,
+      "over2": 0.6,
+      "farthest": 6
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

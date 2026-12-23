@@ -1,0 +1,284 @@
+{
+ "object": "bicycle",
+ "folder": "bicycle",
+ "made": {
+  "source": {
+   "triangles": 2502,
+   "vertices": 7506,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    624,
+    1048,
+    1812
+   ],
+   "parts": [
+    [
+     "bicycle-body",
+     1478
+    ],
+    [
+     "bicycle-metal",
+     1024
+    ]
+   ],
+   "unseen": {
+    "total": 43,
+    "by": {
+     "bicycle-body": 31,
+     "bicycle-metal": 12
+    }
+   },
+   "spareFlat": {
+    "total": 88,
+    "by": {
+     "bicycle-body": 40,
+     "bicycle-metal": 48
+    }
+   }
+  },
+  "baseline": {
+   "triangles": 826,
+   "vertices": 1165,
+   "meshes": 16,
+   "draws": 16,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    626,
+    1046,
+    1811
+   ],
+   "parts": [
+    [
+     "frame",
+     33
+    ],
+    [
+     "saddle",
+     56
+    ],
+    [
+     "saddle clamp",
+     4
+    ],
+    [
+     "cranks",
+     30
+    ],
+    [
+     "pedal",
+     10
+    ],
+    [
+     "chain",
+     12
+    ],
+    [
+     "rear wheel",
+     228
+    ],
+    [
+     "front wheel",
+     232
+    ],
+    [
+     "fork",
+     24
+    ],
+    [
+     "handlebars",
+     58
+    ],
+    [
+     "brake cable",
+     4
+    ],
+    [
+     "basket",
+     78
+    ],
+    [
+     "rack",
+     28
+    ],
+    [
+     "reflector",
+     4
+    ],
+    [
+     "mudguard",
+     17
+    ],
+    [
+     "kickstand",
+     8
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 2,
+    "by": {
+     "front wheel": 2
+    }
+   },
+   "outline": {
+    "averageDiffer": 12.12,
+    "averageOver2": 1.3,
+    "averageFarthest": 13.27,
+    "worst": [
+     {
+      "turn": 275,
+      "up": 60,
+      "differ": 13.55,
+      "over2": 1.37,
+      "farthest": 19.4
+     },
+     {
+      "turn": 275,
+      "up": 8,
+      "differ": 13.53,
+      "over2": 1.52,
+      "farthest": 18.8
+     },
+     {
+      "turn": 140,
+      "up": 60,
+      "differ": 9.51,
+      "over2": 1.37,
+      "farthest": 18.4
+     }
+    ]
+   }
+  },
+  "under": {
+   "triangles": 794,
+   "vertices": 1133,
+   "meshes": 16,
+   "draws": 16,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    626,
+    1047,
+    1811
+   ],
+   "parts": [
+    [
+     "frame",
+     33
+    ],
+    [
+     "saddle",
+     56
+    ],
+    [
+     "saddle clamp",
+     4
+    ],
+    [
+     "cranks",
+     30
+    ],
+    [
+     "pedal",
+     10
+    ],
+    [
+     "chain",
+     12
+    ],
+    [
+     "rear wheel",
+     212
+    ],
+    [
+     "front wheel",
+     216
+    ],
+    [
+     "fork",
+     24
+    ],
+    [
+     "handlebars",
+     58
+    ],
+    [
+     "brake cable",
+     4
+    ],
+    [
+     "basket",
+     78
+    ],
+    [
+     "rack",
+     28
+    ],
+    [
+     "reflector",
+     4
+    ],
+    [
+     "mudguard",
+     17
+    ],
+    [
+     "kickstand",
+     8
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 4,
+    "by": {
+     "front wheel": 4
+    }
+   },
+   "outline": {
+    "averageDiffer": 12.17,
+    "averageOver2": 1.3,
+    "averageFarthest": 13.27,
+    "worst": [
+     {
+      "turn": 275,
+      "up": 60,
+      "differ": 13.64,
+      "over2": 1.4,
+      "farthest": 19.4
+     },
+     {
+      "turn": 275,
+      "up": 8,
+      "differ": 13.53,
+      "over2": 1.52,
+      "farthest": 18.8
+     },
+     {
+      "turn": 140,
+      "up": 60,
+      "differ": 9.51,
+      "over2": 1.36,
+      "farthest": 18.4
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

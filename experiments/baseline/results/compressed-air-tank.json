@@ -1,0 +1,214 @@
+{
+ "object": "compressed air tank",
+ "folder": "compressed-air-tank",
+ "made": {
+  "source": {
+   "triangles": 1308,
+   "vertices": 1144,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    629,
+    299,
+    230
+   ],
+   "parts": [
+    [
+     "unnamed",
+     1308
+    ]
+   ],
+   "unseen": {
+    "total": 84,
+    "by": {
+     "unnamed": 84
+    }
+   },
+   "spareFlat": {
+    "total": 308,
+    "by": {
+     "unnamed": 308
+    }
+   }
+  },
+  "baseline": {
+   "triangles": 425,
+   "vertices": 520,
+   "meshes": 8,
+   "draws": 8,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    626,
+    299,
+    232
+   ],
+   "parts": [
+    [
+     "tank",
+     200
+    ],
+    [
+     "handle",
+     56
+    ],
+    [
+     "left foot",
+     10
+    ],
+    [
+     "right foot",
+     10
+    ],
+    [
+     "valve",
+     68
+    ],
+    [
+     "gauge",
+     36
+    ],
+    [
+     "hose fitting",
+     26
+    ],
+    [
+     "hose",
+     19
+    ]
+   ],
+   "unseen": {
+    "total": 1,
+    "by": {
+     "handle": 1
+    }
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 1.78,
+    "averageOver2": 0.13,
+    "averageFarthest": 3.06,
+    "worst": [
+     {
+      "turn": 50,
+      "up": 8,
+      "differ": 1.88,
+      "over2": 0.12,
+      "farthest": 3.8
+     },
+     {
+      "turn": 50,
+      "up": 30,
+      "differ": 2.21,
+      "over2": 0.29,
+      "farthest": 3.8
+     },
+     {
+      "turn": 95,
+      "up": 30,
+      "differ": 2.2,
+      "over2": 0.28,
+      "farthest": 3.8
+     }
+    ]
+   }
+  },
+  "under": {
+   "triangles": 393,
+   "vertices": 500,
+   "meshes": 8,
+   "draws": 8,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    626,
+    299,
+    233
+   ],
+   "parts": [
+    [
+     "tank",
+     168
+    ],
+    [
+     "handle",
+     56
+    ],
+    [
+     "left foot",
+     10
+    ],
+    [
+     "right foot",
+     10
+    ],
+    [
+     "valve",
+     68
+    ],
+    [
+     "gauge",
+     36
+    ],
+    [
+     "hose fitting",
+     26
+    ],
+    [
+     "hose",
+     19
+    ]
+   ],
+   "unseen": {
+    "total": 1,
+    "by": {
+     "handle": 1
+    }
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 2.37,
+    "averageOver2": 0.4,
+    "averageFarthest": 4.11,
+    "worst": [
+     {
+      "turn": 50,
+      "up": 30,
+      "differ": 3.03,
+      "over2": 0.65,
+      "farthest": 6.7
+     },
+     {
+      "turn": 320,
+      "up": 30,
+      "differ": 3.57,
+      "over2": 1.24,
+      "farthest": 6.7
+     },
+     {
+      "turn": 275,
+      "up": 30,
+      "differ": 2.11,
+      "over2": 0.33,
+      "farthest": 4.8
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

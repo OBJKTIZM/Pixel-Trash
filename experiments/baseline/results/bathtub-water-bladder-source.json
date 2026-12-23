@@ -1,0 +1,76 @@
+{
+ "object": "bathtub water bladder",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 1343,
+   "vertices": 1008,
+   "meshes": 10,
+   "draws": 10,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    1434,
+    251,
+    621
+   ],
+   "parts": [
+    [
+     "unnamed",
+     760
+    ],
+    [
+     "unnamed",
+     160
+    ],
+    [
+     "unnamed",
+     152
+    ],
+    [
+     "unnamed",
+     1
+    ],
+    [
+     "unnamed",
+     48
+    ],
+    [
+     "unnamed",
+     24
+    ],
+    [
+     "unnamed",
+     48
+    ],
+    [
+     "unnamed",
+     48
+    ],
+    [
+     "unnamed",
+     96
+    ],
+    [
+     "unnamed",
+     6
+    ]
+   ],
+   "unseen": {
+    "total": 39,
+    "by": {
+     "unnamed": 39
+    }
+   },
+   "spareFlat": {
+    "total": 16,
+    "by": {
+     "unnamed": 16
+    }
+   }
+  }
+ },
+ "errors": []
+}

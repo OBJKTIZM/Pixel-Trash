@@ -1,0 +1,247 @@
+{
+ "object": "refrigerator",
+ "folder": "refrigerator",
+ "made": {
+  "source": {
+   "triangles": 916,
+   "vertices": 1252,
+   "meshes": 10,
+   "draws": 10,
+   "materials": 2,
+   "textures": [
+    "map 2048x2048"
+   ],
+   "sizeMm": [
+    756,
+    1673,
+    797
+   ],
+   "parts": [
+    [
+     "cabinet",
+     204
+    ],
+    [
+     "toe grille",
+     2
+    ],
+    [
+     "freezer door",
+     236
+    ],
+    [
+     "freezer door gasket",
+     80
+    ],
+    [
+     "freezer door handle",
+     28
+    ],
+    [
+     "main door",
+     236
+    ],
+    [
+     "main door gasket",
+     80
+    ],
+    [
+     "main door handle",
+     28
+    ],
+    [
+     "hinge covers",
+     20
+    ],
+    [
+     "condenser coil",
+     2
+    ]
+   ],
+   "unseen": {
+    "total": 68,
+    "by": {
+     "cabinet": 2,
+     "freezer door": 13,
+     "freezer door gasket": 16,
+     "main door": 15,
+     "main door gasket": 18,
+     "hinge covers": 4
+    }
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "baseline": {
+   "triangles": 154,
+   "vertices": 316,
+   "meshes": 7,
+   "draws": 7,
+   "materials": 2,
+   "textures": [
+    "map 2048x2048"
+   ],
+   "sizeMm": [
+    756,
+    1673,
+    797
+   ],
+   "parts": [
+    [
+     "cabinet",
+     28
+    ],
+    [
+     "freezer door",
+     30
+    ],
+    [
+     "freezer door handle",
+     24
+    ],
+    [
+     "main door",
+     30
+    ],
+    [
+     "main door handle",
+     24
+    ],
+    [
+     "hinge covers",
+     16
+    ],
+    [
+     "condenser coil",
+     2
+    ]
+   ],
+   "unseen": {
+    "total": 3,
+    "by": {
+     "cabinet": 1,
+     "freezer door": 1,
+     "main door": 1
+    }
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 0.25,
+    "averageOver2": 0.03,
+    "averageFarthest": 3.48,
+    "worst": [
+     {
+      "turn": 50,
+      "up": 30,
+      "differ": 0.35,
+      "over2": 0.12,
+      "farthest": 5.2
+     },
+     {
+      "turn": 95,
+      "up": 8,
+      "differ": 0.22,
+      "over2": 0.02,
+      "farthest": 5
+     },
+     {
+      "turn": 275,
+      "up": 8,
+      "differ": 0.22,
+      "over2": 0,
+      "farthest": 5
+     }
+    ]
+   }
+  },
+  "under": {
+   "triangles": 150,
+   "vertices": 308,
+   "meshes": 7,
+   "draws": 7,
+   "materials": 2,
+   "textures": [
+    "map 2048x2048"
+   ],
+   "sizeMm": [
+    756,
+    1673,
+    797
+   ],
+   "parts": [
+    [
+     "cabinet",
+     28
+    ],
+    [
+     "freezer door",
+     28
+    ],
+    [
+     "freezer door handle",
+     24
+    ],
+    [
+     "main door",
+     28
+    ],
+    [
+     "main door handle",
+     24
+    ],
+    [
+     "hinge covers",
+     16
+    ],
+    [
+     "condenser coil",
+     2
+    ]
+   ],
+   "unseen": {
+    "total": 1,
+    "by": {
+     "cabinet": 1
+    }
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 0.26,
+    "averageOver2": 0.03,
+    "averageFarthest": 3.48,
+    "worst": [
+     {
+      "turn": 50,
+      "up": 30,
+      "differ": 0.36,
+      "over2": 0.12,
+      "farthest": 5.2
+     },
+     {
+      "turn": 95,
+      "up": 8,
+      "differ": 0.23,
+      "over2": 0.02,
+      "farthest": 5
+     },
+     {
+      "turn": 275,
+      "up": 8,
+      "differ": 0.24,
+      "over2": 0,
+      "farthest": 5
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

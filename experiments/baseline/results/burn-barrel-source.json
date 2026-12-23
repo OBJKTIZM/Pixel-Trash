@@ -1,0 +1,40 @@
+{
+ "object": "burn barrel",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 1200,
+   "vertices": 627,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    584,
+    880,
+    585
+   ],
+   "parts": [
+    [
+     "unnamed",
+     1200
+    ]
+   ],
+   "unseen": {
+    "total": 1,
+    "by": {
+     "unnamed": 1
+    }
+   },
+   "spareFlat": {
+    "total": 163,
+    "by": {
+     "unnamed": 163
+    }
+   }
+  }
+ },
+ "errors": []
+}

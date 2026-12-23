@@ -1,0 +1,234 @@
+{
+ "object": "table fan",
+ "folder": "table-fan-opus",
+ "made": {
+  "source": {
+   "triangles": 1438,
+   "vertices": 1241,
+   "meshes": 5,
+   "draws": 5,
+   "materials": 3,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    383,
+    468,
+    445
+   ],
+   "parts": [
+    [
+     "unnamed",
+     272
+    ],
+    [
+     "unnamed",
+     16
+    ],
+    [
+     "unnamed",
+     324
+    ],
+    [
+     "unnamed",
+     750
+    ],
+    [
+     "unnamed",
+     76
+    ]
+   ],
+   "unseen": {
+    "total": 11,
+    "by": {
+     "unnamed": 11
+    }
+   },
+   "spareFlat": {
+    "total": 26,
+    "by": {
+     "unnamed": 26
+    }
+   }
+  },
+  "baseline": {
+   "triangles": 510,
+   "vertices": 658,
+   "meshes": 9,
+   "draws": 9,
+   "materials": 4,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    384,
+    468,
+    449
+   ],
+   "parts": [
+    [
+     "base",
+     106
+    ],
+    [
+     "keys",
+     20
+    ],
+    [
+     "cord",
+     31
+    ],
+    [
+     "post",
+     10
+    ],
+    [
+     "housing",
+     128
+    ],
+    [
+     "yoke",
+     28
+    ],
+    [
+     "back guard",
+     120
+    ],
+    [
+     "blades",
+     11
+    ],
+    [
+     "front guard",
+     56
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 12.9,
+    "averageOver2": 1.17,
+    "averageFarthest": 5.83,
+    "worst": [
+     {
+      "turn": 275,
+      "up": 60,
+      "differ": 10.92,
+      "over2": 1.07,
+      "farthest": 8
+     },
+     {
+      "turn": 50,
+      "up": 60,
+      "differ": 10.7,
+      "over2": 1.57,
+      "farthest": 7.7
+     },
+     {
+      "turn": 95,
+      "up": 8,
+      "differ": 15.61,
+      "over2": 1.61,
+      "farthest": 7.2
+     }
+    ]
+   }
+  },
+  "under": {
+   "triangles": 486,
+   "vertices": 645,
+   "meshes": 9,
+   "draws": 9,
+   "materials": 4,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    384,
+    468,
+    449
+   ],
+   "parts": [
+    [
+     "base",
+     82
+    ],
+    [
+     "keys",
+     20
+    ],
+    [
+     "cord",
+     31
+    ],
+    [
+     "post",
+     10
+    ],
+    [
+     "housing",
+     128
+    ],
+    [
+     "yoke",
+     28
+    ],
+    [
+     "back guard",
+     120
+    ],
+    [
+     "blades",
+     11
+    ],
+    [
+     "front guard",
+     56
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 13.43,
+    "averageOver2": 1.3,
+    "averageFarthest": 5.84,
+    "worst": [
+     {
+      "turn": 275,
+      "up": 60,
+      "differ": 11.32,
+      "over2": 1.12,
+      "farthest": 8
+     },
+     {
+      "turn": 50,
+      "up": 60,
+      "differ": 10.94,
+      "over2": 1.64,
+      "farthest": 7.7
+     },
+     {
+      "turn": 95,
+      "up": 8,
+      "differ": 16.17,
+      "over2": 1.66,
+      "farthest": 7.2
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

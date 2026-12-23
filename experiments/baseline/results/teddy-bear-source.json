@@ -1,0 +1,40 @@
+{
+ "object": "teddy bear",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 1270,
+   "vertices": 3810,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    458,
+    523,
+    376
+   ],
+   "parts": [
+    [
+     "teddy-bear",
+     1270
+    ]
+   ],
+   "unseen": {
+    "total": 174,
+    "by": {
+     "teddy-bear": 174
+    }
+   },
+   "spareFlat": {
+    "total": 8,
+    "by": {
+     "teddy-bear": 8
+    }
+   }
+  }
+ },
+ "errors": []
+}

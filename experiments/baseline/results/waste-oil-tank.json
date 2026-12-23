@@ -1,0 +1,406 @@
+{
+ "object": "waste oil tank",
+ "folder": "waste-oil-tank",
+ "made": {
+  "source": {
+   "triangles": 1460,
+   "vertices": 1496,
+   "meshes": 32,
+   "draws": 32,
+   "materials": 3,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    672,
+    1290,
+    470
+   ],
+   "parts": [
+    [
+     "unnamed",
+     224
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     40
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     40
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     40
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     24
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     480
+    ],
+    [
+     "unnamed",
+     16
+    ],
+    [
+     "unnamed",
+     48
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     40
+    ],
+    [
+     "unnamed",
+     32
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     72
+    ],
+    [
+     "unnamed",
+     8
+    ],
+    [
+     "unnamed",
+     156
+    ],
+    [
+     "unnamed",
+     24
+    ]
+   ],
+   "unseen": {
+    "total": 111,
+    "by": {
+     "unnamed": 111
+    }
+   },
+   "spareFlat": {
+    "total": 108,
+    "by": {
+     "unnamed": 108
+    }
+   }
+  },
+  "baseline": {
+   "triangles": 772,
+   "vertices": 1126,
+   "meshes": 17,
+   "draws": 17,
+   "materials": 3,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    671,
+    1289,
+    468
+   ],
+   "parts": [
+    [
+     "tank",
+     118
+    ],
+    [
+     "back left castor",
+     22
+    ],
+    [
+     "back left castor wheel",
+     32
+    ],
+    [
+     "back right castor",
+     22
+    ],
+    [
+     "back right castor wheel",
+     32
+    ],
+    [
+     "front left castor",
+     22
+    ],
+    [
+     "front left castor wheel",
+     32
+    ],
+    [
+     "broken castor",
+     23
+    ],
+    [
+     "funnel",
+     188
+    ],
+    [
+     "screen",
+     16
+    ],
+    [
+     "collar",
+     28
+    ],
+    [
+     "flange",
+     60
+    ],
+    [
+     "filler cap",
+     25
+    ],
+    [
+     "drain tap",
+     29
+    ],
+    [
+     "drain hose",
+     43
+    ],
+    [
+     "push handle",
+     60
+    ],
+    [
+     "grip",
+     20
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 1.69,
+    "averageOver2": 0.19,
+    "averageFarthest": 4.06,
+    "worst": [
+     {
+      "turn": 50,
+      "up": 8,
+      "differ": 2.24,
+      "over2": 0.23,
+      "farthest": 5.2
+     },
+     {
+      "turn": 320,
+      "up": 30,
+      "differ": 1.68,
+      "over2": 0.19,
+      "farthest": 5.2
+     },
+     {
+      "turn": 140,
+      "up": 8,
+      "differ": 2.27,
+      "over2": 0.39,
+      "farthest": 5
+     }
+    ]
+   }
+  },
+  "under": {
+   "triangles": 740,
+   "vertices": 1109,
+   "meshes": 17,
+   "draws": 17,
+   "materials": 3,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    671,
+    1290,
+    466
+   ],
+   "parts": [
+    [
+     "tank",
+     118
+    ],
+    [
+     "back left castor",
+     22
+    ],
+    [
+     "back left castor wheel",
+     32
+    ],
+    [
+     "back right castor",
+     22
+    ],
+    [
+     "back right castor wheel",
+     32
+    ],
+    [
+     "front left castor",
+     22
+    ],
+    [
+     "front left castor wheel",
+     32
+    ],
+    [
+     "broken castor",
+     23
+    ],
+    [
+     "funnel",
+     156
+    ],
+    [
+     "screen",
+     16
+    ],
+    [
+     "collar",
+     28
+    ],
+    [
+     "flange",
+     60
+    ],
+    [
+     "filler cap",
+     25
+    ],
+    [
+     "drain tap",
+     29
+    ],
+    [
+     "drain hose",
+     43
+    ],
+    [
+     "push handle",
+     60
+    ],
+    [
+     "grip",
+     20
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 2.33,
+    "averageOver2": 0.52,
+    "averageFarthest": 6.15,
+    "worst": [
+     {
+      "turn": 95,
+      "up": 60,
+      "differ": 2.41,
+      "over2": 1.08,
+      "farthest": 7.2
+     },
+     {
+      "turn": 5,
+      "up": 60,
+      "differ": 2.53,
+      "over2": 1.06,
+      "farthest": 7.1
+     },
+     {
+      "turn": 50,
+      "up": 60,
+      "differ": 2.54,
+      "over2": 1.13,
+      "farthest": 7.1
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

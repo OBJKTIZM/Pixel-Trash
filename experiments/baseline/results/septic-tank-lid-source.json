@@ -1,0 +1,40 @@
+{
+ "object": "septic tank lid",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 1014,
+   "vertices": 1432,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    600,
+    106,
+    600
+   ],
+   "parts": [
+    [
+     "unnamed",
+     1014
+    ]
+   ],
+   "unseen": {
+    "total": 35,
+    "by": {
+     "unnamed": 35
+    }
+   },
+   "spareFlat": {
+    "total": 32,
+    "by": {
+     "unnamed": 32
+    }
+   }
+  }
+ },
+ "errors": []
+}

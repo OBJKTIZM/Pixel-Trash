@@ -1,0 +1,85 @@
+{
+ "object": "pizza box",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 82,
+   "vertices": 164,
+   "meshes": 12,
+   "draws": 12,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024",
+    "normalMap 1024x1024"
+   ],
+   "sizeMm": [
+    368,
+    57,
+    365
+   ],
+   "parts": [
+    [
+     "floor",
+     10
+    ],
+    [
+     "front outer",
+     14
+    ],
+    [
+     "front outer cut edges",
+     4
+    ],
+    [
+     "front outer notch",
+     14
+    ],
+    [
+     "front inner cut edges",
+     4
+    ],
+    [
+     "front inner notch",
+     14
+    ],
+    [
+     "back wall",
+     2
+    ],
+    [
+     "back wall cut edges",
+     4
+    ],
+    [
+     "lid",
+     10
+    ],
+    [
+     "tuck flap",
+     2
+    ],
+    [
+     "side outer left",
+     2
+    ],
+    [
+     "side outer right",
+     2
+    ]
+   ],
+   "unseen": {
+    "total": 1,
+    "by": {
+     "tuck flap": 1
+    }
+   },
+   "spareFlat": {
+    "total": 4,
+    "by": {
+     "front outer": 4
+    }
+   }
+  }
+ },
+ "errors": []
+}

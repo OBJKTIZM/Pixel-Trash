@@ -1,0 +1,38 @@
+{
+ "object": "work boot",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 228,
+   "vertices": 200,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 512x512"
+   ],
+   "sizeMm": [
+    116,
+    257,
+    305
+   ],
+   "parts": [
+    [
+     "work-boot",
+     228
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 4,
+    "by": {
+     "work-boot": 4
+    }
+   }
+  }
+ },
+ "errors": []
+}

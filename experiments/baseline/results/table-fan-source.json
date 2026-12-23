@@ -1,0 +1,56 @@
+{
+ "object": "table fan",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 1438,
+   "vertices": 1241,
+   "meshes": 5,
+   "draws": 5,
+   "materials": 3,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    383,
+    468,
+    445
+   ],
+   "parts": [
+    [
+     "unnamed",
+     272
+    ],
+    [
+     "unnamed",
+     16
+    ],
+    [
+     "unnamed",
+     324
+    ],
+    [
+     "unnamed",
+     750
+    ],
+    [
+     "unnamed",
+     76
+    ]
+   ],
+   "unseen": {
+    "total": 11,
+    "by": {
+     "unnamed": 11
+    }
+   },
+   "spareFlat": {
+    "total": 26,
+    "by": {
+     "unnamed": 26
+    }
+   }
+  }
+ },
+ "errors": []
+}

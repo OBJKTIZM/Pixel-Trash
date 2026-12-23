@@ -1,0 +1,262 @@
+{
+ "object": "table fan",
+ "folder": "table-fan",
+ "made": {
+  "source": {
+   "triangles": 1438,
+   "vertices": 1241,
+   "meshes": 5,
+   "draws": 5,
+   "materials": 3,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    383,
+    468,
+    445
+   ],
+   "parts": [
+    [
+     "unnamed",
+     272
+    ],
+    [
+     "unnamed",
+     16
+    ],
+    [
+     "unnamed",
+     324
+    ],
+    [
+     "unnamed",
+     750
+    ],
+    [
+     "unnamed",
+     76
+    ]
+   ],
+   "unseen": {
+    "total": 11,
+    "by": {
+     "unnamed": 11
+    }
+   },
+   "spareFlat": {
+    "total": 26,
+    "by": {
+     "unnamed": 26
+    }
+   }
+  },
+  "baseline": {
+   "triangles": 822,
+   "vertices": 1006,
+   "meshes": 12,
+   "draws": 12,
+   "materials": 3,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    382,
+    468,
+    446
+   ],
+   "parts": [
+    [
+     "base",
+     106
+    ],
+    [
+     "keys",
+     20
+    ],
+    [
+     "post",
+     6
+    ],
+    [
+     "cord",
+     37
+    ],
+    [
+     "housing",
+     68
+    ],
+    [
+     "knobs",
+     48
+    ],
+    [
+     "yoke",
+     28
+    ],
+    [
+     "guard-back",
+     96
+    ],
+    [
+     "guard-front",
+     332
+    ],
+    [
+     "logo",
+     28
+    ],
+    [
+     "hub",
+     24
+    ],
+    [
+     "blades",
+     29
+    ]
+   ],
+   "unseen": {
+    "total": 5,
+    "by": {
+     "hub": 5
+    }
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 4.06,
+    "averageOver2": 0.16,
+    "averageFarthest": 4.31,
+    "worst": [
+     {
+      "turn": 275,
+      "up": 30,
+      "differ": 5.04,
+      "over2": 0.41,
+      "farthest": 7.4
+     },
+     {
+      "turn": 140,
+      "up": 60,
+      "differ": 4.95,
+      "over2": 0.62,
+      "farthest": 6.8
+     },
+     {
+      "turn": 95,
+      "up": 8,
+      "differ": 4.98,
+      "over2": 0.22,
+      "farthest": 5.2
+     }
+    ]
+   }
+  },
+  "under": {
+   "triangles": 814,
+   "vertices": 998,
+   "meshes": 12,
+   "draws": 12,
+   "materials": 3,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    382,
+    468,
+    446
+   ],
+   "parts": [
+    [
+     "base",
+     106
+    ],
+    [
+     "keys",
+     20
+    ],
+    [
+     "post",
+     6
+    ],
+    [
+     "cord",
+     37
+    ],
+    [
+     "housing",
+     68
+    ],
+    [
+     "knobs",
+     48
+    ],
+    [
+     "yoke",
+     28
+    ],
+    [
+     "guard-back",
+     96
+    ],
+    [
+     "guard-front",
+     332
+    ],
+    [
+     "logo",
+     20
+    ],
+    [
+     "hub",
+     24
+    ],
+    [
+     "blades",
+     29
+    ]
+   ],
+   "unseen": {
+    "total": 5,
+    "by": {
+     "hub": 5
+    }
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 4.09,
+    "averageOver2": 0.16,
+    "averageFarthest": 4.31,
+    "worst": [
+     {
+      "turn": 275,
+      "up": 30,
+      "differ": 5.06,
+      "over2": 0.41,
+      "farthest": 7.4
+     },
+     {
+      "turn": 140,
+      "up": 60,
+      "differ": 4.98,
+      "over2": 0.62,
+      "farthest": 6.8
+     },
+     {
+      "turn": 95,
+      "up": 8,
+      "differ": 5.02,
+      "over2": 0.22,
+      "farthest": 5.2
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

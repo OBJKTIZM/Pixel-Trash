@@ -1,0 +1,189 @@
+{
+ "object": "car tire",
+ "folder": "car-tire",
+ "made": {
+  "source": {
+   "triangles": 864,
+   "vertices": 600,
+   "meshes": 4,
+   "draws": 4,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024",
+    "normalMap 1024x1024"
+   ],
+   "sizeMm": [
+    635,
+    216,
+    635
+   ],
+   "parts": [
+    [
+     "beads",
+     96
+    ],
+    [
+     "body",
+     384
+    ],
+    [
+     "tread",
+     48
+    ],
+    [
+     "inner liner",
+     336
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "baseline": {
+   "triangles": 512,
+   "vertices": 418,
+   "meshes": 4,
+   "draws": 4,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024",
+    "normalMap 1024x1024"
+   ],
+   "sizeMm": [
+    635,
+    216,
+    635
+   ],
+   "parts": [
+    [
+     "beads",
+     96
+    ],
+    [
+     "body",
+     288
+    ],
+    [
+     "tread",
+     48
+    ],
+    [
+     "inner liner",
+     80
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 0.95,
+    "averageOver2": 0.03,
+    "averageFarthest": 2.6,
+    "worst": [
+     {
+      "turn": 5,
+      "up": 8,
+      "differ": 1.61,
+      "over2": 0.06,
+      "farthest": 3
+     },
+     {
+      "turn": 50,
+      "up": 8,
+      "differ": 1.61,
+      "over2": 0.06,
+      "farthest": 3
+     },
+     {
+      "turn": 95,
+      "up": 8,
+      "differ": 1.61,
+      "over2": 0.06,
+      "farthest": 3
+     }
+    ]
+   }
+  },
+  "under": {
+   "triangles": 432,
+   "vertices": 354,
+   "meshes": 4,
+   "draws": 4,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024",
+    "normalMap 1024x1024"
+   ],
+   "sizeMm": [
+    636,
+    216,
+    636
+   ],
+   "parts": [
+    [
+     "beads",
+     80
+    ],
+    [
+     "body",
+     240
+    ],
+    [
+     "tread",
+     40
+    ],
+    [
+     "inner liner",
+     72
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 1.48,
+    "averageOver2": 0.08,
+    "averageFarthest": 3.57,
+    "worst": [
+     {
+      "turn": 5,
+      "up": 30,
+      "differ": 1.28,
+      "over2": 0.13,
+      "farthest": 4.8
+     },
+     {
+      "turn": 95,
+      "up": 30,
+      "differ": 1.28,
+      "over2": 0.13,
+      "farthest": 4.8
+     },
+     {
+      "turn": 185,
+      "up": 30,
+      "differ": 1.28,
+      "over2": 0.13,
+      "farthest": 4.8
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

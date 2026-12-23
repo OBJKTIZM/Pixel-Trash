@@ -1,0 +1,80 @@
+{
+ "object": "plastic drum",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 1032,
+   "vertices": 762,
+   "meshes": 11,
+   "draws": 11,
+   "materials": 7,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    578,
+    901,
+    578
+   ],
+   "parts": [
+    [
+     "unnamed",
+     840
+    ],
+    [
+     "unnamed",
+     48
+    ],
+    [
+     "unnamed",
+     48
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     48
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     8
+    ],
+    [
+     "unnamed",
+     4
+    ],
+    [
+     "unnamed",
+     4
+    ],
+    [
+     "unnamed",
+     4
+    ],
+    [
+     "unnamed",
+     4
+    ]
+   ],
+   "unseen": {
+    "total": 38,
+    "by": {
+     "unnamed": 38
+    }
+   },
+   "spareFlat": {
+    "total": 47,
+    "by": {
+     "unnamed": 47
+    }
+   }
+  }
+ },
+ "errors": []
+}

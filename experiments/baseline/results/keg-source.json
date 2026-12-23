@@ -1,0 +1,64 @@
+{
+ "object": "keg",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 1116,
+   "vertices": 810,
+   "meshes": 7,
+   "draws": 7,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    410,
+    600,
+    410
+   ],
+   "parts": [
+    [
+     "unnamed",
+     920
+    ],
+    [
+     "unnamed",
+     20
+    ],
+    [
+     "unnamed",
+     48
+    ],
+    [
+     "unnamed",
+     40
+    ],
+    [
+     "unnamed",
+     32
+    ],
+    [
+     "unnamed",
+     32
+    ],
+    [
+     "unnamed",
+     24
+    ]
+   ],
+   "unseen": {
+    "total": 52,
+    "by": {
+     "unnamed": 52
+    }
+   },
+   "spareFlat": {
+    "total": 22,
+    "by": {
+     "unnamed": 22
+    }
+   }
+  }
+ },
+ "errors": []
+}

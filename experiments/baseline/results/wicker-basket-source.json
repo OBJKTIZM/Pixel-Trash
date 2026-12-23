@@ -1,0 +1,96 @@
+{
+ "object": "wicker basket",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 1368,
+   "vertices": 995,
+   "meshes": 15,
+   "draws": 15,
+   "materials": 3,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    353,
+    350,
+    351
+   ],
+   "parts": [
+    [
+     "unnamed",
+     200
+    ],
+    [
+     "unnamed",
+     40
+    ],
+    [
+     "unnamed",
+     200
+    ],
+    [
+     "unnamed",
+     40
+    ],
+    [
+     "unnamed",
+     288
+    ],
+    [
+     "unnamed",
+     192
+    ],
+    [
+     "unnamed",
+     240
+    ],
+    [
+     "unnamed",
+     24
+    ],
+    [
+     "unnamed",
+     24
+    ],
+    [
+     "unnamed",
+     40
+    ],
+    [
+     "unnamed",
+     16
+    ],
+    [
+     "unnamed",
+     16
+    ],
+    [
+     "unnamed",
+     16
+    ],
+    [
+     "unnamed",
+     16
+    ],
+    [
+     "unnamed",
+     16
+    ]
+   ],
+   "unseen": {
+    "total": 10,
+    "by": {
+     "unnamed": 10
+    }
+   },
+   "spareFlat": {
+    "total": 24,
+    "by": {
+     "unnamed": 24
+    }
+   }
+  }
+ },
+ "errors": []
+}

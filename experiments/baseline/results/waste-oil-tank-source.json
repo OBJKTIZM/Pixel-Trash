@@ -1,0 +1,164 @@
+{
+ "object": "waste oil tank",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 1460,
+   "vertices": 1496,
+   "meshes": 32,
+   "draws": 32,
+   "materials": 3,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    672,
+    1290,
+    470
+   ],
+   "parts": [
+    [
+     "unnamed",
+     224
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     40
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     40
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     40
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     24
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     480
+    ],
+    [
+     "unnamed",
+     16
+    ],
+    [
+     "unnamed",
+     48
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     40
+    ],
+    [
+     "unnamed",
+     32
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     72
+    ],
+    [
+     "unnamed",
+     8
+    ],
+    [
+     "unnamed",
+     156
+    ],
+    [
+     "unnamed",
+     24
+    ]
+   ],
+   "unseen": {
+    "total": 111,
+    "by": {
+     "unnamed": 111
+    }
+   },
+   "spareFlat": {
+    "total": 108,
+    "by": {
+     "unnamed": 108
+    }
+   }
+  }
+ },
+ "errors": []
+}

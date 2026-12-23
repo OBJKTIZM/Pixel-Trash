@@ -1,0 +1,40 @@
+{
+ "object": "upright vacuum",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 1444,
+   "vertices": 1164,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    326,
+    1113,
+    308
+   ],
+   "parts": [
+    [
+     "unnamed",
+     1444
+    ]
+   ],
+   "unseen": {
+    "total": 245,
+    "by": {
+     "unnamed": 245
+    }
+   },
+   "spareFlat": {
+    "total": 58,
+    "by": {
+     "unnamed": 58
+    }
+   }
+  }
+ },
+ "errors": []
+}

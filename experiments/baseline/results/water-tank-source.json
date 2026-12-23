@@ -1,0 +1,48 @@
+{
+ "object": "water tank",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 1376,
+   "vertices": 1233,
+   "meshes": 3,
+   "draws": 3,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    1084,
+    950,
+    1160
+   ],
+   "parts": [
+    [
+     "unnamed",
+     1120
+    ],
+    [
+     "unnamed",
+     144
+    ],
+    [
+     "unnamed",
+     112
+    ]
+   ],
+   "unseen": {
+    "total": 25,
+    "by": {
+     "unnamed": 25
+    }
+   },
+   "spareFlat": {
+    "total": 34,
+    "by": {
+     "unnamed": 34
+    }
+   }
+  }
+ },
+ "errors": []
+}

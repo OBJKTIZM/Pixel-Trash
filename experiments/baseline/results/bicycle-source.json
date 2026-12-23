@@ -1,0 +1,46 @@
+{
+ "object": "bicycle",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 2502,
+   "vertices": 7506,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    624,
+    1048,
+    1812
+   ],
+   "parts": [
+    [
+     "bicycle-body",
+     1478
+    ],
+    [
+     "bicycle-metal",
+     1024
+    ]
+   ],
+   "unseen": {
+    "total": 43,
+    "by": {
+     "bicycle-body": 31,
+     "bicycle-metal": 12
+    }
+   },
+   "spareFlat": {
+    "total": 88,
+    "by": {
+     "bicycle-body": 40,
+     "bicycle-metal": 48
+    }
+   }
+  }
+ },
+ "errors": []
+}

@@ -1,0 +1,462 @@
+{
+ "object": "office chair",
+ "folder": "office-chair-opus",
+ "made": {
+  "source": {
+   "triangles": 1324,
+   "vertices": 3972,
+   "meshes": 30,
+   "draws": 30,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    688,
+    991,
+    676
+   ],
+   "parts": [
+    [
+     "leg 1",
+     26
+    ],
+    [
+     "leg 2",
+     26
+    ],
+    [
+     "leg 3",
+     26
+    ],
+    [
+     "leg 4",
+     26
+    ],
+    [
+     "leg 5",
+     26
+    ],
+    [
+     "hub",
+     48
+    ],
+    [
+     "caster wheels 1",
+     72
+    ],
+    [
+     "caster hood 1",
+     28
+    ],
+    [
+     "caster wheels 2",
+     72
+    ],
+    [
+     "caster hood 2",
+     28
+    ],
+    [
+     "caster wheels 3",
+     72
+    ],
+    [
+     "caster hood 3",
+     28
+    ],
+    [
+     "caster wheels 4",
+     72
+    ],
+    [
+     "caster hood 4",
+     28
+    ],
+    [
+     "caster wheels 5",
+     72
+    ],
+    [
+     "caster hood 5",
+     28
+    ],
+    [
+     "column",
+     24
+    ],
+    [
+     "column cover",
+     48
+    ],
+    [
+     "mechanism",
+     10
+    ],
+    [
+     "lift lever",
+     12
+    ],
+    [
+     "tilt knob",
+     24
+    ],
+    [
+     "seat cushion",
+     134
+    ],
+    [
+     "seat shell",
+     52
+    ],
+    [
+     "spine",
+     44
+    ],
+    [
+     "back cushion",
+     134
+    ],
+    [
+     "back shell",
+     52
+    ],
+    [
+     "arm bar left",
+     44
+    ],
+    [
+     "arm pad left",
+     12
+    ],
+    [
+     "arm bar right",
+     44
+    ],
+    [
+     "arm pad right",
+     12
+    ]
+   ],
+   "unseen": {
+    "total": 169,
+    "by": {
+     "caster wheels 1": 16,
+     "caster hood 1": 4,
+     "caster wheels 2": 16,
+     "caster hood 2": 4,
+     "caster wheels 3": 16,
+     "caster hood 3": 4,
+     "caster wheels 4": 16,
+     "caster hood 4": 4,
+     "caster wheels 5": 16,
+     "caster hood 5": 4,
+     "column": 24,
+     "column cover": 24,
+     "lift lever": 2,
+     "spine": 5,
+     "arm bar left": 7,
+     "arm bar right": 7
+    }
+   },
+   "spareFlat": {
+    "total": 200,
+    "by": {
+     "hub": 4,
+     "caster wheels 1": 28,
+     "caster hood 1": 2,
+     "caster wheels 2": 28,
+     "caster hood 2": 2,
+     "caster wheels 3": 28,
+     "caster hood 3": 2,
+     "caster wheels 4": 28,
+     "caster hood 4": 2,
+     "caster wheels 5": 28,
+     "caster hood 5": 2,
+     "tilt knob": 2,
+     "seat cushion": 16,
+     "seat shell": 6,
+     "back cushion": 16,
+     "back shell": 6
+    }
+   }
+  },
+  "baseline": {
+   "triangles": 463,
+   "vertices": 737,
+   "meshes": 20,
+   "draws": 20,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    688,
+    993,
+    677
+   ],
+   "parts": [
+    [
+     "leg 1",
+     18
+    ],
+    [
+     "caster 1",
+     24
+    ],
+    [
+     "leg 2",
+     18
+    ],
+    [
+     "caster 2",
+     24
+    ],
+    [
+     "leg 3",
+     18
+    ],
+    [
+     "caster 3",
+     24
+    ],
+    [
+     "leg 4",
+     18
+    ],
+    [
+     "caster 4",
+     24
+    ],
+    [
+     "leg 5",
+     18
+    ],
+    [
+     "caster 5",
+     24
+    ],
+    [
+     "hub",
+     32
+    ],
+    [
+     "column cover",
+     14
+    ],
+    [
+     "mechanism",
+     10
+    ],
+    [
+     "tilt knob",
+     16
+    ],
+    [
+     "lift lever",
+     7
+    ],
+    [
+     "seat cushion",
+     52
+    ],
+    [
+     "back cushion",
+     52
+    ],
+    [
+     "spine",
+     18
+    ],
+    [
+     "arm left",
+     26
+    ],
+    [
+     "arm right",
+     26
+    ]
+   ],
+   "unseen": {
+    "total": 6,
+    "by": {
+     "caster 3": 1,
+     "caster 5": 1,
+     "arm left": 2,
+     "arm right": 2
+    }
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 0.8,
+    "averageOver2": 0.04,
+    "averageFarthest": 4.96,
+    "worst": [
+     {
+      "turn": 230,
+      "up": 30,
+      "differ": 0.62,
+      "over2": 0.08,
+      "farthest": 7.2
+     },
+     {
+      "turn": 320,
+      "up": 8,
+      "differ": 1.12,
+      "over2": 0.08,
+      "farthest": 7.1
+     },
+     {
+      "turn": 50,
+      "up": 8,
+      "differ": 1.12,
+      "over2": 0.07,
+      "farthest": 6.7
+     }
+    ]
+   }
+  },
+  "under": {
+   "triangles": 443,
+   "vertices": 687,
+   "meshes": 20,
+   "draws": 20,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    688,
+    993,
+    677
+   ],
+   "parts": [
+    [
+     "leg 1",
+     14
+    ],
+    [
+     "caster 1",
+     24
+    ],
+    [
+     "leg 2",
+     14
+    ],
+    [
+     "caster 2",
+     24
+    ],
+    [
+     "leg 3",
+     14
+    ],
+    [
+     "caster 3",
+     24
+    ],
+    [
+     "leg 4",
+     14
+    ],
+    [
+     "caster 4",
+     24
+    ],
+    [
+     "leg 5",
+     14
+    ],
+    [
+     "caster 5",
+     24
+    ],
+    [
+     "hub",
+     32
+    ],
+    [
+     "column cover",
+     14
+    ],
+    [
+     "mechanism",
+     10
+    ],
+    [
+     "tilt knob",
+     16
+    ],
+    [
+     "lift lever",
+     7
+    ],
+    [
+     "seat cushion",
+     52
+    ],
+    [
+     "back cushion",
+     52
+    ],
+    [
+     "spine",
+     18
+    ],
+    [
+     "arm left",
+     26
+    ],
+    [
+     "arm right",
+     26
+    ]
+   ],
+   "unseen": {
+    "total": 6,
+    "by": {
+     "caster 3": 1,
+     "caster 5": 1,
+     "arm left": 2,
+     "arm right": 2
+    }
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 1.3,
+    "averageOver2": 0.23,
+    "averageFarthest": 5.4,
+    "worst": [
+     {
+      "turn": 230,
+      "up": 30,
+      "differ": 1.22,
+      "over2": 0.23,
+      "farthest": 7.2
+     },
+     {
+      "turn": 320,
+      "up": 8,
+      "differ": 1.86,
+      "over2": 0.43,
+      "farthest": 7.1
+     },
+     {
+      "turn": 50,
+      "up": 8,
+      "differ": 2.01,
+      "over2": 0.47,
+      "farthest": 6.7
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

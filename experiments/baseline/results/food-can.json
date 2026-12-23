@@ -1,0 +1,151 @@
+{
+ "object": "food can",
+ "folder": "food-can",
+ "made": {
+  "source": {
+   "triangles": 288,
+   "vertices": 354,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 512x512"
+   ],
+   "sizeMm": [
+    89,
+    158,
+    116
+   ],
+   "parts": [
+    [
+     "food-can",
+     288
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "baseline": {
+   "triangles": 183,
+   "vertices": 205,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 512x512"
+   ],
+   "sizeMm": [
+    90,
+    158,
+    117
+   ],
+   "parts": [
+    [
+     "food-can",
+     183
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 2.67,
+    "averageOver2": 0.58,
+    "averageFarthest": 6.6,
+    "worst": [
+     {
+      "turn": 275,
+      "up": 30,
+      "differ": 3.04,
+      "over2": 0.88,
+      "farthest": 9.5
+     },
+     {
+      "turn": 275,
+      "up": 8,
+      "differ": 2.78,
+      "over2": 0.87,
+      "farthest": 8.5
+     },
+     {
+      "turn": 95,
+      "up": 8,
+      "differ": 3.12,
+      "over2": 0.82,
+      "farthest": 8.1
+     }
+    ]
+   }
+  },
+  "under": {
+   "triangles": 143,
+   "vertices": 161,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 512x512",
+    "normalMap 8x512"
+   ],
+   "sizeMm": [
+    90,
+    158,
+    117
+   ],
+   "parts": [
+    [
+     "food-can",
+     143
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 2.89,
+    "averageOver2": 0.8,
+    "averageFarthest": 6.72,
+    "worst": [
+     {
+      "turn": 275,
+      "up": 30,
+      "differ": 3.2,
+      "over2": 0.96,
+      "farthest": 9.5
+     },
+     {
+      "turn": 275,
+      "up": 8,
+      "differ": 3.38,
+      "over2": 1.09,
+      "farthest": 8.5
+     },
+     {
+      "turn": 95,
+      "up": 8,
+      "differ": 2.9,
+      "over2": 0.78,
+      "farthest": 8.1
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

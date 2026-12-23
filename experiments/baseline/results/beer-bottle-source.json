@@ -1,0 +1,68 @@
+{
+ "object": "beer bottle",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 492,
+   "vertices": 455,
+   "meshes": 8,
+   "draws": 8,
+   "materials": 2,
+   "textures": [
+    "map 512x512"
+   ],
+   "sizeMm": [
+    61,
+    229,
+    61
+   ],
+   "parts": [
+    [
+     "glass",
+     180
+    ],
+    [
+     "lip",
+     24
+    ],
+    [
+     "glass inside",
+     132
+    ],
+    [
+     "label",
+     24
+    ],
+    [
+     "label back",
+     24
+    ],
+    [
+     "neck label",
+     24
+    ],
+    [
+     "neck label back",
+     24
+    ],
+    [
+     "cap",
+     60
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 6,
+    "by": {
+     "glass": 2,
+     "glass inside": 2,
+     "cap": 2
+    }
+   }
+  }
+ },
+ "errors": []
+}

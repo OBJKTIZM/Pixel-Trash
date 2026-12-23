@@ -1,0 +1,194 @@
+{
+ "object": "septic tank lid",
+ "folder": "septic-tank-lid",
+ "made": {
+  "source": {
+   "triangles": 1014,
+   "vertices": 1432,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    600,
+    106,
+    600
+   ],
+   "parts": [
+    [
+     "unnamed",
+     1014
+    ]
+   ],
+   "unseen": {
+    "total": 35,
+    "by": {
+     "unnamed": 35
+    }
+   },
+   "spareFlat": {
+    "total": 32,
+    "by": {
+     "unnamed": 32
+    }
+   }
+  },
+  "baseline": {
+   "triangles": 456,
+   "vertices": 695,
+   "meshes": 6,
+   "draws": 6,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    598,
+    106,
+    598
+   ],
+   "parts": [
+    [
+     "lid",
+     131
+    ],
+    [
+     "ribs",
+     56
+    ],
+    [
+     "ring rib",
+     64
+    ],
+    [
+     "bosses",
+     104
+    ],
+    [
+     "bolts",
+     91
+    ],
+    [
+     "grip",
+     10
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 0.79,
+    "averageOver2": 0.02,
+    "averageFarthest": 2.75,
+    "worst": [
+     {
+      "turn": 275,
+      "up": 8,
+      "differ": 0.82,
+      "over2": 0.06,
+      "farthest": 3
+     },
+     {
+      "turn": 5,
+      "up": 30,
+      "differ": 0.8,
+      "over2": 0.02,
+      "farthest": 3
+     },
+     {
+      "turn": 50,
+      "up": 30,
+      "differ": 0.8,
+      "over2": 0.02,
+      "farthest": 3
+     }
+    ]
+   }
+  },
+  "under": {
+   "triangles": 435,
+   "vertices": 660,
+   "meshes": 6,
+   "draws": 6,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    598,
+    106,
+    598
+   ],
+   "parts": [
+    [
+     "lid",
+     131
+    ],
+    [
+     "ribs",
+     56
+    ],
+    [
+     "ring rib",
+     64
+    ],
+    [
+     "bosses",
+     104
+    ],
+    [
+     "bolts",
+     70
+    ],
+    [
+     "grip",
+     10
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 0.79,
+    "averageOver2": 0.02,
+    "averageFarthest": 2.75,
+    "worst": [
+     {
+      "turn": 275,
+      "up": 8,
+      "differ": 0.82,
+      "over2": 0.06,
+      "farthest": 3
+     },
+     {
+      "turn": 5,
+      "up": 30,
+      "differ": 0.8,
+      "over2": 0.02,
+      "farthest": 3
+     },
+     {
+      "turn": 50,
+      "up": 30,
+      "differ": 0.8,
+      "over2": 0.02,
+      "farthest": 3
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

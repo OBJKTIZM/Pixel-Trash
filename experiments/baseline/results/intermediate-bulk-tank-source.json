@@ -1,0 +1,40 @@
+{
+ "object": "intermediate bulk tank",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 1410,
+   "vertices": 1468,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    1200,
+    1160,
+    1020
+   ],
+   "parts": [
+    [
+     "intermediate-bulk-tank",
+     1410
+    ]
+   ],
+   "unseen": {
+    "total": 33,
+    "by": {
+     "intermediate-bulk-tank": 33
+    }
+   },
+   "spareFlat": {
+    "total": 159,
+    "by": {
+     "intermediate-bulk-tank": 159
+    }
+   }
+  }
+ },
+ "errors": []
+}

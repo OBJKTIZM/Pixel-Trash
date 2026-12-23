@@ -1,0 +1,44 @@
+{
+ "object": "rain barrel",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 1448,
+   "vertices": 4310,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    706,
+    922,
+    697
+   ],
+   "parts": [
+    [
+     "unnamed",
+     1430
+    ],
+    [
+     "unnamed",
+     18
+    ]
+   ],
+   "unseen": {
+    "total": 86,
+    "by": {
+     "unnamed": 86
+    }
+   },
+   "spareFlat": {
+    "total": 70,
+    "by": {
+     "unnamed": 70
+    }
+   }
+  }
+ },
+ "errors": []
+}

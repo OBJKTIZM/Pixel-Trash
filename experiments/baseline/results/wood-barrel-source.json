@@ -1,0 +1,68 @@
+{
+ "object": "wood barrel",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 1090,
+   "vertices": 970,
+   "meshes": 8,
+   "draws": 8,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    597,
+    900,
+    608
+   ],
+   "parts": [
+    [
+     "unnamed",
+     440
+    ],
+    [
+     "unnamed",
+     120
+    ],
+    [
+     "unnamed",
+     20
+    ],
+    [
+     "unnamed",
+     30
+    ],
+    [
+     "unnamed",
+     120
+    ],
+    [
+     "unnamed",
+     120
+    ],
+    [
+     "unnamed",
+     120
+    ],
+    [
+     "unnamed",
+     120
+    ]
+   ],
+   "unseen": {
+    "total": 12,
+    "by": {
+     "unnamed": 12
+    }
+   },
+   "spareFlat": {
+    "total": 6,
+    "by": {
+     "unnamed": 6
+    }
+   }
+  }
+ },
+ "errors": []
+}
