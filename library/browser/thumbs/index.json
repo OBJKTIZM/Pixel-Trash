@@ -48,7 +48,7 @@
     },
     "milk_carton": {
       "file": "milk-carton_half-gallon.webp",
-      "from": "79941c8463ad",
+      "from": "946cc9a6579a",
       "small": true
     },
     "office_chair": {
@@ -736,9 +736,19 @@
       "from": "c1956596fb3e",
       "small": true
     },
+    "letter_scout": {
+      "file": "letter-scout.webp",
+      "from": "c3ad192aff8e",
+      "small": true
+    },
     "postcard": {
       "file": "postcard_copy-1.webp",
       "from": "da3b7df9c589",
+      "small": true
+    },
+    "postcard_scout": {
+      "file": "postcard-scout.webp",
+      "from": "e4d9e7577878",
       "small": true
     },
     "apple_core": {
@@ -1656,6 +1666,11 @@
       "from": "c964f75bafd9",
       "small": true
     },
+    "motor_oil_bottle_scout": {
+      "file": "motor-oil-bottle-scout.webp",
+      "from": "f98a6157268c",
+      "small": true
+    },
     "dumpster": {
       "file": "dumpster.webp",
       "from": "8c518b7d8eaf",
@@ -1834,6 +1849,11 @@
     "paper_scrap": {
       "file": "paper-scrap_copy-1.webp",
       "from": "013df303bdc1",
+      "small": true
+    },
+    "paper_scrap_scout": {
+      "file": "paper-scrap-scout.webp",
+      "from": "808842095f75",
       "small": true
     },
     "filled_trash_bag_bare_prompt": {
@@ -2074,6 +2094,661 @@
     "snagged_plastic_shopping_bag_scout": {
       "file": "snagged-plastic-shopping-bag-scout.webp",
       "from": "f07209032418",
+      "small": true
+    },
+    "beaker_scout": {
+      "file": "beaker-scout.webp",
+      "from": "74ecef09bd2b",
+      "small": true
+    },
+    "lab_burner_scout": {
+      "file": "lab-burner-scout.webp",
+      "from": "843bce9bcc4f",
+      "small": true
+    },
+    "lab_stool_scout": {
+      "file": "lab-stool-scout.webp",
+      "from": "aa58ff417cf6",
+      "small": true
+    },
+    "ring_stand_scout": {
+      "file": "ring-stand-scout.webp",
+      "from": "580bbf3298b5",
+      "small": true
+    },
+    "oscilloscope_scout": {
+      "file": "oscilloscope-scout.webp",
+      "from": "361e7e59c853",
+      "small": true
+    },
+    "lab_scale_scout": {
+      "file": "lab-scale-scout.webp",
+      "from": "2ffedb97a0f3",
+      "small": true
+    },
+    "microscope_scout": {
+      "file": "microscope-scout.webp",
+      "from": "56fbeb54ea83",
+      "small": true
+    },
+    "centrifuge_scout": {
+      "file": "centrifuge-scout.webp",
+      "from": "916cb27b249b",
+      "small": true
+    },
+    "glass_tubing_scout": {
+      "file": "glass-tubing-scout.webp",
+      "from": "324b0b409a9c",
+      "small": true
+    },
+    "test_tube_scout": {
+      "file": "test-tube-scout.webp",
+      "from": "beec0251c66b",
+      "small": true
+    },
+    "graduated_cylinder_scout": {
+      "file": "graduated-cylinder-scout.webp",
+      "from": "8b341d967b40",
+      "small": true
+    },
+    "petri_dish_scout": {
+      "file": "petri-dish-scout.webp",
+      "from": "97bacbb78f6d",
+      "small": true
+    },
+    "test_tube_rack_scout": {
+      "file": "test-tube-rack-scout.webp",
+      "from": "b124981b8d4e",
+      "small": true
+    },
+    "flask_scout": {
+      "file": "flask-scout.webp",
+      "from": "3c6bf08ea6d9",
+      "small": true
+    },
+    "specimen_jar_scout": {
+      "file": "specimen-jar-scout.webp",
+      "from": "d8028bfd071f",
+      "small": true
+    },
+    "fume_hood_scout": {
+      "file": "fume-hood-scout.webp",
+      "from": "6881063e1866",
+      "small": true
+    },
+    "beaker_take_2_scout": {
+      "file": "beaker-take-2-scout.webp",
+      "from": "5c3a07a57f70",
+      "small": true
+    },
+    "lab_burner_take_2_scout": {
+      "file": "lab-burner-take-2-scout.webp",
+      "from": "878e577c9f03",
+      "small": true
+    },
+    "oscilloscope_take_2_scout": {
+      "file": "oscilloscope-take-2-scout.webp",
+      "from": "64799ad9aa62",
+      "small": true
+    },
+    "oscilloscope_take_3_scout": {
+      "file": "oscilloscope-take-3-scout.webp",
+      "from": "fad30950deb1",
+      "small": true
+    },
+    "oscilloscope_take_4_scout": {
+      "file": "oscilloscope-take-4-scout.webp",
+      "from": "c0f76075a3bc",
+      "small": true
+    },
+    "beaker_take_3_scout": {
+      "file": "beaker-take-3-scout.webp",
+      "from": "e5839cb627a6",
+      "small": true
+    },
+    "lab_burner_take_3_scout": {
+      "file": "lab-burner-take-3-scout.webp",
+      "from": "20de2424656c",
+      "small": true
+    },
+    "absorbent_pad_scout": {
+      "file": "absorbent-pad-scout.webp",
+      "from": "cf9c420ac11d",
+      "small": true
+    },
+    "grease_cartridge_scout": {
+      "file": "grease-cartridge-scout.webp",
+      "from": "0f3c813ae00f",
+      "small": true
+    },
+    "oil_drain_pan_scout": {
+      "file": "oil-drain-pan-scout.webp",
+      "from": "0567d451dd5c",
+      "small": true
+    },
+    "glue_bottle_scout": {
+      "file": "glue-bottle-scout.webp",
+      "from": "b04e4bce704b",
+      "small": true
+    },
+    "caulk_tube_scout": {
+      "file": "caulk-tube-scout.webp",
+      "from": "8d8a4e6950ae",
+      "small": true
+    },
+    "pesticide_sprayer_scout": {
+      "file": "pesticide-sprayer-scout.webp",
+      "from": "16d131ab9f04",
+      "small": true
+    },
+    "grease_tub_scout": {
+      "file": "grease-tub-scout.webp",
+      "from": "7f21ed39d8c8",
+      "small": true
+    },
+    "brake_fluid_bottle_scout": {
+      "file": "brake-fluid-bottle-scout.webp",
+      "from": "99d11ecf98bb",
+      "small": true
+    },
+    "antifreeze_jug_scout": {
+      "file": "antifreeze-jug-scout.webp",
+      "from": "9d0dcf43806d",
+      "small": true
+    },
+    "washer_fluid_jug_scout": {
+      "file": "washer-fluid-jug-scout.webp",
+      "from": "4945d5471319",
+      "small": true
+    },
+    "body_filler_can_scout": {
+      "file": "body-filler-can-scout.webp",
+      "from": "153dc92ff6b9",
+      "small": true
+    },
+    "sharps_container_scout": {
+      "file": "sharps-container-scout.webp",
+      "from": "a9a3e239215a",
+      "small": true
+    },
+    "bleach_bottle_scout": {
+      "file": "bleach-bottle-scout.webp",
+      "from": "f3a3a7925b0c",
+      "small": true
+    },
+    "solvent_can_scout": {
+      "file": "solvent-can-scout.webp",
+      "from": "d568c2dc4a09",
+      "small": true
+    },
+    "glass_shard_scout": {
+      "file": "glass-shard-scout.webp",
+      "from": "2b62dcbc5760",
+      "small": true
+    },
+    "wood_splinter_scout": {
+      "file": "wood-splinter-scout.webp",
+      "from": "940ad02fd951",
+      "small": true
+    },
+    "cloth_rag_scout": {
+      "file": "cloth-rag-scout.webp",
+      "from": "c139c5763731",
+      "small": true
+    },
+    "foam_chunk_scout": {
+      "file": "foam-chunk-scout.webp",
+      "from": "e4e3a65cb708",
+      "small": true
+    },
+    "torn_cardboard_piece_scout": {
+      "file": "torn-cardboard-piece-scout.webp",
+      "from": "5ec0beb2f391",
+      "small": true
+    },
+    "metal_fragment_scout": {
+      "file": "metal-fragment-scout.webp",
+      "from": "9493b732421e",
+      "small": true
+    },
+    "rubber_scrap_scout": {
+      "file": "rubber-scrap-scout.webp",
+      "from": "cb2b9c537a1e",
+      "small": true
+    },
+    "ceramic_shard_scout": {
+      "file": "ceramic-shard-scout.webp",
+      "from": "9f23cec6c8e0",
+      "small": true
+    },
+    "mirror_shard_scout": {
+      "file": "mirror-shard-scout.webp",
+      "from": "d27f9accc7fb",
+      "small": true
+    },
+    "cracked_tile_piece_scout": {
+      "file": "cracked-tile-piece-scout.webp",
+      "from": "592e73691af4",
+      "small": true
+    },
+    "plastic_fragment_scout": {
+      "file": "plastic-fragment-scout.webp",
+      "from": "5f9b49601f3e",
+      "small": true
+    },
+    "metal_shavings_scout": {
+      "file": "metal-shavings-scout.webp",
+      "from": "070cb19bb79f",
+      "small": true
+    },
+    "scrap_pipe_scout": {
+      "file": "scrap-pipe-scout.webp",
+      "from": "89fe66bb65fb",
+      "small": true
+    },
+    "sheet_scrap_scout": {
+      "file": "sheet-scrap-scout.webp",
+      "from": "e9faa9454e42",
+      "small": true
+    },
+    "spring_scout": {
+      "file": "spring-scout.webp",
+      "from": "ad4141838266",
+      "small": true
+    },
+    "stripped_wire_tangle_scout": {
+      "file": "stripped-wire-tangle-scout.webp",
+      "from": "5cc66293b3a8",
+      "small": true
+    },
+    "rebar_scout": {
+      "file": "rebar-scout.webp",
+      "from": "ab1b0cb33bd4",
+      "small": true
+    },
+    "cable_spool_scout": {
+      "file": "cable-spool-scout.webp",
+      "from": "c50196d641ec",
+      "small": true
+    },
+    "copper_wire_bundle_scout": {
+      "file": "copper-wire-bundle-scout.webp",
+      "from": "16f7a102fb7a",
+      "small": true
+    },
+    "steel_cable_scout": {
+      "file": "steel-cable-scout.webp",
+      "from": "df588599fc8d",
+      "small": true
+    },
+    "aluminum_ingot_scout": {
+      "file": "aluminum-ingot-scout.webp",
+      "from": "c8e7cd590165",
+      "small": true
+    },
+    "cast_iron_piece_scout": {
+      "file": "cast-iron-piece-scout.webp",
+      "from": "0a18d8540eeb",
+      "small": true
+    },
+    "crushed_metal_cube_scout": {
+      "file": "crushed-metal-cube-scout.webp",
+      "from": "be3e81f61318",
+      "small": true
+    },
+    "leaf_bag_scout": {
+      "file": "leaf-bag-scout.webp",
+      "from": "2b83c0365dde",
+      "small": true
+    },
+    "filled_clear_bag_scout": {
+      "file": "filled-clear-bag-scout.webp",
+      "from": "8197a20c2389",
+      "small": true
+    },
+    "oil_dry_pile_scout": {
+      "file": "oil-dry-pile-scout.webp",
+      "from": "93d34ba4fd5c",
+      "small": true
+    },
+    "firewood_bundle_scout": {
+      "file": "firewood-bundle-scout.webp",
+      "from": "ba8f3d053958",
+      "small": true
+    },
+    "can_bale_scout": {
+      "file": "can-bale-scout.webp",
+      "from": "8f02a0b7a04b",
+      "small": true
+    },
+    "paper_stack_scout": {
+      "file": "paper-stack-scout.webp",
+      "from": "f08e3bdb63d5",
+      "small": true
+    },
+    "bundled_branches_scout": {
+      "file": "bundled-branches-scout.webp",
+      "from": "b76fa2162a4d",
+      "small": true
+    },
+    "bill_scout": {
+      "file": "bill-scout.webp",
+      "from": "6b8805790674",
+      "small": true
+    },
+    "cardboard_bale_scout": {
+      "file": "cardboard-bale-scout.webp",
+      "from": "9f460adb3624",
+      "small": true
+    },
+    "receipt_scout": {
+      "file": "receipt-scout.webp",
+      "from": "63ea99550f71",
+      "small": true
+    },
+    "plastic_bale_scout": {
+      "file": "plastic-bale-scout.webp",
+      "from": "e65a048bc701",
+      "small": true
+    },
+    "event_ticket_scout": {
+      "file": "event-ticket-scout.webp",
+      "from": "c3d54af2a840",
+      "small": true
+    },
+    "flyer_scout": {
+      "file": "flyer-scout.webp",
+      "from": "7fabf848c978",
+      "small": true
+    },
+    "business_card_scout": {
+      "file": "business-card-scout.webp",
+      "from": "d759aff89672",
+      "small": true
+    },
+    "lottery_ticket_scout": {
+      "file": "lottery-ticket-scout.webp",
+      "from": "892177b42805",
+      "small": true
+    },
+    "clothing_heap_scout": {
+      "file": "clothing-heap-scout.webp",
+      "from": "af406ec736a2",
+      "small": true
+    },
+    "coupon_sheet_scout": {
+      "file": "coupon-sheet-scout.webp",
+      "from": "6a9b52a4c704",
+      "small": true
+    },
+    "shipping_label_scout": {
+      "file": "shipping-label-scout.webp",
+      "from": "5e6bab40f38c",
+      "small": true
+    },
+    "greeting_card_scout": {
+      "file": "greeting-card-scout.webp",
+      "from": "9e05fed4b167",
+      "small": true
+    },
+    "parking_ticket_scout": {
+      "file": "parking-ticket-scout.webp",
+      "from": "dae44a279790",
+      "small": true
+    },
+    "poster_scout": {
+      "file": "poster-scout.webp",
+      "from": "9464468f8f87",
+      "small": true
+    },
+    "towel_scout": {
+      "file": "towel-scout.webp",
+      "from": "417d631ae171",
+      "small": true
+    },
+    "blanket_scout": {
+      "file": "blanket-scout.webp",
+      "from": "a8e09a99d425",
+      "small": true
+    },
+    "doormat_scout": {
+      "file": "doormat-scout.webp",
+      "from": "55a3fcafb5ab",
+      "small": true
+    },
+    "pillow_scout": {
+      "file": "pillow-scout.webp",
+      "from": "2baf8f385e75",
+      "small": true
+    },
+    "curtain_scout": {
+      "file": "curtain-scout.webp",
+      "from": "34d9ea34a793",
+      "small": true
+    },
+    "oven_mitt_scout": {
+      "file": "oven-mitt-scout.webp",
+      "from": "b415e9afe5bd",
+      "small": true
+    },
+    "area_rug_scout": {
+      "file": "area-rug-scout.webp",
+      "from": "e995bf9751d0",
+      "small": true
+    },
+    "bedsheet_scout": {
+      "file": "bedsheet-scout.webp",
+      "from": "090e256bb201",
+      "small": true
+    },
+    "quilt_scout": {
+      "file": "quilt-scout.webp",
+      "from": "a633271ce7ae",
+      "small": true
+    },
+    "bath_mat_scout": {
+      "file": "bath-mat-scout.webp",
+      "from": "d6ff73d955ba",
+      "small": true
+    },
+    "seat_cushion_scout": {
+      "file": "seat-cushion-scout.webp",
+      "from": "7436a81071b6",
+      "small": true
+    },
+    "shower_curtain_scout": {
+      "file": "shower-curtain-scout.webp",
+      "from": "83cccfcb0512",
+      "small": true
+    },
+    "tablecloth_scout": {
+      "file": "tablecloth-scout.webp",
+      "from": "a9df4e5f67c4",
+      "small": true
+    },
+    "shower_curtain_ring_scout": {
+      "file": "shower-curtain-ring-scout.webp",
+      "from": "0f1d172e1b52",
+      "small": true
+    },
+    "placemat_scout": {
+      "file": "placemat-scout.webp",
+      "from": "367d9ac22b14",
+      "small": true
+    },
+    "insulation_clump_scout": {
+      "file": "insulation-clump-scout.webp",
+      "from": "d5db78f1587d",
+      "small": true
+    },
+    "standing_mat_scout": {
+      "file": "standing-mat-scout.webp",
+      "from": "c4e8cf19a20f",
+      "small": true
+    },
+    "asphalt_chunk_scout": {
+      "file": "asphalt-chunk-scout.webp",
+      "from": "6b523719ce55",
+      "small": true
+    },
+    "sleeping_mat_scout": {
+      "file": "sleeping-mat-scout.webp",
+      "from": "67593d5f2d92",
+      "small": true
+    },
+    "plaster_chunk_scout": {
+      "file": "plaster-chunk-scout.webp",
+      "from": "9bf53c61ec17",
+      "small": true
+    },
+    "pillowcase_scout": {
+      "file": "pillowcase-scout.webp",
+      "from": "36106db1b214",
+      "small": true
+    },
+    "mud_clod_scout": {
+      "file": "mud-clod-scout.webp",
+      "from": "00e55a1af6eb",
+      "small": true
+    },
+    "dirt_clod_scout": {
+      "file": "dirt-clod-scout.webp",
+      "from": "ea5a10d90c41",
+      "small": true
+    },
+    "gravel_heap_scout": {
+      "file": "gravel-heap-scout.webp",
+      "from": "974c69660292",
+      "small": true
+    },
+    "brick_rubble_scout": {
+      "file": "brick-rubble-scout.webp",
+      "from": "7db5d8618626",
+      "small": true
+    },
+    "charred_timber_scout": {
+      "file": "charred-timber-scout.webp",
+      "from": "c7327c0666ea",
+      "small": true
+    },
+    "stone_rubble_scout": {
+      "file": "stone-rubble-scout.webp",
+      "from": "e8d581a9115b",
+      "small": true
+    },
+    "charred_log_scout": {
+      "file": "charred-log-scout.webp",
+      "from": "7d139e431799",
+      "small": true
+    },
+    "ash_heap_scout": {
+      "file": "ash-heap-scout.webp",
+      "from": "52aae1b5f9cc",
+      "small": true
+    },
+    "tangled_debris_scout": {
+      "file": "tangled-debris-scout.webp",
+      "from": "4fb64eaa7df9",
+      "small": true
+    },
+    "cinders_scout": {
+      "file": "cinders-scout.webp",
+      "from": "4b3fa3375b57",
+      "small": true
+    },
+    "rock_pile_scout": {
+      "file": "rock-pile-scout.webp",
+      "from": "f3aaf9cead1e",
+      "small": true
+    },
+    "smoldering_embers_scout": {
+      "file": "smoldering-embers-scout.webp",
+      "from": "c4623e7683bb",
+      "small": true
+    },
+    "burn_pile_scout": {
+      "file": "burn-pile-scout.webp",
+      "from": "b4e58cd35218",
+      "small": true
+    },
+    "slag_lump_scout": {
+      "file": "slag-lump-scout.webp",
+      "from": "b8858c26aa00",
+      "small": true
+    },
+    "burnt_debris_pile_scout": {
+      "file": "burnt-debris-pile-scout.webp",
+      "from": "d923ba17b111",
+      "small": true
+    },
+    "charred_paper_scraps_scout": {
+      "file": "charred-paper-scraps-scout.webp",
+      "from": "432d7ee6cf03",
+      "small": true
+    },
+    "melted_plastic_lump_scout": {
+      "file": "melted-plastic-lump-scout.webp",
+      "from": "43e658e8320b",
+      "small": true
+    },
+    "fused_glass_blob_scout": {
+      "file": "fused-glass-blob-scout.webp",
+      "from": "e179f932bbd0",
+      "small": true
+    },
+    "mop_scout": {
+      "file": "mop-scout.webp",
+      "from": "db0dc6374546",
+      "small": true
+    },
+    "broom_scout": {
+      "file": "broom-scout.webp",
+      "from": "82924e598920",
+      "small": true
+    },
+    "plunger_scout": {
+      "file": "plunger-scout.webp",
+      "from": "4082442114e1",
+      "small": true
+    },
+    "scrub_brush_scout": {
+      "file": "scrub-brush-scout.webp",
+      "from": "0a683d33e2cf",
+      "small": true
+    },
+    "dustpan_scout": {
+      "file": "dustpan-scout.webp",
+      "from": "0b138a63907e",
+      "small": true
+    },
+    "mop_bucket_scout": {
+      "file": "mop-bucket-scout.webp",
+      "from": "29598ddaecdb",
+      "small": true
+    },
+    "sponge_scout": {
+      "file": "sponge-scout.webp",
+      "from": "2e5497b1f03d",
+      "small": true
+    },
+    "toilet_brush_scout": {
+      "file": "toilet-brush-scout.webp",
+      "from": "eebb1277f2f1",
+      "small": true
+    },
+    "drying_rack_scout": {
+      "file": "drying-rack-scout.webp",
+      "from": "f8f071483a1d",
+      "small": true
+    },
+    "laundry_basket_scout": {
+      "file": "laundry-basket-scout.webp",
+      "from": "dc09b5541fce",
+      "small": true
+    },
+    "ironing_board_scout": {
+      "file": "ironing-board-scout.webp",
+      "from": "82624623f4b6",
       "small": true
     }
   }
