@@ -37,7 +37,8 @@ It writes the catalog to `js/catalog-data.js`, each spec that passes the check t
 - Each category's heading (name and count) sits above its pictures and scrolls away with them (the owner's pick, 2026-12-11; it stuck at the gallery's top until then). The first sits on the search's line, so nothing dark stands over the gallery. The results' *Found* heading does the same.
 - The gallery runs on from group to group and loops like the list. Two groups are no further apart than two categories. The list glides on when the next group's first heading takes the top, so the list and gallery change together; its links slide out and in with the words. A group's last category counts as done when the next group's heading reaches the top.
 - The chosen picture, everywhere, is a step brighter, with no line round it.
-- An object with a model (a probe's, or a test model) shows a picture of its first version on its tile, in the gallery and the search results. The rest stay plain.
+- An object with a model (a probe's, or a test model) shows a picture of its first version on its tile, in the gallery and the search results.
+- **The blanks**, objects with no model yet and most of the library, are left out of the gallery and the category links (the owner's asking, 2026-12-23), and so are categories with nothing else in them. *Blanks*, at the top of the filters' panel, brings them in as plain tiles, until the page is loaded again. The search still finds every object, blank or not, and a link to a blank opens it.
 
 ### The page's settings
 
@@ -60,6 +61,7 @@ Two faint icons in the bottom left corner, lit on hover. Like the search, they g
 
 - **The word *Filter*** sits in the bottom left corner, set like *Search*, with the same rounded box, and gives way when the list wakes, unless filters are on.
 - **Pointing at it opens the panel**, which takes the column from under the search to above the word; the group words and category links step aside. It stays while the pointer is on the word or the panel, and goes a quarter second after it leaves both. A click or tap opens and shuts it too; Esc shuts it.
+- ***Blanks*** stands at the panel's top, with how many there are. It adds to the gallery where a filter takes away, so the corner doesn't count it and the ✕ leaves it. The lists' counts leave the blanks out while they are hidden.
 - **Four lists**, each choice with how many objects it would show: *Has* (Spec, Model), *Size* (the size class), *Model from* (Scout, Imported, Probe, Bare prompt, Cup detail) and *Material*. No list of groups: the column already browses them. Choices in one list widen it; the lists narrow each other. A choice that would show nothing is faded.
 - **No scrolling.** The lists stand in two columns inside the left column's own width. Material, the long one, comes last and runs on into the second column, split so the two come out the same height; each column is as wide as its own longest choice. Each number sits just after its name, small and faint. Everything fits whole from a 1440 × 800 window up; a narrower window trims the longest names (Hard plastic, Woven plastic, ...) with an ellipsis, and a very short one scrolls the panel a little.
 - Material and size come from `docs/tags.md`, which `build.py` reads into `js/catalog-data.js`. Only the Packaging group is tagged so far, so ticking one leaves out every object not tagged yet. A second tile of an object, like *Juice box (imported)*, takes its object's tags.
@@ -67,7 +69,7 @@ Two faint icons in the bottom left corner, lit on hover. Like the search, they g
 - **What they leave out goes** from the gallery, the category links and the search. An empty category goes; an emptied group sends the gallery to the first group with something left. With one group left, the gallery shows it again after itself. Changing a filter closes the peek.
 - **With filters on**, the count shows at the right of the corner, before a ✕ that clears them. Nothing is kept for the next visit or held in the address.
 - The list's strip stops above the word's row, so heading for *Filter* doesn't open the list, and pointing at the word's row puts an open list to rest (`js/group-list.js`).
-- Not on a phone yet (`phone.css` hides it).
+- On a phone they are in a sheet, opened by an icon (*On a phone*, below).
 
 ### The peek
 
@@ -189,6 +191,7 @@ Four sections in one stack, *Version*, *Shape*, *Texture* and *Export* (the owne
 - **The place**, at the top, says where you are: the group as a big word, the category in view under it in grey. New names slide in as the gallery scrolls. A tap opens the panel.
 - **The panel of every group** is the computer's list and category links, moved by `js/phone.js` into a drawer from the left, 84% of the screen and at most 300 px. Turning the words moves the gallery live; a category glides there and closes the panel. It opens by a swipe right anywhere on the gallery (the edge swipe is the browser's back) or a tap on the place, and closes by a swipe left, a tap on the dimmed gallery, Esc or back (it adds a history step). No swipe while an object is open or while searching.
 - **The search** is a magnifier at the place's right. A tap turns the top bar into the computer's search, on the group word's line, its ✕ in the magnifier's place; the ✕ or leaving it empty closes it. The matches by name stay hidden.
+- **The filters** are an icon beside the magnifier (the owner's pick of `mockups/phone-filter.html`, B, 2026-12-23). It raises the computer's own word and lists, moved by `js/phone.js`, in a sheet over the lower 62% of the screen, so the gallery changes in sight as they are ticked; on its side the sheet takes the right half. Rows are 38 px high, for a finger, so the lists scroll. How many are on shows beside the icon. The icon again, a tap on the gallery, a pull down on the sheet or the phone's back closes it. Not while searching: the search has the top bar.
 - **No headings in the gallery** while browsing: the place is its heading, and a small gap parts categories. Search results keep theirs.
 - **Picture size by a pinch** on the gallery, a step at a time: three, two and one across, the same choice kept on a computer. The page never zooms.
 - **Hidden for now:** day or night (it follows the phone) and the picture-size icon.

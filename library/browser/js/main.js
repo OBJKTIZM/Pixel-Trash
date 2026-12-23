@@ -25,7 +25,7 @@ import { stepObject, fitNames } from './object.js';
 import { openFull } from './full-page.js';
 import { back, readAddress, showAddress } from './route.js';
 import './page-settings.js';
-import './filters.js';
+import { blanksKnown } from './filters.js';
 import { tickPlace, phone } from './phone.js';
 
 const input = el.searchInput;
@@ -111,7 +111,7 @@ new ResizeObserver(() => {
 const start = readAddress();   // read now: the address is rewritten as soon as the gallery is drawn
 input.value = start.query;
 
-document.fonts.ready.then(() => {
+Promise.all([document.fonts.ready, blanksKnown]).then(() => {
   runSearch();
   showAddress(start);
   if (!searching() && !state.object) startAwake();   // every group first, unless the link asked for a search or an object

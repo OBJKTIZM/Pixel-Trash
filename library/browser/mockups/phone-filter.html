@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filters on a phone: mock-ups</title>
+<!-- Mock-ups only, not the app: the real app runs in each phone-sized frame below (so phone.css applies), and this
+     page moves the app's own filters (js/filters.js) into a place a phone can reach, from outside: a stylesheet, a
+     few elements and listeners put into each frame. Nothing in index.html, app.css, phone.css or js/ changes.
+     The question: on a phone, how to get to the filters (the owner, 2026-12-23: "Mock up both").
+       A, in the groups drawer; B, an icon beside the magnifier, opening a sheet.
+     Kept as a record: the owner picked B, built into the app the same day (js/phone.js, phone.css), and this page adds
+     its options to that app, so they no longer behave quite as they did. -->
+<style>
+:root { --bg: light-dark(#fff, #0a0a0a); --ink: light-dark(#111, #f5f5f5); --mute: light-dark(#5e5e5e, #999); --faint: light-dark(#8a8a8a, #777); --rule: light-dark(#d6d6d6, #3a3a3a); --soft: light-dark(#f4f4f4, #171717); color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+@font-face { font-family: Inter; src: url(../fonts/inter-latin.woff2) format('woff2'); font-weight: 100 900; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 Inter, system-ui, sans-serif; }
+.bar { display: flex; flex-wrap: wrap; gap: 6px 26px; align-items: baseline; padding: 10px 24px; background: var(--soft); }
+.bar b { font-weight: 600; }
+.switch { display: flex; gap: 12px; }
+.switch span { color: var(--faint); }
+.switch button { padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: var(--faint); }
+.switch button[aria-pressed="true"] { color: var(--ink); }
+main { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px 56px; padding: 24px; }
+section { width: 377px; }
+h2 { margin: 0 0 4px; font-size: 15px; font-weight: 600; }
+p { margin: 0 0 8px; color: var(--mute); }
+.about { min-height: 11em; }
+iframe { display: block; width: 377px; height: 760px; border: 1px solid var(--rule); border-radius: 28px; background: var(--bg); }
+.no-server { padding: 24px; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <b>Filters on a phone</b>
+  <div class="switch" id="theme"><span>By</span><button data-v="light">Day</button><button data-v="dark">Night</button></div>
+</div>
+<main>
+  <section>
+    <h2>A · In the groups drawer</h2>
+    <div class="about">
+      <p>Tap the group's name (or drag right on the gallery), then tap <i>Filter</i> at the bottom left. The filters take the groups' place; <i>Filter</i> again brings the groups back.</p>
+      <p>Nothing new on the gallery until a filter is on: then how many shows beside the group's name, and a tap on it goes straight to the filters.</p>
+    </div>
+    <iframe data-way="a" title="The library on a phone, the filters in the groups drawer"></iframe>
+  </section>
+  <section>
+    <h2>B · An icon beside the magnifier</h2>
+    <div class="about">
+      <p>Tap the three lines at the top right. The filters rise in a sheet from the bottom, the gallery changing above it as you tick. The icon again, a tap on the gallery or a drag down on the sheet closes it.</p>
+      <p>With filters on, how many shows beside the icon.</p>
+    </div>
+    <iframe data-way="b" title="The library on a phone, the filters behind an icon"></iframe>
+  </section>
+</main>
+
+<script>
+const CSS = `
+/* The app's own filters, out of the hidden left column. !important where the app's script fades the word with the list */
+html.mock .filter { display: flex; opacity: 1 !important; pointer-events: auto !important; height: 60px; padding: 0 16px; z-index: 3; }
+html.mock .filter::before { display: none; }
+html.mock .phone-filter-open, html.mock .phone-filters { display: none; }
+html.mock .filter-word { color: var(--mute); min-height: 44px; }
+html.mock .filter.on .filter-word, html.mock .mock-filters .filter-word { color: var(--ink); }
+html.mock .filter-clear { display: grid; place-items: center; width: 44px; height: 44px; margin: 0 -12px 0 0; }
+html.mock .filter-clear[hidden] { display: none; }
+html.mock .filter-panel { display: block; padding: 18px 16px 16px; touch-action: pan-y; overscroll-behavior: contain; }
+/* Rows for a finger, not a mouse */
+html.mock .filter-panel h3 { margin: 0 0 2px; font-size: 13px; }
+html.mock .filter-list { margin-bottom: 14px; }
+html.mock .filter-choice { min-height: 38px; align-items: center; padding: 0; font-size: 15px; gap: 8px; -webkit-tap-highlight-color: transparent; }
+html.mock .filter-choice::before { width: 12px; height: 12px; border-radius: 2px; transform: none; }
+html.mock .filter-n { font-size: 12px; }
+
+/* A: at the drawer's foot, the list of groups ending above it */
+html.mock-a .phone-panel .group-list { bottom: 60px; }
+html.mock-a .phone-panel .group-list, html.mock-a .phone-panel .category-links { transition: opacity .16s, visibility .16s; }
+html.mock-a .phone-panel.mock-filters .group-list, html.mock-a .phone-panel.mock-filters .category-links { opacity: 0; visibility: hidden; }
+html.mock-a .phone-panel .filter-panel { top: 0; bottom: 60px; }
+html.mock-a .phone-panel .filter-panel { padding-right: 8px; }
+html.mock-a .phone-panel .filter-choice { font-size: 14px; gap: 6px; }
+html.mock-a .phone-panel .filter-columns { gap: 8px; }
+html.mock-a .phone-panel.mock-filters .filter-panel { visibility: visible; clip-path: inset(0); transition: clip-path .24s var(--ease); }
+html.mock-a .phone-here { font-size: 0; line-height: 0; }
+html.mock-a .phone-here .phone-group { display: inline-block; max-width: calc(100% - 84px); vertical-align: top; }
+html.mock-a .phone-here .mock-on { display: inline-block; padding: 9px 14px 8px 12px; vertical-align: top; font: 400 15px/1.3 Inter, sans-serif; color: var(--mute); }
+html.mock-a .phone-here .mock-on:empty { display: none; }
+
+/* B: the icon, and the sheet */
+html.mock-b .phone-here { padding-right: 116px; }
+.mock-open { position: absolute; top: 8px; right: 50px; display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 44px; height: 44px; padding: 0 8px; border: 0; background: none; cursor: pointer; font: 400 15px Inter, sans-serif; color: var(--mute); }
+.mock-open.lit { color: var(--ink); }
+.mock-open svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; }
+.mock-sheet { position: absolute; z-index: 30; left: 0; right: 0; bottom: 0; height: 62%; border-radius: 16px 16px 0 0; background: var(--bg); box-shadow: 0 -4px 24px rgb(0 0 0 / .16); transform: translateY(110%); visibility: hidden; transition: transform .32s var(--ease), visibility .32s; }
+.mock-sheet.mock-filters { transform: translateY(var(--pull, 0px)); visibility: visible; }
+.mock-sheet.pulling { transition: none; }
+.mock-grip { height: 76px; touch-action: none; }
+.mock-grip::before { content: ''; position: absolute; top: 8px; left: 50%; width: 36px; height: 5px; margin-left: -18px; border-radius: 3px; background: var(--rule); }
+html.mock-b .mock-sheet .filter { top: 16px; bottom: auto; }
+html.mock-b .mock-sheet .filter-word { color: var(--ink); cursor: default; }
+html.mock-b .mock-sheet .filter-panel { top: 76px; bottom: 0; padding-top: 6px; clip-path: none; visibility: inherit; transition: none; }
+html.mock-b .mock-sheet .filter-columns { gap: 24px; }
+html.mock-b .mock-sheet .filter-column { flex: 1 1 0; }
+`;
+const ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5H20M7 12H17M10 16.5H14"/></svg>';
+
+function setUp(frame) {
+  const doc = frame.contentDocument, win = frame.contentWindow, way = frame.dataset.way;
+  const $ = id => doc.querySelector(id);
+  doc.head.append(Object.assign(doc.createElement('style'), { textContent: CSS }));
+  doc.documentElement.classList.add('mock', `mock-${way}`);
+
+  const app = $('#app'), corner = $('#filter'), panel = $('#filter-panel'), word = $('#filter-word'), count = $('#filter-count'), clear = $('#filter-clear');
+  let home, onOpen = () => {};   // what holds the filters: the drawer, or the sheet
+  const isOpen = () => home.classList.contains('mock-filters');
+
+  // The app draws its lists as its own word is clicked; the page's own open and shut are the class on "home"
+  let own = false;
+  const draw = () => { app.classList.remove('filter-open'); own = true; word.dispatchEvent(new win.MouseEvent('click')); own = false; };
+  const setOpen = open => {
+    if (open && !isOpen()) { draw(); panel.scrollTop = 0; }
+    home.classList.toggle('mock-filters', open);
+    onOpen(open);
+  };
+  const tapped = e => { if (own) return; e.stopImmediatePropagation(); if (way === 'a') setOpen(!isOpen()); };
+  word.addEventListener('click', tapped, true);
+  count.addEventListener('click', tapped, true);
+
+  let sign;   // where the gallery says how many filters are on
+  if (way === 'a') {
+    home = $('.phone-panel');
+    home.append(panel, corner);
+    win.dispatchEvent(new win.Event('resize'));
+    sign = doc.createElement('span');
+    sign.className = 'mock-on';
+    $('.phone-group').after(sign);
+    const here = $('.phone-here');
+    here.addEventListener('click', e => setOpen(!!e.target.closest('.mock-on')), true);
+    // Shut, the drawer goes back to the groups for next time
+    new win.MutationObserver(() => { if (!home.classList.contains('open') && isOpen()) setOpen(false); }).observe(home, { attributes: true, attributeFilter: ['class'] });
+  } else {
+    home = doc.createElement('div');
+    home.className = 'mock-sheet';
+    const grip = Object.assign(doc.createElement('div'), { className: 'mock-grip' });
+    home.append(grip, corner, panel);
+    doc.body.append(home);
+    const open = Object.assign(doc.createElement('button'), { className: 'mock-open', innerHTML: `<span></span>${ICON}` });
+    open.setAttribute('aria-label', 'Filters');
+    $('.phone-place').append(open);
+    sign = open.firstChild;
+    onOpen = on => { open.classList.toggle('lit', on || !!count.textContent); };
+    open.addEventListener('click', () => setOpen(!isOpen()));
+    $('#gallery').addEventListener('click', e => { if (isOpen()) { e.stopImmediatePropagation(); setOpen(false); } }, true);
+    doc.querySelectorAll('.phone-here, .phone-search-open').forEach(button => button.addEventListener('click', () => setOpen(false)));
+    doc.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+    // Pulled down by its top, past a quarter of its height, it closes
+    let from = null;
+    const pull = y => home.style.setProperty('--pull', `${Math.max(0, y)}px`);
+    for (const part of [grip, corner]) part.addEventListener('pointerdown', e => { if (!e.target.closest('.filter-clear')) from = e.clientY; });
+    corner.style.touchAction = 'none';
+    doc.addEventListener('pointermove', e => { if (from !== null) { home.classList.add('pulling'); pull(e.clientY - from); } });
+    const drop = e => {
+      if (from === null) return;
+      const far = e.clientY - from > home.offsetHeight / 4;
+      from = null;
+      home.classList.remove('pulling');
+      if (far) setOpen(false);
+      pull(0);
+    };
+    doc.addEventListener('pointerup', drop);
+    doc.addEventListener('pointercancel', drop);
+  }
+  const tell = () => {
+    const n = count.textContent;
+    sign.textContent = way === 'a' ? (n && `${n} ${n === '1' ? 'filter' : 'filters'}`) : n;
+    onOpen(isOpen());
+  };
+  new win.MutationObserver(tell).observe(count, { childList: true, characterData: true, subtree: true });
+  paint(frame);
+}
+
+let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+function paint(frame) {
+  const doc = frame.contentDocument;
+  if (!doc?.documentElement) return;
+  doc.documentElement.dataset.theme = theme;
+  doc.dispatchEvent(new frame.contentWindow.Event('theme-changed'));
+}
+function setTheme(name) {
+  theme = document.documentElement.dataset.theme = name;
+  document.querySelectorAll('#theme button').forEach(button => button.setAttribute('aria-pressed', button.dataset.v === name));
+  document.querySelectorAll('iframe').forEach(paint);
+}
+document.getElementById('theme').addEventListener('click', e => { if (e.target.dataset.v) setTheme(e.target.dataset.v); });
+
+if (location.protocol === 'file:') {
+  document.querySelector('main').innerHTML = '<p class="no-server">The app needs its local server: run node library/browser/serve.mjs and open http://localhost:8767/mockups/phone-filter.html</p>';
+}
+document.querySelectorAll('iframe').forEach(frame => {
+  frame.src = '../index.html?phone#packaging/drinks';
+  frame.addEventListener('load', () => {
+    const wait = setInterval(() => {   // the app draws its gallery once its lists and fonts are in
+      if (!frame.contentDocument.querySelector('.gallery .tile')) return;
+      clearInterval(wait);
+      setUp(frame);
+    }, 100);
+  });
+});
+setTheme(theme);
+</script>
+</body>
+</html>

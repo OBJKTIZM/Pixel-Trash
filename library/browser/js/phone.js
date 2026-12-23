@@ -15,6 +15,11 @@
 // Android's edge swipe is the browser's back, which a page can't stop), under the finger, or a tap on the
 // place. The phone's back, a tap on the dimmed gallery, or a swipe left closes it.
 //
+// The filters: an icon beside the magnifier raises them in a sheet from the bottom, the gallery changing above it
+// as they are ticked (the owner's pick of mockups/phone-filter.html, B, 2026-12-23). The word Filter, how many are
+// on, the ✕ and the lists are the computer's own (js/filters.js), moved into the sheet. The icon again, a tap on
+// the gallery, a pull down on the sheet or the phone's back closes it.
+//
 // An open object's peek, on a phone, is the whole screen and has no tools beside its picture (phone.css; full-page.js
 // asks `phone` before opening them). If the window narrows to a phone while they are open, they close. Held
 // upright, the model is the whole screen and the tabs sit in a sheet over it; on its side, the picture is
@@ -25,6 +30,7 @@ import { relayoutList, startAwake } from './group-list.js';
 import { fitQuery } from './results.js';
 import { back, writeAddress } from './route.js';
 import { stepTiles } from './page-settings.js';
+import { shownCategories, filtersOpen, setOpen as openFilters } from './filters.js';
 import { stepObject } from './object.js';
 
 export { phone };
@@ -32,11 +38,13 @@ export { phone };
 const root = document.documentElement;
 
 const MAGNIFIER = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20.5 20.5"/></svg>';
+const FILTER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5H20M7 12H17M10 16.5H14"/></svg>';
 
 const place = document.createElement('nav');
 place.className = 'phone-place';
 place.setAttribute('aria-label', 'Where you are');
 place.innerHTML = `<button class="phone-here" aria-label="Every group"><span class="phone-group"></span><span class="phone-category"></span></button>`
+  + `<button class="phone-filter-open" aria-label="Filters" aria-expanded="false"><span></span>${FILTER}</button>`
   + `<button class="phone-search-open" aria-label="Search">${MAGNIFIER}</button>`;
 el.app.prepend(place);
 const groupName = place.querySelector('.phone-group');
@@ -48,7 +56,13 @@ panel.setAttribute('aria-label', 'Every group');
 const scrim = document.createElement('div');
 scrim.className = 'phone-scrim';
 panel.inert = true;
-document.body.append(panel, scrim);
+const sheet = document.createElement('div');
+sheet.className = 'phone-filters';
+sheet.setAttribute('role', 'dialog');
+sheet.setAttribute('aria-label', 'Filters');
+sheet.innerHTML = '<div class="phone-filters-top"></div>';
+sheet.inert = true;
+document.body.append(panel, scrim, sheet);
 
 
 // ---- On a phone, or not
@@ -56,14 +70,18 @@ document.body.append(panel, scrim);
 
 function fitToWidth(initial) {
   const on = phone.matches;
-  place.hidden = panel.hidden = scrim.hidden = !on;
+  if (!initial) openFilters(false);   // shut from one layout to the other
+  place.hidden = panel.hidden = scrim.hidden = sheet.hidden = !on;
   if (on) {
     panel.append(el.groupList, el.categoryLinks);
+    sheet.firstChild.append(el.filter);
+    sheet.append(el.filterPanel);
   } else if (el.groupList.parentElement !== el.sidebar) {   // back from a phone: home to the left column
     closePanel(true);
     closeSearch();
     el.sidebar.insertBefore(el.groupList, el.matches);
     el.sidebar.insertBefore(el.categoryLinks, el.matches);
+    el.sidebar.append(el.filterPanel, el.filter);
   }
   if (!initial) relayoutList();   // at load the list is first measured once the fonts are in (js/main.js)
   shownGroup = shownCategory = null;
@@ -106,7 +124,7 @@ let shownGroup = null, shownCategory = null;
 export function tickPlace() {
   if (place.hidden || !state.group) return;
   const group = state.group;
-  const category = state.category || group.categories[0];
+  const category = state.category || shownCategories(group)[0] || group.categories[0];
   if (group !== shownGroup) {
     slideIn(groupName, group.name, shownGroup && laterIn(group, shownGroup));
     shownGroup = group;
@@ -139,6 +157,7 @@ place.querySelector('.phone-here').addEventListener('click', () => openPanel());
 // ---- The search at the top
 
 function openSearch() {
+  openFilters(false);
   el.sidebar.style.setProperty('--place-height', place.offsetHeight + 'px');   // on the bar alone: a setting on the root would touch every tile
   el.app.classList.add('search-open');
   fitQuery();   // it was measured while hidden, which shrank the word Search to its smallest
@@ -167,8 +186,29 @@ el.searchInput.addEventListener('blur', () => setTimeout(() => {
 // ---- The panel of every group
 
 let shown = 0;          // 0 shut, 1 open: how far out the panel is
-let ownStep = false;    // opening added a step to the browser's history, so its back closes the panel
-let closingStep = false;
+
+// The panel, or the filters' sheet, has a step of its own in the browser's history while it is open, so the phone's
+// back closes it. Only one is open at a time: going from the sheet to the panel keeps the step.
+let ownStep = false;      // the step is there
+let closingStep = false;  // a close of our own is going back over it, which the browser does a moment later
+let stepWanted = false;   // something opened in that moment: its step is added once the old one has gone
+
+function takeStep() {
+  if (closingStep) stepWanted = true;
+  if (ownStep || closingStep) return;
+  try {
+    history.pushState({ ...history.state, panel: true }, '');
+    ownStep = true;
+  } catch (e) {}
+}
+
+function leaveStep() {
+  stepWanted = false;
+  if (!ownStep) return;
+  ownStep = false;
+  closingStep = true;
+  history.back();
+}
 
 // Light for the browser, as it runs every frame under the finger: only the panel and the dim layer change,
 // and only their transform and opacity, which a phone moves without laying out or repainting the page.
@@ -209,12 +249,8 @@ function slidePanel(open) {
 function openPanel() {
   if (!phone.matches || state.object) return;
   slidePanel(true);
-  if (!ownStep) {
-    try {
-      history.pushState({ ...history.state, panel: true }, '');
-      ownStep = true;
-    } catch (e) {}
-  }
+  takeStep();
+  openFilters(false);
 }
 
 function closePanel(instant) {
@@ -228,11 +264,7 @@ function closePanel(instant) {
   } else {
     slidePanel(false);
   }
-  if (ownStep) {
-    ownStep = false;
-    closingStep = true;
-    history.back();
-  }
+  leaveStep();
 }
 
 // Before it shows: every word showing, as a fresh page starts on a computer. Not measured again here: that
@@ -241,17 +273,23 @@ function prepare() {
   startAwake();
 }
 
-// The phone's back closes the panel. A close of our own went back too: the address is then written again,
+// The phone's back closes the panel, or the filters' sheet. A close of our own went back too: the address is then written again,
 // since a category picked in the panel was written into the step that went.
 addEventListener('popstate', () => {
   if (closingStep) {
     closingStep = false;
     writeAddress();
+    if (stepWanted) takeStep();
+    stepWanted = false;
     return;
   }
-  if (ownStep && isOpen()) {
+  if (ownStep) {
     ownStep = false;
-    slidePanel(false);
+    if (isOpen()) slidePanel(false);
+    if (filtersOpen()) {
+      openFilters(false);
+      writeAddress();   // the gallery may have moved with the filters
+    }
   }
 });
 
@@ -260,6 +298,58 @@ el.categoryLinks.addEventListener('click', e => {   // js/category-links.js glid
   if (phone.matches && e.target.closest('button')) setTimeout(() => closePanel(), 120);
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) closePanel(); });
+
+
+// ---- The filters' sheet
+// js/filters.js holds whether it is open, and says so here; what is ticked shows beside the icon.
+
+const filterIcon = place.querySelector('.phone-filter-open');
+
+document.addEventListener('filters-changed', () => {
+  const open = filtersOpen(), many = el.filterCount.textContent;
+  filterIcon.firstChild.textContent = many;
+  filterIcon.classList.toggle('on', open || !!many);
+  filterIcon.setAttribute('aria-label', many ? `Filters, ${many} on` : 'Filters');
+  filterIcon.setAttribute('aria-expanded', open);
+  if (open && !phone.matches) return;   // on a computer they open over the column; shutting still counts, as the window may just have stopped being a phone's
+  sheet.classList.toggle('open', open);
+  sheet.inert = !open;
+  if (open) takeStep();
+  else if (!isOpen()) leaveStep();
+});
+
+filterIcon.addEventListener('click', () => openFilters(!filtersOpen()));
+
+// A tap on the gallery above it only closes it; a scroll scrolls, to see what is left
+el.gallery.addEventListener('click', e => {
+  if (!phone.matches || !filtersOpen()) return;
+  e.stopPropagation();
+  openFilters(false);
+}, true);
+
+// Pulled down by its top it follows the finger; past a quarter of its height, or flicked, it closes
+let tug = null;
+sheet.firstChild.addEventListener('pointerdown', e => {
+  if (e.button || tug || e.target.closest('.filter-clear')) return;
+  tug = { id: e.pointerId, y: e.clientY, by: 0, at: e.timeStamp };
+  sheet.firstChild.setPointerCapture(e.pointerId);
+  sheet.classList.add('pulled');
+});
+sheet.firstChild.addEventListener('pointermove', e => {
+  if (e.pointerId !== tug?.id) return;
+  tug.by = Math.max(0, e.clientY - tug.y);
+  sheet.style.transform = `translate3d(0,${tug.by}px,0)`;
+});
+function letSheetGo(e) {
+  if (e.pointerId !== tug?.id) return;
+  const { by, at } = tug;
+  tug = null;
+  sheet.classList.remove('pulled');
+  sheet.style.transform = '';
+  if (e.type === 'pointerup' && (by > sheet.offsetHeight / 4 || (by > 24 && by / Math.max(8, e.timeStamp - at) > .5))) openFilters(false);
+}
+sheet.firstChild.addEventListener('pointerup', letSheetGo);
+sheet.firstChild.addEventListener('pointercancel', letSheetGo);
 
 
 // ---- The swipe
@@ -282,7 +372,7 @@ document.addEventListener('pointerdown', e => {
   if (pinch) return;
   const target = e.target;
   if (!isOpen()) {
-    if (!target.closest('.gallery') || state.object || state.search || el.app.classList.contains('search-open')) return;
+    if (!target.closest('.gallery') || filtersOpen() || state.object || state.search || el.app.classList.contains('search-open')) return;
   } else if (!target.closest('.phone-panel, .phone-scrim')) return;
   drag = { x: e.clientX, y: e.clientY, from: shown, sideways: false, trail: [[e.timeStamp, e.clientX]], listAt: list.position, id: e.pointerId };
 }, true);

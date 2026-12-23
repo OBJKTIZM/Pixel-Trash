@@ -44,7 +44,7 @@ export function tileHtml(object) {
 }
 
 function blockHtml(group, copy) {
-  // Only what the filters leave (js/filters.js): a category with nothing left goes, and a group with nothing is an empty block
+  // Only what the filters leave, without the blanks (js/filters.js): a category with nothing left goes, and a group with nothing is an empty block
   const sections = shownCategories(group).map(category => {
     const shown = shownObjects(category);
     return `<section class="category" data-category="${category.id}"><h2>${escapeHtml(category.name)}<small>${shown.length}</small></h2><div class="tile-grid">${shown.map(object => tileHtml(object)).join('')}</div></section>`;

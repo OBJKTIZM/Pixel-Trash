@@ -21,10 +21,19 @@
 // search's results and names, and the category links show only what is left; a category left empty goes, and
 // when the group in view is left empty the gallery goes to the first group that still has something. Nothing
 // is kept for the next visit.
+//
+// The blanks, objects with no model yet, which are most of the library, are left out of the gallery and the
+// category links until *Blanks* is ticked at the panel's top (the owner's asking, 2026-12-23: a gallery of
+// blank squares is easy to get lost in). It isn't a filter: it adds, so the corner doesn't count it and the ✕
+// leaves it. The search still finds every object, blank or not.
+//
+// On a phone the word and the panel are in a sheet, opened by an icon (js/phone.js, which moves them there and
+// hears of each change by the event "filters-changed").
 import { groups, objects, escapeHtml } from './catalog.js';
-import { state, el } from './state.js';
+import { state, el, phone } from './state.js';
 import { modelSourceOf } from './models.js';
 import { runSearch } from './results.js';
+import { savedThumbs } from './search.js';
 
 const LISTS = [['has', 'Has'], ['size', 'Size'], ['from', 'Model from'], ['material', 'Material']];
 const chosen = Object.fromEntries(LISTS.map(([key]) => [key, new Set()]));
@@ -40,15 +49,23 @@ const facts = new Map();
 const factsOf = object => {
   if (!facts.has(object)) {
     const made = object.experiment;
-    facts.set(object, { spec: object.started, from: made ? made.levelName : null,
+    facts.set(object, { spec: object.started, from: made ? made.levelName : null, pictured: !!made,
       material: capital(object.tags?.material[0]), size: capital(object.tags?.size) });
   }
   return facts.get(object);
 };
 const probesRead = Promise.all(objects.filter(object => object.started && !object.experiment).map(async object => {
   const from = await modelSourceOf(object).catch(() => null);
-  if (from) factsOf(object).from = from;
+  if (from) Object.assign(factsOf(object), { from, pictured: true });
 }));
+
+// Which objects are blank must be known before the gallery is first drawn: js/main.js waits for this. One with a
+// saved thumbnail isn't, even where no probe is served. With no model known at all, everything shows.
+let showBlanks = false;
+export const blanksKnown = Promise.all([probesRead, savedThumbs]).then(([, thumbs]) => {
+  for (const object of objects) if (thumbs?.objects?.[object.id]) factsOf(object).pictured = true;
+  if (!objects.some(object => factsOf(object).pictured)) showBlanks = true;
+});
 
 const hasChoice = (fact, choice) => (choice === 'Spec' ? fact.spec : choice === 'Model' ? !!fact.from : false);
 const fits = (fact, skip) => LISTS.every(([key]) => {
@@ -58,9 +75,10 @@ const fits = (fact, skip) => LISTS.every(([key]) => {
 
 export const filtering = () => LISTS.some(([key]) => chosen[key].size);
 export const passes = object => !filtering() || fits(factsOf(object));
-// A category's objects, and a group's categories, that the filters leave
-export const shownObjects = category => (filtering() ? category.objects.filter(passes) : category.objects);
-export const shownCategories = group => (filtering() ? group.categories.filter(category => category.objects.some(passes)) : group.categories);
+// A category's objects, and a group's categories, that the gallery shows: what the filters leave, without the blanks
+const shows = object => (showBlanks || factsOf(object).pictured) && passes(object);
+export const shownObjects = category => category.objects.filter(shows);
+export const shownCategories = group => group.categories.filter(category => category.objects.some(shows));
 
 
 // ---- The word and the panel
@@ -68,16 +86,23 @@ export const shownCategories = group => (filtering() ? group.categories.filter(c
 const corner = el.filter, panel = el.filterPanel, word = el.filterWord, count = el.filterCount, clear = el.filterClear;
 const isOpen = () => el.app.classList.contains('filter-open');
 export const filterShowing = () => filtering() || isOpen();
+export const filtersOpen = isOpen;
+const tell = () => document.dispatchEvent(new Event('filters-changed'));
 
-function setOpen(open) {
-  if (open && !isOpen()) drawPanel();
+export function setOpen(open) {
+  if (open === isOpen()) return;
+  if (open) {
+    drawPanel();
+    panel.scrollTop = 0;
+  }
   el.app.classList.toggle('filter-open', open);
   word.setAttribute('aria-expanded', open);
+  tell();
 }
 
 // Each choice with how many objects it would show, given the other lists' choices
 function drawPanel() {
-  const all = objects.map(factsOf);
+  const every = objects.map(factsOf), all = showBlanks ? every : every.filter(fact => fact.pictured);
   // Each list's values, most first; sizes smallest first. Only what some object has.
   const byCount = key => {
     const values = [...new Set(all.map(fact => fact[key]).filter(Boolean))];
@@ -86,12 +111,14 @@ function drawPanel() {
   };
   const choices = { has: ['Spec', 'Model'], material: byCount('material'), size: SIZES.filter(size => all.some(fact => fact.size === size)),
     from: byCount('from') };
-  panel.innerHTML = '<div class="filter-columns"><div class="filter-column">' + LISTS.map(([key, title]) => {
+  const row = (key, choice, n, on) => `<button class="filter-choice${on ? ' on' : ''}" data-list="${key}" data-choice="${escapeHtml(choice)}" aria-pressed="${on}"${!n && !on ? ' disabled' : ''}><span class="filter-name">${escapeHtml(choice)}</span><span class="filter-n">${n.toLocaleString()}</span></button>`;
+  const blanks = every.filter(fact => !fact.pictured && fits(fact)).length;
+  const show = `<section class="filter-list" data-list="show"><div class="filter-choices">${row('show', 'Blanks', blanks, showBlanks)}</div></section>`;
+  panel.innerHTML = '<div class="filter-columns"><div class="filter-column">' + show + LISTS.map(([key, title]) => {
     const pool = all.filter(fact => fits(fact, key));
     const rows = choices[key].map(choice => {
       const n = pool.filter(fact => (key === 'has' ? hasChoice(fact, choice) : fact[key] === choice)).length;
-      const on = chosen[key].has(choice);
-      return `<button class="filter-choice${on ? ' on' : ''}" data-list="${key}" data-choice="${escapeHtml(choice)}" aria-pressed="${on}"${!n && !on ? ' disabled' : ''}><span class="filter-name">${escapeHtml(choice)}</span><span class="filter-n">${n.toLocaleString()}</span></button>`;
+      return row(key, choice, n, chosen[key].has(choice));
     }).join('');
     return `<section class="filter-list" data-list="${key}"><h3>${title}</h3><div class="filter-choices">${rows}</div></section>`;
   }).join('') + '</div><div class="filter-column"></div></div>';
@@ -125,11 +152,17 @@ function changed() {
   if (state.group && !shownCategories(state.group).length) state.group = groups.find(group => shownCategories(group).length) || state.group;
   if (state.category && !shownCategories(state.group).includes(state.category)) state.category = null;
   runSearch();
+  tell();
 }
 
 panel.addEventListener('click', e => {
   const button = e.target.closest('.filter-choice');
   if (!button || button.disabled) return;
+  if (button.dataset.list === 'show') {
+    showBlanks = !showBlanks;
+    changed();
+    return;
+  }
   const set = chosen[button.dataset.list];
   set.has(button.dataset.choice) ? set.delete(button.dataset.choice) : set.add(button.dataset.choice);
   changed();
@@ -142,15 +175,16 @@ clear.addEventListener('click', () => {
 
 // Pointing opens it, and it stays while the pointer is on the word or the panel; leaving both puts it away
 // after a short grace, so crossing from one to the other doesn't. A click with a mouse only opens it (it is
-// already open from pointing); a tap opens and shuts it.
+// already open from pointing); a tap opens and shuts it. None of this on a phone: there the icon opens them, and
+// the word is only the sheet's title.
 let shutTimer = 0;
-const stay = e => { if (e.pointerType !== 'mouse') return; clearTimeout(shutTimer); setOpen(true); };
-const go = e => { if (e.pointerType !== 'mouse') return; clearTimeout(shutTimer); shutTimer = setTimeout(() => setOpen(false), 250); };
+const stay = e => { if (e.pointerType !== 'mouse' || phone.matches) return; clearTimeout(shutTimer); setOpen(true); };
+const go = e => { if (e.pointerType !== 'mouse' || phone.matches) return; clearTimeout(shutTimer); shutTimer = setTimeout(() => setOpen(false), 250); };
 for (const part of [corner, panel]) {
   part.addEventListener('pointerenter', stay);
   part.addEventListener('pointerleave', go);
 }
-const toggle = e => setOpen(e.pointerType === 'mouse' || !isOpen());
+const toggle = e => !phone.matches && setOpen(e.pointerType === 'mouse' || !isOpen());
 word.addEventListener('click', toggle);
 count.addEventListener('click', toggle);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) setOpen(false); });

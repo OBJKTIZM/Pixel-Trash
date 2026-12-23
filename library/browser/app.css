@@ -668,7 +668,8 @@ a {
 /* A short window: the rows a little closer, so the two columns still fit */
 @media (max-height: 860px) {
   .filter-panel { padding-top: 6px; padding-bottom: 8px; }
-  .filter-list { margin-bottom: 12px; }
+  .filter-list { margin-bottom: 9px; }
+  .filter-panel h3 { margin-bottom: 4px; }
   .filter-choice { padding: 2px 0; }
 }
 
