@@ -1,0 +1,211 @@
+{
+ "set": "household linens and mats",
+ "notes": [
+  "Cloth is one continuous soft sheet or a clear stack of folds. Put corners on the big folds only, along ridges and valleys that start somewhere and run out somewhere: fans from a pinched point, long drapes over an edge, a rolled hem. Fine wrinkles go in the texture and normal map. It must not look like crumpled paper, rock or a melted blob.",
+  "Folds are smooth-shaded and rounded at their tops, with darker valleys painted in. A hem or a stitched border makes it read as cloth: always show one.",
+  "Weave, pile or tufts are a very fine low-contrast texture at true scale, following the folds.",
+  "Patterns are simple, faded and follow the cloth over its folds.",
+  "What went wrong on the first cloth built for this library, a rag: a hem with a sharp corner every few centimetres (it must run in long soft curves between its real corners), folds like stiff leather tents (make three or four rounded, rope-like ones that begin at a pinch and die out, one falling over on itself, with quiet flat cloth between), and too strong a colour (washed out and greyish, paler on the fold tops).",
+  "Stains and mildew are soft, with one darker dried rim in places only."
+ ],
+ "objects": [
+  {
+   "name": "blanket",
+   "class": "large",
+   "triangles": "200 to 780",
+   "texture": 1024,
+   "size": "a wool blanket thrown down in a heap, about 1,150 by 850 mm on the ground, 260 mm high",
+   "shape": "one thick sheet slumped into a low heap, three or four broad rolling folds, one side spread out flat to a finished edge with a stripe",
+   "colour": "dull grey-brown wool with two faded dark red stripes near the end",
+   "wear": "damp dark dirt along the ground edge, matted dust and lint on the tops, one moth-eaten thin corner",
+   "damage": "a ragged burn hole with a brown edge (a cutout)"
+  },
+  {
+   "name": "quilt",
+   "class": "medium",
+   "triangles": "120 to 490",
+   "texture": 1024,
+   "size": "a patchwork quilt folded in four and dropped, 780 by 560 mm, 190 mm high",
+   "shape": "a soft puffy stack of three or four folded layers, rounded fold on one side and loose layered edges on the other, the top layer flopped partly open",
+   "colour": "faded cream with muted blue, brown and dull rose squares in one simple repeating pattern",
+   "wear": "yellow-brown water stain over one end, grey dirt on the outer fold",
+   "damage": "one seam split and grey-white stuffing pushing out"
+  },
+  {
+   "name": "pillow",
+   "class": "medium",
+   "triangles": "60 to 260",
+   "texture": 1024,
+   "size": "a bare bed pillow, 640 by 430 mm, 140 mm high",
+   "shape": "a plump flat-bottomed cushion with four soft pointed corners, a hollow where a head lay, a seam round its edge",
+   "colour": "off-white ticking with thin faded blue-grey stripes",
+   "wear": "overlapping yellow-brown sweat stains gathered in the hollow, dark grime along the seam at one end",
+   "damage": "a tear at one corner with clumped grey stuffing"
+  },
+  {
+   "name": "bedsheet",
+   "class": "large",
+   "triangles": "180 to 720",
+   "texture": 1024,
+   "size": "a bedsheet dropped and dragged, about 1,500 by 900 mm on the ground, 150 mm high",
+   "shape": "a thin sheet twisted to a rope at one end and fanning out to a wide spread with long drawn folds at the other, an elastic or hemmed edge along the wide end",
+   "colour": "faded pale blue-grey cotton with tiny worn stripes",
+   "wear": "brown dirt dragged along the wide end, one yellowed stain in the middle",
+   "damage": "a long rip running up from the hem"
+  },
+  {
+   "name": "towel",
+   "class": "medium",
+   "triangles": "80 to 340",
+   "texture": 1024,
+   "size": "a bath towel dropped in a limp heap, 560 by 420 mm, 130 mm high",
+   "shape": "a thick soft sheet fallen in on itself in heavy S-folds from one high point, one end lying out flat with its woven band and fringe or hem",
+   "colour": "dull faded teal gone greyish, a paler woven band",
+   "wear": "stiff dried brown stain over a third of it, bleached pale spots gathered at one end, black mildew low down",
+   "damage": "its hem unravelled, a few threads hanging"
+  },
+  {
+   "name": "curtain",
+   "class": "large",
+   "triangles": "180 to 720",
+   "texture": 1024,
+   "size": "one heavy curtain fallen from its rail and lying on the ground, 1,250 long, 620 wide, 170 mm high, lying along X",
+   "shape": "regular pleats gathered tight along the heading end, loosening into long parallel folds and a wide crooked hem; three metal hooks still in the heading tape",
+   "colour": "faded olive-gold cloth, sun-bleached much paler in long bands down the pleats",
+   "wear": "dark damp stain climbing from the hem, dust along the heading",
+   "damage": "sun-rotted slits down two folds near the hem"
+  },
+  {
+   "name": "area rug",
+   "class": "large",
+   "triangles": "120 to 490",
+   "texture": 2048,
+   "size": "a rug half rolled and dumped, 1,600 long, with a roll 260 mm across and a 550 mm flap lying flat beyond it",
+   "shape": "a true spiral roll, flattened under its own weight, with the spiral showing at both ends, and one flat flap with a wavy, curling edge and a short fringe at the open end",
+   "colour": "faded brick red with a dark blue-black border and a simple woven pattern; the back a dull tan weave",
+   "wear": "mud ground into the flap, a grey-green damp patch on the bottom of the roll",
+   "damage": "one corner of the flap frayed away to its bare threads"
+  },
+  {
+   "name": "doormat",
+   "class": "medium",
+   "triangles": "24 to 100",
+   "texture": 1024,
+   "size": "a coir doormat, 600 by 400 mm, 18 mm thick, one corner curled up to 55 mm",
+   "shape": "a thick flat slab with an even bristly edge, gently warped, one corner curled",
+   "colour": "brown coir fibre with a faded black border and one worn invented word of greeting",
+   "wear": "dried mud packed in the middle where feet wiped, the word almost gone there, bristles worn low",
+   "damage": "a bald corner showing the black rubber backing"
+  },
+  {
+   "name": "tablecloth",
+   "class": "medium",
+   "triangles": "140 to 550",
+   "texture": 1024,
+   "size": "a checked tablecloth bunched on the ground, 900 by 700 mm, 160 mm high",
+   "shape": "a thin sheet gathered to one bunched peak as if snatched off a table, long folds running down from it, two square corners lying out",
+   "colour": "faded dull red and cream check, squares about 25 mm, following the folds",
+   "wear": "brown ring marks and one wide wine-brown stain with a dark rim, dirt along the ground edge",
+   "damage": "one cigarette-size burn and a torn corner"
+  },
+  {
+   "name": "oven mitt",
+   "class": "medium",
+   "triangles": "60 to 230",
+   "texture": 1024,
+   "size": "a quilted oven mitt, 310 long, 180 wide across the thumb, 55 mm thick, lying palm down along X",
+   "shape": "a fat padded mitten with a separate rounded thumb, a bound open cuff showing its dark inside, a small hanging loop",
+   "colour": "faded mustard with a dull brown binding, diamond quilting stitched in",
+   "wear": "brown-black scorch over the fingertips and thumb, grease on the palm side edge",
+   "damage": "the scorched tip burnt through to charred wadding"
+  },
+  {
+   "name": "seat cushion",
+   "class": "medium",
+   "triangles": "60 to 260",
+   "texture": 1024,
+   "size": "a square tie-on chair cushion, 410 by 400 mm, 75 mm high",
+   "shape": "a plump squarish pad with rounded corners, piped edge, one sunk button in the middle pulling folds toward it, two limp ties at the back corners",
+   "colour": "faded dull green with a small worn sprig or check pattern",
+   "wear": "flattened and shiny-dirty in the middle, brown damp at one side",
+   "damage": "the piping torn loose along one edge, foam showing"
+  },
+  {
+   "name": "sleeping mat",
+   "class": "medium",
+   "triangles": "80 to 340",
+   "texture": 1024,
+   "size": "a closed-cell foam sleeping mat, rolled, 550 long, 180 mm across, strapped, lying along X",
+   "shape": "a true spiral roll of 10 mm foam with the spiral visible at both ends and its outer edge lifting away, squeezed at two straps",
+   "colour": "dull army green, the inner side a dirty silver-grey",
+   "wear": "ground-in dirt on the side it lay on, crumbs of foam lost along the edges",
+   "damage": "one strap broken so that end is looser and wider; a bite out of the outer edge"
+  },
+  {
+   "name": "shower curtain",
+   "class": "large",
+   "triangles": "140 to 580",
+   "texture": 1024,
+   "size": "a plastic shower curtain pulled down in a heap, 950 by 650 mm, 150 mm high",
+   "shape": "a stiff thin sheet in sharper, larger folds than cloth, its top edge with eyelets lying out straight on one side, two with rings still on",
+   "colour": "yellowed off-white vinyl with a faded blue-grey wave or leaf pattern; mostly solid, not see-through",
+   "wear": "black-pink mildew climbing from the hem and in the folds, orange-brown scum line",
+   "damage": "four eyelets torn out into slots"
+  },
+  {
+   "name": "bath mat",
+   "class": "medium",
+   "triangles": "40 to 210",
+   "texture": 1024,
+   "size": "a shaggy bath mat, 680 by 450 mm, 25 mm pile, one end rucked up to 90 mm",
+   "shape": "a thick soft slab with rounded corners, one end pushed into a single fold, its rubber backing showing where the edge flips",
+   "colour": "faded dusty rose-grey tufts, dirty white rubber back",
+   "wear": "matted flat and grey in the middle, black mildew along one side",
+   "damage": "a corner of backing crumbled away"
+  },
+  {
+   "name": "placemat",
+   "class": "medium",
+   "triangles": "12 to 60",
+   "texture": 1024,
+   "size": "a woven placemat, 440 by 310 mm, 3 mm thick, warped up about 25 mm at one end",
+   "shape": "a thin oblong with a bound edge, gently warped, one corner bent over",
+   "colour": "dull straw and brown ribbed weave",
+   "wear": "a dark plate-ring stain and dried food at one side",
+   "damage": "the binding split at an end, loose straws sticking out as cutouts"
+  },
+  {
+   "name": "pillowcase",
+   "class": "medium",
+   "triangles": "60 to 260",
+   "texture": 1024,
+   "size": "an empty pillowcase lying limp, 660 by 440 mm, 55 mm high",
+   "shape": "a flat double-layered bag with a few long diagonal folds, one end open with its deep hem gaping, a corner turned over",
+   "colour": "off-white cotton with faded small blue flowers",
+   "wear": "yellow-brown stain in the middle, dirt along two edges",
+   "damage": "a slit along the side seam"
+  },
+  {
+   "name": "shower curtain ring",
+   "class": "small",
+   "triangles": "40 to 120",
+   "texture": 128,
+   "size": "a plastic shower curtain ring, 58 by 48 mm, 5 mm thick, lying flat and slightly tilted",
+   "shape": "a pear-shaped open ring of round rod, 4 to 5 sided, with a snap clasp that has come undone, one end ending in a small ball or hook",
+   "colour": "yellowed clear-white plastic, opaque",
+   "wear": "brown rust-water stain and soap scum on one side",
+   "damage": "sprung open"
+  },
+  {
+   "name": "standing mat",
+   "class": "medium",
+   "triangles": "24 to 110",
+   "texture": 1024,
+   "size": "a rubber anti-fatigue mat from behind a counter, 760 by 480 mm, 16 mm thick, one corner curled up 45 mm",
+   "shape": "a thick slab with bevelled edges; its grid of round drain holes is cutouts",
+   "colour": "black rubber gone charcoal grey",
+   "wear": "grease and grey dirt filling the holes toward the middle, the top worn smooth where someone stood",
+   "damage": "one corner torn off through the holes, and a split along a side"
+  }
+ ]
+}

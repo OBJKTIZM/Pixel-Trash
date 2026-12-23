@@ -1,0 +1,8 @@
+A benchtop school centrifuge in faded, hammered pale green enamel: a squat lofted box with a sloped control face and a sunk bowl, a domed lid stuck open 60 degrees on its hinge with a crazed yellow window, and a rusty six-arm rotor with one of its buckets gone and another stuck swung out. 997 triangles, one 1024 texture, three materials; 340 wide, about 425 deep, about 250 tall closed and 477 with the lid open (shoot.mjs prints 450 x 497 because it boxes the tilted lid loosely).
+
+- Silhouette: a low rounded box with a sloped front and a round dished lid standing up behind it.
+- Must show: the open lid with its yellow window; the six-arm rotor with a bare fork where a bucket was; the two black knobs and dials on the sloped face.
+- Damage and variants: a knocked-in front right shoulder, a missing bucket, a snapped-off latch catch (two screw holes left) and bent tongue, a crazed window, rust from the foot, seams and chips. Variants: lid shut, lid torn off, a smaller angle-head model with no window, cream or blue-grey enamel.
+- Hard parts: keeping the rotor readable inside the bowl within budget, and stopping rusty steel parts from reading as wood (stretched grain did that in the first pass).
+- Triangles: about a third on the body and bowl (one loft from foot to bowl floor), about a quarter on the five buckets, about a fifth on the lid and window, the rest on the rotor head, knobs, feet and hinge; they go where the outline is round or broken.
+- Change: a frayed power cord from the back, real slots for the vents, a second ring of sides on the lid dome, and a roughness map so rust reads duller than enamel.

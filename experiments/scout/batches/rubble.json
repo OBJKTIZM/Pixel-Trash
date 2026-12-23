@@ -1,0 +1,243 @@
+{
+ "set": "rubble and burnt remains",
+ "notes": [
+  "Each lump must say what it came from: a finished face, a course of brick, a paint layer, a lane line, a grain. A plain faceted rock is the failure to avoid.",
+  "Broken stone and masonry has a few big flat or gently hollow break faces of different sizes meeting at uneven angles, and small chips only along its edges. Soft things (mud, ash, insulation) have rounded, smooth-shaded shapes and no hard facets.",
+  "A pile is one closed shape with a handful of real pieces breaking its outline; the rest is painted. Give it real ledges and hollows, never a smooth cone with a picture on it. Its foot meets the ground in an uneven line, with no floating pieces.",
+  "Burnt things are not black all over: deep matte charcoal in places, grey-white ash on the edges and tops, brown unburnt remains at one end or in the middle. Charred wood cracks into small rounded blocks like crocodile skin, kept low in contrast.",
+  "It sits flat and heavy on a broad base, never on a point."
+ ],
+ "objects": [
+  {
+   "name": "brick rubble",
+   "class": "large",
+   "triangles": "120 to 380",
+   "texture": 1024,
+   "size": "a low heap of broken bricks, about 1,000 by 800 mm, 380 mm high",
+   "shape": "a stepped, lopsided heap; eight to ten real whole and half bricks (215 by 102 by 65 mm) breaking its outline at different angles, the rest painted as bricks and mortar dust in a lumpy closed core",
+   "colour": "dull muted brick red to brown with grey mortar",
+   "wear": "pale mortar dust settled on the tops and in the hollows, one smoke-blackened area at the back",
+   "damage": "broken brick ends showing a rough paler core; one lump of three bricks still mortared together"
+  },
+  {
+   "name": "plaster chunk",
+   "class": "small",
+   "triangles": "40 to 150",
+   "texture": 512,
+   "size": "a fallen piece of old wall plaster, 260 by 190 mm, 24 mm thick, one end lying up on a lath stub 50 mm high",
+   "shape": "an uneven flat slab with one smooth painted face up, crumbly edges, two short broken strips of wood lath still stuck to its underside and poking out",
+   "colour": "chalky off-white with a layer of faded sage green paint on the face",
+   "wear": "the paint peeled back from two edges showing white below; a soft tea-brown water stain at one corner",
+   "damage": "one hairline crack across it and one corner snapped off"
+  },
+  {
+   "name": "asphalt chunk",
+   "class": "medium",
+   "triangles": "40 to 150",
+   "texture": 512,
+   "size": "a broken slab of road, 420 by 300 mm, 90 mm thick",
+   "shape": "a thick slab, its top flat and its sides broken in steep uneven faces showing two layers, the lower one coarser",
+   "colour": "weathered dark grey, stones a little paler, the broken sides darker",
+   "wear": "a worn strip of faded yellow lane paint crossing the top; dry dust packed at one side",
+   "damage": "one broad wedge broken from a corner, a crack running in from it"
+  },
+  {
+   "name": "insulation clump",
+   "class": "small",
+   "triangles": "60 to 240",
+   "texture": 512,
+   "size": "a torn wad of glass fibre insulation, 380 by 260 mm, 130 mm high",
+   "shape": "a soft, layered, slumped wad like torn cotton candy, thicker at one end, two or three layers peeling apart, a flap of brown paper backing under one side",
+   "colour": "faded dusty pink gone greyish, the paper dull brown",
+   "wear": "grey dirt over the top and one flattened damp brown end",
+   "damage": "torn along one side into soft ragged tufts (cutout edges allowed)"
+  },
+  {
+   "name": "mud clod",
+   "class": "small",
+   "triangles": "40 to 140",
+   "texture": 512,
+   "size": "a lump of dried mud, 210 by 160 mm, 90 mm high, as fallen from a digger's track",
+   "shape": "a squat lump, one side a clean moulded print of the track's bars (two deep straight grooves), the rest rounded and crumbly",
+   "colour": "dry grey-brown, darker inside the grooves",
+   "wear": "pale dried skin with a net of fine drying cracks on the top only",
+   "damage": "one side broken off showing darker, damper earth with two straws in it"
+  },
+  {
+   "name": "gravel heap",
+   "class": "large",
+   "triangles": "60 to 240",
+   "texture": 1024,
+   "size": "a small tipped heap of gravel, 1,100 by 950 mm, 400 mm high",
+   "shape": "a slumped cone with a rounded off-centre top, one side dug into by a shovel, a wide uneven foot; about eight larger real stones breaking the outline",
+   "colour": "mixed dull greys and buffs, stones 15 to 40 mm painted at true size",
+   "wear": "damp and darker round the foot; fine silt and moss-green film low on the shaded side",
+   "damage": "the shovel's hollow, with a small slide below it"
+  },
+  {
+   "name": "dirt clod",
+   "class": "small",
+   "triangles": "30 to 110",
+   "texture": 512,
+   "size": "a clod of earth with its turf, 180 by 150 mm, 120 mm high",
+   "shape": "a rounded lump, its flat top a cap of dead grass, thin roots hanging out of the broken sides",
+   "colour": "dark warm brown earth, straw-coloured grass",
+   "wear": "dried paler and cracked down one side",
+   "damage": "one side freshly crumbled away; three or four thin roots sticking out"
+  },
+  {
+   "name": "tangled debris",
+   "class": "large",
+   "triangles": "180 to 480",
+   "texture": 1024,
+   "size": "a wind-packed tangle, 950 by 700 mm, 420 mm high",
+   "shape": "a low matted heap of branches, torn plastic sheet, wire and cloth; six to eight real sticks and one loop of cable break the outline, one rag of plastic (cutout edge) snagged and hanging",
+   "colour": "grey-brown of dead wood and dirt, one muted blue-grey plastic",
+   "wear": "mud caked over the lower third, a flat tide line of silt",
+   "damage": "everything snapped and torn; one plank end with a bent nail"
+  },
+  {
+   "name": "rock pile",
+   "class": "large",
+   "triangles": "120 to 340",
+   "texture": 1024,
+   "size": "a pile of field stones, 1,050 by 850 mm, 480 mm high",
+   "shape": "about nine big rounded boulders, each a real shape of its own size (150 to 380 mm), stacked and wedged so they really bear on each other, smaller ones in the gaps painted on a closed core",
+   "colour": "weathered warm grey, two stones browner",
+   "wear": "pale grey-green lichen patches on three tops; dark damp earth line at the foot",
+   "damage": "one stone split open, showing a paler flat face"
+  },
+  {
+   "name": "stone rubble",
+   "class": "medium",
+   "triangles": "100 to 320",
+   "texture": 1024,
+   "size": "rubble from a cut-stone building, 780 by 600 mm, 340 mm high",
+   "shape": "a heap of five or six broken squared blocks, one with a carved moulding along its edge and one with a chiselled border, in a bed of smaller chips painted on a closed base",
+   "colour": "buff sandstone, faded and greyed",
+   "wear": "black soot crust on the faces that once faced outside, clean pale stone on the breaks",
+   "damage": "blocks broken across; the moulding snapped mid-run"
+  },
+  {
+   "name": "charred timber",
+   "class": "large",
+   "triangles": "60 to 200",
+   "texture": 1024,
+   "size": "a burnt roof beam, 1,350 mm long, 150 by 120 mm at its sound end, tapering",
+   "shape": "a squared beam, true and square at one end, eaten to a rounded, narrow, ragged tongue at the other; a notch cut for a joint near the sound end",
+   "colour": "brown-grey old wood at the sound end, deep matte charcoal at the other",
+   "wear": "charcoal cracked in small rounded blocks, ash grey on their edges, a scorched brown band between burnt and sound",
+   "damage": "the burnt end hollowed on top; one big bent nail left in the notch"
+  },
+  {
+   "name": "charred log",
+   "class": "medium",
+   "triangles": "60 to 180",
+   "texture": 1024,
+   "size": "a burnt log, 620 mm long, 170 mm thick",
+   "shape": "a round log, one end sawn flat with rings showing, the other burnt to a blunt uneven point; a deep burnt hollow along its top",
+   "colour": "charcoal, with grey-brown bark left along the underside at the sawn end",
+   "wear": "white-grey ash in the hollow and on the upper edges",
+   "damage": "bark flaked off in one plate; the hollow cracked across"
+  },
+  {
+   "name": "ash heap",
+   "class": "medium",
+   "triangles": "50 to 170",
+   "texture": 1024,
+   "size": "a dead fire's ash, 700 by 600 mm, 150 mm high",
+   "shape": "a low, soft, slumped mound with a shallow raked-out middle, smooth-shaded; five or six real burnt stubs and one bent blackened can poking out",
+   "colour": "pale warm grey",
+   "wear": "rain-pitted and crusted on one side, darker and wet at the foot; black charcoal crumbs gathered in the middle",
+   "damage": "a boot-shaped hollow pressed near one edge"
+  },
+  {
+   "name": "cinders",
+   "class": "small",
+   "triangles": "60 to 200",
+   "texture": 512,
+   "size": "a small spread of furnace clinker, 340 by 280 mm, 80 mm high",
+   "shape": "seven to nine rough, bubbled lumps of different sizes piled close, sharing one low base",
+   "colour": "dark grey to rusty purple-brown",
+   "wear": "pale ash in the hollows; a dull glassy sheen on two lumps",
+   "damage": "one lump broken open showing round gas bubbles"
+  },
+  {
+   "name": "smoldering embers",
+   "class": "medium",
+   "triangles": "80 to 240",
+   "texture": 1024,
+   "size": "a bed of embers with three burnt log ends, 560 by 500 mm, 160 mm high",
+   "shape": "a low bed of broken coals with three charred log ends meeting over it in a loose star",
+   "colour": "charcoal and pale ash, dull deep red-orange glow in the gaps only (an emissive map is allowed)",
+   "wear": "white ash skin over most coals; the glow small, dim and only low in the middle",
+   "damage": "log ends broken into blocks"
+  },
+  {
+   "name": "burn pile",
+   "class": "large",
+   "triangles": "200 to 520",
+   "texture": 1024,
+   "size": "a half-burnt yard fire, 1,300 by 1,150 mm, 620 mm high",
+   "shape": "a collapsed heap of branches, boards and a burnt chair leg over a bank of ash; eight to ten real pieces break the outline, leaning on each other",
+   "colour": "charcoal and brown wood, pale ash",
+   "wear": "one side burnt black and sunk, the other only scorched, with grey ash spread under it",
+   "damage": "the middle fallen in"
+  },
+  {
+   "name": "burnt debris pile",
+   "class": "large",
+   "triangles": "180 to 480",
+   "texture": 1024,
+   "size": "what's left of a burnt room, 1,200 by 950 mm, 430 mm high",
+   "shape": "a flattened heap of charred boards and plaster with mattress springs (two or three real coils) and a warped sheet of metal breaking the outline",
+   "colour": "charcoal, ash grey, dull brown rusted metal",
+   "wear": "rust on the springs and sheet, ash packed in the hollows",
+   "damage": "boards burnt through; the metal sheet buckled"
+  },
+  {
+   "name": "melted plastic lump",
+   "class": "small",
+   "triangles": "50 to 170",
+   "texture": 512,
+   "size": "a melted plastic crate, now a puddled lump, 330 by 260 mm, 110 mm high",
+   "shape": "a smooth slumped mass with thick folded drips and a flat puddled foot, one corner of the crate's lattice still standing out of it",
+   "colour": "faded dull blue, browned",
+   "wear": "scorched black along one side, blending in softly; grit stuck in the foot",
+   "damage": "the lattice drooping; a hole with thick rounded lips"
+  },
+  {
+   "name": "fused glass blob",
+   "class": "small",
+   "triangles": "40 to 140",
+   "texture": 512,
+   "size": "two bottles melted together, 190 by 130 mm, 70 mm high",
+   "shape": "a slumped, rounded lump with the neck and rim of one bottle still plain at one end and the flattened base ring of the other at the side",
+   "colour": "murky bottle green, slightly see-through at thin edges only (paint it, keep it solid)",
+   "wear": "ash and grit baked into the underside, a dull white bloom over the top",
+   "damage": "one clean curved break with a sharp bright edge"
+  },
+  {
+   "name": "slag lump",
+   "class": "small",
+   "triangles": "40 to 140",
+   "texture": 512,
+   "size": "a lump of furnace slag, 220 by 170 mm, 120 mm high",
+   "shape": "a heavy lump with a smooth, rope-like flow skin on top and a broken side full of round bubbles",
+   "colour": "dark grey-black with a blue-green glassy tint on the break",
+   "wear": "rust-brown staining low down",
+   "damage": "the broken side, one long conchoidal glassy scoop"
+  },
+  {
+   "name": "charred paper scraps",
+   "class": "small",
+   "triangles": "30 to 130",
+   "texture": 512,
+   "size": "a loose handful of burnt papers, 240 by 190 mm, 45 mm high",
+   "shape": "five or six curled, overlapping sheet pieces, each one a thin bent surface with a burnt cutout edge, the lowest flat on the ground",
+   "colour": "yellowed paper with printed lines, browning to black at the edges",
+   "wear": "a brown scorch band then a thin black edge, softly graded, of uneven width",
+   "damage": "burnt through with two holes; one sheet turned wholly to grey-black ash"
+  }
+ ]
+}

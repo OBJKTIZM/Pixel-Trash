@@ -1,0 +1,8 @@
+A school triple beam balance, 440 x 160 x 170 mm, 967 triangles, one 1024 texture (two materials that share it: enamel and metal). A cast grey-blue base, round under the pan and narrowing to a post; three notched beams stepped up from front to back; a dented, tarnished pan; a brass 100 g weight and 10 g weight, the front one gone; the dark pointer dropped to its lower stop below zero. With more time: a proper pan check-linkage under the beams, a hanger loop on each weight, a bent front beam, and more contrast between the beam numbers and the rust.
+
+- Silhouette: the pan held high at one end, a long low run of three beams, an upright post at the other end, on a base that swells under the pan.
+- Must show: three notched beams with chunky weights on them; the round pan on its stem; the pointer low against the pale zero scale.
+- Damage and variants: dented pan rim, beams dropped, one weight gone (a clean patch left where it sat), chipped and rusted enamel, rusting beams, brass gone brown and green. Variants: a two-pan beam balance, a balance with its pan missing, a cream or black enamel one.
+- Hard parts: keeping the three beams apart and readable when each is only about 13 mm tall; notching them in the outline within the budget; showing a missing weight, which is an absence.
+- Triangles: beams 228 (the notches are the outline); pan, stem and spider 212 (18 sides and the dent); base and feet 167; knife-edge column and ears 102; post, scale and stops 88; weights 84; carrier, crossbars, pointer and knob 84; maker's plate 2.
+- Change: the check-linkage, weight hangers, a bend in one beam, a slight tilt to the dented pan.

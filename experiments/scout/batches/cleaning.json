@@ -1,0 +1,330 @@
+{
+ "set": "cleaning things from a laundry and a janitor's closet",
+ "notes": [
+  "Brushes, mops and fibre are solid tapered blocks or fat strands, with bristle or yarn lines in the texture and a few cutout tufts breaking the outline. Never hundreds of separate hairs.",
+  "Long poles and handles: 6 to 8 sides, dead straight unless named as bent, with the ends properly finished.",
+  "Wire racks and baskets are thin 3 or 4-sided rods where the outline needs them, and a cutout texture where they form a grid.",
+  "Plastic fades and goes chalky on its upper side, and goes brown-yellow with age. Dirt collects in corners, round feet and at the grip."
+ ],
+ "objects": [
+  {
+   "name": "mop",
+   "class": "large",
+   "triangles": "120 to 380",
+   "texture": 1024,
+   "size": "a string mop lying on the ground, 1,320 mm long, the head spread to 330 mm wide",
+   "shape": "a straight wooden handle, a metal clamp, about fourteen fat flattened yarn strands fanning out and flopping over each other in long curves",
+   "colour": "greyed white cotton, bare grey wood handle, dull steel clamp",
+   "wear": "the strand ends brown-grey and stiff with old dirty water, rust on the clamp",
+   "damage": "three strands torn short"
+  },
+  {
+   "name": "broom",
+   "class": "large",
+   "triangles": "70 to 240",
+   "texture": 1024,
+   "size": "a corn broom lying on the ground, 1,340 mm long, head 300 mm wide",
+   "shape": "straight round handle, wire-bound neck, a flat flared head sewn with three lines of string, its end uneven",
+   "colour": "straw gone dull brown-grey, faded red paint on the handle's top half",
+   "wear": "paint worn off where hands held it, dirt darkening the last 80 mm of the straw",
+   "damage": "the head worn down at a slant and one corner broken off"
+  },
+  {
+   "name": "mop bucket",
+   "class": "large",
+   "triangles": "200 to 560",
+   "texture": 1024,
+   "size": "a janitor's wheeled bucket with a wringer, 560 long, 400 wide, 620 mm tall without the lever",
+   "shape": "a tapered oblong bucket on four small castors, a wringer basket hung on one end, a lever arm leaning out",
+   "colour": "faded, dirtied yellow plastic, grey wringer",
+   "wear": "a grey scum line inside a third of the way up, grime round the foot and castors, a rubbed blank warning panel",
+   "damage": "the lever snapped halfway, one castor missing so it tilts on that corner"
+  },
+  {
+   "name": "dustpan",
+   "class": "small",
+   "triangles": "40 to 130",
+   "texture": 512,
+   "size": "a dustpan, 230 wide, 330 long with its handle, 70 mm high",
+   "shape": "a sheet-metal pan with three raised sides, a folded lip and a hollow half-round handle with a hanging hole",
+   "colour": "faded dull green enamel on steel",
+   "wear": "the front lip worn to bare steel and rusted, dust packed in the back corner",
+   "damage": "one front corner bent up"
+  },
+  {
+   "name": "scrub brush",
+   "class": "small",
+   "triangles": "60 to 200",
+   "texture": 512,
+   "size": "a wooden scrubbing brush, 200 by 65 by 55 mm, lying on its side",
+   "shape": "a rounded wood block with pointed-oval ends, a slab of bristles below in rows, splayed outward at the edges",
+   "colour": "grey bleached wood, bristles dull straw",
+   "wear": "bristles darkened and matted at one end, a black damp stain in the wood",
+   "damage": "a third of one row missing, showing the empty drilled holes"
+  },
+  {
+   "name": "sponge",
+   "class": "small",
+   "triangles": "30 to 110",
+   "texture": 512,
+   "size": "a two-layer kitchen sponge, 108 by 70 by 32 mm",
+   "shape": "a dried, warped block curling up at two corners, thin green scouring layer over yellow foam",
+   "colour": "dirty yellow foam, dull dark green pad",
+   "wear": "grey-brown grime soaked in at one end, the pad worn thin",
+   "damage": "one corner torn away, the pad lifting off at an edge"
+  },
+  {
+   "name": "plunger",
+   "class": "medium",
+   "triangles": "80 to 240",
+   "texture": 512,
+   "size": "a toilet plunger lying on its side, 520 mm long, cup 150 mm across",
+   "shape": "a turned wooden handle in a thick bell-shaped rubber cup with an inner lip you can see into",
+   "colour": "faded brick-red rubber gone brownish, grey-brown wood",
+   "wear": "chalky dried lime band round the lip, dark stain up the handle's first 60 mm",
+   "damage": "the rim split in one place and folded in"
+  },
+  {
+   "name": "toilet brush",
+   "class": "medium",
+   "triangles": "100 to 300",
+   "texture": 512,
+   "size": "a toilet brush in its holder, 130 across, 400 mm tall",
+   "shape": "a round plastic holder with an open top, the brush standing in it leaning to one side, a ball grip on top",
+   "colour": "yellowed white plastic",
+   "wear": "brown lime stain running down inside and round the foot, dust on the shoulder",
+   "damage": "the holder's rim cracked with a piece out, showing the bristles"
+  },
+  {
+   "name": "laundry basket",
+   "class": "large",
+   "triangles": "120 to 420",
+   "texture": 1024,
+   "size": "an oblong plastic laundry basket, 600 long, 420 wide, 270 mm tall",
+   "shape": "tapered sides with rounded corners, a thick rolled rim with two hand-holds, side slots as cutouts",
+   "colour": "faded pale blue, chalky on top",
+   "wear": "dirt in the bottom corners, sun-bleaching on one long side",
+   "damage": "one hand-hold snapped, a long split down from it with the two sides offset"
+  },
+  {
+   "name": "ironing board",
+   "class": "large",
+   "triangles": "100 to 320",
+   "texture": 1024,
+   "size": "a folded-out ironing board fallen on its side, 1,250 long, 340 wide, 500 mm high as it lies",
+   "shape": "a long board with one tapered round nose, padded cloth cover drawn over the edge, two crossed tube legs with a foot bar",
+   "colour": "faded blue and cream striped cotton, chipped white tube",
+   "wear": "one brown iron-shaped scorch, water stain at the tail, rust at the legs' joint",
+   "damage": "the cover torn at the nose with yellow foam showing"
+  },
+  {
+   "name": "drying rack",
+   "class": "large",
+   "triangles": "160 to 480",
+   "texture": 512,
+   "size": "a folding wooden drying rack standing open, 720 wide, 380 deep, 960 mm tall",
+   "shape": "two crossed side frames with ten thin dowels between, all true and square",
+   "colour": "grey-bleached softwood",
+   "wear": "black mildew specks merging at the feet, rusty stain by each hinge pin",
+   "damage": "two dowels snapped, one hanging from one end; the whole leaning slightly"
+  },
+  {
+   "name": "clothespin",
+   "class": "tiny",
+   "triangles": "40 to 120",
+   "texture": 256,
+   "size": "a wooden spring clothespin, 73 mm long, 11 wide, 14 mm thick, lying on its side",
+   "shape": "two shaped wooden legs with notches, a coiled wire spring between, jaws slightly open",
+   "colour": "silver-grey wood",
+   "wear": "rust stain from the spring soaking into both legs",
+   "damage": "one leg's tail end split off at a slant"
+  },
+  {
+   "name": "feather duster",
+   "class": "medium",
+   "triangles": "80 to 260",
+   "texture": 512,
+   "size": "a feather duster, 480 mm long, the head 170 mm across",
+   "shape": "a turned black handle with a hanging loop, a drooping bunch of overlapping broad feather blades (cutout edges)",
+   "colour": "dusty brown-grey feathers, chipped black lacquer",
+   "wear": "grey dust and cobweb matted at the tips",
+   "damage": "a third of the feathers gone on one side, bare quills there"
+  },
+  {
+   "name": "wet floor sign",
+   "class": "large",
+   "triangles": "40 to 140",
+   "texture": 1024,
+   "size": "a folding wet floor sign standing open, 300 wide, 620 mm tall, 330 deep at the feet",
+   "shape": "two tapered boards hinged at the top with a carrying slot, a moulded rim round each",
+   "colour": "faded yellow plastic, black printed figure slipping and the words WET FLOOR",
+   "wear": "print half faded on the sunny side, black scuffs along the feet",
+   "damage": "one board cracked across its lower corner, the piece gone"
+  },
+  {
+   "name": "fly swatter",
+   "class": "small",
+   "triangles": "30 to 100",
+   "texture": 512,
+   "size": "a fly swatter, 430 mm long, paddle 110 by 100 mm, lying with the paddle propped up on its bent handle",
+   "shape": "a twisted wire handle looped at the end, a flat plastic mesh paddle (cutout grid) with a border",
+   "colour": "faded dull red paddle, rusted wire",
+   "wear": "brown smears and one dried fly on the mesh",
+   "damage": "a corner of the paddle torn and folded"
+  },
+  {
+   "name": "flypaper strip",
+   "class": "small",
+   "triangles": "30 to 110",
+   "texture": 512,
+   "size": "a used spiral of flypaper with its cardboard tube, 420 mm long, 45 wide, lying in loose twists",
+   "shape": "one long ribbon in four open twists from a small cardboard tube with a paper loop",
+   "colour": "amber-brown glue on cream paper, faded red tube",
+   "wear": "about thirty small dead flies and grey dust stuck to it, thicker at one end",
+   "damage": "the far end torn and stuck to itself"
+  },
+  {
+   "name": "mousetrap",
+   "class": "small",
+   "triangles": "50 to 160",
+   "texture": 512,
+   "size": "a wooden snap trap, 100 by 47 mm, sprung, 14 mm high",
+   "shape": "a flat wood base with a square wire bar shut down, a coiled spring across the middle, a tin bait pedal",
+   "colour": "grey pine, faded red brand print (invented)",
+   "wear": "rust on all wire, soaking into the wood under the spring; dark stain at the bait",
+   "damage": "one corner gnawed"
+  },
+  {
+   "name": "paper towel roll",
+   "class": "small",
+   "triangles": "50 to 160",
+   "texture": 512,
+   "size": "a part-used roll of paper towel, 280 long, 105 mm across, lying down",
+   "shape": "a round roll with its cardboard tube showing at both ends, one loose sheet trailing off in a soft curl",
+   "colour": "yellowed white with faint embossed pattern lines",
+   "wear": "a brown water stain wicked in from one end with one darker rim, the paper there wrinkled",
+   "damage": "the loose sheet torn at its perforation, the tube end crushed oval"
+  },
+  {
+   "name": "bait station",
+   "class": "small",
+   "triangles": "30 to 110",
+   "texture": 512,
+   "size": "a rat bait box, 240 by 150 by 90 mm",
+   "shape": "a low wedge-shaped tamper-proof box with a hinged lid, a round entry hole at each end showing dark inside, a sunken lock",
+   "colour": "dull black plastic gone grey",
+   "wear": "dried mud splashed round the foot, a faded paper warning label (invented words)",
+   "damage": "the lid's corner gnawed and cracked open"
+  },
+  {
+   "name": "clothesline",
+   "class": "medium",
+   "triangles": "120 to 380",
+   "texture": 512,
+   "size": "a wound hank of clothesline with four pegs still on it, 330 by 180 mm, 60 mm high",
+   "shape": "a figure-eight hank of cord bound round the middle, one end trailing in a long curve",
+   "colour": "dirty cream cotton cord",
+   "wear": "green-grey mildew on the lower side, rust marks at two pegs",
+   "damage": "the trailing end frayed"
+  },
+  {
+   "name": "laundry bag",
+   "class": "medium",
+   "triangles": "80 to 280",
+   "texture": 512,
+   "size": "a half-full drawstring laundry bag slumped on the ground, 420 across, 480 mm tall",
+   "shape": "a soft lumpy sack leaning over, its neck gathered by a cord into rounded pleats, folds running down from the neck",
+   "colour": "faded grey-blue canvas",
+   "wear": "dark damp foot rising unevenly, dust on the top folds",
+   "damage": "a tear in one side with a sock's toe of dull red cloth showing"
+  },
+  {
+   "name": "laundry cart",
+   "class": "large",
+   "triangles": "180 to 520",
+   "texture": 1024,
+   "size": "a wire laundry cart on castors, 620 long, 430 wide, 850 mm tall with its bar",
+   "shape": "a deep wire basket (cutout grid sides on a real rod frame) on four castors, a hanging bar above on two posts",
+   "colour": "dull chrome gone grey",
+   "wear": "brown rust on the lower rails and at every joint, lint caught in one bottom corner",
+   "damage": "one side dented inward, a post bent"
+  },
+  {
+   "name": "wash tub",
+   "class": "large",
+   "triangles": "80 to 260",
+   "texture": 1024,
+   "size": "a round galvanised wash tub, 600 across, 280 mm tall",
+   "shape": "slightly tapered round tub, rolled rim, two drop handles, two raised rings pressed in the side (painted)",
+   "colour": "dull mottled zinc grey",
+   "wear": "white crust and brown rust along the inside foot, a stain line at half height",
+   "damage": "rusted through along part of the foot seam, one handle gone, its ears left"
+  },
+  {
+   "name": "washboard",
+   "class": "medium",
+   "triangles": "50 to 180",
+   "texture": 512,
+   "size": "a washboard, 310 wide, 610 mm tall, 35 mm thick, lying propped on its own top rail",
+   "shape": "a wooden frame with two legs, a top soap shelf, a ribbed zinc panel (real ripples few, the rest in the normal map)",
+   "colour": "grey-brown pine, dull zinc",
+   "wear": "white bloom and rust at the panel's lower edge, faded printed name (invented) on the top rail",
+   "damage": "one leg split off short"
+  },
+  {
+   "name": "lint roller",
+   "class": "small",
+   "triangles": "50 to 160",
+   "texture": 512,
+   "size": "a sticky lint roller, 230 mm long, roll 50 mm across",
+   "shape": "a round roll on an ergonomic plastic handle",
+   "colour": "grubby white paper, faded blue handle",
+   "wear": "grey fluff and hairs matted over most of the roll, one clean band where a sheet was peeled",
+   "damage": "the outer sheet peeling off and torn"
+  },
+  {
+   "name": "lint screen",
+   "class": "small",
+   "triangles": "30 to 110",
+   "texture": 512,
+   "size": "a dryer lint screen, 420 by 130 mm, 20 mm thick, resting on its handle",
+   "shape": "a flat plastic frame with a fine mesh (cutout) and a pull handle at one end",
+   "colour": "yellowed white plastic, grey mesh",
+   "wear": "a felted grey-blue sheet of lint covering two thirds and curling up at its edge",
+   "damage": "the frame snapped on one side, the mesh sagging there"
+  },
+  {
+   "name": "scouring pad",
+   "class": "small",
+   "triangles": "30 to 130",
+   "texture": 512,
+   "size": "a steel wool pad, 85 by 65 by 30 mm",
+   "shape": "a rounded, flattened wad, smooth-shaded, wisps of wire (cutout) at the edges",
+   "colour": "dull grey steel, a faint trace of pink soap",
+   "wear": "half of it rusted to brown, crumbling",
+   "damage": "one end pulled out into a loose frayed tail"
+  },
+  {
+   "name": "squeegee",
+   "class": "medium",
+   "triangles": "50 to 160",
+   "texture": 512,
+   "size": "a window squeegee, 350 wide, 300 mm long, 45 mm thick",
+   "shape": "a T shape: a ribbed grip, a brass clamp, a long channel with a rubber blade",
+   "colour": "dull brass, black rubber",
+   "wear": "green tarnish in the channel's corners, chalky dried water marks",
+   "damage": "the rubber blade perished, hanging out of one end of the channel"
+  },
+  {
+   "name": "shop paper roll",
+   "class": "medium",
+   "triangles": "60 to 180",
+   "texture": 512,
+   "size": "a big workshop roll of blue paper, 270 across, 280 mm tall, standing on end",
+   "shape": "a thick squat roll, its core open on top, the outer layers loose and stepped, one flap hanging",
+   "colour": "faded dusty blue",
+   "wear": "black oily handprints and smears low on one side, the top ring browned with damp",
+   "damage": "the outer layers torn ragged down one side"
+  }
+ ]
+}

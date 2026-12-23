@@ -1,0 +1,10 @@
+A school fume hood, yellowed white enamel over rust: a cabinet with service taps, a stained black worktop with a broken corner and a dented air sill, a hollow sooty chamber with a swan-neck tap, a two-pane sash jammed crooked and half up with its left pane smashed, a rounded sloped hood and a knocked-in duct collar. The right cabinet door hangs from one hinge, and a "DO NOT USE" sign is peeling off the front.
+
+917 triangles, one 2048 texture, two materials (painted and glass), 1.61 wide × 2.30 tall × 1.05 deep. The hood is 0.86 deep; the extra depth is the hanging door swinging out. `sash` and `door` are their own meshes.
+
+- **Silhouette:** a tall pale box with a big dark-floored opening halfway up, a sloped shoulder above it and a round duct collar on top.
+- **Must show:** the sash across the opening, crooked; the jagged hole in its pane; the drooping cabinet door.
+- **Damage and variants:** given here: rust at seams, feet and screws, soot and acid stains, broken pane and worktop corner, hanging door, bent collar, pulled-out conduit. Variants to make: sash shut or dropped, both doors gone, a ducted one with a length of pipe still on, a scorched one after a fire.
+- **Hard parts:** making the smashed pane read, since what is behind it is nearly the same colour as the cloudy glass (the bright broken edge does most of the work); keeping rust to edges and seams over very large flat panels; showing the chamber, which the crooked half-open sash mostly screens.
+- **Triangles:** about 300 in the shell, cabinet, worktop, chamber and small boxes; 170 in the tap and conduit tubes; 130 in the duct collar; 90 in the four taps; 60 in the air sill; 35 in the gauge; 135 in the sash and hanging door. The big panels are flat and cheap, so the spend went on what breaks the outline or is seen at arm's length. There is room under 1,500.
+- **Change:** real dents in a side panel and the hood front; standing edges and a second shard layer on the broken pane; louvres and door panels pressed into the mesh; clumped rust with longer runs on the back and sides, where it still looks evenly freckled.

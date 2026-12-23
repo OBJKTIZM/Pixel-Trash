@@ -1,0 +1,8 @@
+A 500 ml Erlenmeyer flask, 105 across the base and 180 tall (103 front to back, from the 18 sides): 398 triangles and one 512 px texture. The wall is one see-through surface, lofted from the heel to the rolled lip, with a chip broken out of the rim, a crack running down the neck and a star crack low on the right. One broad tide stain sits above a lumpy brown crust: a dark ragged upper edge, an amber wash fading down from it and a few thin runs, with faint broken older marks higher up and mostly clear glass above. The invented "TARNLO 500 ml" print and marks sit on their own front-only sheet, so they never read backwards from behind.
+
+- Silhouette: a wide flat-footed cone drawing into a short straight neck with a fat rolled lip.
+- Must show: the amber crust and the strong tide line above it, the white graduations, the notch in the lip.
+- Damage and variants: chipped lip, neck crack, star crack, worn print. Variants: 100 to 1,000 ml sizes, a stoppered one, a round-bottomed or filtering flask (with its side arm), one with murky green liquid, one with the neck snapped off.
+- Hard parts: keeping it glass while it is filthy; making the tide marks read as dried stains and not wire hoops (one strong stain and a few broken faint ones, unevenly spaced); fitting a chip and print into 400 triangles. The cone is unrolled flat in the texture so the print and cracks aren't stretched.
+- Triangles: 324 in the wall (18 sides, 9 bands, mostly at the heel, shoulder and lip where the outline turns), 16 in the base, 52 in the crust, 6 in the print.
+- Change: more triangles round the chip so the break is more jagged than a notch; a crust with a softer, less faceted edge; a larger texture for the print and cracks.

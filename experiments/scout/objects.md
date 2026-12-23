@@ -1308,3 +1308,334 @@ All thirteen were built at once by fresh Sonnet sessions on high, each in 6 to 1
 ### Picked (2026-12-11)
 
 The owner: "Pick all, commit". All thirteen are in `picks.json`, the hubcap's pick being take 2. The car tire is picked too, but it has a spec, so the library's Wheels still shows the spec model there, as the plastic shopping bag does; the scout car tire shows under Scout. The browser's saved thumbnails for the twelve new picks are not made yet.
+
+## Twentieth batch: lab, with shape notes, the wear bar and answers for glass (sixteen, 2026-12-23 at the owner's ask)
+
+The library's Lab (`library/docs/objects.md`, Tools), all fourteen, plus two additions the owner agreed to, built in scout only: a graduated cylinder and a ring stand. None has a spec or an earlier model. The owner took the review's suggestions ("Take the suggestions"): the flask is an Erlenmeyer, the scale a triple beam balance, the oscilloscope an old one with a picture tube, the burner a Bunsen-type gas burner, the microscope a classic school one, and the glass tubing a short bent piece.
+
+Built as Wheels was: the whole sheet, a shape note per object, the standard answers and the wear bar. The prompt is unchanged. Half the set is clear glass, which no batch has had to age before, so glass gets answers of its own.
+
+The choices below are the session's, open to change at the owner's look.
+
+- **Where it was found.** A dead school's science room, its roof leaking for years. So the wear is damp, dust and residue more than sun.
+- **The specimen jar has its specimen,** a pale frog in murky fluid, as its own mesh named "specimen". The library's tag rules leave contents out, but an empty one is just a jar.
+- **The petri dish is a stack of three,** stuck together, since one alone is tiny and flat.
+- **The glass tubing is a bent delivery tube still in its rubber stopper,** which is what makes it read as lab glass and not a stick.
+- **The fume hood stands on its own cabinet,** so it is a whole thing. Its sliding glass is its own mesh named "sash". The centrifuge's lid is its own mesh named "lid", on its hinge line.
+- **A colour each.** The appliances all came out cream, so the sheet gives each object its own finish and each piece of glass its own residue.
+- **Order.** The seven without clear glass run first, with the beaker. The other glass waits until the beaker shows whether the glass answers work.
+
+Small objects are judged at 0.6 m, medium at 2 m, large at 3 m.
+
+### The sheet
+
+| Object | Class | Triangles | Texture | Build to | As found | Shape note |
+|---|---|---|---|---|---|---|
+| beaker | small | 100 to 400 | 512 | A 600 ml beaker, 90 across, 125 tall | Standing, a jagged bite broken out of the rim and a crack running down from it, a crust of dried blue crystals in the bottom and a blue tide line above, white volume marks half worn off | One straight-sided thin wall with a small round turn into a flat base; the rim flares out in a bead and pulls into one pouring spout |
+| flask | small | 100 to 400 | 512 | A 500 ml Erlenmeyer flask, 105 across the base, 180 tall, the neck 35 across | Standing, amber-brown residue dried in rings up the cone, a star crack low on one side, the lip chipped, white marks worn | One line from base to lip: a small round heel, a straight cone, a soft curve into a short straight neck, a rolled lip |
+| test tube | small | 60 to 200 | 512 | 18 across, 150 long, lying down along X | A perished black rubber stopper jammed in the mouth, rust-red residue dried along the low side and thick at the round end, a crack | A thin tube, its closed end half a ball, its mouth a small flared lip; the stopper a tapered plug, half in |
+| test tube rack | small | 200 to 600 | 512 | 246 long, 104 deep, 64 tall without its tubes; 5 by 12 square holes | Faded blue plastic, one corner snapped off, grimy; three tubes left in it, 18 across and 150 long: one whole and leaning, one with dried green crust, one snapped off jagged | Three open grids, one above another, held by solid end walls; the grids are cutouts, the end walls and the grids' edges are solid |
+| microscope | medium | 400 to 1,000 | 1024 | A 1960s school microscope, 150 wide, 210 deep, 340 tall | Black enamel chipped to rust at the foot, the brass tube gone brown and green, the eyepiece lens cracked, the stage clip bent, thick dust | A horseshoe foot rises into a curved arm, one casting shaped like a C; the tilted tube runs down its front to a turret of three lenses over a square stage, a round mirror under it, a big focus knob each side |
+| lab burner | small | 150 to 400 | 512 | A Bunsen-type gas burner, the foot 85 across, 150 tall, the tube 13 across | Brass tube scorched blue-brown at the top and green lower down, the iron foot rusted, a cracked stub of orange rubber hose, 80 long, still on its inlet | A heavy round foot swells up to a collar with an air hole, and the thin tube stands in it; the hose inlet comes out of the foot's side |
+| specimen jar | small | 250 to 600 | 512 | 95 across, 190 tall with its lid | A pale pickled frog in cloudy yellow fluid, a third of it dried away so its back stands out; a scum line on the glass, a stained handwritten label, a black screw lid with a white crust round it | A straight jar with a round shoulder and a short neck under a ridged lid; the frog one soft form, legs hanging, its toes just off the floor |
+| petri dish | small | 100 to 400 | 512 | Three dishes in a stack, each 95 across and 16 tall with its lid | The stack slumped sideways, the top lid slid half off; dried, shrunken amber jelly in each with rings of green, white and black mould, one lid cracked | Each a shallow flat dish under a slightly wider flat lid, straight thin sides; three of them a little off centre |
+| centrifuge | medium | 400 to 1,000 | 1024 | A benchtop one, 340 wide, 420 deep, 250 tall closed | Pale green hammered enamel, chipped and rusting at the base, the lid stuck open about 60 degrees with its window crazed yellow, a rusty rotor with one of six buckets gone | A squat rounded box with a sloped control face at the front and a round bowl sunk in the top; the rotor sits down in the bowl; the lid a shallow dome hinged at the back |
+| lab scale | medium | 400 to 1,000 | 1024 | A triple beam balance, 440 long, 160 deep, 170 tall, the pan 150 across | Grey-blue enamel chipped, the steel pan tarnished and dented, the beams rusting, one of the three sliding weights gone, the beam dropped to its stop | A low cast base, wide under the pan at the left (-X) and narrowing to a post at the right; three notched beams side by side run from the pan's pivot to a pointer at the post |
+| fume hood | large | 500 to 1,500 | 2048 | 1,500 wide, 850 deep, 2,300 tall on its cabinet | White enamel yellowed and rusting at every seam, the sash jammed crooked and half up with one pane smashed to a jagged hole, acid stains and soot inside, one cabinet door hanging | A tall steel box: a cabinet below, a worktop, an open chamber behind a sliding glass sash, a sloped hood above it with a duct collar on top; the chamber is really hollow |
+| oscilloscope | medium | 400 to 1,000 | 1024 | A 1970s bench one, 330 wide, 170 tall, 430 deep | Blue-grey case with a dented corner, the green screen cracked, two knobs gone leaving bare shafts, rust along the vents | A long box with a frame standing proud round the front face; a screen with a grid at the left, knobs in columns at the right, a carrying handle across the top |
+| lab stool | medium | 300 to 800 | 1024 | The seat 330 across, 680 tall, the feet 400 apart | A round wooden seat, split, carved and black with damp at the edge; tan paint flaking off rusty steel legs, the foot ring bent, one rubber foot gone so it leans | A thick round seat on four tube legs that splay out from under it, tied by a foot ring that passes round all four |
+| glass tubing | small | 80 to 250 | 512 | A delivery tube, 8 across, 260 long and 130 wide lying flat, in a rubber stopper 30 across | Lying flat, a cracked red-brown rubber stopper on one end, the other end snapped off jagged, brown residue dried inside the bends | One tube with two smooth right-angle bends, like a wide U with one long leg; the stopper a tapered plug the tube runs through |
+| graduated cylinder | small | 100 to 400 | 512 | 100 ml, the tube 30 across, the foot 65 across, 250 tall | Standing on a blue plastic foot gone chalky, fine blue marks up the side partly worn, a green algae film in the bottom third, the lip chipped at its spout | A tall narrow tube, a small flared lip with a spout, set in a wide six-sided foot that rises to a collar round it |
+| ring stand | medium | 300 to 800 | 1024 | The plate 150 wide and 230 deep, the rod 12 across and 600 tall, the ring 100 across | Grey paint gone to rust on the plate, the rod bent near the top and pitted, a rusty wire gauze with a scorched white centre stuck on the ring, a loose clamp slumped lower down | A heavy flat plate with the rod standing near its back edge; the ring reaches forward from a screw block on the rod; the clamp a second arm ending in two curved jaws |
+
+### How they fit
+
+The drink can is 66 mm across and 122 mm tall, for scale. They are found together on and under the benches of a dead school's science room, its roof leaking for years. They share a look: clear glass gone cloudy with dried residue, brass gone brown and green, enamel chipped to rust, everything under damp dust. No surface is clean, and no two are the same colour.
+
+- **What fits what.** The burner stands on the ring stand's plate, under the ring. The beaker or the flask stands on the ring's gauze. The test tube is the size of the rack's tubes. The tubing's stopper fits the flask's neck.
+- **Huge.** The fume hood, by far the largest.
+- **Tall.** The lab stool and the ring stand, 0.6 to 0.7 m.
+- **On the bench.** The microscope, the centrifuge, the lab scale and the oscilloscope, 0.3 to 0.45 m.
+- **Glassware.** The beaker, the flask, the specimen jar and the graduated cylinder, 0.12 to 0.25 m tall.
+- **Small.** The burner, the test tube, the tubing and the petri dishes.
+
+### Standard answers for this batch
+
+The Trash cans answers (age and wear in seven layers, each material ageing its own way, rust, damage in the mesh, the near-picture check, not a grey wash, cutouts), the Wheels answer on wear that changes the shape, and new ones:
+- **Clear glass is see-through.** It replaces "prefer opaque". One surface drawn from both sides, transparent, with depthWrite off, its see-through amount painted in the texture's alpha: low on the walls, higher at the lip, the heel, the base and the grime. The earlier jars were a flat aqua with white lines on their corners; glass is nearly colourless, and thick glass a dull grey-green.
+- **Glass ages its own way.** It doesn't rust, fade or dent. It clouds, takes dust on what faces up, dries residue in rings and crusts, and chips and cracks.
+- **Added after the beaker's first pass** (its glass read at once, but its lip looked like stone, its dust was round dots and its crystals stood up like ice): the lip is darker but still see-through and nearly clean, dust is soft haze, and residue is a low crust with no spikes.
+- **Broken glass is mesh.** A bite, a snapped end or a hole changes the outline, with a pale thick edge along the break.
+- **Round glass:** 16 to 20 sides, since the outline is all it has. The thin tubes 8 to 12.
+- **Marks on glass** are on the front only, with a plain back.
+- **Brass** goes brown, then green in the joints; bright only where hands rubbed it.
+
+### What the run showed (2026-12-23)
+
+All sixteen were built by fresh Sonnet sessions on high, from the briefs in `briefs/`: the seven without clear glass and the beaker first, then the other eight once the beaker had shown what the glass answers needed. First passes took 3 to 8 minutes and about 95,000 to 163,000 tokens each. All are inside their targets. The lineups are `lineup.mjs lab ...` and `lineup.mjs lab-bench ...` (`models/lineup-lab*.png`).
+
+| Object | Triangles | Size (mm) | What the builder chose |
+|---|---|---|---|
+| beaker | 397 | 99 x 125 x 90 | A bite out of the rim with a forked crack, a chalky blue crust, a blue tide line, worn white marks |
+| flask | 398 | 105 x 180 x 103 | A chipped lip, a star crack, a cracked brown crust under one ragged amber stain line |
+| test tube | 194 | 155 x 21 x 20 | A black stopper jammed in crooked, rust-red crust along the low side, a chipped lip |
+| test tube rack | 553 | 246 x 160 x 104 | Three blue grids as cutouts, a snapped corner, three tubes: leaning, green crust, broken |
+| microscope | 1,000 | 150 x 339 x 209 | One black casting for foot and arm, a leaning dented brass tube, three lenses, a mirror askew |
+| lab burner | 392 | 165 x 150 x 85 | A blue-grey iron foot, a brass tube scorched blue at the top and green low down, a split orange hose |
+| specimen jar | 592 | 102 x 191 x 95 | A frog in cloudy yellow fluid, its head dried out above the scum line, a handwritten label |
+| petri dish | 386 | 135 x 67 x 144 | Three stepped dishes, a different mould in each, the top lid slid back and broken |
+| centrifuge | 997 | 340 x 497 x 453 | Pale green enamel, a six-arm rusty rotor with a bucket gone, a crazed yellow window; the height is the open lid |
+| lab scale | 967 | 440 x 170 x 160 | Blue enamel, three notched beams dropped to the stop, two brass weights of three, a dented pan |
+| fume hood | 917 | 1,608 x 2,300 x 1,048 | Yellowed enamel, the sash crooked and one pane smashed, a stained worktop, a door hanging out; the extra depth is the door |
+| oscilloscope | 967 | 330 x 170 x 430 | Blue-grey case with a crushed corner, a cracked green screen, six knobs and two bare shafts |
+| lab stool | 792 | 431 x 692 x 405 | A split wooden seat black with damp, tan legs, the foot ring kicked in, one rubber foot gone |
+| glass tubing | 248 | 260 x 29 x 129 | A wide U with residue in its bends, a snapped tip, a cracked red-brown stopper |
+| graduated cylinder | 399 | 68 x 250 x 59 | A blue six-sided foot, a smooth blue scale, green algae, a bite out of the rim |
+| ring stand | 769 | 195 x 609 x 230 | A bent rod, a scorched gauze stuck on the ring, a clamp slumped to the plate |
+
+**Checked against the bar before the owner's look.** Four first passes went back, all of them clear glass:
+- **Beaker:** its lip read as speckled stone, its dust was round dots and its crystals stood up like ice. Lip made see-through and clean, dust made haze, crystals made a low crust.
+- **Flask:** evenly spaced thin tide rings read as wire hoops. Made one strong ragged stain line with a wash below it.
+- **Graduated cylinder:** the bite sat beside the spout, so the spout read as a loose shard, and the scale's hard cutout edges read as pixels. Bite moved, scale blended.
+- **Petri dish:** a wall for every dish and lid made about seven overlapping outlines, and the jelly read as a wooden bowl. Closed dishes given one wall each, the jelly flat and nearly filling them, the lid moved to the back.
+
+One small fix by the session: the fume hood's CORROSIVE sign had a flame on it.
+
+**What the run showed.**
+- **Clear glass works in this look.** Low see-through amounts painted in the texture's alpha, a darker lip and base, and a solid residue inside are what make it read. The residue does most of the work: it gives the glass a colour and shows its shape.
+- **The first glass model paid for the rest.** Holding eight objects until the beaker was seen caught the stone lip, the dots and the spikes once instead of up to nine times.
+- **Tide marks:** one strong stain line with a wash below it, not a stack of rings. Worth a standard answer for any vessel.
+- **Nested glass:** draw one wall where two sit together, or the outlines pile up.
+- **Print on glass** has to blend; a hard cutout reads as pixel art.
+- **Enamel, brass and iron were right first time.** None of the seven without clear glass went back.
+- **Moving parts:** "lid" on the centrifuge, "sash" and "door" on the fume hood, "specimen" in the jar.
+- **Still weak, for the owner's look:** four blues side by side (the rack, the balance, the oscilloscope, the cylinder's foot); the frog's boxy head and the crust that sits like a collar under the jar's lid; fine streaks on the petri jelly that lean toward wood grain; the beaker's crust, flat from above; the microscope's bent clip, hard to see. The leaning tube in the rack clips its bars slightly.
+
+### The owner's look, and a calmer test of three (2026-12-23)
+
+The owner: "i dont think i like them, something is off". Beside the bare oil drum and office chair the owner likes, the session's reading: the Lab models are too busy. Those two have one muted colour and quiet areas, with the wear gathered in a place or two. The Lab's wear is spread evenly, too big for hand-sized things, and the wrong kind (yard rust on indoor instruments); the colours are sweet, and nearly everything is bent or broken. The wear bar was written for drums and was carried over to small instruments unchanged.
+
+At the owner's go-ahead ("Yes, try three"), the beaker, the oscilloscope and the lab burner are built again as second takes, fresh, without seeing the first ones. Their briefs drop the sheet and the long standard answers for a short note: crisp shape, one muted colour, dust and tarnish instead of rust, one piece of damage, two thirds of every surface left quiet, no mark wider than 8 mm. The other thirteen wait for the owner's look at these.
+
+**What the test gave (2026-12-23).** Three calm second takes from the short brief, and one more: the calm oscilloscope read as still in use, so its builder kept the shape and aged only the surface, in a few places, as take 3.
+
+| Object | Triangles | Size (mm) | Reading before the owner's look |
+|---|---|---|---|
+| beaker take 2 | 361 | 101 x 125 x 94 | Reads as a real beaker; a little too clean |
+| oscilloscope take 2 | 976 | 339 x 174 x 434 | The best shape of the three; too clean, still in use |
+| oscilloscope take 3 | 976 | 339 x 174 x 434 | Take 2's shape in grey-green, rust along the foot, a dusty top, one stain. The nearest to the oil drum's balance; its stain is a bit drawn on and its paint lacks the drum's fine grain |
+| lab burner take 2 | 391 | 119 x 150 x 85 | A true round foot and a real droop in the hose; too plain, a little like plastic |
+
+The short brief fixed the shapes at once, and took too much of the age away. The picture for the owner is `models/lab-compare.png`.
+
+**The owner's answer (2026-12-23): "B, in between".** So the set's look is one muted main colour, crisp true shapes, heavy age gathered in a few places, and about half of every surface left plain (with a fine grain, so it doesn't read as plastic). Next, each by the builder who made its shape: oscilloscope take 4 (take 3 with a natural stain and grainy paint), beaker take 3 and lab burner take 3 (their second takes, aged to match). The other thirteen follow once the owner likes these three together.
+
+**The three aged to match (2026-12-23).** Oscilloscope take 4: 1,000 triangles (24 closed a thin gap behind the front frame), 339 x 174 x 434 mm. Beaker take 3: 361, 101 x 125 x 94 mm; its floor sits 4 mm up, the thickness of the glass, since lower it striped against the ground. Lab burner take 3: 399, 120 x 150 x 85 mm, with a second small texture for roughness and metalness. Beside the drum and the chair they now hold the same balance (`models/lab-new-three.png`). Small weak spots: the burner's foot narrows to 10 sides near the collar and shows it up close, and the beaker's volume marks show faintly backwards from behind.
+
+
+## The long run: batch after batch (from 2026-12-23, the owner's ask)
+
+The owner: "just keep going for the 5 hours once one batch is finished move on to the next". So batches run back to back without a stop for the owner's look, and nothing here is picked or committed until the owner has looked. Each batch's sheet is now a file, `batches/<name>.json`, and `tools/brief.mjs <name>` writes the briefs from it. `tools/contact.mjs` puts pictures on one sheet for the review.
+
+**What is new in the briefs.** They carry the Lab's answer from the start (crisp shapes, one muted colour, heavy age in a few named places, about half left plain), and the baseline experiment's rules as a short list (a triangle only for the outline, a visible fold, or to stop something looking wrong), with lower ceilings. The question: do models built lean from the start need no second, lean version?
+
+Sonnet on high builds, one fresh session an object; the session reviews every one by eye and sends weak ones back.
+
+### Twenty-first batch: Chemicals (fifteen; the paint can has a spec)
+
+3,327 triangles for all fifteen, about 1.75 million tokens, 3 to 6 minutes each. The lineup is `models/lineup-chemicals-hero.png`.
+
+| Object | Triangles | Size (mm) |
+|---|---|---|
+| solvent can | 200 | 165 x 265 x 100 |
+| motor oil bottle | 200 | 105 x 231 x 60 |
+| antifreeze jug | 288 | 190 x 305 x 120 |
+| bleach bottle | 300 | 165 x 300 x 115 |
+| pesticide sprayer | 592 | 270 x 479 x 208 |
+| caulk tube | 118 | 290 x 48 x 53 |
+| glue bottle | 158 | 65 x 165 x 40 |
+| grease tub | 172 | 105 x 100 x 105 |
+| sharps container | 240 | 200 x 260 x 130 |
+| oil drain pan | 236 | 432 x 135 x 440 |
+| absorbent pad | 101 | 449 x 37 x 380 |
+| body filler can | 176 | 108 x 135 x 109 |
+| brake fluid bottle | 158 | 68 x 175 x 66 |
+| grease cartridge | 118 | 235 x 53 x 60 |
+| washer fluid jug | 270 | 155 x 300 x 155 |
+
+Five went back once, all for paint, none for shape: caulk smears drawn with outlines, a sprayer foot speckled like stone, rust in separate spots on the filler can, a charred-looking run on the brake fluid bottle, a crack drawn as a squiggle on the antifreeze jug.
+
+### Twenty-second batch: Fragments (twelve) and Scrap metal (twelve)
+
+4,976 triangles for all twenty-four. The lineup is `models/lineup-scrap-hero.png`.
+
+| Object | Triangles | Size (mm) |
+|---|---|---|
+| glass shard | 40 | 140 x 10 x 60 |
+| ceramic shard | 60 | 147 x 29 x 102 |
+| plastic fragment | 88 | 120 x 55 x 90 |
+| wood splinter | 48 | 230 x 14 x 29 |
+| metal fragment | 68 | 120 x 41 x 86 |
+| mirror shard | 50 | 130 x 12 x 80 |
+| foam chunk | 188 | 170 x 85 x 130 |
+| rubber scrap | 108 | 285 x 55 x 96 |
+| cloth rag | 234 | 327 x 46 x 270 |
+| torn cardboard piece | 107 | 341 x 55 x 230 |
+| paper scrap | 26 | 117 x 22 x 83 |
+| cracked tile piece | 60 | 145 x 17 x 110 |
+| rebar | 140 | 1105 x 193 x 90 |
+| copper wire bundle | 514 | 341 x 73 x 271 |
+| scrap pipe | 192 | 621 x 77 x 90 |
+| cable spool | 480 | 588 x 438 x 649 |
+| metal shavings | 338 | 130 x 50 x 105 |
+| crushed metal cube | 310 | 500 x 399 x 435 |
+| sheet scrap | 74 | 520 x 98 x 346 |
+| cast iron piece | 177 | 212 x 46 x 150 |
+| aluminum ingot | 107 | 330 x 63 x 99 |
+| stripped wire tangle | 513 | 242 x 45 x 110 |
+| steel cable | 474 | 467 x 41 x 485 |
+| spring | 580 | 324 x 130 x 130 |
+
+Sixteen of the twenty-four went back at least once, more than in Chemicals, and mostly for shape:
+
+- **Coils and tangles need their triangles.** The spring, copper wire, steel cable, wire tangle, shavings and the cable on the spool all came back angular under ceilings of 200 to 380. Their outline is nothing but curve. At 340 to 580 they read at once. Low ceilings suit solid things, not wound ones.
+- **Soft things made of few corners look like stone.** The foam read as a rock, the rag as leather. More corners, smooth shading and a quiet texture fixed both. The rag's washed-out red also read as skin on soft folds; blue-grey did not.
+- **Name what a fragment came from.** The mirror shard read as a surfboard until its outline was a corner of a square mirror, two factory edges against two broken ones.
+- **Paint faults again:** pits as leopard spots, crystalline iron as granite, mud as gold veins.
+
+### Twenty-third batch: Mail (thirteen)
+
+546 triangles for all thirteen, 3 to 5 minutes each. The lineup is `models/lineup-mail-hero.png`.
+
+| Object | Triangles | Size (mm) |
+|---|---|---|
+| letter | 52 | 232 x 16 x 140 |
+| postcard | 22 | 148 x 12 x 105 |
+| bill | 30 | 215 x 44 x 245 |
+| receipt | 60 | 154 x 31 x 80 |
+| lottery ticket | 36 | 102 x 12 x 152 |
+| event ticket | 30 | 125 x 8 x 62 |
+| flyer | 64 | 210 x 35 x 280 |
+| coupon sheet | 58 | 255 x 35 x 210 |
+| business card | 22 | 89 x 8 x 51 |
+| parking ticket | 34 | 200 x 17 x 100 |
+| greeting card | 26 | 127 x 178 x 124 |
+| shipping label | 28 | 152 x 27 x 104 |
+| poster | 84 | 460 x 68 x 481 |
+
+None went back. Paper suits this method: one or two bent sheets, and the print does the work. Most used invented names that make the world feel lived in (Brimlow's Travelling Fair, Magpie Gold, Hollis Valley Water & Power).
+
+One thing to watch: most of them aged the same way, tan with browner edges. The next paper batch should name a different ageing for each.
+
+### Twenty-fourth batch: Piles & bales (ten)
+
+3,705 triangles for all ten. The lineup is `models/lineup-piles-hero.png`.
+
+| Object | Triangles | Size (mm) |
+|---|---|---|
+| filled clear bag | 417 | 557 x 654 x 559 |
+| cardboard bale | 372 | 1645 x 1083 x 1212 |
+| can bale | 347 | 862 x 576 x 652 |
+| plastic bale | 450 | 1317 x 922 x 1098 |
+| clothing heap | 718 | 1075 x 360 x 1061 |
+| paper stack | 196 | 361 x 247 x 283 |
+| bundled branches | 500 | 1264 x 317 x 381 |
+| leaf bag | 210 | 450 x 806 x 339 |
+| firewood bundle | 283 | 569 x 294 x 356 |
+| oil dry pile | 212 | 587 x 95 x 480 |
+
+Seven of the ten went back. The bale, heap and stack shapes were right early; the faults were in how the many small things inside were drawn:
+
+- **A pile is a closed lump plus a few real pieces.** The skin is painted with the contents, and six to ten real pieces break the outline where the eye lands. That holds from 200 to 500 triangles.
+- **Contents must be pressed in, not placed on.** The can bale's print first read as square tiles, the plastic bale as mushrooms on cloth, the clear bag's trash as stickers in fog. Overlapping, squashed and shaded into each other, they read.
+- **Soft heaps cost the most.** The clothing heap was folded card at 430 triangles and cloth at 718.
+- **Paper edges are fine and level.** Wide wavy lines down the paper stack read as timber.
+
+### Twenty-fifth batch: Linens (eighteen)
+
+6,429 triangles for all eighteen. The lineup is `models/lineup-linens-hero.png`.
+
+| Object | Triangles | Size (mm) |
+|---|---|---|
+| blanket | 712 | 1158 x 262 x 866 |
+| quilt | 430 | 786 x 202 x 584 |
+| pillow | 256 | 657 x 137 x 446 |
+| bedsheet | 684 | 1553 x 147 x 910 |
+| towel | 536 | 582 x 111 x 439 |
+| curtain | 720 | 1233 x 170 x 620 |
+| area rug | 402 | 1653 x 223 x 838 |
+| doormat | 92 | 600 x 54 x 400 |
+| tablecloth | 450 | 900 x 160 x 700 |
+| oven mitt | 226 | 311 x 55 x 176 |
+| seat cushion | 257 | 450 x 78 x 453 |
+| sleeping mat | 340 | 550 x 189 x 198 |
+| shower curtain | 550 | 950 x 149 x 657 |
+| bath mat | 205 | 644 x 89 x 455 |
+| placemat | 37 | 482 x 28 x 312 |
+| pillowcase | 230 | 676 x 56 x 449 |
+| shower curtain ring | 198 | 58 x 9 x 49 |
+| standing mat | 104 | 760 x 46 x 480 |
+
+Four went back: the curtain (one fold read as something buried), the towel (stiff, with points), the shower curtain (purple mildew) and the curtain ring (thick enough to read as a horn). The rag's lessons went into every brief, and it shows:
+
+- **Cloth is one even grid pushed into shape, with smooth normals.** Separate flaps and pinched peaks read as card. Folds are long and rounded, lean over, and have a dark line under the lip.
+- **A pattern does half the work.** Stripes, checks, patchwork and the rug's medallion show which way the cloth turns, better than more triangles would.
+- **Mildew is grey-black specks crowding out from a damp edge.** As blobs, or with any purple, it reads as ink.
+- **Rolled things are cheap.** The rug and the sleeping mat needed 400 and 340, with the spiral mostly painted.
+
+### Twenty-sixth batch: Rubble (ten) and Burnt remains (eleven)
+
+5,427 triangles for all twenty-one. The lineup is `models/lineup-rubble-hero.png`.
+
+| Object | Triangles | Size (mm) |
+|---|---|---|
+| brick rubble | 289 | 983 x 378 x 767 |
+| plaster chunk | 146 | 282 x 31 x 176 |
+| asphalt chunk | 116 | 427 x 90 x 309 |
+| insulation clump | 316 | 398 x 135 x 366 |
+| mud clod | 177 | 215 x 70 x 158 |
+| gravel heap | 232 | 1100 x 408 x 982 |
+| dirt clod | 198 | 197 x 100 x 150 |
+| tangled debris | 533 | 993 x 440 x 739 |
+| rock pile | 329 | 1050 x 480 x 850 |
+| stone rubble | 301 | 780 x 340 x 600 |
+| charred timber | 190 | 1350 x 128 x 150 |
+| charred log | 166 | 621 x 163 x 167 |
+| ash heap | 256 | 713 x 151 x 626 |
+| cinders | 194 | 350 x 82 x 286 |
+| smoldering embers | 240 | 578 x 162 x 506 |
+| burn pile | 555 | 1307 x 617 x 1212 |
+| burnt debris pile | 477 | 1224 x 430 x 923 |
+| melted plastic lump | 318 | 323 x 115 x 266 |
+| fused glass blob | 140 | 194 x 70 x 133 |
+| slag lump | 136 | 220 x 120 x 170 |
+| charred paper scraps | 118 | 234 x 42 x 205 |
+
+Eight went back: the plaster, insulation, mud clod, dirt clod, tangled debris, ash heap, burn pile and melted plastic. Cut and broken things came right first time; soft ground and melted things did not:
+
+- **Loose stuff is not a boulder.** Ash, mud and matted twigs all came back as rock at first. The cure was the same each time: lower, wider, smooth normals, a foot that thins out unevenly, and paint made of the small pieces themselves.
+- **No modelled prints in soft ground.** A boot print read as a fossil, a tyre print as machined concrete. A shallow print in the normal map works.
+- **Melted plastic needs smooth runs.** Faceted, it read as folded cloth. A crisp piece of the crate still standing says what it was.
+- **Insulation is pale, dry fibre.** Deeper pink with dark splits read as meat.
+
+### Twenty-seventh batch, part one: Cleaning (eleven of twenty-nine)
+
+3,028 triangles for the eleven. The lineup is `models/lineup-cleaning-hero.png`.
+
+| Object | Triangles | Size (mm) |
+|---|---|---|
+| mop | 379 | 1322 x 60 x 332 |
+| broom | 200 | 1361 x 74 x 312 |
+| mop bucket | 554 | 697 x 698 x 530 |
+| dustpan | 81 | 235 x 70 x 331 |
+| scrub brush | 197 | 216 x 61 x 73 |
+| sponge | 108 | 107 x 35 x 69 |
+| plunger | 232 | 525 x 151 x 146 |
+| toilet brush | 294 | 148 x 400 x 128 |
+| laundry basket | 340 | 630 x 270 x 420 |
+| ironing board | 283 | 1265 x 501 x 742 |
+| drying rack | 360 | 763 x 965 x 383 |
+
+Only the scrub brush went back: lying on its side it showed the cut ends of its bristles and read as bread. Standing on its bristles, it read at once. Pose things so the side that names them faces us.
+
+The owner paused the run here on 2026-12-23. The other eighteen Cleaning briefs are written and not started: clothespin, feather duster, wet floor sign, fly swatter, flypaper strip, mousetrap, paper towel roll, bait station, clothesline, laundry bag, laundry cart, wash tub, washboard, lint roller, lint screen, scouring pad, squeegee, shop paper roll.
