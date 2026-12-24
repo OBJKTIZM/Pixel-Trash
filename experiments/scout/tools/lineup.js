@@ -45,7 +45,7 @@ async function load(objects) {
   // along X with a gap of 4 cm or a tenth of the tallest; later lines stand behind the first, for the three-quarter view.
   const boxes = items.map(({ model }) => {
     const holder = new THREE.Group().add(model);
-    const box = new THREE.Box3().setFromObject(holder), c = box.getCenter(new THREE.Vector3());
+    const box = new THREE.Box3().setFromObject(holder, true), c = box.getCenter(new THREE.Vector3());
     model.position.sub(new THREE.Vector3(c.x, box.min.y, c.z));
     holder.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
     return { holder, size: box.getSize(new THREE.Vector3()) };

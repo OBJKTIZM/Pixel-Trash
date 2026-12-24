@@ -34,12 +34,9 @@ const camera = new THREE.PerspectiveCamera(30, 1, 0.005, 200);
 
 let current = null, info = null;
 
-// A model's box in its first shape: a mesh's own box would reach out to its second shapes, so those are measured point by point.
-function boxOf(o) {
-  let shaped = false;
-  o.traverse((m) => { if (m.isMesh && m.geometry.morphAttributes.position?.length) shaped = true; });
-  return new THREE.Box3().setFromObject(o, shaped);
-}
+// A model's box, measured point by point: a tilted part's own box reaches past its corners, which left models floating
+// and their sizes too big (found on the washboard, 2026-12-23), and a mesh's own box reaches out to its second shapes.
+const boxOf = (o) => new THREE.Box3().setFromObject(o, true);
 
 async function make(level, name) {
   const src = sources[name];

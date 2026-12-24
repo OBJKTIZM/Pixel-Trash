@@ -1638,4 +1638,40 @@ Eight went back: the plaster, insulation, mud clod, dirt clod, tangled debris, a
 
 Only the scrub brush went back: lying on its side it showed the cut ends of its bristles and read as bread. Standing on its bristles, it read at once. Pose things so the side that names them faces us.
 
-The owner paused the run here on 2026-12-23. The other eighteen Cleaning briefs are written and not started: clothespin, feather duster, wet floor sign, fly swatter, flypaper strip, mousetrap, paper towel roll, bait station, clothesline, laundry bag, laundry cart, wash tub, washboard, lint roller, lint screen, scouring pad, squeegee, shop paper roll.
+The owner paused the run here on 2026-12-23, and had it finished later the same day.
+
+### Twenty-seventh batch, part two: Cleaning (the other eighteen)
+
+3,427 triangles for the eighteen. The lineup, with all twenty-nine, is `models/lineup-cleaning-hero.png`.
+
+| Object | Triangles | Size (mm) |
+|---|---|---|
+| clothespin | 116 | 73 x 11 x 14 |
+| feather duster | 257 | 491 x 142 x 173 |
+| wet floor sign | 138 | 300 x 620 x 330 |
+| fly swatter | 97 | 110 x 74 x 442 |
+| flypaper strip | 108 | 428 x 36 x 59 |
+| mousetrap | 154 | 100 x 14 x 47 |
+| paper towel roll | 156 | 295 x 104 x 275 |
+| bait station | 105 | 240 x 90 x 150 |
+| clothesline | 379 | 344 x 58 x 181 |
+| laundry bag | 280 | 457 x 492 x 426 |
+| laundry cart | 519 | 637 x 851 x 431 |
+| wash tub | 258 | 600 x 280 x 600 |
+| washboard | 142 | 310 x 43 x 611 |
+| lint roller | 160 | 230 x 49 x 98 |
+| lint screen | 109 | 130 x 22 x 420 |
+| scouring pad | 130 | 99 x 26 x 64 |
+| squeegee | 159 | 378 x 44 x 301 |
+| shop paper roll | 160 | 261 x 280 x 297 |
+
+Six went back: the paper towel roll, bait station, laundry bag, lint screen, scouring pad and shop paper roll. Hard, plain-shaped things came right first time; paper, lint and wire wool did not:
+
+- **Damp on paper is a thin tea colour.** In brown with a strong grain it read as wood on one roll and as rust on the other. A little darker than the paper, one thin broken rim, and the emboss still showing through.
+- **A paper roll is named by its end.** Fine uneven rings across the top say paper; a smooth top with a step says drum.
+- **A torn edge is thin.** A groove with zigzag sides reads as bent metal, and even teeth round a black hole as a cartoon. Uneven scoops, a pale rim, and an inside that is dim, not black.
+- **Fibre combed one way is fur.** The first steel wool pad, humped with a tail, read as a dead animal. Wound bands and a tangle of fine crossing wires fixed it. It is still the weakest of the set.
+- **Something poking out of a tear hangs limp.** A sock's toe read as a stiff peg; a flat fold of cloth works.
+
+**The stage measured tilted parts loosely** (found on the washboard, fixed 2026-12-23). `stage.js` and `lineup.js` used each part's own box, so a tilted model floated and its size came out too big. Both now measure point by point. The street litter bin, the waste oil tank and the wheeled trash bin were shot before the fix: they float 4, 2 and 24 mm in their pictures and their sizes here are a little large. The models themselves are right.
+
