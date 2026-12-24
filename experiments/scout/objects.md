@@ -1675,3 +1675,63 @@ Six went back: the paper towel roll, bait station, laundry bag, lint screen, sco
 
 **The stage measured tilted parts loosely** (found on the washboard, fixed 2026-12-23). `stage.js` and `lineup.js` used each part's own box, so a tilted model floated and its size came out too big. Both now measure point by point. The street litter bin, the waste oil tank and the wheeled trash bin were shot before the fix: they float 4, 2 and 24 mm in their pictures and their sizes here are a little large. The models themselves are right.
 
+### Twenty-eighth batch: Kitchenware (forty)
+
+11,063 triangles for the forty. The lineup is `models/lineup-kitchenware-hero.png`. The sheets are `batches/kitchen-one.json` (counter and stove) and `batches/kitchen-two.json` (drawers and shelves).
+
+| Object | Triangles | Size (mm) |
+|---|---|---|
+| cooking pot | 464 | 331 x 193 x 251 |
+| baking sheet | 119 | 440 x 55 x 320 |
+| teapot | 560 | 236 x 149 x 153 |
+| colander | 326 | 308 x 132 x 276 |
+| bread box | 158 | 440 x 200 x 270 |
+| cookie jar | 480 | 190 x 257 x 190 |
+| dish rack | 486 | 430 x 142 x 320 |
+| ice cube tray | 260 | 280 x 53 x 115 |
+| kitchen canister | 300 | 132 x 190 x 132 |
+| measuring cup | 277 | 154 x 120 x 108 |
+| pressure cooker | 458 | 423 x 210 x 242 |
+| stovetop kettle | 415 | 282 x 231 x 210 |
+| water filter pitcher | 377 | 251 x 265 x 115 |
+| cake pan | 195 | 244 x 68 x 266 |
+| casserole dish | 472 | 310 x 140 x 210 |
+| food storage container | 240 | 200 x 83 x 139 |
+| grater | 126 | 114 x 230 x 87 |
+| knife block | 252 | 100 x 331 x 223 |
+| spice rack | 456 | 337 x 280 x 72 |
+| butter dish | 200 | 190 x 80 x 110 |
+| bowl | 340 | 227 x 110 x 230 |
+| drinking glass | 230 | 75 x 130 x 74 |
+| wine glass | 394 | 80 x 205 x 79 |
+| table fork | 220 | 195 x 22 x 28 |
+| spoon | 176 | 199 x 23 x 47 |
+| table knife | 130 | 235 x 11 x 22 |
+| kitchen knife | 146 | 320 x 22 x 49 |
+| ladle | 288 | 295 x 69 x 90 |
+| cooking spoon | 172 | 310 x 22 x 62 |
+| spatula | 148 | 330 x 43 x 79 |
+| whisk | 380 | 290 x 70 x 92 |
+| tongs | 200 | 286 x 30 x 104 |
+| vegetable peeler | 190 | 175 x 17 x 30 |
+| bottle opener | 160 | 124 x 10 x 42 |
+| salt shaker | 232 | 44 x 95 x 44 |
+| cutting board | 108 | 400 x 24 x 240 |
+| rolling pin | 175 | 426 x 57 x 57 |
+| paper towel holder | 332 | 153 x 330 x 155 |
+| napkin holder | 151 | 150 x 105 x 74 |
+| coffee filter | 270 | 161 x 59 x 169 |
+
+Ten went back: the teapot, cookie jar, dish rack, kitchen canister, casserole dish, food storage container, table fork, ladle, paper towel holder, and the cooking pot twice. Clear glass and hand tools mostly came right first time; pottery and stains did not:
+
+- **Round pottery needs 16 to 20 sides.** With 12 a teapot or a bowl shows its corners, so the ceilings went up for the round pieces.
+- **Crackle in a glaze is hairlines.** Drawn any bigger it reads as giraffe skin or dried mud. One pixel wide, faint, in a patch or two.
+- **A stain is not the contents.** Painted solid, the food box's sauce stain read as soil. A thin tint up to a ragged line, with the plastic still showing.
+- **Burnt film on aluminium is brown to black, never orange at its edge.** Orange reads as rust, and aluminium doesn't rust.
+- **Flat marks have no light and dark edge.** The towel holder's damp rings came back looking carved.
+- **A tired bend is spread out.** The ladle's handle folded at one corner like a ruler; 20 degrees over four rings fixed it. Dents are the same: smooth hollows, not folds.
+- **Small steel must be lighter than the ground.** The first fork was mid grey under heavy brown, and read as a twig.
+- **Know the one part that names it.** A wire basket became a dish rack with its row of plate loops.
+- **Clear glass worked first time** with the Lab's notes on glass in the sheet.
+
+Scraps' coffee grounds is also a used filter: a mouldy cone heaped with grounds. This one is an open basket with a dry cake in the bottom, so both can stay.

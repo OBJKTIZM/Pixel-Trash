@@ -1,0 +1,233 @@
+{
+ "set": "kitchen tools and tableware from the drawers and shelves of an empty house",
+ "notes": [
+  "Each metal ages its own way. Aluminium goes dull grey with a chalky white bloom and never rusts. Stainless steel stays grey and dulls, with brown tea-coloured stains at seams. Tinplate and plain steel rust brown. Enamel stays glossy and chips at rims and corners to dark, rusty steel. Burnt-on grease is a dark brown-black film with a soft edge.",
+  "Food residue is a dry stain or a thin crust, dull and brown, never wet, never a bright colour, never lumps.",
+  "Hollow things are really hollow: model the inside, with the rim's thickness showing where it is over 2 mm. Handles meet the body properly, with their fixings painted in.",
+  "Clear glass and clear plastic are see-through: one surface drawn from both sides, transparent, depthWrite off, with the see-through amount painted in the texture's alpha: low on the walls, higher at the lip, the base and the grime. Nearly colourless, a dull grey-green where thick. It clouds, gathers soft dust haze and holds one ragged stain line with a faint wash below it, never a stack of rings or round dots. The lip stays see-through. A chip or bite is cut in the mesh with a pale thick edge. Where two walls would sit together, draw one. Opaque parts are a separate mesh with a solid material.",
+  "Flat cutlery and tools are thin but real: about 2 to 3 mm of thickness that shows at the edge. Their side outline curves smoothly, with enough rings that no bend looks like a corner.",
+  "Round pottery and glass show their corners at once: 18 to 20 sides on the widest rings, smooth normals, soft curves in the outline. Glazed pottery is an even, glossy colour, never streaked like wood. Crackle in a glaze is hairlines 1 px wide, only just darker than the glaze, barely visible from the judging distance."
+ ],
+ "objects": [
+  {
+   "name": "bowl",
+   "class": "small",
+   "triangles": "120 to 340",
+   "texture": 512,
+   "size": "a mixing bowl, 230 across, 110 tall",
+   "shape": "a plain deep round bowl with a thick rolled rim and a small ring foot",
+   "colour": "off-white glazed earthenware with two thin dull-blue bands",
+   "wear": "a dried brown stain pooled inside at the bottom, grey scuffs round the foot, brown crackle at the rim",
+   "damage": "a wedge-shaped piece out of the rim, a hairline crack from its point"
+  },
+  {
+   "name": "drinking glass",
+   "class": "small",
+   "triangles": "100 to 280",
+   "texture": 512,
+   "size": "a straight-sided tumbler, 75 across, 130 tall",
+   "shape": "a slightly tapered glass with a thick heavy base, 16 sides",
+   "colour": "clear glass, cloudy",
+   "wear": "one ragged brown stain line low down with a faint wash below, dust haze on the inside",
+   "damage": "a deep bite out of the rim"
+  },
+  {
+   "name": "wine glass",
+   "class": "small",
+   "triangles": "160 to 400",
+   "texture": 512,
+   "size": "a wine glass, 80 across, 205 tall",
+   "shape": "a tulip bowl drawn in at the lip, a thin straight stem, a flat round foot with a slight cone",
+   "colour": "clear glass, cloudy, a dark dried red-brown stain in the bottom of the bowl",
+   "wear": "dust haze inside the bowl, a smear on one side",
+   "damage": "a third of the bowl's rim broken away in one long curve"
+  },
+  {
+   "name": "table fork",
+   "class": "small",
+   "triangles": "60 to 180",
+   "texture": 512,
+   "size": "a dinner fork, 195 long, 25 wide, about 22 high as it rests",
+   "shape": "four tapered tines curving down and up again, a narrow neck swelling into a flat handle with a plain rounded end; resting on its tips and handle end",
+   "colour": "dull stainless grey",
+   "wear": "tea-brown stain between the tines and along one side of the handle",
+   "damage": "one tine bent up and out"
+  },
+  {
+   "name": "spoon",
+   "class": "small",
+   "triangles": "60 to 180",
+   "texture": 512,
+   "size": "a table spoon, 200 long, 42 wide, about 24 high as it rests",
+   "shape": "a true egg-shaped, really hollowed bowl, a narrow neck rising into a flat handle that widens to a plain rounded end",
+   "colour": "tarnished silver plate: warm dark grey, yellowish-brown at the edges, brighter where it was rubbed",
+   "wear": "black tarnish in the bowl and round a simple line border on the handle, plate worn to brass at the bowl's tip",
+   "damage": "the neck bent a little sideways"
+  },
+  {
+   "name": "table knife",
+   "class": "small",
+   "triangles": "40 to 130",
+   "texture": 512,
+   "size": "a dinner knife lying flat, 235 long, 21 wide, 9 thick at the handle",
+   "shape": "a long blade with a rounded tip and one straight edge, a short collar, a thick rounded handle",
+   "colour": "dull steel blade, yellowed ivory-coloured plastic handle",
+   "wear": "rust freckled into one ragged band at the collar, brown water stain on the blade",
+   "damage": "the handle cracked along its length with a sliver missing at the end"
+  },
+  {
+   "name": "kitchen knife",
+   "class": "small",
+   "triangles": "50 to 160",
+   "texture": 512,
+   "size": "a cook's knife lying on its side, 320 long, blade 48 deep, handle 18 thick",
+   "shape": "a broad triangular blade with a slightly curved edge and a straight spine, a thick wooden handle with three rivets shaped to the hand",
+   "colour": "dark grey carbon steel, bare grey-brown wood",
+   "wear": "brown rust over the blade's front third thinning toward the handle, black staining at the handle's joint",
+   "damage": "the tip snapped off square, two nicks in the edge"
+  },
+  {
+   "name": "ladle",
+   "class": "small",
+   "triangles": "100 to 260",
+   "texture": 512,
+   "size": "a soup ladle, 300 long, bowl 90 across, lying as it falls",
+   "shape": "a really hollow half-round bowl, a long flat handle rising from its rim and ending in a hook",
+   "colour": "white enamel with a dull black handle edge",
+   "wear": "chips to rust at the bowl's lip and at the hook, a grey scale stain in the bowl",
+   "damage": "the handle bent halfway along"
+  },
+  {
+   "name": "cooking spoon",
+   "class": "small",
+   "triangles": "60 to 180",
+   "texture": 512,
+   "size": "a wooden cooking spoon, 310 long, 62 wide, 22 high",
+   "shape": "a shallow oval bowl, really hollowed, running smoothly into a round straight handle",
+   "colour": "dry grey-brown wood",
+   "wear": "the bowl stained dark brown at its tip, scorched black along one edge",
+   "damage": "a split from the bowl's edge toward the neck"
+  },
+  {
+   "name": "spatula",
+   "class": "small",
+   "triangles": "50 to 150",
+   "texture": 512,
+   "size": "a turner spatula, 330 long, blade 80 by 100 mm, resting on its blade edge and handle end",
+   "shape": "a thin flat slotted blade (slots cut out), a cranked steel neck, a round-ended handle",
+   "colour": "dull steel, faded dark-red plastic handle",
+   "wear": "burnt brown grease on the blade, rust at the neck",
+   "damage": "the handle's end melted and drooped, one blade corner bent up"
+  },
+  {
+   "name": "whisk",
+   "class": "small",
+   "triangles": "160 to 380",
+   "texture": 512,
+   "size": "a balloon whisk lying on its side, 290 long, the balloon 70 across",
+   "shape": "seven or eight long wire loops bulging into one full pear shape and gathering cleanly into a round handle; each wire a 3-sided tube with smooth curves",
+   "colour": "dull grey wire, dark brown wooden handle",
+   "wear": "rust where the wires enter the handle, dried batter clinging at the tip",
+   "damage": "two loops bent out of shape, one snapped free at the handle"
+  },
+  {
+   "name": "tongs",
+   "class": "small",
+   "triangles": "70 to 200",
+   "texture": 512,
+   "size": "kitchen tongs lying flat, 285 long, open 95 at the tips, 30 high",
+   "shape": "two long channel-shaped steel arms joined by a spring bend at one end, scalloped tips at the other",
+   "colour": "dull stainless grey",
+   "wear": "brown baked grease at the tips, tea-coloured stains at the joint",
+   "damage": "one arm twisted, so the tips no longer meet"
+  },
+  {
+   "name": "vegetable peeler",
+   "class": "small",
+   "triangles": "70 to 190",
+   "texture": 512,
+   "size": "a swivel vegetable peeler, 175 long, 28 wide, 17 high",
+   "shape": "a round steel loop handle narrowing to a fork that holds a slotted, slightly curved swivel blade",
+   "colour": "dull steel with a faded pale-green plastic sleeve on the handle",
+   "wear": "rust on the blade and at both pivots",
+   "damage": "the sleeve split and peeling away at its end"
+  },
+  {
+   "name": "bottle opener",
+   "class": "tiny",
+   "triangles": "50 to 160",
+   "texture": 256,
+   "size": "a flat steel bottle opener, 125 long, 42 wide, 9 thick",
+   "shape": "a flat bar with a rounded loop head, really open, with its catch tooth, and a wood-sided handle with a hole at the end",
+   "colour": "dull steel, greasy dark wood sides",
+   "wear": "rust round the loop's inner edge, bright wear on the tooth",
+   "damage": "one wood side gone, showing the bare bar and two rivet holes"
+  },
+  {
+   "name": "salt shaker",
+   "class": "tiny",
+   "triangles": "90 to 240",
+   "texture": 512,
+   "size": "a diner salt shaker, 45 across, 95 tall",
+   "shape": "a faceted tapering glass body with eight flat sides, a domed metal screw cap with holes painted",
+   "colour": "cloudy clear glass with a hard greyish cake of old salt in the bottom third, dull metal cap",
+   "wear": "white salt crust and brown-green corrosion at the cap's edge",
+   "damage": "the cap dented in on one side, a chip at the foot"
+  },
+  {
+   "name": "cutting board",
+   "class": "medium",
+   "triangles": "20 to 110",
+   "texture": 1024,
+   "size": "a wooden cutting board lying flat, 400 long with its handle, 240 wide, 22 thick",
+   "shape": "a thick board with rounded corners, a short handle with a hole through it, slightly cupped",
+   "colour": "pale grey-tan wood, long straight grain",
+   "wear": "a wide band of fine crossed knife marks in the middle, a black damp stain at one end",
+   "damage": "a split along the grain from the end, slightly open"
+  },
+  {
+   "name": "rolling pin",
+   "class": "small",
+   "triangles": "60 to 180",
+   "texture": 512,
+   "size": "a rolling pin, 430 long, 58 across",
+   "shape": "a straight round barrel with a slim turned handle at each end on a thin axle",
+   "colour": "dry pale wood, handles with faded dull-blue paint",
+   "wear": "dark hand grease on the handles' paint, a grey water stain along the underside",
+   "damage": "one handle gone, leaving the bare steel axle; a long drying crack in the barrel"
+  },
+  {
+   "name": "paper towel holder",
+   "class": "small",
+   "triangles": "90 to 280",
+   "texture": 512,
+   "size": "a standing paper towel holder, base 155 across, 330 tall",
+   "shape": "a heavy round base, a thin upright post with a ball finial, a side arm; the last cardboard core with one torn scrap of towel still on the post",
+   "colour": "dark-stained wood, grey-brown card core, off-white paper",
+   "wear": "rings of damp on the base, tea-coloured damp at the foot of the core",
+   "damage": "the ball finial split, the post leaning a little"
+  },
+  {
+   "name": "napkin holder",
+   "class": "small",
+   "triangles": "60 to 200",
+   "texture": 512,
+   "size": "an upright napkin holder, 150 wide, 70 deep, 105 tall",
+   "shape": "two arched upright sheet-metal sides with a simple cutout of a rooster, joined by a flat base, a thin slumped stack of old napkins between them",
+   "colour": "faded black paint on steel, yellowed napkins",
+   "wear": "rust along the base and through the paint on the arch tops, napkins browned at the top edge",
+   "damage": "one side bent outward"
+  },
+  {
+   "name": "coffee filter",
+   "class": "small",
+   "triangles": "100 to 300",
+   "texture": 512,
+   "size": "one used paper coffee filter lying open, 165 across at its frill, 60 tall",
+   "shape": "a round flat bottom, the pleated wall flopping outward in uneven soft waves, a low dry cake of old grounds in the bottom",
+   "colour": "off-white paper, dark brown grounds",
+   "wear": "one ragged coffee-brown stain climbing the pleats, paler toward the rim",
+   "damage": "a tear down one side with the edge folded over"
+  }
+ ]
+}

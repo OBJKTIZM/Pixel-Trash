@@ -1,0 +1,231 @@
+{
+ "set": "kitchen things left in the cupboards and on the counters of an empty house",
+ "notes": [
+  "Each metal ages its own way. Aluminium goes dull grey with a chalky white bloom and never rusts. Stainless steel stays grey and dulls, with brown tea-coloured stains at seams. Tinplate and plain steel rust brown. Enamel stays glossy and chips at rims and corners to dark, rusty steel. Burnt-on grease is a dark brown-black film with a soft edge.",
+  "Food residue is a dry stain or a thin crust, dull and brown, never wet, never a bright colour, never lumps.",
+  "Hollow things are really hollow: model the inside, with the rim's thickness showing where it is over 2 mm. Handles meet the body properly, with their fixings painted in.",
+  "Clear glass and clear plastic are see-through: one surface drawn from both sides, transparent, depthWrite off, with the see-through amount painted in the texture's alpha: low on the walls, higher at the lip, the base and the grime. Nearly colourless, a dull grey-green where thick. It clouds, gathers soft dust haze and holds one ragged stain line with a faint wash below it, never a stack of rings or round dots. The lip stays see-through. A chip or bite is cut in the mesh with a pale thick edge. Where two walls would sit together, draw one. Opaque parts are a separate mesh with a solid material."
+ ],
+ "objects": [
+  {
+   "name": "cooking pot",
+   "class": "medium",
+   "triangles": "120 to 360",
+   "texture": 1024,
+   "size": "a two-handled stockpot with its lid, body 240 across and 150 tall, 330 wide over the handles, 185 tall with the lid",
+   "shape": "a straight-sided round pot with a small rolled rim, two loop handles riveted near the top, a shallow domed lid with a round knob sitting askew",
+   "colour": "dull grey aluminium, black plastic knob",
+   "wear": "burnt-on black-brown film round the foot and up one side, white chalk line inside",
+   "damage": "the rim dented in at one side so the lid no longer seats"
+  },
+  {
+   "name": "baking sheet",
+   "class": "medium",
+   "triangles": "30 to 120",
+   "texture": 1024,
+   "size": "a rimmed baking sheet, 440 by 320 mm, 24 mm deep",
+   "shape": "a flat oblong tray with rounded corners, low sloped sides and a rolled rim, slightly twisted so one corner lifts",
+   "colour": "dark grey-brown steel",
+   "wear": "baked-on brown grease thick in the corners, a paler patch in the middle, rust along one rim",
+   "damage": "one long side buckled inward"
+  },
+  {
+   "name": "teapot",
+   "class": "small",
+   "triangles": "150 to 400",
+   "texture": 512,
+   "size": "a round stoneware teapot, 230 mm from spout to handle, 150 tall with its lid",
+   "shape": "a squat, full round body, a curved tapering spout, a loop handle opposite, a small domed lid with a knob, all flowing from the body",
+   "colour": "dark brown glaze, bare tan clay at the foot",
+   "wear": "tea stain down the spout and under it, dust dulling the shoulder",
+   "damage": "the spout's tip broken off showing pale clay, a chip in the lid"
+  },
+  {
+   "name": "colander",
+   "class": "medium",
+   "triangles": "120 to 340",
+   "texture": 1024,
+   "size": "a footed colander, 270 across, 130 tall, 340 wide over the handles",
+   "shape": "a deep round bowl on a narrow ring foot, two wire loop handles, its holes in a star pattern as cutouts",
+   "colour": "chipped cream enamel with a dull green rim",
+   "wear": "rust in the chips and weeping from the lowest holes, limescale inside at the bottom",
+   "damage": "one handle torn off, leaving its two weld marks and a small tear in the rim"
+  },
+  {
+   "name": "bread box",
+   "class": "medium",
+   "triangles": "80 to 280",
+   "texture": 1024,
+   "size": "a roll-top bread box, 420 wide, 270 deep, 200 tall",
+   "shape": "a box with a quarter-round front, the roll-top lid half open and stuck, the inside visible, a small handle strip",
+   "colour": "faded dull cream paint on tin, a word BREAD in plain worn letters",
+   "wear": "rust along the bottom seam and the back edge, paint rubbed off round the handle",
+   "damage": "one end panel dented and sprung from its seam"
+  },
+  {
+   "name": "cookie jar",
+   "class": "small",
+   "triangles": "140 to 380",
+   "texture": 512,
+   "size": "a ceramic cookie jar, 190 across, 250 tall with its lid",
+   "shape": "a plump barrel-shaped jar with a wide neck and a domed lid with a thick ball knob, a plain raised band round the belly",
+   "colour": "faded mustard-yellow glaze, unglazed off-white foot",
+   "wear": "fine brown crackle in the glaze at the shoulder, dark grime in the lid's joint",
+   "damage": "a palm-sized piece out of the rim, a hairline crack running down from it; the lid sits on crooked"
+  },
+  {
+   "name": "dish rack",
+   "class": "medium",
+   "triangles": "120 to 380",
+   "texture": 1024,
+   "size": "a wire dish rack, 430 long, 320 deep, 130 tall",
+   "shape": "an open basket of thick wire with a row of upright plate loops down the middle and four short feet, all square and regular",
+   "colour": "off-white plastic coating, dull rusty wire where it is bare",
+   "wear": "coating split and lifted at the bends with rust there, brown scale along the bottom wires",
+   "damage": "three plate loops bent flat, one foot gone so it sits tilted"
+  },
+  {
+   "name": "ice cube tray",
+   "class": "small",
+   "triangles": "60 to 260",
+   "texture": 512,
+   "size": "an ice cube tray, 280 long, 115 wide, 38 mm deep",
+   "shape": "two rows of seven tapered square cups joined under one flat rim, a tab at each end, warped so one end lifts",
+   "colour": "faded pale blue plastic, chalky on top",
+   "wear": "brown mineral crust in four of the cups, yellowing along one side",
+   "damage": "one end cup broken out, with a crack running in from the edge"
+  },
+  {
+   "name": "kitchen canister",
+   "class": "small",
+   "triangles": "70 to 220",
+   "texture": 512,
+   "size": "a round tin canister, 130 across, 190 tall with its lid",
+   "shape": "a straight cylinder with a rolled foot and a push-on lid with a small knob; the lid beside no more than a little lifted, still on",
+   "colour": "dull red paint, a cream panel with the word FLOUR in simple letters",
+   "wear": "rust at the foot seam and under the lid's lip, the panel yellowed",
+   "damage": "a deep dent low on one side with the paint cracked off its ridge"
+  },
+  {
+   "name": "measuring cup",
+   "class": "small",
+   "triangles": "100 to 280",
+   "texture": 512,
+   "size": "a one-pint measuring jug, 110 across, 150 with the handle, 120 tall",
+   "shape": "a slightly tapered round jug with a pouring lip and a thick D handle",
+   "colour": "clear glass, faded brick-red measuring marks on the front only",
+   "wear": "white cloudy haze low down, one brown stain line a third up, half the marks worn off",
+   "damage": "a bite out of the rim beside the handle, with a hairline crack below it"
+  },
+  {
+   "name": "pressure cooker",
+   "class": "medium",
+   "triangles": "180 to 460",
+   "texture": 1024,
+   "size": "a stovetop pressure cooker, body 230 across, 210 tall, 420 long with its handle",
+   "shape": "a heavy straight-sided pot with a clamped domed lid, a long two-part handle, a short helper handle opposite, a valve weight on top",
+   "colour": "dull grey aluminium, brown-black plastic handles",
+   "wear": "dark burnt film on the lower third, white bloom round the valve and the lid's seam",
+   "damage": "the long handle's upper half snapped off short, the valve bent over"
+  },
+  {
+   "name": "stovetop kettle",
+   "class": "medium",
+   "triangles": "160 to 420",
+   "texture": 1024,
+   "size": "a whistling kettle, body 210 across, 230 tall with the handle",
+   "shape": "a low dome-shaped body with a flat base, a short straight spout with a flip cap, a tall arched handle over the top, a small lid",
+   "colour": "chipped dull dark-blue enamel, black handle",
+   "wear": "scorched brown-black round the base, limescale crust at the spout, rust in the chips",
+   "damage": "the body caved in at one shoulder, the spout's cap hanging open"
+  },
+  {
+   "name": "water filter pitcher",
+   "class": "medium",
+   "triangles": "140 to 380",
+   "texture": 1024,
+   "size": "a plastic water filter pitcher, 250 long with its handle, 110 wide, 265 tall",
+   "shape": "an oblong-oval jug with a wide spout, a big hollow handle, a separate white lid, a filter cylinder hanging in the upper half",
+   "colour": "cloudy clear plastic gone yellowish, a chalky white lid",
+   "wear": "a green-brown algae film in the lower third, a scale line at the old water level",
+   "damage": "the lid snapped across, half of it gone, the filter showing"
+  },
+  {
+   "name": "cake pan",
+   "class": "small",
+   "triangles": "60 to 200",
+   "texture": 512,
+   "size": "a round spring-side cake pan, 240 across, 68 tall",
+   "shape": "a straight-sided ring with a rolled rim and a buckle on its side, clipped round a flat ribbed base",
+   "colour": "dark grey non-stick coating over steel",
+   "wear": "the coating worn off in the middle of the base to brown-stained steel, rust round the base's groove",
+   "damage": "the buckle sprung open, the ring gaping a few millimetres and slightly oval"
+  },
+  {
+   "name": "casserole dish",
+   "class": "small",
+   "triangles": "120 to 320",
+   "texture": 512,
+   "size": "an oval casserole with its lid, 310 long over the lugs, 210 wide, 140 tall",
+   "shape": "a deep rounded oval dish with two small lug handles and a domed lid with a flat loop grip",
+   "colour": "off-white glazed stoneware with one plain faded dull-orange band",
+   "wear": "burnt brown splashes baked on round the rim and down one side, crackle in the glaze",
+   "damage": "the lid broken in two, one half lying down inside the dish"
+  },
+  {
+   "name": "food storage container",
+   "class": "small",
+   "triangles": "60 to 200",
+   "texture": 512,
+   "size": "a plastic food box with its lid, 200 by 140 by 75 mm",
+   "shape": "a rounded oblong tub with a stepped rim, the snap lid lifted and warped, still caught along one long side",
+   "colour": "cloudy whitish plastic, stained orange-brown inside, a faded dull teal lid",
+   "wear": "old sauce stain up to one ragged line inside, chalky scuffs on the lid",
+   "damage": "one corner of the tub melted and slumped"
+  },
+  {
+   "name": "grater",
+   "class": "small",
+   "triangles": "50 to 180",
+   "texture": 512,
+   "size": "a four-sided box grater, 105 by 80 at the foot, 230 tall with its handle",
+   "shape": "four tapered flat sides open at the bottom, an arched strap handle on top, the holes and raised teeth painted and cut out",
+   "colour": "dull grey tinplate, a faded green wood grip",
+   "wear": "rust thick round the teeth and along the folded edges",
+   "damage": "one side pushed in, the seam split at the bottom"
+  },
+  {
+   "name": "knife block",
+   "class": "small",
+   "triangles": "120 to 340",
+   "texture": 512,
+   "size": "a slanted wooden knife block, 100 wide, 230 deep, 330 tall with the knives in",
+   "shape": "a thick leaning wood block on a flat foot, slots in its sloped top, three knife handles standing in it and the other slots empty and dark",
+   "colour": "greasy mid-brown wood, black riveted handles",
+   "wear": "a pale water stain and splits along the foot, dark hand grease round the slots",
+   "damage": "one lamination split away along a glue line, one handle broken to its bare tang"
+  },
+  {
+   "name": "spice rack",
+   "class": "medium",
+   "triangles": "160 to 460",
+   "texture": 1024,
+   "size": "a small wall spice rack fallen down, standing, 330 wide, 70 deep, 280 tall",
+   "shape": "two plain shelves between shaped end boards with a rail in front of each, five small jars left on them, one lying on its side",
+   "colour": "dull red-brown stained pine, cloudy jars painted as solid, rusty tin lids",
+   "wear": "faded paper labels, dust on the shelves, a bleached strip along one end",
+   "damage": "the lower rail snapped, one end board split at its nail"
+  },
+  {
+   "name": "butter dish",
+   "class": "small",
+   "triangles": "60 to 200",
+   "texture": 512,
+   "size": "a covered butter dish, 190 long, 110 wide, 80 tall",
+   "shape": "an oblong plate with a raised lip and a box-shaped cover with rounded edges and a small ridge grip",
+   "colour": "pale dull-green pressed glass, milky and nearly solid (paint it, keep it opaque)",
+   "wear": "grey-brown grease film inside the lip, dirt in the moulded lines",
+   "damage": "one corner of the cover broken away, showing the empty dish"
+  }
+ ]
+}

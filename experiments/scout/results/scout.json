@@ -12472,5 +12472,1121 @@
       420
     ],
     "errors": []
+  },
+  "baking sheet": {
+    "level": "bare",
+    "object": "baking sheet",
+    "from": "baking-sheet/model.js",
+    "class": "medium",
+    "triangles": 119,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          768
+        ]
+      }
+    ],
+    "sizeMm": [
+      440,
+      55,
+      320
+    ],
+    "errors": []
+  },
+  "water filter pitcher": {
+    "level": "bare",
+    "object": "water filter pitcher",
+    "from": "water-filter-pitcher/model.js",
+    "class": "medium",
+    "triangles": 377,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      251,
+      265,
+      115
+    ],
+    "errors": []
+  },
+  "measuring cup": {
+    "level": "bare",
+    "object": "measuring cup",
+    "from": "measuring-cup/model.js",
+    "class": "small",
+    "triangles": 277,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "old clear glass"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      154,
+      120,
+      108
+    ],
+    "errors": []
+  },
+  "bread box": {
+    "level": "bare",
+    "object": "bread box",
+    "from": "bread-box/model.js",
+    "class": "medium",
+    "triangles": 158,
+    "meshes": 5,
+    "draws": 5,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      440,
+      200,
+      270
+    ],
+    "errors": []
+  },
+  "teapot": {
+    "level": "bare",
+    "object": "teapot",
+    "from": "teapot/model.js",
+    "class": "small",
+    "triangles": 560,
+    "meshes": 2,
+    "draws": 6,
+    "materials": [
+      "glaze",
+      "clay",
+      "dust thin",
+      "dust"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      236,
+      149,
+      153
+    ],
+    "errors": []
+  },
+  "ice cube tray": {
+    "level": "bare",
+    "object": "ice cube tray",
+    "from": "ice-cube-tray/model.js",
+    "class": "small",
+    "triangles": 260,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      280,
+      53,
+      115
+    ],
+    "errors": []
+  },
+  "dish rack": {
+    "level": "bare",
+    "object": "dish rack",
+    "from": "dish-rack/model.js",
+    "class": "medium",
+    "triangles": 486,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      430,
+      142,
+      320
+    ],
+    "errors": []
+  },
+  "colander": {
+    "level": "bare",
+    "object": "colander",
+    "from": "colander/model.js",
+    "class": "medium",
+    "triangles": 326,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      308,
+      132,
+      276
+    ],
+    "errors": []
+  },
+  "cookie jar": {
+    "level": "bare",
+    "object": "cookie jar",
+    "from": "cookie-jar/model.js",
+    "class": "small",
+    "triangles": 480,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "glaze",
+      "bare ceramic"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      190,
+      257,
+      190
+    ],
+    "errors": []
+  },
+  "cooking pot": {
+    "level": "bare",
+    "object": "cooking pot",
+    "from": "cooking-pot/model.js",
+    "class": "medium",
+    "triangles": 464,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "aluminium",
+      "aluminium_lid"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      331,
+      193,
+      251
+    ],
+    "errors": []
+  },
+  "kitchen canister": {
+    "level": "bare",
+    "object": "kitchen canister",
+    "from": "kitchen-canister/model.js",
+    "class": "small",
+    "triangles": 300,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      132,
+      190,
+      132
+    ],
+    "errors": []
+  },
+  "pressure cooker": {
+    "level": "bare",
+    "object": "pressure cooker",
+    "from": "pressure-cooker/model.js",
+    "class": "medium",
+    "triangles": 458,
+    "meshes": 7,
+    "draws": 7,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      423,
+      210,
+      242
+    ],
+    "errors": []
+  },
+  "cake pan": {
+    "level": "bare",
+    "object": "cake pan",
+    "from": "cake-pan/model.js",
+    "class": "small",
+    "triangles": 195,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      244,
+      68,
+      266
+    ],
+    "errors": []
+  },
+  "stovetop kettle": {
+    "level": "bare",
+    "object": "stovetop kettle",
+    "from": "stovetop-kettle/model.js",
+    "class": "medium",
+    "triangles": 415,
+    "meshes": 6,
+    "draws": 6,
+    "materials": [
+      "enamel",
+      "black"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      282,
+      231,
+      210
+    ],
+    "errors": []
+  },
+  "grater": {
+    "level": "bare",
+    "object": "grater",
+    "from": "grater/model.js",
+    "class": "small",
+    "triangles": 126,
+    "meshes": 2,
+    "draws": 3,
+    "materials": [
+      "tinplate",
+      "painted wood"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      },
+      {
+        "slot": "normalMap",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      114,
+      230,
+      87
+    ],
+    "errors": []
+  },
+  "food storage container": {
+    "level": "bare",
+    "object": "food storage container",
+    "from": "food-storage-container/model.js",
+    "class": "small",
+    "triangles": 240,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "cloudy plastic",
+      "teal lid"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      200,
+      83,
+      139
+    ],
+    "errors": []
+  },
+  "knife block": {
+    "level": "bare",
+    "object": "knife block",
+    "from": "knife-block/model.js",
+    "class": "small",
+    "triangles": 252,
+    "meshes": 7,
+    "draws": 7,
+    "materials": [
+      "wood",
+      "grip",
+      "steel"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      100,
+      331,
+      223
+    ],
+    "errors": []
+  },
+  "casserole dish": {
+    "level": "bare",
+    "object": "casserole dish",
+    "from": "casserole-dish/model.js",
+    "class": "small",
+    "triangles": 472,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      310,
+      140,
+      210
+    ],
+    "errors": []
+  },
+  "butter dish": {
+    "level": "bare",
+    "object": "butter dish",
+    "from": "butter-dish/model.js",
+    "class": "small",
+    "triangles": 200,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      190,
+      80,
+      110
+    ],
+    "errors": []
+  },
+  "drinking glass": {
+    "level": "bare",
+    "object": "drinking glass",
+    "from": "drinking-glass/model.js",
+    "class": "small",
+    "triangles": 230,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "cloudy glass"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      75,
+      130,
+      74
+    ],
+    "errors": []
+  },
+  "wine glass": {
+    "level": "bare",
+    "object": "wine glass",
+    "from": "wine-glass/model.js",
+    "class": "small",
+    "triangles": 394,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      80,
+      205,
+      79
+    ],
+    "errors": []
+  },
+  "table fork": {
+    "level": "bare",
+    "object": "table fork",
+    "from": "table-fork/model.js",
+    "class": "small",
+    "triangles": 220,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          256
+        ]
+      }
+    ],
+    "sizeMm": [
+      195,
+      22,
+      28
+    ],
+    "errors": []
+  },
+  "spice rack": {
+    "level": "bare",
+    "object": "spice rack",
+    "from": "spice-rack/model.js",
+    "class": "medium",
+    "triangles": 456,
+    "meshes": 11,
+    "draws": 11,
+    "materials": [
+      "stained pine",
+      "cloudy glass",
+      "rusty tin"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      337,
+      280,
+      72
+    ],
+    "errors": []
+  },
+  "bowl": {
+    "level": "bare",
+    "object": "bowl",
+    "from": "bowl/model.js",
+    "class": "small",
+    "triangles": 340,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      227,
+      110,
+      230
+    ],
+    "errors": []
+  },
+  "spoon": {
+    "level": "bare",
+    "object": "spoon",
+    "from": "spoon/model.js",
+    "class": "small",
+    "triangles": 176,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      199,
+      23,
+      47
+    ],
+    "errors": []
+  },
+  "table knife": {
+    "level": "bare",
+    "object": "table knife",
+    "from": "table-knife/model.js",
+    "class": "small",
+    "triangles": 130,
+    "meshes": 1,
+    "draws": 2,
+    "materials": [
+      "ivory plastic",
+      "dull steel"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      235,
+      11,
+      22
+    ],
+    "errors": []
+  },
+  "kitchen knife": {
+    "level": "bare",
+    "object": "kitchen knife",
+    "from": "kitchen-knife/model.js",
+    "class": "small",
+    "triangles": 146,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      320,
+      22,
+      49
+    ],
+    "errors": []
+  },
+  "ladle": {
+    "level": "bare",
+    "object": "ladle",
+    "from": "ladle/model.js",
+    "class": "small",
+    "triangles": 288,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      295,
+      69,
+      90
+    ],
+    "errors": []
+  },
+  "spatula": {
+    "level": "bare",
+    "object": "spatula",
+    "from": "spatula/model.js",
+    "class": "small",
+    "triangles": 148,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "steel",
+      "plastic"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      330,
+      43,
+      79
+    ],
+    "errors": []
+  },
+  "cooking spoon": {
+    "level": "bare",
+    "object": "cooking spoon",
+    "from": "cooking-spoon/model.js",
+    "class": "small",
+    "triangles": 172,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      310,
+      22,
+      62
+    ],
+    "errors": []
+  },
+  "salt shaker": {
+    "level": "bare",
+    "object": "salt shaker",
+    "from": "salt-shaker/model.js",
+    "class": "tiny",
+    "triangles": 232,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      44,
+      95,
+      44
+    ],
+    "errors": []
+  },
+  "whisk": {
+    "level": "bare",
+    "object": "whisk",
+    "from": "whisk/model.js",
+    "class": "small",
+    "triangles": 380,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      290,
+      70,
+      92
+    ],
+    "errors": []
+  },
+  "tongs": {
+    "level": "bare",
+    "object": "tongs",
+    "from": "tongs/model.js",
+    "class": "small",
+    "triangles": 200,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      286,
+      30,
+      104
+    ],
+    "errors": []
+  },
+  "bottle opener": {
+    "level": "bare",
+    "object": "bottle opener",
+    "from": "bottle-opener/model.js",
+    "class": "tiny",
+    "triangles": 160,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          256,
+          256
+        ]
+      }
+    ],
+    "sizeMm": [
+      124,
+      10,
+      42
+    ],
+    "errors": []
+  },
+  "rolling pin": {
+    "level": "bare",
+    "object": "rolling pin",
+    "from": "rolling-pin/model.js",
+    "class": "small",
+    "triangles": 175,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "wood and paint",
+      "steel"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      426,
+      57,
+      57
+    ],
+    "errors": []
+  },
+  "cutting board": {
+    "level": "bare",
+    "object": "cutting board",
+    "from": "cutting-board/model.js",
+    "class": "medium",
+    "triangles": 108,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      400,
+      24,
+      240
+    ],
+    "errors": []
+  },
+  "paper towel holder": {
+    "level": "bare",
+    "object": "paper towel holder",
+    "from": "paper-towel-holder/model.js",
+    "class": "small",
+    "triangles": 332,
+    "meshes": 6,
+    "draws": 6,
+    "materials": [
+      "stained wood",
+      "card and paper"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      153,
+      330,
+      155
+    ],
+    "errors": []
+  },
+  "napkin holder": {
+    "level": "bare",
+    "object": "napkin holder",
+    "from": "napkin-holder/model.js",
+    "class": "small",
+    "triangles": 151,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "painted steel",
+      "napkin paper"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      150,
+      105,
+      74
+    ],
+    "errors": []
+  },
+  "vegetable peeler": {
+    "level": "bare",
+    "object": "vegetable peeler",
+    "from": "vegetable-peeler/model.js",
+    "class": "small",
+    "triangles": 190,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "plastic",
+      "steel"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      175,
+      17,
+      30
+    ],
+    "errors": []
+  },
+  "coffee filter": {
+    "level": "bare",
+    "object": "coffee filter",
+    "from": "coffee-filter/model.js",
+    "class": "small",
+    "triangles": 270,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      161,
+      59,
+      169
+    ],
+    "errors": []
   }
 }
