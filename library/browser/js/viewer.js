@@ -178,6 +178,10 @@ function letGoOfModel() {
   renderer.clear();
 }
 
+// The box round a model, from its own points ("true"). Without that, three.js boxes each part first and then turns
+// that box, so a tilted part measures too big: the model floated over its shadow and its size read too large.
+const boxOf = object => new THREE.Box3().setFromObject(object, true);
+
 // A new model: kept as loaded, with its wires ready for each part, and the camera fitted round
 // it. Models in the same frame (one variant, as its sizes or state change) keep the camera where it was,
 // moving back only to fit a bigger one, so a size changed in the Shape panel shows as the model growing.
@@ -199,7 +203,7 @@ function place(key, loaded, source = {}) {
     }
     meshes.push(part);
   });
-  const box = new THREE.Box3().setFromObject(loaded);
+  const box = boxOf(loaded);
   // While a point is dragged (js/outline.js) the camera holds still, so the point stays under the pointer
   const frame = source.frame && model?.frame === source.frame ? (holding ? model.frameBox.clone() : model.frameBox.clone().union(box)) : box;
   model = { key, object: loaded, fresh: !!source.fresh, once: !!source.once, frame: source.frame, frameBox: frame, meshes, box, triangles: Math.round(triangles), closure: Math.round(closure), lineup: !!source.lineup };
@@ -492,7 +496,7 @@ export function lineupOf(entries) {
       const loaded = await Promise.all(entries.map(each => (each.source ? load(each.source).then(copyOf, () => null) : null)));
       const placed = entries.map((each, i) => ({ ...each, copy: loaded[i] })).filter(each => each.copy);
       const empty = entries.filter((each, i) => !loaded[i]);
-      const boxes = placed.map(each => new THREE.Box3().setFromObject(each.copy));
+      const boxes = placed.map(each => boxOf(each.copy));
       const widest = Math.max(...boxes.map(box => box.max.x - box.min.x), .01);
       const deepest = Math.max(...boxes.map(box => box.max.z - box.min.z), .01);
       const tallest = Math.max(...boxes.map(box => box.max.y - box.min.y), .01);
@@ -1061,7 +1065,7 @@ function drawStill(loaded, type) {
   });
   still.stage.add(loaded);
 
-  const box = new THREE.Box3().setFromObject(loaded);
+  const box = boxOf(loaded);
   layShadow(still.ground, loaded, box);
   aimAt(still.camera, box, START[0], START[1], .9, 1);   // a little closer than the picture: a tile has no tools to keep clear of
   still.drawer.render(still.stage, still.camera);

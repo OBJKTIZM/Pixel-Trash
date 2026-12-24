@@ -2750,6 +2750,96 @@
       "file": "ironing-board-scout.webp",
       "from": "82624623f4b6",
       "small": true
+    },
+    "fly_swatter_scout": {
+      "file": "fly-swatter-scout.webp",
+      "from": "70fccb31108f",
+      "small": true
+    },
+    "feather_duster_scout": {
+      "file": "feather-duster-scout.webp",
+      "from": "af192099d234",
+      "small": true
+    },
+    "clothespin_scout": {
+      "file": "clothespin-scout.webp",
+      "from": "1c66f1103a85",
+      "small": true
+    },
+    "mousetrap_scout": {
+      "file": "mousetrap-scout.webp",
+      "from": "693c52f2aef7",
+      "small": true
+    },
+    "wet_floor_sign_scout": {
+      "file": "wet-floor-sign-scout.webp",
+      "from": "160f4a559a9d",
+      "small": true
+    },
+    "flypaper_strip_scout": {
+      "file": "flypaper-strip-scout.webp",
+      "from": "5a726a0f12e4",
+      "small": true
+    },
+    "paper_towel_roll_scout": {
+      "file": "paper-towel-roll-scout.webp",
+      "from": "348f8af76885",
+      "small": true
+    },
+    "washboard_scout": {
+      "file": "washboard-scout.webp",
+      "from": "e09556dc70c6",
+      "small": true
+    },
+    "bait_station_scout": {
+      "file": "bait-station-scout.webp",
+      "from": "9c4204ddf826",
+      "small": true
+    },
+    "laundry_bag_scout": {
+      "file": "laundry-bag-scout.webp",
+      "from": "99cc2955c811",
+      "small": true
+    },
+    "laundry_cart_scout": {
+      "file": "laundry-cart-scout.webp",
+      "from": "e795e9b1bfaf",
+      "small": true
+    },
+    "wash_tub_scout": {
+      "file": "wash-tub-scout.webp",
+      "from": "70a60236b58a",
+      "small": true
+    },
+    "scouring_pad_scout": {
+      "file": "scouring-pad-scout.webp",
+      "from": "5d005179f696",
+      "small": true
+    },
+    "shop_paper_roll_scout": {
+      "file": "shop-paper-roll-scout.webp",
+      "from": "b8733b34c2e2",
+      "small": true
+    },
+    "lint_roller_scout": {
+      "file": "lint-roller-scout.webp",
+      "from": "c849e162380e",
+      "small": true
+    },
+    "clothesline_scout": {
+      "file": "clothesline-scout.webp",
+      "from": "beeb1f52bc56",
+      "small": true
+    },
+    "squeegee_scout": {
+      "file": "squeegee-scout.webp",
+      "from": "a262509933cb",
+      "small": true
+    },
+    "lint_screen_scout": {
+      "file": "lint-screen-scout.webp",
+      "from": "f347e1d99194",
+      "small": true
     }
   }
 }
