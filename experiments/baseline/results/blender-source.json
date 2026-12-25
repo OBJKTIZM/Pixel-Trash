@@ -1,0 +1,56 @@
+{
+ "object": "blender",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 1331,
+   "vertices": 973,
+   "meshes": 5,
+   "draws": 5,
+   "materials": 5,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    176,
+    400,
+    194
+   ],
+   "parts": [
+    [
+     "unnamed",
+     153
+    ],
+    [
+     "unnamed",
+     726
+    ],
+    [
+     "unnamed",
+     44
+    ],
+    [
+     "unnamed",
+     170
+    ],
+    [
+     "unnamed",
+     238
+    ]
+   ],
+   "unseen": {
+    "total": 16,
+    "by": {
+     "unnamed": 16
+    }
+   },
+   "spareFlat": {
+    "total": 69,
+    "by": {
+     "unnamed": 69
+    }
+   }
+  }
+ },
+ "errors": []
+}

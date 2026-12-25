@@ -1,0 +1,48 @@
+{
+ "object": "shower caddy",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 1136,
+   "vertices": 1295,
+   "meshes": 3,
+   "draws": 3,
+   "materials": 3,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    281,
+    715,
+    221
+   ],
+   "parts": [
+    [
+     "wire",
+     896
+    ],
+    [
+     "plastic",
+     212
+    ],
+    [
+     "mesh",
+     28
+    ]
+   ],
+   "unseen": {
+    "total": 16,
+    "by": {
+     "plastic": 16
+    }
+   },
+   "spareFlat": {
+    "total": 4,
+    "by": {
+     "plastic": 4
+    }
+   }
+  }
+ },
+ "errors": []
+}

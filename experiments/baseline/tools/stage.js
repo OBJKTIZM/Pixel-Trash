@@ -3,6 +3,7 @@
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { GLTFExporter } from "three/addons/exporters/GLTFExporter.js";
+import { mergeVertices } from "three/addons/utils/BufferGeometryUtils.js";
 
 const sources = await (await fetch("../sources.json")).json();
 const JUDGED_AT = { tiny: 0.6, small: 0.6, medium: 2, large: 3 };   // metres, the library's size classes
@@ -36,6 +37,17 @@ const camera = new THREE.PerspectiveCamera(30, 1, 0.005, 200);
 const models = {};   // which -> group
 let cls = "medium", sphere = null, shift = null;
 
+// Builders may leave every triangle its own three corners. Corners that are the same in everything are joined here, so
+// the counts and the GLB don't carry the waste. The look can't change: only exact doubles go (to a thousandth of a mm).
+function join(group) {
+  const done = new Map();
+  group.traverse((o) => {
+    if (!o.isMesh) return;
+    if (!done.has(o.geometry)) done.set(o.geometry, mergeVertices(o.geometry, 1e-6));
+    o.geometry = done.get(o.geometry);
+  });
+  return group;
+}
 async function open(object, folder) {
   for (const k of Object.keys(models)) { scene.remove(models[k]); delete models[k]; }
   const src = sources[object];
@@ -49,9 +61,9 @@ async function open(object, folder) {
   } else models.source = (await import(src.module)).default();
   if (folder) {
     const mod = await import(`/experiments/baseline/${folder}/model.js?${Date.now()}`);
-    reseed(); models.baseline = mod.default();
+    reseed(); models.baseline = join(mod.default());
     reseed(); const under = mod.default("under");
-    if (under) models.under = under;
+    if (under) models.under = join(under);
   }
   // The source stands centred on the ground; the others get the same shift, so all share one origin and line up.
   const box = new THREE.Box3().setFromObject(models.source, true), c = box.getCenter(new V3());
@@ -134,12 +146,13 @@ function sheet(size = 440) {
 // around() is the same from the front, the side and above.
 const around = () => near(null, [[0, 4], [90, 4], [35, 65]]);
 function near(only, angles = [[35, 22], [215, 12]]) {
-  const px = 540 / Math.tan(rad(20)) / JUDGED_AT[cls], w = Math.round(Math.min(1080, Math.max(560, sphere.radius * 2 * px * 1.12))), h = w;
+  roomFor(JUDGED_AT[cls]);   // same scale, but a big object isn't cut off
+  const px = 540 / Math.tan(rad(20)) / JUDGED_AT[cls], w = Math.round(Math.min(H, Math.max(560, sphere.radius * 2 * px * 1.12))), h = w;
   const which = only ? [only] : Object.keys(models), c = document.createElement("canvas"), g = c.getContext("2d");
   c.width = w * which.length; c.height = h * angles.length;
   angles.forEach(([turn, up], j) => which.forEach((k, i) => {
-    show(k); aim(turn, up, JUDGED_AT[cls], 40, 1920, 1080); renderer.render(scene, camera); solid();
-    g.drawImage(renderer.domElement, 960 - w / 2, 540 - h / 2, w, h, i * w, j * h, w, h);
+    show(k); aim(turn, up, JUDGED_AT[cls], FOV, W, H); renderer.render(scene, camera); solid();
+    g.drawImage(renderer.domElement, W / 2 - w / 2, H / 2 - h / 2, w, h, i * w, j * h, w, h);
   }));
   return c.toDataURL("image/png");
 }
@@ -151,12 +164,19 @@ function black(m) {
   if (!flat.has(m)) flat.set(m, new THREE.MeshBasicMaterial({ color: "#000", map: m.alphaTest ? m.map : null, alphaMap: m.alphaMap, alphaTest: m.alphaTest, side: m.side }));
   return flat.get(m);
 }
-const W = 1920, H = 1080;
+// A 1080p screen, made larger at the same scale when the object is too big to fit on it.
+let W = 1920, H = 1080, FOV = 40;
+function roomFor(dist) {
+  const half = (540 * Math.tan(Math.asin(Math.min(sphere.radius / dist, 0.85)))) / Math.tan(rad(20));
+  H = Math.max(1080, 2 * Math.ceil(half * 1.04)); W = Math.max(1920, H);
+  FOV = (2 * Math.atan((Math.tan(rad(20)) * H) / 1080) * 180) / Math.PI;
+}
 function maskOf(which, turn, up) {
+  roomFor(JUDGED_AT[cls]);
   show(which); ground.visible = false; scene.background = new THREE.Color("#fff");
   const kept = meshesOf(models[which]).map((o) => [o, o.material]);
   for (const [o, m] of kept) o.material = Array.isArray(m) ? m.map(black) : black(m);
-  aim(turn, up, JUDGED_AT[cls], 40, W, H);
+  aim(turn, up, JUDGED_AT[cls], FOV, W, H);
   renderer.render(scene, camera);
   const gl = renderer.getContext(), px = new Uint8Array(W * H * 4), out = new Uint8Array(W * H);
   gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, px);
@@ -192,7 +212,7 @@ function overlay(which, views, w = 640, h = 640) {
   views.forEach((v, n) => {
     const a = maskOf("source", v.turn, v.up), b = maskOf(which, v.turn, v.up), im = g.createImageData(w, h);
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-      const i = (540 + h / 2 - 1 - y) * W + 960 - w / 2 + x, k = (y * w + x) * 4;
+      const i = (H / 2 + h / 2 - 1 - y) * W + W / 2 - w / 2 + x, k = (y * w + x) * 4;
       const col = a[i] && b[i] ? [170, 170, 170] : a[i] ? [220, 30, 30] : b[i] ? [30, 80, 230] : [255, 255, 255];
       im.data.set([...col, 255], k);
     }

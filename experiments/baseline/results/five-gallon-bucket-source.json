@@ -1,0 +1,81 @@
+{
+ "object": "five-gallon bucket",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 1008,
+   "vertices": 1092,
+   "meshes": 11,
+   "draws": 11,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    324,
+    370,
+    332
+   ],
+   "parts": [
+    [
+     "body",
+     462
+    ],
+    [
+     "lid",
+     210
+    ],
+    [
+     "tear tab",
+     12
+    ],
+    [
+     "tab stub",
+     12
+    ],
+    [
+     "tear tab",
+     12
+    ],
+    [
+     "tear tab",
+     12
+    ],
+    [
+     "tear tab",
+     12
+    ],
+    [
+     "tear tab",
+     12
+    ],
+    [
+     "lug",
+     12
+    ],
+    [
+     "lug",
+     12
+    ],
+    [
+     "wire handle",
+     240
+    ]
+   ],
+   "unseen": {
+    "total": 36,
+    "by": {
+     "body": 28,
+     "wire handle": 8
+    }
+   },
+   "spareFlat": {
+    "total": 2,
+    "by": {
+     "lid": 2
+    }
+   }
+  }
+ },
+ "errors": []
+}

@@ -76,7 +76,7 @@ Cost: about 4.1 million tokens for eleven builds with their repairs, most of the
 
 ## The drums
 
-The first whole category: thirteen objects, five builders, each making up to four similar ones in a row. Waiting for the owner's verdict.
+The first whole category: thirteen objects, five builders, each making up to four similar ones in a row. The owner accepted all thirteen on 2026-12-23.
 
 | Object | Detailed | Baseline | Cut | Built by | Folder |
 |---|---|---|---|---|---|
@@ -109,6 +109,275 @@ That is 17,975 triangles down to 7,068, a cut of 61%. `models/drums.png` shows a
 - Wood barrel: the loose hoop's picture is smeared.
 - Water tank: the broken pipe ends have open slits.
 
+## The bins
+
+The second whole category, trash cans and bins: eleven objects, five builders with two or three each. The owner accepted all eleven on 2026-12-24.
+
+| Object | Detailed | Baseline | Cut | Built by | Folder |
+|---|---|---|---|---|---|
+| Dumpster | 1,310 | 201 | 85% | Opus | `dumpster/` |
+| Trash can lid | 695 | 174 | 75% | Opus | `trash-can-lid/` |
+| Recycling bin | 660 | 198 | 70% | Sonnet | `recycling-bin/` |
+| Ash can | 775 | 250 | 68% | Sonnet | `ash-can/` |
+| Skip bin | 1,168 | 402 | 66% | Opus | `skip-bin/` |
+| Step trash can | 738 | 260 | 65% | Sonnet | `step-trash-can/` |
+| Wastebasket | 764 | 290 | 62% | Sonnet | `wastebasket/` |
+| Plastic trash can | 720 | 358 | 50% | Sonnet | `plastic-trash-can/` |
+| Wheeled trash bin | 766 | 387 | 49% | Sonnet | `wheeled-trash-bin/` |
+| Compost bin | 658 | 348 | 47% | Sonnet | `compost-bin/` |
+| Street litter bin | 730 | 402 | 45% | Opus | `street-litter-bin/` |
+
+That is 8,984 triangles down to 3,270, a cut of 64%. `models/bins.png` shows all eleven. All forty-four so far: 45,181 went to 16,634, a cut of 63%.
+
+**Big plain boxes save most.** The dumpster's dents went into a normal map, and what is left is a box, a rail and a few fittings. Bins with holes, handles and wheels save least.
+
+**Passing first time:** 3 of 11 (dumpster, compost bin, ash can). The other eight went back, and the step trash can went back twice. The faults were open rims with too few sides, dents (too sharp, then gone from the outline), print cut by a fold, and a handle that no longer looked like a loop.
+
+**Faults found in the detailed models,** not changed there:
+- Ash can: no underside, and the standing stubs are inside out.
+- Trash can lid: the handle hangs 8 mm off the ground.
+- Skip bin: the lug at the crushed corner floats clear of the wall.
+- Plastic trash can: the handles poke through the wall, and the inner wall comes through the dent.
+- Wheeled trash bin: the inner wall comes through the front corner's dent, and there is a slit under the lid's rim.
+- Step trash can: the catch has faces inside out.
+- Wastebasket: the rim pokes through the liner in dark slivers.
+
+## A cheaper way: the six-object test
+
+2026-12-24. The owner asked why a baseline costs more than a new model, and agreed to a test: three existing models with a lighter process ([light-brief.md](light-brief.md)), and three new ones built lean from the start ([lean-brief.md](lean-brief.md)). All by Sonnet on high, one builder each, at most 6 looks and one round of fixes. The owner accepted them the same day, and the lighter process is now the standard. `models/light-test.png` shows all six.
+
+| Object | How | Detailed | Result | Fix round | New tokens | Re-read |
+|---|---|---|---|---|---|---|
+| Microwave | light | 954 | 255 | none | 165,000 | 1.5 million |
+| Five-gallon bucket | light | 1,008 | 510 | none | 151,000 | 1.2 million |
+| Fire extinguisher | light | 1,202 | 477 | none | 159,000 | 1.1 million |
+| Window air conditioner | new | | 201 | yes, still 201 | 187,000 | 1.9 million |
+| Milk can | new | | 368 | yes, from 618 | 182,000 | 2.0 million |
+| Camp lantern | new | | 426 | yes, from 818 | 201,000 | 1.8 million |
+
+- **The light process works.** 158,000 new tokens an object, about half of the drums (308,000) and a third of the bins (442,000), and about a fifth or less of the re-reading. All three passed the first time, with the outline never more than 5.2 px off. They stop a little above the floor: the bucket could probably lose more.
+- **Building lean costs the same as building.** The first builds took 142,000 new tokens on average, and a normal scout build takes about 142,000 (the middle one of 279). The fix round added about 48,000.
+- **Rules alone didn't keep round objects lean.** Both needed cutting. A range and side counts are now in lean-brief.md; whether they save the fix round isn't tested.
+- **Still weak:** the lantern's knobs and mantle look angular up close, and the air conditioner's bent corner looks a little cut off from behind.
+- **What it doesn't show:** three objects each is few, they are different objects from the ones before, and soft shapes, wire and big things weren't tried.
+
+About 90 of the scout's remaining objects have 400 triangles or more, and hold more than half of all the triangles left. At this cost they would take about 14 million new tokens.
+
+## The cleaners
+
+The third whole category, and the first with the lighter process: eight objects, one builder each. The owner accepted all eight on 2026-12-24.
+
+| Object | Detailed | Baseline | Cut | Built by | Folder |
+|---|---|---|---|---|---|
+| Robot vacuum | 849 | 265 | 69% | Sonnet | `robot-vacuum/` |
+| Handheld vacuum | 1,004 | 360 | 64% | Sonnet | `handheld-vacuum/` |
+| Canister vacuum | 1,334 | 540 | 60% | Opus | `canister-vacuum/` |
+| Garment steamer | 1,326 | 548 | 59% | Sonnet | `garment-steamer/` |
+| Floor polisher | 1,072 | 463 | 57% | Sonnet | `floor-polisher/` |
+| Wet-dry vacuum | 1,124 | 491 | 56% | Sonnet | `wet-dry-vacuum/` |
+| Pressure washer | 1,288 | 645 | 50% | Opus | `pressure-washer/` |
+| Carpet cleaner | 932 | 500 | 46% | Sonnet | `carpet-cleaner/` |
+
+That is 8,929 triangles down to 3,812, a cut of 57%. `models/cleaners.png` shows all eight. With the three from the six-object test, all fifty-five rebuilt so far went from 57,274 to 21,688, a cut of 62%.
+
+**Passing first time:** 7 of 8. The wet-dry vacuum looked right but stopped too early, at 641. One round took it to 491. The reviewer softened one painted line on the floor polisher.
+
+**The lighter process stops a little above the floor.** The carpet cleaner's wheels (72 triangles) could still lose some. It wasn't worth another round.
+
+**Faults found in the detailed models,** not changed there:
+- Pressure washer: the frame cuts through the grips, the flat wheel floats 21 mm off the ground, and the wheels are open on the inside.
+- Canister vacuum: the wheels have no backs, so part of them vanishes from low on the far side.
+- Garment steamer: the lettering is mirrored.
+- Robot vacuum: the bumper's ends are open.
+- Wet-dry vacuum: a hard shading line down the front of the drum.
+
+**Two faults in the measuring tool, fixed:**
+- Tall objects ran out of the outline picture, which gave false figures (168 and 249 px; really 8.5 and 5.8). Tall objects measured before 2026-12-24 may have a wrong worst figure in their notes.
+- Some builders gave every triangle its own three corners, so a few baselines had more vertices than the detailed model. The tool now joins corners that are the same in everything, before it counts and exports. Fourteen objects were measured again: the pictures are the same to the pixel, and all fourteen have fewer vertices than the detailed model.
+
+## The wheels
+
+The fourth whole category, with the lighter process: eleven objects, one builder each. The car tire was already in the pilot, and the wheel chock (253 triangles) is under the 400 mark, so it was left out. The owner accepted all eleven on 2026-12-24.
+
+| Object | Detailed | Baseline | Cut | Built by | Folder |
+|---|---|---|---|---|---|
+| Hubcap | 684 | 210 | 69% | Sonnet | `hubcap-take-2/` |
+| Wheel with tire | 960 | 386 | 60% | Opus | `wheel-with-tire/` |
+| Trailer wheel | 876 | 356 | 59% | Sonnet | `trailer-wheel/` |
+| Inner tube | 696 | 295 | 58% | Opus | `inner-tube/` |
+| Bicycle tire | 760 | 336 | 56% | Sonnet | `bicycle-tire/` |
+| Steel rim | 702 | 344 | 51% | Sonnet | `steel-rim/` |
+| Alloy rim | 914 | 463 | 49% | Opus | `alloy-rim/` |
+| Truck tire | 712 | 396 | 44% | Opus | `truck-tire/` |
+| Tractor tire | 1,228 | 704 | 43% | Opus | `tractor-tire/` |
+| Tire chain | 426 | 260 | 39% | Opus | `tire-chain/` |
+| Motorcycle tire | 768 | 480 | 38% | Sonnet | `motorcycle-tire/` |
+
+That is 8,726 triangles down to 4,230, a cut of 52%. `models/wheels.png` shows all eleven. All sixty-six rebuilt so far: 66,000 went to 25,918, a cut of 61%.
+
+**Passing first time:** all 11. The reviewer changed one number on the bicycle tire, which took away a dotted line.
+
+**Open tires save least.** Nearly every ring draws the outside or the edge of the hole. A tire closed by its rim saves more: its inside can't be seen, so it has none.
+
+**Weakest:** the bicycle tire's knobs look smoother along the near edge than in the detailed model. The steel rim's far side is darker, because a fault was fixed.
+
+**Faults found in the detailed models,** not changed there:
+- Steel rim: the barrel is inside out, so its light and dark sides are swapped.
+- Truck tire: the face of the peeled strip's broken end is inside out, so it doesn't show.
+- Trailer wheel: the rim is only on top, so the tire is open from below.
+- Inner tube: the valve's boot hangs out below the wall, open at the end.
+- Tire chain: the hook and ring float above their chains, and the heap hovers 3 mm off the ground.
+- Wheel with tire: the rust on the well's walls is stretched into stripes.
+
+## The small appliances
+
+The fifth whole category, with the lighter process: seven objects, one builder each. The microwave was already in the pilot, and the other small appliances are under the 400 mark. The owner accepted all seven on 2026-12-24.
+
+| Object | Detailed | Baseline | Cut | Built by | Folder |
+|---|---|---|---|---|---|
+| Toaster oven | 881 | 350 | 60% | Sonnet | `toaster-oven-take-2/` |
+| Air fryer | 984 | 392 | 60% | Sonnet | `air-fryer/` |
+| Blender | 1,331 | 536 | 60% | Sonnet | `blender/` |
+| Slow cooker | 1,374 | 578 | 58% | Opus | `slow-cooker/` |
+| Coffee maker | 1,129 | 495 | 56% | Opus | `coffee-maker/` |
+| Stand mixer | 1,354 | 596 | 56% | Opus | `stand-mixer-take-2/` |
+| Food processor | 1,024 | 509 | 50% | Sonnet | `food-processor/` |
+
+That is 8,077 triangles down to 3,456, a cut of 57%. `models/small-appliances.png` shows all seven. All seventy-three rebuilt so far: 74,077 went to 29,374, a cut of 60%.
+
+**Passing first time:** all 7. The reviewer also drew each one with its loose parts taken off, and the parts alone: nothing is open or missing.
+
+**See-through parts** went from two skins to one, drawn from both faces. On the blender the print sits on a label of its own, so it never shows backwards. On the coffee maker the cup marks now show on the far side too, faintly.
+
+**Weakest:** the food processor's handle is boxier and brighter. The back end of the stand mixer's head is crisper.
+
+**Faults found in the detailed models,** not changed there:
+- Stand mixer: pale stretched patches on the nose and the foot's tip, name plates standing clear of the head at one end, and a cord floating behind the column.
+- Air fryer: a square shadow painted under the handle, and a line down the middle of the back.
+- Food processor: the base and the lid are open underneath.
+- Coffee maker: the carafe's lid has no underside.
+- Blender: the handle's ends poke through the jar's wall.
+- Toaster oven: the rack passes through the open door's glass. Kept in the baseline.
+
+## Shipping
+
+The sixth whole category, with the lighter process: six objects, one builder each. The other shipping objects are under the 400 mark. The owner accepted all six on 2026-12-24.
+
+| Object | Detailed | Baseline | Cut | Built by | Folder |
+|---|---|---|---|---|---|
+| Cardboard sheet | 1,136 | 154 | 86% | Sonnet | `cardboard-sheet/` |
+| Bubble sheet | 1,344 | 230 | 83% | Opus | `bubble-sheet/` |
+| Mailing tube | 1,136 | 340 | 70% | Opus | `mailing-tube/` |
+| Plastic strapping | 888 | 268 | 70% | Sonnet | `plastic-strapping/` |
+| Bulk sack | 1,038 | 368 | 65% | Opus | `bulk-sack/` |
+| Plastic pallet | 492 | 188 | 62% | Sonnet | `plastic-pallet/` |
+
+That is 6,034 triangles down to 1,548, a cut of 74%, the biggest of any category. `models/shipping.png` shows all six. All seventy-nine rebuilt so far: 80,111 went to 30,922, a cut of 61%.
+
+**Thin sheets save most.** The detailed ones were even grids. Only the edges and the folds make the outline, so the middle needs almost nothing.
+
+**Passing first time:** five. The bulk sack went back once: its standing loops shrank to a hairline seen from straight ahead, the folds across its top were too weak, and its spout was too neat. The fixes cost 36 triangles.
+
+**Not quite the same pose:** the bubble sheet's loose top layer sank through the layer below. It now lies clear and its torn end curls up, so its outline differs by up to 16 px there.
+
+**Weakest:** the bulk sack's bunched top is still a little neater than the detailed one.
+
+**Faults found in the detailed models,** not changed there:
+- Bubble sheet: the top layer sinks up to 24 mm through the one below.
+- Plastic pallet: the walls of the four big openings are inside out, so they never show, and the corner feet poke past the deck.
+- Bulk sack: the walls don't meet at the corners, which leaves a white gap, and the spout's end shows smeared print.
+- Mailing tube: the inside wall pokes through as a dark patch, and the plug has no back.
+- Cardboard sheet: the edge strip faces inwards.
+- Plastic strapping: blocky steps from light to dark along the strap.
+
+**The tool** cut off the corners of anything over about 1 m wide in the near and around pictures. They now grow to fit, at the same scale; two smaller objects were drawn again and match to the pixel.
+
+## The crates
+
+The seventh whole category, with the lighter process: seven objects, one builder each. The owner accepted all seven on 2026-12-24.
+
+| Object | Detailed | Baseline | Cut | Built by | Folder |
+|---|---|---|---|---|---|
+| Bottle crate | 532 | 115 | 78% | Sonnet | `bottle-crate/` |
+| Produce crate | 551 | 139 | 75% | Sonnet | `produce-crate/` |
+| Wood crate | 472 | 117 | 75% | Sonnet | `wood-crate/` |
+| Storage bin | 804 | 211 | 74% | Sonnet | `storage-bin/` |
+| Bread tray | 504 | 162 | 68% | Sonnet | `bread-tray/` |
+| Hamper | 934 | 299 | 68% | Opus | `hamper-take-2/` |
+| Plastic tote | 788 | 414 | 47% | Opus | `plastic-tote/` |
+
+That is 4,585 triangles down to 1,457, a cut of 68%. `models/crates.png` shows all seven. All eighty-six rebuilt so far: 84,696 went to 32,379, a cut of 62%.
+
+**Passing first time:** all seven. The lids of the hamper, the wood crate and the tote, and the storage bin's open drawer, were taken off to check: each leaves a finished box.
+
+**Why the tote saved least:** its rounded corners run through the tub, the lip and the lid, and it is finished inside for when the lid comes off.
+
+**Weakest:** the produce crate's gaps are cut out in the texture, so their edges are slightly stair-stepped close up. The bread tray's corner posts sit flusher with the walls, and its grid looks a little busier.
+
+**Faults found in the detailed models,** not changed there:
+- Hamper: the lid hovered 7 mm above the rim, and the rope pattern was smeared plain on most of the rims.
+- Storage bin: broken stripes along the foot, where two faces lay in the same place, and a loose plate behind the middle finger hole.
+- Plastic tote: the ribs and the lettering bent where they crossed the big triangles, and the lid's ribs sank into its panel.
+- Produce crate: the wire bands ended in T-shaped caps standing off the rim.
+- Wood crate: the end stencil floated 16 mm off the boards.
+- Bottle crate: 192 of its 532 triangles could never be seen.
+
+## The picked leftovers
+
+The last seven of the owner's picked models with 400 triangles or more, from Drinks, Food and Bathroom. The lighter process, one builder each. The owner accepted all seven on 2026-12-24.
+
+| Object | Detailed | Baseline | Cut | Built by | Folder |
+|---|---|---|---|---|---|
+| Bread bag | 732 | 224 | 69% | Opus | `bread-bag/` |
+| Shower caddy | 1,136 | 473 | 58% | Opus | `shower-caddy/` |
+| Liquor bottle | 496 | 250 | 50% | Opus | `liquor-bottle/` |
+| Mason jar | 486 | 262 | 46% | Sonnet | `mason-jar-take-2/` |
+| Drink pack | 1,422 | 894 | 37% | Opus | `drink-pack-take-2/` |
+| Wine bottle | 432 | 284 | 34% | Sonnet | `wine-bottle/` |
+| Jam jar | 444 | 322 | 27% | Sonnet | `jam-jar/` |
+
+That is 5,148 triangles down to 2,709, a cut of 47%. `models/leftovers.png` shows all seven. All ninety-three rebuilt so far: 89,844 went to 35,088, a cut of 61%.
+
+**Passing first time:** three of seven: the shower caddy, the liquor bottle and the jam jar. The other four each had one small fault, fixed in the review without sending them back: the wine bottle's mouth read as a cap, the mason jar's rim was a cut-out with jagged edges, the bread showed through the bread bag's open neck, and the drink pack's film left a dotted line in its shadow.
+
+**Why these saved less:** seen from 0.6 m, a jar's round edge needs nearly all its 12 to 16 sides, and the detailed ones had no more than that. Only rings could go. The drink pack is 15 bottles that were already cheap, at 88 triangles each, now 58.
+
+**Weakest:** the bread bag's small print is harder to read near the ground, and its tail is less crumpled. The jam jar's shoulder is one slope, not a curve.
+
+**Lids off:** the liquor bottle, the mason jar and the jam jar each show a finished neck and mouth.
+
+**Not tested:** the drink pack's film in an exported GLB file. Its shadow may lose the torn edge there.
+
+**Faults found in the detailed models,** not changed there:
+- Drink pack: the words on the bottles run backwards, the label is squashed onto each shoulder a second time, and leaning bottles come through the tray.
+- Bread bag: the loaf pokes through the film, and its end by the tie is inside out, so it never shows.
+- Shower caddy: open notches where the wires meet, and S-hooks that float above the rim.
+- Mason jar: the rust on the band's rim is smeared into blocks.
+- Jam jar: the small print zigzags, the label shows mirrored from behind, and the letters run off the lid's gold disc.
+- Liquor bottle: the scratches on the base run to a middle point.
+
+## A short version for the library
+
+[low-from-the-start.md](low-from-the-start.md) is the short version for building new models low from the start, with triangle counts by shape from the 97 accepted baselines: the ninety-three above, the milk carton, and the three new ones from the six-object test. Drafted on 2026-12-24 at the owner's word, then added to the library the same day as [low-from-the-start.md](../../library/docs/low-from-the-start.md), again at the owner's word, with medium's triangle range starting at 200 instead of 300.
+
+### The page test
+
+Four new objects, each built once from the page alone ([page-test-brief.md](page-test-brief.md)), with no count in the brief and no fix round. Set beforehand: the page works for a shape if the count lands between the lowest and highest of its row and the object reads as detailed at 2 m. All four did. The owner accepted all five models as detailed enough on 2026-12-24. `models/page-test.png` shows them.
+
+| Object | Row | As built | Most in the row | Lowest to highest | Now | Built by | New tokens |
+|---|---|---|---|---|---|---|---|
+| Desktop tower | Box-shaped | 268 | 200 to 390 | 154 to 461 | 268 | Sonnet | 155,000 |
+| Sleeping bag | Soft | 262 | 150 to 280 | 86 to 481 | 263 | Opus | 223,000 |
+| Birdcage | Wire | 456 | 300 to 470 | 194 to 826 | 456 | Opus | 153,000 |
+| Water heater | Drum, tank | 615 | 370 to 510 | 250 to 916 | 613 | Sonnet | 203,000 |
+| Duffel bag, not counted | Soft | 407 | 150 to 280 | 86 to 481 | 407 | Opus | 223,000 |
+
+- The duffel bag's builder read rules.md first, against its brief, so it says nothing about the page. The sleeping bag took its place.
+- "As built" is what each builder handed over, after looking at its own work up to six times. Their first drafts were higher for the tower (323) and the sleeping bag (310).
+- Fixed afterwards: the ground showed through the water heater's rust hole from above, and the sleeping bag's folded corner had a gap at the front.
+- The water heater is above most of its row because its taps, valves and pipes took a third of the count (223).
+- All five together: 958,000 new tokens, 192,000 each, and 1.4 million re-read each.
+
 ## Cost
 
 Counted from each builder's own record: everything it read for the first time, plus everything it wrote, repairs included. Earlier figures here came from the builders' reports and were too low.
@@ -117,8 +386,19 @@ Counted from each builder's own record: everything it read for the first time, p
 |---|---|---|
 | Second batch, one builder each | 373,000 | 6.0 million |
 | Drums, mostly grouped | 308,000 | 6.3 million |
+| Bins, all grouped | 442,000 | 8.6 million |
+| Cleaners, lighter process, one builder each | 176,000 | 1.4 million |
+| Wheels, the same | 171,000 | 1.5 million |
+| Small appliances, the same | 211,000 | 1.7 million |
+| Shipping, the same | 176,000 | 1.4 million |
+| Crates, the same | 167,000 | 1.3 million |
+| Picked leftovers, the same | 162,000 | 1.1 million |
 
 A builder re-reads its whole session at every step. That is much cheaper per token, but there is a lot of it, and a longer session has more to re-read. So grouping saved 17% of the new tokens and nothing on re-reading. The objects differ too, so this is a rough comparison.
+
+The bins cost the most so far, 43% more new tokens than the drums. More of them went back (8 of 11, against 8 of 13), and work stopped once at a usage limit, after which a session has to be read in again. How much each added isn't known. On the bins, Opus used fewer tokens per object than Sonnet: 403,000 new and 5.3 million re-read, against 463,000 and 10.5 million. The two built different objects, so that isn't a fair race.
+
+The cleaners cost 40% of what the bins did in new tokens, and a sixth of the re-reading: 1.4 million new tokens for all eight.
 
 ## Sonnet or Opus
 
@@ -166,3 +446,13 @@ It draws the versions side by side, textured and as wireframe, and at the judgin
 - Vertices, draws, materials and textures, since those often cost a game more than triangles do.
 
 The detailed models are listed in `sources.json`. Pictures and GLB files go in `models/`, which git ignores.
+
+## In the library's browser
+
+The accepted baselines show there beside their detailed models (the owner's go-ahead, 2026-12-24). After a new one is accepted, write the list the browser reads:
+
+```
+node experiments/baseline/tools/list.mjs
+```
+
+Where the accepted folder isn't the object's own name, `baseline` in `sources.json` names it.

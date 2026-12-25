@@ -1,0 +1,52 @@
+{
+ "object": "stand mixer take 2",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 1354,
+   "vertices": 1084,
+   "meshes": 3,
+   "draws": 3,
+   "materials": 3,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    225,
+    361,
+    368
+   ],
+   "parts": [
+    [
+     "enamel",
+     696
+    ],
+    [
+     "steel",
+     520
+    ],
+    [
+     "dark",
+     138
+    ]
+   ],
+   "unseen": {
+    "total": 122,
+    "by": {
+     "enamel": 60,
+     "steel": 50,
+     "dark": 12
+    }
+   },
+   "spareFlat": {
+    "total": 49,
+    "by": {
+     "enamel": 8,
+     "steel": 35,
+     "dark": 6
+    }
+   }
+  }
+ },
+ "errors": []
+}

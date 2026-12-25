@@ -1,0 +1,44 @@
+{
+ "object": "water heater",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 613,
+   "vertices": 949,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    557,
+    1370,
+    541
+   ],
+   "parts": [
+    [
+     "body",
+     577
+    ],
+    [
+     "cover plate",
+     36
+    ]
+   ],
+   "unseen": {
+    "total": 2,
+    "by": {
+     "body": 2
+    }
+   },
+   "spareFlat": {
+    "total": 2,
+    "by": {
+     "body": 2
+    }
+   }
+  }
+ },
+ "errors": []
+}

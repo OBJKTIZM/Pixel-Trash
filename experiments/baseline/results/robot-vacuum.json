@@ -1,0 +1,129 @@
+{
+ "object": "robot vacuum",
+ "folder": "robot-vacuum",
+ "made": {
+  "source": {
+   "triangles": 849,
+   "vertices": 707,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    348,
+    90,
+    342
+   ],
+   "parts": [
+    [
+     "unnamed",
+     834
+    ],
+    [
+     "unnamed",
+     15
+    ]
+   ],
+   "unseen": {
+    "total": 88,
+    "by": {
+     "unnamed": 88
+    }
+   },
+   "spareFlat": {
+    "total": 20,
+    "by": {
+     "unnamed": 20
+    }
+   }
+  },
+  "baseline": {
+   "triangles": 265,
+   "vertices": 302,
+   "meshes": 8,
+   "draws": 8,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    347,
+    90,
+    342
+   ],
+   "parts": [
+    [
+     "body",
+     150
+    ],
+    [
+     "lid",
+     36
+    ],
+    [
+     "button pod",
+     34
+    ],
+    [
+     "left wheel",
+     10
+    ],
+    [
+     "right wheel",
+     10
+    ],
+    [
+     "caster",
+     10
+    ],
+    [
+     "brush hub",
+     7
+    ],
+    [
+     "side brush",
+     8
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 1.86,
+    "averageOver2": 0.09,
+    "averageFarthest": 3.55,
+    "worst": [
+     {
+      "turn": 320,
+      "up": 8,
+      "differ": 2.84,
+      "over2": 0.28,
+      "farthest": 5.8
+     },
+     {
+      "turn": 320,
+      "up": 30,
+      "differ": 1.54,
+      "over2": 0.14,
+      "farthest": 5.7
+     },
+     {
+      "turn": 50,
+      "up": 8,
+      "differ": 1.74,
+      "over2": 0.12,
+      "farthest": 5
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

@@ -1,0 +1,46 @@
+{
+ "object": "mason jar take 2",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 486,
+   "vertices": 402,
+   "meshes": 3,
+   "draws": 3,
+   "materials": 3,
+   "textures": [
+    "map 512x512"
+   ],
+   "sizeMm": [
+    89,
+    170,
+    90
+   ],
+   "parts": [
+    [
+     "unnamed",
+     270
+    ],
+    [
+     "unnamed",
+     18
+    ],
+    [
+     "unnamed",
+     198
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 4,
+    "by": {
+     "unnamed": 4
+    }
+   }
+  }
+ },
+ "errors": []
+}

@@ -1,0 +1,130 @@
+{
+ "object": "jam jar",
+ "folder": "jam-jar",
+ "made": {
+  "source": {
+   "triangles": 444,
+   "vertices": 311,
+   "meshes": 5,
+   "draws": 5,
+   "materials": 4,
+   "textures": [
+    "map 512x512"
+   ],
+   "sizeMm": [
+    73,
+    90,
+    71
+   ],
+   "parts": [
+    [
+     "glass",
+     196
+    ],
+    [
+     "jam",
+     84
+    ],
+    [
+     "label",
+     24
+    ],
+    [
+     "lid-side",
+     112
+    ],
+    [
+     "lid-top",
+     28
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 30,
+    "by": {
+     "glass": 2,
+     "jam": 28
+    }
+   }
+  },
+  "baseline": {
+   "triangles": 322,
+   "vertices": 260,
+   "meshes": 5,
+   "draws": 5,
+   "materials": 4,
+   "textures": [
+    "map 512x512"
+   ],
+   "sizeMm": [
+    72,
+    90,
+    71
+   ],
+   "parts": [
+    [
+     "glass",
+     136
+    ],
+    [
+     "jam",
+     52
+    ],
+    [
+     "label",
+     26
+    ],
+    [
+     "lid-side",
+     96
+    ],
+    [
+     "lid-top",
+     12
+    ]
+   ],
+   "unseen": {
+    "total": 12,
+    "by": {
+     "glass": 12
+    }
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 0.51,
+    "averageOver2": 0,
+    "averageFarthest": 2.25,
+    "worst": [
+     {
+      "turn": 5,
+      "up": 8,
+      "differ": 0.53,
+      "over2": 0,
+      "farthest": 3
+     },
+     {
+      "turn": 50,
+      "up": 30,
+      "differ": 0.72,
+      "over2": 0.02,
+      "farthest": 3
+     },
+     {
+      "turn": 95,
+      "up": 30,
+      "differ": 0.62,
+      "over2": 0.01,
+      "farthest": 3
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

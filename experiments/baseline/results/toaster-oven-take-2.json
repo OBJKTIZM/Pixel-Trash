@@ -1,0 +1,144 @@
+{
+ "object": "toaster oven take 2",
+ "folder": "toaster-oven-take-2",
+ "made": {
+  "source": {
+   "triangles": 881,
+   "vertices": 2643,
+   "meshes": 3,
+   "draws": 3,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    450,
+    260,
+    580
+   ],
+   "parts": [
+    [
+     "unnamed",
+     774
+    ],
+    [
+     "unnamed",
+     104
+    ],
+    [
+     "unnamed",
+     3
+    ]
+   ],
+   "unseen": {
+    "total": 70,
+    "by": {
+     "unnamed": 70
+    }
+   },
+   "spareFlat": {
+    "total": 44,
+    "by": {
+     "unnamed": 44
+    }
+   }
+  },
+  "baseline": {
+   "triangles": 350,
+   "vertices": 536,
+   "meshes": 10,
+   "draws": 10,
+   "materials": 3,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    450,
+    258,
+    581
+   ],
+   "parts": [
+    [
+     "body",
+     84
+    ],
+    [
+     "chamber",
+     10
+    ],
+    [
+     "rails",
+     12
+    ],
+    [
+     "elements",
+     16
+    ],
+    [
+     "rack wires",
+     36
+    ],
+    [
+     "feet",
+     52
+    ],
+    [
+     "knobs",
+     57
+    ],
+    [
+     "cord",
+     20
+    ],
+    [
+     "door frame",
+     60
+    ],
+    [
+     "glass",
+     3
+    ]
+   ],
+   "unseen": {
+    "total": 10,
+    "by": {
+     "elements": 8,
+     "door frame": 2
+    }
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 0.89,
+    "averageOver2": 0,
+    "averageFarthest": 2.47,
+    "worst": [
+     {
+      "turn": 50,
+      "up": 60,
+      "differ": 1.22,
+      "over2": 0.02,
+      "farthest": 3.8
+     },
+     {
+      "turn": 5,
+      "up": 30,
+      "differ": 1.31,
+      "over2": 0,
+      "farthest": 3.4
+     },
+     {
+      "turn": 275,
+      "up": 60,
+      "differ": 0.79,
+      "over2": 0.01,
+      "farthest": 3.4
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

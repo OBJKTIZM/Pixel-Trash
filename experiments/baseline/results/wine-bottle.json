@@ -1,0 +1,93 @@
+{
+ "object": "wine bottle",
+ "folder": "wine-bottle",
+ "made": {
+  "source": {
+   "triangles": 432,
+   "vertices": 494,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 512x512"
+   ],
+   "sizeMm": [
+    75,
+    300,
+    75
+   ],
+   "parts": [
+    [
+     "bottle",
+     432
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "baseline": {
+   "triangles": 284,
+   "vertices": 256,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 512x512"
+   ],
+   "sizeMm": [
+    75,
+    300,
+    75
+   ],
+   "parts": [
+    [
+     "bottle",
+     284
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 0.76,
+    "averageOver2": 0.02,
+    "averageFarthest": 2.7,
+    "worst": [
+     {
+      "turn": 50,
+      "up": 30,
+      "differ": 0.95,
+      "over2": 0.03,
+      "farthest": 3
+     },
+     {
+      "turn": 140,
+      "up": 30,
+      "differ": 0.89,
+      "over2": 0.03,
+      "farthest": 3
+     },
+     {
+      "turn": 230,
+      "up": 30,
+      "differ": 0.95,
+      "over2": 0.03,
+      "farthest": 3
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

@@ -1,0 +1,44 @@
+{
+ "object": "compost bin",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 658,
+   "vertices": 833,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    785,
+    905,
+    1026
+   ],
+   "parts": [
+    [
+     "body",
+     594
+    ],
+    [
+     "lid",
+     64
+    ]
+   ],
+   "unseen": {
+    "total": 4,
+    "by": {
+     "lid": 4
+    }
+   },
+   "spareFlat": {
+    "total": 3,
+    "by": {
+     "body": 3
+    }
+   }
+  }
+ },
+ "errors": []
+}

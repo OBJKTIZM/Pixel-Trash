@@ -1,0 +1,108 @@
+{
+ "object": "garment steamer",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 1326,
+   "vertices": 1049,
+   "meshes": 18,
+   "draws": 18,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    347,
+    1443,
+    320
+   ],
+   "parts": [
+    [
+     "unnamed",
+     128
+    ],
+    [
+     "unnamed",
+     18
+    ],
+    [
+     "unnamed",
+     18
+    ],
+    [
+     "unnamed",
+     18
+    ],
+    [
+     "unnamed",
+     18
+    ],
+    [
+     "unnamed",
+     180
+    ],
+    [
+     "unnamed",
+     84
+    ],
+    [
+     "unnamed",
+     60
+    ],
+    [
+     "unnamed",
+     64
+    ],
+    [
+     "unnamed",
+     136
+    ],
+    [
+     "unnamed",
+     32
+    ],
+    [
+     "unnamed",
+     32
+    ],
+    [
+     "unnamed",
+     48
+    ],
+    [
+     "unnamed",
+     132
+    ],
+    [
+     "unnamed",
+     24
+    ],
+    [
+     "unnamed",
+     200
+    ],
+    [
+     "unnamed",
+     32
+    ],
+    [
+     "unnamed",
+     102
+    ]
+   ],
+   "unseen": {
+    "total": 72,
+    "by": {
+     "unnamed": 72
+    }
+   },
+   "spareFlat": {
+    "total": 102,
+    "by": {
+     "unnamed": 102
+    }
+   }
+  }
+ },
+ "errors": []
+}

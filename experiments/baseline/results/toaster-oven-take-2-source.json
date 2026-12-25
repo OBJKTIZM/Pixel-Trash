@@ -1,0 +1,48 @@
+{
+ "object": "toaster oven take 2",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 881,
+   "vertices": 2643,
+   "meshes": 3,
+   "draws": 3,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    450,
+    260,
+    580
+   ],
+   "parts": [
+    [
+     "unnamed",
+     774
+    ],
+    [
+     "unnamed",
+     104
+    ],
+    [
+     "unnamed",
+     3
+    ]
+   ],
+   "unseen": {
+    "total": 70,
+    "by": {
+     "unnamed": 70
+    }
+   },
+   "spareFlat": {
+    "total": 44,
+    "by": {
+     "unnamed": 44
+    }
+   }
+  }
+ },
+ "errors": []
+}

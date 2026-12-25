@@ -1,0 +1,121 @@
+{
+ "object": "shower caddy",
+ "folder": "shower-caddy",
+ "made": {
+  "source": {
+   "triangles": 1136,
+   "vertices": 1295,
+   "meshes": 3,
+   "draws": 3,
+   "materials": 3,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    281,
+    715,
+    221
+   ],
+   "parts": [
+    [
+     "wire",
+     896
+    ],
+    [
+     "plastic",
+     212
+    ],
+    [
+     "mesh",
+     28
+    ]
+   ],
+   "unseen": {
+    "total": 16,
+    "by": {
+     "plastic": 16
+    }
+   },
+   "spareFlat": {
+    "total": 4,
+    "by": {
+     "plastic": 4
+    }
+   }
+  },
+  "baseline": {
+   "triangles": 473,
+   "vertices": 819,
+   "meshes": 5,
+   "draws": 5,
+   "materials": 3,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    281,
+    715,
+    221
+   ],
+   "parts": [
+    [
+     "wire",
+     293
+    ],
+    [
+     "plastic",
+     110
+    ],
+    [
+     "mesh",
+     28
+    ],
+    [
+     "soap-dish",
+     20
+    ],
+    [
+     "soap",
+     22
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 5.91,
+    "averageOver2": 0.09,
+    "averageFarthest": 4.23,
+    "worst": [
+     {
+      "turn": 140,
+      "up": 30,
+      "differ": 7.41,
+      "over2": 0.12,
+      "farthest": 6
+     },
+     {
+      "turn": 230,
+      "up": 30,
+      "differ": 7.42,
+      "over2": 0.12,
+      "farthest": 5.4
+     },
+     {
+      "turn": 185,
+      "up": 60,
+      "differ": 5.27,
+      "over2": 0.12,
+      "farthest": 5.2
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

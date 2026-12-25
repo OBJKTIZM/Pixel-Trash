@@ -1,0 +1,44 @@
+{
+ "object": "pressure washer",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 1288,
+   "vertices": 1071,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    354,
+    896,
+    395
+   ],
+   "parts": [
+    [
+     "unnamed",
+     1084
+    ],
+    [
+     "unnamed",
+     204
+    ]
+   ],
+   "unseen": {
+    "total": 61,
+    "by": {
+     "unnamed": 61
+    }
+   },
+   "spareFlat": {
+    "total": 40,
+    "by": {
+     "unnamed": 40
+    }
+   }
+  }
+ },
+ "errors": []
+}

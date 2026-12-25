@@ -1,0 +1,97 @@
+{
+ "object": "bubble sheet",
+ "folder": "bubble-sheet",
+ "made": {
+  "source": {
+   "triangles": 1344,
+   "vertices": 765,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 1024x512"
+   ],
+   "sizeMm": [
+    449,
+    123,
+    353
+   ],
+   "parts": [
+    [
+     "bubble sheet",
+     1344
+    ]
+   ],
+   "unseen": {
+    "total": 56,
+    "by": {
+     "bubble sheet": 56
+    }
+   },
+   "spareFlat": {
+    "total": 10,
+    "by": {
+     "bubble sheet": 10
+    }
+   }
+  },
+  "baseline": {
+   "triangles": 230,
+   "vertices": 162,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 1024x512"
+   ],
+   "sizeMm": [
+    448,
+    127,
+    353
+   ],
+   "parts": [
+    [
+     "bubble sheet",
+     230
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 2.14,
+    "averageOver2": 1.18,
+    "averageFarthest": 10.42,
+    "worst": [
+     {
+      "turn": 5,
+      "up": 8,
+      "differ": 3.68,
+      "over2": 2.12,
+      "farthest": 16
+     },
+     {
+      "turn": 95,
+      "up": 8,
+      "differ": 9.75,
+      "over2": 7.64,
+      "farthest": 16
+     },
+     {
+      "turn": 140,
+      "up": 8,
+      "differ": 6.97,
+      "over2": 4.97,
+      "farthest": 15.4
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

@@ -1,0 +1,40 @@
+{
+ "object": "handheld vacuum",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 1004,
+   "vertices": 3012,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    116,
+    182,
+    400
+   ],
+   "parts": [
+    [
+     "unnamed",
+     1004
+    ]
+   ],
+   "unseen": {
+    "total": 179,
+    "by": {
+     "unnamed": 179
+    }
+   },
+   "spareFlat": {
+    "total": 17,
+    "by": {
+     "unnamed": 17
+    }
+   }
+  }
+ },
+ "errors": []
+}

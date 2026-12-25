@@ -1,0 +1,38 @@
+{
+ "object": "recycling bin",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 660,
+   "vertices": 485,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    577,
+    383,
+    404
+   ],
+   "parts": [
+    [
+     "recycling-bin",
+     660
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 194,
+    "by": {
+     "recycling-bin": 194
+    }
+   }
+  }
+ },
+ "errors": []
+}

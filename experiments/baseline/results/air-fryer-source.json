@@ -1,0 +1,49 @@
+{
+ "object": "air fryer",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 984,
+   "vertices": 749,
+   "meshes": 3,
+   "draws": 3,
+   "materials": 3,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    280,
+    320,
+    338
+   ],
+   "parts": [
+    [
+     "body",
+     948
+    ],
+    [
+     "basket",
+     26
+    ],
+    [
+     "panel",
+     10
+    ]
+   ],
+   "unseen": {
+    "total": 25,
+    "by": {
+     "body": 21,
+     "basket": 4
+    }
+   },
+   "spareFlat": {
+    "total": 32,
+    "by": {
+     "body": 32
+    }
+   }
+  }
+ },
+ "errors": []
+}

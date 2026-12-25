@@ -1,0 +1,133 @@
+{
+ "object": "bread bag",
+ "folder": "bread-bag",
+ "made": {
+  "source": {
+   "triangles": 732,
+   "vertices": 498,
+   "meshes": 6,
+   "draws": 6,
+   "materials": 4,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    430,
+    119,
+    143
+   ],
+   "parts": [
+    [
+     "loaf",
+     168
+    ],
+    [
+     "bag",
+     512
+    ],
+    [
+     "unnamed",
+     16
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ]
+   ],
+   "unseen": {
+    "total": 4,
+    "by": {
+     "loaf": 4
+    }
+   },
+   "spareFlat": {
+    "total": 5,
+    "by": {
+     "loaf": 4,
+     "bag": 1
+    }
+   }
+  },
+  "baseline": {
+   "triangles": 224,
+   "vertices": 256,
+   "meshes": 4,
+   "draws": 4,
+   "materials": 4,
+   "textures": [
+    "map 1024x1024",
+    "normalMap 512x512"
+   ],
+   "sizeMm": [
+    431,
+    119,
+    143
+   ],
+   "parts": [
+    [
+     "loaf",
+     32
+    ],
+    [
+     "bag",
+     172
+    ],
+    [
+     "tie",
+     16
+    ],
+    [
+     "tie wires",
+     4
+    ]
+   ],
+   "unseen": {
+    "total": 2,
+    "by": {
+     "bag": 2
+    }
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 3.14,
+    "averageOver2": 0.59,
+    "averageFarthest": 6.63,
+    "worst": [
+     {
+      "turn": 230,
+      "up": 8,
+      "differ": 3.18,
+      "over2": 1,
+      "farthest": 9.9
+     },
+     {
+      "turn": 275,
+      "up": 8,
+      "differ": 5.42,
+      "over2": 2.52,
+      "farthest": 9.8
+     },
+     {
+      "turn": 320,
+      "up": 8,
+      "differ": 3.54,
+      "over2": 0.89,
+      "farthest": 9
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

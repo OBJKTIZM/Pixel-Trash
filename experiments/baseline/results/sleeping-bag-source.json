@@ -1,0 +1,39 @@
+{
+ "object": "sleeping bag",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 263,
+   "vertices": 216,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024",
+    "normalMap 1024x1024"
+   ],
+   "sizeMm": [
+    447,
+    255,
+    687
+   ],
+   "parts": [
+    [
+     "sleeping-bag",
+     263
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 2,
+    "by": {
+     "sleeping-bag": 2
+    }
+   }
+  }
+ },
+ "errors": []
+}

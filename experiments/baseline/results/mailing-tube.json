@@ -1,0 +1,122 @@
+{
+ "object": "mailing tube",
+ "folder": "mailing-tube",
+ "made": {
+  "source": {
+   "triangles": 1136,
+   "vertices": 681,
+   "meshes": 4,
+   "draws": 4,
+   "materials": 4,
+   "textures": [
+    "map 1024x512"
+   ],
+   "sizeMm": [
+    753,
+    110,
+    248
+   ],
+   "parts": [
+    [
+     "unnamed",
+     672
+    ],
+    [
+     "unnamed",
+     224
+    ],
+    [
+     "unnamed",
+     192
+    ],
+    [
+     "unnamed",
+     48
+    ]
+   ],
+   "unseen": {
+    "total": 43,
+    "by": {
+     "unnamed": 43
+    }
+   },
+   "spareFlat": {
+    "total": 398,
+    "by": {
+     "unnamed": 398
+    }
+   }
+  },
+  "baseline": {
+   "triangles": 340,
+   "vertices": 273,
+   "meshes": 3,
+   "draws": 3,
+   "materials": 3,
+   "textures": [
+    "map 1024x512"
+   ],
+   "sizeMm": [
+    753,
+    110,
+    247
+   ],
+   "parts": [
+    [
+     "tube",
+     268
+    ],
+    [
+     "plug",
+     52
+    ],
+    [
+     "label flap",
+     20
+    ]
+   ],
+   "unseen": {
+    "total": 11,
+    "by": {
+     "tube": 10,
+     "plug": 1
+    }
+   },
+   "spareFlat": {
+    "total": 4,
+    "by": {
+     "tube": 4
+    }
+   },
+   "outline": {
+    "averageDiffer": 1.41,
+    "averageOver2": 0.02,
+    "averageFarthest": 2.24,
+    "worst": [
+     {
+      "turn": 275,
+      "up": 60,
+      "differ": 1.22,
+      "over2": 0.03,
+      "farthest": 3.4
+     },
+     {
+      "turn": 185,
+      "up": 8,
+      "differ": 1.5,
+      "over2": 0.02,
+      "farthest": 3
+     },
+     {
+      "turn": 230,
+      "up": 8,
+      "differ": 2.75,
+      "over2": 0.09,
+      "farthest": 3
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

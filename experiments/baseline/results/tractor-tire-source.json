@@ -1,0 +1,39 @@
+{
+ "object": "tractor tire",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 1228,
+   "vertices": 1600,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 2048x2048",
+    "normalMap 2048x2048"
+   ],
+   "sizeMm": [
+    1735,
+    470,
+    1724
+   ],
+   "parts": [
+    [
+     "tractor-tire",
+     1228
+    ]
+   ],
+   "unseen": {
+    "total": 2,
+    "by": {
+     "tractor-tire": 2
+    }
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  }
+ },
+ "errors": []
+}

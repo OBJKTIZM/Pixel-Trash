@@ -1,0 +1,256 @@
+{
+ "object": "storage bin",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 804,
+   "vertices": 1528,
+   "meshes": 55,
+   "draws": 55,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    414,
+    631,
+    474
+   ],
+   "parts": [
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     48
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     48
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     48
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     48
+    ]
+   ],
+   "unseen": {
+    "total": 269,
+    "by": {
+     "unnamed": 269
+    }
+   },
+   "spareFlat": {
+    "total": 16,
+    "by": {
+     "unnamed": 16
+    }
+   }
+  }
+ },
+ "errors": []
+}

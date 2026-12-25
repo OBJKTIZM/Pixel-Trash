@@ -1,0 +1,41 @@
+{
+ "object": "bicycle tire",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 760,
+   "vertices": 476,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024",
+    "normalMap 1024x1024"
+   ],
+   "sizeMm": [
+    667,
+    64,
+    665
+   ],
+   "parts": [
+    [
+     "casing",
+     640
+    ],
+    [
+     "liner",
+     120
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  }
+ },
+ "errors": []
+}

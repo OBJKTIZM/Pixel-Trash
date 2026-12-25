@@ -1,0 +1,117 @@
+{
+ "object": "trailer wheel",
+ "folder": "trailer-wheel",
+ "made": {
+  "source": {
+   "triangles": 876,
+   "vertices": 551,
+   "meshes": 4,
+   "draws": 4,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024",
+    "normalMap 1024x1024"
+   ],
+   "sizeMm": [
+    521,
+    122,
+    529
+   ],
+   "parts": [
+    [
+     "tire",
+     440
+    ],
+    [
+     "rim",
+     320
+    ],
+    [
+     "rim centre",
+     84
+    ],
+    [
+     "bore collar",
+     32
+    ]
+   ],
+   "unseen": {
+    "total": 39,
+    "by": {
+     "tire": 39
+    }
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "baseline": {
+   "triangles": 356,
+   "vertices": 273,
+   "meshes": 3,
+   "draws": 3,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024",
+    "normalMap 1024x1024"
+   ],
+   "sizeMm": [
+    521,
+    122,
+    529
+   ],
+   "parts": [
+    [
+     "tire",
+     240
+    ],
+    [
+     "rim",
+     78
+    ],
+    [
+     "rim underside",
+     38
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 2.09,
+    "averageOver2": 0.53,
+    "averageFarthest": 3.67,
+    "worst": [
+     {
+      "turn": 5,
+      "up": 8,
+      "differ": 3.29,
+      "over2": 1.27,
+      "farthest": 4
+     },
+     {
+      "turn": 50,
+      "up": 8,
+      "differ": 3.35,
+      "over2": 1.31,
+      "farthest": 4
+     },
+     {
+      "turn": 95,
+      "up": 8,
+      "differ": 3.25,
+      "over2": 1.27,
+      "farthest": 4
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

@@ -1,0 +1,197 @@
+{
+ "object": "fire extinguisher",
+ "folder": "fire-extinguisher",
+ "made": {
+  "source": {
+   "triangles": 1202,
+   "vertices": 1112,
+   "meshes": 14,
+   "draws": 14,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    369,
+    477,
+    233
+   ],
+   "parts": [
+    [
+     "unnamed",
+     540
+    ],
+    [
+     "unnamed",
+     40
+    ],
+    [
+     "unnamed",
+     32
+    ],
+    [
+     "unnamed",
+     24
+    ],
+    [
+     "unnamed",
+     56
+    ],
+    [
+     "unnamed",
+     14
+    ],
+    [
+     "unnamed",
+     32
+    ],
+    [
+     "unnamed",
+     24
+    ],
+    [
+     "unnamed",
+     32
+    ],
+    [
+     "unnamed",
+     32
+    ],
+    [
+     "unnamed",
+     20
+    ],
+    [
+     "unnamed",
+     80
+    ],
+    [
+     "unnamed",
+     192
+    ],
+    [
+     "unnamed",
+     84
+    ]
+   ],
+   "unseen": {
+    "total": 63,
+    "by": {
+     "unnamed": 63
+    }
+   },
+   "spareFlat": {
+    "total": 100,
+    "by": {
+     "unnamed": 100
+    }
+   }
+  },
+  "baseline": {
+   "triangles": 477,
+   "vertices": 480,
+   "meshes": 13,
+   "draws": 13,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    369,
+    477,
+    234
+   ],
+   "parts": [
+    [
+     "cylinder",
+     155
+    ],
+    [
+     "valve head",
+     25
+    ],
+    [
+     "collar nut",
+     20
+    ],
+    [
+     "gauge",
+     20
+    ],
+    [
+     "gauge face",
+     8
+    ],
+    [
+     "outlet",
+     12
+    ],
+    [
+     "coupling",
+     20
+    ],
+    [
+     "handle",
+     26
+    ],
+    [
+     "lever",
+     26
+    ],
+    [
+     "pin",
+     7
+    ],
+    [
+     "pin ring",
+     48
+    ],
+    [
+     "hose",
+     72
+    ],
+    [
+     "nozzle",
+     38
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 3.18,
+    "averageOver2": 0.03,
+    "averageFarthest": 2.47,
+    "worst": [
+     {
+      "turn": 230,
+      "up": 30,
+      "differ": 4.67,
+      "over2": 0.07,
+      "farthest": 3
+     },
+     {
+      "turn": 320,
+      "up": 30,
+      "differ": 2.43,
+      "over2": 0.03,
+      "farthest": 3
+     },
+     {
+      "turn": 140,
+      "up": 60,
+      "differ": 2.89,
+      "over2": 0.13,
+      "farthest": 3
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

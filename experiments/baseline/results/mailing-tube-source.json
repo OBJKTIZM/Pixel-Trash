@@ -1,0 +1,52 @@
+{
+ "object": "mailing tube",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 1136,
+   "vertices": 681,
+   "meshes": 4,
+   "draws": 4,
+   "materials": 4,
+   "textures": [
+    "map 1024x512"
+   ],
+   "sizeMm": [
+    753,
+    110,
+    248
+   ],
+   "parts": [
+    [
+     "unnamed",
+     672
+    ],
+    [
+     "unnamed",
+     224
+    ],
+    [
+     "unnamed",
+     192
+    ],
+    [
+     "unnamed",
+     48
+    ]
+   ],
+   "unseen": {
+    "total": 43,
+    "by": {
+     "unnamed": 43
+    }
+   },
+   "spareFlat": {
+    "total": 398,
+    "by": {
+     "unnamed": 398
+    }
+   }
+  }
+ },
+ "errors": []
+}

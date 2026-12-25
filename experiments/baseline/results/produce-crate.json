@@ -1,0 +1,109 @@
+{
+ "object": "produce crate",
+ "folder": "produce-crate",
+ "made": {
+  "source": {
+   "triangles": 551,
+   "vertices": 1092,
+   "meshes": 3,
+   "draws": 3,
+   "materials": 3,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    502,
+    253,
+    369
+   ],
+   "parts": [
+    [
+     "unnamed",
+     360
+    ],
+    [
+     "unnamed",
+     180
+    ],
+    [
+     "unnamed",
+     11
+    ]
+   ],
+   "unseen": {
+    "total": 33,
+    "by": {
+     "unnamed": 33
+    }
+   },
+   "spareFlat": {
+    "total": 5,
+    "by": {
+     "unnamed": 5
+    }
+   }
+  },
+  "baseline": {
+   "triangles": 139,
+   "vertices": 240,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    500,
+    255,
+    357
+   ],
+   "parts": [
+    [
+     "crate wood",
+     86
+    ],
+    [
+     "wire bands",
+     53
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 0.87,
+    "averageOver2": 0.1,
+    "averageFarthest": 7.32,
+    "worst": [
+     {
+      "turn": 275,
+      "up": 60,
+      "differ": 1.53,
+      "over2": 0.22,
+      "farthest": 11.2
+     },
+     {
+      "turn": 50,
+      "up": 60,
+      "differ": 1.02,
+      "over2": 0.17,
+      "farthest": 10.8
+     },
+     {
+      "turn": 140,
+      "up": 60,
+      "differ": 0.92,
+      "over2": 0.07,
+      "farthest": 10.2
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

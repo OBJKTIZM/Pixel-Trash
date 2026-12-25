@@ -1,0 +1,37 @@
+{
+ "object": "motorcycle tire",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 768,
+   "vertices": 450,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024",
+    "normalMap 1024x1024"
+   ],
+   "sizeMm": [
+    640,
+    136,
+    640
+   ],
+   "parts": [
+    [
+     "motorcycle tire",
+     768
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  }
+ },
+ "errors": []
+}

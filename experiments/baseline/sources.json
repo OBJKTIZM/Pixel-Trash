@@ -1,10 +1,10 @@
 {
   "food can": {
-    "class": "small",
+    "class": "small", "baseline": "food-can-12",
     "module": "/experiments/scout/food-can/model.js"
   },
   "lawn chair": {
-    "class": "medium",
+    "class": "medium", "baseline": "lawn-chair-2",
     "probe": "lawn-chair",
     "variant": "classic",
     "state": "open"
@@ -40,7 +40,7 @@
     "state": "whole"
   },
   "shopping cart": {
-    "class": "medium",
+    "class": "medium", "baseline": "shopping-cart-opus",
     "probe": "shopping-cart",
     "variant": "standard cart",
     "state": "seat folded"
@@ -52,7 +52,7 @@
     "state": "lowered"
   },
   "work boot": {
-    "class": "small",
+    "class": "small", "baseline": "work-boot-opus",
     "module": "/experiments/scout/work-boot/model.js"
   },
   "couch": {
@@ -76,7 +76,7 @@
     "module": "/experiments/scout/bicycle/model.js"
   },
   "table fan": {
-    "class": "medium",
+    "class": "medium", "baseline": "table-fan-opus",
     "module": "/experiments/scout/table-fan/model.js"
   },
   "teddy bear": {
@@ -154,5 +154,277 @@
   "waste oil tank": {
     "class": "medium",
     "module": "/experiments/scout/waste-oil-tank/model.js"
+  },
+  "plastic trash can": {
+    "class": "medium",
+    "module": "/experiments/scout/plastic-trash-can/model.js"
+  },
+  "step trash can": {
+    "class": "medium",
+    "module": "/experiments/scout/step-trash-can/model.js"
+  },
+  "wastebasket": {
+    "class": "medium",
+    "module": "/experiments/scout/wastebasket/model.js"
+  },
+  "ash can": {
+    "class": "medium",
+    "module": "/experiments/scout/ash-can/model.js"
+  },
+  "trash can lid": {
+    "class": "medium",
+    "module": "/experiments/scout/trash-can-lid/model.js"
+  },
+  "recycling bin": {
+    "class": "medium",
+    "module": "/experiments/scout/recycling-bin/model.js"
+  },
+  "compost bin": {
+    "class": "medium",
+    "module": "/experiments/scout/compost-bin/model.js"
+  },
+  "wheeled trash bin": {
+    "class": "medium",
+    "module": "/experiments/scout/wheeled-trash-bin/model.js"
+  },
+  "street litter bin": {
+    "class": "medium",
+    "module": "/experiments/scout/street-litter-bin/model.js"
+  },
+  "dumpster": {
+    "class": "large",
+    "module": "/experiments/scout/dumpster/model.js"
+  },
+  "skip bin": {
+    "class": "large",
+    "module": "/experiments/scout/skip-bin/model.js"
+  },
+  "microwave": {
+    "class": "medium",
+    "module": "/experiments/scout/microwave/model.js"
+  },
+  "five-gallon bucket": {
+    "class": "medium",
+    "module": "/experiments/scout/five-gallon-bucket-take-2/model.js"
+  },
+  "fire extinguisher": {
+    "class": "medium",
+    "module": "/experiments/scout/fire-extinguisher/model.js"
+  },
+  "window air conditioner": {
+    "class": "medium",
+    "module": "/experiments/baseline/window-air-conditioner/model.js"
+  },
+  "milk can": {
+    "class": "medium",
+    "module": "/experiments/baseline/milk-can/model.js"
+  },
+  "camp lantern": {
+    "class": "medium",
+    "module": "/experiments/baseline/camp-lantern/model.js"
+  },
+  "canister vacuum": {
+    "class": "medium",
+    "module": "/experiments/scout/canister-vacuum/model.js"
+  },
+  "garment steamer": {
+    "class": "medium",
+    "module": "/experiments/scout/garment-steamer/model.js"
+  },
+  "pressure washer": {
+    "class": "medium",
+    "module": "/experiments/scout/pressure-washer/model.js"
+  },
+  "wet-dry vacuum": {
+    "class": "medium",
+    "module": "/experiments/scout/wet-dry-vacuum/model.js"
+  },
+  "floor polisher": {
+    "class": "medium",
+    "module": "/experiments/scout/floor-polisher/model.js"
+  },
+  "handheld vacuum": {
+    "class": "medium",
+    "module": "/experiments/scout/handheld-vacuum/model.js"
+  },
+  "carpet cleaner": {
+    "class": "medium",
+    "module": "/experiments/scout/carpet-cleaner/model.js"
+  },
+  "robot vacuum": {
+    "class": "medium",
+    "module": "/experiments/scout/robot-vacuum/model.js"
+  },
+  "truck tire": {
+    "class": "medium",
+    "module": "/experiments/scout/truck-tire/model.js"
+  },
+  "tractor tire": {
+    "class": "large",
+    "module": "/experiments/scout/tractor-tire/model.js"
+  },
+  "motorcycle tire": {
+    "class": "medium",
+    "module": "/experiments/scout/motorcycle-tire/model.js"
+  },
+  "bicycle tire": {
+    "class": "medium",
+    "module": "/experiments/scout/bicycle-tire/model.js"
+  },
+  "steel rim": {
+    "class": "medium",
+    "module": "/experiments/scout/steel-rim/model.js"
+  },
+  "alloy rim": {
+    "class": "medium",
+    "module": "/experiments/scout/alloy-rim/model.js"
+  },
+  "hubcap take 2": {
+    "class": "medium",
+    "module": "/experiments/scout/hubcap-take-2/model.js"
+  },
+  "wheel with tire": {
+    "class": "medium",
+    "module": "/experiments/scout/wheel-with-tire/model.js"
+  },
+  "trailer wheel": {
+    "class": "medium",
+    "module": "/experiments/scout/trailer-wheel/model.js"
+  },
+  "inner tube": {
+    "class": "medium",
+    "module": "/experiments/scout/inner-tube/model.js"
+  },
+  "tire chain": {
+    "class": "medium",
+    "module": "/experiments/scout/tire-chain/model.js"
+  },
+  "toaster oven take 2": {
+    "class": "medium",
+    "module": "/experiments/scout/toaster-oven-take-2/model.js"
+  },
+  "blender": {
+    "class": "medium",
+    "module": "/experiments/scout/blender/model.js"
+  },
+  "coffee maker": {
+    "class": "medium",
+    "module": "/experiments/scout/coffee-maker/model.js"
+  },
+  "stand mixer take 2": {
+    "class": "medium",
+    "module": "/experiments/scout/stand-mixer-take-2/model.js"
+  },
+  "slow cooker": {
+    "class": "medium",
+    "module": "/experiments/scout/slow-cooker/model.js"
+  },
+  "food processor": {
+    "class": "medium",
+    "module": "/experiments/scout/food-processor/model.js"
+  },
+  "air fryer": {
+    "class": "medium",
+    "module": "/experiments/scout/air-fryer/model.js"
+  },
+  "bubble sheet": {
+    "class": "medium",
+    "module": "/experiments/scout/bubble-sheet/model.js"
+  },
+  "mailing tube": {
+    "class": "medium",
+    "module": "/experiments/scout/mailing-tube/model.js"
+  },
+  "cardboard sheet": {
+    "class": "medium",
+    "module": "/experiments/scout/cardboard-sheet/model.js"
+  },
+  "bulk sack": {
+    "class": "medium",
+    "module": "/experiments/scout/bulk-sack/model.js"
+  },
+  "plastic strapping": {
+    "class": "medium",
+    "module": "/experiments/scout/plastic-strapping/model.js"
+  },
+  "plastic pallet": {
+    "class": "medium",
+    "module": "/experiments/scout/plastic-pallet/model.js"
+  },
+  "bottle crate": {
+    "class": "medium",
+    "module": "/experiments/scout/bottle-crate/model.js"
+  },
+  "wood crate": {
+    "class": "medium",
+    "module": "/experiments/scout/wood-crate/model.js"
+  },
+  "produce crate": {
+    "class": "medium",
+    "module": "/experiments/scout/produce-crate/model.js"
+  },
+  "plastic tote": {
+    "class": "medium",
+    "module": "/experiments/scout/plastic-tote/model.js"
+  },
+  "storage bin": {
+    "class": "medium",
+    "module": "/experiments/scout/storage-bin/model.js"
+  },
+  "bread tray": {
+    "class": "medium",
+    "module": "/experiments/scout/bread-tray/model.js"
+  },
+  "hamper take 2": {
+    "class": "medium",
+    "module": "/experiments/scout/hamper-take-2/model.js"
+  },
+  "drink pack take 2": {
+    "class": "medium",
+    "module": "/experiments/scout/drink-pack-take-2/model.js"
+  },
+  "shower caddy": {
+    "class": "medium",
+    "module": "/experiments/scout/shower-caddy/model.js"
+  },
+  "bread bag": {
+    "class": "medium",
+    "module": "/experiments/scout/bread-bag/model.js"
+  },
+  "liquor bottle": {
+    "class": "small",
+    "module": "/experiments/scout/liquor-bottle/model.js"
+  },
+  "mason jar take 2": {
+    "class": "small",
+    "module": "/experiments/scout/mason-jar-take-2/model.js"
+  },
+  "jam jar": {
+    "class": "small",
+    "module": "/experiments/scout/jam-jar/model.js"
+  },
+  "wine bottle": {
+    "class": "small",
+    "module": "/experiments/scout/wine-bottle/model.js"
+  },
+  "desktop tower": {
+    "class": "medium",
+    "module": "/experiments/baseline/desktop-tower/model.js"
+  },
+  "water heater": {
+    "class": "medium",
+    "module": "/experiments/baseline/water-heater/model.js"
+  },
+  "duffel bag": {
+    "class": "medium",
+    "module": "/experiments/baseline/duffel-bag/model.js"
+  },
+  "birdcage": {
+    "class": "medium",
+    "module": "/experiments/baseline/birdcage/model.js"
+  },
+  "sleeping bag": {
+    "class": "medium",
+    "module": "/experiments/baseline/sleeping-bag/model.js"
   }
 }

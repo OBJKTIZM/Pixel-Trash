@@ -1,0 +1,179 @@
+{
+ "object": "coffee maker",
+ "folder": "coffee-maker",
+ "made": {
+  "source": {
+   "triangles": 1129,
+   "vertices": 827,
+   "meshes": 13,
+   "draws": 13,
+   "materials": 6,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    219,
+    350,
+    261
+   ],
+   "parts": [
+    [
+     "unnamed",
+     452
+    ],
+    [
+     "unnamed",
+     2
+    ],
+    [
+     "unnamed",
+     2
+    ],
+    [
+     "unnamed",
+     36
+    ],
+    [
+     "unnamed",
+     132
+    ],
+    [
+     "unnamed",
+     132
+    ],
+    [
+     "unnamed",
+     84
+    ],
+    [
+     "unnamed",
+     56
+    ],
+    [
+     "unnamed",
+     36
+    ],
+    [
+     "unnamed",
+     16
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     84
+    ],
+    [
+     "unnamed",
+     85
+    ]
+   ],
+   "unseen": {
+    "total": 36,
+    "by": {
+     "unnamed": 36
+    }
+   },
+   "spareFlat": {
+    "total": 4,
+    "by": {
+     "unnamed": 4
+    }
+   }
+  },
+  "baseline": {
+   "triangles": 495,
+   "vertices": 370,
+   "meshes": 9,
+   "draws": 9,
+   "materials": 4,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    219,
+    350,
+    261
+   ],
+   "parts": [
+    [
+     "body",
+     156
+    ],
+    [
+     "warmer plate",
+     30
+    ],
+    [
+     "shower head",
+     8
+    ],
+    [
+     "power cord",
+     25
+    ],
+    [
+     "carafe glass",
+     106
+    ],
+    [
+     "carafe lid",
+     74
+    ],
+    [
+     "carafe handle",
+     52
+    ],
+    [
+     "basket",
+     26
+    ],
+    [
+     "pivot arm",
+     18
+    ]
+   ],
+   "unseen": {
+    "total": 17,
+    "by": {
+     "carafe glass": 17
+    }
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 0.72,
+    "averageOver2": 0,
+    "averageFarthest": 1.56,
+    "worst": [
+     {
+      "turn": 230,
+      "up": 8,
+      "differ": 0.79,
+      "over2": 0.01,
+      "farthest": 3
+     },
+     {
+      "turn": 95,
+      "up": 8,
+      "differ": 0.86,
+      "over2": 0,
+      "farthest": 2.4
+     },
+     {
+      "turn": 50,
+      "up": 30,
+      "differ": 0.96,
+      "over2": 0,
+      "farthest": 2.4
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

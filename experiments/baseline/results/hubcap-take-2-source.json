@@ -1,0 +1,38 @@
+{
+ "object": "hubcap take 2",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 684,
+   "vertices": 2052,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    390,
+    81,
+    384
+   ],
+   "parts": [
+    [
+     "hubcap",
+     684
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 1,
+    "by": {
+     "hubcap": 1
+    }
+   }
+  }
+ },
+ "errors": []
+}

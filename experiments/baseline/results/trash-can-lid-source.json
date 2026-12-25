@@ -1,0 +1,64 @@
+{
+ "object": "trash can lid",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 695,
+   "vertices": 575,
+   "meshes": 7,
+   "draws": 7,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    516,
+    203,
+    498
+   ],
+   "parts": [
+    [
+     "unnamed",
+     558
+    ],
+    [
+     "unnamed",
+     68
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     15
+    ],
+    [
+     "unnamed",
+     15
+    ],
+    [
+     "unnamed",
+     15
+    ]
+   ],
+   "unseen": {
+    "total": 12,
+    "by": {
+     "unnamed": 12
+    }
+   },
+   "spareFlat": {
+    "total": 6,
+    "by": {
+     "unnamed": 6
+    }
+   }
+  }
+ },
+ "errors": []
+}

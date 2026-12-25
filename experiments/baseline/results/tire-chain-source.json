@@ -1,0 +1,38 @@
+{
+ "object": "tire chain",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 426,
+   "vertices": 426,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    673,
+    89,
+    535
+   ],
+   "parts": [
+    [
+     "tire chain",
+     426
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 8,
+    "by": {
+     "tire chain": 8
+    }
+   }
+  }
+ },
+ "errors": []
+}

@@ -1,0 +1,40 @@
+{
+ "object": "carpet cleaner",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 932,
+   "vertices": 683,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    330,
+    1044,
+    402
+   ],
+   "parts": [
+    [
+     "carpet-cleaner",
+     932
+    ]
+   ],
+   "unseen": {
+    "total": 185,
+    "by": {
+     "carpet-cleaner": 185
+    }
+   },
+   "spareFlat": {
+    "total": 48,
+    "by": {
+     "carpet-cleaner": 48
+    }
+   }
+  }
+ },
+ "errors": []
+}

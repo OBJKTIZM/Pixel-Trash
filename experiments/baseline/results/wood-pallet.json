@@ -93,7 +93,7 @@
   },
   "baseline": {
    "triangles": 280,
-   "vertices": 840,
+   "vertices": 472,
    "meshes": 15,
    "draws": 15,
    "materials": 1,
@@ -206,7 +206,7 @@
   },
   "under": {
    "triangles": 264,
-   "vertices": 792,
+   "vertices": 456,
    "meshes": 15,
    "draws": 15,
    "materials": 1,

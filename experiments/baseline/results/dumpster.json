@@ -1,0 +1,170 @@
+{
+ "object": "dumpster",
+ "folder": "dumpster",
+ "made": {
+  "source": {
+   "triangles": 1310,
+   "vertices": 1559,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 2048x2048"
+   ],
+   "sizeMm": [
+    1848,
+    2848,
+    1541
+   ],
+   "parts": [
+    [
+     "body",
+     1090
+    ],
+    [
+     "lid",
+     220
+    ]
+   ],
+   "unseen": {
+    "total": 93,
+    "by": {
+     "body": 75,
+     "lid": 18
+    }
+   },
+   "spareFlat": {
+    "total": 117,
+    "by": {
+     "body": 56,
+     "lid": 61
+    }
+   }
+  },
+  "baseline": {
+   "triangles": 201,
+   "vertices": 603,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 2048x2048",
+    "normalMap 1024x1024"
+   ],
+   "sizeMm": [
+    1848,
+    2848,
+    1541
+   ],
+   "parts": [
+    [
+     "body",
+     167
+    ],
+    [
+     "lid",
+     34
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 0.49,
+    "averageOver2": 0.13,
+    "averageFarthest": 6.22,
+    "worst": [
+     {
+      "turn": 275,
+      "up": 60,
+      "differ": 0.84,
+      "over2": 0.38,
+      "farthest": 12.4
+     },
+     {
+      "turn": 275,
+      "up": 8,
+      "differ": 0.76,
+      "over2": 0.26,
+      "farthest": 9.9
+     },
+     {
+      "turn": 275,
+      "up": 30,
+      "differ": 0.82,
+      "over2": 0.29,
+      "farthest": 8.8
+     }
+    ]
+   }
+  },
+  "under": {
+   "triangles": 193,
+   "vertices": 579,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 2048x2048",
+    "normalMap 1024x1024"
+   ],
+   "sizeMm": [
+    1848,
+    2848,
+    1543
+   ],
+   "parts": [
+    [
+     "body",
+     159
+    ],
+    [
+     "lid",
+     34
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 0.62,
+    "averageOver2": 0.24,
+    "averageFarthest": 7.82,
+    "worst": [
+     {
+      "turn": 275,
+      "up": 60,
+      "differ": 0.98,
+      "over2": 0.48,
+      "farthest": 12.4
+     },
+     {
+      "turn": 95,
+      "up": 8,
+      "differ": 0.92,
+      "over2": 0.59,
+      "farthest": 10.5
+     },
+     {
+      "turn": 275,
+      "up": 8,
+      "differ": 0.93,
+      "over2": 0.37,
+      "farthest": 10.4
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

@@ -1,0 +1,55 @@
+{
+ "object": "jam jar",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 444,
+   "vertices": 311,
+   "meshes": 5,
+   "draws": 5,
+   "materials": 4,
+   "textures": [
+    "map 512x512"
+   ],
+   "sizeMm": [
+    73,
+    90,
+    71
+   ],
+   "parts": [
+    [
+     "glass",
+     196
+    ],
+    [
+     "jam",
+     84
+    ],
+    [
+     "label",
+     24
+    ],
+    [
+     "lid-side",
+     112
+    ],
+    [
+     "lid-top",
+     28
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 30,
+    "by": {
+     "glass": 2,
+     "jam": 28
+    }
+   }
+  }
+ },
+ "errors": []
+}

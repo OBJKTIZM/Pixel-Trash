@@ -1,0 +1,55 @@
+{
+ "object": "drink pack take 2",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 1422,
+   "vertices": 1350,
+   "meshes": 4,
+   "draws": 4,
+   "materials": 4,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    268,
+    205,
+    397
+   ],
+   "parts": [
+    [
+     "tray",
+     122
+    ],
+    [
+     "bottles",
+     1248
+    ],
+    [
+     "film outside",
+     26
+    ],
+    [
+     "film inside",
+     26
+    ]
+   ],
+   "unseen": {
+    "total": 38,
+    "by": {
+     "tray": 7,
+     "bottles": 30,
+     "film inside": 1
+    }
+   },
+   "spareFlat": {
+    "total": 40,
+    "by": {
+     "tray": 16,
+     "bottles": 24
+    }
+   }
+  }
+ },
+ "errors": []
+}

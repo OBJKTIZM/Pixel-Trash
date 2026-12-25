@@ -1,0 +1,40 @@
+{
+ "object": "plastic pallet",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 492,
+   "vertices": 1476,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    1200,
+    157,
+    1000
+   ],
+   "parts": [
+    [
+     "plastic pallet",
+     492
+    ]
+   ],
+   "unseen": {
+    "total": 82,
+    "by": {
+     "plastic pallet": 82
+    }
+   },
+   "spareFlat": {
+    "total": 4,
+    "by": {
+     "plastic pallet": 4
+    }
+   }
+  }
+ },
+ "errors": []
+}

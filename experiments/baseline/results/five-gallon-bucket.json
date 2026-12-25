@@ -1,0 +1,178 @@
+{
+ "object": "five-gallon bucket",
+ "folder": "five-gallon-bucket",
+ "made": {
+  "source": {
+   "triangles": 1008,
+   "vertices": 1092,
+   "meshes": 11,
+   "draws": 11,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    324,
+    370,
+    332
+   ],
+   "parts": [
+    [
+     "body",
+     462
+    ],
+    [
+     "lid",
+     210
+    ],
+    [
+     "tear tab",
+     12
+    ],
+    [
+     "tab stub",
+     12
+    ],
+    [
+     "tear tab",
+     12
+    ],
+    [
+     "tear tab",
+     12
+    ],
+    [
+     "tear tab",
+     12
+    ],
+    [
+     "tear tab",
+     12
+    ],
+    [
+     "lug",
+     12
+    ],
+    [
+     "lug",
+     12
+    ],
+    [
+     "wire handle",
+     240
+    ]
+   ],
+   "unseen": {
+    "total": 36,
+    "by": {
+     "body": 28,
+     "wire handle": 8
+    }
+   },
+   "spareFlat": {
+    "total": 2,
+    "by": {
+     "lid": 2
+    }
+   }
+  },
+  "baseline": {
+   "triangles": 510,
+   "vertices": 628,
+   "meshes": 11,
+   "draws": 11,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    324,
+    370,
+    332
+   ],
+   "parts": [
+    [
+     "body",
+     202
+    ],
+    [
+     "lid",
+     192
+    ],
+    [
+     "tear tab",
+     8
+    ],
+    [
+     "tab stub",
+     8
+    ],
+    [
+     "tear tab",
+     8
+    ],
+    [
+     "tear tab",
+     8
+    ],
+    [
+     "tear tab",
+     8
+    ],
+    [
+     "tear tab",
+     8
+    ],
+    [
+     "lug",
+     10
+    ],
+    [
+     "lug",
+     10
+    ],
+    [
+     "handle",
+     48
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 1.03,
+    "averageOver2": 0.04,
+    "averageFarthest": 3.01,
+    "worst": [
+     {
+      "turn": 275,
+      "up": 30,
+      "differ": 1.64,
+      "over2": 0.21,
+      "farthest": 4
+     },
+     {
+      "turn": 95,
+      "up": 30,
+      "differ": 1.59,
+      "over2": 0.18,
+      "farthest": 3.8
+     },
+     {
+      "turn": 95,
+      "up": 8,
+      "differ": 1.79,
+      "over2": 0.09,
+      "farthest": 3.4
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

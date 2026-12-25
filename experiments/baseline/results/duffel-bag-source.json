@@ -1,0 +1,76 @@
+{
+ "object": "duffel bag",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 407,
+   "vertices": 358,
+   "meshes": 10,
+   "draws": 10,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024",
+    "normalMap 1024x1024"
+   ],
+   "sizeMm": [
+    675,
+    246,
+    409
+   ],
+   "parts": [
+    [
+     "body",
+     124
+    ],
+    [
+     "full end",
+     10
+    ],
+    [
+     "slack end",
+     10
+    ],
+    [
+     "inside",
+     12
+    ],
+    [
+     "cloth",
+     7
+    ],
+    [
+     "front handle",
+     78
+    ],
+    [
+     "back handle",
+     60
+    ],
+    [
+     "shoulder strap",
+     84
+    ],
+    [
+     "ring and clips",
+     18
+    ],
+    [
+     "frayed threads",
+     4
+    ]
+   ],
+   "unseen": {
+    "total": 2,
+    "by": {
+     "inside": 1,
+     "cloth": 1
+    }
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  }
+ },
+ "errors": []
+}

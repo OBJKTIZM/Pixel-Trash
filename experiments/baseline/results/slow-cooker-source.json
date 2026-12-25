@@ -1,0 +1,118 @@
+{
+ "object": "slow cooker",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 1374,
+   "vertices": 1116,
+   "meshes": 19,
+   "draws": 19,
+   "materials": 5,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    389,
+    270,
+    270
+   ],
+   "parts": [
+    [
+     "shell base",
+     20
+    ],
+    [
+     "foot",
+     40
+    ],
+    [
+     "ledge",
+     40
+    ],
+    [
+     "shell body",
+     160
+    ],
+    [
+     "shell lip",
+     40
+    ],
+    [
+     "crock 1",
+     40
+    ],
+    [
+     "crock 2",
+     40
+    ],
+    [
+     "crock 3",
+     40
+    ],
+    [
+     "crock 4",
+     40
+    ],
+    [
+     "crock 5",
+     180
+    ],
+    [
+     "lid band",
+     40
+    ],
+    [
+     "lid band top",
+     40
+    ],
+    [
+     "glass lid",
+     220
+    ],
+    [
+     "knob socket",
+     56
+    ],
+    [
+     "handle right",
+     96
+    ],
+    [
+     "handle left",
+     96
+    ],
+    [
+     "dial",
+     60
+    ],
+    [
+     "dial bezel",
+     48
+    ],
+    [
+     "cord",
+     78
+    ]
+   ],
+   "unseen": {
+    "total": 33,
+    "by": {
+     "handle right": 8,
+     "handle left": 8,
+     "dial bezel": 2,
+     "cord": 15
+    }
+   },
+   "spareFlat": {
+    "total": 8,
+    "by": {
+     "shell base": 2,
+     "knob socket": 2,
+     "dial": 2,
+     "cord": 2
+    }
+   }
+  }
+ },
+ "errors": []
+}

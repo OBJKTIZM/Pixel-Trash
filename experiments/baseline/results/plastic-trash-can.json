@@ -1,0 +1,154 @@
+{
+ "object": "plastic trash can",
+ "folder": "plastic-trash-can",
+ "made": {
+  "source": {
+   "triangles": 720,
+   "vertices": 540,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    584,
+    690,
+    560
+   ],
+   "parts": [
+    [
+     "plastic trash can",
+     720
+    ]
+   ],
+   "unseen": {
+    "total": 14,
+    "by": {
+     "plastic trash can": 14
+    }
+   },
+   "spareFlat": {
+    "total": 70,
+    "by": {
+     "plastic trash can": 70
+    }
+   }
+  },
+  "baseline": {
+   "triangles": 358,
+   "vertices": 331,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    584,
+    690,
+    558
+   ],
+   "parts": [
+    [
+     "plastic trash can",
+     358
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 0.82,
+    "averageOver2": 0.11,
+    "averageFarthest": 5.32,
+    "worst": [
+     {
+      "turn": 50,
+      "up": 8,
+      "differ": 0.92,
+      "over2": 0.14,
+      "farthest": 8.1
+     },
+     {
+      "turn": 140,
+      "up": 8,
+      "differ": 0.92,
+      "over2": 0.16,
+      "farthest": 8.1
+     },
+     {
+      "turn": 230,
+      "up": 8,
+      "differ": 0.9,
+      "over2": 0.13,
+      "farthest": 8.1
+     }
+    ]
+   }
+  },
+  "under": {
+   "triangles": 326,
+   "vertices": 310,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    584,
+    690,
+    560
+   ],
+   "parts": [
+    [
+     "plastic trash can",
+     326
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 1.13,
+    "averageOver2": 0.23,
+    "averageFarthest": 5.96,
+    "worst": [
+     {
+      "turn": 50,
+      "up": 8,
+      "differ": 0.93,
+      "over2": 0.14,
+      "farthest": 8.1
+     },
+     {
+      "turn": 140,
+      "up": 8,
+      "differ": 1.02,
+      "over2": 0.17,
+      "farthest": 8.1
+     },
+     {
+      "turn": 230,
+      "up": 8,
+      "differ": 0.97,
+      "over2": 0.14,
+      "farthest": 8.1
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

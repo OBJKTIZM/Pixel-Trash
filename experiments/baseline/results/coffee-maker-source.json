@@ -1,0 +1,88 @@
+{
+ "object": "coffee maker",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 1129,
+   "vertices": 827,
+   "meshes": 13,
+   "draws": 13,
+   "materials": 6,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    219,
+    350,
+    261
+   ],
+   "parts": [
+    [
+     "unnamed",
+     452
+    ],
+    [
+     "unnamed",
+     2
+    ],
+    [
+     "unnamed",
+     2
+    ],
+    [
+     "unnamed",
+     36
+    ],
+    [
+     "unnamed",
+     132
+    ],
+    [
+     "unnamed",
+     132
+    ],
+    [
+     "unnamed",
+     84
+    ],
+    [
+     "unnamed",
+     56
+    ],
+    [
+     "unnamed",
+     36
+    ],
+    [
+     "unnamed",
+     16
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     84
+    ],
+    [
+     "unnamed",
+     85
+    ]
+   ],
+   "unseen": {
+    "total": 36,
+    "by": {
+     "unnamed": 36
+    }
+   },
+   "spareFlat": {
+    "total": 4,
+    "by": {
+     "unnamed": 4
+    }
+   }
+  }
+ },
+ "errors": []
+}

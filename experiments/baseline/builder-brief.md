@@ -22,7 +22,8 @@ How to work:
   3. What the "under" version cuts, and what shows.
   4. Any rule in rules.md that was wrong, unclear or missing.
   Give the same as your final answer, briefly.
-- Keep your own scripts and test pictures out of the repo.
+- Keep your own scripts and test pictures out of the repo, in a scratch folder of your own that no other builder uses.
+- Don't print whole files or long outputs again once you have read them: everything you print is read again at every step.
 - Read only: experiments/baseline/rules.md, your brief, the detailed model's files named in it, your own folder, and
   experiments/baseline/models/. Write only in your own folder. No web searches. Don't commit, and don't use git.
 ```
@@ -48,7 +49,7 @@ function normalFromHeight(src, strength) {   // src: a canvas; returns a CanvasT
 
 ## A group of similar objects
 
-From the third batch on, one builder can get two to four similar objects, to see whether that costs less. It is given this as well:
+One builder can get two or three similar objects, which saves some of the reading. More than three makes a long session that costs more than it saves. It is given this as well:
 
 ```
 Build them one at a time, in the order given, and finish each one (full run, pictures looked at, notes written) before

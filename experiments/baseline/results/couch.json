@@ -37,7 +37,7 @@
   },
   "baseline": {
    "triangles": 461,
-   "vertices": 1383,
+   "vertices": 648,
    "meshes": 2,
    "draws": 2,
    "materials": 1,
@@ -70,9 +70,9 @@
     "by": {}
    },
    "outline": {
-    "averageDiffer": 1.01,
-    "averageOver2": 0.33,
-    "averageFarthest": 7.51,
+    "averageDiffer": 1.03,
+    "averageOver2": 0.34,
+    "averageFarthest": 7.63,
     "worst": [
      {
       "turn": 50,
@@ -100,7 +100,7 @@
   },
   "under": {
    "triangles": 445,
-   "vertices": 1335,
+   "vertices": 632,
    "meshes": 2,
    "draws": 2,
    "materials": 1,
@@ -133,9 +133,9 @@
     "by": {}
    },
    "outline": {
-    "averageDiffer": 1.22,
-    "averageOver2": 0.37,
-    "averageFarthest": 7.51,
+    "averageDiffer": 1.25,
+    "averageOver2": 0.38,
+    "averageFarthest": 7.63,
     "worst": [
      {
       "turn": 50,

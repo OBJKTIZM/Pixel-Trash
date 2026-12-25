@@ -1,0 +1,48 @@
+{
+ "object": "produce crate",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 551,
+   "vertices": 1092,
+   "meshes": 3,
+   "draws": 3,
+   "materials": 3,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    502,
+    253,
+    369
+   ],
+   "parts": [
+    [
+     "unnamed",
+     360
+    ],
+    [
+     "unnamed",
+     180
+    ],
+    [
+     "unnamed",
+     11
+    ]
+   ],
+   "unseen": {
+    "total": 33,
+    "by": {
+     "unnamed": 33
+    }
+   },
+   "spareFlat": {
+    "total": 5,
+    "by": {
+     "unnamed": 5
+    }
+   }
+  }
+ },
+ "errors": []
+}

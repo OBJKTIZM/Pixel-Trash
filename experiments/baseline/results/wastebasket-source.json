@@ -1,0 +1,44 @@
+{
+ "object": "wastebasket",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 764,
+   "vertices": 580,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    305,
+    344,
+    307
+   ],
+   "parts": [
+    [
+     "body",
+     608
+    ],
+    [
+     "liner",
+     156
+    ]
+   ],
+   "unseen": {
+    "total": 96,
+    "by": {
+     "body": 96
+    }
+   },
+   "spareFlat": {
+    "total": 21,
+    "by": {
+     "body": 21
+    }
+   }
+  }
+ },
+ "errors": []
+}

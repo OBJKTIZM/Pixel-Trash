@@ -1,0 +1,156 @@
+{
+ "object": "pressure washer",
+ "folder": "pressure-washer",
+ "made": {
+  "source": {
+   "triangles": 1288,
+   "vertices": 1071,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    354,
+    896,
+    395
+   ],
+   "parts": [
+    [
+     "unnamed",
+     1084
+    ],
+    [
+     "unnamed",
+     204
+    ]
+   ],
+   "unseen": {
+    "total": 61,
+    "by": {
+     "unnamed": 61
+    }
+   },
+   "spareFlat": {
+    "total": 40,
+    "by": {
+     "unnamed": 40
+    }
+   }
+  },
+  "baseline": {
+   "triangles": 645,
+   "vertices": 710,
+   "meshes": 14,
+   "draws": 14,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    348,
+    900,
+    397
+   ],
+   "parts": [
+    [
+     "frame",
+     108
+    ],
+    [
+     "front bar",
+     8
+    ],
+    [
+     "middle bar",
+     6
+    ],
+    [
+     "rubber feet",
+     24
+    ],
+    [
+     "skid plate",
+     12
+    ],
+    [
+     "taped grip",
+     20
+    ],
+    [
+     "grip",
+     20
+    ],
+    [
+     "motor",
+     148
+    ],
+    [
+     "pump",
+     60
+    ],
+    [
+     "brass outlets",
+     32
+    ],
+    [
+     "box",
+     12
+    ],
+    [
+     "cord",
+     19
+    ],
+    [
+     "left wheel",
+     92
+    ],
+    [
+     "right wheel",
+     84
+    ]
+   ],
+   "unseen": {
+    "total": 4,
+    "by": {
+     "frame": 1,
+     "pump": 3
+    }
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 7.71,
+    "averageOver2": 2.53,
+    "averageFarthest": 11.13,
+    "worst": [
+     {
+      "turn": 140,
+      "up": 8,
+      "differ": 7.18,
+      "over2": 3.01,
+      "farthest": 16
+     },
+     {
+      "turn": 95,
+      "up": 8,
+      "differ": 8.52,
+      "over2": 3.81,
+      "farthest": 15.4
+     },
+     {
+      "turn": 50,
+      "up": 8,
+      "differ": 10.75,
+      "over2": 4.21,
+      "farthest": 15
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

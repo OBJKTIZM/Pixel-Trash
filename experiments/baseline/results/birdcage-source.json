@@ -1,0 +1,42 @@
+{
+ "object": "birdcage",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 456,
+   "vertices": 566,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    384,
+    559,
+    404
+   ],
+   "parts": [
+    [
+     "cage",
+     428
+    ],
+    [
+     "door",
+     28
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 2,
+    "by": {
+     "cage": 2
+    }
+   }
+  }
+ },
+ "errors": []
+}

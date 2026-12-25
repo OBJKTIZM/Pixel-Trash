@@ -1,0 +1,155 @@
+{
+ "object": "blender",
+ "folder": "blender",
+ "made": {
+  "source": {
+   "triangles": 1331,
+   "vertices": 973,
+   "meshes": 5,
+   "draws": 5,
+   "materials": 5,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    176,
+    400,
+    194
+   ],
+   "parts": [
+    [
+     "unnamed",
+     153
+    ],
+    [
+     "unnamed",
+     726
+    ],
+    [
+     "unnamed",
+     44
+    ],
+    [
+     "unnamed",
+     170
+    ],
+    [
+     "unnamed",
+     238
+    ]
+   ],
+   "unseen": {
+    "total": 16,
+    "by": {
+     "unnamed": 16
+    }
+   },
+   "spareFlat": {
+    "total": 69,
+    "by": {
+     "unnamed": 69
+    }
+   }
+  },
+  "baseline": {
+   "triangles": 536,
+   "vertices": 497,
+   "meshes": 11,
+   "draws": 11,
+   "materials": 5,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    176,
+    400,
+    193
+   ],
+   "parts": [
+    [
+     "jar foot",
+     140
+    ],
+    [
+     "jar",
+     84
+    ],
+    [
+     "print label",
+     4
+    ],
+    [
+     "handle",
+     84
+    ],
+    [
+     "blade hub",
+     13
+    ],
+    [
+     "blades",
+     8
+    ],
+    [
+     "base",
+     106
+    ],
+    [
+     "base underside",
+     10
+    ],
+    [
+     "button plate",
+     10
+    ],
+    [
+     "collar",
+     34
+    ],
+    [
+     "cord",
+     43
+    ]
+   ],
+   "unseen": {
+    "total": 10,
+    "by": {
+     "jar foot": 10
+    }
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 2.05,
+    "averageOver2": 0.02,
+    "averageFarthest": 2.42,
+    "worst": [
+     {
+      "turn": 5,
+      "up": 30,
+      "differ": 2.4,
+      "over2": 0.07,
+      "farthest": 3.4
+     },
+     {
+      "turn": 185,
+      "up": 30,
+      "differ": 2.34,
+      "over2": 0.04,
+      "farthest": 3
+     },
+     {
+      "turn": 95,
+      "up": 60,
+      "differ": 2.83,
+      "over2": 0.03,
+      "farthest": 3
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

@@ -1,0 +1,40 @@
+{
+ "object": "bulk sack",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 1038,
+   "vertices": 830,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    968,
+    837,
+    962
+   ],
+   "parts": [
+    [
+     "bulk sack",
+     1038
+    ]
+   ],
+   "unseen": {
+    "total": 41,
+    "by": {
+     "bulk sack": 41
+    }
+   },
+   "spareFlat": {
+    "total": 24,
+    "by": {
+     "bulk sack": 24
+    }
+   }
+  }
+ },
+ "errors": []
+}

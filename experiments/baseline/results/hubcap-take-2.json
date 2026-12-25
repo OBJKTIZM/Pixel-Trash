@@ -1,0 +1,95 @@
+{
+ "object": "hubcap take 2",
+ "folder": "hubcap-take-2",
+ "made": {
+  "source": {
+   "triangles": 684,
+   "vertices": 2052,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    390,
+    81,
+    384
+   ],
+   "parts": [
+    [
+     "hubcap",
+     684
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 1,
+    "by": {
+     "hubcap": 1
+    }
+   }
+  },
+  "baseline": {
+   "triangles": 210,
+   "vertices": 164,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    390,
+    79,
+    384
+   ],
+   "parts": [
+    [
+     "hubcap",
+     210
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 2.14,
+    "averageOver2": 0.07,
+    "averageFarthest": 3.15,
+    "worst": [
+     {
+      "turn": 5,
+      "up": 30,
+      "differ": 2.81,
+      "over2": 0.29,
+      "farthest": 5
+     },
+     {
+      "turn": 50,
+      "up": 30,
+      "differ": 2.63,
+      "over2": 0.24,
+      "farthest": 5
+     },
+     {
+      "turn": 185,
+      "up": 30,
+      "differ": 2.52,
+      "over2": 0.26,
+      "farthest": 5
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

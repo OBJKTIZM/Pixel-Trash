@@ -1,0 +1,44 @@
+{
+ "object": "desktop tower",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 268,
+   "vertices": 804,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    230,
+    420,
+    509
+   ],
+   "parts": [
+    [
+     "case",
+     244
+    ],
+    [
+     "side panel",
+     24
+    ]
+   ],
+   "unseen": {
+    "total": 47,
+    "by": {
+     "case": 47
+    }
+   },
+   "spareFlat": {
+    "total": 4,
+    "by": {
+     "case": 4
+    }
+   }
+  }
+ },
+ "errors": []
+}

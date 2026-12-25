@@ -1,0 +1,188 @@
+{
+ "object": "wet-dry vacuum",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 1124,
+   "vertices": 1395,
+   "meshes": 38,
+   "draws": 38,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    568,
+    569,
+    494
+   ],
+   "parts": [
+    [
+     "unnamed",
+     216
+    ],
+    [
+     "unnamed",
+     216
+    ],
+    [
+     "unnamed",
+     56
+    ],
+    [
+     "unnamed",
+     16
+    ],
+    [
+     "unnamed",
+     32
+    ],
+    [
+     "unnamed",
+     8
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     24
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     40
+    ],
+    [
+     "unnamed",
+     24
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     40
+    ],
+    [
+     "unnamed",
+     24
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     40
+    ],
+    [
+     "unnamed",
+     24
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     40
+    ],
+    [
+     "unnamed",
+     48
+    ],
+    [
+     "unnamed",
+     12
+    ]
+   ],
+   "unseen": {
+    "total": 85,
+    "by": {
+     "unnamed": 85
+    }
+   },
+   "spareFlat": {
+    "total": 95,
+    "by": {
+     "unnamed": 95
+    }
+   }
+  }
+ },
+ "errors": []
+}

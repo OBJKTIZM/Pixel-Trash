@@ -1,0 +1,92 @@
+{
+ "object": "fire extinguisher",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 1202,
+   "vertices": 1112,
+   "meshes": 14,
+   "draws": 14,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    369,
+    477,
+    233
+   ],
+   "parts": [
+    [
+     "unnamed",
+     540
+    ],
+    [
+     "unnamed",
+     40
+    ],
+    [
+     "unnamed",
+     32
+    ],
+    [
+     "unnamed",
+     24
+    ],
+    [
+     "unnamed",
+     56
+    ],
+    [
+     "unnamed",
+     14
+    ],
+    [
+     "unnamed",
+     32
+    ],
+    [
+     "unnamed",
+     24
+    ],
+    [
+     "unnamed",
+     32
+    ],
+    [
+     "unnamed",
+     32
+    ],
+    [
+     "unnamed",
+     20
+    ],
+    [
+     "unnamed",
+     80
+    ],
+    [
+     "unnamed",
+     192
+    ],
+    [
+     "unnamed",
+     84
+    ]
+   ],
+   "unseen": {
+    "total": 63,
+    "by": {
+     "unnamed": 63
+    }
+   },
+   "spareFlat": {
+    "total": 100,
+    "by": {
+     "unnamed": 100
+    }
+   }
+  }
+ },
+ "errors": []
+}

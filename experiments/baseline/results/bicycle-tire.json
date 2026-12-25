@@ -1,0 +1,103 @@
+{
+ "object": "bicycle tire",
+ "folder": "bicycle-tire",
+ "made": {
+  "source": {
+   "triangles": 760,
+   "vertices": 476,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024",
+    "normalMap 1024x1024"
+   ],
+   "sizeMm": [
+    667,
+    64,
+    665
+   ],
+   "parts": [
+    [
+     "casing",
+     640
+    ],
+    [
+     "liner",
+     120
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "baseline": {
+   "triangles": 336,
+   "vertices": 254,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024",
+    "normalMap 1024x1024"
+   ],
+   "sizeMm": [
+    667,
+    64,
+    664
+   ],
+   "parts": [
+    [
+     "casing",
+     292
+    ],
+    [
+     "liner",
+     44
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 3.91,
+    "averageOver2": 0.36,
+    "averageFarthest": 4,
+    "worst": [
+     {
+      "turn": 320,
+      "up": 30,
+      "differ": 6.08,
+      "over2": 1.38,
+      "farthest": 6.2
+     },
+     {
+      "turn": 5,
+      "up": 8,
+      "differ": 5.44,
+      "over2": 0.54,
+      "farthest": 6
+     },
+     {
+      "turn": 50,
+      "up": 8,
+      "differ": 5.06,
+      "over2": 0.46,
+      "farthest": 6
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

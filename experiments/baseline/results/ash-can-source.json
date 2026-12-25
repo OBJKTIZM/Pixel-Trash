@@ -1,0 +1,38 @@
+{
+ "object": "ash can",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 775,
+   "vertices": 549,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    300,
+    643,
+    300
+   ],
+   "parts": [
+    [
+     "ash can",
+     775
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 120,
+    "by": {
+     "ash can": 120
+    }
+   }
+  }
+ },
+ "errors": []
+}

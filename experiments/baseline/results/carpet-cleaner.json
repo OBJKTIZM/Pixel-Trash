@@ -1,0 +1,143 @@
+{
+ "object": "carpet cleaner",
+ "folder": "carpet-cleaner",
+ "made": {
+  "source": {
+   "triangles": 932,
+   "vertices": 683,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    330,
+    1044,
+    402
+   ],
+   "parts": [
+    [
+     "carpet-cleaner",
+     932
+    ]
+   ],
+   "unseen": {
+    "total": 185,
+    "by": {
+     "carpet-cleaner": 185
+    }
+   },
+   "spareFlat": {
+    "total": 48,
+    "by": {
+     "carpet-cleaner": 48
+    }
+   }
+  },
+  "baseline": {
+   "triangles": 500,
+   "vertices": 518,
+   "meshes": 11,
+   "draws": 11,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    330,
+    1044,
+    401
+   ],
+   "parts": [
+    [
+     "floor head",
+     92
+    ],
+    [
+     "brush",
+     16
+    ],
+    [
+     "body",
+     38
+    ],
+    [
+     "clean tank",
+     78
+    ],
+    [
+     "dirty tank",
+     78
+    ],
+    [
+     "collar",
+     28
+    ],
+    [
+     "handle",
+     40
+    ],
+    [
+     "grip",
+     32
+    ],
+    [
+     "cross bar",
+     8
+    ],
+    [
+     "wheels",
+     72
+    ],
+    [
+     "cord",
+     18
+    ]
+   ],
+   "unseen": {
+    "total": 16,
+    "by": {
+     "body": 5,
+     "clean tank": 5,
+     "dirty tank": 2,
+     "handle": 2,
+     "wheels": 2
+    }
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 1.26,
+    "averageOver2": 0.1,
+    "averageFarthest": 5.88,
+    "worst": [
+     {
+      "turn": 5,
+      "up": 60,
+      "differ": 1.83,
+      "over2": 0.13,
+      "farthest": 10.5
+     },
+     {
+      "turn": 50,
+      "up": 60,
+      "differ": 1.69,
+      "over2": 0.21,
+      "farthest": 10.4
+     },
+     {
+      "turn": 230,
+      "up": 30,
+      "differ": 1.48,
+      "over2": 0.03,
+      "farthest": 8.7
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

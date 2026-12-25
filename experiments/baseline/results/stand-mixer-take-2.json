@@ -1,0 +1,144 @@
+{
+ "object": "stand mixer take 2",
+ "folder": "stand-mixer-take-2",
+ "made": {
+  "source": {
+   "triangles": 1354,
+   "vertices": 1084,
+   "meshes": 3,
+   "draws": 3,
+   "materials": 3,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    225,
+    361,
+    368
+   ],
+   "parts": [
+    [
+     "enamel",
+     696
+    ],
+    [
+     "steel",
+     520
+    ],
+    [
+     "dark",
+     138
+    ]
+   ],
+   "unseen": {
+    "total": 122,
+    "by": {
+     "enamel": 60,
+     "steel": 50,
+     "dark": 12
+    }
+   },
+   "spareFlat": {
+    "total": 49,
+    "by": {
+     "enamel": 8,
+     "steel": 35,
+     "dark": 6
+    }
+   }
+  },
+  "baseline": {
+   "triangles": 596,
+   "vertices": 516,
+   "meshes": 9,
+   "draws": 9,
+   "materials": 3,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    225,
+    361,
+    369
+   ],
+   "parts": [
+    [
+     "body",
+     142
+    ],
+    [
+     "head",
+     146
+    ],
+    [
+     "name plates",
+     4
+    ],
+    [
+     "hub cap",
+     28
+    ],
+    [
+     "beater shaft",
+     41
+    ],
+    [
+     "speed lever",
+     20
+    ],
+    [
+     "tilt lock",
+     10
+    ],
+    [
+     "bowl",
+     168
+    ],
+    [
+     "cord",
+     37
+    ]
+   ],
+   "unseen": {
+    "total": 14,
+    "by": {
+     "head": 6,
+     "bowl": 8
+    }
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 2.22,
+    "averageOver2": 0.3,
+    "averageFarthest": 4,
+    "worst": [
+     {
+      "turn": 185,
+      "up": 30,
+      "differ": 2.13,
+      "over2": 0.27,
+      "farthest": 5.2
+     },
+     {
+      "turn": 230,
+      "up": 60,
+      "differ": 2.34,
+      "over2": 0.66,
+      "farthest": 5.2
+     },
+     {
+      "turn": 95,
+      "up": 60,
+      "differ": 2,
+      "over2": 0.32,
+      "farthest": 4.8
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

@@ -1,0 +1,1942 @@
+{
+ "food can": {
+  "folder": "food-can-12",
+  "class": "small",
+  "of": {
+   "scout": "food-can"
+  },
+  "detailed": 288,
+  "triangles": 171,
+  "sizeMm": [
+   90,
+   158,
+   117
+  ],
+  "meshes": 1,
+  "draws": 1,
+  "textures": [
+   "map 512x512",
+   "normalMap 8x512"
+  ]
+ },
+ "lawn chair": {
+  "folder": "lawn-chair-2",
+  "class": "medium",
+  "of": {
+   "probe": "lawn-chair",
+   "variant": "classic",
+   "state": "open"
+  },
+  "detailed": 628,
+  "triangles": 228,
+  "sizeMm": [
+   520,
+   748,
+   608
+  ],
+  "meshes": 12,
+  "draws": 12,
+  "textures": [
+   "map 1024x1024",
+   "metalnessMap 1024x1024"
+  ]
+ },
+ "pizza box": {
+  "folder": "pizza-box",
+  "class": "medium",
+  "of": {
+   "probe": "pizza-box",
+   "variant": "14 inch",
+   "state": "shut"
+  },
+  "detailed": 82,
+  "triangles": 12,
+  "sizeMm": [
+   368,
+   57,
+   365
+  ],
+  "meshes": 6,
+  "draws": 6,
+  "textures": [
+   "map 512x512",
+   "normalMap 512x512"
+  ]
+ },
+ "beer bottle": {
+  "folder": "beer-bottle",
+  "class": "small",
+  "of": {
+   "probe": "beer-bottle",
+   "variant": "longneck 12 oz",
+   "state": "sealed"
+  },
+  "detailed": 492,
+  "triangles": 266,
+  "sizeMm": [
+   61,
+   229,
+   61
+  ],
+  "meshes": 7,
+  "draws": 7,
+  "textures": [
+   "map 512x512"
+  ]
+ },
+ "sandbag": {
+  "folder": "sandbag",
+  "class": "medium",
+  "of": {
+   "probe": "sandbag",
+   "variant": "woven plastic bag",
+   "state": "filled"
+  },
+  "detailed": 324,
+  "triangles": 86,
+  "sizeMm": [
+   528,
+   118,
+   250
+  ],
+  "meshes": 2,
+  "draws": 2,
+  "textures": [
+   "map 1024x1024",
+   "normalMap 1024x1024"
+  ]
+ },
+ "car tire": {
+  "folder": "car-tire",
+  "class": "medium",
+  "of": {
+   "probe": "car-tire",
+   "variant": "passenger",
+   "state": "whole"
+  },
+  "detailed": 864,
+  "triangles": 512,
+  "sizeMm": [
+   635,
+   216,
+   635
+  ],
+  "meshes": 4,
+  "draws": 4,
+  "textures": [
+   "map 1024x1024",
+   "normalMap 1024x1024"
+  ]
+ },
+ "shopping cart": {
+  "folder": "shopping-cart-opus",
+  "class": "medium",
+  "of": {
+   "probe": "shopping-cart",
+   "variant": "standard cart",
+   "state": "seat folded"
+  },
+  "detailed": 1246,
+  "triangles": 194,
+  "sizeMm": [
+   619,
+   1015,
+   1018
+  ],
+  "meshes": 20,
+  "draws": 20,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "office chair": {
+  "folder": "office-chair",
+  "class": "medium",
+  "of": {
+   "probe": "office-chair",
+   "variant": "task chair",
+   "state": "lowered"
+  },
+  "detailed": 1324,
+  "triangles": 461,
+  "sizeMm": [
+   688,
+   993,
+   674
+  ],
+  "meshes": 22,
+  "draws": 22,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "work boot": {
+  "folder": "work-boot-opus",
+  "class": "small",
+  "of": {
+   "scout": "work-boot"
+  },
+  "detailed": 228,
+  "triangles": 88,
+  "sizeMm": [
+   120,
+   257,
+   305
+  ],
+  "meshes": 1,
+  "draws": 1,
+  "textures": [
+   "map 512x512"
+  ]
+ },
+ "couch": {
+  "folder": "couch",
+  "class": "large",
+  "of": {
+   "scout": "couch"
+  },
+  "detailed": 2164,
+  "triangles": 461,
+  "sizeMm": [
+   2137,
+   922,
+   1348
+  ],
+  "meshes": 2,
+  "draws": 2,
+  "textures": [
+   "map 2048x2048"
+  ]
+ },
+ "refrigerator": {
+  "folder": "refrigerator",
+  "class": "large",
+  "of": {
+   "probe": "refrigerator",
+   "variant": "top freezer",
+   "state": "closed"
+  },
+  "detailed": 916,
+  "triangles": 154,
+  "sizeMm": [
+   756,
+   1673,
+   797
+  ],
+  "meshes": 7,
+  "draws": 7,
+  "textures": [
+   "map 2048x2048"
+  ]
+ },
+ "wood pallet": {
+  "folder": "wood-pallet",
+  "class": "medium",
+  "of": {
+   "probe": "wood-pallet",
+   "variant": "gma 48 by 40",
+   "state": "whole"
+  },
+  "detailed": 420,
+  "triangles": 280,
+  "sizeMm": [
+   1219,
+   121,
+   1016
+  ],
+  "meshes": 15,
+  "draws": 15,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "bicycle": {
+  "folder": "bicycle",
+  "class": "large",
+  "of": {
+   "scout": "bicycle"
+  },
+  "detailed": 2502,
+  "triangles": 826,
+  "sizeMm": [
+   626,
+   1046,
+   1811
+  ],
+  "meshes": 16,
+  "draws": 16,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "table fan": {
+  "folder": "table-fan-opus",
+  "class": "medium",
+  "of": {
+   "scout": "table-fan"
+  },
+  "detailed": 1438,
+  "triangles": 510,
+  "sizeMm": [
+   384,
+   468,
+   449
+  ],
+  "meshes": 9,
+  "draws": 9,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "teddy bear": {
+  "folder": "teddy-bear",
+  "class": "medium",
+  "of": {
+   "scout": "teddy-bear"
+  },
+  "detailed": 1270,
+  "triangles": 481,
+  "sizeMm": [
+   456,
+   524,
+   376
+  ],
+  "meshes": 16,
+  "draws": 16,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "upright vacuum": {
+  "folder": "upright-vacuum",
+  "class": "medium",
+  "of": {
+   "scout": "upright-vacuum"
+  },
+  "detailed": 1444,
+  "triangles": 412,
+  "sizeMm": [
+   321,
+   1112,
+   305
+  ],
+  "meshes": 12,
+  "draws": 12,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "wicker basket": {
+  "folder": "wicker-basket",
+  "class": "medium",
+  "of": {
+   "scout": "wicker-basket"
+  },
+  "detailed": 1368,
+  "triangles": 406,
+  "sizeMm": [
+   356,
+   351,
+   353
+  ],
+  "meshes": 13,
+  "draws": 13,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "metal trash can": {
+  "folder": "metal-trash-can",
+  "class": "medium",
+  "of": {
+   "scout": "metal-trash-can-take-2"
+  },
+  "detailed": 728,
+  "triangles": 510,
+  "sizeMm": [
+   662,
+   649,
+   516
+  ],
+  "meshes": 3,
+  "draws": 3,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "banana peel": {
+  "folder": "banana-peel",
+  "class": "small",
+  "of": {
+   "scout": "banana-peel"
+  },
+  "detailed": 272,
+  "triangles": 146,
+  "sizeMm": [
+   194,
+   42,
+   153
+  ],
+  "meshes": 5,
+  "draws": 9,
+  "textures": [
+   "map 512x512"
+  ]
+ },
+ "plastic fork": {
+  "folder": "plastic-fork",
+  "class": "small",
+  "of": {
+   "scout": "plastic-fork"
+  },
+  "detailed": 224,
+  "triangles": 92,
+  "sizeMm": [
+   25,
+   5,
+   165
+  ],
+  "meshes": 3,
+  "draws": 3,
+  "textures": [
+   "map 512x128"
+  ]
+ },
+ "plastic drum": {
+  "folder": "plastic-drum",
+  "class": "medium",
+  "of": {
+   "scout": "plastic-drum"
+  },
+  "detailed": 1032,
+  "triangles": 484,
+  "sizeMm": [
+   577,
+   901,
+   573
+  ],
+  "meshes": 3,
+  "draws": 3,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "wood barrel": {
+  "folder": "wood-barrel",
+  "class": "medium",
+  "of": {
+   "scout": "wood-barrel"
+  },
+  "detailed": 1090,
+  "triangles": 420,
+  "sizeMm": [
+   597,
+   900,
+   607
+  ],
+  "meshes": 9,
+  "draws": 9,
+  "textures": [
+   "map 1024x1024",
+   "normalMap 512x512"
+  ]
+ },
+ "water tank": {
+  "folder": "water-tank",
+  "class": "medium",
+  "of": {
+   "scout": "water-tank-take-2"
+  },
+  "detailed": 1376,
+  "triangles": 902,
+  "sizeMm": [
+   1087,
+   946,
+   1161
+  ],
+  "meshes": 5,
+  "draws": 5,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "gas cylinder": {
+  "folder": "gas-cylinder",
+  "class": "medium",
+  "of": {
+   "scout": "gas-cylinder"
+  },
+  "detailed": 1400,
+  "triangles": 374,
+  "sizeMm": [
+   231,
+   1399,
+   231
+  ],
+  "meshes": 1,
+  "draws": 1,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "compressed air tank": {
+  "folder": "compressed-air-tank",
+  "class": "medium",
+  "of": {
+   "scout": "compressed-air-tank"
+  },
+  "detailed": 1308,
+  "triangles": 425,
+  "sizeMm": [
+   626,
+   299,
+   232
+  ],
+  "meshes": 8,
+  "draws": 8,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "keg": {
+  "folder": "keg",
+  "class": "medium",
+  "of": {
+   "scout": "keg"
+  },
+  "detailed": 1116,
+  "triangles": 436,
+  "sizeMm": [
+   414,
+   600,
+   414
+  ],
+  "meshes": 6,
+  "draws": 6,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "rain barrel": {
+  "folder": "rain-barrel",
+  "class": "medium",
+  "of": {
+   "scout": "rain-barrel"
+  },
+  "detailed": 1448,
+  "triangles": 585,
+  "sizeMm": [
+   711,
+   920,
+   695
+  ],
+  "meshes": 1,
+  "draws": 1,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "septic tank lid": {
+  "folder": "septic-tank-lid",
+  "class": "medium",
+  "of": {
+   "scout": "septic-tank-lid"
+  },
+  "detailed": 1014,
+  "triangles": 456,
+  "sizeMm": [
+   598,
+   106,
+   598
+  ],
+  "meshes": 6,
+  "draws": 6,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "intermediate bulk tank": {
+  "folder": "intermediate-bulk-tank",
+  "class": "medium",
+  "of": {
+   "scout": "intermediate-bulk-tank"
+  },
+  "detailed": 1410,
+  "triangles": 634,
+  "sizeMm": [
+   1200,
+   1160,
+   1020
+  ],
+  "meshes": 6,
+  "draws": 6,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "burn barrel": {
+  "folder": "burn-barrel",
+  "class": "medium",
+  "of": {
+   "scout": "burn-barrel"
+  },
+  "detailed": 1200,
+  "triangles": 386,
+  "sizeMm": [
+   586,
+   880,
+   586
+  ],
+  "meshes": 1,
+  "draws": 1,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "heating oil tank": {
+  "folder": "heating-oil-tank",
+  "class": "large",
+  "of": {
+   "scout": "heating-oil-tank"
+  },
+  "detailed": 2778,
+  "triangles": 916,
+  "sizeMm": [
+   1529,
+   1414,
+   715
+  ],
+  "meshes": 10,
+  "draws": 10,
+  "textures": [
+   "map 2048x2048"
+  ]
+ },
+ "bathtub water bladder": {
+  "folder": "bathtub-water-bladder",
+  "class": "medium",
+  "of": {
+   "scout": "bathtub-water-bladder-take-2"
+  },
+  "detailed": 1343,
+  "triangles": 278,
+  "sizeMm": [
+   1434,
+   249,
+   620
+  ],
+  "meshes": 6,
+  "draws": 6,
+  "textures": [
+   "map 1024x1024",
+   "normalMap 1024x1024"
+  ]
+ },
+ "waste oil tank": {
+  "folder": "waste-oil-tank",
+  "class": "medium",
+  "of": {
+   "scout": "waste-oil-tank"
+  },
+  "detailed": 1460,
+  "triangles": 772,
+  "sizeMm": [
+   671,
+   1289,
+   468
+  ],
+  "meshes": 17,
+  "draws": 17,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "plastic trash can": {
+  "folder": "plastic-trash-can",
+  "class": "medium",
+  "of": {
+   "scout": "plastic-trash-can"
+  },
+  "detailed": 720,
+  "triangles": 358,
+  "sizeMm": [
+   584,
+   690,
+   558
+  ],
+  "meshes": 1,
+  "draws": 1,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "step trash can": {
+  "folder": "step-trash-can",
+  "class": "medium",
+  "of": {
+   "scout": "step-trash-can"
+  },
+  "detailed": 738,
+  "triangles": 260,
+  "sizeMm": [
+   333,
+   672,
+   391
+  ],
+  "meshes": 4,
+  "draws": 4,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "wastebasket": {
+  "folder": "wastebasket",
+  "class": "medium",
+  "of": {
+   "scout": "wastebasket"
+  },
+  "detailed": 764,
+  "triangles": 290,
+  "sizeMm": [
+   307,
+   339,
+   309
+  ],
+  "meshes": 2,
+  "draws": 2,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "ash can": {
+  "folder": "ash-can",
+  "class": "medium",
+  "of": {
+   "scout": "ash-can"
+  },
+  "detailed": 775,
+  "triangles": 250,
+  "sizeMm": [
+   296,
+   643,
+   300
+  ],
+  "meshes": 1,
+  "draws": 1,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "trash can lid": {
+  "folder": "trash-can-lid",
+  "class": "medium",
+  "of": {
+   "scout": "trash-can-lid"
+  },
+  "detailed": 695,
+  "triangles": 174,
+  "sizeMm": [
+   516,
+   200,
+   502
+  ],
+  "meshes": 2,
+  "draws": 2,
+  "textures": [
+   "map 1024x1024",
+   "normalMap 512x512"
+  ]
+ },
+ "recycling bin": {
+  "folder": "recycling-bin",
+  "class": "medium",
+  "of": {
+   "scout": "recycling-bin"
+  },
+  "detailed": 660,
+  "triangles": 198,
+  "sizeMm": [
+   573,
+   381,
+   400
+  ],
+  "meshes": 1,
+  "draws": 1,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "compost bin": {
+  "folder": "compost-bin",
+  "class": "medium",
+  "of": {
+   "scout": "compost-bin"
+  },
+  "detailed": 658,
+  "triangles": 348,
+  "sizeMm": [
+   785,
+   905,
+   1026
+  ],
+  "meshes": 2,
+  "draws": 2,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "wheeled trash bin": {
+  "folder": "wheeled-trash-bin",
+  "class": "medium",
+  "of": {
+   "scout": "wheeled-trash-bin"
+  },
+  "detailed": 766,
+  "triangles": 387,
+  "sizeMm": [
+   712,
+   1474,
+   844
+  ],
+  "meshes": 2,
+  "draws": 2,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "street litter bin": {
+  "folder": "street-litter-bin",
+  "class": "medium",
+  "of": {
+   "scout": "street-litter-bin"
+  },
+  "detailed": 730,
+  "triangles": 402,
+  "sizeMm": [
+   644,
+   905,
+   662
+  ],
+  "meshes": 7,
+  "draws": 7,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "dumpster": {
+  "folder": "dumpster",
+  "class": "large",
+  "of": {
+   "scout": "dumpster"
+  },
+  "detailed": 1310,
+  "triangles": 201,
+  "sizeMm": [
+   1848,
+   2848,
+   1541
+  ],
+  "meshes": 2,
+  "draws": 2,
+  "textures": [
+   "map 2048x2048",
+   "normalMap 1024x1024"
+  ]
+ },
+ "skip bin": {
+  "folder": "skip-bin",
+  "class": "large",
+  "of": {
+   "scout": "skip-bin"
+  },
+  "detailed": 1168,
+  "triangles": 402,
+  "sizeMm": [
+   3744,
+   1231,
+   1677
+  ],
+  "meshes": 2,
+  "draws": 2,
+  "textures": [
+   "map 2048x2048",
+   "normalMap 1024x1024"
+  ]
+ },
+ "microwave": {
+  "folder": "microwave",
+  "class": "medium",
+  "of": {
+   "scout": "microwave"
+  },
+  "detailed": 954,
+  "triangles": 255,
+  "sizeMm": [
+   480,
+   280,
+   627
+  ],
+  "meshes": 4,
+  "draws": 4,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "five-gallon bucket": {
+  "folder": "five-gallon-bucket",
+  "class": "medium",
+  "of": {
+   "scout": "five-gallon-bucket-take-2"
+  },
+  "detailed": 1008,
+  "triangles": 510,
+  "sizeMm": [
+   324,
+   370,
+   332
+  ],
+  "meshes": 11,
+  "draws": 11,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "fire extinguisher": {
+  "folder": "fire-extinguisher",
+  "class": "medium",
+  "of": {
+   "scout": "fire-extinguisher"
+  },
+  "detailed": 1202,
+  "triangles": 477,
+  "sizeMm": [
+   369,
+   477,
+   234
+  ],
+  "meshes": 13,
+  "draws": 13,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "window air conditioner": {
+  "folder": "window-air-conditioner",
+  "class": "medium",
+  "of": null,
+  "triangles": 201,
+  "sizeMm": [
+   470,
+   320,
+   438
+  ],
+  "meshes": 6,
+  "draws": 6,
+  "textures": [
+   "map 1024x1024",
+   "map 1024x1024"
+  ]
+ },
+ "milk can": {
+  "folder": "milk-can",
+  "class": "medium",
+  "of": null,
+  "triangles": 368,
+  "sizeMm": [
+   380,
+   632,
+   360
+  ],
+  "meshes": 4,
+  "draws": 4,
+  "textures": [
+   "map 1024x1024",
+   "metalnessMap 1024x1024"
+  ]
+ },
+ "camp lantern": {
+  "folder": "camp-lantern",
+  "class": "medium",
+  "of": null,
+  "triangles": 426,
+  "sizeMm": [
+   193,
+   340,
+   192
+  ],
+  "meshes": 3,
+  "draws": 3,
+  "textures": [
+   "map 1024x768",
+   "metalnessMap 128x96",
+   "map 1024x384"
+  ]
+ },
+ "canister vacuum": {
+  "folder": "canister-vacuum",
+  "class": "medium",
+  "of": {
+   "scout": "canister-vacuum"
+  },
+  "detailed": 1334,
+  "triangles": 540,
+  "sizeMm": [
+   280,
+   250,
+   466
+  ],
+  "meshes": 9,
+  "draws": 9,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "garment steamer": {
+  "folder": "garment-steamer",
+  "class": "medium",
+  "of": {
+   "scout": "garment-steamer"
+  },
+  "detailed": 1326,
+  "triangles": 548,
+  "sizeMm": [
+   344,
+   1443,
+   324
+  ],
+  "meshes": 17,
+  "draws": 17,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "pressure washer": {
+  "folder": "pressure-washer",
+  "class": "medium",
+  "of": {
+   "scout": "pressure-washer"
+  },
+  "detailed": 1288,
+  "triangles": 645,
+  "sizeMm": [
+   348,
+   900,
+   397
+  ],
+  "meshes": 14,
+  "draws": 14,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "wet-dry vacuum": {
+  "folder": "wet-dry-vacuum",
+  "class": "medium",
+  "of": {
+   "scout": "wet-dry-vacuum"
+  },
+  "detailed": 1124,
+  "triangles": 491,
+  "sizeMm": [
+   568,
+   569,
+   494
+  ],
+  "meshes": 6,
+  "draws": 6,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "floor polisher": {
+  "folder": "floor-polisher",
+  "class": "medium",
+  "of": {
+   "scout": "floor-polisher"
+  },
+  "detailed": 1072,
+  "triangles": 463,
+  "sizeMm": [
+   479,
+   1149,
+   869
+  ],
+  "meshes": 3,
+  "draws": 3,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "handheld vacuum": {
+  "folder": "handheld-vacuum",
+  "class": "medium",
+  "of": {
+   "scout": "handheld-vacuum"
+  },
+  "detailed": 1004,
+  "triangles": 360,
+  "sizeMm": [
+   112,
+   181,
+   400
+  ],
+  "meshes": 7,
+  "draws": 7,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "carpet cleaner": {
+  "folder": "carpet-cleaner",
+  "class": "medium",
+  "of": {
+   "scout": "carpet-cleaner"
+  },
+  "detailed": 932,
+  "triangles": 500,
+  "sizeMm": [
+   330,
+   1044,
+   401
+  ],
+  "meshes": 11,
+  "draws": 11,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "robot vacuum": {
+  "folder": "robot-vacuum",
+  "class": "medium",
+  "of": {
+   "scout": "robot-vacuum"
+  },
+  "detailed": 849,
+  "triangles": 265,
+  "sizeMm": [
+   347,
+   90,
+   342
+  ],
+  "meshes": 8,
+  "draws": 8,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "truck tire": {
+  "folder": "truck-tire",
+  "class": "medium",
+  "of": {
+   "scout": "truck-tire"
+  },
+  "detailed": 712,
+  "triangles": 396,
+  "sizeMm": [
+   1191,
+   493,
+   1010
+  ],
+  "meshes": 3,
+  "draws": 3,
+  "textures": [
+   "map 1024x1024",
+   "normalMap 1024x1024"
+  ]
+ },
+ "tractor tire": {
+  "folder": "tractor-tire",
+  "class": "large",
+  "of": {
+   "scout": "tractor-tire"
+  },
+  "detailed": 1228,
+  "triangles": 704,
+  "sizeMm": [
+   1735,
+   470,
+   1719
+  ],
+  "meshes": 1,
+  "draws": 1,
+  "textures": [
+   "map 2048x2048",
+   "normalMap 2048x2048"
+  ]
+ },
+ "motorcycle tire": {
+  "folder": "motorcycle-tire",
+  "class": "medium",
+  "of": {
+   "scout": "motorcycle-tire"
+  },
+  "detailed": 768,
+  "triangles": 480,
+  "sizeMm": [
+   640,
+   136,
+   640
+  ],
+  "meshes": 1,
+  "draws": 1,
+  "textures": [
+   "map 1024x1024",
+   "normalMap 1024x1024"
+  ]
+ },
+ "bicycle tire": {
+  "folder": "bicycle-tire",
+  "class": "medium",
+  "of": {
+   "scout": "bicycle-tire"
+  },
+  "detailed": 760,
+  "triangles": 336,
+  "sizeMm": [
+   667,
+   64,
+   664
+  ],
+  "meshes": 2,
+  "draws": 2,
+  "textures": [
+   "map 1024x1024",
+   "normalMap 1024x1024"
+  ]
+ },
+ "steel rim": {
+  "folder": "steel-rim",
+  "class": "medium",
+  "of": {
+   "scout": "steel-rim"
+  },
+  "detailed": 702,
+  "triangles": 344,
+  "sizeMm": [
+   414,
+   180,
+   414
+  ],
+  "meshes": 1,
+  "draws": 1,
+  "textures": [
+   "map 1024x1024",
+   "normalMap 1024x1024"
+  ]
+ },
+ "alloy rim": {
+  "folder": "alloy-rim",
+  "class": "medium",
+  "of": {
+   "scout": "alloy-rim"
+  },
+  "detailed": 914,
+  "triangles": 463,
+  "sizeMm": [
+   470,
+   205,
+   470
+  ],
+  "meshes": 3,
+  "draws": 3,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "hubcap take 2": {
+  "folder": "hubcap-take-2",
+  "class": "medium",
+  "of": {
+   "scout": "hubcap-take-2"
+  },
+  "detailed": 684,
+  "triangles": 210,
+  "sizeMm": [
+   390,
+   79,
+   384
+  ],
+  "meshes": 1,
+  "draws": 1,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "wheel with tire": {
+  "folder": "wheel-with-tire",
+  "class": "medium",
+  "of": {
+   "scout": "wheel-with-tire"
+  },
+  "detailed": 960,
+  "triangles": 386,
+  "sizeMm": [
+   629,
+   592,
+   228
+  ],
+  "meshes": 2,
+  "draws": 2,
+  "textures": [
+   "map 1024x1024",
+   "normalMap 1024x1024"
+  ]
+ },
+ "trailer wheel": {
+  "folder": "trailer-wheel",
+  "class": "medium",
+  "of": {
+   "scout": "trailer-wheel"
+  },
+  "detailed": 876,
+  "triangles": 356,
+  "sizeMm": [
+   521,
+   122,
+   529
+  ],
+  "meshes": 3,
+  "draws": 3,
+  "textures": [
+   "map 1024x1024",
+   "normalMap 1024x1024"
+  ]
+ },
+ "inner tube": {
+  "folder": "inner-tube",
+  "class": "medium",
+  "of": {
+   "scout": "inner-tube"
+  },
+  "detailed": 696,
+  "triangles": 295,
+  "sizeMm": [
+   639,
+   89,
+   623
+  ],
+  "meshes": 2,
+  "draws": 2,
+  "textures": [
+   "map 1024x1024",
+   "normalMap 1024x1024"
+  ]
+ },
+ "tire chain": {
+  "folder": "tire-chain",
+  "class": "medium",
+  "of": {
+   "scout": "tire-chain"
+  },
+  "detailed": 426,
+  "triangles": 260,
+  "sizeMm": [
+   669,
+   84,
+   531
+  ],
+  "meshes": 4,
+  "draws": 4,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "toaster oven take 2": {
+  "folder": "toaster-oven-take-2",
+  "class": "medium",
+  "of": {
+   "scout": "toaster-oven-take-2"
+  },
+  "detailed": 881,
+  "triangles": 350,
+  "sizeMm": [
+   450,
+   258,
+   581
+  ],
+  "meshes": 10,
+  "draws": 10,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "blender": {
+  "folder": "blender",
+  "class": "medium",
+  "of": {
+   "scout": "blender"
+  },
+  "detailed": 1331,
+  "triangles": 536,
+  "sizeMm": [
+   176,
+   400,
+   193
+  ],
+  "meshes": 11,
+  "draws": 11,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "coffee maker": {
+  "folder": "coffee-maker",
+  "class": "medium",
+  "of": {
+   "scout": "coffee-maker"
+  },
+  "detailed": 1129,
+  "triangles": 495,
+  "sizeMm": [
+   219,
+   350,
+   261
+  ],
+  "meshes": 9,
+  "draws": 9,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "stand mixer take 2": {
+  "folder": "stand-mixer-take-2",
+  "class": "medium",
+  "of": {
+   "scout": "stand-mixer-take-2"
+  },
+  "detailed": 1354,
+  "triangles": 596,
+  "sizeMm": [
+   225,
+   361,
+   369
+  ],
+  "meshes": 9,
+  "draws": 9,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "slow cooker": {
+  "folder": "slow-cooker",
+  "class": "medium",
+  "of": {
+   "scout": "slow-cooker"
+  },
+  "detailed": 1374,
+  "triangles": 578,
+  "sizeMm": [
+   390,
+   270,
+   267
+  ],
+  "meshes": 9,
+  "draws": 9,
+  "textures": [
+   "map 1024x512"
+  ]
+ },
+ "food processor": {
+  "folder": "food-processor",
+  "class": "medium",
+  "of": {
+   "scout": "food-processor"
+  },
+  "detailed": 1024,
+  "triangles": 509,
+  "sizeMm": [
+   253,
+   381,
+   272
+  ],
+  "meshes": 12,
+  "draws": 12,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "air fryer": {
+  "folder": "air-fryer",
+  "class": "medium",
+  "of": {
+   "scout": "air-fryer"
+  },
+  "detailed": 984,
+  "triangles": 392,
+  "sizeMm": [
+   280,
+   320,
+   337
+  ],
+  "meshes": 4,
+  "draws": 4,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "bubble sheet": {
+  "folder": "bubble-sheet",
+  "class": "medium",
+  "of": {
+   "scout": "bubble-sheet"
+  },
+  "detailed": 1344,
+  "triangles": 230,
+  "sizeMm": [
+   448,
+   127,
+   353
+  ],
+  "meshes": 1,
+  "draws": 1,
+  "textures": [
+   "map 1024x512"
+  ]
+ },
+ "mailing tube": {
+  "folder": "mailing-tube",
+  "class": "medium",
+  "of": {
+   "scout": "mailing-tube"
+  },
+  "detailed": 1136,
+  "triangles": 340,
+  "sizeMm": [
+   753,
+   110,
+   247
+  ],
+  "meshes": 3,
+  "draws": 3,
+  "textures": [
+   "map 1024x512"
+  ]
+ },
+ "cardboard sheet": {
+  "folder": "cardboard-sheet",
+  "class": "medium",
+  "of": {
+   "scout": "cardboard-sheet"
+  },
+  "detailed": 1136,
+  "triangles": 154,
+  "sizeMm": [
+   1186,
+   74,
+   800
+  ],
+  "meshes": 3,
+  "draws": 3,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "bulk sack": {
+  "folder": "bulk-sack",
+  "class": "medium",
+  "of": {
+   "scout": "bulk-sack"
+  },
+  "detailed": 1038,
+  "triangles": 368,
+  "sizeMm": [
+   956,
+   835,
+   951
+  ],
+  "meshes": 1,
+  "draws": 1,
+  "textures": [
+   "map 1024x1024",
+   "normalMap 512x512"
+  ]
+ },
+ "plastic strapping": {
+  "folder": "plastic-strapping",
+  "class": "medium",
+  "of": {
+   "scout": "plastic-strapping"
+  },
+  "detailed": 888,
+  "triangles": 268,
+  "sizeMm": [
+   603,
+   141,
+   540
+  ],
+  "meshes": 3,
+  "draws": 3,
+  "textures": [
+   "map 1024x64",
+   "map 128x128"
+  ]
+ },
+ "plastic pallet": {
+  "folder": "plastic-pallet",
+  "class": "medium",
+  "of": {
+   "scout": "plastic-pallet"
+  },
+  "detailed": 492,
+  "triangles": 188,
+  "sizeMm": [
+   1200,
+   157,
+   1000
+  ],
+  "meshes": 1,
+  "draws": 1,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "bottle crate": {
+  "folder": "bottle-crate",
+  "class": "medium",
+  "of": {
+   "scout": "bottle-crate"
+  },
+  "detailed": 532,
+  "triangles": 115,
+  "sizeMm": [
+   400,
+   290,
+   300
+  ],
+  "meshes": 5,
+  "draws": 5,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "wood crate": {
+  "folder": "wood-crate",
+  "class": "medium",
+  "of": {
+   "scout": "wood-crate"
+  },
+  "detailed": 472,
+  "triangles": 117,
+  "sizeMm": [
+   664,
+   526,
+   484
+  ],
+  "meshes": 2,
+  "draws": 2,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "produce crate": {
+  "folder": "produce-crate",
+  "class": "medium",
+  "of": {
+   "scout": "produce-crate"
+  },
+  "detailed": 551,
+  "triangles": 139,
+  "sizeMm": [
+   500,
+   255,
+   357
+  ],
+  "meshes": 2,
+  "draws": 2,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "plastic tote": {
+  "folder": "plastic-tote",
+  "class": "medium",
+  "of": {
+   "scout": "plastic-tote"
+  },
+  "detailed": 788,
+  "triangles": 414,
+  "sizeMm": [
+   704,
+   380,
+   461
+  ],
+  "meshes": 2,
+  "draws": 2,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "storage bin": {
+  "folder": "storage-bin",
+  "class": "medium",
+  "of": {
+   "scout": "storage-bin"
+  },
+  "detailed": 804,
+  "triangles": 211,
+  "sizeMm": [
+   414,
+   631,
+   474
+  ],
+  "meshes": 13,
+  "draws": 13,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "bread tray": {
+  "folder": "bread-tray",
+  "class": "medium",
+  "of": {
+   "scout": "bread-tray"
+  },
+  "detailed": 504,
+  "triangles": 162,
+  "sizeMm": [
+   650,
+   150,
+   560
+  ],
+  "meshes": 5,
+  "draws": 5,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "hamper take 2": {
+  "folder": "hamper-take-2",
+  "class": "medium",
+  "of": {
+   "scout": "hamper-take-2"
+  },
+  "detailed": 934,
+  "triangles": 299,
+  "sizeMm": [
+   515,
+   600,
+   435
+  ],
+  "meshes": 2,
+  "draws": 2,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "drink pack take 2": {
+  "folder": "drink-pack-take-2",
+  "class": "medium",
+  "of": {
+   "scout": "drink-pack-take-2"
+  },
+  "detailed": 1422,
+  "triangles": 894,
+  "sizeMm": [
+   263,
+   206,
+   393
+  ],
+  "meshes": 3,
+  "draws": 3,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "shower caddy": {
+  "folder": "shower-caddy",
+  "class": "medium",
+  "of": {
+   "scout": "shower-caddy"
+  },
+  "detailed": 1136,
+  "triangles": 473,
+  "sizeMm": [
+   281,
+   715,
+   221
+  ],
+  "meshes": 5,
+  "draws": 5,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "bread bag": {
+  "folder": "bread-bag",
+  "class": "medium",
+  "of": {
+   "scout": "bread-bag"
+  },
+  "detailed": 732,
+  "triangles": 224,
+  "sizeMm": [
+   431,
+   119,
+   143
+  ],
+  "meshes": 4,
+  "draws": 4,
+  "textures": [
+   "map 1024x1024",
+   "normalMap 512x512"
+  ]
+ },
+ "liquor bottle": {
+  "folder": "liquor-bottle",
+  "class": "small",
+  "of": {
+   "scout": "liquor-bottle"
+  },
+  "detailed": 496,
+  "triangles": 250,
+  "sizeMm": [
+   92,
+   251,
+   63
+  ],
+  "meshes": 3,
+  "draws": 3,
+  "textures": [
+   "map 512x512"
+  ]
+ },
+ "mason jar take 2": {
+  "folder": "mason-jar-take-2",
+  "class": "small",
+  "of": {
+   "scout": "mason-jar-take-2"
+  },
+  "detailed": 486,
+  "triangles": 262,
+  "sizeMm": [
+   90,
+   170,
+   90
+  ],
+  "meshes": 3,
+  "draws": 3,
+  "textures": [
+   "map 512x512"
+  ]
+ },
+ "jam jar": {
+  "folder": "jam-jar",
+  "class": "small",
+  "of": {
+   "scout": "jam-jar"
+  },
+  "detailed": 444,
+  "triangles": 322,
+  "sizeMm": [
+   72,
+   90,
+   71
+  ],
+  "meshes": 5,
+  "draws": 5,
+  "textures": [
+   "map 512x512"
+  ]
+ },
+ "wine bottle": {
+  "folder": "wine-bottle",
+  "class": "small",
+  "of": {
+   "scout": "wine-bottle"
+  },
+  "detailed": 432,
+  "triangles": 284,
+  "sizeMm": [
+   75,
+   300,
+   75
+  ],
+  "meshes": 1,
+  "draws": 1,
+  "textures": [
+   "map 512x512"
+  ]
+ },
+ "desktop tower": {
+  "folder": "desktop-tower",
+  "class": "medium",
+  "of": null,
+  "triangles": 268,
+  "sizeMm": [
+   230,
+   420,
+   509
+  ],
+  "meshes": 2,
+  "draws": 2,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "water heater": {
+  "folder": "water-heater",
+  "class": "medium",
+  "of": null,
+  "triangles": 613,
+  "sizeMm": [
+   557,
+   1370,
+   541
+  ],
+  "meshes": 2,
+  "draws": 2,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "duffel bag": {
+  "folder": "duffel-bag",
+  "class": "medium",
+  "of": null,
+  "triangles": 407,
+  "sizeMm": [
+   675,
+   246,
+   409
+  ],
+  "meshes": 10,
+  "draws": 10,
+  "textures": [
+   "map 1024x1024",
+   "normalMap 1024x1024"
+  ]
+ },
+ "birdcage": {
+  "folder": "birdcage",
+  "class": "medium",
+  "of": null,
+  "triangles": 456,
+  "sizeMm": [
+   384,
+   559,
+   404
+  ],
+  "meshes": 2,
+  "draws": 2,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "sleeping bag": {
+  "folder": "sleeping-bag",
+  "class": "medium",
+  "of": null,
+  "triangles": 263,
+  "sizeMm": [
+   447,
+   255,
+   687
+  ],
+  "meshes": 1,
+  "draws": 1,
+  "textures": [
+   "map 1024x1024",
+   "normalMap 1024x1024"
+  ]
+ }
+}

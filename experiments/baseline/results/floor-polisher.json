@@ -1,0 +1,119 @@
+{
+ "object": "floor polisher",
+ "folder": "floor-polisher",
+ "made": {
+  "source": {
+   "triangles": 1072,
+   "vertices": 853,
+   "meshes": 3,
+   "draws": 3,
+   "materials": 3,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    479,
+    1150,
+    866
+   ],
+   "parts": [
+    [
+     "shell",
+     672
+    ],
+    [
+     "metal",
+     64
+    ],
+    [
+     "rubber",
+     336
+    ]
+   ],
+   "unseen": {
+    "total": 38,
+    "by": {
+     "shell": 35,
+     "metal": 3
+    }
+   },
+   "spareFlat": {
+    "total": 34,
+    "by": {
+     "shell": 4,
+     "metal": 4,
+     "rubber": 26
+    }
+   }
+  },
+  "baseline": {
+   "triangles": 463,
+   "vertices": 576,
+   "meshes": 3,
+   "draws": 3,
+   "materials": 3,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    479,
+    1149,
+    869
+   ],
+   "parts": [
+    [
+     "shell",
+     237
+    ],
+    [
+     "metal",
+     44
+    ],
+    [
+     "rubber",
+     182
+    ]
+   ],
+   "unseen": {
+    "total": 5,
+    "by": {
+     "shell": 3,
+     "metal": 2
+    }
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 2.66,
+    "averageOver2": 0.14,
+    "averageFarthest": 4.31,
+    "worst": [
+     {
+      "turn": 185,
+      "up": 30,
+      "differ": 3.1,
+      "over2": 0.22,
+      "farthest": 5.8
+     },
+     {
+      "turn": 140,
+      "up": 30,
+      "differ": 3.61,
+      "over2": 0.35,
+      "farthest": 5.7
+     },
+     {
+      "turn": 185,
+      "up": 8,
+      "differ": 2.5,
+      "over2": 0.09,
+      "farthest": 5.4
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

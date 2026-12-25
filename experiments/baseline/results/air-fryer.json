@@ -1,0 +1,121 @@
+{
+ "object": "air fryer",
+ "folder": "air-fryer",
+ "made": {
+  "source": {
+   "triangles": 984,
+   "vertices": 749,
+   "meshes": 3,
+   "draws": 3,
+   "materials": 3,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    280,
+    320,
+    338
+   ],
+   "parts": [
+    [
+     "body",
+     948
+    ],
+    [
+     "basket",
+     26
+    ],
+    [
+     "panel",
+     10
+    ]
+   ],
+   "unseen": {
+    "total": 25,
+    "by": {
+     "body": 21,
+     "basket": 4
+    }
+   },
+   "spareFlat": {
+    "total": 32,
+    "by": {
+     "body": 32
+    }
+   }
+  },
+  "baseline": {
+   "triangles": 392,
+   "vertices": 350,
+   "meshes": 4,
+   "draws": 4,
+   "materials": 3,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    280,
+    320,
+    337
+   ],
+   "parts": [
+    [
+     "body",
+     296
+    ],
+    [
+     "panel",
+     2
+    ],
+    [
+     "drawer front",
+     76
+    ],
+    [
+     "basket",
+     18
+    ]
+   ],
+   "unseen": {
+    "total": 12,
+    "by": {
+     "body": 10,
+     "basket": 2
+    }
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 0.79,
+    "averageOver2": 0.01,
+    "averageFarthest": 2.41,
+    "worst": [
+     {
+      "turn": 50,
+      "up": 8,
+      "differ": 0.85,
+      "over2": 0.01,
+      "farthest": 3
+     },
+     {
+      "turn": 140,
+      "up": 8,
+      "differ": 0.83,
+      "over2": 0,
+      "farthest": 3
+     },
+     {
+      "turn": 185,
+      "up": 30,
+      "differ": 0.94,
+      "over2": 0.06,
+      "farthest": 3
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

@@ -1,0 +1,40 @@
+{
+ "object": "canister vacuum",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 1334,
+   "vertices": 1063,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    280,
+    249,
+    465
+   ],
+   "parts": [
+    [
+     "unnamed",
+     1334
+    ]
+   ],
+   "unseen": {
+    "total": 117,
+    "by": {
+     "unnamed": 117
+    }
+   },
+   "spareFlat": {
+    "total": 71,
+    "by": {
+     "unnamed": 71
+    }
+   }
+  }
+ },
+ "errors": []
+}

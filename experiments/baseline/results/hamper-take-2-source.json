@@ -1,0 +1,44 @@
+{
+ "object": "hamper take 2",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 934,
+   "vertices": 656,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    517,
+    608,
+    444
+   ],
+   "parts": [
+    [
+     "unnamed",
+     582
+    ],
+    [
+     "unnamed",
+     352
+    ]
+   ],
+   "unseen": {
+    "total": 88,
+    "by": {
+     "unnamed": 88
+    }
+   },
+   "spareFlat": {
+    "total": 96,
+    "by": {
+     "unnamed": 96
+    }
+   }
+  }
+ },
+ "errors": []
+}

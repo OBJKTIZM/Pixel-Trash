@@ -1,0 +1,44 @@
+{
+ "object": "robot vacuum",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 849,
+   "vertices": 707,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    348,
+    90,
+    342
+   ],
+   "parts": [
+    [
+     "unnamed",
+     834
+    ],
+    [
+     "unnamed",
+     15
+    ]
+   ],
+   "unseen": {
+    "total": 88,
+    "by": {
+     "unnamed": 88
+    }
+   },
+   "spareFlat": {
+    "total": 20,
+    "by": {
+     "unnamed": 20
+    }
+   }
+  }
+ },
+ "errors": []
+}

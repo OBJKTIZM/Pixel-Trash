@@ -1,0 +1,41 @@
+{
+ "object": "wheel with tire",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 960,
+   "vertices": 625,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024",
+    "normalMap 1024x1024"
+   ],
+   "sizeMm": [
+    632,
+    594,
+    228
+   ],
+   "parts": [
+    [
+     "tire",
+     576
+    ],
+    [
+     "rim",
+     384
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  }
+ },
+ "errors": []
+}

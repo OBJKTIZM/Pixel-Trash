@@ -1,0 +1,97 @@
+{
+ "object": "food processor",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 1024,
+   "vertices": 785,
+   "meshes": 14,
+   "draws": 14,
+   "materials": 7,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    253,
+    381,
+    273
+   ],
+   "parts": [
+    [
+     "base",
+     144
+    ],
+    [
+     "panel",
+     2
+    ],
+    [
+     "dial",
+     60
+    ],
+    [
+     "dial-pointer",
+     12
+    ],
+    [
+     "button",
+     12
+    ],
+    [
+     "cord-stub",
+     90
+    ],
+    [
+     "lock-collar",
+     72
+    ],
+    [
+     "stem",
+     84
+    ],
+    [
+     "blade-a",
+     12
+    ],
+    [
+     "blade-b",
+     12
+    ],
+    [
+     "bowl",
+     120
+    ],
+    [
+     "bowl-handle",
+     176
+    ],
+    [
+     "lid",
+     108
+    ],
+    [
+     "feed-tube",
+     120
+    ]
+   ],
+   "unseen": {
+    "total": 2,
+    "by": {
+     "blade-b": 2
+    }
+   },
+   "spareFlat": {
+    "total": 16,
+    "by": {
+     "base": 2,
+     "dial": 2,
+     "cord-stub": 4,
+     "stem": 2,
+     "bowl-handle": 4,
+     "lid": 2
+    }
+   }
+  }
+ },
+ "errors": []
+}

@@ -1,0 +1,125 @@
+{
+ "object": "drink pack take 2",
+ "folder": "drink-pack-take-2",
+ "made": {
+  "source": {
+   "triangles": 1422,
+   "vertices": 1350,
+   "meshes": 4,
+   "draws": 4,
+   "materials": 4,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    268,
+    205,
+    397
+   ],
+   "parts": [
+    [
+     "tray",
+     122
+    ],
+    [
+     "bottles",
+     1248
+    ],
+    [
+     "film outside",
+     26
+    ],
+    [
+     "film inside",
+     26
+    ]
+   ],
+   "unseen": {
+    "total": 38,
+    "by": {
+     "tray": 7,
+     "bottles": 30,
+     "film inside": 1
+    }
+   },
+   "spareFlat": {
+    "total": 40,
+    "by": {
+     "tray": 16,
+     "bottles": 24
+    }
+   }
+  },
+  "baseline": {
+   "triangles": 894,
+   "vertices": 938,
+   "meshes": 3,
+   "draws": 3,
+   "materials": 3,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    263,
+    206,
+    393
+   ],
+   "parts": [
+    [
+     "tray",
+     56
+    ],
+    [
+     "bottles",
+     822
+    ],
+    [
+     "film",
+     16
+    ]
+   ],
+   "unseen": {
+    "total": 29,
+    "by": {
+     "tray": 2,
+     "bottles": 27
+    }
+   },
+   "spareFlat": {
+    "total": 2,
+    "by": {
+     "tray": 2
+    }
+   },
+   "outline": {
+    "averageDiffer": 0.77,
+    "averageOver2": 0.03,
+    "averageFarthest": 3.59,
+    "worst": [
+     {
+      "turn": 95,
+      "up": 8,
+      "differ": 0.77,
+      "over2": 0.01,
+      "farthest": 14.4
+     },
+     {
+      "turn": 320,
+      "up": 30,
+      "differ": 1.07,
+      "over2": 0.19,
+      "farthest": 5.2
+     },
+     {
+      "turn": 320,
+      "up": 60,
+      "differ": 0.82,
+      "over2": 0.13,
+      "farthest": 5.2
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

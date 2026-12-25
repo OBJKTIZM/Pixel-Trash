@@ -1,0 +1,102 @@
+{
+ "object": "street litter bin",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 730,
+   "vertices": 717,
+   "meshes": 16,
+   "draws": 16,
+   "materials": 4,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    645,
+    904,
+    662
+   ],
+   "parts": [
+    [
+     "drum",
+     224
+    ],
+    [
+     "drum-inner",
+     96
+    ],
+    [
+     "floor",
+     16
+    ],
+    [
+     "plate",
+     48
+    ],
+    [
+     "unnamed",
+     32
+    ],
+    [
+     "unnamed",
+     16
+    ],
+    [
+     "ear",
+     6
+    ],
+    [
+     "ear",
+     6
+    ],
+    [
+     "ear",
+     6
+    ],
+    [
+     "hood",
+     176
+    ],
+    [
+     "hood-underside",
+     16
+    ],
+    [
+     "post",
+     8
+    ],
+    [
+     "post",
+     16
+    ],
+    [
+     "post",
+     8
+    ],
+    [
+     "post",
+     8
+    ],
+    [
+     "liner",
+     48
+    ]
+   ],
+   "unseen": {
+    "total": 10,
+    "by": {
+     "plate": 10
+    }
+   },
+   "spareFlat": {
+    "total": 92,
+    "by": {
+     "drum": 40,
+     "drum-inner": 39,
+     "plate": 13
+    }
+   }
+  }
+ },
+ "errors": []
+}

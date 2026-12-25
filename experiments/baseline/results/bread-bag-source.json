@@ -1,0 +1,61 @@
+{
+ "object": "bread bag",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 732,
+   "vertices": 498,
+   "meshes": 6,
+   "draws": 6,
+   "materials": 4,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    430,
+    119,
+    143
+   ],
+   "parts": [
+    [
+     "loaf",
+     168
+    ],
+    [
+     "bag",
+     512
+    ],
+    [
+     "unnamed",
+     16
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ],
+    [
+     "unnamed",
+     12
+    ]
+   ],
+   "unseen": {
+    "total": 4,
+    "by": {
+     "loaf": 4
+    }
+   },
+   "spareFlat": {
+    "total": 5,
+    "by": {
+     "loaf": 4,
+     "bag": 1
+    }
+   }
+  }
+ },
+ "errors": []
+}

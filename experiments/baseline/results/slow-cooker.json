@@ -1,0 +1,207 @@
+{
+ "object": "slow cooker",
+ "folder": "slow-cooker",
+ "made": {
+  "source": {
+   "triangles": 1374,
+   "vertices": 1116,
+   "meshes": 19,
+   "draws": 19,
+   "materials": 5,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    389,
+    270,
+    270
+   ],
+   "parts": [
+    [
+     "shell base",
+     20
+    ],
+    [
+     "foot",
+     40
+    ],
+    [
+     "ledge",
+     40
+    ],
+    [
+     "shell body",
+     160
+    ],
+    [
+     "shell lip",
+     40
+    ],
+    [
+     "crock 1",
+     40
+    ],
+    [
+     "crock 2",
+     40
+    ],
+    [
+     "crock 3",
+     40
+    ],
+    [
+     "crock 4",
+     40
+    ],
+    [
+     "crock 5",
+     180
+    ],
+    [
+     "lid band",
+     40
+    ],
+    [
+     "lid band top",
+     40
+    ],
+    [
+     "glass lid",
+     220
+    ],
+    [
+     "knob socket",
+     56
+    ],
+    [
+     "handle right",
+     96
+    ],
+    [
+     "handle left",
+     96
+    ],
+    [
+     "dial",
+     60
+    ],
+    [
+     "dial bezel",
+     48
+    ],
+    [
+     "cord",
+     78
+    ]
+   ],
+   "unseen": {
+    "total": 33,
+    "by": {
+     "handle right": 8,
+     "handle left": 8,
+     "dial bezel": 2,
+     "cord": 15
+    }
+   },
+   "spareFlat": {
+    "total": 8,
+    "by": {
+     "shell base": 2,
+     "knob socket": 2,
+     "dial": 2,
+     "cord": 2
+    }
+   }
+  },
+  "baseline": {
+   "triangles": 578,
+   "vertices": 495,
+   "meshes": 9,
+   "draws": 9,
+   "materials": 5,
+   "textures": [
+    "map 1024x512"
+   ],
+   "sizeMm": [
+    390,
+    270,
+    267
+   ],
+   "parts": [
+    [
+     "shell body",
+     110
+    ],
+    [
+     "crock",
+     150
+    ],
+    [
+     "lid band",
+     64
+    ],
+    [
+     "glass lid",
+     86
+    ],
+    [
+     "knob socket",
+     22
+    ],
+    [
+     "handle right",
+     48
+    ],
+    [
+     "handle left",
+     48
+    ],
+    [
+     "dial",
+     28
+    ],
+    [
+     "cord",
+     22
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 1.13,
+    "averageOver2": 0.02,
+    "averageFarthest": 2.9,
+    "worst": [
+     {
+      "turn": 275,
+      "up": 8,
+      "differ": 1.43,
+      "over2": 0.05,
+      "farthest": 5.7
+     },
+     {
+      "turn": 50,
+      "up": 60,
+      "differ": 1.07,
+      "over2": 0.05,
+      "farthest": 5.2
+     },
+     {
+      "turn": 320,
+      "up": 60,
+      "differ": 1.06,
+      "over2": 0.04,
+      "farthest": 4.2
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

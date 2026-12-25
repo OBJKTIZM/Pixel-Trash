@@ -1,0 +1,44 @@
+{
+ "object": "plastic tote",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 788,
+   "vertices": 1006,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    705,
+    380,
+    461
+   ],
+   "parts": [
+    [
+     "unnamed",
+     320
+    ],
+    [
+     "unnamed",
+     468
+    ]
+   ],
+   "unseen": {
+    "total": 165,
+    "by": {
+     "unnamed": 165
+    }
+   },
+   "spareFlat": {
+    "total": 96,
+    "by": {
+     "unnamed": 96
+    }
+   }
+  }
+ },
+ "errors": []
+}

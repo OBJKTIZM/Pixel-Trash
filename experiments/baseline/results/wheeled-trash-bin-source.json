@@ -1,0 +1,46 @@
+{
+ "object": "wheeled trash bin",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 766,
+   "vertices": 744,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    716,
+    1481,
+    843
+   ],
+   "parts": [
+    [
+     "bin",
+     582
+    ],
+    [
+     "lid",
+     184
+    ]
+   ],
+   "unseen": {
+    "total": 53,
+    "by": {
+     "bin": 46,
+     "lid": 7
+    }
+   },
+   "spareFlat": {
+    "total": 10,
+    "by": {
+     "bin": 8,
+     "lid": 2
+    }
+   }
+  }
+ },
+ "errors": []
+}

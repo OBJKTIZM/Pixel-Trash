@@ -1,0 +1,46 @@
+{
+ "object": "cardboard sheet",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 1136,
+   "vertices": 954,
+   "meshes": 3,
+   "draws": 3,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    1186,
+    75,
+    800
+   ],
+   "parts": [
+    [
+     "top",
+     504
+    ],
+    [
+     "underside",
+     504
+    ],
+    [
+     "edge",
+     128
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 6,
+    "by": {
+     "edge": 6
+    }
+   }
+  }
+ },
+ "errors": []
+}

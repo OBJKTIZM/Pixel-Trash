@@ -1,0 +1,196 @@
+{
+ "object": "step trash can",
+ "folder": "step-trash-can",
+ "made": {
+  "source": {
+   "triangles": 738,
+   "vertices": 600,
+   "meshes": 4,
+   "draws": 4,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    334,
+    672,
+    391
+   ],
+   "parts": [
+    [
+     "body",
+     500
+    ],
+    [
+     "pedal",
+     16
+    ],
+    [
+     "liner",
+     48
+    ],
+    [
+     "lid",
+     174
+    ]
+   ],
+   "unseen": {
+    "total": 20,
+    "by": {
+     "body": 8,
+     "liner": 11,
+     "lid": 1
+    }
+   },
+   "spareFlat": {
+    "total": 3,
+    "by": {
+     "body": 3
+    }
+   }
+  },
+  "baseline": {
+   "triangles": 260,
+   "vertices": 251,
+   "meshes": 4,
+   "draws": 4,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    333,
+    672,
+    391
+   ],
+   "parts": [
+    [
+     "body",
+     146
+    ],
+    [
+     "pedal",
+     16
+    ],
+    [
+     "liner",
+     24
+    ],
+    [
+     "lid",
+     74
+    ]
+   ],
+   "unseen": {
+    "total": 3,
+    "by": {
+     "body": 3
+    }
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 2.01,
+    "averageOver2": 0.43,
+    "averageFarthest": 9.27,
+    "worst": [
+     {
+      "turn": 230,
+      "up": 60,
+      "differ": 2.03,
+      "over2": 0.63,
+      "farthest": 15.6
+     },
+     {
+      "turn": 275,
+      "up": 30,
+      "differ": 2.45,
+      "over2": 0.49,
+      "farthest": 14.3
+     },
+     {
+      "turn": 320,
+      "up": 30,
+      "differ": 2.14,
+      "over2": 0.45,
+      "farthest": 13.5
+     }
+    ]
+   }
+  },
+  "under": {
+   "triangles": 244,
+   "vertices": 237,
+   "meshes": 4,
+   "draws": 4,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    328,
+    672,
+    391
+   ],
+   "parts": [
+    [
+     "body",
+     138
+    ],
+    [
+     "pedal",
+     16
+    ],
+    [
+     "liner",
+     24
+    ],
+    [
+     "lid",
+     66
+    ]
+   ],
+   "unseen": {
+    "total": 3,
+    "by": {
+     "body": 3
+    }
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 2.17,
+    "averageOver2": 0.48,
+    "averageFarthest": 9.06,
+    "worst": [
+     {
+      "turn": 230,
+      "up": 60,
+      "differ": 2.2,
+      "over2": 0.71,
+      "farthest": 15.6
+     },
+     {
+      "turn": 275,
+      "up": 30,
+      "differ": 2.6,
+      "over2": 0.61,
+      "farthest": 14.3
+     },
+     {
+      "turn": 185,
+      "up": 60,
+      "differ": 2.34,
+      "over2": 0.76,
+      "farthest": 13.4
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

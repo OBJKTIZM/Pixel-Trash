@@ -1,0 +1,107 @@
+{
+ "object": "hamper take 2",
+ "folder": "hamper-take-2",
+ "made": {
+  "source": {
+   "triangles": 934,
+   "vertices": 656,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    517,
+    608,
+    444
+   ],
+   "parts": [
+    [
+     "unnamed",
+     582
+    ],
+    [
+     "unnamed",
+     352
+    ]
+   ],
+   "unseen": {
+    "total": 88,
+    "by": {
+     "unnamed": 88
+    }
+   },
+   "spareFlat": {
+    "total": 96,
+    "by": {
+     "unnamed": 96
+    }
+   }
+  },
+  "baseline": {
+   "triangles": 299,
+   "vertices": 279,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    515,
+    600,
+    435
+   ],
+   "parts": [
+    [
+     "basket",
+     192
+    ],
+    [
+     "lid",
+     107
+    ]
+   ],
+   "unseen": {
+    "total": 21,
+    "by": {
+     "basket": 21
+    }
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 2.66,
+    "averageOver2": 1.17,
+    "averageFarthest": 15.93,
+    "worst": [
+     {
+      "turn": 50,
+      "up": 8,
+      "differ": 3.37,
+      "over2": 1.61,
+      "farthest": 28
+     },
+     {
+      "turn": 50,
+      "up": 30,
+      "differ": 2.23,
+      "over2": 1.11,
+      "farthest": 26.1
+     },
+     {
+      "turn": 275,
+      "up": 30,
+      "differ": 2.09,
+      "over2": 0.79,
+      "farthest": 23.2
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

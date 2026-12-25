@@ -1,0 +1,49 @@
+{
+ "object": "liquor bottle",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 496,
+   "vertices": 316,
+   "meshes": 3,
+   "draws": 3,
+   "materials": 3,
+   "textures": [
+    "map 512x512"
+   ],
+   "sizeMm": [
+    95,
+    251,
+    63
+   ],
+   "parts": [
+    [
+     "glass",
+     336
+    ],
+    [
+     "cap",
+     156
+    ],
+    [
+     "label-curl",
+     4
+    ]
+   ],
+   "unseen": {
+    "total": 21,
+    "by": {
+     "glass": 21
+    }
+   },
+   "spareFlat": {
+    "total": 4,
+    "by": {
+     "glass": 2,
+     "cap": 2
+    }
+   }
+  }
+ },
+ "errors": []
+}

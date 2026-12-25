@@ -1,0 +1,56 @@
+{
+ "object": "microwave",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 954,
+   "vertices": 2580,
+   "meshes": 4,
+   "draws": 4,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    480,
+    280,
+    628
+   ],
+   "parts": [
+    [
+     "body",
+     700
+    ],
+    [
+     "plate",
+     120
+    ],
+    [
+     "door",
+     132
+    ],
+    [
+     "window",
+     2
+    ]
+   ],
+   "unseen": {
+    "total": 236,
+    "by": {
+     "body": 129,
+     "plate": 55,
+     "door": 52
+    }
+   },
+   "spareFlat": {
+    "total": 160,
+    "by": {
+     "body": 148,
+     "plate": 4,
+     "door": 8
+    }
+   }
+  }
+ },
+ "errors": []
+}

@@ -1,0 +1,95 @@
+{
+ "object": "steel rim",
+ "folder": "steel-rim",
+ "made": {
+  "source": {
+   "triangles": 702,
+   "vertices": 708,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024",
+    "normalMap 1024x1024"
+   ],
+   "sizeMm": [
+    415,
+    180,
+    415
+   ],
+   "parts": [
+    [
+     "steel_rim",
+     702
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "baseline": {
+   "triangles": 344,
+   "vertices": 322,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024",
+    "normalMap 1024x1024"
+   ],
+   "sizeMm": [
+    414,
+    180,
+    414
+   ],
+   "parts": [
+    [
+     "steel_rim",
+     344
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 1.33,
+    "averageOver2": 0.02,
+    "averageFarthest": 2.59,
+    "worst": [
+     {
+      "turn": 185,
+      "up": 60,
+      "differ": 1.26,
+      "over2": 0.04,
+      "farthest": 3.4
+     },
+     {
+      "turn": 50,
+      "up": 30,
+      "differ": 1.45,
+      "over2": 0.03,
+      "farthest": 3
+     },
+     {
+      "turn": 230,
+      "up": 30,
+      "differ": 1.43,
+      "over2": 0.03,
+      "farthest": 3
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

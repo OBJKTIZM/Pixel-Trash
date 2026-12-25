@@ -1,0 +1,51 @@
+{
+ "object": "floor polisher",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 1072,
+   "vertices": 853,
+   "meshes": 3,
+   "draws": 3,
+   "materials": 3,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    479,
+    1150,
+    866
+   ],
+   "parts": [
+    [
+     "shell",
+     672
+    ],
+    [
+     "metal",
+     64
+    ],
+    [
+     "rubber",
+     336
+    ]
+   ],
+   "unseen": {
+    "total": 38,
+    "by": {
+     "shell": 35,
+     "metal": 3
+    }
+   },
+   "spareFlat": {
+    "total": 34,
+    "by": {
+     "shell": 4,
+     "metal": 4,
+     "rubber": 26
+    }
+   }
+  }
+ },
+ "errors": []
+}

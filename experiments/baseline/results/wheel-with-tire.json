@@ -1,0 +1,103 @@
+{
+ "object": "wheel with tire",
+ "folder": "wheel-with-tire",
+ "made": {
+  "source": {
+   "triangles": 960,
+   "vertices": 625,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024",
+    "normalMap 1024x1024"
+   ],
+   "sizeMm": [
+    632,
+    594,
+    228
+   ],
+   "parts": [
+    [
+     "tire",
+     576
+    ],
+    [
+     "rim",
+     384
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "baseline": {
+   "triangles": 386,
+   "vertices": 293,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024",
+    "normalMap 1024x1024"
+   ],
+   "sizeMm": [
+    629,
+    592,
+    228
+   ],
+   "parts": [
+    [
+     "tire",
+     288
+    ],
+    [
+     "rim",
+     98
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 1.52,
+    "averageOver2": 0.2,
+    "averageFarthest": 4.13,
+    "worst": [
+     {
+      "turn": 50,
+      "up": 8,
+      "differ": 1.78,
+      "over2": 0.37,
+      "farthest": 6
+     },
+     {
+      "turn": 230,
+      "up": 8,
+      "differ": 1.96,
+      "over2": 0.42,
+      "farthest": 5.7
+     },
+     {
+      "turn": 50,
+      "up": 30,
+      "differ": 1.72,
+      "over2": 0.29,
+      "farthest": 5.7
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

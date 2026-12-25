@@ -1,0 +1,97 @@
+{
+ "object": "tractor tire",
+ "folder": "tractor-tire",
+ "made": {
+  "source": {
+   "triangles": 1228,
+   "vertices": 1600,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 2048x2048",
+    "normalMap 2048x2048"
+   ],
+   "sizeMm": [
+    1735,
+    470,
+    1724
+   ],
+   "parts": [
+    [
+     "tractor-tire",
+     1228
+    ]
+   ],
+   "unseen": {
+    "total": 2,
+    "by": {
+     "tractor-tire": 2
+    }
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "baseline": {
+   "triangles": 704,
+   "vertices": 841,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 2048x2048",
+    "normalMap 2048x2048"
+   ],
+   "sizeMm": [
+    1735,
+    470,
+    1719
+   ],
+   "parts": [
+    [
+     "tractor-tire",
+     704
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 1.31,
+    "averageOver2": 0.52,
+    "averageFarthest": 9.05,
+    "worst": [
+     {
+      "turn": 5,
+      "up": 60,
+      "differ": 1.63,
+      "over2": 0.67,
+      "farthest": 11
+     },
+     {
+      "turn": 185,
+      "up": 60,
+      "differ": 1.72,
+      "over2": 0.75,
+      "farthest": 11
+     },
+     {
+      "turn": 275,
+      "up": 60,
+      "differ": 1.72,
+      "over2": 0.71,
+      "farthest": 9.9
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

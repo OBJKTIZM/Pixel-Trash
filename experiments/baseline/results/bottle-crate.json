@@ -1,0 +1,113 @@
+{
+ "object": "bottle crate",
+ "folder": "bottle-crate",
+ "made": {
+  "source": {
+   "triangles": 532,
+   "vertices": 1596,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    400,
+    290,
+    300
+   ],
+   "parts": [
+    [
+     "unnamed",
+     532
+    ]
+   ],
+   "unseen": {
+    "total": 192,
+    "by": {
+     "unnamed": 192
+    }
+   },
+   "spareFlat": {
+    "total": 68,
+    "by": {
+     "unnamed": 68
+    }
+   }
+  },
+  "baseline": {
+   "triangles": 115,
+   "vertices": 201,
+   "meshes": 5,
+   "draws": 5,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    400,
+    290,
+    300
+   ],
+   "parts": [
+    [
+     "walls and lip",
+     56
+    ],
+    [
+     "slot edges",
+     16
+    ],
+    [
+     "floor",
+     4
+    ],
+    [
+     "dividers",
+     28
+    ],
+    [
+     "snapped divider",
+     11
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 0.11,
+    "averageOver2": 0,
+    "averageFarthest": 2.3,
+    "worst": [
+     {
+      "turn": 50,
+      "up": 8,
+      "differ": 0.06,
+      "over2": 0,
+      "farthest": 3
+     },
+     {
+      "turn": 140,
+      "up": 8,
+      "differ": 0.06,
+      "over2": 0,
+      "farthest": 3
+     },
+     {
+      "turn": 230,
+      "up": 8,
+      "differ": 0.06,
+      "over2": 0,
+      "farthest": 3
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

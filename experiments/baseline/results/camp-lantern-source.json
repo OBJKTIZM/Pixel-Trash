@@ -1,0 +1,48 @@
+{
+ "object": "camp lantern",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 426,
+   "vertices": 1278,
+   "meshes": 3,
+   "draws": 3,
+   "materials": 2,
+   "textures": [
+    "map 1024x768",
+    "metalnessMap 128x96",
+    "map 1024x384"
+   ],
+   "sizeMm": [
+    193,
+    340,
+    192
+   ],
+   "parts": [
+    [
+     "tank",
+     368
+    ],
+    [
+     "handle",
+     42
+    ],
+    [
+     "globe",
+     16
+    ]
+   ],
+   "unseen": {
+    "total": 2,
+    "by": {
+     "tank": 2
+    }
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  }
+ },
+ "errors": []
+}

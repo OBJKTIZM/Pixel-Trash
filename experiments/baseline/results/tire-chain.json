@@ -1,0 +1,107 @@
+{
+ "object": "tire chain",
+ "folder": "tire-chain",
+ "made": {
+  "source": {
+   "triangles": 426,
+   "vertices": 426,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    673,
+    89,
+    535
+   ],
+   "parts": [
+    [
+     "tire chain",
+     426
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 8,
+    "by": {
+     "tire chain": 8
+    }
+   }
+  },
+  "baseline": {
+   "triangles": 260,
+   "vertices": 385,
+   "meshes": 4,
+   "draws": 4,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    669,
+    84,
+    531
+   ],
+   "parts": [
+    [
+     "side chains",
+     152
+    ],
+    [
+     "cross chains",
+     48
+    ],
+    [
+     "hook",
+     28
+    ],
+    [
+     "ring",
+     32
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 43.4,
+    "averageOver2": 5.07,
+    "averageFarthest": 10.44,
+    "worst": [
+     {
+      "turn": 275,
+      "up": 8,
+      "differ": 37.77,
+      "over2": 5.44,
+      "farthest": 14.1
+     },
+     {
+      "turn": 140,
+      "up": 30,
+      "differ": 50.16,
+      "over2": 6.12,
+      "farthest": 13.3
+     },
+     {
+      "turn": 275,
+      "up": 30,
+      "differ": 49.84,
+      "over2": 6.43,
+      "farthest": 13.3
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

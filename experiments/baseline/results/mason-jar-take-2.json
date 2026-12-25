@@ -1,0 +1,111 @@
+{
+ "object": "mason jar take 2",
+ "folder": "mason-jar-take-2",
+ "made": {
+  "source": {
+   "triangles": 486,
+   "vertices": 402,
+   "meshes": 3,
+   "draws": 3,
+   "materials": 3,
+   "textures": [
+    "map 512x512"
+   ],
+   "sizeMm": [
+    89,
+    170,
+    90
+   ],
+   "parts": [
+    [
+     "unnamed",
+     270
+    ],
+    [
+     "unnamed",
+     18
+    ],
+    [
+     "unnamed",
+     198
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 4,
+    "by": {
+     "unnamed": 4
+    }
+   }
+  },
+  "baseline": {
+   "triangles": 262,
+   "vertices": 214,
+   "meshes": 3,
+   "draws": 3,
+   "materials": 3,
+   "textures": [
+    "map 512x512"
+   ],
+   "sizeMm": [
+    90,
+    170,
+    90
+   ],
+   "parts": [
+    [
+     "glass",
+     194
+    ],
+    [
+     "residue",
+     2
+    ],
+    [
+     "band and lid",
+     66
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 0.92,
+    "averageOver2": 0,
+    "averageFarthest": 2.65,
+    "worst": [
+     {
+      "turn": 5,
+      "up": 8,
+      "differ": 1.37,
+      "over2": 0,
+      "farthest": 3.4
+     },
+     {
+      "turn": 185,
+      "up": 8,
+      "differ": 1.37,
+      "over2": 0,
+      "farthest": 3.4
+     },
+     {
+      "turn": 5,
+      "up": 30,
+      "differ": 1.46,
+      "over2": 0.02,
+      "farthest": 3
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

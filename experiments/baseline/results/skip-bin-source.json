@@ -1,0 +1,40 @@
+{
+ "object": "skip bin",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 1168,
+   "vertices": 3504,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 2048x2048"
+   ],
+   "sizeMm": [
+    3744,
+    1231,
+    1677
+   ],
+   "parts": [
+    [
+     "skip",
+     1168
+    ]
+   ],
+   "unseen": {
+    "total": 1,
+    "by": {
+     "skip": 1
+    }
+   },
+   "spareFlat": {
+    "total": 8,
+    "by": {
+     "skip": 8
+    }
+   }
+  }
+ },
+ "errors": []
+}

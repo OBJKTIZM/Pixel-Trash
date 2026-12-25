@@ -1,0 +1,54 @@
+{
+ "object": "step trash can",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 738,
+   "vertices": 600,
+   "meshes": 4,
+   "draws": 4,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    334,
+    672,
+    391
+   ],
+   "parts": [
+    [
+     "body",
+     500
+    ],
+    [
+     "pedal",
+     16
+    ],
+    [
+     "liner",
+     48
+    ],
+    [
+     "lid",
+     174
+    ]
+   ],
+   "unseen": {
+    "total": 20,
+    "by": {
+     "body": 8,
+     "liner": 11,
+     "lid": 1
+    }
+   },
+   "spareFlat": {
+    "total": 3,
+    "by": {
+     "body": 3
+    }
+   }
+  }
+ },
+ "errors": []
+}

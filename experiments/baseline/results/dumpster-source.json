@@ -1,0 +1,46 @@
+{
+ "object": "dumpster",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 1310,
+   "vertices": 1559,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 2048x2048"
+   ],
+   "sizeMm": [
+    1848,
+    2848,
+    1541
+   ],
+   "parts": [
+    [
+     "body",
+     1090
+    ],
+    [
+     "lid",
+     220
+    ]
+   ],
+   "unseen": {
+    "total": 93,
+    "by": {
+     "body": 75,
+     "lid": 18
+    }
+   },
+   "spareFlat": {
+    "total": 117,
+    "by": {
+     "body": 56,
+     "lid": 61
+    }
+   }
+  }
+ },
+ "errors": []
+}
