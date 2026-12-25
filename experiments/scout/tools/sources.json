@@ -655,5 +655,13 @@
   "birdhouse":              { "class": "small" },
   "house flag":             { "class": "medium" },
   "lawn deer":              { "class": "medium" },
-  "tire planter":           { "class": "medium" }
+  "tire planter":           { "class": "medium" },
+  "baseball glove":         { "class": "small" },
+  "basketball":             { "class": "small" },
+  "tennis racket":          { "class": "medium" },
+  "golf bag":               { "class": "medium" },
+  "skateboard":             { "class": "medium" },
+  "bike helmet":            { "class": "small" },
+  "bowling pin":            { "class": "medium" },
+  "dartboard":              { "class": "medium" }
 }

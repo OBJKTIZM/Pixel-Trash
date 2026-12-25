@@ -1,5 +1,6 @@
 // Writes the builders' briefs for one batch from its sheet, batches/<name>.json, and lists its objects in sources.json. Added 2026-12-23.
 // Usage, from the repo root: node experiments/scout/tools/brief.mjs chemicals
+// With "low": true the builder works from library/docs/low-from-the-start.md, and "triangles" is what similar low models took (2026-12-25).
 // The sheet: { set, notes: [lines for the whole batch], objects: [{ name, class, triangles, texture, size, shape, colour, wear, damage }] }
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -16,7 +17,7 @@ Make a low-poly 3D model of a **${o.name.replace(/ take \d+$/, "")}**, found as 
 Write it as one JavaScript module for three.js 0.187: \`export default function make()\` returns a \`THREE.Group\`. Draw any texture in code on a canvas, and load no files.
 
 - Real size, in metres. Y is up, the origin is on the ground under the middle, and the front faces +Z.
-- Game-ready low poly: **${o.triangles}** triangles, and one texture of at most **${o.texture}** px.
+- Game-ready low poly: ${sheet.low ? `as few triangles as still look detailed from ${o.class === "small" || o.class === "tiny" ? "0.6 m" : o.class === "large" ? "3 m" : "2 m"}. Similar low models took **${o.triangles}**` : `**${o.triangles}** triangles`}, and one texture of at most **${o.texture}** px.
 - Realistic, not pixel art or voxels. Give it well-designed forms with some character, and details that still read at arm's length.
 - Use \`MeshStandardMaterial\`.
 
@@ -40,8 +41,10 @@ The look, the same for the whole set. The owner chose it: crisp true shapes, one
 - The age must still be plain to see from the judging distance. Too clean is as wrong as too busy.
 - Keep marks in scale with the object. Colours are faded and slightly dirty, never sweet or toy-like, but the main colour stays readable at a glance.
 
-Triangles: spend as few as the shape allows. The target is a ceiling, not a goal.
-- A corner earns its place only if it makes the outline, holds a fold you can see at the judging distance, or keeps something from looking wrong. Grooves, ribs, seams, screws, label edges and small steps go in the texture, each with a soft light and dark edge painted in. A normal map no larger than the texture is allowed too.
+${sheet.low ? `Triangles: read library/docs/low-from-the-start.md first. It is your guide on what deserves a triangle, what is paint, and the mistakes to look for. Then, before you write any code, list the parts, each with its triangles and its reason.
+- The count above is a guide, neither a budget to fill nor a limit to force. If your list comes out well over it, look at the biggest part first, then the small fittings.
+- Grooves, ribs, seams, screws, stitches, label edges and small steps go in the texture, each with a soft light and dark edge painted in. A normal map no larger than the texture is allowed too.` : `Triangles: spend as few as the shape allows. The target is a ceiling, not a goal.
+- A corner earns its place only if it makes the outline, holds a fold you can see at the judging distance, or keeps something from looking wrong. Grooves, ribs, seams, screws, label edges and small steps go in the texture, each with a soft light and dark edge painted in. A normal map no larger than the texture is allowed too.`}
 - But never save on the outline: open rims, curled tips, ends, necks and soft bulges need their corners. A round body takes 12 to 16 sides, with rings only where the profile turns; a thin tube 3 to 5 sides.
 - No buried or doubled faces. Flat faces take no centre points. Thin sheets are one surface drawn from both sides.
 - Smooth shading across round shapes, hard edges at real folds. No gaps, floating parts, inside-out faces, z-fighting or stretched textures. The face it rests on is still there, since things get knocked over.
@@ -60,9 +63,9 @@ How to work. These are mechanics only:
 - Write your module to experiments/scout/${slug(o.name)}/model.js, from the repo root. Import three.js as \`import * as THREE from "three"\`. Addons are at "three/addons/...", for example "three/addons/utils/BufferGeometryUtils.js". The stage's copy has only utils/ (BufferGeometryUtils, SkeletonUtils), loaders and exporters: no geometries/, so make rounded or convex shapes yourself.
 - To look at it, run from the repo root: node experiments/scout/tools/shoot.mjs "${o.name}"
   It prints triangles, materials, textures and size. It saves pictures as experiments/scout/models/${slug(o.name)}-hero.png, -back.png, -top.png and -near.png. The near picture is taken from the distance the model will be judged at. Read the pictures to see your model. Compare every rim, end and curve with the real thing, and look at the paint at full size.
-- When you're done, put your few lines, then the scout sheet, in experiments/scout/${slug(o.name)}/notes.md, and give the same as your final answer, in under 200 words.
+${sheet.low ? "- Work in few steps, since everything in your session is read again at every step. Write the whole module in one go, look, list everything that is wrong, and fix it all in one edit. At most 6 looks (runs of shoot.mjs) in all. Print little.\n" : ""}- When you're done, put your few lines, then the scout sheet, in experiments/scout/${slug(o.name)}/notes.md, and give the same as your final answer, in under 200 words.
 - Other builders work beside you. Put any throwaway script or picture in a scratch folder with this object's name, and run only your own.
-- Read and write nothing else. Not library/, not field-guide/, not any other folder in experiments/ (the tools' code included: don't open shoot.mjs), and no other project on this computer. Don't search the web. Don't commit.
+- Read and write nothing else. Not library/${sheet.low ? " (the one guide apart)" : ""}, not field-guide/, not any other folder in experiments/ (the tools' code included: don't open shoot.mjs), and no other project on this computer. Don't search the web. Don't commit.
 
 The scout sheet, under your few lines, six short labelled lines:
 - Silhouette: what makes it read as ${an(o.name)} ${o.name} from across the room.

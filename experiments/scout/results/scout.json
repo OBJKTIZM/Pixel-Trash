@@ -18845,5 +18845,247 @@
       924
     ],
     "errors": []
+  },
+  "bowling pin": {
+    "level": "bare",
+    "object": "bowling pin",
+    "from": "bowling-pin/model.js",
+    "class": "medium",
+    "triangles": 222,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      367,
+      117,
+      165
+    ],
+    "errors": []
+  },
+  "basketball": {
+    "level": "bare",
+    "object": "basketball",
+    "from": "basketball/model.js",
+    "class": "small",
+    "triangles": 280,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      239,
+      189,
+      236
+    ],
+    "errors": []
+  },
+  "skateboard": {
+    "level": "bare",
+    "object": "skateboard",
+    "from": "skateboard/model.js",
+    "class": "medium",
+    "triangles": 371,
+    "meshes": 6,
+    "draws": 6,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      761,
+      164,
+      379
+    ],
+    "errors": []
+  },
+  "dartboard": {
+    "level": "bare",
+    "object": "dartboard",
+    "from": "dartboard/model.js",
+    "class": "medium",
+    "triangles": 205,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      437,
+      440,
+      282
+    ],
+    "errors": []
+  },
+  "tennis racket": {
+    "level": "bare",
+    "object": "tennis racket",
+    "from": "tennis-racket/model.js",
+    "class": "medium",
+    "triangles": 292,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      627,
+      32,
+      393
+    ],
+    "errors": []
+  },
+  "bike helmet": {
+    "level": "bare",
+    "object": "bike helmet",
+    "from": "bike-helmet/model.js",
+    "class": "small",
+    "triangles": 352,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "helmet",
+      "straps"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      },
+      {
+        "slot": "normalMap",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      397,
+      165,
+      260
+    ],
+    "errors": []
+  },
+  "baseball glove": {
+    "level": "bare",
+    "object": "baseball glove",
+    "from": "baseball-glove/model.js",
+    "class": "small",
+    "triangles": 354,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "old leather"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      },
+      {
+        "slot": "normalMap",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      278,
+      145,
+      316
+    ],
+    "errors": []
+  },
+  "golf bag": {
+    "level": "bare",
+    "object": "golf bag",
+    "from": "golf-bag/model.js",
+    "class": "medium",
+    "triangles": 490,
+    "meshes": 5,
+    "draws": 5,
+    "materials": [
+      "canvas and vinyl",
+      "strap",
+      "steel"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "slot": "normalMap",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      1131,
+      251,
+      550
+    ],
+    "errors": []
   }
 }

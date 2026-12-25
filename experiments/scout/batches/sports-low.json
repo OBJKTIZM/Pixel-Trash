@@ -1,0 +1,107 @@
+{
+ "set": "old sports gear from the same abandoned school gym",
+ "low": true,
+ "notes": [
+  "Name of each dull tone, as it should look in the picture: bare tool steel #6d6b67, worn steel #85827b, galvanised steel #83857f, brown rust #5f4636 to #6b5140, grey weathered wood #857a6b, brick red #87473f, ochre #978257, grey-green #66725f, dusty blue #5f7183, terracotta #8e6350, old-paper plastic #b5ac96, black rubber #393836, dry soil #5c4f42, straw #8f8265, weathered concrete #8d897f, old bone white #aaa394. The stage light lifts every colour, so paint a step darker: brick red about #6a3731, dusty blue about #4b5866, grey-green about #4f5749, ochre about #75664a, terracotta about #74503f, concrete about #757168, bone white about #8d8779. Nothing candy-bright, orange, salmon, butter yellow or chrome.",
+  "Steel is dull: roughness 0.6 or more, metalness 0.5 or less, so it never turns into a mirror or goes black. Its age is one soft brown rust film that starts at a joint, a seam or a foot and fades out softly over bare grey steel. Never orange, never patches with hard edges, never flower, leaf or splash shapes.",
+  "A worn patch is only about a tenth lighter than what is round it, with no bright middle. Paint worn off an edge shows a thin, soft-edged strip of dull steel under it. No white blotches, scribbles or scratches.",
+  "A broken edge is thin and barely paler than its surface, never a white outline. A lost part leaves a hole or a stump in that part's own shape, dim inside, not black, with something believable in it. Broken plastic shows its 2 to 3 mm wall. No patch the same colour as the ground, since it reads as a hole. Put the loss where it does not hide what names the tool.",
+  "Weathered wood is grey-brown with fine straight grain along its length, splits that follow the grain, darker and smoother where hands held it, paler at the ends. Any split is a crack 3 to 4 mm wide, not two separate sticks.",
+  "Cloth and film have soft, true folds with enough rows across each fold that no corner shows, an even weave or a plain face, a hem with a little thickness, and frayed or torn ends that are soft and uneven, never saw teeth.",
+  "Everything is an invented design: no real brand, logo, or famous maker's colours and layout. Marks are plain words or numbers only, never an invented company name, since those often turn out to be real. Printed, worn, the right way round, with real spacing on every scale. Leave clear space in the texture between one part's area and the next, so no part shows another's paint, and check that no texture wraps round as stripes.",
+  "Round parts are truly round and centred, with every ring starting at the same corner, so nothing twists. The widest part of a round body takes 14 to 16 sides, or 20 on a flat disc or hoop seen face on, 8 to 10 on wheels and knobs, with smooth normals.",
+  "Leather and vinyl are matt, a little darker and smoother where hands held them, cracked finely in the creases, dry and pale only along worn edges. Never shiny, never orange.",
+  "Laces, straps, cords and nets lie on the ground or hang straight down in soft curves. They never stand up like wire. Every joint touches.",
+  "Pose it so it can be named at once from the front (+Z, seen a little from above): the side with its best outline faces the viewer, turned about 15 to 30 degrees. It rests the way it would really settle on the ground, on a real side, foot or edge."
+ ],
+ "objects": [
+  {
+   "name": "baseball glove",
+   "class": "small",
+   "triangles": "250 to 400",
+   "texture": 512,
+   "size": "a leather baseball glove for the left hand, 300 long, 230 wide, 140 high, lying palm up and half open",
+   "shape": "one thick padded hand shape: four fat finger stalls close together with slim gaps between their tips, a separate thumb stall, a laced web joining thumb and first finger, a deep round pocket, a heel pad and a wrist strap; the open hand slot at the back shows a dim inside",
+   "colour": "faded brown leather #6b5140 with darker lacing",
+   "wear": "a dark smooth worn pocket, dry pale edges on the fingertips, mould-grey film in the folds of the wrist",
+   "damage": "one lace snapped and trailing 60 on the ground, the seam open at one fingertip with a little grey padding showing"
+  },
+  {
+   "name": "basketball",
+   "class": "small",
+   "triangles": "180 to 300",
+   "texture": 512,
+   "size": "a basketball, 240 across, gone soft and sunk to 185 high",
+   "shape": "a round ball that has lost its air: a flat foot where it rests and one wide smooth dish pushed into its upper front, its edge a soft lip, the rest still truly round; the eight black seams are painted and follow the dish",
+   "colour": "faded dull brick-brown rubber with black seams",
+   "wear": "bumps worn smooth and paler on one side, dirt film low down and gathered in the seams",
+   "damage": "one 50 split along a seam at the dish's edge, dim inside"
+  },
+  {
+   "name": "tennis racket",
+   "class": "medium",
+   "triangles": "160 to 280",
+   "texture": 1024,
+   "size": "an old wooden tennis racket, 690 long, 235 wide, 32 thick, lying flat with its handle to the front right",
+   "shape": "an oval bent-wood head with a flat rounded rim, an open triangle at the throat, a slim shaft and a thicker eight-sided leather-wrapped grip with a flared butt; the strings are one flat sheet with an even square net cut out in the texture",
+   "colour": "weathered grey-brown wood with one dull brick-red band at the throat",
+   "wear": "varnish flaked off along the rim, dark hand grime on the grip",
+   "damage": "a hole in the strings with loose curled ends round it, a split along the grain at the top of the head, the end of the grip wrap come loose"
+  },
+  {
+   "name": "golf bag",
+   "class": "medium",
+   "triangles": "300 to 480",
+   "texture": 1024,
+   "size": "a golf bag, 900 long, 280 wide, 260 deep, lying on its side with three clubs still in it, 1150 long in all",
+   "shape": "a stiff tube with a moulded round collar and an open top, a moulded round foot, one long and one short bulging zip pocket on the side, a padded shoulder strap lying in a soft curve, and three steel clubs of different heads sticking out of the top: one fat wood and two thin irons",
+   "colour": "faded grey-green canvas and vinyl, black collar and foot",
+   "wear": "sun-pale along the upper side, soil film along the side it lies on, dull brown rust on the club heads",
+   "damage": "the big pocket's zip burst open and sagging, dim inside, one club's shaft bent about 20 degrees"
+  },
+  {
+   "name": "skateboard",
+   "class": "medium",
+   "triangles": "240 to 400",
+   "texture": 1024,
+   "size": "a wooden skateboard, 790 long, 200 wide, 135 high, standing on its wheels",
+   "shape": "a long narrow deck of 11 thick seven-layer wood with both ends rounded and kicked up and a faint dish across, two metal trucks each with a base, a hanger and an axle, and four fat round wheels",
+   "colour": "black worn grip on top, a faded dusty-blue painted underside, dull old-paper wheels",
+   "wear": "grip worn through to grey wood in two soft patches where feet stood, brown rust film on the trucks",
+   "damage": "the tail worn to a slant with its wood layers split apart at the corner, one wheel missing with its bare axle end showing"
+  },
+  {
+   "name": "bike helmet",
+   "class": "small",
+   "triangles": "250 to 400",
+   "texture": 512,
+   "size": "a bicycle helmet, 290 long, 215 wide, 165 high, standing on its lower rim",
+   "shape": "a smooth rounded shell, longer than wide and a little pointed at the back, with six long tapering air slots running front to back painted as deep dark openings, a clear lower rim with the thick foam showing under the shell, a real hollow inside, and two thin webbing straps coming out and lying on the ground with a half buckle",
+   "colour": "faded dull ochre shell, dirty pale grey foam, black straps",
+   "wear": "shell sun-bleached paler on top, soil film along the rim and in the slots",
+   "damage": "one crack across the shell from the rim to a slot, one bite-shaped piece of foam gone from the rim"
+  },
+  {
+   "name": "bowling pin",
+   "class": "medium",
+   "triangles": "120 to 220",
+   "texture": 1024,
+   "size": "a bowling pin, 380 tall, 121 at its widest, lying on its side with its head to the front right",
+   "shape": "the true turned profile: a small flat foot, a full belly low down, a long smooth slope to a slim neck and an egg-shaped head; it rolls until its belly and head touch the ground",
+   "colour": "dirty old bone-white coating with two thin faded brick-red rings round the neck",
+   "wear": "coating yellow-grey with age, dark scuffs round the belly in one band, dirt at the foot",
+   "damage": "a palm-sized flake of coating gone from the belly with grey maple wood under it, one split along the grain from the foot"
+  },
+  {
+   "name": "dartboard",
+   "class": "medium",
+   "triangles": "160 to 300",
+   "texture": 1024,
+   "size": "a bristle dartboard, 451 across, 38 thick, leaning back about 15 degrees on a short wood stub fixed behind it, with two darts stuck in it",
+   "shape": "a true round flat disc with a thin steel band round its edge; the twenty wedges, the narrow double and treble rings, the bull and the thin wire web between them painted exactly even; the number ring is painted; two slim darts with a steel barrel, a stem and four small flat fins stick out near the middle",
+   "colour": "black and old-paper wedges, dull brick-red and grey-green rings",
+   "wear": "the middle worn pale and hairy round the bull, brown rust film on the steel band, a dark damp stain rising from the bottom edge",
+   "damage": "the bristle swollen and split open along one wedge near the bottom, one dart with a fin torn off"
+  }
+ ]
+}

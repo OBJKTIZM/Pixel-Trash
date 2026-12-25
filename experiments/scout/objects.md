@@ -2032,3 +2032,26 @@ Only the bottle tree came right first time. The other fifteen went back, and the
 - **A slight bend needs a number.** "Bent" made the wind chime's loose tube look like a tap. About 15 degrees in three pieces reads as a bent tube.
 - **Say how paint wears away:** softly, and along the grain. Otherwise it comes out in strong colours with hard-edged patches.
 - **Known limits:** the house flag's right-hand petals look stretched where a fold crosses them. The gazing ball still shows faint corners. The goose has no crown under its bonnet, so the bonnet can't be taken off.
+
+### Thirty-fifth batch: sports gear, built low from the start (eight)
+
+A test, on 2026-12-25, of building low from the start instead of building a detailed model and then a baseline. The owner's go-ahead: "lets test it out". The sheet is `batches/sports-low.json`, with `"low": true`: each builder reads [low-from-the-start.md](../../library/docs/low-from-the-start.md), gets the range similar low models took, and has six looks and at most one fix round. 2,566 triangles for the eight, 321 each. `models/sports-low.png` shows them; the lineups are `models/lineup-sports-low-*.png`. The owner's verdict, the same day: "these look good". Whether every new group is built this way is still open: new builds are on hold while the owner reviews.
+
+| Object | Similar models took | First build | Now | Right first time | Size (mm) |
+|---|---|---|---|---|---|
+| golf bag | 300 to 480 | 490 | 490 | yes | 1131 x 251 x 550 |
+| baseball glove | 250 to 400 | 354 | 354 | yes | 278 x 145 x 316 |
+| skateboard | 240 to 400 | 441 | 371 | one fix round | 761 x 164 x 379 |
+| tennis racket | 160 to 280 | 292 | 292 | yes | 627 x 32 x 393 |
+| bike helmet | 250 to 400 | 354 | 352 | one fix round | 397 x 165 x 260 |
+| basketball | 180 to 300 | 356 | 280 | one fix round | 239 x 189 x 236 |
+| dartboard | 160 to 300 | 205 | 205 | yes | 437 x 440 x 282 |
+| bowling pin | 120 to 220 | 278 | 222 | one fix round | 367 x 117 x 165 |
+
+- **Counts:** all eight ended in their range or within 12 of it. Five of the first builds were over, by 10 to 58.
+- **Looks:** each one can be named at once. Four came right first time, against one of sixteen in Garden decor.
+- **Cost:** 149,000 new tokens each, fix rounds included. Garden decor's detailed models took 201,000 each, and the baselines for seven of them another 255,000. The last three detailed batches averaged 170,000.
+- **Not a fair race:** the objects differ, and sports gear is simpler than statues and animals. No living shape has been tried this way.
+- **There is no detailed version** behind these, so the browser has nothing to switch to.
+- **What went back:** a dent so wide that the basketball looked like a bowl; a worn tail that looked bitten off; scuffs that looked like scribbles; a black pad inside the helmet that looked like a missing picture.
+- **Known limits:** corners show a little on the basketball and the dartboard's rim. The skateboard's split tail is small. The pin's hairline crack shows only from above.
