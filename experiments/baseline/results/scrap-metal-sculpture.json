@@ -1,0 +1,119 @@
+{
+ "object": "scrap metal sculpture",
+ "folder": "scrap-metal-sculpture",
+ "made": {
+  "source": {
+   "triangles": 854,
+   "vertices": 2562,
+   "meshes": 4,
+   "draws": 4,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    581,
+    954,
+    413
+   ],
+   "parts": [
+    [
+     "body",
+     696
+    ],
+    [
+     "wing_folded_and_tines",
+     86
+    ],
+    [
+     "wing_loose_blade",
+     44
+    ],
+    [
+     "wing_loose_socket",
+     28
+    ]
+   ],
+   "unseen": {
+    "total": 22,
+    "by": {
+     "body": 22
+    }
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "baseline": {
+   "triangles": 504,
+   "vertices": 845,
+   "meshes": 4,
+   "draws": 4,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    581,
+    955,
+    414
+   ],
+   "parts": [
+    [
+     "body",
+     409
+    ],
+    [
+     "wing_folded_and_tines",
+     63
+    ],
+    [
+     "wing_loose_blade",
+     15
+    ],
+    [
+     "wing_loose_socket",
+     17
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 4.07,
+    "averageOver2": 0.59,
+    "averageFarthest": 6.54,
+    "worst": [
+     {
+      "turn": 320,
+      "up": 30,
+      "differ": 3.66,
+      "over2": 0.4,
+      "farthest": 14.5
+     },
+     {
+      "turn": 140,
+      "up": 30,
+      "differ": 4.35,
+      "over2": 0.64,
+      "farthest": 13.2
+     },
+     {
+      "turn": 275,
+      "up": 8,
+      "differ": 5.31,
+      "over2": 0.55,
+      "farthest": 10.4
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

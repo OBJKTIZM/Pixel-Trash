@@ -1,0 +1,40 @@
+{
+ "object": "stone lion",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 1131,
+   "vertices": 3393,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    678,
+    640,
+    475
+   ],
+   "parts": [
+    [
+     "stone lion",
+     1131
+    ]
+   ],
+   "unseen": {
+    "total": 112,
+    "by": {
+     "stone lion": 112
+    }
+   },
+   "spareFlat": {
+    "total": 1,
+    "by": {
+     "stone lion": 1
+    }
+   }
+  }
+ },
+ "errors": []
+}

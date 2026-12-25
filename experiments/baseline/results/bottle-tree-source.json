@@ -1,0 +1,76 @@
+{
+ "object": "bottle tree",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 1095,
+   "vertices": 3285,
+   "meshes": 11,
+   "draws": 11,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    916,
+    1902,
+    791
+   ],
+   "parts": [
+    [
+     "frame",
+     267
+    ],
+    [
+     "bottle_1",
+     54
+    ],
+    [
+     "bottle_2",
+     90
+    ],
+    [
+     "bottle_3",
+     90
+    ],
+    [
+     "bottle_4",
+     90
+    ],
+    [
+     "bottle_5",
+     90
+    ],
+    [
+     "bottle_6",
+     90
+    ],
+    [
+     "bottle_7",
+     54
+    ],
+    [
+     "bottle_8",
+     90
+    ],
+    [
+     "bottle_9",
+     90
+    ],
+    [
+     "bottle_10",
+     90
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  }
+ },
+ "errors": []
+}

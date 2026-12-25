@@ -356,9 +356,39 @@ That is 5,148 triangles down to 2,709, a cut of 47%. `models/leftovers.png` show
 - Jam jar: the small print zigzags, the label shows mirrored from behind, and the letters run off the lid's gold disc.
 - Liquor bottle: the scratches on the base run to a middle point.
 
+## Garden decor
+
+The seven heaviest of the scout's Garden decor models, all over 850 triangles, built on 2026-12-24 with the light process after the owner asked whether the new models had become too complex. The owner accepted all seven the same day.
+
+| Object | Detailed | Baseline | Cut | Built by | Folder |
+|---|---|---|---|---|---|
+| Stone lion | 1,131 | 518 | 54% | Opus | `stone-lion/` |
+| Lawn deer | 876 | 451 | 49% | Opus | `lawn-deer/` |
+| Bottle tree | 1,095 | 570 | 48% | Opus | `bottle-tree/` |
+| Fiberglass statue | 1,274 | 679 | 47% | Opus | `fiberglass-statue/` |
+| Tire planter | 852 | 480 | 44% | Sonnet | `tire-planter/` |
+| Fountain | 1,176 | 681 | 42% | Sonnet | `fountain/` |
+| Scrap metal sculpture | 854 | 504 | 41% | Opus | `scrap-metal-sculpture/` |
+
+That is 7,258 triangles down to 3,883, a cut of 47%. `models/garden-decor.png` shows all seven. With these, a hundred are rebuilt: 97,102 went to 38,971, a cut of 60%.
+
+**Passing first time:** four of seven. The other three went back once. The fountain's upper bowl was a pointed star from above. The deer's hooves came to a point like slippers, and it had a pale fleck at the belly. The lion's forelegs came through the mane, and painted grooves on his rump looked like wrinkles.
+
+**Why these saved less than most:** nearly all of them is outline: petals, plumes, antlers, ten bottles, a round rim. All seven ended over the guide in their briefs or near its top.
+
+**What worked:**
+- **An animal's face can keep its look at 100 triangles or fewer** when the eyes, nostrils and mouth are baked from the detailed model. The lion's head took 98, the deer's about 38.
+- **Feathers and locks go into a normal map,** with real points only where they break the outline.
+- **A scalloped edge needs two corners out and one in for each scallop.** With one and one it is a star. Everything below and inside it can be plain round.
+- **A hoof or a square foot turned corner forward reads as a slipper.** Put a flat edge or a blunt toe in front.
+
+**Parts off:** the scrap bird's body is whole behind its loose wing, and the bottle tree's rods are whole under their bottles. The fountain's pedestal has a finished top.
+
+**Weakest:** from behind, the lion's rump is one plain round shape, and his shadow has a pinhole or two of light. The fountain's rim is a little more faceted. The rooster and the lion each carry a normal map the detailed model didn't have.
+
 ## A short version for the library
 
-[low-from-the-start.md](low-from-the-start.md) is the short version for building new models low from the start, with triangle counts by shape from the 97 accepted baselines: the ninety-three above, the milk carton, and the three new ones from the six-object test. Drafted on 2026-12-24 at the owner's word, then added to the library the same day as [low-from-the-start.md](../../library/docs/low-from-the-start.md), again at the owner's word, with medium's triangle range starting at 200 instead of 300.
+[low-from-the-start.md](low-from-the-start.md) is the short version for building new models low from the start, with triangle counts by shape from the 97 baselines accepted by then: the ninety-three before Garden decor, the milk carton, and the three new ones from the six-object test. Drafted on 2026-12-24 at the owner's word, then added to the library the same day as [low-from-the-start.md](../../library/docs/low-from-the-start.md), again at the owner's word, with medium's triangle range starting at 200 instead of 300.
 
 ### The page test
 
@@ -393,12 +423,15 @@ Counted from each builder's own record: everything it read for the first time, p
 | Shipping, the same | 176,000 | 1.4 million |
 | Crates, the same | 167,000 | 1.3 million |
 | Picked leftovers, the same | 162,000 | 1.1 million |
+| Garden decor, the same | 255,000 | 2.8 million |
 
 A builder re-reads its whole session at every step. That is much cheaper per token, but there is a lot of it, and a longer session has more to re-read. So grouping saved 17% of the new tokens and nothing on re-reading. The objects differ too, so this is a rough comparison.
 
 The bins cost the most so far, 43% more new tokens than the drums. More of them went back (8 of 11, against 8 of 13), and work stopped once at a usage limit, after which a session has to be read in again. How much each added isn't known. On the bins, Opus used fewer tokens per object than Sonnet: 403,000 new and 5.3 million re-read, against 463,000 and 10.5 million. The two built different objects, so that isn't a fair race.
 
 The cleaners cost 40% of what the bins did in new tokens, and a sixth of the re-reading: 1.4 million new tokens for all eight.
+
+Garden decor cost the most of the light batches, 1.8 million new tokens for all seven. The three that went back took more than half of it, and the lion alone 366,000.
 
 ## Sonnet or Opus
 

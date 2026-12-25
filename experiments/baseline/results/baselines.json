@@ -1938,5 +1938,140 @@
    "map 1024x1024",
    "normalMap 1024x1024"
   ]
+ },
+ "tire planter": {
+  "folder": "tire-planter",
+  "class": "medium",
+  "of": {
+   "scout": "tire-planter"
+  },
+  "detailed": 852,
+  "triangles": 480,
+  "sizeMm": [
+   723,
+   257,
+   705
+  ],
+  "meshes": 2,
+  "draws": 2,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "scrap metal sculpture": {
+  "folder": "scrap-metal-sculpture",
+  "class": "medium",
+  "of": {
+   "scout": "scrap-metal-sculpture"
+  },
+  "detailed": 854,
+  "triangles": 504,
+  "sizeMm": [
+   581,
+   955,
+   414
+  ],
+  "meshes": 4,
+  "draws": 4,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "lawn deer": {
+  "folder": "lawn-deer",
+  "class": "medium",
+  "of": {
+   "scout": "lawn-deer"
+  },
+  "detailed": 876,
+  "triangles": 451,
+  "sizeMm": [
+   735,
+   1000,
+   393
+  ],
+  "meshes": 3,
+  "draws": 3,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "bottle tree": {
+  "folder": "bottle-tree",
+  "class": "large",
+  "of": {
+   "scout": "bottle-tree"
+  },
+  "detailed": 1095,
+  "triangles": 570,
+  "sizeMm": [
+   919,
+   1902,
+   793
+  ],
+  "meshes": 11,
+  "draws": 11,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "stone lion": {
+  "folder": "stone-lion",
+  "class": "medium",
+  "of": {
+   "scout": "stone-lion"
+  },
+  "detailed": 1131,
+  "triangles": 518,
+  "sizeMm": [
+   678,
+   641,
+   475
+  ],
+  "meshes": 8,
+  "draws": 8,
+  "textures": [
+   "map 1024x1024",
+   "normalMap 1024x1024"
+  ]
+ },
+ "fountain": {
+  "folder": "fountain",
+  "class": "medium",
+  "of": {
+   "scout": "fountain"
+  },
+  "detailed": 1176,
+  "triangles": 681,
+  "sizeMm": [
+   865,
+   1200,
+   866
+  ],
+  "meshes": 2,
+  "draws": 2,
+  "textures": [
+   "map 1024x1024"
+  ]
+ },
+ "fiberglass statue": {
+  "folder": "fiberglass-statue",
+  "class": "large",
+  "of": {
+   "scout": "fiberglass-statue"
+  },
+  "detailed": 1274,
+  "triangles": 679,
+  "sizeMm": [
+   1486,
+   2200,
+   924
+  ],
+  "meshes": 4,
+  "draws": 4,
+  "textures": [
+   "map 1024x1024",
+   "normalMap 1024x1024"
+  ]
  }
 }

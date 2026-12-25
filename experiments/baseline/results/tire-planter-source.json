@@ -1,0 +1,40 @@
+{
+ "object": "tire planter",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 852,
+   "vertices": 2556,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    723,
+    256,
+    705
+   ],
+   "parts": [
+    [
+     "planter",
+     812
+    ],
+    [
+     "hanging petal",
+     40
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  }
+ },
+ "errors": []
+}

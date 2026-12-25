@@ -1,0 +1,40 @@
+{
+ "object": "fountain",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 1176,
+   "vertices": 3528,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    864,
+    1200,
+    861
+   ],
+   "parts": [
+    [
+     "basin and pedestal",
+     732
+    ],
+    [
+     "upper bowl",
+     444
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  }
+ },
+ "errors": []
+}

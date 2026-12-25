@@ -426,5 +426,33 @@
   "sleeping bag": {
     "class": "medium",
     "module": "/experiments/baseline/sleeping-bag/model.js"
+  },
+  "tire planter": {
+    "class": "medium",
+    "module": "/experiments/scout/tire-planter/model.js"
+  },
+  "scrap metal sculpture": {
+    "class": "medium",
+    "module": "/experiments/scout/scrap-metal-sculpture/model.js"
+  },
+  "lawn deer": {
+    "class": "medium",
+    "module": "/experiments/scout/lawn-deer/model.js"
+  },
+  "bottle tree": {
+    "class": "large",
+    "module": "/experiments/scout/bottle-tree/model.js"
+  },
+  "stone lion": {
+    "class": "medium",
+    "module": "/experiments/scout/stone-lion/model.js"
+  },
+  "fountain": {
+    "class": "medium",
+    "module": "/experiments/scout/fountain/model.js"
+  },
+  "fiberglass statue": {
+    "class": "large",
+    "module": "/experiments/scout/fiberglass-statue/model.js"
   }
 }

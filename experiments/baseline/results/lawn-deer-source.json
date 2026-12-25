@@ -1,0 +1,46 @@
+{
+ "object": "lawn deer",
+ "folder": null,
+ "made": {
+  "source": {
+   "triangles": 876,
+   "vertices": 2628,
+   "meshes": 3,
+   "draws": 3,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    740,
+    1000,
+    391
+   ],
+   "parts": [
+    [
+     "deer",
+     826
+    ],
+    [
+     "rod",
+     23
+    ],
+    [
+     "stake",
+     27
+    ]
+   ],
+   "unseen": {
+    "total": 1,
+    "by": {
+     "deer": 1
+    }
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  }
+ },
+ "errors": []
+}

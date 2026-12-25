@@ -1,0 +1,173 @@
+{
+ "object": "bottle tree",
+ "folder": "bottle-tree",
+ "made": {
+  "source": {
+   "triangles": 1095,
+   "vertices": 3285,
+   "meshes": 11,
+   "draws": 11,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    916,
+    1902,
+    791
+   ],
+   "parts": [
+    [
+     "frame",
+     267
+    ],
+    [
+     "bottle_1",
+     54
+    ],
+    [
+     "bottle_2",
+     90
+    ],
+    [
+     "bottle_3",
+     90
+    ],
+    [
+     "bottle_4",
+     90
+    ],
+    [
+     "bottle_5",
+     90
+    ],
+    [
+     "bottle_6",
+     90
+    ],
+    [
+     "bottle_7",
+     54
+    ],
+    [
+     "bottle_8",
+     90
+    ],
+    [
+     "bottle_9",
+     90
+    ],
+    [
+     "bottle_10",
+     90
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "baseline": {
+   "triangles": 570,
+   "vertices": 550,
+   "meshes": 11,
+   "draws": 11,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    919,
+    1902,
+    793
+   ],
+   "parts": [
+    [
+     "frame",
+     180
+    ],
+    [
+     "bottle_1",
+     29
+    ],
+    [
+     "bottle_2",
+     39
+    ],
+    [
+     "bottle_3",
+     39
+    ],
+    [
+     "bottle_4",
+     39
+    ],
+    [
+     "bottle_5",
+     39
+    ],
+    [
+     "bottle_6",
+     39
+    ],
+    [
+     "bottle_7",
+     29
+    ],
+    [
+     "bottle_8",
+     39
+    ],
+    [
+     "bottle_9",
+     49
+    ],
+    [
+     "bottle_10",
+     49
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 4.99,
+    "averageOver2": 0.2,
+    "averageFarthest": 3.84,
+    "worst": [
+     {
+      "turn": 5,
+      "up": 60,
+      "differ": 4.32,
+      "over2": 0.22,
+      "farthest": 4.2
+     },
+     {
+      "turn": 5,
+      "up": 30,
+      "differ": 4.54,
+      "over2": 0.13,
+      "farthest": 4
+     },
+     {
+      "turn": 140,
+      "up": 30,
+      "differ": 4.85,
+      "over2": 0.31,
+      "farthest": 4
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

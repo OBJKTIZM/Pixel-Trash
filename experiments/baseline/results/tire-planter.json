@@ -1,0 +1,101 @@
+{
+ "object": "tire planter",
+ "folder": "tire-planter",
+ "made": {
+  "source": {
+   "triangles": 852,
+   "vertices": 2556,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    723,
+    256,
+    705
+   ],
+   "parts": [
+    [
+     "planter",
+     812
+    ],
+    [
+     "hanging petal",
+     40
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "baseline": {
+   "triangles": 480,
+   "vertices": 761,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    723,
+    257,
+    705
+   ],
+   "parts": [
+    [
+     "planter",
+     458
+    ],
+    [
+     "hanging petal",
+     22
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   },
+   "outline": {
+    "averageDiffer": 1.65,
+    "averageOver2": 0.36,
+    "averageFarthest": 6.69,
+    "worst": [
+     {
+      "turn": 5,
+      "up": 60,
+      "differ": 1.47,
+      "over2": 0.34,
+      "farthest": 9.5
+     },
+     {
+      "turn": 50,
+      "up": 60,
+      "differ": 1.54,
+      "over2": 0.42,
+      "farthest": 8.5
+     },
+     {
+      "turn": 95,
+      "up": 8,
+      "differ": 2.06,
+      "over2": 0.53,
+      "farthest": 8.1
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}

@@ -1,6 +1,6 @@
 # Rules for a baseline build
 
-Draft 11, 2026-12-24, after the picked leftovers. The owner accepted the pilot, the second batch and the drums as detailed enough, then the six test objects, the eight cleaners, the eleven wheels, the seven small appliances, the six shipping objects, the seven crates, the seven picked leftovers and the eleven bins, so those set the standard.
+Draft 11, 2026-12-24, after the picked leftovers. The owner accepted the pilot, the second batch and the drums as detailed enough, then the six test objects, the eight cleaners, the eleven wheels, the seven small appliances, the six shipping objects, the seven crates, the seven picked leftovers, the eleven bins and the seven Garden decor models, so those set the standard.
 
 You are given a detailed low-poly model. Build its **baseline**: the fewest triangles that still look as detailed at the distance it is judged at. It must look like the same object, not a cheaper one.
 
