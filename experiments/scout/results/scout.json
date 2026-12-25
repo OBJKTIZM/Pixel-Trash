@@ -16893,5 +16893,1507 @@
       560
     ],
     "errors": []
+  },
+  "power drill": {
+    "level": "bare",
+    "object": "power drill",
+    "from": "power-drill/model.js",
+    "class": "small",
+    "triangles": 549,
+    "meshes": 5,
+    "draws": 5,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      251,
+      76,
+      252
+    ],
+    "errors": []
+  },
+  "belt sander": {
+    "level": "bare",
+    "object": "belt sander",
+    "from": "belt-sander/model.js",
+    "class": "medium",
+    "triangles": 639,
+    "meshes": 8,
+    "draws": 8,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      347,
+      180,
+      185
+    ],
+    "errors": []
+  },
+  "shop light": {
+    "level": "bare",
+    "object": "shop light",
+    "from": "shop-light/model.js",
+    "class": "medium",
+    "triangles": 552,
+    "meshes": 10,
+    "draws": 10,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      425,
+      481,
+      321
+    ],
+    "errors": []
+  },
+  "engine stand": {
+    "level": "bare",
+    "object": "engine stand",
+    "from": "engine-stand/model.js",
+    "class": "medium",
+    "triangles": 638,
+    "meshes": 10,
+    "draws": 10,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      943,
+      866,
+      1054
+    ],
+    "errors": []
+  },
+  "circular saw": {
+    "level": "bare",
+    "object": "circular saw",
+    "from": "circular-saw/model.js",
+    "class": "medium",
+    "triangles": 851,
+    "meshes": 12,
+    "draws": 12,
+    "materials": [
+      "blade steel",
+      "dull steel",
+      "paint",
+      "dark plastic"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      366,
+      232,
+      255
+    ],
+    "errors": []
+  },
+  "drill press": {
+    "level": "bare",
+    "object": "drill press",
+    "from": "drill-press/model.js",
+    "class": "large",
+    "triangles": 839,
+    "meshes": 8,
+    "draws": 8,
+    "materials": [
+      "paint",
+      "metal"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      400,
+      1658,
+      588
+    ],
+    "errors": []
+  },
+  "nail gun": {
+    "level": "bare",
+    "object": "nail gun",
+    "from": "nail-gun/model.js",
+    "class": "medium",
+    "triangles": 747,
+    "meshes": 14,
+    "draws": 14,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      499,
+      110,
+      354
+    ],
+    "errors": []
+  },
+  "welder": {
+    "level": "bare",
+    "object": "welder",
+    "from": "welder/model.js",
+    "class": "medium",
+    "triangles": 635,
+    "meshes": 13,
+    "draws": 13,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      424,
+      420,
+      785
+    ],
+    "errors": []
+  },
+  "engine hoist": {
+    "level": "bare",
+    "object": "engine hoist",
+    "from": "engine-hoist/model.js",
+    "class": "large",
+    "triangles": 860,
+    "meshes": 12,
+    "draws": 12,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      1128,
+      1554,
+      1583
+    ],
+    "errors": []
+  },
+  "bench grinder": {
+    "level": "bare",
+    "object": "bench grinder",
+    "from": "bench-grinder/model.js",
+    "class": "medium",
+    "triangles": 695,
+    "meshes": 10,
+    "draws": 10,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      440,
+      259,
+      311
+    ],
+    "errors": []
+  },
+  "air compressor": {
+    "level": "bare",
+    "object": "air compressor",
+    "from": "air-compressor/model.js",
+    "class": "medium",
+    "triangles": 900,
+    "meshes": 9,
+    "draws": 9,
+    "materials": [
+      "compressor"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      671,
+      649,
+      605
+    ],
+    "errors": []
+  },
+  "chainsaw": {
+    "level": "bare",
+    "object": "chainsaw",
+    "from": "chainsaw/model.js",
+    "class": "medium",
+    "triangles": 926,
+    "meshes": 12,
+    "draws": 12,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      787,
+      269,
+      272
+    ],
+    "errors": []
+  },
+  "bench vise": {
+    "level": "bare",
+    "object": "bench vise",
+    "from": "bench-vise/model.js",
+    "class": "medium",
+    "triangles": 694,
+    "meshes": 8,
+    "draws": 8,
+    "materials": [
+      "paint",
+      "steel"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      363,
+      200,
+      237
+    ],
+    "errors": []
+  },
+  "angle grinder": {
+    "level": "bare",
+    "object": "angle grinder",
+    "from": "angle-grinder/model.js",
+    "class": "small",
+    "triangles": 533,
+    "meshes": 9,
+    "draws": 9,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      315,
+      139,
+      154
+    ],
+    "errors": []
+  },
+  "table saw": {
+    "level": "bare",
+    "object": "table saw",
+    "from": "table-saw/model.js",
+    "class": "large",
+    "triangles": 817,
+    "meshes": 10,
+    "draws": 10,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      876,
+      937,
+      816
+    ],
+    "errors": []
+  },
+  "jigsaw": {
+    "level": "bare",
+    "object": "jigsaw",
+    "from": "jigsaw/model.js",
+    "class": "small",
+    "triangles": 602,
+    "meshes": 5,
+    "draws": 5,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      247,
+      187,
+      114
+    ],
+    "errors": []
+  },
+  "buffer": {
+    "level": "bare",
+    "object": "buffer",
+    "from": "buffer/model.js",
+    "class": "medium",
+    "triangles": 712,
+    "meshes": 8,
+    "draws": 8,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      446,
+      231,
+      191
+    ],
+    "errors": []
+  },
+  "blow gun": {
+    "level": "bare",
+    "object": "blow gun",
+    "from": "blow-gun/model.js",
+    "class": "small",
+    "triangles": 340,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      225,
+      30,
+      119
+    ],
+    "errors": []
+  },
+  "air ratchet": {
+    "level": "bare",
+    "object": "air ratchet",
+    "from": "air-ratchet/model.js",
+    "class": "small",
+    "triangles": 435,
+    "meshes": 5,
+    "draws": 5,
+    "materials": [
+      "dull metal",
+      "black rubber"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      255,
+      66,
+      96
+    ],
+    "errors": []
+  },
+  "brake lathe": {
+    "level": "bare",
+    "object": "brake lathe",
+    "from": "brake-lathe/model.js",
+    "class": "large",
+    "triangles": 857,
+    "meshes": 11,
+    "draws": 11,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      979,
+      1403,
+      764
+    ],
+    "errors": []
+  },
+  "alignment machine": {
+    "level": "bare",
+    "object": "alignment machine",
+    "from": "alignment-machine/model.js",
+    "class": "large",
+    "triangles": 826,
+    "meshes": 18,
+    "draws": 18,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      968,
+      1650,
+      730
+    ],
+    "errors": []
+  },
+  "hydraulic press": {
+    "level": "bare",
+    "object": "hydraulic press",
+    "from": "hydraulic-press/model.js",
+    "class": "large",
+    "triangles": 695,
+    "meshes": 8,
+    "draws": 8,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      735,
+      1650,
+      754
+    ],
+    "errors": []
+  },
+  "car crusher": {
+    "level": "bare",
+    "object": "car crusher",
+    "from": "car-crusher/model.js",
+    "class": "huge",
+    "triangles": 970,
+    "meshes": 9,
+    "draws": 9,
+    "materials": [
+      "paint",
+      "steel"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      6481,
+      3397,
+      4064
+    ],
+    "errors": []
+  },
+  "impact wrench": {
+    "level": "bare",
+    "object": "impact wrench",
+    "from": "impact-wrench/model.js",
+    "class": "small",
+    "triangles": 574,
+    "meshes": 7,
+    "draws": 7,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      244,
+      79,
+      204
+    ],
+    "errors": []
+  },
+  "oil filter crusher": {
+    "level": "bare",
+    "object": "oil filter crusher",
+    "from": "oil-filter-crusher/model.js",
+    "class": "medium",
+    "triangles": 686,
+    "meshes": 11,
+    "draws": 11,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      559,
+      988,
+      716
+    ],
+    "errors": []
+  },
+  "cutting torch": {
+    "level": "bare",
+    "object": "cutting torch",
+    "from": "cutting-torch/model.js",
+    "class": "medium",
+    "triangles": 520,
+    "meshes": 6,
+    "draws": 6,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      574,
+      92,
+      325
+    ],
+    "errors": []
+  },
+  "refrigerant machine": {
+    "level": "bare",
+    "object": "refrigerant machine",
+    "from": "refrigerant-machine/model.js",
+    "class": "medium",
+    "triangles": 760,
+    "meshes": 15,
+    "draws": 15,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      686,
+      1097,
+      730
+    ],
+    "errors": []
+  },
+  "strut compressor": {
+    "level": "bare",
+    "object": "strut compressor",
+    "from": "strut-compressor/model.js",
+    "class": "medium",
+    "triangles": 860,
+    "meshes": 7,
+    "draws": 7,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      453,
+      1450,
+      482
+    ],
+    "errors": []
+  },
+  "parts washer": {
+    "level": "bare",
+    "object": "parts washer",
+    "from": "parts-washer/model.js",
+    "class": "medium",
+    "triangles": 713,
+    "meshes": 10,
+    "draws": 10,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      942,
+      1148,
+      784
+    ],
+    "errors": []
+  },
+  "tire changer": {
+    "level": "bare",
+    "object": "tire changer",
+    "from": "tire-changer/model.js",
+    "class": "large",
+    "triangles": 878,
+    "meshes": 17,
+    "draws": 17,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      1007,
+      1750,
+      1030
+    ],
+    "errors": []
+  },
+  "vehicle lift": {
+    "level": "bare",
+    "object": "vehicle lift",
+    "from": "vehicle-lift/model.js",
+    "class": "huge",
+    "triangles": 800,
+    "meshes": 13,
+    "draws": 13,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      3465,
+      2850,
+      1733
+    ],
+    "errors": []
+  },
+  "spray gun": {
+    "level": "bare",
+    "object": "spray gun",
+    "from": "spray-gun/model.js",
+    "class": "small",
+    "triangles": 616,
+    "meshes": 8,
+    "draws": 8,
+    "materials": [
+      "dull aluminium",
+      "old-paper plastic",
+      "black lid"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      211,
+      113,
+      275
+    ],
+    "errors": []
+  },
+  "welding blanket": {
+    "level": "bare",
+    "object": "welding blanket",
+    "from": "welding-blanket/model.js",
+    "class": "large",
+    "triangles": 585,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      1554,
+      154,
+      1251
+    ],
+    "errors": []
+  },
+  "wheel balancer": {
+    "level": "bare",
+    "object": "wheel balancer",
+    "from": "wheel-balancer/model.js",
+    "class": "medium",
+    "triangles": 792,
+    "meshes": 8,
+    "draws": 8,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      1009,
+      1244,
+      832
+    ],
+    "errors": []
+  },
+  "tomato cage": {
+    "level": "bare",
+    "object": "tomato cage",
+    "from": "tomato-cage/model.js",
+    "class": "medium",
+    "triangles": 616,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "galvanised wire",
+      "dry vine and leaves"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      377,
+      1010,
+      382
+    ],
+    "errors": []
+  },
+  "rake": {
+    "level": "bare",
+    "object": "rake",
+    "from": "rake/model.js",
+    "class": "large",
+    "triangles": 430,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "steel",
+      "wood"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      1552,
+      91,
+      607
+    ],
+    "errors": []
+  },
+  "soil bag": {
+    "level": "bare",
+    "object": "soil bag",
+    "from": "soil-bag/model.js",
+    "class": "medium",
+    "triangles": 358,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      801,
+      153,
+      584
+    ],
+    "errors": []
+  },
+  "seed packet": {
+    "level": "bare",
+    "object": "seed packet",
+    "from": "seed-packet/model.js",
+    "class": "tiny",
+    "triangles": 113,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      90,
+      9,
+      119
+    ],
+    "errors": []
+  },
+  "hoe": {
+    "level": "bare",
+    "object": "hoe",
+    "from": "hoe/model.js",
+    "class": "large",
+    "triangles": 300,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      1238,
+      182,
+      902
+    ],
+    "errors": []
+  },
+  "flowerpot": {
+    "level": "bare",
+    "object": "flowerpot",
+    "from": "flowerpot/model.js",
+    "class": "small",
+    "triangles": 338,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      229,
+      233,
+      226
+    ],
+    "errors": []
+  },
+  "firewood rack": {
+    "level": "bare",
+    "object": "firewood rack",
+    "from": "firewood-rack/model.js",
+    "class": "medium",
+    "triangles": 440,
+    "meshes": 8,
+    "draws": 8,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      1298,
+      1180,
+      661
+    ],
+    "errors": []
+  },
+  "hose reel": {
+    "level": "bare",
+    "object": "hose reel",
+    "from": "hose-reel/model.js",
+    "class": "medium",
+    "triangles": 851,
+    "meshes": 8,
+    "draws": 8,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      518,
+      883,
+      596
+    ],
+    "errors": []
+  },
+  "garden gnome": {
+    "level": "bare",
+    "object": "garden gnome",
+    "from": "garden-gnome/model.js",
+    "class": "medium",
+    "triangles": 752,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      198,
+      423,
+      166
+    ],
+    "errors": []
+  },
+  "pitchfork": {
+    "level": "bare",
+    "object": "pitchfork",
+    "from": "pitchfork/model.js",
+    "class": "medium",
+    "triangles": 414,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      1343,
+      95,
+      516
+    ],
+    "errors": []
+  },
+  "garden hose": {
+    "level": "bare",
+    "object": "garden hose",
+    "from": "garden-hose/model.js",
+    "class": "medium",
+    "triangles": 743,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      929,
+      93,
+      526
+    ],
+    "errors": []
+  },
+  "leaf blower": {
+    "level": "bare",
+    "object": "leaf blower",
+    "from": "leaf-blower/model.js",
+    "class": "medium",
+    "triangles": 695,
+    "meshes": 9,
+    "draws": 9,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      892,
+      329,
+      414
+    ],
+    "errors": []
+  },
+  "shovel": {
+    "level": "bare",
+    "object": "shovel",
+    "from": "shovel/model.js",
+    "class": "medium",
+    "triangles": 354,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "steel",
+      "wood"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      1300,
+      110,
+      702
+    ],
+    "errors": []
+  },
+  "reel mower": {
+    "level": "bare",
+    "object": "reel mower",
+    "from": "reel-mower/model.js",
+    "class": "medium",
+    "triangles": 910,
+    "meshes": 9,
+    "draws": 9,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      656,
+      1004,
+      1382
+    ],
+    "errors": []
+  },
+  "planter box": {
+    "level": "bare",
+    "object": "planter box",
+    "from": "planter-box/model.js",
+    "class": "medium",
+    "triangles": 410,
+    "meshes": 5,
+    "draws": 5,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      957,
+      527,
+      561
+    ],
+    "errors": []
+  },
+  "push mower": {
+    "level": "bare",
+    "object": "push mower",
+    "from": "push-mower/model.js",
+    "class": "medium",
+    "triangles": 911,
+    "meshes": 17,
+    "draws": 17,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      815,
+      988,
+      1296
+    ],
+    "errors": []
+  },
+  "riding mower": {
+    "level": "bare",
+    "object": "riding mower",
+    "from": "riding-mower/model.js",
+    "class": "large",
+    "triangles": 1105,
+    "meshes": 19,
+    "draws": 19,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      1272,
+      1093,
+      1797
+    ],
+    "errors": []
+  },
+  "hanging planter": {
+    "level": "bare",
+    "object": "hanging planter",
+    "from": "hanging-planter/model.js",
+    "class": "medium",
+    "triangles": 795,
+    "meshes": 6,
+    "draws": 6,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      391,
+      242,
+      375
+    ],
+    "errors": []
+  },
+  "string trimmer": {
+    "level": "bare",
+    "object": "string trimmer",
+    "from": "string-trimmer/model.js",
+    "class": "large",
+    "triangles": 749,
+    "meshes": 17,
+    "draws": 17,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      1711,
+      321,
+      650
+    ],
+    "errors": []
+  },
+  "sprinkler": {
+    "level": "bare",
+    "object": "sprinkler",
+    "from": "sprinkler/model.js",
+    "class": "medium",
+    "triangles": 636,
+    "meshes": 7,
+    "draws": 7,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      482,
+      128,
+      332
+    ],
+    "errors": []
   }
 }

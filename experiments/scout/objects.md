@@ -1909,3 +1909,92 @@ Seven came right first time: the axe, stepladder, level, ladder, toolbox, hand s
 - **Cables lie on the ground.** The drain snake's cable first hung in the air like a hook.
 - **Show the tool and what it holds.** The caulk gun's solid cradle hid either the tube or the grip, and an open strap frame shows both.
 - **Known flaw:** the fender cover is one sheet, so SERVICE reads mirrored on its underside.
+
+### Thirty-second batch: Power tools (thirty-four)
+
+24,096 triangles for the thirty-four. The lineups are `models/lineup-power-tools-small-hero.png`, `lineup-power-tools-large-hero.png` and `lineup-power-tools-huge-hero.png`. The sheet is `batches/power-tools.json`. The car crusher and vehicle lift are the first huge objects, so the stage now has a judging distance of 8 metres for that class. That number is a guess, because the library leaves it open.
+
+| Object | Triangles | Size (mm) |
+|---|---|---|
+| power drill | 549 | 251 x 76 x 252 |
+| circular saw | 851 | 366 x 232 x 255 |
+| jigsaw | 602 | 247 x 187 x 114 |
+| angle grinder | 533 | 315 x 139 x 154 |
+| bench grinder | 695 | 440 x 259 x 311 |
+| table saw | 817 | 876 x 937 x 816 |
+| chainsaw | 926 | 787 x 269 x 272 |
+| belt sander | 639 | 347 x 180 x 185 |
+| nail gun | 747 | 499 x 110 x 354 |
+| air compressor | 900 | 671 x 649 x 605 |
+| welder | 635 | 424 x 420 x 785 |
+| drill press | 839 | 400 x 1658 x 588 |
+| bench vise | 694 | 363 x 200 x 237 |
+| shop light | 552 | 425 x 481 x 321 |
+| engine hoist | 860 | 1128 x 1554 x 1583 |
+| engine stand | 638 | 943 x 866 x 1054 |
+| air ratchet | 435 | 255 x 66 x 96 |
+| alignment machine | 826 | 968 x 1650 x 730 |
+| blow gun | 340 | 225 x 30 x 119 |
+| brake lathe | 857 | 979 x 1403 x 764 |
+| buffer | 712 | 446 x 231 x 191 |
+| car crusher | 970 | 6481 x 3397 x 4064 |
+| cutting torch | 520 | 574 x 92 x 325 |
+| hydraulic press | 695 | 735 x 1650 x 754 |
+| impact wrench | 574 | 244 x 79 x 204 |
+| oil filter crusher | 686 | 559 x 988 x 716 |
+| parts washer | 713 | 942 x 1148 x 784 |
+| refrigerant machine | 760 | 686 x 1097 x 730 |
+| spray gun | 616 | 211 x 113 x 275 |
+| strut compressor | 860 | 453 x 1450 x 482 |
+| tire changer | 878 | 1007 x 1750 x 1030 |
+| vehicle lift | 800 | 3465 x 2850 x 1733 |
+| welding blanket | 585 | 1554 x 154 x 1251 |
+| wheel balancer | 792 | 1009 x 1244 x 832 |
+
+Eleven came right first time: the engine hoist, drill press, bench grinder, engine stand, power drill, table saw, air ratchet, blow gun, alignment machine, hydraulic press and refrigerant machine. The other twenty-three went back, most of them for paint.
+
+- **Paint a step darker than the colour you want.** The stage light lifts everything. These landed well: red #6a3731, ochre #75664a (#6f6147 on big frames), blue #46515d to #4b5866, green #4f5749, bare aluminium #6f6d68 at roughness 0.65, old brass #5c5140.
+- **Bare aluminium and foam turn to clouds** unless the note says "one plain tone".
+- **Bent tube handles need three or four pieces in each bend.** One sharp corner makes a handle look like wire.
+- **Pose a tool so its working end shows.** The jigsaw lying down hid its blade and its handle, so it now stands up.
+- **Springs are one continuous coil, magazines are open channels, and lids need visible hinges.** The strut compressor's spring first read as broken arcs, the nail gun's magazine as a plain bar, and the parts washer's lid floated.
+- **Dead machines have dark screens.** The wheel balancer came back with a lit red number.
+- **Moulded machine shapes come right first time more often than hand tools do:** eleven of thirty-four here, against seven of thirty-eight in the last batch.
+
+### Thirty-third batch: Garden (twenty)
+
+11,920 triangles for the twenty. The lineups are `models/lineup-garden-large-hero.png` and `lineup-garden-small-hero.png`. The sheet is `batches/garden.json`. The watering can was already built, so the garden gnome from Garden decor took its place.
+
+| Object | Triangles | Size (mm) |
+|---|---|---|
+| shovel | 354 | 1300 x 110 x 702 |
+| rake | 430 | 1552 x 91 x 607 |
+| hoe | 300 | 1238 x 182 x 902 |
+| pitchfork | 414 | 1343 x 95 x 516 |
+| garden hose | 743 | 929 x 93 x 526 |
+| hose reel | 851 | 518 x 883 x 596 |
+| push mower | 911 | 815 x 988 x 1296 |
+| reel mower | 910 | 656 x 1004 x 1382 |
+| riding mower | 1105 | 1272 x 1093 x 1797 |
+| string trimmer | 749 | 1711 x 321 x 650 |
+| leaf blower | 695 | 892 x 329 x 414 |
+| flowerpot | 338 | 229 x 233 x 226 |
+| planter box | 410 | 957 x 527 x 561 |
+| garden gnome | 752 | 198 x 423 x 166 |
+| sprinkler | 636 | 482 x 128 x 332 |
+| firewood rack | 440 | 1298 x 1180 x 661 |
+| hanging planter | 795 | 391 x 242 x 375 |
+| seed packet | 113 | 90 x 9 x 119 |
+| tomato cage | 616 | 377 x 1010 x 382 |
+| soil bag | 358 | 801 x 153 x 584 |
+
+Three came right first time: the rake, hose reel and pitchfork. The other seventeen went back.
+
+- **Long tools want about 30 to 35 degrees of turn, not 15.** The shovel and hoe hid their blades at first. Turned to face the viewer completely, the hoe's handle looked short.
+- **Give a split a width.** "Split along the grain" made the shovel and hoe handles look like two sticks. A 4 mm crack reads as a crack, though it is faint from a distance.
+- **A kinked hose must lie down.** The first one stood up in a point like bent wire.
+- **A wire basket needs a truly round bowl and thin wire.** With eight sides and straw-coloured fibre it read as a wooden tub.
+- **A flat tire stays whole.** It sinks and bulges. The riding mower's first one looked sliced off.
+- **A vine winds round something.** Two loose stems beside the tomato cage read as sticks.
+- **Stripes on a board were a texture fault again,** on the planter box this time.
+- **Known limits:** the garden hose has only three or four sides so that its loops stay round. The cracks on the sprinkler's cap and the gnome's coat barely show from the judging distance.

@@ -1,0 +1,240 @@
+{
+ "set": "old garden things from an overgrown yard and its shed",
+ "notes": [
+  "Name of each dull tone, as it should look in the picture: bare tool steel #6d6b67, worn steel #85827b, galvanised steel #83857f, brown rust #5f4636 to #6b5140, grey weathered wood #857a6b, brick red #87473f, ochre #978257, grey-green #66725f, dusty blue #5f7183, terracotta #8e6350, old-paper plastic #b5ac96, black rubber #393836, dry soil #5c4f42, straw #8f8265. The stage light lifts every colour, so paint a step darker: brick red about #6a3731, dusty blue about #4b5866, grey-green about #4f5749, ochre about #75664a, terracotta about #74503f. Nothing candy-bright, orange, salmon, butter yellow or chrome.",
+  "Steel is dull: roughness 0.6 or more, metalness 0.5 or less, so it never turns into a mirror or goes black. Its age is one soft brown rust film that starts at a joint, a seam or a foot and fades out softly over bare grey steel. Never orange, never patches with hard edges, never flower, leaf or splash shapes.",
+  "Grass, soil and mud are one soft, dry, grey-brown film or crust gathered where the tool meets the ground, thickest low down and fading out, with a fine crumbly grain. Green algae is a faint grey-green tint on the damp shaded side only. Never clouds, mottling or camouflage, no drips drawn as stripes.",
+  "A worn patch is only about a tenth lighter than what is round it, with no bright middle. Paint worn off an edge shows a thin, soft-edged strip of dull steel under it. No white blotches, scribbles or scratches.",
+  "A broken edge is thin and barely paler than its surface, never a white outline. A lost part leaves a hole or a stump in that part's own shape, dim inside, not black, with something believable in it. Broken plastic shows its 2 to 3 mm wall. No patch the same colour as the ground, since it reads as a hole. Put the loss where it does not hide what names the tool.",
+  "Weathered wood is grey-brown with fine straight grain along its length, splits that follow the grain, darker and smoother where hands held it, paler at the ends.",
+  "These are well-made things: true straight handles, even tines and slats, round parts truly round and centred on their axles, plates and blades with real thickness, never a paper sheet. Draw the outline from the real thing first, check it from that side, then give it depth.",
+  "Moulded and cast bodies are not boxes: build them from cross-sections along the length, with rounded corners and averaged normals, so an engine cover swells and a grip is a curved, swelling oval.",
+  "Round parts show their corners at once: 18 to 24 sides on the widest wheel, disc, drum or tank, 14 to 16 on motor barrels and wheels, 10 to 12 on knobs and handles, 6 to 8 on thin rods, smooth normals. Every ring of a tapering or round part starts at the same corner, so nothing twists.",
+  "Pose it so it can be named at once from the front (+Z, seen a little from above): the side that shows its outline and its working end face the viewer. A long hand tool lies on the ground as it would really settle, touching at two or three real points, its length along X, turned about 15 degrees with the working end a little towards +Z and its face up. A machine or a pot stands on all its feet or wheels, or on the ones that are left, turned about 15 degrees.",
+  "Everything is an invented tool: no real brand, logo, or famous maker's colours and layout. Marks are plain words or numbers only (a rating, a warning, a number), never an invented company name, since those often turn out to be real. Printed, worn, the right way round, with real spacing on every scale. Leave clear space in the texture between one part's area and the next, so no part shows another's paint, and check that no texture wraps round as stripes.",
+  "Hoses, cords and strings lie on the ground or hang straight down against the thing, in smooth soft curves with enough short pieces that no corner shows. They never stand up or float like wire. Every joint touches: handles meet sockets, wheels meet axles, tines meet their bar.",
+  "The object alone: no lawn, no heap of soil and no puddle under it. Dead plants are part of it only where the lines above name them: a few dry grey-brown stems, drawn as true thin stalks or cut-out leaves, never a green bush."
+ ],
+ "objects": [
+  {
+   "name": "shovel",
+   "class": "medium",
+   "triangles": "160 to 340",
+   "texture": 1024,
+   "size": "a round-point digging shovel, 1450 long, blade 290 long and 215 wide, lying face up on its blade and its handle's end",
+   "shape": "a dished steel blade with a rounded point, rolled foot steps at its top edge and a raised ridge up the middle running into a long socket with a rivet; a long straight oval wooden handle",
+   "colour": "dull steel blade with remains of grey-green paint high up, grey weathered wood handle",
+   "wear": "dry soil crust in the blade's hollow, brown rust film round the socket, point rubbed paler",
+   "damage": "a bite broken out of the blade's edge beside the point, a long split along the grain in the handle"
+  },
+  {
+   "name": "rake",
+   "class": "large",
+   "triangles": "220 to 440",
+   "texture": 512,
+   "size": "a bow garden rake, 1550 long, head 400 wide, lying with its tines up, resting on the head's back and the handle's end",
+   "shape": "a straight flat steel bar with fourteen even, slightly curved, pointed tines 65 long; two curved bow rods from the bar's ends meeting in a socket; a long straight round wooden handle",
+   "colour": "dull steel head with remains of brick-red paint, grey weathered wood handle",
+   "wear": "brown rust film over the tines' roots, dry soil at the bar",
+   "damage": "three tines gone in one group and two bent sideways, the handle cracked near the socket"
+  },
+  {
+   "name": "hoe",
+   "class": "large",
+   "triangles": "120 to 280",
+   "texture": 512,
+   "size": "a garden hoe, 1500 long, blade 160 wide and 130 tall, lying on its blade's edge and the handle's end",
+   "shape": "a flat square steel blade with rounded top shoulders set at a right angle to the handle on a curved solid gooseneck, a socket ferrule, a long straight round wooden handle",
+   "colour": "dull steel, grey weathered wood handle with a faded brick-red band near the end",
+   "wear": "brown rust film on the blade fading to a paler rubbed edge, dry soil at the gooseneck",
+   "damage": "one lower corner of the blade broken off, the handle's end split"
+  },
+  {
+   "name": "pitchfork",
+   "class": "medium",
+   "triangles": "200 to 420",
+   "texture": 512,
+   "size": "a garden pitchfork, 1350 long, head 300 long and 210 wide, lying with its tines' tips and handle's end touching the ground",
+   "shape": "four long evenly spaced, gently curved, round tapering steel tines from a strong forged shoulder, a long strapped socket, a straight wooden shaft ending in a D-shaped grip with a real hand hole",
+   "colour": "dull dark steel, grey weathered wood shaft and grip",
+   "wear": "brown rust film from the shoulder down the tines, tips rubbed paler",
+   "damage": "one tine snapped to half its length, one bent outward, the D grip's crossbar cracked"
+  },
+  {
+   "name": "garden hose",
+   "class": "medium",
+   "triangles": "420 to 760",
+   "texture": 512,
+   "size": "a coiled garden hose, 560 across, 170 tall, hose 24 thick, lying flat in a loose coil",
+   "shape": "four or five uneven overlapping rings of one continuous hose, truly round loops with a gentle spread, one end trailing out 250 with a brass-dull screw coupling, the other end cut; each loop 20 or more pieces round, hose 6 sides",
+   "colour": "faded grey-green vinyl with one thin paler stripe along it, dull brass coupling",
+   "wear": "dry soil film on the lowest ring, one side sun-bleached a little paler",
+   "damage": "one loop flattened and kinked, one split along the hose showing its dim inside"
+  },
+  {
+   "name": "hose reel",
+   "class": "medium",
+   "triangles": "480 to 860",
+   "texture": 1024,
+   "size": "a hose reel cart, 480 wide, 520 deep, 880 tall, standing on its two wheels and front foot",
+   "shape": "a big drum with two round side flanges on a tube frame, two wheels behind, an arched push handle above, a crank handle at one side, several even turns of hose wound on the drum with the end hanging straight down",
+   "colour": "old-paper plastic drum and wheels, dark frame, grey-green hose",
+   "wear": "grey-green algae tint low on the drum, dry soil film on the wheels",
+   "damage": "one drum flange cracked with a wedge gone, the crank's knob missing"
+  },
+  {
+   "name": "push mower",
+   "class": "medium",
+   "triangles": "480 to 860",
+   "texture": 1024,
+   "size": "a petrol push mower, 1350 long, 560 wide, 980 tall, standing on its wheels",
+   "shape": "a rounded steel deck with a skirt and a side chute, four wheels, a compact round-topped engine with a finned block, a pull-start cover and a small fuel cap, a two-part folded tube handle rising back at a slope with a crossbar and a control lever",
+   "colour": "faded brick-red deck, dark engine, dull steel handle, black wheels",
+   "wear": "dry grass crust under the deck's rim and round the chute, brown rust film on the deck's top edge",
+   "damage": "one front wheel gone so that corner sits down, the handle bent at its lower joint"
+  },
+  {
+   "name": "reel mower",
+   "class": "medium",
+   "triangles": "460 to 840",
+   "texture": 1024,
+   "size": "an old hand reel mower, 1300 long, 520 wide, 1000 tall, standing on its two wheels and its back roller with its handle leaning back",
+   "shape": "two spoked iron wheels 250 across with ribbed treads, between them a spiral reel of five curved blades round an axle above a fixed bottom blade, a wooden roller behind, a long forked handle ending in a wooden crossbar grip",
+   "colour": "faded grey-green wheels, dull steel blades, grey weathered wood handle",
+   "wear": "brown rust film on the blades and the wheel rims, dry grass wound thinly at the axle's ends",
+   "damage": "one reel blade bent out, one side of the crossbar grip gone"
+  },
+  {
+   "name": "riding mower",
+   "class": "large",
+   "triangles": "640 to 1100",
+   "texture": 1024,
+   "size": "a riding mower, 1750 long, 1000 wide, 1100 tall, standing on its wheels",
+   "shape": "a rounded sloping bonnet with a grille and two round lamps, a steering wheel on a slanted column, a high-backed seat on a rear body with mudguards, big fat rear tires and smaller front ones with treads painted in, a wide flat mowing deck slung between them with a side chute",
+   "colour": "faded grey-green body, black tires, dark seat, dull steel deck edges",
+   "wear": "dry grass crust along the deck, brown rust film along the lower body edges, seat faded",
+   "damage": "one front tire flat and slumped, the seat torn showing dull foam, one lamp gone leaving a round hole"
+  },
+  {
+   "name": "string trimmer",
+   "class": "large",
+   "triangles": "360 to 660",
+   "texture": 1024,
+   "size": "a petrol string trimmer, 1650 long, 280 wide, 300 tall, lying on its engine and its guard",
+   "shape": "a small rounded engine body with a pull cover and a fuel tank at one end, a long straight tube shaft with a loop front handle and a trigger grip, a bent lower end with a gear head, a half-round fan-shaped plastic guard and a round line spool with two short strings",
+   "colour": "faded ochre engine cover, dull steel shaft, dark guard and handles",
+   "wear": "dry grass film over the guard and head, grime round the engine's cap",
+   "damage": "the guard cracked with one side gone, the loop handle snapped at one end"
+  },
+  {
+   "name": "leaf blower",
+   "class": "medium",
+   "triangles": "360 to 640",
+   "texture": 1024,
+   "size": "a hand-held leaf blower, 900 long, 230 wide, 330 tall, lying on its base",
+   "shape": "a fat round snail-shaped fan housing with a round slotted intake on its side, a moulded handle arching over the top with a trigger, a small engine or motor bulge behind, a long straight tapering tube ending in a flattened flared nozzle",
+   "colour": "faded brick-red housing, dark handle and tube",
+   "wear": "dust haze on the intake's slots, dry soil film along the nozzle's tip",
+   "damage": "the intake cover broken showing the dim fan blades, the nozzle's end split and pressed flat"
+  },
+  {
+   "name": "flowerpot",
+   "class": "small",
+   "triangles": "160 to 340",
+   "texture": 512,
+   "size": "a terracotta flowerpot, 230 across, 210 tall, standing",
+   "shape": "a tapering round pot with a thick straight collar rim, open with a real inside wall, dry cracked soil 40 below the rim with a short dead stem, 20 to 24 sides",
+   "colour": "dull terracotta, dry soil",
+   "wear": "one soft pale grey lime film rising from the foot on one side, faint grey-green tint near the foot",
+   "damage": "a big curved piece broken out of the rim showing the thick wall and the soil's edge, one hairline from it"
+  },
+  {
+   "name": "planter box",
+   "class": "medium",
+   "triangles": "260 to 500",
+   "texture": 1024,
+   "size": "a wooden planter box, 900 long, 340 deep, 380 tall, standing on four short feet",
+   "shape": "a long box of three stacked boards on each side with corner posts and a flat cap rim, open, filled with sunken dry soil and a few dead stalks",
+   "colour": "grey weathered wood with remains of faded dusty-blue paint",
+   "wear": "dark damp band rising from the feet, paint worn off along the cap",
+   "damage": "one front board sprung loose at its end and hanging, soil slumped to the gap, one cap piece missing"
+  },
+  {
+   "name": "garden gnome",
+   "class": "medium",
+   "triangles": "360 to 640",
+   "texture": 512,
+   "size": "a garden gnome, 190 wide, 160 deep, 420 tall, standing on its round base",
+   "shape": "a cast figure in one piece: a tall soft cone hat bent a little at the tip, a round face with a big round nose and calm painted eyes, a long full beard with a few broad carved locks, a stout rounded coat with a belt, short sleeves with simple hands folded on a short spade handle, two round boot toes on a thick base; every form a smooth swelling volume, no flat box parts",
+   "colour": "faded brick-red hat, dusty-blue coat, old-paper beard, dull skin tone #a3877a, dark boots",
+   "wear": "paint worn to pale grey cast stone on the nose, the hat's side and the belly, faint grey-green tint low on one side",
+   "damage": "the hat's tip broken off with a plain rough stone face, one piece chipped from the base, one hairline crack in the coat"
+  },
+  {
+   "name": "sprinkler",
+   "class": "medium",
+   "triangles": "300 to 540",
+   "texture": 512,
+   "size": "an oscillating lawn sprinkler, 430 long, 230 wide, 130 tall, standing on its base",
+   "shape": "a curved long spray tube with a row of small nozzle holes, held between a round motor box and an end bearing on a flat frame of two rails with rounded skid ends, a hose fitting on the motor box",
+   "colour": "dull aluminium tube and frame, faded ochre motor box and end caps",
+   "wear": "pale lime film along the nozzle row, dry soil on the skids",
+   "damage": "one skid rail bent up, the end cap cracked, a short split hose stub left on the fitting"
+  },
+  {
+   "name": "firewood rack",
+   "class": "medium",
+   "triangles": "300 to 580",
+   "texture": 1024,
+   "size": "a steel firewood rack, 1200 long, 380 deep, 1180 tall, standing on its feet",
+   "shape": "two tall square-tube end frames with a slightly outward lean and rounded top corners, joined by two long bottom rails and cross feet; seven split logs left in one low uneven pile on the rails, each a true wedge with bark on one side",
+   "colour": "dull black tube, grey-brown logs with paler split faces",
+   "wear": "brown rust film at the welds and feet, logs grey and dry",
+   "damage": "one bottom rail bowed down, one end frame leaning out"
+  },
+  {
+   "name": "hanging planter",
+   "class": "medium",
+   "triangles": "340 to 620",
+   "texture": 512,
+   "size": "a hanging planter knocked down, 360 across, 230 tall as it sits, with its chains fallen over its side",
+   "shape": "a round wire basket of real rods with a rim ring and three lower rings, lined with a thick matted fibre bowl, dry soil inside with dead trailing stems over the rim, three short chains meeting at a hook lying across the soil and down to the ground",
+   "colour": "dark green-black wire #3f443d, straw fibre liner, dry soil",
+   "wear": "brown rust film where the rods cross, liner bleached on one side",
+   "damage": "the liner torn open on the front with soil showing, one chain snapped, the rim ring bent"
+  },
+  {
+   "name": "seed packet",
+   "class": "tiny",
+   "triangles": "40 to 140",
+   "texture": 512,
+   "size": "a paper seed packet, 82 wide, 115 long, 9 thick, lying on its back",
+   "shape": "a flat paper envelope with a slightly swollen middle, folded side seams, an opened torn top with a ragged edge standing a little open and its dim inside showing",
+   "colour": "old-paper cream, printed with a plain faded brick-red radish drawing with grey-green leaves, the word RADISH, and SEEDS, both level",
+   "wear": "one soft water stain across a lower corner with a slightly darker edge, folds worn pale",
+   "damage": "the top torn off unevenly, one corner folded over with real thickness"
+  },
+  {
+   "name": "tomato cage",
+   "class": "medium",
+   "triangles": "240 to 460",
+   "texture": 512,
+   "size": "a tomato cage, 380 across at the top, 1000 tall, standing on its four legs, leaning a few degrees",
+   "shape": "three round wire rings growing larger upward joined to four straight upright rods, the rods running 200 below the lowest ring as legs; wire 5 thick, 3 to 4 sides, rings 18 or more pieces",
+   "colour": "dull galvanised steel",
+   "wear": "brown rust film on the legs and at the welds",
+   "damage": "the top ring bent in on one side and free of one rod, two dead dry vine stems still wound up one side"
+  },
+  {
+   "name": "soil bag",
+   "class": "medium",
+   "triangles": "180 to 380",
+   "texture": 1024,
+   "size": "a bag of potting soil, 720 long, 420 wide, 170 tall, lying on its back",
+   "shape": "a plump sealed plastic sack pillow with flat crimped end seams, soft broad creases near the corners, sagging where it is half empty, touching the ground all along",
+   "colour": "faded grey-green plastic with an old-paper panel, printed POTTING SOIL and 40 L in plain words, level and large",
+   "wear": "sun-bleached top, dry soil film along the lower edge",
+   "damage": "one long tear at the front corner with its thin edge curled back and dark dry soil showing just inside, not spilling"
+  }
+ ]
+}

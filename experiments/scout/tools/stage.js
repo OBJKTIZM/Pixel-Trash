@@ -8,7 +8,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
 const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const sources = await (await fetch("sources.json")).json();
-const JUDGED_AT = { tiny: 0.6, small: 0.6, medium: 2, large: 3 };   // metres, from the library's size classes
+const JUDGED_AT = { tiny: 0.6, small: 0.6, medium: 2, large: 3, huge: 8 };   // metres, from the library's size classes; huge is still open there, so 8 is the scout's own guess (2026-12-24)
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1);
