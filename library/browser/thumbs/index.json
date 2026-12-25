@@ -1341,6 +1341,11 @@
       "from": "8996f748227e",
       "small": true
     },
+    "toy_dinosaur_scout": {
+      "file": "toy-dinosaur-scout.webp",
+      "from": "7a2f644bd84d",
+      "small": true
+    },
     "football": {
       "file": "football_copy-1.webp",
       "from": "576034d5b71a",
@@ -3279,6 +3284,156 @@
     "emergency_radio_scout": {
       "file": "emergency-radio-scout.webp",
       "from": "9d1414bf4526",
+      "small": true
+    },
+    "rubber_ball_scout": {
+      "file": "rubber-ball-scout.webp",
+      "from": "3b7e57a0f3a4",
+      "small": true
+    },
+    "marble_scout": {
+      "file": "marble-scout.webp",
+      "from": "1e33e3c2e622",
+      "small": true
+    },
+    "building_block_scout": {
+      "file": "building-block-scout.webp",
+      "from": "8edd9e994e77",
+      "small": true
+    },
+    "spinning_top_scout": {
+      "file": "spinning-top-scout.webp",
+      "from": "398ac5abe04e",
+      "small": true
+    },
+    "toy_robot_scout": {
+      "file": "toy-robot-scout.webp",
+      "from": "232f5da9c2cc",
+      "small": true
+    },
+    "game_controller_scout": {
+      "file": "game-controller-scout.webp",
+      "from": "ad516cfb6b5c",
+      "small": true
+    },
+    "board_game_box_scout": {
+      "file": "board-game-box-scout.webp",
+      "from": "6a37f0fc965f",
+      "small": true
+    },
+    "doll_scout": {
+      "file": "doll-scout.webp",
+      "from": "fc6300a1352d",
+      "small": true
+    },
+    "jigsaw_piece_scout": {
+      "file": "jigsaw-piece-scout.webp",
+      "from": "52636bfb8aff",
+      "small": true
+    },
+    "toy_car_scout": {
+      "file": "toy-car-scout.webp",
+      "from": "1c4e2938ac51",
+      "small": true
+    },
+    "action_figure_scout": {
+      "file": "action-figure-scout.webp",
+      "from": "75a164bb0e5b",
+      "small": true
+    },
+    "toy_truck_scout": {
+      "file": "toy-truck-scout.webp",
+      "from": "034280fecd4e",
+      "small": true
+    },
+    "rubber_duck_scout": {
+      "file": "rubber-duck-scout.webp",
+      "from": "24448f3243c9",
+      "small": true
+    },
+    "handheld_game_console_scout": {
+      "file": "handheld-game-console-scout.webp",
+      "from": "f6af86949d2b",
+      "small": true
+    },
+    "game_console_scout": {
+      "file": "game-console-scout.webp",
+      "from": "a1eb4b90bbd8",
+      "small": true
+    },
+    "sand_pail_scout": {
+      "file": "sand-pail-scout.webp",
+      "from": "c1f3d1ba9a73",
+      "small": true
+    },
+    "ride_on_toy_car_scout": {
+      "file": "ride-on-toy-car-scout.webp",
+      "from": "87f1a372e023",
+      "small": true
+    },
+    "dollhouse_scout": {
+      "file": "dollhouse-scout.webp",
+      "from": "2df723016106",
+      "small": true
+    },
+    "foam_floor_tile_scout": {
+      "file": "foam-floor-tile-scout.webp",
+      "from": "b6969c2cb781",
+      "small": true
+    },
+    "fidget_spinner_scout": {
+      "file": "fidget-spinner-scout.webp",
+      "from": "23cd743fa6b8",
+      "small": true
+    },
+    "game_cartridge_scout": {
+      "file": "game-cartridge-scout.webp",
+      "from": "f9f1af576a2a",
+      "small": true
+    },
+    "kite_scout": {
+      "file": "kite-scout.webp",
+      "from": "31d09711473e",
+      "small": true
+    },
+    "play_kitchen_scout": {
+      "file": "play-kitchen-scout.webp",
+      "from": "ed9d1882d670",
+      "small": true
+    },
+    "rocking_horse_scout": {
+      "file": "rocking-horse-scout.webp",
+      "from": "4fc672a6cb78",
+      "small": true
+    },
+    "shape_sorter_scout": {
+      "file": "shape-sorter-scout.webp",
+      "from": "f76cdde259e9",
+      "small": true
+    },
+    "toy_train_scout": {
+      "file": "toy-train-scout.webp",
+      "from": "7da3d3547c1e",
+      "small": true
+    },
+    "stacking_ring_toy_scout": {
+      "file": "stacking-ring-toy-scout.webp",
+      "from": "cb782e8dfc0f",
+      "small": true
+    },
+    "toy_xylophone_scout": {
+      "file": "toy-xylophone-scout.webp",
+      "from": "b4d8a2c841a6",
+      "small": true
+    },
+    "yo_yo_scout": {
+      "file": "yo-yo-scout.webp",
+      "from": "6df1a0e902ae",
+      "small": true
+    },
+    "toy_train_track_scout": {
+      "file": "toy-train-track-scout.webp",
+      "from": "3eb9276f5878",
       "small": true
     }
   }
