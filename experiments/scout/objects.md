@@ -1803,3 +1803,52 @@ Seventeen went back: the push-button phone, cordless phone, car phone, payphone,
 - **Turn the side that names it to the front.** A payphone on its back was a rusty box, and an open disc case showed only its black inside.
 - **A missing part leaves its own shape.** The mouse read as a cracked stone until the lost button's hole matched the button.
 - **Soft things need thickness.** The first headphone cushions were flat rings and read as metal frames.
+
+### Thirtieth batch: Toys (thirty-one)
+
+15,404 triangles for the thirty-one. The lineups are `models/lineup-toys-small-hero.png` and `lineup-toys-large-hero.png`. The sheet is `batches/toys.json`. The teddy bear already had a model, so Toys is whole.
+
+| Object | Triangles | Size (mm) |
+|---|---|---|
+| doll | 628 | 216 x 296 x 281 |
+| toy car | 676 | 52 x 38 x 118 |
+| toy truck | 558 | 181 x 190 x 419 |
+| building block | 340 | 133 x 78 x 69 |
+| rubber ball | 452 | 218 x 177 x 214 |
+| board game box | 116 | 414 x 55 x 282 |
+| jigsaw piece | 240 | 63 x 11 x 50 |
+| action figure | 819 | 144 x 82 x 100 |
+| toy robot | 559 | 137 x 230 x 85 |
+| marble | 260 | 25 x 25 x 25 |
+| spinning top | 456 | 176 x 173 x 174 |
+| game controller | 520 | 160 x 59 x 108 |
+| handheld game console | 300 | 90 x 54 x 144 |
+| rubber duck | 516 | 73 x 85 x 95 |
+| game console | 311 | 290 x 81 x 230 |
+| ride-on toy car | 960 | 440 x 454 x 795 |
+| sand pail | 378 | 170 x 150 x 153 |
+| dollhouse | 567 | 620 x 700 x 320 |
+| fidget spinner | 450 | 75 x 15 x 68 |
+| foam floor tile | 452 | 310 x 43 x 310 |
+| game cartridge | 141 | 110 x 27 x 90 |
+| kite | 293 | 667 x 134 x 941 |
+| play kitchen | 616 | 600 x 899 x 330 |
+| rocking horse | 860 | 325 x 778 x 901 |
+| shape sorter | 448 | 150 x 167 x 226 |
+| stacking ring toy | 884 | 149 x 206 x 150 |
+| toy dinosaur | 670 | 331 x 190 x 90 |
+| toy train | 639 | 93 x 120 x 247 |
+| toy train track | 318 | 388 x 24 x 206 |
+| toy xylophone | 459 | 330 x 60 x 160 |
+| yo-yo | 518 | 80 x 34 x 90 |
+
+Twenty-three went back. Most needed one note, usually on colour; the rubber ball and the stacking ring toy took two, and the toy car took two full rebuilds of its body. Eight came right first time: the marble, toy robot, board game box, spinning top, game console, game cartridge, play kitchen and toy dinosaur.
+
+- **Toy colours come out fresh even when the brief says faded.** Naming the exact dull tone worked: brick #8f4a41, ochre #a6905e, grey-green #74826c, dusty blue #66788a. The stage light lifts colours, so paint them a step darker.
+- **Round things need the points.** The car, ball, controller, action figure and rings all showed flat facets at the first ceiling. Raising it by a third to a half fixed them. Toys are rounder than most trash, so start higher next time.
+- **A small car body wants cross-sections.** Twelve to sixteen smooth curves along its length, with averaged normals. Built from panels, it read as folded paper.
+- **Put the damage where it doesn't hide the object.** Both cars lost the wheel nearest the camera and stopped reading as cars. Moving the loss to the far corner fixed them.
+- **A dent in a ball keeps the ball round.** Pressed too deep, it read as an onion; as a dish with a soft rim, it read as half deflated.
+- **Check an outline from straight above first.** The jigsaw piece was a scrap until its knobs and sockets had 9 to 11 points each.
+- **An invented design needs its own layout.** The first handheld console was close to a famous real one. Changing the shell colour, thumb disc, button positions and speaker made it our own.
+- **Mud, mildew and grime are soft films.** Hard patches read as camouflage and specks as grit.

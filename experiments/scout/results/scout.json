@@ -14937,5 +14937,885 @@
       84
     ],
     "errors": []
+  },
+  "rubber ball": {
+    "level": "bare",
+    "object": "rubber ball",
+    "from": "rubber-ball/model.js",
+    "class": "small",
+    "triangles": 452,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      218,
+      177,
+      214
+    ],
+    "errors": []
+  },
+  "marble": {
+    "level": "bare",
+    "object": "marble",
+    "from": "marble/model.js",
+    "class": "small",
+    "triangles": 260,
+    "meshes": 1,
+    "draws": 2,
+    "materials": [
+      "glass",
+      "broken glass"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      25,
+      25,
+      25
+    ],
+    "errors": []
+  },
+  "building block": {
+    "level": "bare",
+    "object": "building block",
+    "from": "building-block/model.js",
+    "class": "small",
+    "triangles": 340,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      133,
+      78,
+      69
+    ],
+    "errors": []
+  },
+  "spinning top": {
+    "level": "bare",
+    "object": "spinning top",
+    "from": "spinning-top/model.js",
+    "class": "small",
+    "triangles": 456,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      176,
+      173,
+      174
+    ],
+    "errors": []
+  },
+  "toy robot": {
+    "level": "bare",
+    "object": "toy robot",
+    "from": "toy-robot/model.js",
+    "class": "small",
+    "triangles": 559,
+    "meshes": 5,
+    "draws": 5,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      137,
+      230,
+      85
+    ],
+    "errors": []
+  },
+  "game controller": {
+    "level": "bare",
+    "object": "game controller",
+    "from": "game-controller/model.js",
+    "class": "small",
+    "triangles": 520,
+    "meshes": 13,
+    "draws": 13,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      160,
+      59,
+      108
+    ],
+    "errors": []
+  },
+  "board game box": {
+    "level": "bare",
+    "object": "board game box",
+    "from": "board-game-box/model.js",
+    "class": "medium",
+    "triangles": 116,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      414,
+      55,
+      282
+    ],
+    "errors": []
+  },
+  "doll": {
+    "level": "bare",
+    "object": "doll",
+    "from": "doll/model.js",
+    "class": "small",
+    "triangles": 628,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      216,
+      296,
+      281
+    ],
+    "errors": []
+  },
+  "jigsaw piece": {
+    "level": "bare",
+    "object": "jigsaw piece",
+    "from": "jigsaw-piece/model.js",
+    "class": "small",
+    "triangles": 240,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "printed card",
+      "peeled layer"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      63,
+      11,
+      50
+    ],
+    "errors": []
+  },
+  "toy car": {
+    "level": "bare",
+    "object": "toy car",
+    "from": "toy-car/model.js",
+    "class": "small",
+    "triangles": 676,
+    "meshes": 6,
+    "draws": 6,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      52,
+      38,
+      118
+    ],
+    "errors": []
+  },
+  "action figure": {
+    "level": "bare",
+    "object": "action figure",
+    "from": "action-figure/model.js",
+    "class": "small",
+    "triangles": 819,
+    "meshes": 6,
+    "draws": 6,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      144,
+      82,
+      100
+    ],
+    "motion": {
+      "masked": 6,
+      "shapes": 0,
+      "glbKeeps": {
+        "masked": 6,
+        "shapes": 0
+      }
+    },
+    "errors": []
+  },
+  "toy truck": {
+    "level": "bare",
+    "object": "toy truck",
+    "from": "toy-truck/model.js",
+    "class": "medium",
+    "triangles": 558,
+    "meshes": 10,
+    "draws": 10,
+    "materials": [
+      "old pressed steel"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      181,
+      190,
+      419
+    ],
+    "errors": []
+  },
+  "rubber duck": {
+    "level": "bare",
+    "object": "rubber duck",
+    "from": "rubber-duck/model.js",
+    "class": "small",
+    "triangles": 516,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      },
+      {
+        "slot": "normalMap",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      73,
+      85,
+      95
+    ],
+    "errors": []
+  },
+  "handheld game console": {
+    "level": "bare",
+    "object": "handheld game console",
+    "from": "handheld-game-console/model.js",
+    "class": "small",
+    "triangles": 300,
+    "meshes": 6,
+    "draws": 6,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      90,
+      54,
+      144
+    ],
+    "errors": []
+  },
+  "game console": {
+    "level": "bare",
+    "object": "game console",
+    "from": "game-console/model.js",
+    "class": "medium",
+    "triangles": 311,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      290,
+      81,
+      230
+    ],
+    "errors": []
+  },
+  "sand pail": {
+    "level": "bare",
+    "object": "sand pail",
+    "from": "sand-pail/model.js",
+    "class": "small",
+    "triangles": 378,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      170,
+      150,
+      153
+    ],
+    "errors": []
+  },
+  "ride-on toy car": {
+    "level": "bare",
+    "object": "ride-on toy car",
+    "from": "ride-on-toy-car/model.js",
+    "class": "large",
+    "triangles": 960,
+    "meshes": 6,
+    "draws": 6,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      440,
+      454,
+      795
+    ],
+    "errors": []
+  },
+  "dollhouse": {
+    "level": "bare",
+    "object": "dollhouse",
+    "from": "dollhouse/model.js",
+    "class": "large",
+    "triangles": 567,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      620,
+      700,
+      320
+    ],
+    "errors": []
+  },
+  "foam floor tile": {
+    "level": "bare",
+    "object": "foam floor tile",
+    "from": "foam-floor-tile/model.js",
+    "class": "small",
+    "triangles": 452,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      },
+      {
+        "slot": "normalMap",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      310,
+      43,
+      310
+    ],
+    "errors": []
+  },
+  "fidget spinner": {
+    "level": "bare",
+    "object": "fidget spinner",
+    "from": "fidget-spinner/model.js",
+    "class": "small",
+    "triangles": 450,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      75,
+      15,
+      68
+    ],
+    "errors": []
+  },
+  "game cartridge": {
+    "level": "bare",
+    "object": "game cartridge",
+    "from": "game-cartridge/model.js",
+    "class": "small",
+    "triangles": 141,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      110,
+      27,
+      90
+    ],
+    "errors": []
+  },
+  "kite": {
+    "level": "bare",
+    "object": "kite",
+    "from": "kite/model.js",
+    "class": "medium",
+    "triangles": 293,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      667,
+      134,
+      941
+    ],
+    "errors": []
+  },
+  "play kitchen": {
+    "level": "bare",
+    "object": "play kitchen",
+    "from": "play-kitchen/model.js",
+    "class": "large",
+    "triangles": 616,
+    "meshes": 14,
+    "draws": 14,
+    "materials": [
+      "paint",
+      "metal"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      600,
+      899,
+      330
+    ],
+    "errors": []
+  },
+  "rocking horse": {
+    "level": "bare",
+    "object": "rocking horse",
+    "from": "rocking-horse/model.js",
+    "class": "large",
+    "triangles": 860,
+    "meshes": 5,
+    "draws": 5,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      325,
+      778,
+      901
+    ],
+    "errors": []
+  },
+  "shape sorter": {
+    "level": "bare",
+    "object": "shape sorter",
+    "from": "shape-sorter/model.js",
+    "class": "small",
+    "triangles": 448,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      150,
+      167,
+      226
+    ],
+    "errors": []
+  },
+  "toy dinosaur": {
+    "level": "bare",
+    "object": "toy dinosaur",
+    "from": "toy-dinosaur/model.js",
+    "class": "small",
+    "triangles": 670,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "old_toy_plastic"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "slot": "normalMap",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      331,
+      190,
+      90
+    ],
+    "errors": []
+  },
+  "toy train": {
+    "level": "bare",
+    "object": "toy train",
+    "from": "toy-train/model.js",
+    "class": "small",
+    "triangles": 639,
+    "meshes": 14,
+    "draws": 14,
+    "materials": [
+      "sheet",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      93,
+      120,
+      247
+    ],
+    "errors": []
+  },
+  "stacking ring toy": {
+    "level": "bare",
+    "object": "stacking ring toy",
+    "from": "stacking-ring-toy/model.js",
+    "class": "small",
+    "triangles": 884,
+    "meshes": 6,
+    "draws": 6,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      },
+      {
+        "slot": "normalMap",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      149,
+      206,
+      150
+    ],
+    "errors": []
+  },
+  "toy xylophone": {
+    "level": "bare",
+    "object": "toy xylophone",
+    "from": "toy-xylophone/model.js",
+    "class": "small",
+    "triangles": 459,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "xylophone"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      330,
+      60,
+      160
+    ],
+    "errors": []
+  },
+  "yo-yo": {
+    "level": "bare",
+    "object": "yo-yo",
+    "from": "yo-yo/model.js",
+    "class": "small",
+    "triangles": 518,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      80,
+      34,
+      90
+    ],
+    "errors": []
+  },
+  "toy train track": {
+    "level": "bare",
+    "object": "toy train track",
+    "from": "toy-train-track/model.js",
+    "class": "small",
+    "triangles": 318,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      388,
+      24,
+      206
+    ],
+    "errors": []
   }
 }
