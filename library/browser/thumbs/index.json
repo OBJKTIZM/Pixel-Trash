@@ -3,102 +3,102 @@
   "objects": {
     "beer_bottle": {
       "file": "beer-bottle_longneck-12-oz.webp",
-      "from": "6b5dd241c5a8",
+      "from": "04ace4004c0d",
       "small": true
     },
     "bottle_cap": {
       "file": "bottle-cap_26-mm.webp",
-      "from": "6f2098681ba6",
+      "from": "303c284e3fdb",
       "small": true
     },
     "car_tire": {
       "file": "car-tire_passenger.webp",
-      "from": "fc869c5ee482",
+      "from": "bc1242301327",
       "small": true
     },
     "cardboard_box": {
       "file": "cardboard-box_medium-moving-box.webp",
-      "from": "35fefb9d5ddc",
+      "from": "6ff77daf9426",
       "small": true
     },
     "chip_bag": {
       "file": "chip-bag_snack-bag.webp",
-      "from": "fe1a5e86b81b",
+      "from": "e7da08c39a40",
       "small": true
     },
     "drink_can": {
       "file": "drink-can_standard-12-oz.webp",
-      "from": "21db95f007ea",
+      "from": "ee5b3602ca29",
       "small": true
     },
     "filled_trash_bag": {
       "file": "filled-trash-bag_kitchen-bag-13-gal.webp",
-      "from": "e010a3c82a97",
+      "from": "d94b11301bfb",
       "small": true
     },
     "hand_truck": {
       "file": "hand-truck_standard-50-in.webp",
-      "from": "2e7e07e23022",
+      "from": "19db4d007a59",
       "small": true
     },
     "lawn_chair": {
       "file": "lawn-chair_classic.webp",
-      "from": "46f77a98ae5d",
+      "from": "ba4b581fb6e4",
       "small": true
     },
     "milk_carton": {
       "file": "milk-carton_half-gallon.webp",
-      "from": "946cc9a6579a",
+      "from": "d750f3f50079",
       "small": true
     },
     "office_chair": {
       "file": "office-chair_task-chair.webp",
-      "from": "97b9d401db51",
+      "from": "f1604d0e29ea",
       "small": true
     },
     "oil_drum": {
       "file": "oil-drum_55-gallon.webp",
-      "from": "f17a602c7f63",
+      "from": "1301a8b0b2f9",
       "small": true
     },
     "paint_can": {
       "file": "paint-can_gallon.webp",
-      "from": "17ac37095987",
+      "from": "12bcd5577ce1",
       "small": true
     },
     "pizza_box": {
       "file": "pizza-box_14-inch.webp",
-      "from": "551b8cc63ff2",
+      "from": "5707489ccae9",
       "small": true
     },
     "plastic_shopping_bag": {
       "file": "plastic-shopping-bag_standard-bag.webp",
-      "from": "09c739e6831e",
+      "from": "73391e6c550a",
       "small": true
     },
     "range": {
       "file": "range_freestanding-30-inch.webp",
-      "from": "253c8a2878dc",
+      "from": "13fd1618d13f",
       "small": true
     },
     "refrigerator": {
       "file": "refrigerator_top-freezer.webp",
-      "from": "7b9d32aaf63d",
+      "from": "4b5ac97a4f55",
       "small": true
     },
     "sandbag": {
       "file": "sandbag_woven-plastic-bag.webp",
-      "from": "1516c37fb103",
+      "from": "6162868ea5af",
       "small": true
     },
     "shopping_cart": {
       "file": "shopping-cart_standard-cart.webp",
-      "from": "5e8d831fb4ab",
+      "from": "2cf99dab6222",
       "small": true
     },
     "wood_pallet": {
       "file": "wood-pallet_gma-48-by-40.webp",
-      "from": "856173194fff",
+      "from": "36a69a78d5f7",
       "small": true
     },
     "drink_can_bare_prompt": {
@@ -996,6 +996,11 @@
       "from": "3d1e8fd89bf9",
       "small": true
     },
+    "window_air_conditioner": {
+      "file": "window-air-conditioner.webp",
+      "from": "1635dfb6dcfa",
+      "small": true
+    },
     "upright_vacuum": {
       "file": "upright-vacuum.webp",
       "from": "8c8737d45d28",
@@ -1081,6 +1086,11 @@
       "from": "10d9d0f02dc5",
       "small": true
     },
+    "desktop_tower": {
+      "file": "desktop-tower.webp",
+      "from": "6833a7b5ec4f",
+      "small": true
+    },
     "vhs_tape": {
       "file": "vhs-tape_copy-1.webp",
       "from": "22b67356a30d",
@@ -1131,6 +1141,11 @@
       "from": "bb7626ffcba8",
       "small": true
     },
+    "birdcage": {
+      "file": "birdcage.webp",
+      "from": "05c1b82eaa0b",
+      "small": true
+    },
     "sneaker": {
       "file": "sneaker.webp",
       "from": "0ee150941124",
@@ -1169,6 +1184,11 @@
     "work_glove_imported": {
       "file": "work-glove-imported.webp",
       "from": "4751378ffab6",
+      "small": true
+    },
+    "duffel_bag": {
+      "file": "duffel-bag.webp",
+      "from": "1d8391a9472e",
       "small": true
     },
     "toothbrush": {
@@ -1356,6 +1376,16 @@
       "from": "142bdb848b36",
       "small": true
     },
+    "sleeping_bag": {
+      "file": "sleeping-bag.webp",
+      "from": "a66bc9aa8a7c",
+      "small": true
+    },
+    "camp_lantern": {
+      "file": "camp-lantern.webp",
+      "from": "dbf60f796d0d",
+      "small": true
+    },
     "cooler": {
       "file": "cooler_copy-1.webp",
       "from": "25ecd08b9267",
@@ -1396,6 +1426,11 @@
       "from": "15e9e1766f75",
       "small": true
     },
+    "milk_can": {
+      "file": "milk-can.webp",
+      "from": "67059a1c3d51",
+      "small": true
+    },
     "carpet_roll": {
       "file": "carpet-roll.webp",
       "from": "d11bdcbab831",
@@ -1409,6 +1444,11 @@
     "bathtub": {
       "file": "bathtub.webp",
       "from": "1acb3fb902ce",
+      "small": true
+    },
+    "water_heater": {
+      "file": "water-heater.webp",
+      "from": "5f86c84c5c66",
       "small": true
     },
     "light_bulb": {
