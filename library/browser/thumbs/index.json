@@ -4015,6 +4015,46 @@
       "file": "fiberglass-statue-scout.webp",
       "from": "10440b6702f0",
       "small": true
+    },
+    "bowling_pin_scout": {
+      "file": "bowling-pin-scout.webp",
+      "from": "60a2af47834d",
+      "small": true
+    },
+    "basketball_scout": {
+      "file": "basketball-scout.webp",
+      "from": "af7ec63021c8",
+      "small": true
+    },
+    "skateboard_scout": {
+      "file": "skateboard-scout.webp",
+      "from": "0258ec6d4e00",
+      "small": true
+    },
+    "dartboard_scout": {
+      "file": "dartboard-scout.webp",
+      "from": "bc47697980a1",
+      "small": true
+    },
+    "tennis_racket_scout": {
+      "file": "tennis-racket-scout.webp",
+      "from": "daabc29c930f",
+      "small": true
+    },
+    "bike_helmet_scout": {
+      "file": "bike-helmet-scout.webp",
+      "from": "f7e1c75b1f71",
+      "small": true
+    },
+    "baseball_glove_scout": {
+      "file": "baseball-glove-scout.webp",
+      "from": "ebd7078892a5",
+      "small": true
+    },
+    "golf_bag_scout": {
+      "file": "golf-bag-scout.webp",
+      "from": "504a1ea11c65",
+      "small": true
     }
   }
 }
