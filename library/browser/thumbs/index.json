@@ -3435,6 +3435,196 @@
       "file": "toy-train-track-scout.webp",
       "from": "3eb9276f5878",
       "small": true
+    },
+    "axe_scout": {
+      "file": "axe-scout.webp",
+      "from": "ee189e25d2dd",
+      "small": true
+    },
+    "screwdriver_scout": {
+      "file": "screwdriver-scout.webp",
+      "from": "71649ee721f1",
+      "small": true
+    },
+    "putty_knife_scout": {
+      "file": "putty-knife-scout.webp",
+      "from": "254776bfe5c4",
+      "small": true
+    },
+    "wrench_scout": {
+      "file": "wrench-scout.webp",
+      "from": "6a992fd58cce",
+      "small": true
+    },
+    "crowbar_scout": {
+      "file": "crowbar-scout.webp",
+      "from": "07a4fa3052f0",
+      "small": true
+    },
+    "pliers_scout": {
+      "file": "pliers-scout.webp",
+      "from": "901f62f35d7b",
+      "small": true
+    },
+    "ladder_scout": {
+      "file": "ladder-scout.webp",
+      "from": "8d6d5578c6e2",
+      "small": true
+    },
+    "stepladder_scout": {
+      "file": "stepladder-scout.webp",
+      "from": "ac2ed6e2c55e",
+      "small": true
+    },
+    "hand_saw_scout": {
+      "file": "hand-saw-scout.webp",
+      "from": "60332c022896",
+      "small": true
+    },
+    "sledgehammer_scout": {
+      "file": "sledgehammer-scout.webp",
+      "from": "1b875029bc5a",
+      "small": true
+    },
+    "level_scout": {
+      "file": "level-scout.webp",
+      "from": "c3a12c0a9339",
+      "small": true
+    },
+    "car_jack_scout": {
+      "file": "car-jack-scout.webp",
+      "from": "f2d6d7dab2b7",
+      "small": true
+    },
+    "creeper_scout": {
+      "file": "creeper-scout.webp",
+      "from": "afcfe619f500",
+      "small": true
+    },
+    "c_clamp_scout": {
+      "file": "c-clamp-scout.webp",
+      "from": "9edd7305b5ce",
+      "small": true
+    },
+    "toolbox_scout": {
+      "file": "toolbox-scout.webp",
+      "from": "2ac4feed45ea",
+      "small": true
+    },
+    "tape_measure_scout": {
+      "file": "tape-measure-scout.webp",
+      "from": "c5c54621f98e",
+      "small": true
+    },
+    "grease_gun_scout": {
+      "file": "grease-gun-scout.webp",
+      "from": "62715f447a9d",
+      "small": true
+    },
+    "funnel_scout": {
+      "file": "funnel-scout.webp",
+      "from": "fec531a4c0f2",
+      "small": true
+    },
+    "splitting_maul_scout": {
+      "file": "splitting-maul-scout.webp",
+      "from": "0e4397c62291",
+      "small": true
+    },
+    "sawhorse_scout": {
+      "file": "sawhorse-scout.webp",
+      "from": "c99ae29ebee6",
+      "small": true
+    },
+    "rolling_tool_chest_scout": {
+      "file": "rolling-tool-chest-scout.webp",
+      "from": "e535d31d4437",
+      "small": true
+    },
+    "utility_lighter_scout": {
+      "file": "utility-lighter-scout.webp",
+      "from": "3d461f0b1244",
+      "small": true
+    },
+    "socket_scout": {
+      "file": "socket-scout.webp",
+      "from": "cbab68c0ece2",
+      "small": true
+    },
+    "utility_knife_scout": {
+      "file": "utility-knife-scout.webp",
+      "from": "4c691080aaa0",
+      "small": true
+    },
+    "fender_cover_scout": {
+      "file": "fender-cover-scout.webp",
+      "from": "c150d91f0c95",
+      "small": true
+    },
+    "jack_stand_scout": {
+      "file": "jack-stand-scout.webp",
+      "from": "8e775aab02a0",
+      "small": true
+    },
+    "diagnostic_scanner_scout": {
+      "file": "diagnostic-scanner-scout.webp",
+      "from": "4d9c3a976d52",
+      "small": true
+    },
+    "caulk_gun_scout": {
+      "file": "caulk-gun-scout.webp",
+      "from": "d6cdb9fd85d3",
+      "small": true
+    },
+    "anvil_scout": {
+      "file": "anvil-scout.webp",
+      "from": "52494b95ea52",
+      "small": true
+    },
+    "socket_set_scout": {
+      "file": "socket-set-scout.webp",
+      "from": "cd4d372ae3e6",
+      "small": true
+    },
+    "multimeter_scout": {
+      "file": "multimeter-scout.webp",
+      "from": "fc11b571fa26",
+      "small": true
+    },
+    "tire_iron_scout": {
+      "file": "tire-iron-scout.webp",
+      "from": "c99a54d6c113",
+      "small": true
+    },
+    "drain_snake_scout": {
+      "file": "drain-snake-scout.webp",
+      "from": "1b5e9ecd9fbf",
+      "small": true
+    },
+    "timing_light_scout": {
+      "file": "timing-light-scout.webp",
+      "from": "2877b604a9c1",
+      "small": true
+    },
+    "step_stool_scout": {
+      "file": "step-stool-scout.webp",
+      "from": "90f821da5e72",
+      "small": true
+    },
+    "torque_wrench_scout": {
+      "file": "torque-wrench-scout.webp",
+      "from": "a090cfb4fe34",
+      "small": true
+    },
+    "transmission_jack_scout": {
+      "file": "transmission-jack-scout.webp",
+      "from": "982cb1d6dfb7",
+      "small": true
+    },
+    "wheel_dolly_scout": {
+      "file": "wheel-dolly-scout.webp",
+      "from": "29b9cc40ed7d",
+      "small": true
     }
   }
 }
