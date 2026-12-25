@@ -1,0 +1,203 @@
+{
+ "object": "boombox",
+ "folder": "boombox",
+ "made": {
+  "old: Scout": {
+   "triangles": 1258,
+   "vertices": 3774,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    746,
+    618,
+    201
+   ],
+   "parts": [
+    [
+     "boombox",
+     1258
+    ]
+   ]
+  },
+  "far": {
+   "triangles": 14,
+   "vertices": 28,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    757,
+    616,
+    180
+   ],
+   "parts": [
+    [
+     "case",
+     12
+    ],
+    [
+     "handle and aerial",
+     2
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "lowest": {
+   "triangles": 46,
+   "vertices": 76,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024",
+    "normalMap 1024x1024"
+   ],
+   "sizeMm": [
+    640,
+    319,
+    180
+   ],
+   "parts": [
+    [
+     "case",
+     28
+    ],
+    [
+     "handle",
+     18
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "one up": {
+   "triangles": 167,
+   "vertices": 253,
+   "meshes": 6,
+   "draws": 6,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024",
+    "normalMap 1024x1024"
+   ],
+   "sizeMm": [
+    742,
+    613,
+    196
+   ],
+   "parts": [
+    [
+     "case",
+     28
+    ],
+    [
+     "handle",
+     38
+    ],
+    [
+     "aerial",
+     13
+    ],
+    [
+     "speakers",
+     72
+    ],
+    [
+     "cassette door",
+     10
+    ],
+    [
+     "key row",
+     6
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "two up": {
+   "triangles": 402,
+   "vertices": 512,
+   "meshes": 8,
+   "draws": 8,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024",
+    "normalMap 1024x1024"
+   ],
+   "sizeMm": [
+    746,
+    618,
+    196
+   ],
+   "parts": [
+    [
+     "case",
+     68
+    ],
+    [
+     "handle",
+     66
+    ],
+    [
+     "aerial",
+     36
+    ],
+    [
+     "speakers",
+     128
+    ],
+    [
+     "cassette door",
+     10
+    ],
+    [
+     "key row",
+     36
+    ],
+    [
+     "knobs",
+     38
+    ],
+    [
+     "feet",
+     20
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  }
+ },
+ "errors": []
+}

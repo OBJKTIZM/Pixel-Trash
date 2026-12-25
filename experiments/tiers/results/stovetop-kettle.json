@@ -1,0 +1,499 @@
+{
+ "object": "stovetop kettle",
+ "folder": "stovetop-kettle",
+ "made": {
+  "old: Scout": {
+   "triangles": 415,
+   "vertices": 1245,
+   "meshes": 6,
+   "draws": 6,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    282,
+    231,
+    210
+   ],
+   "parts": [
+    [
+     "body",
+     174
+    ],
+    [
+     "spout",
+     35
+    ],
+    [
+     "handle",
+     72
+    ],
+    [
+     "lid",
+     48
+    ],
+    [
+     "lid knob",
+     48
+    ],
+    [
+     "spout cap",
+     38
+    ]
+   ]
+  },
+  "far": {
+   "triangles": 30,
+   "vertices": 49,
+   "meshes": 3,
+   "draws": 3,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024",
+    "roughnessMap 1024x1024"
+   ],
+   "sizeMm": [
+    258,
+    222,
+    220
+   ],
+   "parts": [
+    [
+     "dome body",
+     15
+    ],
+    [
+     "spout",
+     3
+    ],
+    [
+     "handle arch",
+     12
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "lowest": {
+   "triangles": 109,
+   "vertices": 135,
+   "meshes": 3,
+   "draws": 3,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024",
+    "roughnessMap 1024x1024"
+   ],
+   "sizeMm": [
+    278,
+    226,
+    204
+   ],
+   "parts": [
+    [
+     "dome body",
+     66
+    ],
+    [
+     "spout",
+     13
+    ],
+    [
+     "handle arch",
+     30
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "one up": {
+   "triangles": 179,
+   "vertices": 221,
+   "meshes": 7,
+   "draws": 7,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024",
+    "roughnessMap 1024x1024"
+   ],
+   "sizeMm": [
+    278,
+    226,
+    204
+   ],
+   "parts": [
+    [
+     "dome body",
+     68
+    ],
+    [
+     "spout",
+     13
+    ],
+    [
+     "handle arch",
+     24
+    ],
+    [
+     "handle grip",
+     20
+    ],
+    [
+     "lid",
+     30
+    ],
+    [
+     "lid knob",
+     18
+    ],
+    [
+     "whistle cap",
+     6
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "two up": {
+   "triangles": 315,
+   "vertices": 331,
+   "meshes": 7,
+   "draws": 7,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024",
+    "roughnessMap 1024x1024"
+   ],
+   "sizeMm": [
+    277,
+    230,
+    208
+   ],
+   "parts": [
+    [
+     "dome body",
+     124
+    ],
+    [
+     "spout",
+     24
+    ],
+    [
+     "handle arch",
+     32
+    ],
+    [
+     "handle grip",
+     44
+    ],
+    [
+     "lid",
+     36
+    ],
+    [
+     "lid knob",
+     33
+    ],
+    [
+     "whistle cap",
+     22
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  }
+ },
+ "damage": {
+  "paint": {
+   "triangles": 109,
+   "added": 0,
+   "draws": 3,
+   "drawsAdded": 0,
+   "newTextures": [
+    "map 1024x1024",
+    "roughnessMap 1024x1024"
+   ],
+   "newTexturePixels": 2097152,
+   "usesSheet": false,
+   "parts": [
+    [
+     "dome body",
+     66
+    ],
+    [
+     "spout",
+     13
+    ],
+    [
+     "handle arch",
+     30
+    ]
+   ]
+  },
+  "bent": {
+   "triangles": 109,
+   "added": 0,
+   "draws": 3,
+   "drawsAdded": 0,
+   "newTextures": [
+    "map 1024x1024",
+    "roughnessMap 1024x1024"
+   ],
+   "newTexturePixels": 2097152,
+   "usesSheet": false,
+   "parts": [
+    [
+     "dome body",
+     66
+    ],
+    [
+     "spout",
+     13
+    ],
+    [
+     "handle arch",
+     30
+    ]
+   ]
+  },
+  "missing": {
+   "triangles": 121,
+   "added": 12,
+   "draws": 3,
+   "drawsAdded": 0,
+   "newTextures": [],
+   "newTexturePixels": 0,
+   "usesSheet": false,
+   "parts": [
+    [
+     "dome body",
+     78
+    ],
+    [
+     "spout",
+     13
+    ],
+    [
+     "handle arch",
+     30
+    ]
+   ]
+  },
+  "cut": {
+   "triangles": 111,
+   "added": 2,
+   "draws": 3,
+   "drawsAdded": 0,
+   "newTextures": [],
+   "newTexturePixels": 0,
+   "usesSheet": false,
+   "parts": [
+    [
+     "dome body",
+     66
+    ],
+    [
+     "spout",
+     13
+    ],
+    [
+     "handle arch",
+     32
+    ]
+   ]
+  },
+  "open": {
+   "triangles": 123,
+   "added": 14,
+   "draws": 4,
+   "drawsAdded": 1,
+   "newTextures": [
+    "map 1024x1024",
+    "roughnessMap 1024x1024"
+   ],
+   "newTexturePixels": 2097152,
+   "usesSheet": false,
+   "parts": [
+    [
+     "dome body",
+     76
+    ],
+    [
+     "dome body, torn edges",
+     4
+    ],
+    [
+     "spout",
+     13
+    ],
+    [
+     "handle arch",
+     30
+    ]
+   ]
+  }
+ },
+ "shared": {
+  "paint": {
+   "triangles": 118,
+   "added": 9,
+   "draws": 5,
+   "drawsAdded": 2,
+   "newTextures": [],
+   "newTexturePixels": 0,
+   "usesSheet": true,
+   "parts": [
+    [
+     "dome body",
+     66
+    ],
+    [
+     "spout",
+     13
+    ],
+    [
+     "handle arch",
+     30
+    ],
+    [
+     "damage, over",
+     4
+    ],
+    [
+     "damage, solid",
+     5
+    ]
+   ]
+  },
+  "bent": {
+   "triangles": 117,
+   "added": 8,
+   "draws": 4,
+   "drawsAdded": 1,
+   "newTextures": [],
+   "newTexturePixels": 0,
+   "usesSheet": true,
+   "parts": [
+    [
+     "dome body",
+     66
+    ],
+    [
+     "spout",
+     13
+    ],
+    [
+     "handle arch",
+     30
+    ],
+    [
+     "damage, solid",
+     8
+    ]
+   ]
+  },
+  "missing": {
+   "triangles": 121,
+   "added": 12,
+   "draws": 3,
+   "drawsAdded": 0,
+   "newTextures": [],
+   "newTexturePixels": 0,
+   "usesSheet": false,
+   "parts": [
+    [
+     "dome body",
+     78
+    ],
+    [
+     "spout",
+     13
+    ],
+    [
+     "handle arch",
+     30
+    ]
+   ]
+  },
+  "cut": {
+   "triangles": 111,
+   "added": 2,
+   "draws": 4,
+   "drawsAdded": 1,
+   "newTextures": [],
+   "newTexturePixels": 0,
+   "usesSheet": true,
+   "parts": [
+    [
+     "dome body",
+     66
+    ],
+    [
+     "spout",
+     13
+    ],
+    [
+     "handle arch",
+     30
+    ],
+    [
+     "damage, solid",
+     2
+    ]
+   ]
+  },
+  "open": {
+   "triangles": 123,
+   "added": 14,
+   "draws": 4,
+   "drawsAdded": 1,
+   "newTextures": [],
+   "newTexturePixels": 0,
+   "usesSheet": true,
+   "parts": [
+    [
+     "dome body",
+     72
+    ],
+    [
+     "spout",
+     13
+    ],
+    [
+     "handle arch",
+     30
+    ],
+    [
+     "damage, solid",
+     8
+    ]
+   ]
+  }
+ },
+ "errors": []
+}

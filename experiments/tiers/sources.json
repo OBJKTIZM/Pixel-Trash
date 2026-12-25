@@ -1,0 +1,93 @@
+{
+ "paper cup": {
+  "class": "small",
+  "old": [
+   {
+    "name": "Cup detail, step 1",
+    "module": "/experiments/cup-detail/model.js",
+    "arg": {
+     "rung": 1
+    }
+   },
+   {
+    "name": "Cup detail, step 3",
+    "module": "/experiments/cup-detail/model.js",
+    "arg": {
+     "rung": 3
+    }
+   }
+  ]
+ },
+ "milk carton": {
+  "class": "small",
+  "old": [
+   {
+    "name": "Built to spec",
+    "probe": "milk-carton",
+    "variant": "half gallon",
+    "state": "sealed"
+   }
+  ]
+ },
+ "stovetop kettle": {
+  "class": "medium",
+  "old": [
+   {
+    "name": "Scout",
+    "module": "/experiments/scout/stovetop-kettle/model.js"
+   }
+  ]
+ },
+ "remote control": {
+  "class": "small",
+  "old": []
+ },
+ "teddy bear": {
+  "class": "medium",
+  "old": [
+   {
+    "name": "Scout",
+    "module": "/experiments/scout/teddy-bear/model.js"
+   },
+   {
+    "name": "Baseline",
+    "module": "/experiments/baseline/teddy-bear/model.js"
+   }
+  ]
+ },
+ "bicycle": {
+  "class": "large",
+  "old": [
+   {
+    "name": "Scout",
+    "module": "/experiments/scout/bicycle/model.js"
+   },
+   {
+    "name": "Baseline",
+    "module": "/experiments/baseline/bicycle/model.js"
+   }
+  ]
+ },
+ "toaster": {
+  "class": "small",
+  "old": [
+   {
+    "name": "Scout",
+    "module": "/experiments/scout/toaster/model.js"
+   },
+   {
+    "name": "Scout, take 2",
+    "module": "/experiments/scout/toaster-take-2/model.js"
+   }
+  ]
+ },
+ "boombox": {
+  "class": "medium",
+  "old": [
+   {
+    "name": "Scout",
+    "module": "/experiments/scout/boombox/model.js"
+   }
+  ]
+ }
+}

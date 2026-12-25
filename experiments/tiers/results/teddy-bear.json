@@ -1,0 +1,396 @@
+{
+ "object": "teddy bear",
+ "folder": "teddy-bear",
+ "made": {
+  "old: Scout": {
+   "triangles": 1270,
+   "vertices": 3810,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    458,
+    523,
+    376
+   ],
+   "parts": [
+    [
+     "teddy-bear",
+     1270
+    ]
+   ]
+  },
+  "old: Baseline": {
+   "triangles": 481,
+   "vertices": 452,
+   "meshes": 16,
+   "draws": 16,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    456,
+    524,
+    376
+   ],
+   "parts": [
+    [
+     "body",
+     76
+    ],
+    [
+     "tail",
+     14
+    ],
+    [
+     "left leg",
+     48
+    ],
+    [
+     "right leg",
+     48
+    ],
+    [
+     "left arm",
+     40
+    ],
+    [
+     "right arm",
+     40
+    ],
+    [
+     "head",
+     72
+    ],
+    [
+     "snout",
+     22
+    ],
+    [
+     "nose",
+     17
+    ],
+    [
+     "eye",
+     11
+    ],
+    [
+     "left ear",
+     17
+    ],
+    [
+     "right ear",
+     13
+    ],
+    [
+     "ear stuffing",
+     8
+    ],
+    [
+     "collar",
+     16
+    ],
+    [
+     "bow",
+     18
+    ],
+    [
+     "belly stuffing",
+     21
+    ]
+   ]
+  },
+  "far": {
+   "triangles": 25,
+   "vertices": 46,
+   "meshes": 7,
+   "draws": 7,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024",
+    "normalMap 1024x1024"
+   ],
+   "sizeMm": [
+    393,
+    578,
+    341
+   ],
+   "parts": [
+    [
+     "body",
+     4
+    ],
+    [
+     "head",
+     6
+    ],
+    [
+     "muzzle",
+     3
+    ],
+    [
+     "left ear",
+     2
+    ],
+    [
+     "right ear",
+     2
+    ],
+    [
+     "left leg",
+     4
+    ],
+    [
+     "right leg",
+     4
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "lowest": {
+   "triangles": 146,
+   "vertices": 139,
+   "meshes": 9,
+   "draws": 9,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024",
+    "normalMap 1024x1024"
+   ],
+   "sizeMm": [
+    442,
+    535,
+    360
+   ],
+   "parts": [
+    [
+     "body",
+     24
+    ],
+    [
+     "head",
+     26
+    ],
+    [
+     "muzzle",
+     18
+    ],
+    [
+     "left ear",
+     10
+    ],
+    [
+     "right ear",
+     12
+    ],
+    [
+     "left arm",
+     12
+    ],
+    [
+     "right arm",
+     12
+    ],
+    [
+     "left leg",
+     16
+    ],
+    [
+     "right leg",
+     16
+    ]
+   ],
+   "unseen": {
+    "total": 3,
+    "by": {
+     "muzzle": 1,
+     "left ear": 1,
+     "right ear": 1
+    }
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "one up": {
+   "triangles": 254,
+   "vertices": 241,
+   "meshes": 11,
+   "draws": 11,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024",
+    "normalMap 1024x1024"
+   ],
+   "sizeMm": [
+    437,
+    535,
+    367
+   ],
+   "parts": [
+    [
+     "body",
+     38
+    ],
+    [
+     "head",
+     38
+    ],
+    [
+     "muzzle",
+     18
+    ],
+    [
+     "left ear",
+     16
+    ],
+    [
+     "right ear",
+     16
+    ],
+    [
+     "left arm",
+     22
+    ],
+    [
+     "right arm",
+     22
+    ],
+    [
+     "left leg",
+     28
+    ],
+    [
+     "right leg",
+     28
+    ],
+    [
+     "nose",
+     14
+    ],
+    [
+     "bow",
+     14
+    ]
+   ],
+   "unseen": {
+    "total": 2,
+    "by": {
+     "muzzle": 1,
+     "left ear": 1
+    }
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "two up": {
+   "triangles": 415,
+   "vertices": 405,
+   "meshes": 15,
+   "draws": 15,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024",
+    "normalMap 1024x1024"
+   ],
+   "sizeMm": [
+    432,
+    531,
+    387
+   ],
+   "parts": [
+    [
+     "body",
+     54
+    ],
+    [
+     "head",
+     50
+    ],
+    [
+     "muzzle",
+     22
+    ],
+    [
+     "left ear",
+     22
+    ],
+    [
+     "right ear",
+     21
+    ],
+    [
+     "left arm",
+     32
+    ],
+    [
+     "right arm",
+     32
+    ],
+    [
+     "left leg",
+     40
+    ],
+    [
+     "right leg",
+     40
+    ],
+    [
+     "nose",
+     16
+    ],
+    [
+     "eye",
+     14
+    ],
+    [
+     "tail",
+     14
+    ],
+    [
+     "bow",
+     24
+    ],
+    [
+     "ribbon band",
+     20
+    ],
+    [
+     "stuffing",
+     14
+    ]
+   ],
+   "unseen": {
+    "total": 9,
+    "by": {
+     "body": 2,
+     "head": 1,
+     "muzzle": 1,
+     "left ear": 1,
+     "right ear": 1,
+     "eye": 2,
+     "tail": 1
+    }
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  }
+ },
+ "errors": []
+}

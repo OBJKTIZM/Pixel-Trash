@@ -1,0 +1,171 @@
+{
+ "object": "remote control",
+ "folder": "remote-control",
+ "made": {
+  "far": {
+   "triangles": 12,
+   "vertices": 24,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 512x512"
+   ],
+   "sizeMm": [
+    52,
+    24,
+    198
+   ],
+   "parts": [
+    [
+     "Long slab",
+     12
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "lowest": {
+   "triangles": 28,
+   "vertices": 40,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 512x512"
+   ],
+   "sizeMm": [
+    52,
+    24,
+    198
+   ],
+   "parts": [
+    [
+     "Long slab",
+     28
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "one up": {
+   "triangles": 128,
+   "vertices": 172,
+   "meshes": 5,
+   "draws": 5,
+   "materials": 1,
+   "textures": [
+    "map 512x512"
+   ],
+   "sizeMm": [
+    54,
+    24,
+    199
+   ],
+   "parts": [
+    [
+     "Long slab",
+     48
+    ],
+    [
+     "Direction ring",
+     34
+    ],
+    [
+     "Power button",
+     16
+    ],
+    [
+     "Volume and channel",
+     20
+    ],
+    [
+     "Number block",
+     10
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "two up": {
+   "triangles": 514,
+   "vertices": 800,
+   "meshes": 9,
+   "draws": 9,
+   "materials": 1,
+   "textures": [
+    "map 512x512"
+   ],
+   "sizeMm": [
+    54,
+    24,
+    201
+   ],
+   "parts": [
+    [
+     "Long slab",
+     120
+    ],
+    [
+     "Direction ring",
+     74
+    ],
+    [
+     "Power button",
+     22
+    ],
+    [
+     "Small keys",
+     60
+    ],
+    [
+     "Volume and channel",
+     28
+    ],
+    [
+     "Number block",
+     110
+    ],
+    [
+     "Colour keys",
+     40
+    ],
+    [
+     "Play keys",
+     50
+    ],
+    [
+     "Signal window",
+     10
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  }
+ },
+ "errors": []
+}

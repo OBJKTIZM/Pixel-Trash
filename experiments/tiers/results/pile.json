@@ -1,0 +1,42 @@
+{
+ "count": 400,
+ "heaps": {
+  "far": {
+   "things": 400,
+   "triangles": 7476,
+   "meshes": 1172,
+   "each": {
+    "paper-cup": 20,
+    "milk-carton": 16,
+    "remote-control": 12,
+    "stovetop-kettle": 30,
+    "toaster": 16,
+    "teddy-bear": 25,
+    "boombox": 14,
+    "bicycle": 7
+   },
+   "drawCalls": 2344,
+   "frameMs": 1.7,
+   "usedLowestFor": []
+  },
+  "lowest": {
+   "things": 400,
+   "triangles": 26928,
+   "meshes": 1424,
+   "each": {
+    "paper-cup": 76,
+    "milk-carton": 18,
+    "remote-control": 28,
+    "stovetop-kettle": 109,
+    "toaster": 62,
+    "teddy-bear": 146,
+    "boombox": 46,
+    "bicycle": 186
+   },
+   "drawCalls": 2848,
+   "frameMs": 2,
+   "usedLowestFor": []
+  }
+ },
+ "errors": []
+}

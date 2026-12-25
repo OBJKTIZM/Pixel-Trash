@@ -1,0 +1,381 @@
+{
+ "object": "bicycle",
+ "folder": "bicycle",
+ "made": {
+  "old: Scout": {
+   "triangles": 2502,
+   "vertices": 7506,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    624,
+    1048,
+    1812
+   ],
+   "parts": [
+    [
+     "bicycle-body",
+     1478
+    ],
+    [
+     "bicycle-metal",
+     1024
+    ]
+   ]
+  },
+  "old: Baseline": {
+   "triangles": 826,
+   "vertices": 1165,
+   "meshes": 16,
+   "draws": 16,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    626,
+    1046,
+    1811
+   ],
+   "parts": [
+    [
+     "frame",
+     33
+    ],
+    [
+     "saddle",
+     56
+    ],
+    [
+     "saddle clamp",
+     4
+    ],
+    [
+     "cranks",
+     30
+    ],
+    [
+     "pedal",
+     10
+    ],
+    [
+     "chain",
+     12
+    ],
+    [
+     "rear wheel",
+     228
+    ],
+    [
+     "front wheel",
+     232
+    ],
+    [
+     "fork",
+     24
+    ],
+    [
+     "handlebars",
+     58
+    ],
+    [
+     "brake cable",
+     4
+    ],
+    [
+     "basket",
+     78
+    ],
+    [
+     "rack",
+     28
+    ],
+    [
+     "reflector",
+     4
+    ],
+    [
+     "mudguard",
+     17
+    ],
+    [
+     "kickstand",
+     8
+    ]
+   ]
+  },
+  "far": {
+   "triangles": 7,
+   "vertices": 17,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    604,
+    1091,
+    1819
+   ],
+   "parts": [
+    [
+     "bicycle",
+     7
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "lowest": {
+   "triangles": 186,
+   "vertices": 280,
+   "meshes": 10,
+   "draws": 10,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    601,
+    1055,
+    1807
+   ],
+   "parts": [
+    [
+     "rear wheel",
+     56
+    ],
+    [
+     "front wheel",
+     56
+    ],
+    [
+     "frame",
+     12
+    ],
+    [
+     "rear stays",
+     2
+    ],
+    [
+     "fork",
+     16
+    ],
+    [
+     "handlebars",
+     14
+    ],
+    [
+     "saddle",
+     20
+    ],
+    [
+     "chainring and chain",
+     2
+    ],
+    [
+     "cranks and pedals",
+     4
+    ],
+    [
+     "kickstand",
+     4
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "one up": {
+   "triangles": 274,
+   "vertices": 440,
+   "meshes": 14,
+   "draws": 14,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    622,
+    1055,
+    1821
+   ],
+   "parts": [
+    [
+     "rear wheel",
+     56
+    ],
+    [
+     "front wheel",
+     56
+    ],
+    [
+     "frame",
+     17
+    ],
+    [
+     "rear stays",
+     2
+    ],
+    [
+     "fork",
+     16
+    ],
+    [
+     "handlebars",
+     22
+    ],
+    [
+     "saddle",
+     28
+    ],
+    [
+     "chainring and chain",
+     2
+    ],
+    [
+     "cranks",
+     12
+    ],
+    [
+     "pedals",
+     24
+    ],
+    [
+     "basket",
+     10
+    ],
+    [
+     "mudguard",
+     13
+    ],
+    [
+     "rack",
+     12
+    ],
+    [
+     "kickstand",
+     4
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "two up": {
+   "triangles": 581,
+   "vertices": 848,
+   "meshes": 17,
+   "draws": 17,
+   "materials": 2,
+   "textures": [
+    "map 1024x1024"
+   ],
+   "sizeMm": [
+    624,
+    1046,
+    1813
+   ],
+   "parts": [
+    [
+     "rear wheel",
+     148
+    ],
+    [
+     "front wheel",
+     148
+    ],
+    [
+     "frame",
+     33
+    ],
+    [
+     "fork",
+     28
+    ],
+    [
+     "handlebars",
+     32
+    ],
+    [
+     "saddle",
+     48
+    ],
+    [
+     "chainring and chain",
+     2
+    ],
+    [
+     "cranks",
+     12
+    ],
+    [
+     "pedals",
+     24
+    ],
+    [
+     "basket",
+     26
+    ],
+    [
+     "mudguard",
+     17
+    ],
+    [
+     "rack",
+     26
+    ],
+    [
+     "brake levers",
+     8
+    ],
+    [
+     "brake cable",
+     4
+    ],
+    [
+     "bell",
+     13
+    ],
+    [
+     "reflector",
+     8
+    ],
+    [
+     "kickstand",
+     4
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  }
+ },
+ "errors": []
+}

@@ -1,0 +1,589 @@
+{
+ "object": "milk carton",
+ "folder": "milk-carton",
+ "made": {
+  "old: Built to spec": {
+   "triangles": 20,
+   "vertices": 60,
+   "meshes": 10,
+   "draws": 10,
+   "materials": 1,
+   "textures": [
+    "map 512x512",
+    "normalMap 512x512"
+   ],
+   "sizeMm": [
+    95,
+    241,
+    95
+   ],
+   "parts": [
+    [
+     "front wall",
+     2
+    ],
+    [
+     "back wall",
+     2
+    ],
+    [
+     "left wall",
+     2
+    ],
+    [
+     "right wall",
+     2
+    ],
+    [
+     "bottom",
+     2
+    ],
+    [
+     "front roof",
+     2
+    ],
+    [
+     "back roof",
+     2
+    ],
+    [
+     "left gable",
+     1
+    ],
+    [
+     "right gable",
+     1
+    ],
+    [
+     "fin",
+     4
+    ]
+   ]
+  },
+  "far": {
+   "triangles": 16,
+   "vertices": 34,
+   "meshes": 4,
+   "draws": 4,
+   "materials": 2,
+   "textures": [
+    "map 512x512",
+    "normalMap 512x512",
+    "roughnessMap 512x512"
+   ],
+   "sizeMm": [
+    95,
+    241,
+    95
+   ],
+   "parts": [
+    [
+     "walls",
+     8
+    ],
+    [
+     "roof",
+     4
+    ],
+    [
+     "gable ends",
+     2
+    ],
+    [
+     "bottom",
+     2
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "lowest": {
+   "triangles": 18,
+   "vertices": 38,
+   "meshes": 5,
+   "draws": 5,
+   "materials": 2,
+   "textures": [
+    "map 512x512",
+    "normalMap 512x512",
+    "roughnessMap 512x512"
+   ],
+   "sizeMm": [
+    95,
+    241,
+    95
+   ],
+   "parts": [
+    [
+     "walls",
+     8
+    ],
+    [
+     "roof",
+     4
+    ],
+    [
+     "gable ends",
+     2
+    ],
+    [
+     "fin",
+     2
+    ],
+    [
+     "bottom",
+     2
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "one up": {
+   "triangles": 26,
+   "vertices": 54,
+   "meshes": 5,
+   "draws": 5,
+   "materials": 2,
+   "textures": [
+    "map 512x512",
+    "normalMap 512x512",
+    "roughnessMap 512x512"
+   ],
+   "sizeMm": [
+    95,
+    241,
+    95
+   ],
+   "parts": [
+    [
+     "walls",
+     8
+    ],
+    [
+     "roof",
+     4
+    ],
+    [
+     "gable ends",
+     2
+    ],
+    [
+     "fin",
+     10
+    ],
+    [
+     "bottom",
+     2
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "two up": {
+   "triangles": 26,
+   "vertices": 54,
+   "meshes": 5,
+   "draws": 5,
+   "materials": 2,
+   "textures": [
+    "map 512x512",
+    "normalMap 512x512",
+    "roughnessMap 512x512"
+   ],
+   "sizeMm": [
+    95,
+    241,
+    95
+   ],
+   "parts": [
+    [
+     "walls",
+     8
+    ],
+    [
+     "roof",
+     4
+    ],
+    [
+     "gable ends",
+     2
+    ],
+    [
+     "fin",
+     10
+    ],
+    [
+     "bottom",
+     2
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  }
+ },
+ "damage": {
+  "paint": {
+   "triangles": 18,
+   "added": 0,
+   "draws": 8,
+   "drawsAdded": 3,
+   "newTextures": [
+    "map 512x512",
+    "roughnessMap 512x512"
+   ],
+   "newTexturePixels": 524288,
+   "usesSheet": false,
+   "parts": [
+    [
+     "walls",
+     4
+    ],
+    [
+     "roof",
+     2
+    ],
+    [
+     "gable ends",
+     1
+    ],
+    [
+     "walls, untouched",
+     4
+    ],
+    [
+     "roof, untouched",
+     2
+    ],
+    [
+     "gable ends, untouched",
+     1
+    ],
+    [
+     "fin",
+     2
+    ],
+    [
+     "bottom",
+     2
+    ]
+   ]
+  },
+  "bent": {
+   "triangles": 18,
+   "added": 0,
+   "draws": 8,
+   "drawsAdded": 3,
+   "newTextures": [
+    "map 512x512",
+    "roughnessMap 512x512"
+   ],
+   "newTexturePixels": 524288,
+   "usesSheet": false,
+   "parts": [
+    [
+     "walls",
+     4
+    ],
+    [
+     "roof",
+     2
+    ],
+    [
+     "gable ends",
+     1
+    ],
+    [
+     "walls, untouched",
+     4
+    ],
+    [
+     "roof, untouched",
+     2
+    ],
+    [
+     "gable ends, untouched",
+     1
+    ],
+    [
+     "fin",
+     2
+    ],
+    [
+     "bottom",
+     2
+    ]
+   ]
+  },
+  "cut": {
+   "triangles": 29,
+   "added": 11,
+   "draws": 9,
+   "drawsAdded": 4,
+   "newTextures": [
+    "map 512x512",
+    "roughnessMap 512x512"
+   ],
+   "newTexturePixels": 524288,
+   "usesSheet": false,
+   "parts": [
+    [
+     "walls",
+     8
+    ],
+    [
+     "roof",
+     3
+    ],
+    [
+     "gable ends",
+     1
+    ],
+    [
+     "walls, untouched",
+     4
+    ],
+    [
+     "back roof, untouched",
+     2
+    ],
+    [
+     "gable ends, untouched",
+     1
+    ],
+    [
+     "fin",
+     3
+    ],
+    [
+     "bottom",
+     2
+    ],
+    [
+     "inside",
+     5
+    ]
+   ]
+  },
+  "open": {
+   "triangles": 28,
+   "added": 10,
+   "draws": 10,
+   "drawsAdded": 5,
+   "newTextures": [
+    "map 512x512",
+    "roughnessMap 512x512"
+   ],
+   "newTexturePixels": 524288,
+   "usesSheet": false,
+   "parts": [
+    [
+     "walls",
+     8
+    ],
+    [
+     "roof",
+     2
+    ],
+    [
+     "gable ends",
+     1
+    ],
+    [
+     "walls, untouched",
+     4
+    ],
+    [
+     "roof, untouched",
+     2
+    ],
+    [
+     "gable ends, untouched",
+     1
+    ],
+    [
+     "fin",
+     2
+    ],
+    [
+     "bottom",
+     2
+    ],
+    [
+     "flap",
+     4
+    ],
+    [
+     "inside",
+     2
+    ]
+   ]
+  }
+ },
+ "shared": {
+  "paint": {
+   "triangles": 26,
+   "added": 8,
+   "draws": 6,
+   "drawsAdded": 1,
+   "newTextures": [],
+   "newTexturePixels": 0,
+   "usesSheet": true,
+   "parts": [
+    [
+     "walls",
+     8
+    ],
+    [
+     "roof",
+     4
+    ],
+    [
+     "gable ends",
+     2
+    ],
+    [
+     "fin",
+     2
+    ],
+    [
+     "bottom",
+     2
+    ],
+    [
+     "damage, over",
+     8
+    ]
+   ]
+  },
+  "bent": {
+   "triangles": 22,
+   "added": 4,
+   "draws": 6,
+   "drawsAdded": 1,
+   "newTextures": [],
+   "newTexturePixels": 0,
+   "usesSheet": true,
+   "parts": [
+    [
+     "walls",
+     8
+    ],
+    [
+     "roof",
+     4
+    ],
+    [
+     "gable ends",
+     2
+    ],
+    [
+     "fin",
+     2
+    ],
+    [
+     "bottom",
+     2
+    ],
+    [
+     "damage",
+     4
+    ]
+   ]
+  },
+  "cut": {
+   "triangles": 32,
+   "added": 14,
+   "draws": 6,
+   "drawsAdded": 1,
+   "newTextures": [],
+   "newTexturePixels": 0,
+   "usesSheet": true,
+   "parts": [
+    [
+     "walls",
+     10
+    ],
+    [
+     "roof",
+     4
+    ],
+    [
+     "gable ends",
+     7
+    ],
+    [
+     "fin",
+     3
+    ],
+    [
+     "bottom",
+     2
+    ],
+    [
+     "damage",
+     6
+    ]
+   ]
+  },
+  "open": {
+   "triangles": 32,
+   "added": 14,
+   "draws": 6,
+   "drawsAdded": 1,
+   "newTextures": [],
+   "newTexturePixels": 0,
+   "usesSheet": true,
+   "parts": [
+    [
+     "walls",
+     14
+    ],
+    [
+     "roof",
+     4
+    ],
+    [
+     "gable ends",
+     2
+    ],
+    [
+     "fin",
+     2
+    ],
+    [
+     "bottom",
+     2
+    ],
+    [
+     "damage",
+     8
+    ]
+   ]
+  }
+ },
+ "errors": []
+}

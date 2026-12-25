@@ -1,0 +1,501 @@
+{
+ "object": "toaster",
+ "folder": "toaster",
+ "made": {
+  "old: Scout": {
+   "triangles": 282,
+   "vertices": 363,
+   "meshes": 1,
+   "draws": 1,
+   "materials": 1,
+   "textures": [
+    "map 512x512"
+   ],
+   "sizeMm": [
+    320,
+    215,
+    317
+   ],
+   "parts": [
+    [
+     "toaster",
+     282
+    ]
+   ]
+  },
+  "old: Scout, take 2": {
+   "triangles": 268,
+   "vertices": 804,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 2,
+   "textures": [
+    "map 512x512"
+   ],
+   "sizeMm": [
+    313,
+    194,
+    396
+   ],
+   "parts": [
+    [
+     "body",
+     44
+    ],
+    [
+     "fittings",
+     224
+    ]
+   ]
+  },
+  "far": {
+   "triangles": 16,
+   "vertices": 36,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 1,
+   "textures": [
+    "map 512x512",
+    "metalnessMap 512x512"
+   ],
+   "sizeMm": [
+    314,
+    190,
+    152
+   ],
+   "parts": [
+    [
+     "body",
+     12
+    ],
+    [
+     "lever",
+     4
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "lowest": {
+   "triangles": 62,
+   "vertices": 74,
+   "meshes": 3,
+   "draws": 3,
+   "materials": 1,
+   "textures": [
+    "map 512x512",
+    "metalnessMap 512x512"
+   ],
+   "sizeMm": [
+    318,
+    190,
+    160
+   ],
+   "parts": [
+    [
+     "body",
+     50
+    ],
+    [
+     "top plate",
+     2
+    ],
+    [
+     "lever",
+     10
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "one up": {
+   "triangles": 136,
+   "vertices": 178,
+   "meshes": 6,
+   "draws": 6,
+   "materials": 1,
+   "textures": [
+    "map 512x512",
+    "metalnessMap 512x512"
+   ],
+   "sizeMm": [
+    318,
+    232,
+    160
+   ],
+   "parts": [
+    [
+     "body",
+     50
+    ],
+    [
+     "top plate",
+     14
+    ],
+    [
+     "slots",
+     12
+    ],
+    [
+     "lever",
+     20
+    ],
+    [
+     "dial",
+     22
+    ],
+    [
+     "toast",
+     18
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "two up": {
+   "triangles": 301,
+   "vertices": 326,
+   "meshes": 7,
+   "draws": 7,
+   "materials": 1,
+   "textures": [
+    "map 512x512",
+    "metalnessMap 512x512"
+   ],
+   "sizeMm": [
+    319,
+    233,
+    224
+   ],
+   "parts": [
+    [
+     "body",
+     138
+    ],
+    [
+     "top plate",
+     14
+    ],
+    [
+     "slots",
+     20
+    ],
+    [
+     "lever",
+     32
+    ],
+    [
+     "dial",
+     34
+    ],
+    [
+     "toast",
+     38
+    ],
+    [
+     "cord",
+     25
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  }
+ },
+ "damage": {
+  "paint": {
+   "triangles": 62,
+   "added": 0,
+   "draws": 3,
+   "drawsAdded": 0,
+   "newTextures": [
+    "map 512x512",
+    "metalnessMap 512x512"
+   ],
+   "newTexturePixels": 524288,
+   "usesSheet": false,
+   "parts": [
+    [
+     "body",
+     50
+    ],
+    [
+     "top plate",
+     2
+    ],
+    [
+     "lever",
+     10
+    ]
+   ]
+  },
+  "bent": {
+   "triangles": 62,
+   "added": 0,
+   "draws": 3,
+   "drawsAdded": 0,
+   "newTextures": [
+    "map 512x512"
+   ],
+   "newTexturePixels": 262144,
+   "usesSheet": false,
+   "parts": [
+    [
+     "body",
+     50
+    ],
+    [
+     "top plate",
+     2
+    ],
+    [
+     "lever",
+     10
+    ]
+   ]
+  },
+  "missing": {
+   "triangles": 52,
+   "added": -10,
+   "draws": 2,
+   "drawsAdded": -1,
+   "newTextures": [
+    "map 512x512",
+    "metalnessMap 512x512"
+   ],
+   "newTexturePixels": 524288,
+   "usesSheet": false,
+   "parts": [
+    [
+     "body",
+     50
+    ],
+    [
+     "top plate",
+     2
+    ]
+   ]
+  },
+  "cut": {
+   "triangles": 66,
+   "added": 4,
+   "draws": 4,
+   "drawsAdded": 1,
+   "newTextures": [
+    "map 512x512",
+    "metalnessMap 512x512"
+   ],
+   "newTexturePixels": 524288,
+   "usesSheet": false,
+   "parts": [
+    [
+     "body",
+     50
+    ],
+    [
+     "top plate",
+     2
+    ],
+    [
+     "lever",
+     10
+    ],
+    [
+     "inside",
+     4
+    ]
+   ]
+  },
+  "open": {
+   "triangles": 76,
+   "added": 14,
+   "draws": 5,
+   "drawsAdded": 2,
+   "newTextures": [
+    "map 512x512",
+    "metalnessMap 512x512"
+   ],
+   "newTexturePixels": 524288,
+   "usesSheet": false,
+   "parts": [
+    [
+     "body",
+     50
+    ],
+    [
+     "top plate",
+     2
+    ],
+    [
+     "lever",
+     10
+    ],
+    [
+     "inside",
+     4
+    ],
+    [
+     "flap",
+     10
+    ]
+   ]
+  }
+ },
+ "shared": {
+  "paint": {
+   "triangles": 70,
+   "added": 8,
+   "draws": 4,
+   "drawsAdded": 1,
+   "newTextures": [],
+   "newTexturePixels": 0,
+   "usesSheet": true,
+   "parts": [
+    [
+     "body",
+     50
+    ],
+    [
+     "top plate",
+     2
+    ],
+    [
+     "lever",
+     10
+    ],
+    [
+     "damage: scorch",
+     8
+    ]
+   ]
+  },
+  "bent": {
+   "triangles": 62,
+   "added": 0,
+   "draws": 3,
+   "drawsAdded": 0,
+   "newTextures": [],
+   "newTexturePixels": 0,
+   "usesSheet": false,
+   "parts": [
+    [
+     "body",
+     50
+    ],
+    [
+     "top plate",
+     2
+    ],
+    [
+     "lever",
+     10
+    ]
+   ]
+  },
+  "missing": {
+   "triangles": 58,
+   "added": -4,
+   "draws": 4,
+   "drawsAdded": 1,
+   "newTextures": [],
+   "newTexturePixels": 0,
+   "usesSheet": true,
+   "parts": [
+    [
+     "body",
+     50
+    ],
+    [
+     "top plate",
+     2
+    ],
+    [
+     "damage: snapped",
+     2
+    ],
+    [
+     "damage: scratch",
+     4
+    ]
+   ]
+  },
+  "cut": {
+   "triangles": 96,
+   "added": 34,
+   "draws": 4,
+   "drawsAdded": 1,
+   "newTextures": [],
+   "newTexturePixels": 0,
+   "usesSheet": true,
+   "parts": [
+    [
+     "body",
+     44
+    ],
+    [
+     "top plate",
+     3
+    ],
+    [
+     "lever",
+     10
+    ],
+    [
+     "damage: torn metal",
+     39
+    ]
+   ]
+  },
+  "open": {
+   "triangles": 100,
+   "added": 38,
+   "draws": 4,
+   "drawsAdded": 1,
+   "newTextures": [],
+   "newTexturePixels": 0,
+   "usesSheet": true,
+   "parts": [
+    [
+     "body",
+     65
+    ],
+    [
+     "top plate",
+     2
+    ],
+    [
+     "lever",
+     10
+    ],
+    [
+     "damage: bare metal",
+     23
+    ]
+   ]
+  }
+ },
+ "errors": []
+}

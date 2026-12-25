@@ -1,0 +1,217 @@
+{
+ "object": "paper cup",
+ "folder": "paper-cup",
+ "made": {
+  "old: Cup detail, step 1": {
+   "triangles": 76,
+   "vertices": 86,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 1,
+   "textures": [
+    "map 512x512",
+    "normalMap 512x512",
+    "roughnessMap 512x512"
+   ],
+   "sizeMm": [
+    87,
+    126,
+    92
+   ],
+   "parts": [
+    [
+     "cup",
+     28
+    ],
+    [
+     "lid",
+     48
+    ]
+   ]
+  },
+  "old: Cup detail, step 3": {
+   "triangles": 212,
+   "vertices": 232,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 1,
+   "textures": [
+    "map 512x512",
+    "normalMap 512x512",
+    "roughnessMap 512x512"
+   ],
+   "sizeMm": [
+    92,
+    126,
+    92
+   ],
+   "parts": [
+    [
+     "cup",
+     82
+    ],
+    [
+     "lid",
+     130
+    ]
+   ]
+  },
+  "far": {
+   "triangles": 20,
+   "vertices": 28,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 1,
+   "textures": [
+    "map 512x512",
+    "normalMap 512x512",
+    "roughnessMap 512x512"
+   ],
+   "sizeMm": [
+    102,
+    122,
+    102
+   ],
+   "parts": [
+    [
+     "cup body",
+     10
+    ],
+    [
+     "lid",
+     10
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "lowest": {
+   "triangles": 76,
+   "vertices": 86,
+   "meshes": 2,
+   "draws": 2,
+   "materials": 1,
+   "textures": [
+    "map 512x512",
+    "normalMap 512x512",
+    "roughnessMap 512x512"
+   ],
+   "sizeMm": [
+    89,
+    126,
+    94
+   ],
+   "parts": [
+    [
+     "cup body",
+     28
+    ],
+    [
+     "lid",
+     48
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "one up": {
+   "triangles": 140,
+   "vertices": 154,
+   "meshes": 3,
+   "draws": 3,
+   "materials": 1,
+   "textures": [
+    "map 512x512",
+    "normalMap 512x512",
+    "roughnessMap 512x512"
+   ],
+   "sizeMm": [
+    93,
+    126,
+    93
+   ],
+   "parts": [
+    [
+     "cup body",
+     34
+    ],
+    [
+     "lid",
+     58
+    ],
+    [
+     "lid step",
+     48
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  },
+  "two up": {
+   "triangles": 284,
+   "vertices": 304,
+   "meshes": 5,
+   "draws": 5,
+   "materials": 1,
+   "textures": [
+    "map 512x512",
+    "normalMap 512x512",
+    "roughnessMap 512x512"
+   ],
+   "sizeMm": [
+    93,
+    126,
+    93
+   ],
+   "parts": [
+    [
+     "cup body",
+     78
+    ],
+    [
+     "sleeve edge",
+     32
+    ],
+    [
+     "lid",
+     78
+    ],
+    [
+     "lid step",
+     64
+    ],
+    [
+     "lid dip",
+     32
+    ]
+   ],
+   "unseen": {
+    "total": 0,
+    "by": {}
+   },
+   "spareFlat": {
+    "total": 0,
+    "by": {}
+   }
+  }
+ },
+ "errors": []
+}
