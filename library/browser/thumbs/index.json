@@ -1086,9 +1086,19 @@
       "from": "22b67356a30d",
       "small": true
     },
+    "vhs_tape_scout": {
+      "file": "vhs-tape-scout.webp",
+      "from": "f19224ebf1e0",
+      "small": true
+    },
     "compact_disc": {
       "file": "compact-disc_copy-1.webp",
       "from": "5417212d9d69",
+      "small": true
+    },
+    "compact_disc_scout": {
+      "file": "compact-disc-scout.webp",
+      "from": "2359d8bc461e",
       "small": true
     },
     "frying_pan": {
@@ -3039,6 +3049,236 @@
     "coffee_filter_scout": {
       "file": "coffee-filter-scout.webp",
       "from": "8bd6689ee6c1",
+      "small": true
+    },
+    "cordless_phone_scout": {
+      "file": "cordless-phone-scout.webp",
+      "from": "c0840ca72185",
+      "small": true
+    },
+    "answering_machine_scout": {
+      "file": "answering-machine-scout.webp",
+      "from": "d982b814e885",
+      "small": true
+    },
+    "pager_scout": {
+      "file": "pager-scout.webp",
+      "from": "ab90ceb1f346",
+      "small": true
+    },
+    "two_way_radio_scout": {
+      "file": "two-way-radio-scout.webp",
+      "from": "f9263b6e9f4e",
+      "small": true
+    },
+    "flip_phone_scout": {
+      "file": "flip-phone-scout.webp",
+      "from": "8cab4505efdd",
+      "small": true
+    },
+    "cb_radio_scout": {
+      "file": "cb-radio-scout.webp",
+      "from": "a63a601ad51a",
+      "small": true
+    },
+    "car_phone_scout": {
+      "file": "car-phone-scout.webp",
+      "from": "08a5de4f36ad",
+      "small": true
+    },
+    "smartphone_scout": {
+      "file": "smartphone-scout.webp",
+      "from": "a2f72acc1dfd",
+      "small": true
+    },
+    "push_button_phone_scout": {
+      "file": "push-button-phone-scout.webp",
+      "from": "2df513982041",
+      "small": true
+    },
+    "modem_scout": {
+      "file": "modem-scout.webp",
+      "from": "f5813374e283",
+      "small": true
+    },
+    "payphone_scout": {
+      "file": "payphone-scout.webp",
+      "from": "8f5abf58339f",
+      "small": true
+    },
+    "telephone_terminal_box_scout": {
+      "file": "telephone-terminal-box-scout.webp",
+      "from": "ddd3a2a071b5",
+      "small": true
+    },
+    "fax_machine_scout": {
+      "file": "fax-machine-scout.webp",
+      "from": "91d33311694d",
+      "small": true
+    },
+    "laptop_scout": {
+      "file": "laptop-scout.webp",
+      "from": "96bb48c7687e",
+      "small": true
+    },
+    "scanner_scout": {
+      "file": "scanner-scout.webp",
+      "from": "a4f579d40346",
+      "small": true
+    },
+    "paper_shredder_scout": {
+      "file": "paper-shredder-scout.webp",
+      "from": "56245632a09f",
+      "small": true
+    },
+    "computer_mouse_scout": {
+      "file": "computer-mouse-scout.webp",
+      "from": "0ddc7d4f8e14",
+      "small": true
+    },
+    "inkjet_printer_scout": {
+      "file": "inkjet-printer-scout.webp",
+      "from": "317a00ab602f",
+      "small": true
+    },
+    "typewriter_scout": {
+      "file": "typewriter-scout.webp",
+      "from": "58343c20a2e2",
+      "small": true
+    },
+    "server_rack_scout": {
+      "file": "server-rack-scout.webp",
+      "from": "758de1166e21",
+      "small": true
+    },
+    "photocopier_scout": {
+      "file": "photocopier-scout.webp",
+      "from": "f43e62d45a9f",
+      "small": true
+    },
+    "cash_register_scout": {
+      "file": "cash-register-scout.webp",
+      "from": "068727193eda",
+      "small": true
+    },
+    "laser_printer_scout": {
+      "file": "laser-printer-scout.webp",
+      "from": "abef45ac6107",
+      "small": true
+    },
+    "tablet_computer_scout": {
+      "file": "tablet-computer-scout.webp",
+      "from": "80f582608259",
+      "small": true
+    },
+    "computer_keyboard_scout": {
+      "file": "computer-keyboard-scout.webp",
+      "from": "b503e00e113e",
+      "small": true
+    },
+    "circuit_board_scout": {
+      "file": "circuit-board-scout.webp",
+      "from": "0b9e57057053",
+      "small": true
+    },
+    "hard_drive_scout": {
+      "file": "hard-drive-scout.webp",
+      "from": "0d5c1f34f136",
+      "small": true
+    },
+    "adding_machine_scout": {
+      "file": "adding-machine-scout.webp",
+      "from": "9e60d5ad2903",
+      "small": true
+    },
+    "toner_cartridge_scout": {
+      "file": "toner-cartridge-scout.webp",
+      "from": "8d860f14fe3a",
+      "small": true
+    },
+    "tabletop_radio_scout": {
+      "file": "tabletop-radio-scout.webp",
+      "from": "e68e2e4e34ad",
+      "small": true
+    },
+    "stereo_receiver_scout": {
+      "file": "stereo-receiver-scout.webp",
+      "from": "2b1ec091bce5",
+      "small": true
+    },
+    "vinyl_record_scout": {
+      "file": "vinyl-record-scout.webp",
+      "from": "ea65a1ea7f2f",
+      "small": true
+    },
+    "bookshelf_speaker_scout": {
+      "file": "bookshelf-speaker-scout.webp",
+      "from": "94e1fc9dcefa",
+      "small": true
+    },
+    "floor_speaker_scout": {
+      "file": "floor-speaker-scout.webp",
+      "from": "e234fae9723a",
+      "small": true
+    },
+    "record_player_scout": {
+      "file": "record-player-scout.webp",
+      "from": "264de2ce00a8",
+      "small": true
+    },
+    "vcr_scout": {
+      "file": "vcr-scout.webp",
+      "from": "4db6d78c12b1",
+      "small": true
+    },
+    "headphones_scout": {
+      "file": "headphones-scout.webp",
+      "from": "5ed7ea3c9105",
+      "small": true
+    },
+    "portable_cassette_player_scout": {
+      "file": "portable-cassette-player-scout.webp",
+      "from": "2e525dcc2629",
+      "small": true
+    },
+    "car_speaker_scout": {
+      "file": "car-speaker-scout.webp",
+      "from": "b2f2a52c1448",
+      "small": true
+    },
+    "cable_box_scout": {
+      "file": "cable-box-scout.webp",
+      "from": "e42e732d9b93",
+      "small": true
+    },
+    "dvd_player_scout": {
+      "file": "dvd-player-scout.webp",
+      "from": "f8a3be155af7",
+      "small": true
+    },
+    "clock_radio_scout": {
+      "file": "clock-radio-scout.webp",
+      "from": "9c25be6723b7",
+      "small": true
+    },
+    "cassette_tape_scout": {
+      "file": "cassette-tape-scout.webp",
+      "from": "9ba09d760679",
+      "small": true
+    },
+    "disc_case_scout": {
+      "file": "disc-case-scout.webp",
+      "from": "2d764a354fe3",
+      "small": true
+    },
+    "reel_to_reel_deck_scout": {
+      "file": "reel-to-reel-deck-scout.webp",
+      "from": "03b3886e1e1e",
+      "small": true
+    },
+    "emergency_radio_scout": {
+      "file": "emergency-radio-scout.webp",
+      "from": "9d1414bf4526",
       "small": true
     }
   }
