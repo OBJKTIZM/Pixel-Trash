@@ -3625,6 +3625,276 @@
       "file": "wheel-dolly-scout.webp",
       "from": "29b9cc40ed7d",
       "small": true
+    },
+    "power_drill_scout": {
+      "file": "power-drill-scout.webp",
+      "from": "3351b15991e2",
+      "small": true
+    },
+    "belt_sander_scout": {
+      "file": "belt-sander-scout.webp",
+      "from": "83602a345634",
+      "small": true
+    },
+    "shop_light_scout": {
+      "file": "shop-light-scout.webp",
+      "from": "9e09fed29222",
+      "small": true
+    },
+    "engine_stand_scout": {
+      "file": "engine-stand-scout.webp",
+      "from": "a377e295c37f",
+      "small": true
+    },
+    "circular_saw_scout": {
+      "file": "circular-saw-scout.webp",
+      "from": "993fd2a4fdf4",
+      "small": true
+    },
+    "drill_press_scout": {
+      "file": "drill-press-scout.webp",
+      "from": "1dc6f3fb4acd",
+      "small": true
+    },
+    "nail_gun_scout": {
+      "file": "nail-gun-scout.webp",
+      "from": "e5b9df24a7d8",
+      "small": true
+    },
+    "welder_scout": {
+      "file": "welder-scout.webp",
+      "from": "9f3f6949fbf1",
+      "small": true
+    },
+    "engine_hoist_scout": {
+      "file": "engine-hoist-scout.webp",
+      "from": "20dd9f9fda42",
+      "small": true
+    },
+    "bench_grinder_scout": {
+      "file": "bench-grinder-scout.webp",
+      "from": "e0aa42eccade",
+      "small": true
+    },
+    "air_compressor_scout": {
+      "file": "air-compressor-scout.webp",
+      "from": "9758ebe2aff2",
+      "small": true
+    },
+    "chainsaw_scout": {
+      "file": "chainsaw-scout.webp",
+      "from": "bb176627695a",
+      "small": true
+    },
+    "bench_vise_scout": {
+      "file": "bench-vise-scout.webp",
+      "from": "cab940290b9e",
+      "small": true
+    },
+    "angle_grinder_scout": {
+      "file": "angle-grinder-scout.webp",
+      "from": "a254431fd390",
+      "small": true
+    },
+    "table_saw_scout": {
+      "file": "table-saw-scout.webp",
+      "from": "2f00c476eabd",
+      "small": true
+    },
+    "jigsaw_scout": {
+      "file": "jigsaw-scout.webp",
+      "from": "866196c7fcc5",
+      "small": true
+    },
+    "buffer_scout": {
+      "file": "buffer-scout.webp",
+      "from": "4e2a86d4d138",
+      "small": true
+    },
+    "blow_gun_scout": {
+      "file": "blow-gun-scout.webp",
+      "from": "5ae518f71176",
+      "small": true
+    },
+    "air_ratchet_scout": {
+      "file": "air-ratchet-scout.webp",
+      "from": "509a5fccdf99",
+      "small": true
+    },
+    "brake_lathe_scout": {
+      "file": "brake-lathe-scout.webp",
+      "from": "2f680d5b4ca1",
+      "small": true
+    },
+    "alignment_machine_scout": {
+      "file": "alignment-machine-scout.webp",
+      "from": "066fdc0ca41d",
+      "small": true
+    },
+    "hydraulic_press_scout": {
+      "file": "hydraulic-press-scout.webp",
+      "from": "cefa89ff1e4c",
+      "small": true
+    },
+    "car_crusher_scout": {
+      "file": "car-crusher-scout.webp",
+      "from": "5fa0b288536c",
+      "small": true
+    },
+    "impact_wrench_scout": {
+      "file": "impact-wrench-scout.webp",
+      "from": "62762a104561",
+      "small": true
+    },
+    "oil_filter_crusher_scout": {
+      "file": "oil-filter-crusher-scout.webp",
+      "from": "227d61b08b28",
+      "small": true
+    },
+    "cutting_torch_scout": {
+      "file": "cutting-torch-scout.webp",
+      "from": "5c41f0eeceee",
+      "small": true
+    },
+    "refrigerant_machine_scout": {
+      "file": "refrigerant-machine-scout.webp",
+      "from": "e0a35a1279ba",
+      "small": true
+    },
+    "strut_compressor_scout": {
+      "file": "strut-compressor-scout.webp",
+      "from": "f128c81a78d7",
+      "small": true
+    },
+    "parts_washer_scout": {
+      "file": "parts-washer-scout.webp",
+      "from": "15c5fa808f1d",
+      "small": true
+    },
+    "tire_changer_scout": {
+      "file": "tire-changer-scout.webp",
+      "from": "a5817f060e98",
+      "small": true
+    },
+    "vehicle_lift_scout": {
+      "file": "vehicle-lift-scout.webp",
+      "from": "2b9cccb64735",
+      "small": true
+    },
+    "spray_gun_scout": {
+      "file": "spray-gun-scout.webp",
+      "from": "59ac91c845f7",
+      "small": true
+    },
+    "welding_blanket_scout": {
+      "file": "welding-blanket-scout.webp",
+      "from": "6388be55636d",
+      "small": true
+    },
+    "wheel_balancer_scout": {
+      "file": "wheel-balancer-scout.webp",
+      "from": "6381cf4b893e",
+      "small": true
+    },
+    "tomato_cage_scout": {
+      "file": "tomato-cage-scout.webp",
+      "from": "35e77899e5e5",
+      "small": true
+    },
+    "rake_scout": {
+      "file": "rake-scout.webp",
+      "from": "83f6f3cbf2e6",
+      "small": true
+    },
+    "soil_bag_scout": {
+      "file": "soil-bag-scout.webp",
+      "from": "c48f069a214a",
+      "small": true
+    },
+    "seed_packet_scout": {
+      "file": "seed-packet-scout.webp",
+      "from": "000af267dd91",
+      "small": true
+    },
+    "hoe_scout": {
+      "file": "hoe-scout.webp",
+      "from": "db20e50208f8",
+      "small": true
+    },
+    "flowerpot_scout": {
+      "file": "flowerpot-scout.webp",
+      "from": "4a390f05d7a8",
+      "small": true
+    },
+    "firewood_rack_scout": {
+      "file": "firewood-rack-scout.webp",
+      "from": "d403d9e12ae1",
+      "small": true
+    },
+    "hose_reel_scout": {
+      "file": "hose-reel-scout.webp",
+      "from": "08b6c337582b",
+      "small": true
+    },
+    "garden_gnome_scout": {
+      "file": "garden-gnome-scout.webp",
+      "from": "ca7f5366a531",
+      "small": true
+    },
+    "pitchfork_scout": {
+      "file": "pitchfork-scout.webp",
+      "from": "2c973feb0f89",
+      "small": true
+    },
+    "garden_hose_scout": {
+      "file": "garden-hose-scout.webp",
+      "from": "0fd44a37f509",
+      "small": true
+    },
+    "leaf_blower_scout": {
+      "file": "leaf-blower-scout.webp",
+      "from": "59c1242aaebc",
+      "small": true
+    },
+    "shovel_scout": {
+      "file": "shovel-scout.webp",
+      "from": "011855edf093",
+      "small": true
+    },
+    "reel_mower_scout": {
+      "file": "reel-mower-scout.webp",
+      "from": "f3c774ce9071",
+      "small": true
+    },
+    "planter_box_scout": {
+      "file": "planter-box-scout.webp",
+      "from": "320bb0953d58",
+      "small": true
+    },
+    "push_mower_scout": {
+      "file": "push-mower-scout.webp",
+      "from": "e1bbdffc6027",
+      "small": true
+    },
+    "riding_mower_scout": {
+      "file": "riding-mower-scout.webp",
+      "from": "4507acad98be",
+      "small": true
+    },
+    "hanging_planter_scout": {
+      "file": "hanging-planter-scout.webp",
+      "from": "e0a40c4c16c3",
+      "small": true
+    },
+    "string_trimmer_scout": {
+      "file": "string-trimmer-scout.webp",
+      "from": "16ec101e46a7",
+      "small": true
+    },
+    "sprinkler_scout": {
+      "file": "sprinkler-scout.webp",
+      "from": "b26c93771981",
+      "small": true
     }
   }
 }
