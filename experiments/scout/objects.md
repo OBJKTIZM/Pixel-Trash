@@ -1998,3 +1998,37 @@ Three came right first time: the rake, hose reel and pitchfork. The other sevent
 - **A vine winds round something.** Two loose stems beside the tomato cage read as sticks.
 - **Stripes on a board were a texture fault again,** on the planter box this time.
 - **Known limits:** the garden hose has only three or four sides so that its loops stay round. The cracks on the sprinkler's cap and the gnome's coat barely show from the judging distance.
+
+### Thirty-fourth batch: Garden decor (sixteen)
+
+12,065 triangles for the sixteen. The lineups are `models/lineup-garden-decor-large-hero.png` and `lineup-garden-decor-small-hero.png`; the small one also shows the garden gnome from the last batch. The sheet is `batches/garden-decor.json`. The plastic flamingo and garden gnome were already built.
+
+| Object | Triangles | Size (mm) |
+|---|---|---|
+| birdbath | 700 | 510 x 720 x 507 |
+| bird feeder | 413 | 287 x 327 x 283 |
+| wind chime | 636 | 414 x 95 x 321 |
+| pinwheel | 409 | 684 x 221 x 318 |
+| stone lion | 1131 | 678 x 640 x 475 |
+| fountain | 1176 | 864 x 1200 x 861 |
+| weathervane | 557 | 602 x 903 x 380 |
+| scrap metal sculpture | 854 | 581 x 954 x 413 |
+| bottle tree | 1095 | 916 x 1902 x 791 |
+| concrete goose | 674 | 464 x 638 x 264 |
+| fiberglass statue | 1274 | 1486 x 2200 x 924 |
+| gazing ball | 635 | 264 x 402 x 264 |
+| birdhouse | 314 | 220 x 300 x 225 |
+| house flag | 469 | 993 x 123 x 1141 |
+| lawn deer | 876 | 740 x 1000 x 391 |
+| tire planter | 852 | 723 x 256 x 705 |
+
+Only the bottle tree came right first time. The other fifteen went back, and the stone lion, wind chime and rooster went back more than once.
+
+- **Animals need one closed skin and a look from the side.** The deer first had no neck, and the lion had a flat human face.
+- **A muzzle needs three things said:** it projects, it is round, and the brow above it stays low. The lion's first muzzle was a box, and then his brow hid his eyes.
+- **Make repeated parts regular first, then damage a few.** The tire planter's petals and the pinwheel's blades were a tangle until they were evenly spaced.
+- **Tail plumes need width.** The rooster's looked like straps until they were widened, dished and rolled.
+- **Old glass gets no glare spot.** The gazing ball reads better matt, with one soft painted light.
+- **A slight bend needs a number.** "Bent" made the wind chime's loose tube look like a tap. About 15 degrees in three pieces reads as a bent tube.
+- **Say how paint wears away:** softly, and along the grain. Otherwise it comes out in strong colours with hard-edged patches.
+- **Known limits:** the house flag's right-hand petals look stretched where a fold crosses them. The gazing ball still shows faint corners. The goose has no crown under its bonnet, so the bonnet can't be taken off.

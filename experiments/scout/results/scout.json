@@ -18395,5 +18395,455 @@
       332
     ],
     "errors": []
+  },
+  "birdbath": {
+    "level": "bare",
+    "object": "birdbath",
+    "from": "birdbath/model.js",
+    "class": "medium",
+    "triangles": 700,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      510,
+      720,
+      507
+    ],
+    "errors": []
+  },
+  "bottle tree": {
+    "level": "bare",
+    "object": "bottle tree",
+    "from": "bottle-tree/model.js",
+    "class": "large",
+    "triangles": 1095,
+    "meshes": 11,
+    "draws": 11,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      916,
+      1902,
+      791
+    ],
+    "errors": []
+  },
+  "tire planter": {
+    "level": "bare",
+    "object": "tire planter",
+    "from": "tire-planter/model.js",
+    "class": "medium",
+    "triangles": 852,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      723,
+      256,
+      705
+    ],
+    "errors": []
+  },
+  "house flag": {
+    "level": "bare",
+    "object": "house flag",
+    "from": "house-flag/model.js",
+    "class": "medium",
+    "triangles": 469,
+    "meshes": 5,
+    "draws": 5,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      993,
+      123,
+      1141
+    ],
+    "errors": []
+  },
+  "gazing ball": {
+    "level": "bare",
+    "object": "gazing ball",
+    "from": "gazing-ball/model.js",
+    "class": "small",
+    "triangles": 635,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      264,
+      402,
+      264
+    ],
+    "errors": []
+  },
+  "pinwheel": {
+    "level": "bare",
+    "object": "pinwheel",
+    "from": "pinwheel/model.js",
+    "class": "medium",
+    "triangles": 409,
+    "meshes": 5,
+    "draws": 5,
+    "materials": [
+      "faded film",
+      "wood and hub"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      684,
+      221,
+      318
+    ],
+    "errors": []
+  },
+  "weathervane": {
+    "level": "bare",
+    "object": "weathervane",
+    "from": "weathervane/model.js",
+    "class": "medium",
+    "triangles": 557,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      602,
+      903,
+      380
+    ],
+    "errors": []
+  },
+  "wind chime": {
+    "level": "bare",
+    "object": "wind chime",
+    "from": "wind-chime/model.js",
+    "class": "medium",
+    "triangles": 636,
+    "meshes": 10,
+    "draws": 10,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      414,
+      95,
+      321
+    ],
+    "errors": []
+  },
+  "lawn deer": {
+    "level": "bare",
+    "object": "lawn deer",
+    "from": "lawn-deer/model.js",
+    "class": "medium",
+    "triangles": 876,
+    "meshes": 3,
+    "draws": 3,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      740,
+      1000,
+      391
+    ],
+    "errors": []
+  },
+  "birdhouse": {
+    "level": "bare",
+    "object": "birdhouse",
+    "from": "birdhouse/model.js",
+    "class": "small",
+    "triangles": 314,
+    "meshes": 5,
+    "draws": 5,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      220,
+      300,
+      225
+    ],
+    "errors": []
+  },
+  "bird feeder": {
+    "level": "bare",
+    "object": "bird feeder",
+    "from": "bird-feeder/model.js",
+    "class": "small",
+    "triangles": 413,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      287,
+      327,
+      283
+    ],
+    "motion": {
+      "masked": 2,
+      "shapes": 0,
+      "glbKeeps": {
+        "masked": 2,
+        "shapes": 0
+      }
+    },
+    "errors": []
+  },
+  "fountain": {
+    "level": "bare",
+    "object": "fountain",
+    "from": "fountain/model.js",
+    "class": "medium",
+    "triangles": 1176,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      864,
+      1200,
+      861
+    ],
+    "errors": []
+  },
+  "scrap metal sculpture": {
+    "level": "bare",
+    "object": "scrap metal sculpture",
+    "from": "scrap-metal-sculpture/model.js",
+    "class": "medium",
+    "triangles": 854,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      581,
+      954,
+      413
+    ],
+    "errors": []
+  },
+  "concrete goose": {
+    "level": "bare",
+    "object": "concrete goose",
+    "from": "concrete-goose/model.js",
+    "class": "medium",
+    "triangles": 674,
+    "meshes": 2,
+    "draws": 2,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "sizeMm": [
+      464,
+      638,
+      264
+    ],
+    "errors": []
+  },
+  "stone lion": {
+    "level": "bare",
+    "object": "stone lion",
+    "from": "stone-lion/model.js",
+    "class": "medium",
+    "triangles": 1131,
+    "meshes": 1,
+    "draws": 1,
+    "materials": [
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      678,
+      640,
+      475
+    ],
+    "errors": []
+  },
+  "fiberglass statue": {
+    "level": "bare",
+    "object": "fiberglass statue",
+    "from": "fiberglass-statue/model.js",
+    "class": "large",
+    "triangles": 1274,
+    "meshes": 4,
+    "draws": 4,
+    "materials": [
+      "MeshStandardMaterial",
+      "MeshStandardMaterial"
+    ],
+    "textures": [
+      {
+        "slot": "map",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    ],
+    "sizeMm": [
+      1486,
+      2200,
+      924
+    ],
+    "errors": []
   }
 }

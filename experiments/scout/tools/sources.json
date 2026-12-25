@@ -639,5 +639,21 @@
   "seed packet":            { "class": "tiny" },
   "tomato cage":            { "class": "medium" },
   "soil bag":               { "class": "medium" },
-  "garden gnome":           { "class": "medium" }
+  "garden gnome":           { "class": "medium" },
+  "birdbath":               { "class": "medium" },
+  "bird feeder":            { "class": "small" },
+  "wind chime":             { "class": "medium" },
+  "pinwheel":               { "class": "medium" },
+  "stone lion":             { "class": "medium" },
+  "fountain":               { "class": "medium" },
+  "weathervane":            { "class": "medium" },
+  "scrap metal sculpture":  { "class": "medium" },
+  "bottle tree":            { "class": "large" },
+  "concrete goose":         { "class": "medium" },
+  "fiberglass statue":      { "class": "large" },
+  "gazing ball":            { "class": "small" },
+  "birdhouse":              { "class": "small" },
+  "house flag":             { "class": "medium" },
+  "lawn deer":              { "class": "medium" },
+  "tire planter":           { "class": "medium" }
 }
